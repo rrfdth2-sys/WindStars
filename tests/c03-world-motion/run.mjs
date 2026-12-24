@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] || '.');
 if (!process.argv[3]) throw Error('usage: node run.mjs <R8-source> <R8-web>');
 const web = resolve(process.argv[3]);
-const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts' };
+const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts' };
 const suite = process.argv[4] ?? 'core';
 assert(Object.hasOwn(suites, suite), 'unknown native suite');
 const req = createRequire(join(root, 'package.json'));
@@ -61,7 +61,12 @@ const assembly = here('host.ts')
   .replace('/* MERGE */', () => merge)
   .replace('/* CLEAR */', () => clear)
   .replace('/* TRAIN_KEYS */', () => gate);
-const cases = here(suites[suite]);
+let cases = here(suites[suite]);
+let originals;
+if (suite === 'legacy') {
+  const { prepare } = await import('./legacy-loader.mjs');
+  ({ cases, originals } = prepare({ cases, read, segment, main, hash }));
+}
 const code = assembly + '\n' + cases;
 const bundle = buildSync({
   absWorkingDir: root,
@@ -85,7 +90,11 @@ const bundle = buildSync({
     __WS_PRIVATE_FACADES__: 'false',
   },
   banner: {
-    js: 'globalThis.document={createElement(k){if(k!=="canvas")throw Error(k);return {getContext(){return {createRadialGradient(){return {addColorStop(){}}},fillRect(){}}}}}};',
+    js: suite === 'legacy'
+      ? `import {createRequire as requireFrom} from 'node:module';
+         const painter = requireFrom(process.cwd() + '/package.json')('@napi-rs/canvas');
+         globalThis.document={ createElement(k) { if(k!=="canvas")throw Error(k); return painter.createCanvas(256,256); } };`
+      : 'globalThis.document={createElement(k){if(k!=="canvas")throw Error(k);return {getContext(){return {createRadialGradient(){return {addColorStop(){}}},fillRect(){}}}}}};',
   },
 });
 const linked = [
@@ -109,7 +118,8 @@ const audit = {
   game: hash(read('src/game.ts')),
   physics: hash(read('src/physics.ts')),
   suite,
-  tests: hash(here('run.mjs') + here('host.ts') + cases),
+  ...(originals && { originals }),
+  tests: hash((originals ? here('legacy-loader.mjs') : '') + here('run.mjs') + here('host.ts') + cases),
   node: process.versions.node,
   versions: Object.fromEntries(
     ['three', '@dimforge/rapier3d-compat', 'esbuild', 'typescript'].map((p) => [

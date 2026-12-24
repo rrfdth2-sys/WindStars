@@ -1,0 +1,392 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 126,
+  "sourceTree": "812302eeab76b87037756c6e2ddb1d756d4d692e205da5b1987b42497f18cb0b",
+  "entry": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "game": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "legacy",
+  "originals": {
+    "c03.mjs": "32de31d707d83e6a74b7a547c2b3ce98d0f95fde6122c6160d675c0685a35f60",
+    "c03-obstacles.mjs": "eb178fa4aa481943c782fb2d7b89973d5194fe2b6f38a8bfc30732bf35796c0c",
+    "c06.mjs": "71eb68e579ff09aa8b125ea08d79ea7c052da04c16d4043c15b3b22279f168da",
+    "c03-neutral-dive.mjs": "fc966ba6d8ae30338a030a898027aebeed141a387bbce493be0d6582635bfe45"
+  },
+  "tests": "b31c52c70ef47f8bb1a8c06614761d671c4939772003c8aa1d2c1d07c278d6f1",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "c03.mjs",
+      "ok": true,
+      "result": {
+        "checks": 29,
+        "lines": [
+          "PASS foot stance walk {\"speed\":1.5680000558699572,\"cycles\":2,\"samples\":54,\"meanSlipPerTick\":0.00008609387686999148}",
+          "PASS foot stance run {\"speed\":4.6199999750692395,\"cycles\":4,\"samples\":32,\"meanSlipPerTick\":0.012688388538385246}",
+          "PASS foot stance sprint {\"speed\":8.61996978526771,\"cycles\":4,\"samples\":16,\"meanSlipPerTick\":0.023419152535861708}",
+          "PASS stop [\"brake\",\"idle\"]",
+          "PASS bank in turn -4.1282559969915695",
+          "PASS jump [\"jump\",\"air\",\"fall\",\"land\",\"idle\"]",
+          "PASS hard landing 13.243500000000028",
+          "PASS 10 Hz pose sampling \"\"",
+          "PASS tread to float [\"tread\",\"float\"]",
+          "PASS surface crawl {\"atSpeed\":3.420844318381782,\"hip\":-0.15774180890030773,\"head\":0.0812783985219784}",
+          "PASS stroke coast 2.7179308740398893",
+          "PASS pitch into dive [\"crawl\",\"dive-entry\",\"descend\"]",
+          "PASS level underwater [\"descend\",\"submerged\"]",
+          "PASS turn in deep water [\"submerged\",\"under-turn\"]",
+          "PASS swim up and resurface [\"under-turn\",\"submerged\",\"ascend\",\"resurface\",\"tread\"]",
+          "PASS neutral buoyancy [\"descend\",\"hover\"]",
+          "PASS exit lake [\"tread\",\"crawl\",\"shore\",\"wade\",\"run\"]",
+          "PASS launch and powered climb [\"takeoff\",\"pull-up\"]",
+          "PASS C02 powered dive [-14.756357429281008,-1.3744120370321222]",
+          "PASS pull up [\"dive\",\"flight\",\"pull-up\"]",
+          "PASS air brake \"\"",
+          "PASS glide \"\"",
+          "PASS fold and land [\"air\",\"fall\",\"hard\",\"idle\"]",
+          "PASS deck foot ore-lift {\"drift\":7.745800630073074e-10,\"distance\":6.942090910868904}",
+          "PASS deck jump ore-lift \"\"",
+          "PASS deck foot ridge-cable {\"drift\":8.530868645063904e-8,\"distance\":12.613853018965864}",
+          "PASS deck jump ridge-cable \"\"",
+          "PASS deck foot constellation {\"drift\":0.0000011984994090874656,\"distance\":9.4876846695841}",
+          "PASS deck jump constellation \"\""
+        ]
+      }
+    },
+    {
+      "name": "c03-obstacles.mjs",
+      "ok": true,
+      "result": {
+        "checks": 2,
+        "lanes": [
+          {
+            "h": 0.27,
+            "maxY": 0.28556884765623636,
+            "rise": 0.12139892578125,
+            "peak": 0.9985334138511239,
+            "wall": false,
+            "z": -2.8449935913085938,
+            "states": [
+              "air",
+              "idle",
+              "start",
+              "run",
+              "step-over"
+            ]
+          },
+          {
+            "h": 0.79,
+            "maxY": 1.1713568115234239,
+            "rise": 0.226959228515625,
+            "peak": 0,
+            "wall": true,
+            "z": -2.048057794570923,
+            "states": [
+              "air",
+              "idle",
+              "start",
+              "run",
+              "climb",
+              "mantle",
+              "fall"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "c06.mjs",
+      "ok": false,
+      "contacts": [
+        {
+          "action": "slash1",
+          "planted": false,
+          "ground": true,
+          "power": 19
+        },
+        {
+          "action": "slash1",
+          "planted": false,
+          "ground": true,
+          "power": 19
+        },
+        {
+          "action": "slash2",
+          "planted": false,
+          "ground": true,
+          "power": 24
+        },
+        {
+          "action": "slash3",
+          "planted": false,
+          "ground": true,
+          "power": 29
+        },
+        {
+          "action": "slash4",
+          "planted": false,
+          "ground": true,
+          "power": 34
+        },
+        {
+          "action": "slash1",
+          "planted": false,
+          "ground": true,
+          "power": 19
+        },
+        {
+          "action": "slash1",
+          "planted": false,
+          "ground": true,
+          "power": 19
+        },
+        {
+          "action": "heavy",
+          "planted": false,
+          "ground": true,
+          "power": 57
+        },
+        {
+          "action": "plungeLand",
+          "planted": false,
+          "ground": true,
+          "power": 45
+        },
+        {
+          "action": "plunge",
+          "planted": true,
+          "ground": false,
+          "power": 45
+        }
+      ],
+      "accepted": [
+        [
+          "stowed hip transform",
+          "hand1"
+        ],
+        [
+          "draw / palm binding",
+          [
+            0.002,
+            -0.046,
+            -0.017
+          ]
+        ],
+        [
+          "return to hip",
+          ""
+        ],
+        [
+          "four beats / 24 taps / four resolves",
+          {
+            "track": [
+              "slash1",
+              "slash2",
+              "slash3",
+              "slash4"
+            ],
+            "contacts": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        [
+          "forward arcs, per-stage min Z",
+          [
+            -1.827933802712863,
+            -1.7377453610235918,
+            -1.6328746396747853,
+            -1.6986149812821267
+          ]
+        ],
+        [
+          "balance / shoulder / pivot / stance / bounded wrist",
+          {
+            "shift": 0.07721591534676381,
+            "turn": 0.7251447795142989,
+            "pivot": 3,
+            "steps": 0.8122201127762061,
+            "twist": 0.6953952546542422
+          }
+        ],
+        [
+          "early inputs expire",
+          ""
+        ],
+        [
+          "10 Hz sampling",
+          ""
+        ],
+        [
+          "hold draws and telegraphs without resolving",
+          ""
+        ],
+        [
+          "intentional ground release resolves exactly once",
+          [
+            "heavy"
+          ]
+        ],
+        [
+          "cancelled hold never releases a strike",
+          ""
+        ],
+        [
+          "rising attack does not force descent",
+          ""
+        ],
+        [
+          "descending tap, visible sword below grip, real capsule floor and one recovery strike",
+          {
+            "phases": [
+              "plungePrep",
+              "plunge",
+              "plungeLand"
+            ],
+            "strikes": [
+              "plungeLand"
+            ],
+            "tipBelow": -0.7087844432560075,
+            "speed": 21.653999999999996
+          }
+        ],
+        [
+          "powered flight fixture is active before input",
+          ""
+        ],
+        [
+          "flight press immediately exits flight and starts the shared sword plunge",
+          ""
+        ]
+      ],
+      "failure": "airborne wings use the same single landing resolution as a jumping plunge \"\""
+    },
+    {
+      "name": "c06.mjs / independent post-flight guards",
+      "ok": true,
+      "result": {
+        "checks": 10,
+        "lines": [
+          [
+            "wall climb gate rejects a sword tap",
+            ""
+          ],
+          [
+            "climbing conflict prevents wing plunge",
+            ""
+          ],
+          [
+            "swim gate rejects a sword tap",
+            ""
+          ],
+          [
+            "swimming conflict prevents wing plunge",
+            ""
+          ],
+          [
+            "carrier occupancy rejects sword without touching support",
+            ""
+          ],
+          [
+            "occupied carrier prevents wing plunge",
+            ""
+          ],
+          [
+            "supporting carrier prevents wing plunge",
+            ""
+          ],
+          [
+            "solid wall suppresses sword contact across rooms",
+            ""
+          ],
+          [
+            "different vertical floor is not hit",
+            ""
+          ],
+          [
+            "warp clears action",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "name": "c03-neutral-dive.mjs",
+      "ok": true,
+      "afterFrame": [
+        {
+          "n": 12,
+          "swim": true,
+          "y": -27.612031326293945
+        },
+        {
+          "n": 35,
+          "swim": true,
+          "y": -29.33134208679199
+        },
+        {
+          "n": 0,
+          "swim": true,
+          "y": -29.366500244140624,
+          "holdY": -29.33134208679199
+        },
+        {
+          "n": 240,
+          "swim": true,
+          "y": -29.331336364746093,
+          "holdY": -29.33134208679199
+        },
+        {
+          "n": 90,
+          "swim": true,
+          "y": -29.331336364746093,
+          "holdY": -29.33134208679199
+        },
+        {
+          "n": 20,
+          "swim": true,
+          "y": -28.48480354309082
+        },
+        {
+          "n": 0,
+          "swim": true,
+          "y": -28.43157325744629,
+          "holdY": -28.48480354309082
+        },
+        {
+          "n": 180,
+          "swim": true,
+          "y": -28.484813079833984,
+          "holdY": -28.48480354309082
+        }
+      ],
+      "result": {
+        "checks": 7,
+        "drift": 0.44189453125,
+        "downError": 0.0000057220458984375,
+        "bothError": 0,
+        "upError": 0.0000095367431640625
+      }
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 4,
+  "total": 5
+}

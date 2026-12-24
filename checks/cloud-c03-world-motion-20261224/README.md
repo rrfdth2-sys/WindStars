@@ -134,3 +134,24 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" pose > pose-after.jso
 node tests/c03-world-motion/compare-pose.mjs pose-before.json pose-after.json
 node tests/c03-world-motion/check-web.mjs "$R8_WEB" "$PRIVATE_BUILD"
 ```
+
+## 原项目动作测试在 R8 上的复核
+
+使用本地源码中固定摘要的四份旧脚本。[原版记录](legacy-base.json)和[三补丁记录](legacy-candidate.json)均为 **HOLD，4/5 组**。只在 Node 中编译原测试的逻辑段，未启动浏览器。载具使用原 connections、WorldCore.interact 和移动平台，场景仅加载所需支撑和原生地形。水下指针由测试驱动，原脚本在每次显式推进后还调用一次画面更新，这里固定为 1 个 60 Hz 时步。零时间松手不产生新的 holdY，首次中立输入采样才建立目标深度。
+
+|复核内容|原版和候选|
+|---|---|
+|步态、起停、落地、水面、水下、飞行、三种移动平台|29 项通过|
+|0.27 m 自动跨越、0.79 m 攀爬翻越|2 项通过|
+|真实水场定深、双键中立、上浮和水流|7 项通过，松手上下定深偏差均低于 0.01 mm，水平随流 0.442 m|
+|C06 前 15 项|通过，包含拔收剑、剑弧、握点、24 次输入四次结算、短跳下落|
+|C06 第 16 项|HOLD，旧断言只计 plungeLand，14 m 飞行坠剑的结算时机为已植剑的 plunge|
+|C06 其余门限和恢复|从相同初始代码和干净通道独立复跑 10 项，均通过|
+
+原断言未重写。第 1 轮缺标牌画布且未模拟额外的一帧，第 2 轮复原两者，第 3 轮对照结果保留上述失败。两组结果只有步行和跑步的支撑期采样数据不同。跑步每步平均滑移由 12.688 mm 升至 12.714 mm，冲刺仍为 23.419 mm，均在旧测试 26 mm 上限内。旧测试只量均值，不能消除此前冲刺支撑缺口。
+
+本组需要 @napi-rs/canvas 0.1.100。命令有意以状态 1 返回已知旧断言，原始输出是完整 JSON。各阶段的 tests 摘要含当次启动脚本，精确复现请按所在提交取脚本。
+
+```sh
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" legacy > legacy.json
+```
