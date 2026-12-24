@@ -1,0 +1,350 @@
+{
+  "schema": "windstars.m02.shaft-touch.v1",
+  "source": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "site": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+  "harness": "2c8750d838b17d791e7193a64d9558be434ab496ee9946c0920879bbeb600034",
+  "status": "PASS_COMPOSITE_R8_TOUCH_SAME_TIDE_LOADED_ASCENT_AND_HIGH_FIXED_EXIT",
+  "android": "NOT RUN",
+  "scope": "Exact composite R8 regression, no new native co-installation receipt; ordinary touch boarding, lower turnout and live loaded ascent, proof of fixed high rail exit. No new route grant, reverse descent, cross-network transfer or Android.",
+  "screens": {
+    "old-track-locked": "44d6f9c2a36dc76755dda61cd44239d21cd4a9c22cf783a787b393b4d6085487",
+    "upper-fixed-rail-stopped": "d7472f426f6886870b609d62dcf404409cba80b246485599e56f9b085499a3d2"
+  },
+  "faults": [],
+  "coldSamples": 772,
+  "coldLast": {
+    "armed": true,
+    "cold": true,
+    "checks": 6265,
+    "queries": 4489819,
+    "activeForge": 2,
+    "retained": 52211,
+    "buffersEnabled": true,
+    "addedFar": 0,
+    "removedFar": 0,
+    "hotReason": "cold-no-near-interaction",
+    "profile": {
+      "bodyMs": 19962.099999681115,
+      "bodyCalls": 6266,
+      "bodyVisits": 8860124,
+      "queryMs": 9121.300000488758,
+      "queryCalls": 4489819,
+      "controllerMs": 0.7000000029802322,
+      "controllerCalls": 31
+    }
+  },
+  "summary": {
+    "vehicle": "m02.ridge-tide.loaded",
+    "riseM": 58.43519482333088,
+    "movingTicks": 3019,
+    "movingWithPin": 0,
+    "upperRailBeyondPortM": 4.392302414189018,
+    "upperFixedHeadReads": 864,
+    "upperFixedMotionFrames": 19,
+    "upperFixedStopped": true,
+    "rideRevision": 1,
+    "otherOwners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage"
+    ],
+    "retainedSaddle": true,
+    "forgeCaps": 2
+  },
+  "rawSha256": "e29e659542ec4a3e4f1bc217ec0180b4fed777f1885e4dbc8d090c811ced76f1",
+  "events": [
+    {
+      "label": "legacy slots preserved at cold boot"
+    },
+    {
+      "label": "physical signal hold before requesting turnout",
+      "s": 2.55,
+      "v": 0,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": true,
+        "station": 2.5494354780992157,
+        "delta": 9.155273517080786e-8
+      },
+      "cart": [
+        -90.77,
+        -25.936,
+        -196.22
+      ],
+      "revision": 1,
+      "shapeQueries": 645,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 1100,
+        "headRays": 1480,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "same cart reaches lower carrier",
+      "s": 36.08331,
+      "v": 0,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": true,
+        "rider": true,
+        "station": 36.0820715157929,
+        "delta": 0
+      },
+      "cart": [
+        -95.8717,
+        -25.936,
+        -169.0162
+      ],
+      "revision": 1,
+      "shapeQueries": 16824,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 14412,
+        "headRays": 14506,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "optional screenshot withheld",
+      "stage": "lower-deck",
+      "reason": "TimeoutError: page.screenshot: Timeout 17000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+    },
+    {
+      "label": "carried high",
+      "sameIdentity": "m02.ridge-tide.loaded",
+      "y": 32.4992,
+      "s": 36.08331,
+      "movingReads": 498,
+      "maxGap": 4.773959005888173e-15,
+      "midairInputsRefused": true,
+      "mechanics": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "high",
+        "owner": "m02.ridge-tide.loaded",
+        "y": 58.43519482333088,
+        "v": 0,
+        "dy": 0,
+        "brake": "brake",
+        "custody": "rail",
+        "ready": true,
+        "permit": true,
+        "align": [
+          false,
+          true
+        ],
+        "gate": [
+          false,
+          true
+        ],
+        "pins": [
+          false,
+          true
+        ],
+        "movingSteps": 3019,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": true,
+        "rider": true,
+        "station": 36.083307585810985,
+        "delta": 0
+      }
+    },
+    {
+      "label": "roll out of locked high carrier",
+      "s": 42.1111,
+      "v": 1.15,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "high",
+        "owner": null,
+        "y": 58.43519482333088,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          false,
+          true
+        ],
+        "gate": [
+          false,
+          true
+        ],
+        "pins": [
+          false,
+          true
+        ],
+        "movingSteps": 3019,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": true,
+        "station": 42.09193795082602,
+        "delta": 0.0000011910734158959713
+      },
+      "cart": [
+        -94.82498,
+        32.49919,
+        -163.07998
+      ],
+      "revision": 1,
+      "shapeQueries": 20036,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 33716,
+        "headRays": 16210,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "moving on same high fixed rail",
+      "first": {
+        "s": 40.0452,
+        "headRays": 15346
+      },
+      "last": {
+        "s": 42.1111,
+        "headRays": 16210
+      },
+      "realFrames": 19,
+      "nextSeamM": 127.50034580084423
+    },
+    {
+      "label": "high fixed rail stopped and off-station exit refused",
+      "s": 43.25061,
+      "v": 0,
+      "brake": "brake",
+      "rideRevision": 1,
+      "vehicle": "m02.ridge-tide.loaded",
+      "retainedRider": true
+    },
+    {
+      "label": "loaded ascent and fixed high rail exit, legacy keys untouched"
+    }
+  ],
+  "oldSyntheticKeysVerified": 6
+}
