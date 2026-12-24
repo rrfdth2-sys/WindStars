@@ -1,21 +1,35 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { defineConfig } from "vite";
 import manifest from "./src/resources/e10b-approved.json";
 const allowed=new Set(manifest.rows.flatMap(row=>row.dependencies.map(d=>d.path)));
 const approvedRoot=new URL("./studio/approved-west/objects/",import.meta.url);
 const prefix="/e10b-assets/objects/";
 const media:Record<string,string>={bin:"application/octet-stream",gltf:"model/gltf+json",png:"image/png",jpg:"image/jpeg"};
+const exploration=process.env.VITE_C03_WORLD==="1";
+if (exploration && (process.env.VITE_C03_COURT==="1" || process.env.VITE_WS_M02_WORLD==="1"))
+  throw Error("全图探索与其他体验模式不能混用");
 export default defineConfig({
   base: "./",
   define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false" },
   plugins:[{
+    name:"windstars-c03-frozen-map",
+    enforce:"pre",
+    load(id) {
+      if (!exploration || !id.replaceAll("\\","/").endsWith("/src/cartography/districts.json")) return;
+      const map=readFileSync(new URL("./.studio-build/c03-r23/districts.json", import.meta.url),"utf8").trim();
+      if (createHash("sha256").update(map).digest("hex")!=="928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080")
+        throw Error("地图数据不完整，请执行 npm run build:c03-world");
+      return map;
+    }
+  },{
     name:"windstars-court-startup",
     apply:"build",
     transformIndexHtml(html,ctx){
-      if(ctx.server || process.env.VITE_C03_COURT!=="1")return html;
+      if(ctx.server || (!exploration && process.env.VITE_C03_COURT!=="1"))return html;
       // Classic inline script runs before deferred imports. A module-load
       // failure would otherwise leave the startup screen visible forever.
-      return {html:html.replace("正在唤醒星海　·　五境潮汐","云上演武场　·　正在启动"),
+      return {html:html.replace("正在唤醒星海　·　五境潮汐",exploration?"全图探索 R23　·　正在启动":"云上演武场　·　正在启动"),
         tags:[{tag:"script",injectTo:"head-prepend",children:readFileSync(new URL("./src/practice/boot.js",import.meta.url),"utf8")}]};
     }
   },{

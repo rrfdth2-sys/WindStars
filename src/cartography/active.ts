@@ -43,13 +43,16 @@ if (__WS_PRIVATE_CREEK__ && (!androidEntry || snapshot ||
 // practice mode from a URL, a save slot or an incomplete campaign alone.
 const courtOnly = import.meta.env?.VITE_C03_COURT === "1" &&
   !__WS_PRIVATE_CREEK__ && import.meta.env?.VITE_WS_M02_WORLD !== "1" && inputs.length === 0;
-const androidCave = androidEntry && !courtOnly ? "windstars-underground-review" : undefined;
+// The isolated C03 field build uses the same frozen districts on Web
+// and Android. The normal Android origin still requires campaign data.
+const fieldBuild = import.meta.env?.VITE_C03_WORLD === "1";
+const androidCave = fieldBuild || (androidEntry && !courtOnly) ? "windstars-underground-review" : undefined;
 if (androidCave && !inputs.some(d => d.id === androidCave && d.caveStudy))
   throw Error("正式矿道数据缺失；停止加载，不改动存档");
 // In a regular Web session the compiled review is still opt-in and isolated.
 // Hash/search input cannot select geometry or a save store in the Android app.
 const fragment =
-  import.meta.env?.PROD && !androidEntry && typeof location !== "undefined"
+  import.meta.env?.PROD && !androidEntry && !fieldBuild && typeof location !== "undefined"
     ? new URLSearchParams(location.hash.slice(1)).get("showcase")
     : null;
 export const districts = inputs.filter(

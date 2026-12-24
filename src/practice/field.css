@@ -1,0 +1,211 @@
+/* Keep all sixteen destinations reachable in landscape, including short screens. */
+.right #field-open {
+  width: auto;
+  padding: 0 17px;
+  font: 600 17px sans-serif;
+  color: #ffebb6;
+  border: 1px solid #ffe5a2bb;
+  background: linear-gradient(125deg, #103654dd, #0f6678da);
+  white-space: nowrap;
+}
+#field-lab {
+  width: min(730px, 95vw);
+  max-height: 93vh;
+  max-height: min(93dvh, 94vh);
+  padding: 16px 20px 13px;
+  color: #ecfbff;
+  font:
+    15px/1.3 system-ui,
+    sans-serif;
+  background: linear-gradient(130deg, #123753fa, #0c243ff7);
+  border: 1px solid #d5ecff96;
+  box-shadow: 0 12px 60px #03142b99;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#field-lab,
+#field-lab * {
+  touch-action: pan-y;
+}
+#field-lab::backdrop {
+  background: #011e357a;
+}
+#field-lab header,
+#field-lab header div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#field-lab header {
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+#field-lab h2 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+#field-lab small {
+  margin: 0;
+  padding: 0;
+  border: none;
+  letter-spacing: 0.3px;
+  font-family: system-ui, sans-serif;
+}
+#field-lab header small {
+  font: 600 12px sans-serif;
+  color: #9addeb;
+}
+#field-lab button {
+  margin: 0;
+  line-height: 1.1;
+  min-height: 38px;
+  white-space: nowrap;
+}
+#field-lab [aria-pressed] {
+  font-size: 14px;
+  border-color: #bbd7e07d;
+}
+#field-lab [aria-pressed="true"] {
+  color: #f3ffff;
+  border-color: #96f1f5;
+  background: linear-gradient(130deg, #196382, #178086);
+}
+#field-lab button:active {
+  transform: scale(0.97);
+}
+#field-lab #field-close {
+  padding: 0;
+  width: 39px;
+  min-width: 39px;
+  font-size: 23px;
+}
+#field-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#field-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 54px;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #53799048, #c7edff10);
+  border: 1px solid #9edcf44f;
+}
+#field-list button:is(:hover, :focus-visible) {
+  border-color: #ffdfa3;
+  background-color: #46789694;
+}
+#field-list strong {
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+#field-list small {
+  font-size: 12px;
+  color: #c0e3f2;
+}
+#field-list small b {
+  position: static;
+  display: inline-block;
+  background: transparent;
+  border: 0;
+  width: auto;
+  height: auto;
+  line-height: 1;
+  letter-spacing: 0;
+  font:
+    600 12px/1 system-ui,
+    sans-serif;
+  color: #ffe7aa;
+  margin-right: 6px;
+}
+#field-note {
+  margin: 12px 0 0;
+  color: #c8eafa;
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+}
+@media (max-height: 380px), (max-width: 660px) {
+  #field-lab {
+    padding: 10px 13px;
+  }
+  #field-lab header {
+    margin-bottom: 8px;
+  }
+  #field-lab #field-list button {
+    min-height: 52px;
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  #field-list {
+    gap: 5px;
+  }
+  #field-list strong {
+    font-size: 14px;
+  }
+  #field-list small {
+    font-size: 11px;
+  }
+  #field-note {
+    margin: 7px 0 0;
+    font-size: 12px;
+  }
+}
+@media (max-width: 580px) {
+  #field-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #field-lab h2 {
+    font-size: 16px;
+  }
+  #field-lab small {
+    margin: 0;
+    padding: 0;
+    border: none;
+    letter-spacing: 0.3px;
+    font-family: system-ui, sans-serif;
+  }
+  #field-lab header small {
+    display: none;
+  }
+  #field-lab header div {
+    gap: 5px;
+  }
+  #field-lab [aria-pressed] {
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 410px) {
+  #field-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #field-lab h2 {
+    letter-spacing: 0;
+    font-size: 15px;
+  }
+}
+
+#field-list button {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#skills.c03-travel :is(#E, #Q) {
+  opacity: 0.36;
+}
+#skills.c03-travel #chain-steps {
+  display: none !important;
+}
+#field-lab header {
+  line-height: 1.25;
+}
+#field-arts::after {
+  content: " ⇄";
+  color: #ffdfa0;
+}

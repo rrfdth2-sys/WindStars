@@ -168,6 +168,9 @@ export async function transport(page, mode, options = {}) {
     await go(-111, -1);
     await go(-81, 29);
     await go(-29, 81);
+    // Optional return waypoints for the longer walk past the mill. Each
+    // uses the same keyboard pilot, capsule and anti-teleport assertions.
+    for (const [x,z] of options.millReturn ?? []) await go(x,z,"L0");
     await go(0, 115);
   }
   await go(31, 95);

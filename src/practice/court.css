@@ -102,33 +102,6 @@
     width: 105px;
   }
 }
-.practice #skills :is(#E, #Q) {
-  flex-direction: column;
-  gap: 1px;
-}
-.practice #skills :is(#E, #Q) svg {
-  width: 20px;
-  height: 20px;
-}
-.practice #skills :is(#E, #Q) span {
-  color: white;
-  font: 11px/1.1 sans-serif;
-}
-.practice #skills :is(#E, #Q).waiting span {
-  opacity: 0.16;
-}
-.practice #skills #Q.available {
-  outline: 2px solid #ffedaa;
-  outline-offset: 2px;
-  background: #165776;
-  box-shadow: 0 0 15px #fff1a8;
-}
-.practice #skills.on-wall :is(#Q,#E,#attack) {
-  opacity: .32;
-}
-.practice #skills.on-wall :is(#Q,#E) span {
-  visibility: hidden;
-}
 .practice #charge-meter {
   bottom: auto;
   top: max(15px, env(safe-area-inset-top));
@@ -139,52 +112,6 @@
     top: 75px;
     font-size: 12px;
   }
-}
-.practice #chain-steps {
-  display: flex;
-  position: absolute;
-  bottom: calc(100% + 5px);
-  gap: 5px;
-  pointer-events: none;
-}
-.practice #chain-steps i {
-  width: 7px;
-  height: 7px;
-  background: #ffeeae;
-  border: 1px solid #805821;
-  transform: rotate(45deg);
-  box-shadow: 0 1px 4px #063852;
-}
-.practice #chain-steps .used {
-  background: #294863;
-  border-color: #d5edfa;
-}
-
-/* Link timing lives on the existing skill key, away from the thumb pad. */
-.practice #skills #Q.follow-up {
-  outline: none;
-}
-.practice #Q.follow-up::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  background: conic-gradient(#ffdf85 var(--link, 1turn), #0b33484d 0);
-  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%);
-  mask: radial-gradient(closest-side, transparent 88%, #000 90%);
-  pointer-events: none;
-}
-.practice #skills :is(#E, #Q).queued::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  top: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #8ff8ff;
-  clip-path: polygon(6% 48%, 19% 34%, 40% 56%, 81% 11%, 96% 24%, 41% 86%);
-  pointer-events: none;
 }
 .practice #court-combo {
   --tint: #b2f9ff;

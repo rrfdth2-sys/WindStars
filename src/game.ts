@@ -36,6 +36,7 @@ type Foe = {
   practice?: boolean;
   vertical?: number;
   carry?: number;
+  windup?: number;
 };
 export class Adventure {
   motion = new MotionSample();
@@ -639,9 +640,9 @@ export class Adventure {
       f.hp -= damage;
       hit = true;
       f.push.copy(d.normalize().multiplyScalar(power * 0.184));
-      if(f.practice && airBeat(this.action)){
+      if((f.practice || (this.courtSkills && f.hp>0)) && airBeat(this.action)){
         f.carry=1.35;
-        // Drive the practice target ahead of the next step, along the
+        // Drive a struck target ahead of the next step, along the
         // strike direction. The target never drags the player with it.
         f.push.copy(this.look).multiplyScalar(this.action==="wheelCut"?7:12.8);
         if(this.action==="riser"){
@@ -650,7 +651,7 @@ export class Adventure {
         }
         if(this.action==="wheelCut")f.vertical=-10;
       }
-      if(f.practice && (planted || this.action==="plungeLand")){
+      if((f.practice || f.carry) && (planted || this.action==="plungeLand")){
         f.vertical=-12;
         f.carry=.48;
       }
@@ -726,6 +727,51 @@ export class Adventure {
     }
   }
   private shove = new V();
+  // A live spirit used to hit immediately at 1.78 m. That pre-empted a
+  // valid lunge, which deliberately brakes with the blade in reach. Signal
+  // a short attack and check contact again. No i-frames or bonus sword range.
+  private spiritContact(f: Foe, ready: boolean) {
+    if (!this.courtSkills && !f.windup) return ready;
+    const duration = f.metal ? .25 : .20;
+    if (ready) {
+      const d = this.shove.copy(this.p).sub(f.root.position);
+      d.y += .9;
+      const length = d.length();
+      if (length > .1 && this.phys.ray(f.root.position,d.normalize(),length)<length-.06)
+        ready=false;
+    }
+    const age = ready ? (f.windup ?? 0) + step : 0;
+    const hit = age >= duration-1e-6;
+    if (age || f.windup) {
+      f.windup = hit ? 0 : age;
+      const force = sin(PI * f.windup / duration);
+      f.root.scale.set(1+.14*force,1-.17*force,1+.14*force);
+      f.root.rotation.y += force * .135;
+    }
+    return hit;
+  }
+
+  // Keep the actual enemy's HP, respawn and AI. Carry it only after a
+  // confirmed aerial hit, sweeping its core against the same streamed world.
+  private carrySpirit(f:Foe) {
+    const q=f.root.position;
+    f.carry=Math.max(0,(f.carry??0)-step);
+    const dy=(f.vertical??0)-step*9.81;
+    const delta=this.shove.copy(f.push).multiplyScalar(step);
+    delta.y=dy*step;
+    const hit=this.phys.tailSweep(q,delta,.43);
+    q.addScaledVector(delta,hit?Math.max(0,hit.time_of_impact-.01):1);
+    f.push.multiplyScalar(hit?0:.9);
+    f.vertical=hit?Math.min(dy,0):dy;
+    const hover=ground(q.x,q.z)+1+.21*sin(this.time*3+f.home.z);
+    if(dy<=0 && (q.y<=hover || hit)){
+      if(!hit)q.y=hover;
+      f.carry=0;
+      f.vertical=undefined;
+    }
+    f.root.rotation.y+=step*1.13;
+  }
+
   enemies() {
     for (let f of this.foes) {
       if (f.practice) {
@@ -753,6 +799,12 @@ export class Adventure {
       }
       f.delay -= step;
       if (f.hp <= 0) {
+        if(f.windup || f.carry || f.vertical!==undefined) {
+          f.carry=f.windup=0;
+          f.vertical=undefined;
+          f.root.scale.setScalar(1);
+          f.push.setScalar(0);
+        }
         if (f.delay <= 0) {
           f.hp = f.metal ? 95 : 55;
           f.root.visible = true;
@@ -764,15 +816,23 @@ export class Adventure {
         d = this.p.clone().sub(q),
         dist = d.length();
       f.root.visible = dist < 55;
-      if (dist > 55) continue;
+      if (f.carry || f.vertical!==undefined) {
+        this.spiritContact(f,false);
+        this.carrySpirit(f);
+        continue;
+      }
+      if (dist > 55) {
+        if(f.windup)this.spiritContact(f,false);
+        continue;
+      }
       let chase = dist < 10 && q.distanceTo(f.home) < 16;
-      if (
+      if (this.spiritContact(f,
         chase &&
         dist < 1.78 &&
         f.delay < 0 &&
         this.inv <= 0 &&
         this.action !== "frost"
-      ) {
+      )) {
         this.health -= f.metal ? 18 : 11;
         this.inv = 1.21;
         this.shake = 0.21;

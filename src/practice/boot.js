@@ -1,4 +1,4 @@
-// Only in the standalone court. Loaded before the main module graph.
+// Standalone C03 builds. Loaded before the main module graph.
 (function () {
   function report(event) {
     var panel = document.getElementById("loading");
@@ -11,7 +11,7 @@
     }
     panel.style.letterSpacing = "1px";
     panel.style.fontSize = "18px";
-    panel.textContent = "演武场加载失败 · " + (message || "请检查系统 WebView 版本");
+    panel.textContent = "加载失败 · " + (message || "请检查系统 WebView 版本");
   }
   window.addEventListener("error", report, true);
   window.addEventListener("unhandledrejection", report);

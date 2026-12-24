@@ -803,3 +803,11 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [飞行轨迹](checks/c03-liyue-r23/logs/flight-route.txt)在 60、30、15、10 Hz 动画采样下均与 4ea328e 同输入的 826 次固定物理步逐项相等，包含位置、速度、偏航和游戏动作。第 261/383 步附近巡航与俯冲翼展分别约 4.60/2.29 米。[21 组空间测试](checks/c03-liyue-r23/logs/clearance.txt)测量真实蒙皮顶点。测试入口 npm run test:c03-flight，分频复测用 EVERY 和 ROUTE。未改 C02 物理、存档或地图。
 - Linux Chromium SwiftShader，触屏事件模拟。下一批为演武场连续录像、打包与回归。未用安卓真机测试。
 - [同姿态对照](checks/c03-liyue-r23/flight-detail.jpg)从上到下为悬停、巡航、俯冲、滑翔。测试镜头使用游戏内角色、渲染器与真实运动序列。另通过 [29 项单元测试、5 项宿主检查和类型检查](checks/c03-liyue-r23/logs/unit-and-host.txt)。
+
+### C03 R23 · 五层世界自由试验
+- 接续 bb94ad2。独立构建 `npm run build:c03-world` 调用现有编译流程复现 B24 两个区块，校验 928ce575…1b080 及批准的 12 个依赖。按用户要求开放当前分支可复现的全图，沿用 WorldCore、交通、地图、野外敌人和任务。未合入其他分支，未动 B25、M02/M03、永久地图或正式包。
+- 初始落点为风语草原，地图和交通照常使用。右上「试验」或 T 可选 16 处地表、矿厅、暗河、山间与空岛地点，遇到不安全落点拒绝移动，乘坐时须先下车。可切换剑技和原风霜技能。无限翼力默认关。沿用 v2 存档，使用独立的本地存档和内容库。
+- 共用剑技按钮、方向辅助、连段提示和目标标记。野外灵体近身攻击先蓄势并检查遮挡，只有上挑命中后才会受空中追斩带动。保留原血量、重生与伤害。常规游戏默认关闭该模式。
+- [五层连续通行](checks/c03-liyue-r23/logs/field-circuit.txt)通过，正常翼力，34332 步，无飞行、试验点、读档或场景重启。返程原直线路线被风车实体挡住，改走西侧两个步行路点。旧 [S2-X 回归](checks/c03-liyue-r23/logs/s2x.txt)11 项通过，含旧包、桥梁、交通中断和存档恢复。
+- [触屏分项](checks/c03-liyue-r23/logs/field-focus.txt)以 FAST=1 FOCUS=1 关闭绘制，仅检查操作和状态。16 个落点、灵体实战、两处攀爬翻越、入湖与潜过暗河石幕、L+2 存档隔离均通过。[类型、离线入口与骨骼](checks/c03-liyue-r23/logs/field-types.txt)和[演武场键盘、模拟手柄及触屏](checks/c03-liyue-r23/logs/court-devices.txt)通过。
+- 恢复入口为 tools/c03-world.mjs、src/practice/field.ts、tests/c03-field-network.mjs 和 tests/c03-field.mjs。下一批检查连续实录、完整绘制、野外反击与离线包冷启动。环境 Linux Chromium SwiftShader，Android 真机和实体手柄未验。

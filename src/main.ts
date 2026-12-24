@@ -69,6 +69,8 @@ import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 const training = import.meta.env.VITE_C03_COURT === "1";
+const exploring = import.meta.env.VITE_C03_WORLD === "1";
+const playtest = training || exploring;
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
 const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const jointCandidate=m02Dual&&import.meta.env.VITE_WS_U01_JOINT==="1";
@@ -95,15 +97,16 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const progress = training ? el("loading").querySelector("small") : null;
-  if(progress) progress.textContent = "云上演武场　·　正在准备角色";
+  const progress = playtest ? el("loading").querySelector("small") : null;
+  if(progress) progress.textContent = exploring ? "全图探索 R23　·　正在准备角色" : "云上演武场　·　正在准备角色";
+  const fieldModule = exploring ? await import("./practice/field") : undefined;
   const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
-  const book = copy?.book ?? new SaveBook(training ? localRailCandidateStorage(sessionStorage,"windstars.c03-court.") : jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = copy?.book ?? new SaveBook(exploring ? localRailCandidateStorage(localStorage,"windstars.c03-explore.") : training ? localRailCandidateStorage(sessionStorage,"windstars.c03-court.") : jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = training ? undefined : packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const loadingPacks = training ? undefined : packs.start(exploring ? "c03-explore" : jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
   const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
@@ -149,7 +152,7 @@ async function boot() {
   const manager = new Resources();
   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
   await loadingPacks;
-  if(progress) progress.textContent = "搭建演武场";
+  if(progress) progress.textContent = exploring ? "加载五层世界与交通" : "搭建演武场";
   const phys = new Physics();
   const sky = atmosphere(scene);
   sky.quality(quality);
@@ -820,7 +823,7 @@ async function boot() {
   onkeydown = (e) => {
     start();
     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
-    if (e.repeat || dialog.open || arena?.info.open || (rail?.busy()&&e.code==="KeyX")) return;
+    if (e.repeat || dialog.open || arena?.info.open || field?.info.open || (rail?.busy()&&e.code==="KeyX")) return;
     if (
       e.code === "KeyH" ||
       (document.body.classList.contains("hidden") && e.code === "Escape")
@@ -828,6 +831,7 @@ async function boot() {
       hide();
       return;
     }
+    if (field && !lens && e.code === "KeyT") { field.open(); return; }
     if (arena && !lens && e.code === "KeyT") { arena.reset(); return; }
     if (arena && !lens && e.code === "KeyC") { arena.approach(); return; }
     if (e.code === "KeyP" || (lens && e.code === "Escape")) photo();
@@ -940,8 +944,16 @@ async function boot() {
     distance = cliff ? 3.18 : 4.35;
     game.aim(0);
   },releaseControls);
+  const field = fieldModule?.exploration(game, world, phys, releaseControls, (x,y,z,view) => {
+    releaseControls();
+    yaw=heading=view;
+    shoulder=swimDrop=wallDrop=0;
+    pitch=.15;
+    distance=6.25;
+    game.warp(x,y,z,-view);
+  });
   function simulate(dt: number) {
-    pad.sample(!!rail?.busy(),lens,!!arena);
+    pad.sample(!!rail?.busy(),lens,playtest);
     yaw+=pad.look*dt*2.7;
     pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
     const x=key("KeyD")-key("KeyA")+stickX+pad.x;
@@ -972,8 +984,10 @@ async function boot() {
       return;
     }
     const transported=rail?.tick(dt);
+    if(field?.refill)game.wing=1;
     if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
     if (arena) { arena.tick(); return; }
+    field?.tick();
     world.tick(p);
     school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
@@ -1140,7 +1154,7 @@ async function boot() {
     // The atlas already pauses simulation. Retain the last composited world
     // rather than resubmitting its WebGL passes on each two-finger gesture.
     // Rotation still gets a real frame; no elapsed-time catch-up on return.
-    if (!starting && !resizing && dialog.open && dialog.classList.contains("atlas-dialog")) {
+    if (!starting && !resizing && (field?.info.open || (dialog.open && dialog.classList.contains("atlas-dialog")))) {
       last=now;
       requestAnimationFrame(animate);
       return;
@@ -1154,7 +1168,7 @@ async function boot() {
     last = now;
     renderer.info.reset();
     t += dt;
-    const paused = dialog.open || !!arena?.info.open;
+    const paused = dialog.open || !!arena?.info.open || !!field?.info.open;
     if (!paused) {
       if (input("flow").checked) hour = (hour + dt / 60) % 24;
       acc += dt;
@@ -1172,6 +1186,7 @@ async function boot() {
     phys.draw(acc / step);
     follow(dt);
     arena?.sight(camera.position,hero.root.position);
+    field?.sight();
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
     contact.visible = !rail?.busy()&&!game.swim && Math.abs(y - p.y) < 0.32;
@@ -1317,7 +1332,7 @@ async function boot() {
             " m"
           : "✧ 循星之旅 · 已完成";
       const wet=game.swim?pool(p):null;
-      el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
+      el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m" + (field?.status ?? "");
       if(wet&&wet.body.layer==="L0"){
         const nearby=siteAt(p);
         el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 按住上浮 · 松开保持深度":mobile?"按住潜水下潜 · 按住「升」上浮":"按住 Shift 下潜 · 按住「升」上浮";
@@ -1343,21 +1358,21 @@ async function boot() {
     el("wings").style.width = game.wing * 100 + "%";
     for (let k of ["E", "Q", "R"] as const) {
       let e = el(k),
-        n = game.cd[k];
+        n = field && game.courtSkills && k !== "R" ? 0 : game.cd[k];
       e.classList.toggle("waiting", n > 0);
       e.querySelector("strong")!.textContent =
-        n > 0 ? n.toFixed(1) : k === "R" && game.fly ? (arena ? "滑翔" : "收翼") : "";
+        n > 0 ? n.toFixed(1) : k === "R" && game.fly ? (playtest ? "滑翔" : "收翼") : "";
     }
     el("run").textContent =
       game.swim
         ? "潜水"
         : lens
           ? "下降"
-          : game.fly || (arena && game.glide)
+          : game.fly || (playtest && game.glide)
             ? "俯冲"
             : game.climb ? "速攀" : "奔跑";
     el("jump").textContent =
-      lens || game.fly || game.ascendInWater ? "升" : arena && game.glide ? "收翼" : game.climb ? "蹬" : "跃";
+      lens || game.fly || game.ascendInWater ? "升" : playtest && game.glide ? "收翼" : game.climb ? "蹬" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened

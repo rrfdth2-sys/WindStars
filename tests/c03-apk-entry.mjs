@@ -51,6 +51,14 @@ const mine = {
   features: [],
 };
 assert.equal((await probe({}, [mine])).studies[0].id, mine.id);
+const field = { VITE_C03_WORLD: "1" };
+await assert.rejects(probe(field), /正式矿道数据缺失/);
+const actual = await probe(field, [mine]);
+assert.equal(actual.studies[0].id, mine.id);
+assert.equal(actual.trial, false);
+console.log(
+  "PASS isolated full world requires campaign data even on deep links",
+);
 console.log(
   "PASS isolated court, required campaign data, mixed flags, incomplete districts, campaign mine",
 );
