@@ -9,14 +9,14 @@ const source=resolve(dirname(fileURLToPath(import.meta.url)),"../..");
 const meta="checks/m04-ab/manifest.json",manifest=json(join(source,meta));
 const [action,target]=process.argv.slice(2);
 assert(target&&["--pack","--install"].includes(action),"--pack NEW.tar | --install ISOLATED_R8_COPY");
-const files=[...Object.keys(manifest.modules),meta,"tests/m04-ab-native.mjs"];
+const files=[...Object.keys(manifest.modules),meta,"tests/m04-ab-native.mjs","tests/m04-abd-native.mjs"];
 for(const [p,h] of Object.entries(manifest.modules)){
   assert(/^(?:src|studio|checks|tests|tools)\/[\w./-]+$/.test(p)&&!p.includes(".."));
   assert.equal(hash(read(join(source,p))),h,"Overlay drift "+p);
 }
 if(action==="--pack"){
   assert(!existsSync(target));
-  const paths=[...files,"checks/m04-ab/attach.mjs","checks/m04-ab/README.md","checks/m04-ab/compare.mjs","checks/m04-ab/web.json","checks/m04-ab/native.json"];
+  const paths=[...files,"checks/m04-ab/attach.mjs","checks/m04-ab/README.md","checks/m04-ab/compare.mjs","checks/m04-ab/web.json","checks/m04-ab/native.json","checks/m04-ab/abd-web.json","checks/m04-ab/abd-native.json"];
   const pack=spawnSync("git",["archive","--format=tar","--mtime=2026-12-24T00:00:00Z","--output="+resolve(target),"HEAD^{tree}","--",...paths],{cwd:source,stdio:"inherit"});
   assert.equal(pack.status,0);console.log(paths.length,"files",hash(read(target)));
 }else{

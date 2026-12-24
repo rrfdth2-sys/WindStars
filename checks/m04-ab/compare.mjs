@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import {readFileSync as read,readdirSync,writeFileSync} from "node:fs";
 import {join,relative} from "node:path";
 import {inventory,json,hash,pins} from "../../tools/m04-a/pins.mjs";
-const [off,on,receipt]=process.argv.slice(2);
-assert(receipt,"OFF_WEB AB_WEB NEW_RECEIPT");
+const [off,on,receipt,mode="ab"]=process.argv.slice(2);
+assert(["ab","abd"].includes(mode));
+const d=mode==="abd";
+assert(receipt,"OFF_WEB ENABLED_WEB NEW_RECEIPT [ab|abd]");
 const markers=["m04-a/L0/","windstars/m04b/dry-wall","windcomb","petalshade","mica-brow","copper-slit"];
 function probe(folder,enabled){
   const stats=inventory(folder);
@@ -19,13 +21,14 @@ function probe(folder,enabled){
   }
   assert.equal(fixed["scenery.glb"],pins.scenery);
   for(const id of markers)assert.equal(scripts.includes(id),enabled,id);
+  for(const id of ["mountRidge(","swallow-pass","ridge-dye"])assert.equal(scripts.split(id).length-1,enabled&&d?1:0,id);
   return {stats,fixed};
 }
 const a=probe(off,false),b=probe(on,true);
-assert.equal(a.stats.files,b.stats.files);
+assert.equal(a.stats.files+(d?1:0),b.stats.files);
 assert.deepEqual(a.fixed,b.fixed);
-const data={status:"PASS",world:"windstars",lane:"M04-A+B",entry:"tools/m02-unified-web.mjs",
-  defaultOff:a.stats,ab:b.stats,deltaBytes:b.stats.bytes-a.stats.bytes,
+const data={status:"PASS",world:"windstars",lane:d?"M04-A+B+D":"M04-A+B",entry:"tools/m02-unified-web.mjs",
+  defaultOff:a.stats,[mode]:b.stats,...(d?{mountRidgeCalls:1,dFusedSites:["swallow-pass","ridge-dye"]}:{}),deltaBytes:b.stats.bytes-a.stats.bytes,
   unchangedOutsideJSAndIndex:Object.keys(a.fixed).length,absentWhenOffAndPresentWhenAB:markers,
   actualRenderPass:"NOT RUN",screenshots:"NOT RUN",android:"NOT RUN",signing:"NOT RUN"};
 writeFileSync(receipt,JSON.stringify(data,null,2)+"\n",{flag:"wx"});

@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "lane": "M04-A+B+D",
+  "world": "windstars",
+  "refs": {
+    "a": "1a99603a95230c0a5245de5c2535644093d779dc",
+    "b": "c4469dc6124b38c9b4e56e85e301decc37293fa9",
+    "d": "6609965fc445cf772a54085342a9f178604eea75"
+  },
+  "build": {
+    "files": 96,
+    "bytes": 28069063,
+    "sha256": "3dda79ade7715f8a00aad4797f1adbe54053892a683acb9c1cf0467daaea77b1"
+  },
+  "scope": "One mountRidge in the same R8 scene. One observer tick, no travel or session writes requested. CPU frustum only.",
+  "original": {
+    "bodies": 1414,
+    "colliders": 66219,
+    "blockers": "62530af1e571ea3116c9fd60b7c9c66880ff6be13238f6e9f486f7137c555881",
+    "cold": true,
+    "active": 2,
+    "buffers": true,
+    "held": 52211
+  },
+  "before": {
+    "materials": 793,
+    "geometries": 8167,
+    "meshObjects": 12647,
+    "instancedDraws": 2012,
+    "instances": 88985,
+    "triangles": 11177918,
+    "pointLights": 10
+  },
+  "ab": {
+    "materials": 795,
+    "geometries": 8173,
+    "meshObjects": 12667,
+    "instancedDraws": 2028,
+    "instances": 89254,
+    "triangles": 11219816,
+    "pointLights": 10
+  },
+  "all": {
+    "materials": 797,
+    "geometries": 8184,
+    "meshObjects": 12690,
+    "instancedDraws": 2040,
+    "instances": 89309,
+    "triangles": 11246701,
+    "pointLights": 10
+  },
+  "added": {
+    "materials": 4,
+    "geometries": 17,
+    "meshObjects": 43,
+    "instancedDraws": 28,
+    "instances": 324,
+    "triangles": 68783,
+    "pointLights": 0
+  },
+  "extraD": {
+    "materials": 2,
+    "geometries": 11,
+    "meshObjects": 23,
+    "instancedDraws": 12,
+    "instances": 55,
+    "triangles": 26885,
+    "pointLights": 0
+  },
+  "names": [
+    "m04-a/L0/windcomb",
+    "m04-a/L0/petalshade",
+    "m04b/mica-brow",
+    "m04b/copper-slit",
+    "m04d/swallow-pass",
+    "m04d/ridge-dye"
+  ],
+  "sites": [
+    {
+      "id": "swallow-pass",
+      "aabb": [
+        [
+          118.33277,
+          6.55318,
+          -47.11553
+        ],
+        [
+          153.0601,
+          26.686,
+          -10.35467
+        ]
+      ],
+      "tiles": [
+        "6/-2",
+        "5/-1",
+        "6/-1",
+        "5/-2",
+        "4/-1"
+      ],
+      "label": "entrance",
+      "eye": [
+        112.8,
+        9.9,
+        -6.7
+      ],
+      "aim": [
+        126.8,
+        8.9,
+        -14
+      ],
+      "eligible": [
+        0,
+        0,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "ridge-dye",
+      "aabb": [
+        [
+          -130.22945,
+          26.71512,
+          -229.22899
+        ],
+        [
+          -120.39725,
+          30.4028,
+          -219.01835
+        ]
+      ],
+      "tiles": [
+        "-6/-10"
+      ],
+      "label": "cloth",
+      "eye": [
+        -118.65,
+        31.8,
+        -224.65
+      ],
+      "aim": [
+        -125.65,
+        28.5970744,
+        -224.65
+      ],
+      "eligible": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    }
+  ],
+  "below": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+  ],
+  "playerAndRailDatasetUnchanged": true,
+  "physicsAndGuardsUnchanged": true,
+  "inventoryRestored": true,
+  "travel": "NOT RUN",
+  "renderPasses": "NOT RUN",
+  "screenshots": "NOT RUN",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "hold": [
+    "D default spawn combat minimum HP 82",
+    "D stop at platform seam loses grounding transiently"
+  ]
+}

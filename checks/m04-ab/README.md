@@ -1,28 +1,39 @@
-# M04-A+B · R8 双层景观补丁
+# M04-A+B+D · R8 六区独立预览
 
-风梳双岩、霞荫花湾来自 `1a99603`。折光大矿厅、巡矿环线来自 `c4469dc`。D 等独立验收。只接视觉，原入口不落盘改写。保留碰撞、道路、水系、存档、封闭区与 0–5.8 m 挡架。
+风梳双岩、霞荫花湾来自 `1a99603`。折光大矿厅、巡矿环线来自 `c4469dc`。归燕隘和岩台晒染坡来自 `6609965`。原入口仅在 Vite 构建时转换。保留碰撞、道路、水系、存档、封闭区与 0–5.8 m 挡架。
 
 ## 移交
 
 在本分支的干净 Git 检出中打包。将单个 tar 交给持有 R8 来源的本地集成人，解包后在包根目录运行第二条命令。目标需为独立 R8 副本，可识别同版 A 专项配置。有文件冲突即停止。弃用副本即可回退。
 
 ```sh
-node checks/m04-ab/attach.mjs --pack ../M04-AB.tar
+node checks/m04-ab/attach.mjs --pack ../M04-ABD.tar
 node checks/m04-ab/attach.mjs --install /isolated/R8
 cd /isolated/R8
 node tools/m04-ab-build.mjs /private/recovery /new/off
-node tools/m04-ab-build.mjs /private/recovery /new/ab ab
+node tools/m04-ab-build.mjs /private/recovery /new/abd abd
 ```
 
-末参数省略为 `off`。可选 `a`、`b`、`ab`。仅 `ab` 同时启用两个通过原插件校验的挂载。启动器清空继承的 WS 开关，用原 R8 ON 配置和封闭保护进入现有 Web 构建。无 URL、存档或正式构建开关。
+末参数省略为 `off`。可选 `a`、`b`、`ab`、`abd`。`ab` 只启用 A+B，可用作 D 的回退模式。`abd` 才会加入 D。启动器清空继承的 WS 开关，用原 R8 ON 配置和封闭保护进入现有 Web 构建。无 URL、存档或正式构建开关。
 
 [清单](manifest.json) 列出两版提交、源码、配方、布局、原资产、构建输入哈希及实际包围盒。A 使用已审定双区计划及原回执，B 用原 G04 编译器现场复算并校验两矿区计划。复用 R8 已安装依赖，实测 Node 24.24、Vite 6.4.6、Three 0.180.0、Rapier 0.17.3。原生回放另需 @napi-rs/canvas 和已校验铁路数据。包内不含私有模型、完整世界或 Web 产物。
 
-## 构建证据
+## 六区整合证据
+
+`abd` 沿用 A+B 的 R8 站场选项。构建器在子进程设置 `WS_M04_D=1` 和 `WS_M04_D_RIDGE=1`，不运行 D 独立构建器。在 pilgrimage 初始化后调用一次包含两处游线的 mountRidge，world.tick 后调用 step，lod 后调用 draw。归燕隘只用专项 sessionStorage 键及内存，晒染坡只读原车状态。本候选不写旧档，也不授予额外通行权。
+
+- [Web 回执](abd-web.json) 覆盖实际新开关。特意在父进程残留 A、B、D 和组合开关的情况下省略启动器末参数，缺省仍与原 R8 的 95 文件逐字节一致。双游线动态模块使 `abd` 为 96 文件、28,069,063 B，比 A+B 增加 27,102 B，70 项原资源未变。D 独立回执的宿主未开启同样的站场选项，不能直接相加。
+- [原生回执](abd-native.json) 记录同一场景六个根节点各一个，归燕隘入口、晒染坡染布、地下矿厅三个 CPU 视锥依次只包含本区 12、5、3 个批次。核对两处 D 世界 AABB，新纳入 9 对包围盒最小间隔 122.1967 m。合计增 4 材质、17 几何、28 实例批次、324 实例、全 LOD 68,783 三角面、0 点光。视觉开关前后保留物理对象、挡架和原车数据，卸载恢复场景清单。
+- **HOLD** 沿用 D 的两个未解决观察。默认出生点补充筛查经桥南遭敌，最低生命 82。原站台与缓坡接缝减速停顿时短暂失去接地。未降低断言，也未修改站台或敌人。独立游线证据与走法见 [D 原文](https://github.com/rrfdth2-sys/WindStars/blob/6609965fc445cf772a54085342a9f178604eea75/docs/m04-d/ridge-dye.md)。
+- **NOT RUN** 综合版不重复 D 乘车和长路径。真实浏览器、同机位截图、摇镜、全渲染统计、Android 和签发均未运行。
+
+在包目录使用 `node checks/m04-ab/compare.mjs /new/off /new/abd /new/check.json abd`。在安装后的独立副本内使用 `node tests/m04-abd-native.mjs /private/recovery /private/rail-data /new/abd /new/six.json`。若已有上轮 A+B，请改用新的独立 R8 副本。不要覆盖旧候选。原 A+B 可独立取自 [5c21417](https://github.com/rrfdth2-sys/WindStars/tree/5c21417143d7c9c87ece63247b10d8db657c23f0/checks/m04-ab)。
+
+## A+B 既有构建证据
 
 [两次入口结果](web.json) 记录默认字节一致、非脚本资产一致和四个挂载标志。解包根目录可用 `node checks/m04-ab/compare.mjs /new/off /new/ab /new/check.json` 核对。清单中的 expected 为四瓦片满配且含所有 LOD 的场景增量。instancedDraws 指场景中的实例批次数。实际各 pass 绘制、帧隔、同机位截图、Android 和签发均为 NOT RUN。
 
-## 同一场景原生回放
+## A+B 既有原生回放
 
 安装副本内运行 `node tests/m04-ab-native.mjs /private/recovery /private/rail-data /new/ab /new/native.json`。铁路数据目录需包含原 M02 的 survey.json、surface.json、below.json。只运行一个 R8 宿主，读同一份审批后的 A 计划与实际构建校验的 B 布置。沿用原生内存存档适配，不读取玩家存档。
 

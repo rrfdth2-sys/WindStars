@@ -8,6 +8,9 @@ import {hash,json,digest} from "./m04-a/pins.mjs";
 
 export function pairedPlugins(env){
   const mode=env.WS_M04_AB_MODE;
+  const d=env.WS_M04_D==="1";
+  assert([undefined,"0","1"].includes(env.WS_M04_D)&&[undefined,"0","1"].includes(env.WS_M04_D_RIDGE));
+  assert(d===(env.WS_M04_D_RIDGE==="1")&&(!d||mode==="ab"),"D requires both flags in the combined preview");
   if(!mode){
     assert(!(env.WS_M04_A_MODE&&env.WS_M04_B),"Use the explicit ab candidate for both lanes");
     return [...habitatPlugin(env),...dryMinePlugins(env.WS_M02_DISTRICTS)];
@@ -35,9 +38,28 @@ export function pairedPlugins(env){
       assert.equal(digest(sites),manifest.sitesSHA256,"Forge plan drift");
       assert.equal(b,header+source.replace(hook,()=>hook+line),"Unexpected mine transform");
       assert.equal(a.split(hook).length,2);
-      return header+a.replace(hook,()=>hook+line);
+      const combined=header+a.replace(hook,()=>hook+line);
+      return d?attachRidge(combined):combined;
     },
     buildEnd(err){mine.buildEnd(err)},
     generateBundle(){surface.generateBundle()}
   }];
+}
+
+// D@6609965. One mountRidge owns both trails. No standalone builder or measurement hook.
+function attachRidge(source){
+  assert(!source.includes("m04d.")&&!source.includes("mountRidge("));
+  const after=(marker,snippet)=>{
+    assert.equal(source.split(marker).length,2,"D hook drift "+marker);
+    source=source.replace(marker,()=>marker+"\n"+snippet);
+  };
+  after("  const route = pilgrimage(world, book.data, p);",
+    '  const m04d = (await import("./preview/m04-d/ridge")).mountRidge('+
+    '{scene,collection:assets.scenery.scene,height,world,toast,\n'+
+    '    clearance:(o,d,l)=>lod.clearance(o,d,phys.ray(o,d,l))},{"visual":true,"discovery":true},canvas.dataset);');
+  after("    world.tick(p);",
+    "    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);");
+  after("    lod(camera, quality, underground);",
+    "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
+  return source;
 }
