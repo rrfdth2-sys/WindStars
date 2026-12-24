@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "reviewBase": "cec52e13a61b8f3190975a92bb6f3e01617ed486",
+  "donor": "dfe7baa6e86bb6b177f7e0fa3bfe7477a5e0033d",
+  "donorBlob": "7bee0a53616a2d83f978a025304ed5a3ad279fa5",
+  "originalDonorEntry": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "sha256Before": "8027ea1b643370100018e392972dd0d90ab91006a628694e95c273698e039fdd",
+  "sha256After": "4c1b24c6ef3e106ec822a881c3ae98a782e416bd7e8fa30daa691e4bace54ab3",
+  "controls": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+  "matchedHunks": 5,
+  "prior": {
+    "blocked": 0,
+    "attempts": 14,
+    "leaked": [
+      "KeyW",
+      "KeyA",
+      "KeyS",
+      "KeyD",
+      "ShiftLeft",
+      "ShiftRight",
+      "ControlLeft",
+      "Space",
+      "KeyQ",
+      "KeyR",
+      "KeyE",
+      "KeyZ",
+      "KeyF"
+    ],
+    "actions": [
+      "jump",
+      "Q",
+      "R",
+      "E",
+      "down",
+      "F"
+    ],
+    "axisTicksAfterRelease": 36,
+    "held": {
+      "jump": {
+        "owner": 22,
+        "heldAfterOtherRelease": false,
+        "commands": 2
+      },
+      "run": {
+        "owner": 22,
+        "heldAfterOtherRelease": false,
+        "commands": 0
+      }
+    },
+    "trainFirst": true,
+    "lensNavigation": true,
+    "footAfterNeutral": true
+  },
+  "now": {
+    "blocked": 14,
+    "attempts": 14,
+    "leaked": [],
+    "actions": [],
+    "axisTicksAfterRelease": 0,
+    "held": {
+      "jump": {
+        "owner": 21,
+        "heldAfterOtherRelease": true,
+        "commands": 1
+      },
+      "run": {
+        "owner": 21,
+        "heldAfterOtherRelease": true,
+        "commands": 0
+      }
+    },
+    "trainFirst": true,
+    "lensNavigation": true,
+    "footAfterNeutral": true
+  },
+  "scope": "Candidate main.ts input handlers, real StandardPad and synthetic events. No R8 builder, no movement or physics replacement.",
+  "realTouch": "NOT RUN",
+  "fullWorld": "HOLD",
+  "android": "NOT RUN",
+  "patch": "6e4d4cab55dcf01b15d6e6fbed594e540a46e80b7945b9bd232b6cf2b2e0a586"
+}
