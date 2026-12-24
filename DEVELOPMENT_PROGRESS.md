@@ -563,3 +563,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### M04-C · 溪风村建筑基线（2026-12-24）
 - 独立分支从 8ae43c35dff1 接续。真实 Forge 装配 5 栋，限定核对两栋 S101 的 17 条归档矩阵。原生 WorldCore / Adventure 从溪风村西南站进屋并返回，两趟分别 3,671 和 4,773 步。详见 [专项说明](docs/M04-C.md) 与 [原生证据](checks/m04-c/baseline.json)。
 - cw-home 可做。既有 cw-loft 与回程客车保守包络有 20 个断面相交，保持 HOLD。未改轨道、存档、碰撞或封存段。重跑 node tests/m04-c/survey.mjs。浏览器和 Android NOT RUN。
+
+### M04-C · cw-home 首版（2026-12-24）
+- 继 da30fa96，既有 Forge 门庭通过显式私有开关挂载可回收木作与瓦件。首栋近 11 / 7454、中 10 / 2596、远 8 / 1248，按子网格 / 三角形计，新增碰撞和点灯均零。两进程 8444 步与前后两份物理快照一致。原阁楼继续 HOLD。
+- 复核和回退见 [M04-C](docs/M04-C.md)，原生 [开启](checks/m04-c/home-on.json) 与 [关闭](checks/m04-c/home-off.json)。浏览器、真机和签发 NOT RUN。

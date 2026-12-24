@@ -192,6 +192,20 @@ export async function mountSettlement(
     }
     if (__WS_PRIVATE_FACADES__)
       undo.push(await (await import("./rustic-fronts")).mountDecorativeFronts(scene, phys, world));
+    if (__WS_PRIVATE_CREEK__ && __WS_PRIVATE_FACADES__ &&
+        import.meta.env.VITE_WS_PRIVATE_M04_C === "1" &&
+        import.meta.env.VITE_WS_M02_WORLD === "1" &&
+        import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+        import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+        !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW) {
+      try {
+        const { mountCottageFinish } = await import("./m04-c-cottages");
+        undo.push(mountCottageFinish(scene));
+      } catch (error) {
+        // Never take the original playable settlement down with a trim module.
+        console.warn("M04-C HOLD; base settlement retained", error);
+      }
+    }
     const { tick, interact } = world;
     world.tick = function (p) {
       tick.call(this, p);

@@ -229,7 +229,7 @@ export async function survey(){
     r4:m.districts.find(d=>d.id==='jade-valley').structures.find(a=>a.id==='jade-home-2').at,
     assets:roleReview(m),rows,routes,browser:'NOT RUN',android:'NOT RUN'};
 }
-if(fileURLToPath(import.meta.url)===resolve(process.argv[1])){
+if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const report=await survey();
   if(process.argv[2])save(process.argv[2],report);
   console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>[r.id,r.metrics.triangles,r.metrics.draws,r.screen.pathEdgeM,
