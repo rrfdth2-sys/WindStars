@@ -1,0 +1,114 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index 7fd7bb44ea4971822963d27acf5885893f6140a3..558f09d9ac0f54046b62f44323599a012dbc1d98 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -9,9 +9,10 @@ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ import {verify} from "./m02-r20-summon-build.local.mjs";
+ const [root,mode]=process.argv.slice(2);
++const landingMode=mode==="--landing-before"||mode==="--landing";
+ const shaftMode=mode==="--shaft",coachMode=mode==="--coach"||mode==="--coach-loss";
+-assert([undefined,"--shaft","--coach","--coach-loss"].includes(mode));
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss]");
++assert(landingMode||[undefined,"--shaft","--coach","--coach-loss"].includes(mode));
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -52,7 +53,7 @@ const hook=registerHooks({load(url,context,next){
+    const pos=code.indexOf('"meadow",10,'),f=[...code.slice(0,pos).matchAll(/function ([\w$]+)\(/g)].at(-1);
+    assert(pos>0&&f&&pos-f.index<3000);
+    let extra="";
+-   if(shaftMode||coachMode){
++   if(shaftMode||coachMode||landingMode){
+      const marker=code.indexOf("M02 shaft has no sole physical owner");
+      const phys=[...code.slice(0,marker).matchAll(/class ([\w$]+)\{/g)].at(-1);
+      const shell=code.match(/Missing continuous cave shell before fitting an adit"\);return\{\.\.\.([\w$]+)\([\w$]+\),bound:([\w$]+)\}\}\),this\.drip=([\w$]+)\(/);
+@@ -190,7 +191,11 @@ function controls(service,h){
+  }
+  return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
+ }
+-if(coachMode){
++if(landingMode){
++ const {Physics,meadow}=await import(main);
++ const {landingRegression}=await import("./m02-r20-landing.local.mjs");
++ await landingRegression({mode,receipt,probe,Physics,meadow,openLake,makeHost,example,controls,R,omitted});
++}else if(coachMode){
+ assert(enabled,"Use the active Web build for the coach trial");
+ const {Physics}=await import(main);
+ const {site,recipe,works,mountIsolatedTransfer,makeNativeTransferTravel,bindNativeTransferDesk,dockedPassenger}=coachFixture;
+diff --git a/tests/m02-r20-landing.local.mjs b/tests/m02-r20-landing.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1722f3ae7bbc33aaf0fb58dbd4ef014c3cc2430
+--- /dev/null
++++ b/tests/m02-r20-landing.local.mjs
+@@ -0,0 +1,69 @@
++// Called by m02-r20-speed-entry.local.mjs. Only the candidate Web modules
++// under test own the train, player path, dismount and release decision.
++import assert from "node:assert/strict";
++
++export async function landingRegression({mode,receipt,probe,Physics,meadow,openLake,makeHost,example,controls,R,omitted}){
++ const before=mode==="--landing-before";
++ const home=example("silver-foothills").construction.stop;
++ const phys=new Physics(),world=phys.world,host=makeHost(home.platform.center,phys);
++ meadow(host.scene);
++ const rail=await openLake(host,false);
++ phys.finishSeatedRail(host.game.p);
++ world.updateSceneQueries();rail.updateUI(true);
++ const ui=controls(rail,host),d=host.canvas.dataset,seat=host.game.p.clone();
++ const vehicle=()=>rail.map().dynamic.vehicles[0];
++ const id=vehicle().id,pose=[...vehicle().position],s=rail.state().s;
++ assert.equal(d.m02Station,home.id);
++ const checkParked=()=>{
++   const q=rail.state();
++   assert.equal(q.v,0);assert.equal(q.s,s);assert.equal(q.arm,"brake");
++   assert.equal(vehicle().id,id);assert.deepEqual(vehicle().position,pose);
++ };
++ const [x,y,z]=home.platform.center;
++ const block=()=>{
++   const body=world.createCollider(R.ColliderDesc.cuboid(.35,.50,.35).setTranslation(x,y+1,z));
++   world.updateSceneQueries();return body;
++ };
++ const remove=c=>{world.removeCollider(c,true);world.updateSceneQueries()};
++ const click=id=>{ui.action(id).click();ui.refresh()};
++ const actor=host.game.p;
++ const obstacle=block();
++ click("exit");ui.advance(3);
++ assert(rail.mounted()&&!phys.capsule.isEnabled()&&actor.equals(seat));checkParked();
++ remove(obstacle);
++ const cases=[];
++ for(const at of [15,30,31]){
++   click("exit");assert.equal(d.m02RidePhase,"exit");
++   let box,peak=0,frame=0;
++   const steps=[],start=host.trace.saves;
++   for(let i=0;i<70;i++){
++     if(i===at)box=block();
++     const old=actor.clone();ui.advance(1);checkParked();
++     const step=old.distanceTo(actor);
++     if(step>peak){peak=step;frame=i+1}
++     steps.push(step);
++     assert(rail.busy()&&!phys.capsule.isEnabled()&&host.trace.released===0);
++     assert.equal(host.trace.saves,start);
++     if(rail.mounted())break;
++   }
++   assert(rail.mounted()&&actor.distanceTo(seat)<1e-7);
++   assert(box);remove(box);
++   if(before)assert(peak>2&&frame===32);
++   else assert(peak<.112,"unsafe displacement "+peak);
++   cases.push({obstacleBeforeFrame:at+1,returnFrame:steps.length,peakFrame:frame,peakStepM:peak,stepsM:steps});
++ }
++ click("exit");ui.advance(40);checkParked();
++ assert(!rail.busy()&&phys.capsule.isEnabled()&&host.trace.released===1&&phys.grounded);
++ assert.equal(d.m02CanBoard,"true");
++ const landing=actor.toArray();
++ click("board");ui.advance(40);checkParked();
++ assert(rail.mounted()&&!phys.capsule.isEnabled()&&actor.distanceTo(seat)<1e-7);
++ assert.equal(host.trace.saves,3);
++ console.log(JSON.stringify({status:before?"REPRODUCED_SNAP_TO_SEAT":"PASS_CONTINUOUS_RETURN",
++   build:receipt.result,entry:probe.entry,mode,vehicle:id,position:pose,station:home.id,s,seat:seat.toArray(),landing,
++   refusedInitialObstacle:true,cases,parked:true,sameVehicleReboard:true,
++   trace:host.trace,final:d.m02RidePhase,omittedWebGLBoot:omitted,
++   scope:"Node DOM, production lake controller and Physics. Temporary solid on real platform. Memory save counter only. No full-world boot.",
++   browser:"NOT RUN",touch:"NOT RUN",android:"NOT RUN"},null,2));
++ world.free();
++}
