@@ -1,0 +1,77 @@
+{
+  "stage": "24-forge100",
+  "status": "HOLD",
+  "default": "OFF",
+  "repository": "rrfdth2-sys/WindStars",
+  "parent": "73ddb3e32ed42cdfa07b80fe6457f70aa12cc854",
+  "tree": "f0f841abcd6ce3b63a68ac80c1015f82bca99fa2",
+  "base": "Verified private P0-23 branch after-images only. No solver-clip draft. Never activate on a live map.",
+  "flag": "VITE_WS_PRIVATE_P0_FORGE_100=1",
+  "files": {
+    "studio/forge/m02-underground-batch.ts": {
+      "before": "446fb042ba4997ddf094b13759fd56f10e0233fe913c90bde3ff49bee1f4f72b",
+      "after": "7decaf98e61756a7af2366072a3ea32dcecda5ba0d57604ba76814350e4c3bfa"
+    },
+    "studio/forge/p0-north-bend.ts": {
+      "before": null,
+      "after": "98afb63405c9a3ff842a6c691f2830eb4d51ece0c5a88f61e329ed79cf81d789"
+    },
+    "src/cartography/m02-forge-co-install-recovery.local.ts": {
+      "before": "2fbea08ff01279b40c6622fd37d5527f9da92887d60c1df877ae4c74d12f56ef",
+      "after": "541bf4bbdba99f87bb0cecb04c7376fd75935c75f2564381a698608f32b18e99"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "6780bdc19a95f939ea46fb146b85d645c4cca4bc6fcf8a5b85fb5cc96c970fa7",
+      "after": "5c83b9afb962c424d74e4d7cb6c67a41f3a29a4ddb7f1f32cb73b328af6913ce"
+    },
+    "tests/p0-100-lib.mjs": {
+      "before": null,
+      "after": "e4618ca2ad834298db76c0db53622bfba1938b02a9e3e601447c56e63db85eb5"
+    },
+    "tests/p0-100-inventory.mjs": {
+      "before": null,
+      "after": "82a28b3ce08693cbca7ce09b2150ad11ba6db8bca6c9baed7c109bf63b15d194"
+    },
+    "tests/p0-100-native.mjs": {
+      "before": null,
+      "after": "4386a807aff00a6dd181966ff32e78daf6b5c67d5e5193be2e8b0f64f5763873"
+    },
+    "tests/p0-100-entry.mjs": {
+      "before": null,
+      "after": "1bfdf4318a7920750c0c212dc8342ed8f17577810b08a02f25507e52fd8e3abc"
+    }
+  },
+  "pins": {
+    "src/cartography/rail-fixed-track.ts": "869da0038e74900a03f7063fa4ba4fba22f2fc269da37c56e3c233525ac644e9",
+    "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+    "src/cartography/rail-line.ts": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+    "src/cartography/m02-through-service.ts": "7617c766244e077f15e13c7625fca07b2bfff099a5db93cdd08aec1f0ce100ab",
+    "src/cartography/m02-measured-heads.ts": "9b2613d280369e3a02784f8181d246f2df3d8d33ee39757642f1069cfb9974ed",
+    "src/cartography/m02-return-shared-mesh.ts": "9b48d6c53aa5f04910771e490c2c3e567be75f0d03fd4ac2b2fc4ddbcee1d4e8",
+    "src/cartography/m02-earthwork-mount.ts": "a4e3a132abbb438a28a7fef5857392e87a63aac136e39882329443fc4fe20dc5",
+    "src/cartography/m02-spread-install.ts": "42a3a2565465296910593f63fb63c78d9de04e9bf07648ac785b90412a1891dd",
+    "src/cartography/m02-shaft-entry.ts": "eda162a2d43249975a0cd33e8d9c3e0436878cdf2f164dd118c1bd1902b2d7b1",
+    "src/main.ts": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86",
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/world/solver-regions.ts": "4cf65f8ea2d4732e2a352690c5e10e4eedda6dd728d8fe31676e14ab56842ccc",
+    "src/world/local-index.ts": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517",
+    "tests/p0-build.mjs": "77bffe13ec797d28d364db27c36d06d9119a64ff749c7adac6f5fc11e9944c03",
+    "tests/p0-dock-web.mjs": "81cee8c1eaacfc04ace582eeb49f84171da4c17f98978ee8f65d2b04fd186f23",
+    "tests/p0-dock-audit.mjs": "864cccd3332d1db687c85025a4646f3e64cad1431ce64e99da638082f13159a8",
+    "tests/p0-dock-cloud.mjs": "f677af273f3655145085f02e030a2b045ca856770542c3474b3f77110b2fec5c",
+    "checks/p0/21-queries/trace.json": "797a22e43f5c0309f4345757c7cea50fce915951497ec0b44a9c33ff66a1d65d",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda",
+    "studio/examples/m02/silver-ridge.route.json": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+    "studio/examples/m02/silver-ridge.earthwork.json": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+    "studio/examples/m02/ridge-west.candidate.json": "7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1",
+    "studio/examples/m02/ridge-link.candidate.json": "d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584"
+  },
+  "patch": {
+    "name": "experiment-HOLD.patch",
+    "sha256": "6adf0b83e4c66fe9f56d01ef10cc288544ab0bca6a0acc0b8c2aab7a79a9995c",
+    "bytes": 35789,
+    "roundtrip": "PASS"
+  },
+  "tsc": "PASS"
+}

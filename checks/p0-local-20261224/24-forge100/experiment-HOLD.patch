@@ -1,0 +1,574 @@
+diff --git a/src/cartography/m02-forge-co-install-recovery.local.ts b/src/cartography/m02-forge-co-install-recovery.local.ts
+index 1e4198f3b4610e7255837e87bb08c52e4c596f7c..ce86cd18f2f6e72aa24873d0f855a5093162bfcc 100644
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -26,7 +26,7 @@ export function mountRecoveredSealedForge(host:{scene:T.Scene;phys:Physics;canva
+  if(before){
+    const owned:number[]=[];
+    phys.world.forEachCollider(c=>{if(!before.has(c.handle))owned.push(c.handle);});
+-   registerSealedCells(phys.world,owned,[...s.buffers]);
++   registerSealedCells(phys.world,owned,[...s.buffers],s.meshBounds);
+  }
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+    endBuffers:s.buffers.length,routable:false,owners:3,scope:"PHYSICAL INSTALLATION ONLY"});
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index d0fe1bbaa4fa40342505940ecc38968231861756..73d4909ad9cc37e4751a9c36e5b2776efcfc0ddb 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -44,27 +44,40 @@ export const useSealedCells = import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS ==
+   !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+ 
+ type Cell = Bounds & {live: boolean; handles: number[]};
+-type Sector = {cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
++type Shared=ReadonlyMap<number,Bounds & {key:string}>;
++type Sector = {shared?: Shared; cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
+ let pending: WeakMap<R.World, Sector> | undefined;
+ 
+-export function registerSealedCells(world: R.World, owned: number[], pins: number[]) {
++export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared) {
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+-  if (pending.has(world) || owned.length !== 52211 || pins.length !== 2 || pins[0] === pins[1]) return;
++  if (shared && (import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" || shared.size!==47 || owned.length!==49666))
++    throw Error("Mismatch in private 100 m Forge roster");
++  if (pending.has(world) || owned.length !== (shared?49666:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+   // sweeps, permanent wakes and native all-solid query tree unchanged.
+   const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
+   for (const h of owned) {
+     const c = world.getCollider(h);
+-    if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled() ||
+-        c.shapeType() !== R.ShapeType.Cuboid) return;
+-    const p = vec(c.translation()), half = vec(c.halfExtents());
+-    if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
+-    // Enclose the entire oriented solid, including all overhang across seams.
+-    const box = swept(p, p, Math.hypot(...half) + .05);
+-    if (!box) return;
+-    const key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
++    if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled()) return;
++    let box:Bounds|null,key:string;
++    const span=shared?.get(h);
++    if(span){
++      // The shared vertices use the original world frame. Use the union of
++      // the original padded cells, never the world-space origin of a mesh.
++      if(c.shapeType()!==R.ShapeType.TriMesh || !finite(span.min) || !finite(span.max) ||
++          vec(c.translation()).some(x=>x!==0) || Math.abs(c.rotation().w)!==1 ||
++          !c.vertices().every((x,i)=>span.min[i%3]<=x && x<=span.max[i%3]))throw Error("Pilot bounds");
++      box={min:[...span.min],max:[...span.max]};key=span.key;
++    }else{
++      if(c.shapeType()!==R.ShapeType.Cuboid)return;
++      const p = vec(c.translation()), half = vec(c.halfExtents());
++      if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
++      box = swept(p, p, Math.hypot(...half) + .05);
++      if (!box) return;
++      key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
++    }
+     let cell = grid.get(key);
+     if (!cell) {
+       cell = {...box, live:false, handles:[]};
+@@ -85,7 +98,8 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+     const p = vec(world.getCollider(h).translation()), keep = swept(p,p,16)!;
+     for (const cell of cells) if (overlaps(keep, cell)) cell.live = true;
+   }
+-  pending.set(world, {cells, pins:[...pins], byHandle});
++  if(shared && [...shared.keys()].some(h=>!byHandle.has(h)||pins.includes(h)))throw Error("Unowned pilot mesh");
++  pending.set(world, {cells, pins:[...pins], byHandle, shared});
+ }
+ 
+ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+@@ -269,7 +283,8 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // Recheck ownership after initialization, before changing any enabled bit.
+   for (const h of byHandle.keys()) {
+     const c=get(h);
+-    if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() || c.shapeType()!==R.ShapeType.Cuboid) return;
++    if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() ||
++        c.shapeType()!==(group.shared?.has(h)?R.ShapeType.TriMesh:R.ShapeType.Cuboid)) return;
+   }
+   // Rapier 0.17.3 builds a fresh spatial tree from enabled colliders.
+   // Omitting even a distant solid can change a local equal-TOI winner and
+diff --git a/studio/forge/m02-underground-batch.ts b/studio/forge/m02-underground-batch.ts
+index 4e0d3260683761050f6d67136500e7e9aa1fa8f1..6756e630f8da16e8921b4204224438ef4d883daf 100644
+--- a/studio/forge/m02-underground-batch.ts
++++ b/studio/forge/m02-underground-batch.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import {northBend} from "./p0-north-bend";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "../../src/cartography/rail-line";
+ import {mountRailTrack} from "../../src/cartography/rail-fixed-track";
+@@ -61,13 +62,19 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+  const lane=line.routes.main;
+  const root=new T.Group();root.name=line.id;scene.add(root);
+  const steel=new Set<number>(),footing=new Set<number>(),roadbed=new Set<number>(),boxes=new Map<number,T.Matrix4[]>();
++ const pilot=northBend(line);
++ const draw=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
++  const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,r,new T.Vector3(...s)));boxes.set(color,list);
++ };
+  const stamp=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
+   const c=phys.world.createCollider(R.ColliderDesc.cuboid(s[0]/2,s[1]/2,s[2]/2).setRotation(r).setTranslation(p.x,p.y,p.z));
+-  const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,r,new T.Vector3(...s)));boxes.set(color,list);return c.handle;
++  draw(p,r,s,color);return c.handle;
+  };
+  mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support"){
++   if(pilot?.share(p)){draw(p.position,p.rotation,p.size,p.color);return}
+    const c=stamp(p.position,p.rotation,p.size,p.color);if(p.kind==="steel")steel.add(c);
+  }},root);
++ pilot?.finish(phys.world,steel);
+  const at=(s:number,x:number,y:number,size:RailVec,color:number)=>{
+    const f=railFrame(lane.at(s));return stamp(f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y),f.q,size,color);
+  };
+@@ -107,5 +114,5 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+   }
+  }
+  phys.world.updateSceneQueries();
+- return {line,regions,steel,footing,roadbed,buffers,partCount:[...boxes.values()].reduce((n,r)=>n+r.length,0)};
++ return {line,regions,steel,footing,roadbed,buffers,meshBounds:pilot?.meshBounds,partCount:[...boxes.values()].reduce((n,r)=>n+r.length,0)};
+ }
+diff --git a/studio/forge/p0-north-bend.ts b/studio/forge/p0-north-bend.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4f6c44ce2020d96b8dca664d546181e8237468b0
+--- /dev/null
++++ b/studio/forge/p0-north-bend.ts
+@@ -0,0 +1,79 @@
++// Private, measured north-bend experiment only. Never a service or a turnout.
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import {prepareReturnMeshes} from "../../src/cartography/m02-return-shared-mesh";
++import type {RailPart} from "../../src/cartography/rail-fixed-track";
++import type {RailLine} from "../../src/cartography/rail-line";
++
++type Vector=[number,number,number];
++export type Span={key:string;min:Vector;max:Vector};
++type Batch=Span & {steel:boolean;positions:number[];indices:number[];boxes:number};
++export function northBend(line:RailLine){
++ if(import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" ||
++    import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED!=="1" ||
++    import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS!=="1" ||
++    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE!=="1" ||
++    import.meta.env.VITE_WS_M02_UNIFIED!=="1" || import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW ||
++    line.id!=="m02.forge.recovered.closed-survey")return;
++ const lane=line.routes.main;
++ if(Math.abs(lane.lengthM-1040.450733282509)>1e-7||line.gaugeM!==1.06)throw Error("Unpinned Forge pilot");
++ const edges=new Map(lane.edges.filter(e=>e.s1>360&&e.s0<460).map(e=>[e.id,{e,beam:0,tie:0}]));
++ const groups=new Map<string,Batch>(),meshBounds=new Map<number,Span>();
++ const v=new T.Vector3(),m=new T.Matrix4(),geo=new T.BoxGeometry(1,1,1);
++ // Keep the same twelve faces and winding as the surface method. Index
++ // eight corners instead of repeating normals/UVs in the physics mesh.
++ const xyz=geo.getAttribute("position"),indices=geo.getIndex()!;
++ const code=(i:number)=>+(xyz.getX(i)>0)+2*+(xyz.getY(i)>0)+4*+(xyz.getZ(i)>0);
++ const face=Array.from({length:indices.count},(_,i)=>code(indices.getX(i)));
++ geo.dispose();
++ let plate:RailPart|undefined,bolts=0,boxes=0,kept=0;
++ function share(p:RailPart){
++  const row=edges.get(p.id);
++  if(!row)return false;
++  const {e}=row,n=Math.ceil(e.lengthM/.37);
++  // Same dimensional, non-switch emitter as rail-fixed-track. Six steel
++  // and two bed pieces per beam interval, seven pieces per sleeper.
++  const s=e.s0+(p.kind==="tie" ? .22+.62*Math.floor(row.tie++/7):
++    (Math.floor(row.beam++/8)+.5)*e.lengthM/n);
++  if(s<360||s>=460)return false;
++  const steel=p.kind==="steel";
++  if(steel&&p.color===0xc1d4d3||p.kind==="tie"&&(p.color===0x71564a||p.color===0x7c6152)){kept++;return false}
++  if(p.kind==="tie"&&p.color===0x948b70){
++   if(!plate||plate.id!==p.id||Math.abs(plate.rotation.dot(p.rotation))<.99999999)
++     throw Error("Unpaired bolt");
++   const a=v.copy(p.position).sub(plate.position).applyQuaternion(plate.rotation.clone().invert()).toArray();
++   if(a.some((x,i)=>Math.abs(x)+p.size[i]/2+.0005>plate!.size[i]/2))throw Error("Exposed bolt");
++   bolts++;return true;
++  }
++  if(p.kind==="tie"&&p.color===0x3e5155)plate=p;
++  else if(!steel&&p.kind!=="bed")throw Error("Unknown pilot source");
++  const center=p.position.toArray().map(Math.fround);
++  const key=center.map(x=>Math.floor(x/6)).join(","),id=key+"/"+Number(steel);
++  let g=groups.get(id);
++  if(!g){
++   g={key,steel,min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity],positions:[],indices:[],boxes:0};
++   groups.set(id,g);
++  }
++  // Preserve each original broad-phase halo, including overhangs. A group
++  // never crosses a 6 m source cell or the steel-only query category.
++  const r=Math.hypot(...p.size.map(x=>Math.fround(x/2)))+.051;
++  for(let i=0;i<3;i++){g.min[i]=Math.min(g.min[i],center[i]-r);g.max[i]=Math.max(g.max[i],center[i]+r)}
++  const base=g.positions.length/3;
++  m.compose(p.position,p.rotation,new T.Vector3(...p.size));
++  for(let i=0;i<8;i++)g.positions.push(...v.set((i&1) ? .5:-.5,(i&2) ? .5:-.5,(i&4) ? .5:-.5).applyMatrix4(m).toArray());
++  for(const i of face)g.indices.push(base+i);
++  boxes++;g.boxes++;return true;
++ }
++ function finish(world:R.World,steel:Set<number>){
++  if(edges.size!==3||groups.size!==47||bolts!==644||boxes!==1948||kept!==703)
++   throw Error("North bend source drift");
++  const rows=[...groups.values()];
++  const verified=prepareReturnMeshes(rows.map(({positions,indices},i)=>({id:"p0.bend."+i,positions,indices,color:0})));
++  for(const [i,x] of verified.entries()){
++   const g=rows[i],c=world.createCollider(R.ColliderDesc.trimesh(x.positions,x.indices));
++   if(g.steel)steel.add(c.handle);
++   meshBounds.set(c.handle,{key:g.key,min:g.min,max:g.max});
++  }
++ }
++ return {share,finish,meshBounds};
++}
+diff --git a/tests/p0-100-entry.mjs b/tests/p0-100-entry.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..042fc9c89622e2eedea8d65b4b536b3af2078d84
+--- /dev/null
++++ b/tests/p0-100-entry.mjs
+@@ -0,0 +1,44 @@
++// One serial, isolated game A/B. The 100 m route remains closed on both sides.
++// No changes to the controller, precision, clock, renderer, settings or solver.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {spawnSync} from "node:child_process";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++function load(type,hash){
++ const t=fs.readFileSync("tests/p0-dock-"+type+".mjs","utf8");
++ assert.equal(sha(t),hash);return t;
++}
++function edit(s,a,b){assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b)}
++let audit=load("audit","864cccd3332d1db687c85025a4646f3e64cad1431ce64e99da638082f13159a8");
++audit=edit(audit,'sweeps:[],events:[]','sweeps:[],events:[],solver:[],frames:[]');
++audit=edit(audit,'    cost(start){','    solved(ms){if(active)data.solver.push(ms)},\n    cost(start){');
++audit=edit(audit,'  data.initialRoster=roster();',`
++  function timing(t){
++    if(step()<=72)data.frames.push([step(),t,performance.memory?.usedJSHeapSize??null]);
++    if(step()<72)requestAnimationFrame(timing);
++  }
++  requestAnimationFrame(timing);
++  data.initialRoster=roster();`);
++audit=edit(audit,'    if(file==="src/world/sealed-cells.ts"){',
++ '    if(file==="src/world/solver-regions.ts")s=edit(s,"        solve();","        const now=performance.now();solve();globalThis.__p21?.solved(performance.now()-now);");\n    if(file==="src/world/sealed-cells.ts"){');
++for(const [a,b] of [[36,30],[78,42],[96,48],[162,66],[288,72]])audit=edit(audit,"n==="+a,"n==="+b);
++let build=load("cloud","f677af273f3655145085f02e030a2b045ca856770542c3474b3f77110b2fec5c").replaceAll("dock-confirm-audit","north24-paired");
++build=edit(build,'fs.copyFileSync("tests/p0-dock-audit.mjs",join(lab,"tests/p0-audit-plugin.mjs"));',
++ 'const actual='+JSON.stringify(audit)+';assert.equal(sha(read(join(lab,"tests/p0-audit-plugin.mjs"))),"d0944223f4d4911fd14486a127c62ed581902285cac6f0c85a89df8251f00018");fs.writeFileSync(join(lab,"tests/p0-audit-plugin.mjs"),actual);');
++build=edit(build,'sha(read("tests/p0-dock-audit.mjs"))','sha(actual)');
++build=edit(build,'[["a21",false],["b22",true]]','[["a23",false],["b24",true]]');
++build=edit(build,"(enabled?'env.VITE_WS_PRIVATE_P0_DOCK_SWEEP=\"1\";':'')+",
++ "'env.VITE_WS_PRIVATE_P0_DOCK_SWEEP=\"1\";env.VITE_WS_PRIVATE_P0_DOCK_LEAVES=\"1\";'+(enabled?'env.VITE_WS_PRIVATE_P0_FORGE_100=\"1\";':'')+");
++build=edit(build,"assert.equal(js.includes('\"__p0DockSweepRead\"'),enabled);","assert(js.includes('__p0DockSweepRead')&&js.includes('__p21'));");
++build=edit(build,"22-build.json","24-forge-build.json");
++let web=load("web","81cee8c1eaacfc04ace582eeb49f84171da4c17f98978ee8f65d2b04fd186f23").replaceAll("dock-confirm-audit","north24-paired");
++web=edit(web,'process.argv[2]==="--candidate-only"?["b22"]:["a21","b22"]','["a23","b24"]');
++web=edit(web,"cloud22-","north24-").replace("timeout:180000","timeout:360000").replace("timeout:780000","timeout:480000");
++web=edit(web,'from "./p0-fixture.mjs"','from "./tests/p0-fixture.mjs"');
++const mode=process.argv[2];assert(["build","web"].includes(mode));
++const job=mode==="build"?build:web;
++console.log(mode,sha(job),sha(audit));
++const out=spawnSync(process.execPath,["--input-type=module","-"],{input:job,stdio:["pipe","inherit","inherit"]});
++if(out.error)throw out.error;
++process.exitCode=out.status??1;
+diff --git a/tests/p0-100-inventory.mjs b/tests/p0-100-inventory.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..af04522546cc87e7c56b14a0d08bda48e7c0ffb6
+--- /dev/null
++++ b/tests/p0-100-inventory.mjs
+@@ -0,0 +1,90 @@
++import * as T from "three";
++import assert from "node:assert/strict";
++import {open,data,sealed,id,put,sha,counts,bounds,V} from "./p0-100-lib.mjs";
++const {v,R,load,chain,src,track,railFrame}=await open();
++try{
++ const lane=chain.line.routes.main,sel=({s})=>s>=360&&s<460;
++ const rows=track(chain.line),railCount=rows.length;
++ for(const r of chain.regions){
++  const n=Math.ceil((r.s1-r.s0)/.35),ds=(r.s1-r.s0)/n;
++  for(let i=0;i<n;i++)for(const role of ["footing","roadbed","cap","wall","wall","roof"])
++   rows.push({s:r.s0+(i+.5)*ds,role});
++ }
++ rows.push({s:0,role:"stop"},{s:lane.lengthM,role:"stop"});
++ const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),stage=src.installUndergroundChain(id,sealed,{world},scene);
++ const all=world.colliders.getAll();
++ assert.equal(stage.partCount,52211);assert.equal(all.length,rows.length);assert.equal(all.length,52211);
++ const fmt=v=>[v.x,v.y,v.z],seen=new Set();let duplicate=0,inSample=0,bolts=0,minClear=Infinity;
++ const signatures=[];
++ for(const [i,c] of all.entries()){
++  const row=rows[i],p=c.translation(),q=c.rotation(),h=c.halfExtents();
++  assert(c.isEnabled()&&!c.isSensor()&&!c.parent());assert.equal(c.shapeType(),R.ShapeType.Cuboid);
++  if(i<railCount){
++   assert(new V().copy(p).distanceTo(row.position)<3e-5);assert.equal(stage.steel.has(c.handle),row.kind==="steel");
++   assert(h.x>0&&h.y>0&&h.z>0&&new V().copy(h).distanceTo(new V(...row.size).multiplyScalar(.5))<1e-6);
++  }else{
++   assert.equal(stage.roadbed.has(c.handle),row.role==="roadbed");assert.equal(stage.footing.has(c.handle),row.role==="footing");
++  }
++  const sig=JSON.stringify([...fmt(p),...fmt(q),q.w,...fmt(h)]);
++  if(seen.has(sig)){duplicate++;if(sel(row))inSample++}
++  seen.add(sig);
++  if(!sel(row))continue;
++  signatures.push([i,row.role,row.s]);
++  if(row.role==="bolt"){
++   const j=rows[i-1].role==="plate"?i-1:i-2;
++   assert.equal(rows[j].role,"plate");assert.equal(row.s,rows[j].s);
++   const other=all[j],inv=new T.Quaternion().copy(other.rotation()).invert(),u=other.halfExtents();
++   for(const x of [-h.x,h.x])for(const y of [-h.y,h.y])for(const z of [-h.z,h.z]){
++    const a=new V(x,y,z).applyQuaternion(q).add(p).sub(other.translation()).applyQuaternion(inv);
++    minClear=Math.min(minClear,u.x-Math.abs(a.x),u.y-Math.abs(a.y),u.z-Math.abs(a.z));
++   }
++   bolts++;
++  }
++ }
++ assert(minClear>0&&bolts>0);
++ const sample=rows.filter(sel),groups=new Map(),first=[];
++ for(const [i,r] of rows.entries()){
++  if(!sel(r)||i>=railCount)continue;
++  if(first.length<1||first.at(-1).edge!==r.id)first.push({edge:r.id,min:i,max:i});else first.at(-1).max=i;
++  if(!["base","web","trackBed","plate"].includes(r.role))continue;
++  const key=(r.kind==="steel"?"steel":"track")+"."+fmt(all[i].translation()).map(x=>Math.floor(x/6)).join(",");
++  groups.set(key,(groups.get(key)??0)+1);
++ }
++ const ug={...bounds(chain.line,360,460),regions:chain.regions.filter(r=>r.s1>360&&r.s0<460),parts:counts(sample),full:counts(rows),
++  exactDuplicates:duplicate,duplicates100:inSample,boltWitness:{bolts,minClear},index:sha(JSON.stringify(signatures)),first,groupCount:groups.size};
++ world.free();console.log("UNDER",JSON.stringify(ug));
++ const r=data("silver-ridge.route"),west=data("ridge-west.candidate"),link=data("ridge-link.candidate");
++ const maps=[r.map,west.map,link.map],{compileM02ThroughService}=await load("m02-through-service");
++ const {line}=await compileM02ThroughService(maps),l=line.routes.main,from=104,to=204,visible=track(line).filter(p=>p.s>=from&&p.s<to);
++ const s=new R.World({x:0,y:-9.81,z:0}),view=new T.Scene();
++ const {mountMeasuredRunningHeads}=await load("m02-measured-heads");
++ const {mountM02Earthwork}=await load("m02-earthwork-mount");
++ const {mountSpreadReturns}=await load("m02-spread-install");
++ const head=mountMeasuredRunningHeads(s,line,track(line)),headCount=s.colliders.len();
++ assert.equal(headCount,l.edges.length);
++ const strips=[...data("silver-ridge.earthwork").strips,...west.strips,...link.strips];
++ const platforms=[...r.construction.stops.map(x=>({id:x.id})),west.stop,link.stop];
++ const built=mountM02Earthwork(view,{world:s},strips,platforms);
++ const returns=mountSpreadReturns(view,s,strips);
++ assert.equal(built.supports.size,2*strips.length);
++ const smp=Array.from({length:Math.ceil(l.lengthM*5)+1},(_,i)=>new V(...l.at(Math.min(l.lengthM,i/5)).position));
++ const locate=p=>{
++  let best=Infinity,q=NaN;
++  for(let i=0;i<smp.length;i++){const z=smp[i].distanceToSquared(p);if(z<best){best=z;q=i/5}}
++  return q;
++ };
++ const rowsOnRoute=strips.map(t=>{
++  const loc=t.rows.map(r=>locate(new V(...r.left).lerp(new V(...r.right),.5)));
++  const a=Math.min(...loc),b=Math.max(...loc);
++  return {name:t.id,kind:t.kind,nearest:[a,b],overlap:b>=from&&a<to};
++ });
++ const ret=returns.wall.vertices(),ref=[];
++ for(let i=0;i<ret.length;i+=3)ref.push(locate(new V().fromArray(ret,i)));
++ const n=rowsOnRoute.filter(t=>t.overlap).length,span=bounds(line,from,to);
++ const intersectReturn=ref.some(x=>x>=from&&x<to);
++ const surface={...span,layer:link.map.runs[0].layer,partsOffered:counts(visible),nativeHeads:span.edges.length,formationOrPlatform:n*2,spread:Number(intersectReturn),
++  total:span.edges.length+n*2+Number(intersectReturn),allHeads:headCount,allWorks:built.supports.size,allSpread:1,
++  actual:s.colliders.len(),measurements:head.measurements(),strips:rowsOnRoute,returnPositions:[...new Set(ref)]};
++ console.log("SURFACE",JSON.stringify(surface));s.free();
++ put("24-inventory",{version:R.version(),surface,underground:ug});
++}finally{await v.close()}
+diff --git a/tests/p0-100-lib.mjs b/tests/p0-100-lib.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fbd8a04db6f97e05fc11a89cd84fa942814cc6e1
+--- /dev/null
++++ b/tests/p0-100-lib.mjs
+@@ -0,0 +1,54 @@
++// Standalone audit of the actual fixed tracks. The rail emitter visits every
++// edge once. Recover chainage from its measured beam and sleeper sequence.
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {readFileSync,writeFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import {createHash} from "node:crypto";
++export const sha=x=>createHash("sha256").update(x).digest("hex");
++export const data=f=>JSON.parse(readFileSync("studio/examples/m02/"+f+".json"));
++export const sealed=[data("bluedepth-west-trunk.candidate"),data("bluedepth-northwest-arc.candidate")];
++export const id="m02.forge.recovered.closed-survey",V=T.Vector3;
++export const put=(p,obj)=>writeFileSync("checks/p0/"+p+".json",JSON.stringify(obj,null,2)+"\n",{flag:"wx"});
++export async function open(trial=false){
++ const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js");
++ const district=resolve("../../inputs/field-habitat-v1/districts.json");
++ const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++  cacheDir:resolve("checks/p0/work/forge100"+(+trial)),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++  optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
++  define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++   ...Object.fromEntries(["M02_UNIFIED","RECOVERY_SEALED_FORGE","PRIVATE_FORGE_VISUAL_TILES","PRIVATE_P0_FINE_SEALED","PRIVATE_P0_SEALED_CELLS","PRIVATE_P0_LOCAL_INDEX","PRIVATE_P0_SOLVER_REGIONS","PRIVATE_P0_DOCK_SWEEP","PRIVATE_P0_DOCK_LEAVES","PRIVATE_P0_LOCAL_RAYS",...(trial?["PRIVATE_P0_FORGE_100"]:[])].map(f=>["import.meta.env.VITE_WS_"+f,'"1"']))},
++  plugins:[{name:"pinned-district",enforce:"pre",resolveId(i,src){return i==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null}}]});
++ const load=f=>v.ssrLoadModule("/src/cartography/"+f+".ts");
++ const R=(await v.ssrLoadModule(es)).default;await R.init();assert.equal(R.version(),"0.17.3");
++ const src=await v.ssrLoadModule("/studio/forge/m02-underground-batch.ts");
++ const chain=src.compileUndergroundChain(id,sealed);
++ const {mountRailTrack}=await load("rail-fixed-track"),{railFrame}=await load("rail-volume");
++ function track(line){
++  const parts=[];mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support")parts.push(p)},new T.Group());
++  const list=[];
++  function add(e,s,k){
++   const p=parts[list.length];assert.equal(p.id,e.id);assert.equal(p.kind,k);
++   const role=k==="steel"?({0xc1d4d3:"head",0x718992:"web",0x516b74:"base"})[p.color]:
++     k==="bed"?"trackBed":p.color===0x948b70?"bolt":p.color===0x3e5155?"plate":"sleeper";
++   assert(role);list.push({...p,s:e.s0+s,role});
++  }
++  for(const e of line.routes.main.edges){
++   const n=Math.ceil(e.lengthM/.37);
++   for(let i=0;i<n;i++)for(let j=0;j<8;j++)add(e,(i+.5)*e.lengthM/n,j<6?"steel":"bed");
++   for(let s=.22;s<e.lengthM;s+=.62)for(let j=0;j<7;j++)add(e,s,"tie");
++  }
++  assert.equal(list.length,parts.length);return list;
++ }
++ return {load,v,R,src,chain,track,railFrame};
++}
++export function counts(rows){
++ const d={head:0,web:0,base:0,sleeper:0,plate:0,bolt:0,trackBed:0,footing:0,roadbed:0,cap:0,wall:0,roof:0,stop:0,mine:0,decor:0};
++ for(const q of rows){assert(q.role in d);d[q.role]++}
++ return {total:rows.length,...d};
++}
++export function bounds(line,a,b){
++ const l=line.routes.main;
++ return {line:line.id,range:[a,b],length:b-a,from:l.at(a).position,to:l.at(b).position,edges:l.edges.filter(e=>e.s1>a&&e.s0<b).map(e=>e.id)};
++}
+\ No newline at end of file
+diff --git a/tests/p0-100-native.mjs b/tests/p0-100-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5db7574974055f29612c7977e9d0364e15273afd
+--- /dev/null
++++ b/tests/p0-100-native.mjs
+@@ -0,0 +1,149 @@
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {open,sealed,id,put,sha,V} from "./p0-100-lib.mjs";
++const pilot=process.argv[2]==="trial";assert(["base","trial"].includes(process.argv[2]));
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++const {v,R,load,chain,src,track,railFrame}=await open(pilot);
++try{
++ const {Physics}=await v.ssrLoadModule("/src/physics.ts");
++ const {registerSealedCells,armSealedCells}=await v.ssrLoadModule("/src/world/sealed-cells.ts");
++ const lane=chain.line.routes.main,at=s=>railFrame(lane.at(s));
++ const pos=(s,x,y)=>{const a=at(s);return a.p.clone().addScaledVector(a.right,x).addScaledVector(a.u,y)};
++ const phys=new Physics(),w=phys.world,scene=new T.Scene(),canvas={dataset:{}};
++ assert.equal(w.timestep,Math.fround(1/60));
++ const loc=(s,x,h)=>{const p=pos(s,x,h);phys.body.setTranslation(p,true);phys.body.setNextKinematicTranslation(p);w.propagateModifiedBodyPositionsToColliders()};
++ loc(316,1.35,1.3);
++ const ball=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...pos(316,-1.4,1.5).toArray()));
++ w.createCollider(R.ColliderDesc.ball(.2),ball);
++ const original=w.colliders.len(),mem=()=>{global.gc();return process.memoryUsage()};
++ const before=mem(),t=performance.now(),stage=src.installUndergroundChain(id,sealed,phys,scene);
++ const mountMS=performance.now()-t,after=mem();
++ const all=w.colliders.getAll().slice(original),allIds=all.map(c=>c.handle);
++ assert.equal(stage.partCount,52211);assert.equal(all.length,pilot?49666:52211);
++ assert.equal(stage.meshBounds?.size??0,pilot?47:0);
++ const packed=w.takeSnapshot().length;
++ const visuals=createHash("sha256");let count=0;
++ scene.getObjectByName(id).traverse(o=>{if(o.isInstancedMesh){
++  count+=o.count;visuals.update(JSON.stringify([o.name,o.material.type,o.material.color.getHex(),o.count]));
++  visuals.update(new Uint8Array(o.instanceMatrix.array.buffer))}});
++ assert.equal(count,52211);
++ const visualHash=visuals.digest("hex");
++ const rows=track(chain.line),index=rows.length,select=s=>s>=360&&s<460;
++ for(const r of chain.regions){
++  const n=Math.ceil((r.s1-r.s0)/.35),ds=(r.s1-r.s0)/n;
++  for(let i=0;i<n;i++)for(let j=0;j<6;j++)rows.push({s:r.s0+(i+.5)*ds,role:"shell"});
++ }
++ rows.push({s:0,role:"stop"},{s:lane.lengthM,role:"stop"});
++ const list=[],fixed=createHash("sha256"),points=[],inside=[],meshRefs=[],groups=new Map();
++ let k=0,maxCorner=0,faces=0;
++ const coords=p=>[p.x,p.y,p.z],signature=c=>[...coords(c.translation()),...coords(c.rotation()),c.rotation().w,...coords(c.halfExtents()),c.collisionGroups(),+c.isSensor(),+c.isEnabled()];
++ for(const [i,r] of rows.entries()){
++  if(pilot&&i===index){meshRefs.push(...all.slice(k,k+47));list.push(...meshRefs);k+=47}
++  const share=select(r.s)&&["base","web","trackBed","plate","bolt"].includes(r.role);
++  if(share){
++   const tag=(r.kind==="steel"?"s":"t")+r.position.toArray().map(x=>Math.floor(Math.fround(x)/6)).join(",");
++   const g=groups.get(tag)??[];
++   if(r.role!=="bolt"){g.push(r);groups.set(tag,g)}
++   points.push({p:r.position,role:r.role,s:r.s});
++   if(pilot)continue;
++  }
++  const c=all[k++];assert(c.isEnabled()&&!c.isSensor()&&!c.parent());assert.equal(c.shapeType(),R.ShapeType.Cuboid);
++  if(!share)fixed.update(JSON.stringify(signature(c)));
++  if(select(r.s))list.push(c);
++  if(r.role==="head")assert(stage.steel.has(c.handle));
++ }
++ assert.equal(k,all.length);assert.equal(list.length,pilot?2466:5011);
++ if(pilot){
++  for(const [i,group] of [...groups.values()].entries()){
++   const c=meshRefs[i],vv=c.vertices(),idx=c.indices();
++   assert.equal(c.shapeType(),R.ShapeType.TriMesh);assert(stage.meshBounds.has(c.handle));assert.equal(vv.length,group.length*24);assert.equal(idx.length,group.length*36);
++   assert.equal(stage.steel.has(c.handle),group[0].kind==="steel");faces+=idx.length/3;
++   for(const [j,r] of group.entries()){
++    const p=new V(...r.position.toArray().map(Math.fround)),half=r.size.map(x=>Math.fround(.5*x));
++    const q=new T.Quaternion(...r.rotation.toArray().map(Math.fround));
++    for(let a=0;a<8;a++){
++     const target=new V((a&1?1:-1)*half[0],(a&2?1:-1)*half[1],(a&4?1:-1)*half[2]).applyQuaternion(q).add(p);
++     maxCorner=Math.max(maxCorner,target.distanceTo(new V().fromArray(vv,j*24+a*3)));
++    }
++   }
++  }
++ }
++ for(const {p,role,s} of points){
++  let occ=false;w.intersectionsWithPoint(p,c=>{if(c.isEnabled()&&!c.isSensor())occ=true;return true});
++  inside.push(+occ);
++ }
++ const interior={total:inside.length,hit:inside.reduce((a,b)=>a+b,0),miss:{},examples:{}};
++ for(const [i,b] of inside.entries())if(!b){
++  const {s,p,role}=points[i];interior.miss[role]=(interior.miss[role]??0)+1;
++  interior.examples[role]??={s,p:p.toArray()};
++ }
++ const tests={clearance:0,rail:0,support:0,wall:0,roof:0,failures:0,worstRailM:0,worstNormal:1,examples:[]};
++ const fail=(tag,s)=>{tests.failures++;if(tests.examples.length<5)tests.examples.push([tag,s])};
++ const carBox=new R.Cuboid(1.70,(2.775-.352)/2,1.145);
++ const hit=(p,d,t,group)=>w.castRayAndGetNormal(new R.Ray(p,d),t,true,undefined,undefined,undefined,undefined,
++    c=>c.isEnabled()&&!c.isSensor()&&!c.parent()&&(!group||group.has(c.handle)));
++ const wheel=[],civil=[],supportSamples=[];
++ const N=Math.ceil(101/.075);
++ for(let i=0;i<=N;i++){
++  const s=359.5+101*i/N,f=at(s),n=f.u.clone().negate(),top=pos(s,0,1.4);
++  const overlap=w.intersectionWithShape(pos(s,0,(2.775+.352)/2),f.q,carBox,undefined,undefined,undefined,undefined,c=>!c.parent()&&c.isEnabled()&&!c.isSensor());
++  tests.clearance++;if(overlap)fail("clearance",s);
++  for(const side of [-1,1]){
++   const x=.53*side;
++   const rail=hit(pos(s,x,.38),n,.29,stage.steel);tests.rail++;
++   if(!rail||f.u.dot(rail.normal)<.92||Math.abs(rail.timeOfImpact-.174)>.024)fail("rail",s);
++   if(rail){
++    tests.worstRailM=Math.max(tests.worstRailM,Math.abs(rail.timeOfImpact-.174));
++    tests.worstNormal=Math.min(tests.worstNormal,f.u.dot(rail.normal));
++    wheel.push([rail.timeOfImpact,...coords(rail.normal)]);
++   }
++   const bed=hit(pos(s,x,.1),n,1.35,stage.roadbed),rock=hit(pos(s,x,.1),n,2.15,stage.footing);
++   tests.support++;if(!bed||!rock||rock.timeOfImpact<=bed.timeOfImpact)fail("support",s);
++   const wall=hit(top,f.right.clone().multiplyScalar(side),3);tests.wall++;if(!wall)fail("wall",s);
++   civil.push([bed?.timeOfImpact,rock?.timeOfImpact,wall?.timeOfImpact]);
++  }
++  const roof=hit(top,f.u,3);tests.roof++;if(!roof)fail("roof",s);
++  civil.push([roof?.timeOfImpact]);
++  for(const x of [0,1.45,-1.45])supportSamples.push(hit(pos(s,x,.75),n,1.6)?.timeOfImpact??null);
++ }
++ const buffers=()=>stage.buffers.map(h=>{const c=w.colliders.get(h);return c.isEnabled()&&!c.isSensor()&&c.isValid()});
++ assert.deepEqual(buffers(),[true,true]);
++ const trace=[],raw=w.physicsPipeline,step=raw.step;
++ raw.step=function(...args){const t=performance.now();try{return step.apply(this,args)}finally{trace.push(performance.now()-t)}};
++ registerSealedCells(w,allIds,[...stage.buffers],stage.meshBounds);armSealedCells(phys,canvas);
++ const state=()=>{const o=canvas.__p0SealedRead();assert.deepEqual(buffers(),[true,true]);assert(!o.fallback);
++  const sample=list.filter(c=>c.isEnabled()).length;assert.equal(o.active,all.filter(c=>c.isEnabled()).length);
++  return {sample,all:o.active,steps:o.steps,cells:o.live,preload:o.predicted,buffers:o.buffers}};
++ const far=state();
++ ball.setTranslation(pos(410,-1.4,24),true);ball.setLinvel({x:0,y:-36,z:0},true);
++ w.step();const predicted=state();
++ loc(410,1.43,.86);ball.setTranslation(pos(410,-1.4,1.2),true);ball.setLinvel({x:0,y:-1,z:0},true);
++ w.propagateModifiedBodyPositionsToColliders();w.updateSceneQueries();
++ const move=[],drop=[],frame=at(410);
++ for(let i=0;i<48;i++){
++  const speed=i<24 ? .035:-.035,k=phys.controller;
++  const d=frame.f.clone().multiplyScalar(speed);d.y-=.092;
++  k.computeColliderMovement(phys.capsule,d);
++  const p=new V().copy(phys.body.translation()).add(k.computedMovement());
++  phys.body.setNextKinematicTranslation(p);w.step();
++  move.push([+k.computedGrounded(),...coords(phys.body.translation())]);
++  drop.push([...coords(ball.translation()),...coords(ball.linvel())]);
++ }
++ const close=state();
++ const edge=[];
++ for(const s of [359.5,360,410,453.96607744181534,460,460.5,410]){
++  loc(s,1.43,1.1);w.step();
++  const c=hit(pos(s,-.53,.38),at(s).u.negate(),.29,stage.steel);edge.push([s,c?.timeOfImpact,...Object.values(state()).slice(0,2)]);
++  assert(c?.collider.isEnabled());
++ }
++ const end=state(),solver=canvas.__p0SolverRead();
++ assert.equal(end.steps,trace.length);assert.equal(solver.steps,trace.length);assert.equal(solver.bypass,0);assert(predicted.sample>far.sample);
++ const summary={pilot,count,visualHash,fixed:fixed.digest("hex"),original,stock:all.length,segment:list.length,meshCount:meshRefs.length,faces,maxCorner,
++  memory:{before,after,packed},mountMS,interior,tests,wheel:sha(JSON.stringify(wheel)),civil:sha(JSON.stringify(civil)),trace,
++  use:{far,predicted,close,edge,end,solver},move,drop};
++ put("24-"+process.argv[2],summary);put("24-"+process.argv[2]+"-probe",{supportSamples,wheel,civil,inside});
++ console.log({pilot,stock:all.length,segment:list.length,maxCorner,interior:interior.miss,tests,packed,far,predicted,close,end});
++ w.free();
++}finally{await v.close()}
