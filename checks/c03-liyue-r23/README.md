@@ -4,7 +4,7 @@
 
 Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.3」，版本 0.4.0-R23.3（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p3`。可与旧版演武场、全图 R23、R23.1、R23.2、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
 
-[R23.3 俯冲入湖实测](powered-r23p3.jpg) · [R23 记录 · 风语草原至镜月湖](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4) · [空岛坠剑与矿厅收翼](altitude-r23p3.jpg) · [旧翼和新翼对照](flight-detail.jpg)
+[R23.3 俯冲入湖实测](powered-r23p3.jpg) · [默认翼力 · 侧倾与滑翔实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/4fce4e0b218054060fed85d52d7153455c50c710/WindStars-Explore-R23.2-flight.mp4) · [空岛坠剑与矿厅收翼](altitude-r23p3.jpg) · [旧翼和新翼对照](flight-detail.jpg)
 
 ## 在全图上试
 
@@ -40,6 +40,8 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - [构建与存档兼容](logs/build-r23p3.txt)和 [APK 校验](logs/package-r23p3.txt)。地图摘要和 12 个核准依赖与 R23.2 相同，包内 35 个资源文件与 Web 资源逐个相同。
 
 ## R23.2 全图复查
+
+- [默认翼力连续飞行实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/4fce4e0b218054060fed85d52d7153455c50c710/WindStars-Explore-R23.2-flight.mp4)。从草原起飞，侧倾、俯冲、拉起、滑翔，手动收翼后入湖再浮出水面。323 张连续 WebGL 画面，保留触屏界面，以 30 Hz 模拟时间播放，未插帧。此处为 R23.2 录制，早于动力入水修复。[轨迹](logs/flight-r23p2.txt) · [解码和帧数](logs/video-r23p2.txt) · [回下载结果](logs/download-flight-r23p2.txt)
 
 - [四个起点的前后画面](arrivals.jpg)。栖灯谷现在面向村道，花园面向悬桥，天台面向码头，观星岛避开地标和屋檐。原地形、标记、存档锚点保持原样。[16 处落点、键盘和模拟手柄](logs/arrivals.txt)完成起飞、爬升、巡航、俯冲、滑翔与落地。
 - [高空坠剑与矿厅低顶](altitude-r23p2.jpg)。正常翼力下从浮光观星岛向西越过山脊，再滑翔坠剑。落差约 124.18 米，剑尖先触地，14 个物理步后双脚落下。提前出招落在陡坡时不固定剑尖。折光矿厅向上飞到低顶，两个样本中角尖和翼面距顶最小值分别为 10.8、16.4 厘米。
@@ -95,6 +97,8 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs
 bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.3
+WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 FILM=1 OUT=v03-shots/direct-film node tests/c03-field.mjs
+bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.3 direct
 node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.3.apk v03-shots/field-offline
 ```
 

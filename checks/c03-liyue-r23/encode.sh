@@ -5,6 +5,11 @@ set -euo pipefail
 dir=${1:?Pass the field flight frames directory}
 out=${2:?Pass a new path ending in .mp4}
 label=${3:-R23}
+case "${4:-lake}" in
+  lake) title="风语草原至镜月湖泊" ;;
+  direct) title="俯冲入湖与水面起飞" ;;
+  *) echo "Select lake or direct" >&2; exit 1 ;;
+esac
 [[ $label =~ ^R[0-9]+(\.[0-9]+)?$ ]]
 frames=("$dir"/flight[0-9][0-9][0-9].jpg)
 [[ ${#frames[@]} == 323 ]]
@@ -14,7 +19,7 @@ sha256sum "${frames[@]}" | cut -c1-64 | sort -u | wc -l
 font=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
 filter="pad=iw:ih+50:0:50:color=0x081f31"
 filter+=",drawtext=fontfile=$font:fontsize=17:fontcolor=0x82e2ee:text='WindStars    /    $label':x=19:y=16"
-filter+=",drawtext=fontfile=$font:fontsize=20:fontcolor=0xffe7ac:text='风语草原至镜月湖泊':x=(w-tw)/2:y=14"
+filter+=",drawtext=fontfile=$font:fontsize=20:fontcolor=0xffe7ac:text='$title':x=(w-tw)/2:y=14"
 filter+=",drawtext=fontfile=$font:fontsize=15:fontcolor=0xc1d6e2:text='Web 触屏模拟    /    连续游戏画面':x=w-tw-19:y=18"
 ffmpeg -v error -nostdin -n -threads 1 -framerate 30 -start_number 1 \
   -i "$dir/flight%03d.jpg" -filter_threads 1 -vf "$filter" -an -c:v libx264 \
