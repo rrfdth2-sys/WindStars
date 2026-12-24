@@ -122,16 +122,23 @@ export function exploration(
         note.textContent = "请先走下交通工具，再选择地点。";
         return;
       }
-      // Check the live streamed colliders and the ordinary save/restore
-      // path before committing. A blocked point must leave the actor alone.
-      const q = game.p.clone().set(x, h ?? ground(x, z), z);
-      phys.stream(q);
-      q.y = phys.surface(q.x, q.y, q.z);
-      const safe =
-        world.layer(q) === layer && phys.canStand(q)
-          ? world.restore(world.locate(q, view))
+      const landing = (atX: number) => {
+        const q = game.p.clone().set(atX, h ?? ground(atX, z), z);
+        phys.stream(q);
+        q.y = phys.surface(atX, q.y, z);
+        if (world.layer(q) !== layer || !phys.canStand(q)) return null;
+        const restored = world.restore(world.locate(q, view));
+        return restored &&
+          restored.distanceTo(q) <= 0.1 &&
+          world.layer(restored) === layer
+          ? restored
           : null;
-      if (!safe || safe.distanceTo(q) > 0.1 || world.layer(safe) !== layer) {
+      };
+      // A loose barrel can roll onto the spirit approach after a flight.
+      // Both surveyed approaches face the same enemy and must independently
+      // pass capsule, layer and restore checks. Never move the barrel.
+      const safe = landing(x) ?? (key === "spar" ? landing(-8.75) : null);
+      if (!safe) {
         phys.stream(game.p);
         note.textContent = "此处暂时无法站稳，保留原位置。";
         return;

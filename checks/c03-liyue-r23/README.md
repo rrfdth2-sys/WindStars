@@ -29,6 +29,13 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - 既有 C02 运动与碰撞先解算位置、速度、转动、地面距离。角色依据这些数据前倾、屈膝、后掠双臂、转头与摆尾，剑鞘随气流转向。低顶收翼，转弯时压低内侧翼。平飞和俯冲的翼展样本分别约 4.60 和 2.29 米。[四档动画采样](logs/flight-route.txt)下复查 826 个固定物理步，沿用原控制轨迹。
 - 正常动力飞行的目标平速为 17 米/秒，向上 11 米/秒，俯冲 17 米/秒，实际速度受惯性和风影响。每秒消耗 5.4% 翼力，退出后每秒恢复 4.8%。翼力用尽或高度超过 145 米时结束动力飞行，空中进入滑翔。4 秒后可再次按翼键，需要翼力高于 15%。
 
+## R23.4 逐点起降与移动物件
+
+- 从草原短时滑翔落地后马上选「草原灵体」，一个木桶会滚到原起点。[R23.3 失败记录](logs/liftoff-before.txt)与[物件位置、旧落点及周围站立检查](logs/arrival-cause-r23p3.txt)记录了该时刻。原落点仍会被拒绝。
+- [R23.4 现场画面](barrel-r23p4.jpg)与[连击记录](logs/barrel-r23p4.txt)。同一时刻原落点受阻，角色改在东侧 1.25 米处站稳，锁定同一个敌人，突进打掉 32 点生命，直刺击倒。只有「草原灵体」有这一个备用点。两个位置都需通过地面、角色胶囊、当前层和存档恢复校验。若均无效，保留当前位置。没有挪动木桶或放宽碰撞。
+- [五层逐点起降](logs/liftoff-r23p4.txt)使用默认翼力和触屏输入。16 处分别起飞、上升、转入滑翔、收翼并在原层站稳，每次 180 个物理步，共 2,880 步。最大单步位移 0.213 米，落地后翼键仍有 1.58 秒冷却。洞顶下的暗河起点爬升约 4.26 米，露天约 7.7 米。这次仅记录状态。
+- [构建、协议与入口](logs/build-r23p4.txt)。该次末尾存档测试的本地服务端口被沙箱拦截，[单独重跑的 21 项存档与内容库检查](logs/storage-r23p4.txt)全部通过。[包名和签名](logs/package-r23p4.txt) · [两版内置资源核对](logs/payload-r23p4.txt)。35 个资源中仅入口、试验点脚本与缓存版本相关的 4 个文件有变化。
+
 ## R23.3 连续绕飞
 
 ![全图实际飞行的路线、高度和翼力](tour.png)
@@ -86,20 +93,26 @@ npm ci
 npm run build:c03-world
 node tests/c03-apk-entry.mjs
 node tests/c03-wing-water.mjs
+WS_NAV_TIMEOUT=300000 LIFTOFF=1 FAST=1 node tests/c03-field.mjs
+WS_NAV_TIMEOUT=300000 LIFTOFF=1 OUT=v03-shots/lift node tests/c03-field.mjs
+WS_NAV_TIMEOUT=300000 BARREL=1 OUT=v03-shots/barrel node tests/c03-field.mjs
+node checks/c03-liyue-r23/gallery.mjs barrel v03-shots/barrel v03-shots/barrel.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs liftoff v03-shots/lift v03-shots/liftoff.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs vertical v03-shots/lift v03-shots/vertical.jpg R23.4
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 OUT=v03-shots/entry node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.4
 WS_NAV_TIMEOUT=300000 TOUR=1 OUT=v03-shots/tour node tests/c03-field.mjs
 node checks/c03-liyue-r23/plot.mjs v03-shots/tour/tour.csv v03-shots/tour.svg
-node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.4
 WS_NAV_TIMEOUT=300000 SPOTS=1 DEVICES=1 ALTITUDE=1 OUT=v03-shots/altitude node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 PANEL=1 FAST=1 node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.4
 WS_NAV_TIMEOUT=300000 node tests/c03-field-network.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 OUT=v03-shots/field node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.3
-node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.3
-node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.4
 ```
 
 全图 Web 目录为 `.studio-build/c03-r23/web`。Vite 开发时先构建，再设置 `VITE_C03_WORLD=1`。只跑状态检查可用 `FAST=1`，该选项关闭 GPU 绘制，不用于视觉验收。APK 可使用 Android 35 SDK、ECJ 3.39.0 与脚本 `checks/c03-liyue-r23/package.sh` 本地重建。脚本从原 Android 宿主和全图目录生成独立输出，使用新临时凭证，不读取正式密钥。重建的签名不同，请用独立测试环境。
@@ -109,10 +122,10 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 ```sh
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs
-bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.3
+bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.4
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 FILM=1 OUT=v03-shots/direct-film node tests/c03-field.mjs
-bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.3 direct
-node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.3.apk v03-shots/field-offline
+bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.4 direct
+node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.4.apk v03-shots/field-offline
 ```
 
 离线检查由 Chromium 提取指定 APK 内的页面和数据，模拟 Android 宿主的版本响应和本地 HTTPS 来源。禁止从外部补资源，发现页面错误或请求了缺失文件即失败。此检查不能覆盖手机 WebView 驱动与安装权限。

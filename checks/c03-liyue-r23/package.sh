@@ -7,7 +7,7 @@ revision=$(node -p 'require("./src/practice/field-release.json").revision')
 [[ $revision =~ ^23\.[1-9][0-9]*$ ]]
 id=art.windstars.explore.r${revision/./p}
 code=24
-hash=e4b2d237ea46b258
+hash=066c19257f5cd01f
 name="WindStars-Explore-R$revision"
 grep -Fq "$hash" .studio-build/c03-r23/web/sw.js
 cmp public/liora.glb .studio-build/c03-r23/web/liora.glb

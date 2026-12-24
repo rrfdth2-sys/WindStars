@@ -890,3 +890,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.3 · 全图触屏复查
 - [正常翼力飞行](checks/c03-liyue-r23/flight-r23p3.jpg)、[野外剑技、攀爬与暗河](checks/c03-liyue-r23/field-r23p3.jpg)和[实测日志](checks/c03-liyue-r23/logs/field-r23p3.txt)。16 个起点在常规顺序下可进入。突进、直刺、守卫浮空追斩与反击，2.58 米和 3.11 米翻越，暗河穿行与 L+2 地图通过。
 - 另测从草原短时滑翔落地立刻选择「草原灵体」时，木桶正好滚到主落点，R23.3 安全拒绝了选点。下一处从 src/practice/field.ts 检查同一目标旁边的备用起点。未在手机或实体手柄上确认。
+
+### C03 R23.4 · 有动态木桶时的选点
+- 草原飞行 3 秒后，默认落点被滚动木桶占据。仅给「草原灵体」加东侧 1.25 米的备用位置，每个候选独立走相同的地面、胶囊、层级和存档恢复校验。若都受阻，保留原位置。未修改物件、飞行、战斗、碰撞或地图。
+- [修复前读数](checks/c03-liyue-r23/logs/arrival-cause-r23p3.txt)与[修复后视图](checks/c03-liyue-r23/barrel-r23p4.jpg)。桶坐标相同。站稳后能锁定、突进和接直刺。重新跑完[全部 16 个起点的 2,880 步](checks/c03-liyue-r23/logs/liftoff-r23p4.txt)，均能起飞、滑翔、收翼、落地且冷却仍生效。内容包与迁移检查通过。本地端口受限的存档测试已单独复跑，结果在 storage-r23p4.txt。
+- 恢复入口 tests/c03-field.mjs 的 BARREL 和 LIFTOFF 参数、tests/c03-apk-boot.mjs。继续核对离线包和实际逐点画面，未做安卓硬件验收。

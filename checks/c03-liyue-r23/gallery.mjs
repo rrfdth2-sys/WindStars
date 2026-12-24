@@ -13,6 +13,38 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const [kind, root, out] = process.argv.slice(2);
 const plans = {
+  liftoff: [
+    "地表八处起飞",
+    "默认翼力   /   触屏操作   ·   逐点试飞",
+    ["lift-meadow", "风语草原"],
+    ["lift-spar", "草原灵体   ·   备用起点"],
+    ["lift-village", "栖灯谷"],
+    ["lift-station", "古镇索道"],
+    ["lift-rock", "山麓岩台"],
+    ["lift-bluff", "草坡石台"],
+    ["lift-shore", "镜月湖畔"],
+    ["lift-spirit", "风岸守卫"],
+  ],
+  vertical: [
+    "矿道至空岛八处起飞",
+    "默认翼力   /   触屏操作   ·   逐点试飞",
+    ["lift-gate", "L0   银月门"],
+    ["lift-prism", "L−1   折光大矿厅"],
+    ["lift-river", "L−2   悬瀑望台 · 暗河入口"],
+    ["lift-spring", "L−2   星泉密殿"],
+    ["lift-lift", "L+1   听云索道"],
+    ["lift-garden", "L+2   流芳花园"],
+    ["lift-pier", "L+2   观澜天台"],
+    ["lift-spire", "L+2   浮光观星岛"],
+  ],
+  barrel: [
+    "木桶占位时的草原试验",
+    "触屏操作   /   备用落点与锁定连击",
+    ["approach", "木桶滚到主落点   ·   从旁边锁定"],
+    ["lunge", "突进接敌"],
+    ["thrust", "衔接直刺"],
+    ["recovery", "收势站稳"],
+  ],
   powered: [
     "从飞行直接潜入镜月湖",
     "触屏操作   /   入水前不按收翼",
@@ -146,7 +178,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
+  "node gallery.mjs liftoff|vertical|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -177,11 +209,13 @@ filters.push(
   text(
     "WindStars    /    " +
       (process.argv[5] ??
-        (["altitude", "offline"].includes(kind)
-          ? "R23.1"
-          : ["high", "transfer", "powered", "tour"].includes(kind)
-            ? "R23.3"
-            : "R23")),
+        (["liftoff", "vertical", "barrel"].includes(kind)
+          ? "R23.4"
+          : ["altitude", "offline"].includes(kind)
+            ? "R23.1"
+            : ["high", "transfer", "powered", "tour"].includes(kind)
+              ? "R23.3"
+              : "R23")),
     24,
     26,
     35,

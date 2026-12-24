@@ -14,7 +14,12 @@ const group = process.env.POWER_ENTRY
         : process.env.ALTITUDE
           ? "altitude"
           : "field";
-const out = process.env.OUT || "v03-shots/" + group;
+const route = process.env.BARREL
+  ? "barrel"
+  : process.env.LIFTOFF
+    ? "liftoff"
+    : group;
+const out = process.env.OUT || "v03-shots/" + route;
 mkdirSync(out, { recursive: true });
 process.env.VITE_C03_WORLD = "1";
 const inspectLake = !!process.env.WATERLINE;
@@ -185,6 +190,10 @@ await withBrowser(async (page) => {
   if (process.env.TOUR) {
     const { fieldTour } = await import("./c03-field-tour.mjs");
     return fieldTour({ page, cdp, go, move, release, tap, shot, state, out });
+  }
+  if (process.env.LIFTOFF || process.env.BARREL) {
+    const { liftoff } = await import("./c03-field-liftoff.mjs");
+    return liftoff({ page, choose, go, tap, move, release, state, shot });
   }
   if (process.env.SPOTS) {
     const { checkViews } = await import("./c03-field-views.mjs");

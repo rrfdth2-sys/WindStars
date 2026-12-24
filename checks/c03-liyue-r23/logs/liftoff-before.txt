@@ -1,0 +1,20 @@
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+trial meadow 风语草原 {"minWing":0.9694,"peak":7.7134,"maxStep":0.2073,"modes":["hover","glide","folded"],"ticks":180,"up":true,"glide":true,"land":true,"dxz":1.4917,"dy":-0.4229,"layer":"L0","remaining":1.5833}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: spar 此处暂时无法站稳，保留原位置。
+    at choose (file://./tests/c03-field.mjs:171:5)
+    at async liftoff (file://./tests/c03-field-liftoff.mjs:32:5)
+    at async withBrowser (file://./tests/browser.mjs:67:18)
+    at async file://./tests/c03-field.mjs:22:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
