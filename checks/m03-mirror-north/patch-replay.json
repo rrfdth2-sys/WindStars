@@ -1,0 +1,60 @@
+{
+  "status": "PASS_M03_ONLY_PATCH_ROUND_TRIP",
+  "base": "ca8bba687e99947db3a4bcda15cc1014ed1df62b",
+  "stage": "3d1c9eab53b72fa58d2691a6ea870962f9e9573e",
+  "git": "git version 2.53.0.windows.1",
+  "beforePins": 47,
+  "beforeManifestSHA256": "2d987114c06aa7c978d0c444c8a83d462919cc1bfee7be27dec343cb93f1c56d",
+  "priorCreekwindPatchReverseCheck": "PASS",
+  "scope": "Two local code-only patches. Original host-specific entry files restored in new scratch copies. The feature branch carries the public source and sanitized receipts directly. Private bundles and browser data excluded.",
+  "variants": {
+    "windows": {
+      "file": "m03-mirror-north.patch",
+      "bytes": 84661,
+      "sha256": "5fb6f678f043dc99a0a3912587fafd0896421c9d714e5bf01350d18ccf17282e",
+      "originalMainSHA256": "56a6edd877cb97544924a8a3519913d322aac87f05487e806228976b5e54c25b",
+      "afterSHA256": {
+        "src/main.ts": "21afe995443c22c0390ef877df7c0e132e7f1f5ef62aae70200a880a960e62f1",
+        "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+        "tests/m03-mirror-north-build.local.mjs": "3c5435f5ec28a309b51deae605d372f5fada3b7e1a3fc1a2dc9506fece501f40",
+        "tests/m03-mirror-north-native.local.mjs": "ddcabfe8625fbabbda8810ee61ffcae8d94169cde21605134151d2ec590e24c9",
+        "tests/m03-mirror-north-plan.local.mjs": "5d84278711f9c689af76b15ee40dd9adcdc2434c465984fc36e743b122f66831",
+        "tests/m03-mirror-north-route.local.mjs": "f1bebf87f4d2114899cac27cafcb48eba4a5555b8c95b4d847000679f8913b9c",
+        "tests/m03-mirror-north-sight.local.mjs": "b884b0453490249afbf46932a1d52866b302d9e7285d9241e4e1823b9374998b",
+        "tests/m03-mirror-north-support.local.mjs": "ba5a56e5a48d8a6e8d0d9cac10ad0f3dd3871c1f89095a1ad9153b24822443ff",
+        "tests/m03-mirror-north-survey.local.mjs": "a2467b7125a0e1e36a1b9a6efeb448ae173331ce21a7aa0d88050736dfe24f30",
+        "tests/m03-mirror-north-touch.local.mjs": "c8debec06d4fb98c4bb50a4d72c9d542b67b76a8cb5be80ef242becf04a350cf",
+        "tests/m03-mirror-north-world.local.mjs": "a5c78eee31e6f35ed778a8e4f351fb2723ba94e8bfa1e475c198837ef09b29ac",
+        "checks/m03-mirror-north/.gitignore": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3"
+      },
+      "changedPaths": 12,
+      "sourceReverseCheck": "PASS",
+      "scratchForwardMatch": "PASS",
+      "scratchReverseRestored": "PASS"
+    },
+    "public": {
+      "file": "m03-mirror-north.github.patch",
+      "bytes": 84661,
+      "sha256": "61c0b66880e43d63608d6773f0a284983234eaf98d6baeccaa1536fec2f3518d",
+      "originalMainSHA256": "9c9e828e6844d46c20bb94c3132632831904e137f43c5a6f70f869e0fa14d202",
+      "afterSHA256": {
+        "src/main.ts": "283205ca386055234fbedb48fde24cb45b0173251a49ed00c22828ef9c92240d",
+        "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+        "tests/m03-mirror-north-build.local.mjs": "3c5435f5ec28a309b51deae605d372f5fada3b7e1a3fc1a2dc9506fece501f40",
+        "tests/m03-mirror-north-native.local.mjs": "ddcabfe8625fbabbda8810ee61ffcae8d94169cde21605134151d2ec590e24c9",
+        "tests/m03-mirror-north-plan.local.mjs": "5d84278711f9c689af76b15ee40dd9adcdc2434c465984fc36e743b122f66831",
+        "tests/m03-mirror-north-route.local.mjs": "f1bebf87f4d2114899cac27cafcb48eba4a5555b8c95b4d847000679f8913b9c",
+        "tests/m03-mirror-north-sight.local.mjs": "b884b0453490249afbf46932a1d52866b302d9e7285d9241e4e1823b9374998b",
+        "tests/m03-mirror-north-support.local.mjs": "ba5a56e5a48d8a6e8d0d9cac10ad0f3dd3871c1f89095a1ad9153b24822443ff",
+        "tests/m03-mirror-north-survey.local.mjs": "a2467b7125a0e1e36a1b9a6efeb448ae173331ce21a7aa0d88050736dfe24f30",
+        "tests/m03-mirror-north-touch.local.mjs": "c8debec06d4fb98c4bb50a4d72c9d542b67b76a8cb5be80ef242becf04a350cf",
+        "tests/m03-mirror-north-world.local.mjs": "a5c78eee31e6f35ed778a8e4f351fb2723ba94e8bfa1e475c198837ef09b29ac",
+        "checks/m03-mirror-north/.gitignore": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3"
+      },
+      "changedPaths": 12,
+      "sourceReverseCheck": "PASS",
+      "scratchForwardMatch": "PASS",
+      "scratchReverseRestored": "PASS"
+    }
+  }
+}
