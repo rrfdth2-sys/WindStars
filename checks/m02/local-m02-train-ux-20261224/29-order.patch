@@ -1,0 +1,53 @@
+diff --git a/src/main.ts b/src/main.ts
+index fb87ebe..7ce03cd 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -190,6 +190,17 @@ async function boot() {
+     save,
+   );
+   const wayfinding = new CaveGuide(scene, world, phys);
++  const court = starCourt(scene, phys);
++  const gateId = "windstars.base.moon.open";
++  if (book.data.visits.includes(gateId)) zone.unlock();
++  const lod = scenery(scene, phys, assets.scenery.scene);
++  bloom(scene);
++  const cascades=falls(scene,phys,assets.scenery.scene);
++  const optics=diveOptics(scene,sky);
++  expedition(scene,phys,assets.scenery.scene);
++  const school=reef(scene,phys,assets.scenery.scene);
++  if(world.cavern.artsReady)await world.cavern.artsReady;
++  // Complete the original scenery collider registration and dry-nook checks before optional imports.
+   const jadeLink = import.meta.env.VITE_WS_PRIVATE_M03_JADE_LINK === "1" &&
+     __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+     import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+@@ -198,10 +209,6 @@ async function boot() {
+     !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+     ? (await import("./cartography/m03-jade-link.local")).createJadeLink(world.markers, canvas.dataset)
+     : undefined;
+-  const court = starCourt(scene, phys);
+-  const gateId = "windstars.base.moon.open";
+-  if (book.data.visits.includes(gateId)) zone.unlock();
+-  const lod = scenery(scene, phys, assets.scenery.scene);
+   const creekwindFork = import.meta.env.VITE_WS_PRIVATE_M03_CREEKWIND_FORK === "1" &&
+     __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+     import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+@@ -209,11 +216,6 @@ async function boot() {
+     !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+     ? (await import("./cartography/m03-creekwind-fork.local")).createCreekwindFork(scene, phys, canvas)
+     : undefined;
+-  bloom(scene);
+-  const cascades=falls(scene,phys,assets.scenery.scene);
+-  const optics=diveOptics(scene,sky);
+-  expedition(scene,phys,assets.scenery.scene);
+-  const school=reef(scene,phys,assets.scenery.scene);
+   const mirrorNorthArc = import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_NORTH === "1" &&
+     __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+     import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+@@ -221,7 +223,6 @@ async function boot() {
+     !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+     ? (await import("./cartography/m03-mirror-north.local")).createMirrorNorth(scene, phys, canvas, waters)
+     : undefined;
+-  if(world.cavern.artsReady)await world.cavern.artsReady;
+   batch(scene);
+   const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
+   const mapMode = import.meta.env.VITE_WS_PRIVATE_M04_MAP;
