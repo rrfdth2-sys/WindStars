@@ -1,0 +1,68 @@
+{
+  "scope": "L1 R8 native, original rail owners and stationary yard; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "HOLD",
+  "main": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "test": "0c323bf3b2e3b21ef1502f9af0bb520a3521083f862df0227102f39136624d3d",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 66100,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "arrived",
+      "tick": 714,
+      "metres": 16.886921
+    },
+    {
+      "s": "ramp-open",
+      "tick": 717,
+      "bench": true,
+      "physical": true
+    },
+    {
+      "s": "walked-in",
+      "tick": 963,
+      "rampM": 0.78,
+      "standOffsetM": 0.146268
+    },
+    {
+      "s": "seated",
+      "tick": 1021,
+      "chargeCleared": true,
+      "capsuleDisabled": true,
+      "safeAnchor": true
+    },
+    {
+      "s": "stood",
+      "tick": 1092,
+      "seatQueue": [],
+      "movedM": 0,
+      "contacts": [],
+      "grounded": true,
+      "actorOffsetM": 0.146269
+    }
+  ],
+  "ticks": 1272,
+  "contacts": [],
+  "error": "The expression evaluated to a falsy value:\n\n  assert(!status().dock.open)\n"
+}
