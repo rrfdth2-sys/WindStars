@@ -1,0 +1,291 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-cabin2",
+        "--cabin"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--cabin",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27963336,
+          "sha256": "90691acba206d238a6a897b8d63727c148cfc38e29370b785ad2d52f6382f928"
+        },
+        "entry": [
+          "assets/index-r0J84RsT.js",
+          "assets/m02-dual-entry-CgvsYUXQ.js",
+          "assets/m02-unified-yard.local-mg4GU3GT.js"
+        ],
+        "scope": "Compiled R20 yard primitives with original isolated seated east commissioning options, actual Physics and approved terrain. No public coach dispatch or app boot.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "Physics",
+          "site",
+          "recipe",
+          "works",
+          "mountIsolatedTransfer",
+          "makeNativeTransferTravel",
+          "bindNativeTransferDesk",
+          "dockedPassenger"
+        ],
+        "camera": {
+          "sourceFollowSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+          "bounds": {
+            "halfX": 2.0824999999999996,
+            "halfZ": 0.81,
+            "minY": 0.7659999999999999,
+            "maxY": 2.5260000000000002
+          },
+          "frames": 2759,
+          "planes": 11036,
+          "phases": {
+            "walk": 73,
+            "sit": 25,
+            "seated": 2636,
+            "stand": 25
+          },
+          "minInsideM": 0.18305435304432427,
+          "minDirectionDot": 0.9999999999999998,
+          "maxLocalEyeStepM": 0.044332204466523056,
+          "doorMarginM": 0.3179308799396634,
+          "walkEyeM": 1.4420691200603368,
+          "seatedEyeM": 1.1519999999999992,
+          "ratios": [
+            0.46153846153846156,
+            1,
+            1.7777777777777777,
+            2.3333333333333335,
+            4,
+            8
+          ],
+          "nearShortened": 459
+        },
+        "passengerID": "m02.ridge-tide.exchange.car.passenger",
+        "mineID": "m02.ridge-tide.exchange.car.mine",
+        "doorApproachTicks": 175,
+        "maxWalkStep": 0.011704784878846837,
+        "legs": [
+          {
+            "returning": false,
+            "frames": 1291,
+            "lowPeak": 0.55,
+            "highPeak": 1.15,
+            "firstBrake": 1.11385,
+            "metres": 18.739289849335467,
+            "zone": "surface",
+            "terminalSpeed": 0,
+            "brake": "brake"
+          },
+          {
+            "returning": true,
+            "frames": 1274,
+            "lowPeak": 0.65,
+            "highPeak": 1.15,
+            "firstBrake": 1.1102399014290394,
+            "metres": 18.739289849335467,
+            "zone": "platform",
+            "terminalSpeed": 0,
+            "brake": "brake"
+          }
+        ],
+        "brakeDwell": 24,
+        "peakGap": 0,
+        "proofs": 2592,
+        "staleCommands": 0,
+        "returnErrorM": 2.9386438159870816e-7,
+        "activeTicks": 2565,
+        "maxBodyStepM": 0.020595323127788313,
+        "maxRemapM": 0,
+        "headChecks": 316116,
+        "shapeChecks": 52686,
+        "originalBufferM": 5.44,
+        "bufferErrorM": 0.0000058572206005463386,
+        "guardPartCount": 3,
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-cabin2",
+        "--cabin-loss"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--cabin-loss",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27963336,
+          "sha256": "90691acba206d238a6a897b8d63727c148cfc38e29370b785ad2d52f6382f928"
+        },
+        "entry": [
+          "assets/index-r0J84RsT.js",
+          "assets/m02-dual-entry-CgvsYUXQ.js",
+          "assets/m02-unified-yard.local-mg4GU3GT.js"
+        ],
+        "scope": "Compiled R20 yard primitives with original isolated seated east commissioning options, actual Physics and approved terrain. No public coach dispatch or app boot.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "Physics",
+          "site",
+          "recipe",
+          "works",
+          "mountIsolatedTransfer",
+          "makeNativeTransferTravel",
+          "bindNativeTransferDesk",
+          "dockedPassenger"
+        ],
+        "camera": {
+          "sourceFollowSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+          "bounds": {
+            "halfX": 2.0824999999999996,
+            "halfZ": 0.81,
+            "minY": 0.7659999999999999,
+            "maxY": 2.5260000000000002
+          },
+          "frames": 369,
+          "planes": 1476,
+          "phases": {
+            "walk": 62,
+            "sit": 25,
+            "seated": 282,
+            "stand": 0
+          },
+          "minInsideM": 0.18305435304432427,
+          "minDirectionDot": 0.9999999999999998,
+          "maxLocalEyeStepM": 0.044332204466523056,
+          "doorMarginM": 0.3179308799396634,
+          "walkEyeM": 1.4420691200603368,
+          "seatedEyeM": 1.1519999999999957,
+          "ratios": [
+            0.46153846153846156,
+            1,
+            1.7777777777777777,
+            2.3333333333333335,
+            4,
+            8
+          ],
+          "nearShortened": 61
+        },
+        "passengerID": "m02.ridge-tide.exchange.car.passenger",
+        "mineID": "m02.ridge-tide.exchange.car.mine",
+        "doorApproachTicks": 175,
+        "maxWalkStep": 0.011704784878846837,
+        "legs": [
+          {
+            "returning": false,
+            "frames": 235,
+            "lowPeak": 0.55,
+            "terminalSpeed": 0,
+            "leaseRevoked": true,
+            "latched": true
+          }
+        ],
+        "brakeDwell": 0,
+        "peakGap": 0,
+        "proofs": 166,
+        "staleCommands": 71,
+        "returnErrorM": null,
+        "activeTicks": 235,
+        "maxBodyStepM": 0.00917466925894531,
+        "maxRemapM": 0,
+        "headChecks": 15636,
+        "shapeChecks": 2606,
+        "originalBufferM": 5.44,
+        "bufferErrorM": 0.0000058572206005463386,
+        "guardPartCount": 3,
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-cabin-default2",
+        "--cabin-before"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "observation": "REPRODUCED",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "build": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "scope": "Compiled isolated coach dock and Physics. Transpiled src/main.ts follow, no renderer, neutral walking and LOD adapters.",
+        "followSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+        "ticks": 114,
+        "maxWalkStep": 0.011704784878846837,
+        "grounded": true,
+        "footing": true,
+        "feet": [
+          0.0000013518254888822412,
+          0.7780691200603371,
+          -0.49170923667486477
+        ],
+        "bounds": {
+          "halfX": 2.0824999999999996,
+          "halfZ": 0.81,
+          "minY": 0.7659999999999999,
+          "maxY": 2.5260000000000002
+        },
+        "eye": [
+          0.00000135182554572566,
+          2.238069120060338,
+          -3.311709236674858
+        ],
+        "marginM": -2.501709236674858,
+        "nearMarginsM": [
+          -2.4317092366748363,
+          -2.4317092366748363,
+          -2.4317092366748647,
+          -2.4317092366748647
+        ],
+        "visibleAvatarLayer": true,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "--v8-pool-size=1",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": ""
+    }
+  ]
+}

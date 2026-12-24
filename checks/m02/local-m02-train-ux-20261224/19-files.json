@@ -1,0 +1,75 @@
+{
+  "basis": "6c8d658d608f56c7be651feab712aaffd270406a",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-docked-passenger.local.ts": {
+      "before": "494fb1ff4a214638c6661a43ccf5845ff9fe593bd969619991106e0908f45a2e",
+      "after": "b58a197a02c5d51652c389948eb4198d8d860e97e19d22994abefc985e0a7401"
+    },
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "da2b5f9ea1399e09a18a8c4e1cd3cace6788a0325232addf169d153bfbccba46",
+      "after": "3f6ac6d75caefd76763b0d6765ebc5cac4dccc7c5582535dc953ed0d53f719a9"
+    },
+    "src/cartography/m02-dual-entry.ts": {
+      "before": "376613cc53891e33b3268644f2277d26854893552cc58bc1e5505dae8f13e033",
+      "after": "ba6960706dde4b1d8cd2a11cb30efecd879e9ae09c3b7b30ad050b3529c9552a"
+    },
+    "src/main.ts": {
+      "before": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+      "after": "6bc3bc7edea5c6c889453e6a240df4861b273c9c10a7bdc2f0c8d2a294c9babb"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "d5261c64c3ac6edebe95d21044fed43b428315e560e140b21e74149e7d59727a",
+      "after": "45e2e07677234d9f021bfd3280f4de8fdfedfeaa91d7b45cf2f4e5a7ad9f3a87"
+    },
+    "src/cartography/m02-cabin-camera.local.ts": {
+      "before": null,
+      "after": "f5fa54a87a97fe598901e53b61975d8bab3a3cfe354a45714a1cb297d3bc88c9"
+    },
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "02d77c41a34a546ef8e90c95fc1aa702e61c4f108b9039c4e293ab545f3f0ade",
+      "after": "1a589f0f827dc32c1c618811578589bf6bc469669712b5da92bc61eeafe807dc"
+    },
+    "tests/m02-r20-cabin-eye.local.mjs": {
+      "before": "06a419d36c4c3891e3216da067f3d306367c7854f78b7b18fa2e839a50711943",
+      "after": "72786bbfcbeac8b7649eb0f0b45fb66e14a93c5cc32706e5a6ffa6751974e626"
+    },
+    "tests/m02-r20-cabin-build.local.mjs": {
+      "before": null,
+      "after": "1c23a47658c8b7fc049af5be42774723ac582cdd58e513f39b301353a7b27e87"
+    }
+  },
+  "patch": "0263e8274a973a3497ebf896af4ac4bc175503239d6d03753b92adad4ae46115",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "6c8d658d608f56c7be651feab712aaffd270406a",
+  "bundle": {
+    "status": "PASS",
+    "entry": [
+      "assets/index-r0J84RsT.js",
+      "assets/m02-dual-entry-CgvsYUXQ.js",
+      "assets/m02-unified-yard.local-mg4GU3GT.js"
+    ],
+    "active": {
+      "files": 93,
+      "bytes": 27963336,
+      "sha256": "90691acba206d238a6a897b8d63727c148cfc38e29370b785ad2d52f6382f928"
+    },
+    "control": {
+      "files": 93,
+      "bytes": 27961517,
+      "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+    },
+    "exactMatchToPrevious": 93,
+    "stableNonCodeFiles": 70,
+    "stableSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+    "controls": {
+      "enabled": true,
+      "bundleChecked": true
+    },
+    "scope": "Static Web entry and complete inventories, no renderer",
+    "edge": "NOT RUN",
+    "touch": "NOT RUN",
+    "android": "NOT RUN",
+    "performance": "NOT RUN"
+  }
+}

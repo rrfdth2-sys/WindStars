@@ -1,0 +1,45 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-cabin-build.local.mjs",
+        "evidence/web-cabin2",
+        "evidence/web-cabin-default2",
+        "evidence/web-recall"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "entry": [
+          "assets/index-r0J84RsT.js",
+          "assets/m02-dual-entry-CgvsYUXQ.js",
+          "assets/m02-unified-yard.local-mg4GU3GT.js"
+        ],
+        "active": {
+          "files": 93,
+          "bytes": 27963336,
+          "sha256": "90691acba206d238a6a897b8d63727c148cfc38e29370b785ad2d52f6382f928"
+        },
+        "control": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "exactMatchToPrevious": 93,
+        "stableNonCodeFiles": 70,
+        "stableSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+        "controls": {
+          "enabled": true,
+          "bundleChecked": true
+        },
+        "scope": "Static Web entry and complete inventories, no renderer",
+        "edge": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    }
+  ]
+}
