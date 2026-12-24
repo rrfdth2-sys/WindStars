@@ -1,0 +1,60 @@
+M03 Mirror North native session
+Original candidate parent 6b47a8afd78a9e35107bb4ee11461132301ed4df
+Public source fixture before new code: 398 matching Git blobs, manifest SHA256 cd7afbb70ecab450bcdd12e79d19eaf1cf72b45021915dc6f0a23c90b6de9045
+PRIOR_CREEKWIND_REVERSE_CHECK_PASS
+WINDOWS_TYPECHECK_PASS
+PUBLIC_TYPECHECK_PASS
+
+First independent worlds. HOLD. Native harness SHA256 5a65267ff6d0607732c1ac4e7f860328a6dd9b7d63da628687219cd5869519c2
+using deprecated parameters for the initialization function; pass a single object instead
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'eb61c7924bc88e5de3a6d19245bb28e821efb9c07dd84d4867e6fa2037a0a33a'
+- '9691720da0b3e9a9f805733dc9c67caf9b07a18c240b1fffa43edb0a881a7f74'
+
+    at ./tests/m03-mirror-north-native.local.mjs:153:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'eb61c7924bc88e5de3a6d19245bb28e821efb9c07dd84d4867e6fa2037a0a33a',
+  expected: '9691720da0b3e9a9f805733dc9c67caf9b07a18c240b1fffa43edb0a881a7f74',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0
+Diagnostic control run
+using deprecated parameters for the initialization function; pass a single object instead
+off a528e644d eb61c7924 true 0 []
+off 9d93c986b 9691720da true 1700 [
+  2102, 2110, 2134,
+  2142, 2294, 2302,
+  2310, 2318, 2326,
+  2334
+]
+on 9d93c986b 9691720da true 1700 [
+  2102, 2110, 2134,
+  2142, 2294, 2302,
+  2310, 2318, 2326,
+  2334
+]
+on+inspect 9d93c986b 9691720da true 1700 [
+  2102, 2110, 2134,
+  2142, 2294, 2302,
+  2310, 2318, 2326,
+  2334
+]
+
+Final paired runs with cold control retained
+using deprecated parameters for the initialization function; pass a single object instead
+{"status":"PASS_MIRROR_NORTH_NATIVE_CONTROL_PAIRS","gate":12,"cases":[[1836,6,1.9007817378259273],[1539,6,1.9007817378259273]],"geometry":[{"lod":"near","draws":2,"triangles":568,"instances":2,"bufferBytes":50240,"lights":0,"materialCount":1,"islands":29,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":13},{"lod":"middle","draws":2,"triangles":240,"instances":2,"bufferBytes":20000,"lights":0,"materialCount":1,"islands":13,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":5}],"train":1.5883640749128887}
+public PASS_MIRROR_NORTH_NATIVE_CONTROL_PAIRS [ [ 1843, 6, 1.9011137608268687 ], [ 1546, 6, 1.9011137608268687 ] ]
+Creekwind unchanged windows 0d08f81d5d6cb20d4c20378eb17bb4bf58828a112d0e6810fdcba852e20fefa1 2823 1.2359107559500133
+Creekwind unchanged public db7d7e7bb88b4ae415b2848b337fccf64fa060acf462b279ee11170f7e0b5722 2858 1.2359107559500133
+
+Scope: no browser, device, map update, actual star collection or live rail authority.

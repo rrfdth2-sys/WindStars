@@ -192,6 +192,13 @@ async function boot() {
   const optics=diveOptics(scene,sky);
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
+  const mirrorNorthArc = import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_NORTH === "1" &&
+    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
+    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+    ? (await import("./cartography/m03-mirror-north.local")).createMirrorNorth(scene, phys, canvas, waters)
+    : undefined;
   if(world.cavern.artsReady)await world.cavern.artsReady;
   batch(scene);
   const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
@@ -1168,6 +1175,7 @@ async function boot() {
         pos.distanceToSquared(camera.position) <
         (range * (quality === 0 ? 1 : 1.7)) ** 2;
     const ridingLayer=shaftLayer(),underground = ridingLayer?ridingLayer!=="L0":!!depthRegion(p);
+    mirrorNorthArc?.(p, camera, quality, underground);
     // The decorative far-mountain skirts extend down to -24 m at the NW vault.
     range.forEach(
       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
