@@ -61,6 +61,31 @@ function pier(near:boolean) {
   return b.finish();
 }
 
+// These three inlays are convex. A closed triangle fan on either face and
+// a narrow rim also close the diameter of each half moon. This avoids
+// pulling a general-purpose extrusion and triangulator into the Web build.
+function phase(side:number) {
+  const n = side ? 9 : 12;
+  const vertices:number[] = [];
+  for (const z of [-.063,.063]) for (let i=0;i<n;i++) {
+    const a = (side===1 ? .5 : -.5)*Math.PI + i*Math.PI/(side ? 8 : 6);
+    vertices.push(.043*Math.cos(a),.043*Math.sin(a),z);
+  }
+  const index:number[] = [];
+  for (let i=1;i<n-1;i++) index.push(0,i+1,i, n,n+i,n+i+1);
+  for (let i=0;i<n;i++) {
+    const j = (i+1)%n;
+    index.push(n+i,i,j, n+i,j,n+j);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+  g.setIndex(index);
+  const flat = g.toNonIndexed();
+  g.dispose();
+  flat.computeVertexNormals();
+  return flat;
+}
+
 function sight(near:boolean) {
   const b = batch();
   // Through mortises. Both open ends of the arc terminate inside the shoes.
@@ -72,14 +97,8 @@ function sight(near:boolean) {
   if (near) {
     b.bar(1.182,.036,.172,0,.827,ink.slate);
     for (const i of [-1,0,1]) {
-      const shape = new T.Shape();
-      const a = i === 1 ? Math.PI/2 : -Math.PI/2;
-      shape.absarc(0,0,.043,a,a+(i===0?2:1)*Math.PI,false);
-      shape.closePath();
-      const disk = new T.ExtrudeGeometry(shape,{
-        depth:.126,bevelEnabled:false,curveSegments:i===0?6:4,
-      });
-      b.add(disk.translate(.22*i,.747,-.063), i ? ink.pale : ink.amber);
+      const disk = phase(i);
+      b.add(disk.translate(.22*i,.747,0), i ? ink.pale : ink.amber);
     }
   }
   for (const k of near ? [1,2,3,4,5] : [3]) {

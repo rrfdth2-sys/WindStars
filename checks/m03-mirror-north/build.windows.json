@@ -1,0 +1,103 @@
+{
+  "status": "PASS_MIRROR_NORTH_UNIFIED_WEB_MATRIX",
+  "base": "ca8bba687e99947db3a4bcda15cc1014ed1df62b",
+  "files": {
+    "tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
+    "tools/m02-world-preview.mjs": "a7eaa8481c613c6032a6d16d0e200a9b1f07bdc30794cce1b3273b073b50c1e9",
+    "src/main.ts": "21afe995443c22c0390ef877df7c0e132e7f1f5ef62aae70200a880a960e62f1",
+    "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+    "src/cartography/m03-creekwind-fork.local.ts": "a5e1a6e0ad53df0ab033b435ea9269277df81107b01a1864deeecac079b22ade",
+    "tests/m03-mirror-north-build.local.mjs": "3c5435f5ec28a309b51deae605d372f5fada3b7e1a3fc1a2dc9506fece501f40",
+    "tests/m03-creekwind-host.local.mjs": "349fbb1cc463f90ddf57d790214ed9bb9dd4199662922e86349418ae1d1e6c95",
+    "vite.m02-world.config.ts": "710649e287fdb0edeac665d6741e40f2a9df7131561a7c23ee46f90f13a7fd30",
+    "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "c03": true,
+  "observer": true,
+  "variant": "windows",
+  "baseSHA256": "a3ef9af13a3daf01cf32dda838533be6eee28ea2a12a90b2c3a3b8b50875ca2c",
+  "node": "v24.14.0",
+  "pin": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+  },
+  "runs": {
+    "default": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false
+    },
+    "off": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false
+    },
+    "creek": {
+      "files": 94,
+      "bytes": 27953423,
+      "sha256": "0b268dd1704d22b72ee719960f379fed2aad12db8d0cfd8c694c95932aa47817",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": {
+        "name": "assets/m03-creekwind-fork.local-BZPdeEj4.js",
+        "bytes": 5653,
+        "sha256": "7a2ad2773abf250b158978e255e71625dcc0890832df45b3f0aae889ca260ae5"
+      },
+      "originalReceiptSHA256": "57d918f6942bf52137ae975a4e393dbf56b38146dc2d42828999b9b7faffc6ca",
+      "closedReturnAuthorized": false
+    },
+    "north": {
+      "files": 94,
+      "bytes": 27952261,
+      "sha256": "6c5dcd60f686eb833266de995efd9a54587c82a5e5d84cfaac10246cfe5d6984",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": {
+        "name": "assets/m03-mirror-north.local-nDpIMnq_.js",
+        "bytes": 4506,
+        "sha256": "5b98b647e6e0154c632b6fcedad01597a970a9d6e0f2055d7f55b06271dc853e"
+      },
+      "fork": null,
+      "originalReceiptSHA256": "f49afd792aa6cacea67c338699164370f4085bd3339ddc7d24bf3d29df643b36",
+      "closedReturnAuthorized": false
+    },
+    "both": {
+      "files": 95,
+      "bytes": 27958188,
+      "sha256": "e7e001134c2d0c9b7d9d532e0daee5a5140647a73c13134afc6be3b4ee887409",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": {
+        "name": "assets/m03-mirror-north.local-nDpIMnq_.js",
+        "bytes": 4506,
+        "sha256": "5b98b647e6e0154c632b6fcedad01597a970a9d6e0f2055d7f55b06271dc853e"
+      },
+      "fork": {
+        "name": "assets/m03-creekwind-fork.local-ktc-Z2GG.js",
+        "bytes": 5653,
+        "sha256": "aea06f97b04d59f35c92f5388398145fe610c2c8b66cdd21e88f15e803c81922"
+      },
+      "originalReceiptSHA256": "2b5e48fc54e5c31e6948c47ee9b8bb9d9b8c640e7383795e6dfb2f1af66a633d",
+      "closedReturnAuthorized": false
+    }
+  },
+  "deltaBytes": {
+    "north": 4771,
+    "bothOverCreek": 4765
+  },
+  "scope": "Production Web build and full inventory only",
+  "browser": "NOT RUN",
+  "device": "NOT RUN",
+  "signing": "NOT RUN",
+  "android": "NOT RUN"
+}

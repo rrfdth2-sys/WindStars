@@ -1,0 +1,78 @@
+M03 mirror north lighter inlays. node node_modules/typescript/bin/tsc --noEmit --incremental false then node tests/m03-mirror-north-native.local.mjs with the respective survey and new output. Serial, isolated, no browser or Android.
+WINDOWS_TYPECHECK_PASS
+using deprecated parameters for the initialization function; pass a single object instead
+{"status":"PASS_MIRROR_NORTH_NATIVE_CONTROL_PAIRS","gate":12,"cases":[[1836,6,1.9007817378259273],[1539,6,1.9007817378259273]],"geometry":[{"lod":"near","draws":2,"triangles":568,"instances":2,"bufferBytes":50240,"lights":0,"materialCount":1,"islands":29,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":13},{"lod":"middle","draws":2,"triangles":240,"instances":2,"bufferBytes":20000,"lights":0,"materialCount":1,"islands":13,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":5}],"train":1.5883640749128887}
+PUBLIC_TYPECHECK_PASS
+using deprecated parameters for the initialization function; pass a single object instead
+{"status":"PASS_MIRROR_NORTH_NATIVE_CONTROL_PAIRS","gate":12,"cases":[[1843,6,1.9011137608268687],[1546,6,1.9011137608268687]],"geometry":[{"lod":"near","draws":2,"triangles":568,"instances":2,"bufferBytes":50240,"lights":0,"materialCount":1,"islands":29,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":13},{"lod":"middle","draws":2,"triangles":240,"instances":2,"bufferBytes":20000,"lights":0,"materialCount":1,"islands":13,"footings":2,"embedSamples":192,"minEmbedM":0.017862681396961122,"maxEmbedM":0.09213674450731268,"maxRadius":0.8417243984380584,"top":1.3539999723434448,"eitherFootConnected":true,"raisedSightUnattached":5}],"train":1.5883640749128887}
+Original and lighter runs checked against the same survey. Rail proofs, walk trajectories, physics and geometry counts matched. Actual shared Three binaries and variant byte deltas follow.
+{
+  "windows": {
+    "three": {
+      "default": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "off": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "creek": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "north": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "both": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      }
+    },
+    "deltaBytes": {
+      "north": 4771,
+      "bothOverCreek": 4765
+    },
+    "retainedNativeTracesAndStats": true
+  },
+  "public": {
+    "three": {
+      "default": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "off": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "creek": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "north": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      },
+      "both": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef"
+      }
+    },
+    "deltaBytes": {
+      "north": 4766,
+      "bothOverCreek": 4772
+    },
+    "retainedNativeTracesAndStats": true
+  }
+}
