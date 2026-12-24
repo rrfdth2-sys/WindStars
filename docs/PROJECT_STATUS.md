@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 04:21 P0-48 停车重复查询树优化（北京时间）
+
+- [07bea07](https://github.com/rrfdth2-sys/WindStars/blob/07bea07265017ce2501215f91a1a10dff2aed8e2/checks/p0-local-20261224/48-park/README.zh-CN.md) 已提交脱敏报告及逐帧证据并回读。Windows RX 7700S Q1 1280×720 完整世界：停车 FPS 6.497→9.907（+52.5%），P95 166.9→116.9 ms，查询树重建 240→4；步行 22.908→25.058 FPS、P95 83.4→66.8 ms，但步行未触发候选，差值不归因。实际乘降、双挡架、8 合成旧键、碰撞失效 PASS；动力行驶、实际升降、同帧像素、长期稳定性、Android NOT RUN，稳定推广 HOLD。候选开关 VITE_WS_PRIVATE_P0_PARK48=1（默认 OFF），P0-35/37 保留，冻结和 NO-GO 不动，未发 APK。
+
 ## 2026-12-25 · 04:10 P0-47 主画面与反射实例缓存（北京时间）
 
 - [39db5c0](https://github.com/rrfdth2-sys/WindStars/blob/39db5c01f804d2142341f759189996b72652934d/checks/p0-local-20261224/47-frame/README.zh-CN.md) 隔离报告已回读；草地步行每帧实例上传 6.83 MB→34.7 KB（−99.49%），两处主画面/反射零像素差。RX 7700S Q1 720p 实测草地静止 9.106→8.981、步行 9.150→9.232，地下步行 22.606→20.962，乘车停车 5.905→6.326 FPS；草地步行 P95 133.5→166.7 ms，连续接地 HOLD，乘降、挡架、输入和旧档 PASS。整体 HOLD，候选默认 OFF，P0-35/37 不变；停车模拟 139–151 ms/帧，含乘降窗口 328–331 次显式查询树重建为下一优先热点。Android NOT RUN，未发 APK，冻结保留。
