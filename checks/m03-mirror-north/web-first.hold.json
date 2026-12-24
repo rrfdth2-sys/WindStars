@@ -1,0 +1,117 @@
+{
+  "status": "HOLD_WEB_BYTE_DELTA",
+  "variant": "windows",
+  "source": "ea0f55b2e17482904a7a83a3037dd5e4390af780",
+  "script": "tests/m03-mirror-north-build.local.mjs",
+  "sha256": "3c5435f5ec28a309b51deae605d372f5fada3b7e1a3fc1a2dc9506fece501f40",
+  "exitCode": 1,
+  "reason": "assert(n>0&&n<12000)",
+  "runs": {
+    "default": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false,
+      "three": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef",
+        "extrudeGeometry": false,
+        "shapeUtils": false
+      }
+    },
+    "off": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false,
+      "three": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef",
+        "extrudeGeometry": false,
+        "shapeUtils": false
+      }
+    },
+    "creek": {
+      "files": 94,
+      "bytes": 27953423,
+      "sha256": "0b268dd1704d22b72ee719960f379fed2aad12db8d0cfd8c694c95932aa47817",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": {
+        "name": "assets/m03-creekwind-fork.local-BZPdeEj4.js",
+        "bytes": 5653,
+        "sha256": "7a2ad2773abf250b158978e255e71625dcc0890832df45b3f0aae889ca260ae5"
+      },
+      "originalReceiptSHA256": "57d918f6942bf52137ae975a4e393dbf56b38146dc2d42828999b9b7faffc6ca",
+      "closedReturnAuthorized": false,
+      "three": {
+        "name": "three-CpCzPNo3.js",
+        "bytes": 707127,
+        "sha256": "504cd21508c54323d9acf5d08e8555df87fd1c30956d0d5fcac85d256c44beef",
+        "extrudeGeometry": false,
+        "shapeUtils": false
+      }
+    },
+    "north": {
+      "files": 94,
+      "bytes": 27969513,
+      "sha256": "4e8fc465a5c9e91160b2cb1aca3e746608b37831c6ddd2db371673066dcacce1",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": {
+        "name": "assets/m03-mirror-north.local-DZmsFYYd.js",
+        "bytes": 4236,
+        "sha256": "e554e607579db218488412e1c2df687fb70b90646ff09fd8b4ae56ebbe56689b"
+      },
+      "fork": null,
+      "originalReceiptSHA256": "5019022383d66dbbf8500ebeb055ae24e1f236708be1699569f38b5d32b22ffd",
+      "closedReturnAuthorized": false,
+      "three": {
+        "name": "three-BP5DIp0t.js",
+        "bytes": 724649,
+        "sha256": "b99f7b311d02d7b7bd1cd208631bf2aaf7c784dbd60bda876793a88ffb56559f",
+        "extrudeGeometry": true,
+        "shapeUtils": true
+      }
+    },
+    "both": {
+      "files": 95,
+      "bytes": 27975440,
+      "sha256": "e684963f996e09a128024e8cad63039b485fbc85a95e45934b38501c580e0da3",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": {
+        "name": "assets/m03-mirror-north.local-DZmsFYYd.js",
+        "bytes": 4236,
+        "sha256": "e554e607579db218488412e1c2df687fb70b90646ff09fd8b4ae56ebbe56689b"
+      },
+      "fork": {
+        "name": "assets/m03-creekwind-fork.local-B99rScdV.js",
+        "bytes": 5653,
+        "sha256": "4af86d96a156b92cc480081f943ee8a0235f266349807f8c042b9aebc0a7e71a"
+      },
+      "originalReceiptSHA256": "356204fe703663e6fcb4df82a5a634bc7e36fa26a1e30d35ded5e95d4557f4f9",
+      "closedReturnAuthorized": false,
+      "three": {
+        "name": "three-BP5DIp0t.js",
+        "bytes": 724649,
+        "sha256": "b99f7b311d02d7b7bd1cd208631bf2aaf7c784dbd60bda876793a88ffb56559f",
+        "extrudeGeometry": true,
+        "shapeUtils": true
+      }
+    }
+  },
+  "northDelta": 22023,
+  "bothOverCreek": 22017,
+  "threeDelta": 17522,
+  "browser": "NOT RUN",
+  "android": "NOT RUN"
+}
