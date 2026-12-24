@@ -28,6 +28,7 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 [旧翼与新翼同姿态比较](flight-detail.jpg) · [原操作对照](flight-comparison.jpg) · [翼面与翼骨](wing-shape.jpg) · [五层无传送往返](world-circuit.jpg) · [野外实战、攀爬和水域](world-trials.jpg)
 
+- [R23.1 APK 离线画面](packaged-world.jpg)及[两次加载记录](logs/offline-r23p1.txt)。五层均能进入，重启后恢复流芳花园，旧存档槽保持原值。栖灯谷初始镜头太近，空岛起点的地标会遮到角色，走开或转动镜头可继续探索。
 - [连续飞行](logs/field-film.txt)录自 R23，开启无限翼力。逐个绘制 323 张 844 × 390 横屏游戏帧，仅在画面上方增加说明。按 30 Hz 模拟时间[编码](logs/encode.txt)，[回下载](logs/downloads-film.txt)后校验 SHA-256。水面在角色与镜头先后入水、出水时短暂遮挡。
 - [R23.1 高空和地下读数](logs/field-altitude.txt)使用正常翼力。观星岛西飞越过山脊，进入滑翔，再发动坠剑。实际落差 124.16 米，剑尖先接触地形，14 个物理步后双脚落地。在折光大矿厅往上飞，贴顶时角尖和翼面分别剩下 12.5 和 17.8 厘米的空间。
 - [小屏、缆车和山脊](logs/panel-ridge.txt)在 4 种手机横屏尺寸确认按钮可用。缆车行进时试验点禁用，到站下车可继续行走。在越过山脊之前提前坠剑，下降 85.89 米落在陡坡，未强制固定剑尖。

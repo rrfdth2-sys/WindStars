@@ -45,6 +45,20 @@ const plans = {
     ["submerged", "下潜穿过石幕"],
     ["surface", "浮出暗河"],
   ],
+  offline: [
+    "全图包离线试验",
+    "APK 内置资源   /   Chromium 触屏模拟",
+    ["play", "从风语草原启动"],
+    ["selector", "16 个可选起点"],
+    ["powered", "展开风之翼"],
+    ["glide", "切换滑翔"],
+    ["village", "L0   栖灯谷"],
+    ["prism", "L−1   折光大矿厅"],
+    ["river", "L−2   琉璃暗河"],
+    ["lift", "L+1   听云索道"],
+    ["atlas", "L+2   地图与层级"],
+    ["reload", "重载后恢复流芳花园"],
+  ],
   altitude: [
     "空岛坠剑与矿厅收翼",
     "触屏操作   /   正常翼力，分两处实测",
@@ -60,8 +74,9 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs circuit|flight|field|altitude path output.jpg",
+  "node gallery.mjs circuit|flight|field|altitude|offline path output.jpg",
 );
+if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
 const text = (value, size, x, y, color, when = "") =>
   "drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:fontsize=" +
@@ -87,7 +102,15 @@ for (const [i, [, name]] of frames.entries()) {
 filters.push(
   "tile=2x" + frames.length / 2 + ":padding=8:margin=8:color=0x081f31",
   "pad=iw:ih+86:0:86:color=0x081f31",
-  text(kind === "altitude" ? "WindStars    /    R23.1" : "WindStars    /    R23", 24, 26, 35, "82e2ee"),
+  text(
+    "WindStars    /    " +
+      (process.argv[5] ??
+        (["altitude", "offline"].includes(kind) ? "R23.1" : "R23")),
+    24,
+    26,
+    35,
+    "82e2ee",
+  ),
   text(title, 32, 304, 29, "ffe7ac"),
   text(sub, 22, "w-tw-27", 36, "c1d6e2"),
 );

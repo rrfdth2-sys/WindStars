@@ -840,3 +840,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [连续飞行](checks/c03-liyue-r23/logs/field-film.txt)使用 R23 原游戏 844 × 390 触屏模拟，开启无限翼力。323 帧均不同，H.264 解码核对 323 帧，按 30 Hz 模拟时间播放 10.77 秒。画面未裁掉摇杆和按钮，保留入水、上浮时的短暂遮挡。
 - [交接复验](checks/c03-liyue-r23/logs/panel-ridge.txt)通过。844 × 390 滚动余量从 9 像素降为 0，568 × 320 可滚到最后的观星岛。移动缆车保持支撑到终点。高空提前坠剑时在陡坡降落，不强制插剑。
 - 从 checks/c03-liyue-r23/encode.sh、tests/c03-field.mjs 和 tests/c03-apk-boot.mjs 恢复。R23.1 包内草原、版本及菜单已通过，继续复测离线五层存档及水面镜头。未验 Android 真机。
+
+### C03 R23.1 · 二次离线启动与各层首帧检查
+- 接续 df4dbad。R23.1 通过[APK 内置资源的两次启动](checks/c03-liyue-r23/logs/offline-r23p1.txt)和[画面检查](checks/c03-liyue-r23/packaged-world.jpg)。在 Chromium 模拟的离线 WebView 来源下从草原起飞、滑翔，切到谷地、矿厅、暗河、山腰、花园，查看地图。重载恢复 windstars.base.network.iris（L+2），原存档槽未变化，无包外资源请求或页面异常。未实测 Android 设备。
+- 逐图检查发现选栖灯谷后镜头太近，花园、天台、观星岛初始位置与发光地标重叠。R23.1 体验包可转动镜头或往前走开。下一步移开试验落点并复核视线，不改地图、锚点和存档协议。入口 src/practice/field.ts，截图脚本 checks/c03-liyue-r23/gallery.mjs。
