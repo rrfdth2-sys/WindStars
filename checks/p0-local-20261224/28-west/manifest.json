@@ -1,0 +1,63 @@
+{
+  "stage": "P0-28",
+  "parent": "b9a83deabfb425a514a781f0cc96cc7a87d8f924",
+  "base": "P0-24 private candidate as tested in 27, with pinned prior changes",
+  "scopeM": [
+    460,
+    560
+  ],
+  "totalScopeM": [
+    360,
+    560
+  ],
+  "default": "OFF",
+  "tsc": "PASS",
+  "gitApplyCheck": "PASS",
+  "changed": {
+    "src/world/sealed-cells.ts": {
+      "before": "5c83b9afb962c424d74e4d7cb6c67a41f3a29a4ddb7f1f32cb73b328af6913ce",
+      "after": "b94712b615f63e8eca0de480f1d8f30eba72371fe7bbc46867f391ff11013bad"
+    },
+    "src/world/p0-bend-window.ts": {
+      "before": null,
+      "after": "fe3c3ede6f4b171104f281dbbf9528198067030493a603b13385cd1a4c872cd4"
+    },
+    "studio/forge/p0-north-bend.ts": {
+      "before": "98afb63405c9a3ff842a6c691f2830eb4d51ece0c5a88f61e329ed79cf81d789",
+      "after": "a6f1ccf056f353064282cb123e5bc1c5d160ead2ed608e8b804d06c2bb10b48a"
+    },
+    "tests/p0-adjacent.mjs": {
+      "before": null,
+      "after": "10d0c9f5eb5ce0ff7ba420ef88f69943f4befe7bda2375d0f1d7a4ab2f3c3a1d"
+    },
+    "tests/p0-100-lib.mjs": {
+      "before": "e4618ca2ad834298db76c0db53622bfba1938b02a9e3e601447c56e63db85eb5",
+      "after": "f19910f74851480f018ab86f074d6e54dc11160b7814a9e7fc34d77681b48d8a"
+    }
+  },
+  "unchanged": {
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+    "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+    "src/cartography/m02-forge-co-install-recovery.local.ts": "541bf4bbdba99f87bb0cecb04c7376fd75935c75f2564381a698608f32b18e99",
+    "studio/forge/m02-underground-batch.ts": "7decaf98e61756a7af2366072a3ea32dcecda5ba0d57604ba76814350e4c3bfa",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/main.ts": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86"
+  },
+  "files": {
+    "bend.json": "f1d4030812ac3143f942d35c35ff76a35db904f0bad29a7f0af6030023c4cf83",
+    "contact.json": "ff286726f5a41845fec0e21dfa86bed6b3d0bdbe0f87b1ef46144a122586a08f",
+    "delta-from-24.patch": "54bb9ed3ea41350da749740792ee29f8e8aad8bc6c54642e34db556e2d7a96bd",
+    "p0-adjacent.mjs": "10d0c9f5eb5ce0ff7ba420ef88f69943f4befe7bda2375d0f1d7a4ab2f3c3a1d",
+    "p0-contact-static.mjs": "5e5f1f308f627f05bd2e53e56f8f83f74ade5542afdd327b70e50487e57666b9",
+    "p0-west-survey.mjs": "e25fbb0edd642c715af84f491a8457be9fb7c464215a79215ff80268447020e1",
+    "review.mjs": "6db16999b8c39ba9132b8b7b2924bd97baff7b924c9fbbe0355884b337fa9ec3",
+    "survey.json": "95df7232e4ace1ff58b4db81b6cf051c9466134942f448146ca2e5c7fa85cf1f",
+    "test-loader.patch": "e41108f553c3d245c7b0ff1dde52ca915f73bda1cfa84ef6f89dc0aa81f5cc58",
+    "west.json": "761864a3a5e8176bd8165282e725c86289e0de5808e79ec733acdeb36e8770ec"
+  }
+}

@@ -1,0 +1,86 @@
+diff --git a/src/world/p0-bend-window.ts b/src/world/p0-bend-window.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-bend-window.ts
+@@ -0,0 +1,9 @@
++// Pinned private engineering intervals. No service, visual or save configuration.
++const extend = import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100 === "1" &&
++  import.meta.env.VITE_WS_PRIVATE_P0_FORGE_WEST === "1";
++export const forgeBend = Object.freeze({
++  start:360, join:460, end:extend ? 560 : 460,
++  edges:extend ? 5 : 3, meshes:extend ? 112 : 47,
++  boxes:extend ? 3896 : 1948, bolts:extend ? 1288 : 644, kept:extend ? 1406 : 703,
++});
++export const forgeBendStock = 52211 - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes;
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {forgeBend,forgeBendStock} from "./p0-bend-window";
+ import {dockSweep} from "./dock-sweep";
+ import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+@@ -51,9 +52,9 @@
+ export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared) {
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+-  if (shared && (import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" || shared.size!==47 || owned.length!==49666))
+-    throw Error("Mismatch in private 100 m Forge roster");
+-  if (pending.has(world) || owned.length !== (shared?49666:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
++  if (shared && (import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
++    throw Error("Mismatch in private Forge bend roster");
++  if (pending.has(world) || owned.length !== (shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+   // sweeps, permanent wakes and native all-solid query tree unchanged.
+diff --git a/studio/forge/p0-north-bend.ts b/studio/forge/p0-north-bend.ts
+--- a/studio/forge/p0-north-bend.ts
++++ b/studio/forge/p0-north-bend.ts
+@@ -1,4 +1,5 @@
+ // Private, measured north-bend experiment only. Never a service or a turnout.
++import {forgeBend as plan} from "../../src/world/p0-bend-window";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+ import {prepareReturnMeshes} from "../../src/cartography/m02-return-shared-mesh";
+@@ -17,7 +18,7 @@
+     line.id!=="m02.forge.recovered.closed-survey")return;
+  const lane=line.routes.main;
+  if(Math.abs(lane.lengthM-1040.450733282509)>1e-7||line.gaugeM!==1.06)throw Error("Unpinned Forge pilot");
+- const edges=new Map(lane.edges.filter(e=>e.s1>360&&e.s0<460).map(e=>[e.id,{e,beam:0,tie:0}]));
++ const edges=new Map(lane.edges.filter(e=>e.s1>plan.start&&e.s0<plan.end).map(e=>[e.id,{e,beam:0,tie:0}]));
+  const groups=new Map<string,Batch>(),meshBounds=new Map<number,Span>();
+  const v=new T.Vector3(),m=new T.Matrix4(),geo=new T.BoxGeometry(1,1,1);
+  // Keep the same twelve faces and winding as the surface method. Index
+@@ -35,7 +36,7 @@
+   // and two bed pieces per beam interval, seven pieces per sleeper.
+   const s=e.s0+(p.kind==="tie" ? .22+.62*Math.floor(row.tie++/7):
+     (Math.floor(row.beam++/8)+.5)*e.lengthM/n);
+-  if(s<360||s>=460)return false;
++  if(s<plan.start||s>=plan.end)return false;
+   const steel=p.kind==="steel";
+   if(steel&&p.color===0xc1d4d3||p.kind==="tie"&&(p.color===0x71564a||p.color===0x7c6152)){kept++;return false}
+   if(p.kind==="tie"&&p.color===0x948b70){
+@@ -48,7 +49,10 @@
+   if(p.kind==="tie"&&p.color===0x3e5155)plate=p;
+   else if(!steel&&p.kind!=="bed")throw Error("Unknown pilot source");
+   const center=p.position.toArray().map(Math.fround);
+-  const key=center.map(x=>Math.floor(x/6)).join(","),id=key+"/"+Number(steel);
++  // Keep the original north batches intact. Additional batches may not bridge
++  // source edges, the 460 m join, the work-package boundary or physical cells.
++  const key=center.map(x=>Math.floor(x/6)).join(",");
++  const id=(s<plan.join?"":"west/"+p.id+"/")+key+"/"+Number(steel);
+   let g=groups.get(id);
+   if(!g){
+    g={key,steel,min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity],positions:[],indices:[],boxes:0};
+@@ -65,7 +69,7 @@
+   boxes++;g.boxes++;return true;
+  }
+  function finish(world:R.World,steel:Set<number>){
+-  if(edges.size!==3||groups.size!==47||bolts!==644||boxes!==1948||kept!==703)
++  if(edges.size!==plan.edges||groups.size!==plan.meshes||bolts!==plan.bolts||boxes!==plan.boxes||kept!==plan.kept)
+    throw Error("North bend source drift");
+   const rows=[...groups.values()];
+   const verified=prepareReturnMeshes(rows.map(({positions,indices},i)=>({id:"p0.bend."+i,positions,indices,color:0})));

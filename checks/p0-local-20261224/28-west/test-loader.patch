@@ -1,0 +1,20 @@
+diff --git a/tests/p0-100-lib.mjs b/tests/p0-100-lib.mjs
+--- a/tests/p0-100-lib.mjs
++++ b/tests/p0-100-lib.mjs
+@@ -11,14 +11,14 @@
+ export const sealed=[data("bluedepth-west-trunk.candidate"),data("bluedepth-northwest-arc.candidate")];
+ export const id="m02.forge.recovered.closed-survey",V=T.Vector3;
+ export const put=(p,obj)=>writeFileSync("checks/p0/"+p+".json",JSON.stringify(obj,null,2)+"\n",{flag:"wx"});
+-export async function open(trial=false){
++export async function open(trial=false,extend=false){
+  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js");
+  const district=resolve("../../inputs/field-habitat-v1/districts.json");
+  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
+   cacheDir:resolve("checks/p0/work/forge100"+(+trial)),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+   optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
+   define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
+-   ...Object.fromEntries(["M02_UNIFIED","RECOVERY_SEALED_FORGE","PRIVATE_FORGE_VISUAL_TILES","PRIVATE_P0_FINE_SEALED","PRIVATE_P0_SEALED_CELLS","PRIVATE_P0_LOCAL_INDEX","PRIVATE_P0_SOLVER_REGIONS","PRIVATE_P0_DOCK_SWEEP","PRIVATE_P0_DOCK_LEAVES","PRIVATE_P0_LOCAL_RAYS",...(trial?["PRIVATE_P0_FORGE_100"]:[])].map(f=>["import.meta.env.VITE_WS_"+f,'"1"']))},
++   ...Object.fromEntries(["M02_UNIFIED","RECOVERY_SEALED_FORGE","PRIVATE_FORGE_VISUAL_TILES","PRIVATE_P0_FINE_SEALED","PRIVATE_P0_SEALED_CELLS","PRIVATE_P0_LOCAL_INDEX","PRIVATE_P0_SOLVER_REGIONS","PRIVATE_P0_DOCK_SWEEP","PRIVATE_P0_DOCK_LEAVES","PRIVATE_P0_LOCAL_RAYS",...(trial?["PRIVATE_P0_FORGE_100"]:[]),...(extend?["PRIVATE_P0_FORGE_WEST"]:[])].map(f=>["import.meta.env.VITE_WS_"+f,'"1"']))},
+   plugins:[{name:"pinned-district",enforce:"pre",resolveId(i,src){return i==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null}}]});
+  const load=f=>v.ssrLoadModule("/src/cartography/"+f+".ts");
+  const R=(await v.ssrLoadModule(es)).default;await R.init();assert.equal(R.version(),"0.17.3");

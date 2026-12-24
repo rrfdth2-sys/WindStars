@@ -1,0 +1,323 @@
+{
+  "sample": "PASS",
+  "fullRelease": "HOLD",
+  "gates": {
+    "count": "PASS",
+    "mesh": "PASS",
+    "visualInstances": "PASS",
+    "walk": "PASS",
+    "transient": "PASS",
+    "stockBogieAndBraking": "PASS",
+    "sealed": "PASS",
+    "restore": "PASS"
+  },
+  "base": {
+    "registeredWest": 5017,
+    "registeredForge": 49666,
+    "coldWest": 0,
+    "coldForge": 2339,
+    "walk": [
+      {
+        "start": 459.4,
+        "travel": 1.4671266395839662,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [
+          1,
+          2
+        ],
+        "canStand": true,
+        "activeWest": 1072,
+        "activeForge": 3926,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 510.85,
+        "travel": 1.734931433847352,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 3494,
+        "activeForge": 6348,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 551.06,
+        "travel": 1.7300087658123866,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 4694,
+        "activeForge": 8233,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 559.38,
+        "travel": 1.5868075806065174,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 4694,
+        "activeForge": 8637,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      }
+    ],
+    "cart": [
+      {
+        "from": 457.8,
+        "brake": "brake",
+        "requestedAt": 460.3233109090315,
+        "peak": 2.447916223890805,
+        "end": 461.73618970062813,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 509.1,
+        "brake": "brake",
+        "requestedAt": 511.73335903267673,
+        "peak": 2.6519331505378667,
+        "end": 513.4414981163789,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 549.4,
+        "brake": "emergency",
+        "requestedAt": 552.0458592567292,
+        "peak": 2.5899556285521603,
+        "end": 552.7216393326177,
+        "stopSpeed": 0,
+        "stop": "EMERGENCY",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 557.6,
+        "brake": "brake",
+        "requestedAt": 560.3183086593209,
+        "peak": 2.5230136127758005,
+        "end": 561.7682748753936,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      }
+    ],
+    "stats": {
+      "wheel": 5936,
+      "maxError": 0.001361285686492908,
+      "minNormal": 0.9933262467384338,
+      "sweeps": 8525,
+      "overlaps": 8525,
+      "failures": []
+    },
+    "finish": {
+      "steps": 160,
+      "buffers": [
+        true,
+        true
+      ],
+      "fallback": "",
+      "predicted": 6,
+      "active": 8637,
+      "west": 4694
+    },
+    "bufferDistance": [
+      0.43999794125556946,
+      0.44000062346458435
+    ],
+    "recovered": [
+      "meadow"
+    ],
+    "rejected": 10
+  },
+  "candidate": {
+    "registeredWest": 2490,
+    "registeredForge": 47139,
+    "coldWest": 0,
+    "coldForge": 2339,
+    "walk": [
+      {
+        "start": 459.4,
+        "travel": 1.4671266395839662,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [
+          1,
+          2
+        ],
+        "canStand": true,
+        "activeWest": 523,
+        "activeForge": 3377,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 510.85,
+        "travel": 1.734931433847352,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 1718,
+        "activeForge": 4572,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 551.06,
+        "travel": 1.7300087658123866,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 2325,
+        "activeForge": 5864,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      {
+        "start": 559.38,
+        "travel": 1.5868075806065174,
+        "ground": 40,
+        "wall": 0,
+        "overlapSteps": [],
+        "canStand": true,
+        "activeWest": 2325,
+        "activeForge": 6268,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ]
+      }
+    ],
+    "cart": [
+      {
+        "from": 457.8,
+        "brake": "brake",
+        "requestedAt": 460.3233109090315,
+        "peak": 2.447916223890805,
+        "end": 461.73618970062813,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 509.1,
+        "brake": "brake",
+        "requestedAt": 511.73335903267673,
+        "peak": 2.6519331505378667,
+        "end": 513.4414981163789,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 549.4,
+        "brake": "emergency",
+        "requestedAt": 552.0458592567292,
+        "peak": 2.5899556285521603,
+        "end": 552.7216393326177,
+        "stopSpeed": 0,
+        "stop": "EMERGENCY",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      },
+      {
+        "from": 557.6,
+        "brake": "brake",
+        "requestedAt": 560.3183086593209,
+        "peak": 2.5230136127758005,
+        "end": 561.7682748753936,
+        "stopSpeed": 0,
+        "stop": "BRAKE",
+        "blocked": null,
+        "deniedSiding": true,
+        "interventions": 0
+      }
+    ],
+    "stats": {
+      "wheel": 5936,
+      "maxError": 0.001361285686492908,
+      "minNormal": 0.9933262467384338,
+      "sweeps": 8525,
+      "overlaps": 8525,
+      "failures": []
+    },
+    "finish": {
+      "steps": 160,
+      "buffers": [
+        true,
+        true
+      ],
+      "fallback": "",
+      "predicted": 6,
+      "active": 6268,
+      "west": 2325
+    },
+    "bufferDistance": [
+      0.43999794125556946,
+      0.44000062346458435
+    ],
+    "recovered": [
+      "meadow"
+    ],
+    "rejected": 10
+  },
+  "pctReduction": {
+    "sample": 50.3687462627068,
+    "forge": 5.087987758224942,
+    "activeSampleAtEnd": 50.468683425649765,
+    "activeForgeAtEnd": 27.428505268032882
+  },
+  "liveMountWorldRail": "NOT RUN",
+  "stationInteraction": "NOT RUN",
+  "fullEntry": "NOT RUN",
+  "realSave": "NOT RUN",
+  "memory": "NOT RUN",
+  "FPS": "NOT RUN",
+  "android": "NOT RUN"
+}
