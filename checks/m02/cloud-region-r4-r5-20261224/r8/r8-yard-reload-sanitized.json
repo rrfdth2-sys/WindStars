@@ -1,0 +1,730 @@
+{
+  "status": "PASS_COMPOSITE_REAL_SEATED_RELOAD_YARD",
+  "assetManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "android": "NOT RUN",
+  "mode": "yard",
+  "keys": {
+    "windstars.save.2": true,
+    "wind-stars-v1": true,
+    "windstars.backup.pre2": true,
+    "windstars.backup.import": true,
+    "windstars.u01-g-copy-v2.windstars.save.2": true,
+    "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": true
+  },
+  "errors": [],
+  "networkFailures": [],
+  "rawSha256": "e613928fe213256600fe333c3777ceeb8e08596fc9954112b75146a48b121ad5",
+  "records": [
+    {
+      "label": "boot-new-model",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 25,
+        "queries": 8740,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 128.1000000089407,
+          "bodyCalls": 26,
+          "bodyVisits": 36764,
+          "queryMs": 17.40000006556511,
+          "queryCalls": 8740,
+          "controllerMs": 0.5000000149011612,
+          "controllerCalls": 25
+        }
+      },
+      "yard": {
+        "status": "wait",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": true,
+        "v": 0,
+        "s": 0,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.mine-store",
+          "moving": false,
+          "xyz": [
+            -62.79714780594309,
+            30.46589663921701,
+            -218.09337695705437
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": false,
+        "routeGrant": false,
+        "recovery": {
+          "landing": {
+            "feet": [
+              -62.47434616088867,
+              31.24023880004883,
+              -200.97354125976562
+            ],
+            "support": "m02.ridge-tide.exchange.board",
+            "gapM": 0.008341827392578133,
+            "normalY": 1,
+            "dry": true
+          }
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": false,
+          "bodyFixed": false,
+          "physicalPlate": false,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "player": [
+            -62.47434616088867,
+            31.24023880004883,
+            -200.97354125976562
+          ],
+          "grounded": true,
+          "bench": null,
+          "seat": {
+            "phase": "walk",
+            "revision": 0,
+            "capsule": true
+          },
+          "cabinFooting": false
+        }
+      },
+      "hero": {
+        "p": [
+          -62.47434616088867,
+          31.240337982177735,
+          -200.97354125976562
+        ],
+        "action": "idle",
+        "anim": "idle",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    },
+    {
+      "label": "summoned",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 799,
+        "queries": 359232,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 2804.4999997466803,
+          "bodyCalls": 800,
+          "bodyVisits": 1131200,
+          "queryMs": 613.6000003665686,
+          "queryCalls": 359232,
+          "controllerMs": 15.399999916553497,
+          "controllerCalls": 799
+        }
+      },
+      "yard": {
+        "status": "rider-confirmation",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": true,
+        "v": 0,
+        "s": 16.886921427193272,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.platform",
+          "moving": false,
+          "xyz": [
+            -64.99473715051691,
+            30.46589663921701,
+            -201.9418585758767
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": false,
+        "routeGrant": false,
+        "recovery": {
+          "landing": {
+            "feet": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "support": "m02.ridge-tide.exchange.board",
+            "gapM": 0.010195770263671883,
+            "normalY": 1,
+            "dry": true
+          }
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": false,
+          "bodyFixed": false,
+          "physicalPlate": false,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "player": [
+            -62.47434616088867,
+            31.242092742919922,
+            -200.97354125976562
+          ],
+          "grounded": true,
+          "bench": null,
+          "seat": {
+            "phase": "walk",
+            "revision": 0,
+            "capsule": true
+          },
+          "cabinFooting": false
+        }
+      },
+      "hero": {
+        "p": [
+          -62.47434616088867,
+          31.242092742919922,
+          -200.97354125976562
+        ],
+        "action": "idle",
+        "anim": "idle",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    },
+    {
+      "label": "ramp-open",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 829,
+        "queries": 367766,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 8,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 2884.2999998033047,
+          "bodyCalls": 830,
+          "bodyVisits": 1173620,
+          "queryMs": 625.5000005215406,
+          "queryCalls": 367766,
+          "controllerMs": 15.699999928474426,
+          "controllerCalls": 829
+        }
+      },
+      "yard": {
+        "status": "door-open",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": true,
+        "v": 0,
+        "s": 16.886921427193272,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.platform",
+          "moving": false,
+          "xyz": [
+            -64.99473715051691,
+            30.46589663921701,
+            -201.9418585758767
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": false,
+        "routeGrant": false,
+        "recovery": {
+          "landing": {
+            "feet": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "support": "m02.ridge-tide.exchange.board",
+            "gapM": 0.010195770263671883,
+            "normalY": 1,
+            "dry": true
+          }
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": true,
+          "bodyFixed": true,
+          "physicalPlate": true,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "edge": [
+            -63.68786783343631,
+            31.23189663921701,
+            -201.439770348497
+          ],
+          "sill": [
+            -64.41598073866693,
+            30.931896639217012,
+            -201.7195052180371
+          ],
+          "player": [
+            -62.47434616088867,
+            31.242092742919922,
+            -200.97354125976562
+          ],
+          "grounded": true,
+          "bench": {
+            "surface": [
+              -65.28522952481515,
+              31.371896639217013,
+              -201.18574665936197
+            ],
+            "stand": [
+              -65.04135818063199,
+              30.946896639217012,
+              -201.82051184569622
+            ],
+            "benchSupported": true,
+            "standSupported": true,
+            "standingClear": true,
+            "torsoClear": true
+          },
+          "seat": {
+            "phase": "walk",
+            "revision": 0,
+            "capsule": true
+          },
+          "cabinFooting": false
+        }
+      },
+      "hero": {
+        "p": [
+          -62.47434616088867,
+          31.242092742919922,
+          -200.97354125976562
+        ],
+        "action": "idle",
+        "anim": "idle",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    },
+    {
+      "label": "walk-in",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 1039,
+        "queries": 373416,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 8,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 3605.7999998927116,
+          "bodyCalls": 1040,
+          "bodyVisits": 1470560,
+          "queryMs": 652.5000004768372,
+          "queryCalls": 373416,
+          "controllerMs": 18.299999967217445,
+          "controllerCalls": 1039
+        }
+      },
+      "yard": {
+        "status": "door-open",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": false,
+        "v": 0,
+        "s": 16.886921427193272,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.platform",
+          "moving": false,
+          "xyz": [
+            -64.99473715051691,
+            30.46589663921701,
+            -201.9418585758767
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": false,
+        "routeGrant": false,
+        "recovery": {
+          "landing": null
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": true,
+          "bodyFixed": true,
+          "physicalPlate": true,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "edge": [
+            -63.68786783343631,
+            31.23189663921701,
+            -201.439770348497
+          ],
+          "sill": [
+            -64.41598073866693,
+            30.931896639217012,
+            -201.7195052180371
+          ],
+          "player": [
+            -64.76605224609375,
+            30.944046630859376,
+            -201.85357666015625
+          ],
+          "grounded": true,
+          "bench": {
+            "surface": [
+              -65.28522952481515,
+              31.371896639217013,
+              -201.18574665936197
+            ],
+            "stand": [
+              -65.04135818063199,
+              30.946896639217012,
+              -201.82051184569622
+            ],
+            "benchSupported": true,
+            "standSupported": true,
+            "standingClear": true,
+            "torsoClear": true
+          },
+          "seat": {
+            "phase": "walk",
+            "revision": 0,
+            "capsule": true
+          },
+          "cabinFooting": true
+        }
+      },
+      "hero": {
+        "p": [
+          -64.77789306640625,
+          30.943895950317383,
+          -201.85812377929688
+        ],
+        "action": "start",
+        "anim": "walk",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    },
+    {
+      "label": "seated-new-character",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 1093,
+        "queries": 374704,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 8,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 3791.8999999910593,
+          "bodyCalls": 1094,
+          "bodyVisits": 1546916,
+          "queryMs": 657.8000004887581,
+          "queryCalls": 374704,
+          "controllerMs": 18.799999967217445,
+          "controllerCalls": 1063
+        }
+      },
+      "yard": {
+        "status": "door-open",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": false,
+        "v": 0,
+        "s": 16.886921427193272,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.platform",
+          "moving": false,
+          "xyz": [
+            -64.99473715051691,
+            30.46589663921701,
+            -201.9418585758767
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": true,
+        "routeGrant": false,
+        "recovery": {
+          "landing": null
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": true,
+          "bodyFixed": true,
+          "physicalPlate": true,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "edge": [
+            -63.68786783343631,
+            31.23189663921701,
+            -201.439770348497
+          ],
+          "sill": [
+            -64.41598073866693,
+            30.931896639217012,
+            -201.7195052180371
+          ],
+          "player": [
+            -65.28522952481515,
+            30.923896639217013,
+            -201.18574665936197
+          ],
+          "grounded": true,
+          "bench": {
+            "surface": [
+              -65.28522952481515,
+              31.371896639217013,
+              -201.18574665936197
+            ],
+            "stand": [
+              -65.04135818063199,
+              30.946896639217012,
+              -201.82051184569622
+            ],
+            "benchSupported": true,
+            "standSupported": true,
+            "standingClear": true,
+            "torsoClear": true
+          },
+          "seat": {
+            "phase": "seated",
+            "revision": 1,
+            "capsule": false
+          },
+          "cabinFooting": false
+        }
+      },
+      "hero": {
+        "p": [
+          -65.28522952481515,
+          30.923896639217013,
+          -201.18574665936197
+        ],
+        "action": "idle",
+        "anim": "idle",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    },
+    {
+      "label": "seated-real-reload-safe-floor",
+      "cold": {
+        "armed": true,
+        "cold": true,
+        "checks": 80,
+        "queries": 27856,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 258.399999961257,
+          "bodyCalls": 81,
+          "bodyVisits": 114534,
+          "queryMs": 52.10000029206276,
+          "queryCalls": 27856,
+          "controllerMs": 0.7000000178813934,
+          "controllerCalls": 80
+        }
+      },
+      "yard": {
+        "status": "wait",
+        "originalStation": [
+          -62.4743463247186,
+          31.23189663921701,
+          -200.97354556593015
+        ],
+        "grounded": true,
+        "v": 0,
+        "s": 0,
+        "mine": {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.mine-store",
+          "moving": false,
+          "xyz": [
+            -62.79714780594309,
+            30.46589663921701,
+            -218.09337695705437
+          ]
+        },
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "occupiedAvatar": false,
+        "routeGrant": false,
+        "recovery": {
+          "landing": {
+            "feet": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "support": "m02.ridge-tide.exchange.board",
+            "gapM": 0.010195770263671883,
+            "normalY": 1,
+            "dry": true
+          }
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "dock": {
+          "open": false,
+          "bodyFixed": false,
+          "physicalPlate": false,
+          "serial": 6.98e-321,
+          "blockedRetraction": 0,
+          "player": [
+            -62.47434616088867,
+            31.242092742919922,
+            -200.97354125976562
+          ],
+          "grounded": true,
+          "bench": null,
+          "seat": {
+            "phase": "walk",
+            "revision": 0,
+            "capsule": true
+          },
+          "cabinFooting": false
+        }
+      },
+      "hero": {
+        "p": [
+          -62.47434616088867,
+          31.242092742919922,
+          -200.97354125976562
+        ],
+        "action": "idle",
+        "anim": "idle",
+        "grounded": true,
+        "bones": 65,
+        "courtSkills": true
+      }
+    }
+  ],
+  "afterReloadFloor": {
+    "feet": [
+      -62.47434616088867,
+      31.242092742919922,
+      -200.97354125976562
+    ],
+    "support": "m02.ridge-tide.exchange.board",
+    "gapM": 0.010195770263671883,
+    "normalY": 1,
+    "dry": true
+  },
+  "legacyBeforeAfterIdentical": true,
+  "parkUnchanged": true,
+  "otherVehiclesUnchanged": true
+}
