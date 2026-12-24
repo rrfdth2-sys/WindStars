@@ -1,0 +1,104 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index f26a12f907bfc1512c6f32ed7292d6b8630b7ba1..b7658d1a197a941cf013fbcaea991d8ccf171bc9 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -12,9 +12,10 @@ const [root,mode]=process.argv.slice(2);
+ const surveyMode=mode==="--landing-survey";
+ const waysideMode=surveyMode||mode==="--wayside"||mode==="--wayside-before";
+ const landingMode=waysideMode||mode==="--landing-before"||mode==="--landing";
+-const shaftMode=mode==="--shaft",coachMode=mode==="--coach"||mode==="--coach-loss";
+-assert(landingMode||[undefined,"--shaft","--coach","--coach-loss"].includes(mode));
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing|--wayside-before|--wayside|--landing-survey]");
++const cabinBefore=mode==="--cabin-before";
++const shaftMode=mode==="--shaft",coachMode=cabinBefore||mode==="--coach"||mode==="--coach-loss";
++assert(cabinBefore||landingMode||[undefined,"--shaft","--coach","--coach-loss"].includes(mode));
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--cabin-before|--shaft|--coach|--coach-loss|--landing-before|--landing|--wayside-before|--wayside|--landing-survey]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -267,6 +268,10 @@ const walk=target=>{
+  throw Error("No native footing at coach bench");
+ };
+ walk(plate.sill.clone().addScaledVector(outward,.4));
++if(cabinBefore){
++ const {before}=await import("./m02-r20-cabin-eye.local.mjs");
++ await before({actor,phys,rig,outward,receipt,probe,ticks,maxWalkStep});
++}else{
+ const bench=()=>rig.coachBenchReadback(phys.capsule);assert(bench()?.torsoClear);
+ walk(new T.Vector3(...bench().stand));
+ const game={p:actor,prev:actor.clone(),v:velocity,time:0};
+@@ -381,6 +386,7 @@ console.log(JSON.stringify({status:"PASS",mode,enabled,build:receipt.result,entr
+  maxBodyStepM:coach.evidence.maxStepM,maxRemapM:coach.evidence.maxRemapM,headChecks:coach.evidence.headChecks,
+  shapeChecks:coach.evidence.shapeChecks,originalBufferM:5.44,bufferErrorM,guardPartCount:guardParts.length,bufferUnchanged:true,mineUnchanged:true,publicRoute:false,
+  browser:"NOT RUN",android:"NOT RUN"},null,2));
++}
+ world.free();
+ }else if(shaftMode){
+ assert(enabled,"Use the active Web build for the loaded shaft check");
+diff --git a/tests/m02-r20-cabin-eye.local.mjs b/tests/m02-r20-cabin-eye.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e458f5e48422861c95e8152b8d2bdc021bb26a9a
+--- /dev/null
++++ b/tests/m02-r20-cabin-eye.local.mjs
+@@ -0,0 +1,61 @@
++// Run the production follow function without renderer boot. The closed coach
++// and movement come from the built R20 modules. All DOM/data stay in memory.
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {createHash} from "node:crypto";
++import * as T from "three";
++import ts from "typescript";
++
++export async function followProbe({phys,p,rail,cabin=false}){
++ const source=read("src/main.ts","utf8"),a=source.indexOf("  function follow(dt: number) {"),b=source.indexOf("\n  let acc = 0,",a);
++ assert(a>0&&b>a);
++ const original=source.slice(a,b),hash=createHash("sha256").update(original).digest("hex");
++ const body=original.replace(/import\.meta\.env\.([\w]+)/g,(_,key)=>{
++   assert(["VITE_WS_M02_RETURN_SAMPLE","VITE_WS_M02_NORTH_BORE","WS_PRIVATE_R20_CABIN_VIEW"].includes(key),key);
++   return JSON.stringify(key==="WS_PRIVATE_R20_CABIN_VIEW"&&cabin?"1":"0");
++ });
++ const src=`export function start(T,phys,p,rail){
++ const V=T.Vector3,{sin,cos}=Math,camera=new T.PerspectiveCamera(56,1,.07,950),free=new V();
++ const hero={root:{position:p}},world={inside:()=>true},lod={clearance:(o,d,m)=>m};
++ const game={motion:{spiral:{invert:0}},swim:false,fly:false,burst:0,shake:0},canvas={dataset:{}};
++ const input=()=>({checked:false}),depthRegion=()=>false,shaftLayer=()=>null;
++ let lens=false,distance=4.5,yaw=0,pitch=0,t=0,swimDrop=0,shoulder=0;
++ camera.layers.enable(1);
++ ${body}
++ return (y,x=0,aspect=16/9)=>{yaw=y;pitch=x;camera.aspect=aspect;camera.updateProjectionMatrix();
++   follow(1/60);camera.updateMatrixWorld(true);return camera;};
++ }`;
++ const {outputText}=ts.transpileModule(src,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}});
++ const {start}=await import("data:text/javascript;base64,"+Buffer.from(outputText).toString("base64"));
++ return {sample:start(T,phys,p,rail),hash};
++}
++
++export function nearPoints(camera){
++ const points=[camera.position.clone()];
++ for(const x of [-1,1])for(const y of [-1,1])points.push(new T.Vector3(x,y,-1).unproject(camera));
++ return points;
++}
++export function coachSpace(rig){
++ const coach=rig.passengerVisual.root.getObjectByName("coach"),floor=coach.getObjectByName("coach.floor");
++ const roof=coach.getObjectByName("coach.roof"),end=coach.getObjectByName("coach.end");
++ const halfX=Math.abs(end.position.x)-end.scale.x/2,halfZ=roof.scale.z/2-.07;
++ const minY=floor.position.y+floor.scale.y/2,maxY=roof.position.y-roof.scale.y/2;
++ const local=p=>coach.worldToLocal(p.clone());
++ const margin=p=>Math.min(halfZ-Math.abs(p.z),halfX-Math.abs(p.x),p.y-minY,maxY-p.y);
++ assert.equal(roof.scale.z,1.76);assert.equal(roof.scale.x,4.4);
++ return {local,margin,coach,bounds:{halfX,halfZ,minY,maxY}};
++}
++
++export async function before({actor,phys,rig,outward,receipt,probe,ticks,maxWalkStep}){
++ const {sample,hash}=await followProbe({phys,p:actor,rail:{mounted:()=>false}});
++ const {local,margin,bounds}=coachSpace(rig);
++ assert(phys.grounded&&rig.coachCabinFooting(actor,phys.capsule));
++ const camera=sample(Math.atan2(outward.x,-outward.z)),points=nearPoints(camera).map(local);
++ assert(camera.getWorldDirection(new T.Vector3()).dot(outward)>.999);
++ assert(margin(points[0])<0&&points.slice(1).every(p=>margin(p)<0),"Expected prior open-door boom to leave the shell");
++ console.log(JSON.stringify({status:"PASS",observation:"REPRODUCED",entry:probe.entry,build:receipt.result,
++  scope:"Compiled isolated coach dock and Physics. Transpiled src/main.ts follow, no renderer, neutral walking and LOD adapters.",
++  followSHA256:hash,ticks,maxWalkStep,grounded:true,footing:true,feet:local(actor).toArray(),bounds,
++  eye:points[0].toArray(),marginM:margin(points[0]),nearMarginsM:points.slice(1).map(margin),
++  visibleAvatarLayer:camera.layers.isEnabled(1),browser:"NOT RUN",android:"NOT RUN"},null,2));
++}

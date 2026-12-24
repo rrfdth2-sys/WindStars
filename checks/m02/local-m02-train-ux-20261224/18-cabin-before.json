@@ -1,0 +1,61 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-recall",
+        "--cabin-before"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "observation": "REPRODUCED",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "build": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "scope": "Compiled isolated coach dock and Physics. Transpiled src/main.ts follow, no renderer, neutral walking and LOD adapters.",
+        "followSHA256": "f9d4bd5b18dc31e4550e19a9d87845bb88849be21c340d7ac25c20521645d139",
+        "ticks": 114,
+        "maxWalkStep": 0.011704784878846837,
+        "grounded": true,
+        "footing": true,
+        "feet": [
+          0.0000013518254888822412,
+          0.7780691200603371,
+          -0.49170923667486477
+        ],
+        "bounds": {
+          "halfX": 2.0824999999999996,
+          "halfZ": 0.81,
+          "minY": 0.7659999999999999,
+          "maxY": 2.5260000000000002
+        },
+        "eye": [
+          0.00000135182554572566,
+          2.238069120060338,
+          -3.311709236674858
+        ],
+        "marginM": -2.501709236674858,
+        "nearMarginsM": [
+          -2.4317092366748363,
+          -2.4317092366748363,
+          -2.4317092366748647,
+          -2.4317092366748647
+        ],
+        "visibleAvatarLayer": true,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}
