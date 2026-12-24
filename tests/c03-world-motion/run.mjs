@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] || '.');
 if (!process.argv[3]) throw Error('usage: node run.mjs <R8-source> <R8-web>');
 const web = resolve(process.argv[3]);
-const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts', camera: 'camera.ts' };
+const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts', camera: 'camera.ts', sole: 'sole.ts', transfer: 'transfer.ts' };
 const suite = process.argv[4] ?? 'core';
 assert(Object.hasOwn(suites, suite), 'unknown native suite');
 const req = createRequire(join(root, 'package.json'));

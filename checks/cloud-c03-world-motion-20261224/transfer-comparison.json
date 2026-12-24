@@ -1,0 +1,48 @@
+{
+  "suite": "transfer",
+  "total": 32,
+  "passBefore": 18,
+  "passAfter": 32,
+  "equalPhysicsDigests": 28,
+  "metrics": {
+    "60": {
+      "startM": {
+        "peakBefore": 0.17491,
+        "peakAfter": 0.053612,
+        "largerByMoreThan1mm": []
+      },
+      "stopM": {
+        "peakBefore": 0.211935,
+        "peakAfter": 0.113559,
+        "largerByMoreThan1mm": [
+          {
+            "name": "transfer / walk 0.36 release 186",
+            "deltaM": 0.007158
+          },
+          {
+            "name": "transfer / walk 0.45 release 174",
+            "deltaM": 0.002229
+          },
+          {
+            "name": "transfer / walk 0.45 release 186",
+            "deltaM": 0.007091
+          },
+          {
+            "name": "transfer / boost 1 release 186",
+            "deltaM": 0.010726
+          }
+        ]
+      },
+      "contactM": {
+        "peakBefore": 0.285387,
+        "peakAfter": 0.065992,
+        "largerByMoreThan1mm": []
+      },
+      "afterStopM": {
+        "peakBefore": 0.000117,
+        "peakAfter": 0.000221,
+        "largerByMoreThan1mm": []
+      }
+    }
+  }
+}

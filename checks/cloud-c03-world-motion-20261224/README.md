@@ -200,3 +200,38 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" camera > after.json
 ```
 
 两次相机测试均因明确列出的 HOLD 返回 1，须核对各项。
+
+## 起步、制动与鞋底滑移
+
+[第五份差分](foot-transfer.patch)只改 GroundPose。跨过慢步速度分界时保留起脚时的参考点，制动中已经落地的脚不再因相位窗口变化重复起步。待机不外推步幅，超过原支撑距离的部分随现有步态响应逐步收回。角色位置、碰撞、转向、技能和站台逻辑不变。
+
+[修复前](transfer-before.json)、[修复后](transfer-after.json)与[逐项比较](transfer-comparison.json)包含 4 个传送方向、7 种输入、4 个松手时机。通过数依次是 18、30、30、32，共 32 项。第二轮仍有两个其他相位突跳，第三轮才通过。28 个起停场景每一步的位置、速度、朝向、步态时钟、接地和动作摘要一致。原先 4 个方向的传送后站姿均正常。
+
+|60 Hz 每步脚踝水平位移最大值|修复前|修复后|
+|---|---:|---:|
+|起步且速度低于 1.3 m/s|174.91 mm|53.61 mm|
+|松手后且速度低于 1.3 m/s|211.94 mm|113.56 mm|
+|制动时连续两个支撑样本|285.39 mm|65.99 mm|
+
+并非所有单项都下降。4 个松手时机的峰值上升 2.2–10.7 mm，仍满足同一组诊断门槛。停稳后的脚踝最大每步位移为 0.221 mm。此处是鞋骨随动作移动的距离，不能直接当作脚底打滑。
+
+鞋底另按 R20 原始蒙皮选择左右脚各 142 个低位顶点。取前一帧最低的点，比较同一顶点在下一帧的真实世界位置，计算连续两个支撑时步的水平位移。11 条轨迹共有 1,433 对支撑样本。使用足骨权重至少 0.9、绑定姿态最低 8 mm 作为可复查的采样方法，未改模型。新场景的隔离平面高 160 m，与早先 100 m 满速支撑 HOLD 是不同场景。
+
+- [无补丁基线](sole-original.json)到[前四份差分](sole-before.json)，微推半径 0.18 / 0.25 的均值分别由 2.407 / 4.071 mm 降到 0.020 / 0.065 mm。
+- [本轮结果](sole-after.json)与[比较](sole-comparison.json)显示 11 条物理摘要全部一致。所有组中最大的鞋底平均位移由 0.502 mm 增至 0.514 mm，单步最大值维持 7.966 mm。满速直线冲刺脚踝每步平均 21.285 mm，同一鞋底接触点平均 0.465 mm。
+- 独立副本重建五份差分，32 项起停、11 项鞋底结果逐字节复现。类型检查、旧项目 23 项、42 项操控、25 项伤害、16 项飞行、15 组姿态均通过。因足部动作本身改变，不能直接拿上一阶段的角色矩阵作为本阶段的逐骨等值基准。
+
+```sh
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" transfer > transfer-before.json
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" sole > sole-before.json
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/foot-transfer.patch"
+git -C "$R8_SOURCE" apply --check "$PATCH"
+git -C "$R8_SOURCE" apply "$PATCH"
+git -C "$R8_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" transfer > transfer-after.json
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" sole > sole-after.json
+node tests/c03-world-motion/compare-foot.mjs transfer-before.json transfer-after.json
+node tests/c03-world-motion/compare-foot.mjs sole-before.json sole-after.json
+```
+
+首条原版起停测试因已有失败返回 1，结果应保留作对照。
