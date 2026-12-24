@@ -1,0 +1,361 @@
+{
+  "schema": "windstars.m02.map-audit.v1",
+  "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "source": "R8 original map.ts + renderer, in-memory Node VM",
+  "inputs": "Empty visit, unlock, marker and active-entry lists. Independent station fixtures. All actual art stays local.",
+  "views": "m02Rail = in-frame markers / projected spans / vehicles. Travel legend normally suppresses station icons.",
+  "owners": [
+    "m02.silver-foothills",
+    "m02.jade-mirror.intertie.passage",
+    "m02.ridge-tide"
+  ],
+  "cars": [
+    "m02.north-ring.cart",
+    "m02.jade-mirror.intertie.passage.cart",
+    "m02.ridge-tide.loaded"
+  ],
+  "authority": "native-services-only",
+  "records": 43,
+  "catalog": {
+    "withoutM02": 43,
+    "withM02": 54,
+    "railItems": 11,
+    "travel": 0,
+    "byLayer": {
+      "L0": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "L-1": [],
+      "L-2": [
+        "S11",
+        "S12"
+      ],
+      "L+1": [],
+      "L+2": []
+    },
+    "shared": [
+      {
+        "id": "m02.mirror-lake.north-bank",
+        "ownerMarker": "atlas/rail/m02.mirror-lake/m02.mirror-lake.north-bank",
+        "transfer": false
+      },
+      {
+        "id": "m02.jade-west-return.bank",
+        "ownerMarker": "atlas/rail/m02.jade-west-return/m02.jade-west-return.bank",
+        "transfer": false
+      }
+    ]
+  },
+  "surfaceBounds": [
+    -248,
+    -248,
+    380,
+    248
+  ],
+  "baselineShaft": "open",
+  "baseline": {
+    "L0": {
+      "frame": {
+        "ox": 0,
+        "oz": 0,
+        "zoom": 1
+      },
+      "projected": "9/106/2",
+      "nativeFullDifferent": true,
+      "nativeRadarDifferent": true,
+      "standaloneLegendNoObstacles": {
+        "travel": [],
+        "index": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S13",
+          "S15",
+          "S16"
+        ],
+        "navigate": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S13",
+          "S15",
+          "S16"
+        ]
+      }
+    },
+    "L-1": {
+      "frame": {
+        "ox": -118,
+        "oz": -96,
+        "zoom": 3.65
+      },
+      "projected": "0/0/0",
+      "nativeFullDifferent": false,
+      "nativeRadarDifferent": false,
+      "standaloneLegendNoObstacles": {
+        "travel": [],
+        "index": [],
+        "navigate": []
+      }
+    },
+    "L-2": {
+      "frame": {
+        "ox": -118,
+        "oz": -170,
+        "zoom": 3.65
+      },
+      "projected": "2/3/1",
+      "nativeFullDifferent": true,
+      "nativeRadarDifferent": true,
+      "standaloneLegendNoObstacles": {
+        "travel": [],
+        "index": [
+          "S11",
+          "S12"
+        ],
+        "navigate": [
+          "S11",
+          "S12"
+        ]
+      }
+    },
+    "L+1": {
+      "frame": {
+        "ox": 58,
+        "oz": -93,
+        "zoom": 1.38
+      },
+      "projected": "0/0/0",
+      "nativeFullDifferent": false,
+      "nativeRadarDifferent": false,
+      "standaloneLegendNoObstacles": {
+        "travel": [],
+        "index": [],
+        "navigate": []
+      }
+    },
+    "L+2": {
+      "frame": {
+        "ox": 128.5,
+        "oz": -114,
+        "zoom": 1.6711409395973154
+      },
+      "projected": "0/0/0",
+      "nativeFullDifferent": false,
+      "nativeRadarDifferent": false,
+      "standaloneLegendNoObstacles": {
+        "travel": [],
+        "index": [],
+        "navigate": []
+      }
+    }
+  },
+  "states": {
+    "main": {
+      "registrationLengthM": {
+        "L0": 839.749642,
+        "L-1": 0,
+        "L-2": 37.308308,
+        "L+1": 0,
+        "L+2": 0
+      },
+      "lowerShownM": [
+        [
+          [
+            0,
+            14
+          ]
+        ],
+        [
+          [
+            5,
+            28.308308
+          ]
+        ]
+      ],
+      "lowerFull": "2/2/1",
+      "revision": "1327bb58d4afe5e15a34414769a99d7e144d9625fe199f523ce583031fc9f0ef.main"
+    },
+    "west": {
+      "registrationLengthM": {
+        "L0": 839.749642,
+        "L-1": 0,
+        "L-2": 37.308308,
+        "L+1": 0,
+        "L+2": 0
+      },
+      "lowerShownM": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            9,
+            14
+          ]
+        ],
+        [
+          [
+            0,
+            28.308308
+          ]
+        ]
+      ],
+      "lowerFull": "2/3/1",
+      "revision": "1327bb58d4afe5e15a34414769a99d7e144d9625fe199f523ce583031fc9f0ef.west"
+    },
+    "open": {
+      "registrationLengthM": {
+        "L0": 839.749642,
+        "L-1": 0,
+        "L-2": 32.308308,
+        "L+1": 0,
+        "L+2": 0
+      },
+      "lowerShownM": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            9,
+            14
+          ]
+        ],
+        [
+          [
+            5,
+            28.308308
+          ]
+        ]
+      ],
+      "lowerFull": "2/3/1",
+      "revision": "1327bb58d4afe5e15a34414769a99d7e144d9625fe199f523ce583031fc9f0ef.open"
+    }
+  },
+  "crosswalk": {
+    "m02.silver-foothills.western-corridor": {
+      "axis": "N",
+      "start": 0
+    },
+    "m02.north-ring.feeder": {
+      "axis": "N",
+      "start": 41.083345954
+    },
+    "m02.mirror-lake.shore": {
+      "axis": "N",
+      "start": 82.763877896
+    },
+    "m02.jade-mirror.intertie.passage.run": {
+      "axis": "borrowed",
+      "start": 0
+    },
+    "m02.tide-ledge.run": {
+      "axis": "T",
+      "start": 0
+    },
+    "m02.ridge-tide.low": {
+      "axis": "B",
+      "start": 0
+    },
+    "m02.ridge-tide.high": {
+      "axis": "H",
+      "start": 0
+    },
+    "m02.silver-ridge.run": {
+      "axis": "M",
+      "start": 0
+    },
+    "m02.ridge-west.run": {
+      "axis": "M",
+      "start": 29.999997338
+    },
+    "m02.ridge-link.run": {
+      "axis": "M",
+      "start": 90.472290839
+    }
+  },
+  "overlapM": 14,
+  "surfaceDistinctM": 825.749642,
+  "crossCheck": {
+    "samplesIncludingStates": 3135,
+    "maximumPlanErrorMM": 0.68427
+  },
+  "navigation": {
+    "wayNodes": 32,
+    "wayEdges": 32,
+    "goals": 12,
+    "automaticRailWaypoints": 0,
+    "lift": [
+      "ore-lower",
+      "ore-upper"
+    ]
+  },
+  "probes": {
+    "acceptedSlicePainted": true,
+    "stalePoseAndRouteHidden": true,
+    "invalidLegClearedWholeRoute": true,
+    "previewExcluded": true,
+    "unprovedBoundaryBlank": true,
+    "syntheticTransit": {
+      "transitDefault": "0/0/0",
+      "transitOffset": [
+        80.768308,
+        -266.509139
+      ],
+      "transitFocused": "0/0/1",
+      "radarCentered": 1
+    },
+    "observed": [
+      {
+        "s": 2.55,
+        "layer": "L-2",
+        "xyz": [
+          -90.77,
+          -25.936,
+          -196.22
+        ]
+      },
+      {
+        "s": 36.08331,
+        "layer": "L-2",
+        "xyz": [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ]
+      },
+      {
+        "s": 42.1111,
+        "layer": "L0",
+        "xyz": [
+          -94.82498,
+          32.49919,
+          -163.07998
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "additionalGrants": 0,
+    "officialMapChange": false,
+    "browser": "NOT RUN",
+    "android": "NOT RUN",
+    "newDrivingM": 0,
+    "transfer": "HOLD"
+  }
+}
