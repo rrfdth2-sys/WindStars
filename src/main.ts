@@ -1346,18 +1346,18 @@ async function boot() {
         n = game.cd[k];
       e.classList.toggle("waiting", n > 0);
       e.querySelector("strong")!.textContent =
-        n > 0 ? n.toFixed(1) : k === "R" && game.fly ? "收翼" : "";
+        n > 0 ? n.toFixed(1) : k === "R" && game.fly ? (arena ? "滑翔" : "收翼") : "";
     }
     el("run").textContent =
       game.swim
         ? "潜水"
         : lens
           ? "下降"
-          : game.fly
+          : game.fly || (arena && game.glide)
             ? "俯冲"
             : game.climb ? "速攀" : "奔跑";
     el("jump").textContent =
-      lens || game.fly || game.ascendInWater ? "升" : game.climb ? "蹬" : "跃";
+      lens || game.fly || game.ascendInWater ? "升" : arena && game.glide ? "收翼" : game.climb ? "蹬" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened

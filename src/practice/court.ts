@@ -299,7 +299,8 @@ export function practice(
   <dt>落击</dt><dd>连斩中点剑可提前下劈。普通跳跃请等开始下落后点剑</dd>
   <dt>旋坠</dt><dd>展翼升高约两秒，飞行或滑翔中轻点剑。脚下空间足够时倒身旋转突刺，低空沿用下劈</dd>
   <dt>闪避</dt><dd>双箭头或 X</dd>
-  <dt>飞行</dt><dd>点翅膀或 R 起飞、收翼。按住「升」上升，按住「俯冲」下降</dd>
+  <dt>飞行</dt><dd>点翼键或按 R 起飞。推摇杆前飞，松开悬停。按住「升」或空格爬升，按住「俯冲」或 Shift 下降</dd>
+  <dt>滑翔</dt><dd>飞行中再点翼键或按 R 转入滑翔，转向时会压低内侧翼。点「收翼」或按空格结束滑翔</dd>
   <dt>连击</dt><dd>左上角显示连续命中的招数，同一招打中多个靶只算一招。青色勾表示已接收下一次输入</dd>
   <dt>手柄</dt><dd>标准手柄用 RT 突进、直刺和追斩，LB 上挑，LT 展翼。X 挥剑，B 闪避，A 跳跃，RB 奔跑</dd>
   <dt>归位</dt><dd>回到场心并恢复技能，也可按 T</dd></dl>`;
@@ -348,6 +349,8 @@ export function practice(
   const names = ["追斩", "反挑", "回旋", "下劈"];
   const dropIcon = "M6 5L12 11L18 5M6 12L12 18L18 12M4 21H20";
   const sights = game.foes.map((f) => targetSight(f.root));
+  const wingKey = document.getElementById("R")!;
+  let wingState = "";
   let braced = false, hits = 0,
     trial = false;
   const update = () => {
@@ -377,7 +380,8 @@ export function practice(
       "命中 " +
       hits +
       "　·　" +
-      (game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
+      (game.fly ? "风之翼 · 飞行" : game.glide ? "风之翼 · 滑翔" :
+        game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
   };
   function restart(wall: boolean) {
     trial = wall;
@@ -442,6 +446,13 @@ export function practice(
         chase.style.setProperty("--link", game.thrustRemaining + "turn");
     },
     tick() {
+      const state = game.fly ? "fly" : game.glide ? "glide" : "off";
+      if (state !== wingState) {
+        wingState = state;
+        wingKey.title = game.fly ? "转入滑翔" : "风之翼";
+        wingKey.setAttribute("aria-label", wingKey.title);
+        update();
+      }
       if(game.climb!==braced){
         braced=game.climb;
         skills.classList.toggle("on-wall",braced);

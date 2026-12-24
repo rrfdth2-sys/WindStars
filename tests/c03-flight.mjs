@@ -263,6 +263,51 @@ await withBrowser(async (page) => {
   assert(rows.some((r) => r.state === "dive" && r.vy < -11));
   assert(rows.some((r) => r.mode === "glide"));
   assert(rows.at(-1).grounded && rows.at(-1).spread < 0.001);
+  if (!before) {
+    const range = (a, b) => rows.filter((r) => r.n >= a && r.n < b);
+    const width = (a, b) =>
+      range(a, b)
+        .filter((r) => r.span != null)
+        .map((r) => r.span);
+    const delta = (a) => Math.max(...a) - Math.min(...a);
+    const dive = range(378, 391);
+    assert(
+      dive.length &&
+        dive.every(
+          (r) => r.head[1] + 0.4 < Math.min(...r.boots.map((p) => p[1])),
+        ),
+    );
+    const tuck = width(375, 391),
+      cruise = width(228, 265),
+      glide = width(535, 559);
+    assert(tuck.length && cruise.length && glide.length);
+    assert(Math.max(...tuck) < 0.69 * Math.max(...cruise));
+    assert(Math.min(...glide) > 4 && delta(glide) < 0.2);
+    assert(range(282, 310).some((r) => r.bank < -0.28));
+    assert(range(321, 341).some((r) => r.bank > 0.39));
+    const spread = delta(range(218, 280).map((r) => r.tail[0]));
+    assert(spread > 0.28 && spread < 1.35);
+    const folding = range(628, 669);
+    const peak = (key) =>
+      Math.max(
+        ...folding
+          .slice(1)
+          .flatMap((r, n) =>
+            r[key].map((p, i) =>
+              Math.hypot(...p.map((v, k) => v - folding[n][key][i][k])),
+            ),
+          ),
+      );
+    const hand = peak("hands"),
+      boot = peak("boots");
+    assert(hand < 0.12 * every && boot < 0.15 * every);
+    console.log("PASS dive / span / glide / both banks / tail / fold", {
+      ticks: route.length,
+      tailExcursion: spread,
+      maxHandStep: hand,
+      maxBootStep: boot,
+    });
+  }
   console.log(
     "PASS real C02 trajectory at",
     60 / every,

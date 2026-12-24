@@ -1,7 +1,8 @@
-// C01_Animation WingRig, standalone math subset from core/math.
-const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-
+// C01 wing clock. Angles are relative to the previous spar. The character
+// maps the same beat to both sides, including the asymmetric turn loading.
+const unit = (a: number) => Math.max(0, Math.min(1, a));
+const tau = Math.PI * 2;
+const foldShape = [0.415, 0.28, -0.196, 0.299];
 export type WingMode = "folded" | "glide" | "flap" | "hover" | "brake";
 
 interface WingPose {
@@ -12,26 +13,38 @@ interface WingPose {
 }
 const POSES: Record<WingMode, WingPose> = {
   folded: { fold: 1, amp: 0, hz: 0, sweep: 0 },
-  glide: { fold: 0, amp: 0.04, hz: 0.6, sweep: 0.1 },
-  flap: { fold: 0, amp: 0.65, hz: 1.8, sweep: 0 },
-  hover: { fold: 0.05, amp: 0.8, hz: 2.4, sweep: -0.15 },
-  brake: { fold: 0, amp: 0.2, hz: 2.0, sweep: -0.45 },
+  glide: { fold: 0, amp: 0.032, hz: 0.53, sweep: 0.113 },
+  flap: { fold: 0.038, amp: 0.43, hz: 1.44, sweep: 0.12 },
+  hover: { fold: 0.023, amp: 0.66, hz: 1.79, sweep: 0.012 },
+  brake: { fold: 0, amp: 0.25, hz: 1.33, sweep: -0.062 },
 };
 
 export interface JointAngles {
   flap: number;
   fold: number;
   sweep: number;
+  twist: number;
 }
 
-/** 程序化翅膀（左右镜像由适配层处理轴向）。膜面抖动建议放到顶点着色器。 */
 export class WingRig {
-  private cur: WingPose = { ...POSES.folded };
-  private phase = 0;
+  private cur = { ...POSES.folded };
+  private phase = 0.145;
+  private readonly angles: JointAngles[];
+  /** Normalized pressure on the powered stroke, signed on the return. */
+  pressure = 0;
+  lift = 0;
+
   constructor(
     private readonly joints = 3,
     private readonly maxFold = 1.9,
-  ) {}
+  ) {
+    this.angles = Array.from({ length: joints }, () => ({
+      flap: 0,
+      fold: 0,
+      sweep: 0,
+      twist: 0,
+    }));
+  }
 
   update(
     mode: WingMode,
@@ -39,36 +52,57 @@ export class WingRig {
     dt: number,
     climb = 0,
     acceleration = 0,
+    flare = 0,
   ): JointAngles[] {
-    const goal = { ...POSES[mode] };
-    const dive = Math.min(1, Math.max(0, -climb / 14));
-    if (mode === "flap" || mode === "hover") {
-      const load = Math.min(1, Math.max(0, climb / 12 + acceleration / 55));
-      goal.hz += 0.54 * load - 0.72 * dive;
-      goal.amp *= 1 + 0.18 * load - 0.75 * dive;
-      goal.sweep += 0.37 * dive;
-      goal.fold += 0.23 * dive;
+    const goal = POSES[mode];
+    const dive = unit((-climb - 2) / 12) * (1 - flare);
+    const powered = mode === "flap" || mode === "hover";
+    const load = powered ? unit(climb / 13 + acceleration / 60) : 0;
+    const speed = unit(airSpeed / 22);
+    const fold = mode === "folded" ? 1 : goal.fold + 0.61 * dive;
+    const freq =
+      goal.hz + 0.62 * load - (powered ? 0.76 * dive + 0.1 * speed : 0);
+    // Integrating the exponential, rather than using its end value, keeps
+    // the same stroke count at 15, 30 and 60 Hz during a load change.
+    const rate = 8,
+      k = 1 - Math.exp(-rate * dt);
+    const cur = this.cur;
+    this.phase = (this.phase + freq * dt + ((cur.hz - freq) * k) / rate) % 1;
+    cur.hz += (freq - cur.hz) * k;
+    cur.amp +=
+      (goal.amp * (1 + 0.13 * load - 0.88 * dive) * (1 - 0.56 * flare) -
+        cur.amp) *
+      k;
+    cur.sweep += (goal.sweep + 0.13 * dive - 0.1 * flare - cur.sweep) * k;
+    cur.fold +=
+      (fold - cur.fold) * (1 - Math.exp(-(mode === "folded" ? 14 : 10) * dt));
+    if (mode === "folded" && cur.amp < 0.005) this.phase = 0.145;
+
+    let previous = 0;
+    const flutter = mode === "folded" ? 0 : speed * 0.014;
+    for (let i = 0; i < this.joints; i++) {
+      const u = i / Math.max(1, this.joints - 1);
+      const angle = tau * (this.phase - 0.148 * u);
+      // The shoulder loads first. The tip stays high through the start of
+      // the downstroke, then pronates and draws in on the unloaded return.
+      const beat = angle - 0.24 * Math.sin(angle);
+      const raising = Math.cos(beat);
+      const opening = Math.sin(beat);
+      const swing =
+        cur.amp * (0.58 + 0.62 * u) * opening +
+        flutter * u * u * Math.sin(4 * angle);
+      const joint = this.angles[i];
+      joint.flap = swing - previous;
+      previous = swing;
+      joint.sweep = cur.sweep * (i === 0 ? 0.64 : 0.36 / (this.joints - 1));
+      joint.fold = this.maxFold * cur.fold * (foldShape[i] ?? 0);
+      joint.fold += (0.015 + 0.127 * u) * Math.max(0, raising) * cur.amp;
+      joint.twist = (i === 0 ? 0.17 : 0.092) * raising * cur.amp;
+      if (i === 0) {
+        this.pressure = -raising * cur.amp;
+        this.lift = opening * cur.amp;
+      }
     }
-    const t = damp(6, dt);
-    this.cur = {
-      fold: lerp(this.cur.fold, goal.fold, t),
-      amp: lerp(this.cur.amp, goal.amp, t),
-      hz: lerp(this.cur.hz, goal.hz, t),
-      sweep: lerp(this.cur.sweep, goal.sweep, t),
-    };
-    this.phase = (this.phase + this.cur.hz * dt) % 1;
-    const flutter = Math.min(airSpeed / 30, 1) * 0.02;
-    return Array.from({ length: this.joints }, (_, i) => {
-      const angle = Math.PI * 2 * (this.phase - i * 0.12);
-      // Quick downstroke followed by a longer unloaded return.
-      const wave = Math.sin(angle - 0.23 * Math.sin(angle));
-      return {
-        flap:
-          (this.cur.amp * wave + flutter * Math.sin(angle * 6 + i)) /
-          (1 + i * 0.35),
-        fold: this.cur.fold * this.maxFold * (i % 2 === 0 ? 1 : -1),
-        sweep: this.cur.sweep / this.joints,
-      };
-    });
+    return this.angles;
   }
 }

@@ -79,6 +79,45 @@ test("wing loading increases climb frequency and folds for dive", () => {
   assert(dive.fold > cruise.fold && dive.max < cruise.max);
 });
 
+test("spar chain follows the shoulder and damps into an unpowered glide", () => {
+  const wing = new WingRig(4);
+  const crossings: number[][] = [[], []];
+  const prev = [0, 0];
+  let flutter = 0;
+  for (let i = 0; i < 600; i++) {
+    const joints = wing.update(i < 360 ? "flap" : "glide", 17, 1 / 120);
+    const tip = joints.reduce((v, j) => v + j.flap, 0);
+    [joints[0].flap, tip].forEach((v, j) => {
+      if (i >= 120 && i < 360 && prev[j] <= 0 && v > 0) crossings[j].push(i);
+      prev[j] = v;
+    });
+    if (i > 520) flutter = Math.max(flutter, Math.abs(tip));
+  }
+  const lag = crossings[0].map(
+    (i) => (crossings[1].find((j) => j > i) ?? Infinity) - i,
+  );
+  assert(lag.length >= 2 && lag.slice(0, -1).every((n) => n >= 8 && n <= 19));
+  assert(flutter < 0.061);
+});
+
+test("lift and wing twist are stable across render partitions and pause", () => {
+  const sample = (hz: number) => {
+    const rig = new WingRig(4);
+    for (const vy of [0, 11, -17, 8])
+      for (let i = 0; i < hz; i++) rig.update("flap", 16, 1 / hz, vy);
+    const final = structuredClone(rig.update("flap", 16, 0, 8));
+    assert.deepEqual(rig.update("brake", 16, 0), final);
+    return final;
+  };
+  const ref = sample(120);
+  for (const hz of [10, 15, 20, 30, 60]) {
+    const angles = sample(hz);
+    for (let i = 0; i < ref.length; i++)
+      for (const key of ["flap", "twist", "fold", "sweep"] as const)
+        assert(Math.abs(angles[i][key] - ref[i][key]) < 1e-7, hz + "Hz " + key);
+  }
+});
+
 test("blink closes completely even at 20 Hz, opens more slowly and repeats without drift", () => {
   for (const hz of [20, 30, 60, 120]) {
     for (const offset of [0, 0.25, 0.5, 0.75]) {

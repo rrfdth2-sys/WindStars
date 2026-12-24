@@ -1,0 +1,92 @@
+✔ 滑翔稳态：空速和滑翔比接近配置 (71.606326ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (4.43997ms)
+✔ 持续抬头会失速下沉，且数值稳定 (19.725848ms)
+✔ 右转向 +X，坡度受限 (36.863382ms)
+✔ 上升气流使滑翔爬升 (3.723804ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (7.962356ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (5.857502ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (8.484996ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (18.56457ms)
+✔ 水流带动角色 (7.725533ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (4.118589ms)
+✔ 离地过近或在地面时不接管 (0.541649ms)
+✔ 异常输入不产生 NaN (2.809043ms)
+✔ 风场：区域外无影响，边缘平滑 (0.583023ms)
+✔ ground cannot fly without an explicit launch (0.505404ms)
+✔ nonfinite wind/current and invalid config (0.599679ms)
+✔ reset clears motion and animation; no commit crash (1.687665ms)
+✔ invalid water current stays finite (0.885667ms)
+✔ host explicit mode does not replace energy and ability authority (1.402518ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.500888
+{
+  hz: 10,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232288 },
+  minY: -3.2990350974158837,
+  maxY: -0.5975505785808775
+}
+{
+  hz: 30,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232292 },
+  minY: -3.304557207918191,
+  maxY: -0.5974186577375745
+}
+{
+  hz: 60,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232302 },
+  minY: -3.305193088291475,
+  maxY: -0.5974019258191536
+}
+{
+  hz: 120,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232311 },
+  minY: -3.305193088291476,
+  maxY: -0.5973894570306639
+}
+✔ two thrust maxima per stroke, drag on release (1.711732ms)
+✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (64.614686ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.245012
+{
+  climb: { crossings: 8, max: 0.2768318416233402, fold: 0.02996300000000001 },
+  cruise: { crossings: 5, max: 0.24939837664199413, fold: 0.03425210344572267 },
+  dive: { crossings: 3, max: 0.029923519431021586, fold: 0.5115737092818714 }
+}
+✔ upper mask maps rotations without changing the source or importing displacement (6.037526ms)
+✔ wing loading increases climb frequency and folds for dive (6.248941ms)
+✔ spar chain follows the shoulder and damps into an unpowered glide (3.962879ms)
+✔ lift and wing twist are stable across render partitions and pause (2.378403ms)
+✔ blink closes completely even at 20 Hz, opens more slowly and repeats without drift (7.425412ms)
+✔ portrait previews reset all channels and clamp look targets (0.717058ms)
+✔ idle glances precede mouth movement and yield to attacks across frame rates (3.846891ms)
+✔ both lead legs continue from takeoff into contact without cycling in air (1.690539ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.016186
+
+> wind-and-stars@0.4.0 test:traversal
+> node tests/traversal.mjs
+
+PASS actual host wall collision
+PASS actual host ceiling collision
+PASS actual host glide floor collision
+PASS warp reset
+PASS legacy water excludes below terrain
+PASS TypeScript

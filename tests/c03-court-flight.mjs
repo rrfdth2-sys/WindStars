@@ -120,6 +120,10 @@ await withBrowser(async (page) => {
   await go(10);
   const launch = await shot("launch");
   assert(launch.fly && launch.rise === "升" && launch.dive === "俯冲");
+  if (!process.env.BASELINE) {
+    assert.equal(await page.locator("#R strong").innerText(), "滑翔");
+    assert.match(await page.locator("#en").innerText(), /风之翼 · 飞行/);
+  }
   await hold(0, 0, "jump");
   await go(80);
   const up = await shot("rise");
@@ -159,6 +163,22 @@ await withBrowser(async (page) => {
   await go(46);
   const glide = await shot("glide");
   assert(glide.glide && !glide.fly && glide.mode === "glide");
+  if (!process.env.BASELINE) {
+    assert.equal(glide.rise, "收翼");
+    assert.match(await page.locator("#en").innerText(), /风之翼 · 滑翔/);
+    for (const view of [
+      launch,
+      up,
+      hover,
+      cruise,
+      turn,
+      dive,
+      pull,
+      brake,
+      glide,
+    ])
+      assert(view.maxX < 1 && view.maxY < 1, "wing clipped in " + view.pose);
+  }
   await tap("jump");
   await go(28);
   const fold = await shot("fold");

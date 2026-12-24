@@ -27,8 +27,8 @@ export class GroundPose {
 
   // Carry the actual outgoing step across the takeoff and touchdown
   // boundaries. The mixer alone only knows its authored, fixed lead leg.
-  private transition(rig: Pose, dt: number, air: boolean, landing: boolean) {
-    const carry = air ? Math.exp(-dt * 23) : landing ? Math.exp(-dt * 35) : 0;
+  private transition(rig: Pose, dt: number, air: boolean, landing: boolean, fold = 0) {
+    const carry = air ? Math.exp(-dt * (23 - 18*fold)) : landing ? Math.exp(-dt * 35) : 0;
     if (!this.lastPose.size) {
       for (const part of [
         "pelvis",
@@ -73,6 +73,7 @@ export class GroundPose {
     dt: number,
     alpha: number,
     pose: ActionPose,
+    fold = 0,
   ) {
     const ordinary = /^(idle|walk|run|sprint|start|turn|brake|land|hard)$/.test(
       action,
@@ -252,7 +253,12 @@ export class GroundPose {
           rig.rotate("foot"+s,weight,-.4+.28*lead);
         }
       }
-      this.transition(rig, dt, true, false);
+      this.transition(rig, dt, true, false, fold);
+    } else if (action === "flight" || action === "glide") {
+      // Store the actual wing pose without lagging the wing beat. The
+      // first free-fall frame can then reuse the normal takeoff blend.
+      this.transition(rig, dt, false, false);
+      this.inAir = true;
     } else if (!active) {
       this.inAir = false;
       this.lastPose.clear();
@@ -307,6 +313,9 @@ export class GroundPose {
     const floor = (p: Vector3) =>
       deck ? this.offset.y : phys.surface(p.x, base.y, p.z);
     let lowest = 0;
+    // A receiving foot can roll onto the very end of the sole. The
+    // rounded boot extends 104 + 78 mm from the ankle in the live rig.
+    const toeReach = hit ? .182 : .158;
     const feet = sides.map((s) => {
       const u = (m.phase + (s < 0 ? 0.5 : 0)) % 1;
       const planted = u < m.contact || move < 0.09;
@@ -321,7 +330,6 @@ export class GroundPose {
         (1 - ease(swing / 0.29));
       const step = s > 0 ? steps.right : steps.left;
       const rollOff = cutting ? step.roll : push * (0.52 + 0.13 * speed);
-      const toeReach = 0.158;
       const rise =
         toeReach * sin(rollOff) - rig.ankleHeight * (1 - cos(rollOff));
       const rollForward =
@@ -511,15 +519,17 @@ export class GroundPose {
         );
         bend = clamp(thighBind - shinBind - knee, -2.04, thighBind - shinBind);
         // At the dorsiflexion limit, pivot the heel around the toe
-        // instead of clipping the toe through a rising slope. Only retry
-        // constrained sword poses, without extra scene queries.
+        // instead of clipping the toe through a rising slope. A fast
+        // touchdown can reach the same limit during compression.
         const excess = bootPitch - hip - bend - 0.67;
-        if (!cutting || excess <= 0.0001 || pass === 2) break;
+        if ((!cutting && !hit) || excess <= 0.0001 || pass === 2) break;
         const pitch = bootPitch - excess;
         const ds = sin(bootPitch) - sin(pitch);
         const dc = cos(bootPitch) - cos(pitch);
-        v.y += 0.158 * ds - rig.ankleHeight * dc;
-        z += 0.158 * dc + rig.ankleHeight * ds;
+        v.y += toeReach * ds - rig.ankleHeight * dc;
+        const advance = toeReach * dc + rig.ankleHeight * ds;
+        z += advance;
+        if (!cutting) v.addScaledVector(forward, advance);
         bootPitch = pitch;
       }
       rig.rotate(
@@ -548,7 +558,7 @@ export class GroundPose {
         "foot" + s,
         w,
         clamp(
-          (cutting
+          (cutting || hit
             ? bootPitch - hip - bend
             : slope * (1 - arc) - hip - bend - rollOff) -
             (gait
@@ -558,6 +568,19 @@ export class GroundPose {
           0.67,
         ),
       );
+      if (hit && bend <= -2.035) {
+        // At the knee limit the solved ankle can sit below its requested
+        // height. Roll the rounded sole about the ankle, keeping both
+        // segment lengths and the physical support fixed.
+        const ankle = rig.get("foot" + s);
+        const toe = ankle.localToWorld(v.set(0, .001 - rig.ankleHeight, -.175));
+        const error = floor(toe) - toe.y;
+        if (error > 0 && error < .06) {
+          const e = ankle.matrixWorld.elements;
+          const lever = .175*e[5] - (rig.ankleHeight-.001)*e[9];
+          ankle.rotation.x = Math.min(.67, ankle.rotation.x + error/Math.max(.083,lever));
+        }
+      }
       if (cutting) {
         // Cancel the inclination at the boot, in its local hinge frame.
         const undo = this.alignment.setFromAxisAngle(hinge, -hip - bend);

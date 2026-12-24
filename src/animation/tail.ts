@@ -1,5 +1,6 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from "three";
 import type { GroundPose } from "./ground";
+import type { FlightPose } from "./flight";
 import type { Pose } from "./pose";
 import type { MotionSample } from "./motion";
 import type { Physics } from "../physics";
@@ -84,6 +85,7 @@ export class TailPose {
     water: number,
     flying: boolean,
     ground: GroundPose,
+    flight: FlightPose,
   ) {
     if (!phys.capsule.isEnabled()) {
       // Seated posing belongs to the existing ride host.
@@ -187,6 +189,19 @@ export class TailPose {
       // in pelvis space after yaw, before inertia and the collision sweep.
       if (i === this.links.length - 1 && this.links.length > 2)
         this.target.applyAxisAngle(behind, 0.36 * stream - 0.55 * sweep);
+      // The local -Y axis points aft as the pelvis pitches into flight.
+      // Let the travelling wave reach the fin after the lift at the root.
+      // The existing spring and volume sweeps still constrain every link.
+      if (flying) {
+        const drift = sin(4.15*time - 2.95*u);
+        const curl = 1 - MathUtils.smoothstep(-m.vertical, 6, 16);
+        this.target.applyAxisAngle(behind, (.12 + .32*u)*drift);
+        this.target.lerp(this.rest.set(
+          (.19+.44*u)*drift - flight.bank*(.16+.36*u) - curl*(.095+.24*u),
+          -.98 + (.17+.46*curl)*u*u,
+          .61-.4*u + .17*cos(4.2*time-2.73*u) + .1*flight.rig.lift + .44*curl*u**4,
+        ).normalize(), flight.stream).normalize();
+      }
       // Narrow the sweep along the legs in the inverted spin. Retain
       // per-link inertia and both leg and world contact constraints.
       if (m.spiral.invert)

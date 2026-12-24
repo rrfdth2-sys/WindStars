@@ -30,7 +30,7 @@ export class SwordMount {
     new Quaternion(),
     new Quaternion(),
   ];
-  apply(rig: Pose, m: MotionSample, phys: Physics, power: PowerGrip) {
+  apply(rig: Pose, m: MotionSample, phys: Physics, power: PowerGrip, stream=0) {
     const bone = rig.get("blade"),
       hand = rig.get("hand1"),
       hip = rig.get("pelvis");
@@ -46,8 +46,10 @@ export class SwordMount {
         .multiply(hip.getWorldQuaternion(this.a));
       // Swing the belt hanger out past the raised knee and the moving fan.
       // Blade and sheath share one pivot throughout the transfer.
-      if(carrier && m.climbWeight) {
-        carrier.rotation.set(.25*m.climbWeight,.23*m.climbWeight,0,"YXZ");
+      if(carrier && (m.climbWeight || stream)) {
+        // Pivot the entire sheathed pair into the slipstream below the
+        // right wing. The two meshes must stay coaxial as the body rolls.
+        carrier.rotation.set(.25*m.climbWeight+1.11*stream,.23*m.climbWeight+.063*stream,0,"YXZ");
         turn.multiply(carrier.quaternion);
       }
       bone.position.copy(

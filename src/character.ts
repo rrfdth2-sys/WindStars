@@ -8,18 +8,17 @@ import { ActionPose } from "./animation/actions";
 import { graspAxis, SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
-import { Pose, ease, sides } from "./animation/pose";
+import { Pose, sides } from "./animation/pose";
 import { fitKnee } from "./animation/knee.mjs";
 import { GroundPose } from "./animation/ground";
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { AnimationParams } from "./traversal";
-import { WingRig, type WingMode } from "./animation/wings";
+import { FlightPose } from "./animation/flight";
 import { Physics } from "./physics";
 import { sin, cos, clamp } from "./land";
 
-const V = T.Vector3,
-  damp = T.MathUtils.damp;
+const V = T.Vector3;
 export class Character {
   root = new T.Group();
   actor: T.Group;
@@ -53,8 +52,9 @@ export class Character {
   private wall = new ClimbPose();
   private sample?: MotionSample;
   poseState = "idle";
-  spread = 0;
-  private flare = 0;
+  private flight = new FlightPose();
+  get spread() { return this.flight.spread; }
+  get wingMode() { return this.flight.mode; }
   readonly expression = new Expression();
   private readonly eyelid = { value: 0 };
   get eyeOpening() {
@@ -64,10 +64,6 @@ export class Character {
   sampleBlink(time: number) {
     this.eyelid.value = blinkClosure(time);
   }
-  private airPitch = 0;
-  private airBank = 0;
-  private wings = new WingRig(1); // Liora has one articulated root per wing.
-  wingMode: WingMode = "folded";
   inertia = 0;
   impulse = 0;
 
@@ -252,14 +248,8 @@ export class Character {
     if (this.sample !== sample) {
       this.sample = sample;
       this.expression.reset();
-      this.wings = new WingRig(1);
-      this.flare =
-        this.spread =
-        this.airPitch =
-        this.airBank =
-        this.inertia =
-        this.impulse =
-          0;
+      this.flight = new FlightPose();
+      this.inertia = this.impulse = 0;
       this.water = new WaterPose();
       this.attacks = new ActionPose();
       this.powerGrip = new PowerGrip();
@@ -348,112 +338,10 @@ export class Character {
       sample.speed,
       sample.vertical,
     );
-    const fly = ["glide", "flight", "frost"].includes(action);
-    this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
-    const travel =
-      fly && (motion?.mode === "fly" || motion?.mode === "glide")
-        ? motion
-        : undefined;
-    this.wingMode = !fly
-      ? "folded"
-      : action === "glide"
-        ? "glide"
-        : action === "frost" || speed < 2
-          ? "hover"
-          : travel && travel.effort < 0.15
-            ? "brake"
-            : "flap";
-    const vy = travel?.verticalSpeed ?? sample.vertical;
-    const [wing] = this.wings.update(
-      this.wingMode,
-      travel?.airspeed ?? speed,
-      dt,
-      vy,
-      sample.acceleration,
-    );
-    const flying = fly && action !== "frost";
-    const forward = ease(speed / 13);
-    const launch = action === "flight" ? 1 - ease(sample.age / 0.32) : 0;
-    const braking = this.wingMode === "brake" ? 1 : 0;
-    const descending = flying && vy < -0.55;
-    const range = clamp(-vy * 0.27, 1.4, 4.8);
-    const clearance = descending
-      ? phys.ray(this.root.position, new V(0, -1, 0), range)
-      : range;
-    this.flare = damp(this.flare, 1 - ease(clearance / range), 14, dt);
-    const pitch = travel?.pitch ?? Math.atan2(vy, Math.max(speed, 1));
-    const bank = clamp(
-      -(travel?.bank ?? 0) * 0.76 + sample.turn * 0.087,
-      -0.71,
-      0.71,
-    );
-    this.airBank = damp(this.airBank, flying ? bank : 0, 9, dt);
-    const inclination = clamp(
-      -0.16 -
-        0.77 * forward +
-        pitch * 0.67 -
-        sample.acceleration * 0.006 +
-        0.24 * braking,
-      -1.64,
-      0.16,
-    );
-    // Carry the glide angle into the forward roll instead of bobbing upright.
-    if (!sample.spiral.active || sample.age >= .235) this.airPitch = damp(
-      this.airPitch,
-      flying ? inclination * (1 - 0.88 * this.flare) : 0,
-      10,
-      dt,
-    );
-    this.actor.rotation.set(this.airPitch, 0, this.airBank, "ZXY");
-    if (flying) {
-      this.poseState =
-        this.flare > 0.22
-          ? "approach"
-          : launch > 0.05
-            ? "takeoff"
-            : vy < -5
-              ? "dive"
-              : vy > 3
-                ? "pull-up"
-                : braking
-                  ? "air-brake"
-                  : action;
-      const body = this.pose;
-      const tuck = 0.57 * launch + 0.48 * this.flare;
-      body.get("pelvis").position.y -= launch * 0.105;
-      body.rotate(
-        "chest",
-        1,
-        -0.14 - 0.16 * launch + 0.13 * this.flare,
-        0.08 * bank,
-      );
-      body.rotate(
-        "head",
-        1,
-        clamp(-this.airPitch * 0.56, 0.02, 0.72),
-        0.27 * bank,
-        -0.42 * bank,
-      );
-      for (const s of sides) {
-        body.rotate(
-          "arm" + s,
-          1,
-          -0.23 - 0.38 * forward + 0.21 * braking,
-          0,
-          s * (0.52 + 0.64 * Number(action === "glide") + 0.45 * this.flare),
-        );
-        body.rotate("fore" + s, 1, 0.31 + 0.36 * launch);
-        body.rotate(
-          "thigh" + s,
-          1,
-          tuck + 0.08 + s * (0.11 + 0.18 * launch),
-          0,
-          s * 0.09,
-        );
-        body.rotate("calf" + s, 1, -0.26 - tuck * 1.28 - 0.12 * s);
-        body.rotate("foot" + s, 1, -0.61 + 0.65 * this.flare);
-      }
-    }
+    const flight = this.flight;
+    const flying = action === "glide" || action === "flight";
+    this.poseState = flight.apply(this.pose, this.root, phys, sample, motion, action, speed, landed, dt, t);
+    this.actor.rotation.set(flight.pitch, 0, flight.bank, "ZXY");
     const water = this.water;
     water.update(dt, sample, motion, action);
     if (water.state && (action === "swim" || landed || water.state === "shore"))
@@ -472,9 +360,9 @@ export class Character {
     if (dive.active) {
       const w = dive.invert;
       this.actor.rotation.set(
-        T.MathUtils.lerp(!dive.planted && sample.age < .235 ? this.airPitch : 0, -Math.PI, w),
+        T.MathUtils.lerp(!dive.planted && sample.age < .235 ? flight.pitch : 0, -Math.PI, w),
         dive.turns * 2 * Math.PI,
-        this.airBank * (1 - w),
+        flight.bank * (1 - w),
         "YXZ",
       );
       this.poseState = dive.planted ? "swordPlant" : w > .99 ? "swordSpiral" : "swordFlip";
@@ -489,30 +377,23 @@ export class Character {
         ((target - this.inertia) * 95 - this.impulse * 12) * dt * 0.25;
       this.inertia += this.impulse * dt * 0.25;
     }
-    this.bone("mane").rotation.set(-this.inertia * 0.58, 0, 0.052 * sin(t * 2));
+    const wind = Math.min(1, flight.weight);
+    const flow = flight.stream;
+    const drag = this.inertia * (1 - .47*wind) + .095*wind*flight.rig.lift;
+    this.bone("mane").rotation.set(-drag * .58, 0, .052*sin(t*2) - .11*wind*flight.bank);
     this.bone("tips").rotation.set(
-      -this.inertia * 0.54 + 0.09 * sin(t * 2.5),
+      -drag * .54 + .09 * sin(t * 2.5),
       0,
       0.081 * sin(t * 2 - 0.36),
     );
     this.bone("hem").rotation.set(
-      -this.inertia * 0.65,
+      -this.inertia * .65 * (1-.92*wind) + .041*flow,
       0.07 * sin(t * 4),
       0.038 * cos(t * 4),
     );
     for (let s of [-1, 1]) {
-      const root = this.bone("wing" + s);
-      root.scale.setScalar(this.spread);
-      // Replace the baked sinusoid rather than adding two flap cycles.
-      if (fly && action !== "frost")
-        root.rotation.set(
-          0,
-          s * (0.18 + wing.sweep + 0.22 * wing.fold),
-          s * (0.12 + wing.flap * 0.73 + (travel?.stall ?? 0) * 0.2),
-        );
-
       this.bone("ribbon" + s).rotation.set(
-        -this.inertia * 1.45 + 0.14 * cos(t * 3 + s),
+        -this.inertia * 1.45 * (1-.94*wind) + .14*cos(t*3+s) + .21*flow,
         0,
         0.092 * sin(t * 3 + s),
       );
@@ -528,6 +409,7 @@ export class Character {
       dt,
       alpha,
       this.attacks,
+      flight.release,
     );
     if (sample.crest > 0.05 && (action !== "climb" || sample.age >= .067))
       this.poseState = "mantle";
@@ -560,7 +442,7 @@ export class Character {
     }
     this.wall.apply(this.pose, this.root, sample, action, phys, landed);
     this.fitKnees();
-    this.mount.apply(this.pose, sample, phys,this.powerGrip);
+    this.mount.apply(this.pose, sample, phys, this.powerGrip, .36*wind + .64*flow);
     if(dive.planted){
       // Keep the contact fixed in world space while the body folds over the
       // grip. Only the visual pose pivots. The host still moves the capsule.
@@ -572,6 +454,6 @@ export class Character {
       if(landed)this.pin.y=0;
       this.actor.position.addScaledVector(this.pin,1-dive.release);
     }
-    this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying, this.ground);
+    this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying, this.ground, flight);
   }
 }

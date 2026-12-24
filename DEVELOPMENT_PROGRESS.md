@@ -795,3 +795,11 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 运行 npm run audit:models、node tests/c03-wing-skin.mjs <R22.1的liora.glb> 和 node tools/liyue/export.mjs。原 65 关节顺序与非翼顶点属性摘要相同，28 片段，三角面 169202 → 173138，材质 1 → 1，5122 个翼顶点有混合权重。修复单手展示导出时把新加的左手握姿一并烘焙的问题。[结果](checks/c03-liyue-r23/logs/wing-skin.txt)
 - 新测试入口 tests/c03-flight.mjs 与 tests/c03-court-flight.mjs。[原版演武场触控](checks/c03-liyue-r23/logs/court-before.txt)与[独立飞行路线](checks/c03-liyue-r23/logs/lane-before.txt)已记录。换翼后与 4ea328e 的同输入位置、速度、朝向、动作名称逐 tick 一致。[造型阶段采样](checks/c03-liyue-r23/logs/bind-views.txt)
 - 本批使用原翼根运动检查造型。后续接入关节驱动与全身姿态，再做演武场录像、离线测试和独立体验包。环境为 Linux Chromium SwiftShader，未测安卓真机。
+
+### C03 R23 · 全身飞行姿态与收翼
+- 接续 5f8c2ed。沿用 Character.update、WingRig、现有状态和接地检测。FlightPose 读取已碰撞解算的运动参数，驱动起飞、悬停、振翼、前飞、左右压翼、俯冲、拉起、空中减速、滑翔、收翼与着陆。腿、腰、视线、双臂、发梢、剑鞘和尾巴跟随气流与惯性。地面判定与位移仍由原游戏控制。
+- 每侧四段连续形变。靠墙收近侧翼，低顶压翼，兼顾墙角两种约束，离开后逐渐放开。落地时对踝角与靴底接触作补偿。仍有约 4 毫米的滑翔重落地靴面下沉。测试覆盖平地与垂直墙、水平顶面，复杂动态环境的遮挡未穷举。
+- 演武场点翼键起飞，再点进入滑翔，滑翔时点「收翼」结束。键盘为 R、R、空格。界面随状态更新。[同输入 Web 触屏对比](checks/c03-liyue-r23/flight-comparison.jpg)和[触屏记录](checks/c03-liyue-r23/logs/court-flight.txt)。
+- [飞行轨迹](checks/c03-liyue-r23/logs/flight-route.txt)在 60、30、15、10 Hz 动画采样下均与 4ea328e 同输入的 826 次固定物理步逐项相等，包含位置、速度、偏航和游戏动作。第 261/383 步附近巡航与俯冲翼展分别约 4.60/2.29 米。[21 组空间测试](checks/c03-liyue-r23/logs/clearance.txt)测量真实蒙皮顶点。测试入口 npm run test:c03-flight，分频复测用 EVERY 和 ROUTE。未改 C02 物理、存档或地图。
+- Linux Chromium SwiftShader，触屏事件模拟。下一批为演武场连续录像、打包与回归。未用安卓真机测试。
+- [同姿态对照](checks/c03-liyue-r23/flight-detail.jpg)从上到下为悬停、巡航、俯冲、滑翔。测试镜头使用游戏内角色、渲染器与真实运动序列。另通过 [29 项单元测试、5 项宿主检查和类型检查](checks/c03-liyue-r23/logs/unit-and-host.txt)。
