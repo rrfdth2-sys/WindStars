@@ -1,0 +1,48 @@
+diff --git a/src/cartography/rail-lift-view.ts b/src/cartography/rail-lift-view.ts
+index 821fb1c..6d27aab 100644
+--- a/src/cartography/rail-lift-view.ts
++++ b/src/cartography/rail-lift-view.ts
+@@ -27,7 +27,16 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
+     return materials.get(color)!;
+   };
++  // Only the fixed steel of the measured long shaft. The moving assembly,
++  // physical owners and contact witnesses continue using their original boxes.
++  const fixed = import.meta.env.VITE_WS_PRIVATE_P0_RENDER34 === "1" && labBays &&
++    scene.name === "m02.ridge-tide" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW
++    ? new Map<T.MeshLambertMaterial,T.Mesh[]>() : undefined;
+   const tracked:{mesh:T.Mesh;collider:ReturnType<ColliderFactory>;last:T.Vector3}[]=[];
+   function box(root:T.Group,pos:V3,size:V3,color:number,kind?:Kind,segment?:Segment){
+     const m=new T.Mesh(geo,material(color));m.position.set(...pos);m.scale.set(...size);root.add(m);
++    if(fixed && root===structure && kind==="tower"){
++      const rows=fixed.get(m.material)??[];
++      rows.push(m);fixed.set(m.material,rows);
++    }
+     if(kind){
+       const world=m.getWorldPosition(new V()),collider=colliderFactory(world,size,yaw,kind,segment);
+@@ -177,4 +186,26 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
+       colliders:tracked.length,clear:state.boardOpen||state.releaseOpen};
+   }
++  if(fixed?.size){
++    // Same material, unit box and placement in both representations. The
++    // near field uses the original CPU transforms. Away from the shaft Three
++    // selects immutable, full-detail instances independently for each camera.
++    const choice=new T.LOD(),originals=new T.Group(),batches=new T.Group();
++    choice.name="p0.lift.fixed";
++    for(const [mat,rows] of fixed){
++      const batch=new T.InstancedMesh(geo,mat,rows.length);
++      batch.name="p0.lift.fixed.box";
++      rows.forEach((m,i)=>{m.updateMatrix();batch.setMatrixAt(i,m.matrix)});
++      batch.computeBoundingSphere();
++      batch.boundingSphere!.radius+=.01;
++      // Only source meshes participate in ray tests, never a second copy.
++      batch.raycast=()=>{};
++      originals.add(...rows);
++      batches.add(batch);
++    }
++    batches.visible=false;
++    choice.addLevel(originals,0);
++    choice.addLevel(batches,beam+Math.max(r,w)+64);
++    structure.add(choice);
++  }
+   draw({heightM:0,gate:{rear:0,front:1},boardOpen:true,releaseOpen:false} as RailLiftView);
+   // Test readback derives from the mounted mesh centers/sizes and actual
