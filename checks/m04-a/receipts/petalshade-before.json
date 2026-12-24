@@ -1,0 +1,712 @@
+{
+  "status": "PASS_NATIVE_R8_PRECONSTRUCTION",
+  "world": "windstars",
+  "lane": "M04-A",
+  "zone": "petalshade",
+  "name": "霞荫花湾",
+  "bounds": [
+    -63,
+    111,
+    -42,
+    132
+  ],
+  "groundAABB": [
+    [
+      -63,
+      7.43621,
+      111
+    ],
+    [
+      -42,
+      16.30629,
+      132
+    ]
+  ],
+  "nearHostsAABB": [
+    [
+      -60.73974,
+      10.57382,
+      114.71404
+    ],
+    [
+      -43.05691,
+      24.70382,
+      127.54202
+    ]
+  ],
+  "source": {
+    "version": "R8 ON / Three r180 / WorldCore 0.4.0",
+    "blender": "pre-existing mounted E09 assets, no authored model at baseline"
+  },
+  "test": "node tests/m04-a-survey.mjs",
+  "center": [
+    -51.5,
+    13.10408,
+    120.36
+  ],
+  "pins": {
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "surface": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "r8": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+    "scenery": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "survey": "42dbb5b7b9d3276fdd9d9d39e143e9df08cacfd13f7b637e57ad98a33f59d72e",
+    "axis": "b0911b8d37a33e49e09a3ff4c9d110f7775010e754053a675cd8799b91e8e46f",
+    "below": "8183e91f2a7e38d22d307069af0e16e33cf4efe0201bb9243eebbfbc1f070391"
+  },
+  "build": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "layer": "L0",
+  "district": "风语草原",
+  "meshSpacingM": 1,
+  "grid": {
+    "stepM": 0.5,
+    "samples": 1849,
+    "legal": 1646,
+    "capsuleClear": 1644,
+    "wet": 0,
+    "minNormalY": 0.8704,
+    "maxTerrainRapierErrorM": 9.5e-7,
+    "elevation": [
+      7.43621,
+      16.30629
+    ],
+    "pathFieldMin": 36.98581,
+    "xyzSHA256": "88debe51211f6794eefb21a3bbb313fbf6e7bb880ff12d18c71af57acc92c820",
+    "physicalSHA256": "70d48386586b2f0c600b115df4f59f3903d80b10f78b5c100bb5b2417e9a5f92"
+  },
+  "priorPaths": {
+    "meadow": [
+      0,
+      18.27968,
+      115
+    ],
+    "meadowWay": [
+      -5,
+      17.547,
+      114,
+      "L0"
+    ],
+    "trail": [
+      [
+        -10.58422,
+        11.65481,
+        100
+      ],
+      [
+        -8.49248,
+        13.77314,
+        105
+      ],
+      [
+        -4.79492,
+        16.34742,
+        110
+      ],
+      [
+        0,
+        18.27968,
+        115
+      ],
+      [
+        4.79492,
+        18.55025,
+        120
+      ]
+    ],
+    "description": "No authored road inside the bounds. Walk is a test itinerary over old dry ground only."
+  },
+  "sources": [
+    {
+      "plot": "stones.4",
+      "asset": "qtn:nature:Rock_Medium_3",
+      "approvedRole": "rock / box",
+      "collisionOwner": "existing E09 scenery blockers → Physics.stream cylinder",
+      "tile": [
+        -2,
+        2,
+        0
+      ],
+      "lod": [
+        "authored mesh + distance cull"
+      ],
+      "trs": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "xyz": [
+          -56.50741,
+          11.28999,
+          121.7648
+        ],
+        "quaternionXYZW": [
+          0,
+          -0.18959305,
+          0,
+          0.98186276
+        ],
+        "scale": [
+          2.26892,
+          2.26892,
+          2.26892
+        ]
+      },
+      "model": "Rock_Medium_3",
+      "mesh": "cc0/Rock_Medium_3/Rock_Medium_3/-2/2/0",
+      "material": "Rocks",
+      "ref": 0,
+      "xyz": [
+        -56.50741,
+        11.28999,
+        121.7648
+      ],
+      "ground": 12.47518,
+      "triangles": 522,
+      "box": [
+        [
+          -60.73974,
+          10.57382,
+          119.61794
+        ],
+        [
+          -53.26548,
+          15.82928,
+          127.54202
+        ]
+      ],
+      "proxyRadius": 3.18445,
+      "proxyHeight": [
+        11.48416,
+        15.589
+      ]
+    },
+    {
+      "plot": "stones.514",
+      "asset": "qtn:nature:Rock_Medium_1",
+      "approvedRole": "rock / box",
+      "collisionOwner": "existing E09 scenery blockers → Physics.stream cylinder",
+      "tile": [
+        -2,
+        2,
+        0
+      ],
+      "lod": [
+        "authored mesh + distance cull"
+      ],
+      "trs": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "xyz": [
+          -53.76458,
+          12.4299,
+          124.61217
+        ],
+        "quaternionXYZW": [
+          0,
+          0.90191804,
+          0,
+          0.43190721
+        ],
+        "scale": [
+          1.33703,
+          1.33703,
+          1.33703
+        ]
+      },
+      "model": "Rock_Medium_1",
+      "mesh": "cc0/Rock_Medium_1/Rock_Medium_1/-2/2/0",
+      "material": "Rocks",
+      "ref": 4,
+      "xyz": [
+        -53.76458,
+        12.4299,
+        124.61217
+      ],
+      "ground": 13.12604,
+      "triangles": 342,
+      "box": [
+        [
+          -55.35163,
+          12.06739,
+          122.47416
+        ],
+        [
+          -51.39266,
+          15.08881,
+          126.71652
+        ]
+      ],
+      "proxyRadius": 1.87654,
+      "proxyHeight": [
+        12.1336,
+        14.96323
+      ]
+    },
+    {
+      "plot": "plants.141",
+      "asset": "qtn:nature:CommonTree_1",
+      "approvedRole": "tree / trunk",
+      "collisionOwner": "existing E09 scenery blockers → Physics.stream cylinder",
+      "tile": [
+        -2,
+        2,
+        0
+      ],
+      "lod": [
+        "CommonTree_1",
+        "CommonTree_5"
+      ],
+      "trs": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "xyz": [
+          -48.08399,
+          13.17918,
+          118.84665
+        ],
+        "quaternionXYZW": [
+          0,
+          0.30427761,
+          0,
+          0.9525834
+        ],
+        "scale": [
+          1.50806,
+          1.50806,
+          1.50806
+        ]
+      },
+      "model": "CommonTree_1",
+      "mesh": "cc0/CommonTree_1/CommonTree_1/-2/2/0",
+      "material": "Bark_NormalTree",
+      "ref": 1,
+      "xyz": [
+        -48.08399,
+        13.17918,
+        118.84665
+      ],
+      "ground": 13.27638,
+      "triangles": 4345,
+      "box": [
+        [
+          -50.24165,
+          12.81307,
+          116.51339
+        ],
+        [
+          -45.25022,
+          23.89208,
+          121.53674
+        ]
+      ],
+      "proxyRadius": 0.4135,
+      "proxyHeight": [
+        13.27918,
+        19.36008
+      ]
+    },
+    {
+      "plot": "plants.141",
+      "asset": "qtn:nature:CommonTree_1",
+      "approvedRole": "tree / trunk",
+      "collisionOwner": "existing E09 scenery blockers → Physics.stream cylinder",
+      "tile": [
+        -2,
+        2,
+        0
+      ],
+      "lod": [
+        "CommonTree_1",
+        "CommonTree_5"
+      ],
+      "trs": {
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "xyz": [
+          -48.08399,
+          13.17918,
+          118.84665
+        ],
+        "quaternionXYZW": [
+          0,
+          0.30427761,
+          0,
+          0.9525834
+        ],
+        "scale": [
+          1.50806,
+          1.50806,
+          1.50806
+        ]
+      },
+      "model": "CommonTree_1",
+      "mesh": "cc0/CommonTree_1/CommonTree_1/-2/2/0",
+      "material": "Leaves_NormalTree",
+      "ref": 1,
+      "xyz": [
+        -48.08399,
+        13.17918,
+        118.84665
+      ],
+      "ground": 13.27638,
+      "triangles": 1920,
+      "box": [
+        [
+          -52.16776,
+          17.14256,
+          114.71404
+        ],
+        [
+          -43.05691,
+          24.70382,
+          123.39577
+        ]
+      ],
+      "proxyRadius": 0.4135,
+      "proxyHeight": [
+        13.27918,
+        19.36008
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "position": [
+        -40.8,
+        18.7732,
+        129.2
+      ],
+      "target": [
+        -52.3,
+        15.00347,
+        121.3
+      ],
+      "fov": 47,
+      "feet": [
+        -40.8,
+        16.6732,
+        129.2
+      ]
+    },
+    {
+      "position": [
+        -50.75,
+        14.88384,
+        127.32
+      ],
+      "target": [
+        -52.5,
+        14.24798,
+        120.29
+      ],
+      "fov": 51,
+      "feet": [
+        -50.75,
+        13.38384,
+        127.32
+      ]
+    },
+    {
+      "position": [
+        -60.45,
+        11.7273,
+        116.9
+      ],
+      "target": [
+        -52.15,
+        14.84581,
+        121.5
+      ],
+      "fov": 49,
+      "feet": [
+        -60.45,
+        9.7473,
+        116.9
+      ]
+    },
+    {
+      "position": [
+        -34.9,
+        20.65049,
+        125.2
+      ],
+      "target": [
+        -52.27,
+        14.50371,
+        121.2
+      ],
+      "fov": 40,
+      "feet": [
+        -34.9,
+        18.70049,
+        125.2
+      ]
+    },
+    {
+      "position": [
+        -32.5,
+        21.29224,
+        124.64
+      ],
+      "target": [
+        -51.2,
+        16.03299,
+        120.3
+      ],
+      "fov": 44,
+      "feet": [
+        -32.5,
+        19.57224,
+        124.64
+      ]
+    },
+    {
+      "position": [
+        0,
+        19.99968,
+        115
+      ],
+      "target": [
+        25,
+        10.20028,
+        108
+      ],
+      "fov": 56,
+      "feet": [
+        0,
+        18.27968,
+        115
+      ]
+    }
+  ],
+  "route": [
+    [
+      -32.5,
+      19.57224,
+      124.64
+    ],
+    [
+      -36.36,
+      18.01337,
+      124.53
+    ],
+    [
+      -40.45,
+      16.21329,
+      124.8
+    ],
+    [
+      -44.92,
+      14.62511,
+      125.14
+    ],
+    [
+      -48.4,
+      13.78223,
+      124.5
+    ],
+    [
+      -50.86,
+      13.41513,
+      122.36
+    ],
+    [
+      -51.57,
+      13.09426,
+      120.36
+    ],
+    [
+      -52.42,
+      12.13033,
+      117.5
+    ],
+    [
+      -49.67,
+      11.9889,
+      115.59
+    ],
+    [
+      -46.16,
+      13.16822,
+      116.8
+    ],
+    [
+      -45.09,
+      13.99973,
+      120.5
+    ],
+    [
+      -44.92,
+      14.62511,
+      125.14
+    ]
+  ],
+  "contacts": [
+    [
+      -32.5,
+      124.64,
+      0.95351
+    ],
+    [
+      -36.36,
+      124.53,
+      0.90839
+    ],
+    [
+      -40.45,
+      124.8,
+      0.90203
+    ],
+    [
+      -44.92,
+      125.14,
+      0.94643
+    ],
+    [
+      -48.4,
+      124.5,
+      0.98472
+    ],
+    [
+      -50.86,
+      122.36,
+      0.99342
+    ],
+    [
+      -51.57,
+      120.36,
+      0.97394
+    ],
+    [
+      -52.42,
+      117.5,
+      0.92099
+    ],
+    [
+      -49.67,
+      115.59,
+      0.89913
+    ],
+    [
+      -46.16,
+      116.8,
+      0.95041
+    ],
+    [
+      -45.09,
+      120.5,
+      0.97647
+    ],
+    [
+      -44.92,
+      125.14,
+      0.94643
+    ]
+  ],
+  "rail": {
+    "axes": 104,
+    "surface": {
+      "line": "I",
+      "edge": "I02",
+      "layer": "L0",
+      "witnessXYZ": [
+        87.1413,
+        10.8772,
+        152.5971
+      ],
+      "lowerM": 130.43
+    },
+    "below": {
+      "line": "F",
+      "edge": "F15",
+      "layer": "L-2",
+      "witnessXYZ": [
+        -93,
+        -30,
+        117
+      ],
+      "lowerM": 29.691
+    },
+    "yardBerths": {
+      "id": "D-14117256",
+      "xyz": [
+        -67.24561133,
+        30.46589664,
+        -180.58135706
+      ],
+      "lowerM": 291.612
+    },
+    "station": {
+      "id": "m02.silver-foothills.foot",
+      "xyz": [
+        -37.94702685,
+        5.4805,
+        -68.10770935
+      ],
+      "lowerM": 179.154
+    },
+    "northBank": {
+      "id": "m02.mirror-lake.north-bank",
+      "xyz": [
+        38.5852053,
+        3.22877282,
+        -60.89439407
+      ],
+      "lowerM": 189.846
+    },
+    "creekwind": {
+      "id": "m02.creekwind-sw",
+      "xyz": [
+        302.07055914,
+        20.42,
+        123.24245776
+      ],
+      "lowerM": 344.071
+    },
+    "closedBuffer": {
+      "id": "Y-5440000",
+      "xyz": [
+        -72.25243308,
+        30.44546425,
+        -177.98797371
+      ],
+      "lowerM": 289.136
+    }
+  },
+  "forge": {
+    "metres": 1040.450733282509,
+    "regions": 10,
+    "parts": 52211,
+    "endBuffers": 2,
+    "routable": false,
+    "owners": 3,
+    "scope": "PHYSICAL INSTALLATION ONLY"
+  },
+  "sceneCounts": {
+    "materials": 793,
+    "geometries": 8167,
+    "meshObjects": 12647,
+    "instancedDraws": 2012,
+    "instances": 88985,
+    "triangles": 11177918,
+    "pointLights": 10
+  },
+  "colliders": 66228,
+  "bodies": 1414,
+  "note": "WorldCore, full rail, terrain, scenery, E10-B. CPU resource totals include inactive LODs. Includes Character and settlement. No renderer or installed packs. Draw calls, Android, screenshots NOT RUN."
+}
