@@ -26,3 +26,11 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 [历史分项复算](checks/m02/cloud-rail-cartography-20261224/HISTORICAL-LEDGER.md)补充核对 [e4aa1bf](https://github.com/rrfdth2-sys/WindStars/commit/e4aa1bfb75e55be5f02e0b7484f7bf4979f712b3) 后的计量问题。10 个固定 Git 对象的 107 个字段或行经回读验证。原 G 9 条运行线及 14 个站位可按 ID 和坐标对照。V8 旧账的 5.55 m 差额落在地表，试计玉谷台轨可复算四个累计值，正式归因仍 HOLD。Web 下限为历史独立记录，未验证逐段同版并集。30 项离线测试通过，未调整旧账、R8 里程或通行权限。恢复入口为上述分项说明和 `node tools/historical.mjs`。
 
 在 [b9c51ae](https://github.com/rrfdth2-sys/WindStars/commit/b9c51ae44afc4fb4708c8ea5f612c0719ec76bfd) 后补充[单页工程证据总览](checks/m02/cloud-rail-cartography-20261224/evidence.svg)。主平面、井口与车场局部、断点放大逐点复核。原图登记、封闭工程、原井实测和独立空载召车分开标示，0–5.8 m 无虚构接线。新增 2 项离线校验，累计 32 项通过。独立阅读版导出器把该页放在 12 张原图之前，13 页文本和像素保持一致。复验见[测绘目录](checks/m02/cloud-rail-cartography-20261224/README.md)。没有新运行、地图挂载或新增里程。
+
+### M02 给 P0 的只读分区样本 · 2026-12-24
+
+只需 [p0-rail-probes.json](checks/m02/cloud-rail-cartography-20261224/data/p0-rail-probes.json) 作离线参数输入，无开关、无导入、无运行时改动。沿用 [R8 ON 测绘 071ea3a](https://github.com/rrfdth2-sys/WindStars/commit/071ea3a09202d287bf5649ebb00ffb9726763a29) 的 122 节点、104 边。按 [P0 第 2 阶段](https://github.com/rrfdth2-sys/WindStars/tree/8b019b5389eec305bc73e06275aa16210ddd1596/checks/p0-local-20261224/02-surface) 的 48 m 视觉键查候选格。前后各 24 m 或至本边端点即止。24 m 为本表采样距离，独立于 P0 第 8 阶段的物理格。坐标键按 XYZ，地表实例原键顺序为 X/Z/Y。格界不替代资产实际包围体。相机、首实例距离、包围球、原 LOD、视锥和各绘制通道均由宿主判断。保留原 10/16 m 植被空闲策略。
+
+11 行覆盖西谷 R11 封闭观察点、溪风坡段 C04、联络曲线 I02、潮汐下引线 B02、银岭站场 P02 及原井。升井按原 m02-shaft-host 的低停 L−2、移动 L−1、高停 L0，取 g.center。折光大矿厅只列原 prism 标记，接轨 HOLD。速度为试验参数，按符号分向，next 只列未来 3 秒匀速越界的键与秒数。I02 桩 116 m 取 1 m/s 时无候选，3.1 m/s 时约 1.561、1.822 秒依次进两格。无行车授权。Forge 1,040.450733 m 封闭，Y 整线排除，0–5.8 m NO-GO 和 s=5.44 m 挡架不动。
+
+PASS 在测绘目录执行 `node tools/p0-rail-probes.mjs --check`。追加只读恢复根路径可核对 R8 原构造器、井轴和原景观/Forge 源散列。11 行最大坐标误差 0.502 mm，9 次越界桩号最大误差 2.376 mm 以内，7 个拒绝用例通过。R8 与 P0 分属不同构建。实际加载、绘制、帧率、Web 和 Android 均 NOT RUN。移除表和复算脚本即回退。等待根协调后再做运行试验。

@@ -1,0 +1,513 @@
+{
+  "r8": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "survey": "071ea3a09202d287bf5649ebb00ffb9726763a29",
+  "p0Rules": "8b019b5389eec305bc73e06275aa16210ddd1596",
+  "status": "ADVISORY_ONLY",
+  "grant": false,
+  "loaded": "NOT RUN",
+  "lod": "host only",
+  "units": "m, m/s, s",
+  "span": 48,
+  "window": 24,
+  "horizon": 3,
+  "keys": "XYZ index. Surface lookup uses X/Z/Y. Bounds [min,max) are grid extents only. Check actual batch bounds and host LOD.",
+  "p0": {
+    "surface": "cc0/<variant>/<name>/<ix>/<iz>/<iy>",
+    "forge": "m02.forge.visual.<color>.<ix>,<iy>,<iz> (closed, no requests)",
+    "quality": "Q0..Q3, use actual camera distance to first transform, never the rail sample as camera",
+    "nearM": [
+      54,
+      78,
+      106,
+      135
+    ],
+    "decorM": [
+      52,
+      75,
+      100,
+      148
+    ],
+    "otherM": [
+      158,
+      214,
+      292,
+      395
+    ],
+    "guard": "host radius + decor/other, host frustum and pass guards. No overrides. 24 m physics cells and 10/16 m scatter are separate."
+  },
+  "fields": "s is line chainage or lift rise. v signed. transitions [cell,distance]. next [cell,ETA]. Stopped orientation +s.",
+  "holds": [
+    "R11 CLOSED_NO_VEHICLE, geometry probe only",
+    "F closed 1040.450733 m",
+    "Y excluded, 0–5.8 m NO-GO, buffer 5.44 m",
+    "no transfers"
+  ],
+  "hall": {
+    "id": "prism",
+    "feature": "prism-atrium",
+    "layer": "L-1",
+    "xyz": [
+      -110,
+      -9.7,
+      -94
+    ],
+    "source": "world.json mark prism",
+    "cell": "-3,-1,-2",
+    "rail": "HOLD",
+    "next": []
+  },
+  "cells": {
+    "3,0,3": [
+      [
+        144,
+        0,
+        144
+      ],
+      [
+        192,
+        48,
+        192
+      ]
+    ],
+    "5,0,2": [
+      [
+        240,
+        0,
+        96
+      ],
+      [
+        288,
+        48,
+        144
+      ]
+    ],
+    "6,0,2": [
+      [
+        288,
+        0,
+        96
+      ],
+      [
+        336,
+        48,
+        144
+      ]
+    ],
+    "1,0,0": [
+      [
+        48,
+        0,
+        0
+      ],
+      [
+        96,
+        48,
+        48
+      ]
+    ],
+    "2,0,0": [
+      [
+        96,
+        0,
+        0
+      ],
+      [
+        144,
+        48,
+        48
+      ]
+    ],
+    "2,0,1": [
+      [
+        96,
+        0,
+        48
+      ],
+      [
+        144,
+        48,
+        96
+      ]
+    ],
+    "-3,-1,-5": [
+      [
+        -144,
+        -48,
+        -240
+      ],
+      [
+        -96,
+        0,
+        -192
+      ]
+    ],
+    "-3,-1,-4": [
+      [
+        -144,
+        -48,
+        -192
+      ],
+      [
+        -96,
+        0,
+        -144
+      ]
+    ],
+    "-2,0,-5": [
+      [
+        -96,
+        0,
+        -240
+      ],
+      [
+        -48,
+        48,
+        -192
+      ]
+    ],
+    "-2,-1,-4": [
+      [
+        -96,
+        -48,
+        -192
+      ],
+      [
+        -48,
+        0,
+        -144
+      ]
+    ],
+    "-2,0,-4": [
+      [
+        -96,
+        0,
+        -192
+      ],
+      [
+        -48,
+        48,
+        -144
+      ]
+    ],
+    "-3,-1,-2": [
+      [
+        -144,
+        -48,
+        -96
+      ],
+      [
+        -96,
+        0,
+        -48
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "id": "R11",
+      "layer": "L0",
+      "s": 190,
+      "v": 2,
+      "xyz": [
+        173.206327,
+        14.509163,
+        152.581431
+      ],
+      "current": "3,0,3",
+      "ahead": {
+        "end": 198.7654,
+        "transitions": []
+      },
+      "behind": {
+        "end": 183.9985,
+        "transitions": []
+      },
+      "next": []
+    },
+    {
+      "id": "C04",
+      "layer": "L0",
+      "s": 50,
+      "v": 1,
+      "xyz": [
+        286.046346,
+        22.35498,
+        132.33887
+      ],
+      "current": "5,0,2",
+      "ahead": {
+        "end": 68.736,
+        "transitions": [
+          [
+            "6,0,2",
+            2.1083
+          ]
+        ]
+      },
+      "behind": {
+        "end": 48,
+        "transitions": []
+      },
+      "next": [
+        [
+          "6,0,2",
+          2.1083
+        ]
+      ]
+    },
+    {
+      "id": "I02",
+      "layer": "L0",
+      "s": 116,
+      "v": 1,
+      "xyz": [
+        95.149973,
+        8.095058,
+        42.44984
+      ],
+      "current": "1,0,0",
+      "ahead": {
+        "end": 140,
+        "transitions": [
+          [
+            "2,0,0",
+            4.840489
+          ],
+          [
+            "2,0,1",
+            5.648055
+          ]
+        ]
+      },
+      "behind": {
+        "end": 92,
+        "transitions": []
+      },
+      "next": []
+    },
+    {
+      "id": "I02",
+      "layer": "L0",
+      "s": 116,
+      "v": 3.1,
+      "xyz": [
+        95.149973,
+        8.095058,
+        42.44984
+      ],
+      "current": "1,0,0",
+      "ahead": {
+        "end": 140,
+        "transitions": [
+          [
+            "2,0,0",
+            4.840489
+          ],
+          [
+            "2,0,1",
+            5.648055
+          ]
+        ]
+      },
+      "behind": {
+        "end": 92,
+        "transitions": []
+      },
+      "next": [
+        [
+          "2,0,0",
+          1.561448
+        ],
+        [
+          "2,0,1",
+          1.821953
+        ]
+      ]
+    },
+    {
+      "id": "I02",
+      "layer": "L0",
+      "s": 126,
+      "v": -2.55,
+      "xyz": [
+        97.378536,
+        8.206066,
+        52.180448
+      ],
+      "current": "2,0,1",
+      "ahead": {
+        "end": 102,
+        "transitions": [
+          [
+            "2,0,0",
+            4.351945
+          ],
+          [
+            "1,0,0",
+            5.159511
+          ]
+        ]
+      },
+      "behind": {
+        "end": 150,
+        "transitions": []
+      },
+      "next": [
+        [
+          "2,0,0",
+          1.706645
+        ],
+        [
+          "1,0,0",
+          2.023338
+        ]
+      ]
+    },
+    {
+      "id": "B02",
+      "layer": "L-2",
+      "s": 6,
+      "v": 1.2,
+      "xyz": [
+        -98.339932,
+        -25.936,
+        -193.554435
+      ],
+      "current": "-3,-1,-5",
+      "ahead": {
+        "end": 28.3083,
+        "transitions": [
+          [
+            "-3,-1,-4",
+            1.749905
+          ]
+        ]
+      },
+      "behind": {
+        "end": 5,
+        "transitions": []
+      },
+      "next": [
+        [
+          "-3,-1,-4",
+          1.458254
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "layer": "L0",
+      "s": 12,
+      "v": -1,
+      "xyz": [
+        -63.5602,
+        30.4659,
+        -205.6758
+      ],
+      "current": "-2,0,-5",
+      "ahead": {
+        "end": 8,
+        "transitions": []
+      },
+      "behind": {
+        "end": 16,
+        "transitions": []
+      },
+      "next": []
+    },
+    {
+      "id": "P02",
+      "layer": "L0",
+      "s": 8,
+      "v": 0,
+      "xyz": [
+        -64.9947,
+        30.4659,
+        -201.9419
+      ],
+      "current": "-2,0,-5",
+      "ahead": {
+        "end": 16,
+        "transitions": []
+      },
+      "behind": {
+        "end": 8,
+        "transitions": []
+      },
+      "next": []
+    },
+    {
+      "id": "lift",
+      "layer": "L-2",
+      "s": 0,
+      "v": 0,
+      "xyz": [
+        -95.871696,
+        -25.936,
+        -169.016202
+      ],
+      "current": "-2,-1,-4",
+      "ahead": {
+        "end": 24,
+        "transitions": []
+      },
+      "behind": {
+        "end": 0,
+        "transitions": []
+      },
+      "next": []
+    },
+    {
+      "id": "lift",
+      "layer": "L-1",
+      "s": 22.936,
+      "v": 1.2,
+      "xyz": [
+        -95.871696,
+        -3,
+        -169.016202
+      ],
+      "current": "-2,-1,-4",
+      "ahead": {
+        "end": 46.936,
+        "transitions": [
+          [
+            "-2,0,-4",
+            3
+          ]
+        ]
+      },
+      "behind": {
+        "end": 0,
+        "transitions": []
+      },
+      "next": [
+        [
+          "-2,0,-4",
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "lift",
+      "layer": "L0",
+      "s": 58.435195,
+      "v": 0,
+      "xyz": [
+        -95.871696,
+        32.499195,
+        -169.016202
+      ],
+      "current": "-2,0,-4",
+      "ahead": {
+        "end": 58.435195,
+        "transitions": []
+      },
+      "behind": {
+        "end": 34.435195,
+        "transitions": []
+      },
+      "next": []
+    }
+  ]
+}
