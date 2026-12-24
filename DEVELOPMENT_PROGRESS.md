@@ -816,3 +816,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 85108b1 的 [全图飞行](checks/c03-liyue-r23/world-flight.jpg)从出生点起飞，实测爬升、巡航、转向、俯冲、拉起、滑翔、收翼入湖与上浮，另测草地着陆。截帧时保留触屏控件，关键帧之间按原时步模拟。[五层通行截帧](checks/c03-liyue-r23/world-circuit.jpg)来自 34332 步完整往返，保留交通与河道碰撞。用 checks/c03-liyue-r23/gallery.mjs 拼接，未裁掉场景或 HUD。
 - 重复生成时 Forge 拒绝覆盖已有报告。改为每次创建独立编译目录，仅在校验区块完全相同时使用既有测试输入。复跑 [编译、依赖及离线包校验](checks/c03-liyue-r23/logs/world-build.txt)通过，离线版本 a2883a1a416764ae。保留构建工具的原始大文件提醒。
 - 新增试验中，从观星岛西飞后过早开始坠剑会落到山脊，实测坡度约 53°，超过原剑尖可固定的坡度，使用普通落击。后续同时检验陡坡保护及飞越山脊后落到地表的动作。Android 入口正在对实际包复测。未测真机。
+
+### C03 R23 · 独立全图包与野外触控实测
+- 接续 ea463c6。[下载及操作说明](checks/c03-liyue-r23/README.md)。制品分支 artifacts/c03-explore-r23，提交 bd2973e。APK 14516006 字节，Web ZIP 14492214 字节。[回下载与 SHA-256](checks/c03-liyue-r23/logs/downloads.txt)通过。测试包 art.windstars.explore.r23，版本 0.4.0-R23，versionCode 24。只使用临时测试签名，不覆盖旧应用和正式包。
+- [触屏实测](checks/c03-liyue-r23/logs/field-touch.txt)在 Linux Chromium SwiftShader 844 × 390 完成。未设置 FAST 或 FOCUS，绘制 43 个关键帧。16 个落点均可用。守卫受两次空中攻击后落地反击成功。另测陡坡岩石、草坡翻越、干地与入水着陆、湖泳、地下潜行、地图和旧槽隔离。[十帧野外画面](checks/c03-liyue-r23/world-trials.jpg)
+- [安装包检查](checks/c03-liyue-r23/logs/package.txt)核对签名、版本与全部 35 个内置文件。使用 Chromium 和真实包内资产模拟 Android 离线入口，已通过首次开屏进入风语草原，设置页显示 0.4.0-R23 · B24。后续在同一测试中复查飞行、换区及重新载入，另录制连续飞行。没有连接 Android 真机。
+- 从 tests/c03-apk-boot.mjs、tests/c03-explore-offline.mjs 与 checks/c03-liyue-r23/package.sh 恢复。未改正式包、地图数据及协议。
