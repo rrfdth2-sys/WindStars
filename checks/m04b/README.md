@@ -78,3 +78,30 @@ blender -b --factory-startup -t 1 --python-exit-code 2 --python tools/m04b-blend
 ```
 
 Blender 4.3.2 已独立进程存盘、重开并核验 [编辑工程](blender.json)。场景中仅有新增对象及两个瓦片原点，未附带私有底图或原岩壳。近景按部件分组，远景默认隐藏，`Lamina` 与 `mineralLift` 为逐角属性。晶体、碎石为关联副本，编辑原型会同步该类全部实例。Blender 的 X、Y、Z 对应游戏 X、−Z、Y，单位为米。着色节点用于编辑预览，游戏以 Three 材质为准。私有中间文件与 .blend 均不入库。
+
+## R4 · 独立预览交接
+
+前序 `df6292d`。默认关闭，只在授权的 R8 完整私有 Web 副本启动。项目规则、地图、铁路、Android、主干和玩家存档均不改动。以下开关是构建期参数，无存档开关。
+
+| 构建 | 入口 |
+|---|---|
+| 原图 | 不设置 `WS_M04_B`，或运行 `node tools/m04b-web.mjs "$RECOVERY" ../base off` |
+| 矿厅样板 | `WS_M04_B=atrium` |
+| 两处独立预览 | `WS_M04_B=paired`，或运行 `node tools/m04b-web.mjs "$RECOVERY" ../mine paired` |
+| 单独摄影验收 | `node tools/m04b-web.mjs "$RECOVERY" ../measure evidence`，不进普通候选 |
+
+最小运行改动为 `src/cartography/m04b-lamina.local.ts`，使用现有 `network/geology`、G04 编译结果与挂灯。配方在 `studio/examples/m04b-lamina.json` 和 `studio/forge/m04b-relief.ts`，构建接入在 `tools/m04b-{forge,plugin}.mjs` 和 [两处钩子](hooks.patch)。安装脚本只写全新的目录。Vite 钩子核对旧入口哈希，遇到综合分支入口漂移时应由集成负责人核对真实挂载位置，不可跳过校验。移除变量并重建即可退回原状。
+
+- **PASS** [双瓦片最终构建](r4-stage.json)、[原生复走](replay-r4.json)、[隔离与挡架](isolation.json) 和 [Mesa ES 3.2 编译链接](programs-r4.json)。显示名保留在编辑信息中，着色器标识为 `M04B_MicaCopperCeladon`。普通与实例化两套程序由 Three 展开并通过离屏软件编译，未测屏幕绘制。模型数据与 R3 交付的编辑工程输入逐字节一致。合成存储验证原四键不变、创建候选副本一次、再加载零写入。
+- **HOLD** 云端唯一浏览器槽待根任务协调。摄影入口和相机已编译。已有样本包括两个近景、两个入口、矿厅中央、批次外及 9 个瓦片切换位置。
+- **NOT RUN** 浏览器 WebGL 全帧与原图同帧对照、帧隔、截图、Android、签发。未将 Blender 编辑预览当作游戏截图。封闭 Forge 保持封闭。
+
+### 复验入口
+
+```sh
+M04B_GLES_RECEIPT=../programs.json M04B_EDIT_SOURCE=../source.json node tests/m04b-native.mjs "$RECOVERY" ../native.json paired "$ATLAS"
+node tests/m04b-verify.mjs ../off-native.json ../native.json ../mine ../summary.json
+node tests/m04b-crosscheck.mjs ../base ../mine ../measure ../summary.json ../native.json ../programs.json ../blender.json ../source.json "$ATLAS" ../isolation.json
+```
+
+`../blender.json` 为上节重开回执。原生着色器检查使用 Python 3、Mesa EGL 与 GLESv2，单线程 1×1 离屏编译。只有获得独占浏览器槽之后，才可设置 `WS_M04_B_BROWSER_SLOT=allocated` 和 `CHROMIUM_BIN`，运行 `node tests/m04b-capture.mjs ../measure ../fresh-shots ../native.json`。仅用一次性合成存储，固定低画质 960×540，截图和连续帧独立测量。

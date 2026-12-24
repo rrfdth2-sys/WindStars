@@ -7,6 +7,8 @@ import {forgeRelief} from './m04b-forge.mjs'
 // No build flag, no plugin and no artist chunk. Main source is never patched in place.
 export function dryMinePlugins(districts){
  const m=process.env.WS_M04_B
+ const capture=process.env.WS_M04_B_CAPTURE
+ assert(!capture||capture==='1'&&m==='paired','camera fixture requires the paired private candidate')
  if(!m)return []
  assert(['atrium','paired'].includes(m),'unknown M04-B trial')
  for(const k of ['M02_UNIFIED','RECOVERY_SEALED_FORGE','M02_UNIFIED_YARD_OPTIN','M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN','M02_YARD_SAFE_RELOAD_OPTIN']){
@@ -28,8 +30,21 @@ export function dryMinePlugins(districts){
    assert.deepEqual(sites.map(x=>x.id),['mica-brow','copper-slit'])
    const source=JSON.stringify(sites.slice(0,m==='atrium'?1:2))
    mounted++
-   return 'import {mountRelief as mountM04B} from "./cartography/m04b-lamina.local";\n'+
+   let entry='import {mountRelief as mountM04B} from "./cartography/m04b-lamina.local";\n'+
     code.replace(datum,datum+'\n  const m04b = mountM04B(scene,'+source+');')
+   if(capture){
+     const insert=(where,extra)=>{
+       assert.equal(entry.split(where).length,2,'frame hook drift')
+       entry=entry.replace(where,extra)
+     }
+     const mount='  const m04b = mountM04B(scene,'+source+');'
+     insert(mount,mount+'\n  const dryMineAudit=instrumentDryMine(canvas,renderer,scene,camera,m04b);')
+     insert('    follow(dt);','    follow(dt);\n    dryMineAudit.place(quality);')
+     insert('    renderer.render(scene, camera);','    dryMineAudit.beforeMain();\n    renderer.render(scene, camera);')
+     insert('frameMeter!.end(now);','frameMeter!.end(now);\n    dryMineAudit.after(now,ms,hour,t,p);')
+     entry='import {instrumentDryMine} from "./cartography/m04b-compare.local";\n'+entry
+   }
+   return entry
   },
   buildEnd(err){if(!err)assert.equal(mounted,1,'trial entry was not mounted exactly once')}
  }]

@@ -93,7 +93,8 @@ function sharedFinish(){
  const ramp=new T.DataTexture(new Uint8Array([84,161,239]),3,1,T.RedFormat)
  ramp.minFilter=ramp.magFilter=T.NearestFilter;ramp.needsUpdate=true
  const mat=new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide})
- mat.name="M04-B • mica / copper / celadon"
+ mat.name="M04B_MicaCopperCeladon"
+ mat.userData.label="M04-B • mica / copper / celadon"
  mat.customProgramCacheKey=()=>"m04b-facet-1"
  mat.onBeforeCompile=shader=>{
    shader.vertexShader="attribute float mineralLift; varying float lightLift;\n"+shader.vertexShader.replace(
@@ -465,7 +466,7 @@ function buildTile(s:WallSite,survey:Survey,mat:T.Material,crystal:T.BufferGeome
  lod.userData={id:s.id,target:s.target,profile:s.profile,lane:"M04-B",layer:s.layer,recipeSeed:s.seed,
   pivot:s.pivot,rotationY:yaw,constructionScale:s.scale,scale:[1,1,1],rendererTile:lod.name,
   aabb:[bounds.min.toArray(),bounds.max.toArray()],visualOnly:true,usesOriginalCollision:"network/geology",
-  incrementalLights:0,instanceCounts:{celadon:gems.length,spalls:chips.length},material:mat.name,lodMetres:s.lod,
+  incrementalLights:0,instanceCounts:{celadon:gems.length,spalls:chips.length},material:mat.userData.label,lodMetres:s.lod,
   wallSamples:survey.samples.length,crownM:[min(...extents),max(...extents)],lampWallKeys:proof.wall,nearParts:near.parts.length}
  return {lod,contacts}
 }

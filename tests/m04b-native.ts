@@ -1,3 +1,5 @@
+import {compilePrograms} from "./m04b-gles"
+import {verifySeed} from "./m04b-memory"
 import {editableSource} from "./m04b-editable"
 import {compileRelief} from '../studio/forge/m04b-relief'
 import {mountRelief} from '../src/cartography/m04b-lamina.local'
@@ -105,6 +107,10 @@ export async function run({web,sha}:{web:string,sha:Function}){
  const after=stamp()
  assert.deepEqual(after,before,'candidate changed authoritative data')
  const budget=made?resources(made):null
+ if(process.env.M04B_GLES_RECEIPT){
+   assert(made)
+   compilePrograms(scene,made,process.env.M04B_GLES_RECEIPT)
+ }
  const current=geometry(scene)
  assert.equal(base.pointLights,current.pointLights)
  const checks=samples(h,sha)
@@ -118,6 +124,7 @@ export async function run({web,sha}:{web:string,sha:Function}){
  assert(afterWalk.buffersEnabled&&afterWalk.retained===52211)
  const additions=made?made.tiles.map((t,i)=>auditTile(h,t,sites[i],history,atlas,sha)):[]
  const views=viewsProof(h,made)
+ const storage=verifySeed(h.world,stops)
  const afterVisualChecks=getCold()
  assert(afterVisualChecks.buffersEnabled&&afterVisualChecks.cold===afterWalk.cold)
  const world={id:'windstars',district:'windstars-underground-review',candidate:'R8 ON + M04-B dry wall visual trial',
@@ -131,7 +138,7 @@ export async function run({web,sha}:{web:string,sha:Function}){
    made.dispose()
    assert.deepEqual(geometry(scene),base)
  }
- const result={status:'NATIVE',world,budget,afterWalk,afterVisualChecks,mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
+ const result={status:'NATIVE',world,budget,storage,afterWalk,afterVisualChecks,mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
  unchangedOnMount:true,unmountRestoresInventory:true,host:{...before,geology:rock.userData.survey,receiver:seals.receiver},base,current,checks,walk:motion,stops,additions,views,
  actualDrawCalls:'NOT RUN',screenshots:'NOT RUN',android:'NOT RUN'}
  phys.world.free()

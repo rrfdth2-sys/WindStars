@@ -21,6 +21,9 @@ for(const phase of [afterWalk,afterVisualChecks]){
 assert.equal(candidate.walk.maxLoss,0)
 assert.equal(candidate.walk.steps,1892)
 assert.equal(candidate.checks.legal+candidate.checks.blocked,2112)
+assert.equal(candidate.storage.oldKeysUnchanged,4)
+assert.equal(candidate.storage.copyWrites,1)
+assert.equal(candidate.storage.reloadWrites,0)
 const count=mode==='paired'?2:1
 assert.equal(additions.length,count)
 const delta=Object.fromEntries(Object.keys(base.base).map(key=>[key,candidate.current[key]-base.base[key]]))
@@ -56,7 +59,10 @@ for(const p of views.poses){
  if(p.tile==='none')assert.equal(p.visible.length,0)
  if(!p.name.startsWith('west-pan-')&&additions.some(t=>t.id===p.tile))assert(p.unobstructedByOriginalSolids>0,p.name)
 }
-const summary={status:'PASS_NATIVE_M04B',mode,world,build,source:{native:sha(read(path)),off:sha(read(reference)),recipe:sha(read('studio/examples/m04b-lamina.json'))},
+const summary={status:'PASS_NATIVE_M04B',mode,world,build,
+ storage:candidate.storage,attributeBufferBytes:candidate.budget.attributeBufferBytes,
+ minRoadEnvelopeGapM:Math.min(...additions.map(t=>t.path.minRoadEnvelopeGapM)),
+ raisedGalleryM:Math.min(...additions.map(t=>t.rail.raisedGalleryM)),source:{native:sha(read(path)),off:sha(read(reference)),recipe:sha(read('studio/examples/m04b-lamina.json'))},
  changedInventory:delta,near,far,perTileEligibleBatches:[3,1,0],minPathClearance:Math.min(...additions.map(t=>t.path.minPathClearance)),
  supported:sum(additions.flatMap(t=>t.levels.map(l=>l.linked))),solidWallRays:sum(additions.map(t=>t.wallKeys.tested)),
  scope:'WorldCore, Rapier 60 Hz, synthetic memory. Mesh budgets and real full Web build. Renderer totals require a separate allocated browser run.',

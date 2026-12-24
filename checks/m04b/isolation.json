@@ -1,0 +1,110 @@
+{
+  "status": "PASS_NATIVE_AND_BUILD_ISOLATION",
+  "lane": "M04-B",
+  "world": "windstars",
+  "builds": [
+    {
+      "mode": "off",
+      "files": 95,
+      "bytes": 27962788,
+      "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+      "retained": 70
+    },
+    {
+      "mode": "paired",
+      "files": 95,
+      "bytes": 27980875,
+      "sha256": "388705e5c210c3dfbe76acfe246933de85816ae8347e9e9930ae14689bf91831",
+      "retained": 70
+    },
+    {
+      "mode": "evidence",
+      "files": 95,
+      "bytes": 27984092,
+      "sha256": "830a69ba59fe3b6cdd3e69592a7a0e2ab86c19e9313d57337fcdd1f4ead39226",
+      "retained": 70
+    }
+  ],
+  "rejectedBuildFlagCombinations": 5,
+  "sourceDigests": {
+    "survey": "42dbb5b7b9d3276fdd9d9d39e143e9df08cacfd13f7b637e57ad98a33f59d72e",
+    "summary": "0dbd23972dfb537f99dd1acf83da20ac2adfd4316ebe38828f1d240e3673801f",
+    "programs": "d1c8b7a4c3a60bafd830a34d5fa71e051b89dc63cda522e69653ab0cb6c0409c",
+    "editSource": "52ce099ecc935470671361aaf28318e37e074f13647efc2b64e3f8239a4afa1b"
+  },
+  "archive": {
+    "state": "ARCHIVED NO-GO",
+    "rangeM": [
+      0,
+      5.8
+    ],
+    "buffer": "Y-5440000",
+    "bufferXYZ": [
+      -72.25243308,
+      30.44546425,
+      -177.98797371
+    ],
+    "bufferS": 5.44,
+    "transferGranted": false,
+    "routeGranted": false,
+    "bufferGap": [
+      {
+        "tile": "mica-brow",
+        "distanceToBufferM": 91.18852
+      },
+      {
+        "tile": "copper-slit",
+        "distanceToBufferM": 84.10085
+      }
+    ],
+    "surveyResidualMm": 0.74887016
+  },
+  "guards": {
+    "shaftClosed": true,
+    "receiver": {
+      "closed": true,
+      "donorMounted": false,
+      "bufferEnabled": true,
+      "bufferSolid": true,
+      "authority": false
+    },
+    "forge": {
+      "metres": 1040.450733282509,
+      "regions": 10,
+      "parts": 52211,
+      "endBuffers": 2,
+      "routable": false,
+      "owners": 3,
+      "scope": "PHYSICAL INSTALLATION ONLY"
+    },
+    "afterWalk": {
+      "armed": true,
+      "cold": true,
+      "checks": 1893,
+      "queries": 421,
+      "activeForge": 2,
+      "retained": 52211,
+      "buffersEnabled": true,
+      "addedFar": 0,
+      "removedFar": 0,
+      "hotReason": "cold-no-near-interaction"
+    }
+  },
+  "camera": {
+    "matchedPoses": 15,
+    "backingBuffer": {
+      "fov": 54,
+      "near": 0.07,
+      "far": 120,
+      "width": 960,
+      "height": 540
+    },
+    "panSamples": 9,
+    "readyToCapture": true
+  },
+  "privateWebTest": "NOT RUN",
+  "allPassDrawCalls": "NOT RUN",
+  "frameIntervals": "NOT RUN",
+  "screenshots": "NOT RUN",
+  "android": "NOT RUN"
+}
