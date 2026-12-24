@@ -1,0 +1,39 @@
+{
+  "rejectedBuild": {
+    "tag": "default",
+    "mode": "off",
+    "enabled": false,
+    "baseline": {
+      "files": 93,
+      "bytes": 27973760,
+      "sha256": "399f9b6b70276bd748b0e438ca5bd2e9237668d4aea0e4a3d39d041a8d6ee625"
+    },
+    "result": {
+      "files": 93,
+      "bytes": 27973788,
+      "sha256": "590da3e8549c3309362036816f0a093ce05d8670f31971d8fc971152e08c06b0"
+    },
+    "module": "35c84aef94940f680918260add455f15d00c02cc46502d30d819cbddf84a853e",
+    "sky": "cb6eede46b3af1e1b113a9f8b838862f97f77d717ada3d4bb2d6490fc5f69a2a",
+    "receiptSHA256": "ef19640c1b3325e1338b0b02d70d9d07e3a0ed1427f22296e98b18960758f75d",
+    "deltaBytes": 28,
+    "status": "HOLD",
+    "resolution": "Replaced. See off.json for final byte equality."
+  },
+  "aborted": [
+    {
+      "tag": "capture",
+      "raw": "5c339c9576d653b3ffe6a64463cad608e6851717fc313fd31d0bdb3fb56781ca",
+      "status": "HOLD",
+      "p0Conflict": true,
+      "cases": [
+        [
+          "HOLD",
+          "reflection/meadow/1",
+          false
+        ]
+      ],
+      "resolution": "Yielded to another run before capture. See screen.json for the clean run."
+    }
+  ]
+}
