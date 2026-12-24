@@ -1,0 +1,23 @@
+diff --git a/src/world/m03-static-submit.local.ts b/src/world/m03-static-submit.local.ts
+index 239fd349e76f61279da82e15e01da78397a404ad..3480f963167ab77f776966de6da2d75c225f157e 100644
+--- a/src/world/m03-static-submit.local.ts
++++ b/src/world/m03-static-submit.local.ts
+@@ -9,13 +9,17 @@ export function installStaticSubmit(scene:T.Scene,camera:T.PerspectiveCamera,
+   const yard=scene.children.find(o=>o.name==="m02.ridge-tide.exchange.physical-lab");
+   if(!useStaticSubmit||!(yard instanceof T.Group))return;
+   const fixed=/^m02\.ridge-tide\.exchange\.(?:lead|platform|mine-store|passenger-store|surface)\.e\d+(?:\.(?:transfer|surface|pstore|mstore)\.\d+)?$/;
++  // Only fixed under-track stringers and their own piers. Deck piers,
++  // buffers, blades, rolling stock and all other names stay on the old path.
++  const batchSills=import.meta.env.VITE_WS_PRIVATE_P0_SILLS41==="1";
++  const supports=/^m02\.ridge-tide\.exchange\.(?:lead|platform|mine-store|passenger-store|surface)\.sill\.\d+\.[lr](?:\.foot\.\d+)?$/;
+   type Box=T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
+   const groups=new Map<T.MeshLambertMaterial,Box[]>();
+   let geometry:T.BoxGeometry|undefined;
+   for(const o of yard.children){
+     if(!(o instanceof T.Mesh)||Object.getPrototypeOf(o)!==T.Mesh.prototype||
+        !(o.geometry instanceof T.BoxGeometry)||!(o.material instanceof T.MeshLambertMaterial)||
+-       !fixed.test(o.name)||o.children.length||o.receiveShadow||o.castShadow)continue;
++       (!fixed.test(o.name)&&!(batchSills&&supports.test(o.name)))||o.children.length||o.receiveShadow||o.castShadow)continue;
+     if(geometry&&geometry!==o.geometry)return;
+     geometry=o.geometry;
+     const group=groups.get(o.material)??[];

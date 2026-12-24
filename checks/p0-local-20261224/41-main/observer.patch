@@ -1,0 +1,72 @@
+diff --git a/src/world/m03-static-submit.local.ts b/src/world/m03-static-submit.local.ts
+index 3480f963167ab77f776966de6da2d75c225f157e..a16f03c4e993c1afa5c9ea6ff71c368553d021f8 100644
+--- a/src/world/m03-static-submit.local.ts
++++ b/src/world/m03-static-submit.local.ts
+@@ -54,6 +54,7 @@ export function installStaticSubmit(scene:T.Scene,camera:T.PerspectiveCamera,
+        !yard.visible||yard.parent!==scene||yard.renderOrder!==0||!camera.layers.isEnabled(0)||
+        g.morphAttributes.position?.length||g.getAttribute("position").count!==24)return;
+     frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
++    const baseline41=(renderer.domElement as any).__p41Bypass;
+     for(const {mat,rows,draw,selected} of batches){
+       if(!mat.visible||mat.transparent||mat.opacity!==1||mat.wireframe||mat.displacementMap||
+          mat.side!==T.FrontSide||!mat.depthWrite||!mat.depthTest||mat.polygonOffset||
+@@ -62,6 +63,7 @@ export function installStaticSubmit(scene:T.Scene,camera:T.PerspectiveCamera,
+       selected.length=0;
+       for(const row of rows){
+         const mesh=row.mesh;
++        if(baseline41&&supports.test(mesh.name))continue;
+         if(!mesh.visible||mesh.parent!==yard||mesh.material!==mat||mesh.geometry!==g||
+            mesh.children.length||mesh.castShadow||mesh.receiveShadow||mesh.renderOrder!==0||
+            mesh.layers.mask!==1||!mesh.frustumCulled||mesh.morphTargetInfluences||
+diff --git a/src/world/meter34.ts b/src/world/meter34.ts
+index db42d5f78653efee2f8a0d13da997ebb2a02c8f4..cc4e84354ed82ae7e5ea6d825612d758d6afd0f4 100644
+--- a/src/world/meter34.ts
++++ b/src/world/meter34.ts
+@@ -41,6 +41,7 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+    let target:T.WebGLRenderTarget|null=null;
+    let mirror:number[]=[],projection:number[]=[];
+    const bins={main:{draw:0,tri:0,yard:0},mirror:{draw:0,tri:0,yard:0},shadow:{draw:0,tri:0,yard:0}};
++   let sill=0,pooled=0,instances=0;
+    let water=0;let query:WebGLQuery|null=null;
+    info.calls=0;info.triangles=0;
+    r.renderBufferDirect=function(eye,sc,g,mat,o,group){
+@@ -51,6 +52,8 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+      if(check){query=gl.createQuery();if(query)gl.beginQuery(gl.ANY_SAMPLES_PASSED,query)}
+      try{orig.call(this,eye,sc,g,mat,o,group)}finally{if(check&&query)gl.endQuery(gl.ANY_SAMPLES_PASSED)}
+      const n=info.calls-prev;
++     if(pass==="main"&&o.name.includes(".sill.")&&o.parent?.name==="m02.ridge-tide.exchange.physical-lab")sill+=n;
++     if(pass==="main"&&o instanceof T.InstancedMesh&&o.name==="m03.static-submit"){pooled+=n;instances+=o.count}
+      const a=bins[pass];a.draw+=n;a.tri+=info.triangles-tri;
+      if(pass==="main"&&o.name==="s4/lake-and-river")water+=n;
+      let root=o;while(root.parent&&root.parent!==scene)root=root.parent;
+@@ -72,7 +75,7 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+     };requestAnimationFrame(check);
+    }
+    const err=gl.getError();if(err)throw Error("read "+err);
+-   return {full,texture,raw:{draw:info.calls,tri:info.triangles,bins,water,visibility,reflection:[rt.width,rt.height,rt.samples],
++   return {full,texture,raw:{draw:info.calls,tri:info.triangles,bins,sill,pooled,instances,water,visibility,reflection:[rt.width,rt.height,rt.samples],
+     mirror,projection,camera:camera.matrixWorld.elements.slice(),proj:camera.projectionMatrix.elements.slice(),
+     rgb:digest(full),tex:digest(texture)}};
+  }
+@@ -87,17 +90,17 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+    const initial=count();
+    try{
+      const bank=ctrl.bank?shore():null;
+-     // The normal sky/renderer path falls through to r.render without this callback.
+-     scene.__m03WaterDraw=undefined;
++     // Bypass only the added fixed supports. The mirror retains P0-35 in all three passes.
++     c.__p41Bypass=true;
+      if(bank)render();
+      const old=inspect(render),ref=inspect(render);
+-     scene.__m03WaterDraw=draw;
++     c.__p41Bypass=false;
+      const replay=inspect(render);
+      ctrl.out={bank,tick,after:c.__p0SealedRead().steps,visible:[initial,count()],old:old.raw,ref:ref.raw,replay:replay.raw,
+        diff:diff(ref.full,replay.full),texture:diff(ref.texture,replay.texture),
+        noise:diff(old.full,ref.full),textureNoise:diff(old.texture,ref.texture)};
+    }finally{
+-     scene.__m03WaterDraw=draw;
++     c.__p41Bypass=false;
+      if(ctrl.bank){camera.position.copy(src);camera.quaternion.copy(q);camera.updateMatrixWorld(true);
+         info.calls=info.triangles=0;render()}
+    }
