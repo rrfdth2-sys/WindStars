@@ -1,0 +1,38 @@
+diff --git a/src/sky.ts b/src/sky.ts
+index 29925cc1a9b08a89e10839c5fe614dc525f7d846..282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff 100644
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -236,6 +236,9 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
+       r.shadowMap.autoUpdate = true;
+       water.visible = true;
+       sky.position.copy(cam.position);
++      if (import.meta.env.VITE_WS_PRIVATE_M03_FRAME_MATRICES === "1" &&
++          import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
++          quality === 1 && scene.matrixWorldAutoUpdate) sky.updateMatrixWorld(true);
+     },
+     update(
+       cam: T.Camera,
+diff --git a/src/main.ts b/src/main.ts
+index 45daa1d74477f923e62cc14e5ae7deb216164374..26549e0f86f7f427f4c426e4c2e19618f23f169a 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1446,7 +1446,18 @@ async function boot() {
+         camera.position.y > 0 &&
+         hypot(camera.position.x, camera.position.z) < 163,
+     );
+-    if (useStaticSubmit && renderStatic) renderStatic();
++    // r180 updated the entire world for this synchronous reflection. Only
++    // the sky moved back. Camera, LOD, frustum, shadow and draws still run.
++    if (import.meta.env.VITE_WS_PRIVATE_M03_FRAME_MATRICES === "1" &&
++        import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
++        useStaticSubmit && renderStatic && quality === 1 &&
++        camera.position.y > 0 && hypot(camera.position.x, camera.position.z) < 163 &&
++        scene.matrixWorldAutoUpdate && camera.parent === null &&
++        !renderer.xr.enabled && renderer.getRenderTarget() === null) {
++      scene.matrixWorldAutoUpdate = false;
++      try { renderStatic(); }
++      finally { scene.matrixWorldAutoUpdate = true; }
++    } else if (useStaticSubmit && renderStatic) renderStatic();
+     else if (useYardSamples && renderSampled) renderSampled();
+     else if (useGroundCover && renderCovered) renderCovered();
+     else renderer.render(scene, camera);
