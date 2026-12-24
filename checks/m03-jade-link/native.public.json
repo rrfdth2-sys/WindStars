@@ -1,0 +1,1657 @@
+{
+  "status": "NATIVE_SAME_CART_ROUNDTRIP",
+  "pin": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+  },
+  "hashes": {
+    "tests/m03-jade-link-host.local.mjs": "d3513f6c01785f1fe9e509c7614151c78afd8794c629b9e5afb1dade2de7702b",
+    "tests/m03-jade-link-native.local.mjs": "adc4ccd248dfca35d2826170fb75ad28789bb8c238e26f23045edcea9226389a",
+    "tests/m03-jade-link-track.local.mjs": "bddd83120e7a9a04fbda2884e1bac56ad8f136089326ca60cc8711c705228768",
+    "tests/m03-jade-link-walk.local.mjs": "9ce6a9429d943e05002f3ff6392c7b7361c94b77619c9b2c02257f9a07b3f27b",
+    "tests/m03-jade-link-saves.local.mjs": "c4d8b45a83b7c5b7bc4d884324ee93bbcbe0fb4a1a32b3d6b53f11d14d8e7f0f",
+    "tests/m03-jade-link-transfer.local.mjs": "762730e84c4a3070921bb91e5571fea7767c1bd29764122c4a93ca5bbc9516d3",
+    "tests/m03-jade-link-route.local.mjs": "d5adfc8e91f0520a6b765f7a1a423d9fca7b090ddeadf623d259c10262057f1a",
+    "src/main.ts": "283205ca386055234fbedb48fde24cb45b0173251a49ed00c22828ef9c92240d",
+    "src/game.ts": "31d1a682e18fc480205aa4de68400aaec9d74bc9c922c8bd05960b976713fcb2",
+    "src/physics.ts": "5c833ddc0ec4aa068e07d2cbcefa882559388320d00551d7d96f0c8409ab3918",
+    "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+    "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/cartography/m02-dual-entry.ts": "376613cc53891e33b3268644f2277d26854893552cc58bc1e5505dae8f13e033",
+    "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+    "src/cartography/m02-jade-mirror-entry.ts": "9ad6a382b8c84e0930b6d3e95593cee509d603b481e95975d041cc4ff8afd4b6",
+    "src/cartography/m02-jade-west-return-entry.ts": "fb8b90f4399facf6e35527aa7e6a3e1dac61db96eff007167ee151d7843f05d2",
+    "src/cartography/roads.ts": "2b2960f5fd6ec05ac5072567ff580afa2a0408911dc60f9334fa333eb5804cf0",
+    "studio/examples/m02/jade-west-return.geometry.json": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+    "studio/examples/m02/jade-mirror-intertie.candidate.json": "544056fb0767adc753d92d34fe915a85215e173e0de1b62a01eb1ec010d94322"
+  },
+  "init": {
+    "position": {
+      "region": "windstars.base.network.jade-valley",
+      "layer": "L0",
+      "xyz": [
+        141.03,
+        9.12,
+        201.6
+      ],
+      "yaw": 0
+    },
+    "live": {
+      "region": "windstars.base.network.jade-valley",
+      "layer": "L0",
+      "xyz": [
+        141.03,
+        9.17800029325485,
+        201.6
+      ],
+      "yaw": 0
+    },
+    "restored": [
+      141.03,
+      9.12000029325485,
+      201.6
+    ],
+    "protectedSHA256": "4f728635d2a30a9414816c097533f0f2d8216fee677e99b25fa0dab3492cc1b1",
+    "writes": [
+      "windstars.u01-g-m02-unified-copy-v2.windstars.save.2"
+    ]
+  },
+  "parked": {
+    "roster": [
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-mirror.intertie.passage",
+        372.6372808898723,
+        0,
+        0
+      ],
+      [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ]
+    ],
+    "owner": "m02.jade-mirror.intertie.passage",
+    "station": "m02.jade-west-return.bank",
+    "cart": [
+      141.03,
+      8.62,
+      203.62
+    ],
+    "halfExtents": [
+      1.2000000476837158,
+      0.36000001430511475,
+      0.6499999761581421
+    ],
+    "sign": [
+      142.56,
+      9.12,
+      201.10999999999999
+    ],
+    "samePhysicalCollider": true,
+    "initialAndFinalS": 372.6372808898723,
+    "snapshots": [
+      {
+        "name": "board-start",
+        "phase": "walk",
+        "serial": 0,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "true",
+        "xyz": [
+          141.02999877929688,
+          9.132099761962891,
+          201.60000610351562
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 0,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "board-end",
+        "phase": "ride",
+        "serial": 1,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "grounded": true,
+        "capsule": false,
+        "savesRequested": 1,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "fault-exit-start",
+        "phase": "ride",
+        "serial": 1,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "grounded": true,
+        "capsule": false,
+        "savesRequested": 1,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "fault-exit-end",
+        "phase": "ride",
+        "serial": 2,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "grounded": true,
+        "capsule": false,
+        "savesRequested": 1,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "exit-start",
+        "phase": "ride",
+        "serial": 2,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "grounded": true,
+        "capsule": false,
+        "savesRequested": 1,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "exit-end",
+        "phase": "walk",
+        "serial": 3,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "true",
+        "xyz": [
+          141.03,
+          9.134999797344207,
+          201.6
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "crest",
+        "phase": "walk",
+        "serial": 3,
+        "active": "",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          152.9285430908203,
+          8.35178150177002,
+          196.0000762939453
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "entrance",
+        "phase": "walk",
+        "serial": 3,
+        "active": "",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          174.01220703125,
+          8.067009582519532,
+          194.34207153320312
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "photo",
+        "phase": "walk",
+        "serial": 3,
+        "active": "",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          174,
+          0.7570634031295777,
+          173.80239868164062
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "returned",
+        "phase": "walk",
+        "serial": 3,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "true",
+        "xyz": [
+          140.93067932128906,
+          9.132099761962891,
+          201.54026794433594
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "board-start",
+        "phase": "walk",
+        "serial": 3,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "true",
+        "xyz": [
+          140.93067932128906,
+          9.132099761962891,
+          201.54026794433594
+        ],
+        "grounded": true,
+        "capsule": true,
+        "savesRequested": 2,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      },
+      {
+        "name": "board-end",
+        "phase": "ride",
+        "serial": 4,
+        "active": "m02.jade-mirror.intertie.passage",
+        "station": "m02.jade-west-return.bank",
+        "canBoard": "false",
+        "xyz": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "grounded": true,
+        "capsule": false,
+        "savesRequested": 3,
+        "s": 372.6372808898723,
+        "v": 0,
+        "held": true,
+        "revision": 0
+      }
+    ],
+    "transfers": [
+      {
+        "mode": "board",
+        "fail": false,
+        "n": 32,
+        "from": [
+          141.02999877929688,
+          9.132099761962891,
+          201.60000610351562
+        ],
+        "to": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "serial": 1
+      },
+      {
+        "mode": "exit",
+        "fail": true,
+        "n": 32,
+        "from": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "to": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "serial": 2
+      },
+      {
+        "mode": "exit",
+        "fail": false,
+        "n": 32,
+        "from": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "to": [
+          141.03,
+          9.134999797344207,
+          201.6
+        ],
+        "serial": 3
+      },
+      {
+        "mode": "board",
+        "fail": false,
+        "n": 32,
+        "from": [
+          140.93067932128906,
+          9.132099761962891,
+          201.54026794433594
+        ],
+        "to": [
+          140.8499999999999,
+          9.619,
+          203.62
+        ],
+        "serial": 4
+      }
+    ],
+    "faults": [
+      {
+        "atStep": 32,
+        "origin": [
+          141.03,
+          9.469999999999999,
+          201.6
+        ],
+        "originalToi": 0.35000020265579224,
+        "normalY": 1,
+        "injection": "return null only on this supported final ray"
+      }
+    ],
+    "held": {
+      "s": 372.6372808898723,
+      "revision": 0,
+      "handed": false,
+      "retired": 0,
+      "lockedReads": 0,
+      "pins": 0,
+      "firstFault": "",
+      "wheels": 0,
+      "pointCasts": 0,
+      "errorM": 0,
+      "conflicts": 0,
+      "oldJoints": 0,
+      "asset": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "builtM": 258.4930383979041,
+      "source": {
+        "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "ring": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+        "lake": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+        "earth": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+        "lowLakeExtension": "9d34598543014968671038e8c47da28d36195b9d8a816e5a0fa6862e5035dfa8"
+      },
+      "stops": [
+        "m02.mirror-lake.north-bank",
+        "m02.jade-west-return.bank"
+      ],
+      "markers": [
+        13.999999487614017,
+        272.4930378855181,
+        367.6072808898723
+      ],
+      "pass": [
+        0,
+        0,
+        0
+      ],
+      "back": [
+        0,
+        0,
+        0
+      ],
+      "gap": null,
+      "authorized": false,
+      "public": false,
+      "mode": "EXCLUSIVE_SOLO_DRY",
+      "ready": false,
+      "dry": true,
+      "denied": "",
+      "held": true,
+      "device": {
+        "phase": "closed",
+        "goal": 0,
+        "s": 0,
+        "bolt": 1,
+        "readings": [
+          {
+            "seated": true,
+            "locked": true,
+            "ready": true,
+            "steel": false
+          },
+          {
+            "seated": true,
+            "locked": true,
+            "ready": true,
+            "steel": false
+          }
+        ],
+        "ready": false
+      },
+      "other": 3.6
+    },
+    "closedForge": {
+      "metres": 1040.450733282509,
+      "regions": 10,
+      "parts": 52211,
+      "endBuffers": 2,
+      "routable": false,
+      "owners": 3,
+      "scope": "PHYSICAL INSTALLATION ONLY"
+    }
+  },
+  "track": {
+    "owner": "m02.jade-mirror.intertie.passage",
+    "s": 372.6372808898723,
+    "metres": [
+      398.7163169924004,
+      62.60903610252798
+    ],
+    "counts": [
+      3989,
+      628
+    ],
+    "halfSweepM": 1.145,
+    "radiusM": 3.2794244921937143,
+    "marginM": 0.1,
+    "scope": "intertie and Jade west/south centerlines, static survey only"
+  },
+  "proof": {
+    "stops": [
+      {
+        "name": "deck",
+        "goal": [
+          141.23,
+          201.6
+        ],
+        "xyz": [
+          141.18502807617188,
+          9.131998672485352,
+          201.60000610351562
+        ],
+        "tick": 6,
+        "metres": 0.1554831304258029,
+        "baseHeightM": 8,
+        "floorY": 9.120000293254853,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "step",
+        "goal": [
+          141.25,
+          200.28
+        ],
+        "xyz": [
+          141.26467895507812,
+          8.916037216186524,
+          200.33297729492188
+        ],
+        "tick": 33,
+        "metres": 1.5671996072671714,
+        "baseHeightM": 8,
+        "floorY": 8.826210638284683,
+        "ny": 0.7764526605606079,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "foot",
+        "goal": [
+          139.23,
+          200.1
+        ],
+        "xyz": [
+          139.25660705566406,
+          8.14606632232666,
+          200.09654235839844
+        ],
+        "tick": 72,
+        "metres": 3.8986888560936745,
+        "baseHeightM": 8,
+        "floorY": 8.045945456027985,
+        "ny": 0.7764526605606079,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "lane",
+        "goal": [
+          139.475,
+          196
+        ],
+        "xyz": [
+          139.4724884033203,
+          8.067088737487794,
+          196.0199737548828
+        ],
+        "tick": 149,
+        "metres": 8.161380116940947,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "west",
+        "goal": [
+          144,
+          196
+        ],
+        "xyz": [
+          143.944580078125,
+          8.08001579284668,
+          195.99668884277344
+        ],
+        "tick": 231,
+        "metres": 12.740430911515173,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "crest",
+        "goal": [
+          153,
+          196
+        ],
+        "xyz": [
+          152.9285430908203,
+          8.35178150177002,
+          196.0000762939453
+        ],
+        "tick": 387,
+        "metres": 21.73034246385515,
+        "baseHeightM": -2.5,
+        "floorY": 8.339666982889176,
+        "ny": 0.9999890923500061,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "east",
+        "goal": [
+          162,
+          196
+        ],
+        "xyz": [
+          161.9410400390625,
+          8.084072723388672,
+          196.00001525878906
+        ],
+        "tick": 543,
+        "metres": 30.747800378470586,
+        "baseHeightM": 7.995342163085937,
+        "floorY": 8.071925481557846,
+        "ny": 0.999467134475708,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "trail",
+        "goal": [
+          171,
+          196
+        ],
+        "xyz": [
+          170.9497833251953,
+          8.06710018157959,
+          195.99996948242188
+        ],
+        "tick": 699,
+        "metres": 39.75845233193194,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "bend",
+        "goal": [
+          174,
+          196
+        ],
+        "xyz": [
+          173.95291137695312,
+          8.06710018157959,
+          196.00001525878906
+        ],
+        "tick": 751,
+        "metres": 42.76161165710302,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "entrance",
+        "goal": [
+          174,
+          194.3
+        ],
+        "xyz": [
+          174.01220703125,
+          8.067009582519532,
+          194.34207153320312
+        ],
+        "tick": 785,
+        "metres": 44.54154006521109,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "slope",
+        "goal": [
+          174,
+          189.7
+        ],
+        "xyz": [
+          173.99960327148438,
+          7.128008022308349,
+          189.72987365722656
+        ],
+        "tick": 865,
+        "metres": 49.336067692602796,
+        "baseHeightM": 8,
+        "floorY": 7.091949602365493,
+        "ny": 0.9284768104553223,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "gallery",
+        "goal": [
+          174,
+          184.2
+        ],
+        "xyz": [
+          174.00003051757812,
+          4.933365478515625,
+          184.24322509765625
+        ],
+        "tick": 960,
+        "metres": 55.24537394884168,
+        "baseHeightM": 8,
+        "floorY": 4.897290369272231,
+        "ny": 0.9284768104553223,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "roof-approach",
+        "goal": [
+          174,
+          179
+        ],
+        "xyz": [
+          174,
+          2.8541706943511964,
+          179.04531860351562
+        ],
+        "tick": 1050,
+        "metres": 60.843703531376086,
+        "baseHeightM": 8,
+        "floorY": 2.8181273841857912,
+        "ny": 0.9284766316413879,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "photo",
+        "goal": [
+          174,
+          174
+        ],
+        "xyz": [
+          174,
+          0.7570634031295777,
+          173.80239868164062
+        ],
+        "tick": 1153,
+        "metres": 66.49048069434798,
+        "baseHeightM": 8,
+        "floorY": 0.7209594452381134,
+        "ny": 0.9284767508506775,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "back-roof-approach",
+        "goal": [
+          174,
+          179
+        ],
+        "xyz": [
+          173.99977111816406,
+          2.824513807296753,
+          178.97091674804688
+        ],
+        "tick": 1264,
+        "metres": 72.05717452692878,
+        "baseHeightM": 8,
+        "floorY": 2.7883666360378268,
+        "ny": 0.9284767508506775,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "back-gallery",
+        "goal": [
+          174,
+          184.2
+        ],
+        "xyz": [
+          174.00042724609375,
+          4.8955351257324216,
+          184.14834594726562
+        ],
+        "tick": 1370,
+        "metres": 77.63353066437055,
+        "baseHeightM": 8,
+        "floorY": 4.859338750839233,
+        "ny": 0.9284768104553223,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "back-slope",
+        "goal": [
+          174,
+          189.7
+        ],
+        "xyz": [
+          173.9995574951172,
+          7.10332311630249,
+          189.66787719726562
+        ],
+        "tick": 1483,
+        "metres": 83.57827818492912,
+        "baseHeightM": 8,
+        "floorY": 7.067151030302047,
+        "ny": 0.9284768104553223,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L-1",
+        "region": "windstars.base.network.jade-portal"
+      },
+      {
+        "name": "back-entrance",
+        "goal": [
+          174,
+          194.3
+        ],
+        "xyz": [
+          174.00038146972656,
+          8.07019962310791,
+          194.24371337890625
+        ],
+        "tick": 1570,
+        "metres": 88.34027334317875,
+        "baseHeightM": 8,
+        "floorY": 8.000000228881836,
+        "ny": 1,
+        "grounded": false,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-bend",
+        "goal": [
+          174,
+          196
+        ],
+        "xyz": [
+          173.99998474121094,
+          8.068318023681641,
+          195.97610473632812
+        ],
+        "tick": 1600,
+        "metres": 90.07285839993823,
+        "baseHeightM": 8,
+        "floorY": 8.05500056385994,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-trail",
+        "goal": [
+          171,
+          196
+        ],
+        "xyz": [
+          171.06539916992188,
+          8.067156448364258,
+          196.00692749023438
+        ],
+        "tick": 1656,
+        "metres": 93.12626625570931,
+        "baseHeightM": 8,
+        "floorY": 8.05500056385994,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-east",
+        "goal": [
+          162,
+          196
+        ],
+        "xyz": [
+          162.06231689453125,
+          8.078007354736329,
+          195.9998779296875
+        ],
+        "tick": 1812,
+        "metres": 102.1320447960559,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-crest",
+        "goal": [
+          153,
+          196
+        ],
+        "xyz": [
+          153.02053833007812,
+          8.352008476257325,
+          196
+        ],
+        "tick": 1969,
+        "metres": 111.17963941990297,
+        "baseHeightM": -2.5,
+        "floorY": 8.33990456700325,
+        "ny": 0.9999890923500061,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-west",
+        "goal": [
+          144,
+          196
+        ],
+        "xyz": [
+          144.0657196044922,
+          8.084208145141602,
+          195.99998474121094
+        ],
+        "tick": 2124,
+        "metres": 120.13921892876273,
+        "baseHeightM": 7.994808151245117,
+        "floorY": 8.072146257162094,
+        "ny": 0.999467134475708,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-lane",
+        "goal": [
+          139.475,
+          196
+        ],
+        "xyz": [
+          139.5032196044922,
+          8.067107810974122,
+          196.0000457763672
+        ],
+        "tick": 2203,
+        "metres": 124.70307773003101,
+        "baseHeightM": 8,
+        "floorY": 8.055000534057617,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-foot",
+        "goal": [
+          139.23,
+          200.1
+        ],
+        "xyz": [
+          139.20460510253906,
+          8.105719223022462,
+          200.07528686523438
+        ],
+        "tick": 2279,
+        "metres": 128.94210338294366,
+        "baseHeightM": 8,
+        "floorY": 8.003740241527558,
+        "ny": 0.7764526605606079,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-step",
+        "goal": [
+          141.25,
+          200.28
+        ],
+        "xyz": [
+          141.1765899658203,
+          8.856687202453614,
+          200.27890014648438
+        ],
+        "tick": 2328,
+        "metres": 131.26613757562976,
+        "baseHeightM": 8,
+        "floorY": 8.754716863632202,
+        "ny": 0.7764526605606079,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "back-deck",
+        "goal": [
+          141.23,
+          201.6
+        ],
+        "xyz": [
+          141.2473907470703,
+          9.131957664489747,
+          201.53904724121094
+        ],
+        "tick": 2357,
+        "metres": 132.68658564257686,
+        "baseHeightM": 8,
+        "floorY": 9.120000293254853,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "platform",
+        "goal": [
+          141.03,
+          201.6
+        ],
+        "xyz": [
+          140.93067932128906,
+          9.132099761962891,
+          201.54026794433594
+        ],
+        "tick": 2383,
+        "metres": 133.17817493963423,
+        "baseHeightM": 8,
+        "floorY": 9.120000293254853,
+        "ny": 1,
+        "grounded": true,
+        "canStand": true,
+        "layer": "L0",
+        "region": "windstars.base.network.jade-valley"
+      }
+    ],
+    "regions": [
+      {
+        "tick": 0,
+        "xyz": [
+          141.0396728515625,
+          9.131999626159669,
+          201.60000610351562
+        ],
+        "region": "windstars.base.network.jade-valley/L0",
+        "heading": "out"
+      },
+      {
+        "tick": 825,
+        "xyz": [
+          173.97064208984375,
+          8.01146282196045,
+          191.98170471191406
+        ],
+        "region": "windstars.base.network.jade-portal/L-1",
+        "heading": "out"
+      },
+      {
+        "tick": 1530,
+        "xyz": [
+          174.00436401367188,
+          8.012677803039551,
+          192.02389526367188
+        ],
+        "region": "windstars.base.network.jade-valley/L0",
+        "heading": "back"
+      }
+    ],
+    "metrics": {
+      "stationaryCart": {
+        "m": 0.965272839069371,
+        "tick": 2362,
+        "xyz": [
+          141.06935119628906,
+          9.132000579833985,
+          201.70472717285156
+        ]
+      },
+      "centerline": {
+        "m": 1.915413938771729,
+        "tick": 2362,
+        "xyz": [
+          141.06935119628906,
+          9.132000579833985,
+          201.70472717285156
+        ],
+        "extra": {
+          "x": 141.09260102269366,
+          "y": 8.62,
+          "z": 203.62,
+          "i": 1,
+          "at": 5.092601022693664
+        }
+      },
+      "stationSignPanel": {
+        "m": 0.3361471504187862,
+        "tick": 17,
+        "xyz": [
+          141.34410095214844,
+          9.132099761962891,
+          201.1627655029297
+        ]
+      },
+      "stationSignPost": {
+        "m": 0.8458990359306358,
+        "tick": 17,
+        "xyz": [
+          141.34410095214844,
+          9.132099761962891,
+          201.1627655029297
+        ]
+      },
+      "pine": {
+        "m": 0.8306882045617119,
+        "tick": 76,
+        "xyz": [
+          139.0928955078125,
+          8.014980926513672,
+          199.99267578125
+        ]
+      },
+      "guideRailBound": {
+        "m": 2.717585221002713,
+        "tick": 127,
+        "xyz": [
+          139.31947326660156,
+          8.06713737487793,
+          197.22299194335938
+        ],
+        "extra": {
+          "x": 139.31486957196455,
+          "y": 8.62,
+          "z": 203.62,
+          "i": 0,
+          "at": 370.9221504618369
+        }
+      },
+      "guideCart": {
+        "m": 5.469639437295795,
+        "tick": 127,
+        "xyz": [
+          139.31947326660156,
+          8.06713737487793,
+          197.22299194335938
+        ]
+      },
+      "guideSign": {
+        "m": 4.381492118538326,
+        "tick": 127,
+        "xyz": [
+          139.31947326660156,
+          8.06713737487793,
+          197.22299194335938
+        ]
+      },
+      "guidePine": {
+        "m": 3.1809331093927855,
+        "tick": 2228,
+        "xyz": [
+          139.20314025878906,
+          8.066985740661622,
+          197.21630859375
+        ]
+      },
+      "originalMark": {
+        "m": 1.0662305220945723,
+        "tick": 1564,
+        "xyz": [
+          174.0008087158203,
+          8.012119903564454,
+          193.9874725341797
+        ]
+      },
+      "archivedMarker": {
+        "m": 4.1961080900094885,
+        "tick": 1534,
+        "xyz": [
+          174.00393676757812,
+          8.012139930725098,
+          192.25491333007812
+        ]
+      },
+      "bridgeLamps": {
+        "m": 1.719796307337082,
+        "tick": 211,
+        "xyz": [
+          142.85389709472656,
+          8.066969528198243,
+          195.92539978027344
+        ],
+        "extra": "jade-lamp"
+      },
+      "bridgeEdge": {
+        "m": 1.416145007610321,
+        "tick": 250,
+        "xyz": [
+          145.09487915039062,
+          8.118748321533204,
+          196.01385498046875
+        ]
+      },
+      "portalEdge": {
+        "m": 2.670642077922821,
+        "tick": 825,
+        "xyz": [
+          173.97064208984375,
+          8.01146282196045,
+          191.98170471191406
+        ]
+      }
+    },
+    "roof": {
+      "origin": [
+        174,
+        0.9070634031295777,
+        173.80239868164062
+      ],
+      "surfaceY": 5.720959582328796,
+      "heightM": 5.000000137090684,
+      "normalY": -0.9284766316413879
+    },
+    "water": [],
+    "air": [
+      {
+        "tick": 118,
+        "xyz": [
+          139.2534637451172,
+          8.068013801574708,
+          197.73802185058594
+        ],
+        "centerDeltaM": 0.06801357269287112,
+        "footDeltaM": 0.06801357269287112,
+        "heading": "out"
+      },
+      {
+        "tick": 786,
+        "xyz": [
+          173.99417114257812,
+          8.06709255218506,
+          194.22866821289062
+        ],
+        "centerDeltaM": 0.06709232330322268,
+        "footDeltaM": 0.06709232330322268,
+        "heading": "out"
+      },
+      {
+        "tick": 1568,
+        "xyz": [
+          174.0004425048828,
+          8.064108505249024,
+          194.18785095214844
+        ],
+        "centerDeltaM": 0.06410827636718752,
+        "footDeltaM": 0.06410827636718752,
+        "heading": "back"
+      },
+      {
+        "tick": 1569,
+        "xyz": [
+          174.00038146972656,
+          8.07019962310791,
+          194.24371337890625
+        ],
+        "centerDeltaM": 0.07019939422607424,
+        "footDeltaM": 0.07019939422607424,
+        "heading": "back"
+      },
+      {
+        "tick": 2237,
+        "xyz": [
+          139.20529174804688,
+          8.067157402038575,
+          197.73397827148438
+        ],
+        "centerDeltaM": 0.0671571731567383,
+        "footDeltaM": 0.0671571731567383,
+        "heading": "back"
+      }
+    ],
+    "longest": 2,
+    "joints": [
+      {
+        "tick": 21,
+        "xyz": [
+          141.33726501464844,
+          9.132100715637208,
+          200.94920349121094
+        ],
+        "dy": 1.132100486755371,
+        "normal": 1,
+        "under": 0.012100422382354759,
+        "offset": 0.09
+      },
+      {
+        "tick": 22,
+        "xyz": [
+          141.33348083496094,
+          9.122681274414063,
+          200.89431762695312
+        ],
+        "dy": 1.1226810455322265,
+        "normal": 1,
+        "under": 0.0026809811592102273,
+        "offset": 0.09
+      },
+      {
+        "tick": 2345,
+        "xyz": [
+          141.33580017089844,
+          9.130899085998536,
+          200.92210388183594
+        ],
+        "dy": 1.1308988571166991,
+        "normal": 1,
+        "under": 0.010898792743682884,
+        "offset": 0.09
+      }
+    ],
+    "faults": [],
+    "crossings": [],
+    "ticks": 2383,
+    "elapsed": 39.716666666665695,
+    "metres": 133.17817493963423,
+    "outbound": 66.49048069434798,
+    "returnM": 66.68769424528625,
+    "returnDeltaM": 0.1159350072181322,
+    "guideSamples": 2102,
+    "guideMaxZ": 197.25,
+    "maxMove": 0.10015278207248195,
+    "maxFootDelta": 0.23193546533584597,
+    "sha256": "d738d58e5f6295727f27a9770f17956dd61b91872027596160aefc23317f4804",
+    "radius": 0.30000001192092896,
+    "portal": [
+      [
+        174,
+        -6,
+        157,
+        "L-1"
+      ],
+      [
+        174,
+        8,
+        192,
+        "L0"
+      ]
+    ],
+    "mark": {
+      "id": "windstars.base.network.jade-entrance",
+      "at": [
+        176,
+        8,
+        194
+      ]
+    },
+    "bridge": "jade-crossing",
+    "stationCenter": [
+      141.03,
+      9.12,
+      201.6
+    ],
+    "approachWidthM": 1.2,
+    "platformWidthM": 1.26
+  },
+  "saves": {
+    "scope": "synthetic, memory only; exact WorldCore restore and prepareV2Copy guard",
+    "protectedKeys": 7,
+    "restored": [
+      {
+        "name": "platform",
+        "location": {
+          "region": "windstars.base.network.jade-valley",
+          "layer": "L0",
+          "xyz": [
+            141.03,
+            9.134999797344207,
+            201.6
+          ],
+          "yaw": 0
+        },
+        "restoredXYZ": [
+          141.03,
+          9.119999747276305,
+          201.6
+        ],
+        "surfaceDeltaM": 0.015000050067902393,
+        "protectedSHA256": "83be3017ade182050d21e7518b6bc73f03110abb712a43d0b749b43257f15a50",
+        "writes": [
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+        ]
+      },
+      {
+        "name": "crest",
+        "location": {
+          "region": "windstars.base.network.jade-valley",
+          "layer": "L0",
+          "xyz": [
+            152.9285430908203,
+            8.35178150177002,
+            196.0000762939453
+          ],
+          "yaw": 0
+        },
+        "restoredXYZ": [
+          152.9285430908203,
+          8.339666495323181,
+          196.0000762939453
+        ],
+        "surfaceDeltaM": 0.01211500644683916,
+        "protectedSHA256": "80847155bf711d32021792a8908e8f7bd2d2da3014ecba84fe6e6b84a04cd9d9",
+        "writes": [
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+        ]
+      },
+      {
+        "name": "entrance",
+        "location": {
+          "region": "windstars.base.network.jade-valley",
+          "layer": "L0",
+          "xyz": [
+            174.01220703125,
+            8.067009582519532,
+            194.34207153320312
+          ],
+          "yaw": 0
+        },
+        "restoredXYZ": [
+          174.01220703125,
+          8.055000076293945,
+          194.34207153320312
+        ],
+        "surfaceDeltaM": 0.012009506225586719,
+        "protectedSHA256": "5014fd8c9e1905d7148eb369665e9349d10c6052887fd60677f6d3e2d9bd0dc8",
+        "writes": [
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+        ]
+      },
+      {
+        "name": "photo",
+        "location": {
+          "region": "windstars.base.network.jade-portal",
+          "layer": "L-1",
+          "xyz": [
+            0,
+            6.757063403129577,
+            16.802398681640625
+          ],
+          "yaw": 0
+        },
+        "restoredXYZ": [
+          174,
+          0.7209594345092771,
+          173.80239868164062
+        ],
+        "surfaceDeltaM": 0.036103968620300186,
+        "protectedSHA256": "e5033405316548f0223303336fc17ab2b911df627e45cae5663e00ad365da0f2",
+        "writes": [
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+          "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+        ]
+      }
+    ],
+    "refused": [
+      {
+        "name": "wrong-origin",
+        "error": "存档保护 · 仅允许离线候选入口，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "only-legacy",
+        "error": "存档保护 · 只有旧版或备份记录，不能按空档启动，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "partial-copy",
+        "error": "存档保护 · 候选槽记录不完整，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "unknown-field",
+        "error": "存档保护 · v2 数据不能无损读取，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "invalid-seed",
+        "error": "存档保护 · v2 格式或内容无效，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "pack-required",
+        "error": "存档保护 · 原档依赖尚未迁移的扩展包，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "wrong-layer",
+        "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "wrong-region",
+        "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "midair",
+        "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "fallback-at-bank",
+        "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "over-25cm",
+        "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "read-only",
+        "error": "存档保护 · 候选存储不可写，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "changed-live-packs",
+        "error": "存档保护 · 扩展包与存档不匹配，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "changed-original",
+        "error": "存档保护 · 加载期间进度已变更，未改写原进度",
+        "writes": 0
+      },
+      {
+        "name": "changed-candidate",
+        "error": "存档保护 · 加载期间进度已变更，未改写原进度",
+        "writes": 0
+      }
+    ],
+    "existingWins": true,
+    "latePersistRefused": true,
+    "liveWrites": 0,
+    "automaticSaveAndBrowserLifecycle": "NOT RUN"
+  },
+  "initial": {
+    "bodies": 1390,
+    "colliders": 65397
+  },
+  "last": {
+    "bodies": 1390,
+    "colliders": 65397
+  },
+  "water": {
+    "west": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+    "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30"
+  },
+  "hostReads": 1,
+  "hold": {
+    "station": "station panel and moving sweep are below 0.8 m in the pre-existing transfer area",
+    "seamlessGrounding": "original short road lips and 0.09 m stair joint; keep ungrounded ticks and foot-ray offsets",
+    "historicalLifecycle": "covered refresh r2 / r3 unresolved",
+    "coldStart": "original Mirror North comparison unchanged"
+  },
+  "scope": "Actual M02 dual-entry unified owner, rail UI handlers, riding physics, roads, shell, water and WorldCore methods. Empty DOM stubs, dry weather, no rendered assets. Existing scenery dimensions checked analytically. No driving or switch commands.",
+  "notRun": [
+    "browser",
+    "touch",
+    "actual game photos",
+    "Android",
+    "frame performance",
+    "save timing",
+    "full asset-dependent scene"
+  ],
+  "elapsedSeconds": 436.88
+}
