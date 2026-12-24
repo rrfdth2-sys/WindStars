@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 04:31 P0-49 停车优化收口 / 本机独立私测包（北京时间）
+
+- [e768c60](https://github.com/rrfdth2-sys/WindStars/blob/e768c60b7231301c9dfad9fbabfe53f363a9690c/checks/p0-local-20261224/49-verify/README.zh-CN.md) 已提交回读。上车前和停车后同帧 RGB 一致；动力起步、道岔、跨界、载车上升 58.435 m、驶出及制动通过；双挡架、8 合成旧键回退 PASS。独立本机 WindStars-P0-49.zip（16,517,546 B，SHA-256 3a4b9c8ce61540c6cdf8a7796695ac04f500b806d2389f83e5887dab17380cc9）112 文件校验，Windows 启动约 20 秒就绪；P0-37 原包保留。长期推广 HOLD：载车下降、长时稳定、启动器实测 FPS、Android NOT RUN；停车仍引用 P0-48 9.907 FPS，非本轮新测。未签发 APK，不上传私有包。共享额度实查 0%，停止新派发，不购买额外额度；冻结、正式地图、分支及 NO-GO 保留。
+
 ## 2026-12-25 · 04:21 P0-48 停车重复查询树优化（北京时间）
 
 - [07bea07](https://github.com/rrfdth2-sys/WindStars/blob/07bea07265017ce2501215f91a1a10dff2aed8e2/checks/p0-local-20261224/48-park/README.zh-CN.md) 已提交脱敏报告及逐帧证据并回读。Windows RX 7700S Q1 1280×720 完整世界：停车 FPS 6.497→9.907（+52.5%），P95 166.9→116.9 ms，查询树重建 240→4；步行 22.908→25.058 FPS、P95 83.4→66.8 ms，但步行未触发候选，差值不归因。实际乘降、双挡架、8 合成旧键、碰撞失效 PASS；动力行驶、实际升降、同帧像素、长期稳定性、Android NOT RUN，稳定推广 HOLD。候选开关 VITE_WS_PRIVATE_P0_PARK48=1（默认 OFF），P0-35/37 保留，冻结和 NO-GO 不动，未发 APK。
