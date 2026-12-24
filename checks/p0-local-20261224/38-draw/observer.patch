@@ -1,0 +1,76 @@
+diff --git a/src/main.ts b/src/main.ts
+index 428cc3148fe2b37177c26160073295e6cfcefa0f..253fce0aeb5d6f266ec7c2988409eced5d985ffb 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -290,11 +290,12 @@ async function boot() {
+   }
+   const renderCovered = useGroundCover ? installGroundCover(scene,camera,renderer) : undefined;
+   const renderSampled = useYardSamples ? installYardSamples(scene,camera,renderer,renderCovered) : undefined;
++  const sample35=(scene as import("./world/yard-samples").WaterScene).__m03WaterDraw;
+   const renderStatic = useStaticSubmit && renderSampled ? installStaticSubmit(scene,camera,renderer,renderSampled) : undefined;
+   if (import.meta.env.VITE_WS_PRIVATE_P0_SURFACE === "1" &&
+       import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW)
+     installSurfaceCells(scene);
+-  const draw34=meter34(renderer,scene,camera,height);
++  const draw34=meter34(renderer,scene,camera,height,sample35);
+   const route = pilgrimage(world, book.data, p);
+   // Both routes share this single observer. It has no vehicle or player setters.
+   const m04d = mapMode === "abd" && meadow04
+diff --git a/src/world/meter34.ts b/src/world/meter34.ts
+index db42d5f78653efee2f8a0d13da997ebb2a02c8f4..1b781695c568499c7f5a5f169e9bde3abf18c8d2 100644
+--- a/src/world/meter34.ts
++++ b/src/world/meter34.ts
+@@ -1,7 +1,7 @@
+ // Measurement only. No per-object tracing in idle or movement samples.
+ import * as T from "three";
+ import type {WaterScene} from "./yard-samples";
+-export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveCamera,height:(x:number,z:number)=>number){
++export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveCamera,height:(x:number,z:number)=>number, sample35:WaterScene["__m03WaterDraw"]){
+  const c=r.domElement as any,gl=r.getContext() as WebGL2RenderingContext,info=r.info.render;
+  const ctrl=c.__p34={want:false,bank:false,pair:false,out:null as any,last:[0,0]};
+  const capture=()=>{const a=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+@@ -41,7 +41,7 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+    let target:T.WebGLRenderTarget|null=null;
+    let mirror:number[]=[],projection:number[]=[];
+    const bins={main:{draw:0,tri:0,yard:0},mirror:{draw:0,tri:0,yard:0},shadow:{draw:0,tri:0,yard:0}};
+-   let water=0;let query:WebGLQuery|null=null;
++   let pooled=0,instances=0;let water=0;let query:WebGLQuery|null=null;
+    info.calls=0;info.triangles=0;
+    r.renderBufferDirect=function(eye,sc,g,mat,o,group){
+      const prev=info.calls,tri=info.triangles;
+@@ -51,6 +51,7 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+      if(check){query=gl.createQuery();if(query)gl.beginQuery(gl.ANY_SAMPLES_PASSED,query)}
+      try{orig.call(this,eye,sc,g,mat,o,group)}finally{if(check&&query)gl.endQuery(gl.ANY_SAMPLES_PASSED)}
+      const n=info.calls-prev;
++     if(pass==="mirror"&&o instanceof T.InstancedMesh&&o.name==="m03.static-submit"){pooled+=n;instances+=o.count}
+      const a=bins[pass];a.draw+=n;a.tri+=info.triangles-tri;
+      if(pass==="main"&&o.name==="s4/lake-and-river")water+=n;
+      let root=o;while(root.parent&&root.parent!==scene)root=root.parent;
+@@ -72,7 +73,7 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+     };requestAnimationFrame(check);
+    }
+    const err=gl.getError();if(err)throw Error("read "+err);
+-   return {full,texture,raw:{draw:info.calls,tri:info.triangles,bins,water,visibility,reflection:[rt.width,rt.height,rt.samples],
++   return {full,texture,raw:{draw:info.calls,tri:info.triangles,bins,pooled,instances,water,visibility,reflection:[rt.width,rt.height,rt.samples],
+     mirror,projection,camera:camera.matrixWorld.elements.slice(),proj:camera.projectionMatrix.elements.slice(),
+     rgb:digest(full),tex:digest(texture)}};
+  }
+@@ -80,15 +81,15 @@ export function meter34(r:T.WebGLRenderer,scene:WaterScene,camera:T.PerspectiveC
+    if(!ctrl.want){render();ctrl.last[0]=info.calls;ctrl.last[1]=info.triangles;return}
+    ctrl.want=false;
+    const draw=scene.__m03WaterDraw;
+-   if(!draw)throw Error("sample filter unavailable");
++   if(!draw||!sample35||draw===sample35)throw Error("P0-38 callback unavailable");
+    const tick=c.__p0SealedRead().steps,src=camera.position.clone(),q=camera.quaternion.clone();
+    const yard=scene.getObjectByName("m02.ridge-tide.exchange.physical-lab")!;
+    const count=()=>yard.children.filter(o=>o.visible).length;
+    const initial=count();
+    try{
+      const bank=ctrl.bank?shore():null;
+-     // The normal sky/renderer path falls through to r.render without this callback.
+-     scene.__m03WaterDraw=undefined;
++     // Reference keeps P0-35 sampling active, only bypassing the P0-38 wrapper.
++     scene.__m03WaterDraw=sample35;
+      if(bank)render();
+      const old=inspect(render),ref=inspect(render);
+      scene.__m03WaterDraw=draw;
