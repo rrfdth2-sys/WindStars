@@ -1,0 +1,88 @@
+{
+  "lane": "M04-A",
+  "world": "windstars",
+  "build": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "planSHA256": "c6daceafe8cf9bad54088fde735627e60b94335b8bfa4d69c92bd5e185c62bc2",
+  "layer": "L0",
+  "test": "GLES compile + link only, no draw",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "linked": 10,
+  "rows": [
+    {
+      "sample": "cc0/Rock_Medium_1/Rock_Medium_1/-1/2/0",
+      "material": "m04-a/lichen",
+      "shadows": false,
+      "vs": "067753406b139dfc60c1663b45f2811229c966241682ad0d9b71c9eaa7ae6ae6",
+      "fs": "ade859a55d5252327b554649e6e6e758a83b249781f411119df6a3635e57dadc"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Bush_Common_Flowers/0",
+      "material": "Leaves_NormalTree",
+      "shadows": false,
+      "vs": "78a7561a6b05cd627a7c3fbe99390f8f9e989a21f70636d304ab0327b5f2427a",
+      "fs": "df2c0a0c805670b7dc09af85e9266fc704b1a7eb461a97a7aa3578ed8e365cd2"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Bush_Common_Flowers/1",
+      "material": "Flowers",
+      "shadows": false,
+      "vs": "914cabc4ac2465ef5043d8426bb45034f12c9fabace35dadf08edaa4fd74f824",
+      "fs": "40bcb3bef4ef9e31f97f270d74395bac740cbddd8452f6c85f2fb77ac2c9448f"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Fern_1/0",
+      "material": "Leaves",
+      "shadows": false,
+      "vs": "7a90e1960f8b509c090683403e73f7b7d6eab8d7ff6d0d925fb5d5817248aeec",
+      "fs": "93c7c918aa2a94599c2e6e42cd6206d5831ef356e814a07aa0eff54cd698066d"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/bloom5/0",
+      "material": "bloom",
+      "shadows": false,
+      "vs": "365fc034b0b6ee9065902da322c42b37b2b1f038b2e91b63e9626ce139531659",
+      "fs": "7bb0d24e04b3f9b6f496721b6f76ddea3c199e8abf39c698ce5918fc55d2e04e"
+    },
+    {
+      "sample": "cc0/Rock_Medium_1/Rock_Medium_1/-1/2/0",
+      "material": "m04-a/lichen",
+      "shadows": true,
+      "vs": "da85aa9de1951ff4a219242e6d8387f9a1e72079b7c64e25e0a0d40fd56cbc82",
+      "fs": "55082180163e287f7f47ce53d8f7e3dafcf10feeffcfd7f2d6c8d77e71ec573b"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Bush_Common_Flowers/0",
+      "material": "Leaves_NormalTree",
+      "shadows": true,
+      "vs": "7a6c9265d32fd742fe7c92bc0a0703d35c07c2462a5520d7333678a3a0464feb",
+      "fs": "7d687b92f88f0bd67c22a6f24a9bf79ae8c344134875465ed0e3d5bb52f7de0d"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Bush_Common_Flowers/1",
+      "material": "Flowers",
+      "shadows": true,
+      "vs": "1c38cd3eb4a68ab9fc974cce7c57a9f5b20e72320630f447a467aa67b543aa64",
+      "fs": "c7d098fd77cdf6fde9ff163f71cdc2208df685f89a955b457e22931ac4b508b9"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/Fern_1/0",
+      "material": "Leaves",
+      "shadows": true,
+      "vs": "d093740409b2565b967d845159559795ebcdf0a442b9b89f21d032e708623012",
+      "fs": "416930b4b033129cdf8ca2e22bf7368ea2ab2959c165534af2d623cb0a38c14b"
+    },
+    {
+      "sample": "m04-a/L0/windcomb/bloom5/0",
+      "material": "bloom",
+      "shadows": true,
+      "vs": "ee353d1296607e198d7629d400731366648b6c9a85479198d738c5404d088838",
+      "fs": "e94f5b700ffc3f461bad9228c6b2570ed1f5e4c3d6bfe7ab1030f95548d2cd7f"
+    }
+  ],
+  "scope": "Three r180 programs on live materials. Representative one directional, hemisphere and point, shadows off/on."
+}

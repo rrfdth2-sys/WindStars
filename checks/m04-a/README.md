@@ -65,3 +65,17 @@ node tools/m04-a/build.mjs "$RECOVERY" "$OUT/r8-off"
 node node_modules/typescript/bin/tsc --noEmit
 node tests/m04-a-proof.mjs "$RECOVERY" "$RAILS" "$BEFORE" "$OUT/windcomb"
 ```
+
+## Web 和着色器 · 风梳双岩
+
+使用上述首区回执的同一次运行目录。只在全新副本运行 attach，它会核对原 Vite、入口与构建器散列，在专用 Web 配置登记预处理插件。没有编译期开关时插件列表为空。开启时检查 R8 输入、专项范围、脚本与方案散列和完整行走证明。没有 URL 或存档开关。
+
+```sh
+node tools/m04-a/attach.mjs --private-r8-copy
+node tools/m04-a/build.mjs "$RECOVERY" "$OUT/r8-after-hook"
+node tools/m04-a/build.mjs "$RECOVERY" "$OUT/first-on" on "$OUT/windcomb/habitat.plan.json"
+node tools/m04-a/compare-build.mjs "$OUT/windcomb" "$OUT/r8-after-hook" "$OUT/first-on" "$OUT/web.json"
+node tests/m04-a-shaders.mjs "$RECOVERY" "$RAILS" "$OUT/windcomb/habitat.plan.json" "$OUT/shader.json"
+```
+
+[构建核对](receipts/windcomb/web.json) 中，默认关闭整份清单与未安装插件之前完全一致。首区开启仍为 95 个文件，增量 30,177 字节。原模型、纹理和数据文件全部相同。[材质程序核验](receipts/windcomb/shader.json) 加载实景中的旧岩、叶丛与原生花材质，以 Three r180 的实际 shader 展开路径和两种代表性阴影设置，在单线程 Mesa llvmpipe 无表面 EGL 上编译并链接 10 组 OpenGL ES 3 程序。未采集浏览器或 Android 帧。
