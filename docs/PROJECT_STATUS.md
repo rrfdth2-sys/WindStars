@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 02:00 P0-38 反射轨件实例池（北京时间）
+
+- [a12078d](https://github.com/rrfdth2-sys/WindStars/blob/a12078d24c8dcf4f10a212395bd40d7fbad86d9d/checks/p0-local-20261224/38-draw/README.zh-CN.md) 17新增文件回读。P0-35基线，镜面采样后复用原实例池；草地同帧4314→3722、水边4941→2638绘制，反射602→10及2313→10原轨件提交，两机位主画面/反射RGBA零变化，三角面不变。RX7700S Q1 1280×720实测草地行走7.599→8.616 FPS (+13.38%)、P95 170.3→150.1ms、提交55.312→46.871ms，静止7.891→6.903、P95 167.1→250.3ms回退HOLD。一次顺序样本不能外推持续帧率，连续接地仍波动，未达30FPS。三次跨界、潮汐乘降、两挡架/封闭端/8合成旧键PASS；Android/真实档/全线运营/长时NOT RUN。默认OFF，P0-37 ZIP校验不变，不改正式地图或冻结基线，未发APK。
+
 ## 2026-12-25 · 01:47 P0-37 完整地图 Windows 候选（北京时间）
 
 - [dd776d9](https://github.com/rrfdth2-sys/WindStars/blob/dd776d95657be8033b9acfac072a08a8a876bcc7/checks/p0-local-20261224/37-preview/README.zh-CN.md) 六新增文件回读一致、原2,097文件不变。P0-35 完整构建，保30/32/34/35，关闭36，原画质/角色/世界；本机 WindStars-P0-37.zip 16,516,966 B，SHA256 9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae，112文件校验一致，RX7700S 23.4s进入游戏、退出码0，启动PASS。性能HOLD：同版历史草地行走7.957、潮汐行走12.334 FPS，本轮未复跑FPS；Android、真实档、全线运营、长时 NOT RUN。ZIP及私有素材仅本机，不上传仓库；不改正式地图/主干/冻结版本/挡架，未签APK。
