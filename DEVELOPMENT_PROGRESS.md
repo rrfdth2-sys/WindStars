@@ -882,3 +882,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.3 · 默认翼力四方向连续绕飞
 - [实景](checks/c03-liyue-r23/tour-r23p3.jpg)及[轨迹、高度与翼力](checks/c03-liyue-r23/tour.png)来自一次 Web 触屏模拟。草原起降，经森林、山峰、栖灯谷，水平飞行 1,659.24 米，最高 Y 132.72 米。翼力耗尽 4 次，每次滑翔恢复后手动再振翼。落地水平误差 0.66 米，全程未换点。6,434 步的统计和 441 行采样在 checks/c03-liyue-r23/logs/tour-r23p3.txt 及同名 CSV。
 - 复现入口 tests/c03-field.mjs 的 TOUR=1 和 checks/c03-liyue-r23/plot.mjs。下一步逐点起降及同场五层往返。录像用模拟时钟，未测手机 GPU。
+
+### C03 R23.3 · APK 离线资源与重新加载
+- [包内画面](checks/c03-liyue-r23/offline-r23p3.jpg)与[原始日志](checks/c03-liyue-r23/logs/offline-r23p3.txt)基于制品 e283ce2 的 APK。Linux Chromium 使用 appassets 本地来源模拟，进入风语草原，确认 R23.3 · B24，飞行、滑翔、收翼、五层切换、地图正常。重载恢复到 L+2 流芳花园，原版 v2 测试值未改。无包外请求和脚本错误。此项未测安装流程、安卓 WebView 驱动或硬件帧率。
+- 复测入口 tests/c03-apk-boot.mjs。选择「琉璃暗河」会站在悬瀑望台岸边，向前入水。继续进行完整触屏回归和五层连通实测。
