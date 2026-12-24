@@ -1,0 +1,98 @@
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index 3642d39..db66e74 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -123,7 +123,13 @@ export async function prepareUnifiedYard(){
+    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+   const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+-    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
++    // Mirror the existing deck-only filter in the native exclusion slot.
++    // Never exclude a handle owned by this rig. Keep the predicate below.
++    undefined,undefined,import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++      import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1" &&
++      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW && !rig.physical.has(host.phys.capsule.handle)
++        ?host.phys.capsule:undefined,
++    undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+   const floorWitness=(p:T.Vector3)=>{
+     const h=deckRead(p);
+     return h&&h.normal.y>=.96?{feet:p.toArray(),support:rig.physical.get(h.collider.handle)!.id,
+diff --git a/src/main.ts b/src/main.ts
+index e9a3502..a00ce7a 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1521,7 +1521,18 @@ async function boot() {
+         camera.position.y > 0 &&
+         hypot(camera.position.x, camera.position.z) < 163,
+     );
+-    if (useStaticSubmit && renderStatic) renderStatic();
++    // r180 updated the entire world for this synchronous reflection. Only
++    // the sky moved back. Camera, LOD, frustum, shadow and draws still run.
++    if (import.meta.env.VITE_WS_PRIVATE_M03_FRAME_MATRICES === "1" &&
++        import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
++        useStaticSubmit && renderStatic && quality === 1 &&
++        camera.position.y > 0 && hypot(camera.position.x, camera.position.z) < 163 &&
++        scene.matrixWorldAutoUpdate && camera.parent === null &&
++        !renderer.xr.enabled && renderer.getRenderTarget() === null) {
++      scene.matrixWorldAutoUpdate = false;
++      try { renderStatic(); }
++      finally { scene.matrixWorldAutoUpdate = true; }
++    } else if (useStaticSubmit && renderStatic) renderStatic();
+     else if (useYardSamples && renderSampled) renderSampled();
+     else if (useGroundCover && renderCovered) renderCovered();
+     else renderer.render(scene, camera);
+diff --git a/src/sky.ts b/src/sky.ts
+index 29925cc..282a8dd 100644
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -236,6 +236,9 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
+       r.shadowMap.autoUpdate = true;
+       water.visible = true;
+       sky.position.copy(cam.position);
++      if (import.meta.env.VITE_WS_PRIVATE_M03_FRAME_MATRICES === "1" &&
++          import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
++          quality === 1 && scene.matrixWorldAutoUpdate) sky.updateMatrixWorld(true);
+     },
+     update(
+       cam: T.Camera,
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 2e2953b..89a5e6c 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -159,8 +159,25 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     stats.demand++;
+     qp.update(w.colliders);
+   }
++  // Rapier 0.17.3 always supplies a castClosure to the native adapter,
++  // even with no predicate. Verify the public arguments before that wrap.
++  // Call the existing world method so its pre-query cell wake still runs.
++  let playerRay:R.Ray|undefined;
++  if(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1"){
++    const cast=w.castRay;
++    w.castRay=function(...args){
++      const [r,t,solid,flags,groups,skip,body,filter]=args;
++      const prior=playerRay;
++      playerRay=this===w && t>4 && t<=8 && solid===true && flags==null && groups==null &&
++        skip===phys.capsule && body==null && filter==null &&
++        Math.hypot(r.dir.x,r.dir.y,r.dir.z)<=1.000001 ? r : undefined;
++      try{return cast.apply(this,args);}finally{playerRay=prior;}
++    };
++  }
+   // Guard at the native query adapter, after the existing full cell wake.
+-  // Public unbounded/multi-hit queries and long sweeps retain exact refresh.
++  // Only a finite single-hit ray already excluding the player may extend
++  // beyond 4 m. Keep the full XYZ sweep, native filtering and mutation veto.
++  // A different moving leaf in the box still forces a synchronous rebuild.
+   for(const name of ["castRay","castRayAndGetNormal","intersectionWithShape","castShape","intersectionsWithRay",
+       "intersectionsWithPoint","intersectionsWithShape","projectPoint","projectPointAndGetFeature","collidersWithAabbIntersectingAabb"]){
+     const obj:Host=qp, prior=obj[name];
+@@ -168,7 +185,8 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+       const ray=name==="castRay" || name==="castRayAndGetNormal";
+       const single=ray || name==="intersectionWithShape" || name==="castShape";
+       const bounded=single && this===qp && a[0]===w.bodies && a[1]===w.colliders &&
+-        (!ray || a[3]<=4);
++        (!ray || a[3]<=(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++          name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+       guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined);
+       return prior.apply(this,a);
+     };

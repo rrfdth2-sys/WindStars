@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "base": "7387e8d36029b6c9b4d21c3d268114db566dcc23",
+  "input": "504fe296ee23522313e10728f3cc72168f6045c8e606e9210950a502afd2bd66",
+  "output": "c69ebda4c67602a85c933f792e90744099a2127ff247f9588dddf0e3315ef562",
+  "count": 874,
+  "layers": [
+    {
+      "commit": "ebb89623372c240650f5bf95187ceb2efb0f532d",
+      "file": "21-queries/D19.patch",
+      "blob": "01605d404e70a197f037aa126dcd7036289588de",
+      "sha256": "a1f4becaea455624b4450a41327ad97dc2a4b970f5923b5798f4ae8903607c1b"
+    },
+    {
+      "commit": "e47e9999281e6e4115305f9a882214ffbfaa4eee",
+      "file": "m03-frame-matrices/runtime.patch",
+      "blob": "6ac18bec01cfee0eae5eff3eed9182a7b301a566",
+      "sha256": "47add88b8e51099dee70979066b0df17ee8e716dd53e0b260b4eec7843db999d"
+    }
+  ],
+  "patch": "aa5f2b9db831e08f0bde00744a7751629301d3991e1669bd8d8d28794f4e5696",
+  "changed": {
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "1682585cd277bb97f0fb29bbb719abaaafd6fb9706ccda13203b4050b3c9b96a",
+      "after": "3d13427da29759a5b879e2623d618f3f70e2abaa4fc14576cd828c27510cfd22",
+      "blob": "db66e741368da62b38f10cf61db59b15ce95ae3b"
+    },
+    "src/world/local-index.ts": {
+      "before": "6b363f6091ab84c43e60212db73b43a79d017e8347dd4e1c9bbce87ae3ed4c6d",
+      "after": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5",
+      "blob": "89a5e6c1d13df2c6eca8169f0dba5089743c73b8"
+    },
+    "src/sky.ts": {
+      "before": "4b4aab74586bf083159450a168c5635e299c6121a5e0722d27eec441768c6165",
+      "after": "97921797667b4e7628ec4745b6d13cc3d88c6d53d1b23ea8307e7e53f67864c3",
+      "blob": "282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff"
+    },
+    "src/main.ts": {
+      "before": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c",
+      "after": "90a1484521a3597515a5a23c70290d57b5b40d917990a465104d34d6c9f4ecd8",
+      "blob": "a00ce7a845e10f5425c073edb3f0f6251c29e32f"
+    }
+  },
+  "restored": true,
+  "stage21": true,
+  "frameMatrices": true,
+  "mirrorSubmit": false,
+  "default": "OFF",
+  "preserved": [
+    {
+      "file": "WindStars-R20-FullMap-20261224.zip",
+      "sha256": "9bb9dc4d0ed713bdef5f7495d2630bed9e27101de6ee12e90fb58dd259a8fa6f",
+      "bytes": 16508000
+    },
+    {
+      "file": "WindStars-R20-C18-Experimental.zip",
+      "sha256": "d37db60ae06eadfb743a83170989726f9f05e7f0a0f27e5a7c1b2f4c54d12959",
+      "bytes": 16511162
+    },
+    {
+      "file": "WindStars-R20-D19-Experimental.zip",
+      "sha256": "8ba568accb5244595a02d32187f130b11d16d061882abc54f62afd3c8e22af24",
+      "bytes": 16512459
+    }
+  ],
+  "publicRoute": false,
+  "newTrackM": 0
+}
