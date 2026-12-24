@@ -1,0 +1,715 @@
+{
+  "scope": "isolated Edge, desktop quality 1 fixed, no game code changes, synthetic saves only",
+  "tag": "windcomb",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "quality": 1,
+  "adaptive": false,
+  "deviceScaleFactor": 1,
+  "when": "2026-12-24T04:30:10.593Z",
+  "android": "NOT RUN",
+  "status": "PASS",
+  "cases": [
+    {
+      "mode": "ordered-abd",
+      "site": "meadow",
+      "source": {
+        "files": 103,
+        "bytes": 28139289,
+        "sha256": "9fde974627a081be725fc94b216c7bd829da8db251dbfaba3cdfa545d4484e60"
+      },
+      "seed": "ebe5202700b8582e34a4d22e62bed1a2edef00103b1879b2dda26346f715222d",
+      "errors": [],
+      "faults": [],
+      "warnings": [
+        "using deprecated parameters for the initialization function; pass a single object instead"
+      ],
+      "events": [
+        {
+          "stage": "entry",
+          "data": {
+            "ms": 25295,
+            "ready": "1",
+            "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "res": [
+              1280,
+              720
+            ],
+            "lost": false,
+            "sealed": {
+              "parts": 52211,
+              "regions": 10,
+              "endBuffers": 2,
+              "routable": false
+            },
+            "owners": 3,
+            "shaft": {
+              "id": "m02.ridge-tide.loaded",
+              "noPublicRouting": true,
+              "port": "m02.ridge-link.run.end",
+              "cap": "m02.ridge-link.saddle.limit",
+              "hit": 0.5514186024665833
+            },
+            "yard": {
+              "receiver": {
+                "closed": true,
+                "donorMounted": false,
+                "bufferEnabled": true,
+                "bufferSolid": true,
+                "authority": false
+              },
+              "grant": false,
+              "player": [
+                0,
+                18.298239364624024,
+                115
+              ],
+              "grounded": false,
+              "vehicle": "m02.ridge-tide.exchange.car.mine"
+            },
+            "station": "m02.jade-west-return.bank",
+            "jade": false,
+            "m03": [
+              null,
+              null
+            ],
+            "feet": "true"
+          }
+        },
+        {
+          "stage": "original-meadow",
+          "data": {
+            "p": [
+              -0.00007939890201669186,
+              18.298149719238282,
+              114.99958801269531
+            ],
+            "feet": true,
+            "occupied": false,
+            "grant": false,
+            "capsule": true,
+            "buffer": true,
+            "receiver": true,
+            "authority": false,
+            "cart": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "avatar": "true"
+          }
+        },
+        {
+          "stage": "turn-8",
+          "data": {
+            "position": [
+              -27.460874557495117,
+              20.740662231445313,
+              124.0261001586914
+            ],
+            "feet": true,
+            "distance": 34.6961811414735,
+            "screenshot": "886e5908f081fb3264d387259d1c033897e1232c1276cc863d443d61cd52d082"
+          }
+        },
+        {
+          "stage": "turn-10",
+          "data": {
+            "position": [
+              -33.351654052734375,
+              19.305224075317383,
+              124.6974868774414
+            ],
+            "feet": true,
+            "distance": 40.83543920452101,
+            "screenshot": "5482d6660c85291bb5a657a8fdac62d1d8d21519af5a02e0fc65e02cc3e698be"
+          }
+        },
+        {
+          "stage": "turn-14",
+          "data": {
+            "position": [
+              -27.89227294921875,
+              19.598364486694337,
+              116.85559844970703
+            ],
+            "feet": true,
+            "distance": 55.46988258418071,
+            "screenshot": "5f25fb3901dbdc3b306e0e01fb00b102e2d38183a5ce21c588f0b074a8c3cb10"
+          }
+        },
+        {
+          "stage": "turn-22",
+          "data": {
+            "position": [
+              -0.02273225039243698,
+              18.138407363891602,
+              114.39163208007812
+            ],
+            "feet": true,
+            "distance": 93.03470651388116,
+            "screenshot": "011f40744b7056a11996a5fce64cc77f78323e1c4d836324a359c2ca2ba8d6b8"
+          }
+        },
+        {
+          "stage": "walk-result",
+          "data": {
+            "elapsedMs": 120297,
+            "sampledPathM": 93.03470651388116,
+            "maxSampleChordM": 2.1714140511912223,
+            "radialM": 35.84835718674076,
+            "samples": 122,
+            "nonGrounded": [],
+            "commands": 89,
+            "traceSHA256": "ae855882afeac71fa18638461956ae6fc2de85429fb42afacc899eb0a16b7026",
+            "start": [
+              -0.00007939890201669186,
+              18.298149719238282,
+              114.99958801269531
+            ],
+            "end": [
+              -0.02273225039243698,
+              18.138407363891602,
+              114.39163208007812
+            ],
+            "returnM": 0.6087924779413534
+          }
+        }
+      ],
+      "status": "PASS",
+      "modules": [
+        "/assets/habitat.plan-CKdrBLJO.js",
+        "/assets/m03-creekwind-fork.local-Bfm_VSVk.js",
+        "/assets/m03-jade-link.local-C_ioNas4.js",
+        "/assets/m03-mirror-north.local-DMT8NmLT.js",
+        "/assets/m04-a-surface-TOh3Vtrg.js",
+        "/assets/m04-c-cottages-BVFPgKrp.js",
+        "/assets/m04b-lamina.local-D8dz26D9.js",
+        "/assets/m04b-sites.local-DJGLz3cx.js",
+        "/assets/ridge-B18bly5S.js"
+      ],
+      "before": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "99ad9a52b3b689b4364258cad8f0d45f2039af96eac5991184dbac45fb458413",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "legs": [
+        {
+          "i": 0,
+          "target": [
+            0.25,
+            118.5
+          ],
+          "p": [
+            0.27489566802978516,
+            18.835363998413087,
+            119.03923034667969
+          ],
+          "grounded": true,
+          "r": 0.5398047434646579,
+          "samples": 8
+        },
+        {
+          "i": 1,
+          "target": [
+            -5,
+            117.8
+          ],
+          "p": [
+            -4.9347825050354,
+            18.066651000976563,
+            117.7667236328125
+          ],
+          "grounded": true,
+          "r": 0.07321637974288754,
+          "samples": 6
+        },
+        {
+          "i": 2,
+          "target": [
+            -10.5,
+            119.5
+          ],
+          "p": [
+            -10.437532424926758,
+            18.15263427734375,
+            119.38501739501953
+          ],
+          "grounded": true,
+          "r": 0.13085563565863592,
+          "samples": 6
+        },
+        {
+          "i": 3,
+          "target": [
+            -15.6,
+            122
+          ],
+          "p": [
+            -15.62282943725586,
+            19.346300735473633,
+            122.03128051757812
+          ],
+          "grounded": true,
+          "r": 0.03872536617482943,
+          "samples": 11
+        },
+        {
+          "i": 4,
+          "target": [
+            -19,
+            123.5
+          ],
+          "p": [
+            -18.930015563964844,
+            20.010376586914063,
+            123.6019515991211
+          ],
+          "grounded": true,
+          "r": 0.1236606236863905,
+          "samples": 6
+        },
+        {
+          "i": 5,
+          "target": [
+            -22.6,
+            124.45
+          ],
+          "p": [
+            -22.062795639038086,
+            20.406857147216797,
+            124.48731994628906
+          ],
+          "grounded": true,
+          "r": 0.5384991214733021,
+          "samples": 4
+        },
+        {
+          "i": 6,
+          "target": [
+            -25.25,
+            124.18
+          ],
+          "p": [
+            -25.27782440185547,
+            20.72394241333008,
+            124.37738037109375
+          ],
+          "grounded": true,
+          "r": 0.1993319047009745,
+          "samples": 4
+        },
+        {
+          "i": 7,
+          "target": [
+            -27.42,
+            124.02
+          ],
+          "p": [
+            -27.20747184753418,
+            20.759901657104493,
+            124.05218505859375
+          ],
+          "grounded": true,
+          "r": 0.214951374936796,
+          "samples": 4
+        },
+        {
+          "i": 8,
+          "target": [
+            -29.58,
+            124.55
+          ],
+          "p": [
+            -29.467967987060547,
+            20.389155044555665,
+            124.5229263305664
+          ],
+          "grounded": true,
+          "r": 0.11525691085511865,
+          "samples": 3
+        },
+        {
+          "i": 9,
+          "target": [
+            -32.5,
+            124.64
+          ],
+          "p": [
+            -31.957279205322266,
+            19.769281997680665,
+            124.66531372070312
+          ],
+          "grounded": true,
+          "r": 0.543310818437722,
+          "samples": 2
+        },
+        {
+          "i": 10,
+          "target": [
+            -34.8,
+            122.8
+          ],
+          "p": [
+            -34.94304275512695,
+            18.389597549438477,
+            122.6136703491211
+          ],
+          "grounded": true,
+          "r": 0.2349041689518607,
+          "samples": 3
+        },
+        {
+          "i": 11,
+          "target": [
+            -34,
+            119.6
+          ],
+          "p": [
+            -34.198760986328125,
+            18.060114517211915,
+            119.85222625732422
+          ],
+          "grounded": true,
+          "r": 0.3211292801504014,
+          "samples": 4
+        },
+        {
+          "i": 12,
+          "target": [
+            -31.7,
+            117.45
+          ],
+          "p": [
+            -31.808778762817383,
+            18.282011642456055,
+            117.14891052246094
+          ],
+          "grounded": true,
+          "r": 0.3201369905600225,
+          "samples": 4
+        },
+        {
+          "i": 13,
+          "target": [
+            -28.1,
+            116.97
+          ],
+          "p": [
+            -27.673002243041992,
+            19.614054336547852,
+            116.75391387939453
+          ],
+          "grounded": true,
+          "r": 0.47856065024768996,
+          "samples": 7
+        },
+        {
+          "i": 14,
+          "target": [
+            -24.3,
+            118.75
+          ],
+          "p": [
+            -23.921367645263672,
+            20.816948547363282,
+            118.68303680419922
+          ],
+          "grounded": true,
+          "r": 0.38450816590162423,
+          "samples": 6
+        },
+        {
+          "i": 15,
+          "target": [
+            -21.8,
+            122.4
+          ],
+          "p": [
+            -21.88380241394043,
+            20.788630142211915,
+            122.05425262451172
+          ],
+          "grounded": true,
+          "r": 0.35575847458533083,
+          "samples": 4
+        },
+        {
+          "i": 16,
+          "target": [
+            -19,
+            123.5
+          ],
+          "p": [
+            -19.561691284179688,
+            20.13294090270996,
+            123.58637237548828
+          ],
+          "grounded": true,
+          "r": 0.5682933098065778,
+          "samples": 3
+        },
+        {
+          "i": 17,
+          "target": [
+            -15.6,
+            122
+          ],
+          "p": [
+            -15.50219440460205,
+            19.32007469177246,
+            122.20972442626953
+          ],
+          "grounded": true,
+          "r": 0.23140931153527794,
+          "samples": 4
+        },
+        {
+          "i": 18,
+          "target": [
+            -10.5,
+            119.5
+          ],
+          "p": [
+            -10.635988235473633,
+            18.191719665527344,
+            119.52220916748047
+          ],
+          "grounded": true,
+          "r": 0.13778986649027467,
+          "samples": 7
+        },
+        {
+          "i": 19,
+          "target": [
+            -5,
+            117.8
+          ],
+          "p": [
+            -5.3985371589660645,
+            18.021513595581055,
+            117.8523941040039
+          ],
+          "grounded": true,
+          "r": 0.40196642796521526,
+          "samples": 9
+        },
+        {
+          "i": 20,
+          "target": [
+            0.25,
+            118.5
+          ],
+          "p": [
+            0.235605850815773,
+            18.79470314025879,
+            118.4376220703125
+          ],
+          "grounded": true,
+          "r": 0.06401716678232859,
+          "samples": 8
+        },
+        {
+          "i": 21,
+          "target": [
+            0,
+            115
+          ],
+          "p": [
+            0.1230473667383194,
+            18.311262741088868,
+            115.03710174560547
+          ],
+          "grounded": true,
+          "r": 0.12851923586843875,
+          "samples": 4
+        }
+      ],
+      "trail": "windcomb",
+      "baselineBlob": "a6517cec50f0e899593623df31f55f21c12bc9e9",
+      "walk": {
+        "elapsedMs": 120297,
+        "sampledPathM": 93.03470651388116,
+        "maxSampleChordM": 2.1714140511912223,
+        "radialM": 35.84835718674076,
+        "samples": 122,
+        "nonGrounded": [],
+        "commands": 89,
+        "traceSHA256": "ae855882afeac71fa18638461956ae6fc2de85429fb42afacc899eb0a16b7026",
+        "start": [
+          -0.00007939890201669186,
+          18.298149719238282,
+          114.99958801269531
+        ],
+        "end": [
+          -0.02273225039243698,
+          18.138407363891602,
+          114.39163208007812
+        ],
+        "returnM": 0.6087924779413534
+      },
+      "after": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "2a37f5cdc01c97b30710c9f363535f978ef4d902f5d3487d5b90804dd1d4d4c1",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0.001388717908412218,
+            -0.11552028258167724,
+            -0.5158767700195312
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "final": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.023096686229109764,
+            18.138193740844727,
+            114.39053344726562
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "feet": "true"
+      },
+      "inputs": [
+        [
+          "pointerdown",
+          "stick",
+          "",
+          89.69926452636719,
+          670.7822265625
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          72.83121490478516,
+          631.1490478515625
+        ],
+        [
+          "pointerdown",
+          "stick",
+          "",
+          57.07526397705078,
+          640.3981323242188
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          51.30042266845703,
+          633.7762451171875
+        ],
+        [
+          "click",
+          "stick",
+          "",
+          57,
+          640
+        ],
+        [
+          "pointerdown",
+          "stick",
+          "",
+          66.9906997680664,
+          606.7857055664062
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          73.8010482788086,
+          640.334716796875
+        ],
+        [
+          "pointerdown",
+          "stick",
+          "",
+          120.50502014160156,
+          650.6690063476562
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          81.41185760498047,
+          612.2109375
+        ]
+      ]
+    }
+  ],
+  "driver": "9a428e8050352eed5fa7b319f562dbe7424d94312f932cb07c7d25994a27270e",
+  "test": "f693e2d6d340400726cd4a37a5b081eae7a3b2ba233a77031d7d74483cdbb630",
+  "browser": "159.0.4402.78"
+}
