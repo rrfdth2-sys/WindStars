@@ -1,0 +1,125 @@
+diff --git a/tests/m02-r20-summon-native.local.mjs b/tests/m02-r20-summon-native.local.mjs
+index 2d1e06c0e30c961746c2b94ecc2c43923ebc6b8f..c13659137426b7c361b1b6df72894cf211c90a17 100644
+--- a/tests/m02-r20-summon-native.local.mjs
++++ b/tests/m02-r20-summon-native.local.mjs
+@@ -30,7 +30,15 @@ const hook=registerHooks({load(url,context,next){
+  assert.equal(code.match(pattern)?.length,1);
+  omitted++;return {...r,source:code.replace(pattern,"")};
+ }});
++const yardSafety=["--recall-before","--recall","--loss","--moving-cancel"].includes(output);
+ const disk= new Map();
++if(yardSafety){
++ const slot="windstars.save.2";
++ for(const [i,key] of ["wind-stars-v1",slot,"windstars.backup.pre2","windstars.backup.import",
++   "windstars.u01-g-copy-v2."+slot,"windstars.u01-g-ridge-link-copy-v2."+slot].entries())
++    disk.set(key,JSON.stringify({synthetic:"r20",slot:i}));
++}
++const initialDisk=new Map(disk);
+ const memory=(disk)=>({get length(){return disk.size},getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,String(v)),key:n=>[...disk.keys()][n]??null});
+ class Node extends EventTarget{
+  constructor(name){super();this.name=name;}
+@@ -240,6 +248,11 @@ function advance(name,until){
+  }
+  throw Error(name+" timeout "+JSON.stringify(readState()));
+ }
++if(yardSafety){
++ const {yardSafetyRegression}=await import("./m02-r20-yard-safety.local.mjs");
++ yardSafetyRegression({mode:output,base,p,capsule,host,step,sample,record,buttons,call,trace,evidence,initialDisk,disk,world,R});
++ world.free();
++}else{
+ sample(base);record("store",base);
+ const arrived=advance("call",q=>q.status==="rider-confirmation"&&q.v===0&&!q.mine.moving);
+ assert(arrived.s>16&&!buttons.deploy.disabled);record("arrival",arrived);
+@@ -284,3 +297,4 @@ evidence.status=smooth?"PASS_R20_YARD_NATIVE":"FAIL_VISUAL_WHEEL_REVERSAL";
+ write(output,JSON.stringify(evidence,null,2)+"\n",{flag:"wx"});
+ console.log(evidence.status,evidence.frames,evidence.traceSHA256,JSON.stringify(V));
+ assert(smooth,"wheel phase diverged from this step's travel");
++}
+diff --git a/tests/m02-r20-yard-safety.local.mjs b/tests/m02-r20-yard-safety.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..274e853676a00c633ea087158894b4469b9baa2c
+--- /dev/null
++++ b/tests/m02-r20-yard-safety.local.mjs
+@@ -0,0 +1,82 @@
++// Invoked by the R20 yard native test. Reuse the original controls, wheels,
++// live body poses and storage. Only the test host's UI and contact flags vary.
++import assert from "node:assert/strict";
++
++export function yardSafetyRegression({mode,base,p,capsule,host,step,sample,record,buttons,call,trace,evidence,initialDisk,disk,world,R}){
++ const old=p.clone(),start=base.mine.xyz,rows=[];
++ assert.equal(initialDisk.size,6);
++ const next=()=>{
++   const q=step();sample(q);
++   assert(p.equals(old)&&capsule.isEnabled()&&!q.dock.open&&!q.occupiedAvatar);
++   assert.deepEqual(disk,initialDisk);
++   assert.deepEqual(q.passenger,base.passenger);assert.equal(q.mine.id,base.mine.id);
++   assert.equal(q.dock.serial,base.dock.serial);
++   return q;
++ };
++ const atStore=q=>{
++   assert(q.v===0&&!q.mine.moving);assert.deepEqual(q.mine.xyz,start);
++ };
++ const range=(n,stop=q=>false)=>{
++   let q;
++   for(let i=0;i<n;i++){q=next();if(stop(q))break}
++   return q;
++ };
++ const mark=(name,q)=>{
++   record(name,q);rows.push({name,status:q.status,v:q.v,s:q.s,targetHeld:q.mine.moving,callEnabled:!buttons.call.disabled});
++ };
++ const finish=status=>{
++   assert.deepEqual(disk,initialDisk);
++   console.log(JSON.stringify({status,mode,build:evidence.build,
++    scope:"Compiled private R20 yard and original controls. Initial platform placement only. UI, ownership and grounding loss via host flags. Separate shaft cap witness. Memory storage sentinels only.",
++    vehicle:base.mine.id,passenger:base.passenger,receiver:base.receiver,cap:evidence.cap.externalCap,
++    frames:evidence.frames,physical:evidence.physical,wheelChecks:evidence.visual.checks,traceSHA256:trace.digest("hex"),
++    sameBody:true,avatarDistanceM:p.distanceTo(old),savedKeysUnchanged:disk.size,rows,stages:evidence.stages,
++    browser:"NOT RUN",touch:"NOT RUN",android:"NOT RUN"},null,2));
++ };
++ sample(base);mark("store",base);
++ // An obsolete onclick callback must still reject unavailable owners.
++ host.busy=()=>true;buttons.call.onclick();atStore(range(3));host.busy=()=>false;
++ host.phys.grounded=false;buttons.call.onclick();atStore(range(3));host.phys.grounded=true;
++ host.uiAvailable=()=>false;buttons.call.onclick();atStore(range(3));host.uiAvailable=()=>true;
++ atStore(next());
++ if(mode==="--recall"||mode==="--recall-before"){
++   // Cancel a queued command before dispatch consumes it.
++   call("call");call("stop");
++   const cancelled=range(10);atStore(cancelled);mark("cancelledBeforeDeparture",cancelled);
++   assert(!buttons.call.disabled);
++   if(mode==="--recall"){
++     // The queued request also expires if an overlay takes the input.
++     call("call");host.uiAvailable=()=>false;range(5);
++     host.uiAvailable=()=>true;const locked=range(5);atStore(locked);mark("staleUIRefused",locked);
++     // Do not look through an unknown solid for the original platform.
++     const falseDeck=world.createCollider(R.ColliderDesc.cuboid(.25,.02,.25).setTranslation(p.x,p.y+.01,p.z));
++     world.updateSceneQueries();const blocked=next();atStore(blocked);
++     assert(!blocked.grounded&&buttons.call.disabled);buttons.call.onclick();
++     world.removeCollider(falseDeck,true);world.updateSceneQueries();atStore(range(4));
++     assert(!buttons.call.disabled);
++   }
++   call("call");buttons.call.onclick();
++   const retry=range(180,q=>q.v>.35);mark("explicitRetry",retry);
++   if(mode==="--recall-before"){
++     atStore(retry);assert.equal(retry.status,"brake-both");assert(!buttons.call.disabled);
++     return finish("REPRODUCED_CANCELLED_CALL_LATCH");
++   }
++   assert(retry.v>.35&&retry.mine.moving);
++   const arrived=range(1100,q=>q.status==="rider-confirmation"&&q.v===0);
++   assert(arrived.v===0&&!arrived.mine.moving&&arrived.status==="rider-confirmation"&&!buttons.deploy.disabled);
++   mark("originalMineArrived",arrived);return finish("PASS_CANCEL_AND_RECALL");
++ }
++ call("call");const moving=range(250,q=>q.v>.35);
++ assert(moving.v>.35&&moving.mine.moving);mark("moving",moving);
++ if(mode==="--loss")host.phys.grounded=false;else call("stop");
++ const stopped=range(65,q=>q.v===0&&q.status==="brake-both");mark("stopped",stopped);
++ assert(stopped.v===0&&stopped.status==="brake-both"&&stopped.s>=moving.s&&stopped.s-moving.s<.15);
++ host.phys.grounded=true;
++ // No implicit departure or stale-control restart in the throat.
++ buttons.call.onclick();buttons.park.onclick();buttons.deploy.onclick();
++ const held=range(120);mark("stillHeld",held);
++ assert(buttons.call.disabled&&buttons.park.disabled&&buttons.deploy.disabled);
++ assert.equal(held.s,stopped.s);assert.deepEqual(held.mine.xyz,stopped.mine.xyz);
++ assert(held.v===0&&held.status==="brake-both"&&held.mine.moving);
++ return finish(mode==="--loss"?"PASS_LOST_PLAYER_HOLD":"PASS_MOVING_CANCEL_HOLD");
++}

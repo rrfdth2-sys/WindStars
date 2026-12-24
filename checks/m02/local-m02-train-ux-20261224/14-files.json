@@ -1,0 +1,17 @@
+{
+  "basis": "1294b8c91b0707782bd971883f755681b2845a62",
+  "algorithm": "SHA-256",
+  "files": {
+    "tests/m02-r20-summon-native.local.mjs": {
+      "before": "c02a00bb3c833a9bc5ee7cf6d01c0c92f19c1aa401cd263efd77122ab8d0172d",
+      "after": "e79ee3f9e8b7598e40494bcddb64b59460f634950b391670f5b49048a0cf8578"
+    },
+    "tests/m02-r20-yard-safety.local.mjs": {
+      "before": null,
+      "after": "b88aa736eb91bf0a080885bd4ccdfd77dbb64e952081ca27d20ae68fc395aa9c"
+    }
+  },
+  "patch": "8138e62a945208ec3932d7e66aef4588e227a3c87d3723a1bd341cf3f7205e1e",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "1294b8c91b0707782bd971883f755681b2845a62"
+}

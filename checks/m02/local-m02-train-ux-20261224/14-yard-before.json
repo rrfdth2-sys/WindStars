@@ -1,0 +1,612 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-wayside-final",
+        "--recall-before"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "REPRODUCED_CANCELLED_CALL_LATCH",
+        "mode": "--recall-before",
+        "build": {
+          "files": 93,
+          "bytes": 27960882,
+          "sha256": "ab5ca315dbbdde2db937eaf05b93b3d98812a3b3ae6c00232088a36d2d1b05f5"
+        },
+        "scope": "Compiled private R20 yard and original controls. Initial platform placement only. UI, ownership and grounding loss via host flags. Separate shaft cap witness. Memory storage sentinels only.",
+        "vehicle": "m02.ridge-tide.exchange.car.mine",
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "cap": {
+          "id": "m02.ridge-link.saddle.limit",
+          "contact": [
+            0.20600046038627623,
+            0.20600046038627623
+          ],
+          "hit": 0.5514186024665833
+        },
+        "frames": 201,
+        "physical": {
+          "maxSpeedMps": 0,
+          "maxStepM": 0,
+          "modelMaxPositionErrorM": 0.000007109196099674438,
+          "modelMaxAngleErrorRad": 5.960464477539063e-8
+        },
+        "wheelChecks": 804,
+        "traceSHA256": "6ae68b184eb79ba8c38f3c087a59d901b164b143c79e70af68b38b3bc03a76a0",
+        "sameBody": true,
+        "avatarDistanceM": 0,
+        "savedKeysUnchanged": 6,
+        "rows": [
+          {
+            "name": "store",
+            "status": "wait",
+            "v": 0,
+            "s": 0,
+            "targetHeld": false,
+            "callEnabled": true
+          },
+          {
+            "name": "cancelledBeforeDeparture",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0,
+            "targetHeld": false,
+            "callEnabled": true
+          },
+          {
+            "name": "explicitRetry",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0,
+            "targetHeld": false,
+            "callEnabled": true
+          }
+        ],
+        "stages": {
+          "store": {
+            "frame": 1,
+            "s": 0,
+            "v": 0,
+            "status": "wait",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "rigidPosition": [
+              -62.797149658203125,
+              31.92189598083496,
+              -218.0933837890625
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "7ff28fe7a1bced0d77a5c240185ed4225a339f1acf499d897c60e76aaca93c75",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0
+            }
+          },
+          "cancelledBeforeDeparture": {
+            "frame": 21,
+            "s": 0,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "rigidPosition": [
+              -62.797149658203125,
+              31.92189598083496,
+              -218.0933837890625
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "6f3050a28dfea50e51ddd8c06e04bc4df5e741b15ad2f2556f850222028533ea",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0
+            }
+          },
+          "explicitRetry": {
+            "frame": 201,
+            "s": 0,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "rigidPosition": [
+              -62.797149658203125,
+              31.92189598083496,
+              -218.0933837890625
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "b38f8a1db47bfc59479013f67752183b596eaaab420f5ddb75bcf8cb21eb44a3",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0
+            }
+          }
+        },
+        "browser": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-wayside-final",
+        "--loss"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_LOST_PLAYER_HOLD",
+        "mode": "--loss",
+        "build": {
+          "files": 93,
+          "bytes": 27960882,
+          "sha256": "ab5ca315dbbdde2db937eaf05b93b3d98812a3b3ae6c00232088a36d2d1b05f5"
+        },
+        "scope": "Compiled private R20 yard and original controls. Initial platform placement only. UI, ownership and grounding loss via host flags. Separate shaft cap witness. Memory storage sentinels only.",
+        "vehicle": "m02.ridge-tide.exchange.car.mine",
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "cap": {
+          "id": "m02.ridge-link.saddle.limit",
+          "contact": [
+            0.20600046038627623,
+            0.20600046038627623
+          ],
+          "hit": 0.5514186024665833
+        },
+        "frames": 211,
+        "physical": {
+          "maxSpeedMps": 0.35709143209374994,
+          "maxStepM": 0.005944411059754537,
+          "modelMaxPositionErrorM": 0.000007128389832618558,
+          "modelMaxAngleErrorRad": 5.960464477539063e-8
+        },
+        "wheelChecks": 844,
+        "traceSHA256": "df94d2448b27408732ae616b2bb17f94b51e46682a2d6bd1a59bf312e5cd3ed1",
+        "sameBody": true,
+        "avatarDistanceM": 0,
+        "savedKeysUnchanged": 6,
+        "rows": [
+          {
+            "name": "store",
+            "status": "wait",
+            "v": 0,
+            "s": 0,
+            "targetHeld": false,
+            "callEnabled": true
+          },
+          {
+            "name": "moving",
+            "status": "run",
+            "v": 0.35709143209374994,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          },
+          {
+            "name": "stopped",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          },
+          {
+            "name": "stillHeld",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          }
+        ],
+        "stages": {
+          "store": {
+            "frame": 1,
+            "s": 0,
+            "v": 0,
+            "status": "wait",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "rigidPosition": [
+              -62.797149658203125,
+              31.92189598083496,
+              -218.0933837890625
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "7ff28fe7a1bced0d77a5c240185ed4225a339f1acf499d897c60e76aaca93c75",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0
+            }
+          },
+          "moving": {
+            "frame": 90,
+            "s": 0.057989470499587206,
+            "v": 0.35709143209374994,
+            "status": "run",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "af4687bfaf705183dee00f2267cc5a4a8a013c6d2e4225b1983d1ed4fc6a80da",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          },
+          "stopped": {
+            "frame": 91,
+            "s": 0.057989470499587206,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "8373cdb5df114c36810f3e5ad60a98e29878f08f45762e2f702f7ef77b4e41b5",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          },
+          "stillHeld": {
+            "frame": 211,
+            "s": 0.057989470499587206,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "f437573adca0bd98f7b52938fa0dd3bffc70dbcdb9ffeb33ad4b0033ee461fec",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          }
+        },
+        "browser": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-wayside-final",
+        "--moving-cancel"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_MOVING_CANCEL_HOLD",
+        "mode": "--moving-cancel",
+        "build": {
+          "files": 93,
+          "bytes": 27960882,
+          "sha256": "ab5ca315dbbdde2db937eaf05b93b3d98812a3b3ae6c00232088a36d2d1b05f5"
+        },
+        "scope": "Compiled private R20 yard and original controls. Initial platform placement only. UI, ownership and grounding loss via host flags. Separate shaft cap witness. Memory storage sentinels only.",
+        "vehicle": "m02.ridge-tide.exchange.car.mine",
+        "passenger": {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "cap": {
+          "id": "m02.ridge-link.saddle.limit",
+          "contact": [
+            0.20600046038627623,
+            0.20600046038627623
+          ],
+          "hit": 0.5514186024665833
+        },
+        "frames": 211,
+        "physical": {
+          "maxSpeedMps": 0.35709143209374994,
+          "maxStepM": 0.005944411059754537,
+          "modelMaxPositionErrorM": 0.000007128389832618558,
+          "modelMaxAngleErrorRad": 5.960464477539063e-8
+        },
+        "wheelChecks": 844,
+        "traceSHA256": "4efe62f633122a3258ee420c729dd6fa5ead263f8482f562a2a56a6f23ed0a90",
+        "sameBody": true,
+        "avatarDistanceM": 0,
+        "savedKeysUnchanged": 6,
+        "rows": [
+          {
+            "name": "store",
+            "status": "wait",
+            "v": 0,
+            "s": 0,
+            "targetHeld": false,
+            "callEnabled": true
+          },
+          {
+            "name": "moving",
+            "status": "run",
+            "v": 0.35709143209374994,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          },
+          {
+            "name": "stopped",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          },
+          {
+            "name": "stillHeld",
+            "status": "brake-both",
+            "v": 0,
+            "s": 0.057989470499587206,
+            "targetHeld": true,
+            "callEnabled": false
+          }
+        ],
+        "stages": {
+          "store": {
+            "frame": 1,
+            "s": 0,
+            "v": 0,
+            "status": "wait",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "rigidPosition": [
+              -62.797149658203125,
+              31.92189598083496,
+              -218.0933837890625
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "7ff28fe7a1bced0d77a5c240185ed4225a339f1acf499d897c60e76aaca93c75",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0
+            }
+          },
+          "moving": {
+            "frame": 90,
+            "s": 0.057989470499587206,
+            "v": 0.35709143209374994,
+            "status": "run",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "af4687bfaf705183dee00f2267cc5a4a8a013c6d2e4225b1983d1ed4fc6a80da",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          },
+          "stopped": {
+            "frame": 91,
+            "s": 0.057989470499587206,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "8373cdb5df114c36810f3e5ad60a98e29878f08f45762e2f702f7ef77b4e41b5",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          },
+          "stillHeld": {
+            "frame": 211,
+            "s": 0.057989470499587206,
+            "v": 0,
+            "status": "brake-both",
+            "xyz": [
+              -62.783134946648666,
+              30.46589663921701,
+              -218.03710601905604
+            ],
+            "rigidPosition": [
+              -62.78313446044922,
+              31.92189598083496,
+              -218.037109375
+            ],
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "dockOpen": false,
+            "colliders": 3407,
+            "bodies": 858,
+            "physicsSHA256": "f437573adca0bd98f7b52938fa0dd3bffc70dbcdb9ffeb33ad4b0033ee461fec",
+            "model": {
+              "meshes": 5,
+              "triangles": 1804,
+              "lights": 0,
+              "left": true,
+              "right": true,
+              "shellVisible": false,
+              "spinRad": 0.36243419062242005
+            }
+          }
+        },
+        "browser": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}
