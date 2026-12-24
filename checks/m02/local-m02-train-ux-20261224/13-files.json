@@ -1,0 +1,26 @@
+{
+  "basis": "072cb63048b766a178078dcb17759450116e0593",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-world-ride.ts": {
+      "before": "b55359adfad9ae4c0bb237aa1c148001eadafed2e114a041c2dfbf1f42beb6ff",
+      "after": "1695e4b6a21340d8b39bbc06b1f9138d7b4a41d9f9247c4e999ebda111ef0bae"
+    },
+    "src/cartography/m02-wayside-step.ts": {
+      "before": null,
+      "after": "d50002e2c97ac52e3439eb734c441218353107a26cf10905f100cfabd42de2f5"
+    },
+    "tests/m02-r20-wayside.local.mjs": {
+      "before": "a2023c6867fcea4737fb7c0903c20ced9a23bec72859250d4dd732b06fe0a662",
+      "after": "308efc98932972adf67d1833b31cdd20c8235fdd212c48a92579b76f8de2308f"
+    }
+  },
+  "patch": "0f2dc84d0ca4ce4e6a8b71c1679af62b22c9fb4c1bb95b6fc1c5d9b03cfc6c4b",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "072cb63048b766a178078dcb17759450116e0593",
+  "trial": {
+    "files": 93,
+    "bytes": 27960882,
+    "sha256": "ab5ca315dbbdde2db937eaf05b93b3d98812a3b3ae6c00232088a36d2d1b05f5"
+  }
+}

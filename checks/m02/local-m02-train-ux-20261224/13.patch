@@ -1,0 +1,159 @@
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+index 1cc13a722ecc49625dca563cfc9d17182d22eb55..e2dc3d7f0ca1ba9f49aece26ee4b942a303eef30 100644
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,3 +1,4 @@
++import {waysideSteps,type WaysideStep} from "./m02-wayside-step";
+ import {cruiseMinMps,riderSpeedControl} from "./m02-speed-choice";
+ import {composeM02ConstructionPockets} from "./m02-combine-pockets";
+ import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
+@@ -506,7 +507,7 @@ export async function mountWorldRail(o:Props){
+      !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
+      !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined,v=>autoLap?.view().status==="running"&&physicalAutomaticMarker(v)==="creep"),intent=holdIntent();
+   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
+-  let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
++  let from=new V(),to=new V(),anchor:WorldRailPlatform|WaysideStep|null=null,renderWeight=0;
+   let maxObservedStepM=0,motionSteps=0;
+   const mounted=()=>phase==="ride";
+   const busy=()=>phase!=="walk";
+@@ -634,6 +635,16 @@ export async function mountWorldRail(o:Props){
+     return v.v===0&&v.arm==="brake"&&!receivingHold&&!o.claimBlocked?.()&&
+       obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor();
+   }
++  const wayside=guardedLanding?waysideSteps(phys,platforms,floorHandles,()=>game.time):null;
++  function canStepHere(){
++    const v=vehicle.view();
++    if(!landingAuthority()||v.prev!==v.s||v.blockedBy||v.s<=west.sM||v.s>=east.sM||
++      o.dryRail?.()!==true||trip!=="off"||stopControl.view())return false;
++    // A delayed render must not lend its old car body to a new stop.
++    const f=railFrame(vehicle.at(1)),body=obstacle.translation(),q=obstacle.rotation();
++    return f.p.clone().addScaledVector(f.u,.63).distanceTo(new V(body.x,body.y,body.z))<=.004&&
++      Math.abs(f.q.dot(new Q(q.x,q.y,q.z,q.w)))>.99999;
++  }
+   function stationAt(){
+     const v=vehicle.view();
+     if(v.v===0&&o.lap&&Math.abs(v.s-o.lap.endM)<=stationToleranceM){
+@@ -642,7 +653,9 @@ export async function mountWorldRail(o:Props){
+     }
+     return v.v===0&&(!turnout||turnout.choice.mayExit(v.s))?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
+   }
+-  function stationFoot(p:WorldRailPlatform){
++  function stationFoot(p:WorldRailPlatform|WaysideStep){
++    if(guardedLanding&&"surface" in p)
++      return p.sM===vehicle.view().s&&canStepHere()?wayside!.read(p):null;
+     const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);
+     const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,guardedLanding?c=>!!owned?.has(c.handle)&&solid(c):c=>!!owned?.has(c.handle));
+     if(!floor||floor.normal.y<.84)return null;
+@@ -661,6 +674,13 @@ export async function mountWorldRail(o:Props){
+   const available=()=>{
+     if(receivingHold||phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+     const p=stationAt();
++    if(guardedLanding&&!p&&anchor&&"surface" in anchor){
++      // Only this controller retains the last successful release. No nearby
++      // vehicle, map stop or saved position can recreate its boarding claim.
++      if(anchor.sM!==vehicle.view().s||!canStepHere())return null;
++      const foot=wayside!.nextTo(anchor,game.p);
++      return foot?{p:anchor,foot}:null;
++    }
+     if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
+     // Accept useful room along the platform, not a tiny pixel hunt, but a
+     // player outside it or standing on an overlapping surface cannot board.
+@@ -700,7 +720,11 @@ export async function mountWorldRail(o:Props){
+     if(!mounted()||!o.uiAvailable())return;
+     halt(false);
+     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
+-    const p=stationAt();
++    const p=guardedLanding?(stationAt()??(canStepHere()?wayside!.find(railFrame(vehicle.at(1)),vehicle.view().s):null)):stationAt();
++    if(guardedLanding&&!p){
++      note=vehicle.view().v!==0?"正在制动 · 停稳后再点下车":"无法安全下车 · 请靠近干燥站台";
++      stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;
++    }
+     if(!p){if(bank&&vehicle.view().s<bankShift)canvas.dataset[silver?"m02SilverWestExitRefused":"m02JadeBankExitRefused"]="closed";if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
+     if(guardedLanding&&!landingAuthority()){note="请等待原车停稳并确认乘降权";return;}
+     const foot=stationFoot(p),s=seat();
+diff --git a/src/cartography/m02-wayside-step.ts b/src/cartography/m02-wayside-step.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9875774c1fadf8bfbc5814e2eebeb4225f4da025
+--- /dev/null
++++ b/src/cartography/m02-wayside-step.ts
+@@ -0,0 +1,67 @@
++import R from "@dimforge/rapier3d-compat";
++import {Quaternion,Vector3 as V} from "three";
++import type {Physics} from "../physics";
++import {withinWorld} from "./active";
++import {waters} from "./water/map";
++import type {railFrame} from "./rail-volume";
++import type {WorldRailPlatform} from "./m02-world-ride";
++
++/** Short-lived proof for the original vehicle only. Never register a station,
++ * extend a route or write a support handle into a save. */
++export type WaysideStep=WorldRailPlatform & {surface:R.Collider;deckY:number};
++type Frame=ReturnType<typeof railFrame>;
++export function waysideSteps(phys:Physics,platforms:readonly WorldRailPlatform[],
++ floors:ReadonlyMap<string,ReadonlySet<number>>,time:()=>number){
++  const {world,capsule}=phys,up=new V(0,1,0),down=new V(0,-1,0),upright=new Quaternion();
++  const solid=(c:R.Collider)=>c.isEnabled()&&!c.isSensor()&&c.handle!==capsule.handle;
++  const ray=(x:number,y:number,z:number,range:number)=>world.castRayAndGetNormal(
++    new R.Ray({x,y,z},down),range,true,undefined,undefined,undefined,undefined,solid);
++  // Only the first collider of a streamed chunk is terrain. Later entries
++  // are props. Never search through a foreign surface to find a lower floor.
++  const terrain=(c:R.Collider,x:number,z:number)=>{
++    const key=Math.floor(x/32)+","+Math.floor(z/32);
++    return phys.chunks.get(key)?.[0]?.handle===c.handle&&
++      (c.shapeType()===R.ShapeType.HeightField||c.shapeType()===R.ShapeType.TriMesh);
++  };
++  function read(p:WaysideStep){
++    const [x,y,z]=p.center,c=p.surface;
++    if(!c.isValid()||!solid(c)||c.parent()?.isFixed()===false||
++      !(floors.get(p.id)?.has(c.handle)||terrain(c,x,z)))return null;
++    // Centre and perimeter of the actual 30 cm radius walking capsule.
++    for(let j=0;j<=8;j++){
++      const a=j*Math.PI/4,r=j ? .31 : 0,u=x+r*Math.cos(a),v=z+r*Math.sin(a);
++      if(!withinWorld(u,v))return null;
++      const hit=ray(u,p.deckY+.46,v,.92);
++      if(!hit||hit.collider.handle!==c.handle||hit.normal.y<.96)return null;
++      const h=p.deckY+.46-hit.timeOfImpact;
++      if(!Number.isFinite(h)||Math.abs(p.deckY-h)>.42||Math.abs(y-h)>(j ? .055 : .005)||
++        waters.sample({x:u,y:h+.05,z:v},time(),.035))return null;
++    }
++    const point=new V(x,y+.015,z);
++    if(world.intersectionWithShape(point.clone().addScaledVector(up,.86),upright,capsule.shape,
++      undefined,undefined,undefined,undefined,solid))return null;
++    return point;
++  }
++  function find(f:Frame,sM:number){
++    // Existing deck box centre .686 with thickness .038. Project beside
++    // the original seat at the same lateral reach as the surveyed stops.
++    const deck=f.p.clone().addScaledVector(f.f,-.18).addScaledVector(f.u,.686+.038/2);
++    for(const side of [-1,1] as const){
++      const {x,z}=deck.clone().addScaledVector(f.right,side*2.02);
++      const hit=ray(x,deck.y+.46,z,.92);if(!hit)continue;
++      const surface=hit.collider,platform=platforms.find(p=>floors.get(p.id)?.has(surface.handle));
++      if(!platform&&!terrain(surface,x,z))continue;
++      const p:WaysideStep={id:platform?.id??"",title:platform?.title??"原车旁",sM,side,surface,deckY:deck.y,
++        center:[x,deck.y+.46-hit.timeOfImpact,z]};
++      if(read(p))return p;
++    }
++    return null;
++  }
++  function nextTo(p:WaysideStep,feet:V){
++    if(!capsule.isEnabled()||feet.distanceTo(new V(...p.center))>.52)return null;
++    const h=ray(feet.x,feet.y+.30,feet.z,.42);
++    if(!h||h.collider.handle!==p.surface.handle||h.normal.y<.96||Math.abs(h.timeOfImpact-.30)>.075)return null;
++    return read(p);
++  }
++  return {find,read,nextTo};
++}
+diff --git a/tests/m02-r20-wayside.local.mjs b/tests/m02-r20-wayside.local.mjs
+index a91df897ead131a502d485594177c72dffb1b87b..1b3fb6a97427b1e8269d86486c9885f660a2679c 100644
+--- a/tests/m02-r20-wayside.local.mjs
++++ b/tests/m02-r20-wayside.local.mjs
+@@ -22,7 +22,7 @@ export async function waysideRegression({mode,receipt,probe,Physics,meadow,openL
+    browser:"NOT RUN",touch:"NOT RUN",android:"NOT RUN"};
+  assert.equal(id,"m02.north-ring.cart");assert.equal(heads.measurements().colliders,lane.edges.length);
+  const parked=()=>{
+-   const v=rail.state();assert.equal(v.v,0);assert.equal(v.arm,"brake");
++   const v=rail.state();assert(v.v===0);assert.equal(v.arm,"brake");
+    assert.equal(id,vehicle().id);assert.equal(d.m02Station,"");
+    assert(shell.isValid()&&shell.isEnabled()&&!shell.isSensor());assert(heads.supports(v.s));
+    return v.s;
