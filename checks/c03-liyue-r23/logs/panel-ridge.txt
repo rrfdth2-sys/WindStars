@@ -1,0 +1,51 @@
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+landscape 667 375 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 640 360 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 568 320 { overflow: 0, scroll: 132, clipped: [], minHeight: 38 }
+landscape 844 390 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+close while holding movement and attack [ -1, 0, 'brake', 0 ]
+PASS small landscape UI, charge cancellation, airborne skills guard, pause and wing toggle
+board [
+  true,
+  false,
+  false,
+  0,
+  [ 58.89937210083008, 7.714000358581543, 80.20037078857422 ]
+]
+ticks after resume 1290
+resumed [
+  true,
+  false,
+  false,
+  1,
+  [ 144.89935302734375, 78.31400360107422, -133.7996368408203 ]
+]
+off-car 0 {"at":[144.899,78.321,-139.391],"layer":"L+1","yaw":0,"speed":0,"vy":0,"action":"brake","anim":"brake","pose":"brake","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.12,4.23,4.002,9.309,5.408,17.693],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 259 m","where":"听云索道","sky":"L+1  ·  78 m"}
+after-car 0 {"at":[0,18.298,115],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.064,4.309,4.407,9.309,5.408,17.382],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+PASS no relocation aboard, cable resumes to L+1 and foot input recovers
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+observatory 0 {"at":[207,122.012,-180],"layer":"L+2","yaw":1.571,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 335 m","where":"浮光观星岛","sky":"L+2  ·  122 m"}
+contact observatory {"fall":0,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":122.165,"sole":122,"tip":122.655,"head":123.514,"roof":20,"room":[0,0,0]}
+offshore 0 {"at":[164.097,136.974,-180],"layer":"L+2","yaw":1.571,"speed":16.579,"vy":0.008,"action":"idle","anim":"flight","pose":"flight","air":true,"ground":false,"fly":true,"glide":false,"climb":false,"wet":false,"wing":0.834,"mode":"flap","bank":0,"angle":-1.178,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 322 m","where":"星落山峰","sky":"L+2  ·  137 m · 飞行"}
+contact offshore {"fall":0.008,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":137.692,"sole":137.515,"tip":137.575,"head":138.179,"roof":20,"room":[0,0,0]}
+outbound 0 {"at":[152.611,136.669,-180],"layer":"L+2","yaw":1.571,"speed":16.387,"vy":-0.689,"action":"idle","anim":"glide","pose":"glide","air":true,"ground":false,"fly":false,"glide":true,"climb":false,"wet":false,"wing":0.868,"mode":"glide","bank":0,"angle":-1.274,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 318 m","where":"星落山峰","sky":"L+2  ·  137 m · 滑翔"}
+contact outbound {"fall":-0.689,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":137.44,"sole":137.295,"tip":137.388,"head":137.836,"roof":20,"room":[0,0,0]}
+inverted 0 {"at":[152.016,129.325,-180],"layer":"L+2","yaw":1.571,"speed":19.59,"vy":-19.587,"action":"plunge","anim":"plunge","pose":"swordSpiral","air":true,"ground":false,"fly":false,"glide":false,"climb":false,"wet":false,"wing":0.888,"mode":"folded","bank":0,"angle":-3.142,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 314 m","where":"星落山峰","sky":"L+2  ·  129 m"}
+contact inverted {"fall":-19.587,"turn":0.635,"inverted":1,"planted":false,"groundY":0,"ankle":131.341,"sole":131.292,"tip":128.614,"head":130.018,"roof":20,"room":[0,0,0]}
+descent 0 {"at":[151.963,89.075,-180],"layer":"L+1","yaw":1.571,"speed":32,"vy":-32,"action":"plunge","anim":"plunge","pose":"swordSpiral","air":true,"ground":false,"fly":false,"glide":false,"climb":false,"wet":false,"wing":0.96,"mode":"folded","bank":0,"angle":-3.142,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 300 m","where":"星落山峰","sky":"L+1  ·  89 m"}
+contact descent {"fall":-32,"turn":5.137,"inverted":1,"planted":false,"groundY":0,"ankle":91.298,"sole":91.249,"tip":88.57,"head":89.974,"roof":20,"room":[0,0,0]}
+steep 0 {"at":[152.118,50.832,-180.141],"layer":"L+1","yaw":1.571,"speed":0,"vy":0,"action":"plungeLand","anim":"plungeLand","pose":"plungeLand","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 292 m","where":"星落山峰","sky":"L+1  ·  51 m"}
+contact steep {"fall":0,"turn":0,"inverted":0,"planted":false,"groundY":51.208,"ankle":51.31,"sole":51.145,"tip":51.605,"head":52.402,"roof":20,"room":[0,0,0]}
+feet 0 {"at":[152.118,50.832,-180.141],"layer":"L+1","yaw":1.571,"speed":0,"vy":0,"action":"plungeLand","anim":"plungeLand","pose":"plungeLand","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 292 m","where":"星落山峰","sky":"L+1  ·  51 m"}
+contact feet {"fall":0,"turn":0,"inverted":0,"planted":false,"groundY":51.208,"ankle":51.31,"sole":51.145,"tip":51.605,"head":52.402,"roof":20,"room":[0,0,0]}
+recover 0 {"at":[152.148,50.779,-180.168],"layer":"L+1","yaw":1.571,"speed":0,"vy":0,"action":"plungeLand","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 292 m","where":"星落山峰","sky":"L+1  ·  51 m"}
+contact recover {"fall":0,"turn":0,"inverted":0,"planted":false,"groundY":51.208,"ankle":50.742,"sole":50.569,"tip":51.201,"head":52.083,"roof":20,"room":[0,0,0]}
+elapsed ticks after mid-flight 72 0 drop 85.89046478271483
+PASS steep mountain has no unsafe sword anchor, landing recovers
+hall 0 {"at":[-113,-9.688,-91],"layer":"L-1","yaw":1.571,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 西 辉晶洞 · 南 蕨林出口 · 东 矿梯","where":"折光大矿厅","sky":"L-1  ·  -10 m"}
+contact hall {"fall":0,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":-9.535,"sole":-9.7,"tip":-9.043,"head":-8.184,"roof":9.588,"room":[0,0,0]}
+underground 0 {"at":[-112.183,-1.832,-91],"layer":"L-1","yaw":1.571,"speed":0.407,"vy":-0.004,"action":"idle","anim":"flight","pose":"hover","air":true,"ground":false,"fly":true,"glide":false,"climb":false,"wet":false,"wing":0.906,"mode":"hover","bank":0,"angle":-0.213,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 西 辉晶洞 · 南 蕨林出口 · 东 矿梯","where":"折光大矿厅","sky":"L-1  ·  -2 m · 飞行"}
+contact underground {"fall":-0.004,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":-1.616,"sole":-1.813,"tip":-1.531,"head":-0.543,"roof":1.732,"crownGap":0.123,"wingGap":0.176,"room":[0,0.994,0]}
+settle 0 {"at":[-112.121,-9.688,-91],"layer":"L-1","yaw":1.571,"speed":0.354,"vy":0.001,"action":"idle","anim":"flight","pose":"approach","air":false,"ground":true,"fly":true,"glide":false,"climb":false,"wet":false,"wing":0.793,"mode":"hover","bank":0,"angle":-0.064,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 西 辉晶洞 · 南 蕨林出口 · 东 矿梯","where":"折光大矿厅","sky":"L-1  ·  -10 m · 飞行"}
+contact settle {"fall":0.001,"turn":0,"inverted":0,"planted":false,"groundY":0,"ankle":-9.485,"sole":-9.657,"tip":-9.353,"head":-8.149,"roof":9.588,"room":[0,0,0]}
+PASS overhead clearance, roof tuck and floor limit

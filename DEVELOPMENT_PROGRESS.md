@@ -834,3 +834,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 a1255a6。[连续动作关键帧](checks/c03-liyue-r23/world-altitude.jpg)和[网格读数](checks/c03-liyue-r23/logs/field-altitude.txt)来自 844 × 390 的 Chromium 触屏模拟。两处试验各用一次起点选择。离开观星岛后，直至落地恢复未换点、改坐标或补翼力。
 - L+2 西飞越过山脊后滑翔，落差 124.16 米。重复点击未重置下落，剑尖在 12.597 米处先接地，此时最低靴面高 15.227 米，14 个物理步后落地。L−1 矿厅顶面距角色根节点 1.732 米时，角尖与翼面仍有 0.125 和 0.178 米间隙，可俯冲回厅内地板。
 - 从 tests/c03-field-altitude.mjs 恢复。飞入镜月湖时观察到镜头与角色分处水面两侧，交界处短暂遮挡。继续复查出水画面与独立包启动。
+
+### C03 R23.1 · 制品交付与全图连续录像
+- 接续 6f0b530。[安装和试验说明](checks/c03-liyue-r23/README.md)。制品分支 artifacts/c03-explore-r23，5454661 包含 R23.1 APK 与 Web 离线包。93c3782 加入 [风语草原至镜月湖连续游戏录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4)。已从 GitHub 下载比对[两个版本的包](checks/c03-liyue-r23/logs/downloads-r23p1.txt)和[录像](checks/c03-liyue-r23/logs/downloads-film.txt)。
+- [连续飞行](checks/c03-liyue-r23/logs/field-film.txt)使用 R23 原游戏 844 × 390 触屏模拟，开启无限翼力。323 帧均不同，H.264 解码核对 323 帧，按 30 Hz 模拟时间播放 10.77 秒。画面未裁掉摇杆和按钮，保留入水、上浮时的短暂遮挡。
+- [交接复验](checks/c03-liyue-r23/logs/panel-ridge.txt)通过。844 × 390 滚动余量从 9 像素降为 0，568 × 320 可滚到最后的观星岛。移动缆车保持支撑到终点。高空提前坠剑时在陡坡降落，不强制插剑。
+- 从 checks/c03-liyue-r23/encode.sh、tests/c03-field.mjs 和 tests/c03-apk-boot.mjs 恢复。R23.1 包内草原、版本及菜单已通过，继续复测离线五层存档及水面镜头。未验 Android 真机。
