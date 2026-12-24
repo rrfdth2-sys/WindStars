@@ -1,0 +1,247 @@
+diff --git a/src/cartography/m02-cabin-camera.local.ts b/src/cartography/m02-cabin-camera.local.ts
+index f26a6f759a58295129cdc6b09ac7574797803b66..e936984aceca45d9f518758a57d3d64a158fdd2f 100644
+--- a/src/cartography/m02-cabin-camera.local.ts
++++ b/src/cartography/m02-cabin-camera.local.ts
+@@ -133,9 +133,11 @@ export function mountCabinCamera(host:Host,rig:Rig,rider:ReturnType<typeof docke
+   const k=Math.tan(T.MathUtils.degToRad(camera.getEffectiveFOV())/2);
+   const factor=Math.hypot(1,k,k*camera.aspect),near=Math.min(savedNear,.18/factor);
+   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
+-  const padding=near*factor+.012;
++  // Keep the eye's wall clearance fixed across resize/orientation changes.
++  // The actual swept radius for the external orbit can be smaller.
++  const padding=.18+.012;
+   if(outside!==null){
+-    if(orbit(camera,cab,padding,k))return true;
++    if(orbit(camera,cab,near*factor+.012,k))return true;
+     outside=null;offer(offered);
+     host.toast("车外视野受阻，已返回车内");
+   }
+diff --git a/tests/m02-r20-summon-native.local.mjs b/tests/m02-r20-summon-native.local.mjs
+index efae4b82e1b4517f93d174563b0e4b4a15aea69c..1ea5ebdefa25f488235321388fd86bb5eb5ba919 100644
+--- a/tests/m02-r20-summon-native.local.mjs
++++ b/tests/m02-r20-summon-native.local.mjs
+@@ -20,7 +20,7 @@ const file=prefix=>{
+ const main=file("index-");
+ const js=prefix=>import(file(prefix));
+ const local=(f)=>JSON.parse(read(f));
+-const {receipt}=verify(web),on=receipt.source.yardPresentation.enabled;
++const {receipt,probe}=verify(web),on=receipt.source.yardPresentation.enabled;
+ // Test process only. Import the exact emitted JS modules. Suppress only the
+ // top-level WebGL application launch in memory (no browser, pixels or saves).
+ let omitted=0;
+@@ -125,7 +125,7 @@ async function capFixture(){
+ const cap=await capFixture();
+ if(cabinYard){
+  const {Physics}=await import(main),{yardCameraTrial}=await import("./m02-r20-cabin-yard.local.mjs");
+- await yardCameraTrial({yard,Physics,cap,receipt,mode:output,initialDisk,disk,R,omitted});
++ await yardCameraTrial({yard,Physics,cap,receipt,web,probe,mode:output,initialDisk,disk,R,omitted});
+ }else{
+ 
+ const canvas=new Node("world"),scene=new T.Scene(),world=new R.World({x:0,y:-9.81,z:0});
+diff --git a/tests/m02-r20-cabin-yard.local.mjs b/tests/m02-r20-cabin-yard.local.mjs
+index 5675f6fc853ddd48a08ae397d163636a50e26d10..c16524537c3387b37787770752931fbf0ccec1d3 100644
+--- a/tests/m02-r20-cabin-yard.local.mjs
++++ b/tests/m02-r20-cabin-yard.local.mjs
+@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
+ import * as T from "three";
+ import {followProbe,nearPoints} from "./m02-r20-cabin-eye.local.mjs";
+ 
+-export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk,disk,R,omitted}){
++export async function yardCameraTrial({yard,Physics,cap,receipt,web,probe,mode,initialDisk,disk,R,omitted}){
+  const phys=new Physics(),world=phys.world,scene=new T.Scene(),canvas=document.createElement("canvas");
+  const V=T.Vector3,p=new V(),game={p,prev:p.clone(),v:new V(),time:0};
+  const notices=[],saveTargets=[],dt=1/60;
+@@ -27,6 +27,8 @@ export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk
+  const camera=state.cabinCamera;
+  const {sample,hash}=await followProbe({phys,p,rail:{mounted:state.busy,cabinCamera:camera},cabin:true});
+  assert(camera&&!camera.active());
++ const {compiledProbe}=await import("./m02-r20-cabin-compiled.local.mjs");
++ const compiled=await compiledProbe(web,probe.entry[0],camera);
+  state.tick(dt);world.step();
+  const base=read(),vehicle=world.getRigidBody(base.dock.serial),id=phys.capsule.handle;
+  const model=scene.getObjectByName("yard.mine.body"),capsule=phys.capsule;
+@@ -98,6 +100,7 @@ export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk
+  const toward=sill.clone().sub(edge).setY(0).normalize(),outside=edge.clone().addScaledVector(toward,-.44);
+  const threshold=sill.clone().addScaledVector(toward,.4),stand=new V(...bench.stand);
+  walk(outside);assert(!camera.active());walk(threshold);assert(camera.active()&&read().dock.cabinFooting);
++ compiled.check("mine standing");
+  click("retract");step();assert(read().dock.open&&read().dock.blockedRetraction===1);
+  walk(stand);
+  const aisle=stand.clone().addScaledVector(new V(1,0,0).applyQuaternion(vehicle.rotation()),.64);
+@@ -108,6 +111,7 @@ export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk
+  available=false;buttons.sit.onclick();assert(!state.busy());available=true;
+  click("sit");assert(state.busy()&&!capsule.isEnabled());
+  wait(s=>s.dock.seat.phase==="seated",40);assert(camera.active());
++ compiled.check("mine seated");
+  buttons.call.onclick();buttons.park.onclick();buttons.retract.onclick();buttons.sit.onclick();
+  for(let i=0;i<30;i++){const a=step();assert(a.v===0&&a.dock.open&&a.dock.seat.phase==="seated");}
+  assert.equal(stats.clears,1);click("stand");wait(s=>!state.busy()&&s.dock.seat.phase==="walk",40);
+@@ -126,7 +130,7 @@ export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk
+  assert.equal(initialDisk.size,6);assert.deepEqual(disk,initialDisk);
+  assert(v(vehicle.translation()).distanceTo(dockAt)<.001);
+  console.log(JSON.stringify({status:"PASS",observation:before?"REPRODUCED viewport-dependent eye movement":"stable interior",mode,entry:"compiled prepareUnifiedYard / mount / native buttons + Physics",build:receipt.result,
+-   omittedWebGLBoot:omitted,sourceFollowSHA256:hash,stats,receiver:read().receiver,unmovedPassenger:true,openBucketNoVista:true,
++   omittedWebGLBoot:omitted,compiled:compiled.proof,sourceFollowSHA256:hash,stats,receiver:read().receiver,unmovedPassenger:true,openBucketNoVista:true,
+    safeSaveTargets:saveTargets.length,unchangedSyntheticKeys:disk.size,notices,routeGrant:false,
+    scope:"Measured original cap in a separate world. Real streamed terrain and one player capsule. No renderer or real saves.",
+    edge:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"}));
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index 64a7ff87eeb98a4b4dceb16d1aec637d505a8293..11188cae8641d71ae189e79361efd8dec2b25b1a 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -283,7 +283,7 @@ const occupant=dockedPassenger({phys,game,hero:{},clearFootInput(){},save(){},to
+  ()=>rig.coachCabinFooting(actor,phys.capsule));
+ if(cabinMode){
+  const {watchCoach}=await import("./m02-r20-cabin-eye.local.mjs");
+- watch=await watchCoach({R,actor,phys,game,rig,occupant,plate,outward,receipt,mountCabinCamera:coachFixture.mountCabinCamera,coach});
++ watch=await watchCoach({web,probe,R,actor,phys,game,rig,occupant,plate,outward,receipt,mountCabinCamera:coachFixture.mountCabinCamera,coach});
+  watch.frame();
+ }
+ walk(new T.Vector3(...bench().stand));
+@@ -298,7 +298,7 @@ if(cabinStill){
+  for(let i=0;i<36;i++)sit();
+  assert(occupant.view().phase==="walk"&&phys.capsule.isEnabled()&&watch.vista.stats.autoReturns===3);
+  assert.deepEqual(guardState(),fixedGuard);assert.deepEqual(fingerprint(mine),fixedMine);
+- console.log(JSON.stringify({status:"PASS",mode,build:receipt.result,entry:probe.entry,vista:watch.vista.stats,
++ console.log(JSON.stringify({status:"PASS",mode,build:receipt.result,entry:probe.entry,vista:watch.vista.stats,compiled:watch.compiled.proof,
+    bufferUnchanged:true,mineUnchanged:true,publicRoute:false,browser:"NOT RUN",android:"NOT RUN"}));
+ }else{
+ const rev=occupant.view().revision,locked=r=>rig.sealedCoachRider(phys.capsule,r);
+diff --git a/tests/m02-r20-cabin-eye.local.mjs b/tests/m02-r20-cabin-eye.local.mjs
+index bcd9f2c09195fd15921d8484bd0e3b0a8347b15a..431dd67ff22c912b94837549ab5abb6e48a87410 100644
+--- a/tests/m02-r20-cabin-eye.local.mjs
++++ b/tests/m02-r20-cabin-eye.local.mjs
+@@ -60,7 +60,7 @@ export async function before({actor,phys,rig,outward,receipt,probe,ticks,maxWalk
+   visibleAvatarLayer:camera.layers.isEnabled(1),browser:"NOT RUN",android:"NOT RUN"},null,2));
+ }
+ 
+-export async function watchCoach({R,actor,phys,game,rig,occupant,plate,outward,receipt,mountCabinCamera,coach}){
++export async function watchCoach({web,probe,R,actor,phys,game,rig,occupant,plate,outward,receipt,mountCabinCamera,coach}){
+  assert(receipt.source.cabinView?.enabled&&receipt.source.cabinView.bundleChecked);
+  const {local,margin,bounds}=coachSpace(rig),host={phys,game,busy:()=>false,uiAvailable:()=>true};
+  const panel=document.createElement("section"),toasts=[];host.toast=t=>toasts.push(t);
+@@ -73,7 +73,9 @@ export async function watchCoach({R,actor,phys,game,rig,occupant,plate,outward,r
+   phys.capsule.handle,phys.capsule.isEnabled(),rig.tick,rig.openBoardingRole,plate.c.isEnabled(),
+   coach.cart.view().s,coach.cart.view().v,rig.travel.passenger.group.map(b=>[b.handle,b.translation(),b.rotation(),b.bodyType()])]);
+  const {vistaTrial}=await import("./m02-r20-cabin-vista.local.mjs");
+- const vista=vistaTrial({R,phys,rig,panel,host,view,sample,occupant,state,toasts});
++ const {compiledProbe}=await import("./m02-r20-cabin-compiled.local.mjs");
++ const compiled=await compiledProbe(web,probe.entry[0],view);
++ const vista=vistaTrial({compiled,R,phys,rig,panel,host,view,sample,occupant,state,toasts});
+  let last=null;
+  function frame(){
+    if(vista.ride())return;
+@@ -95,7 +97,7 @@ export async function watchCoach({R,actor,phys,game,rig,occupant,plate,outward,r
+    stats.minInsideM=Math.min(stats.minInsideM,clearance);
+    if(last)stats.maxLocalEyeStepM=Math.max(stats.maxLocalEyeStepM,last.distanceTo(eye));
+    last=eye;
+-   if(i===0){stats.doorMarginM=margin(eye);stats.walkEyeM=eye.y-bounds.minY;}
++   if(i===0){compiled.check("coach standing");stats.doorMarginM=margin(eye);stats.walkEyeM=eye.y-bounds.minY;}
+    if(phase==="seated")stats.seatedEyeM=eye.y-bounds.minY;
+    vista.walk();assert.equal(state(),saved,"camera changed physical or game state");
+  }
+@@ -104,7 +106,7 @@ export async function watchCoach({R,actor,phys,game,rig,occupant,plate,outward,r
+   assert(stats.walkEyeM>stats.seatedEyeM+.20&&stats.doorMarginM>.25);
+   assert(stats.maxLocalEyeStepM<.085,JSON.stringify(stats));
+   assert(vista.stats.travelSamples>=72&&vista.stats.travelM>.4);
+-  return {...stats,vista:vista.stats};
++  return {...stats,vista:vista.stats,compiled:compiled.proof};
+  }
+- return {frame,result,vista};
++ return {frame,result,vista,compiled};
+ }
+diff --git a/tests/m02-r20-cabin-vista.local.mjs b/tests/m02-r20-cabin-vista.local.mjs
+index b09c2b50aa0b9e4d140bb8923c2a13d1600465c8..a72fde176130d87349f7ee75c9a25c86cb3568ea 100644
+--- a/tests/m02-r20-cabin-vista.local.mjs
++++ b/tests/m02-r20-cabin-vista.local.mjs
+@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
+ import * as T from "three";
+ import {nearPoints,coachSpace} from "./m02-r20-cabin-eye.local.mjs";
+ 
+-export function vistaTrial({R,phys,rig,panel,host,view,sample,occupant,state,toasts}){
++export function vistaTrial({compiled,R,phys,rig,panel,host,view,sample,occupant,state,toasts}){
+  const {coach,local,margin}=coachSpace(rig),get=()=>panel.children.find(n=>n.dataset.yard==="vista");
+  const body=rig.travel.passenger.group[1],v=p=>new T.Vector3(p.x,p.y,p.z);
+  const centre=()=>new T.Vector3(1.98,0,0).applyQuaternion(body.rotation()).add(v(body.translation()));
+@@ -71,9 +71,10 @@ export function vistaTrial({R,phys,rig,panel,host,view,sample,occupant,state,toa
+    deny("input unavailable",()=>host.uiAvailable=()=>false,()=>host.uiAvailable=()=>true);
+    host.busy=()=>true;get().onclick();assert(!available()&&!view.active());stats.denied.push("another owner");
+    host.busy=()=>false;inside();walk();
+-   start();
++   compiled.check("coach seated");
++   start();compiled.check("coach orbit",true);
+    for(let i=0;i<24;i++)external(i*Math.PI/12,i%2?1.39:-1.32,i%3?16/9:9/19.5);
+-   back();start();glass.visible=false;inside();assert(!available());glass.visible=true;
++   back();compiled.check("coach returned");start();glass.visible=false;inside();assert(!available());glass.visible=true;
+    inside();walk();stats.autoReturns++;
+    start();const a=external();stats.clearRangeM=a.range;
+    const block=(fraction,run)=>{
+diff --git a/tests/m02-r20-cabin-compiled.local.mjs b/tests/m02-r20-cabin-compiled.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..395efb787c2d028733e4e2818cee573e11a693ea
+--- /dev/null
++++ b/tests/m02-r20-cabin-compiled.local.mjs
+@@ -0,0 +1,63 @@
++// Reuse the exact main chunk callbacks with a controlled pointer map, camera
++// and lens flag. No edits to the emitted functions, no browser events or GPU.
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {join} from "node:path";
++import * as T from "three";
++import {sha} from "./m02-r20-summon-build.local.mjs";
++
++export async function compiledProbe(root,entry,view){
++ const chunk=read(join(root,entry),"utf8");
++ const inside=chunk.indexOf("?.cabinCamera?.follow("),photoAt=chunk.indexOf("车内可拖动转头");
++ assert(inside>0&&photoAt>0);
++ const extract=at=>{
++    const start=chunk.lastIndexOf("function ",at),out=chunk.indexOf("{",start);
++    let level=0;assert(start>0&&out<at);
++    for(let i=out;i<chunk.length;i++){
++      if(chunk[i]==="{")level++;
++      if(chunk[i]==="}"&&--level===0)return chunk.slice(start,i+1);
++    }
++    throw Error("Unclosed callback");
++ };
++ const follow=extract(inside),photo=extract(photoAt);
++ const followParts=follow.match(/^function ([\w$]+)\([\w$]+\)\{if\(([\w$]+)\.rotation\.set\(-([\w$]+),-([\w$]+),0,"YXZ"\),([\w$]+)\?\.cabinCamera\?\.follow\(\2\)\)return;/);
++ const photoParts=photo.match(/^function ([\w$]+)\(\)\{if\(!([\w$]+)&&([\w$]+)\?\.cabinCamera\?\.active\(\)\)\{([\w$]+)\("车内可拖动转头/);
++ assert(followParts&&photoParts&&photoParts[3]===followParts[5],"Unexpected main callback bindings");
++ const [,call,cam,tilt,yaw,owner]=followParts,[,show,lens,,notify]=photoParts;
++ const a=chunk.lastIndexOf(".onpointermove=",chunk.indexOf("-1.32,1.39",photoAt));
++ const b=chunk.indexOf(".onpointerup=",a);
++ assert(a>photoAt&&b>a&&b<inside);
++ const move=chunk.slice(a+".onpointermove=".length,chunk.lastIndexOf("}",b)+1);
++ const map=move.match(/let [\w$]+=([\w$]+)\.get\([\w$]+\.pointerId\)/)?.[1];
++ const moved=move.match(/if\(([\w$]+)=!0,[\w$]+\.pointerType/)?.[1];
++ const clamp=move.match(/=([\w$]+)\([\w$]+\+[\w$]+\*\.004,-1\.32,1\.39\)/)?.[1];
++ assert(map&&moved&&clamp&&move.includes(yaw+"+=")&&move.includes(tilt+"="+clamp));
++ const src=`export function setup(${cam},${owner},${notify},${clamp},${map}){
++ let ${moved}=false,${lens}=false,${tilt}=0,${yaw}=0;
++ ${follow}
++ ${photo}
++ const move=${move};
++ return {move,follow:${call},photo:${show},angles:()=>[${yaw},${tilt}],lens:()=>${lens}};
++ }`;
++ const {setup}=await import("data:text/javascript;base64,"+Buffer.from(src).toString("base64"));
++ const camera=new T.PerspectiveCamera(56,16/9,.07,950),messages=[],mapState=new Map([[41,[0,0]]]);
++ const callbacks=setup(camera,{cabinCamera:view},text=>messages.push(text),T.MathUtils.clamp,mapState);
++ const proof={entry,mainHash:sha(chunk),callbacks:{move:sha(move),follow:sha(follow),photo:sha(photo)},cases:[]};
++ function check(mode,outside=false){
++    assert(view.active());const n=messages.length;
++    callbacks.photo();assert(!callbacks.lens()&&messages.length===n+1&&messages.at(-1).includes("车内可拖动转头"));
++    const moves=[];
++    for(const x of [72,-72,0]){
++      callbacks.move({pointerType:"touch",pointerId:41,clientX:x,clientY:0});
++      callbacks.follow(1/60);camera.updateMatrixWorld(true);
++      const f=camera.getWorldDirection(new T.Vector3()).setY(0).normalize();
++      const [heading,pitch]=callbacks.angles();
++      assert.equal(pitch,0);assert(Math.abs(heading-x*.005)<1e-10);
++      assert(Math.abs(f.x-Math.sin(heading))<1e-10&&Math.abs(f.z+Math.cos(heading))<1e-10);
++      assert.equal(camera.layers.isEnabled(1),outside);
++      moves.push({x,heading,lookX:f.x});
++    }
++    proof.cases.push({mode,outside,lensDenied:true,moves});
++ }
++ return {check,proof};
++}

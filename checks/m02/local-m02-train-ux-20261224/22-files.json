@@ -1,0 +1,37 @@
+{
+  "basis": "6f5f2582bdabc56060d5df67f071f2cbd1d77467",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-cabin-camera.local.ts": {
+      "before": "5fe318de9495c7471e94d1c13f83ebc141ff4f9adf93b1d7a141f31e14ae36fe",
+      "after": "80207006705700d349d8f81e5715f233b7ef546b23d687b33b06a54c304b09fc"
+    },
+    "tests/m02-r20-summon-native.local.mjs": {
+      "before": "54e2729735ca482d1f98909684bc42ec9965ebc30fa38fc9ad40ef00b0e49faf",
+      "after": "0fd938d6a5c863d57ba9479fe40d12d5cda3c750676f32e8bd7abb852b125b31"
+    },
+    "tests/m02-r20-cabin-yard.local.mjs": {
+      "before": "3865060ec478dfb8736ba97eb3e07b5c439355fe52af5824509d00dfb49c4e47",
+      "after": "21f40d5b11f5fd24d83fb76a1f768d6f7ee33aad722c0202b64ccb2270db48a0"
+    },
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "bd986face83357e44e9df4b426a86afec3ceaa13b51764555c074e15dcec1cc5",
+      "after": "a81aef5d88b51e7a58fb4bbcda36eb12523508f5545d4e7a28e04b36eb693696"
+    },
+    "tests/m02-r20-cabin-eye.local.mjs": {
+      "before": "c840524cc5e4c78bcca948053a2e1278c8ba0de68cd8f8b42b2d1b7ae2096a4e",
+      "after": "cc4e0415290b76b4794934e1a60c6c5becd170762eb702709db8909091d60a30"
+    },
+    "tests/m02-r20-cabin-vista.local.mjs": {
+      "before": "5e1a031a8b95532794428bfb7d0b43d91193a4c6b98da25c52c8f9811cd188b0",
+      "after": "8f3cfc5577303282350aff85e6676a3afbe2b6862f00896be2a9c3c1a5e163d7"
+    },
+    "tests/m02-r20-cabin-compiled.local.mjs": {
+      "before": null,
+      "after": "54990d5690218c1837bcfa9a147c82f605e3d71b507d15703f7b244c7b7c4a0f"
+    }
+  },
+  "patch": "24f0076728cef517bcd1f92d3665d2875b7cf96ad717687ff7ddfd5963350668",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "6f5f2582bdabc56060d5df67f071f2cbd1d77467"
+}

@@ -1,0 +1,280 @@
+diff --git a/src/cartography/m02-docked-passenger.local.ts b/src/cartography/m02-docked-passenger.local.ts
+index 8cdbf484e3bf0c7a60d8c67a601640cabb5f5f43..a7322954a19b4eed59db7a21a512d41ea926a54b 100644
+--- a/src/cartography/m02-docked-passenger.local.ts
++++ b/src/cartography/m02-docked-passenger.local.ts
+@@ -96,5 +96,9 @@ export function dockedPassenger(host:DockAvatarHost,read:()=>Bench|null,heading:
+   const p=hero.bone("pelvis").getWorldPosition(new V());
+   hero.root.position.addScaledVector(pelvis.clone().sub(p),frac);
+  }
+- return {sit,stand,tick,draw,restoreHero,busy,followLockedBench,releaseBenchFollower,view:()=>({phase,revision,capsule:phys.capsule.isEnabled()})};
++ return {sit,stand,tick,draw,restoreHero,busy,followLockedBench,releaseBenchFollower,
++   ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinBlend:()=>{
++     const f=T.MathUtils.smoothstep(elapsed,0,duration);
++     return phase==="seated"?1:phase==="walk"?0:phase==="sit"?f:1-f;
++   }}:{}),view:()=>({phase,revision,capsule:phys.capsule.isEnabled()})};
+ }
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index 0ea26aa6d39131b01d263dccd6032e31d0727ea8..3642d39eaa9cc2bbf3c12ffbe1d0922c55dd1f78 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -17,6 +17,7 @@ import pair from "../../studio/examples/m02/ridge-tide-link.candidate.json";
+ import type {RailRegionSpec} from "./rail-region";
+ import type {CandidateGroundBake} from "./m02-world-entry";
+ import {dressYardPanel} from "./m02-yard-panel.local";
++import {mountCabinCamera} from "./m02-cabin-camera.local";
+ const key="windstars.m02-unified-yard.park.v1";
+ const topology="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
+ const recipe=recipeFile as TransferSiteRecipe;
+@@ -245,6 +246,7 @@ export async function prepareUnifiedYard(){
+       bench:readBench(),...(seatTrial?{seat:passenger.view()}:{}),
+       cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
+   }
+-  return {yardTransferSaveTarget,tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
++  return {...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinCamera:mountCabinCamera(host,rig,passenger,()=>plate,ui)}:{}),
++    yardTransferSaveTarget,tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
+  }};
+ }
+diff --git a/src/cartography/m02-dual-entry.ts b/src/cartography/m02-dual-entry.ts
+index cbd78ddaf286490a3db5580c3c53bc34372bad14..40a794f5ffae321139780276efce891804ff866a 100644
+--- a/src/cartography/m02-dual-entry.ts
++++ b/src/cartography/m02-dual-entry.ts
+@@ -38,6 +38,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
+     if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
+       yardSeatBusy=dispatch.busy;
+       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
++        ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
+         yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
+         board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+         draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
+diff --git a/src/main.ts b/src/main.ts
+index e1e15179a9016dbb730370c6e4c3e2e075810e95..4a18e9f674e3ce035addabbade576db06e86ba49 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -214,7 +214,7 @@ async function boot() {
+   const game = new Adventure(scene, phys, zone, toast,
+     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
+   game.courtSkills=!androidPreviewScope;
+-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
++  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;cabinCamera?:{active:()=>boolean;follow:(camera:T.PerspectiveCamera)=>boolean};yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
+   game.localUse = () => {
+     if(rail?.busy())return true;
+     if(rail?.board())return true;
+@@ -758,6 +758,9 @@ async function boot() {
+   input("sun").oninput = () => (hour = +input("sun").value);
+   function photo() {
+     if(androidPreviewScope){previewDenied();return;}
++    if(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"&&!lens&&rail?.cabinCamera?.active()){
++      toast("车内可拖动转头，离车后可用自由镜头");return;
++    }
+     releaseControls();
+     lens = !lens;
+     document.body.classList.toggle("lens", lens);
+@@ -1057,6 +1060,7 @@ async function boot() {
+   const shaftLayer=()=>import.meta.env.VITE_WS_M02_SHAFT_PIN?rail?.liveLayer?.()??null:null;
+   function follow(dt: number) {
+     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
++    if(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"&&rail?.cabinCamera?.follow(camera))return;
+     if (lens) {
+       camera.layers.enable(1);
+       camera.position.copy(free);
+diff --git a/tools/m02-world-preview.mjs b/tools/m02-world-preview.mjs
+index f37efa78a15a8806b1c8462f5bce3360da316b3b..ef891387f62ee28560ffb39e64ecb3f42d8411f2 100644
+--- a/tools/m02-world-preview.mjs
++++ b/tools/m02-world-preview.mjs
+@@ -120,21 +120,26 @@ try{
+  const yardMode=process.env.VITE_WS_PRIVATE_YARD_PRESENTATION??"1";
+  const riderMode=process.env.WS_PRIVATE_R20_RIDER_SPEED??"1";
+  const landingMode=process.env.WS_PRIVATE_R20_SAFE_BOARDING??"0";
++ const cabinMode=process.env.WS_PRIVATE_R20_CABIN_VIEW??"0";
+  if(r20Yard){
+    assert(["","0","1"].includes(yardMode),"Unexpected R20 yard presentation flag");
+    assert(["0","1"].includes(riderMode),"Unexpected R20 rider speed flag");
+    assert(["0","1"].includes(landingMode),"Unexpected R20 landing mode");
++   assert(["0","1"].includes(cabinMode),"Unexpected R20 cabin view mode");
+    process.env.WS_M02_UNIFIED_RIDER_SPEED=riderMode;
+  }
+  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false},
+    // The in-memory loader avoids creating .vite-temp in shared node_modules.
+    ...(r20Yard?{configLoader:"runner",define:{"import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION":enc(yardMode),
+-     "import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING":enc(landingMode)}}:{})});
++     "import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING":enc(landingMode),
++     "import.meta.env.WS_PRIVATE_R20_CABIN_VIEW":enc(cabinMode)}}:{})});
+  const result=inventory(outDir);
+  if(r20Yard){
+    const chunks=result.filter(f=>f.name.endsWith(".js")).map(f=>read(join(outDir,f.name),"utf8"));
+    assert.equal(chunks.some(js=>js.includes("m02SpeedPanel")),riderMode==="1","R20 rider speed bundle mismatch");
+    assert.equal(chunks.some(js=>js.includes("落脚点已变化，正在返回车内")),landingMode==="1","R20 guarded landing mismatch");
++   for(const marker of ["车内可拖动转头","cabinCamera","cabinBlend","观景模式","回到原窗座"])
++     assert.equal(chunks.some(js=>js.includes(marker)),cabinMode==="1","R20 cabin camera mismatch: "+marker);
+    for(const marker of ["yard.mine.planked-body","yard-mobile-presentation","m02YardPresentation"])
+      assert.equal(chunks.some(js=>js.includes(marker)),yardMode==="1","R20 yard bundle mismatch: "+marker);
+  }
+@@ -158,6 +163,7 @@ try{
+  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+    ...(r20Yard?{yardPresentation:{enabled:yardMode==="1",bundleChecked:true},
+      riderSpeed:{enabled:riderMode==="1",bundleChecked:true},
++     ...(cabinMode==="1"?{cabinView:{enabled:true,bundleChecked:true}}:{}),
+      ...(landingMode==="1"?{guardedLanding:{enabled:true,bundleChecked:true}}:{})}:{}),
+    ...(c03Bytes?{c03Model:{sha256:c03ModelSHA,source:"R20 Integrated Full World",commit:"6514f043d7d1e4bf97ab13f4f128903595fb80de"}}:{}),
+    ...(process.env.WS_M02_MINI_FRAME_METER_OPTIN==="1"?{miniFrameMeter:{scope:process.env.WS_ANDROID_RAIL_PREVIEW,stepCadence:"unchanged",measure:"JS wall timings; no GPU/internal Rapier profiler"}}:{}),
+diff --git a/src/cartography/m02-cabin-camera.local.ts b/src/cartography/m02-cabin-camera.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e936984aceca45d9f518758a57d3d64a158fdd2f
+--- /dev/null
++++ b/src/cartography/m02-cabin-camera.local.ts
+@@ -0,0 +1,155 @@
++// R20 closed yard only. Read the existing rider and body, write only the view.
++// Walking and seating retain their own input, movement and interlock owners.
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import type {DockAvatarHost,dockedPassenger} from "./m02-docked-passenger.local";
++import type {mountIsolatedTransfer} from "./m02-transfer-native-fixture";
++import {MINE_CART_PROFILE,SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
++
++type Rig=ReturnType<typeof mountIsolatedTransfer>;
++type Plate=ReturnType<Rig["openBoarding"]>;
++type Host=Pick<DockAvatarHost,"phys"|"game"|"toast">&{busy:()=>boolean;uiAvailable:()=>boolean};
++const V=T.Vector3;
++
++export function mountCabinCamera(host:Host,rig:Rig,rider:ReturnType<typeof dockedPassenger>,plate:()=>Plate|null,panel:HTMLElement){
++ const {game,phys}=host;
++ function locate(){
++  const role=rig.openBoardingRole,bridge=plate();
++  if(!role||!bridge||!bridge.c.isValid()||host.busy())return null;
++  const coach=role==="passenger",index=coach?1:0;
++  const unit=coach?SURFACE_PASSENGER_PROFILE.cells[1]:MINE_CART_PROFILE.cells[0];
++  const car=rig.travel[role],body=car.group[index],hull=car.c[index],actor=phys.capsule;
++  if(!body.isValid()||!hull.isValid()||!hull.isEnabled()||hull.isSensor()||
++    !actor.isValid()||actor.isSensor()||phys.world.getCollider(actor.handle)!==actor)return null;
++  const seat=rider.view(),walking=seat.phase==="walk";
++  if(walking!==actor.isEnabled()||walking&&!car.stationary)return null;
++  const t=body.translation(),r=body.rotation(),center=new V(t.x,t.y,t.z);
++  const q=new T.Quaternion(r.x,r.y,r.z,r.w).normalize(),inverse=q.clone().invert();
++  const local=(p:T.Vector3)=>p.clone().sub(center).applyQuaternion(inverse);
++  const foot=local(game.p),halfX=unit.lengthM/2,halfZ=unit.widthM/2;
++  const floor=coach?.56-(unit.bottomAboveRailM+unit.topAboveRailM)/2:local(bridge.sill).y;
++  // Use the threshold at the actual side, including the step where the
++  // capsule is not yet a full radius inside. This grants no footing or seat.
++  if(!foot.toArray().every(Number.isFinite)||Math.abs(foot.x)>halfX||Math.abs(foot.z)>halfZ||
++     foot.y<floor-.1||foot.y>floor+(coach?1.76:1.1))return null;
++  return {coach,seat,body,foot,center,q,halfX,halfZ,floor,bridge};
++ }
++
++ // Resolve against the actual rendered glass, seat and mullions. A button
++ // cannot turn an arbitrary body, open bucket or standing avatar into a seat.
++ const coachView=rig.passengerVisual.root.getObjectByName("coach");
++ const anchor=coachView?.getObjectByName("seat.rear-left"),cushion=coachView?.getObjectByName("rear-left.bench");
++ const panes=coachView?.children.filter(n=>n.name==="coach.window")??[];
++ const bars=coachView?.children.filter(n=>n.name==="coach.mullion")??[];
++ function shown(n:T.Object3D){
++   for(let a:T.Object3D|null=n;a;a=a.parent)if(!a.visible)return false;
++   return n.parent===coachView&&coachView?.parent===rig.passengerVisual.root;
++ }
++ function windowSeat(cab:ReturnType<typeof locate>){
++   if(!cab?.coach||cab.seat.phase!=="seated"||cab.seat.revision<=0||!host.uiAvailable()||panel.hidden||
++     !cab.bridge.c.isValid()||cab.bridge.c.isSensor()||
++     !coachView||!anchor||!cushion||!shown(anchor)||!shown(cushion))return null;
++   const rev=cab.seat.revision,actor=phys.capsule;
++   const bench=cab.bridge.c.isEnabled()&&cab.body.isFixed()?rig.coachBenchReadback(actor):rig.sealedCoachRider(actor,rev);
++   if(!bench?.benchSupported||!bench.torsoClear)return null;
++   const surface=new V(...bench.surface);
++   if(surface.distanceTo(game.p.clone().add(new V(0,.448,0)))>.018)return null;
++   const p=coachView.worldToLocal(surface);
++   if(Math.abs(p.x-anchor.position.x)>.08||Math.abs(p.z-anchor.position.z)>.018||
++     Math.abs(p.y-cushion.position.y-cushion.scale.y/2)>.018)return null;
++   const eyeY=p.y+.652;
++   const glass=panes.find(o=>{
++     const mesh=o as T.Mesh<T.BoxGeometry,T.Material>,mat=mesh.material;
++     return shown(o)&&mesh.isMesh&&mat.visible&&mat.transparent&&mat.opacity>0&&mat.opacity<1&&
++       p.z*o.position.z>0&&Math.abs(o.position.z-p.z)>.2&&Math.abs(o.position.z-p.z)<.5&&
++       Math.abs(p.x-o.position.x)<o.scale.x/2-.04&&Math.abs(eyeY-o.position.y)<o.scale.y/2-.04&&
++       !bars.some(b=>shown(b)&&b.position.z*p.z>0&&Math.abs(b.position.x-p.x)<b.scale.x/2+.03);
++   });
++   return glass?rev:null;
++ }
++
++ let outside:number|null=null,offered:number|null=null,control:HTMLButtonElement|undefined;
++ function offer(revision:number|null){
++   if(revision===null||revision!==outside)outside=null;
++   offered=revision;
++   if(revision!==null&&!control){
++     const button=document.createElement("button");button.type="button";button.dataset.yard="vista";
++     button.style.minHeight="44px";button.style.touchAction="manipulation";
++     button.onclick=()=>{
++       if(outside!==null){outside=null;offer(windowSeat(locate()));return;}
++       const current=windowSeat(locate());
++       if(!button.hidden&&!button.disabled&&current!==null&&current===offered)outside=current;
++       offer(current);
++     };
++     panel.append(button);control=button;
++   }
++   if(!control)return;
++   const hidden=revision===null;
++   if(control.hidden!==hidden)control.hidden=hidden;
++   if(control.disabled!==hidden)control.disabled=hidden;
++   const text=outside!==null?"返回车内":"观景模式";
++   if(control.textContent!==text){
++     control.textContent=text;
++     control.setAttribute("aria-pressed",String(outside!==null));
++     control.title=outside!==null?"回到原窗座":"从车外跟随列车 · 拖动环看";
++   }
++ }
++
++ // The external view tracks the original two-unit train. Sweep a ball
++ // containing the near plane. Only this camera query ignores the host train.
++ function orbit(camera:T.PerspectiveCamera,cab:NonNullable<ReturnType<typeof locate>>,padding:number,tan:number){
++   const train=SURFACE_PASSENGER_PROFILE;
++   const target=new V(-train.cells[1].centerSM,0,0).applyQuaternion(cab.q).add(cab.center);
++   const forward=camera.getWorldDirection(new V()),yaw=Math.atan2(forward.x,-forward.z);
++   const pitch=-Math.asin(T.MathUtils.clamp(forward.y,-1,1));
++   const elevation=.18+.94*T.MathUtils.clamp((pitch+1.32)/2.71,0,1);
++   const rotation=new T.Euler(-elevation,-yaw,0,"YXZ");
++   const back=new V(0,0,1).applyEuler(rotation);
++   const desired=Math.min(26,1.8+train.lengthM*.58/(tan*Math.min(1,camera.aspect)));
++   const own=rig.travel.passenger.group;
++   const hit=phys.world.castShape(target,new T.Quaternion(),back,new R.Ball(padding),0,desired,true,
++      undefined,undefined,phys.capsule,undefined,c=>c.isEnabled()&&!c.isSensor()&&!own.some(b=>b.handle===c.parent()?.handle));
++   const range=hit?hit.time_of_impact-.04:desired;
++   if(!Number.isFinite(range)||range<train.lengthM/2+.8)return false;
++   camera.position.copy(target).addScaledVector(back,range);
++   camera.rotation.copy(rotation);camera.layers.enable(1);
++   return true;
++ }
++
++ let savedNear:number|undefined;
++ function follow(camera:T.PerspectiveCamera){
++  const cab=locate();
++  offer(windowSeat(cab));
++  if(!cab){
++    if(savedNear!==undefined){
++     camera.near=savedNear;savedNear=undefined;camera.updateProjectionMatrix();
++    }
++    return false;
++  }
++  const {coach,foot,center,q,halfX,halfZ,floor}=cab;
++  // Bound all four near corners for every yaw, pitch and viewport. For a
++  // very wide viewport shorten the near plane only while using this view.
++  savedNear??=camera.near;
++  const k=Math.tan(T.MathUtils.degToRad(camera.getEffectiveFOV())/2);
++  const factor=Math.hypot(1,k,k*camera.aspect),near=Math.min(savedNear,.18/factor);
++  if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
++  // Keep the eye's wall clearance fixed across resize/orientation changes.
++  // The actual swept radius for the external orbit can be smaller.
++  const padding=.18+.012;
++  if(outside!==null){
++    if(orbit(camera,cab,near*factor+.012,k))return true;
++    outside=null;offer(offered);
++    host.toast("车外视野受阻，已返回车内");
++  }
++  const dx=halfX-(coach?.106:.09)-padding,dz=halfZ-.07-padding;
++  const blend=rider.cabinBlend?.()??0;
++  const eye=foot.clone().add(new V(0,1.43-.33*blend,0));
++  eye.x=T.MathUtils.clamp(eye.x,-dx,dx);
++  eye.z=T.MathUtils.clamp(eye.z,-dz,dz);
++  eye.y=T.MathUtils.clamp(eye.y,floor+padding,floor+(coach?1.76:1.9)-padding);
++  camera.position.copy(eye.applyQuaternion(q).add(center));
++  camera.layers.disable(1);
++  return true;
++ }
++ return {active:()=>!!locate(),follow};
++}

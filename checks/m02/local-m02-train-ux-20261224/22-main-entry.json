@@ -1,0 +1,334 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-cabin-build.local.mjs",
+        "evidence/web-stable-eye",
+        "evidence/web-stable-default",
+        "evidence/web-recall"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "entry": [
+          "assets/index-qp4PB8r2.js",
+          "assets/m02-dual-entry-BxxbHLgf.js",
+          "assets/m02-unified-yard.local-IeJjzd8w.js"
+        ],
+        "active": {
+          "files": 93,
+          "bytes": 27966209,
+          "sha256": "3c5b58b30bf726d20bfedaed5a453d5ad435c2f1128ae37a6a3fdf28fc87534f"
+        },
+        "control": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "exactMatchToPrevious": 93,
+        "stableNonCodeFiles": 70,
+        "stableSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+        "controls": {
+          "enabled": true,
+          "bundleChecked": true
+        },
+        "scope": "Static Web entry and complete inventories, no renderer",
+        "edge": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-stable-eye",
+        "--cabin-still"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--cabin-still",
+        "build": {
+          "files": 93,
+          "bytes": 27966209,
+          "sha256": "3c5b58b30bf726d20bfedaed5a453d5ad435c2f1128ae37a6a3fdf28fc87534f"
+        },
+        "entry": [
+          "assets/index-qp4PB8r2.js",
+          "assets/m02-dual-entry-BxxbHLgf.js",
+          "assets/m02-unified-yard.local-IeJjzd8w.js"
+        ],
+        "vista": {
+          "samples": 30,
+          "denied": [
+            "coach.window hidden",
+            "rear-left.bench hidden",
+            "seat.rear-left hidden",
+            "opposite side only",
+            "mullion",
+            "opaque glass",
+            "panel closed",
+            "input unavailable",
+            "another owner"
+          ],
+          "autoReturns": 3,
+          "explicitReturns": 1,
+          "minRangeM": 5.179555910803381,
+          "maxRangeM": 21.558410791518646,
+          "clearRangeM": 10.919266568418648,
+          "obstructedRangeM": 8.09323410729521,
+          "minAimDot": 0.9999999999999997,
+          "travelSamples": 0,
+          "travelM": 0,
+          "minYawDot": 0.9999999999999998
+        },
+        "compiled": {
+          "entry": "assets/index-qp4PB8r2.js",
+          "mainHash": "a39e4df1fff0872559ab0433a54ac0fc0215f9c8643c9e3f78e938d7cbc8395b",
+          "callbacks": {
+            "move": "ebbef7e8885bc769457cdccd49f00d4bb612b6265e518665353469307d60a506",
+            "follow": "3e3228358167d944319518e23c2258883b59b9faa2bd9b46429529da5f7a9423",
+            "photo": "aa55558b50ccabd06b6484bf60634c205a7baac32f36085bcaedce3de7dd0ba3"
+          },
+          "cases": [
+            {
+              "mode": "coach standing",
+              "outside": false,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            },
+            {
+              "mode": "coach seated",
+              "outside": false,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            },
+            {
+              "mode": "coach orbit",
+              "outside": true,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509005
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509005
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            },
+            {
+              "mode": "coach returned",
+              "outside": false,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            }
+          ]
+        },
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-stable-eye",
+        "--cabin-mine"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "observation": "stable interior",
+        "mode": "--cabin-mine",
+        "entry": "compiled prepareUnifiedYard / mount / native buttons + Physics",
+        "build": {
+          "files": 93,
+          "bytes": 27966209,
+          "sha256": "3c5b58b30bf726d20bfedaed5a453d5ad435c2f1128ae37a6a3fdf28fc87534f"
+        },
+        "omittedWebGLBoot": 1,
+        "compiled": {
+          "entry": "assets/index-qp4PB8r2.js",
+          "mainHash": "a39e4df1fff0872559ab0433a54ac0fc0215f9c8643c9e3f78e938d7cbc8395b",
+          "callbacks": {
+            "move": "ebbef7e8885bc769457cdccd49f00d4bb612b6265e518665353469307d60a506",
+            "follow": "3e3228358167d944319518e23c2258883b59b9faa2bd9b46429529da5f7a9423",
+            "photo": "aa55558b50ccabd06b6484bf60634c205a7baac32f36085bcaedce3de7dd0ba3"
+          },
+          "cases": [
+            {
+              "mode": "mine standing",
+              "outside": false,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            },
+            {
+              "mode": "mine seated",
+              "outside": false,
+              "lensDenied": true,
+              "moves": [
+                {
+                  "x": 72,
+                  "heading": 0.36,
+                  "lookX": 0.35227423327509
+                },
+                {
+                  "x": -72,
+                  "heading": -0.36,
+                  "lookX": -0.35227423327509
+                },
+                {
+                  "x": 0,
+                  "heading": 0,
+                  "lookX": 0
+                }
+              ]
+            }
+          ]
+        },
+        "sourceFollowSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+        "stats": {
+          "frames": 1347,
+          "insideFrames": 297,
+          "seatFrames": 82,
+          "standingFrames": 215,
+          "corners": 1188,
+          "minWallM": 0.03207229697712255,
+          "maxEyeStepM": 0.04643983060859273,
+          "maxFootStepM": 0.04152784477452441,
+          "maxAngleError": 2.220446049250313e-16,
+          "nearRestored": 1,
+          "walkedM": 6.789276067866021,
+          "seatTicks": 82,
+          "releases": 1,
+          "clears": 2,
+          "arrivalSteps": 692,
+          "aisleM": 0.6040988729432974,
+          "protectedRetractions": 2
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "unmovedPassenger": true,
+        "openBucketNoVista": true,
+        "safeSaveTargets": 2,
+        "unchangedSyntheticKeys": 6,
+        "notices": [
+          "踏板或车厢里有人，不能收起",
+          "请走到坐板旁的平整车内地面",
+          "请走到坐板旁的平整车内地面",
+          "请走到坐板旁的平整车内地面",
+          "请站到换乘站台的安全位置",
+          "请站到换乘站台的安全位置",
+          "请走到坐板旁的平整车内地面",
+          "踏板或车厢里有人，不能收起"
+        ],
+        "routeGrant": false,
+        "scope": "Measured original cap in a separate world. Real streamed terrain and one player capsule. No renderer or real saves.",
+        "edge": "NOT RUN",
+        "webTouch": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "--v8-pool-size=1",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": ""
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "base": "dc0a47df5daea98a327e36ba5a2c0446e2cd398e",
+  "files": {
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "c25f5818c0b76e302455cc175fa25ce7a7f99dd698731ae40967066919616e8e",
+      "after": "a81aef5d88b51e7a58fb4bbcda36eb12523508f5545d4e7a28e04b36eb693696"
+    },
+    "tests/m02-r20-cabin-eye.local.mjs": {
+      "before": null,
+      "after": "cc4e0415290b76b4794934e1a60c6c5becd170762eb702709db8909091d60a30"
+    },
+    "src/cartography/m02-docked-passenger.local.ts": {
+      "before": "494fb1ff4a214638c6661a43ccf5845ff9fe593bd969619991106e0908f45a2e",
+      "after": "b58a197a02c5d51652c389948eb4198d8d860e97e19d22994abefc985e0a7401"
+    },
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "da2b5f9ea1399e09a18a8c4e1cd3cace6788a0325232addf169d153bfbccba46",
+      "after": "1682585cd277bb97f0fb29bbb719abaaafd6fb9706ccda13203b4050b3c9b96a"
+    },
+    "src/cartography/m02-dual-entry.ts": {
+      "before": "376613cc53891e33b3268644f2277d26854893552cc58bc1e5505dae8f13e033",
+      "after": "ba6960706dde4b1d8cd2a11cb30efecd879e9ae09c3b7b30ad050b3529c9552a"
+    },
+    "src/main.ts": {
+      "before": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+      "after": "6bc3bc7edea5c6c889453e6a240df4861b273c9c10a7bdc2f0c8d2a294c9babb"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "d5261c64c3ac6edebe95d21044fed43b428315e560e140b21e74149e7d59727a",
+      "after": "38468806580419e68ce01a690cfe39b457c4d820b4291df52e136abbe9924d58"
+    },
+    "src/cartography/m02-cabin-camera.local.ts": {
+      "before": null,
+      "after": "80207006705700d349d8f81e5715f233b7ef546b23d687b33b06a54c304b09fc"
+    },
+    "tests/m02-r20-cabin-build.local.mjs": {
+      "before": null,
+      "after": "cf6e0352edaa329656b1f28abf33ddf8c65ef0194d653c4de47258808d017ac1"
+    },
+    "tests/m02-r20-cabin-vista.local.mjs": {
+      "before": null,
+      "after": "8f3cfc5577303282350aff85e6676a3afbe2b6862f00896be2a9c3c1a5e163d7"
+    },
+    "tests/m02-r20-summon-native.local.mjs": {
+      "before": "e79ee3f9e8b7598e40494bcddb64b59460f634950b391670f5b49048a0cf8578",
+      "after": "0fd938d6a5c863d57ba9479fe40d12d5cda3c750676f32e8bd7abb852b125b31"
+    },
+    "tests/m02-r20-cabin-yard.local.mjs": {
+      "before": null,
+      "after": "21f40d5b11f5fd24d83fb76a1f768d6f7ee33aad722c0202b64ccb2270db48a0"
+    },
+    "tests/m02-r20-cabin-compiled.local.mjs": {
+      "before": null,
+      "after": "54990d5690218c1837bcfa9a147c82f605e3d71b507d15703f7b244c7b7c4a0f"
+    }
+  },
+  "series": [
+    {
+      "stage": 18,
+      "sha256": "c62fa39bfcff210cdceb242087908a847c45825c1f2ea7db137792b06b2bf9fa"
+    },
+    {
+      "stage": 19,
+      "sha256": "0263e8274a973a3497ebf896af4ac4bc175503239d6d03753b92adad4ae46115"
+    },
+    {
+      "stage": 20,
+      "sha256": "74b2ba84ea3281bcb1d8d8d596c00884db6d921b1d340899bc09d8416eecb3aa"
+    },
+    {
+      "stage": 21,
+      "sha256": "8d4d8b4b332beacd41a0b2e5fff9fbe9007f9385c0d0f4f1937652d530028046"
+    },
+    {
+      "stage": 22,
+      "sha256": "24f0076728cef517bcd1f92d3665d2875b7cf96ad717687ff7ddfd5963350668"
+    }
+  ],
+  "runtime": [
+    "src/cartography/m02-docked-passenger.local.ts",
+    "src/cartography/m02-unified-yard.local.ts",
+    "src/cartography/m02-dual-entry.ts",
+    "src/main.ts",
+    "tools/m02-world-preview.mjs",
+    "src/cartography/m02-cabin-camera.local.ts"
+  ],
+  "patches": {
+    "M02-Cabin.patch": {
+      "sha256": "08535e734d481db77947e8072a3d63dd07f1b2e607631f96b029fc6c8fa7970f",
+      "bytes": 58474
+    },
+    "M02-Cabin-runtime.patch": {
+      "sha256": "2f3919b75ab77d164c73716dae9ff073cc6a0da57c046047c0f80208c343fbf5",
+      "bytes": 17425
+    }
+  },
+  "untouchedPins": 12,
+  "untouchedPreviewChunks": 3,
+  "checks": 14,
+  "scope": "Only 18-22 on top of verified stage 17. Runtime patch excludes test scripts. No private content or generated binaries."
+}
