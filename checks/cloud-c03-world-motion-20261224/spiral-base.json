@@ -1,0 +1,403 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "9b7b2c5a1c228b9691859445d5d470d3b5db2dcecffc290aca220c7f4a4b83a3",
+  "entry": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "game": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "spiral",
+  "tests": "c6615b08d51e5ea48f82aea377819d8bb9f40e4d92d0221f10881eff5734e447",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "powered / 6 m / near",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 23,
+            "action": "plungeLand",
+            "planted": false,
+            "grounded": true,
+            "lost": 45,
+            "clearance": 0.012681,
+            "pointHeight": null
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 23,
+        "posePins": 0,
+        "maxPinErrorM": 0,
+        "damage": 45,
+        "turnPeak": 0,
+        "startHeight": 6.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 6 m / wall",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 23,
+            "action": "plungeLand",
+            "planted": false,
+            "grounded": true,
+            "lost": 0,
+            "clearance": 0.012681,
+            "pointHeight": null
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 23,
+        "posePins": 0,
+        "maxPinErrorM": 0,
+        "damage": 0,
+        "turnPeak": 0,
+        "startHeight": 6.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 14 m / near",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 43,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 45,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 57,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210854715202004e-14,
+        "damage": 45,
+        "turnPeak": 2,
+        "startHeight": 14.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 14 m / wall",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 43,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 0,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 57,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210854715202004e-14,
+        "damage": 0,
+        "turnPeak": 2,
+        "startHeight": 14.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 14 m / outside",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 43,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 0,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 57,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210854715202004e-14,
+        "damage": 0,
+        "turnPeak": 2,
+        "startHeight": 14.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 14 m / above",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 43,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 0,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 57,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210854715202004e-14,
+        "damage": 0,
+        "turnPeak": 2,
+        "startHeight": 14.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / 14 m / repeat",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 43,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 45,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 57,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210854715202004e-14,
+        "damage": 45,
+        "turnPeak": 2,
+        "startHeight": 14.583748,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "glide / 6 m / near",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 21,
+            "action": "plungeLand",
+            "planted": false,
+            "grounded": true,
+            "lost": 45,
+            "clearance": 0.013016,
+            "pointHeight": null
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 21,
+        "posePins": 0,
+        "maxPinErrorM": 0,
+        "damage": 45,
+        "turnPeak": 0,
+        "startHeight": 5.974602,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "glide / 14 m / near",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 42,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 45,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 56,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210963135005665e-14,
+        "damage": 45,
+        "turnPeak": 1,
+        "startHeight": 13.974602,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "glide / 14 m / wall",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 42,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 0,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 56,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210963135005665e-14,
+        "damage": 0,
+        "turnPeak": 1,
+        "startHeight": 13.974602,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "glide / 14 m / repeat",
+      "ok": true,
+      "result": {
+        "contacts": [
+          {
+            "tick": 42,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false,
+            "lost": 45,
+            "clearance": 0.989998,
+            "pointHeight": 0.000001
+          }
+        ],
+        "states": [
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "landingCues": 1,
+        "feetTick": 56,
+        "posePins": 14,
+        "maxPinErrorM": 1.4210963135005665e-14,
+        "damage": 45,
+        "turnPeak": 1,
+        "startHeight": 13.974602,
+        "freshCut": "slash1"
+      }
+    },
+    {
+      "name": "powered / low-clearance guard",
+      "ok": true
+    },
+    {
+      "name": "powered / updraft cannot recapture",
+      "ok": true,
+      "result": {
+        "drop": 3.312553
+      }
+    },
+    {
+      "name": "powered / water entry 10 m",
+      "ok": true,
+      "result": {
+        "swim": true,
+        "damageEvents": 0
+      }
+    },
+    {
+      "name": "powered / water entry 24 m",
+      "ok": true,
+      "result": {
+        "swim": true,
+        "damageEvents": 0
+      }
+    },
+    {
+      "name": "powered / high flight above streamed ground",
+      "ok": true,
+      "result": {
+        "steps": 218,
+        "contacts": [
+          {
+            "n": 205,
+            "action": "plunge",
+            "planted": true,
+            "grounded": false
+          }
+        ],
+        "feetTick": 219
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 16,
+  "total": 16
+}

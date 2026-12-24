@@ -155,3 +155,20 @@ node tests/c03-world-motion/check-web.mjs "$R8_WEB" "$PRIVATE_BUILD"
 ```sh
 node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" legacy > legacy.json
 ```
+
+## 飞行下落与植剑
+
+[原版](spiral-base.json)和[三补丁候选](spiral-candidate.json)各 16/16，逐案记录完全相同。新组独立记录真实 Adventure.impact 调用前后目标生命值、Rapier 接地标记、落地提示事件和 R20 剑尖位置。保留原本只统计 plungeLand 的旧脚本 HOLD。此组使用新套件名 spiral，不会改变旧脚本的判断。
+
+|按下攻击前的场景|接触与恢复|
+|---|---|
+|6 m 平台起飞，近靶|第 23 步脚落地结算一次 45|
+|14 m 平台起飞，近靶|第 43 步剑尖入地结算一次 45，脚离地约 0.99 m，第 57 步脚着地无二次扣血|
+|14 m 平台滑翔、墙后、垂直错层、超距及连续按键对照|滑翔近靶一次 45，遮挡及超距为零，追加跳跃或攻击未重启滑翔|
+|距离不足、上升气流、10 m 和 24 m 湖面上方、96 m 真实地形上方|贴地保留飞行，上升气流不夺回动作，两次入水切游泳且零攻击判定，96 m 样本第 205 步植剑、第 219 步落地|
+
+平台高度取传送起点，飞行或滑翔后按键的实际高度另记在各条 startHeight 中。11 个有靶场景每项观察 162 步，再独立验证恢复第一段普攻。练习目标沿用游戏命中、伤害和遮挡逻辑，使用练习模式关闭 AI。landingCues 是回调计数，无硬件振动结果。剑尖位置只在已植剑而脚仍离地的帧检查，未对画面穿模或设备帧率给出结论。
+
+```sh
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" spiral > spiral.json
+```
