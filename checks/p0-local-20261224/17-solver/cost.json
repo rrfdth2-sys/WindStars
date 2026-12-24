@@ -1,0 +1,771 @@
+{
+  "scope": "Native memory clones only, no traffic scripts. Far uses centre distance above 96 m. Complete 6-step frames, first frame discarded.",
+  "version": "0.17.3",
+  "all": 66225,
+  "cold": 48691,
+  "bytes": 63248521,
+  "groups": {
+    "physics/kinematic/Capsule/near": {
+      "total": 1,
+      "enabled": 1
+    },
+    "physics/standalone/Cylinder/far": {
+      "total": 185,
+      "enabled": 185
+    },
+    "physics/standalone/Cuboid/near": {
+      "total": 98,
+      "enabled": 97
+    },
+    "physics/standalone/Cuboid/far": {
+      "total": 491,
+      "enabled": 487
+    },
+    "physics/standalone/TriMesh/far": {
+      "total": 18,
+      "enabled": 18
+    },
+    "physics/dynamic/Cuboid/near": {
+      "total": 4,
+      "enabled": 4
+    },
+    "physics/dynamic/Cylinder/near": {
+      "total": 4,
+      "enabled": 4
+    },
+    "physics/dynamic/Ball/near": {
+      "total": 4,
+      "enabled": 4
+    },
+    "physics/dynamic/Cuboid/far": {
+      "total": 2,
+      "enabled": 2
+    },
+    "physics/dynamic/Cylinder/far": {
+      "total": 2,
+      "enabled": 2
+    },
+    "physics/dynamic/Ball/far": {
+      "total": 2,
+      "enabled": 2
+    },
+    "traffic/kinematic/Cuboid/far": {
+      "total": 5,
+      "enabled": 5
+    },
+    "traffic/kinematic/Cuboid/near": {
+      "total": 1,
+      "enabled": 1
+    },
+    "cable-cabin/kinematic/Cuboid/near": {
+      "total": 7,
+      "enabled": 7
+    },
+    "m02-earthwork-mount/standalone/TriMesh/far": {
+      "total": 90,
+      "enabled": 90
+    },
+    "m02-measured-heads/standalone/TriMesh/far": {
+      "total": 61,
+      "enabled": 61
+    },
+    "physics/standalone/Cylinder/near": {
+      "total": 70,
+      "enabled": 70
+    },
+    "m02-return-shared-mesh/standalone/TriMesh/far": {
+      "total": 6492,
+      "enabled": 6492
+    },
+    "m02-jade-west-return-entry/standalone/TriMesh/far": {
+      "total": 2,
+      "enabled": 2
+    },
+    "m02-jade-west-return-entry/standalone/Cuboid/far": {
+      "total": 136,
+      "enabled": 136
+    },
+    "m02-loaded-field-preview/standalone/Cuboid/far": {
+      "total": 1083,
+      "enabled": 1083
+    },
+    "m02-template-structures/standalone/TriMesh/far": {
+      "total": 1,
+      "enabled": 1
+    },
+    "m02-loaded-lift-device/standalone/Cuboid/far": {
+      "total": 440,
+      "enabled": 440
+    },
+    "m02-loaded-lift-mechanics/standalone/Cuboid/far": {
+      "total": 36,
+      "enabled": 36
+    },
+    "m02-underground-batch/standalone/Cuboid/far": {
+      "total": 52211,
+      "enabled": 3520
+    },
+    "m02-s43-carrier/standalone/Cuboid/far": {
+      "total": 800,
+      "enabled": 800
+    },
+    "m02-s43-carrier/kinematic/Cuboid/far": {
+      "total": 1378,
+      "enabled": 1378
+    },
+    "m02-return-shared-mesh/standalone/TriMesh/near": {
+      "total": 3,
+      "enabled": 3
+    },
+    "m02-intertie-switch/kinematic/TriMesh/far": {
+      "total": 12,
+      "enabled": 12
+    },
+    "m02-intertie-switch/standalone/Cuboid/far": {
+      "total": 4,
+      "enabled": 4
+    },
+    "m02-intertie-switch/kinematic/Cuboid/far": {
+      "total": 4,
+      "enabled": 4
+    },
+    "m02-shaft-entry/standalone/Cuboid/far": {
+      "total": 10,
+      "enabled": 10
+    },
+    "m02-spread-install/standalone/TriMesh/far": {
+      "total": 1,
+      "enabled": 1
+    },
+    "m02-spread-install/standalone/Cuboid/far": {
+      "total": 3,
+      "enabled": 3
+    },
+    "physics/standalone/HeightField/near": {
+      "total": 9,
+      "enabled": 9
+    },
+    "m02-transfer-native-fixture/standalone/Cuboid/far": {
+      "total": 2549,
+      "enabled": 2549
+    },
+    "m02-transfer-native-fixture/kinematic/Cuboid/far": {
+      "total": 3,
+      "enabled": 3
+    },
+    "rustic-fronts/standalone/TriMesh/far": {
+      "total": 3,
+      "enabled": 3
+    }
+  },
+  "tiles": {
+    "-1,0,2": {
+      "total": 17,
+      "enabled": 17
+    },
+    "0,0,-1": {
+      "total": 14,
+      "enabled": 14
+    },
+    "1,0,-1": {
+      "total": 8,
+      "enabled": 8
+    },
+    "0,0,0": {
+      "total": 177,
+      "enabled": 177
+    },
+    "-2,0,-2": {
+      "total": 13,
+      "enabled": 13
+    },
+    "2,1,-3": {
+      "total": 6,
+      "enabled": 6
+    },
+    "0,0,1": {
+      "total": 31,
+      "enabled": 31
+    },
+    "1,0,1": {
+      "total": 28,
+      "enabled": 27
+    },
+    "1,0,0": {
+      "total": 10,
+      "enabled": 10
+    },
+    "2,0,-1": {
+      "total": 3,
+      "enabled": 3
+    },
+    "-1,0,-2": {
+      "total": 5,
+      "enabled": 5
+    },
+    "2,0,0": {
+      "total": 42,
+      "enabled": 42
+    },
+    "-4,0,-1": {
+      "total": 10,
+      "enabled": 10
+    },
+    "-3,0,-1": {
+      "total": 17,
+      "enabled": 17
+    },
+    "0,0,2": {
+      "total": 14,
+      "enabled": 14
+    },
+    "3,2,-3": {
+      "total": 31,
+      "enabled": 31
+    },
+    "4,2,-3": {
+      "total": 12,
+      "enabled": 12
+    },
+    "4,2,-4": {
+      "total": 8,
+      "enabled": 7
+    },
+    "3,0,4": {
+      "total": 391,
+      "enabled": 391
+    },
+    "2,0,4": {
+      "total": 567,
+      "enabled": 567
+    },
+    "2,0,3": {
+      "total": 606,
+      "enabled": 606
+    },
+    "3,1,-3": {
+      "total": 17,
+      "enabled": 16
+    },
+    "3,2,-5": {
+      "total": 13,
+      "enabled": 13
+    },
+    "3,1,-4": {
+      "total": 2,
+      "enabled": 2
+    },
+    "2,2,-5": {
+      "total": 19,
+      "enabled": 19
+    },
+    "-2,-1,-2": {
+      "total": 5,
+      "enabled": 4
+    },
+    "2,1,-1": {
+      "total": 1,
+      "enabled": 1
+    },
+    "2,1,-2": {
+      "total": 1,
+      "enabled": 1
+    },
+    "4,-1,3": {
+      "total": 4,
+      "enabled": 3
+    },
+    "4,0,3": {
+      "total": 756,
+      "enabled": 756
+    },
+    "0,0,-2": {
+      "total": 6,
+      "enabled": 6
+    },
+    "-3,-1,-3": {
+      "total": 2478,
+      "enabled": 18
+    },
+    "-3,-1,-2": {
+      "total": 21,
+      "enabled": 21
+    },
+    "-3,0,-2": {
+      "total": 13,
+      "enabled": 13
+    },
+    "-2,-1,-4": {
+      "total": 101,
+      "enabled": 101
+    },
+    "-3,-1,-5": {
+      "total": 159,
+      "enabled": 159
+    },
+    "-2,-1,-5": {
+      "total": 197,
+      "enabled": 197
+    },
+    "-3,0,0": {
+      "total": 2,
+      "enabled": 2
+    },
+    "-4,-1,-2": {
+      "total": 868,
+      "enabled": 9
+    },
+    "-4,0,-2": {
+      "total": 8,
+      "enabled": 8
+    },
+    "-4,-1,-3": {
+      "total": 2657,
+      "enabled": 6
+    },
+    "-4,-1,-4": {
+      "total": 1,
+      "enabled": 1
+    },
+    "-3,-1,-4": {
+      "total": 93,
+      "enabled": 93
+    },
+    "-4,-1,-5": {
+      "total": 5,
+      "enabled": 5
+    },
+    "1,0,2": {
+      "total": 66,
+      "enabled": 66
+    },
+    "-1,0,1": {
+      "total": 11,
+      "enabled": 11
+    },
+    "1,1,-1": {
+      "total": 1,
+      "enabled": 1
+    },
+    "2,2,-3": {
+      "total": 2,
+      "enabled": 2
+    },
+    "3,0,3": {
+      "total": 280,
+      "enabled": 280
+    },
+    "3,0,2": {
+      "total": 12,
+      "enabled": 12
+    },
+    "4,0,2": {
+      "total": 101,
+      "enabled": 101
+    },
+    "3,-1,3": {
+      "total": 2,
+      "enabled": 2
+    },
+    "-2,-1,-3": {
+      "total": 2727,
+      "enabled": 1
+    },
+    "5,0,1": {
+      "total": 459,
+      "enabled": 459
+    },
+    "5,0,2": {
+      "total": 1925,
+      "enabled": 1925
+    },
+    "6,0,1": {
+      "total": 1003,
+      "enabled": 1003
+    },
+    "0,-1,0": {
+      "total": 43,
+      "enabled": 43
+    },
+    "4,0,4": {
+      "total": 1941,
+      "enabled": 1941
+    },
+    "-1,-1,-4": {
+      "total": 1808,
+      "enabled": 1161
+    },
+    "1,0,4": {
+      "total": 162,
+      "enabled": 162
+    },
+    "1,0,3": {
+      "total": 152,
+      "enabled": 152
+    },
+    "5,0,3": {
+      "total": 128,
+      "enabled": 128
+    },
+    "7,0,1": {
+      "total": 118,
+      "enabled": 118
+    },
+    "6,0,2": {
+      "total": 511,
+      "enabled": 511
+    },
+    "-3,0,-4": {
+      "total": 89,
+      "enabled": 89
+    },
+    "-4,0,-5": {
+      "total": 1,
+      "enabled": 1
+    },
+    "-3,0,-5": {
+      "total": 1,
+      "enabled": 1
+    },
+    "-2,0,-5": {
+      "total": 2073,
+      "enabled": 2073
+    },
+    "1,0,-2": {
+      "total": 8,
+      "enabled": 8
+    },
+    "2,0,1": {
+      "total": 10,
+      "enabled": 10
+    },
+    "2,0,2": {
+      "total": 5,
+      "enabled": 5
+    },
+    "-2,0,-4": {
+      "total": 1421,
+      "enabled": 1421
+    },
+    "-1,0,3": {
+      "total": 5,
+      "enabled": 5
+    },
+    "0,0,3": {
+      "total": 4,
+      "enabled": 4
+    },
+    "0,-1,-4": {
+      "total": 98,
+      "enabled": 0
+    },
+    "0,-1,-5": {
+      "total": 2479,
+      "enabled": 0
+    },
+    "-1,-1,-5": {
+      "total": 16,
+      "enabled": 0
+    },
+    "1,-1,-5": {
+      "total": 782,
+      "enabled": 0
+    },
+    "1,-1,-4": {
+      "total": 1870,
+      "enabled": 0
+    },
+    "2,-1,-5": {
+      "total": 2534,
+      "enabled": 0
+    },
+    "3,-1,-5": {
+      "total": 2290,
+      "enabled": 0
+    },
+    "3,-1,-4": {
+      "total": 1078,
+      "enabled": 0
+    },
+    "4,-1,-4": {
+      "total": 1499,
+      "enabled": 0
+    },
+    "4,-1,-3": {
+      "total": 744,
+      "enabled": 0
+    },
+    "3,-1,-3": {
+      "total": 2181,
+      "enabled": 0
+    },
+    "3,-1,-2": {
+      "total": 1557,
+      "enabled": 0
+    },
+    "2,-1,-2": {
+      "total": 2640,
+      "enabled": 0
+    },
+    "2,-1,-1": {
+      "total": 153,
+      "enabled": 0
+    },
+    "1,-1,-1": {
+      "total": 2192,
+      "enabled": 687
+    },
+    "1,-1,-2": {
+      "total": 253,
+      "enabled": 196
+    },
+    "0,-1,-2": {
+      "total": 2727,
+      "enabled": 298
+    },
+    "-1,-1,-2": {
+      "total": 1875,
+      "enabled": 0
+    },
+    "-1,-1,-3": {
+      "total": 1134,
+      "enabled": 0
+    },
+    "-5,-1,-2": {
+      "total": 2099,
+      "enabled": 0
+    },
+    "-5,-1,-1": {
+      "total": 2457,
+      "enabled": 0
+    },
+    "-5,-1,0": {
+      "total": 2700,
+      "enabled": 0
+    },
+    "-5,-1,1": {
+      "total": 394,
+      "enabled": 0
+    },
+    "-4,-1,1": {
+      "total": 3079,
+      "enabled": 0
+    },
+    "-3,-1,1": {
+      "total": 444,
+      "enabled": 0
+    },
+    "-3,-1,2": {
+      "total": 2247,
+      "enabled": 1007
+    },
+    "-2,-1,2": {
+      "total": 171,
+      "enabled": 171
+    },
+    "0,-1,-1": {
+      "total": 14,
+      "enabled": 0
+    },
+    "-2,0,1": {
+      "total": 3,
+      "enabled": 3
+    },
+    "-2,0,2": {
+      "total": 4,
+      "enabled": 4
+    },
+    "7,0,2": {
+      "total": 3,
+      "enabled": 3
+    },
+    "-2,0,3": {
+      "total": 2,
+      "enabled": 2
+    }
+  },
+  "results": [
+    {
+      "mode": "base",
+      "touched": 0,
+      "ms": [
+        22.299999997019768,
+        17.5,
+        18.100000008940697,
+        19.899999991059303,
+        17.299999997019768,
+        14.5,
+        19.299999997019768,
+        14.400000005960464,
+        14.399999991059303,
+        14.200000002980232,
+        15.299999997019768,
+        14.200000002980232,
+        20.700000002980232,
+        15.399999991059303,
+        14.799999997019768,
+        14.800000011920929,
+        13.899999991059303,
+        14.700000002980232
+      ],
+      "meanStep": 15.508333332836628,
+      "medianStep": 14.700000002980232
+    },
+    {
+      "mode": "surfaceMesh",
+      "touched": 6668,
+      "ms": [
+        74.40000000596046,
+        14.5,
+        13.5,
+        12,
+        12.800000011920929,
+        14.799999997019768,
+        17.399999991059303,
+        11.200000002980232,
+        10.400000005960464,
+        10.5,
+        10.099999994039536,
+        10.200000002980232,
+        17,
+        9.899999991059303,
+        10.400000005960464,
+        9.299999997019768,
+        9.799999997019768,
+        9.200000002980232
+      ],
+      "meanStep": 11.283333332588276,
+      "medianStep": 10.200000002980232
+    },
+    {
+      "mode": "surfaceOther",
+      "touched": 5733,
+      "ms": [
+        81.90000000596046,
+        12.099999994039536,
+        11.900000005960464,
+        12,
+        11.600000008940697,
+        12.200000002980232,
+        17.400000005960464,
+        10.799999997019768,
+        11,
+        12,
+        10.299999997019768,
+        10.600000008940697,
+        15.799999997019768,
+        10,
+        10.5,
+        10.800000011920929,
+        11,
+        9.899999991059303
+      ],
+      "meanStep": 11.675000000745058,
+      "medianStep": 10.799999997019768
+    },
+    {
+      "mode": "static",
+      "touched": 12401,
+      "ms": [
+        80.90000000596046,
+        6.699999988079071,
+        6.300000011920929,
+        6.5,
+        6.299999997019768,
+        6.299999997019768,
+        10.400000005960464,
+        6.399999991059303,
+        6.100000008940697,
+        6.5,
+        6.199999988079071,
+        6.4000000059604645,
+        9.799999997019768,
+        6.299999997019768,
+        6.4000000059604645,
+        6.299999997019768,
+        7.100000008940697,
+        6.5
+      ],
+      "meanStep": 7.033333333830039,
+      "medianStep": 6.4000000059604645
+    },
+    {
+      "mode": "pointsFixed",
+      "touched": 1374,
+      "ms": [
+        19.299999997019768,
+        14.600000008940697,
+        14.5,
+        13,
+        13,
+        12.899999991059303,
+        17.69999998807907,
+        15.600000008940697,
+        14.399999991059303,
+        13.100000008940697,
+        12.599999994039536,
+        12.700000002980232,
+        18.5,
+        13.900000005960464,
+        14,
+        15.399999991059303,
+        14.700000002980232,
+        14.900000005960464
+      ],
+      "meanStep": 14.791666666666666,
+      "medianStep": 14.399999991059303
+    },
+    {
+      "mode": "pointsSleep",
+      "touched": 1374,
+      "ms": [
+        24.900000005960464,
+        16.5,
+        17.200000002980232,
+        15.599999994039536,
+        15.200000002980232,
+        14.599999994039536,
+        23.799999997019768,
+        15.200000002980232,
+        14.700000002980232,
+        14.5,
+        14.299999997019768,
+        14.299999997019768,
+        20.599999994039536,
+        14.800000011920929,
+        15,
+        14.099999994039536,
+        15,
+        15.299999997019768
+      ],
+      "meanStep": 15.966666666169962,
+      "medianStep": 14.800000011920929
+    },
+    {
+      "mode": "control",
+      "touched": 0,
+      "ms": [
+        22.200000002980232,
+        14.599999994039536,
+        17.599999994039536,
+        17.700000002980232,
+        14.200000002980232,
+        16.200000002980232,
+        24.5,
+        17,
+        17.5,
+        17.69999998807907,
+        17.80000001192093,
+        19.299999997019768,
+        22.30000001192093,
+        16.099999994039536,
+        17.700000002980232,
+        14.700000002980232,
+        14.299999997019768,
+        13.700000002980232
+      ],
+      "meanStep": 17.716666667411726,
+      "medianStep": 17.5
+    }
+  ]
+}

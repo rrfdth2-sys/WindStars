@@ -1,0 +1,792 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 73c9b812045ac8f235a1e0ade7bc2ef9dccce92e..6c5c66cadf6c59fcfcedeeb0e4f33f9e78dc077f 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -6,6 +6,7 @@
+ // materialize the full native tree before any such request. Never substitute
+ // a JS contact, remove a candidate, change a filter or run a second solver.
+ import type R from "@dimforge/rapier3d-compat";
++import type {SolverRegions} from "./solver-regions";
+ import type {Physics} from "../physics";
+ 
+ type V = [number, number, number];
+@@ -16,7 +17,7 @@ type Host = Record<string, any>;
+ 
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+-    envelope: (name: string, a: any[]) => Bounds | null) {
++    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions) {
+   const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
+   const rebuild = qp.update, solve = pp.step;
+   const cset = w.colliders.raw, bset = w.bodies.raw;
+@@ -74,6 +75,7 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     if (typeof prior!=="function")return;
+     raw[name]=function(...args:any[]) {
+       if(!rebuilding && enabled()){
++        if(raw===cset && name!=="createCollider")regions?.edit(args[0]);
+         if(name==="coSetTranslation" && this===raw && cset.coParent(args[0])===undefined){
+           const p=cset.coTranslation(args[0]);
+           try{
+@@ -87,12 +89,15 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetEnabled","coSetRadius",
+     "coSetHalfHeight","coSetRoundRadius","coSetHalfExtents","coSetVoxel","coPropagateVoxelChange",
+     "coCombineVoxelStates","createCollider","remove"])watch(cset,name);
++  if(regions)for(const name of ["coSetActiveHooks","coSetActiveEvents","coSetActiveCollisionTypes",
++    "coSetSensor","coSetContactSkin","coSetCollisionGroups","coSetSolverGroups"])watch(cset,name);
+   for(const name of ["rbSetEnabled","rbSetBodyType","rbSetTranslation","rbSetRotation"])watch(bset,name);
+   pp.step=function(...args){
+     due=false;
+-    const result=solve.apply(this,args);
++    if(regions)regions.run(enabled() && this===pp && args[5]===w.bodies && args[6]===w.colliders &&
++      !args[10] && !args[11],()=>solve.apply(this,args));
++    else solve.apply(this,args);
+     due=enabled() && this===pp;
+-    return result;
+   };
+   qp.update=function(...args){
+     const step=due;
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 773531370cf9764ca3bb9a57bdd083b360477355..4c7c1e855401904538b6ba7a9ea6ee035bd03230 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+ import type {Physics} from "../physics";
+ type V=[number,number,number];
+@@ -162,11 +163,15 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     radii.set(b.handle,bound);
+   });
+   if (!usable || !radii.has(phys.body.handle)) return;
++  const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
++    import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
++    ?createSolverRegions(w,canvas,byHandle):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
+   function beforeStep() {
++    regions?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+     w.forEachRigidBody(b => {
+@@ -179,6 +184,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       const x=Math.min(p.x,n.x), y=Math.min(p.y,n.y), z=Math.min(p.z,n.z);
+       const X=Math.max(p.x,n.x), Y=Math.max(p.y,n.y), Z=Math.max(p.z,n.z);
+       if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
++      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
+       state.scans++;
+       if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||
+           z-r>union.max[2] || Z+r<union.min[2]) return;
+@@ -196,6 +202,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       }
+     });
+     flush();
++    regions?.end();
+   }
+   beforeStep();
+   if (state.fallback || cells.every(c=>c.live)) return;
+@@ -299,7 +306,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds);
++      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..dfe26707165083783e9256b42ade493e4faf544f
+--- /dev/null
++++ b/src/world/solver-regions.ts
+@@ -0,0 +1,121 @@
++// Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
++// Outside that call the original colliders remain enabled for every query,
++// controller, ownership read, interlock and save. Never use the camera.
++import R from "@dimforge/rapier3d-compat";
++
++type Span = [number,number,number,number,number,number];
++type Band = {radius:number};
++const key=(x:number,y:number,z:number)=>(x*4096+y)*4096+z;
++const cell=(n:number)=>Math.floor(n/16);
++function valid([x,y,z,X,Y,Z]:Span) {
++  return x>=-2048 && y>=-2048 && z>=-2048 && X<2048 && Y<2048 && Z<2048 &&
++    x<=X && y<=Y && z<=Z && (X-x+1)*(Y-y+1)*(Z-z+1)<=4096;
++}
++function visit([x,y,z,X,Y,Z]:Span,f:(id:number)=>void){
++  for(let i=x;i<=X;i++)for(let j=y;j<=Y;j++)for(let k=z;k<=Z;k++)f(key(i,j,k));
++}
++function bounds(c:R.Collider): Span | null {
++  if(c.parent() || c.isSensor() || !c.isEnabled() || c.activeHooks() || c.activeEvents() ||
++      c.contactSkin()!==0 || c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT)return null;
++  const p=c.translation(), q=c.rotation();
++  if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return null;
++  if(c.shapeType()===R.ShapeType.TriMesh){
++    // Native triangle coordinates may be local to a distant shared frame.
++    // Never classify by the transform origin or render bounds alone.
++    if(q.x || q.y || q.z || Math.abs(q.w)!==1)return null;
++    const v=c.vertices();
++    if(!v?.length || v.length%3)return null;
++    let x=Infinity,y=Infinity,z=Infinity,X=-Infinity,Y=-Infinity,Z=-Infinity;
++    for(let j=0;j<v.length;j+=3){
++      x=Math.min(x,v[j]);y=Math.min(y,v[j+1]);z=Math.min(z,v[j+2]);
++      X=Math.max(X,v[j]);Y=Math.max(Y,v[j+1]);Z=Math.max(Z,v[j+2]);
++    }
++    return [cell(p.x+x-.1),cell(p.y+y-.1),cell(p.z+z-.1),
++      cell(p.x+X+.1),cell(p.y+Y+.1),cell(p.z+Z+.1)];
++  }
++  if(c.shapeType()!==R.ShapeType.Cuboid)return null;
++  // Only shallow, nearly level standalone pieces. Keep upright stops,
++  // receivers, gates, piers and the entire sealed roster out of the mask.
++  const h=c.halfExtents(),r=Math.hypot(h.x,h.y,h.z)+.1;
++  if(!(h.y>0 && h.y<=.08 && r<=12 && Math.abs(q.x)+Math.abs(q.z)<.06))return null;
++  return [cell(p.x-r),cell(p.y-r),cell(p.z-r),cell(p.x+r),cell(p.y+r),cell(p.z+r)];
++}
++
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++  const raw=w.colliders.raw;
++  if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
++  const set=raw.coSetEnabled.bind(raw);
++  const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
++  const last=new WeakMap<Band,Span>();
++  const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
++    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0};
++  w.forEachCollider(c=>{
++    if(sealed.has(c.handle))return;
++    const b=bounds(c);
++    if(!b || !valid(b))return;
++    const mesh=c.shapeType()===R.ShapeType.TriMesh;
++    if(mesh)stats.mesh++;else stats.shallow++;
++    cold.set(c.handle,mesh);
++    visit(b,k=>{
++      const list=tiles.get(k);
++      if(list)list.push(c.handle);else tiles.set(k,[c.handle]);
++    });
++  });
++  stats.tiles=tiles.size;
++  stats.indexed=cold.size;
++  const handles:number[]=[];
++  let prepared=false,safe=false;
++  const wake=(k:number)=>{
++    stats.visits++;
++    const group=tiles.get(k);
++    if(!group)return;
++    for(const h of group)if(cold.delete(h))stats.activated++;
++    // Permanent activation for the session. Reversals cannot re-suspend.
++    tiles.delete(k);
++  };
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  Object.defineProperty(canvas,"__p0SolverRead",{value:read});
++  return {
++    begin(){prepared=false;safe=true;},
++    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number){
++      if(!safe || !cold.size)return;
++      stats.scans++;
++      // Every body, including sleeping props and independent distant traffic.
++      // Include the entire actual next segment and an omnidirectional buffer
++      // at least as large as the previous stage, plus three seconds at speed.
++      const r=band.radius+12+speed*(3+dt);
++      const a=cell(x-r),b=cell(y-r),c=cell(z-r),A=cell(X+r),B=cell(Y+r),C=cell(Z+r);
++      const old=last.get(band);
++      if(old && old[0]===a && old[1]===b && old[2]===c && old[3]===A && old[4]===B && old[5]===C)return;
++      const now:Span=[a,b,c,A,B,C];
++      if(!valid(now)){safe=false;return;}
++      visit(now,wake);last.set(band,now);
++    },
++    end(){prepared=safe;},
++    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    run(allowed:boolean,solve:()=>void){
++      const apply=prepared && allowed && raw===w.colliders.raw;
++      prepared=false;
++      stats.steps++;
++      if(!apply){stats.bypass++;stats.masked=0;return solve();}
++      if(handles.length!==cold.size){
++        handles.length=0;
++        for(const h of cold.keys())handles.push(h);
++      }
++      stats.masked=handles.length;
++      stats.peak=Math.max(stats.peak,handles.length);
++      // The full-index witness only sees public mutations. This pair of
++      // writes is balanced before Rapier updates its query pipeline. There
++      // are no callbacks, event consumers or gameplay queries in the pair.
++      let i=0;
++      try{
++        for(;i<handles.length;i++)set(handles[i],false);
++        solve();
++      }finally{
++        while(i>0)set(handles[--i],true);
++        stats.restored++;
++      }
++    }
++  };
++}
++export type SolverRegions=ReturnType<typeof createSolverRegions>;
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index 70894bcc1945ae401bd309769075b70f7d232ef2..c78146f2631aaec0a88ef7f28f17baba6b114076 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -11,6 +11,19 @@ export function p0Audit(){
+     name:"p0-read-only-census",enforce:"pre",
+     transform(source,id){
+       const f=id.replaceAll("\\","/");
++      if(process.env.WS_P0_COST==="1"){
++        if(f.endsWith("/tests/p0-audit.mjs"))
++          return 'import {classify} from "./p0-cost.mjs";\n'+inject(source,"  const world=phys.world;",
++            "  const world=phys.world;canvas.__p0Cost??=classify({phys,canvas,p});");
++        if(/\/(src|studio\/forge)\/.+\.ts$/.test(f)&&source.includes(".createCollider(")){
++          const tag=f.slice(f.lastIndexOf("/")+1,-3);
++          const tagged=source.replace(/\b((?:[\w$]+\.)*world)\.createCollider\(/g,
++            (_,host)=>"globalThis.__p0Create("+host+","+JSON.stringify(tag)+",");
++          if(!f.endsWith("/studio/forge/m02-underground-batch.ts")&&!f.endsWith("/studio/forge/rustic-fronts.ts")&&
++             !f.endsWith("/src/cartography/m02-loaded-field-preview.ts")&&!f.endsWith("/src/cartography/m02-shaft-entry.ts"))return tagged;
++          source=tagged;
++        }
++      }
+       const measured=watchHeight(source,id);
+       if(measured!==undefined)return measured;
+       if(["/src/cartography/m02-loaded-field-preview.ts","/src/cartography/m02-shaft-entry.ts","/studio/forge/rustic-fronts.ts"].some(s=>f.endsWith(s))){
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 81f97d344d548f8cb88ec678594e1e23f8ded089..050169e85de3eb9a385f535428cfaae068305cb3 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -69,7 +69,7 @@ async function safety({canvas,phys,p,blockers,camera}){
+       cast(group,center.map((v,i)=>v-dir[i]*3),dir,6);
+     }
+   }
+-  return {local:canvas.__p0LocalRead?.()??null,census,total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
++  return {solver:canvas.__p0SolverRead?.()??null,local:canvas.__p0LocalRead?.()??null,census,total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
+     physical:{initial,after:canvas.__p0SealedRead?.()??null,resident,owned:owned.size,
+       normalizedHandles:await digest(normalizedHandles),normalizedStatics:await digest(normalizedStatics.subarray(0,15*n))},
+     capsule:phys.capsule.isEnabled(),chunks:[...phys.chunks.keys()].sort(),blockers:blockers.length,
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 531ecb2ba1dd5a026b333ab96820cd017678c451..038a7b93260a6caebabba43363a1ca8720f4ab04 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples", "fine", "local"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples", "fine", "local","cost","solver"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,7 +26,9 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const local = mode === "local", fine = mode === "fine" || local;
++  if(mode==="cost"){assert.equal(audit,"audit");env.WS_P0_COST="1";}
++  env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS = mode==="solver"?"1":"0";
++  const local = mode === "local" || mode === "cost" || mode === "solver", fine = mode === "fine" || local;
+   env.VITE_WS_PRIVATE_P0_LOCAL_INDEX = local ? "1":"0";
+   const samples = mode === "samples" || fine;
+   const cover = mode === "cover" || samples;
+@@ -56,7 +58,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-projection.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/yard-samples.ts","src/world/sealed-cells.ts","src/world/local-index.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-cost.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-projection.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/yard-samples.ts","src/world/sealed-cells.ts","src/world/local-index.ts","src/world/solver-regions.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-cost.mjs b/tests/p0-cost.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8a7bef26dbc0008ffde3e588e863006fd0710968
+--- /dev/null
++++ b/tests/p0-cost.mjs
+@@ -0,0 +1,71 @@
++// Test-only cost attribution. Recreate the same live physics state for
++// every ablation in memory. Do not run these controls on the game world.
++import R from "@dimforge/rapier3d-compat";
++const owners=new WeakMap();
++globalThis.__p0Create=(world,name,...args)=>{
++  const c=world.createCollider(...args);
++  owners.set(c,name);
++  return c;
++};
++export function classify({phys,canvas,p}){
++  const w=phys.world,groups={},tiles={},at=new Map(),cold=[];
++  const count=(bag,k,live)=>{const row=bag[k]??={total:0,enabled:0};row.total++;row.enabled+=+live;};
++  const original=canvas.__p0Watch.census;
++  original(c=>{
++    const owner=owners.get(c)??"unknown",body=c.parent(),ctr=c.translation();
++    const far=Math.hypot(ctr.x-p.x,ctr.y-p.y,ctr.z-p.z)>96;
++    const type=body?body.isKinematic()?"kinematic":body.isDynamic()?"dynamic":"fixed":"standalone";
++    const shape=R.ShapeType[c.shapeType()],forge=canvas.__p0Owned.has(c.handle);
++    const code=[owner,type,shape,far?"far":"near"].join("/");
++    const tile=[ctr.x,ctr.y,ctr.z].map(t=>Math.floor(t/48)).join(",");
++    count(groups,code,c.isEnabled());
++    count(tiles,tile,c.isEnabled());
++    if(forge&&!c.isEnabled())cold.push(c.handle);
++    if(!c.isEnabled()||!far||forge)return;
++    if(type==="standalone")at.set(c.handle,shape==="TriMesh"?"surfaceMesh":"surfaceOther");
++    if(type==="kinematic" && owner==="m02-s43-carrier" && c.halfExtents().x>.02)
++      at.set(c.handle,"point");
++  });
++  const bytes=canvas.__p0Watch.snapshotWorld();
++  const results=[];
++  for(const mode of ["base","surfaceMesh","surfaceOther","static","pointsFixed","pointsSleep","control"]){
++    const host=R.World.restoreSnapshot(bytes);
++    if(!host || host===w || host.colliders.len()!==w.colliders.len())throw Error("Physics copy mismatch");
++    try{
++      let touched=0;
++      for(const [h,kind] of at){
++        const c=host.getCollider(h);
++        if(!c?.isEnabled())throw Error("Copied handle mismatch");
++        if((mode==="static" && kind!=="point") || mode===kind){
++          c.setEnabled(false);touched++;
++        }else if(kind==="point" && mode==="pointsFixed"){
++          c.parent().setBodyType(R.RigidBodyType.Fixed,true);touched++;
++        }else if(kind==="point" && mode==="pointsSleep"){
++          c.parent().sleep();touched++;
++        }
++      }
++      const dormant=cold.map(h=>host.getCollider(h)),ms=[];
++      const pp=host.physicsPipeline,step=pp.step;
++      pp.step=function(...args){
++        const t=performance.now();
++        try{return step.apply(this,args);}finally{ms.push(performance.now()-t);}
++      };
++      // Wall-time only inside the actual native solver. Match the stage-16
++      // steady frame pattern of six 1/60 steps, then one cold mask cycle.
++      // No game logic or input. One independent warm-up frame per copy.
++      const qp=host.queryPipeline,update=qp.update.bind(qp);
++      qp.update=()=>{};
++      for(let frame=0;frame<3;frame++){
++        for(const c of dormant)c.setEnabled(true);
++        update(host.colliders);
++        for(const c of dormant)c.setEnabled(false);
++        for(let j=0;j<6;j++)host.step();
++      }
++      const times=ms.slice(6),sorted=[...times].sort((a,b)=>a-b);
++      results.push({mode,touched,
++        ms,meanStep:times.reduce((n,v)=>n+v,0)/times.length,medianStep:sorted[5]});
++    }finally{host.free();}
++  }
++  return {scope:"Native memory clones only, no traffic scripts. Far uses centre distance above 96 m. Complete 6-step frames, first frame discarded.",
++    version:R.version(),all:w.colliders.len(),cold:cold.length,bytes:bytes.length,groups,tiles,results};
++}
+diff --git a/tests/p0-local-compare.mjs b/tests/p0-local-compare.mjs
+index 69481d5f4665e21692c7db45862ec6b7d372385b..950d87ab3243ba321dc3fa68aa5643813e60ae2f 100644
+--- a/tests/p0-local-compare.mjs
++++ b/tests/p0-local-compare.mjs
+@@ -12,7 +12,33 @@ const logs=tags.map(t=>json(t+".web.json"));
+ const [a,b]=logs.map(v=>v.cases[0]);
+ const [x,y]=[a.frame,b.frame];
+ const builds=logs.map(v=>json(v.cases[0].entry.split("/")[0]+".build.json"));
+-assert.deepEqual(builds.map(v=>v.mode),["fine","local"]);
++const solver=builds[1].mode==="solver";
++assert.deepEqual(builds.map(v=>v.mode),solver?["cost","solver"]:["fine","local"]);
++if(solver){
++  const d=a.cost,snap=y.sync.ground.solver;
++  assert.equal(d.version,"0.17.3");assert.equal(d.all,x.checks.total);
++  for(const bag of [d.groups,d.tiles]){
++    const n=k=>Object.values(bag).reduce((acc,v)=>acc+v[k],0);
++    assert.equal(n("total"),x.checks.total);assert.equal(n("enabled"),x.checks.enabled);
++  }
++  assert(!Object.keys(d.groups).some(k=>k.startsWith("unknown/")));
++  for(const trial of d.results){
++    assert.equal(trial.ms.length,18);
++    assert.equal(trial.meanStep,trial.ms.slice(6).reduce((v,n)=>v+n,0)/12);
++  }
++  assert.equal(snap.total,y.checks.total);
++  assert.equal(snap.enabled+snap.steps.masked,y.checks.enabled);
++  assert.equal(snap.forge,y.checks.physical.resident);
++  assert.equal(snap.offMesh+snap.offOther,snap.steps.masked+5);
++  assert(snap.steps.masked>0&&snap.offMesh>0);
++  assert.deepEqual(x.checks.local,y.checks.local);
++  for(const s of [b.boot,b.after,y.checks,b.back.checks]){
++    const m=s.solver;
++    assert(m.masked>0&&m.restored===m.steps&&m.bypass===0);
++    assert.equal(m.remaining+m.activated+m.invalidated,m.indexed);
++    assert.equal(m.steps,s.local.steps);
++  }
++}
+ assert.equal(logs[0].browser,logs[1].browser);
+ assert.equal(logs[0].fixture,logs[1].fixture);
+ assert.deepEqual(logs.map(v=>v.mode),["audit","settle"]);
+@@ -29,11 +55,12 @@ for(const [k,v]of Object.entries(x.sync.queryCalls)){
+   assert.equal(y.sync.queryCalls[k].count,v.count);
+   assert.equal(y.sync.queryCalls[k].hits,v.hits);
+ }
+-for(const k of Object.keys(x.checks).filter(k=>k!=="physical"&&k!=="local"))assert.deepEqual(x.checks[k],y.checks[k],k);
++for(const k of Object.keys(x.checks).filter(k=>k!=="physical"&&k!=="local"&&k!=="solver"))assert.deepEqual(x.checks[k],y.checks[k],k);
+ for(const part of ["initial","after"]){
+   const before=x.checks.physical[part],after=y.checks.physical[part];
+   for(const k of Object.keys(before))if(k!=="fullIndexes")assert.deepEqual(before[k],after[k],k);
+-  assert(before.fullIndexes>after.fullIndexes);
++  if(solver)assert.equal(before.fullIndexes,after.fullIndexes);
++  else assert(before.fullIndexes>after.fullIndexes);
+ }
+ for(const k of ["normalizedHandles","normalizedStatics","resident","owned"])
+   assert.equal(x.checks.physical[k],y.checks.physical[k]);
+@@ -66,7 +93,7 @@ const samples=logs.map((log,i)=>{
+     assert(!state.jade&&!state.yard.grant&&state.shaft.noPublicRouting&&state.shaft.cap.hit>0&&state.shaft.cap.hit<1);
+     assert.deepEqual(state.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
+     assert.equal(state.physical.fallback,"");assert.deepEqual(state.physical.buffers,[true,true]);
+-    if(i===1){
++    if(i===1||solver){
+       const ix=state.local;
+       assert.equal(ix.steps,state.physical.steps);
+       assert.equal(ix.stepBuilds+ix.deferred,ix.steps);
+@@ -85,20 +112,25 @@ const samples=logs.map((log,i)=>{
+   return {tag:tags[i],logSha256:sha(read(tags[i]+".web.json")),script:log.script,fixture:log.fixture,
+     start:log.utc,end:log.end,entry:row.entry,source:row.source,prefs:row.seed.prefs,freeGiB:row.freeGiB,
+     bootMs:row.bootMs,boot:row.boot,after:row.after,oldAtBoot:row.oldAtBoot.hashes,oldAfter:row.oldAfter.hashes,
+-    first:frame(f),inputs:row.inputs,travel:row.travel?Object.fromEntries(Object.entries(row.travel)
++    first:frame(f),solverAt22:f.sync.ground.solver,stepCosts:solver?f.sync.ground.steps.filter(t=>t.n>=20&&t.n<=31):undefined,inputs:row.inputs,travel:row.travel?Object.fromEntries(Object.entries(row.travel)
+       .map(([k,v])=>[k,Object.values(v).map(t=>({x:t.x,z:t.z,valid:t.valid,reused:t.reused,retained:t.retained,limit:t.limit,errors:t.errors}))])):undefined,
+     releaseStep:row.releaseStep,back:row.back?frame(row.back):undefined,full:row.full,errors:row.errors,faults:row.faults};
+ });
+-const clean=Object.fromEntries(["fine-active","local-clean","local-fine","local-default","local-off","fine-default"]
++const clean=Object.fromEntries((solver?["solver-clean","local-clean","solver-default","solver-off","local-default","local-off","fine-default","fine-active"]:
++  ["fine-active","local-clean","local-fine","local-default","local-off","fine-default"])
+   .map(tag=>{const c=json(tag+".build.json");return [tag,{mode:c.mode,result:c.receipt.result,main:c.files["src/main.ts"],
+-  sealed:c.files["src/world/sealed-cells.ts"],local:c.files["src/world/local-index.ts"]}];}));
++  sealed:c.files["src/world/sealed-cells.ts"],local:c.files["src/world/local-index.ts"],solver:c.files["src/world/solver-regions.ts"]}];}));
++if(solver){
++  assert.deepEqual(clean["solver-default"].result,clean["local-default"].result);
++  assert.deepEqual(clean["solver-off"].result,clean["local-default"].result);
++}
+ assert.deepEqual(clean["fine-default"].result,clean["local-default"].result);
+ assert.deepEqual(clean["local-off"].result,clean["local-default"].result);
+ assert.equal(new Set(Object.values(clean).map(b=>b.main)).size,1);
+ assert.equal(sha(fs.readFileSync("src/main.ts")),clean["fine-active"].main);
+-for(const p of ["src/world/sealed-cells.ts","src/world/local-index.ts"]){
++for(const p of ["src/world/sealed-cells.ts","src/world/local-index.ts",...(solver?["src/world/solver-regions.ts"]:[])]){
+   assert.equal(builds[1].files[p],sha(fs.readFileSync(p)));
+-  assert.equal(builds[1].files[p],json("local-clean.build.json").files[p]);
++  assert.equal(builds[1].files[p],json(solver?"solver-clean.build.json":"local-clean.build.json").files[p]);
+ }
+ console.log(JSON.stringify({verification:"PASS",browser:logs[0].browser,
+   scope:"Same seeded real first view. Candidate-only D/A return and 48+ steps to settle. Fixed-frame PNG bytes locally retained. No mobile, GPU timer, traffic or general pixel claim.",
+diff --git a/tests/p0-sealed-native.mjs b/tests/p0-sealed-native.mjs
+index 552e96c2f0bcf58dd11034783cd547973f8d4063..f1695889378645bd3fc28787f60d355ff8e4b9dc 100644
+--- a/tests/p0-sealed-native.mjs
++++ b/tests/p0-sealed-native.mjs
+@@ -11,9 +11,10 @@ const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAl
+ const old=process.env.NODE_ENV;
+ process.env.NODE_ENV="production";
+ globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
+-const compareLocal=process.argv[2]==="local";
++const compareSolver=process.argv[2]==="solver";
++const compareLocal=process.argv[2]==="local"||compareSolver;
+ const compareFine=process.argv[2]==="fine"||compareLocal;
+-async function test(enabled,fine=false,local=false){
++async function test(enabled,fine=false,local=false,solverMode=false){
+   const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
+   const v=await createServer({configFile:false,mode:"production",logLevel:"error",
+     cacheDir:resolve("checks/p0/work/sealed-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+@@ -21,6 +22,7 @@ async function test(enabled,fine=false,local=false){
+     define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
+       "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
+       "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS":solverMode?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX":local?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED":fine?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":enabled?'"1"':'"0"',
+@@ -55,6 +57,24 @@ async function test(enabled,fine=false,local=false){
+     const fast=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...at(814,31).toArray()));
+     w.createCollider(R.ColliderDesc.ball(.26),fast);
+     w.step();
++    let region,inside;
++    const solverRead=()=>canvas.__p0SolverRead?.()??null;
++    if(compareSolver){
++      const makeMesh=(p,origin)=>{
++        const xyz=[[-4,0,-4],[-4,0,4],[4,0,4],[4,0,-4]].flatMap(d=>d.map((v,i)=>v+p[i]-origin[i]));
++        return w.createCollider(R.ColliderDesc.trimesh(new Float32Array(xyz),new Uint32Array([0,1,2,0,2,3])).setTranslation(...origin));
++      };
++      const tile=(x,z)=>w.createCollider(R.ColliderDesc.cuboid(1,.04,2).setTranslation(x,0,z));
++      const ctr=at(410,-7).toArray();
++      region={near:makeMesh(ctr,[960,0,900]),floor:makeMesh([510,0,510],[0,0,0]),seam:tile(810,790),edit:tile(650,660),
++        guard:w.createCollider(R.ColliderDesc.cuboid(.12,.75,.54).setTranslation(710,0,720))};
++      const pp=w.physicsPipeline,prior=pp.step;
++      pp.step=function(...args){
++        inside=Object.fromEntries(Object.entries(region).map(([k,c])=>[k,c.isEnabled()]));
++        assert(inside.guard&&inside.near);
++        return prior.apply(this,args);
++      };
++    }
+     const before=w.colliders.len(),owned=[];
+     const each=w.forEachCollider.bind(w),old=new Set();
+     each(c=>old.add(c.handle));
+@@ -97,7 +117,8 @@ async function test(enabled,fine=false,local=false){
+         assert(live>=(history.at(-1)?.live??0));
+         if(id!=="enumerate")assert(!state.fallback,id);
+       }else{assert.equal(live,52211);assert.equal(state,null);}
+-      history.push({id,live,state,...(local?{local:indexStatus()}:{})});
++      if(compareSolver)assert(Object.values(region).every(c=>c.isEnabled()&&!c.isSensor()));
++      history.push({id,live,state,...(local?{local:indexStatus()}:{}),...(compareSolver?{inside,solver:solverRead()}:{})});
+       checks.push({id,...extra});
+       return live;
+     };
+@@ -166,6 +187,12 @@ async function test(enabled,fine=false,local=false){
+       }finally{pp.step=solve;qp.update=index;}
+       const avg=key=>steps.slice(2).reduce((sum,r)=>sum+r[key],0)/(steps.length-2);
+       evidence={fine,halo,witness,steps,meanAfterTwo:{ms:avg("ms"),solver:avg("solver"),indexMs:avg("indexMs")}};
++      if(compareSolver){
++        assert.equal(inside.floor,!solverMode);
++        assert.equal(inside.seam,!solverMode);
++        assert.equal(inside.edit,!solverMode);
++        assert.equal(!!solverRead(),solverMode);
++      }
+       check("settled",{halo,p:new T.Vector3().copy(phys.body.translation()).toArray()});
+     }
+     const watch=(s,r)=>owned.filter(c=>new T.Vector3().copy(c.translation()).distanceTo(at(s))<r);
+@@ -201,6 +228,51 @@ async function test(enabled,fine=false,local=false){
+       check("static-edit",{h:testBlock.handle});
+     }
+     fast.setLinvel(new T.Vector3(0,0,0),true);
++    if(compareSolver){
++      // Here the existing dynamic body approaches independently, while
++      // the player and camera stay at the original sealed mechanism.
++      const remoteRay=()=>w.castRayAndGetNormal(new R.Ray({x:510,y:2,z:510},{x:0,y:-1,z:0}),3,true);
++      const h=remoteRay();
++      assert.equal(h?.collider.handle,region.floor.handle);
++      assert.equal(h.timeOfImpact,2);
++      check("remote-ray",{handle:h.collider.handle,t:h.timeOfImpact});
++      region.edit.setTranslation({x:710,y:2,z:724});
++      fast.setTranslation({x:510,y:40,z:510},true);
++      fast.setLinvel({x:0,y:-15,z:0},true);
++      w.step();
++      assert(inside.floor&&inside.edit&&inside.guard);
++      if(solverMode)assert(solverRead().invalidated>0);
++      check("remote-approach",{pose:new T.Vector3().copy(fast.translation()).toArray()});
++      fast.setTranslation({x:510,y:1.25,z:510},true);
++      fast.setLinvel({x:0,y:-3,z:0},true);
++      const drop=[];
++      for(let i=0;i<42;i++){
++        w.step();assert(inside.floor);
++        drop.push([fast.translation().y,fast.linvel().y]);
++      }
++      assert(drop.at(-1)[0]>.22&&drop.at(-1)[0]<.30);
++      check("dynamic-contact",{drop});
++      // A separate shared-origin mesh already protected the player at arm.
++      // Progressively approach a thin cell and reverse at a tile boundary.
++      fast.setTranslation({x:781,y:2,z:790},true);
++      fast.setLinvel({x:9,y:0,z:0},true);
++      w.step();assert(inside.seam);
++      fast.setLinvel({x:-9,y:0,z:0},true);w.step();assert(inside.seam);
++      check("reverse",{pose:new T.Vector3().copy(fast.translation()).toArray()});
++      if(solverMode){
++        const {createSolverRegions}=await v.ssrLoadModule("/src/world/solver-regions.ts");
++        const copy=new R.World({x:0,y:0,z:0});
++        const test=copy.createCollider(R.ColliderDesc.cuboid(.4,.03,.4).setTranslation(201,2,201));
++        const api=createSolverRegions(copy,{},new Map());
++        api.begin();api.end();
++        assert.throws(()=>api.run(true,()=>{assert(!test.isEnabled());throw Error("test-unwind");}),/test-unwind/);
++        assert(test.isEnabled());
++        api.begin();api.sweep({radius:1},0,0,0,0,0,0,Infinity,1/60);api.end();
++        api.run(true,()=>assert(test.isEnabled()));
++        copy.free();
++        evidence.unwind=true;evidence.invalidSweep=true;
++      }
++    }
+     const p0=at(185),p1=at(221),mid=watch(204,4);
+     move(p0);phys.body.setNextKinematicTranslation(p1);
+     if(enabled)assert(mid.some(c=>!c.isEnabled()));
+@@ -267,7 +339,8 @@ async function test(enabled,fine=false,local=false){
+ }
+ try{
+   const reverse=compareFine&&process.argv[3]==="reverse";
+-  const a=await test(compareFine,compareLocal||reverse,compareLocal&&reverse),b=await test(true,compareLocal||compareFine&&!reverse,compareLocal&&!reverse);
++  const a=await test(compareFine,compareLocal||reverse,compareSolver||compareLocal&&reverse,compareSolver&&reverse),
++    b=await test(true,compareLocal||compareFine&&!reverse,compareSolver||compareLocal&&!reverse,compareSolver&&!reverse);
+   const [off,on]=reverse?[b,a]:[a,b];
+   assert.deepEqual(on.roster,off.roster);
+   assert.equal(on.initialHash,off.initialHash);
+@@ -275,14 +348,15 @@ try{
+   if(compareLocal){
+     assert.deepEqual(on.history.map(x=>x.live),off.history.map(x=>x.live));
+     assert(on.history.at(-1).local.deferred>=16);
+-    assert.equal(off.history.at(-1).local,undefined);
++    if(compareSolver)assert(on.evidence.unwind&&on.evidence.invalidSweep);
++    else assert.equal(off.history.at(-1).local,undefined);
+   }else if(compareFine){
+     assert(on.history[0].live<off.history[0].live);
+     assert(on.history[0].state.cells>off.history[0].state.cells);
+     assert.equal(on.history.length,off.history.length);
+     for(const [i,r] of on.history.entries())assert(r.live<=off.history[i].live,r.id);
+   }
+-  console.log(JSON.stringify({status:"PASS",reverse,comparison:compareLocal?"6m canonical vs guarded 3D index":compareFine?"24m vs 6m":undefined,scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
++  console.log(JSON.stringify({status:"PASS",reverse,comparison:compareSolver?"local vs solver regions":compareLocal?"6m canonical vs guarded 3D index":compareFine?"24m vs 6m":undefined,scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+     terrain:sha(readFileSync(district)),off,on},null,2));
+ }finally{
+   delete globalThis.location;
+diff --git a/tests/p0-sync-watch.mjs b/tests/p0-sync-watch.mjs
+index e16161d936ce1b367c0c9ffc5dcd1d64de6abece..bff38c2f92bc4e098a7c3c9824b6b52106d0923f 100644
+--- a/tests/p0-sync-watch.mjs
++++ b/tests/p0-sync-watch.mjs
+@@ -20,6 +20,17 @@ export function watchStreamSync(phys,canvas){
+     finally{
+       const ms=now()-start;
+       if(n===22){
++        if(canvas.__p0SolverRead){
++          const snap=ground.solver={enabled:0,total:0,forge:0,offMesh:0,offOther:0,steps:canvas.__p0SolverRead()};
++          hooks.census(c=>{
++            const owned=canvas.__p0Owned.has(c.handle);
++            snap.total++;snap.enabled+=+c.isEnabled();
++            if(owned){snap.forge+=+c.isEnabled();return;}
++            if(!c.isEnabled()){
++              if(c.shapeType()===6)snap.offMesh++;else snap.offOther++;
++            }
++          });
++        }
+         world.forEachRigidBody(b=>{
+           const p=pose(b),old=before.get(b.handle),moved=p.some((x,i)=>x!==old?.[i]);
+           const k=key(b)+(moved?"/changed":"/stationary");
+@@ -27,7 +38,7 @@ export function watchStreamSync(phys,canvas){
+         });
+         before.clear();
+       }
+-      if(n<=8||ms>=250)ground.steps.push({n,ms,colliders:world.colliders.len(),
++      if(n<=8||(n>=20&&n<=31)||ms>=250)ground.steps.push({n,ms,colliders:world.colliders.len(),
+         resident:canvas.__p0SealedRead?.().active??null});
+     }
+   };
+@@ -88,6 +99,7 @@ export function watchStreamSync(phys,canvas){
+     steps(){return counters.steps;},
+     // Read the real enabled bits without waking a cell just to count it.
+     census:world.forEachCollider.bind(world),
++    snapshotWorld:world.takeSnapshot.bind(world),
+     full(){
+       let total=0,active=0,sealed=0;
+       world.forEachCollider(c=>{
+diff --git a/tests/p0-timing.mjs b/tests/p0-timing.mjs
+index b76d96f7ba0ab67ead6a9ee57e9f93f7f33a33d5..0b4612a3ca71cbd913dc15cb60338e77345ac75e 100644
+--- a/tests/p0-timing.mjs
++++ b/tests/p0-timing.mjs
+@@ -28,17 +28,23 @@ for(const tag of tags){
+       continue;
+     }
+     const [name,site,q]=entry.split("/"),build=JSON.parse(read(name+".build.json"));
+-    if(["indexed-clean","sync-clean","samples-cover","samples-clean","fine-active","local-clean"].includes(name)){
++    if(["indexed-clean","sync-clean","samples-cover","samples-clean","fine-active","local-clean","solver-clean"].includes(name)){
+       const enabled=name!=="sync-clean";
+-      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples","fine-active":"fine","local-clean":"local"}[name]);
++      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples","fine-active":"fine","local-clean":"local","solver-clean":"solver"}[name]);
+       for(const state of [boot,after]){
+         const p=state.physical;
+         if(enabled){
+-          assert(p&&p.total===52211&&(["fine-active","local-clean"].includes(name)?p.cells>93:p.cells===93)&&p.pinned>2);
++          assert(p&&p.total===52211&&(["fine-active","local-clean","solver-clean"].includes(name)?p.cells>93:p.cells===93)&&p.pinned>2);
+           assert(p.active>=p.pinned&&p.active<p.total);
+           assert.equal(p.fallback,"");
+           assert.deepEqual(p.buffers,[true,true]);
+-          if(name==="local-clean"){
++          if(name==="solver-clean"){
++            const h=state.solver;
++            assert(h&&h.steps===p.steps&&h.bypass===0&&h.restored===h.steps);
++            assert.equal(h.remaining+h.activated+h.invalidated,h.indexed);
++            assert(h.masked>0&&h.masked<=h.peak&&h.peak<=h.indexed);
++          }
++          if(name==="local-clean"||name==="solver-clean"){
+             const ix=state.local;
+             assert.equal(ix.steps,p.steps);
+             assert.equal(ix.stepBuilds+ix.deferred,p.steps);
+@@ -73,7 +79,7 @@ for(const tag of tags){
+     assert(frames.length===s.n&&s.n>0&&s.elapsedMs>=perf.captureMs);
+     const steps=frames.reduce((n,f)=>n+f.steps,0);
+     for(const f of frames){
+-      assert(f.fixed===f.steps&&f.steps===f.solverCalls&&(name==="local-clean"?f.queryStepCalls>=0&&f.queryStepCalls<=f.steps:f.steps===f.queryStepCalls)&&f.draw>0&&f.tri>0&&f.colliders>0);
++      assert(f.fixed===f.steps&&f.steps===f.solverCalls&&(["local-clean","solver-clean"].includes(name)?f.queryStepCalls>=0&&f.queryStepCalls<=f.steps:f.steps===f.queryStepCalls)&&f.draw>0&&f.tri>0&&f.colliders>0);
+       assert(f.raf>0&&f.sim>=f.rapier-.01&&f.rapier>=f.solver+f.queryStep-.01);
+     }
+     for(const k of ["raf","frame","sim","rapier","solver","queryStep","queryOther","solverCalls","queryStepCalls","queryOtherCalls","render","draw","tri","colliders"]){
+@@ -82,7 +88,7 @@ for(const tag of tags){
+     const sum=k=>frames.reduce((n,f)=>n+f[k],0);
+     assert.equal(s.fps,1000*s.n/sum("raf"));
+     assert(steps>0);
+-    if(name==="local-clean"){
++    if(name==="local-clean"||name==="solver-clean"){
+       const b=boot.local,e=after.local;
+       const realSteps=e.steps-b.steps, builds=e.stepBuilds-b.stepBuilds;
+       assert(realSteps>=steps && builds>=sum("queryStepCalls"));
+@@ -100,11 +106,13 @@ for(const tag of tags){
+ }
+ const pairs=[];
+ const sealed=samples.some(s=>s.entry.startsWith("indexed-clean/"));
+-const local=samples.some(s=>s.entry.startsWith("local-clean/"));
++const solver=samples.some(s=>s.entry.startsWith("solver-clean/"));
++const local=!solver&&samples.some(s=>s.entry.startsWith("local-clean/"));
+ const fine=!local&&samples.some(s=>s.entry.startsWith("fine-active/"));
+ const single=!fine&&samples.some(s=>s.entry.startsWith("samples-clean/"));
+ if(local)assert(samples.every(s=>s.entry.startsWith("fine-active/")||s.entry.startsWith("local-clean/")));
+-const original=local?"fine-active/":fine?"samples-clean/":single?"samples-cover/":sealed?"sync-clean/":"original/";
++if(solver)assert(samples.every(s=>s.entry.startsWith("local-clean/")||s.entry.startsWith("solver-clean/")));
++const original=solver?"local-clean/":local?"fine-active/":fine?"samples-clean/":single?"samples-cover/":sealed?"sync-clean/":"original/";
+ if(fine)assert(samples.every(c=>c.entry.startsWith("fine-active/")||c.entry.startsWith(original)));
+ if(single)assert(samples.every(c=>c.entry.startsWith("samples-clean/")||c.entry.startsWith(original)));
+ if(sealed)assert(samples.every(c=>c.entry.startsWith("indexed-clean/")||c.entry.startsWith(original)));
+@@ -115,7 +123,7 @@ for(const x of samples.filter(c=>c.entry.startsWith(original))){
+   for(const k of ["gpu","res","owners","sealed","shaft"])assert.deepEqual(y.boot[k],x.boot[k]);
+   for(const k of ["resolution","dpr","renderScale"])assert.deepEqual(y.perf[k],x.perf[k]);
+   assert.deepEqual(y.perf.stats.colliders,x.perf.stats.colliders);
+-  if(local)for(const s of ["boot","after"]){
++  if(local||solver)for(const s of ["boot","after"]){
+     for(const k of ["total","active","pinned","live","cells","buffers","fallback"])
+       assert.deepEqual(y[s].physical[k],x[s].physical[k]);
+   }
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 224828302bbbf7cb321a822a764d0b913ee9bc61..444d6ff0f8cfbb85441f0b03032cd14ee7cb2c6c 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -51,7 +51,7 @@ try{
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+     try{
+       const fixedCapture=site==="home"&&mode==="settle"||
+-        ((mode==="settle"||mode==="audit")&&["restore","cover","samples","fine","local"].includes(meta.mode));
++        ((mode==="settle"||mode==="audit")&&["restore","cover","samples","fine","local","cost","solver"].includes(meta.mode));
+       await ctx.addInitScript(({old,url,fixedCapture})=>{
+         if(location.origin!==url)return;
+         if(!sessionStorage.getItem("p0-seeded")){
+@@ -95,7 +95,7 @@ try{
+         const j=k=>JSON.parse(d[k]??"null"),yard=j("m02UnifiedYard"),shaft=j("m02TideShaft");
+         return {ready:document.body.dataset.ready,loading:document.querySelector("#loading")?.textContent,
+           gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),res:[c.width,c.height],
+-          physical:c.__p0SealedRead?.()??null,local:c.__p0LocalRead?.()??null,sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
++          physical:c.__p0SealedRead?.()??null,local:c.__p0LocalRead?.()??null,solver:c.__p0SolverRead?.()??null,sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
+           shaft:{id:shaft?.id,noPublicRouting:shaft?.noPublicRouting,port:shaft?.closedPort,cap:shaft?.externalCap},
+           yard:{receiver:yard?.receiver,grant:yard?.routeGrant,deck:yard?.originalStation,player:yard?.dock?.player,grounded:yard?.grounded},station:d.m02Station,
+           board:d.m02CanBoard,jade:j("m02JadeMirror")?.authorized,player:d.m02AvatarCollider,feet:d.m02Feet};
+@@ -156,6 +156,10 @@ try{
+           await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
+           row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
+           const a=row.frame;flush();assert(!a.error,a.error);
++          if(meta.mode==="cost"){
++            row.cost=await page.evaluate(()=>document.querySelector("#world").__p0Cost);
++            assert(row.cost&&row.cost.results.length===7);flush();
++          }
+           if(a.checks?.census){
+             const shot=Buffer.from(await page.evaluate(()=>document.querySelector("#world").__p0FramePNG.split(",")[1]),"base64");
+             assert(shot.length>1800);
+@@ -234,7 +238,7 @@ try{
+           await page.waitForFunction(()=>!!document.querySelector("#ws-full-perf-raw").value,null,{timeout:35000});
+           row.perf=await page.evaluate(()=>JSON.parse(document.querySelector("#ws-full-perf-raw").value));flush();
+           assert.equal(row.perf.status,"complete");assert(row.perf.frames.length>0);
+-          assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&(meta.mode==="local"?f.queryStepCalls>=0&&f.queryStepCalls<=f.solverCalls:f.solverCalls===f.queryStepCalls)&&f.draw>0));
++          assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&(["local","solver"].includes(meta.mode)?f.queryStepCalls>=0&&f.queryStepCalls<=f.solverCalls:f.solverCalls===f.queryStepCalls)&&f.draw>0));
+         }
+         if(mode==="smoke"){
+           row.firstBoot=row.boot;const reloading=Date.now();
+@@ -242,7 +246,13 @@ try{
+           await ready();row.reloadMs=Date.now()-reloading;row.reloaded=await verifySave();
+         }
+         row.after=await state();row.oldAfter=await verifySave();
+-        if(meta.mode==="local")for(const s of [row.boot,row.after]){
++        if(["local","solver"].includes(meta.mode))for(const s of [row.boot,row.after]){
++          if(meta.mode==="solver"){
++            assert.equal(s.solver.steps,s.local.steps);
++            assert.equal(s.solver.steps,s.solver.bypass+s.solver.restored);
++            assert.equal(s.solver.indexed,s.solver.activated+s.solver.invalidated+s.solver.remaining);
++            assert(s.solver.masked>0&&s.solver.masked<=s.solver.indexed);
++          }
+           assert.equal(s.local.steps,s.physical.steps);
+           assert.equal(s.local.stepBuilds+s.local.deferred,s.physical.steps);
+           assert.equal(1+s.local.stepBuilds+s.local.explicit,s.physical.fullIndexes);

@@ -1,0 +1,8 @@
+{
+  "status": "HOLD",
+  "where": "Native synthetic baseline A before B, test order prior to correction",
+  "preimage": "c003403579c8fa6caf286a001c5d2e769402f54615d169bffed7ed08e4c904a7",
+  "command": "node tests/p0-sealed-native.mjs solver",
+  "stderr": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: 19 !== 20; check line 111, test line 299, baseline call line 342",
+  "boundary": "No benchmark result. The previous single-step 36m synthetic approach leaves a large kinematic velocity. Exercise new dynamic controls first. No assertion or safety threshold changed."
+}
