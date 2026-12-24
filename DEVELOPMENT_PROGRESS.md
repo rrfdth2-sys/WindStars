@@ -878,3 +878,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 · 默认翼力连续实录
 - [R23.2 触屏飞行](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/4fce4e0b218054060fed85d52d7153455c50c710/WindStars-Explore-R23.2-flight.mp4)已推送制品分支 4fce4e0。手动收翼落入镜月湖，上浮后转入划水。323 张连续帧，检查逐帧解码、时长与回下载摘要，详见 checks/c03-liyue-r23/logs/flight-r23p2.txt、video-r23p2.txt 和 download-flight-r23p2.txt。模拟时钟每秒 30 帧，未测安卓帧率。
 - 同一路径的 encode.sh 现支持 direct 标题，用于 R23.3 自动收翼入水、再次起飞的独立实录。恢复入口 tests/c03-field.mjs 的 POWER_ENTRY、FILM 参数。
+
+### C03 R23.3 · 默认翼力四方向连续绕飞
+- [实景](checks/c03-liyue-r23/tour-r23p3.jpg)及[轨迹、高度与翼力](checks/c03-liyue-r23/tour.png)来自一次 Web 触屏模拟。草原起降，经森林、山峰、栖灯谷，水平飞行 1,659.24 米，最高 Y 132.72 米。翼力耗尽 4 次，每次滑翔恢复后手动再振翼。落地水平误差 0.66 米，全程未换点。6,434 步的统计和 441 行采样在 checks/c03-liyue-r23/logs/tour-r23p3.txt 及同名 CSV。
+- 复现入口 tests/c03-field.mjs 的 TOUR=1 和 checks/c03-liyue-r23/plot.mjs。下一步逐点起降及同场五层往返。录像用模拟时钟，未测手机 GPU。

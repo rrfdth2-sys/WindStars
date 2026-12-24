@@ -29,6 +29,15 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - 既有 C02 运动与碰撞先解算位置、速度、转动、地面距离。角色依据这些数据前倾、屈膝、后掠双臂、转头与摆尾，剑鞘随气流转向。低顶收翼，转弯时压低内侧翼。平飞和俯冲的翼展样本分别约 4.60 和 2.29 米。[四档动画采样](logs/flight-route.txt)下复查 826 个固定物理步，沿用原控制轨迹。
 - 正常动力飞行的目标平速为 17 米/秒，向上 11 米/秒，俯冲 17 米/秒，实际速度受惯性和风影响。每秒消耗 5.4% 翼力，退出后每秒恢复 4.8%。翼力用尽或高度超过 145 米时结束动力飞行，空中进入滑翔。4 秒后可再次按翼键，需要翼力高于 15%。
 
+## R23.3 连续绕飞
+
+![全图实际飞行的路线、高度和翼力](tour.png)
+
+从风语草原向西起飞，沿银月森林北上，越过星落山峰，向南飞到栖灯谷，再折回草原。一次起降，未打开试验面板、传送或读档。默认翼力耗尽 4 次，自动进入滑翔，恢复后由触屏按翼键重新振翼。最后在草原上方主动滑翔一次，收翼着陆。图中编号标出了重新振翼的位置。
+
+- 水平航程 1,659.24 米，最高世界坐标 Y 为 132.72 米。6,434 个 60 Hz 物理步合计 107.23 秒，最大单步位移 0.404 米。落地位置和起点的水平距离为 0.66 米。
+- [沿途 10 个实景](tour-r23p3.jpg) · [原始读数与全程统计](logs/tour-r23p3.txt) · [441 个采样点](logs/tour-r23p3.csv) · [矢量轨迹](tour.svg)。每 15 步记录一次，模式变化时额外采样。里程和最大值由每一步实时统计，沿途只在指定节点绘图。此路线覆盖地表上空和高空，地下路线另测。
+
 ## R23.3 实测
 
 ![飞越草原后直接入湖、潜泳悬停并重新起飞的原游戏画面](powered-r23p3.jpg)
@@ -78,6 +87,8 @@ node tests/c03-wing-water.mjs
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 OUT=v03-shots/entry node tests/c03-field.mjs
 node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.3
 WS_NAV_TIMEOUT=300000 TOUR=1 OUT=v03-shots/tour node tests/c03-field.mjs
+node checks/c03-liyue-r23/plot.mjs v03-shots/tour/tour.csv v03-shots/tour.svg
+node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.3
 WS_NAV_TIMEOUT=300000 SPOTS=1 DEVICES=1 ALTITUDE=1 OUT=v03-shots/altitude node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 PANEL=1 FAST=1 node tests/c03-field.mjs
