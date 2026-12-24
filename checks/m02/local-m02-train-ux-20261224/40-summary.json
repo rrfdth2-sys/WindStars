@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "scope": "exact builds, Q1 single viewpoint, movement, interlocks and synthetic keys",
+  "measurements": [
+    {
+      "mode": "memo",
+      "frames": 54,
+      "fps": 5.415325370799362,
+      "raf": {
+        "p50": 184.20000000000437,
+        "p95": 217.29999999999563
+      },
+      "meanSim": 104.34629629635148,
+      "meanStep": 73.19814814461603,
+      "meanOther": 31.148148151735455,
+      "meanSolver": 70.4222222202354,
+      "meanRender": 51.56666666628034,
+      "draw": {
+        "p50": 6555,
+        "p95": 6567
+      },
+      "tri": {
+        "p50": 5169588,
+        "p95": 5171090
+      },
+      "physicalSteps": 324
+    },
+    {
+      "mode": "d19",
+      "frames": 61,
+      "fps": 6.152170405034696,
+      "raf": {
+        "p50": 162.70000000000073,
+        "p95": 190
+      },
+      "meanSim": 87.43114753971335,
+      "meanStep": 56.20655737670719,
+      "meanOther": 31.224590163006162,
+      "meanSolver": 52.20327869082084,
+      "meanRender": 49.652459014146054,
+      "draw": {
+        "p50": 6556,
+        "p95": 6572
+      },
+      "tri": {
+        "p50": 5169732,
+        "p95": 5171752
+      },
+      "physicalSteps": 366
+    }
+  ],
+  "primary": {
+    "frame": {
+      "fixed": 24,
+      "res": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "error": 0,
+      "player": [
+        -0.00007939890201669186,
+        18.298149719238282,
+        114.99958801269531
+      ],
+      "nonempty": true,
+      "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+    },
+    "decoded": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf",
+    "bytes": 1566823,
+    "pngSHA256": "1ddf5789ce7a618cf84b97207c9f26db4f03d8afc0b93cba504138462ff1ab6d"
+  },
+  "matched": {
+    "maxXYZm": 0.0006478827371718749,
+    "samples": 17,
+    "pairs": [
+      {
+        "n": 15,
+        "elapsed": 3040.4000000000015,
+        "p50": 193.1999999999971,
+        "p95": 264.90000000000146
+      },
+      {
+        "n": 15,
+        "elapsed": 3343.9000000000015,
+        "p50": 205.39999999999418,
+        "p95": 319.20000000000437
+      }
+    ]
+  },
+  "motion": [
+    {
+      "mode": "memo",
+      "n": 20,
+      "startIndex": 1,
+      "turn": 6,
+      "stop": 21,
+      "elapsed": 3954.800000000003,
+      "fps": 5.0571457469404235,
+      "p50": 187.60000000000582,
+      "p95": 235.5,
+      "minX": -1.1418285369873047,
+      "maxX": 3.028122901916504,
+      "airborne": 5,
+      "east": [
+        3.021322250366211,
+        18.27589096069336,
+        114.95925903320312
+      ],
+      "west": [
+        -0.881072461605072,
+        18.928549423217774,
+        114.92462158203125
+      ],
+      "settled": [
+        -1.1415358781814575,
+        19.209250106811524,
+        114.92462158203125
+      ],
+      "solver": null
+    },
+    {
+      "mode": "d19",
+      "n": 19,
+      "startIndex": 1,
+      "turn": 6,
+      "stop": 20,
+      "elapsed": 4166.800000000003,
+      "fps": 4.559854084669287,
+      "p50": 205.90000000000146,
+      "p95": 319.20000000000437,
+      "minX": -1.1423002481460571,
+      "maxX": 3.028113842010498,
+      "airborne": 5,
+      "east": [
+        3.0213444232940674,
+        18.27573455810547,
+        114.95866394042969
+      ],
+      "west": [
+        -0.8810468912124634,
+        18.928585662841797,
+        114.92449951171875
+      ],
+      "settled": [
+        -1.14201021194458,
+        19.209326400756837,
+        114.92450714111328
+      ],
+      "solver": {
+        "indexed": 9580,
+        "mesh": 6668,
+        "shallow": 2912,
+        "tiles": 2577,
+        "activated": 3387,
+        "invalidated": 0,
+        "steps": 780,
+        "bypass": 0,
+        "masked": 6193,
+        "peak": 6193,
+        "restored": 780,
+        "scans": 1104334,
+        "visits": 27479,
+        "remaining": 6193,
+        "unvisited": 2282
+      }
+    }
+  ],
+  "rail": {
+    "unchangedKeys": 8,
+    "parking": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957",
+    "mine": "m02.ridge-tide.exchange.car.mine",
+    "xyz": [
+      -62.79714780594309,
+      30.46589663921701,
+      -218.09337695705437
+    ],
+    "summonMetres": 16.886921427193272,
+    "serialBeforeReload": 6.98e-321,
+    "receiver": {
+      "closed": true,
+      "donorMounted": false,
+      "bufferEnabled": true,
+      "bufferSolid": true,
+      "authority": false
+    }
+  },
+  "stableZip": "9bb9dc4d0ed713bdef5f7495d2630bed9e27101de6ee12e90fb58dd259a8fa6f",
+  "performance": "HOLD",
+  "promotion": false,
+  "android": "NOT RUN"
+}
