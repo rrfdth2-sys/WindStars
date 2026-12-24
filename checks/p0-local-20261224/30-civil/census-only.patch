@@ -1,0 +1,90 @@
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+index dfe2670..8cc93c8 100644
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -1,6 +1,7 @@
+ // Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
+ // Outside that call the original colliders remain enabled for every query,
+ // controller, ownership read, interlock and save. Never use the camera.
++import {installCensus} from "./p0-census";
+ import R from "@dimforge/rapier3d-compat";
+ 
+ type Span = [number,number,number,number,number,number];
+@@ -42,6 +43,7 @@ function bounds(c:R.Collider): Span | null {
+ }
+ 
+ export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++  const sample=import.meta.env.VITE_WS_PRIVATE_P0_CENSUS30==="1"?installCensus(canvas,w,sealed):undefined;
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+   const set=raw.coSetEnabled.bind(raw);
+@@ -110,6 +112,7 @@ export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:Re
+       let i=0;
+       try{
+         for(;i<handles.length;i++)set(handles[i],false);
++        if(sample?.pending)sample.observe(stats.steps,stats.masked);
+         solve();
+       }finally{
+         while(i>0)set(handles[--i],true);
+diff --git a/src/world/p0-census.ts b/src/world/p0-census.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-census.ts
+@@ -0,0 +1,57 @@
++// Measurement-only one-shot. Requested after timing, after the existing
++// region masks, before the real solver. Never enable, move or edit a shape.
++import R from "@dimforge/rapier3d-compat";
++import {depthRegion} from "./strata";
++import {Vector3,Quaternion} from "three";
++
++export function installCensus(canvas:HTMLCanvasElement,w:R.World,forge:ReadonlyMap<number,unknown>){
++ const snap={
++  pending:false, result:null as unknown,
++  observe(step:number,masked:number){
++   snap.pending=false;
++   const buckets:Record<string,{all:number;enabled:number;types:Record<string,[number,number]>}>={};
++   function add(key:string,type:string,on:boolean){
++    const b=buckets[key]??={all:0,enabled:0,types:{}};
++    const d=b.types[type]??=[0,0];d[0]++;b.all++;
++    if(on){d[1]++;b.enabled++}
++   }
++   w.colliders.getAll().forEach(c=>{
++    const on=c.isEnabled(),t=c.shapeType();
++    if(forge.has(c.handle)){
++     let tag="shared";
++     if(t===R.ShapeType.Cuboid){
++      const {x,y,z}=c.halfExtents();
++      tag=y>1.79?"wall":y>1.59?"stop":z>2.82?"footing":z>2.73?"roadbed":z>2.54?"roof":
++       z>1.16?"cap":z>.9?"endBed":z>.85?"sleeper":z>.099?"endPlate":
++       x<.02?"endBolt":Math.abs(y-.016)<.0001?"railHead":"endWebBase";
++     }
++     add("forge",tag,on);return;
++    }
++    const body=c.parent();
++    const type=(body?.isDynamic()?"dynamic":body?.isKinematic()?"kinematic":c.isSensor()?"sensor":"fixed")+
++     (t===R.ShapeType.TriMesh?".mesh":t===R.ShapeType.Cuboid?".box":t===R.ShapeType.HeightField?".terrain":".other");
++    add("outsideForge",type,on);
++    const origin=c.translation(),p=new Vector3(origin.x,origin.y,origin.z);
++    if(t===R.ShapeType.TriMesh){
++     const v=c.vertices();if(!v?.length){add("unknown",type,on);return}
++     let x=Infinity,y=Infinity,z=Infinity,X=-Infinity,Y=-Infinity,Z=-Infinity;
++     for(let i=0;i<v.length;i+=3){
++      x=Math.min(x,v[i]);y=Math.min(y,v[i+1]);z=Math.min(z,v[i+2]);
++      X=Math.max(X,v[i]);Y=Math.max(Y,v[i+1]);Z=Math.max(Z,v[i+2]);
++     }
++     const q=c.rotation();p.add(new Vector3((x+X)/2,(y+Y)/2,(z+Z)/2).applyQuaternion(new Quaternion(q.x,q.y,q.z,q.w)));
++    }
++    const layer=depthRegion(p);
++    if(layer==="L-1"||layer==="L-2")add(layer,type,on);
++    if(p.y<0)add("centreBelowZero",type,on);
++    if(Math.hypot(p.x+90.02,p.y+25.586,p.z+198.24)<=24)add("tide24",type,on);
++   });
++   snap.result={step,masked,buckets};
++  }
++ };
++ Object.defineProperty(canvas,"__p30Census",{value:(start=false)=>{
++  if(start&&!snap.result)snap.pending=true;
++  return snap.result;
++ }});
++ return snap;
++}

@@ -1,0 +1,126 @@
+diff --git a/studio/forge/m02-underground-batch.ts b/studio/forge/m02-underground-batch.ts
+index 6756e63..86cf7dd 100644
+--- a/studio/forge/m02-underground-batch.ts
++++ b/studio/forge/m02-underground-batch.ts
+@@ -1,4 +1,6 @@
+ import * as T from "three";
++import {civilRuns} from "./p0-civil-runs";
++import {civilEnabled,civilCount} from "../../src/world/p0-bend-window";
+ import {northBend} from "./p0-north-bend";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "../../src/cartography/rail-line";
+@@ -78,7 +80,18 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+  const at=(s:number,x:number,y:number,size:RailVec,color:number)=>{
+    const f=railFrame(lane.at(s));return stamp(f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y),f.q,size,color);
+  };
+- for(const r of regions){
++ if(pilot&&civilEnabled){
++  // Preserve the exact six visual box streams; only the collision emitter changes.
++  let count=0;
++  civilRuns(lane,regions,draw,({p,q,size},kind)=>{
++   const c=phys.world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
++    .setRotation(q).setTranslation(p.x,p.y,p.z));
++   if(kind===0)footing.add(c.handle);
++   if(kind===1)roadbed.add(c.handle);
++   count++;
++  });
++  if(count!==civilCount)throw Error("Private civil source drift");
++ }else for(const r of regions){
+   const n=Math.ceil((r.s1-r.s0)/.35),ds=(r.s1-r.s0)/n;
+   for(let i=0;i<n;i++){
+    const s=r.s0+(i+.5)*ds;
+diff --git a/src/world/p0-bend-window.ts b/src/world/p0-bend-window.ts
+index 54bb652..5d045cf 100644
+--- a/src/world/p0-bend-window.ts
++++ b/src/world/p0-bend-window.ts
+@@ -13,4 +13,8 @@ export const forgeBend = Object.freeze(ordinary ? {
+   edges:extend ? 5 : 3, meshes:extend ? 112 : 47,
+   boxes:extend ? 3896 : 1948, bolts:extend ? 1288 : 644, kept:extend ? 1406 : 703,
+ });
+-export const forgeBendStock = 52211 - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes;
++// Pinned to the two original engineering packages only. Keep old trial
++// and solid layouts if the ordinary-edge prerequisite is not enabled.
++export const civilEnabled=ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_CIVIL==="1";
++export const civilCount=3528;
++export const forgeBendStock = 52211 - (civilEnabled ? 17874-civilCount : 0) - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes;
+diff --git a/studio/forge/p0-civil-runs.ts b/studio/forge/p0-civil-runs.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-civil-runs.ts
+@@ -0,0 +1,76 @@
++// Private, fixed civil works only. The steel, sleepers, end stops and
++// operating services never pass through this generator.
++import * as T from "three";
++import {railFrame} from "../../src/cartography/rail-volume";
++import type {RailLine,RailVec} from "../../src/cartography/rail-line";
++
++type Lane=RailLine["routes"]["main"];
++type Box={p:T.Vector3;q:T.Quaternion;size:RailVec};
++type Part=Box & {s:number;edge:number};
++type Region={s0:number;s1:number};
++type Draw=(p:T.Vector3,q:T.Quaternion,size:RailVec,color:number)=>void;
++export const civilKinds=["footing","roadbed","cap","wallLeft","wallRight","roof"] as const;
++
++// Fit the complete oriented source boxes into one solid in the mid-frame.
++// Bound excess thickness in both transverse directions. Shorten on curves
++// instead of bridging the bend or shaving the original walkable surface.
++function fit(row:Part[],i:number,n:number):Box|undefined {
++ const a=row[i],b=row[i+n-1];
++ if(n===1)return a;
++ const p=a.p.clone().lerp(b.p,.5),q=a.q.clone().slerp(b.q,.5),inv=q.clone().invert();
++ const lo=new T.Vector3(Infinity,Infinity,Infinity),hi=new T.Vector3(-Infinity,-Infinity,-Infinity);
++ const c=new T.Vector3(),r=new T.Vector3(),rot=new T.Matrix4(),rel=new T.Quaternion();
++ for(let j=i;j<i+n;j++){
++  const part=row[j];
++  const m=rot.makeRotationFromQuaternion(rel.copy(inv).multiply(part.q)).elements;
++  const [x,y,z]=part.size;
++  const span=(k:number)=>(Math.abs(m[k])*x+Math.abs(m[k+4])*y+Math.abs(m[k+8])*z)/2;
++  c.copy(part.p).sub(p).applyQuaternion(inv);
++  r.set(span(0),span(1),span(2));
++  lo.min(c.sub(r));hi.max(c.addScaledVector(r,2));
++ }
++ const d=hi.clone().sub(lo).addScalar(.001);
++ if(d.y-a.size[1]>.035||d.z-a.size[2]>.055)return;
++ return {p:p.add(lo.lerp(hi,.5).applyQuaternion(q)),q,size:[d.x,d.y,d.z]};
++}
++
++export function civilRuns(lane:Lane,regions:readonly Region[],draw:Draw,
++ install:(b:Box,kind:number,source:readonly Part[],first:number,count:number)=>void){
++ // Never span a work-package seam, a source-edge joint, or either original
++ // 16 m terminal safety neighborhood. Bounds for activation use the whole OBB.
++ const protectedEnd=(s:number)=>s<16.5||s>lane.lengthM-16.5;
++ let edge=0;
++ for(const r of regions){
++  const rows:Part[][]=civilKinds.map(()=>[]);
++  const n=Math.ceil((r.s1-r.s0)/.35),ds=(r.s1-r.s0)/n;
++  for(let i=0;i<n;i++){
++   const s=r.s0+(i+.5)*ds;
++   while(edge+1<lane.edges.length&&s>=lane.edges[edge].s1)edge++;
++   const f=railFrame(lane.at(s));
++   function part(k:number,x:number,y:number,size:RailVec,color:number){
++    const p=f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y);
++    draw(p,f.q,size,color);
++    rows[k].push({p,q:f.q,size,s,edge});
++   }
++   part(0,0,-1.42,[ds+.13,.55,5.65],0x454951);
++   part(1,0,-.78,[ds+.14,.96,5.48],0x4c5256);
++   part(2,0,-.372,[ds+.14,.13,2.35],0x61594d);
++   part(3,-2.40,1.40,[ds+.25,3.60,.49],0x485050);
++   part(4, 2.40,1.40,[ds+.25,3.60,.49],0x485050);
++   part(5,0,3.58,[ds+.28,.58,5.10],0x40494b);
++  }
++  rows.forEach((row,k)=>{
++   for(let i=0;i<n;){
++    let count=1;
++    if(!protectedEnd(row[i].s)){
++     while(count<9&&i+count<n&&row[i+count].edge===row[i].edge&&!protectedEnd(row[i+count].s))count++;
++    }
++    let solid=fit(row,i,count);
++    while(!solid&&count>1)solid=fit(row,i,--count);
++    if(!solid)throw Error("Missing civil envelope");
++    install(solid,k,row,i,count);
++    i+=count;
++   }
++  });
++ }
++}

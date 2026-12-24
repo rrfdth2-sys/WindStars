@@ -1,0 +1,91 @@
+{
+  "stage": "P0-30",
+  "parent": "e57932eda46cde8cb05f0b8d47ab6274d7ca0f50",
+  "repository": "rrfdth2-sys/WindStars",
+  "branch": "feature/local-p0-region-performance-20261224",
+  "base": "P0-29 Windows full-map E21 private host plus published runtime patches",
+  "default": "OFF",
+  "optIn": "VITE_WS_PRIVATE_P0_FORGE_CIVIL=1",
+  "needs": "P0-29 ordinary edges",
+  "runtimeChanges": {
+    "studio/forge/m02-underground-batch.ts": {
+      "before": "7decaf98e61756a7af2366072a3ea32dcecda5ba0d57604ba76814350e4c3bfa",
+      "after": "1a1e9b7e2fcaa30eea26409896e083f307cb15928b4ad97b90226ea65a105ad0"
+    },
+    "src/world/p0-bend-window.ts": {
+      "before": "6b9d0f9d2ad20f8f19a6970d1a77fd68919865be7d11c3817e6bb44bbb58764c",
+      "after": "57641058edf27e81c33519eecfc63c4ad920be506a23331a2664b0810b19dd8d"
+    },
+    "studio/forge/p0-civil-runs.ts": {
+      "before": null,
+      "after": "853036d90effc6756a1d47cc60f0e2dea76f149e90ef663de368f755689f3f7d"
+    }
+  },
+  "submitted": "runtime-from-29.patch ONLY for private integration",
+  "runtimeReview": "PATCH FORWARD PASS / AFTER SHA PASS / REVERSE CHECK PASS / TSC PASS",
+  "kept": {
+    "src/main.ts": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/cartography/rail-cart.ts": "4add678a3ead3f57b889874e7fab56fe82e64c86b923a5e21696f2f0f5027ae7",
+    "src/cartography/m02-world-ride.ts": "1695e4b6a21340d8b39bbc06b1f9138d7b4a41d9f9247c4e999ebda111ef0bae",
+    "src/cartography/rail-fixed-track.ts": "869da0038e74900a03f7063fa4ba4fba22f2fc269da37c56e3c233525ac644e9",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda"
+  },
+  "control": "ordinary",
+  "candidate": "civil",
+  "gameplay": "Tide Hall stationary boarding and exit PASS. Meadow transient ground HOLD. Sealed service NOT RUN. Release HOLD.",
+  "firstObserver": "HOLD forEachCollider after timing and functional checks. Never use its census or final activation as a normal count.",
+  "testOnly": {
+    "src/world/solver-regions.ts": {
+      "before": "4cf65f8ea2d4732e2a352690c5e10e4eedda6dd728d8fe31676e14ab56842ccc",
+      "after": "65989921e3452679b422c2956fa4170e80aab5e3e711693322fdf2ae547b137f"
+    },
+    "src/world/p0-census.ts": {
+      "before": null,
+      "after": "bd6b83791008a590cc922f636dbcdb849c9be296522d1154dd8628a253bbf927"
+    }
+  },
+  "countValidation": "PASS on two untimed fresh boots. The marker stayed unchanged through 12 steps.",
+  "raw": {
+    "first": "2e6225dbd829d449c3424ba2e5996ab99886ac2978c0d31b447523603ce77079",
+    "corrected": "35068a64c30e06da8f660c5d9edae39130c917c8d2c92eb0c8e0ab4d243b2d6e",
+    "losslessCaseReconstruction": "PASS",
+    "browser": "159.0.4402.78",
+    "when": "2026-12-24T15:48:43.037Z",
+    "android": "NOT RUN"
+  },
+  "files": {
+    "29-ordinary.json": "7fa07bfb214477283c5b0b178f2fcdcb25376d46a9bd22aaa4316bd47252a376",
+    "30-civil.json": "2c6ad5ede500cc13885c6504f8b6c53a3dce98678db390c08ce2627db6095e9f",
+    "30-plan.json": "e9af25ad2e8bacf5e511bc38b796be5858a5df2b74eba872389db7ea6987c5d1",
+    "README.zh-CN.md": "9de28e6f9e5f9552b0edb794ddfb42a6dd0e4d46827996d8f450ce0b2b31149c",
+    "build.mjs": "9ea7930daf9eb8769ade4aae0891351803f0d8b2478f0d23a05271433140e187",
+    "census-only.patch": "6a76aa79ad7534c6953665078688d0359c11668ceb294818e6082ebb3acf0fa0",
+    "civil.build.json": "09ef033df0982d32f2a00305021cfdeda7f443c47e21f97f39f0a80d8f8b39d4",
+    "driver.mjs": "62abebf75622db909198e1b5c1375bef22a2a43399fe5e202a7caf11867343e3",
+    "initial-observer-HOLD.patch": "cdfc0f6cf95b37da0fc6c657bdb8133b8f9cd8bae60d4836cda37fd94d0a38f0",
+    "measure.mjs": "4d9e3f49e4fb241c1b74d77b01f5e55ed14f346d04b72cc52e37bc1aa304ab80",
+    "nonintrusive.json": "943ae0842a61f8609882bbcbab38c19a539df0422b50a79893778784ca785def",
+    "ordinary.build.json": "619bd5e30185fd1684c1fb680033e43ff7ee4eb36d51d35d5c61233d1565393b",
+    "p0-30-lib.mjs": "14edd84066c38363df6120fae2e93e2800d2dae9a6406677f11f356491704857",
+    "p0-30-pass.mjs": "526a9ba3be22d9bce7fdaab4d4374b98609ee6d60e7b9bad894cef57e8f38169",
+    "p0-30-survey.mjs": "cbb40d8fe2e588e64acc21909aedd580380763b75ff19b680cea9d3299a6adf5",
+    "probe-build.mjs": "53dd03d0ec756d14b9289244bd4e2926ed971e22e7c19af2b842a02efd64a329",
+    "probe-civil.build.json": "7aa02d09e8daf0a6764e827ed32976ac3adad9b30e88068443575c9d6eab82b8",
+    "probe-driver.mjs": "0a0f28551bcb6b28a0e8f51293cc552fa7aab2d75713cd5d57489e3b3e40cd49",
+    "probe-ordinary.build.json": "2238a9caa9c4331aa9b268549c1872c7071b57ec10d695a9f3371e5e27caee55",
+    "probe.mjs": "740056044c3228970144ddb6873aba46115737ad56cdb6d4a882fa75c33cb56c",
+    "review.mjs": "1cac55e0f6ea8a4fe8cf0a36a45974379cca90d54c738cf2bde8f27cc7d2cda4",
+    "runtime-from-29.patch": "5a057a153b031d31910f62716b298d0f99685ffd773fd84201c64dddb648751a",
+    "summary.json": "832245c8fd6972ac4b5202a37d6bc1b8a442df3d6cbe1df0561c28478c408a79",
+    "web-civil-meadow.json": "6c17f62b03b8934c9c0192fc6488bc533bd964f59070171c0a69c31e823ec37d",
+    "web-civil-tide.json": "3d3257332966838ae571b5b3c2270a2b894bbf2001c99166627bceee6a16ef01",
+    "web-ordinary-meadow.json": "21a9010cfb4dc4afc8ae1c8719d323cb641ce832de4e0d8369af78c5ebe6a618",
+    "web-ordinary-tide.json": "e7b868d910a2036523a393edcbc7915206f70ad42d836a9a5a2b240c0b4c1bd0",
+    "web.json": "c184e215f08d682a796ff626c24a9e9e0eb72488dc237cd2c112fb1501c23938"
+  }
+}
