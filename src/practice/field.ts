@@ -31,14 +31,17 @@ const starts: readonly Start[] = [
   ["bluff", "草坡石台", "L0", "翻越与蹬离", 28.31, 103.84, undefined, Math.PI],
   ["shore", "镜月湖畔", "L0", "奔跑入水", 68, 44, undefined, -1.27],
   ["spirit", "风岸守卫", "L0", "上挑与追斩", 36, 81],
-  ["gate", "银月门", "L0", "矿道入口", -144, -20],
-  ["prism", "折光大矿厅", "L-1", "低顶与收翼", -113, -91, -9.7, -east],
+  // Start on the open path south of the overhanging cherry canopy, and
+  // on the east rail looking into the atrium, clear of its hanging crystal.
+  ["gate", "银月门", "L0", "向前靠近月门", -144, -13],
+  ["prism", "折光大矿厅", "L-1", "低顶与收翼", -108, -91, -9.7, -east],
   ["river", "琉璃暗河", "L-2", "向前潜过石幕", -84, -160, -26],
   ["spring", "星泉密殿", "L-2", "地下回廊", -144, -200, -26, east],
-  ["lift", "听云索道", "L+1", "换乘升降台", 145, -140, 78.3],
+  // Look along the deck between the two stations, not through the beam.
+  ["lift", "听云索道", "L+1", "左侧换乘升降台", 145, -140, 78.3, east],
   ["garden", "流芳花园", "L+2", "悬桥与滑翔", 152.5, -132, 112, east],
   ["pier", "观澜天台", "L+2", "云舟码头", 196, -139.25, 112],
-  ["spire", "浮光观星岛", "L+2", "高空俯冲", 207, -178, 122, -east],
+  ["spire", "浮光观星岛", "L+2", "高空俯冲", 207, -178.84, 122, -east],
 ];
 
 export function exploration(

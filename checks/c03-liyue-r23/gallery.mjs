@@ -37,6 +37,18 @@ const plans = {
     ["lift-pier", "L+2   观澜天台"],
     ["lift-spire", "L+2   浮光观星岛"],
   ],
+  framing: [
+    "四处起飞视线对照",
+    "左 R23.4   /   右 R23.5   ·   相同触屏操作",
+    ["lift-gate", "银月门   ·   树冠遮挡"],
+    ["lift-gate", "银月门   ·   从林道起飞"],
+    ["lift-prism", "折光大矿厅   ·   悬晶遮挡"],
+    ["lift-prism", "折光大矿厅   ·   从东侧起飞"],
+    ["lift-lift", "听云索道   ·   横梁挡住视线"],
+    ["lift-lift", "听云索道   ·   沿站台看向东侧"],
+    ["lift-spire", "浮光观星岛   ·   树叶遮挡"],
+    ["lift-spire", "浮光观星岛   ·   避开近处树叶"],
+  ],
   barrel: [
     "木桶占位时的草原试验",
     "触屏操作   /   备用落点与锁定连击",
@@ -178,7 +190,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs liftoff|vertical|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
+  "node gallery.mjs liftoff|vertical|framing|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -209,13 +221,15 @@ filters.push(
   text(
     "WindStars    /    " +
       (process.argv[5] ??
-        (["liftoff", "vertical", "barrel"].includes(kind)
-          ? "R23.4"
-          : ["altitude", "offline"].includes(kind)
-            ? "R23.1"
-            : ["high", "transfer", "powered", "tour"].includes(kind)
-              ? "R23.3"
-              : "R23")),
+        (kind === "framing"
+          ? "R23.5"
+          : ["liftoff", "vertical", "barrel"].includes(kind)
+            ? "R23.4"
+            : ["altitude", "offline"].includes(kind)
+              ? "R23.1"
+              : ["high", "transfer", "powered", "tour"].includes(kind)
+                ? "R23.3"
+                : "R23")),
     24,
     26,
     35,
@@ -227,7 +241,9 @@ filters.push(
 
 const tmp = mkdtempSync(resolve(tmpdir(), "c03-footage-"));
 const manifest = resolve(tmp, "gallery.ffconcat");
-const compare = ["water", "arrivals", "high", "transfer"].includes(kind);
+const compare = ["water", "arrivals", "high", "transfer", "framing"].includes(
+  kind,
+);
 const converted = [];
 try {
   const files = frames.map(([key], i) => {

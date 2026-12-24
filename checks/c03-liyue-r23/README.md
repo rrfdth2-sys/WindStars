@@ -31,6 +31,14 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - 既有 C02 运动与碰撞先解算位置、速度、转动、地面距离。角色依据这些数据前倾、屈膝、后掠双臂、转头与摆尾，剑鞘随气流转向。低顶收翼，转弯时压低内侧翼。平飞和俯冲的翼展样本分别约 4.60 和 2.29 米。[四档动画采样](logs/flight-route.txt)下复查 826 个固定物理步，沿用原控制轨迹。
 - 正常动力飞行的目标平速为 17 米/秒，向上 11 米/秒，俯冲 17 米/秒，实际速度受惯性和风影响。每秒消耗 5.4% 翼力，退出后每秒恢复 4.8%。翼力用尽或高度超过 145 米时结束动力飞行，空中进入滑翔。4 秒后可再次按翼键，需要翼力高于 15%。
 
+## R23.5 起飞视线
+
+![四个起点相同触屏操作下的原始游戏画面对照](framing-r23p5.jpg)
+
+- [调整前](logs/sight-before.txt)与[调整后](logs/sight-r23p5.txt)各检查四个地点。每处站立、起飞、上升和滑翔时从镜头向眼、胸和骨盆检查场景网格，包含实例化树叶。16 个时刻中任意一条视线受阻的次数从 7 降到 0。截图在相同操作步取样，游戏内时刻随路线次序略有不同。
+- 银月门改在南侧林道出发，沿路向前走几步再交互。折光大矿厅改在悬晶以东 5 米处。听云索道朝东看，升降台在左侧。观星岛出发点向北移 0.84 米。只改快捷起点和初始朝向，保留树冠、矿厅悬晶、横梁、路标和原有碰撞。
+- [首轮复查](logs/arrivals-approach.txt)。16 个落点、键盘及模拟标准手柄、124 米坠剑通过。[首轮画面](altitude-approach.jpg)中贴顶时镜头仍有问题。最后一格可见人物消失，早期测试只测了角尖、翼面和洞顶的距离。
+
 ## R23.4 逐点起降与移动物件
 
 - 从草原短时滑翔落地后马上选「草原灵体」，一个木桶会滚到原起点。[R23.3 失败记录](logs/liftoff-before.txt)与[物件位置、旧落点及周围站立检查](logs/arrival-cause-r23p3.txt)记录了该时刻。原落点仍会被拒绝。
@@ -100,6 +108,9 @@ npm ci
 npm run build:c03-world
 node tests/c03-apk-entry.mjs
 node tests/c03-wing-water.mjs
+WS_NAV_TIMEOUT=300000 FRAMING=1 OUT=v03-shots/framing node tests/c03-field.mjs
+# 比较用的旧截图来自 R23.4 的 LIFTOFF=1 运行，单独存到 v03-shots/old-lift
+node checks/c03-liyue-r23/gallery.mjs framing v03-shots/framing v03-shots/compare.jpg R23.5 v03-shots/old-lift
 WS_NAV_TIMEOUT=300000 LIFTOFF=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 LIFTOFF=1 OUT=v03-shots/lift node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 BARREL=1 OUT=v03-shots/barrel node tests/c03-field.mjs

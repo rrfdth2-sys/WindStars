@@ -1,0 +1,80 @@
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+sight gate ground {"from":[-144,10.71,-13.82],"blocked":{}}
+sight gate launch {"from":[-144.01,11.94,-13.82],"blocked":{}}
+sight gate rise {"from":[-144.1,14.9,-13.82],"blocked":{"eyes":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",2.19],"chest":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",2.16],"pelvis":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",2.13]}}
+sight gate glide {"from":[-144.18,15.85,-14.33],"blocked":{"eyes":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",1.66],"chest":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",1.74],"pelvis":["cc0/TwistedTree_1/TwistedTree_1/-4/-1/0","Leaves_TwistedTree","BufferGeometry",1.78]}}
+trial gate 银月门 {"minWing":0.9694,"peak":7.7142,"maxStep":0.2018,"modes":["hover","glide","folded"],"ticks":180,"up":true,"glide":true,"land":true,"dxz":1.4726,"dy":0,"layer":"L0","remaining":1.5833}
+sight prism ground {"from":[-110.21,-7.81,-91],"blocked":{}}
+sight prism launch {"from":[-110.21,-6.57,-91],"blocked":{}}
+sight prism rise {"from":[-110.17,-3.61,-91],"blocked":{"eyes":["","","OctahedronGeometry",2.19],"chest":["","","OctahedronGeometry",2.19],"pelvis":["","","OctahedronGeometry",2.3]}}
+sight prism glide {"from":[-110.68,-2.66,-91],"blocked":{"eyes":["","","TorusGeometry",0.05],"chest":["","","TorusGeometry",0.04],"pelvis":["","","TorusGeometry",0.04]}}
+trial prism 折光大矿厅 {"minWing":0.9694,"peak":7.7097,"maxStep":0.2019,"modes":["hover","glide","folded"],"ticks":180,"up":true,"glide":true,"land":true,"dxz":1.4126,"dy":0,"layer":"L-1","remaining":1.5833}
+sight lift ground {"from":[145,80.71,-133.82],"blocked":{}}
+sight lift launch {"from":[145.02,81.94,-133.82],"blocked":{}}
+sight lift rise {"from":[145.16,84.9,-133.82],"blocked":{"eyes":["","","BufferGeometry",3.87],"chest":["","","BufferGeometry",3.92]}}
+sight lift glide {"from":[144.81,85.85,-133.82],"blocked":{"chest":["","","BufferGeometry",4.06],"pelvis":["","","BufferGeometry",3.94]}}
+trial lift 听云索道 {"minWing":0.9694,"peak":7.7519,"maxStep":0.2038,"modes":["hover","glide","folded"],"ticks":180,"up":true,"glide":true,"land":true,"dxz":0.8488,"dy":-0.0001,"layer":"L+1","remaining":1.5833}
+sight spire ground {"from":[213.18,124.41,-178],"blocked":{}}
+sight spire launch {"from":[213.2,125.64,-178],"blocked":{}}
+sight spire rise {"from":[213.33,128.6,-178],"blocked":{"eyes":["cc0/CommonTree_1/CommonTree_1/4/-4/2","Leaves_NormalTree","BufferGeometry",0],"chest":["cc0/CommonTree_1/CommonTree_1/4/-4/2","Leaves_NormalTree","BufferGeometry",0],"pelvis":["cc0/CommonTree_1/CommonTree_1/4/-4/2","Leaves_NormalTree","BufferGeometry",0]}}
+sight spire glide {"from":[213,129.56,-178],"blocked":{}}
+trial spire 浮光观星岛 {"minWing":0.9694,"peak":7.7656,"maxStep":0.2035,"modes":["hover","glide","folded"],"ticks":180,"up":true,"glide":true,"land":true,"dxz":0.8109,"dy":0,"layer":"L+2","remaining":1.5833}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     'gate',
++     'rise'
++   ],
++   [
++     'gate',
++     'glide'
++   ],
++   [
++     'prism',
++     'rise'
++   ],
++   [
++     'prism',
++     'glide'
++   ],
++   [
++     'lift',
++     'rise'
++   ],
++   [
++     'lift',
++     'glide'
++   ],
++   [
++     'spire',
++     'rise'
++   ]
++ ]
+- []
+
+    at liftoff (file://./tests/c03-field-liftoff.mjs:173:10)
+    at async withBrowser (file://./tests/browser.mjs:67:18)
+    at async file://./tests/c03-field.mjs:27:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [ 'gate', 'rise' ],
+    [ 'gate', 'glide' ],
+    [ 'prism', 'rise' ],
+    [ 'prism', 'glide' ],
+    [ 'lift', 'rise' ],
+    [ 'lift', 'glide' ],
+    [ 'spire', 'rise' ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

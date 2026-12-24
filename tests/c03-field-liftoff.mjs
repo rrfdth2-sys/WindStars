@@ -1,6 +1,7 @@
 // Exercise the entire selector, not just its spawn coordinates. Each trial
 // uses the same visible controls as a player. No position or ability writes.
 import assert from "node:assert/strict";
+import { sight, tightViews } from "./c03-field-sight.mjs";
 
 export async function liftoff({
   page,
@@ -27,8 +28,12 @@ export async function liftoff({
     await page.locator("#field-refill").getAttribute("aria-pressed"),
     "false",
   );
-  const failures = [];
+  const failures = [],
+    blocked = [];
+  let readings = 0;
+  const framing = !!process.env.FRAMING;
   for (const { key, title, layer } of starts) {
+    if (framing && !tightViews.has(key)) continue;
     if (key === "spar") {
       // The ordinary prop simulation rolls a timber barrel over the first
       // approach after the meadow glide. Do not reposition it in this test.
@@ -79,6 +84,13 @@ export async function liftoff({
         return;
       }
     }
+    const check = async (phase) => {
+      if (process.env.BARREL) return;
+      readings++;
+      if (!(await sight(page, key, phase))) blocked.push([key, phase]);
+    };
+    if (framing && !process.env.FAST) await shot("walk-" + key);
+    await check("ground");
     const cd = () => page.evaluate(() => debug.game.cd.R);
     assert.equal(await cd(), 0);
     await page.evaluate(() => {
@@ -104,14 +116,17 @@ export async function liftoff({
     });
     await tap("#R");
     await go(12);
+    await check("launch");
     await move(0, 0, "jump");
     await go(22);
     await release();
     const up = await state();
+    await check("rise");
     if (!process.env.FAST) await shot("lift-" + key);
     await tap("#R");
     await go(7);
     const glide = await state();
+    await check("glide");
     if (glide.glide) await tap("#jump");
     await go(139);
     const end = await state();
@@ -159,6 +174,16 @@ export async function liftoff({
     }
   }
   assert.deepEqual(failures, []);
+  assert.deepEqual(blocked, []);
+  assert.equal(readings, (framing ? tightViews.size : starts.length) * 4);
+  console.log(
+    "PASS line of sight from lens to eyes, chest and pelvis",
+    readings,
+    "views",
+    3 * readings,
+    "rays",
+  );
+  if (framing) return;
   console.log(
     "PASS 16 touch launches, glides, dry landings and cooldowns on five layers",
   );

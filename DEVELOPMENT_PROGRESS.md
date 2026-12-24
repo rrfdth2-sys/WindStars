@@ -903,3 +903,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.4 · 实景逐点复核与断网恢复
 - [地表实景](checks/c03-liyue-r23/surface-r23p4.jpg)、[矿厅至高空](checks/c03-liyue-r23/vertical-r23p4.jpg)。16 处可起降，4 处有视线遮挡，后续用相同输入对照。完整构建、剑技与通行回归通过。APK 内置资源经 Chromium 离线验证，重载恢复流芳花园。未接 Android 真机。
 - [R23.3 默认翼力入湖与再起飞实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/32be36d2a0c5f64fe8b8aa37c848857869193b4e/WindStars-Explore-R23.3-flight.mp4)已回下载核对。323 个画面连续且各不相同。恢复入口 tests/c03-field-liftoff.mjs，继续逐帧核对树冠、矿厅晶体和索道横梁。
+
+### C03 R23.5 · 试验起点与镜头复查
+- [相同操作的四处前后对照](checks/c03-liyue-r23/framing-r23p5.jpg)。用镜头到 3 个身体关节的视线检查真实网格，4 处各 4 个取样时刻，受阻 7 次降至 0 次。三处移动起点，一处只转向。入口 tests/c03-field.mjs 的 FRAMING 与 LIFTOFF。
+- [新落点的坠剑与贴顶画面](checks/c03-liyue-r23/altitude-approach.jpg)。16 处站立、键盘、模拟手柄、触屏坠剑及屋顶余量通过，持续上升时人物被镜头隐藏，待修。继续在 tests/c03-field-altitude.mjs 复测，暂不交付此中间包。Android 真机未测。

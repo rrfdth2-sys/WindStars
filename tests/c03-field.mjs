@@ -16,9 +16,11 @@ const group = process.env.POWER_ENTRY
           : "field";
 const route = process.env.BARREL
   ? "barrel"
-  : process.env.LIFTOFF
-    ? "liftoff"
-    : group;
+  : process.env.FRAMING
+    ? "framing"
+    : process.env.LIFTOFF
+      ? "liftoff"
+      : group;
 const out = process.env.OUT || "v03-shots/" + route;
 mkdirSync(out, { recursive: true });
 process.env.VITE_C03_WORLD = "1";
@@ -191,7 +193,7 @@ await withBrowser(async (page) => {
     const { fieldTour } = await import("./c03-field-tour.mjs");
     return fieldTour({ page, cdp, go, move, release, tap, shot, state, out });
   }
-  if (process.env.LIFTOFF || process.env.BARREL) {
+  if (process.env.LIFTOFF || process.env.BARREL || process.env.FRAMING) {
     const { liftoff } = await import("./c03-field-liftoff.mjs");
     return liftoff({ page, choose, go, tap, move, release, state, shot });
   }
