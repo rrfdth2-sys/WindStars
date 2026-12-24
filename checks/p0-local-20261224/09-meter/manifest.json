@@ -1,0 +1,22 @@
+{
+  "stage": "09-meter",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed"
+  ],
+  "source": {
+    "tests/p0-timing.mjs": {
+      "before": "b7fb6c4fbaca852ec7336b7643f2d48e33938abca77b44d325ea514f9e98bb5a",
+      "after": "726465a64f8cb2d7cfea450905bbf6c76f2dea3aa06a4dc4ffb7aaacad3f2905"
+    }
+  },
+  "patchSHA256": "30249a1f2127d9a1520db3405646297c30399ea299fce64aa1733093a5eb6f9e",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
