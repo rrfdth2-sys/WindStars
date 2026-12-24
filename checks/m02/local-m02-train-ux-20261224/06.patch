@@ -1,0 +1,407 @@
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+index 273e56863e8060eedc97700ca358bfa17139ad17..acec65cc310f04ea006295400d0fd7d06e464e7a 100644
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,4 +1,4 @@
+-import {cruiseMinMps,railSpeedEnvelope,speedChoice} from "./m02-speed-choice";
++import {cruiseMinMps,riderSpeedControl} from "./m02-speed-choice";
+ import {composeM02ConstructionPockets} from "./m02-combine-pockets";
+ import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
+ import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
+@@ -57,6 +57,7 @@ type LiftRide = {
+  automaticState?:(s:number)=>AutoLapSample["lift"];
+ };
+ type ShaftAdapter={
++ onRunningRail?:(s:number)=>boolean;
+  signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
+  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
+ };
+@@ -481,13 +482,13 @@ export async function mountWorldRail(o:Props){
+       return [b0[0],turnout.testEndM];
+     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
+   const originalLimitMps=o.pointDrive||shaft||turnout||sample||bank||trunk?1.15:railCartPreset.maxForwardMps;
+-  // No preferences may override a shaft, lift, automatic lap or dispatcher.
+-  const riderSpeedEnabled=import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&!shaft&&!lift&&!o.lap?.automatic;
+-  let riderSpeedSelection:number|null=null;
++  // A lower demand never grants traction. Only the surveyed private shaft
++  // identifies its horizontal rail portions. The lift still owns its deck.
++  const riderSpeed=import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&!o.lap?.automatic&&
++    (!lift||shaft?.onRunningRail)?riderSpeedControl(originalLimitMps,lane):null;
+   const shaftRuntime=shaft?.bind(query,()=>vehicle,()=>busy());
+   const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:originalLimitMps,
+-    requestedSpeedMps:riderSpeedEnabled?(s,d,maximum)=>riderSpeedSelection===null||!mounted()?maximum:
+-      Math.min(riderSpeedSelection,railSpeedEnvelope(lane,s,d,maximum)):undefined,
++    requestedSpeedMps:riderSpeed?.request,
+     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
+     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
+   const driver=createHoldDriver(vehicle,shaftRuntime?(v,sign)=>shaftRuntime.probe(v.s,v.s+sign*.12,"main").blockerId===null:sample?(v,sign)=>{
+@@ -515,19 +516,33 @@ export async function mountWorldRail(o:Props){
+   controls.innerHTML='<output aria-live="off"></output><div data-m02-actions><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button" aria-label="按住前进">前进</button><button data-m02="back" type="button" aria-label="按住后退">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
+   document.body.append(controls);
+   const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
+-  let riderSpeedLabel:HTMLLabelElement|null=null;
+-  if(riderSpeedEnabled){
+-    riderSpeedLabel=document.createElement("label");
+-    riderSpeedLabel.dataset.m02SpeedPanel="1";riderSpeedLabel.hidden=true;
++  let updateRiderSpeed:((visible:boolean,s:number)=>void)|undefined;
++  if(riderSpeed){
++    const label=document.createElement("label");
++    label.dataset.m02SpeedPanel="1";label.hidden=true;
+     const slider=document.createElement("input");slider.type="range";slider.min=String(cruiseMinMps);slider.step=".05";
+     slider.max=String(originalLimitMps);slider.value=String(originalLimitMps);slider.dataset.m02="speed";
+     slider.setAttribute("aria-label","目标车速（米每秒）");
+-    const read=document.createElement("span");read.textContent=originalLimitMps.toFixed(2)+" m/s";
+-    riderSpeedLabel.append("目标车速 ",slider,read);output.after(riderSpeedLabel);
++    const read=document.createElement("span");label.append(slider,read);output.after(label);
++    const onRail=(s:number)=>!shaft||shaft.onRunningRail?.(s)===true;
++    const refresh=()=>{
++      const target=riderSpeed.selected().toFixed(2),limit=vehicle.riderLimitMps();
++      const detail=slider.disabled?"升降机接管":limit===null?"待发":limit===0?"停车":
++        "限速 "+limit.toFixed(2)+" m/s";
++      const text="设定 "+target+" m/s · "+detail;
++      if(read.textContent!==text){read.textContent=text;slider.setAttribute("aria-valuetext",text);}
++    };
++    // Keep native range keys out of the window's traction handler. Key-up
++    // still reaches the host to release a previously held drive command.
++    slider.addEventListener("keydown",e=>{if(e.code.startsWith("Arrow"))e.stopPropagation();});
+     slider.oninput=()=>{
+-      if(!mounted()||!o.uiAvailable())return;
+-      riderSpeedSelection=speedChoice(slider.valueAsNumber,originalLimitMps,riderSpeedSelection??originalLimitMps);
+-      read.textContent=riderSpeedSelection.toFixed(2)+" m/s";
++      if(mounted()&&!controls.hidden&&o.uiAvailable()&&onRail(vehicle.view().s))
++        riderSpeed.set(slider.valueAsNumber);
++      slider.value=String(riderSpeed.selected());refresh();
++    };
++    updateRiderSpeed=(visible,s)=>{
++      label.hidden=!mounted()||!visible;
++      if(!label.hidden){const locked=!onRail(s);if(slider.disabled!==locked)slider.disabled=locked;refresh();}
+     };
+   }
+   const chooser=document.createElement("div");chooser.dataset.m02Picker="true";chooser.hidden=true;controls.prepend(chooser);
+@@ -890,7 +905,7 @@ export async function mountWorldRail(o:Props){
+     controls.hidden=!visible;
+     document.body.classList.toggle("m02-riding",busy()&&visible);
+     key("board").hidden=!berth;
+-    if(riderSpeedLabel)riderSpeedLabel.hidden=!mounted()||!visible;
++    updateRiderSpeed?.(visible,v.s);
+     if(autoLap){const b=controls.querySelector<HTMLButtonElement>('[data-m02="one-lap"]');if(b)b.hidden=!mounted();}
+     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample&&!sample.west;
+     if(pointsKey){
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+index a0bc94d16a9bfcdcbf3f501ae5bd20e12c207a78..146fa7329c5455318841a2e1c06040e38cee2e5f 100644
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -1,6 +1,7 @@
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import {createRailCart,type RailProbe} from "./rail-cart";
++import {riderSpeedControl} from "./m02-speed-choice";
+ import type {RailLine,RailVec} from "./rail-line";
+ import {railFrame,railHeadTopM} from "./rail-volume";
+ import type {BerthPose,ExchangeRole,Side} from "./m02-transfer-dispatch";
+@@ -72,7 +73,7 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+  let dockM:number|null=null;
+  let dockRoll:{target:number;actor:R.Collider;revision:number;external:()=>boolean}|null=null;
+  let dockTripped=false;
+- let coachRoute:{actor:R.Collider;revision:number;external:()=>boolean;tripped:boolean;state:"moving"|"surface-held"|"platform-held"}|null=null;
++ let coachRoute:{speed:ReturnType<typeof riderSpeedControl>|null;actor:R.Collider;revision:number;external:()=>boolean;tripped:boolean;state:"moving"|"surface-held"|"platform-held"}|null=null;
+  const activeSeat=()=>dockRoll??coachRoute;
+  const evidence:MotionEvidence={continuousSteps:0,headChecks:0,shapeChecks:0,maxStepM:0,maxRemapM:0,lastFault:null,totalM:0};
+  const at=(s:number)=>mapped?mapped.at(s-offsetS):origin;
+@@ -126,7 +127,8 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+    return {freeM:Math.abs(dist),blockerId:null};
+  };
+  const cart=createRailCart(line,probe,{fixedLane:"main",startM:0,motion:model.motion,speedLimitMps:role==="passenger"?2.4:2.2,
+-   requestedSpeedMps:(_s,_d,max)=>dockRoll?Math.min(max,.42):coachRoute?Math.min(max,1.15):max,
++   requestedSpeedMps:(s,d,max)=>dockRoll?Math.min(max,.42):
++     coachRoute?coachRoute.speed?.request(s,d,max)??Math.min(max,1.15):max,
+    scopedStop:()=>mapped?offsetS+mapped.endM:0,endContinuous:true});
+  function begin(to:BerthPose,authorise:(s:number)=>boolean){
+    const q=cart.view();demand(!activeTo&&!dockRoll&&!coachRoute&&dockM===null&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
+@@ -206,7 +208,9 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+       const f=bodyAt(p,q.s),x=v.c[i].translation(),r=v.c[i].rotation();
+       return f.center.distanceTo(new V(x.x,x.y,x.z))>.002||f.q.angleTo(new T.Quaternion(r.x,r.y,r.z,r.w))>.005;
+    });
+-   coachRoute={actor,revision,external:gate,tripped:false,state:"moving"};
++   const speed=import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"?
++     coachRoute?.speed??riderSpeedControl(1.15):null;
++   coachRoute={actor,revision,external:gate,tripped:false,state:"moving",speed};
+    const end=offsetS+route.endM;
+    grant=(s)=>s>=q.s-.00001&&s<=end+.00001&&!!coachRoute&&!coachRoute.tripped&&coachRoute.external();
+    // Bounded live look-ahead near launch; all remaining sweeps are required
+@@ -218,6 +222,14 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+    }
+    activeTo=destination;cart.input("power");return true;
+  }
++ // Only the already seated, interlocked coach trial owns this preference.
++ // No new dispatch command, storage movement, boarding or public route.
++ function setSeatedCoachSpeedMps(actor:R.Collider,revision:number,value:number){
++   const trip=coachRoute;
++   if(!trip?.speed||trip.tripped||trip.actor!==actor||trip.revision!==revision||
++      !Number.isFinite(value)||!trip.external()||!readSeat(actor,revision)?.torsoClear)return null;
++   return trip.speed.set(value);
++ }
+  function finishSeatedCoachEastTrip(actor:R.Collider,revision:number){
+    if(!coachRoute||coachRoute.tripped||coachRoute.state!=="platform-held"||coachRoute.actor!==actor||
+       coachRoute.revision!==revision||activeTo||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
+@@ -268,6 +280,6 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+    if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
+    dockM=null;return true;
+  }
+- return {cart,begin,step,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
++ return {cart,begin,step,beginSeatedCoachEastTrip,setSeatedCoachSpeedMps,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
+    role,current:()=>current,target:()=>activeTo,poseOrientation:()=>orientation};
+ }
+diff --git a/src/cartography/m02-shaft-entry.ts b/src/cartography/m02-shaft-entry.ts
+index 77aedf94c37f7ed4b6e645ea96bcc9cccd879e99..9e78b95d46732497d91b08e4027087667b8959a6 100644
+--- a/src/cartography/m02-shaft-entry.ts
++++ b/src/cartography/m02-shaft-entry.ts
+@@ -313,6 +313,7 @@ export async function openTideShaft(host:BranchHost){
+  const runtime=await mountWorldRail({...host,...(upperWindowTrial&&!upperDrivingTrial?{uiAvailable:()=>false}:{}),spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
+    request:()=>host.dryRail?.()===true&&ride.request(),
+    available:()=>host.dryRail?.()===true&&ride.available()},shaft:{
++   onRunningRail:s=>s<junction.gallery.lengthM||s>ride.out,
+    signal:junction.join-2.45,centerM:ride.seam,
+    reverse:{stopM:junction.far+2.55,confirmed:()=>{
+      const q=junction.lock(),n=q.real;
+diff --git a/tools/m02-world-preview.mjs b/tools/m02-world-preview.mjs
+index 12063798fa9482466f8d9f1540b61ec20aff9367..11e5122930dd5f8c34ed5006743c813bc77ba7b2 100644
+--- a/tools/m02-world-preview.mjs
++++ b/tools/m02-world-preview.mjs
+@@ -118,13 +118,19 @@ try{
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN","WS_M02_YARD_SAFE_RELOAD_OPTIN"
+  ].every(key=>process.env[key]==="1");
+  const yardMode=process.env.VITE_WS_PRIVATE_YARD_PRESENTATION??"1";
+- if(r20Yard)assert(["","0","1"].includes(yardMode),"Unexpected R20 yard presentation flag");
++ const riderMode=process.env.WS_PRIVATE_R20_RIDER_SPEED??"1";
++ if(r20Yard){
++   assert(["","0","1"].includes(yardMode),"Unexpected R20 yard presentation flag");
++   assert(["0","1"].includes(riderMode),"Unexpected R20 rider speed flag");
++   process.env.WS_M02_UNIFIED_RIDER_SPEED=riderMode;
++ }
+  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false},
+    // The in-memory loader avoids creating .vite-temp in shared node_modules.
+    ...(r20Yard?{configLoader:"runner",define:{"import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION":enc(yardMode)}}:{})});
+  const result=inventory(outDir);
+  if(r20Yard){
+    const chunks=result.filter(f=>f.name.endsWith(".js")).map(f=>read(join(outDir,f.name),"utf8"));
++   assert.equal(chunks.some(js=>js.includes("m02SpeedPanel")),riderMode==="1","R20 rider speed bundle mismatch");
+    for(const marker of ["yard.mine.planked-body","yard-mobile-presentation","m02YardPresentation"])
+      assert.equal(chunks.some(js=>js.includes(marker)),yardMode==="1","R20 yard bundle mismatch: "+marker);
+  }
+@@ -146,7 +152,8 @@ try{
+  }
+  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
+  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+-   ...(r20Yard?{yardPresentation:{enabled:yardMode==="1",bundleChecked:true}}:{}),
++   ...(r20Yard?{yardPresentation:{enabled:yardMode==="1",bundleChecked:true},
++     riderSpeed:{enabled:riderMode==="1",bundleChecked:true}}:{}),
+    ...(c03Bytes?{c03Model:{sha256:c03ModelSHA,source:"R20 Integrated Full World",commit:"6514f043d7d1e4bf97ab13f4f128903595fb80de"}}:{}),
+    ...(process.env.WS_M02_MINI_FRAME_METER_OPTIN==="1"?{miniFrameMeter:{scope:process.env.WS_ANDROID_RAIL_PREVIEW,stepCadence:"unchanged",measure:"JS wall timings; no GPU/internal Rapier profiler"}}:{}),
+    ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN",mouthPilot:process.env.WS_U01_RETURN_MOUTH_PILOT??null}}:{}),
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8dc8bd3143a0402a1f3edcb260c4995ee1f0781
+--- /dev/null
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -0,0 +1,200 @@
++// Import the R20 Web build inside Node 24, with in-memory DOM/storage adapters.
++// Suppress WebGL boot and expose the compiled meadow and lake initializers for isolated calls.
++// No patch to the dispatched functions, no player data, network, browser or GPU.
++import assert from "node:assert/strict";
++import {readFileSync as read,readdirSync} from "node:fs";
++import {registerHooks} from "node:module";
++import {join,resolve} from "node:path";
++import {pathToFileURL} from "node:url";
++import * as T from "three";
++import {verify} from "./m02-r20-summon-build.local.mjs";
++const [root]=process.argv.slice(2);
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB");
++const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
++assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
++const dir=join(web,"assets"),files=readdirSync(dir);
++function one(prefix){
++ const list=files.filter(n=>n.startsWith(prefix)&&n.endsWith(".js"));
++ assert.equal(list.length,1,prefix);return pathToFileURL(join(dir,list[0])).href;
++}
++const main=one("index-"),dual=one("m02-dual-entry-"),jade=one("m02-jade-mirror-entry-");
++assert(read(new URL(dual),"utf8").includes("m02SpeedPanel")===enabled);
++assert(read(new URL(dual),"utf8").includes(jade.split("/").pop()));
++let omitted=0,exposed=0;
++const hook=registerHooks({load(url,context,next){
++ const r=next(url,context);
++ if(url!==main&&url!==jade)return r;
++ const code=Buffer.from(r.source).toString("utf8");
++ if(url===main){
++   const boot=/\b[\w$]+\(\)\.catch\([\w$]+\);(?=export\{)/g;
++   assert.equal(code.match(boot)?.length,1);omitted++;
++   const pos=code.indexOf('"meadow",10,'),f=[...code.slice(0,pos).matchAll(/function ([\w$]+)\(/g)].at(-1);
++   assert(pos>0&&f&&pos-f.index<3000);
++   return {...r,source:code.replace(boot,"")+"\nexport {"+f[1]+" as meadow};"};
++ }
++ const pos=code.indexOf("Missing surveyed foothill extension");
++ assert(pos>0);const fn=[...code.slice(0,pos).matchAll(/async function ([\w$]+)\(/g)].at(-1);
++ assert(fn&&pos-fn.index<1400);exposed++;
++ return {...r,source:code+"\nexport {"+fn[1]+" as openLake};"};
++}});
++class Node extends EventTarget{
++ constructor(name){super();this.name=name;}
++ dataset={};style={};attrs={};hidden=false;disabled=false;
++ classList={add(){},remove(){},toggle(){},contains(){return false}};
++ relList={supports:k=>k==="modulepreload"};children=[];
++ get valueAsNumber(){return Number(this.value)}
++ get firstElementChild(){return this.children[0]}
++ insert(at,nodes){for(const el of nodes){const n=typeof el==="string"?new Node("#text"):el;this.children.splice(at++,0,n);n.parentElement=this;}}
++ append(...nodes){this.insert(this.children.length,nodes)}
++ appendChild(n){this.append(n)}
++ prepend(...nodes){this.insert(0,nodes)}
++ before(...nodes){const p=this.parentElement;p.insert(p.children.indexOf(this),nodes)}
++ after(...nodes){const p=this.parentElement;p.insert(p.children.indexOf(this)+1,nodes)}
++ remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(n=>n!==this)}
++ removeAttribute(k){delete this.attrs[k];if(k==="id")delete this.id;}
++ setAttribute(k,v){this.attrs[k]=String(v)}
++ setPointerCapture(i){this.pointer=i}
++ click(){assert(!this.hidden&&!this.disabled,this.name+" "+this.textContent);return this.onclick?.()}
++ set innerHTML(s){
++   for(const [,tag,attr] of s.matchAll(/<(div|output|br|button)\b([^>]*)>/g)){
++     const n=new Node(tag),action=attr.match(/data-m02="([^"]+)"/);
++     if(action)n.dataset.m02=action[1];this.append(n);
++   }
++ }
++ querySelectorAll(q){
++   const key=q.match(/^\[data-m02="(.+)"\]$/)?.[1];
++   return this.children.flatMap(n=>[...((key?n.dataset.m02===key:n.name===q)?[n]:[]),...n.querySelectorAll(q)]);
++ }
++ querySelector(q){return this.querySelectorAll(q)[0]??null}
++ getContext(kind){assert.equal(kind,"2d");return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},strokeRect(){},fillText(){}}}
++}
++function memory(){
++ const data=new Map();return {get length(){return data.size},getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),
++  key:n=>[...data.keys()][n]??null,clear:()=>data.clear(),removeItem:k=>data.delete(k)};
++}
++const links=files.map(f=>({href:pathToFileURL(join(dir,f)).href,rel:"stylesheet"})),elements=new Map();
++globalThis.document=Object.assign(new Node("document"),{createElement:k=>new Node(k),body:new Node("body"),head:new Node("head"),
++ getElementById(k){if(!elements.has(k))elements.set(k,new Node(k));return elements.get(k);},
++ getElementsByTagName:k=>k==="link"?links:[]});
++globalThis.Path2D=class{moveTo(){}lineTo(){}closePath(){}};
++globalThis.localStorage=memory();globalThis.sessionStorage=memory();
++globalThis.window=new EventTarget();globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++document.baseURI=location.href;
++globalThis.fetch=async key=>{
++ assert(["./v01f/return-closed.json","./v01f/ridge-tide-site.json"].includes(key),String(key));
++ return new Response(read(join(web,key)));
++};
++const R=Object.values(await import(one("rapier-wasm-"))).find(x=>x.World&&x.init);
++await R.init();
++const app=Object.values(await import(dual)).find(x=>x.mountM02Landscape);
++await app.mountM02Landscape();
++const {openLake}=await import(jade);
++assert.equal(omitted,1);assert.equal(exposed,1);hook.deregister();
++const V=T.Vector3;
++function makeHost(start){
++ const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),canvas=new Node("canvas");
++ const capsule=world.createCollider(R.ColliderDesc.capsule(.58,.26).setTranslation(start[0],start[1]+.85,start[2]));
++ const game={p:new V(...start),prev:new V(...start),v:new V(),queue:[],time:0},phys={world,capsule,grounded:true,chunks:new Map(),
++   stream(){},box:(x,y,z,w,h,l)=>world.createCollider(R.ColliderDesc.cuboid(w/2,h/2,l/2).setTranslation(x,y,z))};
++ const trace={saves:0,released:0,seated:0,ui:true};
++ const bones=new Map(),hero={root:new T.Group(),bone(k){if(!bones.has(k))bones.set(k,new T.Bone());return bones.get(k)}};
++ return {scene,phys,game,canvas,trace,hero,save(){trace.saves++},uiAvailable:()=>trace.ui,toast(t){throw Error(t)},
++   combined:true,dryRail:()=>true,claimBlocked:()=>false,clearFootInput(){},seatedPhysics(){trace.seated++},
++   releasePhysics(p){capsule.setTranslation({x:p.x,y:p.y+.85,z:p.z});capsule.setEnabled(true);trace.released++}};
++}
++const example=n=>JSON.parse(read("studio/examples/m02/"+n+".route.json"));
++const home=example("silver-foothills").construction.stop;
++const host=makeHost(home.platform.center),world=host.phys.world;
++(await import(main)).meadow(host.scene);
++const rail=await openLake(host,false);
++world.updateSceneQueries();rail.updateUI(true);
++function controls(service,h){
++ const d=h.canvas.dataset,refresh=()=>service.updateUI(true);
++ service.draw(1);service.restoreHero();refresh();
++ const panel=document.body.querySelectorAll("section").find(n=>n.id==="m02-rail-controls");
++ assert(panel&&!panel.hidden&&d.m02CanBoard==="true");
++ const action=id=>panel.querySelector('[data-m02="'+id+'"]'),slider=action("speed");
++ const mode=id=>panel.querySelectorAll("button").find(n=>n.dataset.m02Mode===id);
++ const dests=panel.querySelectorAll("button").filter(n=>n.dataset.m02Destination);
++ const text=()=>slider?.parentElement.children.at(-1).textContent;
++ const states={ticks:0,maxStepM:0,maxWorldStepM:0,maxForward:0,maxReverse:0,stops:[],labels:[]};
++ function advance(n,stop){
++   let peak=0;
++   for(let i=0;i<n;i++){
++     const before=service.state(),old=service.map().dynamic.vehicles[0].position;
++     service.tick(1/60);states.ticks++;
++     service.draw(1);service.restoreHero();
++     const q=service.state(),next=service.map().dynamic.vehicles[0].position;
++     const step=Math.abs(q.s-before.s),pose=Math.hypot(...next.map((x,j)=>x-old[j]));
++     assert(step<=3.1/60+1e-8&&pose<=step+.001,"unexpected motion "+JSON.stringify({step,pose}));
++     states.maxStepM=Math.max(states.maxStepM,step);states.maxWorldStepM=Math.max(states.maxWorldStepM,pose);
++     states.maxForward=Math.max(states.maxForward,q.v);states.maxReverse=Math.max(states.maxReverse,-q.v);
++     peak=Math.max(peak,Math.abs(q.v));
++     if(stop?.(q))break;
++   }
++   refresh();return peak;
++ }
++ const pointer={button:0,pointerId:7,preventDefault(){}};
++ const down=k=>{const b=action(k);assert(!b.hidden&&!b.disabled);b.onpointerdown(pointer);assert.equal(b.pointer,7)};
++ const up=k=>action(k).onpointerup(pointer);
++ const set=n=>{slider.value=String(n);slider.oninput();refresh();states.labels.push(text());};
++ const record=()=>{refresh();const q=service.state();states.stops.push({id:d.m02Station,s:q.s,v:q.v,arm:q.arm});};
++ const choose=(m,i)=>{action("auto").click();refresh();mode(m).click();refresh();dests[i].click();refresh();assert.equal(d.m02StopMode,m)};
++ assert.equal(!!slider,enabled);
++ if(slider){assert(slider.parentElement.hidden);slider.value=".55";slider.oninput();assert.equal(slider.value,slider.max);}
++ assert(action("board").click());advance(40);
++ assert(service.mounted()&&!h.phys.capsule.isEnabled());
++ if(slider){
++   assert(!slider.parentElement.hidden&&slider.step===".05"&&slider.min==="0.5");
++   assert(!slider.disabled);
++   const e=Object.assign(new Event("keydown",{bubbles:true}),{code:"ArrowUp"});
++   slider.dispatchEvent(e);assert(e.cancelBubble&&!e.defaultPrevented);
++ }
++ return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
++}
++const ui=controls(rail,host);
++const d=host.canvas.dataset;
++const before=rail.state().s;
++if(enabled){
++ host.trace.ui=false;ui.refresh();ui.set(.85);assert.equal(ui.slider.value,ui.slider.max);
++ host.trace.ui=true;ui.refresh();ui.set(.55);assert.equal(ui.slider.value,"0.55");
++}
++ui.advance(60);assert.equal(rail.state().s,before);
++ui.choose("MANUAL",1);ui.advance(60);assert.equal(rail.state().s,before);
++ui.down("forward");
++const slow=ui.advance(300);
++if(enabled){assert.equal(slow,.55);assert.match(ui.text(),/设定 0.55 m\/s · 限速 2.60/);ui.set(3.1);}
++const fast=ui.advance(270);
++if(enabled)assert(fast>2.4&&fast<=2.6);
++ui.advance(2400,q=>q.v===0);ui.up("forward");ui.advance(6);ui.record();
++assert.equal(d.m02Station,ui.dests[1].dataset.m02Destination);
++if(enabled)ui.set(1.65);
++ui.choose("AUTO",2);
++ui.advance(180);assert(rail.state().v>0);
++if(enabled){ui.set(.65);ui.advance(80);assert.equal(ui.advance(60),.65);ui.set(3.1);}
++ui.advance(3800,q=>q.v===0);ui.advance(6);ui.record();
++assert.equal(d.m02Station,ui.dests[2].dataset.m02Destination);
++ui.choose("AUTO",3);ui.advance(3800,q=>q.tick>0&&q.s>121.8&&q.v===0);ui.advance(10);ui.record();
++assert.equal(d.m02Station,ui.dests[3].dataset.m02Destination);
++if(enabled)ui.set(3.1);
++ui.down("back");const reverse=ui.advance(230);
++assert.equal(reverse,1.25);if(enabled)assert.match(ui.text(),/限速 1.25/);
++ui.up("back");rail.pauseManual();ui.advance(100);const held=rail.state();
++assert(held.v===0&&held.arm==="brake");
++if(enabled){ui.set(.5);ui.set(3.1)}
++ui.advance(80);assert.equal(rail.state().s,held.s);
++ui.choose("AUTO",0);ui.advance(8000,q=>q.s<3.64&&q.v===0);ui.advance(12);ui.record();
++assert.equal(d.m02Station,home.id);
++ui.action("exit").click();ui.advance(40);
++assert(!rail.busy()&&host.phys.capsule.isEnabled()&&host.trace.released===1);
++if(enabled)assert(ui.slider.parentElement.hidden);
++const lake={id:rail.map().atlas.id,entry:d.m02FoothillsLink,initial:before,slow,fast,reverse,held:held.s,
++ ...ui.states,queries:Number(d.m02Queries),seamWitness:d.m02SeamWitness,final:d.m02RidePhase};
++assert(lake.queries>1000&&lake.stops.every(s=>s.v===0&&s.arm==="brake"));
++assert(Math.abs(lake.stops.at(-1).s-before)<.04);
++assert.equal(lake.final,"walk");
++console.log(JSON.stringify({status:"PASS",enabled,build:receipt.result,entry:probe.entry,controller:jade.split("/").pop(),
++ scope:"R20 compiled lake service, approved four-stop geometry and Rapier earthworks. Node DOM, memory saves and minimal actor. Dry fixture, no scenery streaming or combined dispatch.",
++ omittedWebGLBoot:omitted,exposedForTest:["meadow","openLake"],closedReturnAuthorised:receipt.source.closedReturn.authorized,
++ publicShaft:receipt.source.shaft.publicRoute,yardPresentation:receipt.source.yardPresentation,lake,browser:"NOT RUN",android:"NOT RUN"},null,2));
++world.free();

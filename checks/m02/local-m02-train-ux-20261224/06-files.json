@@ -1,0 +1,29 @@
+{
+  "basis": "365bd3707bf8163ff480c8e6587740cc3655a985",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-world-ride.ts": {
+      "before": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "after": "3513c9f0d3e6a1dfd3a71821f5a2802b7cc52b70329b8860ecadbb7850a746b0"
+    },
+    "src/cartography/m02-transfer-travel.ts": {
+      "before": "370c21a25fce86b3336cfcea42f55b984a3f8321826c6778117cf75af6e964d2",
+      "after": "931a92550dc44f49608d5797f00389b0833839f155d4d1b51cbe017f3b61fece"
+    },
+    "src/cartography/m02-shaft-entry.ts": {
+      "before": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+      "after": "f6a8a84491be504821bb6f406cfde89eb733960665580e958e6deedfc850ac1f"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "37ced3362097f90d0f596430fc3b9e4d9661bd4ba5ca6e3f68a238e64c4bc637",
+      "after": "403b0787790596a9a635f9cffcaa8923a60d190bf2706819613e0701943ecf96"
+    },
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": null,
+      "after": "88ec28f432580a584491ffb05c3c470074952de6062f8c258f4480bfb2c19ec3"
+    }
+  },
+  "patch": "ac3368afb9184231d4f389efbb0219dcd64b0b0cf4b3d22e594bb7dc8142a114",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "08cdbf96367573e49432bc6f9dc762a4a189c88f"
+}

@@ -1,0 +1,193 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-speed"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27957699,
+          "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+        },
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "controller": "m02-jade-mirror-entry-cCm6NBCh.js",
+        "scope": "R20 compiled lake service, approved four-stop geometry and Rapier earthworks. Node DOM, memory saves and minimal actor. Dry fixture, no scenery streaming or combined dispatch.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "meadow",
+          "openLake"
+        ],
+        "closedReturnAuthorised": false,
+        "publicShaft": false,
+        "yardPresentation": {
+          "enabled": true,
+          "bundleChecked": true
+        },
+        "lake": {
+          "id": "m02.silver-foothills",
+          "entry": "m02.silver-foothills.join",
+          "initial": 3.6,
+          "slow": 0.55,
+          "fast": 2.6,
+          "reverse": 1.25,
+          "held": 118.02379715965641,
+          "ticks": 9839,
+          "maxStepM": 0.051666666666669414,
+          "maxWorldStepM": 0.051669354186982826,
+          "maxForward": 3.1,
+          "maxReverse": 1.25,
+          "stops": [
+            {
+              "id": "m02.north-ring.pine",
+              "s": 44.68334595370759,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.mirror-lake.east-bank",
+              "s": 122.17635160350908,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.silver-foothills.foot",
+              "s": 3.622165003308481,
+              "v": 0,
+              "arm": "brake"
+            }
+          ],
+          "labels": [
+            "设定 3.10 m/s · 限速 2.88 m/s",
+            "设定 0.55 m/s · 限速 2.88 m/s",
+            "设定 3.10 m/s · 限速 2.60 m/s",
+            "设定 1.65 m/s · 限速 3.10 m/s",
+            "设定 0.65 m/s · 限速 2.60 m/s",
+            "设定 3.10 m/s · 限速 2.60 m/s",
+            "设定 3.10 m/s · 停车",
+            "设定 0.50 m/s · 限速 1.25 m/s",
+            "设定 3.10 m/s · 限速 1.25 m/s"
+          ],
+          "queries": 119974,
+          "seamWitness": "25302,0.0003127",
+          "final": "walk"
+        },
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-speed-off"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "enabled": false,
+        "build": {
+          "files": 93,
+          "bytes": 27955858,
+          "sha256": "2165733bf27aa740b3c177017715de92fbe9250d8271ae5d074f3e0172d21ff8"
+        },
+        "entry": [
+          "assets/index-ovs48l_E.js",
+          "assets/m02-dual-entry-B2I7plHf.js",
+          "assets/m02-unified-yard.local-CTskFhyX.js"
+        ],
+        "controller": "m02-jade-mirror-entry-ovOOstW3.js",
+        "scope": "R20 compiled lake service, approved four-stop geometry and Rapier earthworks. Node DOM, memory saves and minimal actor. Dry fixture, no scenery streaming or combined dispatch.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "meadow",
+          "openLake"
+        ],
+        "closedReturnAuthorised": false,
+        "publicShaft": false,
+        "yardPresentation": {
+          "enabled": true,
+          "bundleChecked": true
+        },
+        "lake": {
+          "id": "m02.silver-foothills",
+          "entry": "m02.silver-foothills.join",
+          "initial": 3.6,
+          "slow": 3.1,
+          "fast": 3.1,
+          "reverse": 1.25,
+          "held": 118.02379715965641,
+          "ticks": 9232,
+          "maxStepM": 0.051666666666669414,
+          "maxWorldStepM": 0.051677773940591185,
+          "maxForward": 3.1,
+          "maxReverse": 1.25,
+          "stops": [
+            {
+              "id": "m02.north-ring.pine",
+              "s": 44.68334595370759,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.mirror-lake.east-bank",
+              "s": 122.17635160350908,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.silver-foothills.foot",
+              "s": 3.6223595627835175,
+              "v": 0,
+              "arm": "brake"
+            }
+          ],
+          "labels": [],
+          "queries": 120621,
+          "seamWitness": "25452,0.0003127",
+          "final": "walk"
+        },
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "--v8-pool-size=1",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": ""
+    }
+  ]
+}
