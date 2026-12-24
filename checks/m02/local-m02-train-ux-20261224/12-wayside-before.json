@@ -1,0 +1,127 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-landing-check",
+        "--wayside-before"
+      ],
+      "exit": 0,
+      "stdout": {
+        "mode": "--wayside-before",
+        "entry": [
+          "assets/index-ZGGBX1jM.js",
+          "assets/m02-dual-entry-CZBes1-_.js",
+          "assets/m02-unified-yard.local-Cd78o0Ao.js"
+        ],
+        "build": {
+          "files": 93,
+          "bytes": 27958304,
+          "sha256": "e8083d47c58a84ea0f239939fe50145968e2173cb14d4f7385d19faf37567eac"
+        },
+        "vehicle": "m02.north-ring.cart",
+        "station": "m02.silver-foothills.foot",
+        "closedReturnAuthorised": false,
+        "publicShaft": false,
+        "omittedWebGLBoot": 1,
+        "scope": "Compiled four-stop lake and measured running heads, real walking Physics, in-memory DOM and saves. Other owner and dry-weather flags simulated.",
+        "browser": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN",
+        "brake": {
+          "s": 40.01186564871618,
+          "v": 2.6,
+          "stopped": 41.508837039049396,
+          "bad": [
+            {
+              "side": -1,
+              "floor": null,
+              "xyz": [
+                -1.8545089146581886,
+                1.9650427722930908,
+                -77.47999999999999
+              ],
+              "normalY": 0.9652997255325317,
+              "stepM": 0.7799572277069093
+            },
+            {
+              "side": 1,
+              "floor": null,
+              "xyz": [
+                -1.8545089146581886,
+                0.9485203647613525,
+                -73.44
+              ],
+              "normalY": 0.9742553234100342,
+              "stepM": 1.7964796352386476
+            }
+          ],
+          "rejected": true,
+          "foreignRefused": true
+        },
+        "support": {
+          "s": 42.90461745795887,
+          "stationOffsetM": -1.778728495748716,
+          "surface": {
+            "side": -1,
+            "floor": "m02.north-ring.pine",
+            "xyz": [
+              -0.45872849574871494,
+              2.5399999046325683,
+              -77.47999999999999
+            ],
+            "normalY": 1,
+            "stepM": 0.2050000953674318
+          },
+          "opposite": {
+            "side": 1,
+            "floor": null,
+            "xyz": [
+              -0.45872849574871494,
+              0.9922692203521728,
+              -73.44
+            ],
+            "normalY": 0.979577362537384,
+            "stepM": 1.7527307796478273
+          },
+          "seat": [
+            -0.45872849574871494,
+            3.039,
+            -75.46
+          ]
+        },
+        "status": "REPRODUCED_VALID_FLOOR_REFUSAL",
+        "motion": {
+          "ticks": 1300,
+          "maxStepM": 0.043333333333336554,
+          "maxWorldStepM": 0.04333460488450377,
+          "maxForward": 2.6,
+          "maxReverse": 0,
+          "stops": [],
+          "labels": [
+            "设定 3.10 m/s · 限速 2.88 m/s",
+            "设定 0.55 m/s · 限速 2.60 m/s"
+          ]
+        },
+        "heads": {
+          "pieces": 690,
+          "colliders": 14,
+          "preflight": 3356,
+          "inMotion": 36,
+          "maxErrorM": 0.0011066744327545008
+        },
+        "trace": {
+          "saves": 1,
+          "released": 0,
+          "seated": 1300,
+          "ui": true
+        },
+        "final": "ride",
+        "stationAtEnd": ""
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}

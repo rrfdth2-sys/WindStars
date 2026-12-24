@@ -1,0 +1,17 @@
+{
+  "basis": "0847747624a67055024d90c240741385de066a46",
+  "algorithm": "SHA-256",
+  "files": {
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "a4c3d13ad65ca49aafb801292c25907ff2b4add8959c81a176f259b39e4f57e9",
+      "after": "9e25adfa1bf8e83c503bd1a8c1aa07299ee585b0f5d7c1712ba87ffb188b2174"
+    },
+    "tests/m02-r20-wayside.local.mjs": {
+      "before": null,
+      "after": "a2023c6867fcea4737fb7c0903c20ced9a23bec72859250d4dd732b06fe0a662"
+    }
+  },
+  "patch": "2f0028cc951d7eaf74e5b7270885816baf8f7bea1a69fe92873be3a5d516e971",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "0847747624a67055024d90c240741385de066a46"
+}

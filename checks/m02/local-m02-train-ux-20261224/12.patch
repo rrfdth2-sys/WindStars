@@ -1,0 +1,172 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index 558f09d9ac0f54046b62f44323599a012dbc1d98..3cca085fdfdec95d274550fe322bfa6b233fe4cd 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -9,10 +9,11 @@ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ import {verify} from "./m02-r20-summon-build.local.mjs";
+ const [root,mode]=process.argv.slice(2);
+-const landingMode=mode==="--landing-before"||mode==="--landing";
++const waysideMode=mode==="--wayside"||mode==="--wayside-before";
++const landingMode=waysideMode||mode==="--landing-before"||mode==="--landing";
+ const shaftMode=mode==="--shaft",coachMode=mode==="--coach"||mode==="--coach-loss";
+ assert(landingMode||[undefined,"--shaft","--coach","--coach-loss"].includes(mode));
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing]");
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing|--wayside-before|--wayside]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -66,7 +67,12 @@ const hook=registerHooks({load(url,context,next){
+  const pos=code.indexOf("Missing surveyed foothill extension");
+  assert(pos>0);const fn=[...code.slice(0,pos).matchAll(/async function ([\w$]+)\(/g)].at(-1);
+  assert(fn&&pos-fn.index<1400);exposed++;
+- return {...r,source:code+"\nexport {"+fn[1]+" as openLake};"};
++ let measured="";
++ if(waysideMode){
++   const head=code.match(/Duplicate physical source"\);.{0,190}?\.handle\)\),([\w$]+)\([\w$]+,[\w$]+,[\w$]+\);/);
++   assert(head,"Unrecognized lake intertie capture");measured=","+head[1]+" as mountHeads";
++ }
++ return {...r,source:code+"\nexport {"+fn[1]+" as openLake"+measured+"};"};
+ }});
+ class Node extends EventTarget{
+  constructor(name){super();this.name=name;}
+@@ -191,7 +197,11 @@ function controls(service,h){
+  }
+  return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
+ }
+-if(landingMode){
++if(waysideMode){
++ const {Physics,meadow}=await import(main),{mountHeads}=await import(jade);
++ const {waysideRegression}=await import("./m02-r20-wayside.local.mjs");
++ await waysideRegression({mode,receipt,probe,Physics,meadow,openLake,mountHeads,makeHost,example,controls,R,omitted});
++}else if(landingMode){
+  const {Physics,meadow}=await import(main);
+  const {landingRegression}=await import("./m02-r20-landing.local.mjs");
+  await landingRegression({mode,receipt,probe,Physics,meadow,openLake,makeHost,example,controls,R,omitted});
+diff --git a/tests/m02-r20-wayside.local.mjs b/tests/m02-r20-wayside.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a91df897ead131a502d485594177c72dffb1b87b
+--- /dev/null
++++ b/tests/m02-r20-wayside.local.mjs
+@@ -0,0 +1,121 @@
++// Run via m02-r20-speed-entry.local.mjs. Never place the actor after initial
++// spawn. The original cart and platform shell remain in the production World.
++import assert from "node:assert/strict";
++import {Vector3 as V} from "three";
++
++export async function waysideRegression({mode,receipt,probe,Physics,meadow,openLake,mountHeads,makeHost,example,controls,R,omitted}){
++ const before=mode==="--wayside-before",phys=new Physics(),world=phys.world,home=example("silver-foothills").construction.stop;
++ const host=makeHost(home.platform.center,phys);
++ let infra,lane,heads,shell,claimed=false,wet=false;
++ host.claimBlocked=()=>claimed;host.dryRail=()=>!wet;
++ host.intertieCapture=(i,line,parts,obs)=>{
++   assert(!infra);infra=i;lane=line.routes.main;heads=mountHeads(world,line,parts);shell=obs;
++ };
++ meadow(host.scene);
++ const rail=await openLake(host,false),actor=host.game.p,d=host.canvas.dataset;
++ phys.finishSeatedRail(actor);world.updateSceneQueries();rail.updateUI(true);
++ const ui=controls(rail,host),vehicle=()=>rail.map().dynamic.vehicles[0],id=vehicle().id;
++ const click=k=>{ui.action(k).click();ui.refresh()};
++ const out={mode,entry:probe.entry,build:receipt.result,vehicle:id,station:home.id,closedReturnAuthorised:receipt.source.closedReturn.authorized,
++   publicShaft:receipt.source.shaft.publicRoute,omittedWebGLBoot:omitted,
++   scope:"Compiled four-stop lake and measured running heads, real walking Physics, in-memory DOM and saves. Other owner and dry-weather flags simulated.",
++   browser:"NOT RUN",touch:"NOT RUN",android:"NOT RUN"};
++ assert.equal(id,"m02.north-ring.cart");assert.equal(heads.measurements().colliders,lane.edges.length);
++ const parked=()=>{
++   const v=rail.state();assert.equal(v.v,0);assert.equal(v.arm,"brake");
++   assert.equal(id,vehicle().id);assert.equal(d.m02Station,"");
++   assert(shell.isValid()&&shell.isEnabled()&&!shell.isSensor());assert(heads.supports(v.s));
++   return v.s;
++ };
++ const floor=(side)=>{
++   const f=lane.at(rail.state().s),forward=new V(...f.tangent),right=forward.clone().cross(new V(0,1,0)).normalize();
++   const a=new V(...f.position).addScaledVector(forward,-.18).addScaledVector(right,side*2.02);
++   const origin=a.clone().add(new V(0,1.15,0));
++   const h=world.castRayAndGetNormal(new R.Ray(origin,{x:0,y:-1,z:0}),4,true,undefined,undefined,undefined,undefined,
++     c=>c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle);
++   if(!h)return {side,missing:true};
++   const p=[...infra.floors].find(([,cs])=>[...cs].some(c=>c.handle===h.collider.handle))?.[0];
++   const y=origin.y-h.timeOfImpact;
++   return {side,floor:p??null,xyz:[a.x,y,a.z],normalY:h.normal.y,stepM:Math.abs(a.y+.705-y)};
++ };
++ const insert=([x,y,z],dy=1)=>{const c=world.createCollider(R.ColliderDesc.cuboid(.30,.10,.30).setTranslation(x,y+dy,z));world.updateSceneQueries();return c};
++ const remove=c=>{world.removeCollider(c,true);world.updateSceneQueries()};
++ const reject=()=>{
++   const old=actor.clone(),s=parked(),saves=host.trace.saves;
++   click("exit");ui.advance(3);assert(rail.mounted()&&rail.busy()&&!phys.capsule.isEnabled());
++   assert(actor.equals(old));assert.equal(parked(),s);assert.equal(host.trace.saves,saves);
++ };
++ ui.set(3.1);ui.down("forward");ui.advance(1500,q=>q.s>=40);
++ const moving=rail.state();assert(moving.v>2);click("exit");
++ assert(rail.mounted()&&!phys.capsule.isEnabled());
++ ui.advance(210,q=>q.v===0);ui.up("forward");rail.pauseManual();ui.advance(4);
++ const first=parked(),bad=[floor(-1),floor(1)];
++ assert(first>moving.s&&first-moving.s<2&&bad.every(f=>f.missing||f.stepM>.42));
++ reject();
++ // A foreign solid with a flat top is not a surveyed floor or terrain.
++ const fake=insert([bad[0].xyz[0],vehicle().position[1],bad[0].xyz[2]],.40);
++ assert(floor(-1).stepM<.42);reject();remove(fake);
++ out.brake={s:moving.s,v:moving.v,stopped:first,bad,rejected:true,foreignRefused:true};
++ ui.set(.55);ui.down("forward");ui.advance(210,q=>q.s>=42.8);ui.up("forward");rail.pauseManual();ui.advance(55);
++ const s=parked(),surface=floor(-1),p=infra.platforms.find(p=>p.id===surface.floor);
++ assert.equal(surface.floor,"m02.north-ring.pine");assert(surface.normalY>.99&&surface.stepM<.42&&Math.abs(s-p.sM)>1.36);
++ const seat=actor.clone(),pos=[...vehicle().position],shellBody=shell.translation();
++ const stationary=()=>{
++   assert.equal(parked(),s);assert.deepEqual(vehicle().position,pos);
++   assert.deepEqual(shell.translation(),shellBody);
++ };
++ out.support={s,stationOffsetM:s-p.sM,surface,opposite:floor(1),seat:seat.toArray()};
++ const finish=status=>{
++   out.status=status;out.motion=ui.states;out.heads=heads.measurements();out.trace=host.trace;
++   out.final=d.m02RidePhase;out.stationAtEnd=d.m02Station;
++   console.log(JSON.stringify(out,null,2));world.free();
++ };
++ if(before){reject();ui.advance(42);stationary();assert(rail.mounted());return finish("REPRODUCED_VALID_FLOOR_REFUSAL")}
++ const box=insert(surface.xyz);reject();remove(box);
++ wet=true;reject();wet=false;claimed=true;reject();claimed=false;
++ const transfer=(kind,interrupt=false)=>{
++   click(kind);assert.equal(d.m02RidePhase,kind);
++   const poses=[],saves=host.trace.saves;
++   for(let i=0;i<73;i++){
++     if(interrupt&&i===14)claimed=true;
++     const prev=actor.clone();ui.advance(1);stationary();
++     poses.push(prev.distanceTo(actor));
++     assert.equal(phys.capsule.isEnabled(),!rail.busy());
++     if(interrupt)assert.equal(host.trace.saves,saves);
++     if(!rail.busy()||rail.mounted())break;
++   }
++   claimed=false;ui.refresh();assert(Math.max(...poses)<.115);
++   return {frames:poses.length,peakM:Math.max(...poses),stepsM:poses};
++ };
++ out.interrupted=transfer("exit",true);
++ assert(rail.mounted()&&actor.distanceTo(seat)<1e-6&&host.trace.released===0);
++ out.exit=transfer("exit");
++ assert(!rail.busy()&&phys.grounded&&phys.capsule.isEnabled()&&host.trace.released===1);
++ assert(actor.distanceTo(new V(...surface.xyz))<.08);
++ out.landed=actor.toArray();assert.equal(d.m02CanBoard,"true");
++ const refuseBoard=()=>{ui.refresh();assert.equal(d.m02CanBoard,"false");assert(!rail.board()&&!rail.busy());stationary()};
++ claimed=true;refuseBoard();claimed=false;
++ wet=true;refuseBoard();wet=false;
++ host.game.air=true;refuseBoard();host.game.air=false;
++ const forward=new V(...lane.at(s).tangent);forward.y=0;forward.normalize();
++ const walk=sign=>{
++   let peak=0;
++   for(let i=0;i<60;i++){
++     const old=actor.clone();
++     phys.move(actor,forward.clone().multiplyScalar(sign*.96).add(new V(0,-.38,0)),host.game.time+=1/60);
++     peak=Math.max(peak,actor.distanceTo(old));assert(!rail.busy()&&phys.capsule.isEnabled());
++   }
++   assert(peak<.05&&phys.grounded);stationary();
++   return {peakStepM:peak,xyz:actor.toArray(),distanceM:actor.distanceTo(new V(...out.landed))};
++ };
++ out.walkAway=walk(1);assert(out.walkAway.distanceM>.80);refuseBoard();
++ out.walkBack=walk(-1);assert(out.walkBack.distanceM<.07);ui.refresh();
++ assert.equal(d.m02CanBoard,"true");
++ out.reboard=transfer("board");
++ assert(rail.mounted()&&!phys.capsule.isEnabled()&&host.trace.saves===3&&actor.distanceTo(seat)<1e-6);
++ assert.equal(ui.slider.value,"0.55");
++ ui.down("back");ui.advance(45);ui.up("back");rail.pauseManual();ui.advance(80);
++ const reverse=parked();assert(reverse<s-.15&&rail.mounted());
++ out.reverseStop=reverse;out.sameVehicle=true;out.noDoubleClaim=true;
++ finish("PASS_GROUNDED_REBOARD");
++}
