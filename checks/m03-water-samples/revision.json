@@ -1,0 +1,49 @@
+{
+  "base": "e47e9999281e6e4115305f9a882214ffbfaa4eee",
+  "sourceDigest": "09b819f07adf108025a361e2485ff458a4139bdf545b93b83341b1a07968a677",
+  "priorOnly": {
+    "auditHash": "7aa66f157144bb2fc14abab77772d783e528b6baf1a3221e9b153d763d6c5963"
+  },
+  "entry": "tools/m02-unified-web.mjs",
+  "files": {
+    ".gitignore": "01cc166a76c1cc0351b7dd5f5f10c98b488e218bb7b7b1423744cf69537c0fa7",
+    "runtime.patch": "35a9f2d0548d8dfa72c5f7d2860410e4d06259b78f7bfdadaf987d8c552bb6b2",
+    "stage.cjs": "40a9709af8cfff5b10b6cdd1bb8b0ec8d760e267428e75841590a914e77b0c0b",
+    "patch.cjs": "afbf72bdd7f71042be791a44862e9e195cd3a022629dfa400d14df170157c986",
+    "build.cjs": "91f18984ec8eb08ca1177c0ed496aa4d5f8a4c3c6c2333340bdef41d7629270a",
+    "native.cjs": "6560354ece782b8b8ed226f8d63c458b3f4c6fd4cc889957fdbf4db5590ba6cb",
+    "prior.json": "e362311be807c035b25580a7d59bd840ea8adf8f82ecb4313af6490d3c1fe8ba",
+    "paired.mjs": "ec4446f0b083b98f750f2072be9be36a0722019919600b220bf4e299f8a59615",
+    "audit.cjs": "685aa15d11abe3d9e1df250f4ba097a7728cc37275954a1dfc5197731b3f1372",
+    "web.cjs": "a42c4b4ff5f94435d16259c96824464507494fa5022216d652ebf26af0346ee9",
+    "report.cjs": "2ed64dac77f751b7531a9e2bf825898e582040d9ff9b5d0fefc32a1dba3e17d0"
+  },
+  "patch": {
+    "before": {
+      "src/world/yard-samples.ts": "0b630292a3c72426c7a748d23fc42a55b607e1c5391a45d43307122c42125ec4",
+      "src/sky.ts": "97921797667b4e7628ec4745b6d13cc3d88c6d53d1b23ea8307e7e53f67864c3"
+    },
+    "after": {
+      "src/sky.ts": "f12cd27d34dfa828916a447d91cbf992cc85d2b3c1752d424a37b7006029026e",
+      "src/world/yard-samples.ts": "07828308f6211b99028e4d25a56553aa529ee25801ceed11df9a215cca021618"
+    },
+    "sha256": "35a9f2d0548d8dfa72c5f7d2860410e4d06259b78f7bfdadaf987d8c552bb6b2",
+    "bytes": 4304,
+    "unchangedPinned": 808
+  },
+  "previous": {
+    "head": "dcf41120c554c07e7591ad81dc8c8a4bc7969484",
+    "patch": "443aa4de1d0ad223d1e4234de1ffadb203efe39f5826356611aaccc48dc44e40",
+    "off": {
+      "files": 93,
+      "bytes": 27974040,
+      "sha256": "3352290b45487e533a1a1bbcfb429339521b846e52c4c584fc46c00001dfcdfb"
+    },
+    "control": {
+      "files": 93,
+      "bytes": 27974041,
+      "sha256": "641b0356fbd979aab3d822a83127ba2701fa4125b3dda3afa10f30f7bc57d51b"
+    },
+    "reason": "V1 value import reordered shared exports. Default OFF digest mismatch. Superseded."
+  }
+}

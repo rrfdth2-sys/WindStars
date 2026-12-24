@@ -13,7 +13,7 @@ const src=crop(source,'    const eye=new T.Vector3','    const {mountIsolatedTra
   .replace('realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js")','realpathSync(process.env.M03_RAPIER)');
 const script=src.slice(0,src.indexOf('    const direct=rig.group.children'))+String.raw`
     try {
-      const {waterSamples,installYardSamples}=await v.ssrLoadModule("/src/world/yard-samples.ts");
+      const {installYardSamples}=await v.ssrLoadModule("/src/world/yard-samples.ts");
       const {auditProjection}=await import("./p0-projection.mjs");
       const camera=new T.PerspectiveCamera(56,760/420,.07,950),eye=camera.clone();
       const q=JSON.parse(readFileSync(resolve(process.env.M03_BEFORE))).q1;
@@ -38,7 +38,7 @@ const script=src.slice(0,src.indexOf('    const direct=rig.group.children'))+Str
       const reference=auditProjection(camera,omit,view.toArray());
       view.set(0,0,512,320);scene.onBeforeRender=previous;
       const main=installYardSamples(scene,camera,renderer,undefined);
-      assert(main&&waterSamples.has(scene));const submit=waterSamples.get(scene);
+      const submit=scene.__m03WaterDraw;assert(main&&typeof submit==="function");
       current=target;
       const check=()=>{
         submit(renderer,eye,target);assert(boxes.every(m=>m.visible));
@@ -80,7 +80,7 @@ const base=path.join(priv,"stock/src/world/yard-samples.ts"),to=path.join(host,"
 assert.equal(sha(fs.readFileSync(base)),pins["src/world/yard-samples.ts"]);
 if(!fs.existsSync(to))fs.copyFileSync(base,to,fs.constants.COPYFILE_EXCL);
 assert.equal(sha(fs.readFileSync(to)),pins["src/world/yard-samples.ts"]);
-const scratch=path.join(host,"tests/m03-water-native-v2.mjs");
+const scratch=path.join(host,"tests/m03-water-native-v3.mjs");
 if(!fs.existsSync(scratch))fs.writeFileSync(scratch,script,{flag:"wx"});
 assert.equal(fs.readFileSync(scratch,"utf8"),script);
 const r=cp.spawnSync(process.execPath,[scratch],{cwd:host,windowsHide:true,encoding:"utf8",

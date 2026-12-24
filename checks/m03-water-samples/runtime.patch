@@ -1,12 +1,12 @@
 diff --git a/src/sky.ts b/src/sky.ts
-index 282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff..6aec27da64eec886a3cfb0a5fecf2de52e4fde00 100644
+index 282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff..8def21b766661a6c27a49fd73d8954c1c94fc0f7 100644
 --- a/src/sky.ts
 +++ b/src/sky.ts
 @@ -7,6 +7,7 @@ import { waters } from "./cartography/water/map";
  import { shoreMap } from "./render";
  import * as T from "three";
  import { sin, cos, clamp, PI } from "./land";
-+import { waterSamples } from "./world/yard-samples";
++import type { WaterScene } from "./world/yard-samples";
  export const time = { value: 0 },
    day = { value: 1 },
    rain = { value: 0 };
@@ -17,22 +17,22 @@ index 282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff..6aec27da64eec886a3cfb0a5fecf2de5
 -      r.render(scene, mirror);
 +      if (import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1" &&
 +          import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
-+          quality === 1 && waterSamples?.has(scene))
-+        waterSamples.get(scene)!(r,mirror,target);
++          quality === 1 && (scene as WaterScene).__m03WaterDraw)
++        (scene as WaterScene).__m03WaterDraw!(r, mirror, target);
 +      else r.render(scene, mirror);
        r.setRenderTarget(null);
        r.shadowMap.autoUpdate = true;
        water.visible = true;
 diff --git a/src/world/yard-samples.ts b/src/world/yard-samples.ts
-index a768cc2e1a2516d9733f6783389ce9f64c71d0cd..a390583328fd76d645b86fd0d646d3d4fae7cf09 100644
+index a768cc2e1a2516d9733f6783389ce9f64c71d0cd..ba995defde36ee5fda4273d3911727bfafe33fc3 100644
 --- a/src/world/yard-samples.ts
 +++ b/src/world/yard-samples.ts
 @@ -1,8 +1,12 @@
  import * as T from "three";
  
-+type WaterDraw=(r:T.WebGLRenderer,eye:T.PerspectiveCamera,target:T.WebGLRenderTarget)=>void;
-+export const waterSamples=import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1"
-+  ?new WeakMap<T.Scene,WaterDraw>():undefined;
++export type WaterScene = T.Scene & {
++  __m03WaterDraw?: (r:T.WebGLRenderer, eye:T.PerspectiveCamera, target:T.WebGLRenderTarget)=>void;
++};
 +
  // Only private, stationary, uninstanced track boxes in the combined yard.
  // No state is carried between frames. An omitted box cannot cover even
@@ -63,9 +63,9 @@ index a768cc2e1a2516d9733f6783389ce9f64c71d0cd..a390583328fd76d645b86fd0d646d3d4
    };
 +  // Reproject the same stationary boxes for this single-sample mirror only.
 +  // No primary camera mask, instance batch or prior frame is reused here.
-+  if(import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1"&&waterSamples){
++  if(import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1"){
 +    const primary=camera;
-+    waterSamples.set(scene,(r,eye,target)=>{
++    (scene as WaterScene).__m03WaterDraw=(r,eye,target)=>{
 +      if(main||!ok||r!==renderer||eye===primary||r.getRenderTarget()!==target||
 +         target.samples!==0||target.scissorTest||target.width!==512||target.height!==320||
 +         r.shadowMap.autoUpdate||r.shadowMap.needsUpdate){
@@ -78,7 +78,7 @@ index a768cc2e1a2516d9733f6783389ce9f64c71d0cd..a390583328fd76d645b86fd0d646d3d4
 +        for(const mesh of hidden)mesh.visible=true;
 +        hidden.length=0;
 +      }
-+    });
++    };
 +  }
    return function renderSampled(){
      main=true;

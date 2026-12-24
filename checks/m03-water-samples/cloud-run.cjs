@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const task=process.argv.splice(2,1)[0];
 assert(['native','build'].includes(task));
 const file=task+'.cjs',src=fs.readFileSync(path.join(__dirname,file),'utf8');
-const ref=require('./checkpoint.json');
+const ref=require('./revision.json');
 assert.equal(require('node:crypto').createHash('sha256').update(src).digest('hex'),ref.files[file]);
 const patched=src.replace(/path\.resolve\((["'])\.\.\/\.\.\/inputs\1\)/g,'path.resolve("inputs")');
 assert.notEqual(src,patched);

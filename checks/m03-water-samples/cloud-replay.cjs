@@ -4,7 +4,7 @@ const d=__dirname,priv=path.join(d,'private'),host=path.join(priv,'host'),dir=pa
 const read=f=>fs.readFileSync(f),json=f=>JSON.parse(read(f)),sha=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
 const put=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b,{flag:'wx'})};
 const delta=path.join(d,'runtime.patch'),ref=json(path.resolve('checks/m03-frame-matrices/measurements.json'));
-const root=json(path.join(d,'checkpoint.json')),files=['src/sky.ts','src/main.ts','src/world/m03-static-submit.local.ts','src/world/yard-samples.ts'];
+const root=json(path.join(d,'revision.json')),files=['src/sky.ts','src/main.ts','src/world/m03-static-submit.local.ts','src/world/yard-samples.ts'];
 assert.equal(sha(read(delta)),root.patch.sha256);
 const archive=path.resolve(process.argv[2]);
 assert(!fs.existsSync(host));assert.equal(fs.realpathSync(priv),priv);
