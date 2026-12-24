@@ -1,0 +1,351 @@
+{
+  "entrySHA256": "51069d23aa5a617901b2d63caefbdad1e01fa04e4f5f7af909b11fd010c37866",
+  "geometrySHA256": "7e0067dcd4918659ac79000ed2d8385c1acec380fb57076be4d81756a940cfa7",
+  "capture": {
+    "stats": {
+      "sky": {
+        "draws": 2,
+        "instances": 2,
+        "triangles": 4706
+      },
+      "terrain": {
+        "draws": 223,
+        "instances": 223,
+        "triangles": 678591
+      },
+      "peaks": {
+        "draws": 3,
+        "instances": 3,
+        "triangles": 46080
+      },
+      "meadow": {
+        "draws": 1,
+        "instances": 1,
+        "triangles": 492
+      },
+      "monuments": {
+        "draws": 1291,
+        "instances": 1291,
+        "triangles": 65330
+      },
+      "valley": {
+        "draws": 712,
+        "instances": 712,
+        "triangles": 480972
+      },
+      "world": {
+        "draws": 5649,
+        "instances": 7303,
+        "triangles": 548859
+      },
+      "signs": {
+        "draws": 10,
+        "instances": 10,
+        "triangles": 70
+      },
+      "court": {
+        "draws": 2192,
+        "instances": 2192,
+        "triangles": 158444
+      },
+      "scenery": {
+        "draws": 1278,
+        "instances": 5684,
+        "triangles": 7285648
+      },
+      "bloom": {
+        "draws": 10,
+        "instances": 3465,
+        "triangles": 338262
+      },
+      "falls": {
+        "draws": 12,
+        "instances": 28,
+        "triangles": 14924
+      },
+      "optics": {
+        "draws": 1,
+        "instances": 12,
+        "triangles": 24
+      },
+      "expedition": {
+        "draws": 78,
+        "instances": 363,
+        "triangles": 20170
+      },
+      "reef": {
+        "draws": 14,
+        "instances": 738,
+        "triangles": 45204
+      },
+      "adventure": {
+        "draws": 80,
+        "instances": 498,
+        "triangles": 9890
+      },
+      "transport": {
+        "draws": 12263,
+        "instances": 85275,
+        "triangles": 1119764
+      },
+      "frame": {
+        "draws": 188,
+        "instances": 759,
+        "triangles": 146720
+      }
+    },
+    "ignored": {
+      "sky / DirectionalLight": 1,
+      "sky / HemisphereLight": 1,
+      "monuments / Sprite": 10,
+      "valley / Sprite": 32,
+      "world / Sprite": 326,
+      "world / Points": 3,
+      "world / LineSegments": 2,
+      "court / Sprite": 69,
+      "falls / Points": 2,
+      "optics / Points": 1,
+      "expedition / Sprite": 42,
+      "empty instance": 3,
+      "nonvisual": 1,
+      "adventure / Sprite": 6,
+      "frame / Sprite": 114,
+      "frame / Points": 2
+    },
+    "rows": 24007,
+    "meshes": 12253,
+    "materials": 925,
+    "lights": 10,
+    "textures": 67,
+    "data": 43604,
+    "bytes": 68650238
+  },
+  "decodedTextures": 67,
+  "missedTextures": [],
+  "source": {
+    "files": 973,
+    "sha256": "871d3c2828dd4e32a3945326e656c0aec45b7e39c4d1c1940039b3e39b40412d",
+    "unchanged": true
+  },
+  "sameTransformPrimitivesCombined": 491,
+  "approvedInstanceCount": 163,
+  "matched": {
+    "creekwind": 28,
+    "jade-valley": 77,
+    "windstars-underground-review": 25,
+    "shaft-flora": 33
+  },
+  "maxTransformError": 1.4892578121816769e-05,
+  "cartRoots": 3,
+  "partitions": {
+    "10_Terrain": {
+      "draws": 123,
+      "logicalInstances": 123,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "地表 • 原始地形"
+    },
+    "11_Far": {
+      "draws": 282,
+      "logicalInstances": 825,
+      "mergedSubmeshes": 163,
+      "linkedDraws": 172,
+      "maxGroup": 19,
+      "label": "远景 • 备用细节层"
+    },
+    "12_E09": {
+      "draws": 625,
+      "logicalInstances": 2698,
+      "mergedSubmeshes": 326,
+      "linkedDraws": 625,
+      "maxGroup": 46,
+      "label": "地表 • 植被与山石"
+    },
+    "13_Jade": {
+      "draws": 2095,
+      "logicalInstances": 2095,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "栖灯谷 • 村舍与道路"
+    },
+    "14_Creek": {
+      "draws": 83,
+      "logicalInstances": 96,
+      "mergedSubmeshes": 1,
+      "linkedDraws": 12,
+      "maxGroup": 7,
+      "label": "溪风村 • 建筑与庭院"
+    },
+    "15_Valley": {
+      "draws": 1612,
+      "logicalInstances": 1612,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 29,
+      "maxGroup": 1,
+      "label": "流灯古镇 • 地表建筑"
+    },
+    "16_Highlands": {
+      "draws": 677,
+      "logicalInstances": 860,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 2,
+      "maxGroup": 184,
+      "label": "高程 • 群岛与山脊"
+    },
+    "17_Ruins": {
+      "draws": 1550,
+      "logicalInstances": 2026,
+      "mergedSubmeshes": 1,
+      "linkedDraws": 2,
+      "maxGroup": 477,
+      "label": "遗迹 • 地标与装饰"
+    },
+    "18_Caves": {
+      "draws": 813,
+      "logicalInstances": 813,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "地下 • 连续岩层与洞穴"
+    },
+    "19_Water": {
+      "draws": 111,
+      "logicalInstances": 1147,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 3,
+      "maxGroup": 246,
+      "label": "水体 • 瀑布河湖与水下"
+    },
+    "20_Lights": {
+      "draws": 124,
+      "logicalInstances": 1302,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 119,
+      "label": "地下 • 矿灯与陈设"
+    },
+    "21_Court": {
+      "draws": 2192,
+      "logicalInstances": 2192,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "高程 • 天弦星庭"
+    },
+    "22_Tracks": {
+      "draws": 80,
+      "logicalInstances": 4259,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 816,
+      "label": "铁路 • 原线与路基"
+    },
+    "23_Stations": {
+      "draws": 842,
+      "logicalInstances": 7761,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 524,
+      "label": "铁路 • 站台和升降设施"
+    },
+    "24_Vehicles": {
+      "draws": 131,
+      "logicalInstances": 131,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "铁路 • 矿车与客车"
+    },
+    "25_Exchange": {
+      "draws": 2806,
+      "logicalInstances": 2806,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "铁路 • 换乘场与道岔"
+    },
+    "26_Tide": {
+      "draws": 757,
+      "logicalInstances": 10475,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1488,
+      "label": "铁路 • 深层斜井"
+    },
+    "27_Return": {
+      "draws": 2934,
+      "logicalInstances": 2934,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "铁路 • 回程桥与地基"
+    },
+    "28_North": {
+      "draws": 3029,
+      "logicalInstances": 3029,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "铁路 • 北段桥隧"
+    },
+    "29_S43": {
+      "draws": 1506,
+      "logicalInstances": 1506,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "铁路 • 溪风段"
+    },
+    "30_Sealed": {
+      "draws": 15,
+      "logicalInstances": 52211,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 6724,
+      "label": "封闭工坊段 • 不授予通行"
+    },
+    "31_Pass": {
+      "draws": 163,
+      "logicalInstances": 163,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "山口 • 西段工程"
+    },
+    "32_Foliage": {
+      "draws": 37,
+      "logicalInstances": 3521,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 571,
+      "label": "草木 • 已加载动态批次"
+    },
+    "33_Effects": {
+      "draws": 153,
+      "logicalInstances": 1099,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 400,
+      "label": "特效 • 原始可见网格"
+    },
+    "34_Deep": {
+      "draws": 464,
+      "logicalInstances": 464,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "地下 • 深层遗迹"
+    },
+    "35_Transit": {
+      "draws": 312,
+      "logicalInstances": 312,
+      "mergedSubmeshes": 0,
+      "linkedDraws": 0,
+      "maxGroup": 1,
+      "label": "交通 • 索道云舟与天空栈道"
+    }
+  },
+  "isolation": "pre-batch visuals and mounted transport, no collision mesh substitution, no rail grant"
+}
