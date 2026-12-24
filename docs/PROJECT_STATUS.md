@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 02:22 P0-40 分区预热审计（北京时间）
+
+- [a933fe6](https://github.com/rrfdth2-sys/WindStars/blob/a933fe6d0988087a347fe6428bca293148238eb2/checks/p0-local-20261224/40-wake/README.zh-CN.md) 4新增文件已提交并回读。复算既有实测每步1414预热检查，其中1182已复用驻停结果，实际格索引草地约4次/步、潮汐0次；全部步前预热只占草地帧内4.58%–4.68%，可省比例更小，未找到明确高收益，HOLD。未更改运行代码、预热、碰撞、画质，P0-35基线/P0-37 ZIP不变；新FPS、乘降、Android NOT RUN。保留安全边界及冻结红线，未发APK。
+
 ## 2026-12-25 · 02:10 P0-39 停稳轨件运动标记（北京时间）
 
 - [e97b280](https://github.com/rrfdth2-sys/WindStars/blob/e97b28052b7065f0409311e45b29ab16cedff62e/checks/p0-local-20261224/39-simulation/README.zh-CN.md) 6新增文件已提交并回读。银岭852个停稳轨件仍有Rapier运动标记，隔离零速模式归零；原生求解P50原1.716→候选1.287→原复核1.265 ms，原模式本身波动超过候选收益，HOLD，未改运行源码、未重跑完整世界。完整帧率/真实乘降/Android NOT RUN；P0-37 ZIP校验未变，保持P0-35基线。无正式地图、冻结基线、挡架、通车里程改动，未发APK。
