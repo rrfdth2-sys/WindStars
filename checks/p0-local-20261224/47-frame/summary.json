@@ -1,0 +1,443 @@
+{
+  "stage": "P0-47",
+  "status": "HOLD",
+  "baseline": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "parent": "35066c5714a2faceb5d10dce54ac20c431cf3387",
+  "zipSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "sourceFiles": 882,
+  "build": {
+    "files": 103,
+    "bytes": 28169686,
+    "sha256": "8eed7770225237e223bc4e3f72dbc4caa37223b73a40b8118927ab49b8cd1a3d"
+  },
+  "assets": 70,
+  "noncodeSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+  "flag": "VITE_WS_PRIVATE_P0_PASS_POOL47=1",
+  "default": "OFF",
+  "runtimeSHA256": "c499922278b4d32fc085a6dbf7def0caec0a409617f7713695b47a56d5663d43",
+  "observerSHA256": "59b6ec25e67a26c41a4823146a5de7c483c105827445e2fa08c2c0163e944306",
+  "reverseVerified": true,
+  "driver": "eaae34f0cc25ee60d9287d66565ce915820f93628ce68d099a5529f59b805dfd",
+  "test": "38f027dcd51dce5c9fc3f9ee32a371a0554f82924bd95339ed0f40bd202adf0a",
+  "browser": "159.0.4402.78",
+  "quality": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "adaptive": false,
+  "deviceScaleFactor": 1,
+  "warning": "Rapier deprecated initialization argument on both sides",
+  "timing": "ms. idle fps, p50 and p95 use built-in 10s, windowRender/windowSim over those frames. Other idle counters include UI dispatch. boardToEnd is afterWalk to final including boarding, idle, exit and UI.",
+  "upload": "Three WebGLAttributes upload callbacks for P0 pooled matrices/colors only, bytes per frame. Capacity covers typed arrays, not total application/GPU memory.",
+  "rows": [
+    {
+      "mode": "query",
+      "site": "meadow",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "capacity": 3714648,
+      "idle": {
+        "fps": 9.106,
+        "p50": 100.2,
+        "p95": 133.8,
+        "frames": 109,
+        "steps": 651,
+        "draw": 4271,
+        "tri": 5149236,
+        "render": 45.367,
+        "sim": 63.836,
+        "cpu": 112.69,
+        "select": 0.788,
+        "copies": 46792.321,
+        "uploads": 35.009,
+        "bytes": 6831776.661,
+        "forgeBytes": 6682880,
+        "passes": 218,
+        "offscreen": 109,
+        "windowN": 91,
+        "windowRender": 44.482,
+        "windowSim": 60.336
+      },
+      "walk": {
+        "fps": 9.15,
+        "p50": 100.3,
+        "p95": 133.5,
+        "frames": 69,
+        "steps": 412,
+        "draw": 4271,
+        "tri": 5153708,
+        "render": 45.552,
+        "sim": 59.226,
+        "cpu": 108.196,
+        "select": 0.825,
+        "copies": 46791.029,
+        "uploads": 35.13,
+        "bytes": 6833578.957,
+        "forgeBytes": 6682880,
+        "passes": 138,
+        "offscreen": 69
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 27,
+        "stepBuilds": 19,
+        "restored": 1333,
+        "steps": 1333,
+        "bypass": 0,
+        "fallback": "",
+        "keys": [
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD",
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD"
+        ],
+        "cross": 3,
+        "grounded": 72,
+        "sampled": 88,
+        "endGround": true,
+        "xDelta": 9.057,
+        "liveControl": true
+      }
+    },
+    {
+      "mode": "opt",
+      "site": "meadow",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "capacity": 7429296,
+      "idle": {
+        "fps": 8.981,
+        "p50": 100.4,
+        "p95": 133.6,
+        "frames": 107,
+        "steps": 639,
+        "draw": 4271,
+        "tri": 5149176,
+        "render": 42.507,
+        "sim": 66.065,
+        "cpu": 112.134,
+        "select": 0.312,
+        "copies": 1.187,
+        "uploads": 0.084,
+        "bytes": 1729.346,
+        "forgeBytes": 0,
+        "passes": 214,
+        "offscreen": 107,
+        "windowN": 89,
+        "windowRender": 42.433,
+        "windowSim": 64.201
+      },
+      "walk": {
+        "fps": 9.232,
+        "p50": 100.1,
+        "p95": 166.7,
+        "frames": 67,
+        "steps": 392,
+        "draw": 4273,
+        "tri": 5154081,
+        "render": 44.604,
+        "sim": 59.11,
+        "cpu": 107.149,
+        "select": 0.313,
+        "copies": 24.373,
+        "uploads": 1.433,
+        "bytes": 34668.358,
+        "forgeBytes": 0,
+        "passes": 134,
+        "offscreen": 67
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 27,
+        "stepBuilds": 19,
+        "restored": 1420,
+        "steps": 1420,
+        "bypass": 0,
+        "fallback": "",
+        "keys": [
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD",
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD"
+        ],
+        "cross": 3,
+        "grounded": 68,
+        "sampled": 86,
+        "endGround": true,
+        "xDelta": 8.522,
+        "liveControl": false
+      },
+      "pixels": [
+        {
+          "bank": false,
+          "step": 1288,
+          "sameStep": true,
+          "visible": [
+            2552,
+            2552
+          ],
+          "fixedCamera": true,
+          "sample": true,
+          "reference": [
+            4294,
+            5159743
+          ],
+          "actual": [
+            4294,
+            5159743
+          ],
+          "frame": {
+            "pixels": 921600,
+            "changed": 0,
+            "alpha": 0,
+            "over8": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "water": {
+            "pixels": 163840,
+            "changed": 0,
+            "alpha": 0,
+            "over8": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "noise": 0,
+          "textureNoise": 0
+        },
+        {
+          "bank": true,
+          "step": 1348,
+          "sameStep": true,
+          "visible": [
+            2552,
+            2552
+          ],
+          "fixedCamera": true,
+          "sample": true,
+          "reference": [
+            4923,
+            3826906
+          ],
+          "actual": [
+            4923,
+            3826906
+          ],
+          "frame": {
+            "pixels": 921600,
+            "changed": 0,
+            "alpha": 0,
+            "over8": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "water": {
+            "pixels": 163840,
+            "changed": 0,
+            "alpha": 0,
+            "over8": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "noise": 0,
+          "textureNoise": 0
+        }
+      ]
+    },
+    {
+      "mode": "opt",
+      "site": "tide",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "capacity": 7429296,
+      "idle": null,
+      "walk": {
+        "fps": 20.962,
+        "p50": 50,
+        "p95": 66.8,
+        "frames": 64,
+        "steps": 183,
+        "draw": 166,
+        "tri": 838884,
+        "render": 9.944,
+        "sim": 30.52,
+        "cpu": 45.867,
+        "select": 0.048,
+        "copies": 0,
+        "uploads": 0,
+        "bytes": 0,
+        "forgeBytes": 0,
+        "passes": 64,
+        "offscreen": 0
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 10,
+        "stepBuilds": 6,
+        "restored": 806,
+        "steps": 806,
+        "bypass": 0,
+        "fallback": "",
+        "keys": [
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD",
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD"
+        ],
+        "cross": 0,
+        "grounded": 83,
+        "sampled": 83,
+        "endGround": true,
+        "xDelta": 4.257,
+        "liveControl": false
+      },
+      "parked": {
+        "frames": 40,
+        "fps": 6.326,
+        "p50": 150.3,
+        "p95": 167.1,
+        "zero": true,
+        "render": 9.598,
+        "sim": 139.425,
+        "bytes": 0,
+        "select": 0.035,
+        "steps": 240,
+        "draw": 179,
+        "tri": 838259
+      },
+      "boardToEnd": {
+        "frames": 101,
+        "steps": 464,
+        "fullIndexes": 332,
+        "explicit": 331,
+        "stepBuilds": 1,
+        "indexMs": 2597.8,
+        "simMs": 9134.3,
+        "renderMs": 984.8
+      }
+    },
+    {
+      "mode": "query",
+      "site": "tide",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "capacity": 3714648,
+      "idle": null,
+      "walk": {
+        "fps": 22.606,
+        "p50": 49.9,
+        "p95": 66.8,
+        "frames": 66,
+        "steps": 175,
+        "draw": 166,
+        "tri": 838884,
+        "render": 9.662,
+        "sim": 27.694,
+        "cpu": 42.423,
+        "select": 0.055,
+        "copies": 0,
+        "uploads": 0,
+        "bytes": 0,
+        "forgeBytes": 0,
+        "passes": 66,
+        "offscreen": 0
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 10,
+        "stepBuilds": 6,
+        "restored": 786,
+        "steps": 786,
+        "bypass": 0,
+        "fallback": "",
+        "keys": [
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD",
+          "keydown-KeyA",
+          "keyup-KeyA",
+          "keydown-KeyD",
+          "keyup-KeyD"
+        ],
+        "cross": 0,
+        "grounded": 85,
+        "sampled": 85,
+        "endGround": true,
+        "xDelta": 4.011,
+        "liveControl": true
+      },
+      "parked": {
+        "frames": 40,
+        "fps": 5.905,
+        "p50": 166.8,
+        "p95": 216.9,
+        "zero": true,
+        "render": 10.627,
+        "sim": 150.595,
+        "bytes": 0,
+        "select": 0.052,
+        "steps": 240,
+        "draw": 179,
+        "tri": 838259
+      },
+      "boardToEnd": {
+        "frames": 103,
+        "steps": 462,
+        "fullIndexes": 329,
+        "explicit": 328,
+        "stepBuilds": 1,
+        "indexMs": 2728.8,
+        "simMs": 9735.5,
+        "renderMs": 1058.4
+      }
+    }
+  ]
+}
