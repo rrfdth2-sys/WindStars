@@ -19,6 +19,31 @@ export type Survey = {
   wet: (x:number,y:number,z:number)=>boolean;
   confirm: (x:number,z:number,stem:number)=>string | undefined;
 };
+// A closed list of measured sites. No arbitrary coordinates, model substitution or route edits.
+type Options = { site:Island["site"]; seed:number; flowerDensity:number; ribbonWidth:number };
+export type MeadowRecipe = {
+  schema:1; id:"windstars.forge.surface.m04-a.v1"; world:"windstars"; lane:"M04-A"; layer:"L0"; sites:Options[];
+};
+export const windcombSample:MeadowRecipe = {"schema":1,"id":"windstars.forge.surface.m04-a.v1","world":"windstars","lane":"M04-A","layer":"L0","sites":[{"site":"windcomb","seed":296364,"flowerDensity":1,"ribbonWidth":1}]};
+function knownKeys(obj:unknown,keys:string[]) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj) ||
+      Object.keys(obj).sort().join("|")!==[...keys].sort().join("|")) throw Error("Unexpected habitat fields");
+}
+export function validateMeadow(value:unknown):MeadowRecipe {
+  knownKeys(value,["schema","id","world","lane","layer","sites"]);
+  const r=value as MeadowRecipe;
+  if (r.schema!==1||r.id!==windcombSample.id||r.world!=="windstars"||r.lane!=="M04-A"||r.layer!=="L0"||
+      !Array.isArray(r.sites)||!r.sites.length||r.sites.length>1) throw Error("Not a measured dry L0 recipe");
+  if (new Set(r.sites.map(o=>o?.site)).size!==r.sites.length) throw Error("Duplicate habitat");
+  for (const o of r.sites) {
+    knownKeys(o,["site","seed","flowerDensity","ribbonWidth"]);
+    if (o.site!=="windcomb"||!Number.isSafeInteger(o.seed)||o.seed<0||o.seed>0x7fffffff||
+        !Number.isFinite(o.flowerDensity)||o.flowerDensity<.55||o.flowerDensity>1.25||
+        !Number.isFinite(o.ribbonWidth)||o.ribbonWidth<.65||o.ribbonWidth>1.25)
+      throw Error("Unsupported site or habitat range");
+  }
+  return r;
+}
 const up = new T.Vector3(0,1,0);
 const round = (x: number) => Math.round(x*100000)/100000;
 const point = ([x,z]: Pair): Point => [x,0,z,"L0"];
@@ -38,7 +63,7 @@ function pinnedAssets() {
   });
   return assets;
 }
-function gardener(site: Survey) {
+function gardener(site: Survey, options:Options) {
   const { height, wet, bounds:[x0,z0,x1,z1] } = site;
   const plants: Stamp[] = [], groups = new Map<string,number>();
   const ways = districts.flatMap(d=>d.ways), walk = site.path.map(point);
@@ -47,7 +72,7 @@ function gardener(site: Survey) {
     for (let i=1; i<walk.length; i++) nearest=Math.min(nearest,onSpan(x,z,walk[i-1],walk[i]).d);
     return nearest;
   };
-  let state=0x0485ac;
+  let state=options.seed;
   const rng = () => (state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
   const symmetric = () => rng()+rng()-1;
   const skip = (name: string) => (groups.set(name,(groups.get(name)??0)+1),false);
@@ -89,7 +114,8 @@ function gardener(site: Survey) {
   // Individually drawn compositions. Long swaths contain small, offset families
   // with shared petal tones. Keep the open gaps and feather the outside tips.
   function drifts(rows:Swath[],kind:Plant,palette:number[],slope:number) {
-    for (const [cx,cz,dx,dz,width,count,tone] of rows) {
+    for (const [cx,cz,dx,dz,baseWidth,baseCount,tone] of rows) {
+      const width=baseWidth*options.ribbonWidth, count=Math.round(baseCount*options.flowerDensity);
       const length=Math.hypot(dx,dz);
       let n=0;
       for (let i=0;i<count*10 && n<count;i++) {
@@ -162,18 +188,31 @@ function wash(site:Survey,g:ReturnType<typeof gardener>) {
   return rows;
 }
 
-export function meadowProof(site:Survey) {
-  if (site.site!=="windcomb" || site.roots.length!==3) throw Error("Expected the measured windcomb survey");
-  const assets=pinnedAssets();
-  const g=gardener(site);
-  comb(g);
-  const island:Island={site:site.site,bounds:site.bounds,rocks:site.roots.slice(0,2),
-    crown:{root:site.roots[2],tint:0xe7bf57},washes:wash(site,g),plants:g.plants};
-  const selected=g.plants.filter(p=>flora.includes(p.kind)).map(p=>p.kind);
+export function meadowHabitats(value:unknown,surveys:Survey[]) {
+  const recipe=validateMeadow(value),assets=pinnedAssets();
+  const rejected:Record<string,Record<string,number>>={};
+  if (surveys.length!==recipe.sites.length) throw Error("Missing R8 survey");
+  const islands=recipe.sites.map((options,i)=>{
+    const site=surveys[i];
+    if (site.site!==options.site || site.roots.length!==3) throw Error("Missing R8 anchor");
+    const g=gardener(site,options);
+    comb(g);
+    rejected[site.site]=g.rejected();
+    if (g.plants.length<25||g.plants.length>160) throw Error("Trial outside composition envelope");
+    const island:Island={site:site.site,bounds:site.bounds,rocks:site.roots.slice(0,2),
+      crown:{root:site.roots[2],tint:0xe7bf57},washes:wash(site,g),plants:g.plants};
+    return island;
+  });
+  const rows=islands.flatMap(p=>p.plants);
+  const selected=rows.filter(p=>flora.includes(p.kind)).map(p=>p.kind);
   const budget=auditSelection(selected,flora);
   if (budget.sourceDeltaBytes || budget.sourceDeltaFiles) throw Error("Unbundled asset");
-  const plan:Habitat={schema:1,lane:"M04-A",world:"windstars",islands:[island]};
-  const n=g.plants.filter(p=>p.kind==="bloom5").length;
-  return {plan,assets,rejected:g.rejected(),triangles:budget.triangles+n*86,
-    bundled:budget.distinct,sourceDeltaBytes:budget.sourceDeltaBytes};
+  const plan:Habitat={schema:1,lane:"M04-A",world:"windstars",islands};
+  const triangles=budget.triangles+rows.reduce((n,p)=>n+(p.kind==="bloom5"?86:p.kind==="bloom9"?110:0),0);
+  if (triangles>24500*islands.length) throw Error("Plant mesh budget exceeded");
+  return {plan,recipe,assets,rejected,triangles,bundled:budget.distinct,sourceDeltaBytes:budget.sourceDeltaBytes};
+}
+
+export function meadowProof(site:Survey) {
+  return meadowHabitats(windcombSample,[site]);
 }

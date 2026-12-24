@@ -168,7 +168,7 @@ function tileEvidence(base,tile,zone,patch) {
     support:Object.fromEntries(Object.entries(support).map(([k,v])=>[k,round(v,8)])),items:items.sort((a,b)=>a.index-b.index)};
 }
 
-export async function certify(base,proof,baseline,out,doWalk=true) {
+export async function certify(base,proof,baseline,out,cli=false) {
   const {scene,collection,T,mod}=base;
   const {plan}=proof;
   const {mountHabitat}=await mod("cartography/m04-a-surface");
@@ -201,7 +201,7 @@ export async function certify(base,proof,baseline,out,doWalk=true) {
   console.log("Physical grid unchanged",grid.map(g=>g.grid.physicalSHA256));
   const originalWalk=json(join(baseline,"walk-before.json"));
   let route;
-  if(doWalk){
+  {
     let min=Infinity;
     const rows=plan.islands.flatMap(p=>p.plants);
     const result=walk(base,true,(pos)=>{
@@ -221,11 +221,11 @@ export async function certify(base,proof,baseline,out,doWalk=true) {
     return {...rest,transforms:file,sha256:digest(items)};
   });
   const result={world:plan.world,lane:plan.lane,layer:"L0",schema:plan.schema,status:"PASS_NATIVE_R8",
-    stage:"Static prototype",build:base.build,source:sourceVersions(),blender:"No new model. Existing E09 and native bloom.",
-    test:"node tests/m04-a-proof.mjs",planSHA256:digest(plan),assets:proof.assets,
+    stage:cli?"Forge surface-habitat":"Static prototype",recipe:proof.recipe,build:base.build,source:sourceVersions(),blender:"No new model. Existing E09 and native bloom.",
+    test:cli?"npm run forge -- surface-habitat":"node tests/m04-a-proof.mjs",planSHA256:digest(plan),assets:proof.assets,
     bedrock:"Unmoved plots and proxies, see matching before receipts",cameraReference:"Before receipts in this order",
     before,after,added,ownersBefore:guard,ownersAfterReenable:again,
-    rollback:{originalRGBAndTRS:raw,rechecked:true},shader,grid,stamps,cameras,route:route??"NOT RUN for this variant",
+    rollback:{originalRGBAndTRS:raw,rechecked:true},shader,grid,stamps,cameras,route,
     sourceDeltaBytes:proof.sourceDeltaBytes,rejected:proof.rejected,
     lodM:{q0:[13,21,28],other:[13,21,36],underground:"culled"},
     notes:["Resource counts include invisible hosts and both old LODs. Per-view counts are native CPU frustum tests.",

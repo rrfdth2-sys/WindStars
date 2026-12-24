@@ -20,8 +20,20 @@ exact("src/main.ts","173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8
 exact("tools/m02-unified-web.mjs","73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed");
 exact("tools/m02-world-preview.mjs","8dcb418869e610a989c86a08ccc451e7da65d45bd41b0020d6f77c7612f8b695");
 const vite="vite.m02-world.config.ts";
-const body=exact(vite,"a8abf1633a409e73ad59be55409c12276b036e09526fd39287a317aed1548a84");
-const next='import {habitatPlugin} from "./tools/m04-a/overlay.mjs";\n'+
+const attached=hash(read(vite))==="44c25f303058d0088d6f8a9c309ec403d885a18b8c99b723bce77cc58e5c331e";
+const body=attached?"":exact(vite,"a8abf1633a409e73ad59be55409c12276b036e09526fd39287a317aed1548a84");
+const next=attached?null:'import {habitatPlugin} from "./tools/m04-a/overlay.mjs";\n'+
   replace(body,"  plugins:[{","  plugins:[...habitatPlugin(process.env),{");
-write(vite,next);
-console.log("Private R8 copy ready. Default OFF.",hash(next));
+const cli="tools/forge.mjs";
+const original=exact(cli,"4d7d9c3d8e32616a7705291ce63553459342ea3b1ea38baa9ab9391cb82a9913");
+const help="  scenery-batch verified-field-dir";
+const entry='  if (command === "scenery-batch") {';
+const text=replace(replace(original,help,"  surface-habitat RECOVERY ATLAS BEFORE RECIPE NEW_DIR  R8 dry L0 prototype, no package\n"+help),entry,`  if (command === "surface-habitat") {
+    const { surfaceHabitat } = await import("./m04-a/forge.mjs");
+    return surfaceHabitat(args);
+  }
+`+entry);
+assert(existsSync("tools/m04-a/forge.mjs"));
+if(next!==null)write(vite,next);
+write(cli,text);
+console.log("Private R8 copy ready. Default OFF.",hash(read(vite)),hash(read(cli)));

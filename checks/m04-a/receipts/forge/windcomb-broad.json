@@ -1,0 +1,115 @@
+{
+  "status": "PASS_NATIVE_R8",
+  "world": "windstars",
+  "lane": "M04-A",
+  "layer": "L0",
+  "build": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "entry": "forge surface-habitat",
+  "recipe": {
+    "schema": 1,
+    "id": "windstars.forge.surface.m04-a.v1",
+    "world": "windstars",
+    "lane": "M04-A",
+    "layer": "L0",
+    "sites": [
+      {
+        "site": "windcomb",
+        "seed": 296364,
+        "flowerDensity": 1,
+        "ribbonWidth": 1.22
+      }
+    ]
+  },
+  "recipeSHA256": "6f277d8f56de34dbf63f0f245bdb80e8f15bb808e0153f2efedacd9bc5930008",
+  "planSHA256": "d733ce3c771ca9ab5baf3cec46157f5023caa51e2debe982cfb064949bf4f463",
+  "repeats": 2,
+  "terrain": [
+    "62abac4849c78129f76d84f10e933ebc6e7ebab93d75a2bbf73af989124cc0d1"
+  ],
+  "route": "7286ffc8e7496786aadd17f663d4cf2b5ee3fd9baf3b387d128abb4b2975879a",
+  "sourceDeltaBytes": 0,
+  "added": {
+    "materials": 1,
+    "geometries": 0,
+    "meshObjects": 6,
+    "instancedDraws": 6,
+    "instances": 109,
+    "triangles": 17112,
+    "pointLights": 0
+  },
+  "generated": [
+    {
+      "id": "windcomb",
+      "roots": 102,
+      "roles": [
+        "qtn:nature:Bush_Common_Flowers",
+        "qtn:nature:Bush_Common_Flowers",
+        "qtn:nature:Fern_1",
+        "qtn:nature:Flower_3_Group",
+        "qtn:nature:Flower_3_Group",
+        "src/world/bloom.ts#bloom5"
+      ],
+      "bounds": [
+        [
+          -36.36912,
+          17.67262,
+          119.12459
+        ],
+        [
+          -20.92479,
+          21.91855,
+          132.05415
+        ]
+      ],
+      "renderTile": "m04-a/L0/windcomb",
+      "transformsSHA256": "d5813b3988c9c7b3f8d010eba2724990f7633612b8c931e50685faaa6dbf49d9",
+      "lod": [
+        {
+          "level": 0,
+          "objects": 6,
+          "triangles": 17112,
+          "instances": 109
+        },
+        {
+          "level": 1,
+          "objects": 6,
+          "triangles": 10501,
+          "instances": 53
+        },
+        {
+          "level": 2,
+          "objects": 5,
+          "triangles": 4762,
+          "instances": 14
+        },
+        {
+          "level": 3,
+          "objects": 0,
+          "triangles": 0,
+          "instances": 0
+        }
+      ],
+      "collision": "None for all additions. Native R8 terrain, trees and stones remain authoritative.",
+      "support": {
+        "roots": 102,
+        "clear": 102,
+        "wet": 0,
+        "inRock": 0,
+        "unsupported": 0,
+        "minUp": 0.88541961,
+        "maxRapierErrorM": 9.5e-7,
+        "minStemEmbedM": 0.01399906,
+        "maxStemEmbedM": 0.03600071,
+        "minRootToWalkM": 1.36105255,
+        "minBentEnvelopeToWalkM": 0.88123389,
+        "minStaticVertexToWalkM": 0.95879945,
+        "minCameraDistanceM": 1.33308123,
+        "vertices": 23064
+      }
+    }
+  ]
+}

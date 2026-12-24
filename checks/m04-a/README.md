@@ -79,3 +79,26 @@ node tests/m04-a-shaders.mjs "$RECOVERY" "$RAILS" "$OUT/windcomb/habitat.plan.js
 ```
 
 [构建核对](receipts/windcomb/web.json) 中，默认关闭整份清单与未安装插件之前完全一致。首区开启仍为 95 个文件，增量 30,177 字节。原模型、纹理和数据文件全部相同。[材质程序核验](receipts/windcomb/shader.json) 加载实景中的旧岩、叶丛与原生花材质，以 Three r180 的实际 shader 展开路径和两种代表性阴影设置，在单线程 Mesa llvmpipe 无表面 EGL 上编译并链接 10 组 OpenGL ES 3 程序。未采集浏览器或 Android 帧。
+
+## 现有 Forge 入口 · 配方 v1
+
+在全新私有副本复制本分支的 `tools/m04-a`、`tests/m04-a-*`、`studio/examples/m04-a`、`studio/forge/m04-a-habitat.ts` 和 `src/cartography/m04-a-*.ts`。上文 attach 只运行一次。它同时在原 tools/forge.mjs 的 scenery-batch 旁登记 surface-habitat。原编译器和场景入口保持分离。配方仅能选择复核通过的站点、种子和两项参数。花量取值 0.55 至 1.25，花带宽度 0.65 至 1.25，种子为 0 至 2,147,483,647 的整数。拒绝选模型、改碰撞、改点位和越层字段。原生验收不通过时不会签发可构建方案。
+
+```sh
+node tests/m04-a-recipes.mjs
+for v in windcomb windcomb-thin windcomb-broad
+do
+  npm run forge -- surface-habitat "$RECOVERY" "$RAILS" "$BEFORE" "studio/examples/m04-a/$v.json" "$OUT/forge-$v"
+done
+node tests/m04-a-variants.mjs "$OUT/forge-windcomb" "$OUT/forge-windcomb-thin" "$OUT/forge-windcomb-broad" "$OUT/variation.json"
+```
+
+固定种子 296364，每份配方在实景中生成两次并要求方案完全相同。每种结果各自复核 1,677 地表点和 1,961 步往返。[自动比对](receipts/forge/variants.json) 同时检查地形、行走摘要、固定植株与实际坐标差异。
+
+| 配方与证据 | 花量 | 宽度 | 总株数 / 五瓣花 | 近级面数 | 风摆到路线中心线最小间距 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [原样板](receipts/forge/windcomb.json) | 1.00 | 1.00 | 99 / 83 | 16,854 | 0.894 米 |
+| [稀疏](receipts/forge/windcomb-thin.json) | 0.62 | 1.00 | 74 / 58 | 14,704 | 0.913 米 |
+| [宽花带](receipts/forge/windcomb-broad.json) | 1.00 | 1.22 | 102 / 86 | 17,112 | 0.881 米 |
+
+16 株结构植被的种类、色调、层级和变换逐项相同。宽花带的 86 株五瓣花都落在不同于基准的坐标上。首区原配方与首个样板的方案散列相同。另记录 [稀疏变换](receipts/forge/windcomb-thin-transforms.json) 和 [宽花带变换](receipts/forge/windcomb-broad-transforms.json)。没有写入旧地图、资源注册表、正式包或旧存档。
