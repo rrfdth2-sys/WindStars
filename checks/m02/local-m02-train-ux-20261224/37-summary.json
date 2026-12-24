@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "scope": "exact builds, Q1 single viewpoint, movement, interlocks and synthetic keys",
+  "measurements": [
+    {
+      "mode": "joint",
+      "frames": 46,
+      "fps": 4.641213980143675,
+      "raf": {
+        "p50": 212.60000000000582,
+        "p95": 268.6999999999971
+      },
+      "meanSim": 136.28260869500428,
+      "meanStep": 76.3326087007704,
+      "meanOther": 59.94999999423389,
+      "meanSolver": 73.42173913153617,
+      "meanRender": 51.60434782602217,
+      "draw": {
+        "p50": 6556,
+        "p95": 6571
+      },
+      "tri": {
+        "p50": 5169576,
+        "p95": 5171728
+      },
+      "physicalSteps": 276
+    },
+    {
+      "mode": "memo",
+      "frames": 44,
+      "fps": 4.510692391282061,
+      "raf": {
+        "p50": 214.20000000000073,
+        "p95": 295.3999999999978
+      },
+      "meanSim": 126.52727272666313,
+      "meanStep": 91.30000000176105,
+      "meanOther": 35.22727272490208,
+      "meanSolver": 88.1181818233295,
+      "meanRender": 63.84545454552228,
+      "draw": {
+        "p50": 6556,
+        "p95": 6571
+      },
+      "tri": {
+        "p50": 5169552,
+        "p95": 5171692
+      },
+      "physicalSteps": 264
+    }
+  ],
+  "primary": {
+    "frame": {
+      "fixed": 24,
+      "res": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "error": 0,
+      "player": [
+        -0.00007939890201669186,
+        18.298149719238282,
+        114.99958801269531
+      ],
+      "nonempty": true,
+      "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+    },
+    "decoded": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf",
+    "bytes": 1566823,
+    "pngSHA256": "1ddf5789ce7a618cf84b97207c9f26db4f03d8afc0b93cba504138462ff1ab6d"
+  },
+  "motion": {
+    "a": {
+      "xyz": [
+        -0.002355684991925955,
+        18.29568733215332,
+        114.98778533935547
+      ],
+      "grounded": true,
+      "authorized": false,
+      "occupied": false,
+      "receiver": {
+        "closed": true,
+        "donorMounted": false,
+        "bufferEnabled": true,
+        "bufferSolid": true,
+        "authority": false
+      },
+      "mine": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ]
+    },
+    "east": {
+      "xyz": [
+        1.6369761228561401,
+        18.334400787353516,
+        114.96330261230469
+      ],
+      "grounded": true,
+      "authorized": false,
+      "occupied": false,
+      "receiver": {
+        "closed": true,
+        "donorMounted": false,
+        "bufferEnabled": true,
+        "bufferSolid": true,
+        "authority": false
+      },
+      "mine": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ],
+      "step": 582
+    },
+    "west": {
+      "xyz": [
+        -0.8692067861557007,
+        18.966038360595704,
+        114.95349884033203
+      ],
+      "grounded": false,
+      "authorized": false,
+      "occupied": false,
+      "receiver": {
+        "closed": true,
+        "donorMounted": false,
+        "bufferEnabled": true,
+        "bufferSolid": true,
+        "authority": false
+      },
+      "mine": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ],
+      "step": 648
+    },
+    "final": {
+      "xyz": [
+        -1.1697852611541748,
+        19.21258415222168,
+        114.95349884033203
+      ],
+      "grounded": true,
+      "authorized": false,
+      "occupied": false,
+      "receiver": {
+        "closed": true,
+        "donorMounted": false,
+        "bufferEnabled": true,
+        "bufferSolid": true,
+        "authority": false
+      },
+      "mine": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ]
+    }
+  },
+  "rail": {
+    "unchangedKeys": 8,
+    "parking": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957",
+    "mine": "m02.ridge-tide.exchange.car.mine",
+    "xyz": [
+      -62.79714780594309,
+      30.46589663921701,
+      -218.09337695705437
+    ],
+    "summonMetres": 16.886921427193272,
+    "serialBeforeReload": 6.98e-321,
+    "receiver": {
+      "closed": true,
+      "donorMounted": false,
+      "bufferEnabled": true,
+      "bufferSolid": true,
+      "authority": false
+    }
+  },
+  "stableZip": "9bb9dc4d0ed713bdef5f7495d2630bed9e27101de6ee12e90fb58dd259a8fa6f",
+  "performance": "HOLD",
+  "promotion": false,
+  "android": "NOT RUN"
+}
