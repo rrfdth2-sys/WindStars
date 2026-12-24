@@ -1,0 +1,59 @@
+{
+  "stage": "10-ground",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter"
+  ],
+  "source": {
+    "src/land.ts": {
+      "before": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+      "after": "d110801b5b0d98f12f9f7b28b877ef4cd7547b6263fb13583af63405a2fc985a"
+    },
+    "src/main.ts": {
+      "before": "28f0cd0abd1590bdb5cc69970091f5bf28e3b8f5b79161a1e4b334f320d77681",
+      "after": "92d02bc538c3ab6a47293bff06b8f51961d5c31dfa6855296f776b993ad57f8e"
+    },
+    "src/world/height-pages.ts": {
+      "before": null,
+      "after": "f11cc7cd5eef4251dbbb1f5955af5065d3e889779c5c57c3a274dd8099cb488f"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "5feeac34217d0ae5713b1a414beae427a534bc41925a1f2deedc7b2ba418ffd8",
+      "after": "c435fdde1371483bd6a7f98b5afb3a9c2deebba47847113c9ba145616946e258"
+    },
+    "tests/p0-build.mjs": {
+      "before": "bca75c39226ccb3cd4d40eb2e3eded00db15eb906a6aa0c326d925aa740d268a",
+      "after": "0c5e70e15777938b921a1a850109da34f773a6cd96c8d11d6c363f79bdc330cb"
+    },
+    "tests/p0-ground-compare.mjs": {
+      "before": null,
+      "after": "13747cc4a4649adeba78a5e56e74e942afa465580242010f511d80ab8e5382e3"
+    },
+    "tests/p0-ground-native.mjs": {
+      "before": null,
+      "after": "cd11948b9da69f8019d0677ecdef184877146cd99bd99df002bb2b63062ebadb"
+    },
+    "tests/p0-height-watch.mjs": {
+      "before": null,
+      "after": "d270b2ecb9b5d261c0d1e4b74fc2dbb7e856792dd780de465be625f69647c83d"
+    },
+    "tests/p0-sync-watch.mjs": {
+      "before": "4f7ff0541cd328712cc3d85b6b496b5628b315a3231034b2a8578adf69920e94",
+      "after": "56abb2066b61f5adf7f0c9607ec49b6a51d1ebd5d2f7c1f11522aa90d13c9816"
+    },
+    "tests/p0-web.mjs": {
+      "before": "a99e4f4b1d3d3427dd4106b64324c5a0386a94a317a3f9041f98b96834a90427",
+      "after": "5d901a36a840cdc89a2055b2c509b922ce26ce47dccb449e65311f8254891f7f"
+    }
+  },
+  "patchSHA256": "4602ea6ee096e7a354243af7ea0009ff96d2cfd4dfad5959a96971f9fb401c9e",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

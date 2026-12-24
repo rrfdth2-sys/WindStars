@@ -1,0 +1,594 @@
+diff --git a/src/land.ts b/src/land.ts
+index 501f7d1d8755a273cdd2ef66300e362c3eb4ffaa..65dedd10ee6cbf879525692742f4aeac9d147bc6 100644
+--- a/src/land.ts
++++ b/src/land.ts
+@@ -1,4 +1,5 @@
+ import { ravineTransition } from "./cartography/valley-pass";
++import { makeGroundPages, useGroundPages } from "./world/height-pages";
+ import { ravineGeology } from "./cartography/ravine-geology";
+ import { cleared, pigment, raised, exteriorCell, exteriorDistricts, withinWorld } from "./cartography/active";
+ import { sculptBed } from "./cartography/water/bed";
+@@ -211,7 +212,17 @@ export function mountUnifiedSaddleCivilOpenings(rows:readonly HalfCell[],verifie
+ export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
+ export const localOpenIntersects=(x:number,z:number,size:number)=>
+   !!cutCells&&x<cutMaxX&&x+size>cutMinX&&z<cutMaxZ&&z+size>cutMinZ&&cutRows.some(([a,b])=>a>=x&&a<x+size&&b>=z&&b<z+size);
++// Pin only the final unified terrain sampler after all accepted grades.
++// Switching to any other sampler immediately bypasses its old pages.
++let groundOwner: typeof scopedTerrain | undefined;
++let pagedHeight: typeof scopedTerrain | undefined;
++export function beginGroundPages() {
++  if (!useGroundPages || scopedTerrain === presentTerrain) return;
++  groundOwner = scopedTerrain;
++  pagedHeight = makeGroundPages(groundOwner);
++}
+ export function height(x: number, z: number, legacy = false) {
++  if (useGroundPages && !legacy && groundOwner === scopedTerrain && pagedHeight) return pagedHeight(x,z);
+   return legacy ? baseline(x,z,true) : scopedTerrain(x,z);
+ }
+ export const sites = [
+diff --git a/src/main.ts b/src/main.ts
+index 17ca4adb96d0311025874f246ee7037f9536328d..cbf0180693a07788f3b74136105de43f5503bd09 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -35,6 +35,7 @@ import { batch } from "./batch";
+ import * as T from "three";
+ import {
+   beginLandmarks,
++  beginGroundPages,
+   terrain,
+   ground,
+   floor,
+@@ -49,6 +50,7 @@ import {
+   sin,
+   rand,
+ } from "./land";
++import { useGroundPages } from "./world/height-pages";
+ import { meadow, blockers } from "./nature";
+ import { Character } from "./character";
+ import { Resources } from "./assets";
+@@ -109,6 +111,7 @@ async function boot() {
+   const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
+     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
+   await railEntry?.mountM02Landscape();
++  if (useGroundPages) beginGroundPages();
+   if (trialSettings && !book.data.position) {
+     if (trialSettings.hour !== undefined)
+       book.data.clock.hour = trialSettings.hour;
+diff --git a/src/world/height-pages.ts b/src/world/height-pages.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6e85976c3d980c29640b0612866728896fb1e6b9
+--- /dev/null
++++ b/src/world/height-pages.ts
+@@ -0,0 +1,42 @@
++// Exact integer samples shared by terrain rendering and Physics.stream.
++// Activation, holes, clipping, normals, colors and collision construction
++// remain with their original owners. Never round a requested coordinate.
++export const useGroundPages = import.meta.env.VITE_WS_PRIVATE_P0_GROUND_PAGES === "1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED === "1" && import.meta.env.VITE_WS_M02_UNIFIED_YARD === "1" &&
++  !!import.meta.env.VITE_WS_M02_SHAFT_PIN && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++
++type Height = (x:number,z:number)=>number;
++export function makeGroundPages(sample: Height): Height {
++  // Up to 512 pages of 32 x 32 double-precision samples (4 MiB of values).
++  // A deterministic FIFO reuses storage even on fast crossings or warps.
++  const pages: (Float64Array | undefined)[] = new Array(64 * 64);
++  const keys = new Uint16Array(512).fill(0xffff);
++  let next = 0;
++  return (x,z) => {
++    if (!Number.isInteger(x) || !Number.isInteger(z) ||
++        x < -1024 || z < -1024 || x >= 1024 || z >= 1024 ||
++        Object.is(x, -0) || Object.is(z, -0)) return sample(x,z);
++    const key = ((x >> 5) + 32) * 64 + (z >> 5) + 32;
++    let page = pages[key];
++    if (!page) {
++      const old = keys[next];
++      if (old === 0xffff) page = new Float64Array(1024);
++      else {
++        page = pages[old]!;
++        pages[old] = undefined;
++      }
++      page.fill(NaN);
++      pages[key] = page;
++      keys[next] = key;
++      next = (next + 1) % keys.length;
++    }
++    const index = (x & 31) * 32 + (z & 31);
++    const cached = page[index];
++    if (Number.isFinite(cached)) return cached;
++    const h = sample(x,z);
++    // The owner is pure in the selected build. Do not write a value into
++    // a page recycled by a nested lookup or remember a non-finite result.
++    if (Number.isFinite(h) && pages[key] === page) page[index] = h;
++    return h;
++  };
++}
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index acd3cd786e4b16d8904c8f968f18a4cd0a4e5c68..6ffbad778bd521c50fe0139637278e90050ffe39 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -1,5 +1,6 @@
+ // Test-only Vite hooks. No probe, data getters or method overrides in clean builds.
+ import assert from "node:assert/strict";
++import {watchHeight} from "./p0-height-watch.mjs";
+ export function p0Audit(){
+   let main=false, rail=false;
+   function inject(source,needle,body){
+@@ -10,6 +11,8 @@ export function p0Audit(){
+     name:"p0-read-only-census",enforce:"pre",
+     transform(source,id){
+       const f=id.replaceAll("\\","/");
++      const measured=watchHeight(source,id);
++      if(measured!==undefined)return measured;
+       if(["/src/cartography/m02-loaded-field-preview.ts","/src/cartography/m02-shaft-entry.ts","/studio/forge/rustic-fronts.ts"].some(s=>f.endsWith(s))){
+         let count=0;
+         const code=source.replace(/const indexed(Lift|Road|Return|Shaft|Fronts)=[^;]*;\s*if\(import\.meta\.env\.VITE_WS_PRIVATE_P0_STREAM_SYNC[^;]*;/g,
+@@ -55,6 +58,9 @@ export function p0Audit(){
+       main=true;
+       const boot="  const phys = new Physics();";
+       source='import {watchStreamSync} from "../tests/p0-sync-watch.mjs";\n'+inject(source,boot,boot+"\n  watchStreamSync(phys,canvas);");
++      const restore="    const pos = world.restore(book.data.position);",afterRestore="  if (trialStart && !book.data.position) {";
++      source=inject(source,restore,"    canvas.__p0Watch.startRestore();\n"+restore);
++      source=inject(source,afterRestore,"  canvas.__p0Watch.endRestore();\n"+afterRestore);
+       const at="    sky.reflect(", end="    if (starting) {";
+       const code=inject(source,at,`    const finishP0=canvas.dataset.p0Request?beginP0({canvas,scene,renderer,camera,quality,phys,p,blockers,lod,sky,t}):null;
+ `+at);
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index f17783720428a3f4a8f44bb806029baa6a5c9107..56cbc6259a94b390e70c12fdec10955071117608 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,8 +26,10 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const sync = mode === "sync" || mode === "cells";
+-  env.VITE_WS_PRIVATE_P0_SEALED_CELLS = mode === "cells" ? "1":"0";
++  const cells = mode === "cells" || mode === "pages";
++  const sync = mode === "sync" || cells;
++  env.VITE_WS_PRIVATE_P0_GROUND_PAGES = mode === "pages" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_SEALED_CELLS = cells ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_STREAM_SYNC = sync ? "1":"0";
+   const features = sync ? "stream" : mode;
+   env.VITE_WS_PRIVATE_P0_PRELOAD = ["preload", "stream"].includes(features) ? "1" : "0";
+@@ -44,7 +46,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-ground-compare.mjs b/tests/p0-ground-compare.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..31dd3330bb6fc1b5b021d5b7216643e40ef6ed88
+--- /dev/null
++++ b/tests/p0-ground-compare.mjs
+@@ -0,0 +1,102 @@
++// Paired full-entry audit of exact ground-page reuse. The same two physical
++// and visual configurations are retained across both page settings.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++const tags=process.argv.slice(2);
++assert(tags.length&&tags.every(s=>/^[a-z][a-z0-9-]+$/.test(s)));
++const read=s=>fs.readFileSync("checks/p0/"+s);
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const logs=tags.map(s=>JSON.parse(read(s+".web.json")));
++const cases=logs.flatMap(r=>r.cases);
++const {mode,browser,script,fixture}=logs[0];
++assert.equal(cases.length,2);
++assert(mode==="settle"||mode==="audit");
++for(const l of logs)assert(l.status==="PASS"&&l.browser===browser&&l.mode===mode&&l.script===script&&l.fixture===fixture);
++const build=c=>JSON.parse(read(c.entry.split("/")[0]+".build.json"));
++const [a,b]=["cells","pages"].map(target=>cases.find(c=>build(c).mode===target));
++assert(a&&b);
++assert.deepEqual(a.seed,b.seed);assert.deepEqual(a.oldAfter.hashes,b.oldAfter.hashes);
++assert.deepEqual(a.boot.res,b.boot.res);assert.equal(a.boot.gpu,b.boot.gpu);
++const fixed=h=>h.probes.filter(p=>!["behind","ahead","side","feet"].includes(p.group));
++function inventory(f){
++  const {probes,probeHash,physical,...all}=f.checks;
++  const {initial,after,...owned}=physical;
++  return {all,owned,residentAfter:after.active};
++}
++function frame(f,enabled){
++  const {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync}=f;
++  const {initial,after:q,resident,owned}=checks.physical;
++  assert.equal(initial.active,resident);assert.equal(owned,52211);
++  assert(initial.pinned>2&&initial.active>=initial.pinned&&q.active>=resident&&q.active<owned);
++  for(const s of [initial,q]){
++    assert.equal(s.fallback,"");assert.deepEqual(s.buffers,[true,true]);
++    assert(s.fullIndexes>=s.steps+1);
++  }
++  assert(q.queries>=initial.queries+81);
++  assert.equal(checks.probes.length,81);assert.equal(fixed(checks).length,54);
++  assert(checks.capsule&&checks.buffers.length===2&&checks.buffers.every(c=>c.active));
++  assert(visibility.every(v=>v.ok));
++  if(points?.actualVsRepeat)assert.equal(points.actualVsRepeat.different,0);
++  const h=sync.ground,render=h.terrain;
++  const span=k=>render.after[k]-render.before[k];
++  assert.equal(h.changed,sync.changed);
++  assert(span("all")>1000000&&render.ms>0);
++  if(a.seed.position===null)assert.equal(h.restore,null);
++  else assert(h.restore.steps===1&&h.restore.ms>0);
++  assert(h.steps.length>=2&&h.steps[0].n===1&&h.steps[1].n===2);
++  assert(h.samples>0&&h.streamMs>0);
++  if(enabled){
++    assert(span("hit")>1000000&&h.hits>0);
++    assert(h.totals.added-h.totals.evicted<=512);
++  }else assert(h.totals.hit===0&&h.totals.miss===0&&h.hits===0);
++  return {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync};
++}
++function sample(c,idx){
++  const {frame:f,back:g,travel,inputs,boot,after,bootMs,entry,source,oldAtBoot,oldAfter,releaseStep,errors,faults,full}=c;
++  assert.equal(c.status,"PASS");
++  assert.deepEqual(errors,[]);assert.deepEqual(faults,[]);
++  assert.deepEqual(build(c).receipt.result,source);assert.equal(build(c).audit,"audit");
++  assert.deepEqual(oldAtBoot.hashes,oldAfter.hashes);assert.equal(oldAfter.hashes.length,8);
++  for(const state of [boot,after]){
++    assert(state.ready==="1"&&state.owners.length===3&&state.sealed.parts===52211&&state.sealed.endBuffers===2&&!state.sealed.routable);
++    assert(!state.jade&&!state.yard.grant&&state.shaft.noPublicRouting&&state.shaft.cap.hit>0&&state.shaft.cap.hit<1);
++    assert.deepEqual(state.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++    assert.equal(state.physical.fallback,"");assert.deepEqual(state.physical.buffers,[true,true]);
++  }
++  let returned,footGap;
++  if(mode==="settle"){
++    assert.deepEqual(inputs.map(([k,,trusted,code])=>[k,trusted,code]),[
++      ["keydown",true,"KeyD"],["keyup",true,"KeyD"],["keydown",true,"KeyA"],["keyup",true,"KeyA"]]);
++    assert(travel.start[10].x<0&&travel.east[10].x>.4&&travel.west[10].x<-.4);
++    assert(g.sync.steps-releaseStep>=48&&g.sync.grounded);
++    assert(g.sync.ground.samples>f.sync.ground.samples);
++    const foot=g.checks.probes.find(v=>v.group==="feet");
++    assert(foot.hit&&Math.abs(foot.hit[1]-2)<.07);footGap=foot.hit[1]-2;
++    returned=frame(g,idx);
++  }
++  const end=g??f;
++  assert.equal(full.total,end.checks.total);assert.equal(full.sealed,52211);
++  assert.equal(full.active,end.checks.enabled+52211-end.checks.physical.resident);
++  assert.equal(full.after.fallback,"forEachCollider");assert.equal(full.after.active,52211);
++  assert.deepEqual(full.after.buffers,[true,true]);
++  return {entry,source,boot,after,bootMs,inputs,travel,releaseStep,errors,faults,full,footGap,
++    oldAtBoot:oldAtBoot.hashes,oldAfter:oldAfter.hashes,copy:oldAfter.position,first:frame(f,idx),returned};
++}
++const samples=[a,b].map(sample);
++for(const k of ["camera","position","draw","tri","quaternion","viewport","quality"])assert.deepEqual(a.frame[k],b.frame[k]);
++assert.deepEqual(a.frame.checks.probes,b.frame.checks.probes);
++for(const k of mode==="settle"?["frame","back"]:["frame"]){
++  assert.deepEqual(inventory(a[k]),inventory(b[k]));
++  assert.deepEqual(fixed(a[k].checks),fixed(b[k].checks));
++  assert.equal(a[k].sync.ground.samples,b[k].sync.ground.samples);
++}
++const calls=h=>h.terrain.after.all-h.terrain.before.all;
++assert.equal(calls(a.frame.sync.ground),calls(b.frame.sync.ground));
++const builds=["original","pages-default","pages-off","indexed-clean","pages-clean"].map(tag=>{
++  const b=JSON.parse(read(tag+".build.json"));return {tag,mode:b.mode,hash:b.receipt.result};
++});
++assert.deepEqual(builds[0].hash,builds[1].hash);assert.deepEqual(builds[0].hash,builds[2].hash);
++console.log(JSON.stringify({schema:"windstars.p0-ground.v1",verification:"PASS",mode,browser,script,fixture,builds,
++  scope:"Whole Windows headless Edge entry. Instrumented terrain and stream samples; wall clock, no FPS claim. All 81 initial rays compared. In settle mode only the 54 fixed rays are compared on return. Public enumeration is after the last regular game state.",
++  sources:tags.map((name,i)=>({name,utc:logs[i].utc,end:logs[i].end,sha256:sha(read(name+".web.json"))})),samples},null,2));
+diff --git a/tests/p0-ground-native.mjs b/tests/p0-ground-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3c9be8b6cfca2a398a2124241dd01b943fbb8cf
+--- /dev/null
++++ b/tests/p0-ground-native.mjs
+@@ -0,0 +1,178 @@
++// Isolated native replay of the real combined terrain mount. Only the two
++// already pinned JSON inputs may be read by the game's loader.
++import * as T from "three";
++import {watchHeight} from "./p0-height-watch.mjs";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {readFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import {createHash} from "node:crypto";
++import {shaftCivilSHA} from "../tools/m02-shaft-pin.mjs";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++const old=process.env.NODE_ENV,fetch0=globalThis.fetch;
++const sources=new Map([["./v01f/return-closed.json","return.json"],["./v01f/ridge-tide-site.json","shaft.json"]]);
++const read=name=>readFileSync(resolve("../../inputs",name));
++const pins={field:sha(readFileSync(district)),shaft:sha(read("shaft.json")),closed:sha(read("return.json"))};
++assert.equal(pins.field,"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
++assert.equal(pins.shaft,shaftCivilSHA);
++assert.equal(pins.closed,"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868");
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++// art.ts creates a decorative texture on import. This native run does
++// not render the gradient or atlas symbols. The Web entry tests both
++// with the actual browser. No test shim is used for terrain or physics.
++globalThis.Path2D=class {moveTo(){} lineTo(){} closePath(){}};
++class Ui extends EventTarget {
++  dataset={};style={};classList={add(){},remove(){},toggle(){}};
++  getContext(type){
++    assert.equal(type,"2d");
++    return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){}};
++  }
++}
++const nodes=new Map();
++globalThis.document=Object.assign(new Ui(),{
++  createElement(){return new Ui();},body:new Ui(),getElementById(k){
++    if(!nodes.has(k))nodes.set(k,new Ui());
++    return nodes.get(k);
++  }
++});
++globalThis.window=new EventTarget();
++globalThis.fetch=async (name,options)=>{
++  assert(sources.has(name)&&options.redirect==="error"&&options.mode==="same-origin");
++  return new Response(read(sources.get(name)),{status:200});
++};
++async function test(enabled) {
++  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const flags={M02_UNIFIED:1,M02_UNIFIED_YARD:1,M02_WORLD:1,M02_DUAL:1,M02_THROUGH:1,U01_JOINT:1,
++    U01_G:1,U01_REGIONAL:1,U01_NORTH:1,U01_SIGHT:1,U01_V2_COPY:1,U01_G_MANUAL_LIFT:1,U01_G_S43:1,
++    U01_RETURN_MOUTH_PILOT:"lap",U01_RETURN_COLD:pins.closed,M02_SHAFT_PIN:pins.shaft,
++    PRIVATE_P0_GROUND_PAGES:+enabled,ANDROID_RAIL_PREVIEW:"",RECOVERY_SEALED_FORGE:1};
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/ground-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++    optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
++    define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++      ...Object.fromEntries(Object.entries(flags).map(([k,f])=>["import.meta.env.VITE_WS_"+k,JSON.stringify(String(f))]))},
++    plugins:[{name:"height-census",enforce:"pre",transform:watchHeight},{name:"pinned-district",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    }}]});
++  try{
++    const R=(await v.ssrLoadModule(es)).default;
++    await R.init();assert.equal(R.version(),"0.17.3");
++    const {Physics}=await v.ssrLoadModule("/src/physics.ts");
++    const land=await v.ssrLoadModule("/src/land.ts");
++    const mount=await v.ssrLoadModule("/src/cartography/m02-dual-entry.ts");
++    await mount.mountM02Landscape();
++    const pages=await v.ssrLoadModule("/src/world/height-pages.ts");
++    assert.equal(pages.useGroundPages,enabled);
++    const stats=()=>({...globalThis.__p0Height});
++    const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
++    land.beginGroundPages();
++    const scene=new T.Scene(),quality=land.terrain(scene);
++    const render={},survey=globalThis.__p0Terrain;
++    render.ms=survey.ms;
++    render.calls=delta(survey.before,survey.after);
++    assert(render.calls.all>1_000_000);
++    if(enabled)assert(render.calls.hit>1_000_000&&render.calls.added-render.calls.evicted<=512);
++    else assert.equal(render.calls.hit,0);
++    const geometry=createHash("sha256");
++    const scalar=s=>geometry.update(JSON.stringify(s)+"\n");
++    let meshes=0,vertices=0,indices=0;
++    for(const q of [0,1,2,3]){
++      quality(q);
++      scene.traverse(o=>{
++        if(o.isLOD)scalar([q,o.position.toArray(),o.levels.map(l=>l.distance)]);
++        if(q!==0||!o.isMesh)return;
++        scalar([o.name,o.position.toArray(),o.material.name,o.receiveShadow]);meshes++;
++        const g=o.geometry;
++        vertices+=g.attributes.position.count;indices+=g.index.count;
++        for(const [name,a]of Object.entries({...g.attributes,index:g.index})){
++          scalar([name,a.itemSize,a.normalized,a.array.constructor.name,a.count]);
++          geometry.update(a.array);
++        }
++      });
++    }
++    const mesh={meshes,vertices,indices,digest:geometry.digest("hex"),nextRandom:land.rand()};
++    assert(meshes>=200);
++    const heights=createHash("sha256");
++    const line=new Float64Array(529);
++    for(let x=-264;x<=264;x++){
++      for(let z=-264;z<=264;z++)line[z+264]=land.height(x,z);
++      heights.update(line);
++    }
++    const sample=(x,z)=>[land.height(x,z),land.height(x,z,true)];
++    const controls=[[0,115],[-0,115],[0,-0],[.015,115],[-97,-193],[-62.4,-201],[260,260],[1024,-1024],[-1025,2]].map(([x,z])=>sample(x,z));
++    const holes=[];
++    for(const cell of JSON.parse(read("return.json")).cuts.flatMap(g=>g.cuts.map(c=>[...c.cell,c.triangleIndex]))
++        .concat(JSON.parse(read("shaft.json")).site.halves)){
++      assert(land.localOpenTriangle(...cell));holes.push(cell);
++    }
++    assert.equal(holes.length,529);
++    const holeHash=sha(JSON.stringify(holes));
++    const phys=new Physics(),w=phys.world;
++    const route=[[0,115],[-.01,115],[.01,115],[-.1,115],[-97,-193],[-90,-198],[-62,-201],[-144,-41],
++      [141,201],[255,255],[257,255],[225,225],[32,32],[31,32],[32,31],[31,31],[32,32],[0,115]];
++    const located=new Set();
++    for(const [x,z] of holes){
++      const key=Math.floor(x/32)+","+Math.floor(z/32);
++      if(!located.has(key)){located.add(key);route.push([x+.5,z+.5]);}
++    }
++    const result=[],startStats=stats(),laps=[];
++    let chunksSeen=0,triangleMeshes=0,heightfields=0;
++    for(const [x,z]of route){
++      const t=performance.now();phys.stream({x,y:0,z});laps.push(performance.now()-t);
++      const parts=[];
++      assert.equal(phys.chunks.size,9);
++      for(const [key,list]of phys.chunks){
++        chunksSeen++;
++        const owners=[];
++        for(const c of list){
++          const shape=c.shapeType(),p=c.translation(),header=[c.handle,shape,+c.isEnabled(),+c.isSensor(),p.x,p.y,p.z,c.collisionGroups()];
++          if(shape===R.ShapeType.HeightField){
++            heightfields++;
++            const scale=c.heightfieldScale();
++            owners.push([...header,c.heightfieldNRows(),c.heightfieldNCols(),scale.x,scale.y,scale.z,sha(c.heightfieldHeights())]);
++          }else if(shape===R.ShapeType.TriMesh){
++            triangleMeshes++;owners.push([...header,sha(c.vertices()),sha(c.indices())]);
++          }else throw Error("unexpected native terrain shape "+shape);
++        }
++        parts.push([key,owners]);
++      }
++      const ray=new R.Ray({x,y:135,z},{x:0,y:-1,z:0}),hit=w.castRayAndGetNormal(ray,320,true,undefined,undefined,phys.capsule);
++      result.push({x,z,count:w.colliders.len(),digest:sha(JSON.stringify(parts)),
++        hit:hit?[hit.collider.handle,hit.timeOfImpact,hit.normal.x,hit.normal.y,hit.normal.z]:null});
++    }
++    const streams={calls:delta(startStats,stats()),laps,ms:laps.reduce((a,b)=>a+b,0)};
++    assert(heightfields>0&&triangleMeshes>0&&streams.calls.all>15000);
++    if(enabled)assert(streams.calls.hit>0);else assert.equal(streams.calls.hit,0);
++    // Exercise the bounded pool at and beyond its capacity, including
++    // negative cells, signed zero, fractions and non-finite source output.
++    let calls=0;
++    const owner=(x,z)=>{calls++;return x===999?NaN:x*1.137+z*.293;};
++    const paged=pages.makeGroundPages(owner);
++    for(let i=0;i<1300;i++){
++      const x=-1023+32*(i%64),z=-1023+32*Math.floor(i/64);
++      const n=calls;assert.equal(paged(x,z),x*1.137+z*.293);assert.equal(paged(x,z),x*1.137+z*.293);
++      assert.equal(calls,n+1);
++    }
++    const before=calls;paged(-1023,-1023);assert.equal(calls,before+1);
++    for(const [x,z]of [[-0,1],[.5,1],[1024,1],[0,-1025],[999,1]]){
++      const n=calls;paged(x,z);paged(x,z);assert.equal(calls,n+2);
++    }
++    w.free();
++    const compare={mesh,integerSamples:529*529,integerHash:heights.digest("hex"),controls,holeHash,holes:holes.length,
++      chunksSeen,triangleMeshes,heightfields,result,poolCalls:calls};
++    return {enabled,render,streams,compare};
++  }finally{await v.close();}
++}
++try{
++  const off=await test(false),on=await test(true);
++  assert.deepEqual(on.compare,off.compare);
++  console.log(JSON.stringify({status:"PASS",pins,
++    scope:"Unified landscape with the pinned original return, yard and shaft. CPU mesh bytes, 529 cut halves, 529 x 529 sampled grid and real terrain-only Physics.stream. UI textures stubbed. No full-map Web timing claim.",
++    off,on},null,2));
++}finally{
++  globalThis.fetch=fetch0;
++  for(const k of ["document","Path2D","window","location","__p0Terrain","__p0Height"])delete globalThis[k];
++  if(old===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=old;
++}
+diff --git a/tests/p0-height-watch.mjs b/tests/p0-height-watch.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ca132711d430f6c4c36aef4561bd524dfaaf486
+--- /dev/null
++++ b/tests/p0-height-watch.mjs
+@@ -0,0 +1,32 @@
++// Audit only. Count calls at the original height and exact page return.
++// No coordinate, control-flow, value, seed or collision edits.
++import assert from "node:assert/strict";
++export function watchHeight(source,id){
++  const f=id.replaceAll("\\","/");
++  const patch=(needle,replacement)=>{
++    assert.equal(source.split(needle).length,2,needle);
++    source=source.replace(needle,()=>replacement);
++  };
++  if(f.endsWith("/src/land.ts")){
++    const height="export function height(x: number, z: number, legacy = false) {";
++    patch(height,`const visits=globalThis.__p0Height={all:0,legacy:0,integer:0,hit:0,miss:0,added:0,evicted:0};
++`+height+`
++  visits.all++;
++  if(legacy)visits.legacy++;
++  else if(Number.isInteger(x)&&Number.isInteger(z))visits.integer++;`);
++    const start="export function terrain(scene: T.Scene, withRock=true) {";
++    patch(start,start+`
++  const before={...visits},start=performance.now();`);
++    const end="  if(exteriorDistricts.length)exteriorTerrain(scene,withRock);";
++    patch(end,end+`
++  globalThis.__p0Terrain={ms:performance.now()-start,before,after:{...visits}};`);
++    return source;
++  }
++  if(f.endsWith("/src/world/height-pages.ts")){
++    patch("    if (!page) {","    if (!page) { globalThis.__p0Height.added++;");
++    patch("        pages[old] = undefined;","        pages[old] = undefined;globalThis.__p0Height.evicted++;");
++    patch("    if (Number.isFinite(cached)) return cached;",
++      "    if (Number.isFinite(cached)) {globalThis.__p0Height.hit++;return cached;}globalThis.__p0Height.miss++;");
++    return source;
++  }
++}
+diff --git a/tests/p0-sync-watch.mjs b/tests/p0-sync-watch.mjs
+index 0b5b81d6d2ff6f570abab571595feb18af4428a3..e1b88913faf4872e19e89c740194f9cc194cf7aa 100644
+--- a/tests/p0-sync-watch.mjs
++++ b/tests/p0-sync-watch.mjs
+@@ -6,7 +6,17 @@ export function watchStreamSync(phys,canvas){
+   const counters={steps:0,updates:0,streams:0,changed:0,streamRefreshes:0,targets:[],queries:{}};
+   const now=()=>performance.now();
+   let inside=false,row=null;
+-  pp.step=function(...args){counters.steps++;return nativeSolve.apply(this,args);};
++  const ground={samples:0,hits:0,changed:0,streamMs:0,steps:[],restore:null};
++  pp.step=function(...args){
++    const n=++counters.steps;
++    const start=now();
++    try{return nativeSolve.apply(this,args);}
++    finally{
++      const ms=now()-start;
++      if(n<=8||ms>=250)ground.steps.push({n,ms,colliders:world.colliders.len(),
++        resident:canvas.__p0SealedRead?.().active??null});
++    }
++  };
+   qp.update=function(...args){
+     counters.updates++;
+     if(inside)counters.streamRefreshes++;
+@@ -19,11 +29,15 @@ export function watchStreamSync(phys,canvas){
+     counters.streams++;
+     if(row)row.key=[Math.floor(p.x/32),Math.floor(p.z/32)];
+     const before=counters.streamRefreshes;
++    const stats=globalThis.__p0Height, samples=stats.all,hits=stats.hit, t=now();
+     inside=true;
+     try{return stream.call(this,p,...args);}
+     finally{
+       inside=false;
+-      if(counters.streamRefreshes!==before)counters.changed++;
++      if(counters.streamRefreshes!==before){
++        counters.changed++;ground.changed++;
++        ground.samples+=stats.all-samples;ground.hits+=stats.hit-hits;ground.streamMs+=now()-t;
++      }
+     }
+   };
+   for(const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape","intersectionWithShape",
+@@ -45,7 +59,13 @@ export function watchStreamSync(phys,canvas){
+       if(!row?.key)throw Error("missing stream call");
+       counters.targets.push(row);row=null;
+     },
+-    snapshot(){return {...structuredClone(counters),grounded:phys.grounded};},
++    startRestore(){ground.restore={step:counters.steps,ms:now(),updates:counters.updates};},
++    endRestore(){
++      const r=ground.restore;if(!r)return;
++      r.ms=now()-r.ms;r.steps=counters.steps-r.step;r.updates=counters.updates-r.updates;
++    },
++    snapshot(){return {...structuredClone(counters),grounded:phys.grounded,
++      ground:structuredClone({...ground,terrain:globalThis.__p0Terrain,totals:globalThis.__p0Height})};},
+     steps(){return counters.steps;},
+     // Read the real enabled bits without waking a cell just to count it.
+     census:world.forEachCollider.bind(world),
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 4713f570f8ceba48c6d238a1d867b5b67c3f176d..54856bc3c3fcde2a3af1e168b9e21fb519455ec4 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -173,16 +173,6 @@ try{
+             for(const t of Object.values(back.scatter))assert(t.reused>0);
+           }
+         }
+-        // Explicit unbounded public read, only at the end of the audit.
+-        // Fresh headless contexts isolate this from all clean performance runs.
+-        if((mode==="settle"||mode==="audit")&&row.frame?.checks?.physical){
+-          row.full=await page.evaluate(()=>document.querySelector("#world").__p0Watch.full());
+-          assert.equal(row.full.sealed,52211);
+-          if(row.full.after){
+-            assert.equal(row.full.after.active,52211);
+-            assert.deepEqual(row.full.after.buffers,[true,true]);
+-          }
+-        }
+         if(mode==="timing"||mode==="motion"){
+           await page.waitForTimeout(1300);
+           const button=page.locator("#ws-full-perf-run");
+@@ -210,6 +200,18 @@ try{
+           assert(png.length>1800);row.image={name:tag+"-"+report.cases.length+".png",bytes:png.length,sha256:sha(png)};
+           fs.writeFileSync(join(checks,row.image.name),png,{flag:"wx"});
+         }
++        // Keep the final ordinary game/save snapshot separate from the
++        // forced debug enumeration, which deliberately restores every cell.
++        // Explicit unbounded public read, only at the end of the audit.
++        // Fresh headless contexts isolate this from all clean performance runs.
++        if((mode==="settle"||mode==="audit")&&row.frame?.checks?.physical){
++          row.full=await page.evaluate(()=>document.querySelector("#world").__p0Watch.full());
++          assert.equal(row.full.sealed,52211);
++          if(row.full.after){
++            assert.equal(row.full.after.active,52211);
++            assert.deepEqual(row.full.after.buffers,[true,true]);
++          }
++        }
+         assert.deepEqual(row.errors,[]);assert.deepEqual(row.faults,[]);
+         row.status="PASS";flush();
+         console.log(entry,row.status,row.bootMs,"ms",row.frame?.draw??row.perf?.stats.draw.p50,row.frame?.tri??row.perf?.stats.tri.p50,row.perf?.stats.fps);
