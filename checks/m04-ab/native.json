@@ -1,0 +1,411 @@
+{
+  "status": "PASS",
+  "world": "windstars",
+  "lane": "M04-A+B",
+  "refs": {
+    "a": "1a99603a95230c0a5245de5c2535644093d779dc",
+    "b": "c4469dc6124b38c9b4e56e85e301decc37293fa9"
+  },
+  "build": {
+    "files": 95,
+    "bytes": 28041961,
+    "sha256": "be3a7b65a636db138facdc351312f470f8dede5a5047c6d729e0fa6e46f79fcb"
+  },
+  "scope": "Single native R8 scene, approved data and runtime modules. CPU frustum only. No traversal between floors.",
+  "before": {
+    "materials": 793,
+    "geometries": 8167,
+    "meshObjects": 12647,
+    "instancedDraws": 2012,
+    "instances": 88985,
+    "triangles": 11177918,
+    "pointLights": 10
+  },
+  "after": {
+    "materials": 795,
+    "geometries": 8173,
+    "meshObjects": 12667,
+    "instancedDraws": 2028,
+    "instances": 89254,
+    "triangles": 11219816,
+    "pointLights": 10
+  },
+  "added": {
+    "materials": 2,
+    "geometries": 6,
+    "meshObjects": 20,
+    "instancedDraws": 16,
+    "instances": 269,
+    "triangles": 41898,
+    "pointLights": 0
+  },
+  "guard": {
+    "colliders": 66258,
+    "bodies": 1414,
+    "blockers": 1045,
+    "blockerHash": "62530af1e571ea3116c9fd60b7c9c66880ff6be13238f6e9f486f7137c555881",
+    "buffersEnabled": true,
+    "retained": 52211,
+    "cold": true,
+    "active": 2
+  },
+  "zones": [
+    {
+      "tile": "m04-a/L0/windcomb",
+      "id": "windcomb",
+      "layer": "L0",
+      "geometry": [
+        [
+          -36.45573,
+          17.7182,
+          119.12459
+        ],
+        [
+          -20.98967,
+          21.91855,
+          131.96086
+        ]
+      ],
+      "inclExistingTintAndSurfaceCull": [
+        [
+          -37.83966,
+          16.47456,
+          118
+        ],
+        [
+          -20,
+          26.77732,
+          133.26036
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "lodMetres": [
+        13,
+        21,
+        28
+      ],
+      "assetRole": "approved E09 herbs, shrubs, bloom and existing crown/rock/ground tint",
+      "collisionOwner": "R8 terrain and plots"
+    },
+    {
+      "tile": "m04-a/L0/petalshade",
+      "id": "petalshade",
+      "layer": "L0",
+      "geometry": [
+        [
+          -61.96151,
+          9.93591,
+          116.31739
+        ],
+        [
+          -46.29947,
+          14.58139,
+          131.42933
+        ]
+      ],
+      "inclExistingTintAndSurfaceCull": [
+        [
+          -62.83812,
+          9.07884,
+          114
+        ],
+        [
+          -43.05691,
+          24.72191,
+          132.31095
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "lodMetres": [
+        13,
+        21,
+        28
+      ],
+      "assetRole": "approved E09 herbs, shrubs, bloom and existing crown/rock/ground tint",
+      "collisionOwner": "R8 terrain and plots"
+    },
+    {
+      "tile": "m04b/mica-brow",
+      "id": "mica-brow",
+      "layer": "L-1",
+      "geometry": [
+        [
+          -117.882,
+          -9.47336,
+          -100.26344
+        ],
+        [
+          -105.818,
+          -3.43072,
+          -98.61878
+        ]
+      ],
+      "inclExistingTintAndSurfaceCull": [
+        [
+          -117.882,
+          -9.47336,
+          -100.26345
+        ],
+        [
+          -105.818,
+          -3.43072,
+          -98.61878
+        ]
+      ],
+      "pivot": [
+        -111.85,
+        -9.7,
+        -100
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "lodMetres": [
+        17,
+        38
+      ],
+      "assetRole": "G04 dry wall relief only",
+      "collisionOwner": "R8 network/geology"
+    },
+    {
+      "tile": "m04b/copper-slit",
+      "id": "copper-slit",
+      "layer": "L-1",
+      "geometry": [
+        [
+          -90.22657,
+          -9.45216,
+          -104.188
+        ],
+        [
+          -88.80422,
+          -6.33165,
+          -97.70248
+        ]
+      ],
+      "inclExistingTintAndSurfaceCull": [
+        [
+          -90.22657,
+          -9.45215,
+          -104.188
+        ],
+        [
+          -88.80422,
+          -6.33164,
+          -97.70248
+        ]
+      ],
+      "pivot": [
+        -89,
+        -9.7,
+        -100.94
+      ],
+      "quaternion": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "lodMetres": [
+        11,
+        25
+      ],
+      "assetRole": "G04 dry wall relief only",
+      "collisionOwner": "R8 network/geology"
+    }
+  ],
+  "gaps": [
+    {
+      "pair": [
+        "windcomb",
+        "petalshade"
+      ],
+      "gapM": 5.21725
+    },
+    {
+      "pair": [
+        "windcomb",
+        "mica-brow"
+      ],
+      "gapM": 227.90562
+    },
+    {
+      "pair": [
+        "windcomb",
+        "copper-slit"
+      ],
+      "gapM": 222.81173
+    },
+    {
+      "pair": [
+        "petalshade",
+        "mica-brow"
+      ],
+      "gapM": 217.27978
+    },
+    {
+      "pair": [
+        "petalshade",
+        "copper-slit"
+      ],
+      "gapM": 213.84495
+    },
+    {
+      "pair": [
+        "mica-brow",
+        "copper-slit"
+      ],
+      "gapM": 15.59143
+    }
+  ],
+  "targets": [
+    {
+      "id": "windcomb",
+      "eye": [
+        -22.45,
+        21.11419,
+        127.35
+      ],
+      "aim": [
+        -28.65,
+        21.68151,
+        121.85
+      ],
+      "fov": 49,
+      "support": {
+        "feet": [
+          -22.45,
+          19.63419,
+          127.35
+        ],
+        "layer": "L0",
+        "gapM": 0.0000038,
+        "dry": true,
+        "canStand": true,
+        "capsuleFree": true
+      },
+      "visible": [
+        {
+          "id": "windcomb",
+          "eligible": 6,
+          "triangles": 16854
+        },
+        {
+          "id": "petalshade",
+          "eligible": 0,
+          "triangles": 0
+        },
+        {
+          "id": "mica-brow",
+          "eligible": 0,
+          "triangles": 0
+        },
+        {
+          "id": "copper-slit",
+          "eligible": 0,
+          "triangles": 0
+        }
+      ],
+      "physicsPreservedOnVisualUpdate": true
+    },
+    {
+      "id": "mica-brow",
+      "eye": [
+        -108.5,
+        -8.1,
+        -94.5
+      ],
+      "aim": [
+        -109.24,
+        -6.39,
+        -98.95
+      ],
+      "fov": 54,
+      "support": {
+        "feet": [
+          -108.5,
+          -9.7,
+          -94.5
+        ],
+        "layer": "L-1",
+        "gapM": 1e-7,
+        "dry": true,
+        "canStand": true,
+        "capsuleFree": true
+      },
+      "visible": [
+        {
+          "id": "windcomb",
+          "eligible": 0,
+          "triangles": 0
+        },
+        {
+          "id": "petalshade",
+          "eligible": 0,
+          "triangles": 0
+        },
+        {
+          "id": "mica-brow",
+          "eligible": 3,
+          "triangles": 3072
+        },
+        {
+          "id": "copper-slit",
+          "eligible": 0,
+          "triangles": 0
+        }
+      ],
+      "physicsPreservedOnVisualUpdate": true
+    }
+  ],
+  "detachRestored": true,
+  "physicsPreservedOnAttachAndDetach": true,
+  "renderPasses": "NOT RUN",
+  "screenshots": "NOT RUN",
+  "frameIntervals": "NOT RUN",
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}
