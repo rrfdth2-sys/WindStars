@@ -1,0 +1,159 @@
+diff --git a/tests/p0-crossing.mjs b/tests/p0-crossing.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..31135c55fee4f4285f082e4223bed2470fc4cdc9
+--- /dev/null
++++ b/tests/p0-crossing.mjs
+@@ -0,0 +1,61 @@
++// The original Physics.stream() removes the old trailing 32 m column when
++// crossing X=0. Do not assume that an old handle remains valid on return.
++// Replay the same outward/return transition on both full builds instead.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++const tags=process.argv.slice(2);
++assert(tags.length===2&&tags.every(t=>/^[a-z][a-z0-9-]+$/.test(t)));
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const logs=tags.map(tag=>fs.readFileSync("checks/p0/"+tag+".web.json"));
++const data=logs.map(b=>JSON.parse(b));
++assert.equal(data[0].mode,"control");assert.equal(data[1].mode,"travel");
++assert.equal(data[0].fixture,data[1].fixture);
++const [off,on]=data.map(r=>{
++  assert.equal(r.status,"PASS");assert.equal(r.cases.length,1);
++  const c=r.cases[0];
++  assert.equal(c.status,"PASS");assert.deepEqual(c.errors,[]);assert.deepEqual(c.faults,[]);
++  assert.deepEqual(c.oldAtBoot.hashes,c.oldAfter.hashes);
++  assert.equal(c.oldAfter.hashes.length,8);
++  assert.deepEqual(c.inputs.map(([kind,,trusted,key])=>[kind,trusted,key]),[
++    ["keydown",true,"KeyD"],["keyup",true,"KeyD"],["keydown",true,"KeyA"],["keyup",true,"KeyA"]]);
++  const {frame:a,back:b}=c;
++  assert(a.position[0]<0&&b.position[0]<0&&a.position[0]>-32&&b.position[0]>-32);
++  assert.deepEqual(a.checks.chunks,b.checks.chunks);
++  assert.equal(a.checks.chunks.length,9);
++  assert.equal(a.checks.probes.length,81);assert.equal(b.checks.probes.length,81);
++  for(const k of ["total","enabled","staticCount","sensors","bodies","capsule","buffers","blockers","blockerHash"])
++    assert.deepEqual(a.checks[k],b.checks[k],k);
++  for(const v of [c.boot,c.after]){
++    assert(v.ready==="1"&&v.owners.length===3&&v.sealed.parts===52211&&v.sealed.endBuffers===2&&!v.sealed.routable);
++    assert(!v.jade&&!v.yard.grant&&v.shaft.noPublicRouting&&v.shaft.cap.hit>0&&v.shaft.cap.hit<1);
++    assert.deepEqual(v.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++  }
++  return c;
++});
++assert.deepEqual(off.seed,on.seed);
++assert.deepEqual(off.boot.res,on.boot.res);
++assert.deepEqual(off.oldAfter.hashes,on.oldAfter.hashes);
++assert.deepEqual(off.frame.checks,on.frame.checks);
++assert.deepEqual(off.frame.camera,on.frame.camera);
++assert(off.travel.start[0]<0&&off.travel.east[0]>.4&&off.travel.west[0]<-.4);
++assert(on.travel.start[10].x<0&&on.travel.east[10].x>.4&&on.travel.west[10].x<-.4);
++const fixed=c=>c.probes.filter(p=>!["feet","side","ahead","behind"].includes(p.group));
++const inventory=({probes,probeHash,...shapes})=>shapes;
++for(const c of [off.frame,off.back,on.frame,on.back]){
++  const rays=fixed(c.checks);
++  assert.equal(rays.length,54);assert.deepEqual(rays,fixed(off.frame.checks));
++}
++assert.deepEqual(inventory(off.back.checks),inventory(on.back.checks));
++const frame=f=>({position:f.position,camera:f.camera,quaternion:f.quaternion,quality:f.quality,viewport:f.viewport,
++  draw:f.draw,tri:f.tri,checks:f.checks});
++const samples=[off,on].map((c,i)=>({
++  utc:data[i].utc,end:data[i].end,browser:data[i].browser,script:data[i].script,logSHA256:sha(logs[i]),
++  entry:c.entry,source:c.source,inputs:c.inputs,boot:c.boot,after:c.after,bootMs:c.bootMs,errors:c.errors,faults:c.faults,
++  oldAtBoot:c.oldAtBoot.hashes,oldAfter:c.oldAfter.hashes,travel:c.travel,first:frame(c.frame),returned:frame(c.back),
++  handlesChanged:c.frame.checks.handles!==c.back.checks.handles,staticsChanged:c.frame.checks.statics!==c.back.checks.statics,
++}));
++console.log(JSON.stringify({schema:"windstars.p0-cross.v1",verification:"PASS",
++  scope:"Real two-way keyboard crossing, comparable chunk transitions. Start poses aligned, return poses need not match. Inventory and all 54 world-fixed rays checked on return. Relative rays recorded but excluded from the return comparison.",
++  fixture:data[0].fixture,physicsSHA256:sha(fs.readFileSync("src/physics.ts")),
++  sameReturnInventory:true,sameFixedProbes:true,samples},null,2));
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 7ee1805e33baa9af69a04f72253878d53860c1ed..7ea90c6150b23643decf0c1dac8effe39d87aaa3 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -10,7 +10,7 @@ import {fixtures,url} from "./p0-fixture.mjs";
+ const [tag,mode,...cases]=process.argv.slice(2);
+ const checks=resolve("checks/p0"),work=join(checks,"work");
+ assert(fs.existsSync(join(checks,"original.sha256.json")));
+-assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke","travel"].includes(mode));
++assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke","travel","control"].includes(mode));
+ assert(cases.length>=1 && cases.length<=6 && cases.every(x=>/^[a-z][a-z0-9-]{0,30}\/(meadow|jade|yard|tide)\/[0-3]$/.test(x)));
+ const sha=data=>createHash("sha256").update(data).digest("hex"),read=fs.readFileSync;
+ const output=join(checks,tag+".web.json");
+@@ -43,7 +43,8 @@ try{
+       return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
+     });
+     assert.equal(sha(JSON.stringify(files)),meta.receipt.result.sha256);
+-    assert.equal(meta.audit,(mode==="audit"||mode==="travel")?"audit":"clean");
++    const crossing=mode==="travel"||mode==="control";
++    assert.equal(meta.audit,(mode==="audit"||crossing)?"audit":"clean");
+     const row={entry,source:meta.receipt.result,seed:source,freeGiB:checkpoint(),errors:[],faults:[],warnings:[],status:"HOLD"};
+     report.cases.push(row);flush();
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+@@ -106,7 +107,7 @@ try{
+         await page.goto(url+"/index.html",{waitUntil:"domcontentloaded",timeout:45000});
+         await ready();row.bootMs=Date.now()-start;flush();console.log(entry,"ready",row.bootMs);
+         row.oldAtBoot=await verifySave();assert.equal(row.oldAtBoot.quality,q);
+-        if(mode==="audit"||mode==="travel"){
++        if(mode==="audit"||crossing){
+           await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="capture");
+           await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
+           row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
+@@ -122,12 +123,19 @@ try{
+           assert.equal(a.quality,q);assert.equal(a.checks.total,a.checks.i);
+           assert(a.checks.buffers.length===2&&a.checks.buffers.every(c=>c.active)&&a.checks.capsule);
+         }
+-        if(mode==="travel"){
+-          const read=()=>page.evaluate(()=>document.querySelector("#world").__p0Cells());
++        if(crossing){
++          const read=()=>page.evaluate(()=>{
++            const c=document.querySelector("#world");
++            return c.__p0Cells?.()??JSON.parse(c.dataset.m02UnifiedYard).dock.player;
++          });
+           const cross=async(code,sign)=>{
+             await page.keyboard.down(code);
+             try{
+-              await page.waitForFunction(sign=>document.querySelector("#world").__p0Cells()[10].x*sign>.4,sign,{timeout:40000});
++              await page.waitForFunction(sign=>{
++                const c=document.querySelector("#world");
++                const x=c.__p0Cells?.()[10]?.x??JSON.parse(c.dataset.m02UnifiedYard).dock.player[0];
++                return x*sign>.4;
++              },sign,{timeout:40000});
+             }finally{await page.keyboard.up(code);}
+             return read();
+           };
+@@ -140,15 +148,20 @@ try{
+           flush();assert(!back.error,back.error);
+           assert(back.position[0]<0 && back.checks.capsule && back.checks.probes.length===81);
+           assert.deepEqual(back.checks.buffers,row.frame.checks.buffers);
+-          assert(back.visibility?.every(v=>v.ok));
+-          for(const entry of [row.frame.scatter,...Object.values(row.travel),back.scatter]){
+-            assert.equal(Object.keys(entry).length,2);
+-            for(const t of Object.values(entry)){
+-              assert(t.valid&&t.detached&&t.keys.length===(t.r*2+1)**2);
+-              assert(t.maxBytes<=t.capacity&&t.retained<=t.limit&&t.errors===0);
++          if(mode==="control"){
++            assert(!row.frame.scatter&&!back.scatter);
++            assert(row.travel.start[0]<0&&row.travel.east[0]>.4&&row.travel.west[0]<-.4);
++          }else{
++            assert(back.visibility?.every(v=>v.ok));
++            for(const entry of [row.frame.scatter,...Object.values(row.travel),back.scatter]){
++              assert.equal(Object.keys(entry).length,2);
++              for(const t of Object.values(entry)){
++                assert(t.valid&&t.detached&&t.keys.length===(t.r*2+1)**2);
++                assert(t.maxBytes<=t.capacity&&t.retained<=t.limit&&t.errors===0);
++              }
+             }
++            for(const t of Object.values(back.scatter))assert(t.reused>0);
+           }
+-          for(const t of Object.values(back.scatter))assert(t.reused>0);
+         }
+         if(mode==="timing"||mode==="motion"){
+           await page.waitForTimeout(1300);
+@@ -169,7 +182,7 @@ try{
+         }
+         row.after=await state();row.oldAfter=await verifySave();
+         row.inputs=await page.evaluate(()=>window.p0Events);
+-        if(mode==="travel")for(const code of ["KeyD","KeyA"])for(const action of ["keydown","keyup"])
++        if(crossing)for(const code of ["KeyD","KeyA"])for(const action of ["keydown","keyup"])
+           assert(row.inputs.some(([type,,trust,key])=>type===action&&trust&&key===code));
+         if(row.perf)assert(row.inputs.some(([type,id,trusted])=>id==="ws-full-perf-run"&&trusted&&type==="click"));
+         if(mode!=="timing"){

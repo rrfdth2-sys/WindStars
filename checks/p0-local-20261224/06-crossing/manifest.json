@@ -1,0 +1,23 @@
+{
+  "stage": "06-crossing",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload"
+  ],
+  "source": {
+    "tests/p0-crossing.mjs": {
+      "before": null,
+      "after": "134812debf72b801d9aad04e80ea0abb2e5b7d61b069ffd8e20b5ce4731622d6"
+    },
+    "tests/p0-web.mjs": {
+      "before": "4dda2f04a6f0cd4d55245f83bb826e7057ea950fd5f5bb25b700d4d3c2713a05",
+      "after": "b55dff2e45ace181b2debc53439100bd9afba8739cc1d0957c636295655a5121"
+    }
+  },
+  "patchSHA256": "1ad6e5933c0c2b2d261fe7abb4239dbec95fc575489402889884fe48f870ef43",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
