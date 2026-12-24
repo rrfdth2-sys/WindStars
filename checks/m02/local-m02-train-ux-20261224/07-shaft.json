@@ -1,0 +1,170 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-speed",
+        "--shaft"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27957699,
+          "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+        },
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "shaft": "m02-shaft-entry-CYznpAfU.js",
+        "scope": "R20 compiled Tide shaft, original shell, stock rail, S43 and loaded lift. Single dry service with production Physics, Node DOM and stand-in avatar. No upper departure, public route or combined world boot.",
+        "exposedForTest": [
+          "Physics",
+          "patchMineRock",
+          "recordMineRock",
+          "excavation",
+          "atmosphere",
+          "meadow"
+        ],
+        "omittedWebGLBoot": 1,
+        "vehicle": "m02.ridge-tide.loaded",
+        "initial": "设定 1.15 m/s · 限速 0.97 m/s",
+        "start": 1.8000000000000007,
+        "signal": 2.55,
+        "upToSignal": 0.55,
+        "transition": {
+          "selected": "main",
+          "pending": "west",
+          "authorized": false,
+          "stage": "move",
+          "real": {
+            "moving": true,
+            "locked": null,
+            "seated": null,
+            "occupied": false,
+            "proved": false
+          },
+          "denied": 0
+        },
+        "locked": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "low": 0.6,
+        "high": 1.15,
+        "up": {
+          "side": "high",
+          "transfers": 3019,
+          "deltaY": 58.43519482333088,
+          "station": 36.083307585810985,
+          "brake": "brake",
+          "movingWithPin": 0,
+          "targetOnDeck": "1.15",
+          "disabledOnDeck": true
+        },
+        "down": {
+          "side": "low",
+          "transfers": 3019,
+          "deltaY": -58.43519482333088,
+          "station": 36.083307585810985,
+          "brake": "brake",
+          "movingWithPin": 0,
+          "targetOnDeck": "1.15",
+          "disabledOnDeck": true
+        },
+        "reverse": 1.15,
+        "brake": {
+          "s": 14.25,
+          "brake": "brake",
+          "v": 0,
+          "observations": 1
+        },
+        "restored": {
+          "selected": "main",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "main",
+            "seated": "main",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "travel": {
+          "ticks": 11308,
+          "maxStepM": 0.019166666666666998,
+          "maxWorldStepM": 0.020000457763671875,
+          "maxForward": 1.15,
+          "maxReverse": 1.15,
+          "stops": [
+            {
+              "id": "",
+              "s": 2.55,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "",
+              "s": 36.083307585810985,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "",
+              "s": 2.55,
+              "v": 0,
+              "arm": "brake"
+            },
+            {
+              "id": "m02.tide-ledge.b",
+              "s": 1.8000000000000007,
+              "v": 0,
+              "arm": "brake"
+            }
+          ],
+          "labels": [
+            "设定 0.55 m/s · 限速 0.97 m/s",
+            "设定 1.15 m/s · 停车",
+            "设定 0.60 m/s · 停车",
+            "设定 1.15 m/s · 限速 1.15 m/s",
+            "设定 1.15 m/s · 升降机接管",
+            "设定 1.15 m/s · 升降机接管",
+            "设定 1.15 m/s · 升降机接管"
+          ]
+        },
+        "headRays": 31978,
+        "portRays": 50276,
+        "ports": [
+          true,
+          true
+        ],
+        "externalCapRecorded": true,
+        "final": "walk",
+        "closedReturnAuthorised": false,
+        "publicShaft": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}

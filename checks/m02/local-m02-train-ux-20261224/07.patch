@@ -1,0 +1,186 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index d8dc8bd3143a0402a1f3edcb260c4995ee1f0781..381f3474dadc9e69038f5b37b00ee5e3344f4650 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -8,8 +8,9 @@ import {join,resolve} from "node:path";
+ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ import {verify} from "./m02-r20-summon-build.local.mjs";
+-const [root]=process.argv.slice(2);
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB");
++const [root,mode]=process.argv.slice(2);
++const shaftMode=mode==="--shaft";
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -30,7 +31,16 @@ const hook=registerHooks({load(url,context,next){
+    assert.equal(code.match(boot)?.length,1);omitted++;
+    const pos=code.indexOf('"meadow",10,'),f=[...code.slice(0,pos).matchAll(/function ([\w$]+)\(/g)].at(-1);
+    assert(pos>0&&f&&pos-f.index<3000);
+-   return {...r,source:code.replace(boot,"")+"\nexport {"+f[1]+" as meadow};"};
++   let extra="";
++   if(shaftMode){
++     const marker=code.indexOf("M02 shaft has no sole physical owner");
++     const phys=[...code.slice(0,marker).matchAll(/class ([\w$]+)\{/g)].at(-1);
++     const shell=code.match(/Missing continuous cave shell before fitting an adit"\);return\{\.\.\.([\w$]+)\([\w$]+\),bound:([\w$]+)\}\}\),this\.drip=([\w$]+)\(/);
++     const sky=[...code.slice(0,code.indexOf('.name="s4/lake-and-river"')).matchAll(/function ([\w$]+)\(/g)].at(-1);
++     assert(marker>0&&phys&&shell&&sky);
++     extra=","+phys[1]+" as Physics,"+shell[1]+" as patchMineRock,"+shell[2]+" as recordMineRock,"+shell[3]+" as excavation,"+sky[1]+" as atmosphere";
++   }
++   return {...r,source:code.replace(boot,"")+"\nexport {"+f[1]+" as meadow"+extra+"};"};
+  }
+  const pos=code.indexOf("Missing surveyed foothill extension");
+  assert(pos>0);const fn=[...code.slice(0,pos).matchAll(/async function ([\w$]+)\(/g)].at(-1);
+@@ -88,26 +98,21 @@ const R=Object.values(await import(one("rapier-wasm-"))).find(x=>x.World&&x.init
+ await R.init();
+ const app=Object.values(await import(dual)).find(x=>x.mountM02Landscape);
+ await app.mountM02Landscape();
+-const {openLake}=await import(jade);
+-assert.equal(omitted,1);assert.equal(exposed,1);hook.deregister();
++const {openLake}=shaftMode?{}:await import(jade);
++assert.equal(omitted,1);assert.equal(exposed,shaftMode?0:1);hook.deregister();
+ const V=T.Vector3;
+-function makeHost(start){
+- const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),canvas=new Node("canvas");
+- const capsule=world.createCollider(R.ColliderDesc.capsule(.58,.26).setTranslation(start[0],start[1]+.85,start[2]));
+- const game={p:new V(...start),prev:new V(...start),v:new V(),queue:[],time:0},phys={world,capsule,grounded:true,chunks:new Map(),
++function makeHost(start,native){
++ const world=native?.world??new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),canvas=new Node("canvas");
++ const capsule=native?.capsule??world.createCollider(R.ColliderDesc.capsule(.58,.26).setTranslation(start[0],start[1]+.85,start[2]));
++ const game={p:new V(...start),prev:new V(...start),v:new V(),queue:[],time:0},phys=native??{world,capsule,grounded:true,chunks:new Map(),
+    stream(){},box:(x,y,z,w,h,l)=>world.createCollider(R.ColliderDesc.cuboid(w/2,h/2,l/2).setTranslation(x,y,z))};
+  const trace={saves:0,released:0,seated:0,ui:true};
+  const bones=new Map(),hero={root:new T.Group(),bone(k){if(!bones.has(k))bones.set(k,new T.Bone());return bones.get(k)}};
+  return {scene,phys,game,canvas,trace,hero,save(){trace.saves++},uiAvailable:()=>trace.ui,toast(t){throw Error(t)},
+-   combined:true,dryRail:()=>true,claimBlocked:()=>false,clearFootInput(){},seatedPhysics(){trace.seated++},
+-   releasePhysics(p){capsule.setTranslation({x:p.x,y:p.y+.85,z:p.z});capsule.setEnabled(true);trace.released++}};
++   combined:true,dryRail:()=>true,claimBlocked:()=>false,clearFootInput(){},seatedPhysics(p,time){trace.seated++;native?.tickSeatedRail(p,time)},
++   releasePhysics(p){if(native){trace.released++;native.finishSeatedRail(p);return}capsule.setTranslation({x:p.x,y:p.y+.85,z:p.z});capsule.setEnabled(true);trace.released++}};
+ }
+ const example=n=>JSON.parse(read("studio/examples/m02/"+n+".route.json"));
+-const home=example("silver-foothills").construction.stop;
+-const host=makeHost(home.platform.center),world=host.phys.world;
+-(await import(main)).meadow(host.scene);
+-const rail=await openLake(host,false);
+-world.updateSceneQueries();rail.updateUI(true);
+ function controls(service,h){
+  const d=h.canvas.dataset,refresh=()=>service.updateUI(true);
+  service.draw(1);service.restoreHero();refresh();
+@@ -126,7 +131,13 @@ function controls(service,h){
+      service.draw(1);service.restoreHero();
+      const q=service.state(),next=service.map().dynamic.vehicles[0].position;
+      const step=Math.abs(q.s-before.s),pose=Math.hypot(...next.map((x,j)=>x-old[j]));
+-     assert(step<=3.1/60+1e-8&&pose<=step+.001,"unexpected motion "+JSON.stringify({step,pose}));
++     const vertical=shaftMode&&Math.abs(q.s-before.s)<1e-9&&q.v===0&&Math.abs(next[1]-old[1])>1e-7;
++     if(vertical){
++       const lift=JSON.parse(d.m02LiftRide);
++       assert(lift.custody==="deck"&&lift.movingWithPin===0&&lift.brake==="brake");
++       assert(Math.hypot(next[0]-old[0],next[2]-old[2])<.0001&&pose<=.021);
++     }
++     assert(step<=3.1/60+1e-8&&(vertical||pose<=step+.001),"unexpected motion "+JSON.stringify({step,pose}));
+      states.maxStepM=Math.max(states.maxStepM,step);states.maxWorldStepM=Math.max(states.maxWorldStepM,pose);
+      states.maxForward=Math.max(states.maxForward,q.v);states.maxReverse=Math.max(states.maxReverse,-q.v);
+      peak=Math.max(peak,Math.abs(q.v));
+@@ -152,6 +163,96 @@ function controls(service,h){
+  }
+  return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
+ }
++if(shaftMode){
++assert(enabled,"Use the active Web build for the loaded shaft check");
++const {Physics,patchMineRock,recordMineRock,excavation,meadow,atmosphere}=await import(main);
++const phys=new Physics(),home=example("tide-ledge").construction.stops.at(-1);
++const host=makeHost(home.platform.center,phys),{scene}=host,world=phys.world;
++atmosphere(scene);meadow(scene);
++phys.fitNextMineShell(()=>({...patchMineRock(scene.getObjectByName("network/rock")),bound:recordMineRock}));
++excavation(scene,phys);
++phys.finishSeatedRail(host.game.p);
++const {openTideShaft}=await import(one("m02-shaft-entry-"));
++const rail=await openTideShaft(host);
++world.updateSceneQueries();
++const ui=controls(rail,host),d=host.canvas.dataset,layout=JSON.parse(d.m02TideShaft);
++const readSwitch=()=>JSON.parse(d.m02TideSwitch),lift=()=>JSON.parse(d.m02LiftRide);
++const points=key=>ui.panel.querySelectorAll("button").find(b=>b.dataset.m02Shaft===key);
++const close=(a,b)=>Math.abs(a-b)<1e-6;
++const initial=ui.text(),start=rail.state().s;
++assert.equal(rail.liveLayer(),"L-2");
++assert.equal(ui.slider.max,"1.15");assert(points("west").hidden);
++ui.set(.55);ui.down("forward");const upToSignal=ui.advance(260);
++assert(close(rail.state().s,layout.signal)&&rail.state().v===0&&upToSignal===.55);
++ui.set(999);assert.equal(ui.slider.value,"1.15");
++ui.advance(60);assert(close(rail.state().s,layout.signal));
++ui.up("forward");ui.advance(20);ui.record();
++assert(readSwitch().selected==="main"&&readSwitch().real.proved);
++points("west").click();ui.advance(3);
++const transition=readSwitch();
++assert(transition.pending||transition.real.moving||!transition.authorized);
++ui.set(.6);ui.advance(120);
++const locked=readSwitch();
++assert(locked.selected==="west"&&locked.authorized&&locked.real.proved&&locked.real.locked==="west"&&!locked.real.moving);
++assert(close(rail.state().s,layout.signal)&&rail.state().v===0);
++ui.down("forward");const low=ui.advance(270);
++assert.equal(low,.6);
++ui.set(1.15);const high=ui.advance(480);
++assert.equal(high,1.15);
++ui.advance(1700,q=>close(q.s,layout.deck)&&q.v===0||q.blockedBy&&q.v===0);
++ui.up("forward");ui.advance(55);ui.record();
++assert(close(rail.state().s,layout.deck)&&ui.slider.disabled&&lift().ready,JSON.stringify({at:"lower",q:rail.state(),lift:lift()}));
++ui.set(.7);assert.equal(ui.slider.value,"1.15");
++function carry(side){
++ const start=lift();
++ assert(start.ready&&start.side!==side);
++ ui.action("lift").click();
++ let transfers=0,attempted=false;
++ ui.advance(4000,q=>{
++   const l=lift();
++   assert(l.id===layout.id&&close(q.s,layout.deck)&&q.v===0&&l.phase!=="fault",JSON.stringify(l));
++   if(l.phase==="transfer"){
++     transfers++;assert(l.owner===layout.id&&l.movingWithPin===0&&!l.pins.some(Boolean)&&!l.gate.some(Boolean));
++     if(!attempted){ui.refresh();assert(ui.slider.disabled);ui.set(.5);assert.equal(ui.slider.value,"1.15");attempted=true;}
++   }
++   return l.side===side&&l.phase==="dock"&&l.permit;
++ });
++ ui.advance(30);const l=lift();
++ assert(attempted&&transfers>10&&l.ready&&l.side===side&&l.pins[side==="high"?1:0]&&l.permit,JSON.stringify(l));
++ return {side,transfers,deltaY:l.y-start.y,station:rail.state().s,brake:rail.state().arm,movingWithPin:l.movingWithPin,
++  targetOnDeck:ui.slider.value,disabledOnDeck:ui.slider.disabled};
++}
++const up=carry("high"),down=carry("low");
++assert(Math.abs(up.deltaY+down.deltaY)<.0001&&up.deltaY>10);
++ui.down("back");const reverse=ui.advance(3000,q=>close(q.s,layout.signal)&&q.v===0||q.blockedBy&&q.v===0);
++ui.up("back");ui.advance(40);ui.record();
++assert(close(rail.state().s,layout.signal)&&!ui.slider.disabled,JSON.stringify(rail.state()));
++assert.equal(reverse,1.15);
++const brake=JSON.parse(d.m02TideReverseBrake);
++assert(brake.observations===1&&brake.brake==="brake"&&brake.v===0&&close(brake.s,layout.reverseSignal));
++points("main").click();ui.advance(120);
++const restored=readSwitch();
++assert(restored.selected==="main"&&restored.authorized&&restored.real.proved&&restored.real.locked==="main"&&!restored.real.moving);
++ui.down("back");ui.advance(350,q=>close(q.s,start)&&q.v===0);ui.up("back");ui.advance(40);ui.record();
++assert(close(rail.state().s,start)&&rail.state().v===0&&d.m02Station===home.id,JSON.stringify(rail.state()));
++ui.action("exit").click();ui.advance(45);
++assert(!rail.busy()&&phys.capsule.isEnabled()&&host.trace.released===1&&ui.slider.parentElement.hidden);
++const proofs=JSON.parse(d.m02TideProofs);
++assert(proofs.headRays>1000&&proofs.ports.every(Boolean));
++console.log(JSON.stringify({status:"PASS",enabled,build:receipt.result,entry:probe.entry,shaft:one("m02-shaft-entry-").split("/").pop(),
++ scope:"R20 compiled Tide shaft, original shell, stock rail, S43 and loaded lift. Single dry service with production Physics, Node DOM and stand-in avatar. No upper departure, public route or combined world boot.",
++ exposedForTest:["Physics","patchMineRock","recordMineRock","excavation","atmosphere","meadow"],omittedWebGLBoot:omitted,
++ vehicle:layout.id,initial,start,signal:layout.signal,upToSignal,transition,locked,low,high,up,down,reverse,brake,restored,travel:ui.states,
++ headRays:proofs.headRays,portRays:proofs.portRays,ports:proofs.ports,externalCapRecorded:!!layout.externalCap,
++ final:d.m02RidePhase,closedReturnAuthorised:receipt.source.closedReturn.authorized,publicShaft:receipt.source.shaft.publicRoute,
++ browser:"NOT RUN",android:"NOT RUN"},null,2));
++world.free();
++}else{
++const home=example("silver-foothills").construction.stop;
++const host=makeHost(home.platform.center),world=host.phys.world;
++(await import(main)).meadow(host.scene);
++const rail=await openLake(host,false);
++world.updateSceneQueries();rail.updateUI(true);
+ const ui=controls(rail,host);
+ const d=host.canvas.dataset;
+ const before=rail.state().s;
+@@ -198,3 +299,4 @@ console.log(JSON.stringify({status:"PASS",enabled,build:receipt.result,entry:pro
+  omittedWebGLBoot:omitted,exposedForTest:["meadow","openLake"],closedReturnAuthorised:receipt.source.closedReturn.authorized,
+  publicShaft:receipt.source.shaft.publicRoute,yardPresentation:receipt.source.yardPresentation,lake,browser:"NOT RUN",android:"NOT RUN"},null,2));
+ world.free();
++}
