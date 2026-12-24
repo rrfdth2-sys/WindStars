@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { defineConfig } from "vite";
+import { revision as fieldRevision } from "./src/practice/field-release.json";
 import manifest from "./src/resources/e10b-approved.json";
 const allowed=new Set(manifest.rows.flatMap(row=>row.dependencies.map(d=>d.path)));
 const approvedRoot=new URL("./studio/approved-west/objects/",import.meta.url);
@@ -29,7 +30,7 @@ export default defineConfig({
       if(ctx.server || (!exploration && process.env.VITE_C03_COURT!=="1"))return html;
       // Classic inline script runs before deferred imports. A module-load
       // failure would otherwise leave the startup screen visible forever.
-      return {html:html.replace("正在唤醒星海　·　五境潮汐",exploration?"全图探索 R23　·　正在启动":"云上演武场　·　正在启动"),
+      return {html:html.replace("正在唤醒星海　·　五境潮汐",exploration?`全图探索 R${fieldRevision}　·　正在启动`:"云上演武场　·　正在启动"),
         tags:[{tag:"script",injectTo:"head-prepend",children:readFileSync(new URL("./src/practice/boot.js",import.meta.url),"utf8")}]};
     }
   },{

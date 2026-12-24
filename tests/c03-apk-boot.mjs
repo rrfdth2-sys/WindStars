@@ -7,8 +7,9 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 const [apk, dir] = process.argv.slice(2);
 assert(apk && dir, "node tests/c03-apk-boot.mjs file.apk output-dir");
-const field = /WindStars-Explore-R23(?:\.[12])?\.apk$/i.test(apk);
-const revision = Number(apk.match(/-R(\d+(?:\.\d+)?)\.apk$/i)?.[1] || 19);
+const field = /WindStars-Explore-R23(?:\.\d+)?\.apk$/i.test(apk);
+const release = apk.match(/-R(\d+(?:\.\d+)?)\.apk$/i)?.[1] || "19";
+const revision = Number(release);
 mkdirSync(dir, { recursive: true });
 const root = "https://appassets.androidplatform.net/";
 const files = new Map(
@@ -63,7 +64,7 @@ try {
     if (name === "__windstars_installed_build.json")
       return route.fulfill({
         json: {
-          versionName: "0.4.0-R" + revision,
+          versionName: "0.4.0-R" + release,
           versionCode: field ? 24 : revision === 22.1 ? 23 : revision,
         },
       });
@@ -106,7 +107,7 @@ try {
     );
     assert.equal(await page.locator("#loading").count(), 0);
     if (field) {
-      await exploreOffline(page, dir, revision);
+      await exploreOffline(page, dir, release);
       assert.deepEqual(errors, []);
       assert.deepEqual(misses, []);
       console.log("PASS no page errors or unpackaged requests");

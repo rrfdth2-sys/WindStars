@@ -13,6 +13,50 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const [kind, root, out] = process.argv.slice(2);
 const plans = {
+  powered: [
+    "从飞行直接潜入镜月湖",
+    "触屏操作   /   入水前不按收翼",
+    ["launch", "风语草原   ·   原地起飞"],
+    ["above", "向北飞越湖岸"],
+    ["dive", "按住俯冲"],
+    ["enter", "入水   ·   自动收翼"],
+    ["submerged", "潜泳   ·   继续前进"],
+    ["held", "松开摇杆   ·   保持深度"],
+    ["surface", "上浮   ·   恢复呼吸"],
+    ["relaunch", "水面振翼起飞"],
+  ],
+  transfer: [
+    "动力俯冲入水对照",
+    "左 R23.2   /   右 R23.3   ·   同一组触屏输入",
+    ["dive", "俯冲   ·   原轨迹"],
+    ["dive", "俯冲   ·   原轨迹"],
+    ["enter", "入水   ·   仍在俯冲"],
+    ["enter", "入水   ·   水下动作接管"],
+    ["submerged", "水下   ·   未收翼"],
+    ["submerged", "水下   ·   顺势潜泳"],
+  ],
+  high: [
+    "高空远景对照",
+    "左 R23.2   /   右 R23.3   ·   同一视角",
+    ["open-wings", "浮光观星岛   ·   原景"],
+    ["open-wings", "浮光观星岛   ·   云层渐隐"],
+    ["offshore", "高空巡航   ·   原景"],
+    ["offshore", "高空巡航   ·   地平线"],
+  ],
+  tour: [
+    "风语草原连续绕飞",
+    "正常翼力   /   四次滑翔恢复，全程未传送",
+    ["west-climb", "向西振翼爬升"],
+    ["west-turn", "转向前的巡航"],
+    ["north-glide", "向北   ·   首次耗尽翼力"],
+    ["north-rise", "再起飞   ·   掠过北侧山脊"],
+    ["ridge-glide", "第二次滑翔"],
+    ["island", "观星岛北侧拉升"],
+    ["east-glide", "向南   ·   第三次滑翔"],
+    ["village-pass", "栖灯谷上空"],
+    ["south-glide", "向西   ·   第四次滑翔"],
+    ["touchdown", "回到出生点附近"],
+  ],
   water: [
     "收翼入湖与上浮",
     "左 R23   /   右 R23.2   ·   相同触屏操作",
@@ -102,7 +146,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs circuit|flight|field|altitude|offline|water|arrivals path output.jpg [revision] [before]",
+  "node gallery.mjs circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -133,7 +177,11 @@ filters.push(
   text(
     "WindStars    /    " +
       (process.argv[5] ??
-        (["altitude", "offline"].includes(kind) ? "R23.1" : "R23")),
+        (["altitude", "offline"].includes(kind)
+          ? "R23.1"
+          : ["high", "transfer", "powered", "tour"].includes(kind)
+            ? "R23.3"
+            : "R23")),
     24,
     26,
     35,
@@ -145,7 +193,7 @@ filters.push(
 
 const tmp = mkdtempSync(resolve(tmpdir(), "c03-footage-"));
 const manifest = resolve(tmp, "gallery.ffconcat");
-const compare = kind === "water" || kind === "arrivals";
+const compare = ["water", "arrivals", "high", "transfer"].includes(kind);
 const converted = [];
 try {
   const files = frames.map(([key], i) => {

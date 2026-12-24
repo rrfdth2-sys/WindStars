@@ -860,3 +860,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 修改 src/game.ts 的原水域交接。向下进入既有游泳阈值时结束动力飞行，直接将当前速度交给原游泳求解，不触发中间滑翔。保留起跳与从水面向上振翼的冲量、4 秒冷却、深水起飞限制和原 Rapier 移动。未修改 C02 速度、浮力、俯冲或碰撞参数。
 - [修复后复查](checks/c03-liyue-r23/logs/powered-entry-after.txt)中两种翼力均在第 76 步进入游泳，深水飞行步为 0。继续潜至 3.39 米，松手保持深度，冷却结束后仍禁止深水起飞。浮至水面可重新起飞。仅一次入水涟漪，逐步核对每次至多一次运动求解、恰好一次角色碰撞移动。复现命令 node tests/c03-wing-water.mjs。
 - 另在完整 R23.2 世界测试了[默认翼力连续绕飞](checks/c03-liyue-r23/logs/normal-tour-r23p2.txt)。6,434 步，水平路径约 1,659.24 米，最高 132.72 米。耗尽、滑翔、重新起飞共 4 次后回到草原，未换点。该次 FAST 关闭 GPU 绘制，仅验证轨迹。后续用 tests/c03-field.mjs 复查新包实景、同一输入入湖和高空视野。未验安卓真机。
+
+### C03 R23.3 · 全图俯冲入湖与再次飞出
+- 接续 053e54b。使用原场景、原人物和触屏事件，从草原起飞后朝湖面持续俯冲，途中不转滑翔、不换地点。[新旧实景对比](checks/c03-liyue-r23/entry-r23p3.jpg)和[完整动作关键帧](checks/c03-liyue-r23/powered-r23p3.jpg)来自相同输入。
+- [旧版](checks/c03-liyue-r23/logs/direct-r23p2.txt)与[新版](checks/c03-liyue-r23/logs/direct-r23p3.txt)在入水前相同位置的俯冲竖直速度均为 −16.706 米/秒。旧版下到 −8.988 米还在振翼。新版在 −2.552 米已为潜泳，至 −4.622 米松手悬停，浮至 −0.612 米后重新振翼到 8.189 米。只触发一次入水，沿用原水阻、上浮和翼键冷却。
+- [构建与兼容验证](checks/c03-liyue-r23/logs/build-r23p3.txt)通过。统一启动页、游戏菜单和独立测试宿主的版本来源 src/practice/field-release.json。离线壳 e4b2d237ea46b258，包名 art.windstars.explore.r23p3，[内置文件逐个比对](checks/c03-liyue-r23/logs/package-r23p3.txt)通过。增加高空地平线下的薄云渐隐，继续复测相同机位与完整路线。
+- R23.2 已通过[离线加载及重载](checks/c03-liyue-r23/logs/offline-r23p2.txt)、[五层画面](checks/c03-liyue-r23/offline-r23p2.jpg)、[四档横屏与缆车交接](checks/c03-liyue-r23/logs/host-checks-r23p2.txt)。后者末尾另启的全程步行测试在软件渲染并发时等到 120 秒仍未就绪，未进入路线。需单独复测。R23.3 从 tests/c03-field.mjs 的 POWER_ENTRY、TOUR、ALTITUDE 和 tests/c03-field-network.mjs 继续。未验证 Android 真机或实体手柄。

@@ -3,10 +3,11 @@
 # This is an isolated playtest. No release credentials are read or retained.
 set -euo pipefail
 umask 077
-revision=23.2
-id=art.windstars.explore.r23p2
+revision=$(node -p 'require("./src/practice/field-release.json").revision')
+[[ $revision =~ ^23\.[1-9][0-9]*$ ]]
+id=art.windstars.explore.r${revision/./p}
 code=24
-hash=a8bdecd7666f6d20
+hash=e4b2d237ea46b258
 name="WindStars-Explore-R$revision"
 grep -Fq "$hash" .studio-build/c03-r23/web/sw.js
 cmp public/liora.glb .studio-build/c03-r23/web/liora.glb

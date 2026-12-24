@@ -1,0 +1,84 @@
+> wind-and-stars@0.4.0 prebuild
+> npm run assets
+
+
+> wind-and-stars@0.4.0 assets
+> node tools/assets.mjs
+
+94004 71 28
+120612 22266
+
+> wind-and-stars@0.4.0 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 293 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          9.26 kB │ gzip:   3.39 kB
+dist/assets/index-eEEb2bj1.css          25.85 kB │ gzip:   6.73 kB
+dist/assets/index-CENnWlaN.js          592.96 kB │ gzip: 253.95 kB
+dist/assets/three-DPMinFG4.js          699.19 kB │ gzip: 187.95 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 47.73s
+
+> wind-and-stars@0.4.0 postbuild
+> node tools/offline.mjs
+
+Offline shell 12b4ae78cadea818 20 files
+
+> wind-and-stars@0.4.0 test:traversal
+> node tests/traversal.mjs
+
+PASS actual host wall collision
+PASS actual host ceiling collision
+PASS actual host glide floor collision
+PASS warp reset
+PASS legacy water excludes below terrain
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.189,4.251,4.349,9.309,5.408,17.493],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+landscape 667 375 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 640 360 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 568 320 { overflow: 0, scroll: 132, clipped: [], minHeight: 38 }
+landscape 844 390 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+close while holding movement and attack [ -1, 0, 'brake', 0 ]
+PASS small landscape UI, charge cancellation, airborne skills guard, pause and wing toggle
+board [
+  true,
+  false,
+  false,
+  0,
+  [ 58.89937210083008, 7.714000358581543, 80.20037078857422 ]
+]
+ticks after resume 1290
+resumed [
+  true,
+  false,
+  false,
+  1,
+  [ 144.89935302734375, 78.31400360107422, -133.7996368408203 ]
+]
+off-car 0 {"at":[144.899,78.321,-139.391],"layer":"L+1","yaw":0,"speed":0,"vy":0,"action":"brake","anim":"brake","pose":"brake","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.13,4.238,3.999,9.309,5.408,17.699],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 259 m","where":"听云索道","sky":"L+1  ·  78 m"}
+after-car 0 {"at":[0,18.298,115],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.064,4.309,4.407,9.309,5.408,17.382],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+PASS no relocation aboard, cable resumes to L+1 and foot input recovers
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at ready (./tests/browser.mjs:83:14)
+    at pilot (./tests/network-controls.mjs:12:9)
+    at async transport (./tests/network-stages.mjs:65:43)
+    at async withBrowser.viewport.width (./tests/c03-field-network.mjs:9:5)
+    at async withBrowser (./tests/browser.mjs:67:18)
+    at async file://./tests/c03-field-network.mjs:7:1 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

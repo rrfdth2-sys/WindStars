@@ -3,13 +3,17 @@
 import { withBrowser, manual } from "./browser.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
-const group = process.env.PANEL
-  ? "panel"
-  : process.env.RIDGE
-    ? "ridge"
-    : process.env.ALTITUDE
-      ? "altitude"
-      : "field";
+const group = process.env.POWER_ENTRY
+  ? "power-entry"
+  : process.env.TOUR
+    ? "tour"
+    : process.env.PANEL
+      ? "panel"
+      : process.env.RIDGE
+        ? "ridge"
+        : process.env.ALTITUDE
+          ? "altitude"
+          : "field";
 const out = process.env.OUT || "v03-shots/" + group;
 mkdirSync(out, { recursive: true });
 process.env.VITE_C03_WORLD = "1";
@@ -76,7 +80,10 @@ await withBrowser(async (page) => {
           draw = r.render;
         try {
           r.render = () => {};
-          while (n-- > 0) tick((now += 1000 / 60));
+          while (n-- > 0) {
+            tick((now += 1000 / 60));
+            window.recordFlightSample?.();
+          }
         } finally {
           r.render = draw;
         }
@@ -87,7 +94,10 @@ await withBrowser(async (page) => {
       return;
     }
     for (let i = 0; i < n; i += 2) {
-      await page.evaluate(() => tick((now += 1000 / 30)));
+      await page.evaluate(() => {
+        tick((now += 1000 / 30));
+        window.recordFlightSample?.();
+      });
       await page.screenshot({
         path: out + "/flight" + String(++frame).padStart(3, "0") + ".jpg",
         quality: 96,
@@ -166,6 +176,16 @@ await withBrowser(async (page) => {
   assert(await page.locator("#map").isVisible());
   const first = await shot("start");
   assert(first.layer === "L0" && first.ground && first.sword);
+  if (process.env.POWER_ENTRY) {
+    const { poweredEntry } = await import("./c03-field-entry.mjs");
+    await poweredEntry({ page, go, move, release, tap, shot });
+    if (film) assert.equal(frame, 323);
+    return;
+  }
+  if (process.env.TOUR) {
+    const { fieldTour } = await import("./c03-field-tour.mjs");
+    return fieldTour({ page, cdp, go, move, release, tap, shot, state, out });
+  }
   if (process.env.SPOTS) {
     const { checkViews } = await import("./c03-field-views.mjs");
     await checkViews({ page, choose, shot });

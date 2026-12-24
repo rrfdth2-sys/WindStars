@@ -1,0 +1,256 @@
+> wind-and-stars@0.4.0 build:c03-world
+> npm run assets && tsc --noEmit && node tools/c03-world.mjs
+
+
+> wind-and-stars@0.4.0 assets
+> node tools/assets.mjs
+
+94004 71 28
+120612 22266
+{"base":"ad7bb3427d72304143adcfbce78909a860276620c29c92d761e58e528d0363b9","candidate":"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080","fixtureIds":["entry-collar","loading-bay"]}
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "7ed321b72ca9bd70b835e4fa82dec6141d57aee6ccab5b7cf9c8a0dbf17ce7bf",
+  "districts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "windstars-underground-review",
+      "title": "S6-B · 完整地下矿区试走",
+      "study": [
+        "prism-atrium",
+        "ore-line",
+        "miners-loop",
+        "selenite-fan",
+        "selenite-throat",
+        "dry-descent",
+        "tide-hall",
+        "vault-link",
+        "river-balcony",
+        "fern-descent",
+        "drowned-river",
+        "echo-run",
+        "echo-pool",
+        "low-adit",
+        "copper-slope",
+        "night-bank",
+        "abyss-north"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 25,
+      "models": 25,
+      "distinct": 4,
+      "triangles": 8888
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "windstars-underground-review",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "echo-strata",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -113,
+        -9.7,
+        -85.5,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-dry-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -106,
+        -9.7,
+        -118.4,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "gallery-seep-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -97.5,
+        -26,
+        -160,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-erosion-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -84,
+        -26,
+        -162,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "west-continuation-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "level": "warning",
+      "code": "LAYER_REVIEW",
+      "item": "windstars-underground-review",
+      "msg": "子工程已保持各自种子、保护圈与原通道 ID；需要组合后的真实跨层试玩",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ]
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}
+
+PASS frozen districts 928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080 approved dependencies 12
+vite v6.4.6 building for production...
+transforming...
+✓ 294 modules transformed.
+rendering chunks...
+computing gzip size...
+.studio-build/c03-r23/web/index.html                         10.01 kB │ gzip:   3.78 kB
+.studio-build/c03-r23/web/assets/field-ZuegIe_g.css           4.47 kB │ gzip:   1.64 kB
+.studio-build/c03-r23/web/assets/index-eEEb2bj1.css          25.85 kB │ gzip:   6.73 kB
+.studio-build/c03-r23/web/assets/field-nYAkMi-F.js            7.25 kB │ gzip:   3.86 kB
+.studio-build/c03-r23/web/assets/three-DPMinFG4.js          699.19 kB │ gzip: 187.95 kB
+.studio-build/c03-r23/web/assets/index-CEt-jl31.js          842.89 kB │ gzip: 293.53 kB
+.studio-build/c03-r23/web/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 19.70s
+Offline shell e4b2d237ea46b258 34 files
+PASS exploration payload 4 scripts, no courtyard or editor
+PASS isolated full world requires campaign data even on deep links
+PASS isolated court, required campaign data, mixed flags, incomplete districts, campaign mine
+
+> wind-and-stars@0.4.0 test:protocol
+> node tests/protocol.mjs
+
+PASS two independent namespaces and semantic version ranges
+PASS reject incorrect SHA
+PASS reject wrong size
+PASS reject traversal
+PASS reject absolute path
+PASS reject unknown executable
+PASS reject undeclared file
+PASS reject foreign world
+PASS reject protocol
+PASS reject core range
+PASS reject bad region
+PASS reject override
+PASS reject unsafe migration
+PASS reject inline extension
+PASS reject duplicate region
+PASS reject symlink
+PASS reject unknown body
+PASS reject URL
+PASS dependency ordering and missing dependency
+PASS cycle, conflict, duplicate plot, wrong dependency and file cap
+
+> wind-and-stars@0.4.0 test:storage
+> node tests/journal.mjs && node tests/saves.mjs
+
+PASS inspection cannot modify enabled packs
+PASS concurrent install rejected by generation
+PASS offline first launch reads immutable slot
+PASS offline restart after commit
+PASS unconfirmed phase journaled
+PASS interrupted launch rolls back
+PASS failed scene rolls back
+PASS corruption on disk rejects trial
+PASS two packages coexist and update
+PASS old package remained available across clean
+PASS only unreferenced object removed
+PASS uninstall leaves other namespace intact
+PASS old bytes backed up before v2 migration
+PASS stable v1 numbering and deduplication
+PASS repeat launch is idempotent
+PASS stale tab cannot overwrite active progress
+PASS export import roundtrip
+PASS tampered backup rejected
+PASS explicit import preserves previous save
+PASS export prior snapshot
+PASS invalid save protected from overwrite

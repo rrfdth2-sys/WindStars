@@ -78,12 +78,16 @@ float star=hash(floor(p*75.));
 col+=(1.-day)*smoothstep(.994,1.,star)*smoothstep(.03,.35,h)*(.75+.25*sin(time*2.+star*1500.));
 float s=max(0.,mu);
 col+=vec3(1.,.77,.52)*(.35*pow(s,6.)+.8*pow(s,260.)+smoothstep(.9991,.99945,s));
+// From an island or a high dive the viewer sees below the horizon.
+// h is clamped there, so the projected cirrus would stretch down to
+// the ground in columns. Use the cloud bank's angular fade for both.
+float aboveHorizon=smoothstep(.012,.13,h);
 vec2 cirrus=p*vec2(.9,1.7)+vec2(time*.021,0.);
-col+=smoothstep(.53,.77,fb(cirrus))*.16*day*(1.-rain);
+col+=smoothstep(.53,.77,fb(cirrus))*.16*day*(1.-rain)*aboveHorizon;
 vec2 u=vec2(d.x*(1.08+.24*d.z)+d.z*.39,h+d.z*.16+.16)*vec2(4.,6.4)+vec2(time*.023,0.);
 float density=fb(u+fb(u*2.5)*.31)+.06*fb(8.*u);
 float bank=density+.09*rain-.48*max(h-.32,0.);
-float alpha=smoothstep(.562,.584,bank)*smoothstep(.012,.13,h);
+float alpha=smoothstep(.562,.584,bank)*aboveHorizon;
 float lit=fb(u+vec2(.08*axis.x,.21))+.14*h;
 float rim=1.-smoothstep(.56,.615,bank);
 vec3 cloud=mix(vec3(.56,.71,.93),vec3(1.,.975,.91),smoothstep(.45,.68,lit)+.36*rim);

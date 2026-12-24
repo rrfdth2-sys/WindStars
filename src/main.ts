@@ -46,6 +46,7 @@ import {
 } from "./land";
 import { meadow, blockers } from "./nature";
 import { Character } from "./character";
+import { revision as fieldRevision } from "./practice/field-release.json";
 import { Resources } from "./assets";
 import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
@@ -98,7 +99,7 @@ async function fail(err: unknown) {
 }
 async function boot() {
   const progress = playtest ? el("loading").querySelector("small") : null;
-  if(progress) progress.textContent = exploring ? "全图探索 R23.2　·　正在准备角色" : "云上演武场　·　正在准备角色";
+  if(progress) progress.textContent = exploring ? `全图探索 R${fieldRevision}　·　正在准备角色` : "云上演武场　·　正在准备角色";
   const fieldModule = exploring ? await import("./practice/field") : undefined;
   const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;
