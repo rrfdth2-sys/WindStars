@@ -16,11 +16,12 @@ R23.4 预留了「草原灵体」的第二处试验起点。当木桶滚到原�
 
 ## 全图实录
 
+- [R23.5 · 1.66 公里触屏绕飞，6 倍速](./WindStars-Explore-R23.5-tour.mp4?raw=true)。从风语草原起飞，越过山峰与空岛，经过栖灯谷后回到草原。默认翼力耗尽后四次重新振翼。107.23 秒游戏时间，每秒采集 4 帧，按 24 帧每秒播放。[原始读数和复查](https://github.com/rrfdth2-sys/WindStars/blob/feature/c03-touch-skill-polish/checks/c03-liyue-r23/README.md)。
 - [R23.3 · 俯冲入湖与水面起飞](./WindStars-Explore-R23.3-flight.mp4?raw=true)。从草原直接飞到镜月湖，入水自动收翼，潜泳、悬停再上浮起飞。
 - [R23.2 · 展翼、侧倾、拉起和滑翔](./WindStars-Explore-R23.2-flight.mp4?raw=true)。先手动收翼再落水，显示巡航和转向姿态。
 - [早期 R23 录像](./WindStars-Meadow-Lake-R23.mp4?raw=true)开启了无限翼力。
 
-R23.3 和 R23.2 两条采用默认翼力。上述三段各包含 323 张连续游戏帧，按 30 Hz 模拟时间播放，保留操作界面，无剪接或插帧。录制环境为 Chromium 模拟触屏，不能据此推断手机帧率。
+R23.3 和 R23.2 两条采用默认翼力。R23.3、R23.2 和早期 R23 三段各包含 323 张连续游戏帧，按 30 Hz 模拟时间播放，保留操作界面，无剪接或插帧。录制环境为 Chromium 模拟触屏，不能据此推断手机帧率。
 
 ## 先试试这几条路线
 
