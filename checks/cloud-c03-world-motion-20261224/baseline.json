@@ -1,0 +1,632 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 81,
+  "sourceTree": "692521c3cf10cee922862a9bee327db877fb71ecef1092fb1a115f57634afee5",
+  "entry": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "game": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "tests": "542e1e31bba13b70c798b2bd1813df64616a81bd0fc16fe65b363f1f81df58fc",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "spawn / original streamed terrain",
+      "ok": true,
+      "result": {
+        "movedM": 0.618469,
+        "residual2sM": 0.002754
+      }
+    },
+    {
+      "name": "touch / radial response and micro movement",
+      "ok": true,
+      "result": [
+        {
+          "r": 0,
+          "x": 0,
+          "dx": 0,
+          "speed": 0,
+          "anim": "idle"
+        },
+        {
+          "r": 0.05,
+          "x": 0,
+          "dx": 0,
+          "speed": 0,
+          "anim": "idle"
+        },
+        {
+          "r": 0.119,
+          "x": 0,
+          "dx": 0,
+          "speed": 0,
+          "anim": "idle"
+        },
+        {
+          "r": 0.135,
+          "x": 0.012689,
+          "dx": 0.020077,
+          "speed": 0.035528,
+          "anim": "idle"
+        },
+        {
+          "r": 0.18,
+          "x": 0.051663,
+          "dx": 0.083127,
+          "speed": 0.144651,
+          "anim": "idle"
+        },
+        {
+          "r": 0.25,
+          "x": 0.114992,
+          "dx": 0.188778,
+          "speed": 0.321969,
+          "anim": "walk"
+        },
+        {
+          "r": 0.36,
+          "x": 0.221157,
+          "dx": 0.365724,
+          "speed": 0.619224,
+          "anim": "walk"
+        },
+        {
+          "r": 0.52,
+          "x": 0.390083,
+          "dx": 0.643946,
+          "speed": 1.092207,
+          "anim": "walk"
+        },
+        {
+          "r": 0.7,
+          "x": 0.600671,
+          "dx": 1.029358,
+          "speed": 1.744004,
+          "anim": "walk"
+        },
+        {
+          "r": 0.9,
+          "x": 0.860176,
+          "dx": 2.282619,
+          "speed": 3.972648,
+          "anim": "run"
+        },
+        {
+          "r": 1,
+          "x": 1,
+          "dx": 2.800298,
+          "speed": 4.619604,
+          "anim": "run"
+        },
+        {
+          "r": 1.7,
+          "x": 1,
+          "dx": 2.8489,
+          "speed": 4.62,
+          "anim": "run"
+        }
+      ]
+    },
+    {
+      "name": "touch / pointerup recenters the owner",
+      "ok": true,
+      "result": {
+        "zeroVelocityTick": 9,
+        "brakingM": 0.107615,
+        "residual2sM": 0.000002
+      }
+    },
+    {
+      "name": "touch / pointercancel recenters the owner",
+      "ok": true,
+      "result": {
+        "zeroVelocityTick": 9,
+        "brakingM": 0.107615,
+        "residual2sM": 0.000002
+      }
+    },
+    {
+      "name": "touch / lostpointercapture recenters the owner",
+      "ok": true,
+      "result": {
+        "zeroVelocityTick": 9,
+        "brakingM": 0.107615,
+        "residual2sM": 0.000002
+      }
+    },
+    {
+      "name": "touch / blur recenters the owner",
+      "ok": true,
+      "result": {
+        "zeroVelocityTick": 9,
+        "brakingM": 0.107615,
+        "residual2sM": 0.000002
+      }
+    },
+    {
+      "name": "touch / exact 180 degree reversal",
+      "ok": true,
+      "result": {
+        "reverseTick": 2,
+        "within5degTick": 10,
+        "anims": [
+          "start",
+          "run",
+          "turn",
+          "run"
+        ]
+      }
+    },
+    {
+      "name": "jump / gravity, apex and one supported landing",
+      "ok": true,
+      "result": {
+        "apexM": 2.314102,
+        "land": 1,
+        "anims": [
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ]
+      }
+    },
+    {
+      "name": "normal / four buffered taps, one resolved strike per beat",
+      "ok": true,
+      "result": {
+        "levels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "anims": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "contacts": [
+          {
+            "anim": "slash1",
+            "at": 0.783333,
+            "power": 0,
+            "grounded": true
+          },
+          {
+            "anim": "slash2",
+            "at": 1.166667,
+            "power": 0,
+            "grounded": true
+          },
+          {
+            "anim": "slash3",
+            "at": 1.616667,
+            "power": 0,
+            "grounded": true
+          },
+          {
+            "anim": "slash4",
+            "at": 2.233333,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal / early tap drops, expired combo restarts",
+      "ok": true,
+      "result": [
+        "slash1",
+        "slash1"
+      ]
+    },
+    {
+      "name": "charge / release on tick 25",
+      "ok": true,
+      "result": {
+        "stage": 0,
+        "resolved": "slash1",
+        "pulses": 0
+      }
+    },
+    {
+      "name": "charge / release on tick 26",
+      "ok": true,
+      "result": {
+        "stage": 1,
+        "resolved": "heavy",
+        "pulses": 1
+      }
+    },
+    {
+      "name": "charge / release on tick 59",
+      "ok": true,
+      "result": {
+        "stage": 1,
+        "resolved": "heavy",
+        "pulses": 1
+      }
+    },
+    {
+      "name": "charge / release on tick 60",
+      "ok": true,
+      "result": {
+        "stage": 2,
+        "resolved": "heavy",
+        "pulses": 2
+      }
+    },
+    {
+      "name": "charge / release on tick 98",
+      "ok": true,
+      "result": {
+        "stage": 2,
+        "resolved": "heavy",
+        "pulses": 2
+      }
+    },
+    {
+      "name": "charge / release on tick 99",
+      "ok": true,
+      "result": {
+        "stage": 3,
+        "resolved": "heavy",
+        "pulses": 3
+      }
+    },
+    {
+      "name": "attack / touch owner, keyboard and pointer cancellation",
+      "ok": true,
+      "result": [
+        "slash1"
+      ]
+    },
+    {
+      "name": "attack / blur drops a pending chain and charge",
+      "ok": true,
+      "result": [
+        "slash1"
+      ]
+    },
+    {
+      "name": "plunge / ascent ignored, descent commits once on contact",
+      "ok": true,
+      "result": {
+        "anims": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "contacts": [
+          {
+            "anim": "plungeLand",
+            "at": 1.683333,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "flight / R and press edge initiate one dive",
+      "ok": true,
+      "result": {
+        "anims": [
+          "flight",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "contacts": [
+          {
+            "anim": "plungeLand",
+            "at": 1.016667,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "sword / ground Q Q drive, contact and support",
+      "ok": true,
+      "result": {
+        "anims": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "movedM": 7.299262,
+        "contacts": [
+          {
+            "anim": "lunge",
+            "at": 0.916667,
+            "power": 0,
+            "grounded": true
+          },
+          {
+            "anim": "thrust",
+            "at": 1.216667,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "sword / launcher and successive air inputs",
+      "ok": true,
+      "result": {
+        "anims": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "contacts": [
+          {
+            "anim": "riser",
+            "at": 0.766667,
+            "power": 0,
+            "grounded": true
+          },
+          {
+            "anim": "chase",
+            "at": 1.033333,
+            "power": 0,
+            "grounded": false
+          },
+          {
+            "anim": "returnCut",
+            "at": 1.3,
+            "power": 0,
+            "grounded": false
+          },
+          {
+            "anim": "wheelCut",
+            "at": 1.666667,
+            "power": 0,
+            "grounded": false
+          },
+          {
+            "anim": "plungeLand",
+            "at": 2.033333,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "sword / dodge cancels buffered cut and returns controls",
+      "ok": true,
+      "result": [
+        "slash1",
+        "dodge",
+        "walk",
+        "idle",
+        "slash1",
+        "idle"
+      ]
+    },
+    {
+      "name": "sword / real enemy hit breaks charge, no ghost heavy",
+      "ok": true,
+      "result": [
+        "idle",
+        "charge",
+        "hit",
+        "recover",
+        "idle",
+        "slash1",
+        "idle"
+      ]
+    },
+    {
+      "name": "mode / sword to exploration to sword",
+      "ok": true,
+      "result": [
+        "idle",
+        "charge",
+        "idle",
+        "frost",
+        "air",
+        "fall",
+        "land",
+        "idle",
+        "lunge",
+        "idle"
+      ]
+    },
+    {
+      "name": "camera / shoulder view and close-wall self hide preserve yaw",
+      "ok": true,
+      "result": {
+        "thirdRight": 0.099174,
+        "autoCloseRight": 0.099174,
+        "manualFirstPerson": false
+      }
+    },
+    {
+      "name": "seat / clear held charge, touch mask, stand on supported floor",
+      "ok": true,
+      "result": {
+        "phase": "walk",
+        "contacts": [
+          "slash1"
+        ]
+      }
+    },
+    {
+      "name": "seat / disabled bench cannot eject through a blocked stand",
+      "ok": true
+    },
+    {
+      "name": "seat / keyboard commands during occupied interval are discarded",
+      "ok": false,
+      "queued": [
+        "drive",
+        "E",
+        "R",
+        "slash",
+        "jump"
+      ],
+      "hold": -1,
+      "after": [],
+      "failure": "foot queue accepted commands while seated\n+ actual - expected\n\n+ [\n+   'drive',\n+   'E',\n+   'R',\n+   'slash',\n+   'jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "seat / stand transition rejects keyboard skill without replay",
+      "ok": false,
+      "queued": [
+        "drive"
+      ],
+      "after": [
+        "lunge"
+      ],
+      "failure": "Q accepted while standing up\n+ actual - expected\n\n+ [\n+   'drive'\n+ ]\n- []\n"
+    },
+    {
+      "name": "seat / held movement across stand waits for fresh press",
+      "ok": false,
+      "unrequestedM": 2.463974,
+      "failure": "held seat input moved the actor without a fresh press"
+    },
+    {
+      "name": "train / mounted command ownership survives player masks",
+      "ok": true,
+      "result": [
+        [
+          "k:KeyW",
+          1
+        ],
+        [
+          "k:KeyW",
+          0
+        ],
+        [
+          "k:ArrowDown",
+          -1
+        ],
+        [
+          "k:ArrowDown",
+          0
+        ],
+        [
+          "exit"
+        ]
+      ]
+    },
+    {
+      "name": "plunge / early descent command before fall animation",
+      "ok": true,
+      "result": {
+        "anims": [
+          "jump",
+          "air",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "contacts": [
+          {
+            "anim": "plungeLand",
+            "at": 1.633333,
+            "power": 0,
+            "grounded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch / run owner survives extra pointer release",
+      "ok": false,
+      "held": false,
+      "pose": "run",
+      "failure": "extra pointer ended original sprint"
+    },
+    {
+      "name": "touch / secondary jump press while held does not toggle glide",
+      "ok": false,
+      "up": false,
+      "glide": true,
+      "anim": "glide",
+      "failure": "duplicate press consumed another jump command"
+    },
+    {
+      "name": "touch / stale lost capture after blur leaves replacement hold active",
+      "ok": false,
+      "up": false,
+      "down": false,
+      "failure": "old capture cancelled replacement input"
+    },
+    {
+      "name": "seat / held Z cannot turn into a charge after release",
+      "ok": false,
+      "level": 1,
+      "after": [
+        "heavy"
+      ],
+      "failure": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "name": "touch / first owner release while second is captured",
+      "ok": true
+    },
+    {
+      "name": "attack / mouse drag cancels pending slash, fresh click resolves",
+      "ok": true
+    },
+    {
+      "name": "camera / photo travel remains free during stationary seat",
+      "ok": true
+    },
+    {
+      "name": "pad / held axis during stand must rearm through neutral",
+      "ok": false,
+      "unrequestedM": 2.463974,
+      "freshM": 1.237401,
+      "failure": "pad axis crossed out of rail ownership"
+    },
+    {
+      "name": "saves / synthetic v2 copy can persist without replacing original slots",
+      "ok": true,
+      "result": {
+        "protectedKeys": 6,
+        "writesToOriginal": 0,
+        "invalidRejected": true,
+        "reopened": true
+      }
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 34,
+  "total": 42
+}
