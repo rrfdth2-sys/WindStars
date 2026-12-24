@@ -1,0 +1,105 @@
+diff --git a/src/world/p0-bend-window.ts b/src/world/p0-bend-window.ts
+index f87a2b2..54bb652 100644
+--- a/src/world/p0-bend-window.ts
++++ b/src/world/p0-bend-window.ts
+@@ -1,7 +1,14 @@
+ // Pinned private engineering intervals. No service, visual or save configuration.
+ const extend = import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100 === "1" &&
+   import.meta.env.VITE_WS_PRIVATE_P0_FORGE_WEST === "1";
+-export const forgeBend = Object.freeze({
++// Full private build only. Preserve both complete approach edges at the
++// sealed ends. Surveyed work packages have a single lane and no stations.
++const ordinary = import.meta.env.VITE_WS_PRIVATE_P0_FORGE_ORDINARY === "1";
++export const forgeBend = Object.freeze(ordinary ? {
++  ordinary, start:40.65685625829247, join:460, end:961.9002617519055,
++  edges:18, meshes:518, boxes:17964, bolts:5952, kept:6484,
++} : {
++  ordinary,
+   start:360, join:460, end:extend ? 560 : 460,
+   edges:extend ? 5 : 3, meshes:extend ? 112 : 47,
+   boxes:extend ? 3896 : 1948, bolts:extend ? 1288 : 644, kept:extend ? 1406 : 703,
+diff --git a/studio/forge/p0-north-bend.ts b/studio/forge/p0-north-bend.ts
+index b32bafc..3defae5 100644
+--- a/studio/forge/p0-north-bend.ts
++++ b/studio/forge/p0-north-bend.ts
+@@ -1,4 +1,4 @@
+-// Private, measured north-bend experiment only. Never a service or a turnout.
++// Private fixed construction segments only. Never a service or a turnout.
+ import {forgeBend as plan} from "../../src/world/p0-bend-window";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+@@ -10,7 +10,7 @@ type Vector=[number,number,number];
+ export type Span={key:string;min:Vector;max:Vector};
+ type Batch=Span & {steel:boolean;positions:number[];indices:number[];boxes:number};
+ export function northBend(line:RailLine){
+- if(import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" ||
++ if((!plan.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") ||
+     import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED!=="1" ||
+     import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS!=="1" ||
+     import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE!=="1" ||
+@@ -18,6 +18,15 @@ export function northBend(line:RailLine){
+     line.id!=="m02.forge.recovered.closed-survey")return;
+  const lane=line.routes.main;
+  if(Math.abs(lane.lengthM-1040.450733282509)>1e-7||line.gaugeM!==1.06)throw Error("Unpinned Forge pilot");
++ if(plan.ordinary){
++  // Only the two surveyed packages. Unknown lines, branches and endpoints
++  // keep their original independent solids. No ownership or service grant.
++  const parts=["east","range","bend","west","arc"];
++  if(lane!==line.routes.siding||line.switchM!==lane.lengthM||line.homeM!==6||
++     lane.edges.length!==20||Math.abs(lane.edges[0].s1-plan.start)>1e-7||
++     Math.abs(lane.edges[19].s0-plan.end)>1e-7||
++     lane.edges.some((e,i)=>e.id!=="m02.bluedepth."+parts[Math.floor(i/4)]+"."+(i%4+1)))return;
++ }
+  const edges=new Map(lane.edges.filter(e=>e.s1>plan.start&&e.s0<plan.end).map(e=>[e.id,{e,beam:0,tie:0}]));
+  const groups=new Map<string,Batch>(),meshBounds=new Map<number,Span>();
+  const v=new T.Vector3(),m=new T.Matrix4(),geo=new T.BoxGeometry(1,1,1);
+@@ -48,11 +57,13 @@ export function northBend(line:RailLine){
+   }
+   if(p.kind==="tie"&&p.color===0x3e5155)plate=p;
+   else if(!steel&&p.kind!=="bed")throw Error("Unknown pilot source");
++  if(plan.ordinary && ((steel&&p.color!==0x718992&&p.color!==0x516b74)||
++     (p.kind==="bed"&&p.color!==0x556470&&p.color!==0x4c5552)))return false;
+   const center=p.position.toArray().map(Math.fround);
+-  // Keep the original north batches intact. Additional batches may not bridge
+-  // source edges, the 460 m join, the work-package boundary or physical cells.
++  // Keep trial keys for legacy flags. In the full private plan each source
++  // edge has its own 6 m batches, split by original steel query membership.
+   const key=center.map(x=>Math.floor(x/6)).join(",");
+-  const id=(s<plan.join?"":"west/"+p.id+"/")+key+"/"+Number(steel);
++  const id=(plan.ordinary?p.id+"/":s<plan.join?"":"west/"+p.id+"/")+key+"/"+Number(steel);
+   let g=groups.get(id);
+   if(!g){
+    g={key,steel,min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity],positions:[],indices:[],boxes:0};
+@@ -70,9 +81,17 @@ export function northBend(line:RailLine){
+  }
+  function finish(world:R.World,steel:Set<number>){
+   if(edges.size!==plan.edges||groups.size!==plan.meshes||bolts!==plan.bolts||boxes!==plan.boxes||kept!==plan.kept)
+-   throw Error("North bend source drift");
++   throw Error("Private Forge source drift");
+   const rows=[...groups.values()];
+-  const verified=prepareReturnMeshes(rows.map(({positions,indices},i)=>({id:"p0.bend."+i,positions,indices,color:0})));
++  // Preserve the surface validator's face, vertex and batch limits. Finish
++  // all validation before registering even the first shared collider.
++  const verified:ReturnType<typeof prepareReturnMeshes>=[];
++  for(let i=0;i<rows.length;i+=128){
++   const page=rows.slice(i,i+128).map(({positions,indices},j)=>({
++    id:"p0.bend."+(i+j),positions,indices,color:0
++   }));
++   verified.push(...prepareReturnMeshes(page));
++  }
+   for(const [i,x] of verified.entries()){
+    const g=rows[i],c=world.createCollider(R.ColliderDesc.trimesh(x.positions,x.indices));
+    if(g.steel)steel.add(c.handle);
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index fd58bb4..4a596a4 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -52,7 +52,7 @@ let pending: WeakMap<R.World, Sector> | undefined;
+ export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared) {
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+-  if (shared && (import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1" || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
++  if (shared && ((!forgeBend.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
+     throw Error("Mismatch in private Forge bend roster");
+   if (pending.has(world) || owned.length !== (shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative

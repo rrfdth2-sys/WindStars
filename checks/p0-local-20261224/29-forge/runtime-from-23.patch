@@ -1,0 +1,263 @@
+diff --git a/src/world/p0-bend-window.ts b/src/world/p0-bend-window.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-bend-window.ts
+@@ -0,0 +1,16 @@
++// Pinned private engineering intervals. No service, visual or save configuration.
++const extend = import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100 === "1" &&
++  import.meta.env.VITE_WS_PRIVATE_P0_FORGE_WEST === "1";
++// Full private build only. Preserve both complete approach edges at the
++// sealed ends. Surveyed work packages have a single lane and no stations.
++const ordinary = import.meta.env.VITE_WS_PRIVATE_P0_FORGE_ORDINARY === "1";
++export const forgeBend = Object.freeze(ordinary ? {
++  ordinary, start:40.65685625829247, join:460, end:961.9002617519055,
++  edges:18, meshes:518, boxes:17964, bolts:5952, kept:6484,
++} : {
++  ordinary,
++  start:360, join:460, end:extend ? 560 : 460,
++  edges:extend ? 5 : 3, meshes:extend ? 112 : 47,
++  boxes:extend ? 3896 : 1948, bolts:extend ? 1288 : 644, kept:extend ? 1406 : 703,
++});
++export const forgeBendStock = 52211 - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes;
+diff --git a/studio/forge/p0-north-bend.ts b/studio/forge/p0-north-bend.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-north-bend.ts
+@@ -0,0 +1,102 @@
++// Private fixed construction segments only. Never a service or a turnout.
++import {forgeBend as plan} from "../../src/world/p0-bend-window";
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import {prepareReturnMeshes} from "../../src/cartography/m02-return-shared-mesh";
++import type {RailPart} from "../../src/cartography/rail-fixed-track";
++import type {RailLine} from "../../src/cartography/rail-line";
++
++type Vector=[number,number,number];
++export type Span={key:string;min:Vector;max:Vector};
++type Batch=Span & {steel:boolean;positions:number[];indices:number[];boxes:number};
++export function northBend(line:RailLine){
++ if((!plan.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") ||
++    import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED!=="1" ||
++    import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS!=="1" ||
++    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE!=="1" ||
++    import.meta.env.VITE_WS_M02_UNIFIED!=="1" || import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW ||
++    line.id!=="m02.forge.recovered.closed-survey")return;
++ const lane=line.routes.main;
++ if(Math.abs(lane.lengthM-1040.450733282509)>1e-7||line.gaugeM!==1.06)throw Error("Unpinned Forge pilot");
++ if(plan.ordinary){
++  // Only the two surveyed packages. Unknown lines, branches and endpoints
++  // keep their original independent solids. No ownership or service grant.
++  const parts=["east","range","bend","west","arc"];
++  if(lane!==line.routes.siding||line.switchM!==lane.lengthM||line.homeM!==6||
++     lane.edges.length!==20||Math.abs(lane.edges[0].s1-plan.start)>1e-7||
++     Math.abs(lane.edges[19].s0-plan.end)>1e-7||
++     lane.edges.some((e,i)=>e.id!=="m02.bluedepth."+parts[Math.floor(i/4)]+"."+(i%4+1)))return;
++ }
++ const edges=new Map(lane.edges.filter(e=>e.s1>plan.start&&e.s0<plan.end).map(e=>[e.id,{e,beam:0,tie:0}]));
++ const groups=new Map<string,Batch>(),meshBounds=new Map<number,Span>();
++ const v=new T.Vector3(),m=new T.Matrix4(),geo=new T.BoxGeometry(1,1,1);
++ // Keep the same twelve faces and winding as the surface method. Index
++ // eight corners instead of repeating normals/UVs in the physics mesh.
++ const xyz=geo.getAttribute("position"),indices=geo.getIndex()!;
++ const code=(i:number)=>+(xyz.getX(i)>0)+2*+(xyz.getY(i)>0)+4*+(xyz.getZ(i)>0);
++ const face=Array.from({length:indices.count},(_,i)=>code(indices.getX(i)));
++ geo.dispose();
++ let plate:RailPart|undefined,bolts=0,boxes=0,kept=0;
++ function share(p:RailPart){
++  const row=edges.get(p.id);
++  if(!row)return false;
++  const {e}=row,n=Math.ceil(e.lengthM/.37);
++  // Same dimensional, non-switch emitter as rail-fixed-track. Six steel
++  // and two bed pieces per beam interval, seven pieces per sleeper.
++  const s=e.s0+(p.kind==="tie" ? .22+.62*Math.floor(row.tie++/7):
++    (Math.floor(row.beam++/8)+.5)*e.lengthM/n);
++  if(s<plan.start||s>=plan.end)return false;
++  const steel=p.kind==="steel";
++  if(steel&&p.color===0xc1d4d3||p.kind==="tie"&&(p.color===0x71564a||p.color===0x7c6152)){kept++;return false}
++  if(p.kind==="tie"&&p.color===0x948b70){
++   if(!plate||plate.id!==p.id||Math.abs(plate.rotation.dot(p.rotation))<.99999999)
++     throw Error("Unpaired bolt");
++   const a=v.copy(p.position).sub(plate.position).applyQuaternion(plate.rotation.clone().invert()).toArray();
++   if(a.some((x,i)=>Math.abs(x)+p.size[i]/2+.0005>plate!.size[i]/2))throw Error("Exposed bolt");
++   bolts++;return true;
++  }
++  if(p.kind==="tie"&&p.color===0x3e5155)plate=p;
++  else if(!steel&&p.kind!=="bed")throw Error("Unknown pilot source");
++  if(plan.ordinary && ((steel&&p.color!==0x718992&&p.color!==0x516b74)||
++     (p.kind==="bed"&&p.color!==0x556470&&p.color!==0x4c5552)))return false;
++  const center=p.position.toArray().map(Math.fround);
++  // Keep trial keys for legacy flags. In the full private plan each source
++  // edge has its own 6 m batches, split by original steel query membership.
++  const key=center.map(x=>Math.floor(x/6)).join(",");
++  const id=(plan.ordinary?p.id+"/":s<plan.join?"":"west/"+p.id+"/")+key+"/"+Number(steel);
++  let g=groups.get(id);
++  if(!g){
++   g={key,steel,min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity],positions:[],indices:[],boxes:0};
++   groups.set(id,g);
++  }
++  // Preserve each original broad-phase halo, including overhangs. A group
++  // never crosses a 6 m source cell or the steel-only query category.
++  const r=Math.hypot(...p.size.map(x=>Math.fround(x/2)))+.051;
++  for(let i=0;i<3;i++){g.min[i]=Math.min(g.min[i],center[i]-r);g.max[i]=Math.max(g.max[i],center[i]+r)}
++  const base=g.positions.length/3;
++  m.compose(p.position,p.rotation,new T.Vector3(...p.size));
++  for(let i=0;i<8;i++)g.positions.push(...v.set((i&1) ? .5:-.5,(i&2) ? .5:-.5,(i&4) ? .5:-.5).applyMatrix4(m).toArray());
++  for(const i of face)g.indices.push(base+i);
++  boxes++;g.boxes++;return true;
++ }
++ function finish(world:R.World,steel:Set<number>){
++  if(edges.size!==plan.edges||groups.size!==plan.meshes||bolts!==plan.bolts||boxes!==plan.boxes||kept!==plan.kept)
++   throw Error("Private Forge source drift");
++  const rows=[...groups.values()];
++  // Preserve the surface validator's face, vertex and batch limits. Finish
++  // all validation before registering even the first shared collider.
++  const verified:ReturnType<typeof prepareReturnMeshes>=[];
++  for(let i=0;i<rows.length;i+=128){
++   const page=rows.slice(i,i+128).map(({positions,indices},j)=>({
++    id:"p0.bend."+(i+j),positions,indices,color:0
++   }));
++   verified.push(...prepareReturnMeshes(page));
++  }
++  for(const [i,x] of verified.entries()){
++   const g=rows[i],c=world.createCollider(R.ColliderDesc.trimesh(x.positions,x.indices));
++   if(g.steel)steel.add(c.handle);
++   meshBounds.set(c.handle,{key:g.key,min:g.min,max:g.max});
++  }
++ }
++ return {share,finish,meshBounds};
++}
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index d0fe1bb..4a596a4 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {forgeBend,forgeBendStock} from "./p0-bend-window";
+ import {dockSweep} from "./dock-sweep";
+ import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+@@ -44,27 +45,40 @@ export const useSealedCells = import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS ==
+   !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+ 
+ type Cell = Bounds & {live: boolean; handles: number[]};
+-type Sector = {cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
++type Shared=ReadonlyMap<number,Bounds & {key:string}>;
++type Sector = {shared?: Shared; cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
+ let pending: WeakMap<R.World, Sector> | undefined;
+ 
+-export function registerSealedCells(world: R.World, owned: number[], pins: number[]) {
++export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared) {
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+-  if (pending.has(world) || owned.length !== 52211 || pins.length !== 2 || pins[0] === pins[1]) return;
++  if (shared && ((!forgeBend.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
++    throw Error("Mismatch in private Forge bend roster");
++  if (pending.has(world) || owned.length !== (shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+   // sweeps, permanent wakes and native all-solid query tree unchanged.
+   const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
+   for (const h of owned) {
+     const c = world.getCollider(h);
+-    if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled() ||
+-        c.shapeType() !== R.ShapeType.Cuboid) return;
+-    const p = vec(c.translation()), half = vec(c.halfExtents());
+-    if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
+-    // Enclose the entire oriented solid, including all overhang across seams.
+-    const box = swept(p, p, Math.hypot(...half) + .05);
+-    if (!box) return;
+-    const key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
++    if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled()) return;
++    let box:Bounds|null,key:string;
++    const span=shared?.get(h);
++    if(span){
++      // The shared vertices use the original world frame. Use the union of
++      // the original padded cells, never the world-space origin of a mesh.
++      if(c.shapeType()!==R.ShapeType.TriMesh || !finite(span.min) || !finite(span.max) ||
++          vec(c.translation()).some(x=>x!==0) || Math.abs(c.rotation().w)!==1 ||
++          !c.vertices().every((x,i)=>span.min[i%3]<=x && x<=span.max[i%3]))throw Error("Pilot bounds");
++      box={min:[...span.min],max:[...span.max]};key=span.key;
++    }else{
++      if(c.shapeType()!==R.ShapeType.Cuboid)return;
++      const p = vec(c.translation()), half = vec(c.halfExtents());
++      if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
++      box = swept(p, p, Math.hypot(...half) + .05);
++      if (!box) return;
++      key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
++    }
+     let cell = grid.get(key);
+     if (!cell) {
+       cell = {...box, live:false, handles:[]};
+@@ -85,7 +99,8 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+     const p = vec(world.getCollider(h).translation()), keep = swept(p,p,16)!;
+     for (const cell of cells) if (overlaps(keep, cell)) cell.live = true;
+   }
+-  pending.set(world, {cells, pins:[...pins], byHandle});
++  if(shared && [...shared.keys()].some(h=>!byHandle.has(h)||pins.includes(h)))throw Error("Unowned pilot mesh");
++  pending.set(world, {cells, pins:[...pins], byHandle, shared});
+ }
+ 
+ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+@@ -269,7 +284,8 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // Recheck ownership after initialization, before changing any enabled bit.
+   for (const h of byHandle.keys()) {
+     const c=get(h);
+-    if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() || c.shapeType()!==R.ShapeType.Cuboid) return;
++    if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() ||
++        c.shapeType()!==(group.shared?.has(h)?R.ShapeType.TriMesh:R.ShapeType.Cuboid)) return;
+   }
+   // Rapier 0.17.3 builds a fresh spatial tree from enabled colliders.
+   // Omitting even a distant solid can change a local equal-TOI winner and
+diff --git a/studio/forge/m02-underground-batch.ts b/studio/forge/m02-underground-batch.ts
+index 4e0d326..6756e63 100644
+--- a/studio/forge/m02-underground-batch.ts
++++ b/studio/forge/m02-underground-batch.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import {northBend} from "./p0-north-bend";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "../../src/cartography/rail-line";
+ import {mountRailTrack} from "../../src/cartography/rail-fixed-track";
+@@ -61,13 +62,19 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+  const lane=line.routes.main;
+  const root=new T.Group();root.name=line.id;scene.add(root);
+  const steel=new Set<number>(),footing=new Set<number>(),roadbed=new Set<number>(),boxes=new Map<number,T.Matrix4[]>();
++ const pilot=northBend(line);
++ const draw=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
++  const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,r,new T.Vector3(...s)));boxes.set(color,list);
++ };
+  const stamp=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
+   const c=phys.world.createCollider(R.ColliderDesc.cuboid(s[0]/2,s[1]/2,s[2]/2).setRotation(r).setTranslation(p.x,p.y,p.z));
+-  const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,r,new T.Vector3(...s)));boxes.set(color,list);return c.handle;
++  draw(p,r,s,color);return c.handle;
+  };
+  mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support"){
++   if(pilot?.share(p)){draw(p.position,p.rotation,p.size,p.color);return}
+    const c=stamp(p.position,p.rotation,p.size,p.color);if(p.kind==="steel")steel.add(c);
+  }},root);
++ pilot?.finish(phys.world,steel);
+  const at=(s:number,x:number,y:number,size:RailVec,color:number)=>{
+    const f=railFrame(lane.at(s));return stamp(f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y),f.q,size,color);
+  };
+@@ -107,5 +114,5 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+   }
+  }
+  phys.world.updateSceneQueries();
+- return {line,regions,steel,footing,roadbed,buffers,partCount:[...boxes.values()].reduce((n,r)=>n+r.length,0)};
++ return {line,regions,steel,footing,roadbed,buffers,meshBounds:pilot?.meshBounds,partCount:[...boxes.values()].reduce((n,r)=>n+r.length,0)};
+ }
+diff --git a/src/cartography/m02-forge-co-install-recovery.local.ts b/src/cartography/m02-forge-co-install-recovery.local.ts
+index 1e4198f..ce86cd1 100644
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -26,7 +26,7 @@ export function mountRecoveredSealedForge(host:{scene:T.Scene;phys:Physics;canva
+  if(before){
+    const owned:number[]=[];
+    phys.world.forEachCollider(c=>{if(!before.has(c.handle))owned.push(c.handle);});
+-   registerSealedCells(phys.world,owned,[...s.buffers]);
++   registerSealedCells(phys.world,owned,[...s.buffers],s.meshBounds);
+  }
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+    endBuffers:s.buffers.length,routable:false,owners:3,scope:"PHYSICAL INSTALLATION ONLY"});

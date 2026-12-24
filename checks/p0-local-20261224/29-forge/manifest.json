@@ -1,0 +1,120 @@
+{
+  "stage": "P0-29",
+  "parent": "2c3dc44498e6a73e272274fb24bc67c9316500b4",
+  "repository": "rrfdth2-sys/WindStars",
+  "branch": "feature/local-p0-region-performance-20261224",
+  "default": "OFF",
+  "optIn": "VITE_WS_PRIVATE_P0_FORGE_ORDINARY=1",
+  "status": "Private isolated and public station checks PASS. Rollout HOLD. No construction line service.",
+  "base": "Private E21 874 files with published P0-22 and P0-23 runtime only. No changes to public map, main, rider code, saves or grant.",
+  "patch23": {
+    "src/world/p0-bend-window.ts": {
+      "before": null,
+      "after": "6b9d0f9d2ad20f8f19a6970d1a77fd68919865be7d11c3817e6bb44bbb58764c"
+    },
+    "studio/forge/p0-north-bend.ts": {
+      "before": null,
+      "after": "a3ffdced533200187e2c6baeb30654738336c4ac8352005272c8ee8a0452e917"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "6780bdc19a95f939ea46fb146b85d645c4cca4bc6fcf8a5b85fb5cc96c970fa7",
+      "after": "ece70fa8caaefb402994faeac7462ab850073713a7985487d63bca872cb7b96d"
+    },
+    "studio/forge/m02-underground-batch.ts": {
+      "before": "446fb042ba4997ddf094b13759fd56f10e0233fe913c90bde3ff49bee1f4f72b",
+      "after": "7decaf98e61756a7af2366072a3ea32dcecda5ba0d57604ba76814350e4c3bfa"
+    },
+    "src/cartography/m02-forge-co-install-recovery.local.ts": {
+      "before": "2fbea08ff01279b40c6622fd37d5527f9da92887d60c1df877ae4c74d12f56ef",
+      "after": "541bf4bbdba99f87bb0cecb04c7376fd75935c75f2564381a698608f32b18e99"
+    }
+  },
+  "patch28": {
+    "src/world/p0-bend-window.ts": {
+      "before": "fe3c3ede6f4b171104f281dbbf9528198067030493a603b13385cd1a4c872cd4",
+      "after": "6b9d0f9d2ad20f8f19a6970d1a77fd68919865be7d11c3817e6bb44bbb58764c"
+    },
+    "studio/forge/p0-north-bend.ts": {
+      "before": "a6f1ccf056f353064282cb123e5bc1c5d160ead2ed608e8b804d06c2bb10b48a",
+      "after": "a3ffdced533200187e2c6baeb30654738336c4ac8352005272c8ee8a0452e917"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "b94712b615f63e8eca0de480f1d8f30eba72371fe7bbc46867f391ff11013bad",
+      "after": "ece70fa8caaefb402994faeac7462ab850073713a7985487d63bca872cb7b96d"
+    }
+  },
+  "kept": {
+    "src/main.ts": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/cartography/rail-cart.ts": "4add678a3ead3f57b889874e7fab56fe82e64c86b923a5e21696f2f0f5027ae7",
+    "src/cartography/m02-world-ride.ts": "1695e4b6a21340d8b39bbc06b1f9138d7b4a41d9f9247c4e999ebda111ef0bae",
+    "src/cartography/rail-fixed-track.ts": "869da0038e74900a03f7063fa4ba4fba22f2fc269da37c56e3c233525ac644e9",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda"
+  },
+  "requiredStages": {
+    "22": {
+      "src/cartography/m02-s43-carrier.ts": {
+        "before": "dd2a53c2f24d0866387124f9883e814fa2a34316c691e3315630d35789a825f0",
+        "after": "89a27fef0fc9c52f7287ecc640044635826ca8e7988f2bf4a5d95c04d8d64b93"
+      },
+      "src/world/sealed-cells.ts": {
+        "before": "4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691",
+        "after": "dc76face664df988fa082561a61c63d398023e1fd0fbe29d17524bedd69dbada"
+      },
+      "src/world/dock-sweep.ts": {
+        "before": null,
+        "after": "9db62d4e9e076111b911015c7280545610516a13db4f1f12c80030ce541d3530"
+      }
+    },
+    "23": {
+      "src/world/dock-sweep.ts": {
+        "before": "9db62d4e9e076111b911015c7280545610516a13db4f1f12c80030ce541d3530",
+        "after": "2c70a9a649713242d225c8197df75fa9236c752b4e17513e2bbd8d7a21d98d52"
+      },
+      "src/world/local-index.ts": {
+        "before": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5",
+        "after": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517"
+      },
+      "src/world/sealed-cells.ts": {
+        "before": "dc76face664df988fa082561a61c63d398023e1fd0fbe29d17524bedd69dbada",
+        "after": "6780bdc19a95f939ea46fb146b85d645c4cca4bc6fcf8a5b85fb5cc96c970fa7"
+      }
+    }
+  },
+  "tscNoEmit": "PASS",
+  "patchApplyForwardAndReverseCheck": "PASS",
+  "evidence": {
+    "webRaw": "f39230fdb7a6ee06388fc21b1b1f675ea0e469bc8f011b1b84c3847ddb4fd94b",
+    "caseReconstruction": "PASS, idle fields and values reassembled and deep equal to original per-case objects",
+    "browser": "159.0.4402.78",
+    "when": "2026-12-24T15:33:24.047Z",
+    "android": "NOT RUN"
+  },
+  "files": {
+    "29-ordinary.json": "7fa07bfb214477283c5b0b178f2fcdcb25376d46a9bd22aaa4316bd47252a376",
+    "29-solid.json": "89df038fcf1f5c74d4d926bd9c17ddb7b1c911344063d50373a22697af375c4e",
+    "29-survey.json": "e68a46e7c81fd79884fa036b180a2f72513307a1d46b0391905cb59538b6d7d3",
+    "README.zh-CN.md": "952431c337ff8e7833dabba73b2c07d04bce07fb380dc84e49d9b4b68f9c98d3",
+    "build.mjs": "a38546c30cfcdac0d70e8789ed150bbec4b01711c6054d7b82b77f62942df599",
+    "delta-from-28.patch": "5583230406a525ce1e09b168fcb0d2c3280c9481afaf963a85211d18a326928d",
+    "driver.mjs": "ebfc976c6a2ee58d96def50a6dbaf4ad7cba0089f919818568a51fff59be36bf",
+    "measure.mjs": "8cc16f149123930c6dcd04291907b956912310f06a3465e51161455ac3eb8f78",
+    "ordinary.build.json": "c6c3b553cab1cdf3b9aac37c88fecc11a20f4ab525027f0a2b740e9b7339d426",
+    "p0-29-lib.mjs": "6269328da632930042cda9e877dc1e0b196193e337145f3430dc2a6df51201f6",
+    "p0-29-pass.mjs": "bdc94cc82cf7bd03ecc7249f5842cdc91594318832b0fe43c2ff8c894dcd6252",
+    "p0-29-survey.mjs": "e8d6a058083302945d67329654a05ef888be4cd0d1d11cf2f0f64d539fe18ddb",
+    "review.mjs": "ad547b70d2c42c768b624cff14cfae816a6ce51edab25cb609ad07db68de3889",
+    "runtime-from-23.patch": "6402f4696deb7f720a96eb6b593d48739af9b048082e152fa4d2e9045a322864",
+    "solid.build.json": "0a91c5cd06fd0ab6d41414e50d453dbc7ee361fe3d98498ea47d33e5fa48ee86",
+    "summary.json": "58c8022687c9f4926e96c8ecd5f3e644c593e180faddfa75c8eae2358442ece8",
+    "web-ordinary-meadow.json": "85768b8e9e19d5ffcfb259d42752682082c5b2bb74bae54015aed4ddd39d0726",
+    "web-ordinary-tide.json": "cfb26f8513611093bbe059838088c3f60de59734e75dd9175e42a15f81702bb2",
+    "web-solid-meadow.json": "f1fd885dc4dbf7a9dcde4d37b461858d57a3346e1feed36e03f2c9109345580b",
+    "web-solid-tide.json": "d924d55745933048d87580458464443825721c79587f9b552b8d4a27e4b66cb5",
+    "web.json": "2f09a1ea43c62756768a627867bb5b3a7f8a7460f4e3e743d9e514e16a6bf8ac"
+  }
+}

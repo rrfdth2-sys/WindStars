@@ -1,0 +1,219 @@
+{
+  "native": [
+    {
+      "mode": "solid",
+      "stock": 52211,
+      "start": 2339,
+      "end": 11010,
+      "visual": 52211,
+      "grounded": 160,
+      "wall": 0,
+      "overlap": 1,
+      "support": 6076,
+      "sweeps": 8003,
+      "brakes": 4,
+      "invalidRejected": 10
+    },
+    {
+      "mode": "ordinary",
+      "stock": 28813,
+      "start": 2339,
+      "end": 7644,
+      "visual": 52211,
+      "grounded": 160,
+      "wall": 0,
+      "overlap": 1,
+      "support": 6076,
+      "sweeps": 8003,
+      "brakes": 4,
+      "invalidRejected": 10
+    }
+  ],
+  "trials": [
+    {
+      "site": "meadow",
+      "mode": "solid",
+      "entryActive": 3520,
+      "idleActive": 3520,
+      "travelActive": 3520,
+      "worldColliders": 66225,
+      "idle": {
+        "n": 73,
+        "fps": 7.31,
+        "p95": 173.6,
+        "solverP50": 44.8,
+        "solverP95": 74.5,
+        "drawP50": 6556,
+        "triP50": 5169948,
+        "fixed": [
+          6
+        ]
+      },
+      "walk": {
+        "n": 69,
+        "fps": 7.783,
+        "p95": 161.5,
+        "steps": [
+          6
+        ],
+        "travelM": 9.104,
+        "y": [
+          18.208,
+          19.218
+        ],
+        "air": 16,
+        "stopGround": true
+      },
+      "ride": "n/a",
+      "startXYZ": [
+        0,
+        18.298,
+        114.998
+      ],
+      "pixelStep": 24,
+      "sameFirstRGB": true
+    },
+    {
+      "site": "meadow",
+      "mode": "ordinary",
+      "entryActive": 2897,
+      "idleActive": 2897,
+      "travelActive": 2897,
+      "worldColliders": 42827,
+      "idle": {
+        "n": 73,
+        "fps": 7.349,
+        "p95": 175.5,
+        "solverP50": 41.7,
+        "solverP95": 70.5,
+        "drawP50": 6556,
+        "triP50": 5169948,
+        "fixed": [
+          6
+        ]
+      },
+      "walk": {
+        "n": 66,
+        "fps": 8.228,
+        "p95": 147.6,
+        "steps": [
+          6
+        ],
+        "travelM": 8.674,
+        "y": [
+          18.211,
+          19.22
+        ],
+        "air": 16,
+        "stopGround": true
+      },
+      "ride": "n/a",
+      "startXYZ": [
+        0,
+        18.298,
+        114.998
+      ],
+      "pixelStep": 24,
+      "sameFirstRGB": true
+    },
+    {
+      "site": "tide",
+      "mode": "solid",
+      "entryActive": 3520,
+      "idleActive": 3520,
+      "travelActive": 3520,
+      "worldColliders": 66229,
+      "idle": {
+        "n": 189,
+        "fps": 18.968,
+        "p95": 84.9,
+        "solverP50": 20.5,
+        "solverP95": 38.2,
+        "drawP50": 165,
+        "triP50": 838882,
+        "fixed": [
+          6,
+          5,
+          4,
+          3,
+          2
+        ]
+      },
+      "walk": {
+        "n": 39,
+        "fps": 9.561,
+        "p95": 139.4,
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "travelM": 5.052,
+        "y": [
+          -25.574,
+          -25.574
+        ],
+        "air": 0,
+        "stopGround": true
+      },
+      "ride": "PASS",
+      "startXYZ": [
+        -90.02,
+        -25.574,
+        -198.24
+      ],
+      "pixelStep": 24,
+      "sameFirstRGB": true
+    },
+    {
+      "site": "tide",
+      "mode": "ordinary",
+      "entryActive": 2897,
+      "idleActive": 2897,
+      "travelActive": 2897,
+      "worldColliders": 42831,
+      "idle": {
+        "n": 207,
+        "fps": 20.761,
+        "p95": 66.7,
+        "solverP50": 19.3,
+        "solverP95": 28.8,
+        "drawP50": 165,
+        "triP50": 838882,
+        "fixed": [
+          4,
+          5,
+          3,
+          2
+        ]
+      },
+      "walk": {
+        "n": 43,
+        "fps": 11.227,
+        "p95": 127.4,
+        "steps": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "travelM": 4.994,
+        "y": [
+          -25.574,
+          -25.574
+        ],
+        "air": 0,
+        "stopGround": true
+      },
+      "ride": "PASS",
+      "startXYZ": [
+        -90.02,
+        -25.574,
+        -198.24
+      ],
+      "pixelStep": 25,
+      "sameFirstRGB": false
+    }
+  ]
+}
