@@ -1,0 +1,103 @@
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+index cb427b551cf433b59e4d1f1d10240757f1fc2174..82312c75ab101ed429c3704d86a393efff449c87 100644
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -9,6 +9,7 @@ import {mountRailTrack,type RailPart} from "./rail-fixed-track";
+ import {MINE_CART_PROFILE,SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
+ import {createM02PassengerPreview} from "./m02-passenger-preview";
+ import {createYardMinePreview} from "./m02-yard-mine-preview.local";
++import {parkedOccupancy} from "../world/parked-occupancy";
+ import {createS43Carrier} from "./m02-s43-carrier";
+ import type {ExchangeRole,Side} from "./m02-transfer-dispatch";
+ type Lane=RailLine["routes"]["main"];
+@@ -141,10 +142,22 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
+    travel[role]={role,group:bodies,c:colls,shell:shells,position:f.position,facing,stationary:true};
+    return travel[role];
+  }
++ const emptyAt=import.meta.env.VITE_WS_PRIVATE_P0_CLEAR_MEMO==="1" &&
++   import.meta.env.VITE_WS_M02_UNIFIED==="1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
++   externalTerrain && closedOriginalShaftReceiverTrial && R.version()==="0.17.3"
++   ?parkedOccupancy(world,physical,travel):undefined;
+  const occupied=(id:Key)=>{
++   const checkEmpty=emptyAt?.(id);
+    const q=modes[id],found=new Set<R.Collider>();
+    for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const)for(let s=0;s<5.01;s+=.22){
+       const f=railFrame(l.at(o+s));
++      if(checkEmpty){
++        const p=f.p.clone().addScaledVector(f.u,.70),box=new R.Cuboid(.23,.9,1.38);
++        const hit=checkEmpty(p,f.q,box,()=>world.intersectionWithShape(p,f.q,box,
++          undefined,undefined,undefined,undefined,c=>physical.get(c.handle)?.group==="vehicle"));
++        if(hit)found.add(hit);
++        continue;
++      }
+       const seen=world.intersectionWithShape(f.p.clone().addScaledVector(f.u,.70),f.q,new R.Cuboid(.23,.9,1.38),
+        undefined,undefined,undefined,undefined,c=>physical.get(c.handle)?.group==="vehicle");
+       if(seen)found.add(seen);
+diff --git a/src/world/parked-occupancy.ts b/src/world/parked-occupancy.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7c22e3f27b4c433223d17e88d3e301ea042fe787
+--- /dev/null
++++ b/src/world/parked-occupancy.ts
+@@ -0,0 +1,62 @@
++// Private, closed-receiver only. This is an exact negative-result cache
++// for the fine, vehicle-only point checks. It never caches route authority,
++// positive hits, general world obstacles or motion/door clearance.
++import R from "@dimforge/rapier3d-compat";
++
++type Stock={stationary:boolean;c:R.Collider[];group:R.RigidBody[]};
++type Stamp={collider:R.Collider;body:R.RigidBody;values:number[]};
++const same=(a:number[],b:number[])=>a.length===b.length&&a.every((v,i)=>Object.is(v,b[i]));
++const pose=(p:R.Vector,q:R.Rotation)=>[p.x,p.y,p.z,q.x,q.y,q.z,q.w];
++
++export function parkedOccupancy(world:R.World,
++    physical:ReadonlyMap<number,{group:string}>,
++    travel:Readonly<Partial<Record<"passenger"|"mine",Stock>>>){
++  const stamps:Stamp[]=[],proofs=new Map<string,number[][]>();
++  function reset(){stamps.length=0;proofs.clear();return undefined;}
++  return function start(id:string){
++    if(id!=="west"&&id!=="east")return reset();
++    const next:Stamp[]=[];
++    for(const car of [travel.passenger,travel.mine]){
++      if(!car?.stationary || !car.c.length || car.c.length!==car.group.length)return reset();
++      for(let i=0;i<car.c.length;i++){
++        const c=car.c[i],b=car.group[i];
++        if(!c?.isValid() || !b?.isValid() || !c.isEnabled() || !b.isEnabled() || c.isSensor() ||
++           c.shapeType()!==R.ShapeType.Cuboid || c.parent()!==b || b.numColliders()!==1 ||
++           b.bodyType()!==R.RigidBodyType.KinematicPositionBased ||
++           world.getCollider(c.handle)!==c || physical.get(c.handle)?.group!=="vehicle" ||
++           next.some(s=>s.collider.handle===c.handle))return reset();
++        const h=c.halfExtents();
++        const values=[...pose(c.translation(),c.rotation()),h.x,h.y,h.z];
++        if(!values.every(Number.isFinite) || !(h.x>0&&h.y>0&&h.z>0) ||
++           !same(pose(b.translation(),b.rotation()),pose(b.nextTranslation(),b.nextRotation())))return reset();
++        next.push({collider:c,body:b,values});
++      }
++    }
++    // A foreign collider tagged "vehicle" is also accepted by the original
++    // predicate. Re-read all tags, including in-place edits at unchanged size.
++    let count=0;
++    for(const tag of physical.values())if(tag.group==="vehicle")count++;
++    if(count!==next.length)return reset();
++    if(stamps.length!==count || next.some(({collider,body,values},i)=>
++       collider!==stamps[i].collider || body!==stamps[i].body || !same(values,stamps[i].values))){
++      proofs.clear();
++      stamps.splice(0,stamps.length,...next);
++    }
++    let rows=proofs.get(id);
++    if(!rows){rows=[];proofs.set(id,rows);}
++    const current=rows;
++    let i=0;
++    return (p:R.Vector,q:R.Rotation,box:R.Cuboid,query:()=>R.Collider|null)=>{
++      const at=i++,h=box.halfExtents,values=[...pose(p,q),h.x,h.y,h.z];
++      if(current[at]&&same(current[at],values))return null;
++      // Query the existing full world first. Independently certify that
++      // every registered vehicle is clear using its current native shape,
++      // even if the world's index has not yet observed a pose change.
++      const hit=query();
++      if(!hit && values.every(Number.isFinite) &&
++         next.every(s=>!s.collider.intersectsShape(box,p,q)))current[at]=values;
++      else delete current[at];
++      return hit;
++    };
++  };
++}
