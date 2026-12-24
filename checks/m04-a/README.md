@@ -161,3 +161,7 @@ blender --background --factory-startup --disable-autoexec --threads 1 --python-e
 ```
 
 **HOLD**　重浏览器由云根协调。**NOT RUN**　Chromium 原始同机位截图、全渲染通道 DrawCall / 三角面、帧隔、安卓、签发及其他综合宿主。原有机位之外的两处路口来自原路线测点。对照版 [采集脚本](../../tests/m04-a-frames.mjs) 已做语法检查，尚无浏览器结果。只有在云根分配单一测试槽时，才以 `WS_M04_BROWSER_SLOT=M04-A` 环境调用 `node tests/m04-a-frames.mjs "$OUT/compare" "$PAIR" "$BEFORE" "$CHROMIUM" "$RECOVERY/yard-synthetic-save.json" "$OUT/capture"`。使用全新隔离上下文，静帧和实时采样分开。
+
+### M04-A+B · 共同场景
+
+[双层隔离预览补丁](../m04-ab/README.md) 复用原 A 双区配方和 B 矿壁，不影响 A 单线入口。

@@ -1,0 +1,440 @@
+{
+  "world": "windstars",
+  "r8": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "lane": "M04-A+B",
+  "default": "off",
+  "refs": {
+    "a": "1a99603a95230c0a5245de5c2535644093d779dc",
+    "b": "c4469dc6124b38c9b4e56e85e301decc37293fa9"
+  },
+  "host": {
+    "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+    "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+    "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+    "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+    "src/cartography/layout.ts": "c99a81982742ba8cb4f641e8da9bce865b75d0619feba15b75424de2110daa6c",
+    "src/resources/e09-data.json": "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
+    "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+    "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+    "src/main.ts": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+    "src/cartography/active.ts": "20bdb209ae7cec07e5e715d9917016626267d77e30ceafd2ff263a0684566b1b",
+    "src/cartography/cells.ts": "401e381d4c1a17d06c548694bc7516969f3c8b818b4e494b4f52207811238877",
+    "src/cartography/geology.ts": "f326c66576f1ce54de5cd3b455c4cffd852fccbde8a84aa5f58730611e1f64be",
+    "src/cartography/wall-mount.ts": "841a3a90a0b1c59adf7643a5b5fcc4eac345222a7dfd2336ffe7e521c3251fe2",
+    "src/cartography/water/map.ts": "ba79e1c2f44cb198b30ff34cd8bbb2b7d9daa91912ef2e348d38934c0978f957",
+    "src/cartography/paths.ts": "bbc3ff677da8e4b7730bbe6bb457dcbe25f6f60d2e563aa709e00a8a9743ec51",
+    "src/core/protocol.ts": "a0fa8b871d5b126f9ba74f17e2afb7b1d3e5a5b26b5045c12899f1f9f9663fad",
+    "studio/forge/geology.ts": "ceb597dea456e6bbae21fdb546128a0959fd0e234bd32e730acfe6c6ab5f33f8",
+    "studio/forge/scenes.ts": "94e6a0f10c1ec2a1564b13be550a2f7f783eb0772fe331675e4b295e7da405b5",
+    "tools/forge-loader.mjs": "f417d6b5a413a858250a543d8dec2a4cb0b3e464573cc0fc040c0d480ccf2b79",
+    "tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
+    "tools/m02-world-preview.mjs": "8dcb418869e610a989c86a08ccc451e7da65d45bd41b0020d6f77c7612f8b695",
+    "tools/m02-shaft-pin.mjs": "0eaafcd3def64cdcf9f2ae013e827c9d9a5710b330f678a58b3281576bed82ad",
+    "vite.config.ts": "53796671fa79f0a621ff1e042763583a2082415bc75900dc112d1ac16a61829e",
+    "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d"
+  },
+  "config": {
+    "r8": "a8abf1633a409e73ad59be55409c12276b036e09526fd39287a317aed1548a84",
+    "a": "44c25f303058d0088d6f8a9c309ec403d885a18b8c99b723bce77cc58e5c331e",
+    "ab": "6e6b3e6a70432bbb6635655047fb2b28e24ef87b342ef5918f4ab12a7fea9539"
+  },
+  "inputs": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "c03-donor/model/liora.glb": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588"
+  },
+  "modules": {
+    "src/cartography/m04-a-surface.ts": "91ddb24c54474bdf0f088d6accf4c66f782dfaa554c520097a288ee85d7e602d",
+    "studio/forge/m04-a-habitat.ts": "109a30696367931a49213baf503e919c89d0f6ea1850e2d2db960f09acc05bc4",
+    "studio/examples/m04-a/meadow-pair.json": "d2ff1e133e26cf4ed7da796f1bb7a937c57cedae275a3327744513de05cb3546",
+    "tools/m04-a/overlay.mjs": "f0fa7430e12bfc756461b3dae0d9aa9fb72fbad59f3042fedd9810322fa8c468",
+    "tools/m04-a/pins.mjs": "b314a6bc321058260d899c930f0b237ceee442141ad31765e1ffc13439ab54c0",
+    "checks/m04-a/receipts/pair/habitat.plan.json": "94d8e3b8997e40048eb2f41f69d2d10fd5a8765c9895df1d491c408af5b12800",
+    "checks/m04-a/receipts/pair/native.json": "cdaa37a07e6580225eadee1fa0d74f07c9e3ffff6b7f65e0ef2c21f39ae22553",
+    "tools/m04-a/native-host.mjs": "338320dbfd270d79ca4c8524b68b4a3db1e82bc600a91d3dad2fea53e541369a",
+    "tools/m04-a/survey.mjs": "35200a51c6ea899e09189f7dc840982e9b8f8c8d70a8d458d5cfdb2a7dada18f",
+    "tools/m04b-plugin.mjs": "f4d0e8c55878b9ef620c034621356b34bf7fc8ac1a7e54fe6607d8f91df39a28",
+    "tools/m04b-forge.mjs": "6a75e42186240c9113ccf5c3104ee02b01ea05d019f67a25b0f653261abd540b",
+    "src/cartography/m04b-lamina.local.ts": "92a80b5989d933f3d086d50d3e15e8b177b630274f8909bf582396c34f8d01bc",
+    "studio/forge/m04b-relief.ts": "865ba17a3611b4b3e4a97b036279b78ddaea534e5a7852f5bf5cbd51ca260135",
+    "studio/examples/m04b-lamina.json": "625f2a6eaa8836a08bc5230e817754b0234156e76faee5111d72e6b54d6a0cbc",
+    "tools/m04-ab.mjs": "325229b71f60d0a8be48d1cc85dcacba54334e271bb847852ab4d33561ec5250",
+    "tools/m04-ab-build.mjs": "97a7e8bc2f95b6e94283815201e9fa67fb031beb2b25af269098a4917b06c130"
+  },
+  "scenerySHA256": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+  "planSHA256": "cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54",
+  "sitesSHA256": "17089d61919e401b4993d8bb7e2f5fe218099f75073603283bc1b203c2258352",
+  "sites": [
+    {
+      "id": "mica-brow",
+      "target": "prism-atrium",
+      "layer": "L-1",
+      "profile": "karst",
+      "seed": 48151,
+      "scale": 1.04,
+      "density": 1,
+      "relief": 0.9,
+      "pivot": [
+        -111.85,
+        -9.7,
+        -100
+      ],
+      "along": [
+        1,
+        0
+      ],
+      "halfSpan": 6.032,
+      "minPathClearance": 1,
+      "walkingBand": 2.23,
+      "lod": [
+        17,
+        38
+      ],
+      "sourceBed": "晶洞 · 青晶脉",
+      "held": [
+        "kaykit:dungeon:torch_mounted"
+      ]
+    },
+    {
+      "id": "copper-slit",
+      "target": "miners-loop",
+      "layer": "L-1",
+      "profile": "adit",
+      "seed": 20693,
+      "scale": 0.56,
+      "density": 0.76,
+      "relief": 0.72,
+      "pivot": [
+        -89,
+        -9.7,
+        -100.94
+      ],
+      "along": [
+        0,
+        1
+      ],
+      "halfSpan": 3.248,
+      "minPathClearance": 1,
+      "walkingBand": 2.23,
+      "lod": [
+        11,
+        25
+      ],
+      "sourceBed": "废弃矿道 · 铁染层",
+      "held": [
+        "kaykit:dungeon:torch_mounted",
+        "kaykit:resource-bits:Copper_Nugget_Large"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "lane": "M04-A",
+      "id": "windcomb",
+      "layer": "L0",
+      "tile": "m04-a/L0/windcomb",
+      "staticAABB": [
+        [
+          -36.45573,
+          17.7182,
+          119.12459
+        ],
+        [
+          -20.98967,
+          21.91855,
+          131.96086
+        ]
+      ],
+      "cullAABB": [
+        [
+          -37.83966,
+          16.77255,
+          118.0094
+        ],
+        [
+          -20.05125,
+          22.55955,
+          132.92869
+        ]
+      ],
+      "envelope": [
+        [
+          -37.83966,
+          16.47456,
+          118.0094
+        ],
+        [
+          -20.05125,
+          26.77732,
+          133.26036
+        ]
+      ],
+      "tintOnly": [
+        "stones.253",
+        "stones.724",
+        "plants.171"
+      ],
+      "lod": [
+        13,
+        21,
+        28
+      ]
+    },
+    {
+      "lane": "M04-A",
+      "id": "petalshade",
+      "layer": "L0",
+      "tile": "m04-a/L0/petalshade",
+      "staticAABB": [
+        [
+          -61.96151,
+          9.93591,
+          116.31739
+        ],
+        [
+          -46.29947,
+          14.58139,
+          131.42933
+        ]
+      ],
+      "cullAABB": [
+        [
+          -62.83812,
+          9.07884,
+          114.74278
+        ],
+        [
+          -45.02918,
+          15.2246,
+          132.31095
+        ]
+      ],
+      "envelope": [
+        [
+          -62.83812,
+          9.07884,
+          114.71404
+        ],
+        [
+          -43.05691,
+          24.72191,
+          132.31095
+        ]
+      ],
+      "tintOnly": [
+        "stones.4",
+        "stones.514",
+        "plants.141"
+      ],
+      "lod": [
+        13,
+        21,
+        28
+      ]
+    },
+    {
+      "lane": "M04-B",
+      "id": "mica-brow",
+      "layer": "L-1",
+      "tile": "m04b/mica-brow",
+      "staticAABB": [
+        [
+          -117.882,
+          -9.473356,
+          -100.263445
+        ],
+        [
+          -105.818,
+          -3.430721,
+          -98.618783
+        ]
+      ],
+      "envelope": [
+        [
+          -117.882,
+          -9.473356,
+          -100.263445
+        ],
+        [
+          -105.818,
+          -3.430721,
+          -98.618783
+        ]
+      ],
+      "lod": [
+        17,
+        38
+      ]
+    },
+    {
+      "lane": "M04-B",
+      "id": "copper-slit",
+      "layer": "L-1",
+      "tile": "m04b/copper-slit",
+      "staticAABB": [
+        [
+          -90.226573,
+          -9.452155,
+          -104.188
+        ],
+        [
+          -88.80422,
+          -6.331645,
+          -97.702479
+        ]
+      ],
+      "envelope": [
+        [
+          -90.226573,
+          -9.452155,
+          -104.188
+        ],
+        [
+          -88.80422,
+          -6.331645,
+          -97.702479
+        ]
+      ],
+      "lod": [
+        11,
+        25
+      ]
+    }
+  ],
+  "clearance": [
+    {
+      "tiles": [
+        "windcomb",
+        "petalshade"
+      ],
+      "gapsXYZ": [
+        5.21725,
+        0,
+        0
+      ],
+      "minDistanceM": 5.2172
+    },
+    {
+      "tiles": [
+        "windcomb",
+        "mica-brow"
+      ],
+      "gapsXYZ": [
+        67.97834,
+        19.90528,
+        216.62818
+      ],
+      "minDistanceM": 227.9146
+    },
+    {
+      "tiles": [
+        "windcomb",
+        "copper-slit"
+      ],
+      "gapsXYZ": [
+        50.96456,
+        22.8062,
+        215.71188
+      ],
+      "minDistanceM": 222.8208
+    },
+    {
+      "tiles": [
+        "petalshade",
+        "mica-brow"
+      ],
+      "gapsXYZ": [
+        42.97988,
+        12.50956,
+        213.33282
+      ],
+      "minDistanceM": 217.9786
+    },
+    {
+      "tiles": [
+        "petalshade",
+        "copper-slit"
+      ],
+      "gapsXYZ": [
+        25.9661,
+        15.41048,
+        212.41652
+      ],
+      "minDistanceM": 214.5519
+    },
+    {
+      "tiles": [
+        "mica-brow",
+        "copper-slit"
+      ],
+      "gapsXYZ": [
+        15.59143,
+        0,
+        0
+      ],
+      "minDistanceM": 15.5914
+    }
+  ],
+  "expected": {
+    "materials": 2,
+    "geometries": 6,
+    "meshObjects": 20,
+    "instancedDraws": 16,
+    "instances": 269,
+    "triangles": 41898,
+    "pointLights": 0
+  },
+  "targets": [
+    {
+      "id": "windcomb",
+      "layer": "L0",
+      "position": [
+        -22.45,
+        21.11419,
+        127.35
+      ],
+      "target": [
+        -28.65,
+        21.68151,
+        121.85
+      ],
+      "fov": 49,
+      "feet": [
+        -22.45,
+        19.63419,
+        127.35
+      ]
+    },
+    {
+      "id": "mica-brow",
+      "layer": "L-1",
+      "position": [
+        -108.5,
+        -8.1,
+        -94.5
+      ],
+      "target": [
+        -109.24,
+        -6.39,
+        -98.95
+      ],
+      "fov": 54,
+      "feet": [
+        -108.5,
+        -9.7,
+        -94.5
+      ]
+    }
+  ]
+}

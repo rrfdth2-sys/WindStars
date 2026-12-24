@@ -40,3 +40,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ### M04-A · 可复用交付点
 
 双区主体 `ff2cf47` 已逐一回读 18 项变更。已生成 [最小数据](checks/m04-a/receipts/pair/habitat.plan.json) 与 [接入指引](checks/m04-a/README.md#双区整合交付)。独立 R8 OFF / ON / 对照版均构建通过。Blender 4.3.2 后台重开验证通过，原始工程留在私有目录。未获单槽时段，浏览器 HOLD，截图、全通道实帧、Android、签发及综合宿主 NOT RUN。按额度指令停在此处。
+
+### M04-A+B · 同版 Web 合成
+
+复用 1a99603 和 c4469dc，核对四块实际空间及 R8 同源输入。统一构建默认 OFF 与 R8 字节一致，双线 ON 为 95 文件、28,041,961 B。仅开视觉，不接 D、P0 或正式构建。见 [核验](checks/m04-ab/web.json)。
