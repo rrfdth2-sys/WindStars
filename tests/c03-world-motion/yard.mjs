@@ -47,6 +47,10 @@ const report = {
     : 'L1 R8 native, original rail owners and stationary yard; simulated DOM. No browser, GPU, audio, screen, device or real saves.',
   state: 'HOLD',
   main: sha(main),
+  ...(field && { characterSources: Object.fromEntries([
+    'src/game.ts','src/character.ts','src/effects.ts','src/controls.ts','src/physics.ts',
+    'src/animation/motion.ts','src/animation/ground.ts','src/animation/tail.ts','src/animation/sword.ts',
+  ].map(p=>[p,sha(read(join(root,p)))])) }),
   test: sha(here('yard.mjs') + source + (field ? here('field.mjs') : '')),
   inputs: expected,
   events: [],

@@ -3,6 +3,26 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
+// Capture relative geometry before the real plunge resolution.
+// This function does not move a target, change damage, or gate Adventure.impact.
+function inspectLanding(g, foe, radius, arc, sword) {
+  const from = g.p.clone();
+  const delta = foe.root.position.clone().sub(from);
+  const horizontal = Math.hypot(delta.x, delta.z);
+  const vertical = Math.abs(delta.y);
+  const unit = from.clone().set(0,-1,0);
+  const footing = g.phys.ray(foe.root.position, unit, 16);
+  from.y += .85;
+  const ray = foe.root.position.clone().sub(from);
+  const range = ray.length();
+  const clear = range > .16 ? g.phys.ray(from,ray.divideScalar(range),range) : range;
+  const q = v => +v.toFixed(6);
+  return { radius, horizontal:q(horizontal), vertical:q(vertical), targetGroundBelow:q(footing),
+    ray:q(range), room:q(clear), onFloor:g.phys.grounded, arc, sword, live:foe.hp>0,
+    geometricLimit:horizontal>radius?'reach':sword&&vertical>2.2?'vertical':
+      sword && range>.16 && clear<range-.13?'occluded':'clear' };
+}
+
 export async function runField(ctx) {
   const { io, tick, game: g, hero, phys, rail, report, note, V, T, step, ground,
     localStorage, old, copy, copyPrefix, origin, prepareV2Copy, world, initial, round, horizontal, status } = ctx;
@@ -27,9 +47,16 @@ export async function runField(ctx) {
       sample(i);
     }
   };
-  const reset = () => {
+  const reset = (angle=0) => {
     io.releaseControls();
-    g.warp(0,ground(0,115),115,0);
+    const dx=(angle-io.read().yaw)/.005;
+    if(Math.abs(dx)>1e-8) {
+      io.canvas.dispatch('pointerdown',28,0,0);
+      io.canvas.dispatch('pointermove',28,dx,0);
+      io.canvas.dispatch('pointerup',28,dx,0);
+    }
+    assert(Math.abs(io.read().yaw-angle)<1e-6);
+    g.warp(0,ground(0,115),115,-angle);
     advance(36);
     assert(phys.grounded && !g.air && !g.swim && g.anim==='idle');
     assert(g.courtSkills && !g.queue.length && g.hold<0);
@@ -38,11 +65,11 @@ export async function runField(ctx) {
   const settled = () => assert(g.anim==='idle' && !g.air && phys.grounded &&
     g.hold<0 && !g.queue.length && !g.fly && !g.glide && !g.motion.spiral.active);
   const cases = report.cases = [];
-  async function trial(name,fn) {
+  async function trial(name,fn,angle=0) {
     const rec={ name,ok:false,at:report.ticks }, from=report.contacts.length;
     cases.push(rec);
     try {
-      reset();
+      reset(angle);
       fn(rec);
       rec.ok=true;
     } catch(e) {
@@ -58,13 +85,15 @@ export async function runField(ctx) {
   // world obstacle. Remove it after every case, including failed assertions.
   const practice = (rec, gap, fn) => {
     const root=new T.Group();
-    root.position.copy(g.p).add(new V(0,1,-gap));
+    const yaw=io.read().yaw;
+    root.position.copy(g.p).add(new V(Math.sin(yaw)*gap,1,-Math.cos(yaw)*gap));
     const foe={root,home:root.position.clone(),push:new V(),hp:500,delay:0,practice:true,metal:false};
     g.foes.push(foe);
     const impact=g.impact;
     const hits=rec.hits=[];
     const from=report.ticks;
     g.impact=(...args)=>{
+      if(g.action==='plungeLand')rec.geometry=inspectLanding(g,foe,args[0],args[4],args[5]);
       const hp=foe.hp;
       const out=impact.apply(g,args);
       hits.push({step:report.ticks-from+1,action:g.action,lost:hp-foe.hp,grounded:phys.grounded});
@@ -171,16 +200,20 @@ export async function runField(ctx) {
     assert.deepEqual(rec.hits.map(v=>[v.action,v.lost]),[['lunge',32],['thrust',46]]);
     settled();
   });
-  await trial('launch, pursuit and descent',rec=>{
+  for(const deg of [0,90,180,-90])await trial('launch, pursuit and descent / '+deg,rec=>{
     practice(rec,2.3,()=>{
       io.tap('E'); advance(16);
       for(let j=0;j<3;j++){ io.tap('Q'); advance(17); }
       advance(171);
     });
+    settled();
+    assert(rec.geometry.onFloor && !rec.geometry.arc && rec.geometry.sword);
+    rec.withinRule=rec.hits[4]?.lost===(rec.geometry.geometricLimit==='clear'?45:0);
+    assert(rec.withinRule);
+    // Preserve the initial all-five-hit expectation, even on uneven terrain.
     assert.deepEqual(rec.hits.map(v=>[v.action,v.lost]),
       [['riser',34],['chase',54],['returnCut',54],['wheelCut',54],['plungeLand',45]]);
-    settled();
-  });
+  },deg*Math.PI/180);
   await trial('free look in original camera clearance',rec=>{
     const p=g.p.clone(), c=io.canvas;
     c.dispatch('pointerdown',28,100,80);

@@ -1,0 +1,635 @@
+{
+  "scope": "Native R8 world, original districts and rail, real scenery camera clearance, simulated controls, memory saves. No GPU/device/browser.",
+  "state": "HOLD",
+  "main": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "characterSources": {
+    "src/game.ts": "267b2bd71a34f7f7576035d3720c9df0237e23e25bf8b466c2cca8cc19373e91",
+    "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+    "src/effects.ts": "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15",
+    "src/controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/animation/motion.ts": "f606dfc20a6e3e1f991d3d3d6d962542d1f8885b44976a74d68b23837c615712",
+    "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71",
+    "src/animation/tail.ts": "08c7005a4ce7f27b35c731bfa65f309599a6ce9b010014ef5c27e92505a74a78",
+    "src/animation/sword.ts": "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58"
+  },
+  "test": "59514dc96a2e64719dada818416f820ebc034f87dd57033ad1379929865f2a4a",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 66100,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "micro right, release and residual",
+      "tick": 258,
+      "ok": true
+    },
+    {
+      "s": "forward then inverse and stop",
+      "tick": 430,
+      "ok": true
+    },
+    {
+      "s": "jump and one landing",
+      "tick": 598,
+      "ok": true
+    },
+    {
+      "s": "four taps on one practice target",
+      "tick": 818,
+      "ok": true
+    },
+    {
+      "s": "cancel charge, recover and release",
+      "tick": 1190,
+      "ok": true
+    },
+    {
+      "s": "jump, descend and strike",
+      "tick": 1386,
+      "ok": true
+    },
+    {
+      "s": "ground drive and follow-up",
+      "tick": 1546,
+      "ok": true
+    },
+    {
+      "s": "launch, pursuit and descent / 0",
+      "tick": 1820,
+      "ok": false
+    },
+    {
+      "s": "launch, pursuit and descent / 90",
+      "tick": 2094,
+      "ok": true
+    },
+    {
+      "s": "launch, pursuit and descent / 180",
+      "tick": 2368,
+      "ok": true
+    },
+    {
+      "s": "launch, pursuit and descent / -90",
+      "tick": 2642,
+      "ok": false
+    },
+    {
+      "s": "free look in original camera clearance",
+      "tick": 2700,
+      "ok": true
+    },
+    {
+      "s": "memory copy unchanged",
+      "tick": 2700,
+      "protectedKeys": 6,
+      "copyReopened": true,
+      "privateStorageOnly": true
+    }
+  ],
+  "ticks": 2700,
+  "contacts": [
+    "slash1",
+    "slash2",
+    "slash3",
+    "slash4",
+    "heavy",
+    "plungeLand",
+    "lunge",
+    "thrust",
+    "riser",
+    "chase",
+    "returnCut",
+    "wheelCut",
+    "plungeLand",
+    "riser",
+    "chase",
+    "returnCut",
+    "wheelCut",
+    "plungeLand",
+    "riser",
+    "chase",
+    "returnCut",
+    "wheelCut",
+    "plungeLand",
+    "riser",
+    "chase",
+    "returnCut",
+    "wheelCut",
+    "plungeLand"
+  ],
+  "cases": [
+    {
+      "name": "micro right, release and residual",
+      "ok": true,
+      "at": 22,
+      "moved": 0.180514,
+      "yawErrorDeg": 0.000005,
+      "motion": "walk",
+      "residual": 0.002098,
+      "steps": 236,
+      "states": [
+        "walk",
+        "start",
+        "walk",
+        "idle"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "forward then inverse and stop",
+      "ok": true,
+      "at": 258,
+      "reversed": 2,
+      "facing": 10,
+      "backM": 2.814774,
+      "steps": 172,
+      "states": [
+        "start",
+        "run",
+        "turn",
+        "run",
+        "brake",
+        "idle"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "jump and one landing",
+      "ok": true,
+      "at": 430,
+      "apexM": 2.314108,
+      "landings": 1,
+      "steps": 168,
+      "states": [
+        "jump",
+        "air",
+        "fall",
+        "land",
+        "idle"
+      ],
+      "contacts": []
+    },
+    {
+      "name": "four taps on one practice target",
+      "ok": true,
+      "at": 598,
+      "hits": [
+        {
+          "step": 14,
+          "action": "slash1",
+          "lost": 19,
+          "grounded": true
+        },
+        {
+          "step": 37,
+          "action": "slash2",
+          "lost": 24,
+          "grounded": true
+        },
+        {
+          "step": 64,
+          "action": "slash3",
+          "lost": 29,
+          "grounded": true
+        },
+        {
+          "step": 101,
+          "action": "slash4",
+          "lost": 34,
+          "grounded": true
+        }
+      ],
+      "lost": 106,
+      "steps": 220,
+      "states": [
+        "slash1",
+        "slash2",
+        "slash3",
+        "slash4",
+        "idle"
+      ],
+      "contacts": [
+        "slash1",
+        "slash2",
+        "slash3",
+        "slash4"
+      ]
+    },
+    {
+      "name": "cancel charge, recover and release",
+      "ok": true,
+      "at": 818,
+      "hits": [
+        {
+          "step": 242,
+          "action": "heavy",
+          "lost": 126,
+          "grounded": true
+        }
+      ],
+      "lost": 126,
+      "steps": 372,
+      "states": [
+        "idle",
+        "charge",
+        "idle",
+        "charge",
+        "heavy",
+        "idle"
+      ],
+      "contacts": [
+        "heavy"
+      ]
+    },
+    {
+      "name": "jump, descend and strike",
+      "ok": true,
+      "at": 1190,
+      "hits": [
+        {
+          "step": 68,
+          "action": "plungeLand",
+          "lost": 45,
+          "grounded": true
+        }
+      ],
+      "geometry": {
+        "radius": 5,
+        "horizontal": 2.699977,
+        "vertical": 0.999998,
+        "targetGroundBelow": 1.941476,
+        "ray": 2.70414,
+        "room": 2.70414,
+        "onFloor": true,
+        "arc": false,
+        "sword": true,
+        "live": true,
+        "geometricLimit": "clear"
+      },
+      "lost": 45,
+      "steps": 196,
+      "states": [
+        "jump",
+        "air",
+        "fall",
+        "plungePrep",
+        "plunge",
+        "plungeLand",
+        "idle"
+      ],
+      "contacts": [
+        "plungeLand"
+      ]
+    },
+    {
+      "name": "ground drive and follow-up",
+      "ok": true,
+      "at": 1386,
+      "hits": [
+        {
+          "step": 22,
+          "action": "lunge",
+          "lost": 32,
+          "grounded": true
+        },
+        {
+          "step": 40,
+          "action": "thrust",
+          "lost": 46,
+          "grounded": true
+        }
+      ],
+      "lost": 78,
+      "steps": 160,
+      "states": [
+        "lunge",
+        "thrust",
+        "idle"
+      ],
+      "contacts": [
+        "lunge",
+        "thrust"
+      ]
+    },
+    {
+      "name": "launch, pursuit and descent / 0",
+      "ok": false,
+      "at": 1546,
+      "hits": [
+        {
+          "step": 13,
+          "action": "riser",
+          "lost": 34,
+          "grounded": true
+        },
+        {
+          "step": 29,
+          "action": "chase",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 45,
+          "action": "returnCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 67,
+          "action": "wheelCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 98,
+          "action": "plungeLand",
+          "lost": 0,
+          "grounded": true
+        }
+      ],
+      "geometry": {
+        "radius": 5,
+        "horizontal": 1.308724,
+        "vertical": 4.77916,
+        "targetGroundBelow": 5.741419,
+        "ray": 4.141384,
+        "room": 4.141384,
+        "onFloor": true,
+        "arc": false,
+        "sword": true,
+        "live": true,
+        "geometricLimit": "vertical"
+      },
+      "lost": 196,
+      "withinRule": true,
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'riser',\n      34\n    ],\n...\n      'plungeLand',\n+     0\n-     45\n    ]\n  ]\n",
+      "steps": 274,
+      "states": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungePrep",
+        "plunge",
+        "plungeLand",
+        "idle"
+      ],
+      "contacts": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungeLand"
+      ]
+    },
+    {
+      "name": "launch, pursuit and descent / 90",
+      "ok": true,
+      "at": 1820,
+      "hits": [
+        {
+          "step": 13,
+          "action": "riser",
+          "lost": 34,
+          "grounded": true
+        },
+        {
+          "step": 29,
+          "action": "chase",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 45,
+          "action": "returnCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 67,
+          "action": "wheelCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 92,
+          "action": "plungeLand",
+          "lost": 45,
+          "grounded": true
+        }
+      ],
+      "geometry": {
+        "radius": 5,
+        "horizontal": 1.220703,
+        "vertical": 2.006159,
+        "targetGroundBelow": 2.482637,
+        "ray": 1.681315,
+        "room": 1.681315,
+        "onFloor": true,
+        "arc": false,
+        "sword": true,
+        "live": true,
+        "geometricLimit": "clear"
+      },
+      "lost": 241,
+      "withinRule": true,
+      "steps": 274,
+      "states": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungePrep",
+        "plunge",
+        "plungeLand",
+        "idle"
+      ],
+      "contacts": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungeLand"
+      ]
+    },
+    {
+      "name": "launch, pursuit and descent / 180",
+      "ok": true,
+      "at": 2094,
+      "hits": [
+        {
+          "step": 13,
+          "action": "riser",
+          "lost": 34,
+          "grounded": true
+        },
+        {
+          "step": 29,
+          "action": "chase",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 45,
+          "action": "returnCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 67,
+          "action": "wheelCut",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 88,
+          "action": "plungeLand",
+          "lost": 45,
+          "grounded": true
+        }
+      ],
+      "geometry": {
+        "radius": 5,
+        "horizontal": 1.265011,
+        "vertical": 0.486372,
+        "targetGroundBelow": 0.62772,
+        "ray": 1.316236,
+        "room": 1.316236,
+        "onFloor": true,
+        "arc": false,
+        "sword": true,
+        "live": true,
+        "geometricLimit": "clear"
+      },
+      "lost": 241,
+      "withinRule": true,
+      "steps": 274,
+      "states": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungePrep",
+        "plunge",
+        "plungeLand",
+        "idle"
+      ],
+      "contacts": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungeLand"
+      ]
+    },
+    {
+      "name": "launch, pursuit and descent / -90",
+      "ok": false,
+      "at": 2368,
+      "hits": [
+        {
+          "step": 13,
+          "action": "riser",
+          "lost": 0,
+          "grounded": true
+        },
+        {
+          "step": 29,
+          "action": "chase",
+          "lost": 54,
+          "grounded": false
+        },
+        {
+          "step": 45,
+          "action": "returnCut",
+          "lost": 0,
+          "grounded": false
+        },
+        {
+          "step": 67,
+          "action": "wheelCut",
+          "lost": 0,
+          "grounded": false
+        },
+        {
+          "step": 91,
+          "action": "plungeLand",
+          "lost": 45,
+          "grounded": true
+        }
+      ],
+      "geometry": {
+        "radius": 5,
+        "horizontal": 2.25821,
+        "vertical": 1.73037,
+        "targetGroundBelow": 0.096737,
+        "ray": 2.42375,
+        "room": 2.42375,
+        "onFloor": true,
+        "arc": false,
+        "sword": true,
+        "live": true,
+        "geometricLimit": "clear"
+      },
+      "lost": 99,
+      "withinRule": true,
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'riser',\n+     0\n-     34\n    ],\n    [\n      'chase',\n      54\n    ],\n    [\n      'returnCut',\n+    ",
+      "steps": 274,
+      "states": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungePrep",
+        "plunge",
+        "plungeLand",
+        "idle"
+      ],
+      "contacts": [
+        "riser",
+        "chase",
+        "returnCut",
+        "wheelCut",
+        "plungeLand"
+      ]
+    },
+    {
+      "name": "free look in original camera clearance",
+      "ok": true,
+      "at": 2642,
+      "right": 0.236133,
+      "left": -0.236133,
+      "drift": 0.000513,
+      "steps": 58,
+      "states": [
+        "idle"
+      ],
+      "contacts": []
+    }
+  ],
+  "trajectory": "12aa670b4b527d38cebcffcb8578b37c62da72550e59a9635f0704325e6890d3",
+  "pass": 10,
+  "total": 12,
+  "error": "see independent field checks\n\n10 !== 12\n"
+}
