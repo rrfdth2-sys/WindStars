@@ -1,0 +1,233 @@
+> wind-and-stars@0.4.0 build:c03-world
+> npm run assets && tsc --noEmit && node tools/c03-world.mjs
+
+
+> wind-and-stars@0.4.0 assets
+> node tools/assets.mjs
+
+94004 71 28
+120612 22266
+{"base":"ad7bb3427d72304143adcfbce78909a860276620c29c92d761e58e528d0363b9","candidate":"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080","fixtureIds":["entry-collar","loading-bay"]}
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "7ed321b72ca9bd70b835e4fa82dec6141d57aee6ccab5b7cf9c8a0dbf17ce7bf",
+  "districts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "windstars-underground-review",
+      "title": "S6-B · 完整地下矿区试走",
+      "study": [
+        "prism-atrium",
+        "ore-line",
+        "miners-loop",
+        "selenite-fan",
+        "selenite-throat",
+        "dry-descent",
+        "tide-hall",
+        "vault-link",
+        "river-balcony",
+        "fern-descent",
+        "drowned-river",
+        "echo-run",
+        "echo-pool",
+        "low-adit",
+        "copper-slope",
+        "night-bank",
+        "abyss-north"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 25,
+      "models": 25,
+      "distinct": 4,
+      "triangles": 8888
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "windstars-underground-review",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "echo-strata",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -113,
+        -9.7,
+        -85.5,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-dry-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -106,
+        -9.7,
+        -118.4,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "gallery-seep-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -97.5,
+        -26,
+        -160,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-erosion-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -84,
+        -26,
+        -162,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "west-continuation-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "level": "warning",
+      "code": "LAYER_REVIEW",
+      "item": "windstars-underground-review",
+      "msg": "子工程已保持各自种子、保护圈与原通道 ID；需要组合后的真实跨层试玩",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ]
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}
+
+PASS frozen districts 928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080 approved dependencies 12
+vite v6.4.6 building for production...
+transforming...
+✓ 293 modules transformed.
+rendering chunks...
+computing gzip size...
+.studio-build/c03-r23/web/index.html                         10.01 kB │ gzip:   3.78 kB
+.studio-build/c03-r23/web/assets/field-DMTXO2PA.css           4.43 kB │ gzip:   1.63 kB
+.studio-build/c03-r23/web/assets/index-eEEb2bj1.css          25.85 kB │ gzip:   6.73 kB
+.studio-build/c03-r23/web/assets/field-CJPzi5PF.js            7.23 kB │ gzip:   3.83 kB
+.studio-build/c03-r23/web/assets/three-DPMinFG4.js          699.19 kB │ gzip: 187.95 kB
+.studio-build/c03-r23/web/assets/index-BDVB1P1s.js          842.17 kB │ gzip: 293.22 kB
+.studio-build/c03-r23/web/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.61s
+Offline shell 71a0308ba143fca4 34 files
+PASS exploration payload 4 scripts, no courtyard or editor
+{"name":"vertical","skip":1,"minGround":0.6851,"minBoot":0.0092,"minSword":0.1895,"farSide":0,"groundFrame":228,"approach":true,"contact":true,"steep":-2.5325,"landAngle":-0.1615,"bootFrame":219,"bootAngle":-0.0642,"bootAction":"flight","contactAt":198,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":1,"minGround":0.6251,"minBoot":0.0201,"minSword":0.1198,"farSide":0,"groundFrame":197,"approach":true,"contact":true,"steep":-2.1212,"landAngle":-0.1394,"bootFrame":212,"bootAngle":-0.0642,"bootAction":"flight","contactAt":191,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":1,"minGround":0.8495,"minBoot":-0.0001,"touchdown":0.0006,"minSword":0.1981,"farSide":0,"groundFrame":247,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.1217,"bootFrame":429,"bootAngle":0,"bootAction":"sprint","contactAt":239,"action":"hard","end":-0.01,"last":"sprint"}
+{"name":"vertical","skip":4,"minGround":0.6904,"minBoot":0.0145,"minSword":0.1951,"farSide":0,"groundFrame":227,"approach":true,"contact":true,"steep":-2.5335,"landAngle":-0.1001,"bootFrame":231,"bootAngle":-0.064,"bootAction":"flight","contactAt":199,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":4,"minGround":0.627,"minBoot":0.0179,"minSword":0.1349,"farSide":0,"groundFrame":195,"approach":true,"contact":true,"steep":-2.1185,"landAngle":-0.0765,"bootFrame":211,"bootAngle":-0.0641,"bootAction":"flight","contactAt":195,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":4,"minGround":0.8785,"minBoot":0,"touchdown":0.0006,"minSword":0.2595,"farSide":0,"groundFrame":247,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.053,"bootFrame":291,"bootAngle":0,"bootAction":"sprint","contactAt":239,"action":"hard","end":0,"last":"sprint"}
+{"name":"vertical","skip":6,"minGround":0.6847,"minBoot":0.0063,"minSword":0.2064,"farSide":0,"groundFrame":227,"approach":true,"contact":true,"steep":-2.5351,"landAngle":-0.0721,"bootFrame":221,"bootAngle":-0.064,"bootAction":"flight","contactAt":203,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":6,"minGround":0.6312,"minBoot":0.0219,"minSword":0.1349,"farSide":0,"groundFrame":197,"approach":true,"contact":true,"steep":-2.1164,"landAngle":-0.0899,"bootFrame":221,"bootAngle":-0.064,"bootAction":"flight","contactAt":191,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":6,"minGround":0.9435,"minBoot":0.0001,"touchdown":0.0006,"minSword":0.3516,"farSide":0,"groundFrame":251,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.0334,"bootFrame":401,"bootAngle":0,"bootAction":"sprint","contactAt":239,"action":"hard","end":-0.01,"last":"sprint"}
+{"name":"left","skip":1,"minGround":1.2318,"minBoot":0.0813,"minSword":0.6981,"wall":0.2048,"farSide":2.3486,"wallFrame":21,"groundFrame":1,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.1807,"bootFrame":0,"bootAngle":-0.0598,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"left","skip":4,"minGround":1.3352,"minBoot":0.4299,"minSword":0.9499,"wall":0.1687,"farSide":2.329,"wallFrame":83,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.9861,"bootFrame":3,"bootAngle":-0.1872,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"left","skip":6,"minGround":1.4825,"minBoot":0.6719,"minSword":1.1495,"wall":0.1317,"farSide":2.3488,"wallFrame":107,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3945,"bootFrame":5,"bootAngle":-0.2219,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":1,"minGround":1.2288,"minBoot":0.0801,"minSword":0.6963,"wall":0.1947,"farSide":2.3311,"wallFrame":85,"groundFrame":1,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.163,"bootFrame":0,"bootAngle":-0.0598,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":4,"minGround":1.3324,"minBoot":0.429,"minSword":0.9485,"wall":0.1241,"farSide":2.315,"wallFrame":107,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3868,"bootFrame":3,"bootAngle":-0.1875,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":6,"minGround":1.4873,"minBoot":0.6747,"minSword":1.1553,"wall":0.1808,"farSide":2.3321,"wallFrame":83,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.8982,"bootFrame":5,"bootAngle":-0.2216,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"roof","skip":1,"minGround":1.2519,"minBoot":0.0862,"minSword":0.7023,"crown":0.0761,"ceiling":0.1302,"farSide":0,"ceilingFrame":79,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":81,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"roof","skip":4,"minGround":1.4386,"minBoot":0.4935,"minSword":1.0128,"crown":0.0978,"ceiling":0.1484,"farSide":0,"ceilingFrame":79,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":83,"bootFrame":3,"bootAngle":-0.1921,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"roof","skip":6,"minGround":1.7062,"minBoot":0.8169,"minSword":1.303,"crown":0.0868,"ceiling":0.136,"farSide":0,"ceilingFrame":47,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":47,"bootFrame":5,"bootAngle":-0.2314,"bootAction":"flight","end":5.26,"last":"flight"}
+{"name":"corner","skip":1,"minGround":1.2483,"minBoot":0.0876,"minSword":0.7038,"crown":0.0765,"ceiling":0.13,"wall":0.0625,"farSide":2.4038,"wallFrame":107,"ceilingFrame":79,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3252,"crownFrame":81,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"corner","skip":4,"minGround":1.3891,"minBoot":0.4923,"minSword":1.008,"crown":0.0854,"ceiling":0.137,"wall":0.1174,"farSide":2.4032,"wallFrame":47,"ceilingFrame":79,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.1387,"crownFrame":83,"bootFrame":3,"bootAngle":-0.1913,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"corner","skip":6,"minGround":1.6301,"minBoot":0.8189,"minSword":1.3066,"crown":0.0951,"ceiling":0.1431,"wall":0.1793,"farSide":2.4032,"wallFrame":47,"ceilingFrame":47,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.4648,"crownFrame":47,"bootFrame":5,"bootAngle":-0.2328,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"tunnel","skip":1,"minGround":1.2549,"minBoot":0.0885,"minSword":0.7052,"crown":0.0748,"ceiling":0.1535,"farSide":0,"ceilingFrame":58,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":58,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.22,"last":"flight"}
+{"name":"tunnel","skip":4,"minGround":1.4305,"minBoot":0.4907,"minSword":1.0046,"crown":0.0793,"ceiling":0.1348,"farSide":0,"ceilingFrame":55,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":59,"bootFrame":3,"bootAngle":-0.192,"bootAction":"flight","end":5.28,"last":"flight"}
+{"name":"tunnel","skip":6,"minGround":1.7063,"minBoot":0.8176,"minSword":1.3037,"crown":0.083,"ceiling":0.1445,"farSide":0,"ceilingFrame":53,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":59,"bootFrame":5,"bootAngle":-0.2322,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"bank","skip":1,"minGround":1.2568,"minBoot":0.0898,"minSword":0.7072,"crown":0.0801,"ceiling":0.1182,"farSide":0,"ceilingFrame":81,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":60,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.25,"last":"flight"}
+{"name":"bank","skip":4,"minGround":1.429,"minBoot":0.4901,"minSword":1.0032,"crown":0.0802,"ceiling":0.1214,"farSide":0,"ceilingFrame":79,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":59,"bootFrame":3,"bootAngle":-0.192,"bootAction":"flight","end":5.21,"last":"flight"}
+{"name":"bank","skip":6,"minGround":1.7009,"minBoot":0.8148,"minSword":1.2978,"crown":0.0831,"ceiling":0.1294,"farSide":0,"ceilingFrame":77,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"crownFrame":59,"bootFrame":5,"bootAngle":-0.2315,"bootAction":"flight","end":5.27,"last":"flight"}
+PASS measured wing-room cases 27

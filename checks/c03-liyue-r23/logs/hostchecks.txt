@@ -1,0 +1,273 @@
+> wind-and-stars@0.4.0 test:traversal
+> node tests/traversal.mjs
+
+PASS actual host wall collision
+PASS actual host ceiling collision
+PASS actual host glide floor collision
+PASS warp reset
+PASS legacy water excludes below terrain
+
+> wind-and-stars@0.4.0 test:storage
+> node tests/journal.mjs && node tests/saves.mjs
+
+PASS inspection cannot modify enabled packs
+PASS concurrent install rejected by generation
+PASS offline first launch reads immutable slot
+PASS offline restart after commit
+PASS unconfirmed phase journaled
+PASS interrupted launch rolls back
+PASS failed scene rolls back
+PASS corruption on disk rejects trial
+PASS two packages coexist and update
+PASS old package remained available across clean
+PASS only unreferenced object removed
+PASS uninstall leaves other namespace intact
+PASS old bytes backed up before v2 migration
+PASS stable v1 numbering and deduplication
+PASS repeat launch is idempotent
+PASS stale tab cannot overwrite active progress
+PASS export import roundtrip
+PASS tampered backup rejected
+PASS explicit import preserves previous save
+PASS export prior snapshot
+PASS invalid save protected from overwrite
+
+> wind-and-stars@0.4.0 test:c06
+> node tests/c06.mjs
+
+PASS stowed hip transform "hand1"
+PASS draw / palm binding [0.002,-0.046,-0.017]
+PASS return to hip ""
+PASS support hand on overhead cut and finisher ""
+PASS four beats / 24 taps / four resolves {"track":["slash1","slash2","slash3","slash4"],"contacts":[1,2,3,4]}
+PASS forward arcs, per-stage min Z [-1.827933802712863,-1.7377453610235918,-1.6328746396747853,-1.6986149812821267]
+PASS balance / shoulder / pivot / stance / bounded wrist {"shift":0.07721591534676381,"turn":0.7251447795142989,"pivot":3,"steps":0.8122201127762061,"twist":0.6953952546542422}
+PASS early inputs expire ""
+PASS 10 Hz sampling ""
+PASS hold draws and telegraphs without resolving ""
+PASS intentional ground release resolves exactly once ["heavy"]
+PASS held without auto-release 26 ""
+PASS two hands / clear tip / single hit 26 {"level":1,"hits":[[5.1,57,62,16770202,true,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.0002904926234609742,"peak":0.6953952546542416}
+PASS held without auto-release 59 ""
+PASS two hands / clear tip / single hit 59 {"level":1,"hits":[[5.1,57,62,16770202,true,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.00029049262343456406,"peak":0.6953952546542416}
+PASS held without auto-release 60 ""
+PASS two hands / clear tip / single hit 60 {"level":2,"hits":[[5.7,82,75,16770202,true,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.0002780111639079576,"peak":0.6953952546542416}
+PASS held without auto-release 98 ""
+PASS two hands / clear tip / single hit 98 {"level":2,"hits":[[5.7,82,75,16770202,true,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.00027801116393440803,"peak":0.6953952546542416}
+PASS held without auto-release 99 ""
+PASS two hands / clear tip / single hit 99 {"level":3,"hits":[[6.6,126,96,16770202,false,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.00046663876590940877,"peak":0.6953952546542416}
+PASS held without auto-release 185 ""
+PASS two hands / clear tip / single hit 185 {"level":3,"hits":[[6.6,126,96,16770202,false,true]],"enter":11,"exit":5,"radial":9.59422755165406e-13,"drift":0.00046663876590940877,"peak":0.6953952546542416}
+PASS full charge cancel and recovery ""
+PASS cancelled hold never releases a strike ""
+PASS rising attack does not force descent ""
+PASS descending tap, visible sword below grip, real capsule floor and one recovery strike {"phases":["plungePrep","plunge","plungeLand"],"strikes":["plungeLand"],"tipBelow":-0.7087844432560075,"speed":21.653999999999996}
+PASS powered flight fixture is active before input ""
+PASS flight press immediately exits flight and starts the shared sword plunge ""
+PASS high blade strikes before landing, one hit per drop ""
+PASS descent flight 6m / 60Hz {"inverted":0,"turns":0,"lead":null,"low":0.22361261824499934,"plantFrames":0,"depth":0}
+PASS descent glide 11m / 60Hz {"inverted":0,"turns":0,"lead":null,"low":0.25356014147776307,"plantFrames":0,"depth":0}
+PASS descent glide 13m / 60Hz {"inverted":24,"turns":1,"lead":1.355508827582625,"low":0.14811989613808407,"plantFrames":14,"depth":0.10299938964844557}
+PASS descent flight 28m / 60Hz {"inverted":62,"turns":3,"lead":1.355508827582625,"low":0.31854531815956477,"plantFrames":14,"depth":0.10299938964844557}
+PASS descent glide 32m / 15Hz {"inverted":17,"turns":3,"lead":1.3565678361223945,"low":1.4701810117682186,"plantFrames":4,"depth":0.10299938964844557}
+PASS descent fall 35m / 10Hz {"inverted":12,"turns":4,"lead":1.36700102098915,"low":2.5363927243624005,"plantFrames":3,"depth":0.10299938964844557}
+PASS descent glide 96m / 60Hz {"inverted":189,"turns":10,"lead":1.355508827582625,"low":0.45643899491736306,"plantFrames":14,"depth":0.10299938964844557}
+PASS reset during inversion ""
+PASS spiral / slope {"planted":true}
+PASS spiral / lip {"planted":false}
+PASS wall climb gate rejects a sword tap ""
+PASS climbing conflict prevents wing plunge ""
+PASS swim gate rejects a sword tap ""
+PASS swimming conflict prevents wing plunge ""
+PASS carrier occupancy rejects sword without touching support ""
+PASS occupied carrier prevents wing plunge ""
+PASS supporting carrier prevents wing plunge ""
+PASS solid wall suppresses sword contact across rooms ""
+PASS different vertical floor is not hit ""
+PASS warp clears action ""
+PASS 25 ticks still a tap ""
+PASS 26 ticks a single charged release ""
+PASS early dodge cannot skip contact ""
+PASS late dodge cancels recovery ""
+PASS damage interrupts the charge ""
+PASS interruption recovers without queued hit ""
+PASS air hold cannot leak into grounded slash ""
+PASS repeated air taps, one real landing ["plungeLand"]
+PASS jump buffered on actual landing 5.839
+PASS wall tuck / capsule and centreline 21.432793764270528
+PASS grounded chain / ramp {"drift":0.00300216735393901,"worstBend":1.9559893452113077,"minToe":-0.0009194061906896422,"maxToe":0.22789712493226943,"lowPose":["slash4",0.3833333333333333,-1,0.6738262371070678]}
+PASS grounded chain / step {"drift":6.743495761743046e-7,"worstBend":1.784374698172366,"minToe":0.0010038453233960354,"maxToe":0.22145085669825448,"lowPose":["idle",0,-1,0.3241065793762064]}
+PASS grounded chain / wall {"drift":0,"worstBend":1.8291001484935752,"minToe":0.001003845322856023,"maxToe":0.2214508566990503,"lowPose":["idle",0,-1,0.3241065780916419]}
+PASS sword recovery / stop at one {"states":["slash1"],"wrist":0.36926374196092593}
+PASS sword recovery / stop at two {"states":["slash1","slash2"],"wrist":0.3674642850893458}
+PASS sword recovery / stop at three {"states":["slash1","slash2","slash3"],"wrist":0.5975346114075751}
+PASS sword recovery / queued links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.6953952546542422}
+PASS sword recovery / late links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.6953952546542422}
+PASS sword recovery / 15 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.6953952546542397}
+PASS sword recovery / 10 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.6953952546542397}
+PASS orbit / cut 1 {"yaw":0.65,"hp":981}
+PASS orbit / cut 2 {"yaw":0.65,"hp":957}
+PASS orbit / cut 3 {"yaw":0.65,"hp":928}
+PASS orbit / cut 4 {"yaw":0.65,"hp":894}
+PASS orbit / charged cut ""
+PASS orbit / plunge ""
+PASS explicit stick redirects attack ""
+PASS grounded Q lunges without spending aerial cooldown ""
+PASS E to Q / delay 6 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462469759515593}
+PASS E to Q / delay 18 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462469759515593}
+PASS E to Q / delay 36 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462887153502927}
+PASS E to Q / delay 64 {"hp":912,"height":3.0909582519531114,"enemy":3.091616666666681,"wrist":0.4462930946109731}
+PASS jump to Q ""
+PASS interrupted launch has no delayed hit ""
+PASS orbit / wing plunge ""
+PASS reset mid-combo ""
+PASS five hits / rhythm {"reach":7.144517684246006,"peak":3.127503051757799,"tipLow":0.011505977542441315,"soleLow":0.0010316967389201182,"hipLow":0.604253295298552,"wrist":0.7189187787535503,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / rhythm ""
+PASS five hits / repeat launcher {"reach":7.003502058136635,"peak":3.127503051757799,"tipLow":0.01155138057356453,"soleLow":0.0010316892930006816,"hipLow":0.6042478283509014,"wrist":0.7189184748473932,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / repeat launcher ""
+PASS five hits / early {"reach":6.850964033920784,"peak":3.127503051757799,"tipLow":0.011561694615238594,"soleLow":0.0010316816063493661,"hipLow":0.6042422961439416,"wrist":0.7189138045341051,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / early ""
+PASS five hits / 15 Hz {"reach":7.126073268445325,"peak":3.127503051757799,"tipLow":0.011922477805711651,"soleLow":0.0010268140536595638,"hipLow":0.6008699279221333,"wrist":0.6354568644773533,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / 15 Hz ""
+PASS five hits / 10 Hz {"reach":6.963946272198871,"peak":3.127503051757799,"tipLow":0.03700308146423481,"soleLow":0.0010495253334568133,"hipLow":0.6259466304450361,"wrist":0.49394484915032233,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / 10 Hz ""
+PASS manual finish from first chase "plunge"
+PASS clean early recovery ""
+PASS reset in pursuit ""
+PASS wall blocks launch hit and chase ""
+matrix 120 reached 120 exceptions 0
+heights [[0.49,"normal",11,63,0.597],[0.49,"sprint",11,48,0.597],[0.62,"normal",13,64,0.72],[0.62,"sprint",14,52,0.742],[0.79,"normal",17,69,0.903],[0.79,"sprint",17,54,0.9],[0.99,"normal",21,73,1.104],[0.99,"sprint",21,58,1.103],[1.04,"normal",35,82,1.093],[1.04,"sprint",31,61,1.093],[1.63,"normal",61,108,1.694],[1.63,"sprint",49,80,1.698],[2.4,"normal",94,141,2.46],[2.4,"sprint",71,101,2.454],[3.52,"normal",142,189,3.581],[3.52,"sprint",103,133,3.571],[5,"normal",205,252,5.063],[5,"sprint",146,176,5.052],[6.22,"normal",258,305,6.283],[6.22,"sprint",182,212,6.274]]
+endurance {"height":11.5,"fast":false,"angle":0,"peak":11.559250488281236,"detach":528,"grounded":534,"regrabs":0,"warnings":0,"landedAt":11.512100830078111,"stable":true,"restart":false}
+endurance {"height":11.5,"fast":false,"angle":0.52,"peak":11.558914794921861,"detach":528,"grounded":534,"regrabs":0,"warnings":0,"landedAt":11.511978759765611,"stable":true,"restart":false}
+endurance {"height":11.5,"fast":false,"angle":-1.39,"peak":11.565537109374986,"detach":528,"grounded":535,"regrabs":0,"warnings":0,"landedAt":11.512329711914049,"stable":true,"restart":false}
+endurance {"height":11.5,"fast":false,"angle":1.5707963267948966,"peak":11.551712646484361,"detach":528,"grounded":534,"regrabs":0,"warnings":0,"landedAt":11.511948242187486,"stable":true,"restart":false}
+endurance {"height":11.5,"fast":false,"angle":3.141592653589793,"peak":11.562225952148424,"detach":528,"grounded":534,"regrabs":0,"warnings":0,"landedAt":11.511948242187486,"stable":true,"restart":false}
+endurance {"height":11.5,"fast":false,"angle":-2.2,"peak":11.557037963867174,"detach":528,"grounded":534,"regrabs":0,"warnings":0,"landedAt":11.510620727539049,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":0,"peak":13.565949096679674,"detach":614,"grounded":621,"regrabs":0,"warnings":0,"landedAt":13.515503540039049,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":0.52,"peak":13.565170898437486,"detach":614,"grounded":621,"regrabs":0,"warnings":0,"landedAt":13.511948242187486,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":-1.39,"peak":13.568115844726549,"detach":614,"grounded":622,"regrabs":0,"warnings":0,"landedAt":13.511978759765611,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":1.5707963267948966,"peak":13.566727294921861,"detach":614,"grounded":621,"regrabs":0,"warnings":0,"landedAt":13.515579833984361,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":3.141592653589793,"peak":13.568054809570299,"detach":614,"grounded":622,"regrabs":0,"warnings":0,"landedAt":13.511917724609361,"stable":true,"restart":false}
+endurance {"height":13.5,"fast":false,"angle":-2.2,"peak":13.560684814453111,"detach":614,"grounded":620,"regrabs":0,"warnings":0,"landedAt":13.512100830078111,"stable":true,"restart":false}
+endurance {"height":20,"fast":false,"angle":0,"peak":13.831864013671861,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.009842529296861358,"stable":true,"restart":true}
+endurance {"height":20,"fast":false,"angle":0.52,"peak":13.829208984374986,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.012100830078111358,"stable":true,"restart":true}
+endurance {"height":20,"fast":false,"angle":-1.39,"peak":13.830185546874986,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.011795654296861358,"stable":true,"restart":true}
+endurance {"height":20,"fast":false,"angle":1.5707963267948966,"peak":13.828430786132799,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.010025634765611358,"stable":true,"restart":true}
+endurance {"height":20,"fast":false,"angle":3.141592653589793,"peak":13.823471679687486,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.011795654296861358,"stable":true,"restart":true}
+endurance {"height":20,"fast":false,"angle":-2.2,"peak":13.830521240234361,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.011002197265611358,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":0,"peak":13.815201416015611,"detach":638,"grounded":737,"regrabs":0,"warnings":1,"landedAt":0.011749877929673858,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":0.52,"peak":13.826019897460924,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.011276855468736358,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":-1.39,"peak":13.822113647460924,"detach":638,"grounded":737,"regrabs":0,"warnings":1,"landedAt":0.011551513671861358,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":1.5707963267948966,"peak":13.824082031249986,"detach":638,"grounded":738,"regrabs":0,"warnings":1,"landedAt":0.011505737304673858,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":3.141592653589793,"peak":13.819641723632799,"detach":638,"grounded":737,"regrabs":0,"warnings":1,"landedAt":0.011368408203111358,"stable":true,"restart":true}
+endurance {"height":24,"fast":false,"angle":-2.2,"peak":13.818955078124986,"detach":638,"grounded":737,"regrabs":0,"warnings":1,"landedAt":0.011780395507798858,"stable":true,"restart":true}
+endurance {"height":19,"fast":true,"angle":0,"peak":19.052643432617174,"detach":580,"grounded":586,"regrabs":0,"warnings":0,"landedAt":19.011887207031236,"stable":true,"restart":false}
+endurance {"height":19,"fast":true,"angle":0.52,"peak":19.065643920898424,"detach":581,"grounded":588,"regrabs":0,"warnings":0,"landedAt":19.01094116210936,"stable":true,"restart":false}
+endurance {"height":19,"fast":true,"angle":-1.39,"peak":19.0639044189453,"detach":580,"grounded":587,"regrabs":0,"warnings":0,"landedAt":19.0103155517578,"stable":true,"restart":false}
+endurance {"height":19,"fast":true,"angle":1.5707963267948966,"peak":19.06164611816405,"detach":580,"grounded":586,"regrabs":0,"warnings":0,"landedAt":19.011994018554674,"stable":true,"restart":false}
+endurance {"height":19,"fast":true,"angle":3.141592653589793,"peak":19.05236877441405,"detach":580,"grounded":586,"regrabs":0,"warnings":0,"landedAt":19.00941528320311,"stable":true,"restart":false}
+endurance {"height":19,"fast":true,"angle":-2.2,"peak":19.05940307617186,"detach":580,"grounded":586,"regrabs":0,"warnings":0,"landedAt":19.01196350097655,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":0,"peak":20.05114807128905,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.010056152343736,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":0.52,"peak":20.05310119628905,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.01191772460936,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":-1.39,"peak":20.0514532470703,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.011994018554674,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":1.5707963267948966,"peak":20.05415405273436,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.012985839843736,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":3.141592653589793,"peak":20.0514532470703,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.01062072753905,"stable":true,"restart":false}
+endurance {"height":20,"fast":true,"angle":-2.2,"peak":20.061142578124986,"detach":609,"grounded":615,"regrabs":0,"warnings":0,"landedAt":20.01210083007811,"stable":true,"restart":false}
+endurance {"height":21,"fast":true,"angle":0,"peak":19.771149291992174,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011643066406236358,"stable":true,"restart":true}
+endurance {"height":21,"fast":true,"angle":0.52,"peak":19.7626348876953,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011978759765611358,"stable":true,"restart":true}
+endurance {"height":21,"fast":true,"angle":-1.39,"peak":19.765228881835924,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.012100830078111358,"stable":true,"restart":true}
+endurance {"height":21,"fast":true,"angle":1.5707963267948966,"peak":19.78364624023436,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.012100830078111358,"stable":true,"restart":true}
+endurance {"height":21,"fast":true,"angle":3.141592653589793,"peak":19.767929687499986,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011948242187486358,"stable":true,"restart":true}
+endurance {"height":21,"fast":true,"angle":-2.2,"peak":19.763641967773424,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011856689453111358,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":0,"peak":19.72773803710936,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011658325195298858,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":0.52,"peak":19.755295410156236,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011170043945298858,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":-1.39,"peak":19.769074096679674,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011002197265611358,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":1.5707963267948966,"peak":19.77070678710936,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011459960937486358,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":3.141592653589793,"peak":19.766159667968736,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011902465820298858,"stable":true,"restart":true}
+endurance {"height":24,"fast":true,"angle":-2.2,"peak":19.768097534179674,"detach":601,"grounded":720,"regrabs":0,"warnings":1,"landedAt":0.011994018554673858,"stable":true,"restart":true}
+cues [[["grip",0.03],["grip",0.497],["grip",0.964],["grip",1.431],["grip",1.898],["grip",2.364],["grip",2.85],["grip",3.317],["boot",4.801]],[["grip",0.038],["grip",0.49],["grip",0.969],["grip",1.42],["grip",1.899],["grip",2.379],["grip",2.831],["grip",3.31],["boot",4.81]]]
+glance [{"offset":-0.12,"min":0.3118990435841962,"starts":0,"contacts":3,"x":-29.749755859375,"z":85.01632690429688},{"offset":-0.04,"min":0.3103932659292221,"starts":0,"contacts":6,"x":-29.63303565979004,"z":85.19895935058594},{"offset":0,"min":0.3090673296180704,"starts":0,"contacts":12,"x":-29.67415428161621,"z":85.15739440917969},{"offset":0.04,"min":0.3109865659270703,"starts":0,"contacts":7,"x":-29.583749771118164,"z":85.24949645996094},{"offset":0.12,"min":0.3106506962076807,"starts":0,"contacts":11,"x":-29.479768753051758,"z":85.33673095703125}]
+lateral {"rise":0.7888336181640625,"x":0.3673636582789186,"z":0.31202706694602966,"held":true,"yaw":-0.011549658370142126,"phase":0.1608573757904641}
+drop {"dy":-0.1798553466796875,"grip":0,"climb":false,"action":"fall","crest":0,"ground":true}
+sideways {"active":false,"dy":-2.4525,"crest":0}
+kick {"state":"jump","vy":5.3485000000000005,"z":0.5753427147865295,"grip":0}
+reset {"wall":false,"active":false,"v":-0.1635,"grip":0}
+door {"dy":0.012100830078111358,"wall":false,"active":false,"z":0.31192657351493835}
+ceiling {"high":1.5079046630859239,"y":161.50790466308592,"phase":0.5921762185787383,"extraContacts":0,"drift":0.0001220703125,"march":0.0001901713635850122,"crest":0,"dropped":true}
+spent {"climb":false,"vy":-2.289}
+block {"climb":true,"hold":-1,"q":0,"draw":0,"action":"climb"}
+stow {"armed":true,"stowed":true,"conflict":false}
+pastEdge {"x":1.847653865814209,"climb":false,"y":1.8830725097656114,"crest":0}
+PASS 48 high walls, 24 summits and 24 clean releases with restart
+PASS wall matrix, diagonal movement, release, ceiling, door, interruption, kick, handoff and side exit
+poses 0 air 0.09, 3 idle 0.06, 12 start 0.01, 21 run 0.01, 49 climb 0.03, 217 mantle 3.93, 272 run 5.01, 278 brake 5.01, 292 idle 5.01
+wall 194 climb 205 hit [
+  0.9999999403953552,
+  0.00006810305058024824,
+  -0.00000476837158203125,
+  1.201934814453125
+] last 5.012100830078111 -1.569594383239746
+crest 62 hands [
+  [ 0.18092995098180886, 1.760145550315798, 0.047929956445771714 ],
+  [ -0.222450842445932, 2.0709546551420885, 0.09096128453891227 ]
+] feet [
+  [ 0.17699302758648766, 0.9746798484605108, 0.0548348306935153 ],
+  [ -0.16944557055549017, 0.5639039138207522, 0.026096888323668882 ]
+]
+surface body 0.07794 tick 220 state mantle
+surface legs 0.09346 tick 58 state climb
+surface boots 0.00317 tick 168 state climb
+surface hands 0.00369 tick 230 state mantle
+surface arms 0.01882 tick 207 state climb
+surface tail 0.4039 tick 240 state mantle
+surface blade 0.07479 tick 48 state run
+vertical drift wrist 88 pairs, max metres 0.000007614493370056152
+vertical drift ankle 88 pairs, max metres 0.0000076144933132127335
+hinge -2.271465628302242 -0.5529385814321595 tail span 0.4868552765588455 sheath error 9.001891005254251e-14
+PASS contact, grip, hinge, stowed blade and exit
+{"vertices":94004,"wingVertices":6712,"blended":5122,"triangles":173138,"bones":71,"materials":1}
+trajectory takeoff / pull-up / hover / flight / dive / air-brake / glide / fall / hard / idle
+launch takeoff hover 1.81 9.70 0.09 -0.29 0.00 3.27 1.05 2.87
+lift pull-up hover 5.96 10.75 0.08 -0.32 0.00 3.86 1.00 2.86
+rise pull-up hover 15.81 10.99 0.20 -0.33 0.00 3.62 1.05 3.01
+hover hover hover 24.61 1.58 0.55 -0.23 0.00 4.09 0.92 2.65
+push flight flap 25.14 0.29 11.49 -0.65 0.03 4.09 0.89 2.67
+cruise flight flap 25.21 0.01 16.88 -1.19 0.00 4.60 0.70 1.91
+right flight flap 25.21 0.00 15.50 -1.16 -0.48 3.78 0.57 3.20
+left flight flap 25.21 0.00 8.93 -0.79 0.66 3.49 0.40 3.49
+dive dive flap 17.61 -15.90 16.41 -2.09 -0.08 2.29 0.78 1.76
+pull pull-up flap 13.24 4.56 16.92 -1.18 -0.01 4.67 0.68 1.81
+brake air-brake brake 20.85 6.07 9.94 -0.46 0.00 4.41 0.85 2.37
+glide glide glide 22.44 -0.94 14.92 -1.29 0.02 4.51 0.79 2.09
+bank glide glide 21.42 -1.24 14.29 -1.30 0.74 3.69 0.10 3.09
+close fall folded 20.42 -2.61 6.21 -0.60 0.38 0.93 0.88 1.44
+fall fall folded 14.03 -11.44 0.03 0.00 0.00 0.16 1.31 1.32
+PASS dive / span / glide / both banks / tail / fold {
+  ticks: 826,
+  tailExcursion: 0.5196708923563511,
+  maxHandStep: 0.07237581727959927,
+  maxBootStep: 0.11400143284681229
+}
+PASS real C02 trajectory at 60 Hz R23
+{"name":"vertical","skip":1,"minGround":0.6851,"minBoot":0.0092,"minSword":0.1895,"farSide":0,"groundFrame":228,"approach":true,"contact":true,"steep":-2.5325,"landAngle":-0.1615,"bootFrame":219,"bootAngle":-0.0642,"bootAction":"flight","contactAt":198,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":1,"minGround":0.6251,"minBoot":0.0201,"minSword":0.1198,"farSide":0,"groundFrame":197,"approach":true,"contact":true,"steep":-2.1212,"landAngle":-0.1394,"bootFrame":212,"bootAngle":-0.0642,"bootAction":"flight","contactAt":191,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":1,"minGround":0.8495,"minBoot":-0.0039,"minSword":0.1981,"farSide":0,"groundFrame":247,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.1217,"bootFrame":247,"bootAngle":-0.011,"bootAction":"hard","contactAt":239,"action":"hard","end":-0.01,"last":"sprint"}
+{"name":"vertical","skip":4,"minGround":0.6904,"minBoot":0.0145,"minSword":0.1951,"farSide":0,"groundFrame":227,"approach":true,"contact":true,"steep":-2.5335,"landAngle":-0.1001,"bootFrame":231,"bootAngle":-0.064,"bootAction":"flight","contactAt":199,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":4,"minGround":0.627,"minBoot":0.0179,"minSword":0.1349,"farSide":0,"groundFrame":195,"approach":true,"contact":true,"steep":-2.1185,"landAngle":-0.0765,"bootFrame":211,"bootAngle":-0.0641,"bootAction":"flight","contactAt":195,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":4,"minGround":0.8785,"minBoot":-0.0019,"minSword":0.2595,"farSide":0,"groundFrame":247,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.053,"bootFrame":239,"bootAngle":-0.053,"bootAction":"hard","contactAt":239,"action":"hard","end":0,"last":"sprint"}
+{"name":"vertical","skip":6,"minGround":0.6847,"minBoot":0.0063,"minSword":0.2064,"farSide":0,"groundFrame":227,"approach":true,"contact":true,"steep":-2.5351,"landAngle":-0.0721,"bootFrame":221,"bootAngle":-0.064,"bootAction":"flight","contactAt":203,"action":"flight","end":-0.02,"last":"flight"}
+{"name":"diagonal","skip":6,"minGround":0.6312,"minBoot":0.0219,"minSword":0.1349,"farSide":0,"groundFrame":197,"approach":true,"contact":true,"steep":-2.1164,"landAngle":-0.0899,"bootFrame":221,"bootAngle":-0.064,"bootAction":"flight","contactAt":191,"action":"flight","end":-0.01,"last":"flight"}
+{"name":"glide","skip":6,"minGround":0.9435,"minBoot":-0.0012,"minSword":0.3516,"farSide":0,"groundFrame":251,"approach":true,"contact":true,"steep":-1.9515,"landAngle":-0.0334,"bootFrame":239,"bootAngle":-0.0334,"bootAction":"hard","contactAt":239,"action":"hard","end":-0.01,"last":"sprint"}
+{"name":"left","skip":1,"minGround":1.2318,"minBoot":0.0813,"minSword":0.6981,"wall":0.2048,"farSide":2.3486,"wallFrame":21,"groundFrame":1,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.1807,"bootFrame":0,"bootAngle":-0.0598,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"left","skip":4,"minGround":1.3352,"minBoot":0.4299,"minSword":0.9499,"wall":0.1687,"farSide":2.329,"wallFrame":83,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.9861,"bootFrame":3,"bootAngle":-0.1872,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"left","skip":6,"minGround":1.4825,"minBoot":0.6719,"minSword":1.1495,"wall":0.1317,"farSide":2.3488,"wallFrame":107,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3945,"bootFrame":5,"bootAngle":-0.2219,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":1,"minGround":1.2288,"minBoot":0.0801,"minSword":0.6963,"wall":0.1947,"farSide":2.3311,"wallFrame":85,"groundFrame":1,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.163,"bootFrame":0,"bootAngle":-0.0598,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":4,"minGround":1.3324,"minBoot":0.429,"minSword":0.9485,"wall":0.1241,"farSide":2.315,"wallFrame":107,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3868,"bootFrame":3,"bootAngle":-0.1875,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"right","skip":6,"minGround":1.4873,"minBoot":0.6747,"minSword":1.1553,"wall":0.1808,"farSide":2.3321,"wallFrame":83,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.8982,"bootFrame":5,"bootAngle":-0.2216,"bootAction":"flight","end":4.21,"last":"flight"}
+{"name":"roof","skip":1,"minGround":1.2519,"minBoot":0.0862,"minSword":0.7023,"ceiling":0.1302,"farSide":0,"ceilingFrame":79,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"roof","skip":4,"minGround":1.4386,"minBoot":0.4935,"minSword":1.0128,"ceiling":0.1484,"farSide":0,"ceilingFrame":79,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"bootFrame":3,"bootAngle":-0.1921,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"roof","skip":6,"minGround":1.7062,"minBoot":0.8169,"minSword":1.303,"ceiling":0.136,"farSide":0,"ceilingFrame":47,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"bootFrame":5,"bootAngle":-0.2314,"bootAction":"flight","end":5.26,"last":"flight"}
+{"name":"corner","skip":1,"minGround":1.2483,"minBoot":0.0876,"minSword":0.7038,"ceiling":0.13,"wall":0.0625,"farSide":2.4038,"wallFrame":107,"ceilingFrame":79,"groundFrame":0,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":0.3252,"bootFrame":0,"bootAngle":-0.0599,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"corner","skip":4,"minGround":1.3891,"minBoot":0.4923,"minSword":1.008,"ceiling":0.137,"wall":0.1174,"farSide":2.4032,"wallFrame":47,"ceilingFrame":79,"groundFrame":3,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.1387,"bootFrame":3,"bootAngle":-0.1913,"bootAction":"flight","end":5.27,"last":"flight"}
+{"name":"corner","skip":6,"minGround":1.6301,"minBoot":0.8189,"minSword":1.3066,"ceiling":0.1431,"wall":0.1793,"farSide":2.4032,"wallFrame":47,"ceilingFrame":47,"groundFrame":5,"approach":false,"contact":false,"steep":0,"landAngle":0,"wallDist":1.4648,"bootFrame":5,"bootAngle":-0.2328,"bootAction":"flight","end":5.27,"last":"flight"}
+PASS measured wing-room cases 21

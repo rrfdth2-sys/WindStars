@@ -35,6 +35,7 @@ export class FlightPose {
   private inertial = 0;
   private touchTime = 0;
   private impact = 0;
+  private tuck = 0;
   private lastVertical = 0;
   private readonly origin = new Vector3();
   private readonly probe = new Vector3();
@@ -102,7 +103,13 @@ export class FlightPose {
       if (this.spread !== 0.0001)
         for (const s of sides) body.get("wing" + s).scale.setScalar(0.0001);
       this.spread = 0.0001;
-      this.weight = this.stream = this.pitch = this.bank = this.release = 0;
+      this.weight =
+        this.stream =
+        this.pitch =
+        this.bank =
+        this.release =
+        this.tuck =
+          0;
       return action;
     }
     const fullDive = ease((-vy - 2) / 12);
@@ -166,11 +173,19 @@ export class FlightPose {
       -0.81,
       0.81,
     );
-    this.bank = damp(
-      this.bank,
-      flying ? turn * (1 - 0.83 * approach) : 0,
-      9 - 7 * this.release,
-      dt,
+    // A full bank would put the uphill tip through a low lintel even
+    // with the stroke flattened. Limit the visible roll immediately on
+    // entry, then allow it to recover with the existing clearance probe.
+    const rollLimit = 0.81 - 0.76 * this.space[1];
+    this.bank = clamp(
+      damp(
+        this.bank,
+        flying ? clamp(turn, -rollLimit, rollLimit) * (1 - 0.83 * approach) : 0,
+        9 - 7 * this.release,
+        dt,
+      ),
+      -rollLimit,
+      rollLimit,
     );
     const bank = this.bank;
     const cruise =
@@ -195,6 +210,14 @@ export class FlightPose {
       );
     this.stream = Math.max(forward, dive) * (1 - 0.85 * approach);
 
+    // The rigid horn tips stand above the gameplay capsule. Fold the
+    // trunk and lift the knees as the ceiling closes in. A horizontal
+    // flyer already has clearance. Follow a closing gap without lag,
+    // then ease out of the crouch to avoid bobbing below low beams.
+    const overhead = ease((this.space[1] - 0.42) / 0.54);
+    this.tuck = Math.max(overhead, damp(this.tuck, overhead, 6.5, dt));
+    const tuck = this.tuck * (1 - ease((Math.abs(this.pitch) - 0.34) / 0.81));
+
     const angles = this.rig.update(
       this.mode,
       airSpeed,
@@ -213,6 +236,7 @@ export class FlightPose {
       0.082 * brake +
       0.078 * approach -
       0.22 * compress -
+      0.42 * tuck -
       0.046 * pulse;
     const stall = air?.stall ?? 0;
     // Keep the cambered surface readable from the chase camera. A loaded
@@ -288,7 +312,8 @@ export class FlightPose {
       pelvis.position.y,
       0.94 +
         0.021 * approach -
-        0.141 * compress +
+        0.141 * compress -
+        0.135 * tuck +
         (-0.118 * load -
           0.038 * launch +
           0.037 * pulse -
@@ -321,7 +346,8 @@ export class FlightPose {
           0.07 * approach,
         -0.21,
         0.84,
-      ),
+      ) -
+        0.6 * tuck,
       0.294 * bank + 0.03 * idle * suspend,
       -0.54 * bank,
     );
@@ -402,7 +428,8 @@ export class FlightPose {
       body.rotate(
         "thigh" + s,
         w,
-        lerp(knee, 0.269 + 0.122 * advancing + 0.573 * compress, approach),
+        lerp(knee, 0.269 + 0.122 * advancing + 0.573 * compress, approach) +
+          0.32 * tuck,
         s * (0.027 + 0.058 * suspend),
         s * (0.048 + 0.069 * glide + 0.065 * approach + 0.04 * inner),
       );
@@ -410,7 +437,8 @@ export class FlightPose {
         "calf" + s,
         w,
         -clamp(
-          lerp(shin, 0.39 + 0.115 * advancing + 1.088 * compress, approach),
+          lerp(shin, 0.39 + 0.115 * advancing + 1.088 * compress, approach) +
+            0.68 * tuck,
           0.065,
           1.84,
         ),

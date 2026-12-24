@@ -22,13 +22,15 @@ await withBrowser(async (page) => {
     g.courtSkills = true;
     const floor = 76;
     phys.box(0, floor - 0.5, 0, 500, 1, 500);
-    const wing = [],
+    const crown = [],
+      wing = [],
       boot = [],
       sheath = [],
       mesh = hero.actor.getObjectByName("Liora");
     const idx = mesh.geometry.attributes.skinIndex;
     for (let i = 0; i < idx.count; i++) {
       const name = mesh.skeleton.bones[idx.getX(i)].name;
+      if (name === "head") crown.push(i);
       if (name.startsWith("wing")) wing.push(i);
       if (name.startsWith("foot")) boot.push(i);
       if (name === "blade" || name === "scabbard") sheath.push(i);
@@ -49,13 +51,16 @@ await withBrowser(async (page) => {
       g.cd.R = 0;
       const side =
         name === "right" || name === "corner" ? 1 : name === "left" ? -1 : 0;
-      const roof = name === "roof" || name === "corner";
+      const passage = name === "tunnel" || name === "bank";
+      const roof = name === "roof" || name === "corner" || passage;
       const report = {
         name,
         skip,
         minGround: 999,
         minBoot: 999,
+        touchdown: 999,
         minSword: 999,
+        crown: 999,
         ceiling: 999,
         wall: 999,
         farSide: 0,
@@ -71,8 +76,9 @@ await withBrowser(async (page) => {
         if (n === 0) g.press("R");
         if (name === "glide" && n === 106) g.press("R");
         const fall = n >= 108;
-        const moving = name === "glide" || name === "diagonal";
+        const moving = name === "glide" || name === "diagonal" || passage;
         dir.set(0, 0, moving && n >= 35 ? -1 : 0);
+        if (name === "bank" && n >= 57 && n < 85) dir.set(0.96, 0, -0.28);
         g.tick(dir, fall, n >= 0 && n < 92 && (!side || roof), 0);
         if ((n + 1) % skip) continue;
         hero.root.position.copy(g.p);
@@ -118,6 +124,11 @@ await withBrowser(async (page) => {
         }
         if (roof) {
           const room = floor + 7 - bounds.max.y;
+          const headroom = floor + 7 - limits(crown).max.y;
+          if (headroom < report.crown) {
+            report.crown = headroom;
+            report.crownFrame = n;
+          }
           if (room < report.ceiling) {
             report.ceiling = room;
             report.ceilingFrame = n;
@@ -125,6 +136,8 @@ await withBrowser(async (page) => {
         }
         if (n >= 0 && (g.p.y < floor + 2 || phys.grounded)) {
           const heel = limits(boot).min.y - floor;
+          if (g.anim === "hard" || g.anim === "land")
+            report.touchdown = Math.min(report.touchdown, heel);
           if (heel < report.minBoot) {
             report.minBoot = heel;
             report.bootFrame = n;
@@ -146,6 +159,9 @@ await withBrowser(async (page) => {
     phys.box(80, floor + 7.5, 0, 24, 1, 24);
     phys.box(161.62, floor + 8, 0, 1, 16, 30);
     phys.box(160, floor + 7.5, 0, 24, 1, 24);
+    // A runway long enough to stay under the roof through two opposing
+    // banks. Sample both the rigid horn tips and the deforming flight feathers.
+    phys.box(-160, floor + 7.5, 0, 72, 1, 84);
     const results = [];
     for (const skip of [1, 4, 6]) {
       results.push(
@@ -159,6 +175,8 @@ await withBrowser(async (page) => {
       ["right", 40],
       ["roof", 80],
       ["corner", 160],
+      ["tunnel", -160],
+      ["bank", -160],
     ])
       for (const skip of [1, 4, 6]) results.push(run(name, x, 108, skip));
     return results;
@@ -174,8 +192,11 @@ await withBrowser(async (page) => {
       ),
     );
   for (const row of cases) {
-    assert(row.minGround > 0 && row.minBoot > -0.006 && row.minSword > 0);
-    if (row.ceilingFrame >= 0) assert(row.ceiling > 0);
+    assert(row.minGround > 0 && row.minBoot > -0.0005 && row.minSword > 0);
+    if (row.name === "glide")
+      assert(row.touchdown >= 0 && row.touchdown < 0.005, JSON.stringify(row));
+    if (row.ceilingFrame >= 0)
+      assert(row.ceiling > 0 && row.crown > 0, JSON.stringify(row));
     if (row.wallFrame >= 0) assert(row.wall > 0 && row.farSide > 1.82);
     if (row.wallFrame < 0 && row.ceilingFrame < 0)
       assert(row.contact && row.approach && Math.abs(row.landAngle) < 0.36);

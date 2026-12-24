@@ -98,7 +98,7 @@ async function fail(err: unknown) {
 }
 async function boot() {
   const progress = playtest ? el("loading").querySelector("small") : null;
-  if(progress) progress.textContent = exploring ? "全图探索 R23　·　正在准备角色" : "云上演武场　·　正在准备角色";
+  if(progress) progress.textContent = exploring ? "全图探索 R23.1　·　正在准备角色" : "云上演武场　·　正在准备角色";
   const fieldModule = exploring ? await import("./practice/field") : undefined;
   const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;

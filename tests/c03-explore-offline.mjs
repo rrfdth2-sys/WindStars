@@ -2,7 +2,7 @@
 // server. Query the live UI and the isolated v2 slot across an actual reload.
 import assert from "node:assert/strict";
 
-export async function exploreOffline(page, out) {
+export async function exploreOffline(page, out, revision) {
   const slot = "windstars.c03-explore.windstars.save.2";
   const tap = (selector) => page.locator(selector).tap({ timeout: 90000 });
   const shot = (name) =>
@@ -48,7 +48,7 @@ export async function exploreOffline(page, out) {
   await shot("play");
   console.log("PASS packaged meadow", await page.locator("#name").innerText());
   await tap("#settings");
-  await waitFor("#installed-build", "0.4.0-R23");
+  await waitFor("#installed-build", "0.4.0-R" + revision + " · B24");
   console.log(
     "PASS package identity",
     await page.locator("#installed-build").textContent(),
@@ -56,6 +56,10 @@ export async function exploreOffline(page, out) {
   await tap("#close");
   await tap("#field-open");
   assert((await page.locator("#field-list button").count()) === 16);
+  assert.equal(
+    await page.locator("#field-lab header small").innerText(),
+    "R" + revision,
+  );
   await shot("selector");
   await tap("#field-refill");
   await tap("#field-close");

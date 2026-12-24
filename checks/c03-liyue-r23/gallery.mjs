@@ -46,8 +46,8 @@ const plans = {
     ["surface", "浮出暗河"],
   ],
   altitude: [
-    "从空岛到矿厅",
-    "触屏操作   /   原始翼力与场景碰撞",
+    "空岛坠剑与矿厅收翼",
+    "触屏操作   /   正常翼力，分两处实测",
     ["offshore", "飞离观星岛"],
     ["outbound", "开翼滑翔"],
     ["inverted", "收翼倒转"],
@@ -87,7 +87,7 @@ for (const [i, [, name]] of frames.entries()) {
 filters.push(
   "tile=2x" + frames.length / 2 + ":padding=8:margin=8:color=0x081f31",
   "pad=iw:ih+86:0:86:color=0x081f31",
-  text("WindStars    /    R23", 24, 26, 35, "82e2ee"),
+  text(kind === "altitude" ? "WindStars    /    R23.1" : "WindStars    /    R23", 24, 26, 35, "82e2ee"),
   text(title, 32, 304, 29, "ffe7ac"),
   text(sub, 22, "w-tw-27", 36, "c1d6e2"),
 );

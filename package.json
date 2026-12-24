@@ -29,6 +29,7 @@
     "test:c06": "node tests/c06.mjs",
     "test:c03": "node tests/c03-math.mjs && node tests/c03-obstacles.mjs && node tests/c03.mjs",
     "build:c03-world": "npm run assets && tsc --noEmit && node tools/c03-world.mjs",
+    "test:c03-world": "node tests/c03-field.mjs && PANEL=1 FAST=1 node tests/c03-field.mjs && ALTITUDE=1 node tests/c03-field.mjs && ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs && node tests/c03-field-network.mjs",
     "test:c03-flight": "node tests/c03-wing-skin.mjs && node tests/c03-flight.mjs && node tests/c03-wing-room.mjs && node tests/c03-court-flight.mjs",
     "test:c03-climb": "node tests/c03-climb-contact.mjs && SKIN=1 node tests/c03-climb.mjs && ORBIT=1 node tests/c03-court-climb.mjs",
     "test:traversal": "node tests/traversal.mjs"

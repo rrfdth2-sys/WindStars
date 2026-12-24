@@ -3,7 +3,14 @@
 import { withBrowser, manual } from "./browser.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
-const out = process.env.OUT || "v03-shots/field";
+const group = process.env.PANEL
+  ? "panel"
+  : process.env.RIDGE
+    ? "ridge"
+    : process.env.ALTITUDE
+      ? "altitude"
+      : "field";
+const out = process.env.OUT || "v03-shots/" + group;
 mkdirSync(out, { recursive: true });
 process.env.VITE_C03_WORLD = "1";
 const film = !!process.env.FILM;
@@ -150,6 +157,14 @@ await withBrowser(async (page) => {
   assert(await page.locator("#map").isVisible());
   const first = await shot("start");
   assert(first.layer === "L0" && first.ground && first.sword);
+  if (process.env.PANEL) {
+    const { panel } = await import("./c03-field-panel.mjs");
+    return panel({ page, choose, go, move, release, shot, menu, tap });
+  }
+  if (process.env.ALTITUDE) {
+    const { altitude } = await import("./c03-field-altitude.mjs");
+    return altitude({ page, go, move, release, tap, shot, choose });
+  }
   await menu();
   await page.screenshot({ path: out + "/menu.png", timeout: 90000 });
   const count = await page.locator("#field-list button").count();

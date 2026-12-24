@@ -822,3 +822,10 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [触屏实测](checks/c03-liyue-r23/logs/field-touch.txt)在 Linux Chromium SwiftShader 844 × 390 完成。未设置 FAST 或 FOCUS，绘制 43 个关键帧。16 个落点均可用。守卫受两次空中攻击后落地反击成功。另测陡坡岩石、草坡翻越、干地与入水着陆、湖泳、地下潜行、地图和旧槽隔离。[十帧野外画面](checks/c03-liyue-r23/world-trials.jpg)
 - [安装包检查](checks/c03-liyue-r23/logs/package.txt)核对签名、版本与全部 35 个内置文件。使用 Chromium 和真实包内资产模拟 Android 离线入口，已通过首次开屏进入风语草原，设置页显示 0.4.0-R23 · B24。后续在同一测试中复查飞行、换区及重新载入，另录制连续飞行。没有连接 Android 真机。
 - 从 tests/c03-apk-boot.mjs、tests/c03-explore-offline.mjs 与 checks/c03-liyue-r23/package.sh 恢复。未改正式包、地图数据及协议。
+
+### C03 R23.1 · 低顶转向与翼降接地
+- 接续 728108b。R23 [包内离线启动](checks/c03-liyue-r23/logs/offline-r23.txt)在 Chromium 读取 APK 内资源，通过五层切换、展翼滑翔、地图和空岛重载，保留原存档槽。[交接测试](checks/c03-liyue-r23/logs/panel-before.txt)验证乘车时禁止换点，恢复后留在缆车上到站，走下车可继续移动。844 × 390 菜单原需滚动 9 像素，本次压缩边距。[基础回归](checks/c03-liyue-r23/logs/hostchecks.txt)为加转向样本前的数据。
+- 低顶连续转向曾出现角尖和外翼穿过岩面的情况。沿用现有扫掠检测，随顶面余量压肩、收膝、低头并限制侧倾。接地时在行进坐标中消除残留俯仰和横滚。仅影响姿态，没有放宽胶囊碰撞。
+- [构建及 27 组间隙数据](checks/c03-liyue-r23/logs/r23p1-build.txt)覆盖 60、15、10 Hz 动画采样和 60 Hz 物理。最小头顶、翼顶、侧墙间距分别为 7.48、11.82、6.25 厘米。平地滑翔重落地时靴面最低点从约 −3.9 毫米改善至 +0.6 毫米，回到冲刺后极值为 −0.1 毫米。
+- B24 资源目录指纹 71a0308ba143fca4。独立体验包 art.windstars.explore.r23p1 使用临时测试签名。[APK 与 35 个包内文件校验](checks/c03-liyue-r23/logs/r23p1-package.txt)通过。未覆盖原应用或签发正式包，未做 Android 真机测试。
+- 从 src/animation/flight.ts、src/animation/ground.ts 和 tests/c03-field.mjs 恢复。下一步在观星岛、矿厅复核网格高度，复查小屏和 R23.1 离线读档，上传制品与录像。

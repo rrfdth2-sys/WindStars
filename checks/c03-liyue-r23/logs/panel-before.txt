@@ -1,0 +1,25 @@
+start 0 {"at":[0,18.298,114.999],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.198,4.243,4.342,9.309,5.408,17.503],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+landscape 667 375 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 640 360 { overflow: 0, scroll: 0, clipped: [], minHeight: 38 }
+landscape 568 320 { overflow: 0, scroll: 132, clipped: [], minHeight: 38 }
+landscape 844 390 { overflow: 0, scroll: 9, clipped: [], minHeight: 38 }
+close while holding movement and attack [ -1, 0, 'brake', 0 ]
+PASS small landscape UI, charge cancellation, airborne skills guard, pause and wing toggle
+board [
+  true,
+  false,
+  false,
+  0,
+  [ 58.89937210083008, 7.714000358581543, 80.20037078857422 ]
+]
+ticks after resume 1290
+resumed [
+  true,
+  false,
+  false,
+  1,
+  [ 144.89935302734375, 78.31400360107422, -133.7996368408203 ]
+]
+off-car 0 {"at":[144.899,78.321,-139.391],"layer":"L+1","yaw":0,"speed":0,"vy":0,"action":"brake","anim":"brake","pose":"brake","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.12,4.23,4.002,9.309,5.408,17.693],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 259 m","where":"听云索道","sky":"L+1  ·  78 m"}
+after-car 0 {"at":[0,18.298,115],"layer":"L0","yaw":0,"speed":0,"vy":0,"action":"idle","anim":"idle","pose":"idle","air":false,"ground":true,"fly":false,"glide":false,"climb":false,"wet":false,"wing":1,"mode":"folded","bank":0,"angle":0,"health":100,"foeHeight":[12.074,4.307,4.405,9.309,5.408,17.389],"sword":true,"locked":false,"foes":[55,55,95,95,95,55],"quest":"✧ 流灯茶棚 ↓ 52 m","where":"风语草原","sky":"L0  ·  18 m"}
+PASS no relocation aboard, cable resumes to L+1 and foot input recovers

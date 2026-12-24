@@ -45,7 +45,7 @@ export function exploration(
   release: () => void,
   transfer: (x: number, y: number, z: number, view: number) => void,
 ) {
-  document.title = "风与群星之境 · 全图探索 R23";
+  document.title = "风与群星之境 · 全图探索 R23.1";
   const entry = document.createElement("button");
   entry.id = "field-open";
   entry.title = "选择全图试验点和技能  T";
@@ -55,7 +55,7 @@ export function exploration(
   info.id = "field-lab";
   info.setAttribute("aria-labelledby", "field-title");
   info.innerHTML = `
-    <header><div><h2 id="field-title">全图试验</h2><small>R23</small></div>
+    <header><div><h2 id="field-title">全图试验</h2><small>R23.1</small></div>
     <div class="field-options"><button id="field-arts" aria-pressed="true"></button>
     <button id="field-refill" aria-pressed="false">无限翼力</button>
     <button id="field-close" aria-label="返回探索">×</button></div></header>

@@ -545,10 +545,18 @@ export class GroundPose {
         );
       // IK is solved in the travel frame. Remove the visual hip rotation
       // from the leg chain so pinned feet do not orbit with the pelvis.
-      if (gait)
-        thigh.quaternion.premultiply(
-          this.counter.copy(pelvis.quaternion).invert(),
-        );
+      if (gait) {
+        // On touchdown the flight pose can still have residual pitch and
+        // bank above the pelvis. Solve in the upright travel frame so
+        // neither boot inherits that rotation through its planted leg.
+        if (hit) {
+          pelvis
+            .getWorldQuaternion(this.counter)
+            .invert()
+            .multiply(this.alignment.setFromAxisAngle(up, yaw));
+        } else this.counter.copy(pelvis.quaternion).invert();
+        thigh.quaternion.premultiply(this.counter);
+      }
       if (combat)
         thigh.quaternion.premultiply(
           this.counter.setFromAxisAngle(up, -pose.hip),
