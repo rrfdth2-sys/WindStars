@@ -50,6 +50,20 @@ export async function decode(data) {
   d.buffers=[{byteLength:offset}];
   return encode(d,Buffer.concat(arrays));
 }
+function measuredBounds(d,bytes,positions){
+  const aabb=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
+  for(const a of positions) {
+    assert(a.type==='VEC3'&&a.componentType===5126&&!a.sparse);
+    const view=d.bufferViews[a.bufferView];assert.equal(view.buffer,0);
+    const offset=(view.byteOffset||0)+(a.byteOffset||0);
+    for(let i=0;i<a.count;i++)for(let j=0;j<3;j++){
+      const v=bytes.readFloatLE(offset+i*(view.byteStride||12)+j*4);
+      assert(Number.isFinite(v));
+      aabb[0][j]=Math.min(aabb[0][j],v);aabb[1][j]=Math.max(aabb[1][j],v);
+    }
+  }
+  return aabb;
+}
 export function summarize(data){
   const {d,bytes}=glb(data), a=d.accessors;
   return {sha256:hash(data),bytes:data.length,asset:d.asset,extensions:d.extensionsUsed||[],
@@ -58,7 +72,7 @@ export function summarize(data){
     nodes:d.nodes.filter(n=>n.mesh!=null).map(n=>{const prim=d.meshes[n.mesh].primitives;
       const positions=prim.map(p=>a[p.attributes.POSITION]);
       return {name:n.name,triangles:prim.reduce((s,p)=>s+a[p.indices??p.attributes.POSITION].count/3,0),vertices:positions.reduce((s,p)=>s+p.count,0),
-        aabb:['min','max'].map(k=>[0,1,2].map(j=>Math[k](...positions.map(v=>v[k][j])))),materials:prim.map(p=>d.materials[p.material]?.name)};}),
+        aabb:measuredBounds(d,bytes,positions),declaredAABB:['min','max'].map(k=>[0,1,2].map(j=>Math[k](...positions.map(v=>v[k][j])))),materials:prim.map(p=>d.materials[p.material]?.name)};}),
     joints:d.skins?.[0].joints.map(i=>d.nodes[i].name)||[],
     clips:(d.animations||[]).map(c=>({name:c.name,seconds:Math.max(...c.samplers.map(t=>a[t.input].max[0])),
       tracks:c.channels.map(t=>[d.nodes[t.target.node].name,t.target.path])}))};
