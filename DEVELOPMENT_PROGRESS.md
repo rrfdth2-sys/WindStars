@@ -928,3 +928,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 内置资源、普通构建与触屏回归
 - [断网加载 APK 资源](checks/c03-liyue-r23/offline-r23p5.jpg)和[隔离读档记录](checks/c03-liyue-r23/logs/offline-r23p5.txt)。只使用包内资源，五层均能进入，重载恢复流芳花园，不覆盖原存档。普通构建通过。模拟环境为 Linux Chromium，未连接 Android 真机。
 - [触屏回归](checks/c03-liyue-r23/logs/field-r23p5.txt)核对了实战、攀爬、暗河、备用落点、全部起降和直接入水。60 Hz 直接俯冲入水在第 321 步眼睛和镜头位于水线两侧，继续检查连续画面。入口 tests/c03-field-entry.mjs，长途绕飞与原交通回归继续执行。
+
+### C03 R23.5 · 连续绕飞实录
+- [1.66 公里全图实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/1149a1e1dab44237331a7f7c00329ecf25f9b476/WindStars-Explore-R23.5-tour.mp4)与[沿途画面](checks/c03-liyue-r23/tour-r23p5.jpg)。6434 个物理步，默认翼力四次耗尽后重新振翼，最终回到草原。录像每秒采集 4 帧，6 倍速播放。制品分支 1149a1e 已回下载验证。
+- [发布源码复跑对照](checks/c03-liyue-r23/logs/tour-comparison-r23p5.txt)的 441 个采样点全部一致。入口 tests/c03-field-tour.mjs、tests/c03-tour-record.mjs 和 checks/c03-liyue-r23/encode-tour.mjs。未测 Android 真机。

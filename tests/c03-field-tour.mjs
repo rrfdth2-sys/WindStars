@@ -85,6 +85,10 @@ export async function fieldTour({
       last.copy(p);
     };
   });
+  const movie = process.env.TIMELAPSE
+    ? await (await import("./c03-tour-record.mjs")).recordTour(page, go, out)
+    : null;
+  if (movie) go = movie.advance;
   // Tilt the phone's view towards the scenery. The joystick remains relative
   // to the starting heading, looking north. Leave the game HUD in the frames.
   for (const [type, y] of [
@@ -198,6 +202,7 @@ export async function fieldTour({
   assert(report.exhaustions >= 4 && report.recoveries >= 4);
   assert.deepEqual(report.layers, ["L0", "L+1", "L+2", "L+1", "L0"]);
   assert.equal(report.modes.indexOf("ground"), report.modes.length - 1);
+  movie?.finish(report);
   const trace = await page.evaluate(() => window.tourTrace);
   writeFileSync(
     out + "/tour.csv",

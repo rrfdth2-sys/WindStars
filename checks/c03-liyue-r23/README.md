@@ -10,6 +10,8 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 [四处起飞对照](framing-r23p5.jpg) · [矿厅镜头对照](mine-r23p5.jpg) · [地表 8 处](surface-r23p5.jpg) · [矿道至空岛 8 处](vertical-r23p5.jpg)
 
+[▶ 全图连续绕飞 · 18 秒，6 倍速](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/1149a1e1dab44237331a7f7c00329ecf25f9b476/WindStars-Explore-R23.5-tour.mp4) · [沿途十张实景](tour-r23p5.jpg) · [航线、高度与翼力](tour-r23p5.svg)
+
 ## 在全图上试
 
 出生点是风语草原。可以直接走、游、飞，按地图和任务提示探索。没有演武场边界、自动回场或练习靶。右上角「试验」或 T 只提供快捷起点和选项。菜单打开时游戏暂停。从交通工具下车站稳后才能切换地点。
@@ -70,6 +72,17 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 - [带渲染的复测](logs/arrivals-r23p5.txt)与[高空坠剑、矿厅关键帧](altitude-r23p5.jpg)。拍摄时重新跑了全部起点，键盘和模拟手柄通过。观星岛出发后落差 124.16 米，剑先触地，14 步后脚落地。矿厅贴顶时双角距顶 0.122 米，翼面距顶 0.206 米。该轮 230 步内人物保持可见，眼睛未出画，镜头最大单步移动 0.391 米，最大转角 3.93°。
 - [构建、入口、协议、存档](logs/build-r23p5.txt)及[独立测试签名与资源验证](logs/package-r23p5.txt)。[内置资源比较](logs/payload-r23p5.txt)中 31 个文件与 R23.4 逐字节相同。变更限于入口页面、主脚本、试验点脚本和离线缓存标识。Vite 仍会提示部分脚本超过 500 kB。
+
+### R23.5 全图绕飞实录
+
+从风语草原起飞，掠过山峰与空岛，经栖灯谷返回草原。一次起降，全程没有选点、传送或无限翼力。四次耗尽翼力后自动滑翔，恢复后按翼键重新振翼。最终主动滑翔、收翼、着陆。
+
+| 飞行距离 | 最高世界坐标 Y | 60 Hz 物理步 | 游戏时间 | 录像 |
+| --- | --- | --- | --- | --- |
+| 1,659.242 米 | 132.718 米 | 6,434 | 107.23 秒 | 429 帧，17.875 秒 |
+
+- [拍摄记录](logs/tour-r23p5.txt)使用 R23.5 的 30cb389。后续 7a4137b 修复了室内低顶镜头。[在发布源码上重走同一路线](logs/tour-release-r23p5.txt)，[比较结果](logs/tour-comparison-r23p5.txt)中 441 个采样点的位置、翼力、体力和模式均相同。此航线只经过地表与空域。地下场景见本页的矿厅与暗河记录。
+- Linux Chromium 模拟触屏，每 15 个物理步采集 1 张原始游戏画面，按 24 帧每秒播放。游戏画面未裁切，画面外附带时间和读数。这些数据不能推算手机帧率。[航线 CSV](logs/tour-r23p5.csv) · [逐帧 CSV](logs/recording-r23p5.csv) · [视频解码核验](logs/video-tour-r23p5.txt) · [GitHub 回下载](logs/download-tour-r23p5.txt)
 
 ### 触屏、缆车和水线
 
@@ -157,7 +170,7 @@ node checks/c03-liyue-r23/gallery.mjs vertical v03-shots/lift v03-shots/vertical
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 OUT=v03-shots/entry node tests/c03-field.mjs
 node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.5
 WS_NAV_TIMEOUT=300000 TOUR=1 OUT=v03-shots/tour node tests/c03-field.mjs
-node checks/c03-liyue-r23/plot.mjs v03-shots/tour/tour.csv v03-shots/tour.svg
+node checks/c03-liyue-r23/plot.mjs v03-shots/tour/tour.csv v03-shots/tour.svg R23.5
 node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.5
 WS_NAV_TIMEOUT=300000 SPOTS=1 DEVICES=1 ALTITUDE=1 OUT=v03-shots/altitude node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs
@@ -177,6 +190,9 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 ## 录像与离线包复测
 
 ```sh
+WS_NAV_TIMEOUT=300000 TOUR=1 TIMELAPSE=1 OUT=v03-shots/circuit-film node tests/c03-field.mjs
+node checks/c03-liyue-r23/encode-tour.mjs v03-shots/circuit-film v03-shots/tour.mp4 R23.5
+node checks/c03-liyue-r23/gallery.mjs tour v03-shots/circuit-film v03-shots/tour.jpg R23.5
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
 node checks/c03-liyue-r23/gallery.mjs lake v03-shots/lake v03-shots/lake.jpg R23.5
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs

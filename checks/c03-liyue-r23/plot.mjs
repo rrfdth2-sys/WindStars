@@ -1,9 +1,10 @@
-// node checks/c03-liyue-r23/plot.mjs <tour.csv> <tour.svg>
+// node checks/c03-liyue-r23/plot.mjs <tour.csv> <tour.svg> [revision]
 // All plotted values come from the actual world test. No invented terrain.
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const [input, output] = process.argv.slice(2);
+const [input, output, revision = "R23.3"] = process.argv.slice(2);
+assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(revision));
 const [header, ...lines] = readFileSync(input, "utf8").trim().split(/\r?\n/);
 assert.equal(header, "tick,x,y,z,wing,stamina,mode");
 const samples = lines.map((line) => {
@@ -241,7 +242,7 @@ text(
   17,
   sub,
 );
-text(1209, 715, "R23.3   /   Web 触屏模拟", 17, colors.powered, "end", 600);
+text(1209, 715, revision + "   /   Web 触屏模拟", 17, colors.powered, "end", 600);
 svg.push("</g></svg>");
 writeFileSync(output, svg.join("\n") + "\n");
 console.log(
