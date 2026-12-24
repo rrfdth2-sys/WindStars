@@ -1,0 +1,198 @@
+diff --git a/tests/m02-r20-summon-native.local.mjs b/tests/m02-r20-summon-native.local.mjs
+index c13659137426b7c361b1b6df72894cf211c90a17..efae4b82e1b4517f93d174563b0e4b4a15aea69c 100644
+--- a/tests/m02-r20-summon-native.local.mjs
++++ b/tests/m02-r20-summon-native.local.mjs
+@@ -9,6 +9,7 @@ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ const [root,output]=process.argv.slice(2);
+ assert(root&&output,"Usage: node tests/m02-r20-summon-native.local.mjs WEB NEW_RECEIPT");
++const cabinYard=output==="--cabin-mine"||output==="--cabin-mine-before";
+ const web=resolve(root);
+ process.env.GOMAXPROCS="1";
+ const files=readdirSync(join(web,"assets"));
+@@ -28,11 +29,17 @@ const hook=registerHooks({load(url,context,next){
+  const code=Buffer.from(r.source).toString("utf8");
+  const pattern=/\b[\w$]+\(\)\.catch\([\w$]+\);(?=export\{)/g;
+  assert.equal(code.match(pattern)?.length,1);
+- omitted++;return {...r,source:code.replace(pattern,"")};
++ let extra="";
++ if(cabinYard){
++   const p=code.indexOf("M02 shaft has no sole physical owner");
++   const binding=[...code.slice(0,p).matchAll(/class ([\w$]+)\{/g)].at(-1);
++   assert(p>0&&binding);extra="\nexport {"+binding[1]+" as Physics};";
++ }
++ omitted++;return {...r,source:code.replace(pattern,"")+extra};
+ }});
+ const yardSafety=["--recall-before","--recall","--loss","--moving-cancel"].includes(output);
+ const disk= new Map();
+-if(yardSafety){
++if(yardSafety||cabinYard){
+  const slot="windstars.save.2";
+  for(const [i,key] of ["wind-stars-v1",slot,"windstars.backup.pre2","windstars.backup.import",
+    "windstars.u01-g-copy-v2."+slot,"windstars.u01-g-ridge-link-copy-v2."+slot].entries())
+@@ -49,6 +56,9 @@ class Node extends EventTarget{
+  appendChild(n){this.append(n)}
+  remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(x=>x!==this);}
+  removeAttribute(k){if(k==="style")this.style={};}
++ attrs={};
++ setAttribute(k,v){this.attrs[k]=String(v)}
++ click(){assert(!this.disabled&&!this.hidden,this.name+" "+this.textContent);return this.onclick?.()}
+  set innerHTML(s){this.insertAdjacentHTML("beforeend",s);}
+  insertAdjacentHTML(where,s){
+   assert.equal(where,"beforeend");
+@@ -113,6 +123,10 @@ async function capFixture(){
+  }finally{world.free();delete globalThis.r20Rapier;await v.close();}
+ }
+ const cap=await capFixture();
++if(cabinYard){
++ const {Physics}=await import(main),{yardCameraTrial}=await import("./m02-r20-cabin-yard.local.mjs");
++ await yardCameraTrial({yard,Physics,cap,receipt,mode:output,initialDisk,disk,R,omitted});
++}else{
+ 
+ const canvas=new Node("world"),scene=new T.Scene(),world=new R.World({x:0,y:-9.81,z:0});
+ world.timestep=1/60;
+@@ -298,3 +312,4 @@ write(output,JSON.stringify(evidence,null,2)+"\n",{flag:"wx"});
+ console.log(evidence.status,evidence.frames,evidence.traceSHA256,JSON.stringify(V));
+ assert(smooth,"wheel phase diverged from this step's travel");
+ }
++}
+diff --git a/tests/m02-r20-cabin-yard.local.mjs b/tests/m02-r20-cabin-yard.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5675f6fc853ddd48a08ae397d163636a50e26d10
+--- /dev/null
++++ b/tests/m02-r20-cabin-yard.local.mjs
+@@ -0,0 +1,134 @@
++// Full compiled yard mount, including the existing buttons and rider callbacks.
++// Seed exactly one start on the original station platform. Walk each next step.
++import assert from "node:assert/strict";
++import * as T from "three";
++import {followProbe,nearPoints} from "./m02-r20-cabin-eye.local.mjs";
++
++export async function yardCameraTrial({yard,Physics,cap,receipt,mode,initialDisk,disk,R,omitted}){
++ const phys=new Physics(),world=phys.world,scene=new T.Scene(),canvas=document.createElement("canvas");
++ const V=T.Vector3,p=new V(),game={p,prev:p.clone(),v:new V(),time:0};
++ const notices=[],saveTargets=[],dt=1/60;
++ let state,foreign=false,available=true;
++ const stats={frames:0,insideFrames:0,seatFrames:0,standingFrames:0,corners:0,minWallM:Infinity,
++  maxEyeStepM:0,maxFootStepM:0,maxAngleError:0,nearRestored:0,walkedM:0,seatTicks:0,releases:0,clears:0};
++ assert(receipt.source.cabinView?.enabled&&receipt.source.guardedLanding?.enabled);
++ const host={scene,canvas,phys,game,hero:{},toast:t=>notices.push(t),busy:()=>foreign,uiAvailable:()=>available,
++   save(){saveTargets.push(state.yardTransferSaveTarget()?.toArray()??null);},
++   clearFootInput(){stats.clears++;},
++   seatedPhysics(q,t){stats.seatTicks++;phys.tickSeatedRail(q,t)},
++   releasePhysics(q){stats.releases++;phys.finishSeatedRail(q)}};
++ document.body.append(canvas);
++ assert.throws(()=>yard.mount(host),/Original closed shaft receiver not mounted/);
++ canvas.dataset.m02TideShaft=JSON.stringify(cap);
++ state=yard.mount(host);
++ const panel=document.body.children.find(n=>n.id==="m02-unified-yard-controls");
++ const buttons=Object.fromEntries(panel.querySelectorAll("button").map(n=>[n.dataset.yard,n]));
++ const read=()=>JSON.parse(canvas.dataset.m02UnifiedYard);
++ const camera=state.cabinCamera;
++ const {sample,hash}=await followProbe({phys,p,rail:{mounted:state.busy,cabinCamera:camera},cabin:true});
++ assert(camera&&!camera.active());
++ state.tick(dt);world.step();
++ const base=read(),vehicle=world.getRigidBody(base.dock.serial),id=phys.capsule.handle;
++ const model=scene.getObjectByName("yard.mine.body"),capsule=phys.capsule;
++ assert(model&&base.receiver.closed&&!base.receiver.authority);
++ p.fromArray(base.originalStation);p.y+=.015;game.prev.copy(p);
++ phys.stream(p);world.updateSceneQueries();assert(phys.canStand(p));phys.finishSeatedRail(p);
++ const home=p.clone(),v=q=>new V(q.x,q.y,q.z);
++ let lastEye=null,wasInside=false,dockAt=null,sill=null;
++ const check=()=>{
++   const q=read();assert.deepEqual(q.passenger,base.passenger);assert.deepEqual(q.receiver,base.receiver);
++   assert(phys.capsule.handle===id&&q.dock.serial===base.dock.serial&&q.mine.id===base.mine.id&&!q.routeGrant);
++   assert(q.receiver.bufferEnabled&&q.receiver.bufferSolid&&!q.receiver.donorMounted);
++   const before=JSON.stringify([p.toArray(),state.busy(),capsule.isEnabled(),vehicle.translation(),vehicle.rotation(),q.v,q.s]);
++   const i=stats.frames++,yaw=i*.07,pitch=Math.sin(i*.045)*1.3,inside=camera.active();
++   const lens=sample(yaw,pitch,inside&&i%3===0?8:i%2?9/19.5:16/9);
++   if(inside){
++     assert(sill&&dockAt&&q.dock.open&&q.v===0&&q.dock.bodyFixed&&vehicle.bodyType()===R.RigidBodyType.Fixed);
++     assert(!lens.layers.isEnabled(1)&&model.position.distanceTo(dockAt)<.0001);
++     const points=nearPoints(lens).map(pt=>model.worldToLocal(pt)),eye=points[0];
++     const gap=Math.min(...points.flatMap(pt=>[1.11-Math.abs(pt.x),.55-Math.abs(pt.z),pt.y-model.worldToLocal(sill.clone()).y]));
++     assert(gap>0,JSON.stringify({gap,i,eye}));
++     const forward=new V(Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
++     stats.maxAngleError=Math.max(stats.maxAngleError,1-lens.getWorldDirection(new V()).dot(forward));
++     stats.minWallM=Math.min(stats.minWallM,gap);
++     if(lastEye)stats.maxEyeStepM=Math.max(stats.maxEyeStepM,lastEye.distanceTo(eye));
++     lastEye=eye.clone();stats.corners+=points.length-1;stats.insideFrames++;
++     if(state.busy())stats.seatFrames++;else stats.standingFrames++;
++   }else{
++     if(wasInside){assert.equal(lens.near,.07);stats.nearRestored++;}
++     lastEye=null;
++   }
++   wasInside=inside;
++   assert(!panel.querySelectorAll("button").some(b=>b.dataset.yard==="vista"),"A mine bucket has no coach window");
++   assert.equal(JSON.stringify([p.toArray(),state.busy(),capsule.isEnabled(),vehicle.translation(),vehicle.rotation(),q.v,q.s]),before);
++   return q;
++ };
++ const step=(dir=new V())=>{
++   const old=p.clone();game.prev.copy(p);game.time+=dt;
++   const held=state.tick(dt);
++   if(!held){
++     game.v.set(dir.x,Math.max(-4,game.v.y-9.81*dt),dir.z);
++     phys.move(p,game.v,game.time);
++   }
++   const d=p.distanceTo(old);stats.maxFootStepM=Math.max(stats.maxFootStepM,d);
++   if(!held)stats.walkedM+=d;
++   assert(d<.085&&capsule.isEnabled()!==state.busy(),"Single capsule and rider "+JSON.stringify({d,feet:p,busy:state.busy(),enabled:capsule.isEnabled()}));
++   return check();
++ };
++ const click=name=>{assert(!panel.hidden&&!buttons[name].disabled,name+" disabled");buttons[name].click();};
++ const wait=(predicate,limit)=>{
++   for(let n=1;n<=limit;n++){const q=step();if(predicate(q))return n;}
++   throw Error("Timed out "+JSON.stringify(read().dock));
++ };
++ const walk=target=>{
++   for(let i=0;i<380;i++){
++     const delta=target.clone().sub(p).setY(0);
++     if(delta.length()<.021&&phys.grounded){step();return;}
++     step(delta.normalize().multiplyScalar(.74));
++   }
++   throw Error("Walk failed "+JSON.stringify({target,feet:p,dock:read().dock}));
++ };
++ step();assert(read().grounded&&!panel.hidden);
++ click("call");stats.arrivalSteps=wait(q=>q.status==="rider-confirmation"&&q.v===0&&!q.mine.moving,1100);
++ assert(p.distanceTo(home)<.03);click("deploy");
++ wait(q=>q.dock.open&&q.dock.bodyFixed&&q.dock.physicalPlate,12);
++ const q=read(),edge=new V(...q.dock.edge),bench=q.dock.bench;
++ assert(bench.benchSupported&&bench.standSupported&&bench.torsoClear&&bench.standingClear);
++ sill=new V(...q.dock.sill);dockAt=v(vehicle.translation());
++ const toward=sill.clone().sub(edge).setY(0).normalize(),outside=edge.clone().addScaledVector(toward,-.44);
++ const threshold=sill.clone().addScaledVector(toward,.4),stand=new V(...bench.stand);
++ walk(outside);assert(!camera.active());walk(threshold);assert(camera.active()&&read().dock.cabinFooting);
++ click("retract");step();assert(read().dock.open&&read().dock.blockedRetraction===1);
++ walk(stand);
++ const aisle=stand.clone().addScaledVector(new V(1,0,0).applyQuaternion(vehicle.rotation()),.64);
++ walk(aisle);assert(camera.active());const far=p.clone();
++ buttons.sit.onclick();step();assert(!state.busy()&&capsule.isEnabled());
++ walk(stand);stats.aisleM=p.distanceTo(far);assert(stats.aisleM>.56);
++ foreign=true;buttons.sit.onclick();assert(!state.busy()&&!camera.active());foreign=false;
++ available=false;buttons.sit.onclick();assert(!state.busy());available=true;
++ click("sit");assert(state.busy()&&!capsule.isEnabled());
++ wait(s=>s.dock.seat.phase==="seated",40);assert(camera.active());
++ buttons.call.onclick();buttons.park.onclick();buttons.retract.onclick();buttons.sit.onclick();
++ for(let i=0;i<30;i++){const a=step();assert(a.v===0&&a.dock.open&&a.dock.seat.phase==="seated");}
++ assert.equal(stats.clears,1);click("stand");wait(s=>!state.busy()&&s.dock.seat.phase==="walk",40);
++ assert(phys.grounded&&capsule.isEnabled()&&camera.active());walk(threshold);walk(outside);
++ assert(!camera.active()&&read().grounded&&read().dock.open);
++ click("retract");step();
++ assert(read().dock.open&&read().dock.blockedRetraction===2,"Still within sloped ramp clearance");
++ stats.protectedRetractions=read().dock.blockedRetraction;
++ walk(home);assert(!camera.active()&&read().grounded);
++ click("retract");wait(s=>!s.dock.open&&!s.dock.bodyFixed,12);
++ assert(!camera.active()&&state.yardTransferSaveTarget()===undefined);
++ assert(stats.standingFrames>100&&stats.seatFrames>65&&stats.nearRestored===1&&stats.maxAngleError<1e-10,JSON.stringify(stats));
++ const before=mode==="--cabin-mine-before";
++ assert((before?stats.maxEyeStepM>=.085:stats.maxEyeStepM<.085)&&stats.releases===1&&stats.clears===2,JSON.stringify(stats));
++ assert(saveTargets.length===2&&saveTargets.every(t=>t&&home.distanceTo(new V(...t))<.001));
++ assert.equal(initialDisk.size,6);assert.deepEqual(disk,initialDisk);
++ assert(v(vehicle.translation()).distanceTo(dockAt)<.001);
++ console.log(JSON.stringify({status:"PASS",observation:before?"REPRODUCED viewport-dependent eye movement":"stable interior",mode,entry:"compiled prepareUnifiedYard / mount / native buttons + Physics",build:receipt.result,
++   omittedWebGLBoot:omitted,sourceFollowSHA256:hash,stats,receiver:read().receiver,unmovedPassenger:true,openBucketNoVista:true,
++   safeSaveTargets:saveTargets.length,unchangedSyntheticKeys:disk.size,notices,routeGrant:false,
++   scope:"Measured original cap in a separate world. Real streamed terrain and one player capsule. No renderer or real saves.",
++   edge:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"}));
++ world.free();
++}

@@ -1,0 +1,73 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-vista",
+        "--cabin-mine-before"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "observation": "REPRODUCED viewport-dependent eye movement",
+        "mode": "--cabin-mine-before",
+        "entry": "compiled prepareUnifiedYard / mount / native buttons + Physics",
+        "build": {
+          "files": 93,
+          "bytes": 27966202,
+          "sha256": "b2a9803863a748a62c1e5738e7c0444ad47a04ddd5d619fe878404aa833ef66f"
+        },
+        "omittedWebGLBoot": 1,
+        "sourceFollowSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+        "stats": {
+          "frames": 1347,
+          "insideFrames": 297,
+          "seatFrames": 82,
+          "standingFrames": 215,
+          "corners": 1188,
+          "minWallM": 0.03207229697712255,
+          "maxEyeStepM": 0.1002537639729792,
+          "maxFootStepM": 0.04152784477452441,
+          "maxAngleError": 2.220446049250313e-16,
+          "nearRestored": 1,
+          "walkedM": 6.789276067866021,
+          "seatTicks": 82,
+          "releases": 1,
+          "clears": 2,
+          "arrivalSteps": 692,
+          "aisleM": 0.6040988729432974,
+          "protectedRetractions": 2
+        },
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "unmovedPassenger": true,
+        "openBucketNoVista": true,
+        "safeSaveTargets": 2,
+        "unchangedSyntheticKeys": 6,
+        "notices": [
+          "踏板或车厢里有人，不能收起",
+          "请走到坐板旁的平整车内地面",
+          "请走到坐板旁的平整车内地面",
+          "请走到坐板旁的平整车内地面",
+          "请站到换乘站台的安全位置",
+          "请站到换乘站台的安全位置",
+          "请走到坐板旁的平整车内地面",
+          "踏板或车厢里有人，不能收起"
+        ],
+        "routeGrant": false,
+        "scope": "Measured original cap in a separate world. Real streamed terrain and one player capsule. No renderer or real saves.",
+        "edge": "NOT RUN",
+        "webTouch": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}
