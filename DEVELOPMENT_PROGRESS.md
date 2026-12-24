@@ -916,3 +916,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 在原 follow 路径内为全图室内飞行加入向上探测与跟随点下移，斜顶处沿原方向平滑降低视角并再次测距。没有改控制器、地图、翼力、碰撞、交通或存档。[相同操作对照](checks/c03-liyue-r23/mine-r23p5.jpg)。
 - [230 步复查](checks/c03-liyue-r23/logs/roof-comparison-r23p5.txt)中隐藏从 73 步降为 0 步。中间版本出现过 34.44° 单步跳变，平滑处理后为 3.94°。[实景复核](checks/c03-liyue-r23/logs/arrivals-r23p5.txt)也没有人物消失或眼睛出画。124.16 米坠剑时剑尖先触地，14 步后靴底落地。
 - R23.5 构建、协议和存档回归通过，独立 APK 与 Web 的 35 个内置文件一致。缓存 705f652150d8a8e9。恢复入口 tests/c03-field-altitude.mjs、tests/c03-apk-boot.mjs。继续断网复查、全图绕飞和原版回归，未测 Android 真机。
+
+### C03 R23.5 · 体验包与回下载
+- 源码 7a4137b，制品 e9a1fc1。[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e9a1fc167ecb3621f00f4dfc9150029174dca748/WindStars-Explore-R23.5.apk)与 [Web 包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e9a1fc167ecb3621f00f4dfc9150029174dca748/WindStars-Explore-R23.5.zip)已分别回下载，与原件逐字节相同。见[结果](checks/c03-liyue-r23/logs/downloads-r23p5.txt)。
+- 包名 art.windstars.explore.r23p5，版本 0.4.0-R23.5（24）。使用临时测试签名，不覆盖旧版本，不读取正式存档。Android 8 以上且系统 WebView 支持 WebGL 2。未接真机。继续检查断网重载、全图绕飞和交通回归，入口见 checks/c03-liyue-r23/README.md。

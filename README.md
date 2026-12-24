@@ -20,9 +20,9 @@
 
 ## C03 · 角色运动独立测试分支
 
-[全图探索 R23.4 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.apk) · [操作、实录与复测](checks/c03-liyue-r23/README.md) · [风之翼改前改后](checks/c03-liyue-r23/flight-detail.jpg)
+[全图探索 R23.5 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e9a1fc167ecb3621f00f4dfc9150029174dca748/WindStars-Explore-R23.5.apk) · [操作、实录与复测](checks/c03-liyue-r23/README.md) · [风之翼改前改后](checks/c03-liyue-r23/flight-detail.jpg) · [四处起飞视角](checks/c03-liyue-r23/framing-r23p5.jpg) · [矿厅贴顶飞行](checks/c03-liyue-r23/mine-r23p5.jpg)
 
-本分支的 R23.4 从风语草原进入 B24 五层世界。可直接往返地下与空岛，或通过右上角「试验」选择 16 个起点。试验包有单独的应用标识和存档，不会替换正式版。
+本分支的 R23.5 从风语草原进入 B24 五层世界。可直接往返地下与空岛，或通过右上角「试验」选择 16 个起点。试验包有单独的应用标识和存档，不会替换正式版。
 
 [动作与物理参数、安装和复验](docs/C03.md) · [18 组游戏原帧对比](checks/c03/compare.md) · [动作测试记录](checks/c03/complete.txt)
 
