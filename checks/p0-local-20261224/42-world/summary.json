@@ -1,0 +1,221 @@
+{
+  "stage": "P0-42",
+  "verdict": "HOLD",
+  "runtimeChanges": [],
+  "source": "cd3493a4c88391a7447db63a2312fa5677f4fda22235ba10dc61b4d8349a4884",
+  "method": "Existing walking windows from the rAF preceding the first movement key through the final release. Cumulative CPU wall counters. Only the historical P0-33 observations time rail independently. No cross-build subtraction.",
+  "scope": "Motion includes native physics. Do not add it twice. Residual covers all other simulation work including essential actions. It is not an estimate of recoverable time. Logged positions are rAF samples, not a per-step trace.",
+  "baseline": [
+    {
+      "file": "35-water/web-opt-meadow.json",
+      "site": "meadow",
+      "historical": false,
+      "build": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "stepRange": [
+        654,
+        1068
+      ],
+      "intervals": 69,
+      "steps": 414,
+      "msPerFrame": {
+        "frame": 124.099,
+        "sim": 66.729,
+        "physicalMove": 51.004,
+        "nativeInsideMove": 40.167,
+        "rail": null,
+        "residual": 15.725,
+        "residualP50": 15.2,
+        "residualP95": 18.1
+      },
+      "residualPct": {
+        "frame": 12.671,
+        "sim": 23.565
+      },
+      "residualMsPerStep": 2.621,
+      "residualIncludesRail": true,
+      "q1FishAtRecordedPositions": {
+        "samples": 70,
+        "nearestM": 66.573,
+        "within31m": 0,
+        "mostGroupsWithin31m": 0
+      }
+    },
+    {
+      "file": "35-water/web-opt-tide.json",
+      "site": "tide",
+      "historical": false,
+      "build": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "stepRange": [
+        133,
+        343
+      ],
+      "intervals": 45,
+      "steps": 210,
+      "msPerFrame": {
+        "frame": 78.78,
+        "sim": 59.929,
+        "physicalMove": 43.571,
+        "nativeInsideMove": 34.676,
+        "rail": null,
+        "residual": 16.358,
+        "residualP50": 16.3,
+        "residualP95": 25.6
+      },
+      "residualPct": {
+        "frame": 20.764,
+        "sim": 27.295
+      },
+      "residualMsPerStep": 3.505,
+      "residualIncludesRail": true,
+      "q1FishAtRecordedPositions": {
+        "samples": 46,
+        "nearestM": 17.352,
+        "within31m": 46,
+        "mostGroupsWithin31m": 3
+      }
+    },
+    {
+      "file": "38-draw/web-query-meadow.json",
+      "site": "meadow",
+      "historical": false,
+      "build": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "stepRange": [
+        701,
+        1097
+      ],
+      "intervals": 66,
+      "steps": 396,
+      "msPerFrame": {
+        "frame": 130.342,
+        "sim": 70.967,
+        "physicalMove": 53.986,
+        "nativeInsideMove": 42.765,
+        "rail": null,
+        "residual": 16.98,
+        "residualP50": 15.9,
+        "residualP95": 24.3
+      },
+      "residualPct": {
+        "frame": 13.027,
+        "sim": 23.927
+      },
+      "residualMsPerStep": 2.83,
+      "residualIncludesRail": true,
+      "q1FishAtRecordedPositions": {
+        "samples": 67,
+        "nearestM": 66.57,
+        "within31m": 0,
+        "mostGroupsWithin31m": 0
+      }
+    },
+    {
+      "file": "41-main/web-query-meadow.json",
+      "site": "meadow",
+      "historical": false,
+      "build": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "stepRange": [
+        759,
+        1160
+      ],
+      "intervals": 67,
+      "steps": 401,
+      "msPerFrame": {
+        "frame": 105.6,
+        "sim": 57.891,
+        "physicalMove": 43.804,
+        "nativeInsideMove": 34.31,
+        "rail": null,
+        "residual": 14.087,
+        "residualP50": 13.8,
+        "residualP95": 15.9
+      },
+      "residualPct": {
+        "frame": 13.34,
+        "sim": 24.333
+      },
+      "residualMsPerStep": 2.354,
+      "residualIncludesRail": true,
+      "q1FishAtRecordedPositions": {
+        "samples": 68,
+        "nearestM": 66.576,
+        "within31m": 0,
+        "mostGroupsWithin31m": 0
+      }
+    }
+  ],
+  "historicalOnly": [
+    {
+      "file": "33-fixed/web-opt-meadow.json",
+      "site": "meadow",
+      "historical": true,
+      "build": "5f4fd0ff364faa4d67f589b5e9a564709ea9777cfea21042e387250cf78607c0",
+      "stepRange": [
+        132,
+        498
+      ],
+      "intervals": 61,
+      "steps": 366,
+      "msPerFrame": {
+        "frame": 141.566,
+        "sim": 79.446,
+        "physicalMove": 62.759,
+        "nativeInsideMove": 51.202,
+        "rail": 15.733,
+        "residual": 0.954,
+        "residualP50": 0.9,
+        "residualP95": 1.3
+      },
+      "residualPct": {
+        "frame": 0.674,
+        "sim": 1.201
+      },
+      "residualMsPerStep": 0.159,
+      "residualIncludesRail": false,
+      "q1FishAtRecordedPositions": {
+        "samples": 62,
+        "nearestM": 66.639,
+        "within31m": 0,
+        "mostGroupsWithin31m": 0
+      }
+    },
+    {
+      "file": "33-fixed/web-query-tide.json",
+      "site": "tide",
+      "historical": true,
+      "build": "cf65d8a1d1be10a43c6cd2fedd8c8b0515e3509100a18f5fc6629452b0b55b35",
+      "stepRange": [
+        798,
+        1010
+      ],
+      "intervals": 47,
+      "steps": 212,
+      "msPerFrame": {
+        "frame": 75.483,
+        "sim": 57.164,
+        "physicalMove": 41.711,
+        "nativeInsideMove": 33.655,
+        "rail": 13.926,
+        "residual": 1.528,
+        "residualP50": 1.4,
+        "residualP95": 2.4
+      },
+      "residualPct": {
+        "frame": 2.024,
+        "sim": 2.672
+      },
+      "residualMsPerStep": 0.339,
+      "residualIncludesRail": false,
+      "q1FishAtRecordedPositions": {
+        "samples": 48,
+        "nearestM": 17.3,
+        "within31m": 48,
+        "mostGroupsWithin31m": 3
+      }
+    }
+  ],
+  "notRun": [
+    "new game A/B",
+    "new image or interaction checks",
+    "Android"
+  ]
+}

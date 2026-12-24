@@ -1,0 +1,553 @@
+{
+  "stage": "P0-42",
+  "parent": "66677537fbeac13019829c371d8dd7854f773078",
+  "runtime": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "runtimeChanges": [],
+  "zipSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "inputs": 882,
+  "inputsSHA256": "b49d548bdfd9412e86d9b42b67b2f3cb6672dbdf4637cb975329e2dc6c3c687a",
+  "simulate": {
+    "sameSourceBeforeP33Instrumentation": true,
+    "sha256": "3cd159b8d7d6549c6b91a3b68a68eba5f28b1e8d3d9f8c29d913ba6541d5e9d3",
+    "pre33MainSHA256": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c"
+  },
+  "files": {
+    "main.ts": {
+      "sha256": "36950b6058d89a8f540420da405fed1c08b43b9590c7525d02123579ca4f717b",
+      "sameAsPre33Source": false,
+      "excerpts": [
+        {
+          "start": 1094,
+          "lines": [
+            "    const transported=rail?.tick(dt);",
+            "    // An axis pressed during stand-up must pass through neutral before walking.",
+            "    if (transported && !rail?.busy()) pad.clear();",
+            "    if(!transported)game.tick(dir, run, up || pad.up || !!key(\"Space\"), heading);",
+            "    world.tick(p);",
+            "    m04d?.step(p, !transported && !rail?.busy() && phys.grounded && !game.air &&",
+            "      !game.climb && !game.glide && !game.fly && !game.swim);",
+            "    school.tick(dt,p,quality);",
+            "    if (zone.opened && record(book.data.visits, gateId)) save();",
+            "    if(transported)return;",
+            "    const stop = route.visit(p);"
+          ]
+        },
+        {
+          "start": 1119,
+          "lines": [
+            "    if ((saveAge += dt) > 4) save();",
+            "    landmarks.markers.forEach((m, i) => {",
+            "      if (!open.includes(i) && p.distanceTo(m.position) < 5) {",
+            "        open.push(i);",
+            "        save();",
+            "        chime();",
+            "        toast(\"观景点解锁 · \" + sites[i][0]);",
+            "      }"
+          ]
+        },
+        {
+          "start": 1128,
+          "lines": [
+            "    stars.forEach((m, i) => {",
+            "      if (",
+            "        points[i] &&",
+            "        hypot(p.x - m.position.x, p.z - m.position.z) < 1.8 &&",
+            "        Math.abs(m.position.y - p.y) < 3",
+            "      ) {",
+            "        m.visible = false;",
+            "        points[i] = null;",
+            "        found.push(i);"
+          ]
+        },
+        {
+          "start": 1285,
+          "lines": [
+            "      acc += dt;",
+            "      while (acc >= step) {",
+            "        if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER===\"1\"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF===\"1\")frameMeter!.fixed();",
+            "        simulate(step);",
+            "        acc -= step;",
+            "      }",
+            "    }",
+            "    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER===\"1\"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF===\"1\")frameMeter!.simEnd();"
+          ]
+        },
+        {
+          "start": 1314,
+          "lines": [
+            "    clouds.forEach((m, i) => {",
+            "      m.position.x += dt * 0.9;",
+            "      if (m.position.x > 270) m.position.x -= 540;",
+            "      m.visible = quality > 0 || i % 4 === 0;",
+            "    });",
+            "    for (let { node, pos, range } of details)"
+          ]
+        },
+        {
+          "start": 1330,
+          "lines": [
+            "    meadow04?.update(camera, quality, underground);",
+            "    m04d?.draw(camera, quality, underground, !paused && !lens && !rail?.busy(), dt);"
+          ]
+        },
+        {
+          "start": 1360,
+          "lines": [
+            "    zone.tick(t, dt);",
+            "    court(t);",
+            "    landmarks.animate(t, game.mill > 0 ? dt : 0);"
+          ]
+        },
+        {
+          "start": 1377,
+          "lines": [
+            "    school.draw(camera.position,quality);"
+          ]
+        },
+        {
+          "start": 1403,
+          "lines": [
+            "    ambientDrift.update(camera.position, t, quality, hour,",
+            "      clamp(.45 + p.y / 180), weather !== 2 && !underground && aboveWater && !indoor,"
+          ]
+        }
+      ]
+    },
+    "game.ts": {
+      "sha256": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 989,
+          "lines": [
+            "    const moved = this.phys.move(p, v, this.time, command?.displacement);"
+          ]
+        }
+      ]
+    },
+    "physics.ts": {
+      "sha256": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 288,
+          "lines": [
+            "  move(",
+            "    p: T.Vector3,",
+            "    vel: T.Vector3,",
+            "    time: number,",
+            "    traversalDelta?: { x: number; y: number; z: number },"
+          ]
+        },
+        {
+          "start": 372,
+          "lines": [
+            "    this.world.step();",
+            "    p.copy(this.body.translation());"
+          ]
+        }
+      ]
+    },
+    "world/p0-clock.ts": {
+      "sha256": "0c123a963cda5be5e616927951c9edd1a09cba7e167aac033cd646f632442fdf",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 19,
+          "lines": [
+            "export function install32(canvas:HTMLCanvasElement,phys:any){",
+            " function measure(obj:any,name:string,key:\"motion\"|\"stream\"|\"kinematic\"){",
+            "   const fn=obj[name];if(typeof fn!==\"function\")throw Error(\"missing meter \"+name);",
+            "   obj[name]=function(...args:any[]){",
+            "     const t=performance.now();",
+            "     try{return fn.apply(this,args)}finally{t32[key]+=performance.now()-t;if(key===\"kinematic\")t32.writes++;}",
+            "   };",
+            " }",
+            " measure(phys,\"move\",\"motion\");measure(phys,\"stream\",\"stream\");"
+          ]
+        }
+      ]
+    },
+    "cartography/m02-full-world-perf.local.ts": {
+      "sha256": "9d43167ae76c13b3bd4a606bf06a2897e7b568416ea51f3b8b80e0b5ed91984f",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 45,
+          "lines": [
+            "  simBegin(){sim32=performance.now();if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){t32.sim+=performance.now()-sim32;if(sample)sample.sim=performance.now()-simStart;},renderBegin(){render32=performance.now();if(sample)renderStart=performance.now();},"
+          ]
+        }
+      ]
+    },
+    "world/world.ts": {
+      "sha256": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 448,
+          "lines": [
+            "  tick(p: T.Vector3) {",
+            "    const swimming=!!pool(p);",
+            "    if (this.phys.grounded || swimming)",
+            "      for (const marker of this.markers) {",
+            "        if(marker.id.startsWith(sitePrefix)?!swimming:!this.phys.grounded)continue;",
+            "        if (",
+            "          marker.at.distanceToSquared(p) < 10 &&",
+            "          this.layer(p) === marker.layer &&",
+            "          record(this.save.visits, marker.id)",
+            "        ) {",
+            "          this.persist();",
+            "          this.announce(\"已点亮 · \" + marker.title + \"  \" + marker.layer);",
+            "        }",
+            "      }",
+            "    for (const place of this.structures) {",
+            "      const { point, origin, gem, house } = place;",
+            "      house?.tick(p, step);",
+            "      if (gem.visible) {",
+            "        gem.rotation.y += 0.022;",
+            "        if (!house && p.distanceToSquared(origin) < 3.24)",
+            "          this.collect(place, point.title + \" · 星核已点亮\");",
+            "      }",
+            "    }",
+            "    const place = this.local(p);",
+            "    if (place) {",
+            "      const id = place.point.region.id;",
+            "      const floor =",
+            "        place.house && p.y - place.origin.y >= 3.4 ? \".loft\" : \".entry\";",
+            "      if (record(this.save.visits, id + floor)) this.persist();",
+            "    }"
+          ]
+        }
+      ]
+    },
+    "world/timber.ts": {
+      "sha256": "211448e2e54df200877460331e5ef3cfb02fe0ebcd300a64fe7b9d0e02f4a43e",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 408,
+          "lines": [
+            "  function tick(p: T.Vector3, dt: number) {",
+            "    // Recheck during closing. A player can enter after the initial toggle.",
+            "    if (!opened && progress > 0 && doorwayOccupied(p)) opened = true;",
+            "    const next = T.MathUtils.clamp(progress + (opened ? dt : -dt) * 2.55, 0, 1);",
+            "    if (next !== progress) {",
+            "      progress = next;",
+            "      for (const { s, leaf, collider } of leaves) {",
+            "        leaf.position.x = s * (0.71 + 1.46 * progress);",
+            "        collider?.setTranslation(",
+            "          new V(origin.x + leaf.position.x, origin.y + 1.3, origin.z + 5.42),",
+            "        );",
+            "      }",
+            "      phys?.world.updateSceneQueries();",
+            "    }",
+            "    light.intensity = lit ? 9 : 0;",
+            "    light.position.y = p.y - origin.y >= 3.45 ? 6.18 : 2.5;",
+            "  }"
+          ]
+        }
+      ]
+    },
+    "water/reef.ts": {
+      "sha256": "74b6b1dba6a235b5f57f365b82234f4f0795e407bee06890a9e8f46a8589d970",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 237,
+          "lines": [
+            "  const shoals = (waters.plan.habitats ?? []).map((h) => {",
+            "    const site = stock(waters, h),",
+            "      boids = school(site, phys);"
+          ]
+        },
+        {
+          "start": 311,
+          "lines": [
+            "  function tick(dt: number, p: T.Vector3, q: number) {",
+            "    for (const s of shoals) s.boids.tick(dt, p, q);",
+            "  }",
+            "  function draw(eye: T.Vector3, q: number) {"
+          ]
+        }
+      ]
+    },
+    "water/flock.ts": {
+      "sha256": "5d6cb04a8a9f88a43f266948db24ea4cb0944788009130cb2155efaf01cf7ccc",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 7,
+          "lines": [
+            "export function school(s: Stock, physics: Physics) {",
+            "  const center = new V(...s.h.at);"
+          ]
+        },
+        {
+          "start": 29,
+          "lines": [
+            "  function tick(dt: number, eye: T.Vector3, q: number) {",
+            "    const d = eye.distanceTo(center);",
+            "    if (d > [20, 31, 46, 54][q]) {",
+            "      moving = 0;",
+            "      acc = 0;",
+            "      return;",
+            "    }",
+            "    moving = Math.ceil(fish.length * (d > 18 ? 0.42 : q === 0 ? 0.72 : 1));",
+            "    acc += dt;",
+            "    if (acc < (d > 18 ? 0.125 : 0.05) - 1e-8) return;",
+            "    const h = Math.min(acc, 0.13);",
+            "    acc = 0;",
+            "    time += h;",
+            "    for (let i = 0; i < moving; i++) {"
+          ]
+        },
+        {
+          "start": 48,
+          "lines": [
+            "      for (let j = 0; j < moving; j++) {",
+            "        if (j === i) continue;",
+            "        const b = fish[j],",
+            "          d2 = p.distanceToSquared(b.p);"
+          ]
+        }
+      ]
+    },
+    "cartography/water/network.json": {
+      "sha256": "dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+      "sameAsPre33Source": true,
+      "excerpts": []
+    },
+    "cartography/water/catalog.ts": {
+      "sha256": "ff6961971e4dc6436aaadbab20c1689f60df12f454a3b9e0263e4c322d78089b",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 1,
+          "lines": [
+            "import data from \"./network.json\";",
+            "import { readWater } from \"./schema\";",
+            "export const baseWater = readWater(data);"
+          ]
+        }
+      ]
+    },
+    "cartography/water/map.ts": {
+      "sha256": "ba79e1c2f44cb198b30ff34cd8bbb2b7d9daa91912ef2e348d38934c0978f957",
+      "sameAsPre33Source": true,
+      "excerpts": []
+    },
+    "cartography/water/habitat.ts": {
+      "sha256": "d70fbeed5cfdb2572058fac3f62b039bc64971f397e32271a3f4ea179c9ee7d1",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 90,
+          "lines": [
+            "  return { h, b, luminous, fish, plants };"
+          ]
+        }
+      ]
+    },
+    "cartography/water/field.ts": {
+      "sha256": "44c0c7976d89ecf0280cdb97627d02be49ade826a25b3df7ed816f2d5cb1bdd1",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 337,
+          "lines": [
+            "  return { plan, sample, falls, surface, exterior, ports };"
+          ]
+        }
+      ]
+    },
+    "preview/m04-d/session.ts": {
+      "sha256": "1e509cb707bcc97c203503f7f33aec1becdd76d659daf970bc3ca62637dcf05c",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 48,
+          "lines": [
+            "  function step(p:T.Vector3,groundedWalk:boolean){",
+            "    const delta=p.distanceTo(previous)",
+            "    const good=groundedWalk&&[p.x,p.y,p.z].every(Number.isFinite)",
+            "    const continuous=valid&&good&&delta<=.33",
+            "    continuity=continuous?Math.min(2,continuity+delta):0",
+            "    stationary=continuous&&delta<.032",
+            "    previous.copy(p)",
+            "    valid=good",
+            "    if(!good||!continuous){entered=false;hold=0;last=undefined}",
+            "    const next=good?centers.findIndex((c,i)=>p.distanceToSquared(c)<=stops[i].radius**2):-1",
+            "    if(next!==active){",
+            "      active=next",
+            "      hold=0",
+            "      entered=next>=0&&continuous&&continuity>=.8",
+            "      last=undefined",
+            "      if(!entered)return",
+            "      const site=stops[active]",
+            "      if(world.layer(p)!==site.at.layer||world.identify(p)!==site.at.region){"
+          ]
+        }
+      ]
+    },
+    "preview/m04-d/ridge-tour.ts": {
+      "sha256": "138f1309df0f0c3cfc34cea4ae61ed2c59d98d948f1fda333f8b33b2a94e7c32",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 36,
+          "lines": [
+            "  function witness(p:T.Vector3,onFoot:boolean){",
+            "    if(Math.abs(p.x-station.x)>24||Math.abs(p.z-station.z)>30){",
+            "      if(phase!==\"idle\")cancel()",
+            "      return",
+            "    }",
+            "    const here=d.m02DualActive===expectedOwner&&d.m02Station===raw.station&&Number(d.m02Speed)===0",
+            "    const serial=Number(d.m02RideRevision)"
+          ]
+        },
+        {
+          "start": 82,
+          "lines": [
+            "      const delta=prior.distanceTo(p)",
+            "      if(!Number.isFinite(delta)||delta>.33||layer(p)!==\"L0\")return cancel()",
+            "      prior.copy(p)",
+            "      if(!onFoot)return",
+            "      distance+=delta",
+            "      if(phase===\"back\"||p.distanceTo(checkpoints[index])>(index===checkpoints.length-1?1.18:1.3))return"
+          ]
+        }
+      ]
+    },
+    "exploration/pilgrimage.ts": {
+      "sha256": "2792ec7db2bd9ab066b43eb4ad13a97e389b04dfaa9ca0b54105f1e3d85691df",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 77,
+          "lines": [
+            "    visit(p: Vector3) {",
+            "      // Cheap broad phase before F02 validates region, layer and 3D distance.",
+            "      if (",
+            "        !sites.some(",
+            "          (s) =>",
+            "            Math.abs(s.x - p.x) <= s.radius &&",
+            "            Math.abs(s.z - p.z) <= s.radius &&",
+            "            !seen(s),",
+            "        )",
+            "      )",
+            "        return;",
+            "      const result = discoverNearby(catalog, state, {",
+            "        region: world.identify(p),",
+            "        layer: world.layer(p),",
+            "        xyz: [p.x, p.y, p.z],",
+            "      });",
+            "      if (!result.ok || !result.value.changed) return;",
+            "      state = result.value.state;"
+          ]
+        }
+      ]
+    },
+    "cartography/m02-dual-entry.ts": {
+      "sha256": "ba6960706dde4b1d8cd2a11cb30efecd879e9ae09c3b7b30ad050b3529c9552a",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 40,
+          "lines": [
+            "      return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),",
+            "        ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW===\"1\"?{cabinCamera:dispatch.cabinCamera}:{}),",
+            "        yardTransferSaveTarget:dispatch.yardTransferSaveTarget,",
+            "        board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),",
+            "        draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};"
+          ]
+        }
+      ]
+    },
+    "cartography/m02-unified-yard.local.ts": {
+      "sha256": "3d13427da29759a5b879e2623d618f3f70e2abaa4fc14576cd828c27510cfd22",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 199,
+          "lines": [
+            "  function tick(dt:number){",
+            "   rig.prepareFixed(dt);",
+            "   if(pending){"
+          ]
+        },
+        {
+          "start": 214,
+          "lines": [
+            "   const cmd=plate?{kind:\"door-open\"} as const:desk.step(rig.tick),mine=drives.mine;",
+            "   if(!plate)readyToDock=cmd.kind===\"rider-confirmation\";",
+            "   authorized=cmd.kind===\"run\"&&cmd.vehicle===site.contract.vehicles.mine&&cmd.expiresAtTick===rig.tick;",
+            "   if(cmd.kind===\"request-point\")rig.request(cmd.throat,cmd.side);",
+            "   if(cmd.kind===\"brake-both\"&&mine.target())mine.stop();",
+            "   if(authorized&&cmd.kind===\"run\"&&!mine.target())mine.begin(cmd.to,()=>authorized);",
+            "   if(mine.target())mine.step(dt);",
+            "   if(cmd.kind===\"yard-complete\"&&mine.current().zone===\"mine-store\")storeParking();"
+          ]
+        },
+        {
+          "start": 223,
+          "lines": [
+            "   if(lastVisible!==text){lastVisible=text;status.textContent=text;}",
+            "   ui.hidden=host.busy()||!host.uiAvailable()||host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10;",
+            "   button(\"call\").disabled=guardedCall?!recallFromStore()||!safeFloor():!safeFloor()||!!mine.target()||mine.current().zone!==\"mine-store\";",
+            "   button(\"park\").disabled=!safeFloor()||!!mine.target()||mine.current().zone!==\"platform\"||!!plate;"
+          ]
+        },
+        {
+          "start": 236,
+          "lines": [
+            "   if(import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION===\"1\"&&rig.mineVisual&&!mine.target()){",
+            "     const colliders=host.phys.world.colliders.len(),bodies=host.phys.world.bodies.len(),signature=[q.s,!!plate,colliders,bodies].join(\"/\");",
+            "     if(signature!==lastPresentation){",
+            "       lastPresentation=signature;const state=rig.mineVisual.view();"
+          ]
+        },
+        {
+          "start": 244,
+          "lines": [
+            "   host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,",
+            "    mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:passenger.busy(),routeGrant:false,"
+          ]
+        },
+        {
+          "start": 251,
+          "lines": [
+            "      player:host.game.p.toArray(),grounded:host.phys.grounded,",
+            "      bench:readBench(),...(seatTrial?{seat:passenger.view()}:{}),",
+            "      cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});"
+          ]
+        }
+      ]
+    },
+    "cartography/m02-transfer-native-fixture.ts": {
+      "sha256": "c67ddd84ffa134ac1ba9efff7765fdaa1bcbac7bcec6df6bab15e77decb746bf",
+      "sameAsPre33Source": true,
+      "excerpts": [
+        {
+          "start": 350,
+          "lines": [
+            " function cabinFooting(role:ExchangeRole,feet:T.Vector3,actor:R.Collider){",
+            "   const car=travel[role],cabin=board?.role===role?board.cabin:null;",
+            "   if(!cabin||!car?.stationary||!world.getCollider(actor.handle)||!actor.isEnabled()||actor.isSensor()||",
+            "      !world.getCollider(cabin.hull.handle)||!cabin.hull.isEnabled()||",
+            "      cabin.body.bodyType()!==R.RigidBodyType.Fixed)return false;"
+          ]
+        },
+        {
+          "start": 377,
+          "lines": [
+            " function cabinBenchReadback(role:ExchangeRole,actor:R.Collider){",
+            "   const cab=board?.role===role?board.cabin:null,b=cab?.bench,hull=cab?.hull;",
+            "   const visual=syncCabinVisual(role);",
+            "   if(!b||!hull||!visual||!b.collider.isEnabled())return null;"
+          ]
+        }
+      ]
+    }
+  }
+}
