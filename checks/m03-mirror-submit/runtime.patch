@@ -1,0 +1,77 @@
+diff --git a/src/sky.ts b/src/sky.ts
+index 29925cc1a9b08a89e10839c5fe614dc525f7d846..b314bc8574bfbd7166546c97d12c7326a046deb7 100644
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -7,6 +7,11 @@ import { waters } from "./cartography/water/map";
+ import { shoreMap } from "./render";
+ import * as T from "three";
+ import { sin, cos, clamp, PI } from "./land";
++type MirrorDraw=(renderer:T.WebGLRenderer,eye:T.PerspectiveCamera,target:T.WebGLRenderTarget)=>void;
++let waterDraws:WeakMap<T.Scene,MirrorDraw>|undefined;
++export function bindWaterDraw(scene:T.Scene,draw:MirrorDraw){
++  (waterDraws??=new WeakMap<T.Scene,MirrorDraw>()).set(scene,draw);
++}
+ export const time = { value: 0 },
+   day = { value: 1 },
+   rain = { value: 0 };
+@@ -231,7 +236,9 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
+       sky.position.copy(mirror.position);
+       r.shadowMap.autoUpdate = false;
+       r.setRenderTarget(target);
+-      r.render(scene, mirror);
++      if(import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT==="1"&&waterDraws?.has(scene))
++        waterDraws.get(scene)!(r,mirror,target);
++      else r.render(scene, mirror);
+       r.setRenderTarget(null);
+       r.shadowMap.autoUpdate = true;
+       water.visible = true;
+diff --git a/src/world/m03-static-submit.local.ts b/src/world/m03-static-submit.local.ts
+index 239fd349e76f61279da82e15e01da78397a404ad..f2da7e7e607cc260a1e527057e2b1d80a53dcb25 100644
+--- a/src/world/m03-static-submit.local.ts
++++ b/src/world/m03-static-submit.local.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import { bindWaterDraw } from "../sky";
+ 
+ // Run only inside an already active P0-14 primary pass. The existing
+ // sample test, camera, materials, colliders and original meshes stay authoritative.
+@@ -41,11 +42,12 @@ export function installStaticSubmit(scene:T.Scene,camera:T.PerspectiveCamera,
+   const center=new T.Vector4();
+   const hidden:Box[]=[];
+   const previous=scene.onBeforeRender;
+-  let active=false;
++  let active:boolean|T.WebGLRenderTarget=false;
+   scene.onBeforeRender=function(...args){
+     previous.apply(this,args);
+     const [r,,cam]=args;
+-    if(!active||r!==renderer||cam!==camera||r.getRenderTarget()!==null||r.xr.enabled||
++    if(!active||r!==renderer||cam!==camera||r.getRenderTarget()!==
++       (import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT==="1"&&active!==true?active:null)||r.xr.enabled||
+        scene.overrideMaterial||r.clippingPlanes.length||r.localClippingEnabled||
+        !yard.visible||yard.parent!==scene||yard.renderOrder!==0||!camera.layers.isEnabled(0)||
+        g.morphAttributes.position?.length||g.getAttribute("position").count!==24)return;
+@@ -91,6 +93,24 @@ export function installStaticSubmit(scene:T.Scene,camera:T.PerspectiveCamera,
+       draw.visible=true;
+     }
+   };
++  // The existing mirror is a separate, synchronous render before the primary pass.
++  // Scope the pool to its exact camera and target, without the main pixel test.
++  if(import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT==="1"){
++    const primary=camera;
++    bindWaterDraw(scene,(r,eye,target)=>{
++      if(active||r!==renderer||eye===primary||r.getRenderTarget()!==target||r.shadowMap.autoUpdate){
++        r.render(scene,eye);return;
++      }
++      camera=eye;active=target;
++      try{r.render(scene,eye)}
++      finally{
++        active=false;camera=primary;
++        for(const mesh of hidden)mesh.visible=true;
++        hidden.length=0;
++        for(const {draw} of batches){draw.visible=false;draw.count=0}
++      }
++    });
++  }
+   return function submit(){
+     active=true;
+     try{renderSampled()}

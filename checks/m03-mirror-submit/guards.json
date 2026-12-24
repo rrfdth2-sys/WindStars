@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Three.js fixture, real pool and sky dispatch, no WebGL",
+  "outcomes": [
+    {
+      "enabled": false,
+      "draws": 7,
+      "primaryCalls": 2,
+      "pools": 1,
+      "passes": [
+        "mirror",
+        "exception",
+        "shadow refresh",
+        "wrong target",
+        "primary",
+        "mirror moved",
+        "primary restored"
+      ]
+    },
+    {
+      "enabled": true,
+      "draws": 7,
+      "primaryCalls": 2,
+      "pools": 1,
+      "passes": [
+        "mirror",
+        "exception",
+        "shadow refresh",
+        "wrong target",
+        "primary",
+        "mirror moved",
+        "primary restored"
+      ]
+    }
+  ]
+}
