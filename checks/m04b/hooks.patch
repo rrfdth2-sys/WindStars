@@ -1,0 +1,19 @@
+--- a/tools/forge.mjs
++++ b/tools/forge.mjs
+@@ -11,4 +11,5 @@
+ const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
+ const help = `npm run forge -- <command>
++  mine-relief districts.json recipe.json fresh-output.json   bound G04 wall relief, no terrain writes
+   inspect                           current immutable base survey
+   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
+@@ -43,4 +44,10 @@
+     console.log(help);
+     return;
++  }
++  if (command === "mine-relief") {
++    if (args.length !== 3) throw Error(help);
++    const {forgeRelief}=await import("./m04b-forge.mjs");
++    const plan=await forgeRelief(args[0],args[1]);
++    output(args[2],plan);print(plan);return;
+   }
+   if (command === "cottage") {

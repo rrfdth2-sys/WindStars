@@ -1,0 +1,65 @@
+{
+  "schema": "windstars.forge.m04b.wall.1",
+  "world": "windstars",
+  "district": "windstars-underground-review",
+  "sites": [
+    {
+      "template": "natural_cave",
+      "prefix": "mica-brow",
+      "center": [
+        -111.85,
+        -9.7,
+        -99.8
+      ],
+      "layer": "L-1",
+      "target": "prism-atrium",
+      "scale": 1.04,
+      "density": 1,
+      "seed": 48151,
+      "terrainRelief": {
+        "amplitude": 1.26
+      },
+      "roadClearance": {
+        "width": 2.2,
+        "margin": 1
+      },
+      "assetMix": {
+        "rocks": [
+          "Rock_Medium_3"
+        ],
+        "accents": [
+          "kaykit:dungeon:torch_mounted"
+        ]
+      }
+    },
+    {
+      "template": "mine_corridor",
+      "prefix": "copper-slit",
+      "center": [
+        -89.2,
+        -9.7,
+        -100.94
+      ],
+      "layer": "L-1",
+      "target": "miners-loop",
+      "scale": 0.56,
+      "density": 0.76,
+      "seed": 20693,
+      "terrainRelief": {
+        "amplitude": 0.72
+      },
+      "roadClearance": {
+        "width": 1.6,
+        "margin": 1
+      },
+      "assetMix": {
+        "structures": [
+          "kaykit:dungeon:torch_mounted"
+        ],
+        "props": [
+          "kaykit:resource-bits:Copper_Nugget_Large"
+        ]
+      }
+    }
+  ]
+}
