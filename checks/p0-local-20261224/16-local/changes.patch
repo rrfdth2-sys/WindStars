@@ -1,0 +1,710 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..73c9b812045ac8f235a1e0ade7bc2ef9dccce92e
+--- /dev/null
++++ b/src/world/local-index.ts
+@@ -0,0 +1,172 @@
++// Opt-in only, pinned to the private Rapier 0.17.3 owner in sealed-cells.
++// Preserve a full native QBVH, including the original cold solids. The tree
++// supplies candidates only. Rapier always tests against the live shapes.
++// A changed leaf can be missed if its *new* bounds meet a request outside
++// its old bounds. Index the entire displacement in 3D, and synchronously
++// materialize the full native tree before any such request. Never substitute
++// a JS contact, remove a candidate, change a filter or run a second solver.
++import type R from "@dimforge/rapier3d-compat";
++import type {Physics} from "../physics";
++
++type V = [number, number, number];
++type Bounds = {min: V; max: V};
++type Mover = {c: R.Collider; radius: number};
++type Leaf = Bounds & {i: number};
++type Host = Record<string, any>;
++
++export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
++    moving: Mover[], enabled: () => boolean,
++    envelope: (name: string, a: any[]) => Bounds | null) {
++  const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
++  const rebuild = qp.update, solve = pp.step;
++  const cset = w.colliders.raw, bset = w.bodies.raw;
++  if (!Object.isExtensible(cset) || !Object.isExtensible(bset) ||
++      !Object.isExtensible(qp) || !Object.isExtensible(pp) ||
++      moving.some(m => !Number.isFinite(m.radius) || m.radius <= 0)) return;
++  const stats = {steps:0, deferred:0, stepBuilds:0, explicit:0, demand:0, reads:0,
++    maxChanges:0, maxCells:0, maxAge:0, interior:0, why:{} as Record<string,number>};
++  let age = 0, due = false, invalid = false, rebuilding = false;
++  const old = new Float64Array(moving.length * 7);
++  const grid = new Map<number, Leaf[]>();
++  const causes = (key:string) => stats.why[key]=(stats.why[key]??0)+1;
++  const key = (x:number,y:number,z:number) => (x*4096+y)*4096+z;
++  // Sentinels reject huge/invalid sweeps. One extra cell on a boundary is
++  // intentional. A rejected bound always requests the complete native tree.
++  function visit(box: Bounds, f: (k:number)=>boolean) {
++    const a=Math.floor(box.min[0]/16), b=Math.floor(box.min[1]/16), c=Math.floor(box.min[2]/16);
++    const A=Math.floor(box.max[0]/16), B=Math.floor(box.max[1]/16), C=Math.floor(box.max[2]/16);
++    if (!(a>=-2048 && b>=-2048 && c>=-2048 && A<2048 && B<2048 && C<2048 &&
++        a<=A && b<=B && c<=C && (A-a+1)*(B-b+1)*(C-c+1)<=256)) return false;
++    for(let x=a;x<=A;x++)for(let y=b;y<=B;y++)for(let z=c;z<=C;z++)
++      if(!f(key(x,y,z)))return false;
++    return true;
++  }
++  function poses(save:boolean) {
++    grid.clear();
++    let changes=0;
++    for(let i=0;i<moving.length;i++){
++      const {c,radius}=moving[i], j=i*7, p=c.translation(), q=c.rotation();
++      if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return false;
++      if(save){
++        old[j]=p.x;old[j+1]=p.y;old[j+2]=p.z;
++        old[j+3]=q.x;old[j+4]=q.y;old[j+5]=q.z;old[j+6]=q.w;
++        continue;
++      }
++      if(old[j]===p.x && old[j+1]===p.y && old[j+2]===p.z && old[j+3]===q.x &&
++         old[j+4]===q.y && old[j+5]===q.z && old[j+6]===q.w)continue;
++      if(++changes>256)return false;
++      const r=radius+.1;
++      const leaf:Leaf={i,min:[Math.min(old[j],p.x)-r,Math.min(old[j+1],p.y)-r,Math.min(old[j+2],p.z)-r],
++        max:[Math.max(old[j],p.x)+r,Math.max(old[j+1],p.y)+r,Math.max(old[j+2],p.z)+r]};
++      if(!visit(leaf,k=>{const bucket=grid.get(k);if(bucket)bucket.push(leaf);else grid.set(k,[leaf]);return true;}))
++        return false;
++    }
++    stats.maxChanges=Math.max(stats.maxChanges,changes);
++    stats.maxCells=Math.max(stats.maxCells,grid.size);
++    return true;
++  }
++  if (!poses(true)) return;
++  // Track native geometry edits even through cached JS collider references.
++  // The lift also writes the exact same f32 pose when stationary. Compare the
++  // resulting native coordinates, never elide its actual setter.
++  function watch(raw: Host, name:string) {
++    const prior=raw[name];
++    if (typeof prior!=="function")return;
++    raw[name]=function(...args:any[]) {
++      if(!rebuilding && enabled()){
++        if(name==="coSetTranslation" && this===raw && cset.coParent(args[0])===undefined){
++          const p=cset.coTranslation(args[0]);
++          try{
++            if(p.x!==Math.fround(args[1]) || p.y!==Math.fround(args[2]) || p.z!==Math.fround(args[3])) invalid=true;
++          }finally{p.free();}
++        }else invalid=true;
++      }
++      return prior.apply(this,args);
++    };
++  }
++  for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetEnabled","coSetRadius",
++    "coSetHalfHeight","coSetRoundRadius","coSetHalfExtents","coSetVoxel","coPropagateVoxelChange",
++    "coCombineVoxelStates","createCollider","remove"])watch(cset,name);
++  for(const name of ["rbSetEnabled","rbSetBodyType","rbSetTranslation","rbSetRotation"])watch(bset,name);
++  pp.step=function(...args){
++    due=false;
++    const result=solve.apply(this,args);
++    due=enabled() && this===pp;
++    return result;
++  };
++  qp.update=function(...args){
++    const step=due;
++    due=false;
++    if(!enabled())return rebuild.apply(this,args);
++    if(step){
++      stats.steps++;
++      if(!invalid && this===qp && args[0]===w.colliders && age<59 && poses(false)){
++        stats.deferred++;
++        stats.maxAge=Math.max(stats.maxAge,++age);
++        return;
++      }
++      causes(invalid?"edit":age>=59?"periodic":"wide");
++      stats.stepBuilds++;
++    }else stats.explicit++;
++    rebuilding=true;
++    try{
++      rebuild.apply(this,args);
++      age=0;
++      invalid=this!==qp || args[0]!==w.colliders || !poses(true);
++    }finally{rebuilding=false;}
++  };
++  function guard(name:string, box:Bounds|null, exclude?:number, ray?:R.Ray){
++    if(!enabled() || (!age && !invalid))return;
++    stats.reads++;
++    if(!invalid && box && visit(box,k=>{
++      const list=grid.get(k);
++      if(!list)return true;
++      for(const leaf of list){
++        if(leaf.min.some((n,i)=>n>box.max[i] || leaf.max[i]<box.min[i]))continue;
++        const c=moving[leaf.i].c;
++        if(c.handle===exclude)continue;
++        // A ray starting strictly inside the old upright player capsule
++        // already enters that leaf's original AABB at time zero. Its current
++        // narrow-phase pose and the caller's predicate remain authoritative.
++        if(ray && c===phys.capsule){
++          const j=leaf.i*7, o=ray.origin;
++          if(!old[j+3] && !old[j+5] &&
++              Math.hypot(o.x-old[j],Math.max(0,Math.abs(o.y-old[j+1])-.56),o.z-old[j+2])<.28){
++            stats.interior++;continue;
++          }
++        }
++        return false;
++      }
++      return true;
++    }))return;
++    causes(invalid?"mutation":name);
++    stats.demand++;
++    qp.update(w.colliders);
++  }
++  // Guard at the native query adapter, after the existing full cell wake.
++  // Public unbounded/multi-hit queries and long sweeps retain exact refresh.
++  for(const name of ["castRay","castRayAndGetNormal","intersectionWithShape","castShape","intersectionsWithRay",
++      "intersectionsWithPoint","intersectionsWithShape","projectPoint","projectPointAndGetFeature","collidersWithAabbIntersectingAabb"]){
++    const obj:Host=qp, prior=obj[name];
++    obj[name]=function(...a:any[]){
++      const ray=name==="castRay" || name==="castRayAndGetNormal";
++      const single=ray || name==="intersectionWithShape" || name==="castShape";
++      const bounded=single && this===qp && a[0]===w.bodies && a[1]===w.colliders &&
++        (!ray || a[3]<=4);
++      guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined);
++      return prior.apply(this,a);
++    };
++  }
++  // The original 12 m plus velocity wake in sealed-cells still applies to
++  // every solver, including travel in reverse and vertical approaches.
++  // Restrict reuse to short movements of the stock character controller.
++  const ctrl=phys.controller, compute=ctrl.computeColliderMovement;
++  ctrl.computeColliderMovement=function(...args){
++    const [c,d]=args,p=c.translation(),len=Math.hypot(d.x,d.y,d.z);
++    const r=4+2*len; // capsule, offset, snap, autostep and slide in all axes
++    guard("controller",this===ctrl && c===phys.capsule && len<=.5?
++      {min:[p.x-r,p.y-r,p.z-r],max:[p.x+r,p.y+r,p.z+r]}:null,c.handle);
++    return compute.apply(this,args);
++  };
++  Object.defineProperty(canvas,"__p0LocalRead",{value:()=>({...stats,age,why:{...stats.why}})});
++}
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 5adddfd1ad51c60eaeb84fbc8c0925803ec393a3..773531370cf9764ca3bb9a57bdd083b360477355 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {installLocalIndex} from "./local-index";
+ import type {Physics} from "../physics";
+ type V=[number,number,number];
+ type Bounds={min:V;max:V};
+@@ -297,6 +298,8 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     armed=true;
+     update();
+     state.last="armed";
++    if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
++      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 19036f302a13ef11c2f5dfe24045974d3f552d89..81f97d344d548f8cb88ec678594e1e23f8ded089 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -12,11 +12,26 @@ async function safety({canvas,phys,p,blockers,camera}){
+   const total=world.colliders.len(), statics=new Float64Array(total*15),handles=new Float64Array(total*4);
+   const owned=canvas.__p0Owned,initial=canvas.__p0SealedRead?.()??null;
+   const normalizedHandles=new Float64Array(total*4),normalizedStatics=new Float64Array(total*15);
++  const census={regions:{},shapes:{},bodies:{},cells:{},motion:{},enabledBeyond96:0};
++  const add=(bag,k,active)=>{const v=bag[k]??={count:0,enabled:0};v.count++;v.enabled+=active;};
+   let i=0,n=0,enabled=0,sensors=0,resident=0;
+   canvas.__p0Watch.census(c=>{
+     const active=+c.isEnabled(), sensor=+c.isSensor(), kind=c.shapeType();
+     const inside=owned.has(c.handle);
+     if(inside&&active&&!sensor)resident++;
++    const ctr=c.translation(),body=c.parent(),dx=ctr.x-p.x,dy=ctr.y-p.y,dz=ctr.z-p.z;
++    const distance=Math.hypot(dx,dy,dz);
++    const region=inside?"closed":distance<=32?"near32":ctr.y<0?"belowZero":"aboveZero";
++    const bodyType=!body?"standalone":body.isFixed()?"fixed":body.isDynamic()?body.isSleeping()?"sleeping":"dynamic":"kinematic";
++    add(census.regions,region,active);add(census.bodies,region+"/"+bodyType,active);
++    add(census.shapes,region+"/"+(R.ShapeType[kind]??kind),active);
++    if(active&&distance>96)census.enabledBeyond96++;
++    add(census.cells,[ctr.x,ctr.y,ctr.z].map(x=>Math.floor(x/48)).join(","),active);
++    if(body){
++      const v=body.linvel(),a=body.angvel();
++      const moving=!!(v.x||v.y||v.z||a.x||a.y||a.z);
++      add(census.motion,bodyType+(moving?"/moving":"/still"),active);
++    }
+     normalizedHandles.set([c.handle,kind,inside?1:active,sensor],4*i);
+     handles.set([c.handle,kind,active,sensor],4*i++);
+     enabled+=active;sensors+=sensor;
+@@ -54,7 +69,7 @@ async function safety({canvas,phys,p,blockers,camera}){
+       cast(group,center.map((v,i)=>v-dir[i]*3),dir,6);
+     }
+   }
+-  return {total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
++  return {local:canvas.__p0LocalRead?.()??null,census,total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
+     physical:{initial,after:canvas.__p0SealedRead?.()??null,resident,owned:owned.size,
+       normalizedHandles:await digest(normalizedHandles),normalizedStatics:await digest(normalizedStatics.subarray(0,15*n))},
+     capsule:phys.capsule.isEnabled(),chunks:[...phys.chunks.keys()].sort(),blockers:blockers.length,
+@@ -114,6 +129,7 @@ export function beginP0(host){
+       data.scatter=canvas.__p0Cells();
+     }
+     data.sync=canvas.__p0Watch.snapshot();
++    canvas.__p0FramePNG=canvas.toDataURL("image/png");
+     data.points=replay(host);
+     safety(host).then(checks=>canvas.__p0Snapshot={...data,checks},
+       e=>canvas.__p0Snapshot={...data,error:String(e.stack??e)});
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index a5eec896c42d707a56daffc1cc4b88a5249d874d..531ecb2ba1dd5a026b333ab96820cd017678c451 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples", "fine"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples", "fine", "local"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,9 +26,11 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const samples = mode === "samples" || mode === "fine";
++  const local = mode === "local", fine = mode === "fine" || local;
++  env.VITE_WS_PRIVATE_P0_LOCAL_INDEX = local ? "1":"0";
++  const samples = mode === "samples" || fine;
+   const cover = mode === "cover" || samples;
+-  env.VITE_WS_PRIVATE_P0_FINE_SEALED = mode === "fine" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_FINE_SEALED = fine ? "1":"0";
+   const restore = mode === "restore" || cover;
+   env.VITE_WS_PRIVATE_P0_YARD_SAMPLES = samples ? "1":"0";
+   const pages = mode === "pages" || restore;
+@@ -54,7 +56,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-projection.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/yard-samples.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-projection.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/yard-samples.ts","src/world/sealed-cells.ts","src/world/local-index.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-local-compare.mjs b/tests/p0-local-compare.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..69481d5f4665e21692c7db45862ec6b7d372385b
+--- /dev/null
++++ b/tests/p0-local-compare.mjs
+@@ -0,0 +1,105 @@
++// Compare real entry captures before any keyboard input. Both use a frozen
++// save seed and the same fixed-step trigger. Do not mix these with the timer.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++const read=f=>fs.readFileSync("checks/p0/"+f);
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const json=f=>JSON.parse(read(f));
++const tags=process.argv.slice(2);
++assert(tags.length===2 && tags.every(t=>/^[a-z][a-z0-9-]+$/.test(t)));
++const logs=tags.map(t=>json(t+".web.json"));
++const [a,b]=logs.map(v=>v.cases[0]);
++const [x,y]=[a.frame,b.frame];
++const builds=logs.map(v=>json(v.cases[0].entry.split("/")[0]+".build.json"));
++assert.deepEqual(builds.map(v=>v.mode),["fine","local"]);
++assert.equal(logs[0].browser,logs[1].browser);
++assert.equal(logs[0].fixture,logs[1].fixture);
++assert.deepEqual(logs.map(v=>v.mode),["audit","settle"]);
++assert.deepEqual(a.seed,b.seed);
++assert.deepEqual(a.oldAtBoot,b.oldAtBoot);
++assert(a.boot.gpu.includes("RX 7700S") && a.boot.gpu.includes("Direct3D11"));
++assert.equal(a.boot.gpu,b.boot.gpu);
++assert.deepEqual(a.boot.res,b.boot.res);
++assert.deepEqual(x.frameImage,y.frameImage);
++for(const k of ["code","position","camera","quaternion","quality","viewport","draw","tri","counts","rider","points","scatter","visibility","cc0Instances"])
++  assert.deepEqual(x[k],y[k],k);
++for(const k of ["steps","streams","changed","queries","grounded","motion"])assert.deepEqual(x.sync[k],y.sync[k],k);
++for(const [k,v]of Object.entries(x.sync.queryCalls)){
++  assert.equal(y.sync.queryCalls[k].count,v.count);
++  assert.equal(y.sync.queryCalls[k].hits,v.hits);
++}
++for(const k of Object.keys(x.checks).filter(k=>k!=="physical"&&k!=="local"))assert.deepEqual(x.checks[k],y.checks[k],k);
++for(const part of ["initial","after"]){
++  const before=x.checks.physical[part],after=y.checks.physical[part];
++  for(const k of Object.keys(before))if(k!=="fullIndexes")assert.deepEqual(before[k],after[k],k);
++  assert(before.fullIndexes>after.fullIndexes);
++}
++for(const k of ["normalizedHandles","normalizedStatics","resident","owned"])
++  assert.equal(x.checks.physical[k],y.checks.physical[k]);
++assert.deepEqual(Object.keys(b.travel),["start","east","west"]);
++assert(b.travel.start[10].x<0 && b.travel.east[10].x>.4 && b.travel.west[10].x<-.4);
++assert(b.back.sync.steps>=b.releaseStep+48);
++assert.deepEqual(b.back.checks.buffers,y.checks.buffers);
++assert.equal(b.back.checks.probes.length,81);
++assert(b.back.checks.capsule && b.back.sync.grounded);
++const foot=b.back.checks.probes.find(v=>v.group==="feet");
++assert(foot.hit && Math.abs(foot.hit[1]-2)<.07);
++for(const key of ["KeyD","KeyA"])for(const event of ["keydown","keyup"])
++  assert(b.inputs.some(([e,,trusted,k])=>trusted && e===event && k===key));
++const samples=logs.map((log,i)=>{
++  const row=log.cases[0],f=row.frame,h=f.checks;
++  assert(log.status==="PASS"&&log.cases.length===1&&row.status==="PASS");
++  assert.equal(row.errors.length+row.faults.length,0);
++  assert(row.entry.endsWith("/meadow/0")&&row.seed.prefs.adaptive===false);
++  assert.deepEqual(builds[i].receipt.result,row.source);
++  assert.equal(builds[i].audit,"audit");
++  assert.equal(h.total,h.i);
++  assert.equal(h.total,66225);assert.equal(h.enabled,17529);
++  assert.equal(h.probes.length,81);
++  assert(h.buffers.length===2&&h.buffers.every(v=>v.active)&&h.capsule);
++  const img=read(tags[i]+"-1-first.png");
++  assert.equal(sha(img),f.frameImage.sha256);assert.equal(img.length,f.frameImage.bytes);
++  for(const state of [row.boot,row.after]){
++    assert.equal(state.owners.length,3);
++    assert(state.ready==="1"&&state.sealed.parts===52211&&!state.sealed.routable);
++    assert(!state.jade&&!state.yard.grant&&state.shaft.noPublicRouting&&state.shaft.cap.hit>0&&state.shaft.cap.hit<1);
++    assert.deepEqual(state.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++    assert.equal(state.physical.fallback,"");assert.deepEqual(state.physical.buffers,[true,true]);
++    if(i===1){
++      const ix=state.local;
++      assert.equal(ix.steps,state.physical.steps);
++      assert.equal(ix.stepBuilds+ix.deferred,ix.steps);
++      assert.equal(1+ix.explicit+ix.stepBuilds,state.physical.fullIndexes);
++      assert(ix.deferred>0&&ix.maxAge<=59);
++    }
++  }
++  assert.equal(row.full.sealed,52211);
++  assert.equal(row.full.after.fallback,"forEachCollider");
++  assert.equal(row.oldAfter.hashes.length,8);
++  assert.deepEqual(row.oldAfter.hashes,row.oldAtBoot.hashes);
++  const frame=z=>({position:z.position,camera:z.camera,quaternion:z.quaternion,viewport:z.viewport,
++    quality:z.quality,draw:z.draw,tri:z.tri,counts:z.counts,frameImage:z.frameImage,checks:z.checks,
++    sync:{steps:z.sync.steps,updates:z.sync.updates,queries:z.sync.queries,motion:z.sync.motion,
++      queryCalls:z.sync.queryCalls,grounded:z.sync.grounded}});
++  return {tag:tags[i],logSha256:sha(read(tags[i]+".web.json")),script:log.script,fixture:log.fixture,
++    start:log.utc,end:log.end,entry:row.entry,source:row.source,prefs:row.seed.prefs,freeGiB:row.freeGiB,
++    bootMs:row.bootMs,boot:row.boot,after:row.after,oldAtBoot:row.oldAtBoot.hashes,oldAfter:row.oldAfter.hashes,
++    first:frame(f),inputs:row.inputs,travel:row.travel?Object.fromEntries(Object.entries(row.travel)
++      .map(([k,v])=>[k,Object.values(v).map(t=>({x:t.x,z:t.z,valid:t.valid,reused:t.reused,retained:t.retained,limit:t.limit,errors:t.errors}))])):undefined,
++    releaseStep:row.releaseStep,back:row.back?frame(row.back):undefined,full:row.full,errors:row.errors,faults:row.faults};
++});
++const clean=Object.fromEntries(["fine-active","local-clean","local-fine","local-default","local-off","fine-default"]
++  .map(tag=>{const c=json(tag+".build.json");return [tag,{mode:c.mode,result:c.receipt.result,main:c.files["src/main.ts"],
++  sealed:c.files["src/world/sealed-cells.ts"],local:c.files["src/world/local-index.ts"]}];}));
++assert.deepEqual(clean["fine-default"].result,clean["local-default"].result);
++assert.deepEqual(clean["local-off"].result,clean["local-default"].result);
++assert.equal(new Set(Object.values(clean).map(b=>b.main)).size,1);
++assert.equal(sha(fs.readFileSync("src/main.ts")),clean["fine-active"].main);
++for(const p of ["src/world/sealed-cells.ts","src/world/local-index.ts"]){
++  assert.equal(builds[1].files[p],sha(fs.readFileSync(p)));
++  assert.equal(builds[1].files[p],json("local-clean.build.json").files[p]);
++}
++console.log(JSON.stringify({verification:"PASS",browser:logs[0].browser,
++  scope:"Same seeded real first view. Candidate-only D/A return and 48+ steps to settle. Fixed-frame PNG bytes locally retained. No mobile, GPU timer, traffic or general pixel claim.",
++  clean,samples},null,2));
+diff --git a/tests/p0-sealed-native.mjs b/tests/p0-sealed-native.mjs
+index fbb7c0075658487c149e2c9c1e753a7546aaf02e..552e96c2f0bcf58dd11034783cd547973f8d4063 100644
+--- a/tests/p0-sealed-native.mjs
++++ b/tests/p0-sealed-native.mjs
+@@ -11,8 +11,9 @@ const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAl
+ const old=process.env.NODE_ENV;
+ process.env.NODE_ENV="production";
+ globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
+-const compareFine=process.argv[2]==="fine";
+-async function test(enabled,fine=false){
++const compareLocal=process.argv[2]==="local";
++const compareFine=process.argv[2]==="fine"||compareLocal;
++async function test(enabled,fine=false,local=false){
+   const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
+   const v=await createServer({configFile:false,mode:"production",logLevel:"error",
+     cacheDir:resolve("checks/p0/work/sealed-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+@@ -20,6 +21,7 @@ async function test(enabled,fine=false){
+     define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
+       "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
+       "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX":local?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED":fine?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":enabled?'"1"':'"0"',
+       "import.meta.env.VITE_WS_M02_UNIFIED":'"1"',"import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""'},
+@@ -57,6 +59,7 @@ async function test(enabled,fine=false){
+     const each=w.forEachCollider.bind(w),old=new Set();
+     each(c=>old.add(c.handle));
+     const meta=()=>canvas.__p0SealedRead?.()??null;
++    const indexStatus=()=>canvas.__p0LocalRead?.()??null;
+     const mountAt=performance.now();
+     mountRecoveredSealedForge({phys,scene,canvas});
+     const mountMs=performance.now()-mountAt;
+@@ -83,12 +86,18 @@ async function test(enabled,fine=false){
+       if(enabled){
+         assert.equal(state.total,52211);
+         assert.equal(state.active,live);
+-        assert(state.fullIndexes>=state.steps+1);
++        if(local){
++          const ix=indexStatus();
++          assert.equal(ix.steps,state.steps);
++          assert.equal(ix.deferred+ix.stepBuilds,state.steps);
++          if(id!=="enumerate")assert.equal(ix.explicit+ix.stepBuilds+1,state.fullIndexes);
++          assert(state.fullIndexes+ix.deferred>=state.steps+1);
++        }else assert(state.fullIndexes>=state.steps+1);
+         assert.deepEqual(state.buffers,[true,true]);
+         assert(live>=(history.at(-1)?.live??0));
+         if(id!=="enumerate")assert(!state.fallback,id);
+       }else{assert.equal(live,52211);assert.equal(state,null);}
+-      history.push({id,live,state});
++      history.push({id,live,state,...(local?{local:indexStatus()}:{})});
+       checks.push({id,...extra});
+       return live;
+     };
+@@ -152,7 +161,7 @@ async function test(enabled,fine=false){
+           solver=indexMs=solveCount=indexCount=0;
+           const t=performance.now();w.step();const ms=performance.now()-t;
+           assert.equal(solveCount,1);assert.equal(indexCount,1);
+-          steps.push({i,ms,solver,indexMs,solveCount,indexCount,live:meta().active});
++          steps.push({i,ms,solver,indexMs,solveCount,indexCount,live:meta().active,...(local?{nativeBuilds:meta().fullIndexes,regional:indexStatus().deferred}:{})});
+         }
+       }finally{pp.step=solve;qp.update=index;}
+       const avg=key=>steps.slice(2).reduce((sum,r)=>sum+r[key],0)/(steps.length-2);
+@@ -167,6 +176,30 @@ async function test(enabled,fine=false){
+     w.step();
+     assert(ahead.every(c=>c.isEnabled()));
+     check("velocity-lookahead",{n:ahead.length,body:new T.Vector3().copy(fast.translation()).toArray()});
++    if(compareLocal){
++      // At 66 m/s the sphere has crossed its old leaf by > 1 m.
++      // A bounded read at the new position must materialize before the ray.
++      const ctr=fast.translation(),prior=indexStatus();
++      const h=w.castRay(new R.Ray(ctr,new T.Vector3(1,0,0)),.9,true);
++      assert.equal(h?.collider.handle,fast.collider(0).handle);assert.equal(h.timeOfImpact,0);
++      if(local){
++        assert(prior.deferred>=16);assert(prior.age>0);
++        assert.equal(indexStatus().demand,prior.demand+1);
++        assert.equal(indexStatus().age,0);
++      }
++      check("dirty-ray",{h:h.collider.handle,t:h.timeOfImpact});
++      const top=new T.Vector3().copy(ctr).add(new T.Vector3(0,4,0));
++      const block=w.createCollider(R.ColliderDesc.cuboid(.2,.2,.2).setTranslation(...top.toArray()));
++      w.updateSceneQueries();
++      const fresh=top.clone().add(new T.Vector3(3,0,0));
++      block.setTranslation(fresh);
++      w.step();
++      const testBlock=w.intersectionWithShape(fresh,new T.Quaternion(),new R.Ball(.1));
++      assert.equal(testBlock?.handle,block.handle);
++      if(local)assert(indexStatus().why.edit>0);
++      w.removeCollider(block,false);w.updateSceneQueries();
++      check("static-edit",{h:testBlock.handle});
++    }
+     fast.setLinvel(new T.Vector3(0,0,0),true);
+     const p0=at(185),p1=at(221),mid=watch(204,4);
+     move(p0);phys.body.setNextKinematicTranslation(p1);
+@@ -234,18 +267,22 @@ async function test(enabled,fine=false){
+ }
+ try{
+   const reverse=compareFine&&process.argv[3]==="reverse";
+-  const a=await test(compareFine,reverse),b=await test(true,compareFine&&!reverse);
++  const a=await test(compareFine,compareLocal||reverse,compareLocal&&reverse),b=await test(true,compareLocal||compareFine&&!reverse,compareLocal&&!reverse);
+   const [off,on]=reverse?[b,a]:[a,b];
+   assert.deepEqual(on.roster,off.roster);
+   assert.equal(on.initialHash,off.initialHash);
+   assert.deepEqual(on.checks,off.checks);
+-  if(compareFine){
++  if(compareLocal){
++    assert.deepEqual(on.history.map(x=>x.live),off.history.map(x=>x.live));
++    assert(on.history.at(-1).local.deferred>=16);
++    assert.equal(off.history.at(-1).local,undefined);
++  }else if(compareFine){
+     assert(on.history[0].live<off.history[0].live);
+     assert(on.history[0].state.cells>off.history[0].state.cells);
+     assert.equal(on.history.length,off.history.length);
+     for(const [i,r] of on.history.entries())assert(r.live<=off.history[i].live,r.id);
+   }
+-  console.log(JSON.stringify({status:"PASS",reverse,comparison:compareFine?"24m vs 6m":undefined,scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
++  console.log(JSON.stringify({status:"PASS",reverse,comparison:compareLocal?"6m canonical vs guarded 3D index":compareFine?"24m vs 6m":undefined,scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+     terrain:sha(readFileSync(district)),off,on},null,2));
+ }finally{
+   delete globalThis.location;
+diff --git a/tests/p0-sync-watch.mjs b/tests/p0-sync-watch.mjs
+index e1b88913faf4872e19e89c740194f9cc194cf7aa..e16161d936ce1b367c0c9ffc5dcd1d64de6abece 100644
+--- a/tests/p0-sync-watch.mjs
++++ b/tests/p0-sync-watch.mjs
+@@ -3,16 +3,30 @@
+ export function watchStreamSync(phys,canvas){
+   const world=phys.world,qp=world.queryPipeline,pp=world.physicsPipeline;
+   const nativeUpdate=qp.update,nativeSolve=pp.step,stream=phys.stream;
++  const before=new Map(),motion={},queryCalls={};
++  const key=body=>body.isFixed()?"fixed":body.isDynamic()?"dynamic":"kinematic";
++  const pose=body=>{
++    const t=body.translation(),q=body.rotation();return [t.x,t.y,t.z,q.x,q.y,q.z,q.w];
++  };
+   const counters={steps:0,updates:0,streams:0,changed:0,streamRefreshes:0,targets:[],queries:{}};
+   const now=()=>performance.now();
+   let inside=false,row=null;
+   const ground={samples:0,hits:0,changed:0,streamMs:0,steps:[],restore:null};
+   pp.step=function(...args){
+     const n=++counters.steps;
++    if(n===22)world.forEachRigidBody(b=>before.set(b.handle,pose(b)));
+     const start=now();
+     try{return nativeSolve.apply(this,args);}
+     finally{
+       const ms=now()-start;
++      if(n===22){
++        world.forEachRigidBody(b=>{
++          const p=pose(b),old=before.get(b.handle),moved=p.some((x,i)=>x!==old?.[i]);
++          const k=key(b)+(moved?"/changed":"/stationary");
++          const r=motion[k]??={count:0,attached:0};r.count++;r.attached+=b.numColliders();
++        });
++        before.clear();
++      }
+       if(n<=8||ms>=250)ground.steps.push({n,ms,colliders:world.colliders.len(),
+         resident:canvas.__p0SealedRead?.().active??null});
+     }
+@@ -47,7 +61,12 @@ export function watchStreamSync(phys,canvas){
+     counters.queries[name]=0;
+     world[name]=function(...args){
+       counters.queries[name]++;
+-      return prior.apply(this,args);
++      if(counters.steps!==22)return prior.apply(this,args);
++      const t=now(),result=prior.apply(this,args);
++      const k=name+(typeof args.at(-1)==="function"?"/callback":"/plain");
++      const r=queryCalls[k]??={count:0,hits:0,ms:0};
++      r.count++;r.hits+=+!!result;r.ms+=now()-t;
++      return result;
+     };
+   }
+   const hooks=globalThis.__p0Watch={
+@@ -64,7 +83,7 @@ export function watchStreamSync(phys,canvas){
+       const r=ground.restore;if(!r)return;
+       r.ms=now()-r.ms;r.steps=counters.steps-r.step;r.updates=counters.updates-r.updates;
+     },
+-    snapshot(){return {...structuredClone(counters),grounded:phys.grounded,
++    snapshot(){return {...structuredClone(counters),motion,queryCalls,grounded:phys.grounded,
+       ground:structuredClone({...ground,terrain:globalThis.__p0Terrain,totals:globalThis.__p0Height})};},
+     steps(){return counters.steps;},
+     // Read the real enabled bits without waking a cell just to count it.
+diff --git a/tests/p0-timing.mjs b/tests/p0-timing.mjs
+index 44cc3d2c052848902c489fac182781b08c0f205c..b76d96f7ba0ab67ead6a9ee57e9f93f7f33a33d5 100644
+--- a/tests/p0-timing.mjs
++++ b/tests/p0-timing.mjs
+@@ -28,17 +28,23 @@ for(const tag of tags){
+       continue;
+     }
+     const [name,site,q]=entry.split("/"),build=JSON.parse(read(name+".build.json"));
+-    if(["indexed-clean","sync-clean","samples-cover","samples-clean","fine-active"].includes(name)){
++    if(["indexed-clean","sync-clean","samples-cover","samples-clean","fine-active","local-clean"].includes(name)){
+       const enabled=name!=="sync-clean";
+-      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples","fine-active":"fine"}[name]);
++      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples","fine-active":"fine","local-clean":"local"}[name]);
+       for(const state of [boot,after]){
+         const p=state.physical;
+         if(enabled){
+-          assert(p&&p.total===52211&&(name==="fine-active"?p.cells>93:p.cells===93)&&p.pinned>2);
++          assert(p&&p.total===52211&&(["fine-active","local-clean"].includes(name)?p.cells>93:p.cells===93)&&p.pinned>2);
+           assert(p.active>=p.pinned&&p.active<p.total);
+           assert.equal(p.fallback,"");
+           assert.deepEqual(p.buffers,[true,true]);
+-          assert(p.fullIndexes>=p.steps+1);
++          if(name==="local-clean"){
++            const ix=state.local;
++            assert.equal(ix.steps,p.steps);
++            assert.equal(ix.stepBuilds+ix.deferred,p.steps);
++            assert.equal(1+ix.stepBuilds+ix.explicit,p.fullIndexes);
++            assert(p.fullIndexes+ix.deferred>=p.steps+1);
++          }else assert(p.fullIndexes>=p.steps+1);
+         }else assert.equal(p,null);
+       }
+       if(enabled){
+@@ -67,7 +73,7 @@ for(const tag of tags){
+     assert(frames.length===s.n&&s.n>0&&s.elapsedMs>=perf.captureMs);
+     const steps=frames.reduce((n,f)=>n+f.steps,0);
+     for(const f of frames){
+-      assert(f.fixed===f.steps&&f.steps===f.solverCalls&&f.steps===f.queryStepCalls&&f.draw>0&&f.tri>0&&f.colliders>0);
++      assert(f.fixed===f.steps&&f.steps===f.solverCalls&&(name==="local-clean"?f.queryStepCalls>=0&&f.queryStepCalls<=f.steps:f.steps===f.queryStepCalls)&&f.draw>0&&f.tri>0&&f.colliders>0);
+       assert(f.raf>0&&f.sim>=f.rapier-.01&&f.rapier>=f.solver+f.queryStep-.01);
+     }
+     for(const k of ["raf","frame","sim","rapier","solver","queryStep","queryOther","solverCalls","queryStepCalls","queryOtherCalls","render","draw","tri","colliders"]){
+@@ -76,6 +82,15 @@ for(const tag of tags){
+     const sum=k=>frames.reduce((n,f)=>n+f[k],0);
+     assert.equal(s.fps,1000*s.n/sum("raf"));
+     assert(steps>0);
++    if(name==="local-clean"){
++      const b=boot.local,e=after.local;
++      const realSteps=e.steps-b.steps, builds=e.stepBuilds-b.stepBuilds;
++      assert(realSteps>=steps && builds>=sum("queryStepCalls"));
++      assert.equal(realSteps,builds+e.deferred-b.deferred);
++      assert(e.deferred>b.deferred && e.reads>b.reads);
++      assert(sum("queryOtherCalls")<=e.explicit-b.explicit);
++      assert(e.maxAge<=59);
++    }
+     const metrics={steps,rapierShareOfFrame:sum("rapier")/sum("frame"),sparse:s.n<20,
+       wallMsPerStep:{rapier:sum("rapier")/steps,solver:sum("solver")/steps,queryStep:sum("queryStep")/steps,otherSimulation:(sum("sim")-sum("rapier"))/steps}};
+     samples.push({tag,entry,source,site,q,seedPosition:seed.position,prefs:seed.prefs,clock:seed.clock,bootMs,
+@@ -85,9 +100,11 @@ for(const tag of tags){
+ }
+ const pairs=[];
+ const sealed=samples.some(s=>s.entry.startsWith("indexed-clean/"));
+-const fine=samples.some(s=>s.entry.startsWith("fine-active/"));
++const local=samples.some(s=>s.entry.startsWith("local-clean/"));
++const fine=!local&&samples.some(s=>s.entry.startsWith("fine-active/"));
+ const single=!fine&&samples.some(s=>s.entry.startsWith("samples-clean/"));
+-const original=fine?"samples-clean/":single?"samples-cover/":sealed?"sync-clean/":"original/";
++if(local)assert(samples.every(s=>s.entry.startsWith("fine-active/")||s.entry.startsWith("local-clean/")));
++const original=local?"fine-active/":fine?"samples-clean/":single?"samples-cover/":sealed?"sync-clean/":"original/";
+ if(fine)assert(samples.every(c=>c.entry.startsWith("fine-active/")||c.entry.startsWith(original)));
+ if(single)assert(samples.every(c=>c.entry.startsWith("samples-clean/")||c.entry.startsWith(original)));
+ if(sealed)assert(samples.every(c=>c.entry.startsWith("indexed-clean/")||c.entry.startsWith(original)));
+@@ -98,6 +115,10 @@ for(const x of samples.filter(c=>c.entry.startsWith(original))){
+   for(const k of ["gpu","res","owners","sealed","shaft"])assert.deepEqual(y.boot[k],x.boot[k]);
+   for(const k of ["resolution","dpr","renderScale"])assert.deepEqual(y.perf[k],x.perf[k]);
+   assert.deepEqual(y.perf.stats.colliders,x.perf.stats.colliders);
++  if(local)for(const s of ["boot","after"]){
++    for(const k of ["total","active","pinned","live","cells","buffers","fallback"])
++      assert.deepEqual(y[s].physical[k],x[s].physical[k]);
++  }
+   if(fine)for(const s of ["boot","after"]){
+     assert(y[s].physical.active<x[s].physical.active);
+     assert(y[s].physical.pinned<=x[s].physical.pinned);
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index d6b1574830692beed032de9b6a3f5555293ff875..224828302bbbf7cb321a822a764d0b913ee9bc61 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -51,7 +51,7 @@ try{
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+     try{
+       const fixedCapture=site==="home"&&mode==="settle"||
+-        ((mode==="settle"||mode==="audit")&&["restore","cover","samples"].includes(meta.mode));
++        ((mode==="settle"||mode==="audit")&&["restore","cover","samples","fine","local"].includes(meta.mode));
+       await ctx.addInitScript(({old,url,fixedCapture})=>{
+         if(location.origin!==url)return;
+         if(!sessionStorage.getItem("p0-seeded")){
+@@ -95,7 +95,7 @@ try{
+         const j=k=>JSON.parse(d[k]??"null"),yard=j("m02UnifiedYard"),shaft=j("m02TideShaft");
+         return {ready:document.body.dataset.ready,loading:document.querySelector("#loading")?.textContent,
+           gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),res:[c.width,c.height],
+-          physical:c.__p0SealedRead?.()??null,sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
++          physical:c.__p0SealedRead?.()??null,local:c.__p0LocalRead?.()??null,sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
+           shaft:{id:shaft?.id,noPublicRouting:shaft?.noPublicRouting,port:shaft?.closedPort,cap:shaft?.externalCap},
+           yard:{receiver:yard?.receiver,grant:yard?.routeGrant,deck:yard?.originalStation,player:yard?.dock?.player,grounded:yard?.grounded},station:d.m02Station,
+           board:d.m02CanBoard,jade:j("m02JadeMirror")?.authorized,player:d.m02AvatarCollider,feet:d.m02Feet};
+@@ -156,6 +156,12 @@ try{
+           await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
+           row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
+           const a=row.frame;flush();assert(!a.error,a.error);
++          if(a.checks?.census){
++            const shot=Buffer.from(await page.evaluate(()=>document.querySelector("#world").__p0FramePNG.split(",")[1]),"base64");
++            assert(shot.length>1800);
++            a.frameImage={bytes:shot.length,sha256:sha(shot)};
++            fs.writeFileSync(join(checks,tag+"-"+report.cases.length+"-first.png"),shot,{flag:"wx"});
++          }
+           assert.equal(a.draw,Object.values(a.counts).reduce((acc,r)=>acc+r.calls,0));
+           assert.equal(a.tri,Object.values(a.counts).reduce((acc,r)=>acc+r.tri,0));
+           if(a.points?.aligned?.length){
+@@ -228,7 +234,7 @@ try{
+           await page.waitForFunction(()=>!!document.querySelector("#ws-full-perf-raw").value,null,{timeout:35000});
+           row.perf=await page.evaluate(()=>JSON.parse(document.querySelector("#ws-full-perf-raw").value));flush();
+           assert.equal(row.perf.status,"complete");assert(row.perf.frames.length>0);
+-          assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&f.solverCalls===f.queryStepCalls&&f.draw>0));
++          assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&(meta.mode==="local"?f.queryStepCalls>=0&&f.queryStepCalls<=f.solverCalls:f.solverCalls===f.queryStepCalls)&&f.draw>0));
+         }
+         if(mode==="smoke"){
+           row.firstBoot=row.boot;const reloading=Date.now();
+@@ -236,6 +242,12 @@ try{
+           await ready();row.reloadMs=Date.now()-reloading;row.reloaded=await verifySave();
+         }
+         row.after=await state();row.oldAfter=await verifySave();
++        if(meta.mode==="local")for(const s of [row.boot,row.after]){
++          assert.equal(s.local.steps,s.physical.steps);
++          assert.equal(s.local.stepBuilds+s.local.deferred,s.physical.steps);
++          assert.equal(1+s.local.stepBuilds+s.local.explicit,s.physical.fullIndexes);
++          assert.equal(s.physical.fallback,"");
++        }
+         row.inputs=await page.evaluate(()=>window.p0Events);
+         if(crossing)for(const code of ["KeyD","KeyA"])for(const action of ["keydown","keyup"])
+           assert(row.inputs.some(([type,,trust,key])=>type===action&&trust&&key===code));
