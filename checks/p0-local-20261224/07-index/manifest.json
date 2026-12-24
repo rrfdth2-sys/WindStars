@@ -1,0 +1,60 @@
+{
+  "stage": "07-index",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing"
+  ],
+  "source": {
+    "src/cartography/m02-loaded-field-preview.ts": {
+      "before": "9e4056d279e37dda1fde4e44c101654281a22a0dd0964ec8cb135db60d2c0a8c",
+      "after": "d7265911e4228ae02d24e19101bd1612a303d2d36864b9f94f0bf443d29002a2"
+    },
+    "src/cartography/m02-shaft-entry.ts": {
+      "before": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+      "after": "eda162a2d43249975a0cd33e8d9c3e0436878cdf2f164dd118c1bd1902b2d7b1"
+    },
+    "src/physics.ts": {
+      "before": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+      "after": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27"
+    },
+    "studio/forge/rustic-fronts.ts": {
+      "before": "a8610565af0771096d35521710616ac4f0e160b1dfc713b02e38cd177e6afe54",
+      "after": "d38dbca37ba5c794cbd291c1f6b54b9f00280b1e0fe70715789d18c7109aa870"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "fafc386ff03eae68ee5d283a9a3705c1dd7c27391a26b6f2457f9713577d210c",
+      "after": "ca70641587c81396ee2a9071c24e491a21527cfd656dec8468a5d5ddffad2f12"
+    },
+    "tests/p0-audit.mjs": {
+      "before": "359f0a2176ef1a27dc35e3a6e85a84a4cdf80b9bb3e6f56a2355764b3f6155b5",
+      "after": "9827a96c66a26050e3c83174bd9133c0fec5f0625d77f67b5a628459aeb440c5"
+    },
+    "tests/p0-build.mjs": {
+      "before": "9a5c605255d42b7e904fdad00e4ae5170c91746e40473b4d6ea94b3df6425fbf",
+      "after": "2c5eec89efbdbc55baa36422d71faf9628f58a01937446aeb185e5cf1d7f643b"
+    },
+    "tests/p0-sync-compare.mjs": {
+      "before": null,
+      "after": "3c1629b8a9c1b4676f3b7587ed6e144fa9be805c355b5b42d60ee4fcae6fd49c"
+    },
+    "tests/p0-sync-native.mjs": {
+      "before": null,
+      "after": "dff208ceda1cc2f99fa5adca4f00f1f8ea24a369ddd6a4327958ea395c0dba01"
+    },
+    "tests/p0-sync-watch.mjs": {
+      "before": null,
+      "after": "88a44f06d37ce9e6a22dcd8d28bb114b661c8ab2b42935e43865dcecad5ecbb6"
+    },
+    "tests/p0-web.mjs": {
+      "before": "b55dff2e45ace181b2debc53439100bd9afba8739cc1d0957c636295655a5121",
+      "after": "0400e2389c4bb908a422a0bd8622b5658066dc048590b3fc5e9aa39e0c8fb5a7"
+    }
+  },
+  "patchSHA256": "3bc0456bcab19d27dd872d1898ea81f01522a43dcfbca6b2e0822e32c2693720",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
