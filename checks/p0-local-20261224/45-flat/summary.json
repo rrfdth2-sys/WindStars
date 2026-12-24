@@ -1,0 +1,105 @@
+{
+  "stage": "P0-45",
+  "status": "HOLD",
+  "reason": "No adjacent ordinary pair satisfies the flat, aligned solid rail-head rule. No new endpoints or live changes.",
+  "p35": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "p44": "d3b9c9234fd8245135c1b378a36d8a5f0b147453",
+  "hashes": {
+    "p37": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+    "localScreen": "a18fc526144b07794725bc751b021b234ed781a0a6067b2b2b5210c984e4d541",
+    "localReceipt": "46d076d7abdf058b9278dedff1799acaea06641cd048cdb8ed07d19fcdd1ce53",
+    "localNormalDigest": "67e7b6de1f01335c7897c3f2ce7ffdcbafca767b7ec4f686a830083ed2f137f4"
+  },
+  "inputVerification": {
+    "p35SourceFiles": 882,
+    "originalP37Unchanged": true,
+    "priorBaseGuardReviewedOnly": 748,
+    "priorBaseGuardRejected": 0,
+    "priorCartReadOnly": [
+      "RUN",
+      "RUN",
+      "RUN",
+      "RUN",
+      "RUN",
+      "RUN"
+    ]
+  },
+  "screen": {
+    "generator": "P0-35 original fixed track",
+    "engine": "0.17.3",
+    "heads": 5642,
+    "ordinary": 4996,
+    "protected": 646,
+    "edges": 18,
+    "allPairs": 4960,
+    "interiorPairs": 3464,
+    "admissible": 0,
+    "bounds": {
+      "minEndY": 0.000021338640711725948,
+      "minCantY": 0.000001259166948729129,
+      "minTopY": 0.9703376337292797,
+      "maxTopY": 0.9999999936229315,
+      "minFlat": 0.00010835855677268176,
+      "minPairEnd": 0.00011252073326998777,
+      "minPairFlat": 0.00031472851804701844,
+      "minHeadingDelta": 0.00010527373869152229,
+      "minNativeFlat": 0.00010835855740063008,
+      "minNativePairFlat": 0.00031472851798846274
+    },
+    "buckets": [
+      {
+        "max": 0,
+        "endParallel": 0,
+        "flat": 0,
+        "endParallelPairs": 0,
+        "flatPairs": 0,
+        "alignedPairs": 0
+      },
+      {
+        "max": 9.5367431640625e-7,
+        "endParallel": 0,
+        "flat": 0,
+        "endParallelPairs": 0,
+        "flatPairs": 0,
+        "alignedPairs": 0
+      },
+      {
+        "max": 0.0001,
+        "endParallel": 4,
+        "flat": 0,
+        "endParallelPairs": 0,
+        "flatPairs": 0,
+        "alignedPairs": 0
+      },
+      {
+        "max": 0.001,
+        "endParallel": 57,
+        "flat": 9,
+        "endParallelPairs": 41,
+        "flatPairs": 4,
+        "alignedPairs": 0
+      },
+      {
+        "max": 0.01,
+        "endParallel": 443,
+        "flat": 134,
+        "endParallelPairs": 417,
+        "flatPairs": 113,
+        "alignedPairs": 103
+      }
+    ]
+  },
+  "float32RoundedQuaternionFlat": 0,
+  "controlStock": 14467,
+  "admittedMerges": 0,
+  "removed": 0,
+  "retained": 14467,
+  "changedEndpoints": 0,
+  "runtimeChanged": false,
+  "notRun": [
+    "new A/B end probes and independent running path",
+    "new cart/walk/clearance/buffer trials",
+    "app entry and GPU timing",
+    "Android"
+  ]
+}
