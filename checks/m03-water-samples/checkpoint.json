@@ -1,0 +1,185 @@
+{
+  "base": "e47e9999281e6e4115305f9a882214ffbfaa4eee",
+  "sourceDigest": "09b819f07adf108025a361e2485ff458a4139bdf545b93b83341b1a07968a677",
+  "entry": "tools/m02-unified-web.mjs",
+  "optIn": "VITE_WS_PRIVATE_M03_WATER_SAMPLES=1",
+  "mirrorBatch": false,
+  "coverage": "Windows isolated M03, source/type/dry application only",
+  "status": "HOLD",
+  "patch": {
+    "bytes": 4360,
+    "sha256": "443aa4de1d0ad223d1e4234de1ffadb203efe39f5826356611aaccc48dc44e40",
+    "before": {
+      "src/world/yard-samples.ts": "0b630292a3c72426c7a748d23fc42a55b607e1c5391a45d43307122c42125ec4",
+      "src/sky.ts": "97921797667b4e7628ec4745b6d13cc3d88c6d53d1b23ea8307e7e53f67864c3"
+    },
+    "after": {
+      "src/world/yard-samples.ts": "f071dc259402c9daf6681b89b9a4fd5efb464779c29588bf81aad446e8b5d53a",
+      "src/sky.ts": "893ae3456d25b4b9c9731b19122e4791531fd80db348ad85c1aa28fefd97d4e0"
+    },
+    "unchangedPinned": 808
+  },
+  "sourceVerification": {
+    "types": "PASS",
+    "stock": {
+      "forward": "PASS",
+      "reverse": "PASS"
+    },
+    "Map-E21-R20": {
+      "forward": "PASS",
+      "reverse": "PASS",
+      "scope": "source copies only, no integrated runtime"
+    },
+    "Unified-Core-7ee4e10-M02": "NOT RUN: requires e47e999 first",
+    "Unified-Map-7ee4e10-M02": "NOT RUN: requires e47e999 first"
+  },
+  "observed": {
+    "exit": 0,
+    "patchOutput": "PASS 443aa4de1d0ad223d1e4234de1ffadb203efe39f5826356611aaccc48dc44e40 4360",
+    "initialNative": "AssertionError [ERR_ASSERTION]: 1604 !== 1434",
+    "correctedNative": "NOT RUN",
+    "build": "NOT RUN",
+    "web": "NOT RUN",
+    "livePixels": "NOT RUN",
+    "timing": "NOT RUN",
+    "fps": "NOT RUN"
+  },
+  "priorOnly": {
+    "origin": "checks/m03-frame-matrices/measurements.json",
+    "auditHash": "7aa66f157144bb2fc14abab77772d783e528b6baf1a3221e9b153d763d6c5963",
+    "step": 31,
+    "front": {
+      "calls": 6635,
+      "tri": 5266048
+    },
+    "passes": {
+      "reflection": {
+        "calls": 4280,
+        "tri": 2188349
+      },
+      "shadow": {
+        "calls": 163,
+        "tri": 519081
+      },
+      "main": {
+        "calls": 2192,
+        "tri": 2558618
+      }
+    },
+    "groups": {
+      "reflection/mesh": {
+        "calls": 3902,
+        "tri": 654968
+      },
+      "main/mesh": {
+        "calls": 1716,
+        "tri": 625728
+      },
+      "main/other-instance": {
+        "calls": 176,
+        "tri": 744830
+      },
+      "reflection/other-instance": {
+        "calls": 164,
+        "tri": 626766
+      },
+      "main/sprite": {
+        "calls": 117,
+        "tri": 234
+      },
+      "shadow/mesh": {
+        "calls": 112,
+        "tri": 55636
+      },
+      "reflection/sprite": {
+        "calls": 110,
+        "tri": 220
+      },
+      "main/scenery": {
+        "calls": 74,
+        "tri": 537623
+      },
+      "reflection/terrain": {
+        "calls": 60,
+        "tri": 92640
+      },
+      "main/terrain": {
+        "calls": 60,
+        "tri": 92640
+      },
+      "shadow/scenery": {
+        "calls": 49,
+        "tri": 280221
+      },
+      "reflection/sealed": {
+        "calls": 15,
+        "tri": 470628
+      },
+      "main/sealed": {
+        "calls": 14,
+        "tri": 96216
+      },
+      "reflection/lod": {
+        "calls": 12,
+        "tri": 66804
+      },
+      "reflection/scenery": {
+        "calls": 12,
+        "tri": 276323
+      },
+      "main/lod": {
+        "calls": 12,
+        "tri": 66804
+      },
+      "main/meadow": {
+        "calls": 11,
+        "tri": 46295
+      },
+      "reflection/other": {
+        "calls": 5,
+        "tri": 0
+      },
+      "main/undergrowth": {
+        "calls": 5,
+        "tri": 9844
+      },
+      "main/other": {
+        "calls": 5,
+        "tri": 0
+      },
+      "main/actor": {
+        "calls": 2,
+        "tri": 338404
+      },
+      "shadow/other-instance": {
+        "calls": 1,
+        "tri": 14022
+      },
+      "shadow/actor": {
+        "calls": 1,
+        "tri": 169202
+      }
+    },
+    "reflectionYardBoxes": [
+      "reflection/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry",
+      {
+        "calls": 2614,
+        "tri": 41520
+      }
+    ],
+    "priorMainOmitted": 1434
+  },
+  "files": {
+    ".gitignore": "01cc166a76c1cc0351b7dd5f5f10c98b488e218bb7b7b1423744cf69537c0fa7",
+    "runtime.patch": "443aa4de1d0ad223d1e4234de1ffadb203efe39f5826356611aaccc48dc44e40",
+    "stage.cjs": "40a9709af8cfff5b10b6cdd1bb8b0ec8d760e267428e75841590a914e77b0c0b",
+    "patch.cjs": "afbf72bdd7f71042be791a44862e9e195cd3a022629dfa400d14df170157c986",
+    "build.cjs": "91f18984ec8eb08ca1177c0ed496aa4d5f8a4c3c6c2333340bdef41d7629270a",
+    "native.cjs": "b57e33275fafd5cd834a64a2d35a8a3f3a8f8389c4b775f127283363ad5028cd",
+    "prior.json": "e362311be807c035b25580a7d59bd840ea8adf8f82ecb4313af6490d3c1fe8ba",
+    "paired.mjs": "ec4446f0b083b98f750f2072be9be36a0722019919600b220bf4e299f8a59615",
+    "audit.cjs": "685aa15d11abe3d9e1df250f4ba097a7728cc37275954a1dfc5197731b3f1372",
+    "web.cjs": "a42c4b4ff5f94435d16259c96824464507494fa5022216d652ebf26af0346ee9",
+    "report.cjs": "2ed64dac77f751b7531a9e2bf825898e582040d9ff9b5d0fefc32a1dba3e17d0"
+  }
+}
