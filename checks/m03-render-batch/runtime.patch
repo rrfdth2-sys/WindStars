@@ -30,10 +30,10 @@ index 3c0d92ee0f3141a4a4fbc903a0859e294b962723..45daa1d74477f923e62cc14e5ae7deb2
      if (quality >= 2)
 diff --git a/src/world/m03-static-submit.local.ts b/src/world/m03-static-submit.local.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..590f1cbf1adf4703a360c3bcaca4a8fee317dce0
+index 0000000000000000000000000000000000000000..239fd349e76f61279da82e15e01da78397a404ad
 --- /dev/null
 +++ b/src/world/m03-static-submit.local.ts
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,104 @@
 +import * as T from "three";
 +
 +// Run only inside an already active P0-14 primary pass. The existing
@@ -68,10 +68,13 @@ index 0000000000000000000000000000000000000000..590f1cbf1adf4703a360c3bcaca4a8fe
 +    draw.frustumCulled=false; // test each original box with the same camera frustum
 +    draw.raycast=()=>{};
 +    scene.add(draw);
-+    return {mat,items,draw};
++    const rows=items.map(mesh=>({mesh,z:0}));
++    return {mat,rows,draw,selected:[] as typeof rows};
 +  });
 +  if(!batches.length)return;
 +  const frustum=new T.Frustum(),vp=new T.Matrix4(),mv=new T.Matrix4();
++  if(!g.boundingSphere)g.computeBoundingSphere();
++  const center=new T.Vector4();
 +  const hidden:Box[]=[];
 +  const previous=scene.onBeforeRender;
 +  let active=false;
@@ -83,13 +86,14 @@ index 0000000000000000000000000000000000000000..590f1cbf1adf4703a360c3bcaca4a8fe
 +       !yard.visible||yard.parent!==scene||yard.renderOrder!==0||!camera.layers.isEnabled(0)||
 +       g.morphAttributes.position?.length||g.getAttribute("position").count!==24)return;
 +    frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
-+    for(const {mat,items,draw} of batches){
++    for(const {mat,rows,draw,selected} of batches){
 +      if(!mat.visible||mat.transparent||mat.opacity!==1||mat.wireframe||mat.displacementMap||
 +         mat.side!==T.FrontSide||!mat.depthWrite||!mat.depthTest||mat.polygonOffset||
 +         mat.onBeforeCompile!==T.Material.prototype.onBeforeCompile||
 +         mat.onBeforeRender!==T.Material.prototype.onBeforeRender)continue;
-+      const start=hidden.length;
-+      for(const mesh of items){
++      selected.length=0;
++      for(const row of rows){
++        const mesh=row.mesh;
 +        if(!mesh.visible||mesh.parent!==yard||mesh.material!==mat||mesh.geometry!==g||
 +           mesh.children.length||mesh.castShadow||mesh.receiveShadow||mesh.renderOrder!==0||
 +           mesh.layers.mask!==1||!mesh.frustumCulled||mesh.morphTargetInfluences||
@@ -100,14 +104,21 @@ index 0000000000000000000000000000000000000000..590f1cbf1adf4703a360c3bcaca4a8fe
 +        const e=mv.elements;
 +        if(!(-e[14]-.5*(Math.abs(e[2])+Math.abs(e[6])+Math.abs(e[10]))>=96)||
 +           !(mv.determinant()>0))continue;
-+        // Upload the same CPU-computed model-view coefficients as the original
-+        // Lambert draw. Avoid rounding distant world translations to float first.
-+        draw.setMatrixAt(hidden.length-start,mv);
-+        hidden.push(mesh);
++        // Three r180 sorts opaque meshes of one material by clip z, then object id.
++        // Keep the same order for coincident edge pixels and shared depth values.
++        const c=g.boundingSphere!.center;
++        row.z=center.set(c.x,c.y,c.z,1).applyMatrix4(mesh.matrixWorld).applyMatrix4(vp).z;
++        selected.push(row);
 +      }
-+      const n=hidden.length-start;
-+      if(n<3){hidden.length=start;continue}
-+      for(let i=start;i<hidden.length;i++)hidden[i].visible=false;
++      const n=selected.length;
++      if(n<3)continue;
++      if(r.sortObjects)selected.sort((a,b)=>a.z-b.z||a.mesh.id-b.mesh.id);
++      for(let i=0;i<n;i++){
++        // Preserve the original CPU-computed model-view coefficients.
++        const mesh=selected[i].mesh;
++        draw.setMatrixAt(i,mv.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld));
++        hidden.push(mesh);mesh.visible=false;
++      }
 +      draw.matrixWorld.copy(camera.matrixWorld);
 +      draw.count=n;
 +      draw.instanceMatrix.clearUpdateRanges();

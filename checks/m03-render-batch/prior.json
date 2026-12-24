@@ -1,0 +1,341 @@
+{
+  "revision": "b64325216da24dcafa3d8162fcbe90e4701d823c",
+  "diagnostic": {
+    "tag": "same",
+    "status": "HOLD",
+    "script": "162374025c48f9c3b9b3d4d21842f1a1aee87b4633a7c98e51be017b0e2cd0cb",
+    "fixture": "e4bbb479a1f8d026c336c29206cab53f242ab322a597776ac947ddb979a4cf78",
+    "browser": "159.0.4402.78",
+    "rawSHA256": "c7c7295fe5b8c49cc7fce47c61b748de7cc0686793b364e1971a6123f0d019e1",
+    "frames": [
+      {
+        "entry": "probe/meadow/0",
+        "build": {
+          "files": 93,
+          "bytes": 27988387,
+          "sha256": "fb4a371857bcc313f2eeb392aacb640c6e6dc3d4815556af11f70cb0399fe64a"
+        },
+        "bootMs": 22329,
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "quality": 0,
+        "viewport": [
+          653,
+          361
+        ],
+        "glViewport": [
+          0,
+          0,
+          654,
+          361
+        ],
+        "camera": [
+          -0.00010586706775939096,
+          20.475389000946727,
+          121.2081680855576
+        ],
+        "rotation": [
+          -0.05746832034166356,
+          0,
+          0,
+          0.9983473304201839
+        ],
+        "step": 31,
+        "P014": {
+          "calls": 2767,
+          "tri": 2249328
+        },
+        "actual": {
+          "calls": 2012,
+          "tri": 2249328
+        },
+        "repeat": null,
+        "RGB": {
+          "pixels": 235733,
+          "different": 0,
+          "over8": 0,
+          "max": 0,
+          "mae": 0
+        },
+        "repeatRGB": null,
+        "passes": {
+          "main": {
+            "calls": 2012,
+            "tri": 2249328
+          }
+        },
+        "stockPasses": {
+          "main": {
+            "calls": 2767,
+            "tri": 2249328
+          }
+        },
+        "stockBoxes": {
+          "calls": 1066,
+          "tri": 22944
+        },
+        "boxes": {
+          "direct": {
+            "calls": 301,
+            "tri": 13764
+          },
+          "instanced": {
+            "calls": 10,
+            "tri": 9180
+          }
+        },
+        "colliders": 66225,
+        "bodies": 1414,
+        "rays": 81,
+        "handles": "c77dec14d94a1616bdd8b61d851ab5d1a94b608d09bb2b669cc91665ba76519e",
+        "statics": "69516813a61631d0e29640df919c8af1bf639d69073e1332cdd872ae8232b55b",
+        "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+        "probeHash": "55b8dfc170ec0b7709a21e463f3d8d46a24f356dc047476a02a9e39f31f604f5",
+        "samePhysics": true,
+        "oldKeys": null,
+        "owners": null,
+        "buffers": [
+          true,
+          true
+        ],
+        "turnedSegments": 1182,
+        "errors": 0,
+        "blockedRequests": 0,
+        "caseStatus": "HOLD"
+      }
+    ]
+  },
+  "reason": "First harness assumed P0-14 unbatched replay should have the same draw count. Retained its assertion for the batched repeat, added the original replay separately.",
+  "first": {
+    "tag": "actual",
+    "status": "PASS",
+    "script": "162374025c48f9c3b9b3d4d21842f1a1aee87b4633a7c98e51be017b0e2cd0cb",
+    "fixture": "e4bbb479a1f8d026c336c29206cab53f242ab322a597776ac947ddb979a4cf78",
+    "browser": "159.0.4402.78",
+    "rawSHA256": "2b5f7251b4f61cf91855dfc824a880c1ae8e7ee6050bcf885f5f12027b47d9ca",
+    "frames": [
+      {
+        "entry": "mirror/meadow/0",
+        "build": {
+          "files": 93,
+          "bytes": 27988483,
+          "sha256": "8f295c95a0160c40bc6201916cb86231c823d74f9060ba2bf3fb30966fb72291"
+        },
+        "bootMs": 20386,
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "quality": 0,
+        "viewport": [
+          653,
+          361
+        ],
+        "glViewport": [
+          0,
+          0,
+          654,
+          361
+        ],
+        "camera": [
+          -0.00010586706775939096,
+          20.475389000946727,
+          121.2081680855576
+        ],
+        "rotation": [
+          -0.05746832034166356,
+          0,
+          0,
+          0.9983473304201839
+        ],
+        "step": 31,
+        "P014": {
+          "calls": 2767,
+          "tri": 2249328
+        },
+        "actual": {
+          "calls": 2012,
+          "tri": 2249328
+        },
+        "repeat": {
+          "calls": 2012,
+          "tri": 2249328
+        },
+        "RGB": {
+          "pixels": 235733,
+          "different": 0,
+          "over8": 0,
+          "max": 0,
+          "mae": 0
+        },
+        "repeatRGB": {
+          "pixels": 235733,
+          "different": 0,
+          "over8": 0,
+          "max": 0,
+          "mae": 0
+        },
+        "passes": {
+          "main": {
+            "calls": 2012,
+            "tri": 2249328
+          }
+        },
+        "stockPasses": {
+          "main": {
+            "calls": 2767,
+            "tri": 2249328
+          }
+        },
+        "stockBoxes": {
+          "calls": 1066,
+          "tri": 22944
+        },
+        "boxes": {
+          "direct": {
+            "calls": 301,
+            "tri": 13764
+          },
+          "instanced": {
+            "calls": 10,
+            "tri": 9180
+          }
+        },
+        "colliders": 66225,
+        "bodies": 1414,
+        "rays": 81,
+        "handles": "c77dec14d94a1616bdd8b61d851ab5d1a94b608d09bb2b669cc91665ba76519e",
+        "statics": "69516813a61631d0e29640df919c8af1bf639d69073e1332cdd872ae8232b55b",
+        "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+        "probeHash": "55b8dfc170ec0b7709a21e463f3d8d46a24f356dc047476a02a9e39f31f604f5",
+        "samePhysics": true,
+        "oldKeys": 8,
+        "owners": 3,
+        "buffers": [
+          true,
+          true
+        ],
+        "turnedSegments": 1182,
+        "errors": 0,
+        "blockedRequests": 0,
+        "caseStatus": "PASS"
+      },
+      {
+        "entry": "mirror/meadow/1",
+        "build": {
+          "files": 93,
+          "bytes": 27988483,
+          "sha256": "8f295c95a0160c40bc6201916cb86231c823d74f9060ba2bf3fb30966fb72291"
+        },
+        "bootMs": 31870,
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "quality": 1,
+        "viewport": [
+          760,
+          420
+        ],
+        "glViewport": [
+          0,
+          0,
+          760,
+          420
+        ],
+        "camera": [
+          -0.00010586706775939096,
+          20.475389000946727,
+          121.2081680855576
+        ],
+        "rotation": [
+          -0.05746832034166356,
+          0,
+          0,
+          0.9983473304201839
+        ],
+        "step": 31,
+        "P014": {
+          "calls": 7504,
+          "tri": 5266048
+        },
+        "actual": {
+          "calls": 6635,
+          "tri": 5266048
+        },
+        "repeat": {
+          "calls": 6635,
+          "tri": 5266048
+        },
+        "RGB": {
+          "pixels": 319200,
+          "different": 1,
+          "over8": 1,
+          "max": 9,
+          "mae": 0.000024018379281537176
+        },
+        "repeatRGB": {
+          "pixels": 319200,
+          "different": 0,
+          "over8": 0,
+          "max": 0,
+          "mae": 0
+        },
+        "passes": {
+          "reflection": {
+            "calls": 4280,
+            "tri": 2188349
+          },
+          "shadow": {
+            "calls": 163,
+            "tri": 519081
+          },
+          "main": {
+            "calls": 2192,
+            "tri": 2558618
+          }
+        },
+        "stockPasses": {
+          "reflection": {
+            "calls": 4280,
+            "tri": 2188349
+          },
+          "shadow": {
+            "calls": 163,
+            "tri": 519081
+          },
+          "main": {
+            "calls": 3061,
+            "tri": 2558618
+          }
+        },
+        "stockBoxes": {
+          "calls": 1180,
+          "tri": 24312
+        },
+        "boxes": {
+          "direct": {
+            "calls": 301,
+            "tri": 13764
+          },
+          "instanced": {
+            "calls": 10,
+            "tri": 10548
+          }
+        },
+        "colliders": 66225,
+        "bodies": 1414,
+        "rays": 81,
+        "handles": "c77dec14d94a1616bdd8b61d851ab5d1a94b608d09bb2b669cc91665ba76519e",
+        "statics": "69516813a61631d0e29640df919c8af1bf639d69073e1332cdd872ae8232b55b",
+        "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+        "probeHash": "55b8dfc170ec0b7709a21e463f3d8d46a24f356dc047476a02a9e39f31f604f5",
+        "samePhysics": true,
+        "oldKeys": 8,
+        "owners": 3,
+        "buffers": [
+          true,
+          true
+        ],
+        "turnedSegments": 1182,
+        "errors": 0,
+        "blockedRequests": 0,
+        "caseStatus": "PASS"
+      }
+    ]
+  },
+  "decision": "HOLD due to one different pixel at Q1. Superseded by original depth and object ID order."
+}
