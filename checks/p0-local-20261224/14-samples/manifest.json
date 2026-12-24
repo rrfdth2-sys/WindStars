@@ -1,0 +1,67 @@
+{
+  "stage": "14-samples",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore",
+    "12-guards",
+    "13-cover"
+  ],
+  "source": {
+    "src/main.ts": {
+      "before": "4b3a3f49537ce6f3c74ce627ce1d8ba9f446d1ffff81b7b1ad59f5dd32ae9c09",
+      "after": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86"
+    },
+    "src/world/yard-samples.ts": {
+      "before": null,
+      "after": "0b630292a3c72426c7a748d23fc42a55b607e1c5391a45d43307122c42125ec4"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "f0d4edf9a87ae9a74f40504a4c8bcc5346295bf0e46e61585289852fb0678063",
+      "after": "c43e21aa7a6334886e43f67f5613633e2d8d28426837f42f6934a22952cd77de"
+    },
+    "tests/p0-build.mjs": {
+      "before": "da7ad2ec77dd5b7ddb9ecd55ae3166b0afcc9bc2bb64842bb1a04d1ab8575bba",
+      "after": "f89777fe6b162933b8407a7984f06909a2cefc8e6fd3fe9abeb10b8a573d4cdc"
+    },
+    "tests/p0-ground-compare.mjs": {
+      "before": "2f453abefd6feaa60686c0c490a2a9162ba4963646547be0614948f88e62627d",
+      "after": "6acb1bdd6882e9eadebfa8e9bc1f2f43c878a2e1a0148ce0eb2e04d85d4e62d5"
+    },
+    "tests/p0-projection.mjs": {
+      "before": null,
+      "after": "97d3af6cb50a3b62915ac2bb6c739bca5b3516dc797c9195d1f5716fd32104d1"
+    },
+    "tests/p0-replay.mjs": {
+      "before": "1c1ed82b0198b816dc1048a756878ab3879008d7f98f7a4e0a34cf473a630d46",
+      "after": "99cf23944d4ded51cf9547e71ec8e92880cf414c2a900dff49555289fce8739e"
+    },
+    "tests/p0-samples-native.mjs": {
+      "before": null,
+      "after": "3ce3b5c8053f66dd58b247508bcf674bf19b7d18623a6539642bb92f50242e61"
+    },
+    "tests/p0-terrain-profile.mjs": {
+      "before": null,
+      "after": "a79d82c910006d54de19c6b1e5b3ac307c342aae77825f73f286ad47b457fa07"
+    },
+    "tests/p0-timing.mjs": {
+      "before": "726465a64f8cb2d7cfea450905bbf6c76f2dea3aa06a4dc4ffb7aaacad3f2905",
+      "after": "9856eb79b6f83a78139b48331b444ffe02434f560de609fd0cab99c4d1545582"
+    },
+    "tests/p0-web.mjs": {
+      "before": "71c8fc95d862a736e21f06a1ffb476c526ad48e7f68d415e7aa97ca0452c6c6e",
+      "after": "bf32d26bdb6e01877cb2abe730a22e5fa91b6f3205f682c516e6bb25918a36c6"
+    }
+  },
+  "patchSHA256": "3bea2f596eb4b134ff39fed77994fad1fd70546ea008c85f90f16478882c4b51",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
