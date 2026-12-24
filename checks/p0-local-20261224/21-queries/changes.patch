@@ -1,0 +1,498 @@
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index af6aa13cfd0449bf664f812d56784396225b3d3e..3e6d1fc83350f210a699d6f449de4d694a25467e 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -114,7 +114,13 @@ export async function prepareUnifiedYard(){
+    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+   const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+-    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
++    // Mirror the existing deck-only filter in the native exclusion slot.
++    // Never exclude a handle owned by this rig. Keep the predicate below.
++    undefined,undefined,import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++      import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1" &&
++      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW && !rig.physical.has(host.phys.capsule.handle)
++        ?host.phys.capsule:undefined,
++    undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+   const floorWitness=(p:T.Vector3)=>{
+     const h=deckRead(p);
+     return h&&h.normal.y>=.96?{feet:p.toArray(),support:rig.physical.get(h.collider.handle)!.id,
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 2e2953bdfebf4bdbe60e4238627025d199713a0a..89a5e6c1d13df2c6eca8169f0dba5089743c73b8 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -159,8 +159,25 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     stats.demand++;
+     qp.update(w.colliders);
+   }
++  // Rapier 0.17.3 always supplies a castClosure to the native adapter,
++  // even with no predicate. Verify the public arguments before that wrap.
++  // Call the existing world method so its pre-query cell wake still runs.
++  let playerRay:R.Ray|undefined;
++  if(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1"){
++    const cast=w.castRay;
++    w.castRay=function(...args){
++      const [r,t,solid,flags,groups,skip,body,filter]=args;
++      const prior=playerRay;
++      playerRay=this===w && t>4 && t<=8 && solid===true && flags==null && groups==null &&
++        skip===phys.capsule && body==null && filter==null &&
++        Math.hypot(r.dir.x,r.dir.y,r.dir.z)<=1.000001 ? r : undefined;
++      try{return cast.apply(this,args);}finally{playerRay=prior;}
++    };
++  }
+   // Guard at the native query adapter, after the existing full cell wake.
+-  // Public unbounded/multi-hit queries and long sweeps retain exact refresh.
++  // Only a finite single-hit ray already excluding the player may extend
++  // beyond 4 m. Keep the full XYZ sweep, native filtering and mutation veto.
++  // A different moving leaf in the box still forces a synchronous rebuild.
+   for(const name of ["castRay","castRayAndGetNormal","intersectionWithShape","castShape","intersectionsWithRay",
+       "intersectionsWithPoint","intersectionsWithShape","projectPoint","projectPointAndGetFeature","collidersWithAabbIntersectingAabb"]){
+     const obj:Host=qp, prior=obj[name];
+@@ -168,7 +185,8 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+       const ray=name==="castRay" || name==="castRayAndGetNormal";
+       const single=ray || name==="intersectionWithShape" || name==="castShape";
+       const bounded=single && this===qp && a[0]===w.bodies && a[1]===w.colliders &&
+-        (!ray || a[3]<=4);
++        (!ray || a[3]<=(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++          name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+       guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined);
+       return prior.apply(this,a);
+     };
+diff --git a/tests/p0-ray-audit.mjs b/tests/p0-ray-audit.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5181ec2a633a7ddfefd66db95e87eff620b0f286
+--- /dev/null
++++ b/tests/p0-ray-audit.mjs
+@@ -0,0 +1,139 @@
++// Diagnostic builds only. Tag the real call sites and colliders in the private source mirror.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {relative,resolve} from "node:path";
++
++function init(){
++  const owners=new WeakMap();
++  globalThis.__p21Owners=owners;
++  globalThis.__p21Create=(w,tag,...args)=>{
++    const c=w.createCollider(...args);owners.set(c,tag);return c;
++  };
++  globalThis.__p21Ray=(w,tag,name,...args)=>{
++    const old=globalThis.__p21Site;
++    globalThis.__p21Site=tag;
++    try{return w[name](...args)}finally{globalThis.__p21Site=old}
++  };
++}
++
++function observe(phys,w,moving,grid,old,stats,canvas,envelope,R,rays){
++  const data={streams:[],builds:[],frames:[],probes:[],rays:[]};
++  const id=h=>h==null?null:new BigUint64Array(new Float64Array([h]).buffer)[0].toString(16).padStart(16,"0");
++  const vec=p=>[p.x,p.y,p.z], pose=c=>{const q=c.rotation();return [...vec(c.translation()),...vec(q),q.w]};
++  const owner=c=>c===phys.capsule?"Physics.capsule":globalThis.__p21Owners.get(c)??"unattributed";
++  const info=c=>({id:id(c.handle),owner:owner(c),kind:R.ShapeType[c.shapeType()],position:vec(c.translation()),
++    enabled:c.isEnabled(),sensor:c.isSensor(),body:c.parent()?.bodyType()??null,
++    ...(c.shapeType()===R.ShapeType.Cylinder?{r:c.radius(),hh:c.halfHeight()}:{})});
++  const hit=h=>h?{id:id(h.collider.handle),owner:owner(h.collider),toi:h.timeOfImpact,normal:h.normal?vec(h.normal):null}:null;
++  const step=()=>stats.steps;
++  let stream=null,active=false,frame=0;
++  const capture=()=>{
++    if(!active)return;
++    const s=canvas.__p0SealedRead(),k=canvas.__p0SolverRead();
++    data.frames.push({frame:frame++,step:step(),n:w.colliders.len(),center:phys.center,p:vec(phys.capsule.translation()),
++      full:s.fullIndexes,demand:stats.demand,solver:k.steps,restored:k.restored,bypass:k.bypass});
++    if(frame<96)requestAnimationFrame(capture);
++  };
++  const actual=phys.stream;
++  const chunks=()=>Object.fromEntries([...phys.chunks].map(([k,v])=>[k,v.map(c=>id(c.handle))]));
++  phys.stream=function(p,...args){
++    if(!active||this.center===Math.floor(p.x/32)+","+Math.floor(p.z/32))return actual.call(this,p,...args);
++    const ticket=stream={seq:data.streams.length,step:step(),frame,p:vec(p),from:this.center,n:w.colliders.len(),
++      old:chunks(),ops:[]};
++    data.streams.push(ticket);
++    try{return actual.call(this,p,...args)}finally{
++      ticket.to=this.center;ticket.current=chunks();ticket.after=w.colliders.len();stream=null;
++    }
++  };
++  for(const name of ["createCollider","removeCollider"]){
++    const original=w[name];
++    w[name]=function(...args){
++      if(stream&&name==="removeCollider")stream.ops.push({name,...info(args[0])});
++      const out=original.apply(this,args);
++      if(stream&&name==="createCollider")stream.ops.push({name,...info(out),owner:"Physics.stream"});
++      return out;
++    };
++  }
++  function leaves(q){
++    return [...new Set([...grid.values()].flat())].map(l=>{
++      const {c}=moving[l.i],box=q?.box;
++      const overlap=box&&!l.min.some((n,i)=>n>box.max[i]||l.max[i]<box.min[i]);
++      return {...info(c),old:Array.from(old.slice(l.i*7,l.i*7+7)),live:pose(c),min:l.min,max:l.max,
++        ...(q?{overlap,excluded:id(c.handle)===q.exclude,intersects:c.intersectsRay(q.ray,q.max)}:{})};
++    });
++  }
++  const probe={
++    get active(){return active},
++    current:null,
++    start(){active=true;capture()},
++    stop(){active=false;return data},
++    probes(){
++      if(data.probes.length)return;
++      for(const {group,origin,dir,range} of rays){
++        const pt=([x,y,z])=>({x,y,z});
++        const h=w.castRayAndGetNormal(new R.Ray(pt(origin),pt(dir)),range,true,undefined,undefined,phys.capsule);
++        data.probes.push({group,origin,dir,range,hit:hit(h)});
++      }
++      data.probeStep=step();
++    },
++    begin(name,a,bounded,age,invalid){
++      const ray=a[2],box=envelope(name,a.slice(2));
++      this.current={name,site:globalThis.__p21Site??null,step:step(),frame,bounded,age,invalid,
++        max:a[3],solid:a[4],exclude:id(a[7]),excludedBody:id(a[8]),origin:vec(ray.origin),dir:vec(ray.dir),
++        box,ray,full:false};
++    },
++    end(h){
++      const q=this.current;this.current=null;
++      if(!q)return;
++      q.hit=hit(h);
++      if(!q.full&&q.age&&q.max>4)q.near=leaves(q).filter(l=>l.overlap).map(l=>[l.id,l.excluded]);
++      delete q.ray;
++      if(q.full||q.max>4||q.site==="src/cartography/m02-unified-yard.local.ts:124")data.rays.push(q);
++    },
++    before(solve,age,invalid){
++      if(!active)return;
++      const q=this.current;
++      if(q)q.full=true;
++      const row={step:step(),frame,age,invalid,source:solve?"step":q?q.name:stream?"Physics.stream":"explicit",
++        n:w.colliders.len(),stream:stream?.seq??null,fullBefore:canvas.__p0SealedRead().fullIndexes,
++        leaves:leaves(q),request:q?data.rays.length:null};
++      data.builds.push(row);row.begin=performance.now();return row;
++    },
++    after(row){
++      if(!row)return;
++      row.ms=performance.now()-row.begin;delete row.begin;row.fullAfter=canvas.__p0SealedRead().fullIndexes;
++    }
++  };
++  globalThis.__p21=probe;
++  return probe;
++}
++
++export function p0Audit(){
++  const seed=fs.readFileSync(resolve("../../../wake-proof.json"));
++  assert.equal(createHash("sha256").update(seed).digest("hex"),"f2168de40f074e09a43a1e82216ea9f4c58f24adcf94c4357c690b4eaf2b8ade");
++  const probes=JSON.parse(seed).samples[1].checks.probes.map(({group,origin,dir,range})=>({group,origin,dir,range}));
++  assert.equal(probes.length,81);
++  const edit=(s,a,b)=>{assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b)};
++  return {name:"private-21",enforce:"pre",transform(s,id){
++    const file=relative(process.cwd(),id).replaceAll("\\","/");
++    if(!/^(src|studio)\/.*\.ts$/.test(file))return;
++    const tag=i=>JSON.stringify(file+":"+s.slice(0,i).split("\n").length);
++    s=s.replace(/\b((?:[\w$]+\.)*world)\.(createCollider|castRayAndGetNormal|castRay)\(/g,
++      (_,w,name,i)=>"globalThis.__p21"+(name==="createCollider"?"Create":"Ray")+"("+w+","+tag(i)+","+
++        (name==="createCollider"?"":JSON.stringify(name)+","));
++    if(file==="src/physics.ts")s="("+init.toString()+")();\n"+s;
++    if(file==="src/world/local-index.ts"){
++      s='import R21 from "@dimforge/rapier3d-compat";\n'+s;
++      const at="const grid = new Map<number, Leaf[]>();";
++      s=edit(s,at,at+"\nconst audit21=("+observe.toString()+")(phys,w,moving,grid,old,stats,canvas,envelope,R21,"+JSON.stringify(probes)+");");
++      s=edit(s,"      rebuild.apply(this,args);","      const ticket=audit21.before(step,age,invalid);\n      rebuild.apply(this,args);\n      audit21.after(ticket);");
++      const query=s.slice(s.indexOf("      guard(name,bounded?"),s.indexOf("      return prior.apply(this,a);"));
++      assert(query.startsWith("      guard(name,bounded?"));
++      s=edit(s,query+"      return prior.apply(this,a);",
++        "      if(audit21.active&&ray)audit21.begin(name,a,bounded,age,invalid);\n"+query+
++        "      const hit=prior.apply(this,a);if(audit21.active&&ray)audit21.end(hit);return hit;");
++    }
++    return s;
++  }};
++}
+diff --git a/tests/p0-ray-build.mjs b/tests/p0-ray-build.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a25bbdc1f356e4ac2d3354e624e426a909023e1b
+--- /dev/null
++++ b/tests/p0-ray-build.mjs
+@@ -0,0 +1,75 @@
++// Pin the exact D19 entry and create a private, throwaway build inside P0.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {spawnSync} from "node:child_process";
++import {resolve,join,dirname} from "node:path";
++import {pathToFileURL} from "node:url";
++import assert from "node:assert/strict";
++const [tag,kind]=process.argv.slice(2);
++assert(/^[a-z][a-z0-9-]{0,24}$/.test(tag)&&["trace","audit","clean","off"].includes(kind));
++const audit=kind==="trace"||kind==="audit", patch=kind!=="trace", active=kind==="audit"||kind==="clean";
++const root="../M02-Train-UX/Map-D19-R20/",d="../M02-Train-UX/checks/m02/local-m02-train-ux-20261224/";
++const read=fs.readFileSync,sha=b=>createHash("sha256").update(b).digest("hex");
++function pinned(p,h){const b=read(p);assert.equal(sha(b),h,p);return JSON.parse(b)}
++const base=pinned(d+"39-d19.json","939d6c3325cb9210398e608a1da2b050d11d49cfaebe1daa5d3a25d50b0c2e0b");
++const inv=pinned(root+"evidence/input-files.json","3230943a3d67f2ff8cbc990c942d20e10348fe04c2f1099b60bbb74a15fe096c");
++assert.equal(sha(JSON.stringify(Object.entries(inv).sort(([a],[b])=>a<b?-1:a>b?1:0))),base.inputTreeSHA256);
++const folder=resolve("checks/p0/work/21-"+tag), web=join(folder,"web"),mirror=join(folder,"source"),tmp=join(folder,"temp");
++const result="checks/p0/21-"+tag+".build.json",index="src/world/local-index.ts",hook="tests/p0-audit-plugin.mjs";
++assert(!fs.existsSync(folder)&&!fs.existsSync(result));
++for(const [p,h] of Object.entries(base.originalInputs))assert.equal(sha(read("../../"+p)),h,p);
++fs.mkdirSync(tmp,{recursive:true});
++const changes={},yard="src/cartography/m02-unified-yard.local.ts";
++function applyDeck(bytes){
++  // The P0 yard file predates D19. Transplant only the reviewed local hunk.
++  assert.equal(sha(bytes),"1682585cd277bb97f0fb29bbb719abaaafd6fb9706ccda13203b4050b3c9b96a");
++  const p=read(yard,"utf8"),a=p.indexOf("    // Mirror the existing deck-only"),b=p.indexOf("\n  const floorWitness=",a);
++  assert(a>=0&&b>a);
++  const row="    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group===\"deck\"&&c.isEnabled()&&!c.isSensor());";
++  assert.equal(bytes.toString().split(row).length,2);
++  assert.equal(sha(p.slice(0,a)+row+p.slice(b)),"57a0ff2ae8037048fe10c5665e770bfcbfeda6ad9e68cbdc33aacf0fa0a2deb0");
++  return Buffer.from(bytes.toString().replace(row,()=>p.slice(a,b)));
++}
++for(const [p,h] of Object.entries(inv)){
++  assert(/^[\w./-]+$/.test(p)&&!p.startsWith("/")&&!p.includes("..")&&!p.includes("node_modules"));
++  const file=join(mirror,p);
++  let b=read(root+p);assert.equal(sha(b),h,p);
++  if(p===hook&&audit){
++    b=read("tests/p0-ray-audit.mjs");
++    // Recreate the initial diagnostic verbatim. Extra records for
++    // successful reuse were added only after the first attribution run.
++    if(kind==="trace"){
++      b=Buffer.from(b.toString().replace("      if(!q.full&&q.age&&q.max>4)q.near=leaves(q).filter(l=>l.overlap).map(l=>[l.id,l.excluded]);\n","")
++        .replace("      if(q.full||q.max>4||q.site===\"src/cartography/m02-unified-yard.local.ts:124\")data.rays.push(q);","      if(q.full||q.max>4)data.rays.push(q);"));
++      assert.equal(sha(b),"e60f504d0d6654a8f448312b23bc0e0cffd5de1b6e5d7fb917dd4dc34327d318");
++    }
++  }
++  if(p===index&&patch)b=read(p);
++  if(p===yard&&patch)b=applyDeck(b);
++  if(sha(b)!==h)changes[p]=sha(b);
++  fs.mkdirSync(dirname(file),{recursive:true});
++  fs.writeFileSync(file,b,{flag:"wx"});
++}
++assert.equal(!!changes[hook],audit);
++assert.equal(!!changes[index],patch);
++assert.equal(!!changes[yard],patch);
++const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(?:VITE_|WS_)/i.test(k)));
++const input=resolve("../../inputs"),flags={...base.flags,WS_P0_AUDIT:audit?"1":"0"};
++if(active)flags.VITE_WS_PRIVATE_P0_LOCAL_RAYS="1";
++Object.assign(env,flags,{TMP:tmp,TEMP:tmp,UV_THREADPOOL_SIZE:"1",GOMAXPROCS:"1",NODE_OPTIONS:"--v8-pool-size=1",
++  WS_PRIVATE_C03_MODEL:join(input,"liora.glb")});
++const args=["tools/m02-unified-web.mjs",...["field-habitat-v1","return.json","shaft.json","flora.json"].map(p=>join(input,p)),web];
++const r=spawnSync(process.execPath,args,{cwd:mirror,env,windowsHide:true,encoding:"utf8",maxBuffer:8000000});
++if(r.status!==0){console.error(r.stdout?.slice(-650),r.stderr?.slice(-1800),r.error?.message);throw Error("Build failed")}
++const {verify}=await import(pathToFileURL(resolve(mirror,"tests/m02-r20-summon-build.local.mjs")));
++const test=verify(web),old=verify(resolve(root+"evidence/web-d19"));
++const sealed=h=>h.inv.filter(f=>f.name!=="index.html"&&!f.name.endsWith(".js"));
++assert.deepEqual(old.receipt.result,base.inventory);
++assert.deepEqual(sealed(test),sealed(old));
++const code=test.inv.filter(f=>f.name.endsWith(".js")).map(f=>read(join(web,f.name),"utf8")).join("\n");
++assert.equal(code.includes("__p21"),audit);
++assert(code.includes("__p0SolverRead")&&code.includes("__p0LocalRead"));
++const receipt={tag,kind,base:base.inventory,input:base.inputTreeSHA256,changes,flags,inventory:test.receipt.result,
++  noncodeFiles:sealed(test).length,noncodeHash:sha(JSON.stringify(sealed(test))),sameAsBase:base.inventory.sha256===test.receipt.result.sha256};
++fs.writeFileSync(result,JSON.stringify(receipt,null,2)+"\n",{flag:"wx"});
++console.log(tag,receipt.inventory,receipt.noncodeFiles,receipt.sameAsBase);
+diff --git a/tests/p0-ray-native.mjs b/tests/p0-ray-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..991355f80f51af376ba097fe97a5d8cfceedfb07
+--- /dev/null
++++ b/tests/p0-ray-native.mjs
+@@ -0,0 +1,96 @@
++// Small native differential plus the original ordered P0-19 wake assertions.
++import fs from "node:fs";
++import {spawnSync} from "node:child_process";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {createServer} from "vite";
++import {resolve} from "node:path";
++import R from "../node_modules/@dimforge/rapier3d-compat/rapier.es.js";
++import * as T from "three";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const read=p=>fs.readFileSync(p,"utf8");
++const put=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+"\n",{flag:"wx"});
++const index="src/world/local-index.ts",yard="src/cartography/m02-unified-yard.local.ts";
++const original=read(yard),a=original.indexOf("  const deckRead="),b=original.indexOf("  const floorWitness=",a);
++assert(a>=0&&b>a);
++const sealed="src/world/sealed-cells.ts";
++const source=read(sealed);
++assert.equal(sha(source),"4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691");
++const slice=source.slice(source.indexOf("type V="),source.indexOf("export const useSealedCells"));
++await R.init();assert.equal(R.version(),"0.17.3");
++const vec=(x,y,z)=>({x,y,z});
++async function run(on){
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/21-ssr-"+Number(on)),optimizeDeps:{noDiscovery:true,include:[]},
++    server:{middlewareMode:true,hmr:false,watch:null},define:{
++      "import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS":on?'"1"':'"0"',
++      "import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""'},
++    plugins:[{name:"bounded-fixture",enforce:"pre",load(id){
++      if(id.replaceAll("\\","/").endsWith("/"+yard))return slice+
++        "\nexport {queryBounds}; export function bind(host,rig,R,T){\n"+original.slice(a,b)+"\nreturn deckRead;}";
++    }}]});
++  const w=new R.World(vec(0,0,0));
++  try{
++    const {installLocalIndex}=await v.ssrLoadModule("/"+index);
++    const {queryBounds,bind}=await v.ssrLoadModule("/"+yard);
++    const body=x=>w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(x,0,0));
++    const player=body(0),crate=body(12);
++    const capsule=w.createCollider(R.ColliderDesc.capsule(.56,.3),player);
++    const cargo=w.createCollider(R.ColliderDesc.cuboid(.25,.25,.25),crate);
++    const wall=w.createCollider(R.ColliderDesc.cuboid(2,2,.1).setTranslation(0,0,5));
++    const deck=w.createCollider(R.ColliderDesc.cuboid(2,.1,2).setTranslation(0,-.96,0));
++    const phys={world:w,controller:w.createCharacterController(.01),capsule},canvas={};
++    const rig={physical:new Map([[deck.handle,{group:"deck"}]])};
++    const readDeck=bind({phys},rig,R,T);
++    w.updateSceneQueries();
++    installLocalIndex(phys,canvas,[{c:capsule,radius:.86},{c:cargo,radius:.44}],()=>true,queryBounds);
++    const rows=[];
++    const ray=(l=6.47,d=1,exclude=true,pred=undefined)=>w.castRay(
++      new R.Ray(vec(.45,0,0),vec(0,0,d)),l,true,undefined,undefined,exclude?capsule:undefined,undefined,pred);
++    function check(name,fn,c,refresh){
++      const before=canvas.__p0LocalRead(),h=fn(),after=canvas.__p0LocalRead();
++      const demand=after.demand-before.demand;
++      assert.equal(h?.collider.handle,c?.handle,name);
++      assert.equal(demand,refresh,name);
++      rows.push({name,age:before.age,demand,hit:h?[h.collider.handle,h.timeOfImpact,h.normal?.y??null]:null});
++    }
++    const move=x=>{player.setNextKinematicTranslation(vec(x,0,0));w.step()};
++    move(.45);
++    const floor=()=>readDeck(new T.Vector3(.45,-.86,0));
++    check("positive-deck",floor,deck,on?0:1);
++    move(.46);check("bounded-wall",()=>ray(),wall,on?0:1);
++    crate.setNextKinematicTranslation(vec(.45,0,3));w.step();
++    check("crate-enters",()=>ray(),cargo,1);
++    crate.setNextKinematicTranslation(vec(12,0,3));w.step();
++    check("crate-leaves",()=>ray(),wall,1);
++    move(.47);check("too-long",()=>ray(8.01),wall,1);
++    move(.48);check("scaled-direction",()=>ray(7,2),wall,1);
++    move(.49);check("include-player",()=>ray(7,1,false),capsule,1);
++    move(.50);check("predicate",()=>ray(7,1,true,c=>c.handle===wall.handle),wall,1);
++    move(.51);wall.setTranslation(vec(0,0,4));
++    check("static-edit",()=>ray(),wall,1);
++    rig.physical.set(capsule.handle,{group:"deck"});
++    move(.85);check("rig-owned-player",()=>readDeck(new T.Vector3(.85,-.86,0)),capsule,1);
++    return rows;
++  }finally{w.free();await v.close()}
++}
++const off=await run(false),on=await run(true);
++assert.deepEqual(off.map(r=>r.hit),on.map(r=>r.hit));
++const result={status:"PASS",version:R.version(),index:sha(read(index)),deck:sha(read(yard)),off,on};
++console.log("native ray pairs",on.length);
++const wake=read("tests/p0-wake.mjs");
++assert.equal(sha(wake),"27ccaeba3ae4ac47bc0769954f7249ff50d78b39c305aecb7ccdc0b61876a172");
++const point="const seen=before.replace(";
++assert.equal(wake.split(point).length,2);
++const input=wake.replace(point,"const seen=before.replace('define:{__WS_PRIVATE_CREEK__:',"+
++  JSON.stringify('define:{"import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS":\'"1"\',__WS_PRIVATE_CREEK__:')+").replace(");
++const child=spawnSync(process.execPath,["--input-type=module","-"],{input,encoding:"utf8",windowsHide:true,maxBuffer:5000000});
++if(child.status)throw Error(child.stderr.slice(-1200));
++const proof=JSON.parse(child.stdout),prior=JSON.parse(read("checks/p0/19-wake/wake.json"));
++assert.equal(proof.status,"PASS");assert.deepEqual(proof,prior);
++result.ordered={historical:"19-wake/wake.json",sha256:sha(JSON.stringify(proof)),exactMatch:true,
++  steps:proof.wakes.map(x=>[x.measured,x.indexes]),last:proof.history.on.history.at(-1).state.steps,
++  checks:Object.keys(proof.history.on.checks).length};
++console.log(result.ordered);
++put("checks/p0/21-native.json",result);
+diff --git a/tests/p0-ray-web.mjs b/tests/p0-ray-web.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2809b08cd49c12cfe0f77d31dd17a624474e21c
+--- /dev/null
++++ b/tests/p0-ray-web.mjs
+@@ -0,0 +1,104 @@
++// Pinned D19 driver. Verify dynamic terrain membership offline against native create/remove events.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import os from "node:os";
++import {createHash} from "node:crypto";
++import {resolve,join} from "node:path";
++import {pathToFileURL} from "node:url";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const core="../M02-Train-UX/",p=core+"checks/m02/local-m02-train-ux-20261224/";
++const pin=(name,digest)=>{
++  const b=fs.readFileSync(name);assert.equal(sha(b),digest,name);return b.toString();
++};
++const base=pin(p+"34-pair.mjs","c34df5d41f26a73c454e1812b259fbc1264227cd52ed57500255392528c3c37e");
++const route=pin(p+"40-route.mjs","1b9f253ce135f49085f84653017652530292c188220972fc340c5efc8b898dc2");
++pin(core+"Unified-Map-7ee4e10-M02/tests/m02-r20-summon-build.local.mjs","d9da2679a27d32e0b16b26c6144dd6eebdc59043a2c34eab7e0cc795298731d5");
++const before=JSON.parse(pin(p+"40-edge.json","30464f58635ba29dec51f194ad5627566f76d290f31812b54c25ed7538e2666b"));
++const [tag,...modes]=process.argv.slice(2);
++assert([tag,...modes].every(m=>/^[a-z][a-z0-9-]{0,24}$/.test(m))&&modes.length>=1&&modes.length<=2);
++const dir=resolve("checks/p0/work/21-run-"+tag),lock=resolve("checks/p0/work/p0-browser.lock");
++assert(!fs.existsSync(dir)&&!fs.existsSync(lock));
++assert(os.freemem()>=3*2**30);
++const edit=(s,a,b)=>{assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b);};
++let driver=base.split("async function paired(")[0];
++for(const [from,to] of [
++ ['d="checks/m02/','d="../M02-Train-UX/checks/m02/'],
++ ['next="Unified-Map-','next="../M02-Train-UX/Unified-Map-'],
++ ['fs.mkdtempSync(resolve("evidence/map-p014/edge-"))','resolve("checks/p0/work/21-run-'+tag+'")'],
++ ['["ordered-abd","joint"]',JSON.stringify(modes)],
++ ['resolve(mode==="joint"?"Map-AB-16-R20":next,"evidence/web-"+mode)','resolve(mode==="d19"?"../M02-Train-UX/Map-D19-R20/evidence/web-d19":"checks/p0/work/21-"+mode+"/web")'],
++ ['get(d+(mode==="joint"?"33-joint":"29-ordered-abd")+".json")','get(mode==="d19"?d+"39-d19.json":"checks/p0/21-"+mode+".build.json")'],
++ ['no game code changes','D19 / private P0 comparison'],
++ ['const stamp={fixed:s.steps','if(window.__p21)window.__p21.probes();const stamp={fixed:s.steps'],
++ ['feet:d.m02Feet','solver:c.__p0SolverRead?.()??null,feet:d.m02Feet']
++])driver=edit(driver,from,to);
++assert.equal(driver.split("!fs.existsSync(p0Lock)").length,3);
++driver=driver.replaceAll("!fs.existsSync(p0Lock)",'read(p0Lock,"utf8")===String(process.pid)');
++const guard=route.slice(route.indexOf(" const guard=v=>"),route.indexOf(' if(site==="yard"){')).replace('mode==="d19"','true');
++const legs=route.slice(route.indexOf("  const leg=async"),route.indexOf("  const {rows,events}=await"));
++const summary=route.slice(route.indexOf('  mark("cross-and-return"'),route.indexOf("\n }\n\n});"));
++assert(guard.includes("guard(start)")&&legs.includes("leg(\"KeyA\"")&&summary.includes("route-intervals"));
++const routeProbe=async({page,row,mode,mark,state,start})=>{
++  /*GUARD*/
++  await page.waitForFunction(()=>!!window.mapShot,null,{timeout:50000});
++  const frame=await page.evaluate(()=>window.mapShot);
++  assert(frame.error===0&&frame.nonempty);mark("visible-frame",frame);
++  const position=async()=>page.evaluate(()=>{
++    const d=JSON.parse(document.querySelector("#world").dataset.m02UnifiedYard);
++    return {xyz:d.dock.player,grounded:d.dock.grounded,authorized:d.routeGrant,occupied:d.occupiedAvatar,receiver:d.receiver,mine:d.mine.xyz};
++  });
++  const audit=await page.evaluate(()=>!!window.__p21);
++  await page.waitForFunction(n=>document.querySelector("#world").__p0SealedRead().steps>=n,audit?108:540,{timeout:48000});
++  const a=await position();assert(Math.abs(a.xyz[0])<.35&&a.grounded);
++  row.pre=await state();guard(row.pre);
++  await page.evaluate(()=>{
++    const c=document.querySelector("#world"),raw=document.querySelector("#ws-full-perf-raw");
++    const rows=[],events=[],counts=[];
++    const key=e=>{if(e.isTrusted&&["KeyD","KeyA"].includes(e.code))events.push([e.type,e.code,rows.length]);};
++    const sample=t=>{
++      const y=JSON.parse(c.dataset.m02UnifiedYard),s=c.__p0SealedRead(),j=c.__p0LocalRead(),k=c.__p0SolverRead?.();
++      rows.push([t,s.steps,...y.dock.player,y.dock.grounded,y.routeGrant,y.occupiedAvatar,y.receiver.bufferSolid,k?.steps,k?.restored,k?.bypass]);
++      counts.push([s.fullIndexes,j.demand,j.why.castRay??0,j.why.castRayAndGetNormal??0,j.stepBuilds,s.changes,s.updates,s.active,
++        k?.activated,k?.invalidated,k?.visits,k?.masked,s.scans,s.queries,j.reads,j.explicit,j.age,j.deferred,k?.remaining]);
++      if(!raw.value&&rows.length<400)requestAnimationFrame(sample);
++      else window.motionDone=true;
++    };
++    document.addEventListener("click",e=>{
++      if(e.isTrusted&&e.target.id==="ws-full-perf-run"){
++        addEventListener("keydown",key,true);addEventListener("keyup",key,true);
++        window.__p21?.start();window.motionData={rows,events,counts};requestAnimationFrame(sample);
++      }
++    },true);
++  });
++  await page.locator("#ws-full-perf-run").tap({timeout:65000});
++  await page.waitForFunction(()=>window.motionData?.rows.length>=3,null,{timeout:12000});
++  /*LEGS*/
++  await page.waitForFunction(()=>window.motionDone,null,{timeout:32000});
++  const data=await page.evaluate(()=>({trace:window.motionData,perf:JSON.parse(document.querySelector("#ws-full-perf-raw").value)}));
++  row.perf=data.perf;row.trace=data.trace;
++  if(audit){row.detail=await page.evaluate(()=>window.__p21.stop());mark("audit-finished",{rays:row.detail.rays.length});}
++  const {rows,events}=row.trace;
++  assert.equal(row.perf.status,"complete");assert.equal(row.perf.captureMs,10000);
++  assert.deepEqual(row.perf.resolution,[1280,720]);assert.equal(row.perf.renderScale,1);
++  assert(row.perf.frames.every(f=>f.fixed===6&&f.solverCalls===6&&f.steps===6));
++  /*SUMMARY*/
++};
++const probe=edit(edit(edit(routeProbe.toString(),"/*GUARD*/",guard),"/*LEGS*/",legs),"/*SUMMARY*/",summary);
++const body=driver+"\nexport const measure="+probe+";\n";
++fs.writeFileSync(lock,String(process.pid),{flag:"wx"});
++try{
++  fs.mkdirSync(dir);const target=join(dir,"pinned.mjs");
++  fs.writeFileSync(target,body,{flag:"wx"});
++  const {run,measure}=await import(pathToFileURL(target));
++  const result=await run(tag,modes.map(mode=>[mode,"meadow"]),measure);
++  for(const c of result.cases){
++    const old=before.cases.find(t=>t.mode==="d19"&&t.site==="meadow");
++    assert.equal(c.seed,old.seed);if(c.mode==="d19")assert.deepEqual(c.source,old.source);
++    assert.equal(c.after.unchanged,8);assert(c.trace.rows.every(r=>r[9]===r[10]+r[11]));
++    assert.equal(c.trace.rows.length,c.perf.frames.length+1);
++    assert.deepEqual(c.events.find(e=>e.stage==="visible-frame").data,old.events.find(e=>e.stage==="visible-frame").data);
++    console.log(c.mode,c.status,c.trace.events,c.perf.frames.length,c.trace.rows.length);
++  }
++}finally{
++  if(fs.readFileSync(lock,"utf8")===String(process.pid))fs.unlinkSync(lock);
++}

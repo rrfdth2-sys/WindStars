@@ -1,0 +1,60 @@
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index 3642d39eaa9cc2bbf3c12ffbe1d0922c55dd1f78..db66e741368da62b38f10cf61db59b15ce95ae3b 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -123,7 +123,13 @@ export async function prepareUnifiedYard(){
+    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+   const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+-    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
++    // Mirror the existing deck-only filter in the native exclusion slot.
++    // Never exclude a handle owned by this rig. Keep the predicate below.
++    undefined,undefined,import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++      import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1" &&
++      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW && !rig.physical.has(host.phys.capsule.handle)
++        ?host.phys.capsule:undefined,
++    undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+   const floorWitness=(p:T.Vector3)=>{
+     const h=deckRead(p);
+     return h&&h.normal.y>=.96?{feet:p.toArray(),support:rig.physical.get(h.collider.handle)!.id,
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 2e2953bdfebf4bdbe60e4238627025d199713a0a..89a5e6c1d13df2c6eca8169f0dba5089743c73b8 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -159,8 +159,25 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     stats.demand++;
+     qp.update(w.colliders);
+   }
++  // Rapier 0.17.3 always supplies a castClosure to the native adapter,
++  // even with no predicate. Verify the public arguments before that wrap.
++  // Call the existing world method so its pre-query cell wake still runs.
++  let playerRay:R.Ray|undefined;
++  if(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1"){
++    const cast=w.castRay;
++    w.castRay=function(...args){
++      const [r,t,solid,flags,groups,skip,body,filter]=args;
++      const prior=playerRay;
++      playerRay=this===w && t>4 && t<=8 && solid===true && flags==null && groups==null &&
++        skip===phys.capsule && body==null && filter==null &&
++        Math.hypot(r.dir.x,r.dir.y,r.dir.z)<=1.000001 ? r : undefined;
++      try{return cast.apply(this,args);}finally{playerRay=prior;}
++    };
++  }
+   // Guard at the native query adapter, after the existing full cell wake.
+-  // Public unbounded/multi-hit queries and long sweeps retain exact refresh.
++  // Only a finite single-hit ray already excluding the player may extend
++  // beyond 4 m. Keep the full XYZ sweep, native filtering and mutation veto.
++  // A different moving leaf in the box still forces a synchronous rebuild.
+   for(const name of ["castRay","castRayAndGetNormal","intersectionWithShape","castShape","intersectionsWithRay",
+       "intersectionsWithPoint","intersectionsWithShape","projectPoint","projectPointAndGetFeature","collidersWithAabbIntersectingAabb"]){
+     const obj:Host=qp, prior=obj[name];
+@@ -168,7 +185,8 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+       const ray=name==="castRay" || name==="castRayAndGetNormal";
+       const single=ray || name==="intersectionWithShape" || name==="castShape";
+       const bounded=single && this===qp && a[0]===w.bodies && a[1]===w.colliders &&
+-        (!ray || a[3]<=4);
++        (!ray || a[3]<=(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
++          name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+       guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined);
+       return prior.apply(this,a);
+     };

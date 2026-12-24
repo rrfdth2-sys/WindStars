@@ -1,0 +1,54 @@
+{
+  "stage": "21-queries",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore",
+    "12-guards",
+    "13-cover",
+    "14-samples",
+    "15-fine",
+    "16-local",
+    "17-solver",
+    "18-parked",
+    "19-wake",
+    "20-motion"
+  ],
+  "source": {
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "57a0ff2ae8037048fe10c5665e770bfcbfeda6ad9e68cbdc33aacf0fa0a2deb0",
+      "after": "1941588c2a582349fc0846b18d16274b5ed19a6b8ee7f3a3b56f873414da8399"
+    },
+    "src/world/local-index.ts": {
+      "before": "6b363f6091ab84c43e60212db73b43a79d017e8347dd4e1c9bbce87ae3ed4c6d",
+      "after": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5"
+    },
+    "tests/p0-ray-audit.mjs": {
+      "before": null,
+      "after": "c0fba515e86e9978f1f00445471cd94911e72bcccabb63c952448f057bec82f0"
+    },
+    "tests/p0-ray-build.mjs": {
+      "before": null,
+      "after": "c19ae9118f3e28e1809eb5b754ad41f6defd582a510609a49ac344c1c5674c84"
+    },
+    "tests/p0-ray-native.mjs": {
+      "before": null,
+      "after": "1b0032f2a1ffab2885d5d65aa99c5d5d60a18378428fe75e68ccb699b9b121b5"
+    },
+    "tests/p0-ray-web.mjs": {
+      "before": null,
+      "after": "6cb8c8b8526216fccdc7968de3b24a7e85f302f94bb70395294b7ed644a706cd"
+    }
+  },
+  "patchSHA256": "afbf003241eef90ba9fd8489a0afe496bc381576e1476ed7f87ae4b441ed7095",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
