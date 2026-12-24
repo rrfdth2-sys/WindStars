@@ -1,0 +1,61 @@
+{
+  "before": {
+    "files": 93,
+    "bytes": 27955641,
+    "sha256": "12a2e9e6ee9ad12a1ef3bb78c370935ebc4dce105ba1cf530b8ec3f08880d459"
+  },
+  "after": {
+    "files": 93,
+    "bytes": 27957699,
+    "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+  },
+  "identicalExceptBuild": true,
+  "traceSHA256": "30dd487736e237c33ebbb30db3debd3fab3f107a528d7c5ba5b16177d0c97396",
+  "originalYardFrames": 1345,
+  "testHarness": "Original tests via node --input-type=module -, only configFile:false extended in memory with cacheDir:\"evidence/.speed-legacy-cache\". No shared dependency writes.",
+  "tests": [
+    {
+      "path": "tests/m02-unified-rider-speed.mjs",
+      "hash": "c90201219217091a79c1f001c84342a36e4b9330134ab66e33c62ba19ff5f19b",
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "class": "controller-only, not Web or Android",
+        "clock": 1901,
+        "low": 0.5691721167473573,
+        "high": 1.15,
+        "reverse": 0.85,
+        "obstacleStayed": true,
+        "invalidStops": true
+      }
+    },
+    {
+      "path": "tests/m02-unified-transfer-motion.mjs",
+      "hash": "50157683371fd7a7d77c3adc5c3c66b84e977f357391d4c15a8252d41ed6fba9",
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_MOTION_AND_EXISTING_RIDER_CAP",
+        "model": "m02.vehicle.surface-passenger.01",
+        "defaultCurveUnchanged": true,
+        "upperClamp": 2.2,
+        "reduced": 0.5631895009285859
+      }
+    },
+    {
+      "path": "tests/m02-s43-scoped-route.mjs",
+      "hash": "f11a264b4bb67516a843974aeff0f3bc0995890ef34fe74e2b84dcd44cb2fc7b",
+      "exit": 0,
+      "stdout": {
+        "status": "PASS bounded route contract",
+        "nativeThrows": 3,
+        "mainCalls": 5,
+        "westCalls": 5,
+        "fixtureOnly": "mocks for observer authority; native physical evidence is a separate prior receipt",
+        "runtimeImport": false,
+        "productionWeb": "NOT RUN",
+        "registeredEdges": [],
+        "signing": "NOT RUN"
+      }
+    }
+  ]
+}

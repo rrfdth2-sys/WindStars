@@ -1,0 +1,133 @@
+diff --git a/tests/m02-r20-summon-edge.local.mjs b/tests/m02-r20-summon-edge.local.mjs
+index a025091c20eb2b657ba87974d945f3c2f721855e..26a0a7933c7673b873f530f2d5aa3cbf97929b87 100644
+--- a/tests/m02-r20-summon-edge.local.mjs
++++ b/tests/m02-r20-summon-edge.local.mjs
+@@ -5,9 +5,12 @@ import {existsSync,readFileSync as read,writeFileSync as write,mkdtempSync,lstat
+ import {extname,resolve,join} from "node:path";
+ import {createServer} from "vite";
+ import {verify,sha} from "./m02-r20-summon-build.local.mjs";
+-const [webArg,nativeArg,kind,...rest]=process.argv.slice(2);
+-assert(webArg&&nativeArg&&!rest.length&&(!kind||kind==="--edge"),
+- "Usage: node tests/m02-r20-summon-edge.local.mjs WEB MATCHING_NATIVE_RECEIPT [--edge]");
++const [webArg,nativeArg,...args]=process.argv.slice(2);
++const speedMode=args[0]==="--speed";
++const speedReport=speedMode?args[1]:null;
++const [kind,...rest]=args.slice(speedMode?2:0);
++assert(webArg&&nativeArg&&(!speedMode||speedReport)&&!rest.length&&(!kind||kind==="--edge"),
++ "Usage: node tests/m02-r20-summon-edge.local.mjs WEB MATCHING_NATIVE_RECEIPT [--speed SPEED_CHECKS] [--edge]");
+ process.env.NODE_ENV="production";process.env.GOMAXPROCS="1";
+ const root=resolve(webArg),native=JSON.parse(read(nativeArg)),{receipt,inv,probe}=verify(root);
+ assert(probe.enabled&&native.status==="PASS_R20_YARD_NATIVE"&&native.on);
+@@ -16,7 +19,16 @@ const app=new URL("https://appassets.androidplatform.net/index.html"),assets=new
+ const executablePath=process.env.CHROMIUM_BIN??join(process.env["ProgramFiles(x86)"]??"","Microsoft","Edge","Application","msedge.exe");
+ const field=read(resolve(process.env.WS_R20_FIELD??"../../inputs/field-habitat-v1/districts.json"));
+ assert.equal(sha(field),receipt.source.world);
+-const [x,y,z]=native.station;
++const start=speedMode?JSON.parse(read("studio/examples/m02/silver-foothills.route.json")).construction.stop:null;
++if(speedMode){
++ const results=JSON.parse(read(speedReport)).tests;
++ const live=results.find(t=>t.exit===0&&t.stdout.enabled===true&&t.stdout.lake)?.stdout;
++ assert(live?.status==="PASS"&&live.lake.stops.at(-1).id===start.id);
++ assert.deepEqual(live.build,receipt.result);
++ assert(receipt.source.riderSpeed.enabled&&receipt.source.riderSpeed.bundleChecked);
++ assert.equal(live.lake.slow,.55);assert.equal(live.lake.fast,2.6);
++}
++const [x,y,z]=start?.platform.center??native.station;
+ globalThis.location=app;
+ const v=await createServer({configFile:false,cacheDir:resolve("evidence/.yard-cache"),mode:"production",logLevel:"error",
+  server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
+@@ -35,7 +47,7 @@ try{
+  assert.equal(area(x,z,y),0);
+  Object.assign(data.clock,{hour:10.35,flow:false,mode:0});
+  Object.assign(data.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
+- data.position={region:SITE_IDS[0],layer:"L+1",xyz:[x,y+.015-ground(0,115),z-115],yaw:0};
++ data.position={region:SITE_IDS[0],layer:speedMode?"L0":"L+1",xyz:[x,y+.015-ground(0,115),z-115],yaw:0};
+  seed=JSON.stringify(data);
+  const mem=new Map([[key,seed]]);
+  const store={get length(){return mem.size},getItem:k=>mem.get(k)??null,key:i=>[...mem.keys()][i]??null,setItem:(k,t)=>mem.set(k,t)};
+@@ -44,7 +56,7 @@ try{
+  assert.deepEqual(draft.book.data.position,data.position);
+  assert(!mem.has(copyKey));assert.equal(mem.get(key),seed);
+ }finally{await v.close();}
+-const preflight={status:"PASS_R20_EDGE_PREFLIGHT_ONLY",origin:app.href,entry:probe.entry,sha256:probe.build.sha256,
++const preflight={status:"PASS_R20_EDGE_PREFLIGHT_ONLY",...(speedMode?{speedStation:start.id,speedEvidence:sha(read(speedReport))}:{}),origin:app.href,entry:probe.entry,sha256:probe.build.sha256,
+  nativeTrace:native.traceSHA256,edgeAvailable:existsSync(executablePath),fixture:"Synthetic v2 at measured platform, parsed in memory",
+  fieldSHA256:sha(field),browser:"NOT RUN",android:"NOT RUN",performance:"NOT RUN"};
+ if(!kind){console.log(JSON.stringify(preflight,null,2));process.exit(0);}
+@@ -147,6 +159,69 @@ try{
+   record(name,{id:q.mine.id,s:q.s,v:q.v,berth:q.mine.berth,doorOpen:q.dock.open,
+    stationaryModel:q.mine.moving?null:{draws:m.draws,triangles:m.triangles,door:m.door},sha256:sha(image)});
+  };
++ if(speedMode){
++   await wait("sealed yard and commissioned world",(q,state)=>!!state.forge&&!!state.shaft&&!q.mine.moving);
++   const panel=page.locator("#m02-rail-controls");
++   const keyOf=id=>panel.locator('[data-m02="'+id+'"]');
++   const speed=keyOf("speed");
++   const inspect=()=>page.locator("#world").evaluate(canvas=>{
++     const d=canvas.dataset,panel=document.getElementById("m02-rail-controls");
++     const range=panel?.querySelector('[data-m02="speed"]');
++     return {service:d.m02DualActive,station:d.m02Station,phase:d.m02RidePhase,s:Number(d.m02RailS),
++       v:Number(d.m02Speed),target:d.m02Target,mode:d.m02StopMode,step:Number(d.m02RailMotion?.split(",")[1]),
++       blocker:d.m02Blocker,set:range?.valueAsNumber,reading:range?.getAttribute("aria-valuetext")};
++   });
++   const until=async(title,ok)=>{
++     const begun=Date.now();
++     while(Date.now()-begun<210000){
++       const q=await inspect();assert.deepEqual(log.errors,[]);
++       if(q.phase==="ride"){
++         assert(!q.blocker&&Math.abs(q.v)<=3.10001&&q.step<=.052,JSON.stringify(q));
++         if(q.v<0)assert(-q.v<=1.25001);
++       }
++       if(ok(q)){record(title,q);return q}
++       await page.waitForTimeout(120);
++     }
++     throw Error("Speed check timed out at "+title);
++   };
++   const original=await until("walk at foothills",q=>q.station===start.id&&q.service==="m02.silver-foothills"&&q.phase==="walk");
++   assert(await speed.isHidden());await keyOf("board").tap();
++   await until("board",q=>q.phase==="ride"&&q.set===3.1);
++   const layout=async(width,height)=>{
++     await page.setViewportSize({width,height});await page.waitForTimeout(800);
++     const box=await panel.evaluate(p=>{
++       const rect=p.getBoundingClientRect();
++       const items=[...p.querySelectorAll('input[type="range"],[data-m02-actions] button')].filter(n=>n.getClientRects().length);
++       return {inside:rect.x>=0&&rect.y>=0&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
++        targets:items.map(n=>{const r=n.getBoundingClientRect();return {name:n.dataset.m02,w:r.width,h:r.height,
++         hit:n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}})};
++     });
++     record("controls",{width,height,box});
++     assert(box.inside&&box.targets.some(t=>t.name==="speed")&&box.targets.every(t=>t.hit&&t.h>=(t.name==="speed"?34:44)));
++     await page.screenshot({path:join(out,"speed-"+width+".png"),timeout:60000});
++   };
++   await layout(393,852);await layout(850,470);
++   await speed.tap();await speed.press("Home");await speed.press("ArrowUp");
++   await until("keyboard target while parked",q=>q.set===.55&&q.s===original.s&&q.v===0&&q.reading.includes("0.55"));
++   const dest=JSON.parse(read("studio/examples/m02/north-ring.route.json")).construction.stop.id;
++   const choose=async id=>{
++     await keyOf("auto").tap();await panel.locator('[data-m02-mode="AUTO"]').tap();
++     await panel.locator('[data-m02-destination="'+id+'"]').tap();
++   };
++   await choose(dest);
++   await until("slow outbound",q=>q.mode==="AUTO"&&q.target===dest&&q.v>=.50&&q.v<=.55001);
++   const range=await speed.boundingBox();assert(range);
++   await page.touchscreen.tap(range.x+range.width-2,range.y+range.height/2);
++   await until("touch high demand",q=>q.set===3.1&&q.v>2.35&&q.v<=2.60001&&q.reading.includes("限速"));
++   await until("first stop",q=>q.station===dest&&q.v===0&&!q.target);
++   await choose(start.id);
++   await until("reverse cap",q=>q.v<=-1.19&&q.reading.includes("1.25"));
++   await until("back at platform",q=>q.station===start.id&&q.v===0&&Math.abs(q.s-original.s)<.04);
++   await keyOf("exit").tap();await until("dismount",q=>q.phase==="walk"&&q.station===start.id);
++   assert(await speed.isHidden());assert.deepEqual(log.errors,[]);
++   assert(await page.evaluate(({key,seed,copyKey})=>localStorage.getItem(key)===seed&&!!localStorage.getItem(copyKey),{key,seed,copyKey}));
++   log.status="PASS_R20_EDGE_SPEED_TOUCH";flush();
++ }else{
+  const first=await wait("original platform",(q,s)=>q.grounded&&s.model&&q.v===0&&!s.park);
+  const same=q=>q.dock.serial===first.q.dock.serial;
+  await layout("desktop");await shot("01-store",first);
+@@ -178,5 +253,6 @@ try{
+  assert(await page.evaluate(({key,seed,copyKey})=>localStorage.getItem(key)===seed&&!!localStorage.getItem(copyKey),{key,seed,copyKey}));
+  assert.deepEqual(log.errors,[]);
+  log.status="PASS_R20_EDGE_YARD_TOUCH";flush();
++ }
+ }catch(e){log.error=String(e);flush();throw e;}
+ finally{await browser?.close();console.log(log.status,out);}

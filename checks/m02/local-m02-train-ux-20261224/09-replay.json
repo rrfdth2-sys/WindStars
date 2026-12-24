@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "scope": "03 to 09, precise UTF-8 changes only",
+  "basis": "365bd3707bf8163ff480c8e6587740cc3655a985",
+  "hash": "SHA-256",
+  "patch": "a13b727e89078a42c9f1e72539f32696c73e73230d225302e13c7cbe13f04399",
+  "patchBytes": 76674,
+  "files": {
+    "tests/m02-r20-speed-before.local.mjs": {
+      "before": null,
+      "after": "3cc5824fb6806ac6f1862a057e304f77e184f6b4fa25dfb5bec4791ef2c2018e"
+    },
+    "src/cartography/m02-speed-choice.ts": {
+      "before": "f5ff8acf58e7ea441742d0eb57b3aa416b7d39c45cf849b1eccdf909666a0d03",
+      "after": "7f37688148e53f66428cc202b26f7fdeb56465bc5cc1d73a57f35baf0ecf4dc6"
+    },
+    "src/cartography/rail-cart.ts": {
+      "before": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+      "after": "4add678a3ead3f57b889874e7fab56fe82e64c86b923a5e21696f2f0f5027ae7"
+    },
+    "tests/m02-r20-speed-controller.local.mjs": {
+      "before": null,
+      "after": "03c43e8a013b18466275b178f880118e1b322b0b4f8e9a10c5806a9b5f4fdc51"
+    },
+    "src/cartography/m02-world-ride.ts": {
+      "before": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "after": "3513c9f0d3e6a1dfd3a71821f5a2802b7cc52b70329b8860ecadbb7850a746b0"
+    },
+    "src/cartography/m02-transfer-travel.ts": {
+      "before": "370c21a25fce86b3336cfcea42f55b984a3f8321826c6778117cf75af6e964d2",
+      "after": "931a92550dc44f49608d5797f00389b0833839f155d4d1b51cbe017f3b61fece"
+    },
+    "src/cartography/m02-shaft-entry.ts": {
+      "before": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+      "after": "f6a8a84491be504821bb6f406cfde89eb733960665580e958e6deedfc850ac1f"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "37ced3362097f90d0f596430fc3b9e4d9661bd4ba5ca6e3f68a238e64c4bc637",
+      "after": "403b0787790596a9a635f9cffcaa8923a60d190bf2706819613e0701943ecf96"
+    },
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": null,
+      "after": "f11f5c7d75c7a4c42d581b2cab9e97bb838014023213f01a2d14bca196d0c454"
+    },
+    "tests/m02-r20-summon-edge.local.mjs": {
+      "before": "a5bd5c61cc73f3766bd1a31e330a9050dabd20626cd23578afcce9aac6e58b4b",
+      "after": "4749612207fe51cdcf51dffe1ac8fbaed78f66bdd1b9067ceca6cecd36c603e9"
+    }
+  },
+  "series": [
+    {
+      "path": "01-r20-yard.patch",
+      "sha256": "c1736efbfa9f8f2ee20a4ddd21b6961d66174c08052d381f2cba261b9305143f"
+    },
+    {
+      "path": "02-wheel.patch",
+      "sha256": "209ec3aa110f307c0f575cb39665ec96d4f68147a83a0fbc60b15155529efbd8"
+    },
+    {
+      "path": "03-edge.patch",
+      "sha256": "fdb9d8d137bbf7cc0855181c01f10e4b98145b012377ee3dc18ef7101a405ecc"
+    },
+    {
+      "path": "04.patch",
+      "sha256": "de975cb7077a521006b28a8ffbd99180d7f78fc3b83454713332f6d4e8c32ca0"
+    },
+    {
+      "path": "05.patch",
+      "sha256": "29eab0c65dec72752c5ed8a526cc2b2036ea081785421e0f6d8b7b264f8716ba"
+    },
+    {
+      "path": "06.patch",
+      "sha256": "ac3368afb9184231d4f389efbb0219dcd64b0b0cf4b3d22e594bb7dc8142a114"
+    },
+    {
+      "path": "07.patch",
+      "sha256": "f6fb890344c89b3c91939320547135526e96bfaabbb39387b3a34d03abc5fc94"
+    },
+    {
+      "path": "08.patch",
+      "sha256": "592d8f353e92e32572e931baf7ffdff19ea3e1c94e7fb69e4c7d481cbde5507b"
+    },
+    {
+      "path": "09.patch",
+      "sha256": "b0ee9bb65f8df843bf68a4d669111be04c0683d05aa46ab42cf3e17ba1d5f1aa"
+    }
+  ],
+  "stagePaths": 13,
+  "checkedApplyOperations": 22,
+  "seriesForwardReverse": true,
+  "bothCombinedPatchesForwardReverse": true,
+  "originalBaselineFiles": 799,
+  "unchangedRootPins": 12,
+  "untouchedPreviewChunks": 3,
+  "priorReportPreserved": true,
+  "reviewedOriginalPatch": "bc124ad03e53d05a1c6574a0ae166dd169128a6c7feefcf1958551a4fe92929a",
+  "newRailMetres": 0,
+  "browser": "NOT RUN",
+  "android": "NOT RUN",
+  "performance": "NOT RUN"
+}

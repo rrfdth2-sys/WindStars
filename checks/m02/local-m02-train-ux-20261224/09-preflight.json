@@ -1,0 +1,61 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-speed",
+        "evidence/speed-yard.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631",
+        "nativeTrace": "30dd487736e237c33ebbb30db3debd3fab3f107a528d7c5ba5b16177d0c97396",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-speed",
+        "evidence/speed-yard.json",
+        "--speed",
+        "checks/m02/local-m02-train-ux-20261224/06-checks.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "speedStation": "m02.silver-foothills.foot",
+        "speedEvidence": "af41d4df8aa2081494642f72f49cde897be88f0c6a9a5d30d4dc5eb5f1d3f970",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631",
+        "nativeTrace": "30dd487736e237c33ebbb30db3debd3fab3f107a528d7c5ba5b16177d0c97396",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    }
+  ]
+}
