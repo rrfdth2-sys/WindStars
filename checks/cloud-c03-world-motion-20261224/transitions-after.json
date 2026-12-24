@@ -1,0 +1,894 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "3d48364aac53acc9de10e72d7ca4970070f405c9b625d1ca482818b4ae5efbeb",
+  "entry": "dcc8b2d85b9bcbea99aa4adfbbc0c535cbf2db9643cc11b15dcda357c0090a9c",
+  "game": "267b2bd71a34f7f7576035d3720c9df0237e23e25bf8b466c2cca8cc19373e91",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "transitions",
+  "tests": "43984a26b9debcd78e2fba96b99fb587b25b9b6745f357274ec49bf6150ed15a",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "nudge at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.004247,
+        "stopM": 0.000069,
+        "stopYM": 0.007737,
+        "stop3dM": 0.007737,
+        "settledM": 0,
+        "minKnee": -0.344701,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 212,
+        "steps": 212,
+        "path": "536edae2de0414b77c9c6d61bc50ec873c6f10f81032bf808dd6dcad369b5611"
+      }
+    },
+    {
+      "name": "walk inverse at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.013991,
+        "stopM": 0.058666,
+        "stopYM": 0.020681,
+        "stop3dM": 0.062204,
+        "settledM": 0,
+        "minKnee": -0.618329,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 191,
+        "steps": 191,
+        "path": "e4a65eb510eb4942783f53acee38b4240460e6a8b1e0463055f6bc09bdf3bb85"
+      }
+    },
+    {
+      "name": "quarter turn at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.024549,
+        "stopM": 0.088471,
+        "stopYM": 0.004427,
+        "stop3dM": 0.088582,
+        "settledM": 0.000001,
+        "minKnee": -0.684508,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 176,
+        "steps": 176,
+        "path": "603347ea193b86a500d649262343c173662eac05a86b266e1bb889d08fc813f9"
+      }
+    },
+    {
+      "name": "mid step at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.045642,
+        "stopM": 0.056272,
+        "stopYM": 0.01074,
+        "stop3dM": 0.056273,
+        "settledM": 0.000001,
+        "minKnee": -0.835811,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 172,
+        "steps": 172,
+        "path": "59f4b2bd7a9f5e8a26d8ff7220634b4fee4e4b39da69f8da56487b68ee91244e"
+      }
+    },
+    {
+      "name": "near threshold at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.04862,
+        "stopM": 0.063761,
+        "stopYM": 0.011121,
+        "stop3dM": 0.064723,
+        "settledM": 0.000105,
+        "minKnee": -0.863078,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 206,
+        "steps": 206,
+        "path": "4d8a6a41c677acbbe6722d2484ffa1076ca5159e051a3b6bbfe1a1e20596a403"
+      }
+    },
+    {
+      "name": "cross threshold at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.047694,
+        "stopM": 0.048875,
+        "stopYM": 0.016551,
+        "stop3dM": 0.051361,
+        "settledM": 0,
+        "minKnee": -0.968629,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 215,
+        "steps": 215,
+        "path": "b0c11fe26ec4906b908d39cf7467aa9fc7e8de17dea03693f80769349a41c2f3"
+      }
+    },
+    {
+      "name": "diagonal step at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.019815,
+        "stopM": 0.043547,
+        "stopYM": 0.017513,
+        "stop3dM": 0.043584,
+        "settledM": 0,
+        "minKnee": -0.961143,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 173,
+        "steps": 173,
+        "path": "2f89bffa8aac3699c023dcc8890f83a0b781a44cfeb4a6322744d96768a5ed10"
+      }
+    },
+    {
+      "name": "into run at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.035603,
+        "stopM": 0.071604,
+        "stopYM": 0.012978,
+        "stop3dM": 0.071612,
+        "settledM": 0.000002,
+        "minKnee": -1.630315,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 205,
+        "steps": 205,
+        "path": "0a4edfc1720531c4370d90ad79a5de2762abbc8080d0b6cbc22ad4817c08befc"
+      }
+    },
+    {
+      "name": "out of run at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.045163,
+        "stopM": 0.041517,
+        "stopYM": 0.013835,
+        "stop3dM": 0.043761,
+        "settledM": 0,
+        "minKnee": -1.622309,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 226,
+        "steps": 226,
+        "path": "71770a1ba6e2e59f5f2ce660ced94e96f3d9ffec6cabd62b0c20511e25216c3b"
+      }
+    },
+    {
+      "name": "run inverse at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0.035565,
+        "stopM": 0.072245,
+        "stopYM": 0.013088,
+        "stop3dM": 0.072254,
+        "settledM": 0.000002,
+        "minKnee": -1.663297,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 193,
+        "steps": 193,
+        "path": "3820d6d329cf8d65b038c46727dc9bdbc42897add50550a1d7dde05067196524"
+      }
+    },
+    {
+      "name": "short boost at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0,
+        "stopM": 0.079021,
+        "stopYM": 0.025437,
+        "stop3dM": 0.079543,
+        "settledM": 0,
+        "minKnee": -1.694791,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 156,
+        "steps": 156,
+        "path": "cc2820b522fa578ba65d351d836b8cc6c7112ba70645603396a75c30b238adfe"
+      }
+    },
+    {
+      "name": "boost inverse at 60 Hz",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "startM": 0,
+        "stopM": 0.076272,
+        "stopYM": 0.020762,
+        "stop3dM": 0.079048,
+        "settledM": 0,
+        "minKnee": -1.848072,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 211,
+        "steps": 211,
+        "path": "aa06c09c3b2651ec2418a3957e2d033ae88ff1bfbe9938895626f092acbc15bb"
+      }
+    },
+    {
+      "name": "nudge at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.008435,
+        "stopM": 0.000077,
+        "stopYM": 0.008288,
+        "stop3dM": 0.008289,
+        "settledM": 0,
+        "minKnee": -0.344787,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 106,
+        "steps": 212,
+        "path": "536edae2de0414b77c9c6d61bc50ec873c6f10f81032bf808dd6dcad369b5611"
+      }
+    },
+    {
+      "name": "walk inverse at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.026582,
+        "stopM": 0.098887,
+        "stopYM": 0.032804,
+        "stop3dM": 0.104186,
+        "settledM": 0,
+        "minKnee": -0.617262,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 95,
+        "steps": 191,
+        "path": "e4a65eb510eb4942783f53acee38b4240460e6a8b1e0463055f6bc09bdf3bb85"
+      }
+    },
+    {
+      "name": "quarter turn at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.046698,
+        "stopM": 0.05558,
+        "stopYM": 0.005239,
+        "stop3dM": 0.055827,
+        "settledM": 0.000003,
+        "minKnee": -0.684538,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 88,
+        "steps": 176,
+        "path": "603347ea193b86a500d649262343c173662eac05a86b266e1bb889d08fc813f9"
+      }
+    },
+    {
+      "name": "mid step at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.088208,
+        "stopM": 0.10138,
+        "stopYM": 0.015414,
+        "stop3dM": 0.101381,
+        "settledM": 0.000002,
+        "minKnee": -0.832818,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 86,
+        "steps": 172,
+        "path": "59f4b2bd7a9f5e8a26d8ff7220634b4fee4e4b39da69f8da56487b68ee91244e"
+      }
+    },
+    {
+      "name": "near threshold at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.093199,
+        "stopM": 0.123435,
+        "stopYM": 0.023324,
+        "stop3dM": 0.125619,
+        "settledM": 0.000209,
+        "minKnee": -0.863869,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 103,
+        "steps": 206,
+        "path": "4d8a6a41c677acbbe6722d2484ffa1076ca5159e051a3b6bbfe1a1e20596a403"
+      }
+    },
+    {
+      "name": "cross threshold at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.0917,
+        "stopM": 0.079901,
+        "stopYM": 0.030631,
+        "stop3dM": 0.085572,
+        "settledM": 0,
+        "minKnee": -0.960267,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 107,
+        "steps": 215,
+        "path": "b0c11fe26ec4906b908d39cf7467aa9fc7e8de17dea03693f80769349a41c2f3"
+      }
+    },
+    {
+      "name": "diagonal step at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.039496,
+        "stopM": 0.053727,
+        "stopYM": 0.035177,
+        "stop3dM": 0.053998,
+        "settledM": 0,
+        "minKnee": -0.953591,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 86,
+        "steps": 173,
+        "path": "2f89bffa8aac3699c023dcc8890f83a0b781a44cfeb4a6322744d96768a5ed10"
+      }
+    },
+    {
+      "name": "into run at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0.067175,
+        "stopM": 0.095114,
+        "stopYM": 0.026352,
+        "stop3dM": 0.095167,
+        "settledM": 0.000004,
+        "minKnee": -1.635427,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 102,
+        "steps": 205,
+        "path": "0a4edfc1720531c4370d90ad79a5de2762abbc8080d0b6cbc22ad4817c08befc"
+      }
+    },
+    {
+      "name": "out of run at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0,
+        "stopM": 0.068997,
+        "stopYM": 0.02182,
+        "stop3dM": 0.072365,
+        "settledM": 0,
+        "minKnee": -1.619693,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 113,
+        "steps": 226,
+        "path": "71770a1ba6e2e59f5f2ce660ced94e96f3d9ffec6cabd62b0c20511e25216c3b"
+      }
+    },
+    {
+      "name": "run inverse at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0,
+        "stopM": 0.073998,
+        "stopYM": 0.028511,
+        "stop3dM": 0.078933,
+        "settledM": 0.000004,
+        "minKnee": -1.659043,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 96,
+        "steps": 193,
+        "path": "3820d6d329cf8d65b038c46727dc9bdbc42897add50550a1d7dde05067196524"
+      }
+    },
+    {
+      "name": "short boost at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0,
+        "stopM": 0.137256,
+        "stopYM": 0.061377,
+        "stop3dM": 0.138604,
+        "settledM": 0,
+        "minKnee": -1.698151,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 78,
+        "steps": 156,
+        "path": "cc2820b522fa578ba65d351d836b8cc6c7112ba70645603396a75c30b238adfe"
+      }
+    },
+    {
+      "name": "boost inverse at 30 Hz",
+      "ok": true,
+      "result": {
+        "hz": 30,
+        "startM": 0,
+        "stopM": 0.07081,
+        "stopYM": 0.039412,
+        "stop3dM": 0.075625,
+        "settledM": 0,
+        "minKnee": -1.864993,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 105,
+        "steps": 211,
+        "path": "aa06c09c3b2651ec2418a3957e2d033ae88ff1bfbe9938895626f092acbc15bb"
+      }
+    },
+    {
+      "name": "nudge at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.012562,
+        "stopM": 0.000075,
+        "stopYM": 0.008194,
+        "stop3dM": 0.008194,
+        "settledM": 0,
+        "minKnee": -0.344713,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 70,
+        "steps": 212,
+        "path": "536edae2de0414b77c9c6d61bc50ec873c6f10f81032bf808dd6dcad369b5611"
+      }
+    },
+    {
+      "name": "walk inverse at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.037753,
+        "stopM": 0.132574,
+        "stopYM": 0.043078,
+        "stop3dM": 0.139397,
+        "settledM": 0,
+        "minKnee": -0.617907,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 63,
+        "steps": 191,
+        "path": "e4a65eb510eb4942783f53acee38b4240460e6a8b1e0463055f6bc09bdf3bb85"
+      }
+    },
+    {
+      "name": "quarter turn at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.066398,
+        "stopM": 0.080617,
+        "stopYM": 0.012808,
+        "stop3dM": 0.080972,
+        "settledM": 0.000001,
+        "minKnee": -0.684573,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 58,
+        "steps": 176,
+        "path": "603347ea193b86a500d649262343c173662eac05a86b266e1bb889d08fc813f9"
+      }
+    },
+    {
+      "name": "mid step at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.127461,
+        "stopM": 0.135748,
+        "stopYM": 0.025575,
+        "stop3dM": 0.13615,
+        "settledM": 0.000003,
+        "minKnee": -0.835688,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 57,
+        "steps": 172,
+        "path": "59f4b2bd7a9f5e8a26d8ff7220634b4fee4e4b39da69f8da56487b68ee91244e"
+      }
+    },
+    {
+      "name": "near threshold at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.139078,
+        "stopM": 0.159739,
+        "stopYM": 0.030365,
+        "stop3dM": 0.160243,
+        "settledM": 0.000314,
+        "minKnee": -0.859376,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 68,
+        "steps": 206,
+        "path": "4d8a6a41c677acbbe6722d2484ffa1076ca5159e051a3b6bbfe1a1e20596a403"
+      }
+    },
+    {
+      "name": "cross threshold at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.137058,
+        "stopM": 0.095702,
+        "stopYM": 0.040399,
+        "stop3dM": 0.10388,
+        "settledM": 0,
+        "minKnee": -0.954517,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 71,
+        "steps": 215,
+        "path": "b0c11fe26ec4906b908d39cf7467aa9fc7e8de17dea03693f80769349a41c2f3"
+      }
+    },
+    {
+      "name": "diagonal step at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.061761,
+        "stopM": 0.071081,
+        "stopYM": 0.04719,
+        "stop3dM": 0.073499,
+        "settledM": 0,
+        "minKnee": -0.948173,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 57,
+        "steps": 173,
+        "path": "2f89bffa8aac3699c023dcc8890f83a0b781a44cfeb4a6322744d96768a5ed10"
+      }
+    },
+    {
+      "name": "into run at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0.099053,
+        "stopM": 0.109387,
+        "stopYM": 0.036533,
+        "stop3dM": 0.115326,
+        "settledM": 0.000004,
+        "minKnee": -1.625974,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 68,
+        "steps": 205,
+        "path": "0a4edfc1720531c4370d90ad79a5de2762abbc8080d0b6cbc22ad4817c08befc"
+      }
+    },
+    {
+      "name": "out of run at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0,
+        "stopM": 0.090091,
+        "stopYM": 0.026403,
+        "stop3dM": 0.092558,
+        "settledM": 0,
+        "minKnee": -1.614899,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 75,
+        "steps": 226,
+        "path": "71770a1ba6e2e59f5f2ce660ced94e96f3d9ffec6cabd62b0c20511e25216c3b"
+      }
+    },
+    {
+      "name": "run inverse at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0,
+        "stopM": 0.106001,
+        "stopYM": 0.037827,
+        "stop3dM": 0.112548,
+        "settledM": 0.000004,
+        "minKnee": -1.669077,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 64,
+        "steps": 193,
+        "path": "3820d6d329cf8d65b038c46727dc9bdbc42897add50550a1d7dde05067196524"
+      }
+    },
+    {
+      "name": "short boost at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0,
+        "stopM": 0.150311,
+        "stopYM": 0.050875,
+        "stop3dM": 0.158687,
+        "settledM": 0,
+        "minKnee": -1.69479,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 52,
+        "steps": 156,
+        "path": "cc2820b522fa578ba65d351d836b8cc6c7112ba70645603396a75c30b238adfe"
+      }
+    },
+    {
+      "name": "boost inverse at 20 Hz",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "startM": 0,
+        "stopM": 0.082136,
+        "stopYM": 0.10944,
+        "stop3dM": 0.113378,
+        "settledM": 0,
+        "minKnee": -1.852035,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 70,
+        "steps": 211,
+        "path": "aa06c09c3b2651ec2418a3957e2d033ae88ff1bfbe9938895626f092acbc15bb"
+      }
+    },
+    {
+      "name": "nudge at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.02454,
+        "stopM": 0.000071,
+        "stopYM": 0.00874,
+        "stop3dM": 0.008741,
+        "settledM": 0,
+        "minKnee": -0.34278,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 35,
+        "steps": 212,
+        "path": "536edae2de0414b77c9c6d61bc50ec873c6f10f81032bf808dd6dcad369b5611"
+      }
+    },
+    {
+      "name": "walk inverse at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.062858,
+        "stopM": 0.183494,
+        "stopYM": 0.056361,
+        "stop3dM": 0.191955,
+        "settledM": 0,
+        "minKnee": -0.609039,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 31,
+        "steps": 191,
+        "path": "e4a65eb510eb4942783f53acee38b4240460e6a8b1e0463055f6bc09bdf3bb85"
+      }
+    },
+    {
+      "name": "quarter turn at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.110856,
+        "stopM": 0.140617,
+        "stopYM": 0.006414,
+        "stop3dM": 0.140666,
+        "settledM": 0.000003,
+        "minKnee": -0.68467,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 29,
+        "steps": 176,
+        "path": "603347ea193b86a500d649262343c173662eac05a86b266e1bb889d08fc813f9"
+      }
+    },
+    {
+      "name": "mid step at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.222607,
+        "stopM": 0.193298,
+        "stopYM": 0.025449,
+        "stop3dM": 0.194966,
+        "settledM": 0.000005,
+        "minKnee": -0.819894,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 28,
+        "steps": 172,
+        "path": "59f4b2bd7a9f5e8a26d8ff7220634b4fee4e4b39da69f8da56487b68ee91244e"
+      }
+    },
+    {
+      "name": "near threshold at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.235596,
+        "stopM": 0.269077,
+        "stopYM": 0.079349,
+        "stop3dM": 0.280533,
+        "settledM": 0.000636,
+        "minKnee": -0.876836,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 34,
+        "steps": 206,
+        "path": "4d8a6a41c677acbbe6722d2484ffa1076ca5159e051a3b6bbfe1a1e20596a403"
+      }
+    },
+    {
+      "name": "cross threshold at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.233683,
+        "stopM": 0.241645,
+        "stopYM": 0.052146,
+        "stop3dM": 0.242227,
+        "settledM": 0,
+        "minKnee": -0.946765,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 35,
+        "steps": 215,
+        "path": "b0c11fe26ec4906b908d39cf7467aa9fc7e8de17dea03693f80769349a41c2f3"
+      }
+    },
+    {
+      "name": "diagonal step at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.096533,
+        "stopM": 0.236152,
+        "stopYM": 0.062353,
+        "stop3dM": 0.237247,
+        "settledM": 0,
+        "minKnee": -0.941183,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 28,
+        "steps": 173,
+        "path": "2f89bffa8aac3699c023dcc8890f83a0b781a44cfeb4a6322744d96768a5ed10"
+      }
+    },
+    {
+      "name": "into run at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0.161572,
+        "stopM": 0.439051,
+        "stopYM": 0.124848,
+        "stop3dM": 0.447287,
+        "settledM": 0,
+        "minKnee": -1.630305,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 34,
+        "steps": 205,
+        "path": "0a4edfc1720531c4370d90ad79a5de2762abbc8080d0b6cbc22ad4817c08befc"
+      }
+    },
+    {
+      "name": "out of run at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0,
+        "stopM": 0.143616,
+        "stopYM": 0.033492,
+        "stop3dM": 0.145111,
+        "settledM": 0,
+        "minKnee": -1.614899,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 37,
+        "steps": 226,
+        "path": "71770a1ba6e2e59f5f2ce660ced94e96f3d9ffec6cabd62b0c20511e25216c3b"
+      }
+    },
+    {
+      "name": "run inverse at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0,
+        "stopM": 0.44321,
+        "stopYM": 0.12861,
+        "stop3dM": 0.451799,
+        "settledM": 0,
+        "minKnee": -1.669077,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 32,
+        "steps": 193,
+        "path": "3820d6d329cf8d65b038c46727dc9bdbc42897add50550a1d7dde05067196524"
+      }
+    },
+    {
+      "name": "short boost at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0,
+        "stopM": 0.196634,
+        "stopYM": 0.26531,
+        "stop3dM": 0.330233,
+        "settledM": 0,
+        "minKnee": -1.691114,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 26,
+        "steps": 156,
+        "path": "cc2820b522fa578ba65d351d836b8cc6c7112ba70645603396a75c30b238adfe"
+      }
+    },
+    {
+      "name": "boost inverse at 10 Hz",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "startM": 0,
+        "stopM": 0.296531,
+        "stopYM": 0.2552,
+        "stop3dM": 0.391226,
+        "settledM": 0,
+        "minKnee": -1.762951,
+        "maxKnee": 0.040343,
+        "unsupported": 0,
+        "frames": 35,
+        "steps": 211,
+        "path": "aa06c09c3b2651ec2418a3957e2d033ae88ff1bfbe9938895626f092acbc15bb"
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 48,
+  "total": 48
+}

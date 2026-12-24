@@ -235,3 +235,31 @@ node tests/c03-world-motion/compare-foot.mjs sole-before.json sole-after.json
 ```
 
 首条原版起停测试因已有失败返回 1，结果应保留作对照。
+
+## 多频率复核及五份差分的私有编译
+
+另用 12 条不同方向、切换速度、反向与松手时机的输入，分别以 60、30、20、10 Hz 更新姿态。物理仍为 60 Hz。[四份](transitions-before.json)与[五份](transitions-after.json)各 48/48，所有物理摘要一致，包含骨骼有限性、膝角、恢复待机和停稳后晃动的检查。下表为松手后速度低于 1.3 m/s 时脚踝最大水平位移，单位是每次姿态采样的毫米数，须在同一行比较。
+
+|采样|前|后|
+|---|---:|---:|
+|60 Hz|234.415|88.471|
+|30 Hz|270.422|137.256|
+|20 Hz|263.769|159.739|
+|10 Hz|490.562|443.210|
+
+10 Hz 一帧跨六个物理时步，反向跑仍有较大的跨帧距离。3 个单项的三维位移峰值分别增大 3.1、4.5、7.5 mm，垂直方向也有个别上升，[逐项差值](transitions-comparison.json)保留所有大于 1 mm 的增加。未对低频视觉流畅度给出通过结论。
+
+在相同的五份差分副本中[单独撤下](cost-final-plain.json)与[原样保留](cost-final-reuse.json)姿态计算优化，消除动作改动对矩阵比较的影响。[比较结果](cost-final.json)覆盖 7,092 步、3,546 帧，230,490 份骨骼矩阵逐组等值，矩阵乘法 216,138 到 122,938，向量克隆 10,242 到 178。四种碰撞和矩阵求逆计数无变化。低资源构建的[私有候选回执](transfer-web.json)为 95 文件、27,964,289 字节、70 个静态文件一致，主入口依赖 23 个模块。仅编译及离线检查。
+
+```sh
+node tests/c03-world-motion/run.mjs "$FOUR_PATCH_SOURCE" "$R8_WEB" transitions > before.json
+node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" transitions > after.json
+node tests/c03-world-motion/compare-foot.mjs before.json after.json
+# NO_POSE 为另一个五份差分副本，只在该临时目录反向应用一次。
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/pose-cost.patch"
+git -C "$NO_POSE" apply -R --check "$PATCH"
+git -C "$NO_POSE" apply -R "$PATCH"
+node tests/c03-world-motion/run.mjs "$NO_POSE" "$R8_WEB" pose > no-pose.json
+node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" pose > final-pose.json
+node tests/c03-world-motion/compare-pose.mjs no-pose.json final-pose.json
+```
