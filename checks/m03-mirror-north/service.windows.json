@@ -1,0 +1,2286 @@
+{
+  "status": "PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN",
+  "pin": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+  },
+  "files": {
+    "tests/m03-mirror-north-service.local.mjs": "e5362912b5c34ebc013faf673aa3d2d7a346bc0717fcfb79320e669fa8d2f9d3",
+    "src/main.ts": "21afe995443c22c0390ef877df7c0e132e7f1f5ef62aae70200a880a960e62f1",
+    "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+    "src/nature.ts": "5ce21918696aca8422e0d498dc2676e6870dda8907fb4727cb5fea0c511c7e86",
+    "tests/m03-mirror-north-route.local.mjs": "f1bebf87f4d2114899cac27cafcb48eba4a5555b8c95b4d847000679f8913b9c",
+    "tests/m03-mirror-north-world.local.mjs": "a5c78eee31e6f35ed778a8e4f351fb2723ba94e8bfa1e475c198837ef09b29ac",
+    "src/cartography/m02-silver-foothills-entry.ts": "ead7a218ec253f25e77df9c5845f53260c51c7106b88d82beef771d1801bdc81",
+    "src/cartography/m02-mirror-lake-entry.ts": "007ee0d4eac130ea3a4852ffbeb9dc75f5df4419d5e0e665cd1b7752c73603de",
+    "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+    "src/cartography/m02-dual-entry.ts": "376613cc53891e33b3268644f2277d26854893552cc58bc1e5505dae8f13e033",
+    "src/cartography/m02-through-service.ts": "7617c766244e077f15e13c7625fca07b2bfff099a5db93cdd08aec1f0ce100ab",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+    "src/cartography/m02-earthwork-mount.ts": "a4e3a132abbb438a28a7fef5857392e87a63aac136e39882329443fc4fe20dc5",
+    "studio/examples/m02/silver-foothills.route.json": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+    "studio/examples/m02/silver-foothills.earthwork.json": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+    "studio/examples/m02/north-ring.route.json": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+    "studio/examples/m02/north-ring.earthwork.json": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+    "studio/examples/m02/mirror-lake.route.json": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+    "studio/examples/m02/mirror-lake.earthwork.json": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+  },
+  "cases": [
+    {
+      "off": {
+        "physical": {
+          "owner": "m02.silver-foothills",
+          "vehicle": "m02.north-ring.cart",
+          "protectedSite": {
+            "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+            "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+            "foothills": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+          },
+          "start": {
+            "tick": 24,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 0,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.6,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 0,
+            "seams": "12,0.0000975"
+          },
+          "transfers": [
+            {
+              "tick": 56,
+              "position": [
+                -38.09967551114502,
+                6.4795,
+                -68.01232388367757
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.6,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 0,
+              "seams": "12,0.0000975"
+            },
+            {
+              "tick": 1920,
+              "position": [
+                39.83602114307482,
+                3.7437998903422733,
+                -62.48054025437974
+              ],
+              "phase": "walk",
+              "rev": 2,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 3812,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 7948,
+              "position": [
+                -39.017463767587934,
+                5.995500095367431,
+                -69.82076650547553
+              ],
+              "phase": "walk",
+              "rev": 4,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            }
+          ],
+          "outbound": {
+            "goal": "m02.mirror-lake.north-bank",
+            "start": 3.6,
+            "target": 86.36387789554766,
+            "meters": 82.76387789554767,
+            "ticks": 1832,
+            "peak": 3.1,
+            "maxStep": 0.051666666666669414,
+            "stop": {
+              "tick": 1888,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            "sha256": "770805903eb38109ed9544bdb87f4214cb4f7f8a8a6346379144aa540d1854a7"
+          },
+          "alight": {
+            "tick": 1920,
+            "position": [
+              39.83602114307482,
+              3.7437998903422733,
+              -62.48054025437974
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "walk": {
+            "mode": "original-eight",
+            "start": [
+              39.836021423339844,
+              3.740900173187256,
+              -62.48054122924805
+            ],
+            "end": [
+              39.802467346191406,
+              3.740900173187256,
+              -62.506935119628906
+            ],
+            "returnDeltaM": 0.042690907026205434,
+            "outboundM": 23.451912454736153,
+            "backM": 23.422388135092866,
+            "ticks": 1836,
+            "walls": 0,
+            "wet": 0,
+            "air": [
+              {
+                "tick": 117,
+                "xyz": [
+                  37.507659912109375,
+                  3.741466178894043,
+                  -64.3165512084961
+                ],
+                "height": 0.0141370761394497
+              },
+              {
+                "tick": 1701,
+                "xyz": [
+                  37.49790573120117,
+                  3.7401739501953126,
+                  -64.3241958618164
+                ],
+                "height": 0.01404695391654931
+              },
+              {
+                "tick": 1702,
+                "xyz": [
+                  37.51764678955078,
+                  3.74292387008667,
+                  -64.30863189697266
+                ],
+                "height": 0.014358417987823113
+              }
+            ],
+            "minSideM": 1.965706103647538,
+            "minRailCenterM": 1.9657061038310442,
+            "minCapsuleToArtM": 1.9007817378259273,
+            "maxMoveM": 0.026592626527029796,
+            "star014": {
+              "center": [
+                34.05882548049301,
+                5.153903041178022,
+                -80.37751932848194
+              ],
+              "minDistanceM": 1.223011464770756,
+              "firstPredicate": {
+                "tick": 856,
+                "xyz": [
+                  32.53932189941406,
+                  3.9179221534729005,
+                  -79.43623352050781
+                ],
+                "distanceM": 1.7874311469830824
+              }
+            },
+            "stops": [
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.98377990722656,
+                  3.7409368896484376,
+                  -63.15018081665039
+                ],
+                "tick": 45,
+                "meters": 1.0839701693700747
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.589656829833984,
+                  3.7408596420288087,
+                  -64.25182342529297
+                ],
+                "tick": 113,
+                "meters": 2.8610044020569654
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.82150650024414,
+                  3.5330954933166505,
+                  -65.64373779296875
+                ],
+                "tick": 199,
+                "meters": 5.121426689543417
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.61634826660156,
+                  3.163714542388916,
+                  -68.1734390258789
+                ],
+                "tick": 355,
+                "meters": 9.221577774907866
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.129316329956055,
+                  2.831734313964844,
+                  -70.13331604003906
+                ],
+                "tick": 476,
+                "meters": 12.406959496924983
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.90871238708496,
+                  3.195581092834473,
+                  -73.41273498535156
+                ],
+                "tick": 611,
+                "meters": 15.832209125660981
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.883615493774414,
+                  3.6356088066101075,
+                  -77.02519226074219
+                ],
+                "tick": 758,
+                "meters": 19.60011141879346
+              },
+              {
+                "goal": [
+                  32.907,
+                  -80.815
+                ],
+                "xyz": [
+                  32.88434600830078,
+                  4.0550691032409665,
+                  -80.72077941894531
+                ],
+                "tick": 908,
+                "meters": 23.451912454736153
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.929738998413086,
+                  3.6552974128723146,
+                  -77.1832046508789
+                ],
+                "tick": 1053,
+                "meters": 27.14150863966249
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.962284088134766,
+                  3.2162052536010743,
+                  -73.5731430053711
+                ],
+                "tick": 1196,
+                "meters": 30.90472802937938
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.07622528076172,
+                  2.8346914196014406,
+                  -70.26604461669922
+                ],
+                "tick": 1327,
+                "meters": 34.35071913756939
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.480464935302734,
+                  3.1486698532104493,
+                  -68.27388763427734
+                ],
+                "tick": 1452,
+                "meters": 37.523923977420196
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.68555450439453,
+                  3.5164491081237794,
+                  -65.75059509277344
+                ],
+                "tick": 1611,
+                "meters": 41.62098749152655
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.45768737792969,
+                  3.734796657562256,
+                  -64.35588073730469
+                ],
+                "tick": 1699,
+                "meters": 43.88711869387011
+              },
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.84989929199219,
+                  3.740935935974121,
+                  -63.25539779663086
+                ],
+                "tick": 1767,
+                "meters": 45.66248219574835
+              },
+              {
+                "goal": [
+                  39.836021423339844,
+                  -62.48054122924805
+                ],
+                "xyz": [
+                  39.77448272705078,
+                  3.740895404815674,
+                  -62.52891540527344
+                ],
+                "tick": 1812,
+                "meters": 46.8384392107433
+              }
+            ],
+            "trajectorySHA256": "5122ab1d7e0ae8a7b52e14d1b04433482222da00fc942bf73a3e352df8a23382"
+          },
+          "returned": {
+            "tick": 3780,
+            "position": [
+              39.802467346191406,
+              3.740900173187256,
+              -62.506935119628906
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "back": {
+            "goal": "m02.silver-foothills.foot",
+            "start": 86.36387789554766,
+            "target": 3.6,
+            "meters": 82.74241331684904,
+            "ticks": 4104,
+            "peak": 1.25,
+            "maxStep": 0.020833333333335702,
+            "stop": {
+              "tick": 7916,
+              "position": [
+                -38.08147251604485,
+                6.4795,
+                -68.0236983774286
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            },
+            "sha256": "a8ec6c80bf07dd5e442a14bcb92d53612600372f18c3c1ac7d415339548bb054"
+          },
+          "end": {
+            "tick": 7972,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 4,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.621464578698624,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 84728,
+            "seams": "22644,0.0003127"
+          },
+          "buttons": [
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.mirror-lake.north-bank"
+            },
+            {
+              "m02": "exit"
+            },
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.silver-foothills.foot"
+            },
+            {
+              "m02": "exit"
+            }
+          ],
+          "saveRequests": 4,
+          "toasts": []
+        },
+        "firstMount": null,
+        "lodChanges": []
+      },
+      "on": {
+        "physical": {
+          "owner": "m02.silver-foothills",
+          "vehicle": "m02.north-ring.cart",
+          "protectedSite": {
+            "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+            "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+            "foothills": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+          },
+          "start": {
+            "tick": 24,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 0,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.6,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 0,
+            "seams": "12,0.0000975"
+          },
+          "transfers": [
+            {
+              "tick": 56,
+              "position": [
+                -38.09967551114502,
+                6.4795,
+                -68.01232388367757
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.6,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 0,
+              "seams": "12,0.0000975"
+            },
+            {
+              "tick": 1920,
+              "position": [
+                39.83602114307482,
+                3.7437998903422733,
+                -62.48054025437974
+              ],
+              "phase": "walk",
+              "rev": 2,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 3812,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 7948,
+              "position": [
+                -39.017463767587934,
+                5.995500095367431,
+                -69.82076650547553
+              ],
+              "phase": "walk",
+              "rev": 4,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            }
+          ],
+          "outbound": {
+            "goal": "m02.mirror-lake.north-bank",
+            "start": 3.6,
+            "target": 86.36387789554766,
+            "meters": 82.76387789554767,
+            "ticks": 1832,
+            "peak": 3.1,
+            "maxStep": 0.051666666666669414,
+            "stop": {
+              "tick": 1888,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            "sha256": "770805903eb38109ed9544bdb87f4214cb4f7f8a8a6346379144aa540d1854a7"
+          },
+          "alight": {
+            "tick": 1920,
+            "position": [
+              39.83602114307482,
+              3.7437998903422733,
+              -62.48054025437974
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "walk": {
+            "mode": "original-eight",
+            "start": [
+              39.836021423339844,
+              3.740900173187256,
+              -62.48054122924805
+            ],
+            "end": [
+              39.802467346191406,
+              3.740900173187256,
+              -62.506935119628906
+            ],
+            "returnDeltaM": 0.042690907026205434,
+            "outboundM": 23.451912454736153,
+            "backM": 23.422388135092866,
+            "ticks": 1836,
+            "walls": 0,
+            "wet": 0,
+            "air": [
+              {
+                "tick": 117,
+                "xyz": [
+                  37.507659912109375,
+                  3.741466178894043,
+                  -64.3165512084961
+                ],
+                "height": 0.0141370761394497
+              },
+              {
+                "tick": 1701,
+                "xyz": [
+                  37.49790573120117,
+                  3.7401739501953126,
+                  -64.3241958618164
+                ],
+                "height": 0.01404695391654931
+              },
+              {
+                "tick": 1702,
+                "xyz": [
+                  37.51764678955078,
+                  3.74292387008667,
+                  -64.30863189697266
+                ],
+                "height": 0.014358417987823113
+              }
+            ],
+            "minSideM": 1.965706103647538,
+            "minRailCenterM": 1.9657061038310442,
+            "minCapsuleToArtM": 1.9007817378259273,
+            "maxMoveM": 0.026592626527029796,
+            "star014": {
+              "center": [
+                34.05882548049301,
+                5.153903041178022,
+                -80.37751932848194
+              ],
+              "minDistanceM": 1.223011464770756,
+              "firstPredicate": {
+                "tick": 856,
+                "xyz": [
+                  32.53932189941406,
+                  3.9179221534729005,
+                  -79.43623352050781
+                ],
+                "distanceM": 1.7874311469830824
+              }
+            },
+            "stops": [
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.98377990722656,
+                  3.7409368896484376,
+                  -63.15018081665039
+                ],
+                "tick": 45,
+                "meters": 1.0839701693700747
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.589656829833984,
+                  3.7408596420288087,
+                  -64.25182342529297
+                ],
+                "tick": 113,
+                "meters": 2.8610044020569654
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.82150650024414,
+                  3.5330954933166505,
+                  -65.64373779296875
+                ],
+                "tick": 199,
+                "meters": 5.121426689543417
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.61634826660156,
+                  3.163714542388916,
+                  -68.1734390258789
+                ],
+                "tick": 355,
+                "meters": 9.221577774907866
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.129316329956055,
+                  2.831734313964844,
+                  -70.13331604003906
+                ],
+                "tick": 476,
+                "meters": 12.406959496924983
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.90871238708496,
+                  3.195581092834473,
+                  -73.41273498535156
+                ],
+                "tick": 611,
+                "meters": 15.832209125660981
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.883615493774414,
+                  3.6356088066101075,
+                  -77.02519226074219
+                ],
+                "tick": 758,
+                "meters": 19.60011141879346
+              },
+              {
+                "goal": [
+                  32.907,
+                  -80.815
+                ],
+                "xyz": [
+                  32.88434600830078,
+                  4.0550691032409665,
+                  -80.72077941894531
+                ],
+                "tick": 908,
+                "meters": 23.451912454736153
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.929738998413086,
+                  3.6552974128723146,
+                  -77.1832046508789
+                ],
+                "tick": 1053,
+                "meters": 27.14150863966249
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.962284088134766,
+                  3.2162052536010743,
+                  -73.5731430053711
+                ],
+                "tick": 1196,
+                "meters": 30.90472802937938
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.07622528076172,
+                  2.8346914196014406,
+                  -70.26604461669922
+                ],
+                "tick": 1327,
+                "meters": 34.35071913756939
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.480464935302734,
+                  3.1486698532104493,
+                  -68.27388763427734
+                ],
+                "tick": 1452,
+                "meters": 37.523923977420196
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.68555450439453,
+                  3.5164491081237794,
+                  -65.75059509277344
+                ],
+                "tick": 1611,
+                "meters": 41.62098749152655
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.45768737792969,
+                  3.734796657562256,
+                  -64.35588073730469
+                ],
+                "tick": 1699,
+                "meters": 43.88711869387011
+              },
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.84989929199219,
+                  3.740935935974121,
+                  -63.25539779663086
+                ],
+                "tick": 1767,
+                "meters": 45.66248219574835
+              },
+              {
+                "goal": [
+                  39.836021423339844,
+                  -62.48054122924805
+                ],
+                "xyz": [
+                  39.77448272705078,
+                  3.740895404815674,
+                  -62.52891540527344
+                ],
+                "tick": 1812,
+                "meters": 46.8384392107433
+              }
+            ],
+            "trajectorySHA256": "5122ab1d7e0ae8a7b52e14d1b04433482222da00fc942bf73a3e352df8a23382"
+          },
+          "returned": {
+            "tick": 3780,
+            "position": [
+              39.802467346191406,
+              3.740900173187256,
+              -62.506935119628906
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "back": {
+            "goal": "m02.silver-foothills.foot",
+            "start": 86.36387789554766,
+            "target": 3.6,
+            "meters": 82.74241331684904,
+            "ticks": 4104,
+            "peak": 1.25,
+            "maxStep": 0.020833333333335702,
+            "stop": {
+              "tick": 7916,
+              "position": [
+                -38.08147251604485,
+                6.4795,
+                -68.0236983774286
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            },
+            "sha256": "a8ec6c80bf07dd5e442a14bcb92d53612600372f18c3c1ac7d415339548bb054"
+          },
+          "end": {
+            "tick": 7972,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 4,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.621464578698624,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 84728,
+            "seams": "22644,0.0003127"
+          },
+          "buttons": [
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.mirror-lake.north-bank"
+            },
+            {
+              "m02": "exit"
+            },
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.silver-foothills.foot"
+            },
+            {
+              "m02": "exit"
+            }
+          ],
+          "saveRequests": 4,
+          "toasts": []
+        },
+        "firstMount": {
+          "tick": 950,
+          "position": [
+            1.5670524757319497,
+            3.039,
+            -75.46
+          ],
+          "s": 44.930398429439535,
+          "counts": [
+            44,
+            1
+          ],
+          "base": 3.3225346773185733
+        },
+        "lodChanges": [
+          [
+            1047,
+            1
+          ],
+          [
+            1285,
+            0
+          ],
+          [
+            1595,
+            1
+          ],
+          [
+            2268,
+            0
+          ],
+          [
+            3477,
+            1
+          ],
+          [
+            4310,
+            0
+          ],
+          [
+            5074,
+            1
+          ],
+          [
+            5708,
+            -1
+          ]
+        ]
+      }
+    },
+    {
+      "off": {
+        "physical": {
+          "owner": "m02.silver-foothills",
+          "vehicle": "m02.north-ring.cart",
+          "protectedSite": {
+            "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+            "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+            "foothills": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+          },
+          "start": {
+            "tick": 24,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 0,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.6,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 0,
+            "seams": "12,0.0000975"
+          },
+          "transfers": [
+            {
+              "tick": 56,
+              "position": [
+                -38.09967551114502,
+                6.4795,
+                -68.01232388367757
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.6,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 0,
+              "seams": "12,0.0000975"
+            },
+            {
+              "tick": 1920,
+              "position": [
+                39.83602114307482,
+                3.7437998903422733,
+                -62.48054025437974
+              ],
+              "phase": "walk",
+              "rev": 2,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 3515,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 7651,
+              "position": [
+                -39.017463767587934,
+                5.995500095367431,
+                -69.82076650547553
+              ],
+              "phase": "walk",
+              "rev": 4,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            }
+          ],
+          "outbound": {
+            "goal": "m02.mirror-lake.north-bank",
+            "start": 3.6,
+            "target": 86.36387789554766,
+            "meters": 82.76387789554767,
+            "ticks": 1832,
+            "peak": 3.1,
+            "maxStep": 0.051666666666669414,
+            "stop": {
+              "tick": 1888,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            "sha256": "770805903eb38109ed9544bdb87f4214cb4f7f8a8a6346379144aa540d1854a7"
+          },
+          "alight": {
+            "tick": 1920,
+            "position": [
+              39.83602114307482,
+              3.7437998903422733,
+              -62.48054025437974
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "walk": {
+            "mode": "original-seven-avoid",
+            "start": [
+              39.836021423339844,
+              3.740900173187256,
+              -62.48054122924805
+            ],
+            "end": [
+              39.79892349243164,
+              3.740900173187256,
+              -62.50967788696289
+            ],
+            "returnDeltaM": 0.047172039392650564,
+            "outboundM": 19.60011141879346,
+            "backM": 19.558512010443962,
+            "ticks": 1539,
+            "walls": 0,
+            "wet": 0,
+            "air": [
+              {
+                "tick": 117,
+                "xyz": [
+                  37.507659912109375,
+                  3.741466178894043,
+                  -64.3165512084961
+                ],
+                "height": 0.0141370761394497
+              },
+              {
+                "tick": 1405,
+                "xyz": [
+                  37.514381408691406,
+                  3.7418996238708497,
+                  -64.31128692626953
+                ],
+                "height": 0.013742374181747063
+              }
+            ],
+            "minSideM": 1.9737145814424006,
+            "minRailCenterM": 1.973714581765678,
+            "minCapsuleToArtM": 1.9007817378259273,
+            "maxMoveM": 0.026592626527029796,
+            "star014": {
+              "center": [
+                34.05882548049301,
+                5.153903041178022,
+                -80.37751932848194
+              ],
+              "minDistanceM": 3.9944320334419348,
+              "firstPredicate": null
+            },
+            "stops": [
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.98377990722656,
+                  3.7409368896484376,
+                  -63.15018081665039
+                ],
+                "tick": 45,
+                "meters": 1.0839701693700747
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.589656829833984,
+                  3.7408596420288087,
+                  -64.25182342529297
+                ],
+                "tick": 113,
+                "meters": 2.8610044020569654
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.82150650024414,
+                  3.5330954933166505,
+                  -65.64373779296875
+                ],
+                "tick": 199,
+                "meters": 5.121426689543417
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.61634826660156,
+                  3.163714542388916,
+                  -68.1734390258789
+                ],
+                "tick": 355,
+                "meters": 9.221577774907866
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.129316329956055,
+                  2.831734313964844,
+                  -70.13331604003906
+                ],
+                "tick": 476,
+                "meters": 12.406959496924983
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.90871238708496,
+                  3.195581092834473,
+                  -73.41273498535156
+                ],
+                "tick": 611,
+                "meters": 15.832209125660981
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.883615493774414,
+                  3.6356088066101075,
+                  -77.02519226074219
+                ],
+                "tick": 758,
+                "meters": 19.60011141879346
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.959209442138672,
+                  3.2148133659362794,
+                  -73.56182098388672
+                ],
+                "tick": 900,
+                "meters": 23.2129453690215
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.07927131652832,
+                  2.8360711479187013,
+                  -70.28006744384766
+                ],
+                "tick": 1030,
+                "meters": 26.632740262960063
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.47617721557617,
+                  3.148145809173584,
+                  -68.2773666381836
+                ],
+                "tick": 1155,
+                "meters": 29.80697803131027
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.68232727050781,
+                  3.5161091232299806,
+                  -65.7530746459961
+                ],
+                "tick": 1314,
+                "meters": 33.90542241437418
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.45397186279297,
+                  3.734315052032471,
+                  -64.35891723632812
+                ],
+                "tick": 1402,
+                "meters": 36.17081665155205
+              },
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.8465461730957,
+                  3.7414719009399415,
+                  -63.258087158203125
+                ],
+                "tick": 1470,
+                "meters": 37.94652342151008
+              },
+              {
+                "goal": [
+                  39.836021423339844,
+                  -62.48054122924805
+                ],
+                "xyz": [
+                  39.77094268798828,
+                  3.741122856140137,
+                  -62.531646728515625
+                ],
+                "tick": 1515,
+                "meters": 39.122435363073166
+              }
+            ],
+            "trajectorySHA256": "ebfe09b9b78b40a258c7e659d0c2269d50d6c7f83edaafa61ede5f1f707567ff"
+          },
+          "returned": {
+            "tick": 3483,
+            "position": [
+              39.79892349243164,
+              3.740900173187256,
+              -62.50967788696289
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "back": {
+            "goal": "m02.silver-foothills.foot",
+            "start": 86.36387789554766,
+            "target": 3.6,
+            "meters": 82.74241331684904,
+            "ticks": 4104,
+            "peak": 1.25,
+            "maxStep": 0.020833333333335702,
+            "stop": {
+              "tick": 7619,
+              "position": [
+                -38.08147251604485,
+                6.4795,
+                -68.0236983774286
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            },
+            "sha256": "a8ec6c80bf07dd5e442a14bcb92d53612600372f18c3c1ac7d415339548bb054"
+          },
+          "end": {
+            "tick": 7675,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 4,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.621464578698624,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 84728,
+            "seams": "22644,0.0003127"
+          },
+          "buttons": [
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.mirror-lake.north-bank"
+            },
+            {
+              "m02": "exit"
+            },
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.silver-foothills.foot"
+            },
+            {
+              "m02": "exit"
+            }
+          ],
+          "saveRequests": 4,
+          "toasts": []
+        },
+        "firstMount": null,
+        "lodChanges": []
+      },
+      "on": {
+        "physical": {
+          "owner": "m02.silver-foothills",
+          "vehicle": "m02.north-ring.cart",
+          "protectedSite": {
+            "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+            "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+            "foothills": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+          },
+          "start": {
+            "tick": 24,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 0,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.6,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 0,
+            "seams": "12,0.0000975"
+          },
+          "transfers": [
+            {
+              "tick": 56,
+              "position": [
+                -38.09967551114502,
+                6.4795,
+                -68.01232388367757
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.6,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 0,
+              "seams": "12,0.0000975"
+            },
+            {
+              "tick": 1920,
+              "position": [
+                39.83602114307482,
+                3.7437998903422733,
+                -62.48054025437974
+              ],
+              "phase": "walk",
+              "rev": 2,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 3515,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            {
+              "tick": 7651,
+              "position": [
+                -39.017463767587934,
+                5.995500095367431,
+                -69.82076650547553
+              ],
+              "phase": "walk",
+              "rev": 4,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": true,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            }
+          ],
+          "outbound": {
+            "goal": "m02.mirror-lake.north-bank",
+            "start": 3.6,
+            "target": 86.36387789554766,
+            "meters": 82.76387789554767,
+            "ticks": 1832,
+            "peak": 3.1,
+            "maxStep": 0.051666666666669414,
+            "stop": {
+              "tick": 1888,
+              "position": [
+                38.44386554134608,
+                4.227772823873081,
+                -61.00585290426945
+              ],
+              "phase": "ride",
+              "rev": 1,
+              "station": "m02.mirror-lake.north-bank",
+              "s": 86.36387789554766,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 44980,
+              "seams": "10932,0.0003127"
+            },
+            "sha256": "770805903eb38109ed9544bdb87f4214cb4f7f8a8a6346379144aa540d1854a7"
+          },
+          "alight": {
+            "tick": 1920,
+            "position": [
+              39.83602114307482,
+              3.7437998903422733,
+              -62.48054025437974
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "walk": {
+            "mode": "original-seven-avoid",
+            "start": [
+              39.836021423339844,
+              3.740900173187256,
+              -62.48054122924805
+            ],
+            "end": [
+              39.79892349243164,
+              3.740900173187256,
+              -62.50967788696289
+            ],
+            "returnDeltaM": 0.047172039392650564,
+            "outboundM": 19.60011141879346,
+            "backM": 19.558512010443962,
+            "ticks": 1539,
+            "walls": 0,
+            "wet": 0,
+            "air": [
+              {
+                "tick": 117,
+                "xyz": [
+                  37.507659912109375,
+                  3.741466178894043,
+                  -64.3165512084961
+                ],
+                "height": 0.0141370761394497
+              },
+              {
+                "tick": 1405,
+                "xyz": [
+                  37.514381408691406,
+                  3.7418996238708497,
+                  -64.31128692626953
+                ],
+                "height": 0.013742374181747063
+              }
+            ],
+            "minSideM": 1.9737145814424006,
+            "minRailCenterM": 1.973714581765678,
+            "minCapsuleToArtM": 1.9007817378259273,
+            "maxMoveM": 0.026592626527029796,
+            "star014": {
+              "center": [
+                34.05882548049301,
+                5.153903041178022,
+                -80.37751932848194
+              ],
+              "minDistanceM": 3.9944320334419348,
+              "firstPredicate": null
+            },
+            "stops": [
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.98377990722656,
+                  3.7409368896484376,
+                  -63.15018081665039
+                ],
+                "tick": 45,
+                "meters": 1.0839701693700747
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.589656829833984,
+                  3.7408596420288087,
+                  -64.25182342529297
+                ],
+                "tick": 113,
+                "meters": 2.8610044020569654
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.82150650024414,
+                  3.5330954933166505,
+                  -65.64373779296875
+                ],
+                "tick": 199,
+                "meters": 5.121426689543417
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.61634826660156,
+                  3.163714542388916,
+                  -68.1734390258789
+                ],
+                "tick": 355,
+                "meters": 9.221577774907866
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.129316329956055,
+                  2.831734313964844,
+                  -70.13331604003906
+                ],
+                "tick": 476,
+                "meters": 12.406959496924983
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.90871238708496,
+                  3.195581092834473,
+                  -73.41273498535156
+                ],
+                "tick": 611,
+                "meters": 15.832209125660981
+              },
+              {
+                "goal": [
+                  31.91,
+                  -77.11
+                ],
+                "xyz": [
+                  31.883615493774414,
+                  3.6356088066101075,
+                  -77.02519226074219
+                ],
+                "tick": 758,
+                "meters": 19.60011141879346
+              },
+              {
+                "goal": [
+                  30.94,
+                  -73.49
+                ],
+                "xyz": [
+                  30.959209442138672,
+                  3.2148133659362794,
+                  -73.56182098388672
+                ],
+                "tick": 900,
+                "meters": 23.2129453690215
+              },
+              {
+                "goal": [
+                  30.06,
+                  -70.1898
+                ],
+                "xyz": [
+                  30.07927131652832,
+                  2.8360711479187013,
+                  -70.28006744384766
+                ],
+                "tick": 1030,
+                "meters": 26.632740262960063
+              },
+              {
+                "goal": [
+                  32.5466,
+                  -68.2289
+                ],
+                "xyz": [
+                  32.47617721557617,
+                  3.148145809173584,
+                  -68.2773666381836
+                ],
+                "tick": 1155,
+                "meters": 29.80697803131027
+              },
+              {
+                "goal": [
+                  35.75,
+                  -65.7
+                ],
+                "xyz": [
+                  35.68232727050781,
+                  3.5161091232299806,
+                  -65.7530746459961
+                ],
+                "tick": 1314,
+                "meters": 33.90542241437418
+              },
+              {
+                "goal": [
+                  37.5196,
+                  -64.3072
+                ],
+                "xyz": [
+                  37.45397186279297,
+                  3.734315052032471,
+                  -64.35891723632812
+                ],
+                "tick": 1402,
+                "meters": 36.17081665155205
+              },
+              {
+                "goal": [
+                  38.92,
+                  -63.2
+                ],
+                "xyz": [
+                  38.8465461730957,
+                  3.7414719009399415,
+                  -63.258087158203125
+                ],
+                "tick": 1470,
+                "meters": 37.94652342151008
+              },
+              {
+                "goal": [
+                  39.836021423339844,
+                  -62.48054122924805
+                ],
+                "xyz": [
+                  39.77094268798828,
+                  3.741122856140137,
+                  -62.531646728515625
+                ],
+                "tick": 1515,
+                "meters": 39.122435363073166
+              }
+            ],
+            "trajectorySHA256": "ebfe09b9b78b40a258c7e659d0c2269d50d6c7f83edaafa61ede5f1f707567ff"
+          },
+          "returned": {
+            "tick": 3483,
+            "position": [
+              39.79892349243164,
+              3.740900173187256,
+              -62.50967788696289
+            ],
+            "phase": "walk",
+            "rev": 2,
+            "station": "m02.mirror-lake.north-bank",
+            "s": 86.36387789554766,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 44980,
+            "seams": "10932,0.0003127"
+          },
+          "back": {
+            "goal": "m02.silver-foothills.foot",
+            "start": 86.36387789554766,
+            "target": 3.6,
+            "meters": 82.74241331684904,
+            "ticks": 4104,
+            "peak": 1.25,
+            "maxStep": 0.020833333333335702,
+            "stop": {
+              "tick": 7619,
+              "position": [
+                -38.08147251604485,
+                6.4795,
+                -68.0236983774286
+              ],
+              "phase": "ride",
+              "rev": 3,
+              "station": "m02.silver-foothills.foot",
+              "s": 3.621464578698624,
+              "v": 0,
+              "grounded": true,
+              "capsule": false,
+              "counts": [
+                44,
+                1
+              ],
+              "shapeQueries": 84728,
+              "seams": "22644,0.0003127"
+            },
+            "sha256": "a8ec6c80bf07dd5e442a14bcb92d53612600372f18c3c1ac7d415339548bb054"
+          },
+          "end": {
+            "tick": 7675,
+            "position": [
+              -39.01746368408203,
+              5.992600574493408,
+              -69.82077026367188
+            ],
+            "phase": "walk",
+            "rev": 4,
+            "station": "m02.silver-foothills.foot",
+            "s": 3.621464578698624,
+            "v": 0,
+            "grounded": true,
+            "capsule": true,
+            "counts": [
+              44,
+              1
+            ],
+            "shapeQueries": 84728,
+            "seams": "22644,0.0003127"
+          },
+          "buttons": [
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.mirror-lake.north-bank"
+            },
+            {
+              "m02": "exit"
+            },
+            {
+              "m02": "board"
+            },
+            {
+              "m02": "auto"
+            },
+            {
+              "m02Mode": "AUTO"
+            },
+            {
+              "m02Destination": "m02.silver-foothills.foot"
+            },
+            {
+              "m02": "exit"
+            }
+          ],
+          "saveRequests": 4,
+          "toasts": []
+        },
+        "firstMount": {
+          "tick": 950,
+          "position": [
+            1.5670524757319497,
+            3.039,
+            -75.46
+          ],
+          "s": 44.930398429439535,
+          "counts": [
+            44,
+            1
+          ],
+          "base": 3.3225346773185733
+        },
+        "lodChanges": [
+          [
+            1047,
+            1
+          ],
+          [
+            1285,
+            0
+          ],
+          [
+            1595,
+            1
+          ],
+          [
+            2268,
+            0
+          ],
+          [
+            3180,
+            1
+          ],
+          [
+            4013,
+            0
+          ],
+          [
+            4777,
+            1
+          ],
+          [
+            5411,
+            -1
+          ]
+        ]
+      }
+    }
+  ],
+  "scope": "Original single four-stop service and real registered callbacks in memory. Actual Adventure, vehicle, streamed terrain, service colliders, transfer and seated physics. Text and DOM stand-ins only, no rendered avatar or UI, no browser, no other services or complete scenery. Save notifications counted only. No award assertion.",
+  "touch": "NOT RUN",
+  "browser": "NOT RUN",
+  "screenReview": "NOT RUN",
+  "android": "NOT RUN"
+}

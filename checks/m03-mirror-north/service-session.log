@@ -1,0 +1,207 @@
+Original single-service native run. No browser, drawing, real save or Android. Runtime rail and collision source files unchanged.
+Host preparation failures (stderr excerpts, machine paths omitted).
+080f85a544675978694780b9d10693a26a2ea903c139f642fecf4b6dfe8da538 exit 1
+Error: 未注册、已失效或版本不匹配的轨口：m02.north-ring:m02.north-ring.west
+Fix: the extra reference lane must register downstream dependencies before origin. Use the same registration and travel orders as the production service.
+
+455891d328d5df372980909c2fad8a22e4112085d0a27f32259beeeb125e9933 exit 1
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  assert(!readControl({m02Picker:'true'}).hidden)
+Fix: refresh service UI state after the registered auto button callback before checking visibility.
+
+22ded5d7df8191604f5f81322ff0de217f6b2c697ff7ddb05ea5da735b979816 Windows eight-point trial exit 0
+PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN m02.north-ring.cart 1832 4104 1836 {
+  tick: 7972,
+  position: [ -39.01746368408203, 5.992600574493408, -69.82077026367188 ],
+  phase: 'walk',
+  rev: 4,
+  station: 'm02.silver-foothills.foot',
+  s: 3.621464578698624,
+  v: 0,
+  grounded: true,
+  capsule: true,
+  counts: [ 44, 1 ],
+  shapeQueries: 84728,
+  seams: '22644,0.0003127'
+} {
+  tick: 950,
+  position: [ 1.5670524757319497, 3.039, -75.46 ],
+  s: 44.930398429439535,
+  counts: [ 44, 1 ],
+  base: 3.3225346773185733
+} [
+  [ 1047, 1 ],
+  [ 1285, 0 ],
+  [ 1595, 1 ],
+  [ 2268, 0 ],
+  [ 3477, 1 ],
+  [ 4310, 0 ],
+  [ 5074, 1 ],
+  [ 5708, -1 ]
+]
+
+e5362912b5c34ebc013faf673aa3d2d7a346bc0717fcfb79320e669fa8d2f9d3 independent eight-point and seven-point OFF/ON runs
+node tests/m03-mirror-north-service.local.mjs checks/m03-mirror-north/service.<variant>.json
+Columns after vehicle: outbound ticks, return ticks, walk ticks, end s, end v, cumulative shape queries, seam checks and maximum error, art mount tick and service s, walk capsule margin.
+using deprecated parameters for the initialization function; pass a single object instead
+PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN m02.north-ring.cart 1832 4104 1836 3.621464578698624 0 84728 22644,0.0003127 950 44.930398429439535 1.9007817378259273
+PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN m02.north-ring.cart 1832 4104 1539 3.621464578698624 0 84728 22644,0.0003127 950 44.930398429439535 1.9007817378259273
+using deprecated parameters for the initialization function; pass a single object instead
+PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN m02.north-ring.cart 1832 4104 1843 3.621464578698624 0 84728 22644,0.0003127 950 44.930398429439535 1.9011137608268687
+PASS_ORIGINAL_NATIVE_SILVER_MIRROR_RETURN m02.north-ring.cart 1832 4104 1546 3.621464578698624 0 84728 22644,0.0003127 950 44.930398429439535 1.9011137608268687
+
+Cross-check between standalone survey world and service worlds. Small inter-fixture differences retained. Each same-host, same-fixture OFF/ON proof matches.
+{
+  "windows": [
+    {
+      "mode": "original-eight",
+      "serviceEqualOffOn": true,
+      "simpleVsServiceTraceEqual": true,
+      "maxStopDistanceM": 0,
+      "localLegTicks": [
+        1832,
+        4104,
+        1836
+      ],
+      "destinationM": 86.36387789554766,
+      "returnM": 3.621464578698624,
+      "returnErrorM": 0.02146457869862406,
+      "maxSeamErrorM": 0.0003127,
+      "walkOutM": 23.451912454736153,
+      "walkReturnM": 23.422388135092866,
+      "walkReturnErrorM": 0.042690907026205434,
+      "airTicks": 3,
+      "maxAirM": 0.014358417987823113,
+      "minSideM": 1.965706103647538,
+      "minCapsuleM": 1.9007817378259273,
+      "firstMount": {
+        "tick": 950,
+        "position": [
+          1.5670524757319497,
+          3.039,
+          -75.46
+        ],
+        "s": 44.930398429439535,
+        "counts": [
+          44,
+          1
+        ],
+        "base": 3.3225346773185733
+      },
+      "actorEndDeltaM": 0
+    },
+    {
+      "mode": "original-seven-avoid",
+      "serviceEqualOffOn": true,
+      "simpleVsServiceTraceEqual": false,
+      "maxStopDistanceM": 0.0011749794912580005,
+      "localLegTicks": [
+        1832,
+        4104,
+        1539
+      ],
+      "destinationM": 86.36387789554766,
+      "returnM": 3.621464578698624,
+      "returnErrorM": 0.02146457869862406,
+      "maxSeamErrorM": 0.0003127,
+      "walkOutM": 19.60011141879346,
+      "walkReturnM": 19.558512010443962,
+      "walkReturnErrorM": 0.047172039392650564,
+      "airTicks": 2,
+      "maxAirM": 0.0141370761394497,
+      "minSideM": 1.9737145814424006,
+      "minCapsuleM": 1.9007817378259273,
+      "firstMount": {
+        "tick": 950,
+        "position": [
+          1.5670524757319497,
+          3.039,
+          -75.46
+        ],
+        "s": 44.930398429439535,
+        "counts": [
+          44,
+          1
+        ],
+        "base": 3.3225346773185733
+      },
+      "actorEndDeltaM": 0
+    }
+  ],
+  "public": [
+    {
+      "mode": "original-eight",
+      "serviceEqualOffOn": true,
+      "simpleVsServiceTraceEqual": false,
+      "maxStopDistanceM": 0.0007577434569426162,
+      "localLegTicks": [
+        1832,
+        4104,
+        1843
+      ],
+      "destinationM": 86.36387789554766,
+      "returnM": 3.621464578698624,
+      "returnErrorM": 0.02146457869862406,
+      "maxSeamErrorM": 0.0003127,
+      "walkOutM": 23.461932643849917,
+      "walkReturnM": 23.540840359081823,
+      "walkReturnErrorM": 0.01475832713280229,
+      "airTicks": 3,
+      "maxAirM": 0.014550046920775994,
+      "minSideM": 1.9559039434630971,
+      "minCapsuleM": 1.9011137608268687,
+      "firstMount": {
+        "tick": 950,
+        "position": [
+          1.5670524757319497,
+          3.039,
+          -75.46
+        ],
+        "s": 44.930398429439535,
+        "counts": [
+          44,
+          1
+        ],
+        "base": 3.3225346773185733
+      },
+      "actorEndDeltaM": 0
+    },
+    {
+      "mode": "original-seven-avoid",
+      "serviceEqualOffOn": true,
+      "simpleVsServiceTraceEqual": true,
+      "maxStopDistanceM": 0,
+      "localLegTicks": [
+        1832,
+        4104,
+        1546
+      ],
+      "destinationM": 86.36387789554766,
+      "returnM": 3.621464578698624,
+      "returnErrorM": 0.02146457869862406,
+      "maxSeamErrorM": 0.0003127,
+      "walkOutM": 19.610060464024535,
+      "walkReturnM": 19.675599970077215,
+      "walkReturnErrorM": 0.010030146066019343,
+      "airTicks": 3,
+      "maxAirM": 0.014550046920775994,
+      "minSideM": 1.9646686559161894,
+      "minCapsuleM": 1.9011137608268687,
+      "firstMount": {
+        "tick": 950,
+        "position": [
+          1.5670524757319497,
+          3.039,
+          -75.46
+        ],
+        "s": 44.930398429439535,
+        "counts": [
+          44,
+          1
+        ],
+        "base": 3.3225346773185733
+      },
+      "actorEndDeltaM": 0
+    }
+  ]
+}
