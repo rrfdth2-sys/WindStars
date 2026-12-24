@@ -850,3 +850,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [16 个地点和高空路线](checks/c03-liyue-r23/logs/arrivals.txt)均已通过。模拟键鼠、标准手柄分别起飞至收翼落地，落地后取样仍有 0.65 秒冷却。[观星岛到谷地](checks/c03-liyue-r23/altitude-r23p2.jpg)按正常翼力下降约 124.18 米，剑尖先触地，14 步后脚落地。提前落在陡坡不强行插剑。折光矿厅两次贴顶，角尖和翼面实测间距至少 10.8 和 16.4 厘米。
 - [收翼入湖对照](checks/c03-liyue-r23/shoreline.jpg)复查入水、上浮和划水。原路线在 273、274、298、299 帧出现眼睛在水下而镜头仍在水面上的遮挡。探索镜头按水线与眼睛高度跟随，沿用原防穿墙探测。水面游姿略抬高，剑鞘随腰部转到身后。[235 个采样点](checks/c03-liyue-r23/logs/waterline.txt)未再出现此类遮挡，划水时眼睛最低高出水面 13.2 厘米，剑鞘末端最高在水下 23.1 厘米。
 - [构建、存档及内容包检查](checks/c03-liyue-r23/logs/build-r23p2.txt)与[独立包校验](checks/c03-liyue-r23/logs/package-r23p2.txt)通过。离线壳 a8bdecd7666f6d20，原 B24 区块和 12 个核准依赖保持不变。由 src/practice/field.ts、tests/c03-field.mjs 和 tests/c03-apk-boot.mjs 恢复。继续核对离线重载、默认翼力录像、全图通行与独立制品。未在真机或实体手柄测试。
+
+### C03 R23.2 · 独立全图制品
+- 游戏源码 c5d41a0 已推送到 feature/c03-touch-skill-polish。制品分支 artifacts/c03-explore-r23 新增 82d2f8e，保留此前所有版本。[Android 8+ 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.apk)和 [Web 资源](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.zip)从 GitHub [下载逐字节比对，SHA-256 通过](checks/c03-liyue-r23/logs/downloads-r23p2.txt)。包名 art.windstars.explore.r23p2，临时测试签名。与旧版共存，进度各自独立。
+- [试验指南](checks/c03-liyue-r23/README.md)列出 16 个起点和操作。离线模拟已进入风语草原，版本页确认为 0.4.0-R23.2 · B24。继续在 tests/c03-apk-boot.mjs 复测其余入口，并对照连续录像和五层实走。未验安卓真机。
