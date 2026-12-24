@@ -1,0 +1,387 @@
+{
+  "scope": "One isolated module at a time, imports external. Renderer spy, real Three.js r180 matrices. No browser.",
+  "status": "PASS",
+  "engine": {
+    "esbuild": "0.25.12",
+    "rollup": "4.70.2",
+    "three": "180",
+    "node": "v24.24.0"
+  },
+  "modules": {
+    "src/cartography/m02-unified-yard.local.ts": {
+      "d19": {
+        "syntax": "ad3b86082dd1a43b0481c439b9c37efaa52e434944f7d95e815e242c3b5b321c",
+        "output": "926ba8e5113c9b1fe5d58ea52802029c838d4a777743fe7a3d355c1b0feb6f9b",
+        "bytes": 13337
+      },
+      "off": {
+        "syntax": "ad3b86082dd1a43b0481c439b9c37efaa52e434944f7d95e815e242c3b5b321c",
+        "output": "926ba8e5113c9b1fe5d58ea52802029c838d4a777743fe7a3d355c1b0feb6f9b",
+        "bytes": 13337
+      },
+      "same": true
+    },
+    "src/world/local-index.ts": {
+      "d19": {
+        "syntax": "329080a31b814d48d265736c71a8ed51e99de11c9f78ac4223bbbd97ee4a16da",
+        "output": "878ca9182ff8e03c63255385ec8e01bb7e48596fefe0b24549786523c9c0e16d",
+        "bytes": 4554
+      },
+      "off": {
+        "syntax": "7a6f12780e5f1b2d652a17335228bce96b1ebca719e52b027b61d93326710167",
+        "output": "878ca9182ff8e03c63255385ec8e01bb7e48596fefe0b24549786523c9c0e16d",
+        "bytes": 4554
+      },
+      "same": true
+    },
+    "src/sky.ts": {
+      "d19": {
+        "syntax": "8015c2755477b9deff843394a5aa0b8e208e64596de0b91d3a152a04da9fa155",
+        "output": "90321d7059a0ab4fe36fa8f71430e6f1000aafae93e1d97136f5eee3cbf8300e",
+        "bytes": 10025
+      },
+      "off": {
+        "syntax": "8015c2755477b9deff843394a5aa0b8e208e64596de0b91d3a152a04da9fa155",
+        "output": "90321d7059a0ab4fe36fa8f71430e6f1000aafae93e1d97136f5eee3cbf8300e",
+        "bytes": 10025
+      },
+      "same": true
+    },
+    "src/main.ts": {
+      "d19": {
+        "syntax": "f3aa82330b83ba3741d034382b9067b6875fc658100f7aed846e1ec62cba83fe",
+        "output": "0209641ecec91fde86e35c25d5ee87a60e4bb194715647d882677364ace4455a",
+        "bytes": 46764
+      },
+      "off": {
+        "syntax": "f3aa82330b83ba3741d034382b9067b6875fc658100f7aed846e1ec62cba83fe",
+        "output": "0209641ecec91fde86e35c25d5ee87a60e4bb194715647d882677364ace4455a",
+        "bytes": 46764
+      },
+      "same": true
+    }
+  },
+  "guards": [
+    {
+      "name": "active",
+      "calls": 1,
+      "reflections": 1,
+      "during": false,
+      "after": true
+    },
+    {
+      "name": "throw",
+      "calls": 1,
+      "reflections": 1,
+      "during": false,
+      "after": true
+    },
+    {
+      "name": "off",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "mirror",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "static-off",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "q0",
+      "calls": 1,
+      "reflections": 0,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "q2",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "waterline",
+      "calls": 1,
+      "reflections": 0,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "far",
+      "calls": 1,
+      "reflections": 0,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "parent",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "xr",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "target",
+      "calls": 1,
+      "reflections": 1,
+      "during": true,
+      "after": true
+    },
+    {
+      "name": "auto-off",
+      "calls": 1,
+      "reflections": 1,
+      "during": false,
+      "after": false
+    }
+  ],
+  "native": {
+    "status": "PASS",
+    "version": "0.17.3",
+    "index": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5",
+    "deck": "3d13427da29759a5b879e2623d618f3f70e2abaa4fc14576cd828c27510cfd22",
+    "off": [
+      {
+        "name": "positive-deck",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1.5e-323,
+          0.21000000834465027,
+          1
+        ]
+      },
+      {
+        "name": "bounded-wall",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "crate-enters",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          5e-324,
+          2.75,
+          null
+        ]
+      },
+      {
+        "name": "crate-leaves",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "too-long",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "scaled-direction",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          2.450000047683716,
+          null
+        ]
+      },
+      {
+        "name": "include-player",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          0,
+          0,
+          null
+        ]
+      },
+      {
+        "name": "predicate",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "static-edit",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          3.9000000953674316,
+          null
+        ]
+      },
+      {
+        "name": "rig-owned-player",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "on": [
+      {
+        "name": "positive-deck",
+        "age": 1,
+        "demand": 0,
+        "hit": [
+          1.5e-323,
+          0.21000000834465027,
+          1
+        ]
+      },
+      {
+        "name": "bounded-wall",
+        "age": 2,
+        "demand": 0,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "crate-enters",
+        "age": 3,
+        "demand": 1,
+        "hit": [
+          5e-324,
+          2.75,
+          null
+        ]
+      },
+      {
+        "name": "crate-leaves",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "too-long",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "scaled-direction",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          2.450000047683716,
+          null
+        ]
+      },
+      {
+        "name": "include-player",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          0,
+          0,
+          null
+        ]
+      },
+      {
+        "name": "predicate",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          4.900000095367432,
+          null
+        ]
+      },
+      {
+        "name": "static-edit",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          1e-323,
+          3.9000000953674316,
+          null
+        ]
+      },
+      {
+        "name": "rig-owned-player",
+        "age": 1,
+        "demand": 1,
+        "hit": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "ordered": {
+      "historical": "19-wake/wake.json",
+      "sha256": "9e8a516953c64930e9a161e71f91bdd1ba49daa694ac7762057e99cbe7a32754",
+      "exactMatch": true,
+      "steps": [
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          19
+        ]
+      ],
+      "last": 64,
+      "checks": 25
+    }
+  },
+  "grounding": "NOT RUN",
+  "webFPS": "NOT RUN",
+  "promotion": false
+}

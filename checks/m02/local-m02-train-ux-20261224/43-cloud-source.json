@@ -1,0 +1,60 @@
+{
+  "scope": "Cloud source subset and pinned Windows receipt review only",
+  "status": "PASS",
+  "archive": "26b33bf6d49e63a65ec6a7366d24fec174cf86bd56b508af6a9cec0656665811",
+  "originalCount": 797,
+  "sourceTable": "9bb9f20a1665d9fa6db34a94c20b95d15c22cbd5acfce5850db3683fa8f87323",
+  "originalTableMatch": false,
+  "unmatchedOriginalInputs": [
+    "Open-Preview.mjs",
+    "Start-Preview.cmd",
+    "source/node_modules/.package-lock.json"
+  ],
+  "githubBlobs": 41,
+  "patch": "aa5f2b9db831e08f0bde00744a7751629301d3991e1669bd8d8d28794f4e5696",
+  "changed": {
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "1682585cd277bb97f0fb29bbb719abaaafd6fb9706ccda13203b4050b3c9b96a",
+      "after": "3d13427da29759a5b879e2623d618f3f70e2abaa4fc14576cd828c27510cfd22",
+      "blob": "db66e741368da62b38f10cf61db59b15ce95ae3b"
+    },
+    "src/world/local-index.ts": {
+      "before": "6b363f6091ab84c43e60212db73b43a79d017e8347dd4e1c9bbce87ae3ed4c6d",
+      "after": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5",
+      "blob": "89a5e6c1d13df2c6eca8169f0dba5089743c73b8"
+    },
+    "src/sky.ts": {
+      "before": "4b4aab74586bf083159450a168c5635e299c6121a5e0722d27eec441768c6165",
+      "after": "97921797667b4e7628ec4745b6d13cc3d88c6d53d1b23ea8307e7e53f67864c3",
+      "blob": "282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff"
+    },
+    "src/main.ts": {
+      "before": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c",
+      "after": "90a1484521a3597515a5a23c70290d57b5b40d917990a465104d34d6c9f4ecd8",
+      "blob": "a00ce7a845e10f5425c073edb3f0f6251c29e32f"
+    }
+  },
+  "bothOrders": true,
+  "reverseExact": true,
+  "oneRidge": true,
+  "mirrorSubmit": false,
+  "versions": {
+    "three": "0.180.0",
+    "vite": "6.4.6",
+    "typescript": "5.9.3",
+    "@dimforge/rapier3d-compat": "0.17.3"
+  },
+  "windowsOffInventory": {
+    "files": 103,
+    "bytes": 28151778,
+    "sha256": "75c64c8bab646f1a7f6ecf3ad41f041bcf5d4940eb483f1b5022c98935c598c7"
+  },
+  "windowsOnInventory": {
+    "files": 103,
+    "bytes": 28152427,
+    "sha256": "80d0a659aaa56f03e801cf9b58a4ea170977e7eec14cc2fc999474f63b6ac5a7"
+  },
+  "webBuildCloud": "NOT RUN",
+  "browser": "NOT RUN",
+  "promotion": false
+}
