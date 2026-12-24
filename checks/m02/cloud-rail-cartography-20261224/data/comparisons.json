@@ -1,0 +1,356 @@
+{
+  "schema": "windstars.m02.references.v1",
+  "scope": "Independent historical comparisons only",
+  "historic": {
+    "V8StatusLedgerM": 1683.421723,
+    "baseNoExchangeNoForgeM": 1469.353790872,
+    "independentWestM": 15.117782846,
+    "earlyM": 50.202089594,
+    "saddleM": 124.998059492,
+    "eastM": 18.2,
+    "reconstructedNoDeckOverlayM": 1677.871722804,
+    "differenceM": 5.550000196,
+    "allocation": "HOLD"
+  },
+  "otherEvidence": {
+    "isolatedManual": {
+      "manifest": "eaaa1312e83ac7adaf19b0943dd95dff8e7ecb0551ff147e4f47b0d2d4bf087f",
+      "travelM": 694.6881850567462,
+      "endV": 0,
+      "joins": 29
+    },
+    "isolatedAuto": {
+      "manifest": "fffd0ab56e2537c85e36e5aaa2c673da961e363743e39810ffea898207b0ed59",
+      "travelM": 694.6881850567462,
+      "endV": 0,
+      "joins": 29
+    },
+    "saddle": {
+      "manifest": "a3721e45ff56ef1d0df423449659b7590ec60e5990e59c588105792fe3d9cf82",
+      "eachWayM": 197.51793
+    },
+    "earlierRoundTrip": {
+      "manifest": "2a4f8b731e67a86a49f3f5370192bf52244333cd553c641b689d72341961b15d",
+      "status": "PASS_COMPOSITE_R4_R5_TOUCH_TIDE_RIDGE_ROUNDTRIP"
+    },
+    "forgeNative": {
+      "status": "PASS",
+      "source": "c610305",
+      "homeM": 6,
+      "stopM": 1034.450733282509,
+      "returnedM": 6.021540593087983,
+      "grants": 0,
+      "scope": "recovered published Forge geometry only; not original four-owner exact build"
+    },
+    "spiral": {
+      "upper": 34.79999999999996,
+      "lower": 107.40000000000056,
+      "upperXYZ": [
+        -64.38623051,
+        -15.67121729,
+        -151.51129755
+      ],
+      "lowerXYZ": [
+        -64.38571727,
+        -23.32998669,
+        -151.50896056
+      ],
+      "horizontalGapM": 0.0023926908607222954,
+      "verticalGapM": 7.658769393830061
+    },
+    "passengerNative": {
+      "outStopM": 152.69659390442672,
+      "backStopM": 8
+    }
+  },
+  "lines": [
+    {
+      "id": "A",
+      "title": "南鞍 · 银月独立接线",
+      "source": [
+        "saddle",
+        "earlyCurve",
+        "dual"
+      ],
+      "kind": "isolated-web",
+      "spans": [
+        {
+          "key": "A-1",
+          "layer": "L0",
+          "fromM": 0,
+          "toM": 190.317931932
+        }
+      ],
+      "lengthM": 190.317931932,
+      "metrics": {
+        "samples": 9595,
+        "planM": 189.203442,
+        "minY": 5.4805,
+        "maxY": 20.056021,
+        "gradePct": 15.857641,
+        "signedGradeRange": [
+          -15.857641,
+          14.06546
+        ],
+        "gradeS": 62.015717,
+        "planRadiusM": 6.379444,
+        "planRadiusS": 167.845886,
+        "verticalRadiusM": 19.988684,
+        "spatialRadiusM": 6.431121,
+        "signedBankDeg": 0,
+        "bankS": 0
+      },
+      "stops": []
+    },
+    {
+      "id": "X",
+      "title": "浮岛湾以东封端",
+      "source": [
+        "dual"
+      ],
+      "kind": "isolated-web",
+      "spans": [
+        {
+          "key": "X-1",
+          "layer": "L0",
+          "fromM": 0,
+          "toM": 18.2
+        }
+      ],
+      "lengthM": 18.2,
+      "metrics": {
+        "samples": 914,
+        "planM": 18.2,
+        "minY": 1.567558,
+        "maxY": 1.567558,
+        "gradePct": 0,
+        "signedGradeRange": [
+          0,
+          0
+        ],
+        "gradeS": 0,
+        "planRadiusM": null,
+        "planRadiusS": null,
+        "verticalRadiusM": null,
+        "spatialRadiusM": null,
+        "signedBankDeg": 0,
+        "bankS": 0
+      },
+      "stops": []
+    },
+    {
+      "id": "Z",
+      "title": "地下螺旋 · 分层实验",
+      "source": [
+        "spiralFull"
+      ],
+      "kind": "isolated-native",
+      "spans": [
+        {
+          "key": "Z-1",
+          "layer": "L-1",
+          "fromM": 0,
+          "toM": 56.875881611
+        },
+        {
+          "key": "Z-2",
+          "layer": "L-2",
+          "fromM": 56.875881611,
+          "toM": 121.973774685
+        }
+      ],
+      "lengthM": 121.973774685,
+      "metrics": {
+        "samples": 6120,
+        "planM": 121.293249,
+        "minY": -24.867461,
+        "maxY": -12,
+        "gradePct": 10.613644,
+        "signedGradeRange": [
+          -10.613644,
+          -10.6
+        ],
+        "gradeS": 110.191763,
+        "planRadiusM": 10.856173,
+        "planRadiusS": 20.338947,
+        "verticalRadiusM": 5092.433996,
+        "spatialRadiusM": 10.978132,
+        "signedBankDeg": 13.999867,
+        "bankS": 15.236737
+      },
+      "stops": []
+    },
+    {
+      "id": "Q",
+      "title": "干谷地表客运 · 长样",
+      "source": [
+        "express",
+        "expressWitness"
+      ],
+      "kind": "isolated-native",
+      "spans": [
+        {
+          "key": "Q-1",
+          "layer": "L0",
+          "fromM": 0,
+          "toM": 160.696593904
+        }
+      ],
+      "lengthM": 160.696593904,
+      "metrics": {
+        "samples": 8040,
+        "planM": 160.681516,
+        "minY": 8.411315,
+        "maxY": 10.271315,
+        "gradePct": 1.979265,
+        "signedGradeRange": [
+          -1.979265,
+          0
+        ],
+        "gradeS": 115.056745,
+        "planRadiusM": 106.03528,
+        "planRadiusS": 142.686594,
+        "verticalRadiusM": 689.138994,
+        "spatialRadiusM": 104.801952,
+        "signedBankDeg": 0,
+        "bankS": 0
+      },
+      "stops": [
+        {
+          "id": "m02.passenger.long-lab.west",
+          "title": "west",
+          "sM": 8,
+          "xyz": [
+            -75.29903811,
+            10.27131456,
+            -79.82179677
+          ]
+        },
+        {
+          "id": "m02.passenger.long-lab.east",
+          "title": "east",
+          "sM": 152.696594,
+          "xyz": [
+            -147.29903811,
+            8.41131456,
+            44.88586138
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "title": "山坡地形模板",
+      "source": [
+        "hillside.ride.json"
+      ],
+      "kind": "template-only",
+      "spans": [
+        {
+          "key": "V-1",
+          "layer": "L0",
+          "fromM": 0,
+          "toM": 24.488176879
+        }
+      ],
+      "lengthM": 24.488176879,
+      "metrics": {
+        "samples": 1227,
+        "planM": 24.260671,
+        "minY": 25.28,
+        "maxY": 28.6,
+        "gradePct": 14.970947,
+        "signedGradeRange": [
+          -14.970947,
+          -12.266758
+        ],
+        "gradeS": 20.408566,
+        "planRadiusM": 25.508594,
+        "planRadiusS": 12.099368,
+        "verticalRadiusM": 284.903714,
+        "spatialRadiusM": 25.885263,
+        "signedBankDeg": 0,
+        "bankS": 0
+      },
+      "stops": [
+        {
+          "id": "m02.reuse.hillside-v1.near",
+          "title": "坡上试验站",
+          "sM": 3.1,
+          "xyz": [
+            256.07288102,
+            28.21751065,
+            118.1418365
+          ]
+        },
+        {
+          "id": "m02.reuse.hillside-v1.far",
+          "title": "坡下试验站",
+          "sM": 21.388177,
+          "xyz": [
+            274.00628013,
+            25.73568273,
+            116.56262545
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "title": "岸桥地形模板",
+      "source": [
+        "shore-span.ride.json"
+      ],
+      "kind": "template-only",
+      "spans": [
+        {
+          "key": "U-1",
+          "layer": "L0",
+          "fromM": 0,
+          "toM": 24.446083239
+        }
+      ],
+      "lengthM": 24.446083239,
+      "metrics": {
+        "samples": 1224,
+        "planM": 24.423787,
+        "minY": 18.09,
+        "maxY": 19.133856,
+        "gradePct": 4.27393,
+        "signedGradeRange": [
+          -4.27393,
+          -4.27393
+        ],
+        "gradeS": 0.13992,
+        "planRadiusM": null,
+        "planRadiusS": null,
+        "verticalRadiusM": null,
+        "spatialRadiusM": null,
+        "signedBankDeg": 0,
+        "bankS": 0
+      },
+      "stops": [
+        {
+          "id": "m02.reuse.drystone-span-v1.near",
+          "title": "南岸试验站",
+          "sM": 3.1,
+          "xyz": [
+            338.31376211,
+            19.00148481,
+            77.1654929
+          ]
+        },
+        {
+          "id": "m02.reuse.drystone-span-v1.far",
+          "title": "北岸试验站",
+          "sM": 21.346083,
+          "xyz": [
+            345.56758311,
+            18.2223707,
+            60.44140561
+          ]
+        }
+      ]
+    }
+  ]
+}

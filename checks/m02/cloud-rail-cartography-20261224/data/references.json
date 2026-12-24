@@ -1,0 +1,190 @@
+{
+  "earlyCurve": {
+    "commit": "c52474602f01ceade7aeed695e0f966ce7b9af7c",
+    "path": "studio/examples/m02/silver-saddle-early-west.candidate.json",
+    "blob": "95f46af7a2020f5a44d275f2f28737f49bc6a4f5",
+    "keys": [
+      "edges",
+      "lengthM",
+      "ownerPort"
+    ],
+    "subsetSHA256": "be3f5deac7c86d23c5b470254100235cc328c11b71a24b229004296b07aa552b"
+  },
+  "saddle": {
+    "commit": "c52474602f01ceade7aeed695e0f966ce7b9af7c",
+    "path": "studio/examples/m02/saddle-silver-intertie-steel.candidate.json",
+    "blob": "3232fa7dbc764020ccd49f8aa3a4d1d8af1de8ae",
+    "keys": [
+      "edges",
+      "from",
+      "to",
+      "innerSplitIndex",
+      "toGeometry",
+      "terrain",
+      "productionAuthorized"
+    ],
+    "subsetSHA256": "404b1e1c6065a94476f7fe3181bc029f33a96e590c71dcc1061edd980f98e3e6"
+  },
+  "early": {
+    "commit": "c52474602f01ceade7aeed695e0f966ce7b9af7c",
+    "path": "checks/m02/saddle-silver/early-west-summary.json",
+    "blob": "eca09e60d07388a06c0fc1b7ceb89bb741c464ca",
+    "keys": [
+      "lengthM",
+      "port",
+      "oldShortCandidateM"
+    ],
+    "subsetSHA256": "f6cb390c7f64b90a17e897d1355c87afd1cd389872bc398a00d11f3b9d3027f3"
+  },
+  "saddleWitness": {
+    "commit": "c52474602f01ceade7aeed695e0f966ce7b9af7c",
+    "path": "checks/m02/saddle-silver/intertie-production-web-touch.json",
+    "blob": "2c989e785c75a1f4e64a246138cd71966c516cfa",
+    "keys": [
+      "build",
+      "status",
+      "actualTouchDriven",
+      "distanceEachM",
+      "productionPublicAdmission",
+      "source"
+    ],
+    "subsetSHA256": "4a9946d8cddf8af8bcaad96ef3db78a839220b06c28270f2c482045dddbf5778"
+  },
+  "spiralFull": {
+    "commit": "ee1369361aeae3fa90db6f64aed976a31ec91498",
+    "path": "checks/m02/underground-discovery-crossover.native.json",
+    "blob": "8e1780f0e37dd7c8b0b49c6b248678fc6a8c0b40",
+    "keys": [
+      "sampleM",
+      "recipe",
+      "split",
+      "productionWeb",
+      "scope",
+      "controlledNativeMotion"
+    ],
+    "subsetSHA256": "573425ea596c601d602f6ea7c603e720bbf438f0a760778ae667ab65c76f9556"
+  },
+  "express": {
+    "commit": "143fba247bc37e3fc8fffc1f9d828797146f4564",
+    "path": "studio/examples/m02/passenger-long-lab.candidate.json",
+    "blob": "64a06f38132ad345a28c8470d7896d34bb888e43",
+    "keys": [
+      "edges",
+      "berths",
+      "scope",
+      "world"
+    ],
+    "subsetSHA256": "442fe8c429c5bf7d20a24c28e45a2750f422917e768775370a899f71e6fd56ae"
+  },
+  "expressWitness": {
+    "commit": "143fba247bc37e3fc8fffc1f9d828797146f4564",
+    "path": "checks/m02/passenger-long-lab.native.json",
+    "blob": "5de964a95ef9ecf6455d918e59efe455d562cb38",
+    "keys": [
+      "newRailM",
+      "geometry",
+      "journeys",
+      "digest"
+    ],
+    "subsetSHA256": "7ca54747ae87f4b801ad5dc744d2d1498b5d7fcb4ef47e176708526398e73c98"
+  },
+  "forgeProof": {
+    "commit": "c610305a071cfa769ec98f447b8b1a8082414a78",
+    "path": "checks/m02/forge-full-length-native.json",
+    "blob": "0788e38205fb5d4e1210ee576c77b2971525f475",
+    "keys": [
+      "status",
+      "scope",
+      "metres",
+      "measuredLayers",
+      "outbound",
+      "inbound",
+      "buffers",
+      "routeGrants",
+      "seams"
+    ],
+    "subsetSHA256": "815a29285f86732b35663521cf0dd9c0d6a0b4167ba7644d5a676c4b0f46b68b"
+  },
+  "manual": {
+    "commit": "b8c2930cbdc50b3a772e3f71ce354a449ad1a58c",
+    "path": "checks/u01/g-return-pine-weld-first-manual-lap.production.json",
+    "blob": "32fc768f8d2c70d1b0073fb8eb0a67448d23b2a8",
+    "keys": [
+      "status",
+      "manifestSHA256",
+      "trackTravelM",
+      "verticalM",
+      "endV",
+      "endStation",
+      "endRailXYZ",
+      "liveWheelReads",
+      "actualSourceSeams"
+    ],
+    "subsetSHA256": "97ad195de6533f24ed992e2414c1d5b670b1eaf8fdd3b5340c260b4e6bb1db2e"
+  },
+  "auto": {
+    "commit": "d014c5035ef558d9456072ce30e628afa5b3569a",
+    "path": "checks/u01/g-return-automatic-one-physical-circle.pass.json",
+    "blob": "841988744e9591d04ca8b3bafa7a92f710513a12",
+    "keys": [
+      "result",
+      "build",
+      "geometry",
+      "travelM",
+      "returnedBerthWorld",
+      "station",
+      "physicalLiftM",
+      "finalSpeedMps",
+      "nativeSeams"
+    ],
+    "subsetSHA256": "137c5fd1c1bced07be29488911b5a1d841f8d1b6a90040610e99c82fc8605e46"
+  },
+  "dual": {
+    "commit": "92b6a57178298da1a705ea682453a9606362933d",
+    "path": "checks/u01/g-dual-end-same-station.pass.json",
+    "blob": "e0878e65d433ca194e5cf25964fe129606ea2717",
+    "keys": [
+      "status",
+      "web",
+      "oldPhysicalM",
+      "eastPhysicalM",
+      "westPhysicalM",
+      "oneCandidateCappedLengthM"
+    ],
+    "subsetSHA256": "dc29cd0669d4c59763ca071ad451245ca1eff9820401a8ede2d3d99fc32f9004"
+  },
+  "prior": {
+    "commit": "76e6ccf57a88e25788bd564c5f63df638404afe9",
+    "path": "checks/m02/cloud-region-r4-r5-20261224/roundtrip-sanitized.json",
+    "blob": "38c3b158d4bcc3d6d7c2474b7e311752467caad3",
+    "keys": [
+      "source",
+      "status",
+      "summary"
+    ],
+    "subsetSHA256": "7d52a5442cbbe630470000d63f1109fa29488207c85ccbd33c6a4b9cec1f91a0"
+  },
+  "surveyGap": {
+    "commit": "7bb6b2e0cac7312c8a332bd4f62356d944667070",
+    "path": "checks/m02/yard-shaft-branch-boundary.native.json",
+    "blob": "f0d5aab25e26a9b84e05e36be3bd1c4f5481e9c3",
+    "keys": [
+      "branchSurvey",
+      "newOperationalRailM",
+      "routeAuthorityAdded"
+    ],
+    "subsetSHA256": "32e34c68024a45091cd589e28e6407584284357ec0b52cbf775437abcadba1fe"
+  },
+  "noGo": {
+    "commit": "9ad55bf13d8a67eb2a4896302c2d16b981e2a543",
+    "path": "checks/m02/yard-shaft-5m8-feasibility.native.json",
+    "blob": "a4dd9d6be93eb6be6718fc9a79b0eee57f5f68b5",
+    "keys": [
+      "status",
+      "geometry",
+      "originalAndYardCapsRetained",
+      "addedOperationalRailM"
+    ],
+    "subsetSHA256": "040bffa4a5bf59ed4fac241c3ba7bef68a9e0be4eaba6e7744efa223ef873740"
+  }
+}
