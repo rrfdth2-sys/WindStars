@@ -1,0 +1,38 @@
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+index e2dc3d7..bf34493 100644
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -654,9 +654,18 @@ export async function mountWorldRail(o:Props){
+     return v.v===0&&(!turnout||turnout.choice.mayExit(v.s))?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
+   }
++  // Tide platform only. Mirror a rejection already made by both original
++  // floor-owner predicates and by solid(). The swept local index can now
++  // ignore this one moving leaf before deciding whether to rebuild. Preserve
++  // the original filters, queries, cell wake and all other moving leaves.
++  const useStationSelf=import.meta.env.VITE_WS_PRIVATE_P0_STATION_SELF==="1"&&
++    import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&!!shaft&&spec.id==="m02.tide-ledge";
++  const stationSelf=(owned:ReadonlySet<number>|undefined)=>
++    useStationSelf&&owned&&!owned.has(phys.capsule.handle)?phys.capsule:undefined;
+   function stationFoot(p:WorldRailPlatform|WaysideStep){
+     if(guardedLanding&&"surface" in p)
+       return p.sM===vehicle.view().s&&canStepHere()?wayside!.read(p):null;
+     const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);
+-    const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,guardedLanding?c=>!!owned?.has(c.handle)&&solid(c):c=>!!owned?.has(c.handle));
++    const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,stationSelf(owned),undefined,guardedLanding?c=>!!owned?.has(c.handle)&&solid(c):c=>!!owned?.has(c.handle));
+     if(!floor||floor.normal.y<.84)return null;
+     // This private interlayer service saves the supported passenger stance.
+@@ -664,5 +673,5 @@ export async function mountWorldRail(o:Props){
+     // the same canonical clearance. Do not touch other service datums.
+     point.y=start.y-floor.timeOfImpact+(shaft?standingSpawnClearanceM:.015);
+-    if(world.intersectionWithShape(point.clone().addScaledVector(up,.907),upright,cargo,undefined,undefined,undefined,undefined,solid))return null;
++    if(world.intersectionWithShape(point.clone().addScaledVector(up,.907),upright,cargo,undefined,undefined,stationSelf(owned),undefined,solid))return null;
+     return point;
+   }
+@@ -687,5 +696,5 @@ export async function mountWorldRail(o:Props){
+     const origin=game.p.clone().addScaledVector(up,.30),owned=floorHandles.get(p.id);
+     const contact=world.castRayAndGetNormal(new R.Ray(origin,down),.48,true,
+-      undefined,undefined,undefined,undefined,c=>!!owned?.has(c.handle));
++      undefined,undefined,stationSelf(owned),undefined,c=>!!owned?.has(c.handle));
+     if(!contact||contact.normal.y<.84||Math.abs(contact.timeOfImpact-.30)>.09)return null;
+     const foot=stationFoot(p);
