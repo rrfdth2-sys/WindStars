@@ -1,0 +1,161 @@
+diff --git a/tests/m02-r20-summon-edge.local.mjs b/tests/m02-r20-summon-edge.local.mjs
+index 26a0a7933c7673b873f530f2d5aa3cbf97929b87..6089f08af834e1dc588853eda49d94e8b6fc6bae 100644
+--- a/tests/m02-r20-summon-edge.local.mjs
++++ b/tests/m02-r20-summon-edge.local.mjs
+@@ -6,11 +6,12 @@ import {extname,resolve,join} from "node:path";
+ import {createServer} from "vite";
+ import {verify,sha} from "./m02-r20-summon-build.local.mjs";
+ const [webArg,nativeArg,...args]=process.argv.slice(2);
+-const speedMode=args[0]==="--speed";
+-const speedReport=speedMode?args[1]:null;
+-const [kind,...rest]=args.slice(speedMode?2:0);
+-assert(webArg&&nativeArg&&(!speedMode||speedReport)&&!rest.length&&(!kind||kind==="--edge"),
+- "Usage: node tests/m02-r20-summon-edge.local.mjs WEB MATCHING_NATIVE_RECEIPT [--speed SPEED_CHECKS] [--edge]");
++const boarding=args[0]==="--boarding",recall=args[0]==="--recall";
++const speedMode=args[0]==="--speed"||boarding;
++const speedReport=(speedMode||recall)?args[1]:null;
++const [kind,...rest]=args.slice((speedMode||recall)?2:0);
++assert(webArg&&nativeArg&&(!(speedMode||recall)||speedReport)&&!rest.length&&(!kind||kind==="--edge"),
++ "Usage: node tests/m02-r20-summon-edge.local.mjs WEB MATCHING_NATIVE_RECEIPT [--speed SPEED_CHECKS|--boarding SURFACE_CHECKS|--recall YARD_CHECKS] [--edge]");
+ process.env.NODE_ENV="production";process.env.GOMAXPROCS="1";
+ const root=resolve(webArg),native=JSON.parse(read(nativeArg)),{receipt,inv,probe}=verify(root);
+ assert(probe.enabled&&native.status==="PASS_R20_YARD_NATIVE"&&native.on);
+@@ -28,6 +29,16 @@ if(speedMode){
+  assert(receipt.source.riderSpeed.enabled&&receipt.source.riderSpeed.bundleChecked);
+  assert.equal(live.lake.slow,.55);assert.equal(live.lake.fast,2.6);
+ }
++if(boarding||recall){
++ const rows=JSON.parse(read(speedReport)).tests;
++ const expected=boarding?["PASS_GROUNDED_REBOARD","PASS_CONTINUOUS_RETURN"]:
++   ["PASS_CANCEL_AND_RECALL","PASS_LOST_PLAYER_HOLD","PASS_MOVING_CANCEL_HOLD"];
++ for(const status of expected){
++   const live=rows.find(t=>t.exit===0&&t.stdout.status===status)?.stdout;
++   assert(live,status);assert.deepEqual(live.build,receipt.result);
++ }
++ assert(receipt.source.guardedLanding?.enabled&&receipt.source.guardedLanding.bundleChecked);
++}
+ const [x,y,z]=start?.platform.center??native.station;
+ globalThis.location=app;
+ const v=await createServer({configFile:false,cacheDir:resolve("evidence/.yard-cache"),mode:"production",logLevel:"error",
+@@ -56,7 +67,7 @@ try{
+  assert.deepEqual(draft.book.data.position,data.position);
+  assert(!mem.has(copyKey));assert.equal(mem.get(key),seed);
+ }finally{await v.close();}
+-const preflight={status:"PASS_R20_EDGE_PREFLIGHT_ONLY",...(speedMode?{speedStation:start.id,speedEvidence:sha(read(speedReport))}:{}),origin:app.href,entry:probe.entry,sha256:probe.build.sha256,
++const preflight={status:"PASS_R20_EDGE_PREFLIGHT_ONLY",...(boarding||recall?{scenario:args[0],matchingProof:sha(read(speedReport))}:{}),...(speedMode?{speedStation:start.id,speedEvidence:sha(read(speedReport))}:{}),origin:app.href,entry:probe.entry,sha256:probe.build.sha256,
+  nativeTrace:native.traceSHA256,edgeAvailable:existsSync(executablePath),fixture:"Synthetic v2 at measured platform, parsed in memory",
+  fieldSHA256:sha(field),browser:"NOT RUN",android:"NOT RUN",performance:"NOT RUN"};
+ if(!kind){console.log(JSON.stringify(preflight,null,2));process.exit(0);}
+@@ -169,7 +180,8 @@ try{
+      const range=panel?.querySelector('[data-m02="speed"]');
+      return {service:d.m02DualActive,station:d.m02Station,phase:d.m02RidePhase,s:Number(d.m02RailS),
+        v:Number(d.m02Speed),target:d.m02Target,mode:d.m02StopMode,step:Number(d.m02RailMotion?.split(",")[1]),
+-       blocker:d.m02Blocker,set:range?.valueAsNumber,reading:range?.getAttribute("aria-valuetext")};
++       blocker:d.m02Blocker,set:range?.valueAsNumber,reading:range?.getAttribute("aria-valuetext"),
++       board:d.m02CanBoard==="true",capsule:d.m02AvatarCollider==="true",player:d.m02Player,cart:d.m02Cart};
+    });
+    const until=async(title,ok)=>{
+      const begun=Date.now();
+@@ -213,18 +225,50 @@ try{
+    const range=await speed.boundingBox();assert(range);
+    await page.touchscreen.tap(range.x+range.width-2,range.y+range.height/2);
+    await until("touch high demand",q=>q.set===3.1&&q.v>2.35&&q.v<=2.60001&&q.reading.includes("限速"));
+-   await until("first stop",q=>q.station===dest&&q.v===0&&!q.target);
++   const pine=await until("first stop",q=>q.station===dest&&q.v===0&&!q.target);
++   if(boarding){
++     await speed.tap();await speed.press("Home");await speed.press("ArrowUp");
++     await until("low speed at pine",q=>q.set===.55&&q.v===0);
++     const r=await keyOf("back").boundingBox();assert(r);
++     const cdp=await cx.newCDPSession(page);
++     await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:r.x+r.width/2,y:r.y+r.height/2,id:1}]});
++     try{
++       await until("leave marker",q=>q.v<0&&q.s<pine.s-1.48);
++     }finally{
++       await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();
++     }
++     // First tap while moving requests a brake only. A second tap, when
++     // needed, must be made after the actual car and shell agree.
++     await keyOf("exit").tap();
++     const held=await until("stop beside platform",q=>q.v===0&&!q.station);
++     assert(held.s<pine.s-1.36&&held.s>pine.s-2.30);
++     if(held.phase==="ride"){await page.waitForTimeout(240);await keyOf("exit").tap()}
++     const walk=await until("supported release",q=>q.phase==="walk"&&q.capsule&&q.board);
++     assert(!walk.station&&walk.s===held.s&&walk.cart===held.cart&&walk.service===original.service);
++     await keyOf("board").tap();
++     const same=await until("reboard original",q=>q.phase==="ride"&&!q.capsule&&q.set===.55);
++     assert(same.s===held.s&&same.cart===held.cart&&same.service===original.service);
++     await speed.press("End");await until("reset rider demand",q=>q.set===3.1);
++   }
+    await choose(start.id);
+    await until("reverse cap",q=>q.v<=-1.19&&q.reading.includes("1.25"));
+    await until("back at platform",q=>q.station===start.id&&q.v===0&&Math.abs(q.s-original.s)<.04);
+    await keyOf("exit").tap();await until("dismount",q=>q.phase==="walk"&&q.station===start.id);
+    assert(await speed.isHidden());assert.deepEqual(log.errors,[]);
+    assert(await page.evaluate(({key,seed,copyKey})=>localStorage.getItem(key)===seed&&!!localStorage.getItem(copyKey),{key,seed,copyKey}));
+-   log.status="PASS_R20_EDGE_SPEED_TOUCH";flush();
++   log.status=boarding?"PASS_R20_EDGE_GROUNDED_REBOARD":"PASS_R20_EDGE_SPEED_TOUCH";flush();
+  }else{
+  const first=await wait("original platform",(q,s)=>q.grounded&&s.model&&q.v===0&&!s.park);
+  const same=q=>q.dock.serial===first.q.dock.serial;
+  await layout("desktop");await shot("01-store",first);
++ if(recall){
++   // Storage stop and explicit second request, no attempt to time two
++   // independent touch events within a single fixed simulation step.
++   await tap("stop");
++   const held=await wait("cancel at store",q=>same(q)&&q.status==="brake-both"&&q.v===0&&!q.mine.moving);
++   assert.deepEqual(held.q.mine.xyz,first.q.mine.xyz);assert(await button("call").isEnabled());
++   record("cancelled at store",{s:held.q.s,v:held.q.v});
++ }
+  await tap("call");
+  const approach=await wait("approach",q=>same(q)&&q.mine.moving&&q.v>0&&q.s>10);
+  await shot("02-approach",approach);
+@@ -252,7 +296,7 @@ try{
+  await shot("06-braked",stopped);
+  assert(await page.evaluate(({key,seed,copyKey})=>localStorage.getItem(key)===seed&&!!localStorage.getItem(copyKey),{key,seed,copyKey}));
+  assert.deepEqual(log.errors,[]);
+- log.status="PASS_R20_EDGE_YARD_TOUCH";flush();
++ log.status=recall?"PASS_R20_EDGE_RECALL_TOUCH":"PASS_R20_EDGE_YARD_TOUCH";flush();
+  }
+ }catch(e){log.error=String(e);flush();throw e;}
+ finally{await browser?.close();console.log(log.status,out);}
+diff --git a/tests/m02-r20-boarding-parity.local.mjs b/tests/m02-r20-boarding-parity.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..365195dd8031a2e6577ef856ced0acf234e37cc4
+--- /dev/null
++++ b/tests/m02-r20-boarding-parity.local.mjs
+@@ -0,0 +1,35 @@
++// Compare actual outputs from the old and new harnesses. No game or browser.
++import {readFileSync as read} from "node:fs";
++import {join} from "node:path";
++import assert from "node:assert/strict";
++const dir=process.argv[2];assert(dir,"Expected local M02 review folder");
++const json=file=>JSON.parse(read(join(dir,file+".json")));
++const result=(file,status)=>{const row=json(file).tests.find(t=>t.exit===0&&t.stdout.status===status);
++ assert(row,file+" "+status);return row.stdout};
++const b=json("09-yard"),a=json("16-yard");
++assert.notEqual(b.build.sha256,a.build.sha256);
++const {build,traceSHA256,...oldYard}=b;
++const {build:trial,traceSHA256:newTrace,...yard}=a;
++assert.deepEqual(yard,oldYard);
++assert.equal(a.frames,1345);assert.equal(a.visual.checks,5380);
++const surface=result("16-surface","PASS"),first=json("06-checks").tests.find(t=>t.stdout.enabled&&t.stdout.lake).stdout;
++assert.deepEqual(surface.lake,first.lake);assert.equal(surface.lake.ticks,9839);
++assert.deepEqual(surface.build,trial);
++const same={};
++for(const status of ["PASS_LOST_PLAYER_HOLD","PASS_MOVING_CANCEL_HOLD"]){
++ const from=result("14-yard-before",status),to=result("15-yard-safety",status);
++ assert.deepEqual(to.stages,from.stages);assert.deepEqual(to.rows,from.rows);
++ assert.deepEqual(to.build,trial);same[status]=Object.keys(to.stages).length;
++}
++for(const status of ["PASS_GROUNDED_REBOARD","PASS_CONTINUOUS_RETURN"]){
++ const from=result("13-wayside",status),to=result("16-surface",status);
++ const {entry,build,...previous}=from,{entry:e,build:b,...current}=to;
++ assert.deepEqual(trial,b);assert.deepEqual(previous,current);
++}
++const probes=json("16-preflight").tests.filter(t=>t.stdout.status==="PASS_R20_EDGE_PREFLIGHT_ONLY");
++assert.equal(probes.length,4);assert(probes.every(t=>t.exit===0&&t.stdout.browser==="NOT RUN"&&t.stdout.sha256===trial.sha256));
++const on=result("15-yard-safety","PASS");assert.deepEqual(on.control.build,build);assert.deepEqual(on.trial.build,trial);
++console.log(JSON.stringify({status:"PASS",build,trial,defaultFiles:on.sameDefaultFiles,history:traceSHA256,candidate:newTrace,
++ yardUnchangedExceptBuildAndTrace:true,traceIncludesButtonStates:true,wholeYardSnapshots:Object.keys(a.stages).length,
++ mineFrames:a.frames,wheelChecks:a.visual.checks,safetySnapshots:same,allSurfaceFieldsIdentical:true,originalSpeedTicks:surface.lake.ticks,
++ surfaceModes:["--wayside","--landing"],preflightCount:probes.length,browser:"NOT RUN",android:"NOT RUN"},null,2));

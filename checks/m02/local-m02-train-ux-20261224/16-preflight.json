@@ -1,0 +1,143 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-native.local.mjs",
+        "evidence/web-recall",
+        "checks/m02/local-m02-train-ux-20261224/16-yard.json"
+      ],
+      "exit": 0,
+      "stdout": "PASS_R20_YARD_NATIVE 1345 46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba {\"checks\":5380,\"maxHeadErrorM\":0.00005020925624554806,\"minHeadNormalY\":0.9999164938926697,\"axles\":[{\"centers\":[-0.5300000011920929,0.5300000011920929],\"gauge\":1.0600000023841858,\"radius\":0.16000000605209058},{\"centers\":[-0.5300000011920929,0.5300000011920929],\"gauge\":1.0600000023841858,\"radius\":0.16000000605209058}],\"bodySizeM\":[2.4000000953674316,0.5740000009536743,1.2400000095367432],\"maxSpinDeltaRad\":0.2291666666666714,\"maxSpinErrorRad\":1.2434497875801753e-14}",
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "--check",
+        "tests/m02-r20-summon-edge.local.mjs"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-recall",
+        "checks/m02/local-m02-train-ux-20261224/16-yard.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198",
+        "nativeTrace": "46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-recall",
+        "checks/m02/local-m02-train-ux-20261224/16-yard.json",
+        "--speed",
+        "checks/m02/local-m02-train-ux-20261224/16-surface.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "speedStation": "m02.silver-foothills.foot",
+        "speedEvidence": "bef4eec4599682507e2ad4fe3ed144375cbaa660cea7e89de742699c731d773d",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198",
+        "nativeTrace": "46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-recall",
+        "checks/m02/local-m02-train-ux-20261224/16-yard.json",
+        "--boarding",
+        "checks/m02/local-m02-train-ux-20261224/16-surface.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "scenario": "--boarding",
+        "matchingProof": "bef4eec4599682507e2ad4fe3ed144375cbaa660cea7e89de742699c731d773d",
+        "speedStation": "m02.silver-foothills.foot",
+        "speedEvidence": "bef4eec4599682507e2ad4fe3ed144375cbaa660cea7e89de742699c731d773d",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198",
+        "nativeTrace": "46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-summon-edge.local.mjs",
+        "evidence/web-recall",
+        "checks/m02/local-m02-train-ux-20261224/16-yard.json",
+        "--recall",
+        "checks/m02/local-m02-train-ux-20261224/15-yard-safety.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS_R20_EDGE_PREFLIGHT_ONLY",
+        "scenario": "--recall",
+        "matchingProof": "2723932c3672a124fba63eda918eb4f7543a430ae96d31b7feee3abc55fbfad3",
+        "origin": "https://appassets.androidplatform.net/index.html",
+        "entry": [
+          "assets/index-CviVa4zX.js",
+          "assets/m02-dual-entry-EmcYf4Oe.js",
+          "assets/m02-unified-yard.local-CwdSu1Bu.js"
+        ],
+        "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198",
+        "nativeTrace": "46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba",
+        "edgeAvailable": true,
+        "fixture": "Synthetic v2 at measured platform, parsed in memory",
+        "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "browser": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "basis": "3991320b6c8acbb609a2ef42e641bf6d961ee41e",
+  "algorithm": "SHA-256",
+  "files": {
+    "tests/m02-r20-summon-edge.local.mjs": {
+      "before": "4749612207fe51cdcf51dffe1ac8fbaed78f66bdd1b9067ceca6cecd36c603e9",
+      "after": "a63e00c9452aa88574bb5bb44eae4bac991a67717ceaabb9ecfc7735e5505b53"
+    },
+    "tests/m02-r20-boarding-parity.local.mjs": {
+      "before": null,
+      "after": "a891bf91624ee0e770a82baf069d0efb0e62da63cfe436bda5245f6c978f27c0"
+    }
+  },
+  "patch": "c3ab19f66c57f03420ceae8f8596f59d62c281374dd0dae8b5e374ce50a3e286",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "3991320b6c8acbb609a2ef42e641bf6d961ee41e"
+}

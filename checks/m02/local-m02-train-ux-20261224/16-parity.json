@@ -1,0 +1,47 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-boarding-parity.local.mjs",
+        "checks/m02/local-m02-train-ux-20261224"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "build": {
+          "files": 93,
+          "bytes": 27957699,
+          "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+        },
+        "trial": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "defaultFiles": 93,
+        "history": "30dd487736e237c33ebbb30db3debd3fab3f107a528d7c5ba5b16177d0c97396",
+        "candidate": "46cd55e5e376509cfdc6f1de58f976ab89ee0c3021bb651c1ce41f13d6db79ba",
+        "yardUnchangedExceptBuildAndTrace": true,
+        "traceIncludesButtonStates": true,
+        "wholeYardSnapshots": 7,
+        "mineFrames": 1345,
+        "wheelChecks": 5380,
+        "safetySnapshots": {
+          "PASS_LOST_PLAYER_HOLD": 4,
+          "PASS_MOVING_CANCEL_HOLD": 4
+        },
+        "allSurfaceFieldsIdentical": true,
+        "originalSpeedTicks": 9839,
+        "surfaceModes": [
+          "--wayside",
+          "--landing"
+        ],
+        "preflightCount": 4,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      }
+    }
+  ]
+}
