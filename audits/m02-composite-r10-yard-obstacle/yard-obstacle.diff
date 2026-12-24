@@ -1,0 +1,82 @@
+--- review/source-c03-region-r9-query-sites/src/cartography/m02-transfer-desk.ts	2026-12-23 15:57:46.000000000 +0900
++++ review/source-c03-region-r10-yard-obstacle/src/cartography/m02-transfer-desk.ts	2026-12-24 10:45:35.230294786 +0900
+@@ -37,6 +37,37 @@
+  tile(L.mineStore.lane,0,L.mineStore.lane.lengthM,s=>s<4.97?"east":"mine-store");
+  tile(L.store.lane,0,L.store.lane.lengthM,s=>s<4.97?"west":"passenger-store");
+  tile(site.old,site.donorToeM-10.45,site.donorToeM,()=>"shaft");
++ // Exact closed-receiver yard only. Conservative contiguous groups of up
++ // to eight original probe boxes. A broad positive/unknown always falls
++ // through to the same ordered native fine scans and blocker predicate.
++ const obstacleMode=import.meta.env.VITE_WS_PRIVATE_YARD_OBSTACLE_BROAD;
++ const obstacleScoped=!native.points.donor&&native.receiverBuffer?.isEnabled()&&
++   site.contract.vehicles.mine==="m02.ridge-tide.exchange.car.mine"&&
++   (obstacleMode==="1"||obstacleMode==="audit");
++ type Group={zone:ExchangeZone;items:typeof positions;bound:{p:T.Vector3;q:T.Quaternion;shape:R.Cuboid}|null};
++ const obstacleGroups:Group[]=[];
++ const obstacleStats={snapshots:0,broadTests:0,broadRejected:0,fineTests:0,shadowRejects:0,shadowHits:0};
++ if(obstacleScoped){
++   for(const k of positions){
++     const last=obstacleGroups.at(-1);
++     if(!last||last.zone!==k.zone||last.items.length>=8)obstacleGroups.push({zone:k.zone,items:[k],bound:null});
++     else last.items.push(k);
++   }
++   for(const g of obstacleGroups){
++     const lo=new V(Infinity,Infinity,Infinity),hi=new V(-Infinity,-Infinity,-Infinity);
++     let valid=true;
++     for(const k of g.items){
++       const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
++       if(!p.toArray().every(v=>Number.isFinite(v)&&Math.abs(v)<2048)||!Number.isFinite(f.q.lengthSq())||Math.abs(f.q.lengthSq()-1)>1e-8){valid=false;break;}
++       for(const x of [-.19,.19])for(const y of [-.79,.79])for(const z of [-1.12,1.12]){
++         const q=new V(x,y,z).applyQuaternion(f.q).add(p);lo.min(q);hi.max(q);
++       }
++     }
++     // 50mm padding at |world coordinate|<2048m exceeds float32 roundoff.
++     const p=lo.clone().lerp(hi,.5),h=hi.clone().sub(lo).multiplyScalar(.5).addScalar(.05);
++     if(valid&&h.toArray().every(v=>Number.isFinite(v)&&v>0))g.bound={p,q:new T.Quaternion(),shape:new R.Cuboid(h.x,h.y,h.z)};
++   }
++ }
+  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+  function hardware(k:Throat){
+    const lost={valid:false,moving:false,set:null,blade:null,pin:null,runningHeadProved:false,
+@@ -90,11 +121,30 @@
+      // the motion owner always does full, actual vehicle sweeps.
+      return a?.group==="intrusion"||!a;
+    };
+-   for(const k of positions){
+-     if(obstacle[k.zone])continue;
++   const fine=(k:typeof positions[number])=>{
+      const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
+-     if(world.intersectionWithShape(p,f.q,new R.Cuboid(.19,.79,1.12),undefined,undefined,undefined,undefined,blockers))
+-        obstacle[k.zone]=true;
++     if(obstacleScoped)obstacleStats.fineTests++;
++     return !!world.intersectionWithShape(p,f.q,new R.Cuboid(.19,.79,1.12),undefined,undefined,undefined,undefined,blockers);
++   };
++   if(!obstacleScoped){for(const k of positions)if(!obstacle[k.zone]&&fine(k))obstacle[k.zone]=true;}
++   else {
++     obstacleStats.snapshots++;
++     for(const g of obstacleGroups){
++       if(obstacle[g.zone])continue;
++       let reject=false;
++       if(g.bound){
++         obstacleStats.broadTests++;
++         reject=!world.intersectionWithShape(g.bound.p,g.bound.q,g.bound.shape,undefined,undefined,undefined,undefined,blockers);
++         if(reject){obstacleStats.broadRejected++;if(obstacleMode==="1")continue;}
++       }
++       let hit=false;
++       for(const k of g.items)if(fine(k)){hit=true;break;}
++       if(obstacleMode==="audit"&&g.bound){
++         if(reject){if(hit)throw Error("yard obstacle broad negative disagrees with fine scan");obstacleStats.shadowRejects++;}
++         else if(hit)obstacleStats.shadowHits++;
++       }
++       if(hit)obstacle[g.zone]=true;
++     }
+    }
+    let shaft:Snapshot["shaft"];try{shaft=options.observeShaft()||shaftNone;}catch{shaft=shaftNone;}
+    return {tick:native.tick,topology:site.contract.topology,vehicles:owners,occupied,obstacle,points,player:options.observePlayer(),shaft};
+@@ -140,5 +190,5 @@
+  return {start:(direction:TransferDirection)=>d.start(direction),startMineYard:d.startMineYard,startEmptyPassengerArrival:d.startEmptyPassengerArrival,step,confirm,snapshot,
+    reset:(tick:number)=>{prompt=null;try{return d.reset(snapshot(tick),tick);}catch{return false;}},
+    cancel:(takeover=false)=>{prompt=null;d.cancel(takeover);},
+-   state:d.state};
++   state:d.state,...(obstacleScoped?{obstacleBroadReadOnly:()=>({...obstacleStats,groups:obstacleGroups.length,positions:positions.length})}:{})};
+ }

@@ -1,0 +1,586 @@
+{
+  "scope": "native fixture only; real surveyed lanes but synthetic unknown obstacles; not gameplay or Android",
+  "results": {
+    "0": {
+      "status": "PASS_NATIVE_R10_OBSTACLE_SCOPE_ONLY",
+      "on": true,
+      "occupancy": "1",
+      "obstacleMode": "0",
+      "sweep": {
+        "scope": "native fixture moved original vehicle body through sampled real lane locations; no gameplay or route grant",
+        "cases": 650,
+        "positive": 185,
+        "negative": 1115,
+        "traceHash": "4748034d937b8aab559196527a6c2fddbd3d758fb74a2afba79985559f79537d",
+        "preSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "postSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 3757.541255,
+        "stats": {
+          "calls": 1300,
+          "broadTests": 2600,
+          "broadRejects": 2144,
+          "fineTests": 10488,
+          "shadowRejects": 0,
+          "shadowPositive": 0
+        }
+      },
+      "deskSweep": {
+        "scope": "fixture synthetic unknown physical collider, five real lanes with center and lateral offsets, sensor, disabled, and far controls; actual desk snapshot, not gameplay",
+        "cases": 200,
+        "occupiedCases": 79,
+        "freeCases": 121,
+        "traceHash": "5cc7834449cfbfec155d996b3ae94b10316759050963b44104daeeeee6ee6bf2",
+        "restoredHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 1548.2610100000002,
+        "stats": null
+      },
+      "proofs": [
+        {
+          "id": "west",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "c2c5eb526bddb88e3b84e3fbcc3a07c26618c8a3217e904010d3cc234183f8f4",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        },
+        {
+          "id": "east",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "3ee5970a75f5f7ed978077bbcce759384a775f54ed50d340ae6f74db0e6e0cce",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        }
+      ],
+      "scope": "Exact retained field and yard civil recipe, native isolated closed-receiver rig; no browser, full shaft, or public routing",
+      "fixedDraws": {
+        "hash": "8a80ef85264bc480e1b51b114dab71f0a9147c7d1f5cb2905811e1e4ec9ae3a4",
+        "entries": 2552,
+        "drawObjects": 321,
+        "batchInstances": 2284,
+        "regions": {
+          "original": 2313,
+          "batches": 53,
+          "batched": 2284,
+          "cellM": 16
+        }
+      },
+      "changed": 165,
+      "closed": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "open": {
+        "draws": 410,
+        "tris": 43372,
+        "lights": 0,
+        "colliders": 3416,
+        "bodies": 857
+      },
+      "restored": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "closedHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "openHash": "790307f3e41dbfdca7225148dc8eef9329d91f850edd7ea516abd4377e73f1fc",
+      "restoredHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "bodyPose": {
+        "x": -64.99473571777344,
+        "y": 31.92189598083496,
+        "z": -201.94186401367188
+      },
+      "bodyRotation": {
+        "x": 0,
+        "y": 0.5662885904312134,
+        "z": 0,
+        "w": 0.8242070078849792
+      },
+      "plateLengthM": 0.8357032966310465,
+      "bench": {
+        "surface": [
+          -65.28522963417628,
+          31.371896639217013,
+          -201.18574679362757
+        ],
+        "stand": [
+          -65.04135819818377,
+          30.946896639217012,
+          -201.82051186724502
+        ],
+        "benchSupported": true,
+        "standSupported": true,
+        "standingClear": true,
+        "torsoClear": true
+      },
+      "heads": [
+        {
+          "offset": -0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": -0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        }
+      ],
+      "closedView": null,
+      "openView": null,
+      "restoredView": null,
+      "receiver": {
+        "closed": true,
+        "enabled": true,
+        "sensor": false
+      },
+      "android": "NOT RUN"
+    },
+    "audit": {
+      "status": "PASS_NATIVE_R10_OBSTACLE_SCOPE_ONLY",
+      "on": true,
+      "occupancy": "1",
+      "obstacleMode": "audit",
+      "sweep": {
+        "scope": "native fixture moved original vehicle body through sampled real lane locations; no gameplay or route grant",
+        "cases": 650,
+        "positive": 185,
+        "negative": 1115,
+        "traceHash": "4748034d937b8aab559196527a6c2fddbd3d758fb74a2afba79985559f79537d",
+        "preSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "postSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 3437.0786979999993,
+        "stats": {
+          "calls": 1300,
+          "broadTests": 2600,
+          "broadRejects": 2144,
+          "fineTests": 10488,
+          "shadowRejects": 0,
+          "shadowPositive": 0
+        }
+      },
+      "deskSweep": {
+        "scope": "fixture synthetic unknown physical collider, five real lanes with center and lateral offsets, sensor, disabled, and far controls; actual desk snapshot, not gameplay",
+        "cases": 200,
+        "occupiedCases": 79,
+        "freeCases": 121,
+        "traceHash": "5cc7834449cfbfec155d996b3ae94b10316759050963b44104daeeeee6ee6bf2",
+        "restoredHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 1720.212308000002,
+        "stats": {
+          "snapshots": 200,
+          "broadTests": 7725,
+          "broadRejected": 7546,
+          "fineTests": 58462,
+          "shadowRejects": 7546,
+          "shadowHits": 89,
+          "groups": 40,
+          "positions": 304
+        }
+      },
+      "proofs": [
+        {
+          "id": "west",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "c2c5eb526bddb88e3b84e3fbcc3a07c26618c8a3217e904010d3cc234183f8f4",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        },
+        {
+          "id": "east",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "3ee5970a75f5f7ed978077bbcce759384a775f54ed50d340ae6f74db0e6e0cce",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        }
+      ],
+      "scope": "Exact retained field and yard civil recipe, native isolated closed-receiver rig; no browser, full shaft, or public routing",
+      "fixedDraws": {
+        "hash": "8a80ef85264bc480e1b51b114dab71f0a9147c7d1f5cb2905811e1e4ec9ae3a4",
+        "entries": 2552,
+        "drawObjects": 321,
+        "batchInstances": 2284,
+        "regions": {
+          "original": 2313,
+          "batches": 53,
+          "batched": 2284,
+          "cellM": 16
+        }
+      },
+      "changed": 165,
+      "closed": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "open": {
+        "draws": 410,
+        "tris": 43372,
+        "lights": 0,
+        "colliders": 3416,
+        "bodies": 857
+      },
+      "restored": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "closedHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "openHash": "790307f3e41dbfdca7225148dc8eef9329d91f850edd7ea516abd4377e73f1fc",
+      "restoredHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "bodyPose": {
+        "x": -64.99473571777344,
+        "y": 31.92189598083496,
+        "z": -201.94186401367188
+      },
+      "bodyRotation": {
+        "x": 0,
+        "y": 0.5662885904312134,
+        "z": 0,
+        "w": 0.8242070078849792
+      },
+      "plateLengthM": 0.8357032966310465,
+      "bench": {
+        "surface": [
+          -65.28522963417628,
+          31.371896639217013,
+          -201.18574679362757
+        ],
+        "stand": [
+          -65.04135819818377,
+          30.946896639217012,
+          -201.82051186724502
+        ],
+        "benchSupported": true,
+        "standSupported": true,
+        "standingClear": true,
+        "torsoClear": true
+      },
+      "heads": [
+        {
+          "offset": -0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": -0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        }
+      ],
+      "closedView": null,
+      "openView": null,
+      "restoredView": null,
+      "receiver": {
+        "closed": true,
+        "enabled": true,
+        "sensor": false
+      },
+      "android": "NOT RUN"
+    },
+    "1": {
+      "status": "PASS_NATIVE_R10_OBSTACLE_SCOPE_ONLY",
+      "on": true,
+      "occupancy": "1",
+      "obstacleMode": "1",
+      "sweep": {
+        "scope": "native fixture moved original vehicle body through sampled real lane locations; no gameplay or route grant",
+        "cases": 650,
+        "positive": 185,
+        "negative": 1115,
+        "traceHash": "4748034d937b8aab559196527a6c2fddbd3d758fb74a2afba79985559f79537d",
+        "preSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "postSweepHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 2769.1085330000005,
+        "stats": {
+          "calls": 1300,
+          "broadTests": 2600,
+          "broadRejects": 2144,
+          "fineTests": 10488,
+          "shadowRejects": 0,
+          "shadowPositive": 0
+        }
+      },
+      "deskSweep": {
+        "scope": "fixture synthetic unknown physical collider, five real lanes with center and lateral offsets, sensor, disabled, and far controls; actual desk snapshot, not gameplay",
+        "cases": 200,
+        "occupiedCases": 79,
+        "freeCases": 121,
+        "traceHash": "5cc7834449cfbfec155d996b3ae94b10316759050963b44104daeeeee6ee6bf2",
+        "restoredHash": "e496283cf05bc9925dba990f22634f46cdf889a0c3f7133d8bd7671c776a59e6",
+        "ms": 1520.737857,
+        "stats": {
+          "snapshots": 200,
+          "broadTests": 7725,
+          "broadRejected": 7546,
+          "fineTests": 1084,
+          "shadowRejects": 0,
+          "shadowHits": 0,
+          "groups": 40,
+          "positions": 304
+        }
+      },
+      "proofs": [
+        {
+          "id": "west",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "c2c5eb526bddb88e3b84e3fbcc3a07c26618c8a3217e904010d3cc234183f8f4",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        },
+        {
+          "id": "east",
+          "rows": 426,
+          "draws": 3,
+          "instances": 426,
+          "countFrames": 103,
+          "traceHash": "3ee5970a75f5f7ed978077bbcce759384a775f54ed50d340ae6f74db0e6e0cce",
+          "end": {
+            "tick": 103,
+            "vehicleId": "m02.ridge-tide.exchange.local-shunting",
+            "cartM": 0,
+            "speedMps": 0,
+            "brakeHeld": true,
+            "occupied": false,
+            "seated": "main",
+            "locked": "main",
+            "moving": false,
+            "railProved": true
+          }
+        }
+      ],
+      "scope": "Exact retained field and yard civil recipe, native isolated closed-receiver rig; no browser, full shaft, or public routing",
+      "fixedDraws": {
+        "hash": "8a80ef85264bc480e1b51b114dab71f0a9147c7d1f5cb2905811e1e4ec9ae3a4",
+        "entries": 2552,
+        "drawObjects": 321,
+        "batchInstances": 2284,
+        "regions": {
+          "original": 2313,
+          "batches": 53,
+          "batched": 2284,
+          "cellM": 16
+        }
+      },
+      "changed": 165,
+      "closed": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "open": {
+        "draws": 410,
+        "tris": 43372,
+        "lights": 0,
+        "colliders": 3416,
+        "bodies": 857
+      },
+      "restored": {
+        "draws": 401,
+        "tris": 43264,
+        "lights": 0,
+        "colliders": 3406,
+        "bodies": 857
+      },
+      "closedHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "openHash": "790307f3e41dbfdca7225148dc8eef9329d91f850edd7ea516abd4377e73f1fc",
+      "restoredHash": "e18713ff1a3b5069ab097acc9ab9d3e3624b737c027c225f1f71dd816cc791d5",
+      "bodyPose": {
+        "x": -64.99473571777344,
+        "y": 31.92189598083496,
+        "z": -201.94186401367188
+      },
+      "bodyRotation": {
+        "x": 0,
+        "y": 0.5662885904312134,
+        "z": 0,
+        "w": 0.8242070078849792
+      },
+      "plateLengthM": 0.8357032966310465,
+      "bench": {
+        "surface": [
+          -65.28522963417628,
+          31.371896639217013,
+          -201.18574679362757
+        ],
+        "stand": [
+          -65.04135819818377,
+          30.946896639217012,
+          -201.82051186724502
+        ],
+        "benchSupported": true,
+        "standSupported": true,
+        "standingClear": true,
+        "torsoClear": true
+      },
+      "heads": [
+        {
+          "offset": -0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": -0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e1",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": -1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        },
+        {
+          "offset": 0.78,
+          "side": 1,
+          "errorM": 1.1470317840822641e-06,
+          "normalY": 1,
+          "name": "m02.ridge-tide.exchange.platform.e0",
+          "bridged": false
+        }
+      ],
+      "closedView": null,
+      "openView": null,
+      "restoredView": null,
+      "receiver": {
+        "closed": true,
+        "enabled": true,
+        "sensor": false
+      },
+      "android": "NOT RUN"
+    }
+  },
+  "totalQueriesOriginal": 58462,
+  "totalQueriesCandidate": 8809,
+  "reductionPct": 84.93209264137388,
+  "default": "OFF",
+  "fullWeb": "RUNNING",
+  "android": "NOT RUN",
+  "newTrackM": 0,
+  "blockerRetained": true
+}
