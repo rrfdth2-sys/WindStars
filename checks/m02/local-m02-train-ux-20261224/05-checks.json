@@ -1,0 +1,116 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-controller.local.mjs",
+        "evidence/speed-original/src/cartography/rail-cart.ts"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "scope": "native fixed-step controller, synthetic surveyed inputs and probe",
+        "step55": 0.55,
+        "ticksPerRun": 960,
+        "hz": 60,
+        "limit": 2.6,
+        "runs": [
+          {
+            "selection": null,
+            "max": 2.6,
+            "above": 0,
+            "delta": 0.043333333333336554
+          },
+          {
+            "selection": 3.1,
+            "max": 2.6,
+            "above": 0,
+            "delta": 0.043333333333336554
+          },
+          {
+            "selection": 0.55,
+            "max": 0.55,
+            "above": 0,
+            "delta": 0.009166666666667211
+          }
+        ],
+        "anticipation": [
+          {
+            "hz": 30,
+            "before": 3.1,
+            "brakingAtM": 25.605048846107895,
+            "onSlope": 2.6
+          },
+          {
+            "hz": 60,
+            "before": 3.1,
+            "brakingAtM": 25.51687889601316,
+            "onSlope": 2.6
+          },
+          {
+            "hz": 120,
+            "before": 3.1,
+            "brakingAtM": 25.474082638827664,
+            "onSlope": 2.6
+          }
+        ],
+        "curveLimit": 3.0374605570857858,
+        "bankLimit": 3.1,
+        "firstBrake": 3.0470682640000004,
+        "parked": 28.53145951235103,
+        "reverse": 1.25,
+        "station": 33.62356706835342,
+        "bufferGapM": 0.11171185513455839,
+        "obstacleHeldAndRestarted": true,
+        "wait": "SWITCH_WAIT",
+        "occupied": "SWITCH_OCCUPIED",
+        "faults": [
+          "QUERY_FAULT",
+          "QUERY_FAULT",
+          "QUERY_FAULT",
+          "QUERY_FAULT"
+        ],
+        "profiles": [
+          {
+            "model": "m02.vehicle.surface-passenger.01",
+            "halfSecond": 0.21116861978245527,
+            "low": 0.55,
+            "high": 1.15,
+            "traction": 0.98,
+            "brake": 1.95
+          },
+          {
+            "model": "trial.rail.cart.01",
+            "halfSecond": 0.39587779353505387,
+            "low": 0.55,
+            "high": 1.15,
+            "traction": 1.38,
+            "brake": 2.35
+          }
+        ],
+        "legacyTicks": 11000,
+        "samples": 11236,
+        "maxStepM": 0.1033333333333335,
+        "maxPoseStepM": 0.10333333333333883,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "(node:PID) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "cmd": [
+        "node",
+        "--v8-pool-size=1",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+        "--pretty",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": ""
+    }
+  ]
+}

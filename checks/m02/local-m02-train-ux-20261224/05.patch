@@ -1,0 +1,308 @@
+diff --git a/src/cartography/m02-speed-choice.ts b/src/cartography/m02-speed-choice.ts
+index ce32972fe1f18f2b755414cc489a3db19ede040e..76636eaea6360f90a7737cb682954496de054da9 100644
+--- a/src/cartography/m02-speed-choice.ts
++++ b/src/cartography/m02-speed-choice.ts
+@@ -6,19 +6,41 @@ export const cruiseSurfaceMps=5.2;
+ 
+ export function speedChoice(value:number,upper:number,fallback:number){
+   return Number.isFinite(value)
+-    ?Math.max(cruiseMinMps,Math.min(upper,Math.round(value*10)/10)):fallback;
++    ?Math.max(cruiseMinMps,Math.min(upper,Math.round(value*20)/20)):fallback;
+ }
+ 
+ /** Uses compiled edge geometry and brings braking forward to an upcoming
+  * slower edge. This is a demand envelope, not movement or an authority grant. */
+-export function railSpeedEnvelope(lane:RailLine["routes"]["main"],s:number,direction:1|-1,upper:number){
++type Lane=RailLine["routes"]["main"];
++function edgeLimit(edge:Lane["edges"][number],upper:number){
++  return Math.min(upper,edge.radius===null?upper:Math.sqrt(edge.radius*1.55),
++    edge.grade>.10?2.6:edge.grade>.06?3.5:upper,Math.abs(edge.bankDeg)>12?3.1:upper);
++}
++export function railSpeedEnvelope(lane:Pick<Lane,"edges">,s:number,direction:1|-1,upper:number,advanceM=0){
+   let limit=upper;
+   for(const edge of lane.edges){
+     if(direction>0&&edge.s1<s-1.7||direction<0&&edge.s0>s+1.7)continue;
+     const distance=Math.max(0,direction>0?edge.s0-s-1.7:s-edge.s1-1.7);
+-    const geometry=Math.min(upper,edge.radius===null?upper:Math.sqrt(edge.radius*1.55),
+-      edge.grade>.10?2.6:edge.grade>.06?3.5:upper,Math.abs(edge.bankDeg)>12?3.1:upper);
+-    limit=Math.min(limit,Math.sqrt(geometry*geometry+2*.85*Math.max(0,distance-upper*.35)));
++    const geometry=edgeLimit(edge,upper);
++    limit=Math.min(limit,Math.sqrt(geometry*geometry+2*.85*Math.max(0,distance-upper*.35-advanceM)));
+   }
+   return limit;
+ }
++
++// Per vehicle, never persisted. Composite lift/coach paths have no global
++// edge index and already run under the existing 1.15 m/s trial authority.
++export function riderSpeedControl(upper:number,lane?:Lane){
++  if(!Number.isFinite(upper)||upper<cruiseMinMps||(!lane?.edges.length&&upper>1.15))
++    throw Error("Missing speed authority or surveyed rail");
++  let selected=upper;
++  // Cache only restrictive edges. The registered lane is immutable.
++  const restrictions={edges:lane?.edges.filter(e=>!(edgeLimit(e,upper)>=upper))??[]};
++  return {
++    selected:()=>selected,
++    set:(n:number)=>selected=speedChoice(n,upper,selected),
++    request:(s:number,d:1|-1,maximum:number)=>({
++      // Cover the entire next swept step at the slowest accepted host rate.
++      requestedMps:selected,ceilingMps:railSpeedEnvelope(restrictions,s,d,Math.min(maximum,upper),maximum/30)
++    })
++  };
++}
+diff --git a/src/cartography/rail-cart.ts b/src/cartography/rail-cart.ts
+index 174956f22cbb583908dfa634f87f6172cb2c21f9..6afc77df82f9edaa594e3f168ee63f397ebed112 100644
+--- a/src/cartography/rail-cart.ts
++++ b/src/cartography/rail-cart.ts
+@@ -9,6 +9,9 @@ export const railCartPreset=Object.freeze({
+   brakeMps2:2.35, emergencyMps2:4.7, brakeRampS:.23, stationToleranceM:.10,
+ });
+ export type RailProbe=(fromM:number,toM:number,branch:RailBranch)=>{freeM:number,blockerId:string|null};
++// A numeric demand preserves the original controller. A rider may additionally
++// supply a hard, dynamic ceiling. Neither form can add motion authority.
++type SpeedDemand=number|{requestedMps:number;ceilingMps:number};
+ export type RailOrder="power"|"coast"|"brake"|"emergency"|"reverse"|RailBranch;
+ export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|"SWITCH_WAIT";
+ const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
+@@ -17,13 +20,14 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
+   motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,requestedSpeedMps}:{
+   explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
+   motion?:{[K in keyof typeof railCartPreset]: K extends "id" ? string : number};
+-  endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>number;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
++  endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>SpeedDemand;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
+ }={}) {
+   const cfg=motion;
+   let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
+   if(fixedLane&&(!Number.isFinite(startM)||startM<0||startM>line.routes[fixedLane].berthM))throw Error("rail: invalid fixed lane start");
+   let s=startM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
+   let denied="",safetyInterventions=0;
++  let riderLimitMps:number|null=null;
+   const route=()=>line.routes[branch];
+   const berth=()=>{const n=scopedStop?.();return typeof n==="number"&&Number.isFinite(n)&&n>=(reverseContinuous?0:startM)&&n<=route().berthM?n:route().berthM;};
+   const footprint=cfg.occupiedHalfM+1.2;
+@@ -60,7 +64,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
+     return !denied;
+   }
+   function freeze(why:RailStop,id:string|null) {
+-    prev=s;v=0;arm="brake";brake=1;reason=why;blockedBy=id;
++    prev=s;v=0;arm="brake";brake=1;reason=why;blockedBy=id;riderLimitMps=0;
+   }
+   function step(dt:number) {
+     if(!Number.isFinite(dt)||dt<=0||dt>1/30)throw Error("rail: use host fixed-step cadence");
+@@ -88,19 +92,27 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
+        if(result.blockerId){gap=Math.max(0,result.freeM-.09);blocker=result.blockerId;}}
+     }catch{freeze("QUERY_FAULT",null);return;}
+     let requested=max;
++    riderLimitMps=null;
+     if(requestedSpeedMps)try{
+-      requested=requestedSpeedMps(s,direction,max);
++      const demand=requestedSpeedMps(s,direction,max);
++      if(typeof demand==="number")requested=demand;
++      else{
++        if(!Number.isFinite(demand.ceilingMps)||demand.ceilingMps<=0)throw Error("rail: invalid speed ceiling");
++        riderLimitMps=Math.min(max,demand.ceilingMps);
++        requested=demand.requestedMps;
++      }
+       if(!Number.isFinite(requested)||requested<=0)throw Error("rail: invalid requested speed");
+     }catch{freeze("QUERY_FAULT",null);return;}
+-    // A player's speed preference can only reduce this tick's authority.
+-    const target=Math.min(max,requested, Math.sqrt(2*1.12*gap), Math.max(.15,gap*1.30));
++    const authority=Math.min(riderLimitMps??max,Math.sqrt(2*1.12*gap),Math.max(.15,gap*1.30));
++    if(riderLimitMps!==null)riderLimitMps=authority;
++    const target=Math.min(requested,authority);
+     const speed=Math.abs(v);
+     const grade=-r.at(s).tangent[1]*cfg.gravityFeel;
+     const stopClose=gap<=((endContinuous&&sign===1||reverseContinuous&&sign===-1)&&!blocker?1e-7:.024);
+     // Grip takes time to build on manual brake; an immediate bounded safety
+     // brake has no ramp on an obstruction, limit, or emergency.
+     brake=approach(brake,arm==="brake"?1:0,dt/cfg.brakeRampS);
+-    const hazardBrake=arm==="emergency"?cfg.emergencyMps2:stopClose||speed>target+.065||(explicitChoice&&v===0&&arm==="brake")?cfg.brakeMps2:0;
++    const hazardBrake=arm==="emergency"?cfg.emergencyMps2:stopClose||speed>target+.065||(riderLimitMps!==null&&speed>requested)||(explicitChoice&&v===0&&arm==="brake")?cfg.brakeMps2:0;
+     const throttle=arm==="power"&&!stopClose&&speed<target&&hazardBrake===0?cfg.tractionMps2:0;
+     const drag=cfg.dragBaseMps2+cfg.dragSpeedFactor*speed;
+     const raw=v+(grade+direction*throttle)*dt;
+@@ -112,6 +124,9 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
+     // A one-way game-grade service must never exceed the lower vehicle/lane
+     // cap, even between sampled authority ticks or on a descending grade.
+     if(fixedLane&&Math.abs(next)>max)next=Math.sign(next)*max;
++    // Enforce this step's actual clearance and line limits, even downhill.
++    // A lower player setting alone uses normal braking, never a velocity jump.
++    if(riderLimitMps!==null)next=Math.sign(next)*Math.min(Math.abs(next),riderLimitMps,Math.max(speed,requested));
+     const delta=clamp(next*dt,-distance,distance);
+     if(delta&&stopClose)next=0;
+     else if(delta){
+@@ -128,7 +143,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
+     reason=arm==="emergency"?"EMERGENCY":blocker?"OBSTACLE":
+       distance<=.024?(waitingChoice?"SWITCH_WAIT":"BERTH"):arm==="brake"?"BRAKE":"RUN";
+   }
+-  return { input,step,
++  return { input,step,riderLimitMps:()=>riderLimitMps,
+     view:()=>({s,prev,v,travelM,tick,branch,direction,arm,reason,blockedBy,denied,
+       occupied:occupied(),parked:park(),station:station(),safetyInterventions,
+       edge:routedEdge(),limitM:berth(),choice,choiceStopM:switchStopM,
+diff --git a/tests/m02-r20-speed-controller.local.mjs b/tests/m02-r20-speed-controller.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4da8f55bb1f97d5e89139efabf8e55761a932f33
+--- /dev/null
++++ b/tests/m02-r20-speed-controller.local.mjs
+@@ -0,0 +1,161 @@
++// Native, CPU only. Node 24 strips types. No WebGL, network, file writes or saves.
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {stripTypeScriptTypes} from "node:module";
++const mod=name=>import("data:text/javascript;base64,"+Buffer.from(stripTypeScriptTypes(read("src/cartography/"+name+".ts","utf8"))).toString("base64"));
++import {registerHooks} from "node:module";
++const hook=registerHooks({resolve(spec,ctx,next){
++ return next(spec==="./rail-cart"||spec==="./rail-volume"?spec+".ts":spec,ctx);
++}});
++const {SURFACE_PASSENGER_PROFILE:passenger,MINE_CART_PROFILE:mine}=await import("../src/cartography/m02-vehicle-profile.ts");
++hook.deregister();
++const {compileFixedRailLane,compileRailLine}=await mod("rail-line");
++const {createRailCart,railCartPreset}=await mod("rail-cart");
++const {createHoldDriver}=await mod("rail-hold");
++const {speedChoice,railSpeedEnvelope,riderSpeedControl}=await mod("m02-speed-choice");
++const edge=(id,points)=>({id,points}), flat=(id,x)=>edge(id,[0,10,20,30].map(d=>[x+d,0,0]));
++const fixed=(...parts)=>compileFixedRailLane("main",parts,.16,6,3);
++const makeLine=lane=>({schema:"windstars.rail.gameplay.v1",id:"speed-down",gaugeM:1.06,maxGrade:.16,
++ routes:{main:lane,siding:lane},homeM:3,switchM:lane.lengthM});
++const lane=fixed(edge("steep",[[0,0,0],[30,-4.5,0],[60,-9,0],[90,-13.5,0]]));
++const line=makeLine(lane),free=(a,b)=>({freeM:Math.abs(b-a),blockerId:null});
++const dt=1/60,eps=1e-9;
++let samples=0,maxStepM=0,maxPoseStepM=0;
++function step(v,h=dt){
++ const a=v.view(),p=v.at(1).position;
++ v.step(h);
++ const q=v.view(),d=Math.abs(q.s-a.s),end=v.at(1).position,limit=v.riderLimitMps();
++ assert.equal(q.prev,a.s);assert(d<=3.1*h+eps);
++ const pose=Math.hypot(...end.map((x,i)=>x-p[i]));
++ assert(pose<=d+.0001);
++ if(limit!==null)assert(Math.abs(q.v)<=limit+eps);
++ maxStepM=Math.max(maxStepM,d);maxPoseStepM=Math.max(maxPoseStepM,pose);samples++;
++ return q;
++}
++function run(selection){
++ const knob=riderSpeedControl(3.1,lane);
++ if(selection!==null)assert.equal(knob.set(selection),selection);
++ const v=createRailCart(line,free,{fixedLane:"main",requestedSpeedMps:knob.request});
++ assert(v.input("power"));
++ let max=0,above=0,delta=0;
++ for(let i=0;i<960;i++){
++   const q=step(v);max=Math.max(max,q.v);
++   if(q.v>railSpeedEnvelope(lane,q.s,q.direction,3.1)+1e-10)above++;
++   delta=Math.max(delta,q.s-q.prev);
++ }
++ return {selection,max,above,delta};
++}
++const runs=[null,3.1,.55].map(run);
++assert.deepEqual(runs.map(x=>x.max),[2.6,2.6,.55]);
++assert(runs.every(r=>r.above===0));
++assert.equal(speedChoice(.55,1.15,1.15),.55);
++assert.equal(speedChoice(.01,1.15,1.15),.5);
++assert.equal(speedChoice(42,1.15,1.15),1.15);
++assert.throws(()=>riderSpeedControl(3.1));
++const cap=riderSpeedControl(1.15);
++assert.equal(cap.set(.65),.65);assert.equal(cap.set(NaN),.65);
++assert.equal(cap.request(10,-1,.85).ceilingMps,.85);
++const slope=fixed(flat("level",0),edge("descent",[[30,0,0],[40,0,0],[50,-1.5,0],[60,-3,0]]));
++const approaching=h=>{
++ const knob=riderSpeedControl(3.1,slope);
++ const v=createRailCart(makeLine(slope),free,{fixedLane:"main",requestedSpeedMps:knob.request});
++ v.input("power");let before=0,brakingAtM=null,onSlope=0;
++ for(let i=0;i<4000&&v.view().s<45;i++){
++  const q=step(v,h);
++  if(q.s<24)before=Math.max(before,q.v);
++  if(brakingAtM===null&&v.riderLimitMps()<3.1-eps&&before===3.1)brakingAtM=q.s;
++  if(q.v>railSpeedEnvelope(slope,q.s,1,3.1)+eps)throw Error("late braking "+q.s+" speed "+q.v+" limit "+railSpeedEnvelope(slope,q.s,1,3.1));
++  if(q.s>=30)onSlope=Math.max(onSlope,q.v);
++ }
++ assert(before===3.1&&brakingAtM!==null&&brakingAtM<28.3&&onSlope===2.6);
++ return {hz:1/h,before,brakingAtM,onSlope};
++};
++const anticipation=[1/30,1/60,1/120].map(approaching);
++const turn=compileFixedRailLane("main",[edge("curve",[[0,0,0],[3.31371,0,0],[6,0,2.68629],[6,0,6]])],.16,5,2);
++const bank=compileFixedRailLane("main",[{...flat("bank",0),bankDeg:14}],.16,6,3,16);
++const curveLimit=railSpeedEnvelope(turn,3,1,3.1),bankLimit=railSpeedEnvelope(bank,3,1,5.2);
++assert(curveLimit>2.8&&curveLimit<3.1&&bankLimit===3.1);
++const long=fixed(flat("a",0),flat("b",30),flat("c",60));
++const control=riderSpeedControl(3.1,long);
++let obstacle=Infinity,station=long.berthM;
++const probe=(a,b)=>a<obstacle&&b>=obstacle?{freeM:obstacle-a,blockerId:"fixture-fixed-buffer"}:free(a,b);
++const cart=createRailCart(makeLine(long),probe,{fixedLane:"main",endContinuous:true,reverseContinuous:true,
++ requestedSpeedMps:control.request,localReverse:{minimum:()=>3,maxMps:1.25},scopedStop:()=>station});
++const driver=createHoldDriver(cart),move=(sign,n)=>{
++ let peak=0;
++ for(let i=0;i<n;i++){driver.apply(sign,dt);peak=Math.max(peak,Math.abs(step(cart).v))}
++ return peak;
++};
++assert.equal(move(1,330),3.1);
++control.set(.55);move(1,1);
++const firstBrake=cart.view().v;
++assert(firstBrake<3.1&&firstBrake>3.04);
++move(1,120);assert.equal(move(1,120),.55);
++control.set(20);assert.equal(move(1,210),3.1);
++assert(!cart.input("reverse"));assert.equal(cart.view().denied,"BRAKE_BEFORE_REVERSE");
++driver.park();move(0,170);const parked=cart.view().s;assert(cart.view().v===0);
++control.set(.6);move(0,60);control.set(3.1);move(0,60);assert.equal(cart.view().s,parked);
++const reverse=move(-1,170);assert.equal(reverse,1.25);
++driver.park();move(0,100);
++station=cart.view().s+8;move(1,600);
++assert(Math.abs(station-cart.view().s)<1e-6&&cart.view().v===0&&cart.riderLimitMps()===0);
++const stationStopM=cart.view().s;
++driver.park();move(0,60);station=long.berthM;obstacle=cart.view().s+7;move(1,600);
++const held=cart.view();
++assert(held.s<obstacle&&held.v===0&&held.blockedBy==="fixture-fixed-buffer");
++control.set(.5);move(1,90);control.set(3.1);move(1,90);
++assert.equal(cart.view().s,held.s);
++const bufferGapM=obstacle-held.s;
++// Removing this synthetic probe after button release exercises the restart gate.
++// No actual map collider is edited or removed.
++move(0,30);obstacle=Infinity;move(0,30);assert.equal(cart.view().s,held.s);
++assert(move(1,120)>1);
++const fork=compileRailLine({...makeLine(long),minRadiusM:6,berthInsetM:3,common:[flat("common",0)],
++ branches:{main:[flat("main",30)],siding:[flat("siding",30)]}});
++const signal=createRailCart(fork,free,{explicitChoice:true,requestedSpeedMps:riderSpeedControl(3.1,fork.routes.main).request});
++assert(!signal.input("siding"));assert.equal(signal.view().denied,"SWITCH_NOT_NEAR");
++signal.input("power");for(let i=0;i<950;i++)step(signal);
++const wait=signal.view();assert(wait.reason==="SWITCH_WAIT"&&wait.v===0&&wait.s<=wait.choiceStopM);
++assert(signal.input("brake")&&signal.input("siding")&&signal.input("power"));
++for(let i=0;i<320&&!signal.view().occupied;i++)step(signal);
++assert(signal.view().occupied&&!signal.input("main")&&signal.view().denied==="SWITCH_OCCUPIED");
++const faults=[];
++for(const bad of [{requestedMps:NaN,ceilingMps:1.15},{requestedMps:3.1,ceilingMps:Infinity},{requestedMps:3.1,ceilingMps:0},NaN]){
++ const v=createRailCart(line,free,{fixedLane:"main",requestedSpeedMps:()=>bad});
++ assert(v.input("power"));const q=step(v);
++ assert(q.s===line.homeM&&q.v===0&&q.reason==="QUERY_FAULT"&&!v.input("power"));
++ faults.push(q.reason);
++}
++assert(railCartPreset.lengthM===2.4&&line.gaugeM===1.06);
++function profileRun(profile){
++ const knob=riderSpeedControl(1.15);
++ const v=createRailCart(makeLine(long),free,{fixedLane:"main",motion:profile.motion,requestedSpeedMps:knob.request});
++ knob.set(.55);assert(v.input("power"));
++ let low=0,high=0,halfSecond=0;
++ for(let n=0;n<240;n++){const q=step(v);if(n===29)halfSecond=q.v;low=Math.max(low,q.v)}
++ assert.equal(knob.set(6),1.15);
++ for(let n=0;n<240;n++)high=Math.max(high,step(v).v);
++ assert.equal(low,.55);assert.equal(high,1.15);
++ return {model:profile.motion.id,halfSecond,low,high,traction:profile.motion.tractionMps2,brake:profile.motion.brakeMps2};
++}
++const profiles=[profileRun(passenger),profileRun(mine)];
++assert(profiles[0].halfSecond>0&&profiles[0].halfSecond<profiles[1].halfSecond);
++let legacyTicks=0;
++if(process.argv[2]){
++ const code=stripTypeScriptTypes(read(process.argv[2],"utf8"));
++ const old=await import("data:text/javascript;base64,"+Buffer.from(code).toString("base64"));
++ for(const motion of [passenger.motion,mine.motion])for(const n of [null,.42,.55,1.15,99]){
++   const options={motion,fixedLane:"main",requestedSpeedMps:n===null?undefined:()=>n};
++   const a=old.createRailCart(line,free,options),b=createRailCart(line,free,options);
++   for(let i=0;i<1100;i++){
++     if([0,500,730].includes(i)){a.input("power");b.input("power")}
++     if(i===360){a.input("coast");b.input("coast")}
++     if(i===610){a.input("brake");b.input("brake")}
++     a.step(dt);b.step(dt);assert.deepEqual(a.view(),b.view());legacyTicks++;
++   }
++ }
++}
++console.log(JSON.stringify({status:"PASS",scope:"native fixed-step controller, synthetic surveyed inputs and probe",step55:speedChoice(.55,1.15,1.15),
++ ticksPerRun:960,hz:60,limit:railSpeedEnvelope(lane,3,1,3.1),runs,anticipation,curveLimit,bankLimit,firstBrake,
++ parked,reverse,station:stationStopM,bufferGapM,obstacleHeldAndRestarted:true,wait:wait.reason,
++ occupied:signal.view().denied,faults,profiles,legacyTicks,samples,maxStepM,maxPoseStepM,browser:"NOT RUN",android:"NOT RUN"},null,2));

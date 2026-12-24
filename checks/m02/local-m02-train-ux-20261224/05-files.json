@@ -1,0 +1,21 @@
+{
+  "basis": "365bd3707bf8163ff480c8e6587740cc3655a985",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-speed-choice.ts": {
+      "before": "f5ff8acf58e7ea441742d0eb57b3aa416b7d39c45cf849b1eccdf909666a0d03",
+      "after": "7f37688148e53f66428cc202b26f7fdeb56465bc5cc1d73a57f35baf0ecf4dc6"
+    },
+    "src/cartography/rail-cart.ts": {
+      "before": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+      "after": "4add678a3ead3f57b889874e7fab56fe82e64c86b923a5e21696f2f0f5027ae7"
+    },
+    "tests/m02-r20-speed-controller.local.mjs": {
+      "before": null,
+      "after": "03c43e8a013b18466275b178f880118e1b322b0b4f8e9a10c5806a9b5f4fdc51"
+    }
+  },
+  "patch": "29eab0c65dec72752c5ed8a526cc2b2036ea081785421e0f6d8b7b264f8716ba",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "ea9da301a305058368b417a695cd3ee9400de318"
+}
