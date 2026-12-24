@@ -12,6 +12,8 @@
 
 4. 默认关闭的提示和回放 `4298aa208e2f67528c2190efeffba3f3352979fd`，远端树 `a5576022a151bc71b349a603bdb9dcdd5a445da8`。公开入口仅追加 14 行，源码变更限于 src/main.ts 与 src/cartography/m03-jade-link.local.ts。
 
+5. 生产入口与日夜离线预检 `6e163dfa9fa4c6151085c0470a382713050ddeb6`，远端树 `5dccebc3d590ad322cb590c0789d88c0f24b7207`。两份入口各四次编译和库存复算完成，8 个增量文件已核对。
+
 真实 Edge/Web 昼夜、触控、摄影画面、Android 与自动存档时序 NOT RUN。镜月湖北岸冷启动差异与历史浏览器生命周期分别 HOLD。未改正式地图、挡架、既有两处美术或任何签发路径。
 
 ## Windows 原生联运实测
@@ -83,3 +85,14 @@ node tests/m03-jade-link-touch.local.mjs --preflight replay1
 离线预检识别到 Windows 径向摇杆与 GitHub 线性摇杆，检查了原页面入口、上下车和 HUD 选择器、开关产物、日夜合成存档及 7 个受保护键。见 [Windows](web-contract.windows.json) 和 [GitHub](web-contract.public.json)。真正的 Edge 试跑需协调独占窗口后再启用 WS_M02_UNIFIED_CHROME_RELEASED=1，分别使用 --run link1 day 和 --run link1 night，末尾加一个全新的结果标签。脚本只在新建隔离上下文使用合成起点，对原车只触发上车、下车、返车，禁止据此宣称驾驶通过。
 
 回退时移除 VITE_WS_PRIVATE_M03_JADE_LINK 或置 0，原两候选开关不动。要撤去源码可在匹配版本上先检查对应代码补丁再反向应用，GitHub 也可按提交逆序正常回退。不涉及正式地图迁移、车站注册、挡架、档案转换、Android 签发或 APK。
+
+## 触控前的原生摇杆演练
+
+`node tests/m03-jade-link-stick.local.mjs checks/m03-jade-link/stick.replay.json` 从当前入口提取 moveStick、朝向计算，配合未来 Edge 脚本的触点偏移，在原生道路、洞口、桥梁与阶面上运行。以偏航 0、110 像素控制区和 60 Hz 为输入假设，分别按近处、远处、松杆等待 4/7/14、5/8/15、7/11/16 个固定步取样。双时刻水体检查使用 10.35 与 21.25。此演练只检验输入到位移、落点和提示的衔接，未生成真实指针事件，没有运行浏览器或列车控制器。实际同车结论使用上面的独立联运实测。
+
+| 基线 | 三次返站偏差 m | 站牌立柱 / 松树最小净距 m | 未接地步 |
+|---|---|---|---|
+| [Windows 径向](stick.windows.json) | 0.1239 / 0.1154 / 0.0862 | 0.9743 / 0.9125 | 11 / 14 / 12 |
+| [GitHub 线性](stick.public.json) | 0.1042 / 0.0794 / 0.0175 | 0.9589 / 0.8724 | 7 / 9 / 7 |
+
+六组均在原有 28 个去返目标松杆后接地，桥顶去返提示、洞内提示与旧标识净空通过。完整未接地记录见 lost 数组，仍保留前述 HOLD。未改变入口源码或上阶段产物。进程日志见 stick-j1.log。patch-replay.json 是截至第 5 批的 14 文件代码补丁复演，含 1205 项前置哈希和两份旧候选反向检查。

@@ -1,0 +1,65 @@
+{
+  "status": "PASS_M03_ONLY_PATCH_ROUND_TRIP",
+  "base": "347d4f6f47f0ca8f68655448a787c5671a1111e6",
+  "stage": "6e163dfa9fa4c6151085c0470a382713050ddeb6",
+  "git": "git version 2.53.0.windows.1",
+  "beforePins": 1205,
+  "beforeManifestSHA256": "617b0320215ae4010e959d1a03d200ef41280dc547c50ebba695a895b828a9b7",
+  "priorCreekwindPatchReverseCheck": "PASS",
+  "priorMirrorNorthPatchReverseCheck": "PASS",
+  "scope": "Two local code-only patches. Original host-specific entry files restored in new scratch copies. The feature branch carries the public source and sanitized receipts directly. Private bundles and browser data excluded.",
+  "variants": {
+    "windows": {
+      "file": "m03-jade-link.patch",
+      "bytes": 79048,
+      "sha256": "ad63433f41a1fa007c6d0fdfd3ed2e9cd3c3a118452e49b878e8956a7970ad37",
+      "originalMainSHA256": "21afe995443c22c0390ef877df7c0e132e7f1f5ef62aae70200a880a960e62f1",
+      "afterSHA256": {
+        "src/main.ts": "572a96e0d2a02e25ea33df900754fdc5fe70f46493765aa8c8e6dad59f8866e3",
+        "src/cartography/m03-jade-link.local.ts": "ab48e9a1336475a3c4ee7c56125ddfcbc8dc3673fd68cc401639cc011c606112",
+        "tests/m03-jade-link-build.local.mjs": "97a0834e0742b0ce18055a18f9628de62ed3ecf47d919708421a4bbd3b210a5c",
+        "tests/m03-jade-link-host.local.mjs": "d3513f6c01785f1fe9e509c7614151c78afd8794c629b9e5afb1dade2de7702b",
+        "tests/m03-jade-link-hud.local.mjs": "9316020cfa5e28db3f07bffa8889f4a168eebc4ff78f22150cba182f7f76e58c",
+        "tests/m03-jade-link-native.local.mjs": "adc4ccd248dfca35d2826170fb75ad28789bb8c238e26f23045edcea9226389a",
+        "tests/m03-jade-link-route.local.mjs": "d5adfc8e91f0520a6b765f7a1a423d9fca7b090ddeadf623d259c10262057f1a",
+        "tests/m03-jade-link-saves.local.mjs": "c4d8b45a83b7c5b7bc4d884324ee93bbcbe0fb4a1a32b3d6b53f11d14d8e7f0f",
+        "tests/m03-jade-link-survey.local.mjs": "3232c3ae7a4d449cf86097d45091bb947f9ad20891822e765e0f475cf28bfe2e",
+        "tests/m03-jade-link-touch.local.mjs": "6bfa55558b22cb28b2fa7fd760596b4030abb695ae60115672f113202ca30719",
+        "tests/m03-jade-link-track.local.mjs": "bddd83120e7a9a04fbda2884e1bac56ad8f136089326ca60cc8711c705228768",
+        "tests/m03-jade-link-transfer.local.mjs": "762730e84c4a3070921bb91e5571fea7767c1bd29764122c4a93ca5bbc9516d3",
+        "tests/m03-jade-link-walk.local.mjs": "9ce6a9429d943e05002f3ff6392c7b7361c94b77619c9b2c02257f9a07b3f27b",
+        "checks/m03-jade-link/.gitignore": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3"
+      },
+      "changedPaths": 14,
+      "sourceReverseCheck": "PASS",
+      "scratchForwardMatch": "PASS",
+      "scratchReverseRestored": "PASS"
+    },
+    "public": {
+      "file": "m03-jade-link.github.patch",
+      "bytes": 79048,
+      "sha256": "064de66bd1f9b46cb90f18b6e044041ae8a648b36db8ce2dcb18ef21414c725b",
+      "originalMainSHA256": "283205ca386055234fbedb48fde24cb45b0173251a49ed00c22828ef9c92240d",
+      "afterSHA256": {
+        "src/main.ts": "ef9b8fe8cacc367cc5fd8c51ea767313f1359b14d16731509118c3810ee8f34a",
+        "src/cartography/m03-jade-link.local.ts": "ab48e9a1336475a3c4ee7c56125ddfcbc8dc3673fd68cc401639cc011c606112",
+        "tests/m03-jade-link-build.local.mjs": "97a0834e0742b0ce18055a18f9628de62ed3ecf47d919708421a4bbd3b210a5c",
+        "tests/m03-jade-link-host.local.mjs": "d3513f6c01785f1fe9e509c7614151c78afd8794c629b9e5afb1dade2de7702b",
+        "tests/m03-jade-link-hud.local.mjs": "9316020cfa5e28db3f07bffa8889f4a168eebc4ff78f22150cba182f7f76e58c",
+        "tests/m03-jade-link-native.local.mjs": "adc4ccd248dfca35d2826170fb75ad28789bb8c238e26f23045edcea9226389a",
+        "tests/m03-jade-link-route.local.mjs": "d5adfc8e91f0520a6b765f7a1a423d9fca7b090ddeadf623d259c10262057f1a",
+        "tests/m03-jade-link-saves.local.mjs": "c4d8b45a83b7c5b7bc4d884324ee93bbcbe0fb4a1a32b3d6b53f11d14d8e7f0f",
+        "tests/m03-jade-link-survey.local.mjs": "3232c3ae7a4d449cf86097d45091bb947f9ad20891822e765e0f475cf28bfe2e",
+        "tests/m03-jade-link-touch.local.mjs": "6bfa55558b22cb28b2fa7fd760596b4030abb695ae60115672f113202ca30719",
+        "tests/m03-jade-link-track.local.mjs": "bddd83120e7a9a04fbda2884e1bac56ad8f136089326ca60cc8711c705228768",
+        "tests/m03-jade-link-transfer.local.mjs": "762730e84c4a3070921bb91e5571fea7767c1bd29764122c4a93ca5bbc9516d3",
+        "tests/m03-jade-link-walk.local.mjs": "9ce6a9429d943e05002f3ff6392c7b7361c94b77619c9b2c02257f9a07b3f27b",
+        "checks/m03-jade-link/.gitignore": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3"
+      },
+      "changedPaths": 14,
+      "sourceReverseCheck": "PASS",
+      "scratchForwardMatch": "PASS",
+      "scratchReverseRestored": "PASS"
+    }
+  }
+}
