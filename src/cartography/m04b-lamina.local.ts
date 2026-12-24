@@ -208,7 +208,11 @@ function buildTile(s:WallSite,survey:Survey,mat:T.Material,crystal:T.BufferGeome
      const y=max(low+h*.61,min(mix(left,right,f)+lift,min(survey.crown(u),survey.bearingTop(u))-.08-h*.52))
      const t=max(.045,h*taper*(.9+jitter(.1)))
      const contact=survey.depth(u,y)
-     const front=min(full?1.63:1.21,contact+reach*(.9+jitter(.1))*taper*(.88+.13*s.relief))
+     // Reserve the full rim and cheeks of the raised loading gallery,
+     // including its non-service track. Fit the heel to the actual wall.
+     const proposal=contact+reach*(.9+jitter(.1))*taper*(.88+.13*s.relief)
+     const rim=full&&u<2.65?1.265+.020*sin(u*3.4+y*2.67):full?1.63:1.21
+     const front=min(rim,proposal)
      const heel=min(-.155,contact-.21)
      const slant=range((right-left)*-.09+jitter(.13),-.23,.23)*min(1,wide*.39)
      const bevel=min(.105,.21*t,.23*(front-contact))
@@ -261,7 +265,7 @@ function buildTile(s:WallSite,survey:Survey,mat:T.Material,crystal:T.BufferGeome
      const id=Math.floor(at),f=at-id
      const rim=l.rows[id][4].clone().lerp(l.rows[id+1][4],f)
      const sizeM=size*(isGem?(j===0?1:j===1?.79:.31+.27*rand()):(.07+.14*rand()))
-     const depth=rim.z-min(isGem?.20:.11,(isGem?.16:.24)*sizeM+.03)-rand()*(isGem?.07:.22)
+     const depth=rim.z-(full&&rim.x<0?.062:0)-min(isGem?.20:.11,(isGem?.16:.24)*sizeM+.03)-rand()*(isGem?.07:.22)
      const root=survey.probe(v(rim.x,7.9,depth),v(0,-1,0),l.top)
      if(!root)throw Error("M04-B spall missed its stone seat")
      const radius=sizeM*(isGem?(j===0?.163:.19):.83)
@@ -270,7 +274,7 @@ function buildTile(s:WallSite,survey:Survey,mat:T.Material,crystal:T.BufferGeome
      if(height<.044)continue
      const tone=isGem?(j===0?0xfff7dc:j%3===1?0xc2ebec:0xeff2d4):(full?0x8d9aa0:0xa58f79)
      const item={at:root,size:v(radius,height,radius*.87),angle:rand()*PI,tilt:isGem?-hand*(outer*1.86+.14+jitter(.06)):jitter(.31),
-       shade:rgb(tone),tip:isGem?.18+rand()*.27:jitter(.16)}
+       shade:rgb(tone),tip:isGem?(full&&rim.x<0?.075+rand()*.115:.18+rand()*.27):jitter(.16)}
      ;(isGem?gems:chips).push(item)
      if(isGem&&j<3){
        // The far silhouette keeps the principal crystal, not distant rubble.
@@ -379,7 +383,7 @@ function buildTile(s:WallSite,survey:Survey,mat:T.Material,crystal:T.BufferGeome
  // Reuse the approved in-game miner lantern. The only permitted fastening
  // is the measured dry wall, never a floating fallback post or a new light.
  const lamp=mineLanternBatch(),mount=new T.Group()
- const lumens=full?[[1.96,3.10,1.38,.81],[-4.34,3.52,1.03,.78]]:[[-1.83,2.575,1.04,.595]]
+ const lumens=full?[[1.96,3.10,1.38,.407],[-4.34,3.52,1.03,.383]]:[[-1.83,2.575,1.04,.595]]
  for(const [u,h,scale,ext] of lumens){
    const wall=survey.depth(u,h+.12*scale)
    const p=v(u,h,wall+ext)

@@ -47,10 +47,10 @@ for(const [i,tile] of additions.entries()){
  if(i===0)assert(tile.highFaces.stands>100&&tile.highFaces.minCapsuleShellMarginMUpTo8cm>0)
  assert(tile.path.minPathClearance>=1&&tile.path.minRoadEnvelopeGapM>=1)
  assert(tile.rail.segments.every(p=>p.minRemainingM>=1)&&tile.rail.segments.reduce((n,t)=>n+t.paths,0)===104)
- assert(tile.rail.loadingBayFloorGuideM>=1&&tile.rail.legacyInsetTrackM>=1&&!tile.rail.routeGrant)
+ assert(tile.rail.raisedGalleryM>=1&&tile.rail.loadingBayFloorGuideM>=1&&tile.rail.legacyInsetTrackM>=1&&!tile.rail.routeGrant)
  assert(near[i]<[3500,1450][i]&&far[i]<[640,220][i])
 }
-assert.equal(views.poses.length,14)
+assert.equal(views.poses.length,15)
 for(const p of views.poses){
  assert(p.stand,p.name)
  if(p.tile==='none')assert.equal(p.visible.length,0)

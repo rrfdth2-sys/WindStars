@@ -1,6 +1,7 @@
+import {editableSource} from "./m04b-editable"
 import {compileRelief} from '../studio/forge/m04b-relief'
 import {mountRelief} from '../src/cartography/m04b-lamina.local'
-import {auditTile,viewsProof} from './m04b-proof'
+import {auditTile,viewsProof,resources} from './m04b-proof'
 import recipe from '../studio/examples/m04b-lamina.json'
 import * as T from 'three'
 import {host} from './m04b-runtime'
@@ -103,6 +104,7 @@ export async function run({web,sha}:{web:string,sha:Function}){
  scene.updateMatrixWorld(true)
  const after=stamp()
  assert.deepEqual(after,before,'candidate changed authoritative data')
+ const budget=made?resources(made):null
  const current=geometry(scene)
  assert.equal(base.pointLights,current.pointLights)
  const checks=samples(h,sha)
@@ -118,14 +120,18 @@ export async function run({web,sha}:{web:string,sha:Function}){
  const views=viewsProof(h,made)
  const afterVisualChecks=getCold()
  assert(afterVisualChecks.buffersEnabled&&afterVisualChecks.cold===afterWalk.cold)
+ const world={id:'windstars',district:'windstars-underground-review',candidate:'R8 ON + M04-B dry wall visual trial',
+  baseWeb:'72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d',lane:'M04-B',source:'2026-12-23 R8 + G04 / Three 0.180.0 / Rapier 0.17.3',
+  assetRole:'visual only',collisionOwner:'original Physics. No added colliders or bodies.'}
+ if(process.env.M04B_EDIT_SOURCE){
+   assert(made&&mode==='paired')
+   editableSource(process.env.M04B_EDIT_SOURCE,made,world,additions)
+ }
  if(made){
    made.dispose()
    assert.deepEqual(geometry(scene),base)
  }
- const world={id:'windstars',district:'windstars-underground-review',candidate:'R8 ON + M04-B dry wall visual trial',
-  baseWeb:'72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d',lane:'M04-B',source:'2026-12-23 R8 + G04 / Three 0.180.0 / Rapier 0.17.3',
-  assetRole:'visual only',collisionOwner:'original Physics. No added colliders or bodies.'}
- const result={status:'NATIVE',world,afterWalk,afterVisualChecks,mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
+ const result={status:'NATIVE',world,budget,afterWalk,afterVisualChecks,mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
  unchangedOnMount:true,unmountRestoresInventory:true,host:{...before,geology:rock.userData.survey,receiver:seals.receiver},base,current,checks,walk:motion,stops,additions,views,
  actualDrawCalls:'NOT RUN',screenshots:'NOT RUN',android:'NOT RUN'}
  phys.world.free()

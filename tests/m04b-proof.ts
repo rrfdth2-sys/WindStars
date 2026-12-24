@@ -165,7 +165,7 @@ function pathway(data:Result,history:number[][],site:WallSite){
 const pins={
  below:'8183e91f2a7e38d22d307069af0e16e33cf4efe0201bb9243eebbfbc1f070391',
  surface:'b0911b8d37a33e49e09a3ff4c9d110f7775010e754053a675cd8799b91e8e46f'}
-function railGap(data:Result,atlas:string,sha:Function){
+export function railGap(data:Result,atlas:string,sha:Function){
  const segments=[]
  const profiles=[MINE_CART_PROFILE,SURFACE_PASSENGER_PROFILE]
  const sweep=Math.max(...profiles.map(p=>Math.hypot(p.halfLongM+p.stopBufferM,p.halfSweepM,p.topSweepAboveRailM+p.railHeadAboveFrameM)))
@@ -202,8 +202,12 @@ function railGap(data:Result,atlas:string,sha:Function){
  const guide=new T.Box3(v(siding.at[0]-siding.span/2-.075,-9.73,siding.at[1]-.755),v(siding.at[0]+siding.span/2+.075,-9.67,siding.at[1]+.755))
  const inset=new T.Box3(v(-133.8,-9.73,-92.06),v(-86.2,-9.65,-89.94))
  const clear=(b:T.Box3)=>n(Math.min(...data.boxes.map(e=>gap(e.box,b))))
- assert(clear(guide)>=1&&clear(inset)>=1)
- return {segments,loadingBayFloorGuideM:clear(guide),legacyInsetTrackM:clear(inset),routeGrant:false}
+ // The static raised loading shelf includes wider edge rails than
+ // the recessed guide. Include timber cheeks, parked hopper and posts.
+ const [x,z]=siding.at,half=siding.span/2+.135
+ const raised=new T.Box3(v(x-half,-9.7+2.23,z-.835),v(x+half,-9.7+4.32,z+.835))
+ assert(clear(guide)>=1&&clear(inset)>=1&&clear(raised)>=1,'raised gallery gap '+clear(raised))
+ return {segments,raisedGalleryM:clear(raised),raisedEnvelope:pack(raised),loadingBayFloorGuideM:clear(guide),legacyInsetTrackM:clear(inset),routeGrant:false}
 }
 export function keys(h:H,tile:Tile){
  const matrix=tile.lod.matrixWorld,normal=v(0,0,1).transformDirection(matrix)
@@ -380,4 +384,48 @@ export function viewsProof(h:H,made:ReturnType<typeof makeRelief>|null){
    poses.push({...p,feet:[n(x),n(y),n(z)],stand,cell:c.id,visible,rays,unobstructedByOriginalSolids:clear})
  }
  return {projection,method:'Location and projection check. CPU scene frustum and original Rapier solid occlusion only, no framebuffer.',poses}
+}
+
+export function resources(made:ReturnType<typeof makeRelief>){
+ const naturals=new Set<T.Material>(),buffers=new Set<T.BufferGeometry>(),counts=[]
+ const transforms=[]
+ let bytes=0
+ for(const {lod} of made.tiles){
+   const bucket={id:lod.userData.id,batches:0,meshes:0,instances:0}
+   lod.traverse(o=>{
+     assert(!(o instanceof T.Light))
+     if(!(o instanceof T.Mesh))return
+     assert(o.material instanceof T.MeshToonMaterial&&!o.material.transparent&&!o.receiveShadow&&!o.castShadow&&o.frustumCulled)
+     naturals.add(o.material);bucket.meshes++
+     if(!buffers.has(o.geometry)){
+       for(const a of Object.values(o.geometry.attributes))bytes+=(a as T.BufferAttribute).array.byteLength
+       buffers.add(o.geometry)
+     }
+     if(o instanceof T.InstancedMesh){
+       bytes+=o.instanceMatrix.array.byteLength+o.instanceColor!.array.byteLength
+       bucket.batches++;bucket.instances+=o.count
+       const sizes=[]
+       for(let i=0;i<o.count;i++){
+         const m=new T.Matrix4();o.getMatrixAt(i,m)
+         const scale=v().setFromMatrixScale(m)
+         assert(Math.min(...scale.toArray())>0)
+         sizes.push(scale.toArray().map(n))
+       }
+       transforms.push({tile:bucket.id,part:o.name,scales:sizes})
+     }
+   })
+   counts.push(bucket)
+ }
+ assert.equal(naturals.size,1)
+ assert.equal(buffers.size,2+2*made.tiles.length)
+ const [finish]=naturals as Set<T.MeshToonMaterial>
+ const s={...T.ShaderLib.toon}
+ finish.onBeforeCompile(s as any,{} as T.WebGLRenderer)
+ assert(s.vertexShader.includes('lightLift=mineralLift;')&&s.fragmentShader.includes('totalEmissiveRadiance += diffuseColor.rgb * lightLift;'))
+ const pixels=finish.gradientMap!.image.data!.byteLength
+ assert.equal(pixels,3)
+ assert(bytes<450*1024)
+ return {counts,transforms,materials:naturals.size,buffers:buffers.size,
+   attributeBufferBytes:bytes,gradientTexelBytes:pixels,sameShaderSource:true,pointLights:0,shadowDraws:0,
+   measurement:'Unique typed attribute arrays including instance matrix and tint. GPU allocation and renderer draws require a browser.'}
 }

@@ -47,3 +47,34 @@ node tests/m04b-native.mjs "$RECOVERY" ../atrium-native.json atrium "$ATLAS"
 node tools/m04b-web.mjs "$RECOVERY" ../atrium-web atrium
 node tests/m04b-verify.mjs ../off-native.json ../atrium-native.json ../atrium-web ../atrium-stage.json
 ```
+
+## R3 · 巡矿环线东壁与双瓦片
+
+前序 `71c7472`。同一套 G04 模板生成第二处较小的铁染断层。两处各有独立近景、远景、空层及重算过的实例边界，合用一套三阶明度材质、晶体和碎石原型。矿灯是原生挂灯配方加黄铜压片，暖色存在顶点中。零新增光源、阴影投射物、触发器、碰撞、奖励和存档字段。
+
+| L−1 真实宿主 | 矿厅北壁 | 环线东壁 |
+|---|---:|---:|
+| G04 形态 | natural_cave × 1.04 | mine_corridor × 0.56 |
+| 近景 / 远景三角面 | 3,072 / 540 | 1,196 / 160 |
+| 近景晶石 / 碎石实例 | 14 / 12 | 5 / 6 |
+| 原墙锚点 / 灯具 | 76 / 2 | 26 / 1 |
+| 近远景切换 / 剔除距离 | 17 / 38 m | 11 / 25 m |
+| 角色胶囊沿实走路径的净空下限 | 5.193 m | 1.689 m |
+| 计入整条路宽后的净空下限 | 4.291 m | 1.144 m |
+| 封闭轨线扣除车辆保守外廓的最小间距 | 33.906 m | 24.186 m |
+
+北壁复核增加旧高架侧梁保护。R2 只把地面旧导轨和矿轨单列测量。R3 将现有停放矿车、立柱和边梁一并纳入，收短外挑岩板和灯架，保持至少 1.024 m。上层站位的 4 cm 网格复查覆盖矿厅 1,439 个可站样本，胶囊未碰新增几何。东壁较低，在旧通行带以上未检出有足够头顶空间的可站点。155 个独立部件的支撑链均接回旧岩面，三块旧 E09 岩石在两个级别均有几何交接。既有灯池和物理启停另外核对。
+
+[双瓦片原生详表](paired-native.json) 记录真实世界矩阵、世界范围、实例比例、灯池和原生通行测试。[构建回执](paired-stage.json) 中 `residentFacesIncludingAllLODs` 同时计入所有级别。候选属性数组含实例变换与颜色共 334,078 B，另有 3 B 渐变纹理数据。它们不包含 GPU 驱动内存。原生检查统计候选每瓦片近 / 远 / 剔除网格数为 3 / 1 / 0。全 render pass 的 DrawCall、帧隔和实际截图待独占浏览器时段，Android、签发均为 NOT RUN。
+
+### 复验与原始可编辑模型
+
+```sh
+M04B_EDIT_SOURCE=../paired-source.json node tests/m04b-native.mjs "$RECOVERY" ../paired-native.json paired "$ATLAS"
+node tools/m04b-web.mjs "$RECOVERY" ../paired-web paired
+node tests/m04b-verify.mjs ../off-native.json ../paired-native.json ../paired-web ../paired-stage.json
+blender -b --factory-startup -t 1 --python-exit-code 2 --python tools/m04b-blender.py -- build ../paired-source.json ../WindStars-M04B-Dry-Mine.blend
+blender -b --factory-startup -t 1 --python-exit-code 2 --python tools/m04b-blender.py -- verify ../paired-source.json ../WindStars-M04B-Dry-Mine.blend ../blender.json
+```
+
+Blender 4.3.2 已独立进程存盘、重开并核验 [编辑工程](blender.json)。场景中仅有新增对象及两个瓦片原点，未附带私有底图或原岩壳。近景按部件分组，远景默认隐藏，`Lamina` 与 `mineralLift` 为逐角属性。晶体、碎石为关联副本，编辑原型会同步该类全部实例。Blender 的 X、Y、Z 对应游戏 X、−Z、Y，单位为米。着色节点用于编辑预览，游戏以 Three 材质为准。私有中间文件与 .blend 均不入库。
