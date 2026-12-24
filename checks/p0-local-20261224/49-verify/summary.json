@@ -1,0 +1,148 @@
+{
+  "stage": "P0-49",
+  "parent": "07bea07265017ce2501215f91a1a10dff2aed8e2",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "localPatch": "c100541c17b105f132382a44a36e319ac0f3e76235c1a99e63ca9f897520c4bd",
+  "originalZipUnchanged": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "web": {
+    "files": 103,
+    "bytes": 28169990,
+    "sha256": "2a20bff59299893021407f4c6aa7e06cd8580602f07e76db5ee968b7b35b511d"
+  },
+  "tests": {
+    "driver": "69a39d647308ef7a1424267e96618b3bcf33c3a987a2293f5a28c0a541ece61f",
+    "measure": "c3492b92a3f7ba7ea9fe47d6a3e91beb5e779b6267b8745ebd662030d3649944"
+  },
+  "gates": {
+    "pass": true,
+    "trace": "d4207e2800ddcde9ea725515e941bb8d35b06ad2132b9c5aca1d55edfd29dc30",
+    "sameFrame": true,
+    "valid": true,
+    "travel": true,
+    "high": true,
+    "crossing": true,
+    "restored": true,
+    "noElisionOutsidePark": true,
+    "unchanged": true
+  },
+  "environment": {
+    "entry": "appassets/index.html",
+    "browser": "159.0.4402.78",
+    "gpu": "RX 7700S / D3D11",
+    "res": {
+      "width": 1280,
+      "height": 720
+    },
+    "quality": 1,
+    "adaptive": false,
+    "fullMap": true
+  },
+  "initial": {
+    "onBoard": 1,
+    "atM": 1.8,
+    "firstMotion": {
+      "s": 1.97509,
+      "v": 0.62665,
+      "steps": 289
+    },
+    "stationSignalM": 2.55,
+    "signalSpeed": 0,
+    "westLockedBeforeDeck": true,
+    "maxReadMps": 1.15,
+    "travelAndTransferSamples": 144,
+    "lowDeckM": 36.08331,
+    "deckSpeed": 0,
+    "scenery48zCells": [
+      -5,
+      -4
+    ]
+  },
+  "lift": {
+    "sameCart": "m02.ridge-tide.loaded",
+    "side": "high",
+    "riseM": 58.43519,
+    "ticks": 3019,
+    "movingWithPin": 0,
+    "readCount": 77,
+    "tractionAndExitDenied": true,
+    "aligned": true,
+    "pin": true,
+    "gate": true
+  },
+  "upper": {
+    "movingReads": 4,
+    "first": {
+      "s": 40.27474,
+      "headRays": 15874
+    },
+    "last": {
+      "s": 42.34065,
+      "headRays": 16738
+    },
+    "moreHeadRays": 864,
+    "highPortM": 38.85831,
+    "stopM": 44.21576,
+    "offStationExitRefused": true,
+    "brake": "brake",
+    "speed": 0,
+    "revision": 1
+  },
+  "final": {
+    "postLift": 6430,
+    "rebuilt": 6277,
+    "reused": 153,
+    "reusedFirstMotion": 153,
+    "oldSlots": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "rollback": {
+      "keys": 8,
+      "layer": "L-2",
+      "phase": "walk",
+      "station": "m02.tide-ledge.b",
+      "ground": true,
+      "collider": true,
+      "board": true,
+      "control": true
+    },
+    "errors": [
+      0,
+      0
+    ],
+    "requestsOutside": [
+      0,
+      0
+    ],
+    "sealedBuffers": [
+      true,
+      true
+    ],
+    "publicRouting": false
+  },
+  "notRun": [
+    "loaded descent",
+    "long term",
+    "commercial release",
+    "Android",
+    "user saves",
+    "new FPS sample"
+  ],
+  "privateArchive": {
+    "file": "WindStars-P0-49.zip",
+    "sha256": "3a4b9c8ce61540c6cdf8a7796695ac04f500b806d2389f83e5887dab17380cc9",
+    "bytes": 16517546,
+    "files": 112,
+    "unzippedAndVerified": true,
+    "host": "PASS",
+    "webView": "159.0.4402.78",
+    "readySeconds": 20,
+    "busyMessages": 2,
+    "userProfileCreated": false,
+    "hostCode": 0,
+    "hostFPS": "NOT RUN",
+    "interactive": "NOT RUN"
+  }
+}
