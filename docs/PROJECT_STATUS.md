@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 02:56 P0-43 非Forge场景件物理过滤（北京时间）
+
+- [272b093](https://github.com/rrfdth2-sys/WindStars/blob/272b093f3a01ce580db2e11c11e3ebffed8cd374/checks/p0-local-20261224/43-nonforge/README.zh-CN.md) 13新增文件回读，原2151项不变。RX7700S完整地图原区域已遮罩6193非Forge，草地启用7810/地下7820；仅副本排除远区普通场景344/342个，两场景单步中位8.05→7.70/9.40→9.80ms，收益不稳定，HOLD，未接入运行版。真实入口短走、旧键、挡架检查PASS；新增完整游戏FPS及Android NOT RUN，保35与37 ZIP，正式地图/冻结/挡架/NO-GO不变，未发APK。
+
 ## 2026-12-25 · 02:45 P0-42 非关键世界更新审计（北京时间）
 
 - [3ae2505](https://github.com/rrfdth2-sys/WindStars/blob/3ae2505119e3034fdb15ba9bcceb87fe4544e28d/checks/p0-local-20261224/42-world/README.zh-CN.md) 四新增文件回读，原2147项不变。P0-35草地实走每帧扣除Physics.move之后剩14.087–16.980ms（含铁路）；历史33独立计时再扣铁路后草地0.954/地下1.528ms，尚含必要交互。205草地位置均在鱼群范围外，已有远区跳过。未找到高收益且可安全跳过的世界更新，HOLD；未改运行代码、未复跑游戏，新FPS/Android NOT RUN。P0-35与P0-37保留，冻结红线不变，未签APK。
