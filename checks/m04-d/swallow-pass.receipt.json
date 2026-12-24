@@ -1,0 +1,1323 @@
+{
+  "schema": "windstars.m04d.swallow.evidence/1",
+  "worldId": "windstars",
+  "lane": "M04-D",
+  "layer": "L0",
+  "units": "m",
+  "title": "归燕隘",
+  "id": "swallow-pass",
+  "base": {
+    "source": "Recovered C03 R8, sealed Forge, three original M02 owners, unified full-world private Web. No Android preview or yard opt-ins.",
+    "donor": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+    "sourcePins": {
+      "src/main.ts": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+      "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+      "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+      "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+      "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+      "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+      "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+      "src/cartography/m02-dual-entry.ts": "376613cc53891e33b3268644f2277d26854893552cc58bc1e5505dae8f13e033",
+      "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+      "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+      "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+      "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+      "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+      "tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
+      "tools/m02-world-preview.mjs": "8dcb418869e610a989c86a08ccc451e7da65d45bd41b0020d6f77c7612f8b695"
+    },
+    "m02Atlas": {
+      "hashes": {
+        "surface.json": "b0911b8d37a33e49e09a3ff4c9d110f7775010e754053a675cd8799b91e8e46f",
+        "below.json": "8183e91f2a7e38d22d307069af0e16e33cf4efe0201bb9243eebbfbc1f070391"
+      },
+      "segments": 7362
+    },
+    "styleReferences": [
+      "95a46cc",
+      "4cfd6b5"
+    ]
+  },
+  "build": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "inputs": "c9585ba6d107ee216b7a8a2f0f74ffe4d9fc6cbd9b249661140d2450395b048d",
+    "flagAbsent": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "explicitOff": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "enabled": {
+      "files": 93,
+      "bytes": 27892440,
+      "sha256": "6e8a193ea6f6fd3e513f5bcf906798e7f596e01390d67034693f3fd81ab58066"
+    },
+    "unmodifiedAssets": 70,
+    "assetBytes": 22781157,
+    "assetsHash": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "entryBefore": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "entryAfter": "24e3096269f67f945508a79ed60f73d3a63b3399f05ee4b4b8483de1dbd7b314",
+    "chunks": [
+      {
+        "name": "assets/m04-d-tfOAqOP7.js",
+        "bytes": 17040,
+        "sha256": "08f75d12b3c3c471820f791abf6a6454b231b0da92134e1a48ddfebdea9a6dd0"
+      }
+    ],
+    "deltaBytes": 18099,
+    "diagnostics": false,
+    "android": "NOT RUN",
+    "browser": "NOT RUN"
+  },
+  "recipe": {
+    "path": "studio/examples/m04-d/swallow-pass.json",
+    "source": "2e8620aece4b8c528d3d8715019feb5d02fd714c1c6ad3629a362232385a7c8a",
+    "compiled": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
+    "forge": "blank + sculpt without strokes + distribute + auditSelection",
+    "pivot": "E09 original model roots. Generated inlays use the existing terrain triangles. No world transform overrides.",
+    "wingPieces": [
+      {
+        "plot": 721,
+        "pivot": [
+          148.15,
+          24.1472917,
+          -36.25
+        ],
+        "center": [
+          148.15,
+          25.87,
+          -36.25
+        ],
+        "side": 1,
+        "span": 1.46,
+        "socket": 24.3369413,
+        "scale": 1,
+        "localRight": [
+          0.9885646,
+          0,
+          0.15079799
+        ],
+        "source": "m04d/wing",
+        "placement": "Baked in world XYZ, +Y up. Mirrored span on the far rock."
+      },
+      {
+        "plot": 558,
+        "pivot": [
+          147.25,
+          20.6562136,
+          -30.35
+        ],
+        "center": [
+          147.25,
+          24.311,
+          -30.35
+        ],
+        "side": -1,
+        "span": 2.309,
+        "socket": 21.0065705,
+        "scale": 1.58150685,
+        "localRight": [
+          0.9885646,
+          0,
+          0.15079799
+        ],
+        "source": "m04d/wing",
+        "placement": "Baked in world XYZ, +Y up. Mirrored span on the far rock."
+      }
+    ],
+    "sourceVersion": "0d7ecfac75ce69558bff451a989dda75f43fcd05ccb66db7cc050794a2f8ef44",
+    "blender": {
+      "blender": "4.3.2",
+      "meshParts": 20,
+      "tris": {
+        "燕翼.近.LOD0": 1730,
+        "燕翼.近.LOD1": 318,
+        "燕翼.远.LOD0": 1398,
+        "燕翼.远.LOD1": 246
+      },
+      "artSource": "0d7ecfac75ce69558bff451a989dda75f43fcd05ccb66db7cc050794a2f8ef44"
+    },
+    "supportedBy": [
+      {
+        "plot": 721,
+        "model": "Rock_Medium_1",
+        "radius": 0.29,
+        "samples": 33,
+        "low": 24.18229173,
+        "high": 24.24194134,
+        "center": 24.20727633
+      },
+      {
+        "plot": 558,
+        "model": "Rock_Medium_3",
+        "radius": 0.45863699,
+        "samples": 33,
+        "low": 20.69121363,
+        "high": 20.91157047,
+        "center": 20.91157047
+      }
+    ],
+    "proxies": [
+      {
+        "plot": 721,
+        "pivot": [
+          148.15,
+          24.1472917,
+          -36.25
+        ],
+        "proxyY": 24.2032486,
+        "proxyTop": 24.20325,
+        "rail": 55.6765786
+      },
+      {
+        "plot": 558,
+        "pivot": [
+          147.25,
+          20.6562136,
+          -30.35
+        ],
+        "proxyY": 20.7278885,
+        "proxyTop": 20.727889,
+        "rail": 56.8824227
+      }
+    ],
+    "plantSourceBytesAdded": 0,
+    "e09": [
+      {
+        "id": "qtn:nature:Flower_3_Group",
+        "model": "Flower_3_Group",
+        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+        "license": "CC0-1.0",
+        "triangles": 755,
+        "instances": 10,
+        "collision": "none",
+        "approvedRole": "existing visual ground cover"
+      },
+      {
+        "id": "qtn:nature:Fern_1",
+        "model": "Fern_1",
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+        "license": "CC0-1.0",
+        "triangles": 288,
+        "instances": 13,
+        "collision": "none",
+        "approvedRole": "existing visual ground cover"
+      }
+    ],
+    "e10b": {
+      "loadedForThisLane": 0,
+      "reason": "Underground-only approvals do not grant a surface role."
+    },
+    "placementWarnings": [
+      {
+        "code": "DENSITY",
+        "msg": "预算/坡度/净空限制：4 / 5，未强行补满",
+        "item": "swallow-pass-home"
+      }
+    ],
+    "plantCount": 23,
+    "transforms": "src/preview/m04-d/swallow-pass.generated.json",
+    "geometryCoordinateSpace": "world XYZ, metre, identity world root; original E09 scale is uniform, yaw in radians.",
+    "marks": [
+      {
+        "name": "风蚀石印",
+        "region": "windstars.base.site.jade",
+        "at": [
+          127,
+          7.9250941,
+          -14
+        ]
+      },
+      {
+        "name": "临溪羽痕",
+        "region": "windstars.base.site.jade",
+        "at": [
+          151,
+          12.8762198,
+          -11
+        ]
+      },
+      {
+        "name": "双岩旧契",
+        "region": "windstars.base.site.meadow",
+        "at": [
+          142.5,
+          19.7000077,
+          -31
+        ]
+      },
+      {
+        "name": "栖松照影",
+        "region": "windstars.base.site.meadow",
+        "at": [
+          148,
+          24.4086714,
+          -41
+        ]
+      }
+    ],
+    "ground": {
+      "triangles": 1486,
+      "maxTop": 0.0340012,
+      "minTop": 0.0109949,
+      "maxChordError": 3e-7
+    },
+    "rootContacts": [
+      {
+        "model": "Flower_3_Group",
+        "min": -0.0530552,
+        "max": -0.0083273
+      },
+      {
+        "model": "Fern_1",
+        "min": -0.0490124,
+        "max": -0.0082025
+      }
+    ]
+  },
+  "geometry": {
+    "scope": "Native Three scene at candidate mount, vertices and all resident LODs. No renderer or UI passes.",
+    "aabb": [
+      [
+        118.3327713,
+        6.5531778,
+        -47.1155281
+      ],
+      [
+        153.0601044,
+        26.6860008,
+        -10.3546734
+      ]
+    ],
+    "before": {
+      "meshes": 19230,
+      "geometries": 10559,
+      "materials": 677,
+      "textures": 34,
+      "instances": 82021,
+      "instanced": 1932,
+      "triangles": 9985149,
+      "pointLights": 10,
+      "bodies": 557,
+      "colliders": 62694
+    },
+    "after": {
+      "meshes": 19248,
+      "geometries": 10568,
+      "materials": 678,
+      "textures": 34,
+      "instances": 82054,
+      "instanced": 1941,
+      "triangles": 10001621,
+      "pointLights": 10,
+      "bodies": 557,
+      "colliders": 62694
+    },
+    "delta": {
+      "meshes": 18,
+      "geometries": 9,
+      "materials": 1,
+      "textures": 0,
+      "instances": 33,
+      "instanced": 9,
+      "triangles": 16472,
+      "pointLights": 0,
+      "bodies": 0,
+      "colliders": 0
+    },
+    "collisionOwner": "Visual only. Original terrain and rock proxies remain owned by Physics.",
+    "actualBatchBounds": [
+      {
+        "name": "m04d/swallow-pass/6/-2/wings/plate-721/LOD0",
+        "role": "wings",
+        "lod": 0,
+        "tile": "6/-2",
+        "tris": 1730,
+        "instances": 0,
+        "aabb": [
+          [
+            147.8348999,
+            24.1472912,
+            -36.5525017
+          ],
+          [
+            149.6003876,
+            26.6860008,
+            -35.9599991
+          ]
+        ],
+        "cullBox": [
+          [
+            147.8348999,
+            24.1472912,
+            -36.5525017
+          ],
+          [
+            149.6003876,
+            26.6860008,
+            -35.9599991
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-2/wings/plate-721/LOD1",
+        "role": "wings",
+        "lod": 1,
+        "tile": "6/-2",
+        "tris": 318,
+        "instances": 0,
+        "aabb": [
+          [
+            147.8348999,
+            24.1472912,
+            -36.5525017
+          ],
+          [
+            149.6003876,
+            26.6860008,
+            -35.9599991
+          ]
+        ],
+        "cullBox": [
+          [
+            147.8348999,
+            24.1472912,
+            -36.5525017
+          ],
+          [
+            149.6003876,
+            26.6860008,
+            -35.9599991
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-2/wings/plate-558/LOD0",
+        "role": "wings",
+        "lod": 0,
+        "tile": "6/-2",
+        "tris": 1398,
+        "instances": 0,
+        "aabb": [
+          [
+            144.9786072,
+            20.6562138,
+            -30.8086376
+          ],
+          [
+            147.7086334,
+            25.6015091,
+            -29.8913631
+          ]
+        ],
+        "cullBox": [
+          [
+            144.9786072,
+            20.6562138,
+            -30.8086376
+          ],
+          [
+            147.7086334,
+            25.6015091,
+            -29.8913631
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-2/wings/plate-558/LOD1",
+        "role": "wings",
+        "lod": 1,
+        "tile": "6/-2",
+        "tris": 246,
+        "instances": 0,
+        "aabb": [
+          [
+            144.9786072,
+            20.6562138,
+            -30.8086376
+          ],
+          [
+            147.7086334,
+            25.6015091,
+            -29.8913631
+          ]
+        ],
+        "cullBox": [
+          [
+            144.9786072,
+            20.6562138,
+            -30.8086376
+          ],
+          [
+            147.7086334,
+            25.6015091,
+            -29.8913631
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-1/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "5/-1",
+        "tris": 340,
+        "instances": 0,
+        "aabb": [
+          [
+            122.8547058,
+            7.3887634,
+            -21.5443707
+          ],
+          [
+            141.9830322,
+            13.8787785,
+            -10.9189034
+          ]
+        ],
+        "cullBox": [
+          [
+            122.8547058,
+            7.3887634,
+            -21.5443707
+          ],
+          [
+            141.9830322,
+            13.8787785,
+            -10.9189034
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-1/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "6/-1",
+        "tris": 304,
+        "instances": 0,
+        "aabb": [
+          [
+            144.7071838,
+            11.4142551,
+            -22.2517052
+          ],
+          [
+            153.0601044,
+            14.6360092,
+            -10.4519901
+          ]
+        ],
+        "cullBox": [
+          [
+            144.7071838,
+            11.4142551,
+            -22.2517052
+          ],
+          [
+            153.0601044,
+            14.6360092,
+            -10.4519901
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-2/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "5/-2",
+        "tris": 566,
+        "instances": 0,
+        "aabb": [
+          [
+            123.3456421,
+            8.6772881,
+            -47.1155281
+          ],
+          [
+            144.0636139,
+            26.6549473,
+            -24.5217323
+          ]
+        ],
+        "cullBox": [
+          [
+            123.3456421,
+            8.6772881,
+            -47.1155281
+          ],
+          [
+            144.0636139,
+            26.6549473,
+            -24.5217323
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-2/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "6/-2",
+        "tris": 245,
+        "instances": 0,
+        "aabb": [
+          [
+            145.6143188,
+            23.494751,
+            -44.2887726
+          ],
+          [
+            150.2601471,
+            26.3609715,
+            -38.7076187
+          ]
+        ],
+        "cullBox": [
+          [
+            145.6143188,
+            23.494751,
+            -44.2887726
+          ],
+          [
+            150.2601471,
+            26.3609715,
+            -38.7076187
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/4/-1/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "4/-1",
+        "tris": 31,
+        "instances": 0,
+        "aabb": [
+          [
+            118.3327713,
+            6.5531778,
+            -10.6287575
+          ],
+          [
+            118.6975861,
+            6.7334585,
+            -10.3546734
+          ]
+        ],
+        "cullBox": [
+          [
+            118.3327713,
+            6.5531778,
+            -10.6287575
+          ],
+          [
+            118.6975861,
+            6.7334585,
+            -10.3546734
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/swallow-pass/4/-1/plants/Flower_3_Group-Plane021/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "4/-1",
+        "tris": 710,
+        "instances": 1,
+        "aabb": [
+          [
+            119.1604126,
+            6.7574922,
+            -11.7073728
+          ],
+          [
+            119.5587296,
+            7.2712038,
+            -11.3445699
+          ]
+        ],
+        "cullBox": [
+          [
+            118.8792171,
+            6.5074922,
+            -12.0968171
+          ],
+          [
+            119.9018178,
+            7.5212038,
+            -11.0784064
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/swallow-pass/4/-1/plants/Flower_3_Group-Plane021_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "4/-1",
+        "tris": 45,
+        "instances": 1,
+        "aabb": [
+          [
+            119.1760185,
+            7.1795815,
+            -11.7665502
+          ],
+          [
+            119.5687528,
+            7.3410654,
+            -11.3065625
+          ]
+        ],
+        "cullBox": [
+          [
+            118.8134388,
+            6.9295815,
+            -12.1310428
+          ],
+          [
+            119.9270845,
+            7.5910654,
+            -11.0134599
+          ]
+        ],
+        "material": "Flowers"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-1/plants/Flower_3_Group-Plane021/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "5/-1",
+        "tris": 3550,
+        "instances": 5,
+        "aabb": [
+          [
+            124.642448,
+            7.2155998,
+            -15.2544704
+          ],
+          [
+            143.949569,
+            14.8286515,
+            -11.9855621
+          ]
+        ],
+        "cullBox": [
+          [
+            124.3338368,
+            6.9655998,
+            -15.6541231
+          ],
+          [
+            144.2124126,
+            15.0786515,
+            -11.6923708
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-1/plants/Flower_3_Group-Plane021_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "5/-1",
+        "tris": 225,
+        "instances": 5,
+        "aabb": [
+          [
+            124.634974,
+            7.5722949,
+            -15.296996
+          ],
+          [
+            143.9817554,
+            14.9130266,
+            -12.0143802
+          ]
+        ],
+        "cullBox": [
+          [
+            124.3108428,
+            7.3222949,
+            -15.6888688
+          ],
+          [
+            144.2709129,
+            15.1630266,
+            -11.6007469
+          ]
+        ],
+        "material": "Flowers"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-1/plants/Flower_3_Group-Plane021/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "6/-1",
+        "tris": 2840,
+        "instances": 4,
+        "aabb": [
+          [
+            149.2104176,
+            11.3473535,
+            -16.5279739
+          ],
+          [
+            152.1511993,
+            13.0094503,
+            -12.3939222
+          ]
+        ],
+        "cullBox": [
+          [
+            148.9462122,
+            11.0973535,
+            -16.8907389
+          ],
+          [
+            152.5061077,
+            13.2594503,
+            -12.0645258
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-1/plants/Flower_3_Group-Plane021_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "6/-1",
+        "tris": 180,
+        "instances": 4,
+        "aabb": [
+          [
+            149.1790193,
+            11.8407817,
+            -16.5398271
+          ],
+          [
+            152.2036935,
+            13.0719322,
+            -12.396617
+          ]
+        ],
+        "cullBox": [
+          [
+            148.8884121,
+            11.5907817,
+            -16.9195871
+          ],
+          [
+            152.5358575,
+            13.3219322,
+            -12.043618
+          ]
+        ],
+        "material": "Flowers"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-2/plants/Fern_1-Fern_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "5/-2",
+        "tris": 2016,
+        "instances": 7,
+        "aabb": [
+          [
+            122.6581434,
+            9.9101749,
+            -44.4635737
+          ],
+          [
+            143.9505833,
+            25.3004545,
+            -25.6749543
+          ]
+        ],
+        "cullBox": [
+          [
+            122.0020065,
+            9.6424808,
+            -45.0964062
+          ],
+          [
+            144.8098732,
+            25.6864049,
+            -25.0605602
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/swallow-pass/6/-2/plants/Fern_1-Fern_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "6/-2",
+        "tris": 1152,
+        "instances": 4,
+        "aabb": [
+          [
+            145.1675757,
+            24.1977955,
+            -44.9732921
+          ],
+          [
+            149.4830844,
+            26.3004404,
+            -40.1834372
+          ]
+        ],
+        "cullBox": [
+          [
+            144.447219,
+            23.9284,
+            -45.7237888
+          ],
+          [
+            150.3075504,
+            26.7266724,
+            -39.3744609
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/swallow-pass/5/-1/plants/Fern_1-Fern_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "5/-1",
+        "tris": 576,
+        "instances": 2,
+        "aabb": [
+          [
+            123.4917164,
+            7.0219656,
+            -22.6334818
+          ],
+          [
+            126.3927311,
+            8.5928423,
+            -18.8887377
+          ]
+        ],
+        "cullBox": [
+          [
+            122.6710253,
+            6.7534208,
+            -23.3354201
+          ],
+          [
+            127.0808869,
+            8.9871847,
+            -18.0644251
+          ]
+        ],
+        "material": "Leaves"
+      }
+    ],
+    "tileWidth": 24,
+    "updatedInstanceBounds": true,
+    "windMarginM": 0.25,
+    "pointLightsAdded": 0,
+    "material": "m04d/indigo-enamel + mounted E09 Leaves and Flowers",
+    "lod": {
+      "nearM": [
+        23,
+        37
+      ],
+      "farM": [
+        83,
+        112
+      ],
+      "plantM": [
+        25,
+        40
+      ],
+      "inlayM": [
+        37,
+        53
+      ],
+      "hysteresisM": [
+        2,
+        1.5
+      ]
+    },
+    "simultaneousUpperBound": {
+      "nonCulledMeshes": 16,
+      "triangles": 15908
+    },
+    "nativeFrustumOnly": [
+      {
+        "view": "entrance",
+        "quality": 0,
+        "candidateMeshes": 12,
+        "candidateTriangles": 8927,
+        "instances": 21
+      },
+      {
+        "view": "brook",
+        "quality": 0,
+        "candidateMeshes": 11,
+        "candidateTriangles": 10830,
+        "instances": 25
+      },
+      {
+        "view": "pine",
+        "quality": 0,
+        "candidateMeshes": 8,
+        "candidateTriangles": 7751,
+        "instances": 11
+      },
+      {
+        "view": "outside",
+        "quality": 0,
+        "candidateMeshes": 0,
+        "candidateTriangles": 0,
+        "instances": 0
+      },
+      {
+        "view": "edge-west",
+        "quality": 0,
+        "candidateMeshes": 8,
+        "candidateTriangles": 7751,
+        "instances": 11
+      },
+      {
+        "view": "edge-east",
+        "quality": 0,
+        "candidateMeshes": 8,
+        "candidateTriangles": 7751,
+        "instances": 11
+      },
+      {
+        "view": "entrance",
+        "quality": 2,
+        "candidateMeshes": 15,
+        "candidateTriangles": 12192,
+        "instances": 29
+      },
+      {
+        "view": "brook",
+        "quality": 2,
+        "candidateMeshes": 12,
+        "candidateTriangles": 14546,
+        "instances": 29
+      },
+      {
+        "view": "pine",
+        "quality": 2,
+        "candidateMeshes": 14,
+        "candidateTriangles": 15153,
+        "instances": 31
+      },
+      {
+        "view": "outside",
+        "quality": 2,
+        "candidateMeshes": 0,
+        "candidateTriangles": 0,
+        "instances": 0
+      },
+      {
+        "view": "edge-west",
+        "quality": 2,
+        "candidateMeshes": 12,
+        "candidateTriangles": 14546,
+        "instances": 29
+      },
+      {
+        "view": "edge-east",
+        "quality": 2,
+        "candidateMeshes": 12,
+        "candidateTriangles": 14546,
+        "instances": 29
+      }
+    ],
+    "cameras": [
+      [
+        "entrance",
+        [
+          112.8,
+          9.9,
+          -6.7
+        ],
+        [
+          126.8,
+          8.9,
+          -14
+        ]
+      ],
+      [
+        "brook",
+        [
+          155,
+          16,
+          -7.6
+        ],
+        [
+          146,
+          20,
+          -31
+        ]
+      ],
+      [
+        "pine",
+        [
+          149.7,
+          28.55,
+          -46.4
+        ],
+        [
+          148,
+          25.9187,
+          -41
+        ]
+      ],
+      [
+        "outside",
+        [
+          0,
+          21,
+          115
+        ],
+        [
+          7,
+          19,
+          91
+        ]
+      ],
+      [
+        "edge-west",
+        [
+          143.8,
+          25.9,
+          -41
+        ],
+        [
+          146.9,
+          24.94,
+          -35
+        ]
+      ],
+      [
+        "edge-east",
+        [
+          144.2,
+          25.9,
+          -41
+        ],
+        [
+          147.3,
+          24.94,
+          -35
+        ]
+      ]
+    ],
+    "realRender": {
+      "status": "NOT RUN",
+      "reason": "Chromium slot not coordinated",
+      "allPassCalls": null,
+      "allPassTriangles": null,
+      "frameIntervalsMs": null,
+      "rawScreenshots": [],
+      "androidFPS": null
+    }
+  },
+  "support": {
+    "candidateGroundChecks": 52,
+    "nonStandable": 0,
+    "smallestBlockerGap": 1.223437,
+    "measuredHeadroomCappedAt2_4m": 2.4,
+    "nearestGroundMarkToSampledRail": 26.2272484,
+    "largestGroundError": 0.000002
+  },
+  "replay": {
+    "scope": "Native Adventure / WorldCore / Rapier / three M02 owners. One isolated World.restore fixture at north bridge head. No relocation after load.",
+    "stepSeconds": 0.01666667,
+    "origin": [
+      108,
+      4.10000011,
+      -6
+    ],
+    "railExclusion": "No train movement required. Axis distance measured against pinned M02 polylines.",
+    "initialSettlingTicks": 3,
+    "walkTicks": 2557,
+    "totalTicks": 2560,
+    "walkedM": 176.32216195,
+    "returnedWithinM": 0.14920679,
+    "maxStepM": 0.09702931,
+    "groundOffsetM": [
+      0.0119809,
+      0.10241157
+    ],
+    "nonWalkingTicksAfterSettle": 0,
+    "unsupportedTicks": 0,
+    "health": 100,
+    "railGapIncludingApproach": 15.13282026,
+    "railGapLoop": 34.9410849,
+    "headroomMinCappedAt2_4m": 2.4,
+    "afterLoadWarps": 0,
+    "pathBounds": [
+      [
+        108,
+        4.11198057,
+        -46.9820137
+      ],
+      [
+        151.97209167,
+        26.44663681,
+        -5.99999905
+      ]
+    ],
+    "framesSha256": {
+      "off": "7c33991a4ff33009020146c80783f382dadc56796016cbff9722ca739b7762a2",
+      "on": "7c33991a4ff33009020146c80783f382dadc56796016cbff9722ca739b7762a2",
+      "visualOnlyScreening": "7c33991a4ff33009020146c80783f382dadc56796016cbff9722ca739b7762a2"
+    },
+    "cohort": {
+      "armed": true,
+      "cold": true,
+      "activeForge": 2,
+      "retained": 52211,
+      "hotReason": "cold-no-near-interaction",
+      "checks": 2520,
+      "queries": 12636,
+      "guard": null,
+      "scope": "SEALED NON-SERVICE COHORT; ONE-WAY WAKE"
+    },
+    "cameraAtPine": {
+      "eye": [
+        149.67306181,
+        28.49888076,
+        -46.29731709
+      ],
+      "target": [
+        147.97113037,
+        25.86456261,
+        -40.89118195
+      ],
+      "range": 6.25,
+      "ndc": [
+        [
+          -0.17279415,
+          0.36294668,
+          0.98118014
+        ],
+        [
+          -0.17233604,
+          0.36114466,
+          0.98843365
+        ]
+      ],
+      "gap": 0.00185934
+    },
+    "discovery": [
+      {
+        "tick": 311,
+        "rev": 1,
+        "p": [
+          125.58451843,
+          7.49432816,
+          -13.33592796
+        ]
+      },
+      {
+        "tick": 710,
+        "rev": 2,
+        "p": [
+          149.3221283,
+          13.02517189,
+          -11.32920742
+        ]
+      },
+      {
+        "tick": 1151,
+        "rev": 3,
+        "p": [
+          142.39135742,
+          18.93379654,
+          -29.5590744
+        ]
+      },
+      {
+        "tick": 1371,
+        "rev": 4,
+        "p": [
+          146.67024231,
+          24.1383139,
+          -40.18633652
+        ]
+      },
+      {
+        "tick": 1421,
+        "rev": 5,
+        "p": [
+          147.97113037,
+          24.40528549,
+          -40.89241409
+        ]
+      }
+    ],
+    "sessionKey": "windstars.m04d.session.swallow-pass.v1",
+    "rewards": {
+      "schema": 1,
+      "catalogId": "windstars.m04d.swallow-pass",
+      "revision": 5,
+      "discovered": [
+        "windstars.m04d.swallow-pass.brook",
+        "windstars.m04d.swallow-pass.mouth",
+        "windstars.m04d.swallow-pass.pine",
+        "windstars.m04d.swallow-pass.rocks"
+      ],
+      "collected": [
+        "windstars.m04d.swallow-pass.star.001"
+      ]
+    }
+  },
+  "tests": {
+    "kind": "unit / synthetic samples only",
+    "results": [
+      "ordinary approach, dwell, single award, repeated and reopened visit",
+      "no award from pine alone",
+      "spawn at mark and discontinuities",
+      "first approach in air or seated",
+      "wrong layer",
+      "wrong region, wrong elevation and missing chamber",
+      "lost footing resets progress",
+      "camera facing away",
+      "camera parallax, free view or pause",
+      "actual sightline callback can veto award",
+      "malformed and foreign session keys are preserved",
+      "blocked storage stays in memory",
+      "F02 validates action, area and old ids"
+    ],
+    "oldStarIds": 30,
+    "oldSiteIds": 7,
+    "oldSaveKeys": [
+      "wind-stars-v1",
+      "windstars.save.2",
+      "windstars.backup.pre2",
+      "windstars.backup.import"
+    ],
+    "onlyWriter": "windstars.m04d.session.swallow-pass.v1"
+  },
+  "limits": {
+    "screenshots": "NOT RUN",
+    "browser": "NOT RUN",
+    "device": "NOT RUN",
+    "apk": "NOT BUILT",
+    "release": "HOLD"
+  }
+}
