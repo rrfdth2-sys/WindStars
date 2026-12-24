@@ -1,0 +1,285 @@
+{
+  "release": "HOLD",
+  "world": "P0-23 solid boxes. Test-only native temporary mask. No service or live change.",
+  "gates": {
+    "solids": "PASS",
+    "handleVisibility": "PASS",
+    "initialTiePreservedByDisable": "HOLD",
+    "initialTieRestored": "PASS",
+    "fullDeletionEquivalent": "HOLD",
+    "stockAndRender": "PASS",
+    "interior": "PASS",
+    "railCivilClearance": "PASS",
+    "allProbesIncludingFloors": "PASS",
+    "controller": "PASS",
+    "drop": "HOLD",
+    "preheatAndEdges": "PASS",
+    "restoredQueries": "PASS",
+    "focusInput": "PASS",
+    "contacts": "HOLD",
+    "posesAndVelocities": "HOLD"
+  },
+  "base": {
+    "mode": "base",
+    "stock": 52211,
+    "segment": 5011,
+    "active": [
+      {
+        "tag": "predicted",
+        "publicSample": 3100,
+        "publicForge": 7620,
+        "considered": 393,
+        "suppressed": 0,
+        "solveSample": 3100,
+        "solveForge": 7620
+      },
+      {
+        "tag": "close",
+        "publicSample": 3100,
+        "publicForge": 7620,
+        "considered": 393,
+        "suppressed": 0,
+        "solveSample": 3100,
+        "solveForge": 7620
+      },
+      {
+        "tag": "end",
+        "publicSample": 5001,
+        "publicForge": 11717,
+        "considered": 637,
+        "suppressed": 0,
+        "solveSample": 5001,
+        "solveForge": 11717
+      }
+    ],
+    "memoryBytes": {
+      "packed": 8006362,
+      "mountRSS": 83140608,
+      "mountHeap": 13955432
+    },
+    "rawNearMS": {
+      "n": 48,
+      "mean": 17.304479562500017,
+      "p50": 16.497478999999657,
+      "p95": 24.519090000001597
+    },
+    "includingTogglesMS": {
+      "n": 48,
+      "mean": 17.310777708333262,
+      "p50": 16.501335000000836,
+      "p95": 24.521533000001
+    },
+    "instrumentedMS": {
+      "n": 48,
+      "mean": 17.615881791666652,
+      "p50": 16.602208000000246,
+      "p95": 25.03893699999935
+    }
+  },
+  "mask": {
+    "mode": "mask",
+    "stock": 52211,
+    "segment": 5011,
+    "active": [
+      {
+        "tag": "predicted",
+        "publicSample": 3100,
+        "publicForge": 7620,
+        "considered": 393,
+        "suppressed": 393,
+        "solveSample": 2707,
+        "solveForge": 7227
+      },
+      {
+        "tag": "close",
+        "publicSample": 3100,
+        "publicForge": 7620,
+        "considered": 393,
+        "suppressed": 393,
+        "solveSample": 2707,
+        "solveForge": 7227
+      },
+      {
+        "tag": "end",
+        "publicSample": 5001,
+        "publicForge": 11717,
+        "considered": 637,
+        "suppressed": 637,
+        "solveSample": 4364,
+        "solveForge": 11080
+      }
+    ],
+    "memoryBytes": {
+      "packed": 8006362,
+      "mountRSS": 87330816,
+      "mountHeap": 13958360
+    },
+    "rawNearMS": {
+      "n": 48,
+      "mean": 13.53030489583322,
+      "p50": 12.286420999999791,
+      "p95": 21.83089200000086
+    },
+    "includingTogglesMS": {
+      "n": 48,
+      "mean": 13.601487291666635,
+      "p50": 12.360023000000183,
+      "p95": 21.895049000000654
+    },
+    "instrumentedMS": {
+      "n": 48,
+      "mean": 13.737170750000095,
+      "p50": 12.4852920000003,
+      "p95": 22.02886099999978
+    }
+  },
+  "envelope": {
+    "n": 644,
+    "positiveBothAndClear": 644,
+    "eligible": 637,
+    "prediction": 0.0020000000949949026,
+    "boltGap": [
+      0.0013484843075275421,
+      0.0013514384627342224
+    ],
+    "plateGap": [
+      0.00034656189382076263,
+      0.0003535095602273941
+    ],
+    "data": "258e78ca0d272e98675f086b0243553967f76a22d410129aa766a465f24c6fa2"
+  },
+  "actors": [
+    {
+      "kind": "box",
+      "s": 364.88113845426574,
+      "gap": 0.00035,
+      "ccd": true,
+      "initialGapM": [
+        0.0003496091812849045,
+        0.001348237507045269
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 0,
+      "firstVelocityDifference": 0,
+      "firstRotationDifference": 0,
+      "firstAngularDifference": 0,
+      "manifolds": 12,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 32,
+      "positiveImpulses": 0,
+      "maxImpulse": 0,
+      "maxDeltaM": 0,
+      "maxDeltaMps": 0
+    },
+    {
+      "kind": "box",
+      "s": 382.86113845426576,
+      "gap": 0.008,
+      "ccd": true,
+      "initialGapM": [
+        0.00799974612891674,
+        0.008998554199934006
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 2,
+      "firstVelocityDifference": 2,
+      "firstRotationDifference": 2,
+      "firstAngularDifference": 2,
+      "manifolds": 8,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 28,
+      "positiveImpulses": 0,
+      "maxImpulse": 0,
+      "maxDeltaM": 0.0000247955322265625,
+      "maxDeltaMps": 0.0013857690712119112
+    },
+    {
+      "kind": "box",
+      "s": 409.7270843299852,
+      "gap": 0.00035,
+      "ccd": true,
+      "initialGapM": [
+        0.0003500562161207199,
+        0.0013499073684215546
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 1,
+      "firstVelocityDifference": 1,
+      "firstRotationDifference": 1,
+      "firstAngularDifference": 1,
+      "manifolds": 4,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 6,
+      "positiveImpulses": 0,
+      "maxImpulse": 0,
+      "maxDeltaM": 0.00003009745376216793,
+      "maxDeltaMps": 0.0009054884074907271
+    },
+    {
+      "kind": "box",
+      "s": 454.18607744181537,
+      "gap": 0.022,
+      "ccd": true,
+      "initialGapM": [
+        0.022000489756464958,
+        0.023000847548246384
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 2,
+      "firstVelocityDifference": 2,
+      "firstRotationDifference": 2,
+      "firstAngularDifference": 2,
+      "manifolds": 6,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 21,
+      "positiveImpulses": 2,
+      "maxImpulse": 0.07595967501401901,
+      "maxDeltaM": 0.013153792825600493,
+      "maxDeltaMps": 0.15655090282078948
+    },
+    {
+      "kind": "ball",
+      "s": 397.1211384542657,
+      "gap": 0.00035,
+      "ccd": false,
+      "initialGapM": [
+        0.00034833140671253204,
+        0.0013495124876499176
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 0,
+      "firstVelocityDifference": 0,
+      "firstRotationDifference": 0,
+      "firstAngularDifference": 0,
+      "manifolds": 6,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 6,
+      "positiveImpulses": 0,
+      "maxImpulse": 0,
+      "maxDeltaM": 0,
+      "maxDeltaMps": 0
+    },
+    {
+      "kind": "ball",
+      "s": 438.8670843299852,
+      "gap": 0.008,
+      "ccd": false,
+      "initialGapM": [
+        0.00799945555627346,
+        0.008999835699796677
+      ],
+      "firstContactDifference": 1,
+      "firstPositionDifference": 2,
+      "firstVelocityDifference": 2,
+      "firstRotationDifference": 2,
+      "firstAngularDifference": 2,
+      "manifolds": 6,
+      "maskedBoltManifolds": 0,
+      "solverContacts": 6,
+      "positiveImpulses": 5,
+      "maxImpulse": 0.0000072435805122950114,
+      "maxDeltaM": 0.00033976646832984563,
+      "maxDeltaMps": 0.0004711400818423435
+    }
+  ]
+}
