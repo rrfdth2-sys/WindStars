@@ -1,10 +1,12 @@
-# 风与群星 · 全图探索 R23.3
+# 风与群星 · 全图探索 R23.4
 
-[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.apk)　[Web 资源包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.zip)　[SHA-256](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/SHA256SUMS.txt)　[GitHub 回下载校验](logs/downloads-r23p3.txt)
+[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.apk)　[Web 资源包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.zip)　[SHA-256](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/SHA256SUMS.txt)　[GitHub 回下载校验](logs/downloads-r23p4.txt)
 
-Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.3」，版本 0.4.0-R23.3（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p3`。可与旧版演武场、全图 R23、R23.1、R23.2、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
+Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.4」，版本 0.4.0-R23.4（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p4`。可与旧版演武场、全图 R23、R23.1、R23.2、R23.3、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
 
 [R23.3 俯冲入湖实测](powered-r23p3.jpg) · [默认翼力 · 侧倾与滑翔实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/4fce4e0b218054060fed85d52d7153455c50c710/WindStars-Explore-R23.2-flight.mp4) · [空岛坠剑与矿厅收翼](altitude-r23p3.jpg) · [旧翼和新翼对照](flight-detail.jpg)
+
+[R23.4 游戏源码](https://github.com/rrfdth2-sys/WindStars/tree/2b2c972e32899cceed4a9e6bad33ab4ff50e6613) · [草原锁定与连击](barrel-r23p4.jpg) · [1.66 公里绕飞](tour.png) · [野外攀爬与暗河](field-r23p3.jpg)
 
 ## 在全图上试
 

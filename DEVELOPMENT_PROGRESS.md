@@ -895,3 +895,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 草原飞行 3 秒后，默认落点被滚动木桶占据。仅给「草原灵体」加东侧 1.25 米的备用位置，每个候选独立走相同的地面、胶囊、层级和存档恢复校验。若都受阻，保留原位置。未修改物件、飞行、战斗、碰撞或地图。
 - [修复前读数](checks/c03-liyue-r23/logs/arrival-cause-r23p3.txt)与[修复后视图](checks/c03-liyue-r23/barrel-r23p4.jpg)。桶坐标相同。站稳后能锁定、突进和接直刺。重新跑完[全部 16 个起点的 2,880 步](checks/c03-liyue-r23/logs/liftoff-r23p4.txt)，均能起飞、滑翔、收翼、落地且冷却仍生效。内容包与迁移检查通过。本地端口受限的存档测试已单独复跑，结果在 storage-r23p4.txt。
 - 恢复入口 tests/c03-field.mjs 的 BARREL 和 LIFTOFF 参数、tests/c03-apk-boot.mjs。继续核对离线包和实际逐点画面，未做安卓硬件验收。
+
+### C03 R23.4 · 全图包与回下载
+- 游戏提交 2b2c972，制品 92b2222。[Android 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.apk)和 [Web 包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.zip)已[从 GitHub 回下载验证](checks/c03-liyue-r23/logs/downloads-r23p4.txt)。新测试标识 art.windstars.explore.r23p4，临时签名，与原版和此前试验版并存。地图与存档格式保持原状，进度单独保存。
+- 已在 Chromium 模拟的本地资源来源进入风语草原。继续以 tests/c03-apk-boot.mjs 复查断网重载，LIFTOFF=1 检查逐点实景，tests/c03-field-network.mjs 检查同场跨层。Android 真机和实体手柄仍未验证。
