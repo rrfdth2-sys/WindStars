@@ -1,0 +1,85 @@
+diff --git a/src/sky.ts b/src/sky.ts
+index 282a8dd7cf2f56f33fc3a609d75f3c6669dba9ff..8def21b766661a6c27a49fd73d8954c1c94fc0f7 100644
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -7,6 +7,7 @@ import { waters } from "./cartography/water/map";
+ import { shoreMap } from "./render";
+ import * as T from "three";
+ import { sin, cos, clamp, PI } from "./land";
++import type { WaterScene } from "./world/yard-samples";
+ export const time = { value: 0 },
+   day = { value: 1 },
+   rain = { value: 0 };
+@@ -231,7 +232,11 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
+       sky.position.copy(mirror.position);
+       r.shadowMap.autoUpdate = false;
+       r.setRenderTarget(target);
+-      r.render(scene, mirror);
++      if (import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1" &&
++          import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_SUBMIT !== "1" &&
++          quality === 1 && (scene as WaterScene).__m03WaterDraw)
++        (scene as WaterScene).__m03WaterDraw!(r, mirror, target);
++      else r.render(scene, mirror);
+       r.setRenderTarget(null);
+       r.shadowMap.autoUpdate = true;
+       water.visible = true;
+diff --git a/src/world/yard-samples.ts b/src/world/yard-samples.ts
+index a768cc2e1a2516d9733f6783389ce9f64c71d0cd..ba995defde36ee5fda4273d3911727bfafe33fc3 100644
+--- a/src/world/yard-samples.ts
++++ b/src/world/yard-samples.ts
+@@ -1,8 +1,12 @@
+ import * as T from "three";
+ 
++export type WaterScene = T.Scene & {
++  __m03WaterDraw?: (r:T.WebGLRenderer, eye:T.PerspectiveCamera, target:T.WebGLRenderTarget)=>void;
++};
++
+ // Only private, stationary, uninstanced track boxes in the combined yard.
+ // No state is carried between frames. An omitted box cannot cover even
+-// one single-sample pixel centre in the actual main viewport.
++// one single-sample pixel centre in the active viewport.
+ export const useYardSamples = import.meta.env.VITE_WS_PRIVATE_P0_YARD_SAMPLES === "1" &&
+   import.meta.env.VITE_WS_M02_UNIFIED === "1" && import.meta.env.VITE_WS_M02_UNIFIED_YARD === "1" &&
+   import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+@@ -64,13 +68,13 @@ export function installYardSamples(scene:T.Scene,camera:T.PerspectiveCamera,rend
+   const version=pos.version,view=new T.Vector4(),mv=new T.Matrix4();
+   const hidden:T.Mesh[]=[];
+   const old=scene.onBeforeRender;
+-  let main=false,ok=true;
++  let main:boolean|T.WebGLRenderTarget=false,ok=true;
+   // A replacement WebGL context can choose different sampling.
+   renderer.domElement.addEventListener("webglcontextlost",()=>{ok=false;},{once:true});
+   scene.onBeforeRender=function(...args) {
+     old.apply(this,args);
+     const [r,,cam]=args;
+-    if(!main||!ok||r!==renderer||camera!==cam||r.getRenderTarget()!==null||r.xr.enabled||
++    if(!main||!ok||r!==renderer||camera!==cam||r.getRenderTarget()!==(import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1"&&main!==true?main:null)||r.xr.enabled||
+         scene.overrideMaterial||r.clippingPlanes.length||r.localClippingEnabled||yard.parent!==scene||
+         !yard.visible||pos.version!==version||g.getAttribute("position")!==pos||g.morphAttributes.position?.length)return;
+     renderer.getCurrentViewport(view);
+@@ -92,6 +96,25 @@ export function installYardSamples(scene:T.Scene,camera:T.PerspectiveCamera,rend
+       mesh.visible=false;
+     }
+   };
++  // Reproject the same stationary boxes for this single-sample mirror only.
++  // No primary camera mask, instance batch or prior frame is reused here.
++  if(import.meta.env.VITE_WS_PRIVATE_M03_WATER_SAMPLES === "1"){
++    const primary=camera;
++    (scene as WaterScene).__m03WaterDraw=(r,eye,target)=>{
++      if(main||!ok||r!==renderer||eye===primary||r.getRenderTarget()!==target||
++         target.samples!==0||target.scissorTest||target.width!==512||target.height!==320||
++         r.shadowMap.autoUpdate||r.shadowMap.needsUpdate){
++        r.render(scene,eye);return;
++      }
++      main=target;camera=eye;
++      try{r.render(scene,eye)}
++      finally{
++        main=false;camera=primary;
++        for(const mesh of hidden)mesh.visible=true;
++        hidden.length=0;
++      }
++    };
++  }
+   return function renderSampled(){
+     main=true;
+     try{if(priorRender)priorRender();else renderer.render(scene,camera);}
