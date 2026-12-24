@@ -1,0 +1,95 @@
+{
+  "packageDigest": "26b33bf6d49e63a65ec6a7366d24fec174cf86bd56b508af6a9cec0656665811",
+  "p0": "7ee4e106d897eaca7d7da8b48dea2b1641c50a6f",
+  "revision": "e47e9999281e6e4115305f9a882214ffbfaa4eee",
+  "priorWindows": "7aa66f157144bb2fc14abab77772d783e528b6baf1a3221e9b153d763d6c5963",
+  "stages": [
+    {
+      "label": "01-baseline",
+      "hash": "8a2dada7db24f68ef61866e44ae1e2a90f8b9c747456e790fc750e0b01f039eb"
+    },
+    {
+      "label": "02-surface",
+      "hash": "5856e5a3404fb9b92c77c709284e886b2db5ce5abe3ec827a4fa3a62496024c3"
+    },
+    {
+      "label": "03-points",
+      "hash": "b90777717d5f63e76f20a1a80266260421fa1e5bdfd82f5cffc872344e90bc46"
+    },
+    {
+      "label": "04-timing",
+      "hash": "258c93fa855cbae3d43adc8c27727aaee6a9627c0f1815fac271adbe51d9086e"
+    },
+    {
+      "label": "05-preload",
+      "hash": "0897efb8929228b278a59a4329f2cacf61702f18ab867f1ff007d751d2fdfab1"
+    },
+    {
+      "label": "06-crossing",
+      "hash": "1ad6e5933c0c2b2d261fe7abb4239dbec95fc575489402889884fe48f870ef43"
+    },
+    {
+      "label": "07-index",
+      "hash": "3bc0456bcab19d27dd872d1898ea81f01522a43dcfbca6b2e0822e32c2693720"
+    },
+    {
+      "label": "08-sealed",
+      "hash": "d8fff78fd7090afe36c8e3831cbfe2738a73d684c929f9707fc7bc8856b803f4"
+    },
+    {
+      "label": "09-meter",
+      "hash": "30249a1f2127d9a1520db3405646297c30399ea299fce64aa1733093a5eb6f9e"
+    },
+    {
+      "label": "10-ground",
+      "hash": "4602ea6ee096e7a354243af7ea0009ff96d2cfd4dfad5959a96971f9fb401c9e"
+    },
+    {
+      "label": "11-restore",
+      "hash": "56be942bc6dcbcee08ef394599e503ffb3d9a0571b6c8786f16ef212bf6135c8"
+    },
+    {
+      "label": "12-guards",
+      "hash": "1a51da6d9fa49db558ee861af7c8a4cbca6687c358f12eaf4bf086d0313b6216"
+    },
+    {
+      "label": "13-cover",
+      "hash": "13b44ac1eff84fa06f7e44e01a72401ea9584b769c6707785d861cfc6a90f19c"
+    },
+    {
+      "label": "14-samples",
+      "hash": "3bea2f596eb4b134ff39fed77994fad1fd70546ea008c85f90f16478882c4b51"
+    },
+    {
+      "label": "m03-render-batch",
+      "hash": "0828c8f35a35bd7f9e441269c61b3b0b1d2cf0ec4604d1f9acb2532e983c8e81"
+    },
+    {
+      "label": "m03-frame-matrices",
+      "hash": "47add88b8e51099dee70979066b0df17ee8e716dd53e0b260b4eec7843db999d"
+    }
+  ],
+  "entry": "tools/m02-unified-web.mjs",
+  "mirrorEnabled": false,
+  "runtimeAnchors": 30,
+  "p014": "15078723e057169de41aca473bf2e9b05d198acf0f41442ae28a85de4877ca20",
+  "windowsP014": "deccb6cbad36d0c099c87dd4b14de559b52faffd679bbefa535e24c2688ce3b2",
+  "windowsDigest": "09b819f07adf108025a361e2485ff458a4139bdf545b93b83341b1a07968a677",
+  "windowsParity": "HOLD",
+  "sourceDigest": "395fcf6774bc6e0b5642615329a68b5599d3624ec76d0421609a9fedd3c4ae11",
+  "inputs": 810,
+  "patch": {
+    "bytes": 4360,
+    "sha256": "443aa4de1d0ad223d1e4234de1ffadb203efe39f5826356611aaccc48dc44e40",
+    "before": {
+      "src/world/yard-samples.ts": "0b630292a3c72426c7a748d23fc42a55b607e1c5391a45d43307122c42125ec4",
+      "src/sky.ts": "97921797667b4e7628ec4745b6d13cc3d88c6d53d1b23ea8307e7e53f67864c3"
+    },
+    "after": {
+      "src/world/yard-samples.ts": "f071dc259402c9daf6681b89b9a4fd5efb464779c29588bf81aad446e8b5d53a",
+      "src/sky.ts": "893ae3456d25b4b9c9731b19122e4791531fd80db348ad85c1aa28fefd97d4e0"
+    },
+    "unchangedPinned": 808
+  },
+  "verification": "PASS"
+}
