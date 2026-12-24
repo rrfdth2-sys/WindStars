@@ -1,0 +1,369 @@
+{
+  "status": "HOLD",
+  "reason": "Mean underground walking FPS lower in one sequential hardware A/B. Keep opt-in only.",
+  "nativeYard": "PASS",
+  "hardwareEntry": "PASS",
+  "boardExit": "PASS",
+  "threeCrossings": "PASS",
+  "continuousMeadowGround": "HOLD",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "Q1 1280x720, renderScale 1, no adaptive, Edge 159.0.4402.78",
+  "noncodeSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+  "inventory": "[registered, enabled] from the single solver snapshot after interactions. Pre-boarding residual mask is separate.",
+  "walk": "Whole first keydown to last keyup intervals, including reversals. Inputs arrive between frames. Differences in elapsed time and distance remain.",
+  "clock": "60 Hz without step edits. Solver timing from native PhysicsPipeline.step, mask timed separately. Idle counters bracket the UI capture.",
+  "relativePercent": {
+    "idle": {
+      "fps": 4.74,
+      "p95ms": -0.13,
+      "nativeMsPerStep": -12.78
+    },
+    "walk": {
+      "fps": -7.1,
+      "p95ms": -9.59,
+      "nativeMsPerStep": -8.35
+    }
+  },
+  "reports": [
+    {
+      "mode": "civil",
+      "site": "tide",
+      "entryMs": 11384,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "first": {
+        "fixed": 24,
+        "res": [
+          1280,
+          720
+        ],
+        "pixels": 921600,
+        "error": 0,
+        "player": [
+          -90.0199966430664,
+          -25.57390151977539,
+          -198.24000549316406
+        ],
+        "nonempty": true,
+        "rgb": "87b610b9d41d2efff7eaa54c3ec389c22730f73ab49022a752b97f8bae1de498"
+      },
+      "idle": {
+        "fps": 21.412,
+        "n": 214,
+        "p95ms": 78.8,
+        "p50ms": 42.5,
+        "medianDraw": 164,
+        "medianTris": 838880,
+        "solverFrameP50ms": 16.8,
+        "steps": 666,
+        "nativeMsPerStep": 6.461,
+        "maskMsPerStep": 0.224
+      },
+      "walk": {
+        "fps": 12.581,
+        "p50ms": 78.7,
+        "p95ms": 120.9,
+        "intervals": 44,
+        "durationMs": 3497.3,
+        "steps": 205,
+        "nativeMsPerStep": 6.935,
+        "maskMsPerStep": 0.233,
+        "x": [
+          -90.771,
+          -89.253
+        ],
+        "y": [
+          -25.574,
+          -25.573
+        ],
+        "grounded": 63,
+        "sampled": 63,
+        "crossX0": 0,
+        "distance": 4.703,
+        "stepsDelta": 205,
+        "controllerRest": true
+      },
+      "preBoard": {
+        "forgeEnabled": 2395,
+        "nonForgeMasked": 6193,
+        "nonForgeRegistered": 14018
+      },
+      "stock": {
+        "world": [
+          28485,
+          10342
+        ],
+        "forge": [
+          14467,
+          2395
+        ],
+        "other": [
+          14018,
+          7947
+        ],
+        "fixedBoxes": [
+          5650,
+          4837
+        ],
+        "transferFixed": [
+          2549,
+          2480
+        ],
+        "solverMasked": 6066,
+        "solverStep": 1273
+      },
+      "guard": {
+        "oldKeys": 8,
+        "board": "ride",
+        "exit": "walk",
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ],
+        "route": false,
+        "closed": true,
+        "recoveredClosed": true,
+        "enabledAtEnd": 2395,
+        "solverRestored": 1297,
+        "solverBypassed": 0,
+        "steps": 1297,
+        "stepIndexes": 13,
+        "fullIndexes": 160,
+        "activeStepReads": 475343
+      },
+      "extendedWindow": {
+        "from": "post idle",
+        "to": "after walk plus settle",
+        "steps": 288,
+        "demand": 53,
+        "normalRay": 35,
+        "shape": 18,
+        "fixedBuilds": 0
+      }
+    },
+    {
+      "mode": "near",
+      "site": "tide",
+      "entryMs": 11993,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "first": {
+        "fixed": 25,
+        "res": [
+          1280,
+          720
+        ],
+        "pixels": 921600,
+        "error": 0,
+        "player": [
+          -90.0199966430664,
+          -25.57390151977539,
+          -198.24000549316406
+        ],
+        "nonempty": true,
+        "rgb": "bea990e7eb837627062c02a83c9379957eb889660b33df49a5be17fd04764aba"
+      },
+      "idle": {
+        "fps": 22.426,
+        "n": 224,
+        "p95ms": 78.7,
+        "p50ms": 42.4,
+        "medianDraw": 164,
+        "medianTris": 838880,
+        "solverFrameP50ms": 11.9,
+        "steps": 666,
+        "nativeMsPerStep": 5.635,
+        "maskMsPerStep": 0.248
+      },
+      "walk": {
+        "fps": 11.688,
+        "p50ms": 84.8,
+        "p95ms": 109.3,
+        "intervals": 43,
+        "durationMs": 3678.9,
+        "steps": 216,
+        "nativeMsPerStep": 6.356,
+        "maskMsPerStep": 0.284,
+        "x": [
+          -90.771,
+          -89.14
+        ],
+        "y": [
+          -25.574,
+          -25.574
+        ],
+        "grounded": 62,
+        "sampled": 62,
+        "crossX0": 0,
+        "distance": 4.932,
+        "stepsDelta": 216,
+        "controllerRest": true
+      },
+      "preBoard": {
+        "forgeEnabled": 2395,
+        "nonForgeMasked": 6144,
+        "nonForgeRegistered": 12734
+      },
+      "stock": {
+        "world": [
+          27201,
+          9107
+        ],
+        "forge": [
+          14467,
+          2395
+        ],
+        "other": [
+          12734,
+          6712
+        ],
+        "fixedBoxes": [
+          4366,
+          3602
+        ],
+        "transferFixed": [
+          1265,
+          1245
+        ],
+        "solverMasked": 6017,
+        "solverStep": 1270
+      },
+      "guard": {
+        "oldKeys": 8,
+        "board": "ride",
+        "exit": "walk",
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ],
+        "route": false,
+        "closed": true,
+        "recoveredClosed": true,
+        "enabledAtEnd": 2395,
+        "solverRestored": 1290,
+        "solverBypassed": 0,
+        "steps": 1290,
+        "stepIndexes": 13,
+        "fullIndexes": 176,
+        "activeStepReads": 466321
+      },
+      "extendedWindow": {
+        "from": "post idle",
+        "to": "after walk plus settle",
+        "steps": 296,
+        "demand": 61,
+        "normalRay": 44,
+        "shape": 17,
+        "fixedBuilds": 0
+      }
+    },
+    {
+      "mode": "near",
+      "site": "meadow",
+      "entryMs": 20816,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "first": {
+        "fixed": 24,
+        "res": [
+          1280,
+          720
+        ],
+        "pixels": 921600,
+        "error": 0,
+        "player": [
+          -0.00007939890201669186,
+          18.298149719238282,
+          114.99958801269531
+        ],
+        "nonempty": true,
+        "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+      },
+      "walk": {
+        "fps": 7.862,
+        "p50ms": 125.3,
+        "p95ms": 155.4,
+        "intervals": 62,
+        "durationMs": 7886.4,
+        "steps": 371,
+        "nativeMsPerStep": 6.868,
+        "maskMsPerStep": 0.222,
+        "x": [
+          -1.504,
+          1.184
+        ],
+        "y": [
+          18.214,
+          19.221
+        ],
+        "grounded": 64,
+        "sampled": 81,
+        "crossX0": 3,
+        "distance": 8.049,
+        "stepsDelta": 371,
+        "controllerRest": true
+      },
+      "preBoard": {
+        "forgeEnabled": 2395,
+        "nonForgeMasked": 6144,
+        "nonForgeRegistered": null
+      },
+      "stock": {
+        "world": [
+          27191,
+          8970
+        ],
+        "forge": [
+          14467,
+          2395
+        ],
+        "other": [
+          12724,
+          6575
+        ],
+        "fixedBoxes": [
+          4366,
+          3476
+        ],
+        "transferFixed": [
+          1265,
+          1245
+        ],
+        "solverMasked": 6144,
+        "solverStep": 630
+      },
+      "guard": {
+        "oldKeys": 8,
+        "board": null,
+        "exit": null,
+        "fallback": "",
+        "buffers": [
+          true,
+          true
+        ],
+        "route": false,
+        "closed": true,
+        "recoveredClosed": true,
+        "enabledAtEnd": 2395,
+        "solverRestored": 659,
+        "solverBypassed": 0,
+        "steps": 659,
+        "stepIndexes": 9,
+        "fullIndexes": 17,
+        "activeStepReads": 220175
+      },
+      "crossGroundedSteps": [
+        282,
+        378,
+        497
+      ]
+    }
+  ],
+  "notRun": [
+    "same-step pixel comparison",
+    "operating closed line",
+    "full route / manual lift / emergency stop",
+    "Android",
+    "private saves",
+    "long-session or repeated FPS"
+  ]
+}

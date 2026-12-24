@@ -1,0 +1,109 @@
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+index 82312c7..ee0d32d 100644
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -7,4 +7,5 @@ import type {RailLine,RailVec} from "./rail-line";
+ import {railFrame,railHeadTopM} from "./rail-volume";
+ import {mountRailTrack,type RailPart} from "./rail-fixed-track";
++import {yardSolids} from "./p0-yard-solids";
+ import {MINE_CART_PROFILE,SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
+ import {createM02PassengerPreview} from "./m02-passenger-preview";
+@@ -33,6 +34,11 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
+  const norm=(p:RailVec)=>new V(...p).normalize();
+  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
+- function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
++ function paint(id:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec,localVisual?:T.Group){
+    const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   return mesh;
++ }
++ function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group,solid?:RailPart){
++   const mesh=paint(id,color,p,q,size,localVisual);
++   if(solid){p=solid.position;q=solid.rotation;size=solid.size;}
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+    if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
+@@ -104,7 +110,21 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
+  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:r.id,gaugeM:1.06,maxGrade:.16,
+     switchM:0,homeM:0,routes:{main:base,siding:base}};
++ const fixedParts=import.meta.env.VITE_WS_PRIVATE_P0_NEAR==="1"&&
++   import.meta.env.VITE_WS_M02_UNIFIED==="1"&&import.meta.env.VITE_WS_M02_UNIFIED_YARD==="1"&&
++   import.meta.env.VITE_WS_PRIVATE_P0_FORGE_CIVIL==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++   externalTerrain&&closedOriginalShaftReceiverTrial&&r.id==="m02.ridge-tide.exchange"
++   ?[] as RailPart[]:undefined;
+  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
+-    place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
++    if(fixedParts)fixedParts.push(p);
++    else place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
+  },group);
++ if(fixedParts){
++   const plan=yardSolids(fixedParts);
++   fixedParts.forEach((p,i)=>{
++     const solid=plan[i];
++     if(solid)place(p.id,p.kind,p.color,p.position,p.rotation,p.size,undefined,undefined,solid);
++     else paint(p.id,p.color,p.position,p.rotation,p.size);
++   });
++ }
+  let receiverBuffer:R.Collider|undefined;
+  if(closedOriginalShaftReceiverTrial){
+diff --git a/src/cartography/p0-yard-solids.ts b/src/cartography/p0-yard-solids.ts
+new file mode 100644
+--- /dev/null
++++ b/src/cartography/p0-yard-solids.ts
+@@ -0,0 +1,58 @@
++// Private closed-receiver yard. Keep the emitter and its visible pieces intact.
++// Plan a collision-only substitution indexed by the original callback order.
++import * as T from "three";
++import type {RailPart} from "./rail-fixed-track";
++
++export function yardSolids(parts:readonly RailPart[]){
++ const result:(RailPart|null)[]=parts.slice();
++ const rows=new Map<string,number[]>();
++ const point=new T.Vector3();
++ let plate:RailPart|undefined;
++ for(let i=0;i<parts.length;i++){
++  const p=parts[i];
++  if(p.kind==="steel"||p.kind==="bed"){
++   // A stream has one section, material and rail hand. The three steel
++   // sections are consecutive on each hand, so pair by side within each
++   // source ID only after checking geometric continuity below.
++   const id=JSON.stringify([p.id,p.kind,p.color,p.size[1],p.size[2]]);
++   const run=rows.get(id)??[];run.push(i);rows.set(id,run);
++  }
++  if(p.kind==="tie"&&p.color===0x3e5155)plate=p;
++  else if(p.kind==="tie"&&p.color===0x948b70&&plate&&p.id===plate.id&&
++     Math.abs(p.rotation.dot(plate.rotation))>.999999999){
++   // Same owner, tag, solid material and filters. Never remove visible
++   // hardware, the supporting plate, or an exposed or unmatched bolt.
++   const a=point.copy(p.position).sub(plate.position).applyQuaternion(plate.rotation.clone().invert()).toArray();
++   if(a.every((x,k)=>Math.abs(x)+p.size[k]/2+.0005<=plate!.size[k]/2))result[i]=null;
++  }else plate=undefined;
++ }
++ const right=new T.Vector3(1,0,0);
++ for(const run of rows.values()){
++  const stride=parts[run[0]].kind==="steel"?2:1;
++  for(let hand=0;hand<stride;hand++){
++   // Retain the original first and last segment at every seam. Never
++   // bridge a gap, change the transverse profile or flatten a curve.
++   for(let i=hand+stride;i+stride<run.length;){
++    const a=parts[run[i]],inv=a.rotation.clone().invert();
++    let end=a.size[0]/2,j=i+stride;
++    for(;j+stride<run.length&&j<i+9*stride;j+=stride){
++     const b=parts[run[j]];
++     point.copy(b.position).sub(a.position).applyQuaternion(inv);
++     const low=point.x-b.size[0]/2,high=point.x+b.size[0]/2;
++     if(!(Math.abs(a.rotation.dot(b.rotation))>1-1e-12&&
++        Math.abs(point.y)<1e-6&&Math.abs(point.z)<1e-6&&
++        end-low>.001&&end-low<.012&&high>end&&high+a.size[0]/2<3.5))break;
++     end=high;
++    }
++    if(j>i+stride){
++     const len=end+a.size[0]/2;
++     const position=a.position.clone().addScaledVector(right.set(1,0,0).applyQuaternion(a.rotation),(len-a.size[0])/2);
++     result[run[i]]={...a,position,size:[len,a.size[1],a.size[2]]};
++     for(let k=i+stride;k<j;k+=stride)result[run[k]]=null;
++    }
++    i=j;
++   }
++  }
++ }
++ return result;
++}
