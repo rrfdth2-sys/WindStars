@@ -1,0 +1,106 @@
+{
+  "status": "HOLD",
+  "prior": "c003403579c8fa6caf286a001c5d2e769402f54615d169bffed7ed08e4c904a7",
+  "observation": "Prior assertion retained, no timestep omitted in the observed transition. No claim on later unsampled contacts.",
+  "guard": "19 !== 20",
+  "rows": [
+    {
+      "id": "remote-ray",
+      "measured": 19,
+      "velocity": {
+        "x": 2002.632568359375,
+        "y": -193.9451904296875,
+        "z": 531.24658203125
+      },
+      "ix": {
+        "steps": 19,
+        "deferred": 18,
+        "stepBuilds": 1,
+        "explicit": 15,
+        "demand": 1,
+        "reads": 1,
+        "maxChanges": 2,
+        "maxCells": 13,
+        "maxAge": 16,
+        "interior": 0,
+        "why": {
+          "castRay": 1,
+          "edit": 1
+        },
+        "age": 0
+      },
+      "state": {
+        "total": 52211,
+        "cells": 567,
+        "active": 17534,
+        "pinned": 2339,
+        "live": 187,
+        "steps": 19,
+        "queries": 16,
+        "controllers": 1,
+        "changes": 138,
+        "updates": 8,
+        "fallback": "",
+        "last": "direct-handle",
+        "scans": 40,
+        "nearby": 60,
+        "predicted": 51,
+        "fullIndexes": 17,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "live": 17534
+    },
+    {
+      "id": "remote-approach",
+      "measured": 20,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "ix": {
+        "steps": 19,
+        "deferred": 18,
+        "stepBuilds": 1,
+        "explicit": 15,
+        "demand": 1,
+        "reads": 1,
+        "maxChanges": 2,
+        "maxCells": 13,
+        "maxAge": 16,
+        "interior": 0,
+        "why": {
+          "castRay": 1,
+          "edit": 1
+        },
+        "age": 0
+      },
+      "state": {
+        "total": 52211,
+        "cells": 567,
+        "active": 52211,
+        "pinned": 2339,
+        "live": 567,
+        "steps": 20,
+        "queries": 16,
+        "controllers": 1,
+        "changes": 518,
+        "updates": 9,
+        "fallback": "",
+        "last": "swept-body",
+        "scans": 42,
+        "nearby": 60,
+        "predicted": 431,
+        "fullIndexes": 17,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "live": 52211
+    }
+  ]
+}

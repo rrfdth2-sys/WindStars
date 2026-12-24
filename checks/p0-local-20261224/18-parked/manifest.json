@@ -1,0 +1,67 @@
+{
+  "stage": "18-parked",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore",
+    "12-guards",
+    "13-cover",
+    "14-samples",
+    "15-fine",
+    "16-local",
+    "17-solver"
+  ],
+  "source": {
+    "src/cartography/m02-transfer-native-fixture.ts": {
+      "before": "aedce9b5516457eb5de246e8605e77fb35acb81b55ab5f7886a321f878ae7e1f",
+      "after": "c67ddd84ffa134ac1ba9efff7765fdaa1bcbac7bcec6df6bab15e77decb746bf"
+    },
+    "src/world/parked-occupancy.ts": {
+      "before": null,
+      "after": "3dbc086016d124fcfc05c36fb7a4d5a07e8c01346dce78cd2a5a9a6612c6a148"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "c72644b4dd8f47af6a3b516214f3b9753d1f7ee4121ac1f117106dbdd4285376",
+      "after": "17bff535ab81163266348f3fae476471864337fba27ead2fcbd57ff86c3dd320"
+    },
+    "tests/p0-build.mjs": {
+      "before": "7aae8f1fc783060650845008a1a7a4deab311cb0718a4d4c1773727326e9e530",
+      "after": "40639411e8f7b5562fc10af66cb2ea74617e9fc1aa8af37b9ca7084a04de3f75"
+    },
+    "tests/p0-leap.mjs": {
+      "before": null,
+      "after": "591802b3ae15d929c26652d0300bb8e707b38ea380caf4e5917a8017a3e00875"
+    },
+    "tests/p0-memo-native.mjs": {
+      "before": null,
+      "after": "abedcd4cda49328361dde277168a4c197eca06e924d618721453eaaed9b00674"
+    },
+    "tests/p0-sim-compare.mjs": {
+      "before": null,
+      "after": "878bcecf0cd11a3c62666294f13ecf99cf4345406b5cb149e2eec0336e5905d8"
+    },
+    "tests/p0-sim.mjs": {
+      "before": null,
+      "after": "abd3cbadce6355353f2bfe8b5b72a3466aa17605b4507308696f3527e1eb8caf"
+    },
+    "tests/p0-timing.mjs": {
+      "before": "8a6af3bf7066a051679a65738f7813c6c35baa9d481002b9b6b9dc6a4e265936",
+      "after": "63ecebd056a3e7c4836f0ccd9fcfbd2e724984063babd23ff477ccafcb885eb3"
+    },
+    "tests/p0-web.mjs": {
+      "before": "122b2605f6250e32d2062fb065a82aae7bf45c66f14e63be281aa4356f3d4048",
+      "after": "4315e8e7dd54106100ab9bfbdd2fc0a9db38b446c90d5ce91c9a0d4f2f39c110"
+    }
+  },
+  "patchSHA256": "50365924ab3e3b34bb85ec52d80d5d94e3b090c6ed3a0dcc8a30334160132c91",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
