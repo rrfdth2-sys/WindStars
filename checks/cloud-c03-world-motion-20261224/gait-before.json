@@ -1,0 +1,865 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "1edc107c6ec890a4d3e5319d51144c775ef5d339ff065020c8f36891df9d8bef",
+  "entry": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "game": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "gait",
+  "tests": "665fab46b34aa11d828c6f48983477aebe567ad8a73373c6e2f86786903d4d2c",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "gait / 0.135 radius, 90 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.135,
+        "angle": 90,
+        "sprint": false,
+        "speed": 0.03553,
+        "travel": 0.295163,
+        "tick49deg": 90,
+        "endDegrees": 90,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 450,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          0
+        ],
+        "stanceTicks": [
+          449,
+          449
+        ],
+        "stanceMeanM": 0.000414,
+        "peakHorizontalStepM": 0.178267,
+        "startPeakM": 0.002622,
+        "stopPeakM": 0.000048,
+        "bothOver6cm": 1,
+        "lift": [
+          0,
+          0
+        ],
+        "knees": [
+          -0.162173,
+          0.040343
+        ],
+        "clipWeightError": 0,
+        "afterReleaseM": 0,
+        "path": "721919f95e848483517425d4e51aca89962a205862127ee97ccd329ed5a9d092"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'facing',\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.15 radius, 0 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.15,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.071482,
+        "travel": 0.599735,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 450,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          0
+        ],
+        "stanceTicks": [
+          24,
+          449
+        ],
+        "stanceMeanM": 0.001148,
+        "peakHorizontalStepM": 0.178412,
+        "startPeakM": 0.002571,
+        "stopPeakM": 0.000017,
+        "bothOver6cm": 0,
+        "lift": [
+          0.177666,
+          0
+        ],
+        "knees": [
+          -0.188029,
+          0.040343
+        ],
+        "clipWeightError": 0,
+        "afterReleaseM": 0.000009,
+        "path": "6f411d0b18a80614be2814059140dd566d1ac6f6bb97cea8bcfffdcdfb92e467"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.18 radius, 90 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.18,
+        "angle": 90,
+        "sprint": false,
+        "speed": 0.144657,
+        "travel": 0.827635,
+        "tick49deg": 90,
+        "endDegrees": 90,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          1
+        ],
+        "stanceTicks": [
+          110,
+          206
+        ],
+        "stanceMeanM": 0.002315,
+        "peakHorizontalStepM": 0.180303,
+        "startPeakM": 0.002826,
+        "stopPeakM": 0.000097,
+        "bothOver6cm": 0,
+        "lift": [
+          0.181043,
+          0.177294
+        ],
+        "knees": [
+          -0.183452,
+          0.040343
+        ],
+        "clipWeightError": 0.000013,
+        "afterReleaseM": 0.000001,
+        "path": "e316bdbfeb8c4bda8427450b0d83fed2713d9b84bd31f22112340da4485c1e53"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'facing',\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.18 radius, -90 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.18,
+        "angle": -90,
+        "sprint": false,
+        "speed": 0.144657,
+        "travel": 0.828146,
+        "tick49deg": 90,
+        "endDegrees": 90,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          1
+        ],
+        "stanceTicks": [
+          111,
+          206
+        ],
+        "stanceMeanM": 0.002296,
+        "peakHorizontalStepM": 0.180525,
+        "startPeakM": 0.002812,
+        "stopPeakM": 0.000119,
+        "bothOver6cm": 3,
+        "lift": [
+          0.178151,
+          0.179494
+        ],
+        "knees": [
+          -0.175815,
+          0.040343
+        ],
+        "clipWeightError": 0.000013,
+        "afterReleaseM": 0,
+        "path": "5ce4d751fc45895de4f6d447a6a93d17d9be579f4abdd2de49c9960b519cbd77"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'facing',\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.18 radius, 180 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.18,
+        "angle": 180,
+        "sprint": false,
+        "speed": 0.144657,
+        "travel": 0.832106,
+        "tick49deg": 180,
+        "endDegrees": 180,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          1
+        ],
+        "stanceTicks": [
+          111,
+          205
+        ],
+        "stanceMeanM": 0.002297,
+        "peakHorizontalStepM": 0.18073,
+        "startPeakM": 0.002598,
+        "stopPeakM": 0.00009,
+        "bothOver6cm": 0,
+        "lift": [
+          0.175465,
+          0.175181
+        ],
+        "knees": [
+          -0.18248,
+          0.040343
+        ],
+        "clipWeightError": 0.000013,
+        "afterReleaseM": 0,
+        "path": "9766b8ced8969531da50cc3b9d53f6343cc50b552b28094ab678a82e4b908625"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'facing',\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.18 radius, 0 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.18,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.144657,
+        "travel": 0.833176,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          1
+        ],
+        "stanceTicks": [
+          112,
+          205
+        ],
+        "stanceMeanM": 0.002283,
+        "peakHorizontalStepM": 0.207613,
+        "startPeakM": 0.002572,
+        "stopPeakM": 0.000103,
+        "bothOver6cm": 0,
+        "lift": [
+          0.184753,
+          0.181935
+        ],
+        "knees": [
+          -0.215759,
+          0.040343
+        ],
+        "clipWeightError": 0.000013,
+        "afterReleaseM": 0,
+        "path": "1f298e60baaca435f6279ab120df57deece124bcfc9e9c1a92f7022d91579fba"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.2 radius, 45 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.2,
+        "angle": 45,
+        "sprint": false,
+        "speed": 0.19438,
+        "travel": 1.118513,
+        "tick49deg": 45,
+        "endDegrees": 45,
+        "pose": "idle",
+        "names": [
+          "idle"
+        ],
+        "walkingTicks": 0,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 0,
+        "swings": [
+          0,
+          1
+        ],
+        "stanceTicks": [
+          172,
+          140
+        ],
+        "stanceMeanM": 0.002926,
+        "peakHorizontalStepM": 0.215755,
+        "startPeakM": 0.003781,
+        "stopPeakM": 0.178586,
+        "bothOver6cm": 0,
+        "lift": [
+          0.187319,
+          0.184706
+        ],
+        "knees": [
+          -0.212524,
+          0.040343
+        ],
+        "clipWeightError": 0.000003,
+        "afterReleaseM": 0.000001,
+        "path": "5dade9b26e1bd35de2b0f761beb363b737475d013d889c878131c041c1b83747"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'facing',\n+   'gait',\n+   'alternating swing',\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.22 radius, 0 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.22,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.244855,
+        "travel": 1.405938,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 300,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 1,
+        "swings": [
+          1,
+          1
+        ],
+        "stanceTicks": [
+          147,
+          172
+        ],
+        "stanceMeanM": 0.002882,
+        "peakHorizontalStepM": 0.179827,
+        "startPeakM": 0.180305,
+        "stopPeakM": 0.043214,
+        "bothOver6cm": 0,
+        "lift": [
+          0.173903,
+          0.173942
+        ],
+        "knees": [
+          -0.268753,
+          0.040343
+        ],
+        "clipWeightError": 0.000002,
+        "afterReleaseM": 0.000003,
+        "path": "f78dbfeaf99f27a2932e745f9bfa3b4f1b05bcc801b1e3e9c15f5d07ab433e4e"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.25 radius, 0 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.25,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.321978,
+        "travel": 1.848968,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 300,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 1,
+        "swings": [
+          1,
+          2
+        ],
+        "stanceTicks": [
+          139,
+          184
+        ],
+        "stanceMeanM": 0.003495,
+        "peakHorizontalStepM": 0.179583,
+        "startPeakM": 0.181847,
+        "stopPeakM": 0.01227,
+        "bothOver6cm": 0,
+        "lift": [
+          0.179537,
+          0.179661
+        ],
+        "knees": [
+          -0.354438,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0,
+        "path": "bb16623b21a8acd0121696f18c2aa804782a3d2265ed6c356250b3708066977a"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.28 radius, 90 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.28,
+        "angle": 90,
+        "sprint": false,
+        "speed": 0.400793,
+        "travel": 2.294368,
+        "tick49deg": 0.001097,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 300,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 1,
+        "swings": [
+          1,
+          2
+        ],
+        "stanceTicks": [
+          174,
+          143
+        ],
+        "stanceMeanM": 0.004102,
+        "peakHorizontalStepM": 0.182133,
+        "startPeakM": 0.183682,
+        "stopPeakM": 0.079543,
+        "bothOver6cm": 0,
+        "lift": [
+          0.186398,
+          0.186541
+        ],
+        "knees": [
+          -0.429459,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0.000002,
+        "path": "38785223422d93efe6b79db0010ef56e9da826909f8762b62f22b20b70dbf03a"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.3 radius, 0 degrees",
+      "ok": false,
+      "result": {
+        "r": 0.3,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.454277,
+        "travel": 2.608595,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 300,
+        "measuredTicks": 300,
+        "loss": [],
+        "cycles": 2,
+        "swings": [
+          2,
+          2
+        ],
+        "stanceTicks": [
+          169,
+          152
+        ],
+        "stanceMeanM": 0.004067,
+        "peakHorizontalStepM": 0.183819,
+        "startPeakM": 0.181,
+        "stopPeakM": 0.022912,
+        "bothOver6cm": 0,
+        "lift": [
+          0.191245,
+          0.191964
+        ],
+        "knees": [
+          -0.474956,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0.000001,
+        "path": "edfdebaa70afa2e29b9d3dfad97c6c154a426957de523f17e01e0936f0795e43"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'foot jump'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / 0.36 radius, 0 degrees",
+      "ok": true,
+      "result": {
+        "r": 0.36,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.61924,
+        "travel": 1.758525,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 126,
+        "measuredTicks": 126,
+        "loss": [],
+        "cycles": 1,
+        "swings": [
+          1,
+          1
+        ],
+        "stanceTicks": [
+          65,
+          68
+        ],
+        "stanceMeanM": 0.002824,
+        "peakHorizontalStepM": 0.179166,
+        "startPeakM": 0.181872,
+        "stopPeakM": 0.079087,
+        "bothOver6cm": 0,
+        "lift": [
+          0.209602,
+          0.208926
+        ],
+        "knees": [
+          -0.596672,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0,
+        "path": "d3a564706db88499c84841942b5f1dfa60984948698b58cbf3b5b1a192e24392"
+      }
+    },
+    {
+      "name": "gait / 0.45 radius, 0 degrees",
+      "ok": true,
+      "result": {
+        "r": 0.45,
+        "angle": 0,
+        "sprint": false,
+        "speed": 0.879375,
+        "travel": 2.500375,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 126,
+        "measuredTicks": 126,
+        "loss": [],
+        "cycles": 1,
+        "swings": [
+          1,
+          2
+        ],
+        "stanceTicks": [
+          81,
+          51
+        ],
+        "stanceMeanM": 0.000362,
+        "peakHorizontalStepM": 0.12515,
+        "startPeakM": 0.180651,
+        "stopPeakM": 0.179346,
+        "bothOver6cm": 0,
+        "lift": [
+          0.235806,
+          0.237903
+        ],
+        "knees": [
+          -0.763467,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0,
+        "path": "c1947a29cb685332790fd485a22c55794fb8dc9bcd5e4fafeaead496fbc0da66"
+      }
+    },
+    {
+      "name": "gait / 0.56 radius, 0 degrees",
+      "ok": true,
+      "result": {
+        "r": 0.56,
+        "angle": 0,
+        "sprint": false,
+        "speed": 1.218,
+        "travel": 3.460664,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 126,
+        "measuredTicks": 126,
+        "loss": [],
+        "cycles": 2,
+        "swings": [
+          2,
+          1
+        ],
+        "stanceTicks": [
+          59,
+          60
+        ],
+        "stanceMeanM": 0.000069,
+        "peakHorizontalStepM": 0.078816,
+        "startPeakM": 0.184089,
+        "stopPeakM": 0.185225,
+        "bothOver6cm": 0,
+        "lift": [
+          0.257784,
+          0.259988
+        ],
+        "knees": [
+          -0.86625,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0.000002,
+        "path": "7c235769207cc0abf84d5422910fdad67fb12ab0b2efc7e7dea5959b080d3627"
+      }
+    },
+    {
+      "name": "gait / 0.7 radius, 0 degrees",
+      "ok": true,
+      "result": {
+        "r": 0.7,
+        "angle": 0,
+        "sprint": false,
+        "speed": 1.744377,
+        "travel": 4.94216,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "walk",
+        "names": [
+          "walk"
+        ],
+        "walkingTicks": 126,
+        "measuredTicks": 126,
+        "loss": [],
+        "cycles": 2,
+        "swings": [
+          3,
+          2
+        ],
+        "stanceTicks": [
+          55,
+          48
+        ],
+        "stanceMeanM": 0.000099,
+        "peakHorizontalStepM": 0.086678,
+        "startPeakM": 0.19697,
+        "stopPeakM": 0.220907,
+        "bothOver6cm": 0,
+        "lift": [
+          0.265302,
+          0.266513
+        ],
+        "knees": [
+          -0.903541,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0.000011,
+        "path": "777b03f87bbf8c5b4c2241647e2575d687e8b80ab7fcdecefc98bef93d709692"
+      }
+    },
+    {
+      "name": "gait / 1 radius, 0 degrees",
+      "ok": true,
+      "result": {
+        "r": 1,
+        "angle": 0,
+        "sprint": false,
+        "speed": 4.62,
+        "travel": 13.073823,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "run",
+        "names": [
+          "run"
+        ],
+        "walkingTicks": 126,
+        "measuredTicks": 126,
+        "loss": [],
+        "cycles": 3,
+        "swings": [
+          4,
+          3
+        ],
+        "stanceTicks": [
+          34,
+          24
+        ],
+        "stanceMeanM": 0.012194,
+        "peakHorizontalStepM": 0.154019,
+        "startPeakM": 0.165121,
+        "stopPeakM": 0.196413,
+        "bothOver6cm": 25,
+        "lift": [
+          0.420993,
+          0.42256
+        ],
+        "knees": [
+          -1.622502,
+          0.040343
+        ],
+        "clipWeightError": 0.000001,
+        "afterReleaseM": 0.000162,
+        "path": "04b2e96c77528c47a67fa52bdf5f8b76376481301bd40eded2505172fa9c663e"
+      }
+    },
+    {
+      "name": "gait / 1 radius, 0 degrees, sprint",
+      "ok": false,
+      "result": {
+        "r": 1,
+        "angle": 0,
+        "sprint": true,
+        "speed": 8.62,
+        "travel": 24.33176,
+        "tick49deg": 0,
+        "endDegrees": 0,
+        "pose": "sprint",
+        "names": [
+          "sprint",
+          "air",
+          "sprint",
+          "air",
+          "sprint"
+        ],
+        "walkingTicks": 122,
+        "measuredTicks": 126,
+        "loss": [
+          [
+            65,
+            0.050613,
+            -0.1635,
+            "air"
+          ],
+          [
+            151,
+            0.065834,
+            -0.1635,
+            "air"
+          ],
+          [
+            152,
+            0.060387,
+            -0.327,
+            "air"
+          ],
+          [
+            153,
+            0.052208,
+            -0.4905,
+            "air"
+          ]
+        ],
+        "cycles": 5,
+        "swings": [
+          4,
+          4
+        ],
+        "stanceTicks": [
+          16,
+          18
+        ],
+        "stanceMeanM": 0.021645,
+        "peakHorizontalStepM": 0.586854,
+        "startPeakM": 0.229431,
+        "stopPeakM": 0.194534,
+        "bothOver6cm": 85,
+        "lift": [
+          0.478448,
+          0.481322
+        ],
+        "knees": [
+          -1.77422,
+          0.040343
+        ],
+        "clipWeightError": 0.000841,
+        "afterReleaseM": 0.000001,
+        "path": "7b8d4416e2452a0073174dc87c0206ea37e8ea8993f162c2d24556e113487bcc"
+      },
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'support',\n+   'gait'\n+ ]\n- []\n"
+    },
+    {
+      "name": "gait / dead zone leaves pose and direction alone",
+      "ok": true,
+      "result": {
+        "residualM": 0,
+        "phase": 0
+      }
+    },
+    {
+      "name": "gait / small input reverses and releases while grounded",
+      "ok": false,
+      "result": {
+        "velocityReversed": 3,
+        "within5deg": 0,
+        "peakFootDelta": 0.179764,
+        "post": "idle"
+      },
+      "failure": "The expression evaluated to a falsy value:\n\n  assert(backward > 0 && backward <= 5 && turn > 0 && turn <= 30)\n"
+    },
+    {
+      "name": "gait / wall prevents a cosmetic step in place",
+      "ok": true,
+      "result": {
+        "settledDistanceM": 0,
+        "pose": "idle",
+        "phaseAdvanced": 0,
+        "turn": 0
+      }
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 7,
+  "total": 20
+}

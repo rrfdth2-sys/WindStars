@@ -78,3 +78,31 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" contact > contact.jso
 ```sh
 node tests/c03-world-motion/yard.mjs "$R8_SOURCE" "$R8_WEB" "$DISTRICTS_JSON" "$FLORA_JSON" "$SYNTHETIC_YARD_SAVE"
 ```
+
+## 阶段五　低速转向和抬脚
+
+[低速差分](short-walk.patch)只涉及 game.ts 和 animation 下的 motion.ts、ground.ts。原摇杆曲线已允许角色以 0.0355 m/s 移动，面向、步幅和落脚逻辑却分别按不同门槛工作。双脚长期固定会在超出 18 cm 后跳到新锚点。修复使用已完成的支撑面相对位移确认主动缓走，让步幅与步频使用相同的距离。抬脚从上一接触点起步，中途松开时沿用最新脚位。保留原速度、死区、重力、物理限值、装备、动作文件和铁路接口。
+
+[输入补丁后的对照](gait-before.json)和[再叠加低速修复](gait-after.json)使用同一脚本。**7/20 提升至 19/20，整组仍为 HOLD**。17 段定向行走的逐步位置、速度、空中和支撑标记散列完全一致。下面的峰值为左右脚骨在相邻 60 Hz 帧之间的最大水平位移，包含正常摆腿。起步前 48 步、持续运动、松手后 40 步分别测量，不等于鞋底滑动距离。
+
+|输入场景|对照|低速修复|
+|---|---|---|
+|半径 0.18 向右，持续移动|面向误差 90°，idle，脚骨峰值 180.303 mm|第 49 步误差 0.007233°，walk，峰值 19.297 mm|
+|半径 0.18 反推|第 3 步速度反向，90 步内仍未转到 5° 以内，峰值 179.764 mm|速度反向时刻不变，第 27 步进入 5°，峰值 22.714 mm|
+|半径 0.20 斜推后松手|停步峰值 178.586 mm|停步峰值 0.219 mm|
+|半径 0.25 向前后松手|停步峰值 12.270 mm|停步峰值 0.300 mm|
+|满推冲刺|第 65、151–153 步短暂失去接地|相同四步。合成平面上最高相对抬升约 6.6 cm，保留失败|
+
+慢步检查包含方向、步态、双脚交替、膝角、动画权重和松手停稳。0.5 m/s 以下持续缓走的单步水平位移检查线设为 6 cm，触地均值沿用项目 c03 的 2.6 cm 检查线。冲刺的接地异常已独立标记，未用延迟、强制接地或隐藏空中动作来绕过。尚无实机画面与操控评价。
+
+干净副本依次应用 input-ownership.patch 和 short-walk.patch，先检查再应用。命令中的 R8_WEB 仍指向原 95 文件基准。回退按相反顺序执行。
+
+```sh
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/short-walk.patch"
+git -C "$R8_SOURCE" apply --check "$PATCH"
+git -C "$R8_SOURCE" apply "$PATCH"
+git -C "$R8_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" gait > gait-after.json
+```
+
+[复核回执](walk-proof.json)记录两份差分的独立应用、tsc、既有 23 项、核心 42 项与伤害对照 25 项。核心仅两处半径观测从 idle 变为 walk，其他观测相同。

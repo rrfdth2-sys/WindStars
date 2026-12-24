@@ -1,0 +1,61 @@
+{
+  "scope": "R8 native source fixtures. Movement, animation and input. No browser or hardware.",
+  "patches": [
+    "input-ownership.patch",
+    "short-walk.patch"
+  ],
+  "shortWalkPatch": "3ad6751ca83c0e850cd367cc5d9ed2e9dd4004070789b6fffb0d61fb8d578036",
+  "cleanApply": true,
+  "reverseCheck": true,
+  "sourceDiffAfterApply": [],
+  "tscNoEmit": 0,
+  "legacyMath": [
+    19,
+    2,
+    2
+  ],
+  "before": "1edc107c6ec890a4d3e5319d51144c775ef5d339ff065020c8f36891df9d8bef",
+  "after": "25e870ec2ea0dbb9a4575e18158627e031467756a2587948f066a795cb62a983",
+  "entry": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "stepsMatching": 17,
+  "core": {
+    "pass": 42,
+    "total": 42,
+    "tests": "e77d9ac6d347631d762fb957d7b45301132b3f848c49b14a6d8e617966d8a07b",
+    "changed": [
+      "touch / radial response and micro movement"
+    ],
+    "readback": [
+      {
+        "r": 0.135,
+        "x": 0.012689,
+        "dx": 0.020077,
+        "speed": 0.035528,
+        "anim": "walk"
+      },
+      {
+        "r": 0.18,
+        "x": 0.051663,
+        "dx": 0.083127,
+        "speed": 0.144651,
+        "anim": "walk"
+      }
+    ]
+  },
+  "contact": {
+    "pass": 25,
+    "total": 25,
+    "tests": "9913bfb70865a22f62eec38cf6085e79750ab185d91f2ed2b3b3240fb5e80ae2",
+    "changed": []
+  },
+  "gait": {
+    "before": 7,
+    "after": 19,
+    "total": 20,
+    "hold": [
+      "gait / 1 radius, 0 degrees, sprint"
+    ]
+  }
+}

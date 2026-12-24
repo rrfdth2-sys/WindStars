@@ -1,0 +1,151 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -1044,9 +1044,14 @@
+       else if(old<.13&&sp>.13)this.play("start",.135);
+       else if(old>1&&stride===0)this.play("brake",.225);
+     }
++    // Slow, deliberate footsteps can cover real ground below the old
++    // idle threshold. Require progress in the intended direction, measured
++    // in the support frame. Neither a moving deck nor a blocked stick turns us.
++    const shortWalk = foot && this.phys.grounded && sp < 0.21 &&
++      this.left <= 0 && this.hold < 0 && stride > 0 &&
++      this.phys.relative.x * dir.x + this.phys.relative.z * dir.z > 0;
+     if (
+-      sp > 0.15 &&
+-      stride > 0.07 &&
++      (shortWalk || (sp > 0.15 && stride > 0.07)) &&
+       (!swordAction.test(this.action) || this.left <= 0)
+     ) {
+       let a = Math.atan2(-v.x, -v.z) - this.yaw;
+@@ -1069,7 +1074,7 @@
+                     ? v.y < -1.3
+                       ? "fall"
+                       : "air"
+-                    : sp < 0.21
++                    : sp < 0.21 && !shortWalk
+                       ? "idle"
+                       : sp < 2.63
+                         ? "walk"
+--- a/src/animation/motion.ts
++++ b/src/animation/motion.ts
+@@ -11,6 +11,7 @@
+   slope = 0;
+   phase = 0;
+   span = 1.32;
++  shortStep = false;
+   contact = 0.52;
+   vertical = 0;
+   impact = 0;
+@@ -114,11 +115,18 @@
+       !grounded && (action === "air" || action === "fall") && this.speed > 0.5
+         ? Math.sin((Math.PI * this.climbRelease) / 0.34)
+         : 0;
++    this.shortStep = grounded && (action === "walk" || action === "start") &&
++      speed > 0 && speed < 1.2;
+     if (!grounded) return;
+     // Limit the distance a planted leg must reach. Fast gaits have an
+     // unsupported flight interval instead of stretching the planted leg.
+     this.span = clamp(1.03 + 0.36 * speed, 1.12, 3.96);
+     this.contact = Math.min(0.54, 0.72 / this.span);
+-    if (speed > 0.065) this.phase = (this.phase + distance / this.span) % 1;
++    // Shorten the step itself as the gait fades. The square root of
++    // smoothstep is linear near rest and reaches the ordinary stride with
++    // zero slope. Phase and the planted ankle now use the same distance.
++    if (this.shortStep) this.span *= Math.sqrt(MathUtils.smoothstep(speed, 0, 1.2));
++    if (this.shortStep || speed > 0.065)
++      this.phase = (this.phase + distance / this.span) % 1;
+   }
+ }
+--- a/src/animation/ground.ts
++++ b/src/animation/ground.ts
+@@ -12,6 +12,7 @@
+   private counter = new Quaternion();
+   private alignment = new Quaternion();
+   private pins = new Map<number, Vector3>();
++  private departures = new Map<number, Vector3>();
+   private support?: Physics["support"];
+   private sink = 0;
+   private travel = 0;
+@@ -91,7 +92,10 @@
+     const base = root.position,
+       yaw = root.rotation.y + pose.spin;
+     const deck = phys.support;
+-    if (deck !== this.support || !active) this.pins.clear();
++    if (deck !== this.support || !active) {
++      this.pins.clear();
++      this.departures.clear();
++    }
+     this.support = deck;
+     // All current vehicles translate without deck rotation. Use the same
+     // interpolation as Carrier.draw, including a vertical elevator journey.
+@@ -331,9 +335,11 @@
+     const floor = (p: Vector3) =>
+       deck ? this.offset.y : phys.surface(p.x, base.y, p.z);
+     let lowest = 0;
++    const short = gait && m.shortStep;
++    const resting = gait && action === "idle";
+     const feet = sides.map((s) => {
+       const u = (m.phase + (s < 0 ? 0.5 : 0)) % 1;
+-      const planted = u < m.contact || move < 0.09;
++      const planted = resting || u < m.contact || (!short && move < 0.09);
+       const swing = clamp((u - m.contact) / (1 - m.contact));
+       const reach = m.span * m.contact * 0.5;
+       let along = planted ? reach - m.span * u : reach * (2 * ease(swing) - 1);
+@@ -358,7 +364,8 @@
+           right,
+           rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake),
+         )
+-        .addScaledVector(forward, along * move);
++        // The distance clock has already shortened a small step.
++        .addScaledVector(forward, short ? along : along * move);
+       if (cutting) {
+         // Bring the support ankle to the spin axis. Sweep the free foot
+         // clear of the ground, then plant it before the strike.
+@@ -370,13 +377,32 @@
+         point.addScaledVector(forward, s * pose.step * 0.155);
+         point.addScaledVector(right, s * 0.055 * pose.weight);
+       }
+-      if (!planted || combat) this.pins.delete(s);
+-      else {
+-        let pin = this.pins.get(s);
+-        const local = point.clone().sub(this.offset);
+-        if (!pin || Math.hypot(pin.x - local.x, pin.z - local.z) > 0.18) {
+-          pin = local;
++      let pin = this.pins.get(s);
++      if (short && !planted) {
++        // Sweep from the last real contact in support space. Keep the
++        // latest ankle target so a mid-swing release can plant it in place.
++        if (pin && !this.departures.has(s)) this.departures.set(s, pin.clone());
++        const from = this.departures.get(s);
++        point.sub(this.offset);
++        if (from) point.lerp(from, 1 - ease(swing));
++        if (pin) pin.copy(point);
++        else this.pins.set(s, point.clone());
++        point.add(this.offset);
++      } else if (!planted || combat) {
++        this.pins.delete(s);
++        this.departures.delete(s);
++      } else {
++        this.departures.delete(s);
++        point.sub(this.offset);
++        if (!pin) {
++          pin = point.clone();
+           this.pins.set(s, pin);
++        } else {
++          const gap = Math.hypot(pin.x - point.x, pin.z - point.z);
++          if (gap > 0.18) {
++            if (short || resting) pin.lerp(point, 1 - 0.18 / gap);
++            else pin.copy(point);
++          }
+         }
+         point.copy(pin).add(this.offset);
+       }
+@@ -395,7 +421,7 @@
+       const arc = cutting ? 0 : sin(PI * swing);
+       const lift =
+         arc *
+-        move *
++        (short ? Math.sqrt(move) : move) *
+         ((gait ? 0.064 + 0.105 * run + 0.112 * speed : 0.115 + speed * 0.26) +
+           0.19 * m.lift +
+           0.1 * clamp(m.depth * 3)) *
