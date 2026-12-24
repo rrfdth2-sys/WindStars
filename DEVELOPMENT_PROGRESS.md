@@ -575,3 +575,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### M04-C · 双版本整包与物理回归（2026-12-24）
 - 继 2180ed61，堵住 Vite 缺省值残留未引用精修块的问题。恢复版、Git 版分别实建原包、默认关闭和开启 Web。原包与关闭清单 SHA-256 完全一致，开启各增 20,676 B。私有模型与场景资产摘要不变。
 - 三组原生逐步路线和前后 Rapier 快照在各自版本内完全一致，恢复版 8,403 步，Git 版 8,444 步。见 [复核步骤](docs/M04-C.md) 与 [恢复版原生回执](checks/m04-c/home-native-windows.json)。浏览器、真机和签发 NOT RUN。
+
+### M04-C · 环路东侧木仓交付（2026-12-24）
+- 继 6d48bffc，原 25946 号 S347 偏檐木仓沿用既有砌石、承托与封闭入口。519 点承托、6,008 步轨迹、视觉启停物理快照和 Blender 5.3.1 单线程重开及 3 份 GLB 回读通过。实机绘制和首栋之后的双栋整包复测 NOT RUN。
+- [七文件接入清单](docs/M04-C.md)、[原生回执](checks/m04-c/store-on.json)、[导出复核](checks/m04-c/store-blender.json)。仅限默认 OFF 的 M02 封闭候选，阁楼继续 HOLD，按额度指令停在两栋交付点。

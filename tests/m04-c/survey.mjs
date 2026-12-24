@@ -55,15 +55,21 @@ export function verifyPartition(root,objects){
     .filter(x=>x.ancestors[0]?.name===root.name);
   if(!hits.length)return {status:'NO_MATCH',id:root.name};
   assert.equal(hits.length,objects.length);
-  const seen=new Set(),rows=[];
+  const seen=new Set(),rows=[],byMaterial=new Map(),byId=new Map();
   for(const o of objects){
     // Match by node path plus actual matrix, not Three's transient object ID.
     const label=[];for(let n=o;n&&n!==root.parent;n=n.parent)if(n.name)label.unshift(n.name);
     const cand=hits.filter(h=>!seen.has(h.id)&&h.label===label.join('/')).map(h=>({
       h,error:Math.max(...o.matrixWorld.elements.map((v,i)=>Math.abs(v-h.matrix[i])))}));
-    const result=cand.filter(c=>c.error<1e-8);
+    // Closed fronts append several anonymous trim meshes at exactly the
+    // same transform. The original two wood materials are shared with named
+    // primitives; match those bindings in both directions before using IDs.
+    const result=cand.filter(({h,error})=>error<1e-8&&h.materials.length===1&&
+      (!byMaterial.has(o.material)||byMaterial.get(o.material)===h.materials[0])&&
+      (!byId.has(h.materials[0])||byId.get(h.materials[0])===o.material));
     assert.equal(result.length,1,label.join('/'));
     const {h,error}=result[0];seen.add(h.id);
+    byMaterial.set(o.material,h.materials[0]);byId.set(h.materials[0],o.material);
     rows.push({objectId:h.id,label:h.label,geometry:h.geometry,material:h.materials,maxMatrixDelta:error});
   }
   const matrix=hits[0].matrix;
@@ -137,7 +143,7 @@ export function clearance(f,root,local){
     pathSegments:roads.length,railSections:lanes.length,railPitchM:pitch,railSamples:samples,
     nearest,passengerHalfSweepM:sweep,railEnvelopeMarginM:round(margin),m03GapM:round(m03),plantOriginGapM:round(vegetation)};
 }
-export function bearing(f,h){
+export function bearing(f,h,tags=['foundation_plinth','entry_step_0']){
   const {m,phys}=f,probe=h.probe;
   const prior=new V().copy(phys.body.translation());
   phys.stream(probe.root.position);phys.world.updateSceneQueries();
@@ -145,7 +151,7 @@ export function bearing(f,h){
   const foundation=[];
   try{
     for(const [i,b] of probe.anchors.collision_boxes.entries()){
-      if(!['foundation_plinth','entry_step_0'].includes(b.tag))continue;
+      if(!tags.includes(b.tag))continue;
       const X=Math.ceil((b.max[0]-b.min[0])/.25),Z=Math.ceil((b.max[2]-b.min[2])/.25);
       let embed=Infinity,free=Infinity,error=0,worst=0;
       for(let j=0;j<=X;j++)for(let k=0;k<=Z;k++){
@@ -167,7 +173,7 @@ export function bearing(f,h){
         terrainMaxErrorM:round(error),colliderMaxErrorM:round(worst)});
     }
   }finally{phys.stream(prior);phys.world.updateSceneQueries()}
-  assert.equal(foundation.length,2);
+  assert.equal(foundation.length,tags.length);
   return foundation;
 }
 function roleReview(m){

@@ -82,13 +82,13 @@ function inspectGeometry(items,frame){
   return {mesh:{triangles,smallestFaceM2:minArea,repeatedTriangles:duplicate,instanceVerticesChecked:containment},groups};
 }
 
-function observer(f,h,near){
-  const {probe}=h,root=probe.root;
-  const leaf=root.getObjectByName(addon+h.plot.id+'/panel').parent;
-  const moving=near.filter(o=>o.parent.parent===leaf);
-  assert.equal(moving.length,1);
+export function observer(f,h,near){
+  const {probe}=h,root=probe?.root??h.root;
+  const leaf=root.getObjectByName(addon+h.plot.id+'/panel')?.parent;
+  const moving=leaf?near.filter(o=>o.parent.parent===leaf):[];
+  assert.equal(moving.length,probe?1:0);
   const fixed=inspectGeometry(near.filter(o=>!moving.includes(o)),root);
-  const door=inspectGeometry(moving,leaf);
+  const door=leaf?inspectGeometry(moving,leaf):null;
   const r=f.phys.capsule.radius(),hh=f.phys.capsule.halfHeight();
   // Conservative lower bound: distance from the vertical capsule axis to
   // each triangle's enclosing local box, less radius. Both frames are yaw only.
@@ -105,15 +105,16 @@ function observer(f,h,near){
   }
   return {
     sample(p){
-      check(fixed,probe.toLocal(p));check(door,leaf.worldToLocal(p.clone()));
+      check(fixed,probe?probe.toLocal(p):root.worldToLocal(p.clone()));
+      if(door)check(door,leaf.worldToLocal(p.clone()));
     },
     end(){
       assert(live>200&&closest>.018,'decor vs body '+closest);
-      return {fixed:fixed.mesh,leaf:door.mesh,nearFrameChecks:live,minimumVisualCapsuleGapM:round(closest)};
+      return {fixed:fixed.mesh,leaf:door?.mesh,nearFrameChecks:live,minimumVisualCapsuleGapM:round(closest)};
     },
   };
 }
-function levels(f,lot){
+export function levels(f,lot){
   const id=lot.plot,root=f.scene.getObjectByName((lot.source==='rustic-probe'?'dev.lot.':'facade:')+id);
   const lod=root.getObjectByName(addon+id),prior=base.rows.find(r=>r.id===id);
   assert(lod?.isLOD&&lod.autoUpdate&&prior.screen.status==='PASS_STATIC');

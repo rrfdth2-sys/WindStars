@@ -4,6 +4,7 @@ import * as T from "three";
 import layout from "../../checks/v01-f/e/layout.json";
 import recipe from "./m04-c-cottages.json";
 import seats from "./rustic-seats.json";
+import fronts from "./rustic-fronts.json";
 import {check} from "../../src/core/protocol";
 import {Parts,point as p,X,Z,V} from "./m04-c-joinery";
 import {roof,ridgeRows,type Form,type Pane} from "./m04-c-roof";
@@ -18,12 +19,23 @@ type Source={
   opening:{min:number[];max:number[]};
   panel?:T.Mesh<T.BoxGeometry>;
   windows:number;
+  annexRoof?:{limits:{min:number[];max:number[]}};
 };
 const prefix="m04-c/creekwind/";
 const active=new WeakSet<T.Scene>();
 const close=(v:number,w:number)=>Math.abs(v-w)<.0001;
 
 function getSource(root:T.Group,row:Lot):Source{
+  if(row.source==="rustic-fronts"){
+    const stock=fronts.rows.find(r=>r.plot===row.plot);
+    check(row.plot==="cw-store"&&row.mark==="plane"&&row.pitchDeg===33&&stock&&
+      stock.grammar==="side-lean-v1"&&stock.asset===row.asset&&stock.shutters.length===1&&
+      root.name==="facade:"+stock.plot&&root.userData.windstars_v01b?.asset_id===stock.asset&&
+      root.userData.windstars_v01b?.lod===1&&stock.annexRoof,
+      "Expected the original closed S347 lean-to");
+    return {root,shell:root,base:stock.foundation,halfW:stock.wallHalf[0],halfD:stock.wallHalf[1],
+      plate:stock.eaveY,opening:stock.shutters[0],windows:2,annexRoof:stock.annexRoof};
+  }
   check(row.plot==="cw-home"&&row.source==="rustic-probe"&&row.mark==="brook"&&row.pitchDeg===32,
     "No surveyed clearance for this house");
   const seat=seats.lots.cottage_single;
@@ -82,6 +94,17 @@ function measure(o:Source,row:Lot){
   const form:Form={id:row.plot,halfW,halfD,plate,ridge,pitch,roofX,roofZ,floor:o.base.max[1],
     feet:o.base.min[1],windows,doorX:(min[0]+max[0])/2,doorW:max[0]-min[0],
     lintel:max[1],mark:row.mark as Form["mark"],rows:row.tileRows,stone:!!o.panel};
+  if(o.annexRoof){
+    // Isolate the secondary plane by its original depth and check the
+    // measured top corners against the hash-pinned closed-front envelope.
+    const annex=vs.filter(q=>Math.abs(q.z)<roofZ-.1),limits=o.annexRoof.limits;
+    const bounds=new T.Box3().setFromPoints(annex);
+    check(annex.length>=8&&bounds.min.distanceTo(new V().fromArray(limits.min))<.00002&&
+      bounds.max.distanceTo(new V().fromArray(limits.max))<.00002,"Unexpected secondary roof");
+    const start=annex.reduce((a,b)=>a.y>b.y?a:b),end=annex.reduce((a,b)=>a.x>b.x?a:b);
+    check(start.x<halfW&&end.x>roofX&&end.y<start.y&&end.y>2.15,"Lean-to seat changed");
+    form.annex={start,end,zMin:bounds.min.z,zMax:bounds.max.z};
+  }
   if(o.panel){
     const stones:T.Mesh[]=[];
     o.shell.traverse(obj=>{if(obj instanceof T.Mesh&&obj.material.name==="mat_stone_masonry")stones.push(obj)});

@@ -8,13 +8,13 @@ function framing(b:Parts,s:Form,near:boolean){
   for(const n of signs){
     const z=n*(d+.032);
     b.part(n>0?"entry-frame":"garden-frame");
-    b.box(0,y-.067,z,2*w+.07,.176,.111,ink.heart);
+    if(s.stone)b.box(0,y-.067,z,2*w+.07,.176,.111,ink.heart);
     b.box(0,y-.008,n*(d+.087),2*w+.08,.026,.025,ink.cedar);
     for(const a of signs){
       // The original outer corners already carry the actual roof loads.
       // A jacket rises from the real plinth with a projecting bracket head.
       const x=a*(w-.086);
-      b.box(x,(y+f-.10)*.5,n*(d+.023),.173,y-f-.09,.104,ink.oak);
+      if(s.stone)b.box(x,(y+f-.10)*.5,n*(d+.023),.173,y-f-.09,.104,ink.oak);
       b.box(a*(w+.023),(y+f-.10)*.5,n*(d-.082),.103,y-f-.09,.167,ink.heart);
       b.box(x,y-.202,z,.286,.134,.164,ink.heart);
       if(near){
@@ -60,14 +60,14 @@ function framing(b:Parts,s:Form,near:boolean){
     }
     seal(b,p(0,k,n*(d+.138)),normal,r,s.mark,near);
     // Broad sill rails never span the moving or boarded door.
-    const ledge=f+.52;
+    const ledge=s.stone?f+.52:f+.733;
     b.box(n*(w+.021),ledge,0,.067,.085,2*d-.13,ink.heart);
     if(n<0)b.box(0,ledge,-d-.021,w*2-.13,.086,.067,ink.heart);
     else for(const a of signs){
       const end=s.doorX+a*(s.doorW*.5+.083);
       b.box((a*(w-.073)+end)/2,ledge,d+.021,Math.abs(a*(w-.073)-end),.086,.067,ink.heart);
     }
-    if(!near)continue;
+    if(!near||s.annex&&n>0)continue;
     // Side wall battens and tapered ties remain inside the stone base plan.
     for(const side of signs){
       const at=side*d*.615;
@@ -179,8 +179,76 @@ function entrance(b:Parts,s:Form,near:boolean){
     b.rod(at(-.588),at(-.499),.034,ink.jade,6,.012);
   }
 }
+// A short split cloth over the fixed boards and a cedar drying screen on
+// the original S347 annex. No handles, open door silhouette or extra steps.
+function storehouse(b:Parts,s:Form,near:boolean){
+  const lean=s.annex;
+  if(!lean)return;
+  const x=s.doorX,z=s.halfD,t=s.lintel-.016;
+  b.part("dyers-cloth");
+  b.rod(p(x-.465,t,z+.124),p(x+.465,t,z+.124),.023,ink.heart,6);
+  for(const sign of signs){
+    b.box(x+sign*.432,t,z+.072,.05,.046,.145,ink.copper);
+    const mid=x+sign*.19;
+    // Folds lie outboard of the two solid battens already on the door.
+    const vertex=(u:number,v:number)=>p(mid+u*.175,t-v*(sign<0?.469:.495)+.017*u*v,
+      z+.126+.012*v+.021*Math.cos(Math.PI*u));
+    for(let i=0;i<4;i++){
+      const a=i*.5-1,c=a+.5;
+      const shade=[.76,.98,1.09,.83][i];
+      b.face(sign<0?ink.indigo:ink.jade,[vertex(a,1),vertex(c,1),vertex(c,0),vertex(a,0)],shade,.18);
+      if(near){
+        const lifted=(u:number,v:number)=>vertex(u,v).addScaledVector(Z,.003);
+        b.face(ink.linen,[lifted(a,.94),lifted(c,.94),lifted(c,.904),lifted(a,.904)]);
+        const wave=(u:number)=>.60-.23*(1-Math.abs(u));
+        b.face(ink.sea,[lifted(a,wave(a)+.052),lifted(c,wave(c)+.052),lifted(c,wave(c)),lifted(a,wave(a))]);
+      }
+    }
+    if(near){
+      b.rod(p(mid,t-.12,z+.146),p(mid,t-.12,z+.155),.034,ink.gold,7);
+      for(const u of [-.12,.12])b.box(mid+u,t-.002,z+.128,.052,.071,.054,ink.jade);
+    }
+  }
+  const front=lean.zMax-.125,back=lean.zMin+.125,edge=lean.end.x-.125;
+  const over=lean.end.y-.074,len=front-back,center=(front+back)*.5;
+  b.part("annex-screen");
+  for(const n of signs){
+    const postZ=n>0?front-.065:back+.065;
+    b.box(edge+.004,(s.floor+over)*.5,postZ,.092,over-s.floor,.14,ink.heart);
+    b.box(edge+.018,s.floor+.11,postZ,.102,.225,.161,ink.cool);
+    b.box(edge+.039,s.floor+.225,postZ,.069,.033,.147,ink.copper);
+    b.box(edge+.021,over-.082,postZ,.105,.141,.199,ink.oak);
+  }
+  b.box(edge+.001,over-.056,center,.114,.124,len,ink.heart);
+  b.box(edge+.018,s.floor+.29,center,.093,.113,len,ink.heart);
+  b.box(edge+.021,over-.20,center,.071,.076,len-.11,ink.cedar);
+  b.inset(p(edge+.001,1.50,center),X,len-.348,.815,.018,ink.bark,.022);
+  const count=near?14:6;
+  for(let i=0;i<count;i++){
+    const at=back+.20+(len-.40)*(i+.5)/count;
+    b.box(edge+.035,1.50,at,.058,.826,near?.054:.091,i%3===0?ink.cedar:ink.oak);
+  }
+  for(const n of signs){
+    b.box(edge+.041,1.50+n*.416,center,.086,.072,len-.241,ink.heart);
+    if(near)b.box(edge+.079,1.50+n*.407,center,.025,.017,len-.28,ink.copper);
+  }
+  b.part("annex-brackets");
+  const left=s.halfW+.083,right=edge-.078;
+  for(const n of signs){
+    const face=n>0?front:back;
+    b.box((left+right)/2,over-.04,face,(right-left)+.16,.134,.093,ink.heart);
+    b.box(right,(s.floor+over)*.5,face,.13,over-s.floor,.101,ink.oak);
+    if(near){
+      b.post(p(left,over-.094,face+n*.023),p(right,over-.704,face+n*.023),.069,.076,ink.cedar);
+      b.box((left+right)/2,.77,face,right-left,.084,.089,ink.heart);
+      b.box(right,.51,face+n*.019,.148,.35,.107,ink.cool);
+      b.box(right,.682,face+n*.061,.159,.045,.063,ink.copper);
+    }
+  }
+}
 export function facade(b:Parts,s:Form,near:boolean){
   framing(b,s,near);if(near)masonry(b,s);windowTrim(b,s,near);entrance(b,s,near);
+  if(s.id==="cw-store")storehouse(b,s,near);
 }
 // Child of the existing rotating panel. No replacement latch, proxy, hinge,
 // tick or interaction. Inset from the panel edges through the full sweep.
