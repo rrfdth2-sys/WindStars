@@ -935,14 +935,23 @@ export class Adventure {
     const aerial = this.left>0 ? airBeat(this.action) : undefined;
     let frost = this.left > 0 && this.action === "frost";
     const waterRegion = pool(p, this.time);
-    const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
-    if (water && !this.swim && !this.fly) {
+    // A surface launch starts with the feet in the column. Keep the
+    // existing upward impulse until it clears the same entry threshold
+    // as a jump. A powered dive, including unlimited wing, yields to the
+    // swim solver here, before the one traversal step and capsule move.
+    const risingOut = v.y > 4 && (this.action === "jump" || this.fly);
+    const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !risingOut;
+    if (water && this.fly) {
+      this.endFlight();
+      this.glide = false;
+    }
+    if (water && !this.swim) {
       const at=new V(p.x,waterRegion!.surfaceY,p.z);
       const force=clamp(-v.y/10,.28,1);
       this.fx.emit(at,0x9decff,Math.round(32*force),2.4*force);
       splash(force);
     }
-    this.swim = water && !this.fly;
+    this.swim = water;
     const climbing = this.climb;
     const surface = this.motion;
     const normal = this.phys.wall ? this.phys.wallNormal : surface.wallNormal;

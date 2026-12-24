@@ -854,3 +854,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.2 · 独立全图制品
 - 游戏源码 c5d41a0 已推送到 feature/c03-touch-skill-polish。制品分支 artifacts/c03-explore-r23 新增 82d2f8e，保留此前所有版本。[Android 8+ 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.apk)和 [Web 资源](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.zip)从 GitHub [下载逐字节比对，SHA-256 通过](checks/c03-liyue-r23/logs/downloads-r23p2.txt)。包名 art.windstars.explore.r23p2，临时测试签名。与旧版共存，进度各自独立。
 - [试验指南](checks/c03-liyue-r23/README.md)列出 16 个起点和操作。离线模拟已进入风语草原，版本页确认为 0.4.0-R23.2 · B24。继续在 tests/c03-apk-boot.mjs 复测其余入口，并对照连续录像和五层实走。未验安卓真机。
+
+### C03 R23.3 · 动力俯冲与潜泳交接
+- 接续 c95b829。原有入湖录像先滑翔收翼，未覆盖直接按住俯冲。补用原 Adventure、Rapier 胶囊与镜月湖水体测量。R23.2 在水下 7.99 米时依然处于 flight，普通和无限翼力各出现 345 个深水飞行步，保留了[失败读数](checks/c03-liyue-r23/logs/powered-entry-before.txt)。
+- 修改 src/game.ts 的原水域交接。向下进入既有游泳阈值时结束动力飞行，直接将当前速度交给原游泳求解，不触发中间滑翔。保留起跳与从水面向上振翼的冲量、4 秒冷却、深水起飞限制和原 Rapier 移动。未修改 C02 速度、浮力、俯冲或碰撞参数。
+- [修复后复查](checks/c03-liyue-r23/logs/powered-entry-after.txt)中两种翼力均在第 76 步进入游泳，深水飞行步为 0。继续潜至 3.39 米，松手保持深度，冷却结束后仍禁止深水起飞。浮至水面可重新起飞。仅一次入水涟漪，逐步核对每次至多一次运动求解、恰好一次角色碰撞移动。复现命令 node tests/c03-wing-water.mjs。
+- 另在完整 R23.2 世界测试了[默认翼力连续绕飞](checks/c03-liyue-r23/logs/normal-tour-r23p2.txt)。6,434 步，水平路径约 1,659.24 米，最高 132.72 米。耗尽、滑翔、重新起飞共 4 次后回到草原，未换点。该次 FAST 关闭 GPU 绘制，仅验证轨迹。后续用 tests/c03-field.mjs 复查新包实景、同一输入入湖和高空视野。未验安卓真机。

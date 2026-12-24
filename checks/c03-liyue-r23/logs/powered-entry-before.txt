@@ -1,0 +1,22 @@
+lake {"free":false,"powered":{"step":20,"depth":0,"y":9.073,"vy":4.364,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"submerged":{"step":102,"depth":7.986,"y":-7.986,"vy":-16.905,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"refused":{"step":366,"depth":8.988,"y":-8.988,"vy":0,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"surface":{"step":560,"depth":0,"y":5.083,"vy":0.181,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"launch":{"step":596,"depth":0,"y":3.755,"vy":-4.917,"fly":false,"glide":true,"wet":false,"mode":"glide","anim":"glide","cd":3.417},"deepWing":345,"swimAt":-1,"jump":0.282,"entries":1}
+lake {"free":true,"powered":{"step":20,"depth":0,"y":9.073,"vy":4.364,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"submerged":{"step":102,"depth":7.986,"y":-7.986,"vy":-16.905,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"refused":{"step":366,"depth":8.988,"y":-8.988,"vy":0,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"surface":{"step":560,"depth":0,"y":5.083,"vy":0.181,"fly":true,"glide":false,"wet":false,"mode":"fly","anim":"flight","cd":0},"launch":{"step":596,"depth":0,"y":3.469,"vy":-5.308,"fly":false,"glide":true,"wet":false,"mode":"glide","anim":"glide","cd":3.417},"deepWing":345,"swimAt":-1,"jump":0.282,"entries":1}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(t.swimAt > 20 && t.swimAt < t.submerged.step && !t.deepWing)
+
+    at file://./tests/c03-wing-water.mjs:75:5
+    at async withBrowser (file://./tests/browser.mjs:67:18)
+    at async file://./tests/c03-wing-water.mjs:6:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
