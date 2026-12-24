@@ -1,0 +1,354 @@
+{
+  "stage": "P0-48",
+  "status": "Local short-window PASS, sustained operation and promotion HOLD, default OFF",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "parent": "39db5c01f804d2142341f759189996b72652934d",
+  "inputs": 882,
+  "zipSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "flag": "VITE_WS_PRIVATE_P0_PARK48=1",
+  "patchSHA256": "c100541c17b105f132382a44a36e319ac0f3e76235c1a99e63ca9f897520c4bd",
+  "harnessSHA256": "1090ce2cdc292e2488755f0ea6bdf0a57c3f4a55bcae733784f5fa119e856b02",
+  "rollbackVerified": true,
+  "entry": {
+    "files": 103,
+    "bytes": 28169990,
+    "sha256": "2a20bff59299893021407f4c6aa7e06cd8580602f07e76db5ee968b7b35b511d"
+  },
+  "assets": 70,
+  "assetDigest": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+  "quality": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "adaptive": false,
+  "scale": 1,
+  "browser": "159.0.4402.78",
+  "scope": "Windows single sequential A/B, same observed build. A forces original explicit updates. B guarded only at stopped lower berth. No P0-47. No service change.",
+  "windows": "park = 40 ride intervals with speed 0. board = before board tap to before exit tap, includes parked. exit = before exit tap to after release. wide = after walk through final UI. Do not sum.",
+  "units": "FPS, frames, fixed steps and milliseconds. Walk and park times per frame. Wide, board and exit CPU totals for that interval.",
+  "rows": [
+    {
+      "mode": "query",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "walk": {
+        "fps": 22.908,
+        "p50": 33.5,
+        "p95": 83.4,
+        "frames": 73,
+        "steps": 191,
+        "builds": 3,
+        "eligible": 0,
+        "sim": 26.874,
+        "render": 9.49,
+        "xDelta": 4.416,
+        "grounded": 92,
+        "rows": 92
+      },
+      "park": {
+        "fps": 6.497,
+        "p50": 150.2,
+        "p95": 166.9,
+        "n": 40,
+        "steps": 240,
+        "explicit": 240,
+        "stepBuilds": 0,
+        "full": 240,
+        "lift": 240,
+        "eligible": 240,
+        "index": 240,
+        "skipped": 0,
+        "invalid": 0,
+        "periodic": 0,
+        "direct": 240,
+        "zero": 240,
+        "brake": 240,
+        "demand": 0,
+        "queries": 126152,
+        "sim": 136.47,
+        "render": 9.477,
+        "tree": 46.07,
+        "native": 39.775,
+        "draw": 179,
+        "tri": 838259,
+        "ageMax": 1
+      },
+      "board": {
+        "frames": 73,
+        "steps": 326,
+        "full": 258,
+        "explicit": 257,
+        "stepBuilds": 1,
+        "demand": 1,
+        "lift": 256,
+        "eligible": 256,
+        "skipped": 0,
+        "direct": 256,
+        "treeMs": 1979.5,
+        "simMs": 6540.5
+      },
+      "exit": {
+        "frames": 22,
+        "steps": 114,
+        "full": 79,
+        "explicit": 79,
+        "stepBuilds": 0,
+        "demand": 0,
+        "lift": 78,
+        "eligible": 78,
+        "skipped": 0,
+        "direct": 78,
+        "treeMs": 634,
+        "simMs": 2257.4
+      },
+      "wide": {
+        "frames": 104,
+        "steps": 468,
+        "full": 337,
+        "explicit": 336,
+        "stepBuilds": 1,
+        "demand": 1,
+        "lift": 334,
+        "eligible": 334,
+        "skipped": 0,
+        "direct": 334,
+        "treeMs": 2613.5,
+        "simMs": 9093.3
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 10,
+        "stepBuilds": 6,
+        "restored": 809,
+        "steps": 809,
+        "bypass": 0,
+        "fallback": ""
+      },
+      "keys": [
+        "keydown-KeyA",
+        "keyup-KeyA",
+        "keydown-KeyD",
+        "keyup-KeyD",
+        "keydown-KeyA",
+        "keyup-KeyA",
+        "keydown-KeyD",
+        "keyup-KeyD"
+      ],
+      "control": true,
+      "first": {
+        "fixed": 24,
+        "nonempty": true,
+        "rgb": "ea185ae980ef135354727005d6f1f124a5be78073f479c0105cc7a8c51db5067"
+      }
+    },
+    {
+      "mode": "opt",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "walk": {
+        "fps": 25.058,
+        "p50": 33.4,
+        "p95": 66.8,
+        "frames": 74,
+        "steps": 177,
+        "builds": 3,
+        "eligible": 0,
+        "sim": 24.318,
+        "render": 9.136,
+        "xDelta": 4.11,
+        "grounded": 93,
+        "rows": 93
+      },
+      "park": {
+        "fps": 9.907,
+        "p50": 100.1,
+        "p95": 116.9,
+        "n": 40,
+        "steps": 232,
+        "explicit": 4,
+        "stepBuilds": 0,
+        "full": 4,
+        "lift": 232,
+        "eligible": 232,
+        "index": 232,
+        "skipped": 228,
+        "invalid": 0,
+        "periodic": 4,
+        "direct": 4,
+        "zero": 232,
+        "brake": 232,
+        "demand": 0,
+        "queries": 122250,
+        "sim": 83.25,
+        "render": 9.842,
+        "tree": 0.813,
+        "native": 35.283,
+        "draw": 179,
+        "tri": 838259,
+        "ageMax": 57
+      },
+      "board": {
+        "frames": 72,
+        "steps": 309,
+        "full": 8,
+        "explicit": 7,
+        "stepBuilds": 1,
+        "demand": 3,
+        "lift": 246,
+        "eligible": 246,
+        "skipped": 242,
+        "direct": 4,
+        "treeMs": 62.8,
+        "simMs": 4157.3
+      },
+      "exit": {
+        "frames": 26,
+        "steps": 110,
+        "full": 2,
+        "explicit": 2,
+        "stepBuilds": 0,
+        "demand": 0,
+        "lift": 74,
+        "eligible": 74,
+        "skipped": 73,
+        "direct": 1,
+        "treeMs": 16,
+        "simMs": 1364.5
+      },
+      "wide": {
+        "frames": 107,
+        "steps": 443,
+        "full": 10,
+        "explicit": 9,
+        "stepBuilds": 1,
+        "demand": 3,
+        "lift": 320,
+        "eligible": 320,
+        "skipped": 315,
+        "direct": 5,
+        "treeMs": 78.8,
+        "simMs": 5774.4
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 10,
+        "stepBuilds": 6,
+        "restored": 773,
+        "steps": 773,
+        "bypass": 0,
+        "fallback": ""
+      },
+      "keys": [
+        "keydown-KeyA",
+        "keyup-KeyA",
+        "keydown-KeyD",
+        "keyup-KeyD",
+        "keydown-KeyA",
+        "keyup-KeyA",
+        "keydown-KeyD",
+        "keyup-KeyD"
+      ],
+      "control": false,
+      "first": {
+        "fixed": 23,
+        "nonempty": true,
+        "rgb": "2c86b36486b2df08be4b9ada0f920156e67cea9567e161f76ada60e97336cd6c"
+      }
+    }
+  ],
+  "native": {
+    "engine": "0.17.3",
+    "scope": "Independent synthetic Rapier world; runtime-only index. Single vertical ray with enclosing box.",
+    "tests": [
+      [
+        "stationary",
+        0,
+        0
+      ],
+      [
+        "untagged",
+        1,
+        0
+      ],
+      [
+        "static move",
+        1,
+        0
+      ],
+      [
+        "repeat same f32",
+        0,
+        0
+      ],
+      [
+        "disable",
+        1,
+        0
+      ],
+      [
+        "enable",
+        1,
+        0
+      ],
+      [
+        "clear",
+        1,
+        0
+      ],
+      [
+        "register",
+        1,
+        0
+      ],
+      [
+        "remove",
+        1,
+        0
+      ],
+      [
+        "pending swept motion",
+        0,
+        1
+      ],
+      [
+        "fallback",
+        1,
+        0
+      ]
+    ],
+    "sweptHit": true,
+    "synchronousDemand": 1,
+    "step": 0.01666666753590107
+  },
+  "warning": [
+    1,
+    1
+  ],
+  "notRun": [
+    "identical-step pixel parity",
+    "driving and lift travel",
+    "long-term stability",
+    "Android"
+  ]
+}
