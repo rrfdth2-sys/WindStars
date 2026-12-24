@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 03:30 P0-44 地下普通段实心轨头代理（北京时间）
+
+- [d3b9c923](https://github.com/rrfdth2-sys/WindStars/blob/d3b9c9234fd8245135c1b378a36d8a5f0b147453/checks/p0-local-20261224/44-head/README.zh-CN.md) 26 新增文件回读。普通轨头试验修订使 Forge 登记14467→12460（−13.87%），但坡段代理端面法线产生315/748新增支撑拒绝，原矿车49.095m处6步均OBSTACLE/support（原六步RUN），HOLD禁止接入。四段制动、五段步行、净空、双挡架、合成存档与回退PASS，不抵消反例；完整入口、乘降、新FPS、内存及Android NOT RUN。保P0-35/37，原地图、冻结、挡架、封闭权及NO-GO不变，未签APK。组合本地归档审批阻断，单独RESULT.md追加通过，remote.json未生成。
+
 ## 2026-12-25 · 02:56 P0-43 非Forge场景件物理过滤（北京时间）
 
 - [272b093](https://github.com/rrfdth2-sys/WindStars/blob/272b093f3a01ce580db2e11c11e3ebffed8cd374/checks/p0-local-20261224/43-nonforge/README.zh-CN.md) 13新增文件回读，原2151项不变。RX7700S完整地图原区域已遮罩6193非Forge，草地启用7810/地下7820；仅副本排除远区普通场景344/342个，两场景单步中位8.05→7.70/9.40→9.80ms，收益不稳定，HOLD，未接入运行版。真实入口短走、旧键、挡架检查PASS；新增完整游戏FPS及Android NOT RUN，保35与37 ZIP，正式地图/冻结/挡架/NO-GO不变，未发APK。
