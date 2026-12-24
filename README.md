@@ -1,8 +1,10 @@
-# 风与群星 · 全图探索 R23
+# 风与群星 · 全图探索 R23.1
 
-[安装 Android 独立体验版](./WindStars-Explore-R23.apk?raw=true) · [Web 离线资源](./WindStars-Explore-R23.zip?raw=true) · [文件校验](./SHA256SUMS.txt) · [游戏源码](https://github.com/rrfdth2-sys/WindStars/tree/ea463c6f3a91c02dd43b962e86cb523d8eaf87b0)
+[安装 Android 独立体验版](./WindStars-Explore-R23.1.apk?raw=true) · [Web 离线资源](./WindStars-Explore-R23.1.zip?raw=true) · [文件校验](./SHA256SUMS.txt) · [游戏源码](https://github.com/rrfdth2-sys/WindStars/tree/a1255a6cab3de2adb88b486647123b66daadf631)
 
-Android 8 及以上，需要支持 WebGL 2 的系统 WebView。版本 0.4.0-R23（24），包名 `art.windstars.explore.r23`，临时测试签名。直接安装即可。与旧演武场、正式版共存，不要求删除任何应用，进度单独保存。Web 压缩包供本地静态服务器运行，请以 HTTP 或 HTTPS 打开。
+Android 8 及以上，需要支持 WebGL 2 的系统 WebView。版本 0.4.0-R23.1（24），包名 `art.windstars.explore.r23p1`，临时测试签名。直接安装即可。与旧演武场、全图探索 R23 和正式版共存，不要求删除任何应用，进度单独保存。Web 压缩包供本地静态服务器运行，请以 HTTP 或 HTTPS 打开。
+
+R23.1 让角色在矿厅和低顶急转时低头收翼，并修正了滑翔重落地时靴底的角度。安装后可在设置中核对版本。体验版独立存档，不自动导入旧版的进度。
 
 ## 先试试这几条路线
 
@@ -13,6 +15,6 @@ Android 8 及以上，需要支持 WebGL 2 的系统 WebView。版本 0.4.0-R23�
 - 「古镇索道」可乘车到山腰，换升降台，过悬桥去观澜天台，乘云舟抵达浮光观星岛。乘坐时先下车再切换试验点。
 - 「剑技」与「风霜」可在地面停稳后互切。原有地图、任务和交通继续使用。当前 C03 仅包含已核对的 B24 五层世界和核准依赖，不含其他分支的地图候选或私有地块。
 
-[五层通行](https://github.com/rrfdth2-sys/WindStars/blob/ea463c6f3a91c02dd43b962e86cb523d8eaf87b0/checks/c03-liyue-r23/world-circuit.jpg) · [野外飞行](https://github.com/rrfdth2-sys/WindStars/blob/ea463c6f3a91c02dd43b962e86cb523d8eaf87b0/checks/c03-liyue-r23/world-flight.jpg) · [新版与旧版风之翼](https://github.com/rrfdth2-sys/WindStars/blob/ea463c6f3a91c02dd43b962e86cb523d8eaf87b0/checks/c03-liyue-r23/flight-detail.jpg)
+[空岛坠剑与矿厅](https://github.com/rrfdth2-sys/WindStars/blob/6f0b5305ee107b39d90e51ca892d5cac70431b79/checks/c03-liyue-r23/world-altitude.jpg) · [五层通行](https://github.com/rrfdth2-sys/WindStars/blob/a1255a6cab3de2adb88b486647123b66daadf631/checks/c03-liyue-r23/world-circuit.jpg) · [野外飞行](https://github.com/rrfdth2-sys/WindStars/blob/a1255a6cab3de2adb88b486647123b66daadf631/checks/c03-liyue-r23/world-flight.jpg) · [新版与旧版风之翼](https://github.com/rrfdth2-sys/WindStars/blob/a1255a6cab3de2adb88b486647123b66daadf631/checks/c03-liyue-r23/flight-detail.jpg)
 
 画面来自实际游戏，测试环境为 Linux Chromium 软件 WebGL 和模拟触屏。已核对 APK 文件、签名和内置资源。未在 Android 真机上测量启动速度、帧率和发热。
