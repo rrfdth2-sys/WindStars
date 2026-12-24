@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "scope": "C18 plus P0-17 solver regions and P0-19 full wake accounting",
+  "memoEvidence": {
+    "marker": ".intersectsShape(",
+    "prior": 4,
+    "current": 4
+  },
+  "patch": "6a035aeb39316f02530c9f417f2f2cb2f9af95dc2cc25b1518561305e6099213",
+  "mode": "d19",
+  "additions": [
+    "assets/habitat.plan-CKdrBLJO.js",
+    "assets/m03-creekwind-fork.local-Bf2PPvOh.js",
+    "assets/m03-jade-link.local-BYBEaZKb.js",
+    "assets/m03-mirror-north.local-DMT8NmLT.js",
+    "assets/m04-a-surface-TOh3Vtrg.js",
+    "assets/m04-c-cottages-CerPutks.js",
+    "assets/m04b-lamina.local-BAZuSHJk.js",
+    "assets/m04b-sites.local-DJGLz3cx.js",
+    "assets/ridge-QE-zs2WX.js",
+    "assets/rustic-fronts-BW0sBF98.js",
+    "assets/rustic-fronts-ByHKeJN4.js"
+  ],
+  "base": "953930419ce84deb7ed3aa10212eb0dbdc28044e",
+  "p0": "7ee4e106d897eaca7d7da8b48dea2b1641c50a6f",
+  "originalInputs": {
+    "source/tools/m02-world-preview.mjs": "e6d318f72de1ee4539ab92f9eb8964bdfb2d017d3d76f8ab74a10f44b31f36c7",
+    "source/tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
+    "Build-Preview.ps1": "c76a2c08c64917e6cf4bb3084293615cfd9dad0e922b1dfce99cf41a80af4571",
+    "Open-Preview.mjs": "6d718f7bcee07332c702ebd82479f8f94877d4d08306b10d775225a4b318f7fa",
+    "Start-Preview.cmd": "6eb11b8abdb3069e63a7aedc94ed34e0df3d9358f3150d44b434d5733cd25d7e",
+    "inputs/field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "inputs/return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "inputs/shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "inputs/flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "inputs/liora.glb": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "preview/index.html": "9dca0902a06315e02ec0b465d3c1e1bc130b76a8ca85f5e900c09bfc7fc8e0d9",
+    "source/node_modules/.package-lock.json": "42aa372c6567eb171e5b0ccdff4591354d36803b33a72fd748cabf8d07ca3584"
+  },
+  "model": "liora.glb",
+  "flags": {
+    "WS_P0_LOCAL": "1",
+    "WS_P0_AUDIT": "0",
+    "WS_RECOVERY_SEALED_FORGE": "1",
+    "WS_M02_UNIFIED_YARD_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
+    "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
+    "VITE_WS_PRIVATE_FULL_PERF": "1",
+    "VITE_WS_PRIVATE_P0_SURFACE": "1",
+    "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
+    "VITE_WS_PRIVATE_P0_POINTS": "1",
+    "VITE_WS_PRIVATE_P0_PRELOAD": "1",
+    "VITE_WS_PRIVATE_P0_STREAM_SYNC": "1",
+    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_GROUND_PAGES": "1",
+    "VITE_WS_PRIVATE_P0_RESTORE_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_GROUND_COVER": "1",
+    "VITE_WS_PRIVATE_P0_YARD_SAMPLES": "1",
+    "VITE_WS_PRIVATE_YARD_PRESENTATION": "1",
+    "WS_PRIVATE_R20_RIDER_SPEED": "1",
+    "WS_PRIVATE_R20_SAFE_BOARDING": "1",
+    "WS_PRIVATE_R20_CABIN_VIEW": "1",
+    "VITE_WS_PRIVATE_M03_CREEKWIND_FORK": "1",
+    "VITE_WS_PRIVATE_M03_MIRROR_NORTH": "1",
+    "VITE_WS_PRIVATE_M03_JADE_LINK": "1",
+    "VITE_WS_PRIVATE_M04_C": "1",
+    "VITE_WS_PRIVATE_M04_MAP": "abd",
+    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+    "VITE_WS_PRIVATE_M03_STATIC_SUBMIT": "1",
+    "VITE_WS_PRIVATE_P0_CLEAR_MEMO": "1",
+    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1"
+  },
+  "tsc": [
+    "../node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false",
+    "--incremental",
+    "false"
+  ],
+  "tscExit": 0,
+  "entry": "tools/m02-unified-web.mjs",
+  "args": [
+    "field-habitat-v1",
+    "return.json",
+    "shaft.json",
+    "flora.json",
+    "evidence/web-d19"
+  ],
+  "buildExit": 0,
+  "node": "v24.14.0",
+  "inputTreeSHA256": "504fe296ee23522313e10728f3cc72168f6045c8e606e9210950a502afd2bd66",
+  "inputFiles": 874,
+  "versions": {
+    "three": "0.180.0",
+    "vite": "6.4.6",
+    "typescript": "5.9.3",
+    "@dimforge/rapier3d-compat": "0.17.3"
+  },
+  "source": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+    "yardPresentation": {
+      "enabled": true,
+      "bundleChecked": true
+    },
+    "riderSpeed": {
+      "enabled": true,
+      "bundleChecked": true
+    },
+    "cabinView": {
+      "enabled": true,
+      "bundleChecked": true
+    },
+    "guardedLanding": {
+      "enabled": true,
+      "bundleChecked": true
+    },
+    "c03Model": {
+      "sha256": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+      "source": "R20 Integrated Full World",
+      "commit": "6514f043d7d1e4bf97ab13f4f128903595fb80de"
+    },
+    "closedReturn": {
+      "sha256": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "authorized": false,
+      "weather": "NOT RUN",
+      "mouthPilot": "lap"
+    },
+    "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "shaft": {
+      "pin": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+      "site": "v01f/ridge-tide-site.json",
+      "saveScope": "read-only-original-v2-to-g-ridge-tide-shaft",
+      "inherited": "bcab7a146afbee81fac451bb05b68c3915671e5adcfa86df2ad4a50f310447d3",
+      "harness": "23089eb8be3a8557751f2ceb15a22d3fa3df19ece58005875dea2b44ecef269b",
+      "android": "NOT RUN",
+      "test": "NOT RUN",
+      "publicRoute": false
+    },
+    "regional": [
+      {
+        "name": "silver-ridge",
+        "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+        "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+      },
+      {
+        "name": "tide-ledge",
+        "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+        "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+      },
+      {
+        "name": "mirror-lake",
+        "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+        "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+      },
+      {
+        "name": "north-ring",
+        "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+        "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+        "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+      },
+      {
+        "name": "silver-foothills",
+        "route": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+        "works": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+        "alignment": "b3d1f880e92d988d70fad0681dd83f70c8a9d4d3c3e07ff6506ec3e2ffc1254c",
+        "closed": "m02.silver-foothills.west"
+      },
+      {
+        "name": "jade-west-return",
+        "geometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+        "closed": "m02.jade-west-return.future-west"
+      }
+    ],
+    "saveScope": "read-only-v2-to-u01-g-m02-unified",
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "manualLoadedLift": {
+      "geometry": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+      "globalRouting": false
+    },
+    "riderSight": "seat-geometry-v1",
+    "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+    "isolatedThrough": true,
+    "dual": true,
+    "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+  },
+  "markers": [
+    "m02.ridge-tide.exchange.physical-lab",
+    "SUBPIXEL_BITS",
+    "SAMPLE_BUFFERS",
+    "DEPTH_BITS",
+    "p0/points/docked",
+    "m02.forge.recovered.closed-survey",
+    "windstars.u01-g-m02-unified-copy-v2.",
+    "m02SpeedPanel",
+    "落脚点已变化，正在返回车内",
+    "车内可拖动转头",
+    "回到原窗座",
+    "m02YardPresentation",
+    "Key[WASDZ]"
+  ],
+  "artifacts": [
+    "assets/index-M003yjj1.js",
+    "assets/m02-dual-entry-9BUmTsK1.js",
+    "assets/m02-unified-yard.local-BxvQjQXP.js"
+  ],
+  "inventory": {
+    "files": 103,
+    "bytes": 28151778,
+    "sha256": "75c64c8bab646f1a7f6ecf3ad41f041bcf5d4940eb483f1b5022c98935c598c7"
+  },
+  "retainedAssets": 70,
+  "retainedSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+  "priorNonCode": "eff4e897e2bdb31dd44d60bb725bc2f38fd52d227e45af6221671a9a7042bc36",
+  "receiptSHA256": "1883cc5f85545a6697a5fdb9e38c5debe5c256dcd52290e50a0d6d0e799274f6",
+  "previousR20AssetsUnchanged": true,
+  "publicRoute": false,
+  "newTrackM": 0,
+  "edge": "NOT RUN",
+  "android": "NOT RUN",
+  "renderedFPS": "HOLD"
+}

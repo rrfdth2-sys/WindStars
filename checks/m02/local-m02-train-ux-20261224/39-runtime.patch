@@ -1,0 +1,298 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 73c9b81..2e2953b 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -6,6 +6,7 @@
+ // materialize the full native tree before any such request. Never substitute
+ // a JS contact, remove a candidate, change a filter or run a second solver.
+ import type R from "@dimforge/rapier3d-compat";
++import type {SolverRegions} from "./solver-regions";
+ import type {Physics} from "../physics";
+ 
+ type V = [number, number, number];
+@@ -16,7 +17,7 @@ type Host = Record<string, any>;
+ 
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+-    envelope: (name: string, a: any[]) => Bounds | null) {
++    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions) {
+   const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
+   const rebuild = qp.update, solve = pp.step;
+   const cset = w.colliders.raw, bset = w.bodies.raw;
+@@ -74,6 +75,7 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     if (typeof prior!=="function")return;
+     raw[name]=function(...args:any[]) {
+       if(!rebuilding && enabled()){
++        if(raw===cset && name!=="createCollider")regions?.edit(args[0]);
+         if(name==="coSetTranslation" && this===raw && cset.coParent(args[0])===undefined){
+           const p=cset.coTranslation(args[0]);
+           try{
+@@ -87,17 +89,31 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetEnabled","coSetRadius",
+     "coSetHalfHeight","coSetRoundRadius","coSetHalfExtents","coSetVoxel","coPropagateVoxelChange",
+     "coCombineVoxelStates","createCollider","remove"])watch(cset,name);
++  if(regions)for(const name of ["coSetActiveHooks","coSetActiveEvents","coSetActiveCollisionTypes",
++    "coSetSensor","coSetContactSkin","coSetCollisionGroups","coSetSolverGroups"])watch(cset,name);
+   for(const name of ["rbSetEnabled","rbSetBodyType","rbSetTranslation","rbSetRotation"])watch(bset,name);
+   pp.step=function(...args){
+     due=false;
+-    const result=solve.apply(this,args);
+-    due=enabled() && this===pp;
+-    return result;
++    if(regions)regions.run(enabled() && this===pp && args[5]===w.bodies && args[6]===w.colliders &&
++      !args[10] && !args[11],()=>solve.apply(this,args));
++    else solve.apply(this,args);
++    // The final pre-step wake changes the update policy, not the fact
++    // that a successful native solve is followed by a pipeline update.
++    due=this===pp && args[5]===w.bodies && args[6]===w.colliders;
+   };
+   qp.update=function(...args){
+     const step=due;
+     due=false;
+-    if(!enabled())return rebuild.apply(this,args);
++    if(!enabled()){
++      const result=rebuild.apply(this,args);
++      if(this===qp && args[0]===w.colliders){
++        // Account only for completed pass-through builds. The full wake's
++        // explicit flush and the post-solve update are distinct events.
++        if(step){stats.steps++;stats.stepBuilds++;}else stats.explicit++;
++        age=0;invalid=false;grid.clear();
++      }
++      return result;
++    }
+     if(step){
+       stats.steps++;
+       if(!invalid && this===qp && args[0]===w.colliders && age<59 && poses(false)){
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 7735313..1280426 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+ import type {Physics} from "../physics";
+ type V=[number,number,number];
+@@ -132,6 +133,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   }
+   function all(reason: string) {
+     if (!state.fallback) state.fallback = reason;
++    if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+     flush();
+   }
+@@ -162,11 +164,16 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     radii.set(b.handle,bound);
+   });
+   if (!usable || !radii.has(phys.body.handle)) return;
++  const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
++    import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
++    ?createSolverRegions(w,canvas,byHandle):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
+   function beforeStep() {
++    if (armed && state.active===total) return;
++    regions?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+     w.forEachRigidBody(b => {
+@@ -179,6 +186,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       const x=Math.min(p.x,n.x), y=Math.min(p.y,n.y), z=Math.min(p.z,n.z);
+       const X=Math.max(p.x,n.x), Y=Math.max(p.y,n.y), Z=Math.max(p.z,n.z);
+       if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
++      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
+       state.scans++;
+       if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||
+           z-r>union.max[2] || Z+r<union.min[2]) return;
+@@ -196,16 +204,17 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       }
+     });
+     flush();
++    regions?.end();
+   }
+   beforeStep();
+   if (state.fallback || cells.every(c=>c.live)) return;
+ 
+   type AnyHost = Record<string,any>;
+-  function wrap(obj: AnyHost, name:string, check:(args:any[])=>void) {
++  function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];
+     if (typeof prior !== "function") return;
+     obj[name]=function(...args:any[]) {
+-      if (armed && state.active<total) check(args);
++      if (armed && (state.active<total || observeFull)) check(args);
+       return prior.apply(this,args);
+     };
+   }
+@@ -219,12 +228,15 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   for (const name of ["projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith",
+       "intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot","debugRender",
+       "createCharacterController","createVehicleController","createPidController","createRigidBody",
+-      "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name));
++      "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name),true);
+   wrap(w,"getCollider",a=>{
+     const cell=byHandle.get(a[0]);
+     if (cell && !cell.live) { activate(cell,"direct-handle"); flush(); }
+   });
+-  wrap(w,"step",()=>{ state.steps++; beforeStep(); });
++  // A sweep can wake the final cell before the solver runs. Keep counting
++  // subsequent steps and explicit full-world requests after ownership passes
++  // to Rapier, without repeating wake work or changing any collision bits.
++  wrap(w,"step",()=>{ state.steps++; beforeStep(); },true);
+   wrap(w,"createCollider",a=>{if(a[1])all("new-attachment");});
+   wrap(w,"removeCollider",a=>{
+     if (!a[0] || a[0].parent() || byHandle.has(a[0].handle)) all("removed-attachment");
+@@ -275,7 +287,12 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     }
+   }
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+-    if (!armed || state.active===total) return originalUpdate.apply(this,args);
++    if (!armed) return originalUpdate.apply(this,args);
++    if (state.active===total) {
++      const result=originalUpdate.apply(this,args);
++      if (this===query && args[0]===w.colliders) state.fullIndexes++;
++      return result;
++    }
+     if (this!==query || args[0]!==w.colliders) {
+       all("unknown-index");
+       return originalUpdate.apply(this,args);
+@@ -299,7 +316,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds);
++      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+new file mode 100644
+index 0000000..dfe2670
+--- /dev/null
++++ b/src/world/solver-regions.ts
+@@ -0,0 +1,121 @@
++// Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
++// Outside that call the original colliders remain enabled for every query,
++// controller, ownership read, interlock and save. Never use the camera.
++import R from "@dimforge/rapier3d-compat";
++
++type Span = [number,number,number,number,number,number];
++type Band = {radius:number};
++const key=(x:number,y:number,z:number)=>(x*4096+y)*4096+z;
++const cell=(n:number)=>Math.floor(n/16);
++function valid([x,y,z,X,Y,Z]:Span) {
++  return x>=-2048 && y>=-2048 && z>=-2048 && X<2048 && Y<2048 && Z<2048 &&
++    x<=X && y<=Y && z<=Z && (X-x+1)*(Y-y+1)*(Z-z+1)<=4096;
++}
++function visit([x,y,z,X,Y,Z]:Span,f:(id:number)=>void){
++  for(let i=x;i<=X;i++)for(let j=y;j<=Y;j++)for(let k=z;k<=Z;k++)f(key(i,j,k));
++}
++function bounds(c:R.Collider): Span | null {
++  if(c.parent() || c.isSensor() || !c.isEnabled() || c.activeHooks() || c.activeEvents() ||
++      c.contactSkin()!==0 || c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT)return null;
++  const p=c.translation(), q=c.rotation();
++  if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return null;
++  if(c.shapeType()===R.ShapeType.TriMesh){
++    // Native triangle coordinates may be local to a distant shared frame.
++    // Never classify by the transform origin or render bounds alone.
++    if(q.x || q.y || q.z || Math.abs(q.w)!==1)return null;
++    const v=c.vertices();
++    if(!v?.length || v.length%3)return null;
++    let x=Infinity,y=Infinity,z=Infinity,X=-Infinity,Y=-Infinity,Z=-Infinity;
++    for(let j=0;j<v.length;j+=3){
++      x=Math.min(x,v[j]);y=Math.min(y,v[j+1]);z=Math.min(z,v[j+2]);
++      X=Math.max(X,v[j]);Y=Math.max(Y,v[j+1]);Z=Math.max(Z,v[j+2]);
++    }
++    return [cell(p.x+x-.1),cell(p.y+y-.1),cell(p.z+z-.1),
++      cell(p.x+X+.1),cell(p.y+Y+.1),cell(p.z+Z+.1)];
++  }
++  if(c.shapeType()!==R.ShapeType.Cuboid)return null;
++  // Only shallow, nearly level standalone pieces. Keep upright stops,
++  // receivers, gates, piers and the entire sealed roster out of the mask.
++  const h=c.halfExtents(),r=Math.hypot(h.x,h.y,h.z)+.1;
++  if(!(h.y>0 && h.y<=.08 && r<=12 && Math.abs(q.x)+Math.abs(q.z)<.06))return null;
++  return [cell(p.x-r),cell(p.y-r),cell(p.z-r),cell(p.x+r),cell(p.y+r),cell(p.z+r)];
++}
++
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++  const raw=w.colliders.raw;
++  if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
++  const set=raw.coSetEnabled.bind(raw);
++  const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
++  const last=new WeakMap<Band,Span>();
++  const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
++    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0};
++  w.forEachCollider(c=>{
++    if(sealed.has(c.handle))return;
++    const b=bounds(c);
++    if(!b || !valid(b))return;
++    const mesh=c.shapeType()===R.ShapeType.TriMesh;
++    if(mesh)stats.mesh++;else stats.shallow++;
++    cold.set(c.handle,mesh);
++    visit(b,k=>{
++      const list=tiles.get(k);
++      if(list)list.push(c.handle);else tiles.set(k,[c.handle]);
++    });
++  });
++  stats.tiles=tiles.size;
++  stats.indexed=cold.size;
++  const handles:number[]=[];
++  let prepared=false,safe=false;
++  const wake=(k:number)=>{
++    stats.visits++;
++    const group=tiles.get(k);
++    if(!group)return;
++    for(const h of group)if(cold.delete(h))stats.activated++;
++    // Permanent activation for the session. Reversals cannot re-suspend.
++    tiles.delete(k);
++  };
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  Object.defineProperty(canvas,"__p0SolverRead",{value:read});
++  return {
++    begin(){prepared=false;safe=true;},
++    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number){
++      if(!safe || !cold.size)return;
++      stats.scans++;
++      // Every body, including sleeping props and independent distant traffic.
++      // Include the entire actual next segment and an omnidirectional buffer
++      // at least as large as the previous stage, plus three seconds at speed.
++      const r=band.radius+12+speed*(3+dt);
++      const a=cell(x-r),b=cell(y-r),c=cell(z-r),A=cell(X+r),B=cell(Y+r),C=cell(Z+r);
++      const old=last.get(band);
++      if(old && old[0]===a && old[1]===b && old[2]===c && old[3]===A && old[4]===B && old[5]===C)return;
++      const now:Span=[a,b,c,A,B,C];
++      if(!valid(now)){safe=false;return;}
++      visit(now,wake);last.set(band,now);
++    },
++    end(){prepared=safe;},
++    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    run(allowed:boolean,solve:()=>void){
++      const apply=prepared && allowed && raw===w.colliders.raw;
++      prepared=false;
++      stats.steps++;
++      if(!apply){stats.bypass++;stats.masked=0;return solve();}
++      if(handles.length!==cold.size){
++        handles.length=0;
++        for(const h of cold.keys())handles.push(h);
++      }
++      stats.masked=handles.length;
++      stats.peak=Math.max(stats.peak,handles.length);
++      // The full-index witness only sees public mutations. This pair of
++      // writes is balanced before Rapier updates its query pipeline. There
++      // are no callbacks, event consumers or gameplay queries in the pair.
++      let i=0;
++      try{
++        for(;i<handles.length;i++)set(handles[i],false);
++        solve();
++      }finally{
++        while(i>0)set(handles[--i],true);
++        stats.restored++;
++      }
++    }
++  };
++}
++export type SolverRegions=ReturnType<typeof createSolverRegions>;

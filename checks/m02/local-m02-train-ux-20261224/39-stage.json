@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "base": "953930419ce84deb7ed3aa10212eb0dbdc28044e",
+  "input": "112aaba32af5058ea80aa2ee016e89b3e117889e998b131cb0ed1f55a3825fa2",
+  "output": "504fe296ee23522313e10728f3cc72168f6045c8e606e9210950a502afd2bd66",
+  "count": 874,
+  "layers": [
+    {
+      "commit": "9ea8aba7a13f40fc6fa38b8336fd7f09aea052f8",
+      "file": "17-solver/changes.patch",
+      "blob": "15f921681785e7516dd4fff25d7a978aa101bad5",
+      "sha256": "e047211f75c41da2242f4c2dd639a9eb6364632ebcf20ac5048058595f28beef",
+      "after": [
+        "6c5c66cadf6c59fcfcedeeb0e4f33f9e78dc077f",
+        "4c7c1e855401904538b6ba7a9ea6ee035bd03230",
+        "dfe26707165083783e9256b42ade493e4faf544f"
+      ]
+    },
+    {
+      "commit": "651e0b090ef84858b252f9e8244df6e2530324e7",
+      "file": "19-wake/changes.patch",
+      "blob": "9b167b9abbc16266278a0c60aad08bbcbd4203e8",
+      "sha256": "5d941e82188478841034b31bd1249dbdc7b430dd72265736dad74b5084e56dc7",
+      "after": [
+        "2e2953bdfebf4bdbe60e4238627025d199713a0a",
+        "1280426fcdab116280d54be1d79c475588fadef1"
+      ]
+    }
+  ],
+  "patch": "6a035aeb39316f02530c9f417f2f2cb2f9af95dc2cc25b1518561305e6099213",
+  "changed": {
+    "src/world/local-index.ts": {
+      "before": "d52a998fbd4ea8bdab3ec6a134f8ff036cbe369ecf59e583269992c1b2a09aab",
+      "after": "6b363f6091ab84c43e60212db73b43a79d017e8347dd4e1c9bbce87ae3ed4c6d",
+      "blob": "2e2953bdfebf4bdbe60e4238627025d199713a0a"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "0a05365f18ac032b6a2ae5969723f9e16182c0acbc9160b93b54d0caf2d80bb2",
+      "after": "4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691",
+      "blob": "1280426fcdab116280d54be1d79c475588fadef1"
+    },
+    "src/world/solver-regions.ts": {
+      "before": null,
+      "after": "4cf65f8ea2d4732e2a352690c5e10e4eedda6dd728d8fe31676e14ab56842ccc",
+      "blob": "dfe26707165083783e9256b42ade493e4faf544f"
+    }
+  },
+  "restored": true,
+  "stage17": true,
+  "stage19": true,
+  "default": "OFF",
+  "preserved": [
+    {
+      "file": "WindStars-R20-FullMap-20261224.zip",
+      "sha256": "9bb9dc4d0ed713bdef5f7495d2630bed9e27101de6ee12e90fb58dd259a8fa6f",
+      "bytes": 16508000
+    },
+    {
+      "file": "WindStars-R20-C18-Experimental.zip",
+      "sha256": "d37db60ae06eadfb743a83170989726f9f05e7f0a0f27e5a7c1b2f4c54d12959",
+      "bytes": 16511162
+    }
+  ],
+  "publicRoute": false,
+  "newTrackM": 0
+}
