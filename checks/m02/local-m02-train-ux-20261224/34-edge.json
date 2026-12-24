@@ -1,0 +1,2490 @@
+{
+  "scope": "isolated Edge, desktop quality 1 fixed, no game code changes, synthetic saves only",
+  "tag": "ordered-vs-joint",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "quality": 1,
+  "adaptive": false,
+  "deviceScaleFactor": 1,
+  "when": "2026-12-24T04:28:29.963Z",
+  "android": "NOT RUN",
+  "status": "PASS",
+  "cases": [
+    {
+      "mode": "ordered-abd",
+      "site": "meadow",
+      "source": {
+        "files": 103,
+        "bytes": 28139289,
+        "sha256": "9fde974627a081be725fc94b216c7bd829da8db251dbfaba3cdfa545d4484e60"
+      },
+      "seed": "ebe5202700b8582e34a4d22e62bed1a2edef00103b1879b2dda26346f715222d",
+      "errors": [],
+      "faults": [],
+      "warnings": [
+        "using deprecated parameters for the initialization function; pass a single object instead"
+      ],
+      "events": [
+        {
+          "stage": "entry",
+          "data": {
+            "ms": 26229,
+            "ready": "1",
+            "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "res": [
+              1280,
+              720
+            ],
+            "lost": false,
+            "sealed": {
+              "parts": 52211,
+              "regions": 10,
+              "endBuffers": 2,
+              "routable": false
+            },
+            "owners": 3,
+            "shaft": {
+              "id": "m02.ridge-tide.loaded",
+              "noPublicRouting": true,
+              "port": "m02.ridge-link.run.end",
+              "cap": "m02.ridge-link.saddle.limit",
+              "hit": 0.5514186024665833
+            },
+            "yard": {
+              "receiver": {
+                "closed": true,
+                "donorMounted": false,
+                "bufferEnabled": true,
+                "bufferSolid": true,
+                "authority": false
+              },
+              "grant": false,
+              "player": [
+                0,
+                18.298239364624024,
+                115
+              ],
+              "grounded": false,
+              "vehicle": "m02.ridge-tide.exchange.car.mine"
+            },
+            "station": "m02.jade-west-return.bank",
+            "jade": false,
+            "m03": [
+              null,
+              null
+            ],
+            "cells": {
+              "total": 52211,
+              "cells": 93,
+              "active": 5816,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 6,
+              "queries": 3217,
+              "controllers": 6,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 9898,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 10,
+              "buffers": [
+                true,
+                true
+              ]
+            },
+            "local": null,
+            "feet": "true"
+          }
+        },
+        {
+          "stage": "visible-frame",
+          "data": {
+            "fixed": 24,
+            "res": [
+              1280,
+              720
+            ],
+            "pixels": 921600,
+            "error": 0,
+            "player": [
+              -0.00007939890201669186,
+              18.298149719238282,
+              114.99958801269531
+            ],
+            "nonempty": true,
+            "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+          }
+        },
+        {
+          "stage": "physical-begin",
+          "data": {
+            "total": 52211,
+            "cells": 93,
+            "active": 5816,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 60,
+            "queries": 31504,
+            "controllers": 60,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 86254,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 65,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "stage": "measurement",
+          "data": {
+            "fps": 2.7007291968831595,
+            "p95": 422.8000000000029,
+            "ms": 10000,
+            "frames": 27,
+            "draw": 7862,
+            "tri": 5171728,
+            "steps": 276,
+            "fullIndexes": 276
+          }
+        }
+      ],
+      "status": "PASS",
+      "modules": [
+        "/assets/habitat.plan-CKdrBLJO.js",
+        "/assets/m03-creekwind-fork.local-Bfm_VSVk.js",
+        "/assets/m03-jade-link.local-C_ioNas4.js",
+        "/assets/m03-mirror-north.local-DMT8NmLT.js",
+        "/assets/m04-a-surface-TOh3Vtrg.js",
+        "/assets/m04-c-cottages-BVFPgKrp.js",
+        "/assets/m04b-lamina.local-D8dz26D9.js",
+        "/assets/m04b-sites.local-DJGLz3cx.js",
+        "/assets/ridge-B18bly5S.js"
+      ],
+      "before": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "99ad9a52b3b689b4364258cad8f0d45f2039af96eac5991184dbac45fb458413",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "pre": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.00023820721253287047,
+            18.298014297485352,
+            114.99876403808594
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 60,
+          "queries": 31504,
+          "controllers": 60,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 86254,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 65,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": null,
+        "feet": "true"
+      },
+      "perf": {
+        "schema": "windstars.full-world-perf.v1",
+        "status": "complete",
+        "scope": "full-map Web/Android WebView; wall time only",
+        "captureMs": 10000,
+        "resolution": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "renderScale": 1,
+        "stats": {
+          "n": 27,
+          "elapsedMs": 10311.59999999404,
+          "fps": 2.7007291968831595,
+          "raf": {
+            "p50": 375.6999999999971,
+            "p95": 422.8000000000029
+          },
+          "sim": {
+            "p50": 305,
+            "p95": 343.09999999403954
+          },
+          "rapier": {
+            "p50": 250.79999999701977,
+            "p95": 281.1999999731779
+          },
+          "solver": {
+            "p50": 136.6000000089407,
+            "p95": 156.30000001192093
+          },
+          "queryStep": {
+            "p50": 92.5,
+            "p95": 100.29999999701977
+          },
+          "queryOther": {
+            "p50": 0,
+            "p95": 0
+          },
+          "solverCalls": {
+            "p50": 6,
+            "p95": 6
+          },
+          "queryStepCalls": {
+            "p50": 6,
+            "p95": 6
+          },
+          "queryOtherCalls": {
+            "p50": 0,
+            "p95": 0
+          },
+          "render": {
+            "p50": 54,
+            "p95": 68.79999999701977
+          },
+          "frame": {
+            "p50": 365.20000000298023,
+            "p95": 418.79999999701977
+          },
+          "draw": {
+            "p50": 7862,
+            "p95": 7874
+          },
+          "tri": {
+            "p50": 5171728,
+            "p95": 5173284
+          },
+          "colliders": {
+            "p50": 66225,
+            "p95": 66225
+          },
+          "cameraFrames": 0,
+          "cameraRaf": {
+            "p50": null,
+            "p95": null
+          }
+        },
+        "frames": [
+          {
+            "raf": 387.09999999999854,
+            "frame": 352,
+            "sim": 297.70000000298023,
+            "rapier": 247.90000000596046,
+            "solver": 134.3999999910593,
+            "queryStep": 90.79999999701977,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 50.599999994039536,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7879,
+            "tri": 5175550,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 354,
+            "frame": 339.09999999403954,
+            "sim": 285,
+            "rapier": 236.3999999910593,
+            "solver": 126.59999997913837,
+            "queryStep": 88.5,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 50.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7874,
+            "tri": 5173284,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 335.29999999999563,
+            "frame": 376.70000000298023,
+            "sim": 319.5,
+            "rapier": 268.6000000089407,
+            "solver": 153.80000001192093,
+            "queryStep": 92.5,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 53.099999994039536,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7863,
+            "tri": 5173080,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 389.6000000000058,
+            "frame": 358.70000000298023,
+            "sim": 298.09999999403954,
+            "rapier": 248,
+            "solver": 136.6000000089407,
+            "queryStep": 89.99999997019768,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 56.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7872,
+            "tri": 5173186,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 354.1999999999971,
+            "frame": 389.3999999910593,
+            "sim": 316.20000000298023,
+            "rapier": 260.8999999910593,
+            "solver": 141.1999999731779,
+            "queryStep": 95.40000002086163,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 68.79999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7867,
+            "tri": 5172802,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 391.90000000000146,
+            "frame": 397.80000001192093,
+            "sim": 330.40000000596046,
+            "rapier": 272.80000001192093,
+            "solver": 151,
+            "queryStep": 98.00000001490116,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 63.30000001192093,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7866,
+            "tri": 5172430,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 398.40000000000146,
+            "frame": 388.29999999701977,
+            "sim": 324.09999999403954,
+            "rapier": 268.5,
+            "solver": 145.70000000298023,
+            "queryStep": 98.90000000596046,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 59.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7862,
+            "tri": 5172562,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 395.6999999999971,
+            "frame": 385.59999999403954,
+            "sim": 326.79999999701977,
+            "rapier": 267.99999998509884,
+            "solver": 151.7999999821186,
+            "queryStep": 93.79999999701977,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 55.3999999910593,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7866,
+            "tri": 5172826,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 384.1999999999971,
+            "frame": 391.3999999910593,
+            "sim": 324.70000000298023,
+            "rapier": 270.79999999701977,
+            "solver": 154.29999999701977,
+            "queryStep": 92.90000000596046,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 61,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7868,
+            "tri": 5172818,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 395.8000000000029,
+            "frame": 422.70000000298023,
+            "sim": 355.79999999701977,
+            "rapier": 300,
+            "solver": 173.6000000089407,
+            "queryStep": 100.1000000089407,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 60.900000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7868,
+            "tri": 5172462,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 428.59999999999854,
+            "frame": 365.20000000298023,
+            "sim": 305,
+            "rapier": 250.79999999701977,
+            "solver": 135.7999999821186,
+            "queryStep": 92.6000000089407,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 55.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7862,
+            "tri": 5171850,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 365,
+            "frame": 376.40000000596046,
+            "sim": 318.70000000298023,
+            "rapier": 267.7999999821186,
+            "solver": 147.20000000298023,
+            "queryStep": 96.90000000596046,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 54,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7862,
+            "tri": 5171716,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 378.40000000000146,
+            "frame": 418.79999999701977,
+            "sim": 333,
+            "rapier": 276.70000000298023,
+            "solver": 152.79999999701977,
+            "queryStep": 97.50000001490116,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 81,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7863,
+            "tri": 5171728,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 422.8000000000029,
+            "frame": 405.8999999910593,
+            "sim": 335.29999999701977,
+            "rapier": 271.90000000596046,
+            "solver": 156.30000001192093,
+            "queryStep": 92.5,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 66.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7864,
+            "tri": 5171740,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 402.5,
+            "frame": 397.09999999403954,
+            "sim": 328.19999998807907,
+            "rapier": 270.40000000596046,
+            "solver": 146.00000002980232,
+            "queryStep": 100.29999999701977,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 64.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7865,
+            "tri": 5171752,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 399.8999999999942,
+            "frame": 411.3999999910593,
+            "sim": 343.09999999403954,
+            "rapier": 281.1999999731779,
+            "solver": 155.8999999910593,
+            "queryStep": 98.50000001490116,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 63.8999999910593,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7860,
+            "tri": 5171692,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 410.1000000000058,
+            "frame": 363,
+            "sim": 302.19999998807907,
+            "rapier": 250.2999999821186,
+            "solver": 135.5,
+            "queryStep": 92.09999999403954,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 57.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7860,
+            "tri": 5171090,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 365.29999999999563,
+            "frame": 342.1000000089407,
+            "sim": 285,
+            "rapier": 236.2999999821186,
+            "solver": 127,
+            "queryStep": 88.2000000178814,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 53.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7859,
+            "tri": 5171378,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 351.90000000000146,
+            "frame": 330.90000000596046,
+            "sim": 277.5,
+            "rapier": 229.90000000596046,
+            "solver": 122.00000001490116,
+            "queryStep": 85.70000000298023,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 50.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7859,
+            "tri": 5171066,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 327.3000000000029,
+            "frame": 337.19999998807907,
+            "sim": 285.3999999910593,
+            "rapier": 235.80000001192093,
+            "solver": 126.1000000089407,
+            "queryStep": 87.5,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 48.599999994039536,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7854,
+            "tri": 5170464,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 339.5,
+            "frame": 323.79999999701977,
+            "sim": 273.19999998807907,
+            "rapier": 227.7999999821186,
+            "solver": 121.2999999821186,
+            "queryStep": 85.90000005066395,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 47,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7852,
+            "tri": 5170080,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 325,
+            "frame": 323.70000000298023,
+            "sim": 273.29999999701977,
+            "rapier": 227.1000000089407,
+            "solver": 122.30000001192093,
+            "queryStep": 85.90000000596046,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 47.30000001192093,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7850,
+            "tri": 5169948,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 327.79999999999563,
+            "frame": 334.20000000298023,
+            "sim": 280.40000000596046,
+            "rapier": 230.79999999701977,
+            "solver": 125.5,
+            "queryStep": 87.20000000298023,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 50.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7848,
+            "tri": 5170056,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 329.09999999999854,
+            "frame": 336.3999999910593,
+            "sim": 284.5,
+            "rapier": 237.20000000298023,
+            "solver": 129.30000001192093,
+            "queryStep": 87.89999997615814,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 48.69999998807907,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7844,
+            "tri": 5170032,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 341.20000000000437,
+            "frame": 319.90000000596046,
+            "sim": 269.59999999403954,
+            "rapier": 223.8999999910593,
+            "solver": 120.59999999403954,
+            "queryStep": 85.6000000089407,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 47.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7843,
+            "tri": 5169732,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 321,
+            "frame": 370.20000000298023,
+            "sim": 315.40000000596046,
+            "rapier": 261.59999999403954,
+            "solver": 137.7000000178814,
+            "queryStep": 101.00000002980232,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 51.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7840,
+            "tri": 5169300,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 375.6999999999971,
+            "frame": 312.30000001192093,
+            "sim": 257.1000000089407,
+            "rapier": 207.70000000298023,
+            "solver": 102.00000002980232,
+            "queryStep": 87.70000000298023,
+            "queryOther": 0,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 0,
+            "render": 51.6000000089407,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 7840,
+            "tri": 5169300,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          }
+        ]
+      },
+      "post": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.0014557155082002282,
+            18.29675735473633,
+            114.99244689941406
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 336,
+          "queries": 176082,
+          "controllers": 336,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 476518,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 341,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": null,
+        "feet": "true"
+      },
+      "after": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "7f34623b4d976c246a3bd110f309ba4d637df59b3d30fef032f3763206ff8f1b",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            -0.0010410455288365483,
+            0.01751919190562745,
+            -0.005401611328125
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "final": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.001482185791246593,
+            18.296623840332032,
+            114.9923095703125
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 342,
+          "queries": 179225,
+          "controllers": 342,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 485002,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 347,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": null,
+        "feet": "true"
+      },
+      "inputs": [
+        [
+          "pointerdown",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ],
+        [
+          "pointerup",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ],
+        [
+          "click",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ]
+      ]
+    },
+    {
+      "mode": "joint",
+      "site": "meadow",
+      "source": {
+        "files": 103,
+        "bytes": 28146589,
+        "sha256": "7fee9d367272cca293138c18841eebe264793f1384bb931995f3e71c94119b6f"
+      },
+      "seed": "ebe5202700b8582e34a4d22e62bed1a2edef00103b1879b2dda26346f715222d",
+      "errors": [],
+      "faults": [],
+      "warnings": [
+        "using deprecated parameters for the initialization function; pass a single object instead"
+      ],
+      "events": [
+        {
+          "stage": "entry",
+          "data": {
+            "ms": 10645,
+            "ready": "1",
+            "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "res": [
+              1280,
+              720
+            ],
+            "lost": false,
+            "sealed": {
+              "parts": 52211,
+              "regions": 10,
+              "endBuffers": 2,
+              "routable": false
+            },
+            "owners": 3,
+            "shaft": {
+              "id": "m02.ridge-tide.loaded",
+              "noPublicRouting": true,
+              "port": "m02.ridge-link.run.end",
+              "cap": "m02.ridge-link.saddle.limit",
+              "hit": 0.5514186024665833
+            },
+            "yard": {
+              "receiver": {
+                "closed": true,
+                "donorMounted": false,
+                "bufferEnabled": true,
+                "bufferSolid": true,
+                "authority": false
+              },
+              "grant": false,
+              "player": [
+                -0.000026465497285244055,
+                18.29831756591797,
+                114.99986267089844
+              ],
+              "grounded": false,
+              "vehicle": "m02.ridge-tide.exchange.car.mine"
+            },
+            "station": "m02.jade-west-return.bank",
+            "jade": false,
+            "m03": [
+              null,
+              null
+            ],
+            "cells": {
+              "total": 52211,
+              "cells": 567,
+              "active": 3520,
+              "pinned": 2339,
+              "live": 36,
+              "steps": 12,
+              "queries": 6360,
+              "controllers": 12,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 18382,
+              "nearby": 7,
+              "predicted": 0,
+              "fullIndexes": 7,
+              "buffers": [
+                true,
+                true
+              ]
+            },
+            "local": {
+              "steps": 12,
+              "deferred": 12,
+              "stepBuilds": 0,
+              "explicit": 6,
+              "demand": 2,
+              "reads": 5087,
+              "maxChanges": 13,
+              "maxCells": 8,
+              "maxAge": 6,
+              "interior": 7,
+              "why": {
+                "castRay": 2
+              },
+              "age": 0
+            },
+            "feet": "true"
+          }
+        },
+        {
+          "stage": "visible-frame",
+          "data": {
+            "fixed": 24,
+            "res": [
+              1280,
+              720
+            ],
+            "pixels": 921600,
+            "error": 0,
+            "player": [
+              -0.00007939890201669186,
+              18.298149719238282,
+              114.99958801269531
+            ],
+            "nonempty": true,
+            "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+          }
+        },
+        {
+          "stage": "physical-begin",
+          "data": {
+            "total": 52211,
+            "cells": 567,
+            "active": 3520,
+            "pinned": 2339,
+            "live": 36,
+            "steps": 72,
+            "queries": 37790,
+            "controllers": 72,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 103222,
+            "nearby": 7,
+            "predicted": 0,
+            "fullIndexes": 17,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "stage": "measurement",
+          "data": {
+            "fps": 3.8764830097830187,
+            "p95": 348,
+            "ms": 10000,
+            "frames": 38,
+            "draw": 6566,
+            "tri": 5171066,
+            "steps": 330,
+            "fullIndexes": 55
+          }
+        }
+      ],
+      "status": "PASS",
+      "modules": [
+        "/assets/habitat.plan-CKdrBLJO.js",
+        "/assets/m03-creekwind-fork.local-GX_7OO_f.js",
+        "/assets/m03-jade-link.local-CqlnhGtV.js",
+        "/assets/m03-mirror-north.local-DMT8NmLT.js",
+        "/assets/m04-a-surface-TOh3Vtrg.js",
+        "/assets/m04-c-cottages-B6Ka5ant.js",
+        "/assets/m04b-lamina.local-DkrTVEPt.js",
+        "/assets/m04b-sites.local-DJGLz3cx.js",
+        "/assets/ridge-CmjBAiEl.js"
+      ],
+      "before": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "99ad9a52b3b689b4364258cad8f0d45f2039af96eac5991184dbac45fb458413",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "pre": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.0002911343181040138,
+            18.298044815063477,
+            114.99848937988281
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 567,
+          "active": 3520,
+          "pinned": 2339,
+          "live": 36,
+          "steps": 72,
+          "queries": 37790,
+          "controllers": 72,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 103222,
+          "nearby": 7,
+          "predicted": 0,
+          "fullIndexes": 17,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 72,
+          "deferred": 72,
+          "stepBuilds": 0,
+          "explicit": 16,
+          "demand": 12,
+          "reads": 30597,
+          "maxChanges": 13,
+          "maxCells": 8,
+          "maxAge": 6,
+          "interior": 57,
+          "why": {
+            "castRay": 12
+          },
+          "age": 0
+        },
+        "feet": "true"
+      },
+      "perf": {
+        "schema": "windstars.full-world-perf.v1",
+        "status": "complete",
+        "scope": "full-map Web/Android WebView; wall time only",
+        "captureMs": 10000,
+        "resolution": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "renderScale": 1,
+        "stats": {
+          "n": 38,
+          "elapsedMs": 10018.59999999404,
+          "fps": 3.8764830097830187,
+          "raf": {
+            "p50": 246.10000000000218,
+            "p95": 348
+          },
+          "sim": {
+            "p50": 161.40000000596046,
+            "p95": 226.79999999701977
+          },
+          "rapier": {
+            "p50": 98.29999999701977,
+            "p95": 147.20000000298023
+          },
+          "solver": {
+            "p50": 95.59999999403954,
+            "p95": 143.49999998509884
+          },
+          "queryStep": {
+            "p50": 0,
+            "p95": 0
+          },
+          "queryOther": {
+            "p50": 16.899999991059303,
+            "p95": 25.599999994039536
+          },
+          "solverCalls": {
+            "p50": 6,
+            "p95": 6
+          },
+          "queryStepCalls": {
+            "p50": 0,
+            "p95": 0
+          },
+          "queryOtherCalls": {
+            "p50": 1,
+            "p95": 1
+          },
+          "render": {
+            "p50": 57.900000005960464,
+            "p95": 83.8999999910593
+          },
+          "frame": {
+            "p50": 247.20000000298023,
+            "p95": 338.29999999701977
+          },
+          "draw": {
+            "p50": 6566,
+            "p95": 6588
+          },
+          "tri": {
+            "p50": 5171066,
+            "p95": 5175550
+          },
+          "colliders": {
+            "p50": 66225,
+            "p95": 66225
+          },
+          "cameraFrames": 0,
+          "cameraRaf": {
+            "p50": null,
+            "p95": null
+          }
+        },
+        "frames": [
+          {
+            "raf": 226,
+            "frame": 227,
+            "sim": 159.79999999701977,
+            "rapier": 100.20000000298023,
+            "solver": 97.50000001490116,
+            "queryStep": 0,
+            "queryOther": 14.199999988079071,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 46,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6588,
+            "tri": 5175562,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 230.5,
+            "frame": 224.70000000298023,
+            "sim": 153.20000000298023,
+            "rapier": 96.79999999701977,
+            "solver": 93.8999999910593,
+            "queryStep": 0,
+            "queryOther": 14.599999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 49.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6588,
+            "tri": 5175550,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 222.20000000000073,
+            "frame": 267.29999999701977,
+            "sim": 156,
+            "rapier": 99.50000001490116,
+            "solver": 96.50000001490116,
+            "queryStep": 0,
+            "queryOther": 16.400000005960464,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 83.8999999910593,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6583,
+            "tri": 5173284,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 273.2000000000007,
+            "frame": 235.90000000596046,
+            "sim": 166.90000000596046,
+            "rapier": 98.7999999821186,
+            "solver": 96.2999999821186,
+            "queryStep": 0,
+            "queryOther": 14.799999997019768,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 46.79999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6583,
+            "tri": 5173080,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 234.20000000000073,
+            "frame": 227.30000001192093,
+            "sim": 154.20000000298023,
+            "rapier": 98.29999999701977,
+            "solver": 95.59999999403954,
+            "queryStep": 0,
+            "queryOther": 17.099999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 47.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6582,
+            "tri": 5173186,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 232.20000000000073,
+            "frame": 219.20000000298023,
+            "sim": 150.5,
+            "rapier": 94.90000000596046,
+            "solver": 92.40000000596046,
+            "queryStep": 0,
+            "queryOther": 14.299999997019768,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 47.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6579,
+            "tri": 5172802,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 220,
+            "frame": 212.29999999701977,
+            "sim": 144.79999999701977,
+            "rapier": 90.60000002384186,
+            "solver": 88,
+            "queryStep": 0,
+            "queryOther": 14.700000002980232,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 45.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6577,
+            "tri": 5172430,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 208.09999999999854,
+            "frame": 209.40000000596046,
+            "sim": 144.20000000298023,
+            "rapier": 90.69999997317791,
+            "solver": 87.7999999821186,
+            "queryStep": 0,
+            "queryOther": 14.099999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 44.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6578,
+            "tri": 5172562,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 217.79999999999927,
+            "frame": 235.29999999701977,
+            "sim": 156.8999999910593,
+            "rapier": 98.09999999403954,
+            "solver": 95.19999998807907,
+            "queryStep": 0,
+            "queryOther": 16.700000002980232,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 53,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6580,
+            "tri": 5172826,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 236.29999999999927,
+            "frame": 277.70000000298023,
+            "sim": 181,
+            "rapier": 112,
+            "solver": 108.79999999701977,
+            "queryStep": 0,
+            "queryOther": 17,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 70.1000000089407,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6578,
+            "tri": 5172818,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 278.2000000000007,
+            "frame": 247.20000000298023,
+            "sim": 174.1000000089407,
+            "rapier": 108.80000001192093,
+            "solver": 106,
+            "queryStep": 0,
+            "queryOther": 15.5,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 49.29999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6575,
+            "tri": 5172462,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 246.10000000000218,
+            "frame": 236.79999999701977,
+            "sim": 160.40000000596046,
+            "rapier": 101.59999996423721,
+            "solver": 98.59999997913837,
+            "queryStep": 0,
+            "queryOther": 15.5,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 53,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6573,
+            "tri": 5171850,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 239.79999999999927,
+            "frame": 273.19999998807907,
+            "sim": 175,
+            "rapier": 112.00000001490116,
+            "solver": 109.50000001490116,
+            "queryStep": 0,
+            "queryOther": 18.400000005960464,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 69.59999999403954,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6572,
+            "tri": 5171716,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 289.8999999999978,
+            "frame": 230.40000000596046,
+            "sim": 161.40000000596046,
+            "rapier": 96.59999999403954,
+            "solver": 93.7999999821186,
+            "queryStep": 0,
+            "queryOther": 14.599999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 47.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6572,
+            "tri": 5171728,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 229.3000000000029,
+            "frame": 254.40000000596046,
+            "sim": 160.79999999701977,
+            "rapier": 103.09999999403954,
+            "solver": 100.29999999701977,
+            "queryStep": 0,
+            "queryOther": 16.099999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 68.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6571,
+            "tri": 5171740,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 254.39999999999782,
+            "frame": 241.09999999403954,
+            "sim": 171.09999999403954,
+            "rapier": 106.2000000178814,
+            "solver": 103.5,
+            "queryStep": 0,
+            "queryOther": 14.5,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 48.599999994039536,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6571,
+            "tri": 5171752,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 246.40000000000146,
+            "frame": 247.79999999701977,
+            "sim": 164.19999998807907,
+            "rapier": 103.8999999910593,
+            "solver": 100.7999999821186,
+            "queryStep": 0,
+            "queryOther": 17.30000001192093,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 57.900000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6571,
+            "tri": 5171692,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 246.09999999999854,
+            "frame": 299.20000000298023,
+            "sim": 193.59999999403954,
+            "rapier": 117.19999998807907,
+            "solver": 114.20000000298023,
+            "queryStep": 0,
+            "queryOther": 18.599999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 77.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6567,
+            "tri": 5171090,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 308.2999999999993,
+            "frame": 223.1000000089407,
+            "sim": 155.20000000298023,
+            "rapier": 97.10000002384186,
+            "solver": 94.50000001490116,
+            "queryStep": 0,
+            "queryOther": 14.299999997019768,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 46.29999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6568,
+            "tri": 5171378,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 221.3000000000029,
+            "frame": 225.5,
+            "sim": 155.59999999403954,
+            "rapier": 98.2999999821186,
+            "solver": 95.59999999403954,
+            "queryStep": 0,
+            "queryOther": 14.400000005960464,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 48.20000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6566,
+            "tri": 5171066,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 224.79999999999927,
+            "frame": 259,
+            "sim": 174.59999999403954,
+            "rapier": 113.10000002384186,
+            "solver": 110.50000001490116,
+            "queryStep": 0,
+            "queryOther": 16,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 58.79999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6564,
+            "tri": 5170464,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 260.8999999999978,
+            "frame": 271.30000001192093,
+            "sim": 190.1000000089407,
+            "rapier": 119,
+            "solver": 116.20000003278255,
+            "queryStep": 0,
+            "queryOther": 17.799999997019768,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 52.80000001192093,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6563,
+            "tri": 5170080,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 270.40000000000146,
+            "frame": 277.8999999910593,
+            "sim": 189,
+            "rapier": 119.59999997913837,
+            "solver": 116.79999996721745,
+            "queryStep": 0,
+            "queryOther": 17.099999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 62.29999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6561,
+            "tri": 5169948,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 293.5,
+            "frame": 338.29999999701977,
+            "sim": 235.5,
+            "rapier": 149.10000002384186,
+            "solver": 146.10000002384186,
+            "queryStep": 0,
+            "queryOther": 18.200000002980232,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 74.8999999910593,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6561,
+            "tri": 5170056,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 349.40000000000146,
+            "frame": 350.5,
+            "sim": 221.29999999701977,
+            "rapier": 140.7999999821186,
+            "solver": 136.69999998807907,
+            "queryStep": 0,
+            "queryOther": 26.299999997019768,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 84.30000001192093,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6559,
+            "tri": 5170032,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 348,
+            "frame": 323.3999999910593,
+            "sim": 226.79999999701977,
+            "rapier": 147.20000000298023,
+            "solver": 143.49999998509884,
+            "queryStep": 0,
+            "queryOther": 17.600000008940697,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 67.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6557,
+            "tri": 5169732,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 330.59999999999854,
+            "frame": 293.8999999910593,
+            "sim": 209.79999999701977,
+            "rapier": 130.3999999910593,
+            "solver": 127.90000000596046,
+            "queryStep": 0,
+            "queryOther": 16.899999991059303,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 58.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6554,
+            "tri": 5169300,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 293.40000000000146,
+            "frame": 242.29999999701977,
+            "sim": 152.19999998807907,
+            "rapier": 88.1000000089407,
+            "solver": 85.10000002384186,
+            "queryStep": 0,
+            "queryOther": 18.200000002980232,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 61.400000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6554,
+            "tri": 5169300,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 245.5,
+            "frame": 277.5,
+            "sim": 163.79999999701977,
+            "rapier": 85.20000000298023,
+            "solver": 81.90000000596046,
+            "queryStep": 0,
+            "queryOther": 25.599999994039536,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 74.6000000089407,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6554,
+            "tri": 5169468,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 274.6999999999971,
+            "frame": 276.40000000596046,
+            "sim": 175.20000000298023,
+            "rapier": 93.69999998807907,
+            "solver": 90.69999998807907,
+            "queryStep": 0,
+            "queryOther": 18.400000005960464,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 72.30000001192093,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6556,
+            "tri": 5169600,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 275.2000000000007,
+            "frame": 281.5,
+            "sim": 183.40000000596046,
+            "rapier": 96.19999998807907,
+            "solver": 92.8999999910593,
+            "queryStep": 0,
+            "queryOther": 17.5,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 68.70000000298023,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6554,
+            "tri": 5169096,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 290.2000000000007,
+            "frame": 250.29999999701977,
+            "sim": 143.19999998807907,
+            "rapier": 74.2000000178814,
+            "solver": 71.5,
+            "queryStep": 0,
+            "queryOther": 17.100000008940697,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 80.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6555,
+            "tri": 5169192,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 251.79999999999927,
+            "frame": 293.1000000089407,
+            "sim": 202.70000000298023,
+            "rapier": 104.8999999910593,
+            "solver": 101.19999998807907,
+            "queryStep": 0,
+            "queryOther": 16.5,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 65.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6557,
+            "tri": 5169480,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 294.2999999999993,
+            "frame": 223.3999999910593,
+            "sim": 144.8999999910593,
+            "rapier": 80.8999999910593,
+            "solver": 78.20000000298023,
+            "queryStep": 0,
+            "queryOther": 17.100000008940697,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 53.79999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6560,
+            "tri": 5170068,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 221.10000000000218,
+            "frame": 221.09999999403954,
+            "sim": 126.90000000596046,
+            "rapier": 67.09999997913837,
+            "solver": 64.3999999910593,
+            "queryStep": 0,
+            "queryOther": 17.600000008940697,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 65.19999998807907,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6561,
+            "tri": 5170236,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 232.59999999999854,
+            "frame": 273.29999999701977,
+            "sim": 192.5,
+            "rapier": 91.2999999821186,
+            "solver": 87.99999998509884,
+            "queryStep": 0,
+            "queryOther": 16.899999991059303,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 54.900000005960464,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6559,
+            "tri": 5169840,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 272.40000000000146,
+            "frame": 207.5,
+            "sim": 132.5,
+            "rapier": 72.5,
+            "solver": 69.29999999701977,
+            "queryStep": 0,
+            "queryOther": 16.900000005960464,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 50.29999999701977,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6556,
+            "tri": 5169612,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          },
+          {
+            "raf": 213.59999999999854,
+            "frame": 217.8999999910593,
+            "sim": 122.29999999701977,
+            "rapier": 64.40000002086163,
+            "solver": 61.6000000089407,
+            "queryStep": 0,
+            "queryOther": 16,
+            "solverCalls": 6,
+            "queryStepCalls": 0,
+            "queryOtherCalls": 1,
+            "render": 71.59999999403954,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 6555,
+            "tri": 5169552,
+            "colliders": 66225,
+            "programs": 108,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          }
+        ]
+      },
+      "post": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.0017468339065089822,
+            18.29634536743164,
+            114.99093627929688
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 567,
+          "active": 3520,
+          "pinned": 2339,
+          "live": 36,
+          "steps": 402,
+          "queries": 210655,
+          "controllers": 402,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 569842,
+          "nearby": 7,
+          "predicted": 0,
+          "fullIndexes": 72,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 402,
+          "deferred": 402,
+          "stepBuilds": 0,
+          "explicit": 71,
+          "demand": 67,
+          "reads": 170902,
+          "maxChanges": 13,
+          "maxCells": 8,
+          "maxAge": 6,
+          "interior": 332,
+          "why": {
+            "castRay": 67
+          },
+          "age": 0
+        },
+        "feet": "true"
+      },
+      "after": {
+        "unchanged": 8,
+        "hashes": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyHash": "7f34623b4d976c246a3bd110f309ba4d637df59b3d30fef032f3763206ff8f1b",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            -0.0010410455288365483,
+            0.01751919190562745,
+            -0.005401611328125
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "final": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -0.0017997965915128589,
+            18.296379699707032,
+            114.99066925048828
+          ],
+          "grounded": false,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 567,
+          "active": 3520,
+          "pinned": 2339,
+          "live": 36,
+          "steps": 414,
+          "queries": 216941,
+          "controllers": 414,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 586810,
+          "nearby": 7,
+          "predicted": 0,
+          "fullIndexes": 74,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 414,
+          "deferred": 414,
+          "stepBuilds": 0,
+          "explicit": 73,
+          "demand": 69,
+          "reads": 176004,
+          "maxChanges": 13,
+          "maxCells": 8,
+          "maxAge": 6,
+          "interior": 342,
+          "why": {
+            "castRay": 69
+          },
+          "age": 0
+        },
+        "feet": "true"
+      },
+      "inputs": [
+        [
+          "pointerdown",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ],
+        [
+          "pointerup",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ],
+        [
+          "click",
+          "ws-full-perf-run",
+          "",
+          640,
+          135
+        ]
+      ]
+    }
+  ],
+  "driver": "c34df5d41f26a73c454e1812b259fbc1264227cd52ed57500255392528c3c37e",
+  "test": "c34df5d41f26a73c454e1812b259fbc1264227cd52ed57500255392528c3c37e",
+  "browser": "159.0.4402.78"
+}
