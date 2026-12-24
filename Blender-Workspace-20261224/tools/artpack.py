@@ -7,28 +7,28 @@ FORMAT={'Float32Array':'f','Float64Array':'d','Uint32Array':'I','Uint16Array':'H
 
 def digest(p):
     with open(p,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-def rows(name):
-    with open(WORLD/(name+'.jsonl'),encoding='utf-8') as f:
+def rows(name,folder=WORLD):
+    with open(folder/(name+'.jsonl'),encoding='utf-8') as f:
         for line in f:yield json.loads(line)
 def get(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def save(p,data):
     p=Path(p).resolve()
     assert ROOT in p.parents
     p.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
-def audit():
-    h=get(WORLD/'receipt.json')
-    for name,sha in h['metaSHA256'].items():assert digest(WORLD/(name+'.jsonl'))==sha,name
-    assert digest(WORLD/'geometry.bin')==h['dataSHA256']
-    for i,sha in h['textureHashes']:assert digest(WORLD/'textures'/(str(i)+'.png'))==sha
+def audit(folder=WORLD):
+    h=get(folder/'receipt.json')
+    for name,sha in h['metaSHA256'].items():assert digest(folder/(name+'.jsonl'))==sha,name
+    assert digest(folder/'geometry.bin')==h['dataSHA256']
+    for i,sha in h['textureHashes']:assert digest(folder/'textures'/(str(i)+'.png'))==sha
     return h
 
 class Pack:
-    def __init__(self):
-        self._handle=open(WORLD/'geometry.bin','rb')
+    def __init__(self,folder=WORLD):
+        self._handle=open(folder/'geometry.bin','rb')
         self.binary=mmap.mmap(self._handle.fileno(),0,access=mmap.ACCESS_READ)
-        self.meta=get(WORLD/'receipt.json')
-        self.geometries=list(rows('meshes'))
-        self.materials=list(rows('mats'))
+        self.meta=get(folder/'receipt.json')
+        self.geometries=list(rows('meshes',folder))
+        self.materials=list(rows('mats',folder))
         assert len(self.geometries)==self.meta['summary']['meshes']
     def records(self,a):
         ty=FORMAT[a['kind']]

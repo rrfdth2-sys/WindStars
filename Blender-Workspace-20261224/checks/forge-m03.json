@@ -1,0 +1,90 @@
+{
+  "section": "m03",
+  "sourceDigests": {
+    "src/cartography/m03-creekwind-fork.local.ts": "a5e1a6e0ad53df0ab033b435ea9269277df81107b01a1864deeecac079b22ade",
+    "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+    "src/cartography/miner-lanterns.ts": "c13cf8c54013281c539cfec35e74c8d95d831e51817dc47f31212f69d09f4664",
+    "src/cartography/m03-river-lookout.local.ts": "d60d0ee3b1a6c4feb5459164e01e7c59165acc0fc54c5b0404caab06b657f29f",
+    "studio/forge/m03-ground-lookout.ts": "c8b4b1963594a43e226e760e4f777533555e08bf3ce45b23bc558121c83db470",
+    "tests/m03-creekwind-host.local.mjs": "349fbb1cc463f90ddf57d790214ed9bb9dd4199662922e86349418ae1d1e6c95",
+    "tests/m03-creekwind-fork-native.local.mjs": "5343c460f79b70a1d955001585a0dba97b9c8bf321539c5a5c873be08a89bd35",
+    "tests/m03-mirror-north-native.local.mjs": "ddcabfe8625fbabbda8810ee61ffcae8d94169cde21605134151d2ec590e24c9"
+  },
+  "baseline": {
+    "files": 973,
+    "sha256": "871d3c2828dd4e32a3945326e656c0aec45b7e39c4d1c1940039b3e39b40412d",
+    "unchanged": true
+  },
+  "entry": "5da7907b93491fad1344e980213e5a798fdb939891dadb0c51058547250c416e",
+  "metaSHA256": {
+    "meshes": "f204582668e0e1ba094627007f369d75d4e2fcc4379214917b6a9af18c0441af",
+    "rows": "de2a586d2d02f5d378020741cf9819af3ce3d9f873f00878724568084baa1663",
+    "mats": "9e15e41dcf3d61507b6d17fa7d6a602684a6af4a617ad3c59d31548513107052",
+    "lights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "summary": {
+    "stats": {
+      "m03.fork.near": {
+        "draws": 3,
+        "instances": 5,
+        "triangles": 678
+      },
+      "m03.fork.middle": {
+        "draws": 3,
+        "instances": 5,
+        "triangles": 330
+      },
+      "m03.arc.near": {
+        "draws": 2,
+        "instances": 3,
+        "triangles": 568
+      },
+      "m03.arc.middle": {
+        "draws": 2,
+        "instances": 3,
+        "triangles": 240
+      }
+    },
+    "ignored": {},
+    "rows": 10,
+    "meshes": 10,
+    "materials": 3,
+    "lights": 0,
+    "textures": 0,
+    "data": 38,
+    "bytes": 151712
+  },
+  "dataSHA256": "d6b91bd5683111d1298ee90636bbdf857d99d409adbefbaa68354c1267370681",
+  "textureHashes": [],
+  "missedTextures": [],
+  "proof": {
+    "fork": {
+      "nativeStatus": "MOUNTED_VISUAL_ONLY",
+      "lod": [
+        "near",
+        "middle"
+      ],
+      "nativeUndergroundCull": true,
+      "frozenPhysics": true,
+      "colliders": 17,
+      "bodies": 1,
+      "bearingCount": 3,
+      "inspectionSHA256": "ee7d18526b000dbd903a27e8c66562c82f316cafcc9e7bf1ccb0a94509f49ee4"
+    },
+    "arc": {
+      "nativeStatus": "VISUAL_ONLY",
+      "lod": [
+        "near",
+        "middle"
+      ],
+      "nativeUndergroundCull": true,
+      "frozenPhysics": true,
+      "colliders": 17,
+      "bodies": 1,
+      "bearingCount": null,
+      "inspectionSHA256": "ae9655df39169dede9c4aaf59fb95cef78cffd1210ff001c6ce342ab9986c350"
+    }
+  },
+  "production": false,
+  "routeGrant": false
+}

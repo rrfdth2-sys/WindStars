@@ -1,0 +1,74 @@
+{
+  "section": "m02",
+  "sourceDigests": {
+    "src/cartography/m02-yard-mine-preview.local.ts": "e785994fb1c8cb6da9b261de6f70f31485bfb69b8c58ac00807cc494d6ee7cc1",
+    "src/cartography/m02-passenger-preview.ts": "05d513b67e75c41fcc2fb76ccdd8490c66d02ac8a932e4fcac6d2661f16dc522",
+    "src/cartography/m02-vehicle-profile.ts": "d554a98c6994b3043905e2d5ab495bf5e4de776a1f2f0232ba32116952745841",
+    "src/cartography/m02-transfer-native-fixture.ts": "aedce9b5516457eb5de246e8605e77fb35acb81b55ab5f7886a321f878ae7e1f",
+    "src/cartography/m02-transfer-travel.ts": "931a92550dc44f49608d5797f00389b0833839f155d4d1b51cbe017f3b61fece",
+    "src/cartography/m02-transfer-ground.ts": "be6fd509572b7c9467b5cd47a9f07662d9785c8ef8fa3e4b34542c1c1260d964",
+    "studio/forge/m02-transfer-site.ts": "7c326e18488190ad6c82548e972d48f9ff62e01b77f07b52361ae4a33e1f90da",
+    "studio/forge/m02-transfer-civils.ts": "a5dcf1fa6bcc5d11a4a05729c98a4e768eafe30b7c07094281bf398e7254a733",
+    "studio/examples/m02/ridge-transfer.candidate.json": "5f6c1c1352d2c93a29c3c112b26e2ba0451bce3f0fa8515ab6285ee69d214bcd",
+    "studio/examples/m02/ridge-tide-link.candidate.json": "3ef3c4e70223d483f389a064224ad93f11b0d702b59cefde8617fc266ef3fa9e",
+    "tests/m02-yard-mine-presentation-native.local.mjs": "9e941a9eb446b868a192c18f11c4e479c645032ee836546fc420e7aad1c7c904"
+  },
+  "baseline": {
+    "files": 973,
+    "sha256": "871d3c2828dd4e32a3945326e656c0aec45b7e39c4d1c1940039b3e39b40412d",
+    "unchanged": true
+  },
+  "entry": "b0b544e38e2dbde28d10a87ca84125c51a3f2d99bc2802a4dbcd375ca73b31c1",
+  "metaSHA256": {
+    "meshes": "83ad02bab97b3321b3b1e67d85f2df6b113458b3163707a88ddfb8e9ae63042d",
+    "rows": "9f5356365f5abb780e949f55f5cab4599d5b8c2a076b897237959239af67806d",
+    "mats": "0ce6fa7b1f2221ceb35cfc84cb57b08f7efd71e4940a5bf31b22074b1445a757",
+    "lights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "summary": {
+    "stats": {
+      "m02.mine": {
+        "draws": 5,
+        "instances": 5,
+        "triangles": 1804
+      },
+      "m02.passenger": {
+        "draws": 74,
+        "instances": 74,
+        "triangles": 2416
+      }
+    },
+    "ignored": {},
+    "rows": 79,
+    "meshes": 8,
+    "materials": 9,
+    "lights": 0,
+    "textures": 0,
+    "data": 37,
+    "bytes": 156616
+  },
+  "dataSHA256": "f299e570121f7a4ab219f51584bef47cac965b1d94d1bdb6b728f20ab4f196df",
+  "textureHashes": [],
+  "missedTextures": [],
+  "proof": {
+    "yard": {
+      "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090",
+      "sourceRecipeSHA256": "5f6c1c1352d2c93a29c3c112b26e2ba0451bce3f0fa8515ab6285ee69d214bcd",
+      "guardedVertices": 552,
+      "temporaryFixtureChanges": 165,
+      "profileGaugeM": 1.06,
+      "wheels": 4,
+      "maxBodyDeltaM": 0.000005661787457918117,
+      "maxAxleDatumDeltaM": 3.3306690738754696e-16,
+      "benchSupported": true,
+      "torsoAndStandingClear": true,
+      "closedReceiver": true,
+      "doorRestored": true,
+      "physicalDigest": "d5a690538684a67d0d09e93af0d73733614b048a88a3d002e2025b024df6b947",
+      "boardingPlateM": 0.8357032966310465,
+      "colliders": 3406
+    }
+  },
+  "production": false,
+  "routeGrant": false
+}
