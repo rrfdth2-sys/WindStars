@@ -1,0 +1,46 @@
+diff --git a/tests/m02-r20-speed-before.local.mjs b/tests/m02-r20-speed-before.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2cff1df6597775ce68cf93682ded524bd1372f3e
+--- /dev/null
++++ b/tests/m02-r20-speed-before.local.mjs
+@@ -0,0 +1,40 @@
++// Run against the untouched 03 candidate and its R20 output before applying 04.
++// Reproduces the pre-change mounted callback on a synthetic 15% descent.
++import assert from "node:assert/strict";
++import {verify} from "./m02-r20-summon-build.local.mjs";
++import {join} from "node:path";
++const [web]=process.argv.slice(2);
++assert(web,"Usage: node tests/m02-r20-speed-before.local.mjs WEB");
++import {stripTypeScriptTypes} from "node:module";
++import {readFileSync as read} from "node:fs";
++const mod=name=>import("data:text/javascript;base64,"+Buffer.from(stripTypeScriptTypes(read("src/cartography/"+name+".ts","utf8"))).toString("base64"));
++const {compileFixedRailLane}=await mod("rail-line");
++const {createRailCart}=await mod("rail-cart");
++const {speedChoice,railSpeedEnvelope}=await mod("m02-speed-choice");
++const lane=compileFixedRailLane("main",[{id:"steep",points:[[0,0,0],[30,-4.5,0],[60,-9,0],[90,-13.5,0]]}],.16,6,3);
++const line={schema:"windstars.rail.gameplay.v1",id:"speed-down",gaugeM:1.06,maxGrade:.16,routes:{main:lane,siding:lane},homeM:3,switchM:lane.lengthM};
++const free=(a,b)=>({freeM:Math.abs(b-a),blockerId:null});
++
++const {receipt,inv}=verify(web);
++const ride=read("src/cartography/m02-world-ride.ts","utf8"),entry=read("tools/m02-unified-web.mjs","utf8");
++assert.match(ride,/riderSpeedSelection===null\|\|!mounted\(\)\?maximum:/);
++assert.match(ride,/slider\.step="\.05"/);
++assert(!entry.includes("WS_M02_UNIFIED_RIDER_SPEED"));
++const marker=inv.filter(f=>f.name.endsWith(".js")&&read(join(web,f.name),"utf8").includes("m02SpeedPanel"));
++assert.equal(marker.length,0);
++const reference=railSpeedEnvelope(lane,3,1,3.1);
++function run(selection){
++ const v=createRailCart(line,free,{fixedLane:"main",requestedSpeedMps:(s,d,m)=>selection===null?m:Math.min(selection,railSpeedEnvelope(lane,s,d,m))});
++ assert(v.input("power"));
++ let max=0,above=0,delta=0;
++ for(let i=0;i<960;i++){
++   v.step(1/60);const q=v.view();max=Math.max(max,q.v);
++   if(q.v>railSpeedEnvelope(lane,q.s,q.direction,3.1)+1e-10)above++;
++   delta=Math.max(delta,q.s-q.prev);
++ }
++ return {selection,max,above,delta};
++}
++const results=[null,3.1,.55].map(run);
++assert(results[0].max>reference&&results[1].max>reference&&results[2].max>.55);
++console.log(JSON.stringify({stage:"03 before",scope:"Web inventory plus native controller replay on synthetic 15% slope",web:receipt.result,
++ speedPanelChunks:marker.length,step55:speedChoice(.55,1.15,1.15),ticksPerRun:960,hz:60,limit:reference,runs:results,browser:"NOT RUN"},null,2));
