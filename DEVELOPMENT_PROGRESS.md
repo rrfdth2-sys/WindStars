@@ -907,3 +907,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 试验起点与镜头复查
 - [相同操作的四处前后对照](checks/c03-liyue-r23/framing-r23p5.jpg)。用镜头到 3 个身体关节的视线检查真实网格，4 处各 4 个取样时刻，受阻 7 次降至 0 次。三处移动起点，一处只转向。入口 tests/c03-field.mjs 的 FRAMING 与 LIFTOFF。
 - [新落点的坠剑与贴顶画面](checks/c03-liyue-r23/altitude-approach.jpg)。16 处站立、键盘、模拟手柄、触屏坠剑及屋顶余量通过，持续上升时人物被镜头隐藏，待修。继续在 tests/c03-field-altitude.mjs 复测，暂不交付此中间包。Android 真机未测。
+
+### C03 R23.5 · 五层 16 个起点
+- 复跑 30cb389 全部落点的默认翼力触屏起降。2,880 步，最大单步移动 0.213 米。每处检查站立、离地、上升、滑翔中的 3 条视线，合计 192 条均通过。画面见[地表](checks/c03-liyue-r23/surface-r23p5.jpg)和[矿道至空岛](checks/c03-liyue-r23/vertical-r23p5.jpg)。
+- 继续复测持续升到洞顶时的镜头与触屏长距离绕飞。入口 tests/c03-field-altitude.mjs 与 tests/c03-field-tour.mjs。未测真机。
