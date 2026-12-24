@@ -1,0 +1,25 @@
+{
+  "node": "v24.14.0",
+  "tag": "j2",
+  "mode": "compile",
+  "jobs": [
+    {
+      "label": "public tsc --noEmit --incremental false",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "public build preflight",
+      "exit": 0,
+      "stdout": "PREFLIGHT public 11c3c8f085a328ede1a97d072586ff6523375ef2c0fcb0ce582cd87cb0abae49\n",
+      "stderr": ""
+    },
+    {
+      "label": "public native HUD",
+      "exit": 0,
+      "stdout": "{\"status\":\"PASS_NATIVE_TRACE_HUD\",\"ticks\":2383,\"counts\":{\"out\":1025,\"back\":1074},\"suppressed\":284,\"noGuide\":28}\n",
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead\n"
+    }
+  ]
+}

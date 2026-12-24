@@ -1,0 +1,31 @@
+{
+  "node": "v24.14.0",
+  "tag": "j1",
+  "mode": "compile",
+  "jobs": [
+    {
+      "label": "windows tsc --noEmit --incremental false",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "windows build preflight",
+      "exit": 0,
+      "stdout": "PREFLIGHT windows acce1b2b70cc3c9cb720a7582ca6e5d1486e22e009479ce07c2a77040d0a341c\n",
+      "stderr": ""
+    },
+    {
+      "label": "windows native HUD",
+      "exit": 0,
+      "stdout": "{\"status\":\"PASS_NATIVE_TRACE_HUD\",\"ticks\":2611,\"counts\":{\"out\":1129,\"back\":1181},\"suppressed\":301,\"noGuide\":28}\n",
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead\n"
+    },
+    {
+      "label": "public tsc --noEmit --incremental false",
+      "exit": 2,
+      "stdout": "src/cartography/m02-shaft-landscape.ts(4,46): error TS7016: Could not find a declaration file for module '../../studio/forge/m02-shaft-civil.mjs'. '<source>/checks/m03-jade-link/private/public/studio/forge/m02-shaft-civil.mjs' implicitly has an 'any' type.\r\n",
+      "stderr": ""
+    }
+  ]
+}

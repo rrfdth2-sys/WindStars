@@ -176,6 +176,14 @@ async function boot() {
     save,
   );
   const wayfinding = new CaveGuide(scene, world, phys);
+  const jadeLink = import.meta.env.VITE_WS_PRIVATE_M03_JADE_LINK === "1" &&
+    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+    import.meta.env.VITE_WS_U01_V2_COPY === "1" &&
+    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
+    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+    ? (await import("./cartography/m03-jade-link.local")).createJadeLink(world.markers, canvas.dataset)
+    : undefined;
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
@@ -1310,6 +1318,12 @@ async function boot() {
       const routeHud=el("route");
       routeHud.classList.toggle("chart-tracking",!!target&&!wet);
       if(target&&!wet)routeHud.textContent=target;
+      if(jadeLink){
+        const cue=jadeLink(p,layer,!target && !wet && !signed && wayfinding.signs && !wayfinding.target &&
+          !lens && !dialog.open && !!rail && !rail.busy() && phys.grounded && !game.air &&
+          !game.fly && !game.glide && !game.climb && !game.swim);
+        if(cue)routeHud.textContent=cue;
+      }
       radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
     }
     el("bar").style.width = game.energy * 100 + "%";
