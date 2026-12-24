@@ -1,0 +1,189 @@
+{
+  "scope": "Windows isolated M02 cabin host plus content only",
+  "branch": "feature/local-m03-exploration-art-20261224",
+  "base": "fc847d1faf6f1abc8f083914878bc18f7c86ed16",
+  "stages": [
+    {
+      "commit": "efc0ab5c5ca4f6d3ba14c0c074c89e24a46a27a1",
+      "tree": "45c1d7f577f1ce620162303f912d049f70939fdb",
+      "files": {
+        "checks/m03-preview-content/runtime.patch": "71dea4049bb7d70fd06a87af5b9ae6b2c325df41",
+        "checks/m03-preview-content/replay.json": "570ac97c4eeaf96c15c89810b88c823dab9fd808",
+        "checks/m03-preview-content/before.json": "a75ebfa9833ed32229bd089d2ecb0c376b6ca463",
+        "checks/m03-preview-content/.gitignore": "fd1a426aa974f6e9bc373f9eb97bbaa9c09de2df",
+        "checks/m03-preview-content/stage.cjs": "f97ae6ac38419f774f100e8921f9374ee5d898cb"
+      }
+    },
+    {
+      "commit": "a02e033cefb375074a375376257fb42a6cff1480",
+      "tree": "49f715d5b736c0d51753a74a67a5aa2820eb0861",
+      "files": {
+        "checks/m03-preview-content/build.cjs": "6abf2036a9e1b27137d3c1ab1293d1d35843b39f",
+        "checks/m03-preview-content/build.json": "573010badf831c3debc392bd86178ae9cfd9a56e"
+      }
+    },
+    {
+      "commit": "33fc7d5cb6d873e07b7b6061167144add7bb2e63",
+      "tree": "a48905700d763fb039b887866962228323ec15f1",
+      "files": {
+        "checks/m03-preview-content/native.mjs": "02c64b4a90e47c35f72eecc13bae5ef32021a999",
+        "checks/m03-preview-content/native.json": "456a139e2c307d46fb5c4bd5749b22176c8a2350"
+      }
+    }
+  ],
+  "verifiedPaths": 9,
+  "priorCabin": {
+    "path": "checks/m02/local-m02-train-ux-20261224/22-replay.json",
+    "sha": "8c24c767395a6283ba941299116a116977a77b02",
+    "receiptSHA256": "64f9301aa69e1511981a063f379ba2d3f3ef70edfcaa794639ba230aefeee50a",
+    "rawMatch": true,
+    "fileMatch": {
+      "src/cartography/m02-docked-passenger.local.ts": true,
+      "src/cartography/m02-unified-yard.local.ts": true,
+      "src/cartography/m02-dual-entry.ts": true,
+      "src/main.ts": true,
+      "tools/m02-world-preview.mjs": true,
+      "src/cartography/m02-cabin-camera.local.ts": true
+    }
+  },
+  "inspection": {
+    "sourceChanges": {
+      "../../source": [],
+      "../M02-Train-UX": [],
+      ".": [],
+      "../../M04-C-20261224": []
+    },
+    "entry": "assets/index-DFodsO6L.js",
+    "mainRef": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "compiledMarkers": {
+      "cabinBlend": 1,
+      "cabinCamera": 3,
+      "m02SpeedPanel": 1,
+      "ws-full-perf-run": 1,
+      "m02Cart": 2,
+      "m02Speed": 2,
+      "m02Station": 2,
+      "M04C_CedarSlate": 1
+    },
+    "runtimeHUD": true,
+    "rusticFronts": [
+      "rustic-fronts-BW0sBF98.js",
+      "rustic-fronts-CimMMa_e.js"
+    ],
+    "hashes": {
+      ".gitignore": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3",
+      "before.json": "c1fa1bdc0ae157365ccfbf745da4b565afd5aaa38b6060e94c3816261257fdae",
+      "build.cjs": "f159da7fff68f11e864314db17e9e5c70e78f337271088e5fe2c6e2277f1be62",
+      "build.json": "0d275ac993019924ebe3b8f531f334307f38e3e74e54fd06e831abbeec4a8d3a",
+      "native.json": "e90c7b1a3fe57809d71cbbb994c18e4a1063b14f137f7e5b9ffe988cd113bfcb",
+      "native.mjs": "c9f7547a375bfd6a2bf534cf21525eb989a581ff987e55fcc1b285acc7063421",
+      "replay.json": "5641e2d895f56bbd52af072b3499709295e0dd1d12e095ea248d128e89bd1d76",
+      "runtime.patch": "4269f316df47cae39142f50f7bb36a235daff9e5c05d17891782ca43b132e79b",
+      "stage.cjs": "20c248cf02042c8a490014ac82f8af09bf32f5c9c580735571695919b92b917a"
+    }
+  },
+  "mainRefOrder": [
+    "VITE_WS_PRIVATE_M03_CREEKWIND_FORK",
+    "VITE_WS_PRIVATE_M03_MIRROR_NORTH",
+    "VITE_WS_PRIVATE_M03_JADE_LINK",
+    "VITE_WS_PRIVATE_M04_C"
+  ],
+  "bundleSplit": {
+    "all": [
+      {
+        "n": "m04-c-cottages-BGa7JOc1.js",
+        "bytes": 23464,
+        "refs": [
+          "settlement-trial-BVrGftJe.js"
+        ],
+        "plot": true,
+        "mount": true,
+        "role": true
+      },
+      {
+        "n": "rustic-fronts-BW0sBF98.js",
+        "bytes": 2744,
+        "refs": [
+          "index-DFodsO6L.js",
+          "m04-c-cottages-BGa7JOc1.js",
+          "rustic-fronts-CimMMa_e.js",
+          "settlement-trial-BVrGftJe.js"
+        ],
+        "plot": true,
+        "mount": false,
+        "role": true
+      },
+      {
+        "n": "rustic-fronts-CimMMa_e.js",
+        "bytes": 18298,
+        "refs": [
+          "index-DFodsO6L.js",
+          "settlement-trial-BVrGftJe.js"
+        ],
+        "plot": false,
+        "mount": true,
+        "role": false
+      },
+      {
+        "n": "settlement-trial-BVrGftJe.js",
+        "bytes": 42915,
+        "refs": [
+          "index-DFodsO6L.js",
+          "m04-c-cottages-BGa7JOc1.js"
+        ],
+        "plot": false,
+        "mount": false,
+        "role": false
+      }
+    ],
+    "default": [
+      {
+        "n": "rustic-fronts-DdWFKfjC.js",
+        "bytes": 20986,
+        "refs": [
+          "index-qp4PB8r2.js",
+          "settlement-trial-KbCLbXaX.js"
+        ],
+        "plot": true,
+        "mount": true,
+        "role": true
+      },
+      {
+        "n": "settlement-trial-KbCLbXaX.js",
+        "bytes": 42460,
+        "refs": [
+          "index-qp4PB8r2.js"
+        ],
+        "plot": false,
+        "mount": false,
+        "role": false
+      }
+    ]
+  },
+  "initialTypecheck": {
+    "status": "RESOLVED",
+    "reason": "TS2307 ../asset-panel and TS7006 in studio/forge/editor.ts",
+    "repair": "Two original editor source dependencies restored in the scratch host only. Full tsc then passed."
+  },
+  "hold": [
+    "Original platform and sign",
+    "Cave transitions",
+    "Mirror cold boot difference",
+    "Original loft rail envelope",
+    "Core preview admission"
+  ],
+  "notRun": [
+    "Combined vehicle round trip",
+    "Combined route and saves",
+    "Edge",
+    "Touch",
+    "Android",
+    "GPU",
+    "Signing"
+  ]
+}
