@@ -886,3 +886,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.3 · APK 离线资源与重新加载
 - [包内画面](checks/c03-liyue-r23/offline-r23p3.jpg)与[原始日志](checks/c03-liyue-r23/logs/offline-r23p3.txt)基于制品 e283ce2 的 APK。Linux Chromium 使用 appassets 本地来源模拟，进入风语草原，确认 R23.3 · B24，飞行、滑翔、收翼、五层切换、地图正常。重载恢复到 L+2 流芳花园，原版 v2 测试值未改。无包外请求和脚本错误。此项未测安装流程、安卓 WebView 驱动或硬件帧率。
 - 复测入口 tests/c03-apk-boot.mjs。选择「琉璃暗河」会站在悬瀑望台岸边，向前入水。继续进行完整触屏回归和五层连通实测。
+
+### C03 R23.3 · 全图触屏复查
+- [正常翼力飞行](checks/c03-liyue-r23/flight-r23p3.jpg)、[野外剑技、攀爬与暗河](checks/c03-liyue-r23/field-r23p3.jpg)和[实测日志](checks/c03-liyue-r23/logs/field-r23p3.txt)。16 个起点在常规顺序下可进入。突进、直刺、守卫浮空追斩与反击，2.58 米和 3.11 米翻越，暗河穿行与 L+2 地图通过。
+- 另测从草原短时滑翔落地立刻选择「草原灵体」时，木桶正好滚到主落点，R23.3 安全拒绝了选点。下一处从 src/practice/field.ts 检查同一目标旁边的备用起点。未在手机或实体手柄上确认。
