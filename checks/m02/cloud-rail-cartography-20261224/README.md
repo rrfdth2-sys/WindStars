@@ -54,7 +54,7 @@
 
 [南鞍至银月](https://github.com/rrfdth2-sys/WindStars/commit/c52474602f01ceade7aeed695e0f966ce7b9af7c)的独立 80 文件候选，复算增量 124.998059 + 50.202090 m，另复用西端 15.117783 m，含两端旧站各 3.6 m 后单向实驾 197.51793 m。原 14.659 m 短样互斥，不加总。浮岛湾东端 18.2 m 见[双端试验](https://github.com/rrfdth2-sys/WindStars/commit/92b6a57178298da1a705ea682453a9606362933d)。
 
-[单独客运长样](https://github.com/rrfdth2-sys/WindStars/commit/143fba247bc37e3fc8fffc1f9d828797146f4564)、[独立立体螺旋](https://github.com/rrfdth2-sys/WindStars/commit/ee1369361aeae3fa90db6f64aed976a31ec91498)以及两个地形模板只放在对照资料中。以当前轴线回溯[项目历史总账](https://github.com/rrfdth2-sys/WindStars/blob/handoff/ai-resources/docs/PROJECT_STATUS.md)的跨候选 V8，剔除车场和封闭 Forge，另纳入上述三组独立接线，台轨另列后复算 1,677.871723 m。与账面 1,683.421723 m 相差约 5.55 m。差额恰等于一座台轨长度，缺少当时逐行计量底稿，归因 **HOLD**。保留原值，不据此调整 R8。
+[单独客运长样](https://github.com/rrfdth2-sys/WindStars/commit/143fba247bc37e3fc8fffc1f9d828797146f4564)、[独立立体螺旋](https://github.com/rrfdth2-sys/WindStars/commit/ee1369361aeae3fa90db6f64aed976a31ec91498)以及两个地形模板只放在对照资料中。以当前轴线回溯[项目历史总账](https://github.com/rrfdth2-sys/WindStars/blob/handoff/ai-resources/docs/PROJECT_STATUS.md)的跨候选 V8，剔除车场和封闭 Forge，另纳入上述三组独立接线，台轨另列后复算 1,677.871723 m。与账面 1,683.421723 m 相差约 5.55 m。[历史分项复算](HISTORICAL-LEDGER.md)把差额定位到地表。在 V6 前、V6、V7、V8 各自的账面数上，单列一座 5.55 m 台轨均可复现六位小数。缺少当时逐行计量底稿，归因 **HOLD**。保留原值，不据此调整 R8。
 
 ## 数据与复核
 

@@ -1,0 +1,119 @@
+{
+  "schema": "windstars.m02.historical-reconciliation.v1",
+  "scope": "Independent historical overlays. No through journey, admission or additional R8 mileage.",
+  "r8Reference": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "archivedBuilds": 8,
+  "sourceFieldsSHA256": "bfc534112eace3211625bf0071b350e26917aad5f898663f0821dd4cc93c8240",
+  "originalG": {
+    "runs": 9,
+    "matchedStationCodes": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14"
+    ],
+    "maximumXYZResidualM": 5.049e-9,
+    "nominalM": 323.766319424
+  },
+  "contributionsM": {
+    "jadeFixed": 92.348665584,
+    "returnWithExclusiveS43": 486.18048337,
+    "ridgeGrowth": 196.614938294,
+    "dualEnds": 33.317782846,
+    "intertie": 258.493038398,
+    "lowerNew": 23.308307586,
+    "upperNew": 88.642038215,
+    "early": 50.202089594,
+    "saddle": 124.998059492
+  },
+  "rows": [
+    {
+      "label": "pre-V6",
+      "line": 165,
+      "inventoryM": 1508.221574,
+      "webLowerM": 1377.666859,
+      "noDeckM": 1502.671573716,
+      "oneDeckM": 1508.221573716,
+      "differenceFromNoDeckM": 5.550000284,
+      "pendingIncrementM": 111.950345801,
+      "marginCheckErrorMM": 0.004466
+    },
+    {
+      "label": "V6",
+      "line": 152,
+      "inventoryM": 1558.423663,
+      "webLowerM": 1489.617205,
+      "noDeckM": 1552.87366331,
+      "oneDeckM": 1558.42366331,
+      "differenceFromNoDeckM": 5.54999969,
+      "pendingIncrementM": 50.202089594,
+      "marginCheckErrorMM": 0.004267
+    },
+    {
+      "label": "V7",
+      "line": 140,
+      "inventoryM": 1683.421723,
+      "webLowerM": 1489.617205,
+      "noDeckM": 1677.871722802,
+      "oneDeckM": 1683.421722802,
+      "differenceFromNoDeckM": 5.550000198,
+      "pendingIncrementM": 175.200149086,
+      "marginCheckErrorMM": 0.004267
+    },
+    {
+      "label": "V8",
+      "line": 133,
+      "inventoryM": 1683.421723,
+      "webLowerM": 1664.817354,
+      "noDeckM": 1677.871722802,
+      "oneDeckM": 1683.421722802,
+      "differenceFromNoDeckM": 5.550000198,
+      "pendingIncrementM": 0,
+      "marginCheckErrorMM": 0.004353
+    }
+  ],
+  "v8": {
+    "L0NoDeckM": 1640.563415216,
+    "L0WithOneDeckM": 1646.113415216,
+    "lowerM": 37.308307586,
+    "submittedSurfaceM": 1646.113415,
+    "submittedLowerM": 37.308308,
+    "unexplainedM": 5.550000196,
+    "possibleDeckFromJadePortXZ": 5.55,
+    "allocation": "HOLD"
+  },
+  "historicalCoverageCheck": {
+    "hypothesisOnly": true,
+    "uncreditedEndTermsM": {
+      "dualEnd": 4.204364449,
+      "tide": 3.6,
+      "ridge": 7.2,
+      "meadow": 3.6
+    },
+    "dualEndObservedRangeM": 154.88977,
+    "totalMarginM": 18.604364449,
+    "archivedWebLowerBoundM": 1664.817354,
+    "verifiedIntervalUnionM": null
+  },
+  "comparisonOnly": {
+    "unbuiltRouteStudyM": 209.696,
+    "supersededSaddlePlanM": 126.625,
+    "mutuallyExclusiveShortSampleM": 14.659
+  },
+  "operations": {
+    "throughAcceptance": "HOLD",
+    "newRailM": 0,
+    "newDriveM": 0,
+    "publicServiceChangeM": 0
+  }
+}
