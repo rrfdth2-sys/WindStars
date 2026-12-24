@@ -41,6 +41,26 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 [地表 8 处](surface-r23p5.jpg) · [银月门至观星岛 8 处](vertical-r23p5.jpg) · [逐点记录](logs/lift-views-r23p5.txt) · [视线统计](logs/sight-counts-r23p5.txt)。起点调整后，16 次触屏起飞均能转入滑翔、收翼并在原层站稳。2,880 个物理步，最大单步位移 0.213 米。64 个指定视角中 192 条视线无阻挡。检查只覆盖这些取景时刻，另需持续上升到矿厅顶端复核。
 
+### 矿厅贴顶飞行
+
+持续按升后再俯冲回到轨道。下面为同一触屏路线、每秒 60 步、共 230 步的对照。隐藏步数取自人物层开关，眼睛出画取自眼部骨骼在当前相机中的投影。镜头变化量是相邻采样的世界坐标间距和四元数夹角，早期未采集的项目记为“—”。
+
+| 镜头处理 | 人物隐藏 | 眼睛出画 | 最大单步转角 | 最大单步位移 |
+| --- | ---: | ---: | ---: | ---: |
+| [只移动起点](logs/roof-before.txt) | 73 | 12 | — | — |
+| [降低跟随点](logs/roof-intermediate.txt) | 28 | 0 | — | — |
+| [尝试从下方看向躯干](logs/roof-tilt.txt) | 5 | 0 | — | — |
+| [加大斜顶下的避让](logs/roof-snap.txt) | 0 | 0 | 34.44° | 1.544 m |
+| [提前平滑过渡](logs/roof-r23p5.txt) | 0 | 0 | 3.94° | 0.445 m |
+
+- 上表是未提交 GPU 绘制的重复试验。[入口、贴顶和返回三个时刻](logs/roof-comparison-r23p5.txt)的人物位置、状态和接触读数保持一致。比较时排除了远处敌人的浮动高度。
+- 改动在原跟随镜头内，只为 C03 全图试验生效。室内飞行或滑翔时，向上探测 1.4 米。顶面接近时，跟随点最多下移 0.46 米。斜顶位于人物后方时，让镜头沿原朝向降低。仅在新角度有足够空间时采用，手动大幅俯仰会减弱辅助。沿用原有肩侧探测、墙体距离、隐藏阈值及移动方向，未改地形或人物位置。
+
+![相同输入下矿厅贴顶前后画面对照](mine-r23p5.jpg)
+
+- [带渲染的复测](logs/arrivals-r23p5.txt)与[高空坠剑、矿厅关键帧](altitude-r23p5.jpg)。拍摄时重新跑了全部起点，键盘和模拟手柄通过。观星岛出发后落差 124.16 米，剑先触地，14 步后脚落地。矿厅贴顶时双角距顶 0.122 米，翼面距顶 0.206 米。该轮 230 步内人物保持可见，眼睛未出画，镜头最大单步移动 0.391 米，最大转角 3.93°。
+- [构建、入口、协议、存档](logs/build-r23p5.txt)及[独立测试签名与资源验证](logs/package-r23p5.txt)。[内置资源比较](logs/payload-r23p5.txt)中 31 个文件与 R23.4 逐字节相同。变更限于入口页面、主脚本、试验点脚本和离线缓存标识。Vite 仍会提示部分脚本超过 500 kB。
+
 ## R23.4 逐点起降与移动物件
 
 - 从草原短时滑翔落地后马上选「草原灵体」，一个木桶会滚到原起点。[R23.3 失败记录](logs/liftoff-before.txt)与[物件位置、旧落点及周围站立检查](logs/arrival-cause-r23p3.txt)记录了该时刻。原落点仍会被拒绝。
@@ -116,23 +136,25 @@ node checks/c03-liyue-r23/gallery.mjs framing v03-shots/framing v03-shots/compar
 WS_NAV_TIMEOUT=300000 LIFTOFF=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 LIFTOFF=1 OUT=v03-shots/lift node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 BARREL=1 OUT=v03-shots/barrel node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs barrel v03-shots/barrel v03-shots/barrel.jpg R23.4
-node checks/c03-liyue-r23/gallery.mjs liftoff v03-shots/lift v03-shots/liftoff.jpg R23.4
-node checks/c03-liyue-r23/gallery.mjs vertical v03-shots/lift v03-shots/vertical.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs barrel v03-shots/barrel v03-shots/barrel.jpg R23.5
+node checks/c03-liyue-r23/gallery.mjs liftoff v03-shots/lift v03-shots/liftoff.jpg R23.5
+node checks/c03-liyue-r23/gallery.mjs vertical v03-shots/lift v03-shots/vertical.jpg R23.5
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 OUT=v03-shots/entry node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.5
 WS_NAV_TIMEOUT=300000 TOUR=1 OUT=v03-shots/tour node tests/c03-field.mjs
 node checks/c03-liyue-r23/plot.mjs v03-shots/tour/tour.csv v03-shots/tour.svg
-node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs tour v03-shots/tour v03-shots/tour.jpg R23.5
 WS_NAV_TIMEOUT=300000 SPOTS=1 DEVICES=1 ALTITUDE=1 OUT=v03-shots/altitude node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 PANEL=1 FAST=1 node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.5
+# 旧镜头比较图采用 30cb389 上相同 SPOTS、DEVICES、ALTITUDE 命令的截图
+node checks/c03-liyue-r23/gallery.mjs mine v03-shots/altitude v03-shots/roof.jpg R23.5 v03-shots/old-roof
 WS_NAV_TIMEOUT=300000 node tests/c03-field-network.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 OUT=v03-shots/field node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.4
-node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.4
-node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.4
+node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.5
+node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.5
+node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.5
 ```
 
 全图 Web 目录为 `.studio-build/c03-r23/web`。Vite 开发时先构建，再设置 `VITE_C03_WORLD=1`。只跑状态检查可用 `FAST=1`，该选项关闭 GPU 绘制，不用于视觉验收。APK 可使用 Android 35 SDK、ECJ 3.39.0 与脚本 `checks/c03-liyue-r23/package.sh` 本地重建。脚本从原 Android 宿主和全图目录生成独立输出，使用新临时凭证，不读取正式密钥。重建的签名不同，请用独立测试环境。
@@ -142,10 +164,10 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 ```sh
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs
-bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.4
+bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.5
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 FILM=1 OUT=v03-shots/direct-film node tests/c03-field.mjs
-bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.4 direct
-node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.4.apk v03-shots/field-offline
+bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.5 direct
+node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.5.apk v03-shots/field-offline
 ```
 
 离线检查由 Chromium 提取指定 APK 内的页面和数据，模拟 Android 宿主的版本响应和本地 HTTPS 来源。禁止从外部补资源，发现页面错误或请求了缺失文件即失败。此检查不能覆盖手机 WebView 驱动与安装权限。

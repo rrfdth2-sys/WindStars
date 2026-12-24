@@ -936,7 +936,7 @@ async function boot() {
   el("run").onlostpointercapture = () => (down = false);
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
-  let shoulder = 0, swimDrop = 0, wallDrop=0;
+  let shoulder = 0, swimDrop = 0, wallDrop=0, roofDrop=0, roofTilt=0;
   const arena=practiceModule?.practice(game,(cliff)=>{
     releaseControls();
     yaw=heading=shoulder=swimDrop=0;
@@ -948,7 +948,7 @@ async function boot() {
   const field = fieldModule?.exploration(game, world, phys, releaseControls, (x,y,z,view) => {
     releaseControls();
     yaw=heading=view;
-    shoulder=swimDrop=wallDrop=0;
+    shoulder=swimDrop=wallDrop=roofDrop=roofTilt=0;
     pitch=.15;
     distance=6.25;
     game.warp(x,y,z,-view);
@@ -1079,8 +1079,20 @@ async function boot() {
         camera.rotation.x = -pitch + dip;
       }
     }
+    const indoors = world.inside(p);
+    if (field) {
+      // A flight under a low lintel can put the usual eye-level boom
+      // inside the roof. Follow the chest before probing the shoulder
+      // and boom. Keep the user's pitch, aim and collision limits.
+      const room = indoors && (game.fly || game.glide)
+        ? phys.ray(target, back.set(0, 1, 0), 1.4)
+        : 1.4;
+      const dip = 0.46 * (1 - T.MathUtils.smoothstep(room, 0.38, 1.4));
+      roofDrop = Math.max(dip, T.MathUtils.damp(roofDrop, dip, 10, dt));
+      target.y -= roofDrop;
+    }
     camera.getWorldDirection(back).negate();
-    const boom = (world.inside(p) ? Math.min(2.82, followDistance) : followDistance) + 0.22;
+    const boom = (indoors ? Math.min(2.82, followDistance) : followDistance) + 0.22;
     const probe = (origin: T.Vector3) =>
       Math.max(
         0.09,
@@ -1088,6 +1100,23 @@ async function boot() {
       );
     let range = probe(target);
     const right = new V(cos(yaw), 0, sin(yaw));
+    if (field && (roofDrop > 0.001 || roofTilt > 0.001)) {
+      // A sloping roof can descend *behind* the shoulders as well.
+      // Try looking from a lower angle along the same heading. An
+      // intentional steep orbit takes precedence, and a blocked lower
+      // path never overrides the original collision-checked one.
+      const assist = 1 - T.MathUtils.smoothstep(Math.abs(pitch), 0.3, 0.8);
+      // Start as the roof approaches, before the trailing boom
+      // crosses an edge. Blend on the way in as well as on release.
+      const tight = 1 - T.MathUtils.smoothstep(range, 0.52, 1.36);
+      const tilt = roofDrop * assist * (1 + 0.83 * tight);
+      roofTilt = T.MathUtils.damp(roofTilt, tilt, 16, dt);
+      const original = back.clone();
+      back.applyAxisAngle(right, roofTilt);
+      const lower = probe(target);
+      if (lower >= range && !game.swim) range = lower;
+      else back.copy(original);
+    }
     const slide = (offset: number) => {
       const side = right.clone().multiplyScalar(Math.sign(offset));
       return (

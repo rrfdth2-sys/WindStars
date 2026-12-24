@@ -37,6 +37,16 @@ const plans = {
     ["lift-pier", "L+2   观澜天台"],
     ["lift-spire", "L+2   浮光观星岛"],
   ],
+  mine: [
+    "矿厅贴顶飞行",
+    "左 初始镜头   /   右 修正后   ·   相同起点和操作",
+    ["hall", "朝向悬晶   ·   起飞前"],
+    ["hall", "朝向悬晶   ·   起飞前"],
+    ["underground", "贴顶悬停   ·   人物消失"],
+    ["underground", "贴顶悬停   ·   镜头跟随躯干"],
+    ["settle", "下降至轨道"],
+    ["settle", "下降至轨道"],
+  ],
   framing: [
     "四处起飞视线对照",
     "左 R23.4   /   右 R23.5   ·   相同触屏操作",
@@ -190,7 +200,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs liftoff|vertical|framing|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
+  "node gallery.mjs liftoff|vertical|mine|framing|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -221,7 +231,7 @@ filters.push(
   text(
     "WindStars    /    " +
       (process.argv[5] ??
-        (kind === "framing"
+        (["mine", "framing"].includes(kind)
           ? "R23.5"
           : ["liftoff", "vertical", "barrel"].includes(kind)
             ? "R23.4"
@@ -241,9 +251,14 @@ filters.push(
 
 const tmp = mkdtempSync(resolve(tmpdir(), "c03-footage-"));
 const manifest = resolve(tmp, "gallery.ffconcat");
-const compare = ["water", "arrivals", "high", "transfer", "framing"].includes(
-  kind,
-);
+const compare = [
+  "water",
+  "arrivals",
+  "high",
+  "transfer",
+  "framing",
+  "mine",
+].includes(kind);
 const converted = [];
 try {
   const files = frames.map(([key], i) => {

@@ -911,3 +911,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 五层 16 个起点
 - 复跑 30cb389 全部落点的默认翼力触屏起降。2,880 步，最大单步移动 0.213 米。每处检查站立、离地、上升、滑翔中的 3 条视线，合计 192 条均通过。画面见[地表](checks/c03-liyue-r23/surface-r23p5.jpg)和[矿道至空岛](checks/c03-liyue-r23/vertical-r23p5.jpg)。
 - 继续复测持续升到洞顶时的镜头与触屏长距离绕飞。入口 tests/c03-field-altitude.mjs 与 tests/c03-field-tour.mjs。未测真机。
+
+### C03 R23.5 · 洞顶镜头与离线包
+- 在原 follow 路径内为全图室内飞行加入向上探测与跟随点下移，斜顶处沿原方向平滑降低视角并再次测距。没有改控制器、地图、翼力、碰撞、交通或存档。[相同操作对照](checks/c03-liyue-r23/mine-r23p5.jpg)。
+- [230 步复查](checks/c03-liyue-r23/logs/roof-comparison-r23p5.txt)中隐藏从 73 步降为 0 步。中间版本出现过 34.44° 单步跳变，平滑处理后为 3.94°。[实景复核](checks/c03-liyue-r23/logs/arrivals-r23p5.txt)也没有人物消失或眼睛出画。124.16 米坠剑时剑尖先触地，14 步后靴底落地。
+- R23.5 构建、协议和存档回归通过，独立 APK 与 Web 的 35 个内置文件一致。缓存 705f652150d8a8e9。恢复入口 tests/c03-field-altitude.mjs、tests/c03-apk-boot.mjs。继续断网复查、全图绕飞和原版回归，未测 Android 真机。

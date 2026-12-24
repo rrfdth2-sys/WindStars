@@ -2,6 +2,7 @@
 // observatory and leave the island under normal wing power. No warp during
 // the flight or landing. Repeat the takeoff inside the underground hall.
 import assert from "node:assert/strict";
+import { sight } from "./c03-field-sight.mjs";
 
 export async function altitude({ page, go, move, release, tap, shot, choose }) {
   const ridge = !!process.env.RIDGE;
@@ -165,11 +166,57 @@ export async function altitude({ page, go, move, release, tap, shot, choose }) {
   await go(130);
   const hall = await read("hall");
   assert(hall.layer === "L-1" && hall.ground);
+  await page.evaluate(() => {
+    const { camera, hero, p } = debug;
+    const trace = (window.mineTrace = {
+      ticks: 0,
+      hidden: [],
+      outside: [],
+      minRange: Infinity,
+      maxStep: 0,
+      maxTurn: 0,
+    });
+    const eye = p.clone();
+    const last = camera.position.clone(),
+      old = camera.quaternion.clone();
+    window.recordFlightSample = () => {
+      ++trace.ticks;
+      camera.updateMatrixWorld();
+      trace.maxStep = Math.max(trace.maxStep, last.distanceTo(camera.position));
+      trace.maxTurn = Math.max(trace.maxTurn, old.angleTo(camera.quaternion));
+      if (
+        !camera.layers.isEnabled(1) ||
+        old.angleTo(camera.quaternion) > 0.21 ||
+        last.distanceTo(camera.position) > 0.75
+      ) {
+        (trace.turns ??= []).push(
+          [
+            trace.ticks,
+            ...camera.position.toArray(),
+            ...p.toArray(),
+            old.angleTo(camera.quaternion),
+          ].map((n) => +n.toFixed(3)),
+        );
+      }
+      last.copy(camera.position);
+      old.copy(camera.quaternion);
+      hero.bone("eyes").getWorldPosition(eye);
+      trace.minRange = Math.min(
+        trace.minRange,
+        camera.position.distanceTo(eye),
+      );
+      eye.project(camera);
+      if (!camera.layers.isEnabled(1)) trace.hidden.push(trace.ticks);
+      if (!eye.toArray().every((v) => Math.abs(v) <= 1))
+        trace.outside.push(trace.ticks);
+    };
+  });
   await tap("#R");
   await move(0, 0, "jump");
   await go(104);
   await release();
   const under = await read("underground");
+  const clear = await sight(page, "prism", "at roof");
   assert(under.fly && under.roof > 1.4 && under.roof < 2.55);
   assert(under.room[1] > 0.04);
   assert(
@@ -181,5 +228,20 @@ export async function altitude({ page, go, move, release, tap, shot, choose }) {
   await release();
   const down = await read("settle");
   assert(down.at[1] >= hall.at[1] - 0.12 && down.at[1] < hall.at[1] + 0.35);
-  console.log("PASS overhead clearance, roof tuck and floor limit");
+  const trace = await page.evaluate(() => {
+    delete window.recordFlightSample;
+    return window.mineTrace;
+  });
+  console.log("mine follow", JSON.stringify(trace));
+  assert.equal(trace.ticks, 230);
+  assert.deepEqual(trace.hidden, [], "low roof must not hide the character");
+  assert.deepEqual(trace.outside, [], "keep the eyes in frame");
+  // Check continuous input at 60 Hz. A sudden camera jump can pass
+  // the visibility checks, even with the character centred on screen.
+  assert(trace.maxTurn < 0.15, "no angular snap on approaching the roof");
+  assert(trace.maxStep < 0.75, "no sudden change in follow position");
+  assert(clear, "clear view at the mine roof");
+  console.log(
+    "PASS overhead clearance, roof tuck, continuous visibility and floor limit",
+  );
 }
