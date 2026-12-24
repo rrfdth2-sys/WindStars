@@ -1,0 +1,1454 @@
+{
+  "schema": "windstars.p0-save-guards.v1",
+  "verification": "PASS",
+  "inputs": [
+    {
+      "name": "reject-a",
+      "sha256": "e7c94d7d989bcb6552a910fa67188eb1a75f8bd50925ea41aaaa510686636d87",
+      "utc": "2026-12-24T02:41:22.154Z",
+      "end": "2026-12-24T02:43:54.148Z"
+    },
+    {
+      "name": "reject-b",
+      "sha256": "3a39e578f5da6c2e992d357165bcb1ebaea9a58383211a85576ad014c5755f38",
+      "utc": "2026-12-24T02:40:24.120Z",
+      "end": "2026-12-24T02:41:01.548Z"
+    },
+    {
+      "name": "reload-valid",
+      "sha256": "198956e2b5a7f95481613bddb40722aeb439bbb66b0e808e550310808f850716",
+      "utc": "2026-12-24T02:44:43.812Z",
+      "end": "2026-12-24T02:46:05.473Z"
+    }
+  ],
+  "browser": "159.0.4402.78",
+  "script": "2651e25ae3422f231e98dbfd352b98eac94723631927961d0a81e27415795784",
+  "fixture": "89b8cd55a68f65e4f1f000e2fe1ce86fd37d060ee2ac8f94909493ef0eaffc25",
+  "scope": "Real isolated Web boot with synthetic V2 keys only. Both failed restores paired against the previous candidate. Successful reloads are extra checks, not a paired performance benchmark. Incorrect layer fails before warp, when ground.restore.ms is still a start timestamp.",
+  "cases": [
+    {
+      "entry": "restore-a/wronglayer/0",
+      "mode": "refusal",
+      "source": {
+        "files": 93,
+        "bytes": 27974903,
+        "sha256": "ad6d95883708b9038dea2770485ae89679ccaa98e54600cab1fe1f4dd09bba87"
+      },
+      "bootMs": 15024,
+      "site": "wronglayer",
+      "variant": "pages",
+      "seedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L+2",
+        "xyz": [
+          15.97999999998693,
+          0.4290000000000015,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "boot": {
+        "loading": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": null,
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {},
+        "jade": false
+      },
+      "refused": {
+        "expected": "存档保护 · 无法还原原位置，未改写进度",
+        "actual": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "original": [
+          "a12d120b1ab686db509add8925d7efa1bcd9ac723abb7bb21f12c9467eef9232",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "b648023f641b6e9327163ef7a5e54370dc33c24e2ea2aa8baa2281513df79a8b",
+          "0eb4106d6a96d612edf15a233db5b2e588f314067067705c2543423c48a62323",
+          "613d4f833d33c3cead8565961cbce8908049e1c9973850f243c4bf7931918244",
+          "ddc6a300f63a619905ef918db67bc7663896ef4cb57bd8122542fe31fbc1db69",
+          "f066406ef2d5232401d6e4df4b2c01be4fe35c5aae497de3cdf5afeba39b4885"
+        ],
+        "after": [
+          "a12d120b1ab686db509add8925d7efa1bcd9ac723abb7bb21f12c9467eef9232",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "b648023f641b6e9327163ef7a5e54370dc33c24e2ea2aa8baa2281513df79a8b",
+          "0eb4106d6a96d612edf15a233db5b2e588f314067067705c2543423c48a62323",
+          "613d4f833d33c3cead8565961cbce8908049e1c9973850f243c4bf7931918244",
+          "ddc6a300f63a619905ef918db67bc7663896ef4cb57bd8122542fe31fbc1db69",
+          "f066406ef2d5232401d6e4df4b2c01be4fe35c5aae497de3cdf5afeba39b4885"
+        ],
+        "emptyCopy": true,
+        "slots": 0,
+        "steps": 1,
+        "ground": {
+          "samples": 106722,
+          "hits": 102839,
+          "changed": 14,
+          "streamMs": 222.40000000596046,
+          "steps": [
+            {
+              "n": 1,
+              "ms": 45.80000001192093,
+              "colliders": 751,
+              "resident": null
+            }
+          ],
+          "restore": {
+            "step": 1,
+            "ms": 14983,
+            "updates": 108
+          },
+          "terrain": {
+            "ms": 750.5,
+            "before": {
+              "all": 610801,
+              "legacy": 0,
+              "integer": 596937,
+              "hit": 65706,
+              "miss": 264042,
+              "added": 264,
+              "evicted": 0
+            },
+            "after": {
+              "all": 2738808,
+              "legacy": 0,
+              "integer": 2687648,
+              "hit": 2127922,
+              "miss": 292537,
+              "added": 341,
+              "evicted": 0
+            }
+          },
+          "totals": {
+            "all": 3071786,
+            "legacy": 0,
+            "integer": 2834874,
+            "hit": 2271265,
+            "miss": 296420,
+            "added": 350,
+            "evicted": 0
+          }
+        }
+      },
+      "expectedConsoleError": "Error: 存档保护 · 无法还原原位置，未改写进度",
+      "faults": []
+    },
+    {
+      "entry": "restore-a/offset/0",
+      "mode": "refusal",
+      "source": {
+        "files": 93,
+        "bytes": 27974903,
+        "sha256": "ad6d95883708b9038dea2770485ae89679ccaa98e54600cab1fe1f4dd09bba87"
+      },
+      "bootMs": 99640,
+      "site": "offset",
+      "variant": "pages",
+      "seedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          15.97999999998693,
+          0.7390000000000014,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "boot": {
+        "loading": "加载失败 · Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 6,
+          "queries": 3443,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 9898,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 10,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -90.0199966430664,
+            -25.574000701904296,
+            -198.24000549316406
+          ],
+          "grounded": false
+        },
+        "station": "m02.tide-ledge.b",
+        "board": "true",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "refused": {
+        "expected": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "actual": "加载失败 · Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "original": [
+          "7e41bf613c37e7dcc6b8202674af590e1b7021dcdc662ba691d493c60d61d1cf",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "7ee90901bf317c8a86e561944f5d4071c4c9770e69179b36eee0684e861cc8e5",
+          "e47bef08bdc94148ec3bb08b12859d29ec227931c013ff616734178ba67f9d65",
+          "cf787e70003b108637e8ceaa26f8b07f3b524c8d9af1f392fad39abf70e6468a",
+          "25456531e82e8f517af235d94f259321760dda5bf30929aac6265aa96d022597",
+          "4cf7209840e6229a46fb777d4cc09a94d7d1d795283d65b5c6c7baaa5edd6bc5"
+        ],
+        "after": [
+          "7e41bf613c37e7dcc6b8202674af590e1b7021dcdc662ba691d493c60d61d1cf",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "7ee90901bf317c8a86e561944f5d4071c4c9770e69179b36eee0684e861cc8e5",
+          "e47bef08bdc94148ec3bb08b12859d29ec227931c013ff616734178ba67f9d65",
+          "cf787e70003b108637e8ceaa26f8b07f3b524c8d9af1f392fad39abf70e6468a",
+          "25456531e82e8f517af235d94f259321760dda5bf30929aac6265aa96d022597",
+          "4cf7209840e6229a46fb777d4cc09a94d7d1d795283d65b5c6c7baaa5edd6bc5"
+        ],
+        "emptyCopy": true,
+        "slots": 0,
+        "steps": 14,
+        "ground": {
+          "samples": 116523,
+          "hits": 112640,
+          "changed": 15,
+          "streamMs": 247.89999996125698,
+          "steps": [
+            {
+              "n": 1,
+              "ms": 37.20000000298023,
+              "colliders": 751,
+              "resident": null
+            },
+            {
+              "n": 2,
+              "ms": 85178.5,
+              "colliders": 66229,
+              "resident": null
+            },
+            {
+              "n": 3,
+              "ms": 29295.30000001192,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 4,
+              "ms": 38.099999994039536,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 5,
+              "ms": 36.20000000298023,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 6,
+              "ms": 31.30000001192093,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 7,
+              "ms": 51.599999994039536,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 8,
+              "ms": 34.6000000089407,
+              "colliders": 66229,
+              "resident": 5816
+            }
+          ],
+          "restore": {
+            "step": 1,
+            "ms": 85226.59999999404,
+            "updates": 2,
+            "steps": 1
+          },
+          "terrain": {
+            "ms": 729.5,
+            "before": {
+              "all": 610801,
+              "legacy": 0,
+              "integer": 596937,
+              "hit": 65706,
+              "miss": 264042,
+              "added": 264,
+              "evicted": 0
+            },
+            "after": {
+              "all": 2738808,
+              "legacy": 0,
+              "integer": 2687648,
+              "hit": 2127922,
+              "miss": 292537,
+              "added": 341,
+              "evicted": 0
+            }
+          },
+          "totals": {
+            "all": 3096566,
+            "legacy": 0,
+            "integer": 2844704,
+            "hit": 2281095,
+            "miss": 296420,
+            "added": 350,
+            "evicted": 0
+          }
+        }
+      },
+      "expectedConsoleError": "Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+      "faults": []
+    },
+    {
+      "entry": "restore-b/wronglayer/0",
+      "mode": "refusal",
+      "source": {
+        "files": 93,
+        "bytes": 27974911,
+        "sha256": "92fe750dc4f5d60abf0f3d17940701f8e3c2affffe40d5a707b73a05afd7cca4"
+      },
+      "bootMs": 13655,
+      "site": "wronglayer",
+      "variant": "restore",
+      "seedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L+2",
+        "xyz": [
+          15.97999999998693,
+          0.4290000000000015,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "boot": {
+        "loading": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": null,
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {},
+        "jade": false
+      },
+      "refused": {
+        "expected": "存档保护 · 无法还原原位置，未改写进度",
+        "actual": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "original": [
+          "a12d120b1ab686db509add8925d7efa1bcd9ac723abb7bb21f12c9467eef9232",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "b648023f641b6e9327163ef7a5e54370dc33c24e2ea2aa8baa2281513df79a8b",
+          "0eb4106d6a96d612edf15a233db5b2e588f314067067705c2543423c48a62323",
+          "613d4f833d33c3cead8565961cbce8908049e1c9973850f243c4bf7931918244",
+          "ddc6a300f63a619905ef918db67bc7663896ef4cb57bd8122542fe31fbc1db69",
+          "f066406ef2d5232401d6e4df4b2c01be4fe35c5aae497de3cdf5afeba39b4885"
+        ],
+        "after": [
+          "a12d120b1ab686db509add8925d7efa1bcd9ac723abb7bb21f12c9467eef9232",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "b648023f641b6e9327163ef7a5e54370dc33c24e2ea2aa8baa2281513df79a8b",
+          "0eb4106d6a96d612edf15a233db5b2e588f314067067705c2543423c48a62323",
+          "613d4f833d33c3cead8565961cbce8908049e1c9973850f243c4bf7931918244",
+          "ddc6a300f63a619905ef918db67bc7663896ef4cb57bd8122542fe31fbc1db69",
+          "f066406ef2d5232401d6e4df4b2c01be4fe35c5aae497de3cdf5afeba39b4885"
+        ],
+        "emptyCopy": true,
+        "slots": 0,
+        "steps": 1,
+        "ground": {
+          "samples": 106722,
+          "hits": 102839,
+          "changed": 14,
+          "streamMs": 255.00000002980232,
+          "steps": [
+            {
+              "n": 1,
+              "ms": 25.900000005960464,
+              "colliders": 751,
+              "resident": null
+            }
+          ],
+          "restore": {
+            "step": 1,
+            "ms": 13554,
+            "updates": 108
+          },
+          "terrain": {
+            "ms": 827.7999999970198,
+            "before": {
+              "all": 610801,
+              "legacy": 0,
+              "integer": 596937,
+              "hit": 65706,
+              "miss": 264042,
+              "added": 264,
+              "evicted": 0
+            },
+            "after": {
+              "all": 2738808,
+              "legacy": 0,
+              "integer": 2687648,
+              "hit": 2127922,
+              "miss": 292537,
+              "added": 341,
+              "evicted": 0
+            }
+          },
+          "totals": {
+            "all": 3071786,
+            "legacy": 0,
+            "integer": 2834874,
+            "hit": 2271265,
+            "miss": 296420,
+            "added": 350,
+            "evicted": 0
+          }
+        }
+      },
+      "expectedConsoleError": "Error: 存档保护 · 无法还原原位置，未改写进度",
+      "faults": []
+    },
+    {
+      "entry": "restore-b/offset/0",
+      "mode": "refusal",
+      "source": {
+        "files": 93,
+        "bytes": 27974911,
+        "sha256": "92fe750dc4f5d60abf0f3d17940701f8e3c2affffe40d5a707b73a05afd7cca4"
+      },
+      "bootMs": 17351,
+      "site": "offset",
+      "variant": "restore",
+      "seedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          15.97999999998693,
+          0.7390000000000014,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "boot": {
+        "loading": "加载失败 · Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 7,
+          "queries": 3443,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 11312,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 11,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -90.0199966430664,
+            -25.574000701904296,
+            -198.24000549316406
+          ],
+          "grounded": false
+        },
+        "station": "m02.tide-ledge.b",
+        "board": "true",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "refused": {
+        "expected": "存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "actual": "加载失败 · Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+        "original": [
+          "7e41bf613c37e7dcc6b8202674af590e1b7021dcdc662ba691d493c60d61d1cf",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "7ee90901bf317c8a86e561944f5d4071c4c9770e69179b36eee0684e861cc8e5",
+          "e47bef08bdc94148ec3bb08b12859d29ec227931c013ff616734178ba67f9d65",
+          "cf787e70003b108637e8ceaa26f8b07f3b524c8d9af1f392fad39abf70e6468a",
+          "25456531e82e8f517af235d94f259321760dda5bf30929aac6265aa96d022597",
+          "4cf7209840e6229a46fb777d4cc09a94d7d1d795283d65b5c6c7baaa5edd6bc5"
+        ],
+        "after": [
+          "7e41bf613c37e7dcc6b8202674af590e1b7021dcdc662ba691d493c60d61d1cf",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "7ee90901bf317c8a86e561944f5d4071c4c9770e69179b36eee0684e861cc8e5",
+          "e47bef08bdc94148ec3bb08b12859d29ec227931c013ff616734178ba67f9d65",
+          "cf787e70003b108637e8ceaa26f8b07f3b524c8d9af1f392fad39abf70e6468a",
+          "25456531e82e8f517af235d94f259321760dda5bf30929aac6265aa96d022597",
+          "4cf7209840e6229a46fb777d4cc09a94d7d1d795283d65b5c6c7baaa5edd6bc5"
+        ],
+        "emptyCopy": true,
+        "slots": 0,
+        "steps": 14,
+        "ground": {
+          "samples": 116523,
+          "hits": 112640,
+          "changed": 15,
+          "streamMs": 259.5000000298023,
+          "steps": [
+            {
+              "n": 1,
+              "ms": 29.100000008940697,
+              "colliders": 751,
+              "resident": null
+            },
+            {
+              "n": 2,
+              "ms": 1865.3999999910593,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 3,
+              "ms": 34.5,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 4,
+              "ms": 24.100000008940697,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 5,
+              "ms": 21.700000002980232,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 6,
+              "ms": 20.5,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 7,
+              "ms": 23.5,
+              "colliders": 66229,
+              "resident": 5816
+            },
+            {
+              "n": 8,
+              "ms": 22.700000002980232,
+              "colliders": 66229,
+              "resident": 5816
+            }
+          ],
+          "restore": {
+            "step": 1,
+            "ms": 1982.9000000059605,
+            "updates": 3,
+            "steps": 1
+          },
+          "terrain": {
+            "ms": 836.3999999910593,
+            "before": {
+              "all": 610801,
+              "legacy": 0,
+              "integer": 596937,
+              "hit": 65706,
+              "miss": 264042,
+              "added": 264,
+              "evicted": 0
+            },
+            "after": {
+              "all": 2738808,
+              "legacy": 0,
+              "integer": 2687648,
+              "hit": 2127922,
+              "miss": 292537,
+              "added": 341,
+              "evicted": 0
+            }
+          },
+          "totals": {
+            "all": 3096566,
+            "legacy": 0,
+            "integer": 2844704,
+            "hit": 2281095,
+            "miss": 296420,
+            "added": 350,
+            "evicted": 0
+          }
+        }
+      },
+      "expectedConsoleError": "Error: 存档保护 · 落脚点与旧进度不一致，未改写原进度",
+      "faults": []
+    },
+    {
+      "entry": "restore-clean/tide/0",
+      "mode": "smoke",
+      "source": {
+        "files": 93,
+        "bytes": 27962130,
+        "sha256": "ed1a3428aba6be4145b6c53f33dc755b8baabfc2ffa0b758f0ab6c56fc4fbe15"
+      },
+      "bootMs": 17198,
+      "site": "tide",
+      "variant": "restore",
+      "seedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          15.97999999998693,
+          0.4290000000000015,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "first": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 7,
+          "queries": 3443,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 11312,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 11,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -90.0199966430664,
+            -25.574000701904296,
+            -198.24000549316406
+          ],
+          "grounded": false
+        },
+        "station": "m02.tide-ledge.b",
+        "board": "true",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "reload": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 7,
+          "queries": 3443,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 11312,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 11,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -90.0199966430664,
+            -25.574000701904296,
+            -198.24000549316406
+          ],
+          "grounded": false
+        },
+        "station": "m02.tide-ledge.b",
+        "board": "true",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "after": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 19,
+          "queries": 9997,
+          "controllers": 18,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 28280,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 23,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -90.0199966430664,
+            -25.57390151977539,
+            -198.24000549316406
+          ],
+          "grounded": false
+        },
+        "station": "m02.tide-ledge.b",
+        "board": "true",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "reloadMs": 14894,
+      "saves": [
+        {
+          "position": {
+            "region": "windstars.base.network.tide-hall",
+            "layer": "L-2",
+            "xyz": [
+              15.97999999998693,
+              0.4719998307228117,
+              0.7599999999999909
+            ],
+            "yaw": 0
+          },
+          "copyHash": "dc7fd7f2d1119aef180631ae9ae97be32804e16c7272bf2790c6fb77e8f29a4a",
+          "old": [
+            "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+            "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+            "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+            "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+            "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+          ],
+          "drift": 0.04299983072281022
+        },
+        {
+          "position": {
+            "region": "windstars.base.network.tide-hall",
+            "layer": "L-2",
+            "xyz": [
+              15.980003356933594,
+              0.47199932861328264,
+              0.7599945068359375
+            ],
+            "yaw": 0
+          },
+          "copyHash": "702185ebff6a8ed9e9dcbcc6b21c8d13fc20fe870593f73bd7375443d7263607",
+          "old": [
+            "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+            "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+            "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+            "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+            "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+          ],
+          "drift": 0.04299932909519498
+        },
+        {
+          "position": {
+            "region": "windstars.base.network.tide-hall",
+            "layer": "L-2",
+            "xyz": [
+              15.980003356933594,
+              0.47199932861328264,
+              0.7599945068359375
+            ],
+            "yaw": 0
+          },
+          "copyHash": "702185ebff6a8ed9e9dcbcc6b21c8d13fc20fe870593f73bd7375443d7263607",
+          "old": [
+            "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+            "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+            "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+            "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+            "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+          ],
+          "drift": 0.04299932909519498
+        }
+      ],
+      "errors": [],
+      "faults": []
+    },
+    {
+      "entry": "restore-clean/home/0",
+      "mode": "smoke",
+      "source": {
+        "files": 93,
+        "bytes": 27962130,
+        "sha256": "ed1a3428aba6be4145b6c53f33dc755b8baabfc2ffa0b758f0ab6c56fc4fbe15"
+      },
+      "bootMs": 24814,
+      "site": "home",
+      "variant": "restore",
+      "seedPosition": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.01,
+          0.015,
+          0
+        ],
+        "yaw": 0
+      },
+      "first": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 7,
+          "queries": 3217,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 11312,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 11,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -0.009999999776482582,
+            18.297785415649415,
+            115
+          ],
+          "grounded": false
+        },
+        "station": "m02.jade-west-return.bank",
+        "board": "false",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "reload": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 7,
+          "queries": 3217,
+          "controllers": 6,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 11312,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 11,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -0.010057336650788784,
+            18.2977205657959,
+            114.99970245361328
+          ],
+          "grounded": false
+        },
+        "station": "m02.jade-west-return.bank",
+        "board": "false",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "after": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          653,
+          361
+        ],
+        "physical": {
+          "total": 52211,
+          "cells": 93,
+          "active": 5816,
+          "pinned": 3318,
+          "live": 9,
+          "steps": 19,
+          "queries": 9503,
+          "controllers": 18,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 28280,
+          "nearby": 3,
+          "predicted": 0,
+          "fullIndexes": 23,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "sealed": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "owners": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": {
+            "id": "m02.ridge-link.saddle.limit",
+            "contact": [
+              0.20599928319454192,
+              0.2059992980957031
+            ],
+            "hit": 0.5514186024665833
+          }
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "deck": [
+            -62.4743463247186,
+            31.23189663921701,
+            -200.97354556593015
+          ],
+          "player": [
+            -0.010110264644026756,
+            18.29778923034668,
+            114.99942779541016
+          ],
+          "grounded": false
+        },
+        "station": "m02.jade-west-return.bank",
+        "board": "false",
+        "jade": false,
+        "player": "true",
+        "feet": "true"
+      },
+      "reloadMs": 13762,
+      "saves": [
+        {
+          "position": {
+            "region": "windstars.base.site.meadow",
+            "layer": "L0",
+            "xyz": [
+              -0.01,
+              0.057158093929292164,
+              0
+            ],
+            "yaw": 0
+          },
+          "copyHash": "c156a29f6a1aaa0e5f7005875abe3748609128cd27cb7ad96c71f1b5711744cd",
+          "old": [
+            "90fcfd248428ecbcefe9f3799bd5169a79ae6f4a1abe575b094cc3b8605e8f2f",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "5c5820fcb685907649c5a569168d3c529708cb24e5cdbe8d1d74bb1d66457730",
+            "08a35affc2aeaf13513309f6fc89eb31f2098ff46b2ec70f15e3000665c9c2b8",
+            "c65fa455357048c48f7d6dd35d6dd34de020dd2bc2c3c58e5e11c9544a27db85",
+            "89efaa9ced2ca3d01b390f28d48fad8484c834813fdee48dc24a0193013469f1",
+            "2954f92ccf1869e6ffd89792a129d5975c81e9cf0602eab9ef0036a31ea61eb2"
+          ],
+          "drift": 0.042158093929292165
+        },
+        {
+          "position": {
+            "region": "windstars.base.site.meadow",
+            "layer": "L0",
+            "xyz": [
+              -0.010057336650788784,
+              0.057072860881458354,
+              -0.00029754638671875
+            ],
+            "yaw": 0
+          },
+          "copyHash": "4e6c92c1fd59e34a1e71064237936fc858891c232f81f33287a731b17fb5baf6",
+          "old": [
+            "90fcfd248428ecbcefe9f3799bd5169a79ae6f4a1abe575b094cc3b8605e8f2f",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "5c5820fcb685907649c5a569168d3c529708cb24e5cdbe8d1d74bb1d66457730",
+            "08a35affc2aeaf13513309f6fc89eb31f2098ff46b2ec70f15e3000665c9c2b8",
+            "c65fa455357048c48f7d6dd35d6dd34de020dd2bc2c3c58e5e11c9544a27db85",
+            "89efaa9ced2ca3d01b390f28d48fad8484c834813fdee48dc24a0193013469f1",
+            "2954f92ccf1869e6ffd89792a129d5975c81e9cf0602eab9ef0036a31ea61eb2"
+          ],
+          "drift": 0.04207395208551631
+        },
+        {
+          "position": {
+            "region": "windstars.base.site.meadow",
+            "layer": "L0",
+            "xyz": [
+              -0.010057336650788784,
+              0.057072860881458354,
+              -0.00029754638671875
+            ],
+            "yaw": 0
+          },
+          "copyHash": "4e6c92c1fd59e34a1e71064237936fc858891c232f81f33287a731b17fb5baf6",
+          "old": [
+            "90fcfd248428ecbcefe9f3799bd5169a79ae6f4a1abe575b094cc3b8605e8f2f",
+            "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+            "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+            "5c5820fcb685907649c5a569168d3c529708cb24e5cdbe8d1d74bb1d66457730",
+            "08a35affc2aeaf13513309f6fc89eb31f2098ff46b2ec70f15e3000665c9c2b8",
+            "c65fa455357048c48f7d6dd35d6dd34de020dd2bc2c3c58e5e11c9544a27db85",
+            "89efaa9ced2ca3d01b390f28d48fad8484c834813fdee48dc24a0193013469f1",
+            "2954f92ccf1869e6ffd89792a129d5975c81e9cf0602eab9ef0036a31ea61eb2"
+          ],
+          "drift": 0.04207395208551631
+        }
+      ],
+      "errors": [],
+      "faults": []
+    }
+  ]
+}

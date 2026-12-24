@@ -1,0 +1,33 @@
+{
+  "stage": "12-guards",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore"
+  ],
+  "source": {
+    "tests/p0-fixture.mjs": {
+      "before": "8b472a4a76be73421f0cd8b044f6a1a70a8773cafd4d7ca1b5ea96f810a25987",
+      "after": "89b8cd55a68f65e4f1f000e2fe1ce86fd37d060ee2ac8f94909493ef0eaffc25"
+    },
+    "tests/p0-save-guards.mjs": {
+      "before": null,
+      "after": "193a4008f7f778e4afc3467af4e594c629e2c2e699137e3774f081f66809ee55"
+    },
+    "tests/p0-web.mjs": {
+      "before": "5d901a36a840cdc89a2055b2c509b922ce26ce47dccb449e65311f8254891f7f",
+      "after": "5871b687047e65adb34bedb2fc74e982cd621b4273f107017870e63b048396af"
+    }
+  },
+  "patchSHA256": "1a51da6d9fa49db558ee861af7c8a4cbca6687c358f12eaf4bf086d0313b6216",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

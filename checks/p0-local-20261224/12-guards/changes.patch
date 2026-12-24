@@ -1,0 +1,211 @@
+diff --git a/tests/p0-fixture.mjs b/tests/p0-fixture.mjs
+index 511b3048bf9cc17935e283487075d092af205885..8c33c3a5be22e30b1991591279d51b2c2dc50a0c 100644
+--- a/tests/p0-fixture.mjs
++++ b/tests/p0-fixture.mjs
+@@ -36,6 +36,9 @@ export async function fixtures(work){
+       positions[name]={region:"windstars.base.network."+region,layer,
+         xyz:site.platform.center.map((v,i)=>v-base[i]+(i===1?.015:0)),yaw:0};
+     }
++    positions.home={region:SITE_IDS[0],layer:"L0",xyz:[-.01,.015,0],yaw:0};
++    positions.wronglayer={...positions.tide,layer:"L+2"};
++    positions.offset={...positions.tide,xyz:positions.tide.xyz.map((v,i)=>i===1?v+.31:v)};
+     return function(name,q){
+       assert(Object.hasOwn(positions,name));
+       const seed=migrate({open:[0,1],found:[5,20]});
+diff --git a/tests/p0-save-guards.mjs b/tests/p0-save-guards.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..91490a43148d398414bc4494fde4b541b6901a8b
+--- /dev/null
++++ b/tests/p0-save-guards.mjs
+@@ -0,0 +1,85 @@
++// Synthetic V2, full browser entry. Require the original rejection reason,
++// no new destination key, no changed source key, and the proper step boundary.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++const read=p=>fs.readFileSync("checks/p0/"+p);
++const hash=data=>createHash("sha256").update(data).digest("hex");
++const tags=process.argv.slice(2);
++assert(tags.length&&tags.every(t=>/^[a-z][a-z0-9-]+$/.test(t)));
++const logs=tags.map(name=>JSON.parse(read(name+".web.json")));
++const {browser,script,fixture}=logs[0];
++for(const l of logs){
++  assert.equal(l.status,"PASS");assert.equal(l.browser,browser);
++  assert.equal(l.script,script);assert.equal(l.fixture,fixture);
++  assert(["refusal","smoke"].includes(l.mode));
++}
++const rows=logs.flatMap(l=>l.cases.map(c=>({...c,mode:l.mode})));
++const inputs=logs.map(l=>({name:l.tag,sha256:hash(read(l.tag+".web.json")),utc:l.utc,end:l.end}));
++const cases=rows.map(c=>{
++  assert.equal(c.status,"PASS");assert.deepEqual(c.faults,[]);
++  const {entry,mode,source,bootMs}=c;
++  const [name,site,q]=entry.split("/");
++  const meta=JSON.parse(read(name+".build.json"));
++  assert.deepEqual(source,meta.receipt.result);assert.equal(q,"0");
++  const variant=meta.mode;
++  assert(["pages","restore"].includes(variant));
++  const base={entry,mode,source,bootMs,site,variant,seedPosition:c.seed.position};
++  const verify=(v,committed)=>{
++    assert.equal(v.owners.length,3);assert(v.sealed.parts===52211&&v.sealed.regions===10&&v.sealed.endBuffers===2&&!v.sealed.routable);
++    assert(v.shaft.noPublicRouting&&v.shaft.id==="m02.ridge-tide.loaded"&&v.shaft.cap.hit>0&&v.shaft.cap.hit<1);
++    assert(!v.yard.grant&&!v.jade);
++    if(committed){
++      assert.deepEqual(v.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++      assert(v.physical?.active>2&&v.physical.active<52211&&v.physical.fallback==="");
++      assert.deepEqual(v.physical.buffers,[true,true]);
++    }
++  };
++  if(mode==="refusal"){
++    assert.equal(meta.audit,"audit");
++    const {boot,refused}=c;
++    const {actual,expected,original,after,steps,slots,emptyCopy,ground}=refused;
++    assert.equal(original.length,8);assert.deepEqual(original,after);
++    assert(emptyCopy&&slots===0&&boot.ready!=="1");
++    assert(["wronglayer","offset"].includes(site));
++    assert.equal(expected,site==="wronglayer"?"存档保护 · 无法还原原位置，未改写进度":"存档保护 · 落脚点与旧进度不一致，未改写原进度");
++    assert.equal(actual,"加载失败 · Error: "+expected);
++    assert.equal(c.errors.length,1);assert(c.errors[0].includes(expected));
++    verify(boot,site==="offset");
++    if(site==="wronglayer"){
++      assert.equal(steps,1);assert.equal(ground.restore.step,1);
++      assert.equal(ground.restore.steps,undefined);assert.equal(boot.physical,null);
++    }else{
++      assert(steps>=2);assert.equal(ground.restore.steps,1);
++      if(variant==="restore")assert(ground.steps[1].resident>2);
++      else assert.equal(ground.steps[1].resident,null);
++    }
++    return {...base,boot,refused,expectedConsoleError:c.errors[0].split("\n")[0],faults:c.faults};
++  }
++  assert.equal(meta.audit,"clean");assert.deepEqual(c.errors,[]);
++  for(const v of [c.firstBoot,c.boot,c.after]){verify(v,true);assert.equal(v.ready,"1");}
++  const saves=[c.oldAtBoot,c.reloaded,c.oldAfter].map(s=>{
++    assert.equal(s.hashes.length,8);assert.deepEqual(s.hashes,c.oldAtBoot.hashes);
++    const p=s.position,origin=c.seed.position;
++    assert(p&&origin&&p.region===origin.region&&p.layer===origin.layer);
++    const drift=Math.hypot(...p.xyz.map((x,i)=>x-origin.xyz[i]));
++    assert(drift<=.25);assert.equal(s.quality,+q);
++    return {position:p,copyHash:s.copyHash,old:s.hashes,drift};
++  });
++  assert(c.reloadMs>0);
++  return {...base,first:c.firstBoot,reload:c.boot,after:c.after,reloadMs:c.reloadMs,saves,errors:c.errors,faults:c.faults};
++});
++const rejected=cases.filter(c=>c.mode==="refusal");
++assert.equal(rejected.length,4);
++for(const site of ["wronglayer","offset"]){
++  const [a,b]=["pages","restore"].map(v=>rejected.find(c=>c.site===site&&c.variant===v));
++  assert(a&&b);assert.deepEqual(a.seedPosition,b.seedPosition);
++  assert.deepEqual(a.refused.original,b.refused.original);
++  for(const k of ["actual","emptyCopy","slots"])assert.deepEqual(a.refused[k],b.refused[k]);
++}
++const accepted=cases.filter(c=>c.mode==="smoke");
++assert(accepted.some(c=>c.variant==="restore"&&c.site==="tide"));
++assert(accepted.some(c=>c.variant==="restore"&&c.site==="home"));
++console.log(JSON.stringify({schema:"windstars.p0-save-guards.v1",verification:"PASS",inputs,browser,script,fixture,
++  scope:"Real isolated Web boot with synthetic V2 keys only. Both failed restores paired against the previous candidate. Successful reloads are extra checks, not a paired performance benchmark. Incorrect layer fails before warp, when ground.restore.ms is still a start timestamp.",
++  cases},null,2));
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 54856bc3c3fcde2a3af1e168b9e21fb519455ec4..50cebdb561162311a745cbad0dc6fe5730b4bd67 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -10,8 +10,8 @@ import {fixtures,url} from "./p0-fixture.mjs";
+ const [tag,mode,...cases]=process.argv.slice(2);
+ const checks=resolve("checks/p0"),work=join(checks,"work");
+ assert(fs.existsSync(join(checks,"original.sha256.json")));
+-assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke","travel","control","settle"].includes(mode));
+-assert(cases.length>=1 && cases.length<=6 && cases.every(x=>/^[a-z][a-z0-9-]{0,30}\/(meadow|jade|yard|tide)\/[0-3]$/.test(x)));
++assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke","travel","control","settle","refusal"].includes(mode));
++assert(cases.length>=1 && cases.length<=6 && cases.every(x=>/^[a-z][a-z0-9-]{0,30}\/(meadow|jade|yard|tide|home|wronglayer|offset)\/[0-3]$/.test(x)));
+ const sha=data=>createHash("sha256").update(data).digest("hex"),read=fs.readFileSync;
+ const output=join(checks,tag+".web.json");
+ const report={tag,mode,utc:new Date(),scope:"Isolated Windows Edge, local assets only, synthetic v2, WebGL2. Android NOT RUN.",
+@@ -44,21 +44,34 @@ try{
+     });
+     assert.equal(sha(JSON.stringify(files)),meta.receipt.result.sha256);
+     const crossing=mode==="travel"||mode==="control"||mode==="settle";
+-    assert.equal(meta.audit,(mode==="audit"||crossing)?"audit":"clean");
++    assert.equal(mode==="refusal",["wronglayer","offset"].includes(site));
++    assert.equal(meta.audit,(mode==="audit"||mode==="refusal"||crossing)?"audit":"clean");
+     const row={entry,source:meta.receipt.result,seed:source,freeGiB:checkpoint(),errors:[],faults:[],warnings:[],status:"HOLD"};
+     report.cases.push(row);flush();
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+     try{
+-      await ctx.addInitScript(({old,url})=>{
++      const fixedCapture=site==="home"&&mode==="settle";
++      await ctx.addInitScript(({old,url,fixedCapture})=>{
+         if(location.origin!==url)return;
+         if(!sessionStorage.getItem("p0-seeded")){
+           for(const [key,value] of Object.entries(old))localStorage.setItem(key,value);
+           sessionStorage.setItem("p0-seeded","yes");
+         }
++        // In this pair, submitting a capture over the browser transport
++        // could land one frame apart (steps 20 vs 26). Observe locally after
++        // step 20. Do not modify the game clock or issue a simulation step.
++        if(fixedCapture){
++          const capture=()=>{
++            const c=document.querySelector("#world");
++            if(c?.__p0Watch?.steps()>=20)c.dataset.p0Request="capture";
++            else requestAnimationFrame(capture);
++          };
++          requestAnimationFrame(capture);
++        }
+         window.p0Events=[];
+         for(const k of ["pointerdown","pointerup","keydown","keyup","click"])
+           document.addEventListener(k,e=>window.p0Events.push([e.type,e.target.id,e.isTrusted,e.code]),true);
+-      },{old,url});
++      },{old,url,fixedCapture});
+       const allowed=new Set(files.map(x=>"/"+x.name));
+       await ctx.route("**/*",async route=>{
+         const u=new URL(route.request().url()),name=decodeURIComponent(u.pathname);
+@@ -105,10 +118,40 @@ try{
+       }
+       try{
+         await page.goto(url+"/index.html",{waitUntil:"domcontentloaded",timeout:45000});
++        if(mode==="refusal"){
++          const message=site==="wronglayer"?"存档保护 · 无法还原原位置，未改写进度":"存档保护 · 落脚点与旧进度不一致，未改写原进度";
++          await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:295000});
++          row.bootMs=Date.now()-start;
++          const v=row.boot=await state();
++          const stored=await page.evaluate(({keys,slot})=>{
++            const world=document.querySelector("#world"),watch=world.__p0Watch;
++            return {old:keys.map(k=>localStorage.getItem(k)),copy:localStorage.getItem(slot),steps:watch.steps(),
++              ground:watch.snapshot().ground,slots:Object.keys(localStorage).filter(k=>k.startsWith("windstars.u01-g-m02-unified-copy-v2.")).length};
++          },{keys:Object.keys(old),slot});
++          row.refused={expected:message,actual:v.loading,original:Object.values(old).map(sha),after:stored.old.map(sha),
++            emptyCopy:stored.copy===null,slots:stored.slots,steps:stored.steps,ground:stored.ground};
++          flush();
++          assert.notEqual(v.ready,"1");
++          assert.equal(v.loading,"加载失败 · Error: "+message);
++          assert.deepEqual(stored.old,Object.values(old));assert.equal(stored.copy,null);assert.equal(stored.slots,0);
++          if(site==="wronglayer"){
++            assert.equal(stored.steps,1);
++            assert.equal(stored.ground.restore?.steps,undefined);
++          }else{
++            assert(stored.steps>=2);assert.equal(stored.ground.restore.steps,1);
++          }
++          assert.equal(row.errors.length,1);
++          assert(row.errors[0].includes(message));
++          assert.deepEqual(row.faults,[]);
++          assert.equal(v.sealed.parts,52211);assert.equal(v.sealed.routable,false);
++          if(site==="wronglayer")assert.equal(v.physical,null);
++          else assert(v.physical&&v.physical.buffers.every(Boolean)&&v.physical.fallback==="");
++          row.status="PASS";flush();console.log(entry,"expected refusal",row.bootMs,"ms");continue;
++        }
+         await ready();row.bootMs=Date.now()-start;flush();console.log(entry,"ready",row.bootMs);
+         row.oldAtBoot=await verifySave();assert.equal(row.oldAtBoot.quality,q);
+         if(mode==="audit"||crossing){
+-          await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="capture");
++          if(!fixedCapture)await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="capture");
+           await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
+           row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
+           const a=row.frame;flush();assert(!a.error,a.error);
+@@ -187,8 +230,9 @@ try{
+           assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&f.solverCalls===f.queryStepCalls&&f.draw>0));
+         }
+         if(mode==="smoke"){
++          row.firstBoot=row.boot;const reloading=Date.now();
+           await page.reload({waitUntil:"domcontentloaded",timeout:45000});
+-          await ready();row.reloaded=await verifySave();
++          await ready();row.reloadMs=Date.now()-reloading;row.reloaded=await verifySave();
+         }
+         row.after=await state();row.oldAfter=await verifySave();
+         row.inputs=await page.evaluate(()=>window.p0Events);
