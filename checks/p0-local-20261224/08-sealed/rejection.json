@@ -1,0 +1,552 @@
+{
+  "schema": "windstars.p0-sealed-regression.v1",
+  "verification": "HOLD",
+  "reason": "Ordinary disabled cells change equal-TOI hit ownership. The tide ray changes normal. The earlier approach is rejected even though the basic run completed.",
+  "source": {
+    "sha256": "54dfdd7e3fbbec2c03ccfb6265b5f101559455b39db29194e830b02960ff69f1",
+    "utc": "2026-12-24T01:57:46.955Z",
+    "end": "2026-12-24T02:03:19.000Z",
+    "script": "a99e4f4b1d3d3427dd4106b64324c5a0386a94a317a3f9041f98b96834a90427",
+    "fixture": "8b472a4a76be73421f0cd8b044f6a1a70a8773cafd4d7ca1b5ea96f810a25987",
+    "browser": "159.0.4402.78"
+  },
+  "inputs": [
+    {
+      "f": "src/world/sealed-cells.ts",
+      "sha256": "cafc864959187d8702266c5361789ea74e9191de97abe9bcab329c12e8cba21b"
+    },
+    {
+      "f": "src/main.ts",
+      "sha256": "28f0cd0abd1590bdb5cc69970091f5bf28e3b8f5b79161a1e4b334f320d77681"
+    },
+    {
+      "f": "src/cartography/m02-forge-co-install-recovery.local.ts",
+      "sha256": "2fbea08ff01279b40c6622fd37d5527f9da92887d60c1df877ae4c74d12f56ef"
+    },
+    {
+      "f": "tests/p0-build.mjs",
+      "sha256": "bca75c39226ccb3cd4d40eb2e3eded00db15eb906a6aa0c326d925aa740d268a"
+    },
+    {
+      "f": "tests/p0-sealed-native.mjs",
+      "sha256": "209e760e7da7eb6d96815d06566bff112ebfc255a1fb8216a87e38869d6ae7a3"
+    },
+    {
+      "f": "tests/p0-audit.mjs",
+      "sha256": "f2e4d27402298715efe7fca125650205be857b38b48877d870472e73355918c6"
+    },
+    {
+      "f": "tests/p0-audit-plugin.mjs",
+      "sha256": "5feeac34217d0ae5713b1a414beae427a534bc41925a1f2deedc7b2ba418ffd8"
+    },
+    {
+      "f": "tests/p0-sync-watch.mjs",
+      "sha256": "4f7ff0541cd328712cc3d85b6b496b5628b315a3231034b2a8578adf69920e94"
+    },
+    {
+      "f": "tests/p0-web.mjs",
+      "sha256": "a99e4f4b1d3d3427dd4106b64324c5a0386a94a317a3f9041f98b96834a90427"
+    },
+    {
+      "f": "tests/p0-sealed-compare.mjs",
+      "sha256": "8bb823638a4c9ae7f0465f467a7289350694a74572d1d0f5364d047c66f0dde1"
+    }
+  ],
+  "patchSha256": "c7be2928860ac2f607c980b0e977311fdaa828e25decbdbc58a5c9eed7e77225",
+  "launches": [
+    {
+      "entry": "cells-a/meadow/0",
+      "source": {
+        "files": 93,
+        "bytes": 27965705,
+        "sha256": "ecff6ea792b3003d893c24fa65357683b319f04aad3d269f5ae115701460c5a0"
+      },
+      "bootMs": 137221,
+      "full": {
+        "total": 66225,
+        "active": 66220,
+        "sealed": 52211,
+        "after": null
+      },
+      "oldBefore": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "oldAfter": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "errors": [],
+      "faults": []
+    },
+    {
+      "entry": "cells-b/meadow/0",
+      "source": {
+        "files": 93,
+        "bytes": 27972727,
+        "sha256": "c4fdef7dd2862095a3ed9da36a165d446c19a95a7365de76c9659d0f9ba013a1"
+      },
+      "bootMs": 21731,
+      "full": {
+        "total": 66225,
+        "active": 66220,
+        "sealed": 52211,
+        "after": {
+          "total": 52211,
+          "cells": 93,
+          "active": 52211,
+          "pinned": 3318,
+          "live": 93,
+          "steps": 204,
+          "queries": 106789,
+          "controllers": 204,
+          "changes": 84,
+          "updates": 2,
+          "fallback": "forEachCollider",
+          "last": "forEachCollider",
+          "scans": 289870,
+          "nearby": 3,
+          "predicted": 0,
+          "buffers": [
+            true,
+            true
+          ]
+        }
+      },
+      "oldBefore": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "oldAfter": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "errors": [],
+      "faults": []
+    }
+  ],
+  "records": [
+    {
+      "key": "frame",
+      "compared": 81,
+      "physical": [
+        {
+          "initial": null,
+          "after": null,
+          "resident": 52211,
+          "owned": 52211,
+          "normalizedHandles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+          "normalizedStatics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b"
+        },
+        {
+          "initial": {
+            "total": 52211,
+            "cells": 93,
+            "active": 5816,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 24,
+            "queries": 12646,
+            "controllers": 24,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 35350,
+            "nearby": 3,
+            "predicted": 0,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "after": {
+            "total": 52211,
+            "cells": 93,
+            "active": 7242,
+            "pinned": 3318,
+            "live": 10,
+            "steps": 24,
+            "queries": 12727,
+            "controllers": 24,
+            "changes": 1,
+            "updates": 1,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 35350,
+            "nearby": 3,
+            "predicted": 0,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "resident": 5816,
+          "owned": 52211,
+          "normalizedHandles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+          "normalizedStatics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b"
+        }
+      ],
+      "mismatches": [
+        {
+          "i": 41,
+          "before": {
+            "group": "tide",
+            "origin": [
+              -93.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177377644e-312,
+              1.279998779296875,
+              -0.12736725807189941,
+              0.9918556213378906,
+              0
+            ]
+          },
+          "after": {
+            "group": "tide",
+            "origin": [
+              -93.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776433e-312,
+              1.279998779296875,
+              -1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "i": 59,
+          "before": {
+            "group": "sealed-900",
+            "origin": [
+              -208.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.9681324268e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "after": {
+            "group": "sealed-900",
+            "origin": [
+              -208.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242677e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "i": 60,
+          "before": {
+            "group": "sealed-900",
+            "origin": [
+              -202.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242706e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "after": {
+            "group": "sealed-900",
+            "origin": [
+              -202.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242708e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "back",
+      "compared": 54,
+      "physical": [
+        {
+          "initial": null,
+          "after": null,
+          "resident": 52211,
+          "owned": 52211,
+          "normalizedHandles": "c50f6f1c2966b3af510f32bacbcfff6508c65c2182317c0719886e918a607779",
+          "normalizedStatics": "b8d6408549998684ba37b08b2505fa3eb7f58387154545170e4c00e5b391a7d9"
+        },
+        {
+          "initial": {
+            "total": 52211,
+            "cells": 93,
+            "active": 7242,
+            "pinned": 3318,
+            "live": 10,
+            "steps": 186,
+            "queries": 97279,
+            "controllers": 186,
+            "changes": 1,
+            "updates": 1,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 264418,
+            "nearby": 3,
+            "predicted": 0,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "after": {
+            "total": 52211,
+            "cells": 93,
+            "active": 7242,
+            "pinned": 3318,
+            "live": 10,
+            "steps": 186,
+            "queries": 97360,
+            "controllers": 186,
+            "changes": 1,
+            "updates": 1,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 264418,
+            "nearby": 3,
+            "predicted": 0,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "resident": 7242,
+          "owned": 52211,
+          "normalizedHandles": "c50f6f1c2966b3af510f32bacbcfff6508c65c2182317c0719886e918a607779",
+          "normalizedStatics": "b8d6408549998684ba37b08b2505fa3eb7f58387154545170e4c00e5b391a7d9"
+        }
+      ],
+      "mismatches": [
+        {
+          "i": 41,
+          "before": {
+            "group": "tide",
+            "origin": [
+              -93.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177377644e-312,
+              1.279998779296875,
+              -0.12736725807189941,
+              0.9918556213378906,
+              0
+            ]
+          },
+          "after": {
+            "group": "tide",
+            "origin": [
+              -93.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776433e-312,
+              1.279998779296875,
+              -1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "i": 59,
+          "before": {
+            "group": "sealed-900",
+            "origin": [
+              -208.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.9681324268e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "after": {
+            "group": "sealed-900",
+            "origin": [
+              -208.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242677e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "i": 60,
+          "before": {
+            "group": "sealed-900",
+            "origin": [
+              -202.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242709e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "after": {
+            "group": "sealed-900",
+            "origin": [
+              -202.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242708e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

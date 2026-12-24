@@ -1,0 +1,61 @@
+{
+  "stage": "08-sealed",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index"
+  ],
+  "source": {
+    "src/cartography/m02-forge-co-install-recovery.local.ts": {
+      "before": "721fb49321ae90f09a8f2e32a04f9e1acd3b2e2763a1aac52e6e16b8e0dad19a",
+      "after": "2fbea08ff01279b40c6622fd37d5527f9da92887d60c1df877ae4c74d12f56ef"
+    },
+    "src/main.ts": {
+      "before": "a033507a7b25fba5e683101243faba2a821fd468af48f79aba5f29f24e7a5dc3",
+      "after": "28f0cd0abd1590bdb5cc69970091f5bf28e3b8f5b79161a1e4b334f320d77681"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": null,
+      "after": "ef845173e1dbafcfd3724764b0c8e68b63c9f1e586036c55e13b2e77efc0a932"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "ca70641587c81396ee2a9071c24e491a21527cfd656dec8468a5d5ddffad2f12",
+      "after": "5feeac34217d0ae5713b1a414beae427a534bc41925a1f2deedc7b2ba418ffd8"
+    },
+    "tests/p0-audit.mjs": {
+      "before": "9827a96c66a26050e3c83174bd9133c0fec5f0625d77f67b5a628459aeb440c5",
+      "after": "f2e4d27402298715efe7fca125650205be857b38b48877d870472e73355918c6"
+    },
+    "tests/p0-build.mjs": {
+      "before": "2c5eec89efbdbc55baa36422d71faf9628f58a01937446aeb185e5cf1d7f643b",
+      "after": "bca75c39226ccb3cd4d40eb2e3eded00db15eb906a6aa0c326d925aa740d268a"
+    },
+    "tests/p0-sealed-compare.mjs": {
+      "before": null,
+      "after": "1fe065b094ff2ac0e62f13004ae539fea61c17a373f2ad7b8ef6950fce85210c"
+    },
+    "tests/p0-sealed-index.mjs": {
+      "before": null,
+      "after": "0baa7be5c7e2c96777c97b4ea4aae9c15e40a4b88dba8e6d3269d07d93597a56"
+    },
+    "tests/p0-sealed-native.mjs": {
+      "before": null,
+      "after": "09c05269e36bf5500959117d734099469e7c6aef26e20f4663b83987a802dcb6"
+    },
+    "tests/p0-sync-watch.mjs": {
+      "before": "88a44f06d37ce9e6a22dcd8d28bb114b661c8ab2b42935e43865dcecad5ecbb6",
+      "after": "4f7ff0541cd328712cc3d85b6b496b5628b315a3231034b2a8578adf69920e94"
+    },
+    "tests/p0-web.mjs": {
+      "before": "0400e2389c4bb908a422a0bd8622b5658066dc048590b3fc5e9aa39e0c8fb5a7",
+      "after": "a99e4f4b1d3d3427dd4106b64324c5a0386a94a317a3f9041f98b96834a90427"
+    }
+  },
+  "patchSHA256": "d8fff78fd7090afe36c8e3831cbfe2738a73d684c929f9707fc7bc8856b803f4",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

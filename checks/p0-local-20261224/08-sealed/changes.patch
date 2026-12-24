@@ -1,0 +1,941 @@
+diff --git a/src/cartography/m02-forge-co-install-recovery.local.ts b/src/cartography/m02-forge-co-install-recovery.local.ts
+index 32cbaf5d6837eacd54e7586f791f21e89c899bc3..1e4198f3b4610e7255837e87bb08c52e4c596f7c 100644
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -1,5 +1,6 @@
+ import type * as T from "three";
+ import type {Physics} from "../physics";
++import {registerSealedCells,useSealedCells} from "../world/sealed-cells";
+ import west from "../../studio/examples/m02/bluedepth-west-trunk.candidate.json";
+ import northwest from "../../studio/examples/m02/bluedepth-northwest-arc.candidate.json";
+ import {installUndergroundChain,type Batch} from "../../studio/forge/m02-underground-batch";
+@@ -15,11 +16,18 @@ export function mountRecoveredSealedForge(host:{scene:T.Scene;phys:Physics;canva
+  const {scene,phys,canvas}=host;
+  const roster=canvas.dataset.m02Unified;
+  if(!roster||JSON.parse(roster).owners.length!==3)throw Error("The three verified original rail services must already exist");
++ const before=useSealedCells?new Set<number>():undefined;
++ if(before)phys.world.forEachCollider(c=>before.add(c.handle));
+  const s=installUndergroundChain("m02.forge.recovered.closed-survey", [west as unknown as Batch,northwest as unknown as Batch],phys,scene);
+  if(Math.abs(s.line.routes.main.lengthM-1040.450733282509)>1e-7||s.regions.length!==10||
+    !s.buffers.every(h=>{const c=phys.world.getCollider(h);return c.isValid()&&c.isEnabled()&&!c.isSensor();})||
+    canvas.dataset.m02Unified!==roster)
+    throw Error("Sealed Forge is not in the pinned geometry state");
++ if(before){
++   const owned:number[]=[];
++   phys.world.forEachCollider(c=>{if(!before.has(c.handle))owned.push(c.handle);});
++   registerSealedCells(phys.world,owned,[...s.buffers]);
++ }
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+    endBuffers:s.buffers.length,routable:false,owners:3,scope:"PHYSICAL INSTALLATION ONLY"});
+ }
+diff --git a/src/main.ts b/src/main.ts
+index 50c0ef4dd588b983534e064be58fd0c1554156e0..17ca4adb96d0311025874f246ee7037f9536328d 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -54,6 +54,7 @@ import { Character } from "./character";
+ import { Resources } from "./assets";
+ import { Adventure } from "./game";
+ import { initPhysics, Physics, step } from "./physics";
++import { armSealedCells, useSealedCells } from "./world/sealed-cells";
+ import { valley } from "./valley";
+ import { Grade, paintWorld } from "./render";
+ import { expedition } from "./water/expedition";
+@@ -1473,6 +1474,7 @@ async function boot() {
+     }
+     requestAnimationFrame(animate);
+   }
++  if (useSealedCells) armSealedCells(phys, canvas);
+   requestAnimationFrame(animate);
+   if (import.meta.env.DEV)
+     Object.assign(window, {
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1abc37bad317451d8f5285a9db0285109dd07788
+--- /dev/null
++++ b/src/world/sealed-cells.ts
+@@ -0,0 +1,294 @@
++// Private unified-world candidate. Only the non-service, closed Forge survey.
++// Shape radii and finite query envelopes adapted from the audited R4 helper
++// (1ac8029, original SHA-256 803ec77785bc602f28bfe9b94b81d7a731179b344f3712893aa5c74b15837505).
++// Use a physical grid independently of rendering, with irreversible wakes.
++// Unbounded reads, unsupported changes and invalid motion restore everything.
++import R from "@dimforge/rapier3d-compat";
++import type {Physics} from "../physics";
++type V=[number,number,number];
++type Bounds={min:V;max:V};
++type Vector={x:number;y:number;z:number};
++const vec=(x:Vector|undefined|null):V=>[x?.x??NaN,x?.y??NaN,x?.z??NaN];
++const finite=(x:V)=>x.every(Number.isFinite);
++const dist=(p:V,q:V)=>Math.hypot(...p.map((n,i)=>n-q[i]));
++const swept=(a:V,b:V,r:number):Bounds|null=>finite(a)&&finite(b)&&Number.isFinite(r)&&r>=0?{min:a.map((n,i)=>Math.min(n,b[i])-r) as V,max:a.map((n,i)=>Math.max(n,b[i])+r) as V}:null;
++const overlaps=(a:Bounds,b:Bounds)=>a.min.every((n,i)=>n<=b.max[i]&&a.max[i]>=b.min[i]);
++function shapeRadius(s:any):number|null {
++ if(!s)return null;
++ const h=s.halfExtents;
++ if(h&&finite(vec(h)))return Math.hypot(...vec(h))+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);
++ if(Number.isFinite(s.radius)&&s.radius>=0)return s.radius+(Number.isFinite(s.halfHeight)?Math.max(0,s.halfHeight):0)+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);
++ const vs=s.vertices;
++ if(vs?.length&&vs.length%3===0){let m=0;for(let i=0;i<vs.length;i+=3){const n=Math.hypot(vs[i],vs[i+1],vs[i+2]);if(!Number.isFinite(n))return null;m=Math.max(m,n);}return m+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);}
++ return null;
++}
++function queryBounds(name:string,a:any[]):Bounds|null{
++   if(name==="castRay"||name==="castRayAndGetNormal"||name==="intersectionsWithRay"){
++     const p=vec(a[0]?.origin),d=vec(a[0]?.dir),t=a[1];return Number.isFinite(t)&&t>=0&&finite(d)?swept(p,p.map((n,i)=>n+d[i]*t) as V,0):null;
++   }
++   if(name==="castShape"){
++     const p=vec(a[0]),d=vec(a[2]),r=shapeRadius(a[3]),t=a[5],margin=a[4];
++     return r!==null&&finite(d)&&Number.isFinite(t)&&t>=0&&Number.isFinite(margin)&&margin>=0?swept(p,p.map((n,i)=>n+d[i]*t) as V,r+margin):null;
++   }
++   if(name==="intersectionWithShape"||name==="intersectionsWithShape"){const p=vec(a[0]),r=shapeRadius(a[2]);return r!==null?swept(p,p,r):null;}
++   if(name==="intersectionsWithPoint"){const p=vec(a[0]);return swept(p,p,0);}
++   if(name==="collidersWithAabbIntersectingAabb"){const p=vec(a[0]),h=vec(a[1]);return finite(h)?swept(p,p,Math.hypot(...h)):null;}
++   return null;
++ }
++
++export const useSealedCells = import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS === "1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED === "1" && import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++  !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++
++type Cell = Bounds & {live: boolean; handles: number[]};
++type Sector = {cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
++let pending: WeakMap<R.World, Sector> | undefined;
++
++export function registerSealedCells(world: R.World, owned: number[], pins: number[]) {
++  if (!useSealedCells || R.version() !== "0.17.3") return;
++  pending ??= new WeakMap();
++  if (pending.has(world) || owned.length !== 52211 || pins.length !== 2 || pins[0] === pins[1]) return;
++  const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
++  for (const h of owned) {
++    const c = world.getCollider(h);
++    if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled() ||
++        c.shapeType() !== R.ShapeType.Cuboid) return;
++    const p = vec(c.translation()), half = vec(c.halfExtents());
++    if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
++    // Enclose the entire oriented solid, including all overhang across seams.
++    const box = swept(p, p, Math.hypot(...half) + .05);
++    if (!box) return;
++    const key = p.map(n => Math.floor(n / 24)).join(",");
++    let cell = grid.get(key);
++    if (!cell) {
++      cell = {...box, live:false, handles:[]};
++      grid.set(key, cell);
++    }
++    for (let i = 0; i < 3; i++) {
++      cell.min[i] = Math.min(cell.min[i], box.min[i]);
++      cell.max[i] = Math.max(cell.max[i], box.max[i]);
++    }
++    cell.handles.push(h);
++    byHandle.set(h, cell);
++  }
++  if (!pins.every(h => byHandle.has(h))) return;
++  const cells = [...grid.values()];
++  // Both original solid end stops and every cell touching a 16 m halo stay
++  // resident. Never create route authority, connect a port or move a stop.
++  for (const h of pins) {
++    const p = vec(world.getCollider(h).translation()), keep = swept(p,p,16)!;
++    for (const cell of cells) if (overlaps(keep, cell)) cell.live = true;
++  }
++  pending.set(world, {cells, pins:[...pins], byHandle});
++}
++
++export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
++  if (!useSealedCells || !pending) return;
++  const w = phys.world, group = pending.get(w);
++  if (!group || w.updateSceneQueries !== R.World.prototype.updateSceneQueries ||
++      typeof w.queryPipeline?.update !== "function") return;
++  pending.delete(w);
++  const {cells, pins, byHandle} = group;
++  const get = w.getCollider.bind(w), update = w.updateSceneQueries.bind(w);
++  const total = byHandle.size;
++  const state = {
++    total, cells:cells.length, active:total, pinned:0, live:cells.length,
++    steps:0, queries:0, controllers:0, changes:0, updates:0, fallback:"",
++    last:"register", scans:0, nearby:0, predicted:0, fullIndexes:0
++  };
++  let armed = false, dirty = false;
++  const union: Bounds = {min:[Infinity,Infinity,Infinity], max:[-Infinity,-Infinity,-Infinity]};
++  for (const cell of cells) {
++    if (cell.live) state.pinned += cell.handles.length;
++    for (let i=0;i<3;i++) {
++      union.min[i]=Math.min(union.min[i],cell.min[i]);
++      union.max[i]=Math.max(union.max[i],cell.max[i]);
++    }
++  }
++  function flush() {
++    if (!dirty) return;
++    update();
++    dirty = false;
++    state.updates++;
++  }
++  function activate(cell: Cell, reason: string) {
++    if (cell.live) return;
++    cell.live = true;
++    if (!armed) return;
++    for (const h of cell.handles) {
++      const c = get(h);
++      if (!c?.isValid()) throw Error("Sealed cell lost an original handle");
++      c.setEnabled(true);
++    }
++    dirty = true;
++    state.live++;
++    state.active += cell.handles.length;
++    state.changes++;
++    state.last = reason;
++  }
++  function all(reason: string) {
++    if (!state.fallback) state.fallback = reason;
++    for (const cell of cells) activate(cell, reason);
++    flush();
++  }
++  // A query reaching a boundary activates all overlapping complete cells
++  // before the original Rapier call. No query filter or return is replaced.
++  function reach(box: Bounds | null, why: string) {
++    if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
++    if (overlaps(union,box)) for (const cell of cells) {
++      if (!cell.live && overlaps(cell,box)) activate(cell,why);
++    }
++    flush();
++  }
++
++  type BodyBound = {radius: number; count: number};
++  const radii = new Map<number,BodyBound>();
++  const moving: {c:R.Collider; bound:BodyBound; radius:number}[] = [];
++  let usable = true;
++  w.forEachRigidBody(b => {
++    if (b.isFixed() || !usable) return;
++    const p = vec(b.translation()), count = b.numColliders(), bound = {radius:0,count};
++    if (!finite(p)) { usable=false; return; }
++    for (let i=0;i<count;i++) {
++      const c = b.collider(i), radius = shapeRadius(c.shape), q = vec(c.translation());
++      if (radius === null || !Number.isFinite(radius) || !finite(q)) { usable=false; return; }
++      bound.radius = Math.max(bound.radius,dist(p,q)+radius);
++      moving.push({c,bound,radius});
++    }
++    radii.set(b.handle,bound);
++  });
++  if (!usable || !radii.has(phys.body.handle)) return;
++  // Includes current/next kinematic paths, the full velocity sweep, an
++  // extra half-second of lookahead and a 12 m buffer in every direction.
++  // Camera, LOD and visibility never participate. No resident cell sleeps
++  // again, so reversals and repeated queries cannot invalidate prior hits.
++  function beforeStep() {
++    const dt = w.timestep;
++    if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
++    w.forEachRigidBody(b => {
++      if (b.isFixed() || state.fallback) return;
++      const bound = radii.get(b.handle);
++      if (!bound || bound.count !== b.numColliders()) { all("unknown-body"); return; }
++      const p=b.translation(), n=b.nextTranslation(), v=b.linvel();
++      const speed = Math.hypot(v.x,v.y,v.z);
++      const r = bound.radius + 12 + speed*(dt+.5);
++      const x=Math.min(p.x,n.x), y=Math.min(p.y,n.y), z=Math.min(p.z,n.z);
++      const X=Math.max(p.x,n.x), Y=Math.max(p.y,n.y), Z=Math.max(p.z,n.z);
++      if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
++      state.scans++;
++      if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||
++          z-r>union.max[2] || Z+r<union.min[2]) return;
++      const rr=r*r+1e-7;
++      for (const cell of cells) {
++        if (cell.live) continue;
++        const a=Math.max(cell.min[0]-X,x-cell.max[0],0);
++        const b=Math.max(cell.min[1]-Y,y-cell.max[1],0);
++        const c=Math.max(cell.min[2]-Z,z-cell.max[2],0);
++        // Lower bound on distance from the swept segment, even on diagonals.
++        if (a*a+b*b+c*c<=rr) {
++          if (speed>1) state.predicted++; else state.nearby++;
++          activate(cell,"swept-body");
++        }
++      }
++    });
++    flush();
++  }
++  beforeStep();
++  if (state.fallback || cells.every(c=>c.live)) return;
++
++  type AnyHost = Record<string,any>;
++  function wrap(obj: AnyHost, name:string, check:(args:any[])=>void) {
++    const prior=obj[name];
++    if (typeof prior !== "function") return;
++    obj[name]=function(...args:any[]) {
++      if (armed && state.active<total) check(args);
++      return prior.apply(this,args);
++    };
++  }
++  for (const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape",
++      "intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb"]) {
++    wrap(w,name,a=>{
++      state.queries++;
++      reach(queryBounds(name,a),"query:"+name);
++    });
++  }
++  for (const name of ["projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith",
++      "intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot","debugRender",
++      "createCharacterController","createVehicleController","createPidController","createRigidBody",
++      "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name));
++  wrap(w,"getCollider",a=>{
++    const cell=byHandle.get(a[0]);
++    if (cell && !cell.live) { activate(cell,"direct-handle"); flush(); }
++  });
++  wrap(w,"step",()=>{ state.steps++; beforeStep(); });
++  wrap(w,"createCollider",a=>{if(a[1])all("new-attachment");});
++  wrap(w,"removeCollider",a=>{
++    if (!a[0] || a[0].parent() || byHandle.has(a[0].handle)) all("removed-attachment");
++  });
++  // The current cable doors translate relative to the parent. Grow their
++  // bound before writing the offset. Unknown structural edits restore all.
++  for (const {c,bound,radius} of moving) {
++    wrap(c,"setTranslationWrtParent",a=>{
++      const v=vec(a[0]);
++      if (!finite(v)) all("unknown-offset");
++      else bound.radius=Math.max(bound.radius,Math.hypot(...v)+radius);
++    });
++    for (const name of ["setShape","setTranslation","setHalfExtents","setRadius","setRoundRadius","setHalfHeight"])
++      wrap(c,name,()=>all("shape-change:"+name));
++  }
++  wrap(phys.controller,"computeColliderMovement",a=>{
++    state.controllers++;
++    const p=vec(a[0]?.translation?.()),d=vec(a[1]),r=shapeRadius(a[0]?.shape);
++    reach(r===null||!finite(d)?null:swept(p,p.map((n,i)=>n+d[i]) as V,r+12),"controller");
++  });
++  // Recheck ownership after initialization, before changing any enabled bit.
++  for (const h of byHandle.keys()) {
++    const c=get(h);
++    if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() || c.shapeType()!==R.ShapeType.Cuboid) return;
++  }
++  // Rapier 0.17.3 builds a fresh spatial tree from enabled colliders.
++  // Omitting even a distant solid can change a local equal-TOI winner and
++  // its contact normal. Keep the exact input set and order on EVERY native
++  // refresh. Only the solver runs with distant closed cells suspended.
++  // This private, synchronous call runs no gameplay or rendering callbacks.
++  const cold=cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
++  const query=w.queryPipeline, originalUpdate=query.update;
++  function forIndex(on:boolean) {
++    for (const {cell,solids} of cold) if (!cell.live) {
++      for (const c of solids) c.setEnabled(on);
++    }
++  }
++  query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
++    if (!armed || state.active===total) return originalUpdate.apply(this,args);
++    if (this!==query || args[0]!==w.colliders) {
++      all("unknown-index");
++      return originalUpdate.apply(this,args);
++    }
++    try {
++      forIndex(true);
++      const result=originalUpdate.apply(this,args);
++      state.fullIndexes++;
++      return result;
++    } finally {
++      forIndex(false);
++    }
++  };
++  try {
++    for (const cell of cells) if (!cell.live) {
++      for (const h of cell.handles) get(h).setEnabled(false);
++      state.active-=cell.handles.length;
++      state.live--;
++    }
++    armed=true;
++    update();
++    state.last="armed";
++    Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
++      buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
++    })});
++  } catch (error) {
++    armed=false;
++    for (const h of byHandle.keys()) get(h).setEnabled(true);
++    update();
++    throw error;
++  }
++}
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index ef991237db51c8eaa12083d83e9a67b2f3accbcf..acd3cd786e4b16d8904c8f968f18a4cd0a4e5c68 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -20,7 +20,9 @@ export function p0Audit(){
+       if(f.endsWith("/src/cartography/m02-forge-co-install-recovery.local.ts")){
+         rail=true;
+         const at="canvas.dataset.m02RecoveredForge=";
+-        return inject(source,at,"canvas.__p0Buffers=[...s.buffers];"+at);
++        const start=" const s=installUndergroundChain(";
++        const code=inject(source,start," const baseline=new Set<number>();phys.world.forEachCollider(c=>baseline.add(c.handle));\n"+start);
++        return inject(code,at,"canvas.__p0Buffers=[...s.buffers];canvas.__p0Owned=new Set();phys.world.forEachCollider(c=>{if(!baseline.has(c.handle))canvas.__p0Owned.add(c.handle);});"+at);
+       }
+       if(f.endsWith("/src/world/scatter-ahead.ts")){
+         const setup="  function steady(";
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 1e43ac09436feeaa9fe55e47d454fe3565216168..19036f302a13ef11c2f5dfe24045974d3f552d89 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -10,15 +10,23 @@ const point=v=>[v.x,v.y,v.z];
+ async function safety({canvas,phys,p,blockers,camera}){
+   const world=phys.world;
+   const total=world.colliders.len(), statics=new Float64Array(total*15),handles=new Float64Array(total*4);
+-  let i=0,n=0,enabled=0,sensors=0;
+-  world.forEachCollider(c=>{
++  const owned=canvas.__p0Owned,initial=canvas.__p0SealedRead?.()??null;
++  const normalizedHandles=new Float64Array(total*4),normalizedStatics=new Float64Array(total*15);
++  let i=0,n=0,enabled=0,sensors=0,resident=0;
++  canvas.__p0Watch.census(c=>{
+     const active=+c.isEnabled(), sensor=+c.isSensor(), kind=c.shapeType();
++    const inside=owned.has(c.handle);
++    if(inside&&active&&!sensor)resident++;
++    normalizedHandles.set([c.handle,kind,inside?1:active,sensor],4*i);
+     handles.set([c.handle,kind,active,sensor],4*i++);
+     enabled+=active;sensors+=sensor;
+     if(c.parent()!==null)return;
+     const t=c.translation(),q=c.rotation();
+     const e=kind===R.ShapeType.Cuboid?point(c.halfExtents()):[0,0,0];
+-    statics.set([c.handle,kind,active,sensor,t.x,t.y,t.z,q.x,q.y,q.z,q.w,...e,c.collisionGroups()],15*n++);
++    const row=[c.handle,kind,active,sensor,t.x,t.y,t.z,q.x,q.y,q.z,q.w,...e,c.collisionGroups()];
++    statics.set(row,15*n);
++    if(inside)row[2]=1;
++    normalizedStatics.set(row,15*n++);
+   });
+   const buffers=canvas.__p0Buffers.map(h=>{
+     const c=world.getCollider(h);
+@@ -47,6 +55,8 @@ async function safety({canvas,phys,p,blockers,camera}){
+     }
+   }
+   return {total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
++    physical:{initial,after:canvas.__p0SealedRead?.()??null,resident,owned:owned.size,
++      normalizedHandles:await digest(normalizedHandles),normalizedStatics:await digest(normalizedStatics.subarray(0,15*n))},
+     capsule:phys.capsule.isEnabled(),chunks:[...phys.chunks.keys()].sort(),blockers:blockers.length,
+     handles:await digest(handles),statics:await digest(statics.subarray(0,15*n)),blockerHash:await jsonHash(blockers),
+     probes,probeHash:await jsonHash(probes)};
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 68c6da3e7e90f4c175d5d6e8399a8b80c70061b0..f17783720428a3f4a8f44bb806029baa6a5c9107 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,8 +26,10 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  env.VITE_WS_PRIVATE_P0_STREAM_SYNC = mode === "sync" ? "1":"0";
+-  const features = mode === "sync" ? "stream" : mode;
++  const sync = mode === "sync" || mode === "cells";
++  env.VITE_WS_PRIVATE_P0_SEALED_CELLS = mode === "cells" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_STREAM_SYNC = sync ? "1":"0";
++  const features = sync ? "stream" : mode;
+   env.VITE_WS_PRIVATE_P0_PRELOAD = ["preload", "stream"].includes(features) ? "1" : "0";
+   env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface", "combined", "stream"].includes(features) ? "1" : "0";
+   env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles", "combined", "stream"].includes(features) ? "1" : "0";
+@@ -42,7 +44,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-sealed-compare.mjs b/tests/p0-sealed-compare.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..69c7745492743f30a62aef4aac53e3b486112e49
+--- /dev/null
++++ b/tests/p0-sealed-compare.mjs
+@@ -0,0 +1,125 @@
++// Compare the same complete unified build at two trusted-key crossings.
++// Keep original bits and hits. Normalize only the pinned construction set.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++const tags=process.argv.slice(2);
++assert(tags.length&&tags.every(s=>/^[a-z][a-z0-9-]+$/.test(s)));
++const read=s=>fs.readFileSync("checks/p0/"+s);
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const logs=tags.map(s=>JSON.parse(read(s+".web.json")));
++const rows=logs.flatMap(r=>r.cases);
++const rejected="cells-b/meadow/0";
++// Reuse only the unmodified control when its rebuilt full asset manifest
++// matches byte-for-byte. Preserve the rejected run separately as a guard.
++const cases=rows.filter(c=>c.entry!==rejected);
++if(cases.length!==rows.length){
++  assert.equal(rows.length-cases.length,1);
++  assert.equal(cases[0].entry,"cells-a/meadow/0");
++  assert.deepEqual(cases[0].source,JSON.parse(read("indexed-a.build.json")).receipt.result);
++  assert.equal(cases[1].entry,"indexed-b/meadow/0");
++  const old=rows.find(c=>c.entry===rejected);
++  const bad=old.frame.checks.probes[41].hit;
++  assert.equal(bad[1],cases[0].frame.checks.probes[41].hit[1]);
++  assert.notDeepEqual(bad.slice(2),cases[0].frame.checks.probes[41].hit.slice(2));
++}
++assert.equal(cases.length,2);
++for(const log of logs)assert(log.status==="PASS"&&log.mode==="settle"&&log.fixture===logs[0].fixture&&log.script===logs[0].script);
++const [a,b]=cases;
++assert.deepEqual(a.seed,b.seed);
++assert.deepEqual(a.oldAfter.hashes,b.oldAfter.hashes);
++assert.deepEqual(a.boot.res,b.boot.res);assert.equal(a.boot.gpu,b.boot.gpu);
++const normalized=h=>{
++  const {handles,statics,enabled,physical,probes,probeHash,...rest}=h;
++  const {resident,owned,normalizedHandles,normalizedStatics}=physical;
++  assert.equal(owned,52211);
++  return {...rest,owned,normalizedHandles,normalizedStatics,external:enabled-resident};
++};
++const fixed=h=>h.probes.filter(p=>!["behind","ahead","side","feet"].includes(p.group));
++function frame(f){
++  const {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync}=f;
++  return {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync};
++}
++function sample(c,idx){
++  const {frame:f,back:g,travel,inputs,boot,after,bootMs,entry,source,oldAtBoot,oldAfter,releaseStep,errors,faults}=c;
++  assert.equal(c.status,"PASS");
++  assert.deepEqual(errors,[]);assert.deepEqual(faults,[]);
++  assert.deepEqual(oldAtBoot.hashes,oldAfter.hashes);assert.equal(oldAfter.hashes.length,8);
++  assert.deepEqual(inputs.map(([kind,,t,k])=>[kind,t,k]),[
++    ["keydown",true,"KeyD"],["keyup",true,"KeyD"],["keydown",true,"KeyA"],["keyup",true,"KeyA"]]);
++  assert(travel.start[10].x<0&&travel.east[10].x>.4&&travel.west[10].x<-.4);
++  assert(g.sync.steps-releaseStep>=48);
++  assert.deepEqual(g.sync.targets,f.sync.targets);
++  assert.equal(c.full.total,g.checks.total);assert.equal(c.full.sealed,52211);
++  assert.equal(c.full.active,g.checks.enabled+52211-g.checks.physical.resident);
++  if(idx){
++    assert.equal(c.full.after.fallback,"forEachCollider");
++    assert.equal(c.full.after.active,52211);
++    assert.deepEqual(c.full.after.buffers,[true,true]);
++  }else assert.equal(c.full.after,null);
++  for(const pose of [boot,after]){
++    assert(pose.ready==="1"&&pose.owners.length===3&&pose.sealed.parts===52211&&pose.sealed.endBuffers===2&&!pose.sealed.routable);
++    assert(!pose.jade&&!pose.yard.grant&&pose.shaft.noPublicRouting&&pose.shaft.cap.hit>0&&pose.shaft.cap.hit<1);
++    assert.deepEqual(pose.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++  }
++  for(const pose of [f,g]){
++    const {initial,after:queried,resident}=pose.checks.physical;
++    if(idx){
++      assert.equal(initial.active,resident);
++      assert.equal(initial.total,52211);
++      assert(initial.fullIndexes>=initial.steps+1);
++      assert(queried.fullIndexes>=initial.fullIndexes);
++      assert(resident>=initial.pinned&&initial.pinned>2&&resident<52211);
++      assert(queried.active>=resident&&queried.active<52211);
++      for(const s of [initial,queried]){
++        assert.equal(s.fallback,"");assert.deepEqual(s.buffers,[true,true]);
++      }
++      assert(queried.queries>=initial.queries+81);
++    }else{
++      assert.equal(initial,null);assert.equal(queried,null);assert.equal(resident,52211);
++      assert.equal(pose.checks.statics,pose.checks.physical.normalizedStatics);
++      assert.equal(pose.checks.handles,pose.checks.physical.normalizedHandles);
++    }
++    assert.equal(pose.checks.probes.length,81);
++    assert.equal(fixed(pose.checks).length,54);
++    assert.deepEqual(fixed(pose.checks),fixed(pose===f?a.frame.checks:a.back.checks));
++    assert(pose.checks.capsule&&pose.checks.buffers.length===2&&pose.checks.buffers.every(c=>c.active));
++    assert(pose.visibility.every(v=>v.ok));assert.equal(pose.points.actualVsRepeat.different,0);
++  }
++  // Validate change across time separately from the A/B match above.
++  // A zero-distance tie may return a different owner after stepping.
++  // Never waive the A/B owner comparison, distance or normal checks.
++  const temporal=[];
++  const prior=fixed(f.checks),returned=fixed(g.checks);
++  for(let i=0;i<prior.length;i++){
++    const x=prior[i],y=returned[i];
++    if(JSON.stringify(x)===JSON.stringify(y))continue;
++    assert(x.group==="sealed-900"&&x.hit?.[1]===0&&y.hit?.[1]===0);
++    assert.deepEqual({...x,hit:x.hit.slice(1)},{...y,hit:y.hit.slice(1)});
++    temporal.push({i,group:x.group,before:x.hit,after:y.hit});
++  }
++  const foot=g.checks.probes.find(v=>v.group==="feet");
++  assert(foot.hit&&Math.abs(foot.hit[1]-2)<.07);
++  const build=JSON.parse(read(entry.split("/")[0]+".build.json"));
++  assert.equal(build.mode,idx?"cells":"sync");
++  assert.deepEqual(build.receipt.result,source);
++  return {entry,source,boot,after,bootMs,inputs,travel,releaseStep,errors,faults,
++    oldAtBoot:oldAtBoot.hashes,oldAfter:oldAfter.hashes,copy:oldAfter.position,
++    temporal,full:c.full,footGap:foot.hit[1]-2,first:frame(f),returned:frame(g)};
++}
++const samples=cases.map(sample);
++for(const key of ["camera","position","draw","tri","quaternion","viewport","quality"])
++  assert.deepEqual(a.frame[key],b.frame[key]);
++assert.deepEqual(a.frame.checks.probes,b.frame.checks.probes);
++for(const key of ["frame","back"])assert.deepEqual(normalized(a[key].checks),normalized(b[key].checks));
++assert.deepEqual(a.frame.sync.targets.map(t=>t.key),b.frame.sync.targets.map(t=>t.key));
++const builds=["original","indexed-default","indexed-off","sync-clean","indexed-clean"].map(tag=>{
++  const b=JSON.parse(read(tag+".build.json"));
++  return {tag,mode:b.mode,hash:b.receipt.result};
++});
++assert.deepEqual(builds[0].hash,builds[1].hash);
++assert.deepEqual(builds[0].hash,builds[2].hash);
++console.log(JSON.stringify({schema:"windstars.p0-sealed.v1",verification:"PASS",
++  scope:"One Windows headless Edge launch per variant with synthetic V2 keys. The unchanged control may be reused only after an exact rebuild hash check. Previous order-changing result in rejection.json. Full geometry and enabled-bit inventory for every non-Forge collider. All 81 initial and 54 fixed return probes compared. Player-relative return rays retained. Audit rays warm distant cells. Public enumeration after the return checks restores full residency.",
++  builds,browser:logs[0].browser,script:logs[0].script,fixture:logs[0].fixture,
++  sources:tags.map((name,i)=>({name,utc:logs[i].utc,end:logs[i].end,sha256:sha(read(name+".web.json"))})),samples},null,2));
+diff --git a/tests/p0-sealed-index.mjs b/tests/p0-sealed-index.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..df0fdce8a19ec9bb0a662b3788e5bf2a26ede7ff
+--- /dev/null
++++ b/tests/p0-sealed-index.mjs
+@@ -0,0 +1,125 @@
++// Real sealed chain and real Physics, in isolation. Synthetic roster and
++// motion scenarios, no service or player travel into the closed map.
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {readFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import {createHash} from "node:crypto";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++const old=process.env.NODE_ENV;
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++async function test(mode){
++  const enabled=false;
++  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/sealed-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++    optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
++    define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++      "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":enabled?'"1"':'"0"',
++      "import.meta.env.VITE_WS_M02_UNIFIED":'"1"',"import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""'},
++    plugins:[{name:"pinned-district",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    }}]});
++  try{
++    const R=(await v.ssrLoadModule(es)).default;
++    await R.init();assert.equal(R.version(),"0.17.3");
++    const {Physics}=await v.ssrLoadModule("/src/physics.ts");
++    const {armSealedCells,useSealedCells}=await v.ssrLoadModule("/src/world/sealed-cells.ts");
++    assert.equal(useSealedCells,enabled);
++    const {mountRecoveredSealedForge}=await v.ssrLoadModule("/src/cartography/m02-forge-co-install-recovery.local.ts");
++    const {compileUndergroundChain}=await v.ssrLoadModule("/studio/forge/m02-underground-batch.ts");
++    const {railFrame}=await v.ssrLoadModule("/src/cartography/rail-volume.ts");
++    const batches=["west-trunk","northwest-arc"].map(id=>JSON.parse(readFileSync("studio/examples/m02/bluedepth-"+id+".candidate.json")));
++    const lane=compileUndergroundChain("test",batches).line.routes.main;
++    const at=(s,y=1,x=0)=>{
++      const f=railFrame(lane.at(s));
++      return f.p.clone().addScaledVector(f.u,y).addScaledVector(f.right,x);
++    };
++    const phys=new Physics(),w=phys.world,scene=new T.Scene();
++    const canvas={dataset:{m02Unified:JSON.stringify({owners:[1,2,3]})}};
++    const move=p=>{
++      phys.body.setTranslation(p,true);
++      phys.body.setNextKinematicTranslation(p);
++      w.propagateModifiedBodyPositionsToColliders();
++      w.updateSceneQueries();
++    };
++    move(at(410));
++    const fast=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...at(814,31).toArray()));
++    w.createCollider(R.ColliderDesc.ball(.26),fast);
++    w.step();
++    const before=w.colliders.len(),owned=[];
++    const each=w.forEachCollider.bind(w),old=new Set();
++    each(c=>old.add(c.handle));
++    const meta=()=>canvas.__p0SealedRead?.()??null;
++    const mountAt=performance.now();
++    mountRecoveredSealedForge({phys,scene,canvas});
++    const mountMs=performance.now()-mountAt;
++    each(c=>{if(!old.has(c.handle))owned.push(c);});
++    assert.equal(w.colliders.len(),before+52211);
++    assert.equal(owned.length,52211);
++    const roster=JSON.parse(canvas.dataset.m02RecoveredForge);
++    assert.equal(roster.routable,false);assert.equal(roster.owners,3);
++    const stops=owned.filter(c=>Math.abs(c.halfExtents().y-1.6)<.0001&&Math.abs(c.halfExtents().z-2.05)<.0001);
++    assert.equal(stops.length,2);
++    // Isolate index-order stability from dynamic activation policy. A fixed
++    // slice around the 900 m survey cross section stays active in every case.
++    const origin=at(900),cold=owned.filter(c=>!stops.includes(c)&&new T.Vector3().copy(c.translation()).distanceTo(origin)>24);
++    assert(cold.length>45000);
++    const set=flag=>{for(const c of cold)c.setEnabled(flag);};
++    const group=cold[0].collisionGroups();
++    assert(cold.every(c=>c.collisionGroups()===group));
++    const results=[];
++    let refresh=0,pre=0,post=0;
++    const qp=w.queryPipeline,update=qp.update;
++    qp.update=function(...args){
++      const t=performance.now();
++      if(mode==="indexed")set(true);
++      const t1=performance.now();
++      try{return update.apply(this,args);}
++      finally{
++        const t2=performance.now();
++        if(mode==="indexed")set(false);
++        pre+=t1-t;refresh+=t2-t1;post+=performance.now()-t2;
++      }
++    };
++    if(mode==="groups")for(const c of cold)c.setCollisionGroups(0);
++    if(mode==="indexed"||mode==="off-grid")set(false);
++    const center=[-205.814,-28.038,36.719];
++    const probes=()=>{
++      const a=[];
++      for(const dir of [[0,-1,0],[0,1,0],[1,0,0],[-1,0,0],[0,0,-1],[0,0,1]]){
++        const ray=new R.Ray(new T.Vector3(...center.map((n,i)=>n-dir[i]*3)),new T.Vector3(...dir));
++        const hit=w.castRayAndGetNormal(ray,6,true,undefined,undefined,phys.capsule);
++        a.push(hit?[hit.collider.handle,hit.timeOfImpact,...new T.Vector3().copy(hit.normal).toArray()]:null);
++      }
++      return a;
++    };
++    w.updateSceneQueries();
++    for(let i=0;i<9;i++){
++      pre=0;refresh=0;post=0;
++      const t=performance.now();w.step();const ms=performance.now()-t;
++      const rays=probes(),digest=sha(JSON.stringify(rays));
++      results.push({i,ms,pre,refresh,post,other:ms-pre-refresh-post,digest,...(i===0?{rays}:{})});
++    }
++    const avg=k=>results.slice(2).reduce((s,r)=>s+r[k],0)/7;
++    const steady=Object.fromEntries(["ms","pre","refresh","post","other"].map(k=>[k,avg(k)]));
++    const record={mode,mountMs,n:cold.length,total:owned.length,group,steady,results};
++    w.free();return record;
++  }finally{await v.close();}
++}
++try{
++  const records=[];
++  for(const mode of ["original","off-grid","groups","indexed"])records.push(await test(mode));
++  for(const r of records){
++    r.sameAsOriginal=r.results.every((v,i)=>v.digest===records[0].results[i].digest);
++  }
++  console.log(JSON.stringify({status:"MEASURED",scope:"Isolated real survey. Static partition, six rays at 900 m, nine native steps per variant. Solver and index wall clock only, no Web FPS claim.",records},null,2));
++}finally{
++  delete globalThis.location;
++  if(old===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=old;
++}
+diff --git a/tests/p0-sealed-native.mjs b/tests/p0-sealed-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5bd95127cf7c5f4572f1e4508b6ed7b501513e3d
+--- /dev/null
++++ b/tests/p0-sealed-native.mjs
+@@ -0,0 +1,180 @@
++// Real sealed chain and real Physics, in isolation. Synthetic roster and
++// motion scenarios, no service or player travel into the closed map.
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {readFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import {createHash} from "node:crypto";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++const old=process.env.NODE_ENV;
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++async function test(enabled){
++  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/sealed-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++    optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
++    define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++      "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":enabled?'"1"':'"0"',
++      "import.meta.env.VITE_WS_M02_UNIFIED":'"1"',"import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""'},
++    plugins:[{name:"pinned-district",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    }}]});
++  try{
++    const R=(await v.ssrLoadModule(es)).default;
++    await R.init();assert.equal(R.version(),"0.17.3");
++    const {Physics}=await v.ssrLoadModule("/src/physics.ts");
++    const {armSealedCells,useSealedCells}=await v.ssrLoadModule("/src/world/sealed-cells.ts");
++    assert.equal(useSealedCells,enabled);
++    const {mountRecoveredSealedForge}=await v.ssrLoadModule("/src/cartography/m02-forge-co-install-recovery.local.ts");
++    const {compileUndergroundChain}=await v.ssrLoadModule("/studio/forge/m02-underground-batch.ts");
++    const {railFrame}=await v.ssrLoadModule("/src/cartography/rail-volume.ts");
++    const batches=["west-trunk","northwest-arc"].map(id=>JSON.parse(readFileSync("studio/examples/m02/bluedepth-"+id+".candidate.json")));
++    const lane=compileUndergroundChain("test",batches).line.routes.main;
++    const at=(s,y=1,x=0)=>{
++      const f=railFrame(lane.at(s));
++      return f.p.clone().addScaledVector(f.u,y).addScaledVector(f.right,x);
++    };
++    const phys=new Physics(),w=phys.world,scene=new T.Scene();
++    const canvas={dataset:{m02Unified:JSON.stringify({owners:[1,2,3]})}};
++    const move=p=>{
++      phys.body.setTranslation(p,true);
++      phys.body.setNextKinematicTranslation(p);
++      w.propagateModifiedBodyPositionsToColliders();
++      w.updateSceneQueries();
++    };
++    move(at(410));
++    const fast=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...at(814,31).toArray()));
++    w.createCollider(R.ColliderDesc.ball(.26),fast);
++    w.step();
++    const before=w.colliders.len(),owned=[];
++    const each=w.forEachCollider.bind(w),old=new Set();
++    each(c=>old.add(c.handle));
++    const meta=()=>canvas.__p0SealedRead?.()??null;
++    const mountAt=performance.now();
++    mountRecoveredSealedForge({phys,scene,canvas});
++    const mountMs=performance.now()-mountAt;
++    each(c=>{if(!old.has(c.handle))owned.push(c);});
++    assert.equal(w.colliders.len(),before+52211);
++    assert.equal(owned.length,52211);
++    const roster=JSON.parse(canvas.dataset.m02RecoveredForge);
++    assert.equal(roster.routable,false);assert.equal(roster.owners,3);
++    const stops=owned.filter(c=>Math.abs(c.halfExtents().y-1.6)<.0001&&Math.abs(c.halfExtents().z-2.05)<.0001);
++    assert.equal(stops.length,2);
++    const hash=()=>{
++      const data=new Float64Array(owned.length*15);
++      for(const [i,c] of owned.entries()){
++        const p=c.translation(),q=c.rotation(),h=c.halfExtents();
++        data.set([c.handle,c.shapeType(),+c.isEnabled(),+c.isSensor(),c.collisionGroups(),p.x,p.y,p.z,q.x,q.y,q.z,q.w,h.x,h.y,h.z],i*15);
++      }
++      return sha(new Uint8Array(data.buffer));
++    };
++    const initialHash=hash(),history=[],checks=[];
++    const check=(id,extra={})=>{
++      const state=meta();
++      const live=owned.reduce((n,c)=>n+(+c.isEnabled()),0);
++      assert(stops.every(c=>c.isEnabled()&&!c.isSensor()&&c.isValid()));
++      if(enabled){
++        assert.equal(state.total,52211);
++        assert.equal(state.active,live);
++        assert(state.fullIndexes>=state.steps+1);
++        assert.deepEqual(state.buffers,[true,true]);
++        assert(live>=(history.at(-1)?.live??0));
++        if(id!=="enumerate")assert(!state.fallback,id);
++      }else{assert.equal(live,52211);assert.equal(state,null);}
++      history.push({id,live,state});
++      checks.push({id,...extra});
++      return live;
++    };
++    const start=performance.now();
++    armSealedCells(phys,canvas);
++    const armMs=performance.now()-start;
++    const first=check("arm");
++    // Extra explicit updates must retain the exact cold mask and complete query tree.
++    for(let i=0;i<2;i++)w.updateSceneQueries();
++    assert.equal(check("index-repeat"),first);
++    if(enabled)assert(first>meta().pinned&&first<52211*.5);
++    // The same corridor before the first post-arm step, including both ends.
++    const rayHit=(s,dir,d=4)=>{
++      const p=at(s,1.1,.53),hit=w.castRayAndGetNormal(new R.Ray(p,dir),d,true,undefined,undefined,phys.capsule);
++      assert(hit&&hit.collider.isEnabled()&&!hit.collider.isSensor());
++      return [hit.collider.handle,hit.timeOfImpact,...new T.Vector3().copy(hit.normal).toArray()];
++    };
++    for(const s of [2,410,lane.lengthM-2]){
++      const f=railFrame(lane.at(s));
++      const direction=s===410?f.right:f.f.multiplyScalar(s===2?-1:1);
++      const h=rayHit(s,direction);
++      if(s!==410)assert(stops.some(c=>c.handle===h[0]));
++      assert.equal(check("resident-"+s,{h}),first);
++    }
++    const watch=(s,r)=>owned.filter(c=>new T.Vector3().copy(c.translation()).distanceTo(at(s))<r);
++    const ahead=watch(814,4);
++    assert(ahead.length>30);
++    if(enabled)assert(ahead.some(c=>!c.isEnabled()));
++    fast.setLinvel(new T.Vector3(0,-66,0),true);
++    w.step();
++    assert(ahead.every(c=>c.isEnabled()));
++    check("velocity-lookahead",{n:ahead.length,body:new T.Vector3().copy(fast.translation()).toArray()});
++    fast.setLinvel(new T.Vector3(0,0,0),true);
++    const p0=at(185),p1=at(221),mid=watch(204,4);
++    move(p0);phys.body.setNextKinematicTranslation(p1);
++    if(enabled)assert(mid.some(c=>!c.isEnabled()));
++    w.step();
++    assert(mid.length>30&&mid.every(c=>c.isEnabled()));
++    check("kinematic-sweep",{n:mid.length,body:new T.Vector3().copy(phys.body.translation()).toArray()});
++    // A control move in a fresh cell must collide with the wall immediately.
++    move(at(590));
++    const side=railFrame(lane.at(590)).right;
++    phys.controller.computeColliderMovement(phys.capsule,side.clone().multiplyScalar(4));
++    const movement=new T.Vector3().copy(phys.controller.computedMovement());
++    assert(movement.dot(side)>1.3&&movement.dot(side)<2.05);
++    check("controller",{move:movement.toArray(),hits:phys.controller.numComputedCollisions()});
++    const dir=railFrame(lane.at(923)).right;
++    const hit=rayHit(923,dir);
++    const once=check("ray",{hit});
++    assert.deepEqual(rayHit(923,dir),hit);
++    assert.equal(check("repeat",{hit}),once);
++    const q=new T.Quaternion(),ball=new R.Ball(.15);
++    const castAt=at(314),d=railFrame(lane.at(314)).right;
++    const ch=w.castShape(castAt,q,d,ball,.01,5,true);
++    assert(ch&&ch.collider.isEnabled());
++    check("shape-cast",{h:ch.collider.handle,t:ch.time_of_impact});
++    const center=at(704,1.4,2.4);
++    const overlaps=[],touches=[],allRays=[];
++    w.intersectionsWithShape(center,q,ball,c=>{overlaps.push(c.handle);return true;});
++    w.intersectionsWithPoint(center,c=>{touches.push(c.handle);return true;});
++    w.intersectionsWithRay(new R.Ray(at(704),railFrame(lane.at(704)).right),5,true,h=>{
++      allRays.push([h.collider.handle,h.timeOfImpact]);return true;
++    });
++    assert(overlaps.length&&touches.length&&allRays.length);
++    check("shape-point-rays",{overlaps:overlaps.sort(),touches:touches.sort(),allRays:allRays.sort()});
++    const direct=watch(89,3)[0];
++    assert(direct);
++    const got=w.getCollider(direct.handle);
++    assert.equal(got,direct);assert(got.isEnabled());
++    check("direct-handle",{h:got.handle});
++    let n=0;
++    w.forEachCollider(c=>{if(c.isEnabled()&&!old.has(c.handle))n++;});
++    assert.equal(n,52211);
++    check("enumerate",{n});
++    if(enabled)assert.equal(meta().fallback,"forEachCollider");
++    assert.equal(hash(),initialHash);
++    const proof={enabled,version:R.version(),roster,initialHash,history,checks,mountMs,armMs};
++    w.free();return proof;
++  }finally{await v.close();}
++}
++try{
++  const off=await test(false),on=await test(true);
++  assert.deepEqual(on.roster,off.roster);
++  assert.equal(on.initialHash,off.initialHash);
++  assert.deepEqual(on.checks,off.checks);
++  console.log(JSON.stringify({status:"PASS",scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
++    terrain:sha(readFileSync(district)),off,on},null,2));
++}finally{
++  delete globalThis.location;
++  if(old===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=old;
++}
+diff --git a/tests/p0-sync-watch.mjs b/tests/p0-sync-watch.mjs
+index 1f48c17e21a9232e39d1daa18bcd8e656534d4e6..0b5b81d6d2ff6f570abab571595feb18af4428a3 100644
+--- a/tests/p0-sync-watch.mjs
++++ b/tests/p0-sync-watch.mjs
+@@ -46,7 +46,17 @@ export function watchStreamSync(phys,canvas){
+       counters.targets.push(row);row=null;
+     },
+     snapshot(){return {...structuredClone(counters),grounded:phys.grounded};},
+-    steps(){return counters.steps;}
++    steps(){return counters.steps;},
++    // Read the real enabled bits without waking a cell just to count it.
++    census:world.forEachCollider.bind(world),
++    full(){
++      let total=0,active=0,sealed=0;
++      world.forEachCollider(c=>{
++        total++;active+=+c.isEnabled();
++        if(canvas.__p0Owned.has(c.handle)&&c.isEnabled()&&!c.isSensor())sealed++;
++      });
++      return {total,active,sealed,after:canvas.__p0SealedRead?.()??null};
++    }
+   };
+   canvas.__p0Watch=hooks;
+ }
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 16303e421007c9e88a48da7372d0af0ef851c7bd..4713f570f8ceba48c6d238a1d867b5b67c3f176d 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -81,7 +81,7 @@ try{
+         const j=k=>JSON.parse(d[k]??"null"),yard=j("m02UnifiedYard"),shaft=j("m02TideShaft");
+         return {ready:document.body.dataset.ready,loading:document.querySelector("#loading")?.textContent,
+           gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),res:[c.width,c.height],
+-          sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
++          physical:c.__p0SealedRead?.()??null,sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
+           shaft:{id:shaft?.id,noPublicRouting:shaft?.noPublicRouting,port:shaft?.closedPort,cap:shaft?.externalCap},
+           yard:{receiver:yard?.receiver,grant:yard?.routeGrant,deck:yard?.originalStation,player:yard?.dock?.player,grounded:yard?.grounded},station:d.m02Station,
+           board:d.m02CanBoard,jade:j("m02JadeMirror")?.authorized,player:d.m02AvatarCollider,feet:d.m02Feet};
+@@ -173,6 +173,16 @@ try{
+             for(const t of Object.values(back.scatter))assert(t.reused>0);
+           }
+         }
++        // Explicit unbounded public read, only at the end of the audit.
++        // Fresh headless contexts isolate this from all clean performance runs.
++        if((mode==="settle"||mode==="audit")&&row.frame?.checks?.physical){
++          row.full=await page.evaluate(()=>document.querySelector("#world").__p0Watch.full());
++          assert.equal(row.full.sealed,52211);
++          if(row.full.after){
++            assert.equal(row.full.after.active,52211);
++            assert.deepEqual(row.full.after.buffers,[true,true]);
++          }
++        }
+         if(mode==="timing"||mode==="motion"){
+           await page.waitForTimeout(1300);
+           const button=page.locator("#ws-full-perf-run");
