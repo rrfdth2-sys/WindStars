@@ -185,7 +185,7 @@ await withBrowser(async (page) => {
   assert(first.layer === "L0" && first.ground && first.sword);
   if (process.env.POWER_ENTRY) {
     const { poweredEntry } = await import("./c03-field-entry.mjs");
-    await poweredEntry({ page, go, move, release, tap, shot });
+    await poweredEntry({ page, go, move, release, tap, shot, out });
     if (film) assert.equal(frame, 323);
     return;
   }

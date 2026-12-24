@@ -2,7 +2,23 @@
 // selector, switch out of powered flight before entry or request a teleport.
 import assert from "node:assert/strict";
 
-export async function poweredEntry({ page, go, move, release, tap, shot }) {
+export async function poweredEntry({
+  page,
+  go,
+  move,
+  release,
+  tap,
+  shot,
+  out,
+}) {
+  const sample = !!process.env.ENTRY_FRAMES;
+  if (sample) {
+    assert(!process.env.FAST && !process.env.FILM && !process.env.WATERLINE);
+    // Keep identical tick accounting to the 60 Hz state-only test. Only
+    // the consecutive transition frames below need a draw submission.
+    const log = shot;
+    shot = (name) => log(name, false);
+  }
   assert.equal(
     await page.locator("#field-refill").getAttribute("aria-pressed"),
     "false",
@@ -52,7 +68,46 @@ export async function poweredEntry({ page, go, move, release, tap, shot }) {
   await go(60, true);
   const dive = await shot("dive");
   assert(dive.fly && dive.vy < -14 && dive.pose === "dive");
-  await go(44, true);
+  if (sample) {
+    await go(28, true);
+    const samples = [];
+    for (let i = 317; i <= 326; i++) {
+      const row = await page.evaluate(() => {
+        tick((now += 1000 / 60));
+        window.recordFlightSample();
+        const { hero, camera, game: g, optics } = debug;
+        const eye = hero.bone("eyes").getWorldPosition(g.p.clone());
+        camera.updateMatrixWorld();
+        const sight = eye.clone().project(camera);
+        return {
+          frame: window.entryLog.frames,
+          swim: g.swim,
+          mode: hero.wingMode,
+          eye: eye.y,
+          lens: camera.position.y,
+          projected: sight.toArray(),
+          body: camera.layers.isEnabled(1),
+          water: optics.stats.submerged,
+          pose: hero.poseState,
+        };
+      });
+      samples.push(row);
+      console.log(
+        "entry frame",
+        JSON.stringify(row, (_, v) =>
+          typeof v === "number" ? +v.toFixed(4) : v,
+        ),
+      );
+      assert.equal(row.frame, i);
+      assert(row.body && row.projected.every((v) => Math.abs(v) <= 1));
+      await page.screenshot({
+        path: out + "/direct" + i + ".png",
+        timeout: 90000,
+      });
+    }
+    assert(!samples[0].swim && samples.at(-1).swim);
+    await go(6, true);
+  } else await go(44, true);
   const impact = await shot("enter");
   await go(46, true);
   await release();

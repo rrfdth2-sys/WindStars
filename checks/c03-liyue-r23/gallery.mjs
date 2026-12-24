@@ -37,6 +37,20 @@ const plans = {
     ["lift-pier", "L+2   观澜天台"],
     ["lift-spire", "L+2   浮光观星岛"],
   ],
+  entry60: [
+    "俯冲入湖连续十帧",
+    "Web 触屏模拟   /   60 Hz   ·   第 317 至 326 步",
+    ["direct317", "317   俯冲"],
+    ["direct318", "318   接近水面"],
+    ["direct319", "319   展翼下降"],
+    ["direct320", "320   入水前一帧"],
+    ["direct321", "321   进入潜水，镜头仍在水上"],
+    ["direct322", "322   镜头穿过水线"],
+    ["direct323", "323   镜头进入水下"],
+    ["direct324", "324   翼面收拢"],
+    ["direct325", "325   开始下潜"],
+    ["direct326", "326   持续下潜"],
+  ],
   lake: [
     "入湖与浮出水面",
     "Web 触屏模拟   /   滑翔收翼后入水",
@@ -210,7 +224,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs liftoff|vertical|lake|mine|framing|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
+  "node gallery.mjs liftoff|vertical|entry60|lake|mine|framing|barrel|circuit|flight|field|altitude|offline|water|arrivals|tour|powered|transfer|high path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -241,7 +255,7 @@ filters.push(
   text(
     "WindStars    /    " +
       (process.argv[5] ??
-        (["lake", "mine", "framing"].includes(kind)
+        (["entry60", "lake", "mine", "framing"].includes(kind)
           ? "R23.5"
           : ["liftoff", "vertical", "barrel"].includes(kind)
             ? "R23.4"

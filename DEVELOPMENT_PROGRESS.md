@@ -932,3 +932,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 连续绕飞实录
 - [1.66 公里全图实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/1149a1e1dab44237331a7f7c00329ecf25f9b476/WindStars-Explore-R23.5-tour.mp4)与[沿途画面](checks/c03-liyue-r23/tour-r23p5.jpg)。6434 个物理步，默认翼力四次耗尽后重新振翼，最终回到草原。录像每秒采集 4 帧，6 倍速播放。制品分支 1149a1e 已回下载验证。
 - [发布源码复跑对照](checks/c03-liyue-r23/logs/tour-comparison-r23p5.txt)的 441 个采样点全部一致。入口 tests/c03-field-tour.mjs、tests/c03-tour-record.mjs 和 checks/c03-liyue-r23/encode-tour.mjs。未测 Android 真机。
+
+### C03 R23.5 · 收尾
+- [直接俯冲入湖十帧](checks/c03-liyue-r23/direct-r23p5.jpg)和[逐步读数](checks/c03-liyue-r23/logs/direct-r23p5.txt)。进入游泳后镜头晚一个 60 Hz 物理步过水线，过水线瞬间可见深色横带，角色仍在画面中。全程一次入水，可重新起飞。复查入口 tests/c03-field-entry.mjs 的 ENTRY_FRAMES。
+- 本轮以 7a4137b 的游戏和独立体验包收尾，后续提交只补充测试与实录。R23.5 已检查五层起点、缆车、暗河、连续绕飞及离线重载。完整无飞行五层往返与原 S2-X 全套回归沿用先前记录，未在本次收尾重新执行。未测 Android 真机和实体手柄。保留 B24、现有协议和独立存档。未合并分支。

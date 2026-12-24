@@ -88,6 +88,7 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 - [四种横屏、缆车、陡坡与湖面记录](logs/ui-cable-water-r23p5.txt)。844×390、667×375、640×360 无需滚动，568×320 可纵向滚动到最底部，没有选项文字被截断。蓄力取消、空中切换限制和暂停通过。在缆车上选地点会保留原位置。关闭面板后继续行驶，抵达山腰下车，步行和试验点都能正常使用。
 - [收翼入湖的实景](lake-r23p5.jpg)。此次先滑翔再手动收翼，沿水线记录 235 个样本。未记录到眼睛在水下而镜头滞留水上的情况。另测陡坡坠剑，未产生不安全的插剑固定点，能正常恢复站立。
+- [直接俯冲入湖连续十帧](direct-r23p5.jpg)与 [60 Hz 读数](logs/direct-r23p5.txt)。第 321 步切换为游泳，眼睛已入水，镜头仍在水面上。第 322 步镜头过水线，画面中有一条深色横带，角色仍可见。十帧都保留角色图层，眼睛均在视野内。全程 646 步仅触发一次入水，最深 4.743 米，悬停、上浮、再起飞均通过。保留这一帧水线差异供后续复查。
 
 ## R23.4 逐点起降与移动物件
 
@@ -190,6 +191,8 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 ## 录像与离线包复测
 
 ```sh
+WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 ENTRY_FRAMES=1 OUT=v03-shots/direct60 node tests/c03-field.mjs
+node checks/c03-liyue-r23/gallery.mjs entry60 v03-shots/direct60 v03-shots/direct60.jpg R23.5
 WS_NAV_TIMEOUT=300000 TOUR=1 TIMELAPSE=1 OUT=v03-shots/circuit-film node tests/c03-field.mjs
 node checks/c03-liyue-r23/encode-tour.mjs v03-shots/circuit-film v03-shots/tour.mp4 R23.5
 node checks/c03-liyue-r23/gallery.mjs tour v03-shots/circuit-film v03-shots/tour.jpg R23.5
