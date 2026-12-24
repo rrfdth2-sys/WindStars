@@ -1,0 +1,1660 @@
+{
+  "scope": "isolated Edge, desktop quality 1 fixed, no game code changes, synthetic saves only",
+  "tag": "d19-vs-e21-rail",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "quality": 1,
+  "adaptive": false,
+  "deviceScaleFactor": 1,
+  "when": "2026-12-24T12:36:41.115Z",
+  "android": "NOT RUN",
+  "status": "PASS",
+  "cases": [
+    {
+      "mode": "e21",
+      "site": "yard",
+      "source": {
+        "files": 103,
+        "bytes": 28152427,
+        "sha256": "80d0a659aaa56f03e801cf9b58a4ea170977e7eec14cc2fc999474f63b6ac5a7"
+      },
+      "seed": "6f729136f9b21218fe55220dde67ddf33bf648df7afcc154e5a77ad9ab1f8428",
+      "errors": [],
+      "faults": [],
+      "warnings": [
+        "using deprecated parameters for the initialization function; pass a single object instead",
+        "using deprecated parameters for the initialization function; pass a single object instead"
+      ],
+      "events": [
+        {
+          "stage": "entry",
+          "data": {
+            "ms": 13832,
+            "ready": "1",
+            "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "res": [
+              1280,
+              720
+            ],
+            "lost": false,
+            "sealed": {
+              "parts": 52211,
+              "regions": 10,
+              "endBuffers": 2,
+              "routable": false
+            },
+            "owners": 3,
+            "shaft": {
+              "id": "m02.ridge-tide.loaded",
+              "noPublicRouting": true,
+              "port": "m02.ridge-link.run.end",
+              "cap": "m02.ridge-link.saddle.limit",
+              "hit": 0.5514186024665833
+            },
+            "yard": {
+              "receiver": {
+                "closed": true,
+                "donorMounted": false,
+                "bufferEnabled": true,
+                "bufferSolid": true,
+                "authority": false
+              },
+              "grant": false,
+              "player": [
+                -62.47434616088867,
+                31.244000091552735,
+                -200.97354125976562
+              ],
+              "grounded": true,
+              "vehicle": "m02.ridge-tide.exchange.car.mine"
+            },
+            "station": "m02.jade-west-return.bank",
+            "jade": false,
+            "m03": [
+              null,
+              null
+            ],
+            "cells": {
+              "total": 52211,
+              "cells": 567,
+              "active": 3520,
+              "pinned": 2339,
+              "live": 36,
+              "steps": 7,
+              "queries": 2205,
+              "controllers": 6,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 11312,
+              "nearby": 7,
+              "predicted": 0,
+              "fullIndexes": 10,
+              "buffers": [
+                true,
+                true
+              ]
+            },
+            "local": {
+              "steps": 7,
+              "deferred": 6,
+              "stepBuilds": 1,
+              "explicit": 8,
+              "demand": 5,
+              "reads": 639,
+              "maxChanges": 1,
+              "maxCells": 2,
+              "maxAge": 1,
+              "interior": 0,
+              "why": {
+                "edit": 1,
+                "intersectionWithShape": 5
+              },
+              "age": 1
+            },
+            "solver": {
+              "indexed": 9581,
+              "mesh": 6669,
+              "shallow": 2912,
+              "tiles": 2587,
+              "activated": 3388,
+              "invalidated": 0,
+              "steps": 7,
+              "bypass": 0,
+              "masked": 6193,
+              "peak": 6193,
+              "restored": 7,
+              "scans": 11312,
+              "visits": 20154,
+              "remaining": 6193,
+              "unvisited": 2392
+            },
+            "dockGround": true,
+            "feet": "true"
+          }
+        },
+        {
+          "stage": "original-deck",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "moving": false,
+            "pos": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "wait",
+            "v": 0,
+            "s": 0,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": false,
+            "plate": false,
+            "fixed": false,
+            "foot": false,
+            "player": [
+              -62.47434616088867,
+              31.240139617919922,
+              -200.97354125976562
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 0,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-call",
+          "data": {
+            "x": 411.7109375,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-call",
+          "data": [
+            [
+              "pointerdown",
+              "call",
+              "",
+              411.7109375,
+              634
+            ],
+            [
+              "pointerup",
+              "call",
+              "",
+              411.7109375,
+              634
+            ],
+            [
+              "click",
+              "call",
+              "",
+              412,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "finite-approach",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "moving": true,
+            "pos": [
+              -62.77477377477828,
+              30.46589663921701,
+              -218.003530360154
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "run",
+            "v": 0.453882971546319,
+            "s": 0.09259054079737633,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": false,
+            "plate": false,
+            "fixed": false,
+            "foot": false,
+            "player": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 0,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "stopped-at-platform",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "rider-confirmation",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": false,
+            "plate": false,
+            "fixed": false,
+            "foot": false,
+            "player": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 0,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-deploy",
+          "data": {
+            "x": 713.8515625,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-deploy",
+          "data": [
+            [
+              "pointerdown",
+              "deploy",
+              "",
+              713.8515625,
+              634
+            ],
+            [
+              "pointerup",
+              "deploy",
+              "",
+              713.8515625,
+              634
+            ],
+            [
+              "click",
+              "deploy",
+              "",
+              714,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "supported-plate",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": false,
+            "player": [
+              -62.47434616088867,
+              31.242092742919922,
+              -200.97354125976562
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 0,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "walked-into-car",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": false,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": true,
+            "player": [
+              -64.71651458740234,
+              30.943962707519532,
+              -201.8336944580078
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 0,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-retract",
+          "data": {
+            "x": 774.2734375,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-retract",
+          "data": [
+            [
+              "pointerdown",
+              "retract",
+              "",
+              774.2734375,
+              634
+            ],
+            [
+              "pointerup",
+              "retract",
+              "",
+              774.2734375,
+              634
+            ],
+            [
+              "click",
+              "retract",
+              "",
+              774,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "blocked-close",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": false,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": true,
+            "player": [
+              -64.85604858398438,
+              30.94394172668457,
+              -201.88729858398438
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 0,
+              "capsule": true
+            },
+            "blocks": 1,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-sit",
+          "data": {
+            "x": 592.9921875,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-sit",
+          "data": [
+            [
+              "pointerdown",
+              "sit",
+              "",
+              592.9921875,
+              634
+            ],
+            [
+              "pointerup",
+              "sit",
+              "",
+              592.9921875,
+              634
+            ],
+            [
+              "click",
+              "sit",
+              "",
+              593,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "seated",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": false,
+            "occupied": true,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": false,
+            "player": [
+              -65.28522952481515,
+              30.923896639217013,
+              -201.18574665936197
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "seated",
+              "revision": 1,
+              "capsule": false
+            },
+            "blocks": 1,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "cabin-look",
+          "data": {
+            "before": "d0bed9fc8eee29107854d1b8c1e9e4e2619b6d525bc778cb06a25307ab5848f7",
+            "after": "086d8979817da8e969f58e581e04748b2ebca9f0ed38892f303b0fbeb8a740f1",
+            "deltaPixels": [
+              115,
+              -25
+            ],
+            "positionFixed": true,
+            "revision": 1
+          }
+        },
+        {
+          "stage": "tap-stand",
+          "data": {
+            "x": 653.421875,
+            "y": 634,
+            "w": 57.4375,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-stand",
+          "data": [
+            [
+              "pointerdown",
+              "stand",
+              "",
+              653.421875,
+              634
+            ],
+            [
+              "pointerup",
+              "stand",
+              "",
+              653.421875,
+              634
+            ],
+            [
+              "click",
+              "stand",
+              "",
+              653,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "same-floor",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": false,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": true,
+            "player": [
+              -65.0413589477539,
+              30.943993225097657,
+              -201.8205108642578
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 2,
+              "capsule": true
+            },
+            "blocks": 1,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "walked-out",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "door-open",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": true,
+            "plate": true,
+            "fixed": true,
+            "foot": false,
+            "player": [
+              -63.08567428588867,
+              31.243618621826172,
+              -201.06954956054688
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 2,
+              "capsule": true
+            },
+            "blocks": 1,
+            "edge": [
+              -63.68786783343631,
+              31.23189663921701,
+              -201.439770348497
+            ],
+            "sill": [
+              -64.41598073866693,
+              30.931896639217012,
+              -201.7195052180371
+            ],
+            "bench": true,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-retract",
+          "data": {
+            "x": 774.2734375,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-retract",
+          "data": [
+            [
+              "pointerdown",
+              "retract",
+              "",
+              774.2734375,
+              634
+            ],
+            [
+              "pointerup",
+              "retract",
+              "",
+              774.2734375,
+              634
+            ],
+            [
+              "click",
+              "retract",
+              "",
+              774,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "secured",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.platform",
+            "moving": false,
+            "pos": [
+              -64.99473715051691,
+              30.46589663921701,
+              -201.9418585758767
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "rider-confirmation",
+            "v": 0,
+            "s": 16.886921427193272,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": false,
+            "plate": false,
+            "fixed": false,
+            "foot": false,
+            "player": [
+              -62.9461784362793,
+              31.24399627685547,
+              -201.01593017578125
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 2,
+              "capsule": true
+            },
+            "blocks": 1,
+            "parked": false,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "tap-park",
+          "data": {
+            "x": 472.1328125,
+            "y": 634,
+            "w": 57.421875,
+            "h": 44
+          }
+        },
+        {
+          "stage": "input-park",
+          "data": [
+            [
+              "pointerdown",
+              "park",
+              "",
+              472.1328125,
+              634
+            ],
+            [
+              "pointerup",
+              "park",
+              "",
+              472.1328125,
+              634
+            ],
+            [
+              "click",
+              "park",
+              "",
+              472,
+              634
+            ]
+          ]
+        },
+        {
+          "stage": "parked",
+          "data": {
+            "id": "m02.ridge-tide.exchange.car.mine",
+            "berth": "m02.ridge-tide.exchange.mine.mine-store",
+            "moving": false,
+            "pos": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "passenger": {
+              "id": "m02.ridge-tide.exchange.car.passenger",
+              "xyz": [
+                -58.277513937072946,
+                30.155896639217012,
+                -219.4259030822479
+              ]
+            },
+            "status": "wait",
+            "v": 0,
+            "s": 33.773842854386544,
+            "platform": true,
+            "occupied": false,
+            "grant": false,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "serial": 6.98e-321,
+            "open": false,
+            "plate": false,
+            "fixed": false,
+            "foot": false,
+            "player": [
+              -62.9461784362793,
+              31.24399627685547,
+              -201.01593017578125
+            ],
+            "grounded": true,
+            "seat": {
+              "phase": "walk",
+              "revision": 2,
+              "capsule": true
+            },
+            "blocks": 1,
+            "parked": true,
+            "gauge": 1.06,
+            "wheels": 4,
+            "hiddenShell": true
+          }
+        },
+        {
+          "stage": "reload",
+          "data": {
+            "ms": 10082,
+            "ready": "1",
+            "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "res": [
+              1280,
+              720
+            ],
+            "lost": false,
+            "sealed": {
+              "parts": 52211,
+              "regions": 10,
+              "endBuffers": 2,
+              "routable": false
+            },
+            "owners": 3,
+            "shaft": {
+              "id": "m02.ridge-tide.loaded",
+              "noPublicRouting": true,
+              "port": "m02.ridge-link.run.end",
+              "cap": "m02.ridge-link.saddle.limit",
+              "hit": 0.5514186024665833
+            },
+            "yard": {
+              "receiver": {
+                "closed": true,
+                "donorMounted": false,
+                "bufferEnabled": true,
+                "bufferSolid": true,
+                "authority": false
+              },
+              "grant": false,
+              "player": [
+                -62.9461784362793,
+                31.243939056396485,
+                -201.01593017578125
+              ],
+              "grounded": true,
+              "vehicle": "m02.ridge-tide.exchange.car.mine"
+            },
+            "station": "m02.jade-west-return.bank",
+            "jade": false,
+            "m03": [
+              null,
+              null
+            ],
+            "cells": {
+              "total": 52211,
+              "cells": 567,
+              "active": 3520,
+              "pinned": 2339,
+              "live": 36,
+              "steps": 7,
+              "queries": 2205,
+              "controllers": 6,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 11312,
+              "nearby": 7,
+              "predicted": 0,
+              "fullIndexes": 10,
+              "buffers": [
+                true,
+                true
+              ]
+            },
+            "local": {
+              "steps": 7,
+              "deferred": 6,
+              "stepBuilds": 1,
+              "explicit": 8,
+              "demand": 5,
+              "reads": 624,
+              "maxChanges": 1,
+              "maxCells": 2,
+              "maxAge": 1,
+              "interior": 0,
+              "why": {
+                "edit": 1,
+                "intersectionWithShape": 5
+              },
+              "age": 1
+            },
+            "solver": {
+              "indexed": 9581,
+              "mesh": 6669,
+              "shallow": 2912,
+              "tiles": 2587,
+              "activated": 3388,
+              "invalidated": 0,
+              "steps": 7,
+              "bypass": 0,
+              "masked": 6193,
+              "peak": 6193,
+              "restored": 7,
+              "scans": 11312,
+              "visits": 20136,
+              "remaining": 6193,
+              "unvisited": 2392
+            },
+            "dockGround": true,
+            "feet": "true"
+          }
+        },
+        {
+          "stage": "reload-parked",
+          "data": {
+            "unchangedKeys": 8,
+            "parking": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957",
+            "mine": "m02.ridge-tide.exchange.car.mine",
+            "xyz": [
+              -62.79714780594309,
+              30.46589663921701,
+              -218.09337695705437
+            ],
+            "summonMetres": 16.886921427193272,
+            "serialBeforeReload": 6.98e-321,
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            }
+          }
+        },
+        {
+          "stage": "reloaded-index",
+          "data": {
+            "local": {
+              "steps": 37,
+              "deferred": 36,
+              "stepBuilds": 1,
+              "explicit": 11,
+              "demand": 8,
+              "reads": 10192,
+              "maxChanges": 1,
+              "maxCells": 2,
+              "maxAge": 28,
+              "interior": 0,
+              "why": {
+                "edit": 1,
+                "intersectionWithShape": 8
+              },
+              "age": 28
+            },
+            "cells": {
+              "total": 52211,
+              "cells": 567,
+              "active": 3520,
+              "pinned": 2339,
+              "live": 36,
+              "steps": 37,
+              "queries": 12400,
+              "controllers": 36,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 53732,
+              "nearby": 7,
+              "predicted": 0,
+              "fullIndexes": 13,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          }
+        }
+      ],
+      "status": "PASS",
+      "modules": [
+        "/assets/habitat.plan-CKdrBLJO.js",
+        "/assets/m03-creekwind-fork.local-mzcs8Yb8.js",
+        "/assets/m03-jade-link.local-C5q2-hfD.js",
+        "/assets/m03-mirror-north.local-DMT8NmLT.js",
+        "/assets/m04-a-surface-TOh3Vtrg.js",
+        "/assets/m04-c-cottages-OPw8NZBz.js",
+        "/assets/m04b-lamina.local-D68jMNxE.js",
+        "/assets/m04b-sites.local-DJGLz3cx.js",
+        "/assets/ridge-B4nJAMrK.js"
+      ],
+      "before": {
+        "unchanged": 8,
+        "hashes": [
+          "2a808be655a730014ed8742d6f2e6b6502792205576c82158cb58d1477d9420a",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "c7e9660c665af4065b526b515e0ffff799e5e6b0164e7065585cad928e0c4ae1",
+          "52f40416f332ed6042f2eec7d4c4974ca6ca55c55cc03a9e491ab9737f687c52",
+          "552953adbb48fd5a79eedceb7c1b897849e6788be20c82aa258a79a98fb3c08f",
+          "3940625a5ac039ab679430766413743d21fe853b64cc4e6e3d9de280774c675e",
+          "50db21dd64bf8dce44b082e561926c9c50c8caae6dda00c180547597d4bc978c"
+        ],
+        "copyHash": "97998c6ce99aa6b2821cb78cf184602c1dc18dc84f962c3a28615250077c9442",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.4743463247186,
+            13.010213835273028,
+            -315.9735455659302
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "preReload": {
+        "unchanged": 8,
+        "hashes": [
+          "2a808be655a730014ed8742d6f2e6b6502792205576c82158cb58d1477d9420a",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "c7e9660c665af4065b526b515e0ffff799e5e6b0164e7065585cad928e0c4ae1",
+          "52f40416f332ed6042f2eec7d4c4974ca6ca55c55cc03a9e491ab9737f687c52",
+          "552953adbb48fd5a79eedceb7c1b897849e6788be20c82aa258a79a98fb3c08f",
+          "3940625a5ac039ab679430766413743d21fe853b64cc4e6e3d9de280774c675e",
+          "50db21dd64bf8dce44b082e561926c9c50c8caae6dda00c180547597d4bc978c"
+        ],
+        "copyHash": "c8d0448987c4f967e6139f74b6dafb581fd4e7e6f364eba597123ea3b34e9d92",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.9461784362793,
+            12.964313701793323,
+            -316.01593017578125
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "inputsBeforeReload": [
+        [
+          "pointerdown",
+          "call",
+          "",
+          411.7109375,
+          634
+        ],
+        [
+          "pointerup",
+          "call",
+          "",
+          411.7109375,
+          634
+        ],
+        [
+          "click",
+          "call",
+          "",
+          412,
+          634
+        ],
+        [
+          "pointerdown",
+          "deploy",
+          "",
+          713.8515625,
+          634
+        ],
+        [
+          "pointerup",
+          "deploy",
+          "",
+          713.8515625,
+          634
+        ],
+        [
+          "click",
+          "deploy",
+          "",
+          714,
+          634
+        ],
+        [
+          "pointerdown",
+          "DIV",
+          "",
+          76.21833038330078,
+          628.8577880859375
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          76.21833038330078,
+          628.8577880859375
+        ],
+        [
+          "click",
+          "DIV",
+          "",
+          76,
+          629
+        ],
+        [
+          "pointerdown",
+          "retract",
+          "",
+          774.2734375,
+          634
+        ],
+        [
+          "pointerup",
+          "retract",
+          "",
+          774.2734375,
+          634
+        ],
+        [
+          "click",
+          "retract",
+          "",
+          774,
+          634
+        ],
+        [
+          "pointerdown",
+          "sit",
+          "",
+          592.9921875,
+          634
+        ],
+        [
+          "pointerup",
+          "sit",
+          "",
+          592.9921875,
+          634
+        ],
+        [
+          "click",
+          "sit",
+          "",
+          593,
+          634
+        ],
+        [
+          "pointerdown",
+          "world",
+          "",
+          650,
+          270
+        ],
+        [
+          "pointerup",
+          "world",
+          "",
+          765,
+          245
+        ],
+        [
+          "pointerdown",
+          "world",
+          "",
+          650,
+          270
+        ],
+        [
+          "pointerup",
+          "world",
+          "",
+          535,
+          295
+        ],
+        [
+          "pointerdown",
+          "stand",
+          "",
+          653.421875,
+          634
+        ],
+        [
+          "pointerup",
+          "stand",
+          "",
+          653.421875,
+          634
+        ],
+        [
+          "click",
+          "stand",
+          "",
+          653,
+          634
+        ],
+        [
+          "pointerdown",
+          "DIV",
+          "",
+          97.78166961669922,
+          637.1422119140625
+        ],
+        [
+          "pointerup",
+          "stick",
+          "",
+          97.78166961669922,
+          637.1422119140625
+        ],
+        [
+          "click",
+          "DIV",
+          "",
+          98,
+          637
+        ],
+        [
+          "pointerdown",
+          "retract",
+          "",
+          774.2734375,
+          634
+        ],
+        [
+          "pointerup",
+          "retract",
+          "",
+          774.2734375,
+          634
+        ],
+        [
+          "click",
+          "retract",
+          "",
+          774,
+          634
+        ],
+        [
+          "pointerdown",
+          "park",
+          "",
+          472.1328125,
+          634
+        ],
+        [
+          "pointerup",
+          "park",
+          "",
+          472.1328125,
+          634
+        ],
+        [
+          "click",
+          "park",
+          "",
+          472,
+          634
+        ]
+      ],
+      "after": {
+        "unchanged": 8,
+        "hashes": [
+          "2a808be655a730014ed8742d6f2e6b6502792205576c82158cb58d1477d9420a",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "c7e9660c665af4065b526b515e0ffff799e5e6b0164e7065585cad928e0c4ae1",
+          "52f40416f332ed6042f2eec7d4c4974ca6ca55c55cc03a9e491ab9737f687c52",
+          "552953adbb48fd5a79eedceb7c1b897849e6788be20c82aa258a79a98fb3c08f",
+          "3940625a5ac039ab679430766413743d21fe853b64cc4e6e3d9de280774c675e",
+          "50db21dd64bf8dce44b082e561926c9c50c8caae6dda00c180547597d4bc978c"
+        ],
+        "copyHash": "884ef88f51e58d245f9a8de40adbba78c4b808a93de63af21cb015444d7870c9",
+        "position": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.9461784362793,
+            13.010214550181995,
+            -316.01593017578125
+          ],
+          "yaw": 0
+        },
+        "quality": 1
+      },
+      "final": {
+        "ready": "1",
+        "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "res": [
+          1280,
+          720
+        ],
+        "lost": false,
+        "sealed": {
+          "parts": 52211,
+          "regions": 10,
+          "endBuffers": 2,
+          "routable": false
+        },
+        "owners": 3,
+        "shaft": {
+          "id": "m02.ridge-tide.loaded",
+          "noPublicRouting": true,
+          "port": "m02.ridge-link.run.end",
+          "cap": "m02.ridge-link.saddle.limit",
+          "hit": 0.5514186024665833
+        },
+        "yard": {
+          "receiver": {
+            "closed": true,
+            "donorMounted": false,
+            "bufferEnabled": true,
+            "bufferSolid": true,
+            "authority": false
+          },
+          "grant": false,
+          "player": [
+            -62.9461784362793,
+            31.24399627685547,
+            -201.01593017578125
+          ],
+          "grounded": true,
+          "vehicle": "m02.ridge-tide.exchange.car.mine"
+        },
+        "station": "m02.jade-west-return.bank",
+        "jade": false,
+        "m03": [
+          null,
+          null
+        ],
+        "cells": {
+          "total": 52211,
+          "cells": 567,
+          "active": 3520,
+          "pinned": 2339,
+          "live": 36,
+          "steps": 49,
+          "queries": 16478,
+          "controllers": 48,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 70700,
+          "nearby": 7,
+          "predicted": 0,
+          "fullIndexes": 13,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 49,
+          "deferred": 48,
+          "stepBuilds": 1,
+          "explicit": 11,
+          "demand": 8,
+          "reads": 14282,
+          "maxChanges": 1,
+          "maxCells": 2,
+          "maxAge": 40,
+          "interior": 0,
+          "why": {
+            "edit": 1,
+            "intersectionWithShape": 8
+          },
+          "age": 40
+        },
+        "solver": {
+          "indexed": 9581,
+          "mesh": 6669,
+          "shallow": 2912,
+          "tiles": 2587,
+          "activated": 3388,
+          "invalidated": 0,
+          "steps": 49,
+          "bypass": 0,
+          "masked": 6193,
+          "peak": 6193,
+          "restored": 49,
+          "scans": 70700,
+          "visits": 20148,
+          "remaining": 6193,
+          "unvisited": 2392
+        },
+        "dockGround": true,
+        "feet": "true"
+      },
+      "inputs": []
+    }
+  ],
+  "driver": "e24e04967ae1585d184a302da212ac69dbc596fd0f064eaa4caa99928687d213",
+  "test": "4e55c7afa7ef2d6aff8cda7071fa1c8e0535d89a556f8a85638dbbc202be1bed",
+  "browser": "159.0.4402.78",
+  "capture": "PASS"
+}

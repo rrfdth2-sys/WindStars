@@ -1,0 +1,414 @@
+{
+  "status": "HOLD",
+  "promotion": false,
+  "stable": "A",
+  "reason": "Original capture incomplete. D19 failed the +24 gate. Different release offsets and landing positions preclude a matched safety or FPS verdict.",
+  "inputs": {
+    "status": "PASS",
+    "sourcePerVariant": 874,
+    "originalInputs": 12,
+    "versions": {
+      "three": "0.180.0",
+      "vite": "6.4.6",
+      "typescript": "5.9.3",
+      "@dimforge/rapier3d-compat": "0.17.3"
+    },
+    "preserved": [
+      {
+        "file": "WindStars-R20-FullMap-20261224.zip",
+        "sha256": "9bb9dc4d0ed713bdef5f7495d2630bed9e27101de6ee12e90fb58dd259a8fa6f",
+        "bytes": 16508000
+      },
+      {
+        "file": "WindStars-R20-C18-Experimental.zip",
+        "sha256": "d37db60ae06eadfb743a83170989726f9f05e7f0a0f27e5a7c1b2f4c54d12959",
+        "bytes": 16511162
+      },
+      {
+        "file": "WindStars-R20-D19-Experimental.zip",
+        "sha256": "8ba568accb5244595a02d32187f130b11d16d061882abc54f62afd3c8e22af24",
+        "bytes": 16512459
+      }
+    ],
+    "patch": "aa5f2b9db831e08f0bde00744a7751629301d3991e1669bd8d8d28794f4e5696",
+    "changedPaths": [
+      "src/cartography/m02-unified-yard.local.ts",
+      "src/world/local-index.ts",
+      "src/sky.ts",
+      "src/main.ts"
+    ],
+    "inputD19": "504fe296ee23522313e10728f3cc72168f6045c8e606e9210950a502afd2bd66",
+    "inputE21": "c69ebda4c67602a85c933f792e90744099a2127ff247f9588dddf0e3315ef562",
+    "offMatchesD19": {
+      "files": 103,
+      "bytes": 28151778,
+      "sha256": "75c64c8bab646f1a7f6ecf3ad41f041bcf5d4940eb483f1b5022c98935c598c7"
+    },
+    "experiment": {
+      "files": 103,
+      "bytes": 28152427,
+      "sha256": "80d0a659aaa56f03e801cf9b58a4ea170977e7eec14cc2fc999474f63b6ac5a7"
+    },
+    "retainedAssets": 70,
+    "github": "fbefccfe255a07fbdc58aa318276027f387084dd"
+  },
+  "pair": {
+    "status": "HOLD",
+    "reason": "Original session interrupted after five yard markers. Baseline release gate failed and input event offsets differ. New yard evidence is independent.",
+    "original": {
+      "session": 90829,
+      "exit": "UNKNOWN",
+      "processLookup": "Unknown process id 90829",
+      "savedStatus": "HOLD",
+      "fullCapture": false,
+      "sha256": "6dfa8a3995249d8c7b2401badbfc498941e4f09c8fddf8f16beaed2600d278df",
+      "test": "4e55c7afa7ef2d6aff8cda7071fa1c8e0535d89a556f8a85638dbbc202be1bed",
+      "driver": "e24e04967ae1585d184a302da212ac69dbc596fd0f064eaa4caa99928687d213",
+      "partialYard": [
+        "entry",
+        "original-deck",
+        "tap-call",
+        "input-call",
+        "finite-approach"
+      ]
+    },
+    "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "browser": "159.0.4402.78",
+    "quality": 1,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "dpr": 1,
+    "adaptive": false,
+    "stepsPerMeasuredFrame": 6,
+    "image": {
+      "fixed": 24,
+      "pixels": 921600,
+      "byteEqual": true,
+      "png": "1ddf5789ce7a618cf84b97207c9f26db4f03d8afc0b93cba504138462ff1ab6d",
+      "bytes": 1566823,
+      "rgb": "8a4becdbfbb0baff671f333ab6fee8a127836b3b1c2384a13d1b238e9ce8ceaf"
+    },
+    "gates": [
+      {
+        "mode": "d19",
+        "build": "75c64c8bab646f1a7f6ecf3ad41f041bcf5d4940eb483f1b5022c98935c598c7",
+        "standing": {
+          "n": 39,
+          "fps": 3.958305845098296,
+          "meanMs": 252.63333333333344,
+          "p50": 260.6999999999971,
+          "p95": 333.20000000000437,
+          "indexBuilds": 39
+        },
+        "motion": {
+          "n": 19,
+          "startIndex": 1,
+          "turn": 6,
+          "stop": 20,
+          "elapsed": 5322.700000000004,
+          "meanMs": 280.1421052631581,
+          "fps": 3.569616923741707,
+          "p50": 282.20000000000437,
+          "p95": 339.1999999999971,
+          "minX": -0.8813076019287109,
+          "maxX": 3.0287227630615234,
+          "airborne": 7
+        },
+        "stepsBeforeEvents": [
+          0,
+          42,
+          60,
+          120
+        ],
+        "first42Steps": {
+          "indexes": 14,
+          "endXYZ": [
+            2.842885732650757,
+            18.28664077758789,
+            114.96373748779297
+          ]
+        },
+        "rawReleaseAnchorLagSteps": 6,
+        "originalRelease": "HOLD",
+        "originalAirOffsets": [
+          24,
+          30
+        ],
+        "originalMilestones": [
+          {
+            "offset": 24,
+            "actual": 24,
+            "grounded": false,
+            "xyz": [
+              -0.8810409307479858,
+              18.539913787841797,
+              114.9277572631836
+            ]
+          },
+          {
+            "offset": 60,
+            "actual": 60,
+            "grounded": true,
+            "xyz": [
+              -0.881144106388092,
+              18.209934844970704,
+              114.9264907836914
+            ]
+          },
+          {
+            "offset": 120,
+            "actual": 120,
+            "grounded": true,
+            "xyz": [
+              -0.8811171650886536,
+              18.209587707519532,
+              114.92506408691406
+            ]
+          }
+        ],
+        "fromLastSampleBeforeAUp": [
+          {
+            "offset": 24,
+            "grounded": false,
+            "xyz": [
+              -0.8811173439025879,
+              18.710587158203126,
+              114.9277114868164
+            ]
+          },
+          {
+            "offset": 60,
+            "grounded": true,
+            "xyz": [
+              -0.8810951113700867,
+              18.20996726989746,
+              114.92662811279297
+            ]
+          },
+          {
+            "offset": 120,
+            "grounded": true,
+            "xyz": [
+              -0.8810682892799377,
+              18.209515228271485,
+              114.92520141601562
+            ]
+          }
+        ],
+        "earliestObservedGroundedAfterAUp": 42,
+        "finalGrounded": true,
+        "oldKeysAfter": 8
+      },
+      {
+        "mode": "e21",
+        "build": "80d0a659aaa56f03e801cf9b58a4ea170977e7eec14cc2fc999474f63b6ac5a7",
+        "standing": {
+          "n": 45,
+          "fps": 4.554978591600621,
+          "meanMs": 219.5399999999999,
+          "p50": 206.1999999999971,
+          "p95": 297,
+          "indexBuilds": 5
+        },
+        "motion": {
+          "n": 21,
+          "startIndex": 1,
+          "turn": 6,
+          "stop": 22,
+          "elapsed": 5490.300000000003,
+          "meanMs": 261.4428571428573,
+          "fps": 3.8249275995847203,
+          "p50": 264.20000000000437,
+          "p95": 302.20000000000437,
+          "minX": -1.165993571281433,
+          "maxX": 3.4907569885253906,
+          "airborne": 5
+        },
+        "stepsBeforeEvents": [
+          0,
+          48,
+          66,
+          138
+        ],
+        "first42Steps": {
+          "indexes": 1,
+          "endXYZ": [
+            2.8426342010498047,
+            18.28638137817383,
+            114.96257019042969
+          ]
+        },
+        "rawReleaseAnchorLagSteps": 12,
+        "originalRelease": "PASS",
+        "originalAirOffsets": [],
+        "originalMilestones": [
+          {
+            "offset": 24,
+            "actual": 24,
+            "grounded": true,
+            "xyz": [
+              -1.1659408807754517,
+              19.212372436523438,
+              114.90986633300781
+            ]
+          },
+          {
+            "offset": 60,
+            "actual": 60,
+            "grounded": true,
+            "xyz": [
+              -1.1656140089035034,
+              19.212343826293946,
+              114.90986633300781
+            ]
+          },
+          {
+            "offset": 120,
+            "actual": 120,
+            "grounded": true,
+            "xyz": [
+              -1.1650816202163696,
+              19.212294235229493,
+              114.90986633300781
+            ]
+          }
+        ],
+        "fromLastSampleBeforeAUp": [
+          {
+            "offset": 24,
+            "grounded": true,
+            "xyz": [
+              -1.1651499271392822,
+              19.212343826293946,
+              114.90986633300781
+            ]
+          },
+          {
+            "offset": 60,
+            "grounded": true,
+            "xyz": [
+              -1.1657191514968872,
+              19.212301864624024,
+              114.90986633300781
+            ]
+          },
+          {
+            "offset": 120,
+            "grounded": true,
+            "xyz": [
+              -1.1651902198791504,
+              19.212294235229493,
+              114.90986633300781
+            ]
+          }
+        ],
+        "earliestObservedGroundedAfterAUp": 24,
+        "finalGrounded": true,
+        "oldKeysAfter": 8
+      }
+    ],
+    "deltaXYZat120": [
+      -0.28412193059921265,
+      1.0027790069580078,
+      -0.0153350830078125
+    ],
+    "exactTimingMatched": false,
+    "contactIdRecorded": false,
+    "verticalVelocityRecorded": false,
+    "airborneCause": "HOLD",
+    "promotion": false
+  },
+  "independentYard": {
+    "scope": "One separate yard-only recovery using unchanged original script on exact E21. Same synthetic seed, no second meadow run.",
+    "session": 42352,
+    "exit": 0,
+    "status": "PASS",
+    "sha256": "270a13ee287a7c6d62eb58b0451bc9a7098b3ec40d8acff63e458e4ee59d7083",
+    "test": "4e55c7afa7ef2d6aff8cda7071fa1c8e0535d89a556f8a85638dbbc202be1bed",
+    "driver": "e24e04967ae1585d184a302da212ac69dbc596fd0f064eaa4caa99928687d213",
+    "quality": 1,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "events": [
+      "entry",
+      "original-deck",
+      "tap-call",
+      "input-call",
+      "finite-approach",
+      "stopped-at-platform",
+      "tap-deploy",
+      "input-deploy",
+      "supported-plate",
+      "walked-into-car",
+      "tap-retract",
+      "input-retract",
+      "blocked-close",
+      "tap-sit",
+      "input-sit",
+      "seated",
+      "cabin-look",
+      "tap-stand",
+      "input-stand",
+      "same-floor",
+      "walked-out",
+      "tap-retract",
+      "input-retract",
+      "secured",
+      "tap-park",
+      "input-park",
+      "parked",
+      "reload",
+      "reload-parked",
+      "reloaded-index"
+    ],
+    "build": "80d0a659aaa56f03e801cf9b58a4ea170977e7eec14cc2fc999474f63b6ac5a7",
+    "originalMine": "m02.ridge-tide.exchange.car.mine",
+    "summonedM": 16.886921427193272,
+    "stationary": true,
+    "deployed": true,
+    "interlock": "PASS",
+    "sameCarExit": "PASS",
+    "reloadKeys": 8,
+    "end": "reloaded-index",
+    "finalAssertion": null,
+    "keysAtStart": 8,
+    "seated": true,
+    "cabinView": "PASS",
+    "parked": {
+      "unchangedKeys": 8,
+      "parking": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957",
+      "mine": "m02.ridge-tide.exchange.car.mine",
+      "xyz": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ],
+      "summonMetres": 16.886921427193272,
+      "serialBeforeReload": 6.98e-321,
+      "receiver": {
+        "closed": true,
+        "donorMounted": false,
+        "bufferEnabled": true,
+        "bufferSolid": true,
+        "authority": false
+      }
+    }
+  },
+  "settings": {
+    "priorStandingSeconds": 10,
+    "realSaves": "NOT RUN",
+    "q2q3": "NOT RUN",
+    "android": "NOT RUN",
+    "packageCreated": false,
+    "newTrackM": 0,
+    "blockedSegment": "0–5.8 m",
+    "sealedParts": 52211,
+    "bufferCount": 2,
+    "activeRoute": false,
+    "p0_22_to_26": false
+  }
+}
