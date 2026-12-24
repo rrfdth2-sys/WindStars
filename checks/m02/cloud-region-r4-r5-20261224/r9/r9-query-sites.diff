@@ -1,0 +1,41 @@
+--- review/source-c03-region-r8-yard-occupancy/src/cartography/m02-forge-cold-cohort.local.ts	2026-12-24 07:52:03.850964662 +0900
++++ review/source-c03-region-r9-query-sites/src/cartography/m02-forge-cold-cohort.local.ts	2026-12-24 10:27:32.350459347 +0900
+@@ -48,6 +48,20 @@
+  // Private diagnostic only. Timings are inclusive JS wrapper wall time;
+  // performance.now overhead is not subtracted. Do not change guard branches.
+  const profile=import.meta.env.VITE_WS_PRIVATE_FORGE_GUARD_PROFILE==="1";
++ const sourceProfile=import.meta.env.VITE_WS_PRIVATE_FORGE_QUERY_SITES==="1";
++ const sourceMethods:Record<string,number>=Object.create(null),sourceStacks:Record<string,number>=Object.create(null);
++ let sourceSamples=0;
++ // Diagnostic only: sample every 127th call; cap dictionary to keep its
++ // overhead and memory bounded. No decision or native operation changes.
++ function sourceSample(name:string){
++   if(!sourceProfile)return;
++   sourceMethods[name]=(sourceMethods[name]??0)+1;
++   if(queries%127!==0||sourceSamples>=2048)return;
++   sourceSamples++;
++   const frames=(new Error().stack??"").split("\n").slice(3,7).map(x=>x.trim()).join(" | ");
++   const key=name+" "+frames;
++   sourceStacks[key]=(sourceStacks[key]??0)+1;
++ }
+  const cost={bodyMs:0,bodyCalls:0,bodyVisits:0,queryMs:0,queryCalls:0,controllerMs:0,controllerCalls:0};
+  const timedBody=()=>{if(!profile)return possibleBody();const t=performance.now();try{return possibleBody();}finally{cost.bodyMs+=performance.now()-t;cost.bodyCalls++;}};
+ 
+@@ -115,7 +129,7 @@
+  const ww=w as any;
+  for(const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape","intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb","projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith","intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot"]){
+    const original=ww[name];if(typeof original!=="function")continue;
+-   ww[name]=function(...a:any[]){if(cold){queries++;const t=profile?performance.now():0;try{if(intersects(queryBounds(name,a)))hot("query:"+name);}finally{if(profile){cost.queryMs+=performance.now()-t;cost.queryCalls++;}}}return original.apply(this,a);};
++   ww[name]=function(...a:any[]){if(cold){queries++;sourceSample(name);const t=profile?performance.now():0;try{if(intersects(queryBounds(name,a)))hot("query:"+name);}finally{if(profile){cost.queryMs+=performance.now()-t;cost.queryCalls++;}}}return original.apply(this,a);};
+  }
+  // Captured original handle lookup for own use; external reads of a sleeping
+  // Forge collider require exactly original enabled semantics.
+@@ -183,7 +197,7 @@
+  // The only mutating operation; retain all handles and both physical caps.
+  // Arm after game initialization and before entering animation loop.
+  try {for(const h of sleeping)get(h).setEnabled(false);update();cold=true;armed=true;installed.add(w);hotReason="cold-no-near-interaction";publish();
+- Object.defineProperty(canvas,"forgeColdReadOnly",{configurable:false,value:()=>({armed,cold,checks,queries,activeForge:data.handles.reduce((n,h)=>n+(get(h).isEnabled()?1:0),0),retained:data.handles.length,buffersEnabled:[...data.buffers].every(h=>get(h).isEnabled()),addedFar,removedFar,hotReason,...(profile?{profile:{...cost}}:{})})});
++ Object.defineProperty(canvas,"forgeColdReadOnly",{configurable:false,value:()=>({armed,cold,checks,queries,activeForge:data.handles.reduce((n,h)=>n+(get(h).isEnabled()?1:0),0),retained:data.handles.length,buffersEnabled:[...data.buffers].every(h=>get(h).isEnabled()),addedFar,removedFar,hotReason,...(profile?{profile:{...cost}}:{}),...(sourceProfile?{sourceProfile:{methods:{...sourceMethods},stacks:{...sourceStacks},samples:sourceSamples}}:{})})});
+  }
+  catch(e){for(const h of sleeping)get(h).setEnabled(true);update();cold=false;hotReason="arm-rollback";publish();throw e;}
+ }

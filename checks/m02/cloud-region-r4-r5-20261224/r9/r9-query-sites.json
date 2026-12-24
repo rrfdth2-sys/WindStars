@@ -1,0 +1,434 @@
+{
+  "status": "PASS_ATTRIBUTION_SCOPE_ONLY",
+  "scope": "Actual composite full-world R9 query callsite diagnostic, fixed low quality, adaptive disabled, synthetic initial world position, no census requested, real CDP touch camera, not Android",
+  "manifest": "adf84f1faee182d7e69ebed846bdb66a56c4df150adde8b5a9b98dbb9db09a4a",
+  "boot": {
+    "ready": "1",
+    "ui": true
+  },
+  "coldBoot": {
+    "armed": true,
+    "cold": true,
+    "activeForge": 2,
+    "retained": 52211,
+    "hotReason": "cold-no-near-interaction",
+    "checks": 0,
+    "queries": 0,
+    "guard": null,
+    "scope": "SEALED NON-SERVICE COHORT; ONE-WAY WAKE"
+  },
+  "aggregate": {
+    "all": {
+      "n": 10,
+      "raf": {
+        "p50": 2149.899999999994,
+        "p95": 5049.800000000003
+      },
+      "frame": {
+        "p50": 395.5,
+        "p95": 497.3999999910593
+      },
+      "sim": {
+        "p50": 323.6000000089407,
+        "p95": 376.29999999701977
+      },
+      "rapier": {
+        "p50": 237.50000001490116,
+        "p95": 286.9999999701977
+      },
+      "draw": {
+        "p50": 2390,
+        "p95": 2437
+      },
+      "tri": {
+        "p50": 2743497,
+        "p95": 2798563
+      }
+    },
+    "camera": {
+      "n": 1,
+      "raf": {
+        "p50": 433.29999999998836,
+        "p95": 433.29999999998836
+      },
+      "frame": {
+        "p50": 347.79999999701977,
+        "p95": 347.79999999701977
+      },
+      "sim": {
+        "p50": 294,
+        "p95": 294
+      },
+      "rapier": {
+        "p50": 209.69999998807907,
+        "p95": 209.69999998807907
+      },
+      "draw": {
+        "p50": 2297,
+        "p95": 2297
+      },
+      "tri": {
+        "p50": 2718713,
+        "p95": 2718713
+      }
+    }
+  },
+  "legacy": {
+    "windstars.save.2": true,
+    "wind-stars-v1": true,
+    "windstars.backup.pre2": true,
+    "windstars.backup.import": true,
+    "windstars.u01-g-copy-v2.windstars.save.2": true,
+    "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": true
+  },
+  "rawSha256": "0e44a9a761094f59bc29ea2971a9e7afccfdd90d1d1fc2efa2fabb2abdb44746",
+  "errors": 0,
+  "requests": 0,
+  "repeats": [
+    {
+      "methods": {
+        "castRay": 2310,
+        "castShape": 75,
+        "castRayAndGetNormal": 480,
+        "intersectionWithShape": 28440
+      },
+      "stacks": {
+        "intersectionWithShape at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60838) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75405) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 214,
+        "intersectionWithShape at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6201 | at Array.some (<anonymous>) | at W (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6191) | at Object.re [as observe] (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:7209)": 1,
+        "castRay at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6971 | at Array.every (<anonymous>) | at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6936 | at Array.every (<anonymous>)": 16,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.ze [as prepareFixed] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:34159) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75251) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 2,
+        "castShape at Or.tailSweep (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8603) | at a4.apply (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:3541) | at Ec.update (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:909:5862) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27920)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76044) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 0,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60247)": 3,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26376": 1,
+        "castRayAndGetNormal at E (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73215) | at P (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73416) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76733) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 2,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60262)": 2,
+        "castRayAndGetNormal at Object.proof (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17447) | at https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17754 | at Array.map (<anonymous>) | at Object.i [as view] (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17720)": 1,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27402) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 1,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Object.observePlayer (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71942) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61082) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133)": 2,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76437) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 1
+      },
+      "samples": 246,
+      "guardDelta": {
+        "bodyMs": 298.20000010728836,
+        "bodyCalls": 90,
+        "bodyVisits": 127260,
+        "queryMs": 81.40000014007092,
+        "queryCalls": 31305,
+        "controllerMs": 1.6000000089406967,
+        "controllerCalls": 90
+      },
+      "stats": {
+        "n": 2,
+        "elapsedMs": 10876.800000011921,
+        "fps": 0.27778935233412516,
+        "raf": {
+          "p50": 2149.899999999994,
+          "p95": 5049.800000000003
+        },
+        "sim": {
+          "p50": 340.40000000596046,
+          "p95": 342.1000000089407
+        },
+        "rapier": {
+          "p50": 271.3999999910593,
+          "p95": 273.9000000208616
+        },
+        "solver": {
+          "p50": 181.3999999910593,
+          "p95": 206.30000001192093
+        },
+        "queryStep": {
+          "p50": 64.00000001490116,
+          "p95": 89.3999999910593
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 84,
+          "p95": 130.59999999403954
+        },
+        "frame": {
+          "p50": 435.5,
+          "p95": 497.3999999910593
+        },
+        "draw": {
+          "p50": 2430,
+          "p95": 2432
+        },
+        "tri": {
+          "p50": 2798499,
+          "p95": 2798563
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 0,
+        "cameraRaf": {
+          "p50": null,
+          "p95": null
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355
+    },
+    {
+      "methods": {
+        "castRay": 2156,
+        "castShape": 70,
+        "castRayAndGetNormal": 448,
+        "intersectionWithShape": 26544
+      },
+      "stacks": {
+        "intersectionWithShape at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60838) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75405) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 202,
+        "intersectionWithShape at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6201 | at Array.some (<anonymous>) | at W (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6191) | at Object.re [as observe] (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:7209)": 3,
+        "castRay at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6971 | at Array.every (<anonymous>) | at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6936 | at Array.every (<anonymous>)": 18,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.ze [as prepareFixed] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:34159) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75251) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 2,
+        "castShape at Or.tailSweep (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8603) | at a4.apply (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:3541) | at Ec.update (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:909:5862) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27920)": 1,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76044) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 0,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60247)": 0,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26376": 0,
+        "castRayAndGetNormal at E (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73215) | at P (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73416) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76733) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 0,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60262)": 2,
+        "castRayAndGetNormal at Object.proof (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17447) | at https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17754 | at Array.map (<anonymous>) | at Object.i [as view] (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17720)": 0,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27402) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Object.observePlayer (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71942) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61082) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76437) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 1,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76115) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 1
+      },
+      "samples": 230,
+      "guardDelta": {
+        "bodyMs": 294.69999991357327,
+        "bodyCalls": 84,
+        "bodyVisits": 118776,
+        "queryMs": 36.999999940395355,
+        "queryCalls": 29218,
+        "controllerMs": 1.4000000357627869,
+        "controllerCalls": 84
+      },
+      "stats": {
+        "n": 3,
+        "elapsedMs": 10420.90000000596,
+        "fps": 0.3455066855543657,
+        "raf": {
+          "p50": 2749.899999999994,
+          "p95": 4199.799999999988
+        },
+        "sim": {
+          "p50": 323.6000000089407,
+          "p95": 331.70000000298023
+        },
+        "rapier": {
+          "p50": 237.50000001490116,
+          "p95": 243.79999999701977
+        },
+        "solver": {
+          "p50": 163.6000000089407,
+          "p95": 182.80000001192093
+        },
+        "queryStep": {
+          "p50": 60.89999997615814,
+          "p95": 73.59999999403954
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 43.099999994039536,
+          "p95": 71.29999999701977
+        },
+        "frame": {
+          "p50": 395.5,
+          "p95": 403.20000000298023
+        },
+        "draw": {
+          "p50": 2434,
+          "p95": 2437
+        },
+        "tri": {
+          "p50": 2777005,
+          "p95": 2777033
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 0,
+        "cameraRaf": {
+          "p50": null,
+          "p95": null
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355
+    },
+    {
+      "methods": {
+        "castRay": 2464,
+        "castShape": 80,
+        "castRayAndGetNormal": 512,
+        "intersectionWithShape": 30336
+      },
+      "stacks": {
+        "intersectionWithShape at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60838) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75405) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 230,
+        "intersectionWithShape at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6201 | at Array.some (<anonymous>) | at W (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6191) | at Object.re [as observe] (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:7209)": 5,
+        "castRay at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6971 | at Array.every (<anonymous>) | at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6936 | at Array.every (<anonymous>)": 16,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.ze [as prepareFixed] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:34159) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75251) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 4,
+        "castShape at Or.tailSweep (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8603) | at a4.apply (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:3541) | at Ec.update (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:909:5862) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27920)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76044) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 2,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60247)": 2,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26376": 0,
+        "castRayAndGetNormal at E (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73215) | at P (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73416) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76733) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 1,
+        "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60262)": 0,
+        "castRayAndGetNormal at Object.proof (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17447) | at https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17754 | at Array.map (<anonymous>) | at Object.i [as view] (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17720)": 0,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27402) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Object.observePlayer (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71942) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61082) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76437) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 0,
+        "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76115) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 1,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26463": 1,
+        "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27429) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 1
+      },
+      "samples": 263,
+      "guardDelta": {
+        "bodyMs": 369.60000012815,
+        "bodyCalls": 96,
+        "bodyVisits": 135744,
+        "queryMs": 40.099999979138374,
+        "queryCalls": 33392,
+        "controllerMs": 2.8999999463558197,
+        "controllerCalls": 96
+      },
+      "stats": {
+        "n": 5,
+        "elapsedMs": 10938,
+        "fps": 0.5660590965696819,
+        "raf": {
+          "p50": 1733.2999999999884,
+          "p95": 2983.2999999999884
+        },
+        "sim": {
+          "p50": 294,
+          "p95": 376.29999999701977
+        },
+        "rapier": {
+          "p50": 209.69999998807907,
+          "p95": 286.9999999701977
+        },
+        "solver": {
+          "p50": 147.6000000089407,
+          "p95": 212.29999999701977
+        },
+        "queryStep": {
+          "p50": 61.99999997019768,
+          "p95": 73.39999997615814
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 37.29999999701977,
+          "p95": 46.70000000298023
+        },
+        "frame": {
+          "p50": 347.79999999701977,
+          "p95": 428.20000000298023
+        },
+        "draw": {
+          "p50": 2388,
+          "p95": 2390
+        },
+        "tri": {
+          "p50": 2743353,
+          "p95": 2743497
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 1,
+        "cameraRaf": {
+          "p50": 433.29999999998836,
+          "p95": 433.29999999998836
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355
+    }
+  ],
+  "methods": {
+    "castRay": 6930,
+    "castShape": 225,
+    "castRayAndGetNormal": 1440,
+    "intersectionWithShape": 85320
+  },
+  "stackSamples": {
+    "intersectionWithShape at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60838) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75405) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 646,
+    "intersectionWithShape at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6201 | at Array.some (<anonymous>) | at W (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6191) | at Object.re [as observe] (https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:7209)": 9,
+    "castRay at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6971 | at Array.every (<anonymous>) | at https://appassets.androidplatform.net/assets/m02-s43-carrier-jy9EXbcm.js:1:6936 | at Array.every (<anonymous>)": 50,
+    "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.ze [as prepareFixed] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:34159) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:75251) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 8,
+    "castShape at Or.tailSweep (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8603) | at a4.apply (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:3541) | at Ec.update (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:909:5862) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27920)": 1,
+    "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76044) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 2,
+    "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60247)": 5,
+    "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26376": 1,
+    "castRayAndGetNormal at E (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73215) | at P (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:73416) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76733) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282)": 3,
+    "intersectionWithShape at me (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33239) | at Object.Re [as feedback] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:33931) | at b (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:59060) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:60262)": 4,
+    "castRayAndGetNormal at Object.proof (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17447) | at https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17754 | at Array.map (<anonymous>) | at Object.i [as view] (https://appassets.androidplatform.net/assets/m02-jade-mirror-entry-BLMtxeMG.js:2:17720)": 1,
+    "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27402) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 1,
+    "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Object.observePlayer (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71942) | at L (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61082) | at Object.j [as step] (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:61133)": 2,
+    "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76437) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 2,
+    "castRayAndGetNormal at d (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:71615) | at Y (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:76115) | at Object.tick (https://appassets.androidplatform.net/assets/m02-unified-yard.local-Be7ugsGH.js:1:77282) | at Object.tick (https://appassets.androidplatform.net/assets/m02-dual-entry-C5XiNoHa.js:2:70118)": 2,
+    "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at al (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:25375) | at https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:852:26463": 1,
+    "castRay at Or.ray (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:8982) | at Or.surface (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:740:9321) | at co (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:27429) | at H0 (https://appassets.androidplatform.net/assets/index-S7HETs6Q.js:1085:26732)": 1
+  },
+  "totalSamples": 739
+}
