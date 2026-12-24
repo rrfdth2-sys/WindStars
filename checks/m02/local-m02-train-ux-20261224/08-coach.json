@@ -1,0 +1,157 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-speed",
+        "--coach-loss"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--coach-loss",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27957699,
+          "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+        },
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "scope": "Compiled R20 yard primitives with original isolated seated east commissioning options, actual Physics and approved terrain. No public coach dispatch or app boot.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "Physics",
+          "site",
+          "recipe",
+          "works",
+          "mountIsolatedTransfer",
+          "makeNativeTransferTravel",
+          "bindNativeTransferDesk",
+          "dockedPassenger"
+        ],
+        "passengerID": "m02.ridge-tide.exchange.car.passenger",
+        "mineID": "m02.ridge-tide.exchange.car.mine",
+        "doorApproachTicks": 175,
+        "maxWalkStep": 0.011704784878846837,
+        "legs": [
+          {
+            "returning": false,
+            "frames": 235,
+            "lowPeak": 0.55,
+            "terminalSpeed": 0,
+            "leaseRevoked": true,
+            "latched": true
+          }
+        ],
+        "brakeDwell": 0,
+        "peakGap": 0,
+        "proofs": 166,
+        "staleCommands": 71,
+        "returnErrorM": null,
+        "activeTicks": 235,
+        "maxBodyStepM": 0.00917466925894531,
+        "maxRemapM": 0,
+        "headChecks": 15636,
+        "shapeChecks": 2606,
+        "originalBufferM": 5.44,
+        "bufferErrorM": 0.0000058572206005463386,
+        "guardPartCount": 3,
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-speed",
+        "--coach"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--coach",
+        "enabled": true,
+        "build": {
+          "files": 93,
+          "bytes": 27957699,
+          "sha256": "7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631"
+        },
+        "entry": [
+          "assets/index-Ca2oDjnj.js",
+          "assets/m02-dual-entry-B1wnd4Ov.js",
+          "assets/m02-unified-yard.local-B5h83JRO.js"
+        ],
+        "scope": "Compiled R20 yard primitives with original isolated seated east commissioning options, actual Physics and approved terrain. No public coach dispatch or app boot.",
+        "omittedWebGLBoot": 1,
+        "exposedForTest": [
+          "Physics",
+          "site",
+          "recipe",
+          "works",
+          "mountIsolatedTransfer",
+          "makeNativeTransferTravel",
+          "bindNativeTransferDesk",
+          "dockedPassenger"
+        ],
+        "passengerID": "m02.ridge-tide.exchange.car.passenger",
+        "mineID": "m02.ridge-tide.exchange.car.mine",
+        "doorApproachTicks": 175,
+        "maxWalkStep": 0.011704784878846837,
+        "legs": [
+          {
+            "returning": false,
+            "frames": 1291,
+            "lowPeak": 0.55,
+            "highPeak": 1.15,
+            "firstBrake": 1.11385,
+            "metres": 18.739289849335467,
+            "zone": "surface",
+            "terminalSpeed": 0,
+            "brake": "brake"
+          },
+          {
+            "returning": true,
+            "frames": 1274,
+            "lowPeak": 0.65,
+            "highPeak": 1.15,
+            "firstBrake": 1.1102399014290394,
+            "metres": 18.739289849335467,
+            "zone": "platform",
+            "terminalSpeed": 0,
+            "brake": "brake"
+          }
+        ],
+        "brakeDwell": 24,
+        "peakGap": 0,
+        "proofs": 2592,
+        "staleCommands": 0,
+        "returnErrorM": 2.9386438159870816e-7,
+        "activeTicks": 2565,
+        "maxBodyStepM": 0.020595323127788313,
+        "maxRemapM": 0,
+        "headChecks": 316116,
+        "shapeChecks": 52686,
+        "originalBufferM": 5.44,
+        "bufferErrorM": 0.0000058572206005463386,
+        "guardPartCount": 3,
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}

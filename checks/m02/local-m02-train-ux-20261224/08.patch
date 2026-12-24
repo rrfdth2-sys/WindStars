@@ -1,0 +1,246 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index 381f3474dadc9e69038f5b37b00ee5e3344f4650..7fd7bb44ea4971822963d27acf5885893f6140a3 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -9,8 +9,9 @@ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ import {verify} from "./m02-r20-summon-build.local.mjs";
+ const [root,mode]=process.argv.slice(2);
+-const shaftMode=mode==="--shaft";
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft]");
++const shaftMode=mode==="--shaft",coachMode=mode==="--coach"||mode==="--coach-loss";
++assert([undefined,"--shaft","--coach","--coach-loss"].includes(mode));
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -21,18 +22,37 @@ function one(prefix){
+ const main=one("index-"),dual=one("m02-dual-entry-"),jade=one("m02-jade-mirror-entry-");
+ assert(read(new URL(dual),"utf8").includes("m02SpeedPanel")===enabled);
+ assert(read(new URL(dual),"utf8").includes(jade.split("/").pop()));
++const yardURL=coachMode?one("m02-unified-yard."):null;
+ let omitted=0,exposed=0;
+ const hook=registerHooks({load(url,context,next){
+  const r=next(url,context);
+- if(url!==main&&url!==jade)return r;
++ if(url!==main&&url!==jade&&url!==yardURL)return r;
+  const code=Buffer.from(r.source).toString("utf8");
++ if(url===yardURL){
++   // Expose read-only access to the real surveyed site and prepared civils,
++   // and export the existing commissioning functions. Their bodies are intact.
++   const anchor=code.indexOf("Original closed shaft receiver not mounted");
++   assert(anchor>0);
++   const body=code.slice(anchor,anchor+3600);
++   const rig=body.match(/const [\w$]+=([\w$]+)\([\w$]+\.scene,[\w$]+\.phys\.world,([\w$]+),([\w$]+),([\w$]+),void 0,/);
++   const travel=body.match(/\.initial\([^)]*?\([^)]*\)[^)]*\),([\w$]+)\([\w$]+,[\w$]+\.phys\.world,/);
++   const desk=body.match(/=([\w$]+)\([\w$]+,[\w$]+,[\w$]+\.phys\.world,[\w$]+,\{observePlayer:/);
++   const seat=body.match(/=([\w$]+)\([\w$]+,[\w$]+,\(\)=>\{const [\w$]+=[\w$]+\.mine\.point\(\)\.tangent/);
++   assert(rig&&travel&&desk&&seat,"Unrecognized R20 yard bindings");
++   const mark="return{bake:";
++   assert.equal(code.split(mark).length,2);
++   const getters="return{inspection:()=>({site:"+rig[2]+",recipe:"+rig[3]+",works:"+rig[4]+"}),bake:";
++   const exports="\nexport {"+rig[1]+" as mountIsolatedTransfer,"+travel[1]+" as makeNativeTransferTravel,"+
++     desk[1]+" as bindNativeTransferDesk,"+seat[1]+" as dockedPassenger};";
++   exposed++;return {...r,source:code.replace(mark,()=>getters)+exports};
++ }
+  if(url===main){
+    const boot=/\b[\w$]+\(\)\.catch\([\w$]+\);(?=export\{)/g;
+    assert.equal(code.match(boot)?.length,1);omitted++;
+    const pos=code.indexOf('"meadow",10,'),f=[...code.slice(0,pos).matchAll(/function ([\w$]+)\(/g)].at(-1);
+    assert(pos>0&&f&&pos-f.index<3000);
+    let extra="";
+-   if(shaftMode){
++   if(shaftMode||coachMode){
+      const marker=code.indexOf("M02 shaft has no sole physical owner");
+      const phys=[...code.slice(0,marker).matchAll(/class ([\w$]+)\{/g)].at(-1);
+      const shell=code.match(/Missing continuous cave shell before fitting an adit"\);return\{\.\.\.([\w$]+)\([\w$]+\),bound:([\w$]+)\}\}\),this\.drip=([\w$]+)\(/);
+@@ -97,8 +117,15 @@ globalThis.fetch=async key=>{
+ const R=Object.values(await import(one("rapier-wasm-"))).find(x=>x.World&&x.init);
+ await R.init();
+ const app=Object.values(await import(dual)).find(x=>x.mountM02Landscape);
+-await app.mountM02Landscape();
+-const {openLake}=shaftMode?{}:await import(jade);
++let coachFixture;
++if(coachMode){
++ const tools=await import(yardURL);
++ const yard=await tools.prepareUnifiedYard();
++ const field=Object.values(await import(one("m02-loaded-field-preview-"))).find(x=>x.mountM02Landscape);
++ await field.mountM02Landscape(yard.bake);
++ coachFixture={...tools,...yard.inspection()};
++}else await app.mountM02Landscape();
++const {openLake}=shaftMode||coachMode?{}:await import(jade);
+ assert.equal(omitted,1);assert.equal(exposed,shaftMode?0:1);hook.deregister();
+ const V=T.Vector3;
+ function makeHost(start,native){
+@@ -163,7 +190,170 @@ function controls(service,h){
+  }
+  return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
+ }
+-if(shaftMode){
++if(coachMode){
++assert(enabled,"Use the active Web build for the coach trial");
++const {Physics}=await import(main);
++const {site,recipe,works,mountIsolatedTransfer,makeNativeTransferTravel,bindNativeTransferDesk,dockedPassenger}=coachFixture;
++const scene=new T.Scene(),phys=new Physics(),world=phys.world,dt=1/60;
++phys.stream(new T.Vector3(...site.deck.center));world.updateSceneQueries();
++// Existing occupied east trial flags only, never applied to the shipping yard.
++const rig=mountIsolatedTransfer(scene,world,site,recipe,works,undefined,true,true,false,false,true,true,true,true,true);
++const cars={};
++for(const role of ["passenger","mine"]){
++ const berth=site.contract.berths[role].find(b=>b.zone===(role==="passenger"?"platform":"mine-store"));
++ const run=Object.values(site.lanes).find(q=>q.run.id===berth.runId);
++ rig.initial(role,run.lane.at(berth.sM),berth.facing);
++ cars[role]=makeNativeTransferTravel(site,world,rig,role,berth);
++}
++world.updateSceneQueries();
++const coach=cars.passenger,stock=rig.travel.passenger.c.map(c=>c.handle),mine=rig.travel.mine.c[0];
++const body=rig.travel.passenger.group[1],buffer=rig.receiverBuffer;
++const fingerprint=c=>[c.handle,c.isValid(),c.isEnabled(),c.isSensor(),...Object.values(c.translation()),...Object.values(c.rotation())];
++const fixedMine=fingerprint(mine),crossbar=fingerprint(buffer);
++assert(buffer.isEnabled()&&!buffer.isSensor());
++const guardParts=[...rig.physical].filter(([,o])=>o.group==="receiver-closed").map(([id])=>world.getCollider(id));
++assert(guardParts.length===3&&guardParts.every(c=>c.isEnabled()&&!c.isSensor()));
++const guardState=()=>guardParts.map(fingerprint),fixedGuard=guardState();
++const location=site.lanes.lead.lane.at(5.44),forward=new T.Vector3(...location.tangent);
++const side=forward.clone().cross(new T.Vector3(0,1,0)).normalize().applyAxisAngle(forward,location.bankRad??0);
++const up=side.cross(forward),expected=new T.Vector3(...location.position).addScaledVector(up,.206+.84);
++const bufferErrorM=expected.distanceTo(buffer.translation());
++assert(bufferErrorM<.0001);
++const control=coach.setSeatedCoachSpeedMps;
++assert.equal(control(phys.capsule,0,.55),null);
++const plate=rig.openBoarding("passenger",coach.point(),coach.current().facing);
++const outward=plate.sill.clone().sub(plate.edge).setY(0).normalize();
++const actor=plate.edge.clone().addScaledVector(outward,-.42),velocity=new T.Vector3();
++const id=phys.capsule.handle;
++assert(phys.canStand(actor));phys.finishSeatedRail(actor);
++let ticks=0,maxWalkStep=0;
++const walk=target=>{
++ for(let i=0;i<250;i++){
++  const step=target.clone().sub(actor);step.y=0;
++  if(step.length()<.022&&phys.grounded&&rig.coachCabinFooting(actor,phys.capsule))return;
++  step.normalize().multiplyScalar(.70);step.y=Math.max(-4,velocity.y-9.81*dt);
++  const before=actor.clone();velocity.copy(step);phys.move(actor,velocity,++ticks*dt);
++  maxWalkStep=Math.max(maxWalkStep,actor.distanceTo(before));assert(maxWalkStep<.085&&phys.capsule.handle===id);
++ }
++ throw Error("No native footing at coach bench");
++};
++walk(plate.sill.clone().addScaledVector(outward,.4));
++const bench=()=>rig.coachBenchReadback(phys.capsule);assert(bench()?.torsoClear);
++walk(new T.Vector3(...bench().stand));
++const game={p:actor,prev:actor.clone(),v:velocity,time:0};
++const occupant=dockedPassenger({phys,game,hero:{},clearFootInput(){},save(){},toast(){},
++ seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p)},bench,()=>0,
++ ()=>rig.coachCabinFooting(actor,phys.capsule));
++const proof=()=>({...occupant.view(),actor:phys.capsule,feet:actor});
++const sit=()=>{game.time+=dt;occupant.tick(dt)};
++assert(!rig.setCoachDockSeal(proof(),true)&&occupant.sit());
++for(let i=0;i<36;i++)sit();
++assert(occupant.view().phase==="seated"&&!phys.capsule.isEnabled());
++const rev=occupant.view().revision,locked=r=>rig.sealedCoachRider(phys.capsule,r);
++const seated=actor.clone();
++assert(rig.setCoachDockSeal(proof(),true));assert(!plate.c.isEnabled());
++for(let i=0;i<36;i++){sit();rig.fixed(dt)}
++const zones=["platform","east","surface"],passengerID=site.contract.vehicles.passenger,mineID=site.contract.vehicles.mine;
++const desk=bindNativeTransferDesk(site,rig,world,cars,{
++ observeShaft:()=>({valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null}),
++ observePlayer:()=>({on:occupant.view().phase==="seated"&&occupant.view().revision===rev&&!phys.capsule.isEnabled()&&locked(rev)?passengerID:null,safePlatform:false})});
++assert(!desk.startEmptyPassengerArrival());
++let grant=-1,proofs=0;
++function renew(){
++ const st=desk.snapshot(rig.tick),p=st.vehicles.passenger,m=st.vehicles.mine,e=st.points.east;
++ assert(st.topology===site.contract.topology&&st.player.on===passengerID&&st.shaft.authorisedVehicle===null&&m.id===mineID&&
++   m.berth==="mine-store"&&m.planted&&m.stopped&&m.brake&&p.id===passengerID&&p.body.length&&
++   p.body.every(x=>zones.includes(x))&&zones.every(x=>!st.obstacle[x]&&st.occupied[x].every(k=>k===passengerID))&&
++   e.valid&&!e.moving&&e.pin==="through"&&e.blade==="through"&&e.set==="through"&&e.runningHeadProved&&
++   buffer.isEnabled()&&rig.points.east.pin.isEnabled(),"missing physical proof");
++ grant=rig.tick;proofs++;
++}
++const permission=()=>grant===rig.tick;
++renew();
++assert(!coach.beginSeatedCoachEastTrip(phys.capsule,rev+1,permission));
++assert(!coach.beginSeatedCoachEastTrip(phys.capsule,rev,()=>false));
++assert.equal(control(phys.capsule,rev,1.15),null);
++const loss=mode==="--coach-loss",legs=[];
++let peakGap=0,activeTicks=0,brakeDwell=0,staleCommands=0;
++const check=()=>{
++ assert.deepEqual(rig.travel.passenger.c.map(c=>c.handle),stock);
++ assert.deepEqual(fingerprint(mine),fixedMine);assert.deepEqual(fingerprint(buffer),crossbar);assert.deepEqual(guardState(),fixedGuard);
++ assert(!plate.c.isEnabled()&&!phys.capsule.isEnabled()&&phys.capsule.handle===id);
++};
++for(const returning of [false,true]){
++ renew();
++ const from=coach.cart.view().s;
++ assert(coach.beginSeatedCoachEastTrip(phys.capsule,rev,permission,returning));
++ assert.equal(control(phys.capsule,rev+1,.8),null);
++ assert.equal(control(phys.capsule,rev,NaN),null);
++ assert.equal(cars.mine.setSeatedCoachSpeedMps(phys.capsule,rev,.55),null);
++ const set=n=>control(phys.capsule,rev,n);
++ const low=returning?.65:.55;
++ assert.equal(set(low),low);
++ let frames=0,lowPeak=0,highPeak=0,firstBrake=null;
++ while(coach.target()&&frames++<2600){
++   if(loss&&frames>=165){
++     grant=-1;assert.equal(set(1.15),null);staleCommands++;
++   }else{
++     renew();if(frames===195)assert.equal(set(30),1.15);
++     if(frames===500)assert.equal(set(.45),.5);
++     if(frames===640)assert.equal(set(1.15),1.15);
++   }
++   const before=coach.cart.view();
++   coach.step(dt);rig.fixed(dt);
++   const q=coach.cart.view(),trip=coach.coachEastState();activeTicks++;
++   assert(q.s>=before.s&&q.s-before.s<=1.15*dt+1e-8&&q.v<=1.15&&q.v>=0);
++   if(frames<195)lowPeak=Math.max(lowPeak,q.v);else highPeak=Math.max(highPeak,q.v);
++   if(frames===500){firstBrake=q.v;assert(q.v<before.v&&q.v>.99)}
++   if(frames>550&&frames<640)assert(q.v<=.5+1e-9);
++   assert(occupant.followLockedBench(rev,locked));sit();
++   const gap=actor.distanceTo(new T.Vector3(...locked(rev).surface).add(new T.Vector3(0,-.448,0)));
++   peakGap=Math.max(peakGap,gap);assert(gap<.00002);check();
++   if(loss&&frames>=165){
++     assert(trip.tripped);
++     if(frames>=200)assert(q.v===0);
++     if(frames===235){
++       assert.equal(set(1.15),null);assert(!coach.finishSeatedCoachEastTrip(phys.capsule,rev));
++       legs.push({returning,frames,lowPeak,terminalSpeed:q.v,leaseRevoked:true,latched:trip.tripped});
++       break;
++     }
++   }else assert(trip&&!trip.tripped&&!q.blockedBy);
++ }
++ if(loss)break;
++ const q=coach.cart.view(),zone=coach.current().zone;
++ assert(frames<2600&&q.v===0&&q.arm==="brake"&&!q.blockedBy);
++ assert(zone===(returning?"platform":"surface")&&q.s-from>18&&q.s-from<19.3);
++ assert.equal(lowPeak,low);assert.equal(highPeak,1.15);assert(firstBrake!==null);
++ legs.push({returning,frames,lowPeak,highPeak,firstBrake,metres:q.s-from,zone,terminalSpeed:q.v,brake:q.arm});
++ if(!returning){
++   assert(!coach.finishSeatedCoachEastTrip(phys.capsule,rev)&&!occupant.stand());
++   for(let i=0;i<24;i++){
++     renew();assert.equal(set(i%2?.55:1.15),i%2?.55:1.15);
++     rig.fixed(dt);assert(occupant.followLockedBench(rev,locked));sit();check();
++     assert(coach.cart.view().s===q.s&&coach.cart.view().v===0);brakeDwell++;
++   }
++ }
++}
++let returnErrorM=null;
++if(!loss){
++ assert(coach.finishSeatedCoachEastTrip(phys.capsule,rev));
++ assert.equal(control(phys.capsule,rev,.55),null);
++ assert(occupant.releaseBenchFollower(rev,r=>rig.sealedCoachRider(phys.capsule,r,true)));
++ returnErrorM=actor.distanceTo(seated);assert(returnErrorM<.00003&&body.bodyType()===R.RigidBodyType.Fixed);
++ assert(rig.setCoachDockSeal(proof(),false)&&occupant.stand());
++ for(let i=0;i<36;i++)sit();
++ assert(occupant.view().phase==="walk"&&phys.capsule.isEnabled()&&phys.capsule.handle===id);
++}else assert(legs.length===1&&legs[0].latched&&staleCommands>60);
++assert.deepEqual(fingerprint(buffer),crossbar);assert.deepEqual(guardState(),fixedGuard);assert.deepEqual(fingerprint(mine),fixedMine);
++console.log(JSON.stringify({status:"PASS",mode,enabled,build:receipt.result,entry:probe.entry,
++ scope:"Compiled R20 yard primitives with original isolated seated east commissioning options, actual Physics and approved terrain. No public coach dispatch or app boot.",
++ omittedWebGLBoot:omitted,exposedForTest:["Physics","site","recipe","works","mountIsolatedTransfer","makeNativeTransferTravel","bindNativeTransferDesk","dockedPassenger"],
++ passengerID,mineID,doorApproachTicks:ticks,maxWalkStep,legs,brakeDwell,peakGap,proofs,staleCommands,returnErrorM,activeTicks,
++ maxBodyStepM:coach.evidence.maxStepM,maxRemapM:coach.evidence.maxRemapM,headChecks:coach.evidence.headChecks,
++ shapeChecks:coach.evidence.shapeChecks,originalBufferM:5.44,bufferErrorM,guardPartCount:guardParts.length,bufferUnchanged:true,mineUnchanged:true,publicRoute:false,
++ browser:"NOT RUN",android:"NOT RUN"},null,2));
++world.free();
++}else if(shaftMode){
+ assert(enabled,"Use the active Web build for the loaded shaft check");
+ const {Physics,patchMineRock,recordMineRock,excavation,meadow,atmosphere}=await import(main);
+ const phys=new Physics(),home=example("tide-ledge").construction.stops.at(-1);
