@@ -3,7 +3,15 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import {
+  constants,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+} from "node:fs";
 import { resolve, join } from "node:path";
 import { build } from "vite";
 import {
@@ -28,15 +36,27 @@ assert(
 );
 if (!process.argv.includes("--reuse")) {
   mkdirSync(".studio-build/prism", { recursive: true });
-  const project =
-    ".studio-build/prism/c03-map-" + process.pid + "-" + Date.now() + ".json";
+  // Forge opens every report exclusively. Stage in a fresh directory on
+  // every invocation, including rebuilds with a running local world.
+  const tmp = mkdtempSync(".studio-build/prism/c03-map-");
+  const project = tmp + ".json";
+  const generated = tmp;
   run(
     "tests/prism-support-candidate.mjs",
     "studio/examples/prism-b19-base-project.json",
     project,
     "loading",
   );
-  run("tools/forge.mjs", "generate", project, root);
+  run("tools/forge.mjs", "generate", project, generated);
+  const cooked = join(generated, "districts.json");
+  assert.equal(
+    digest(JSON.stringify(JSON.parse(readFileSync(cooked, "utf8")))),
+    stock,
+  );
+  mkdirSync(root, { recursive: true });
+  const cached = join(root, "districts.json");
+  if (!existsSync(cached))
+    copyFileSync(cooked, cached, constants.COPYFILE_EXCL);
 }
 const districts = JSON.parse(read("districts.json"));
 assert.equal(digest(JSON.stringify(districts)), stock);

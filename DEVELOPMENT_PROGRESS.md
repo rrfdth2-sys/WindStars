@@ -811,3 +811,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [五层连续通行](checks/c03-liyue-r23/logs/field-circuit.txt)通过，正常翼力，34332 步，无飞行、试验点、读档或场景重启。返程原直线路线被风车实体挡住，改走西侧两个步行路点。旧 [S2-X 回归](checks/c03-liyue-r23/logs/s2x.txt)11 项通过，含旧包、桥梁、交通中断和存档恢复。
 - [触屏分项](checks/c03-liyue-r23/logs/field-focus.txt)以 FAST=1 FOCUS=1 关闭绘制，仅检查操作和状态。16 个落点、灵体实战、两处攀爬翻越、入湖与潜过暗河石幕、L+2 存档隔离均通过。[类型、离线入口与骨骼](checks/c03-liyue-r23/logs/field-types.txt)和[演武场键盘、模拟手柄及触屏](checks/c03-liyue-r23/logs/court-devices.txt)通过。
 - 恢复入口为 tools/c03-world.mjs、src/practice/field.ts、tests/c03-field-network.mjs 和 tests/c03-field.mjs。下一批检查连续实录、完整绘制、野外反击与离线包冷启动。环境 Linux Chromium SwiftShader，Android 真机和实体手柄未验。
+
+### C03 R23 · 野外飞行与五层通行画面
+- 85108b1 的 [全图飞行](checks/c03-liyue-r23/world-flight.jpg)从出生点起飞，实测爬升、巡航、转向、俯冲、拉起、滑翔、收翼入湖与上浮，另测草地着陆。截帧时保留触屏控件，关键帧之间按原时步模拟。[五层通行截帧](checks/c03-liyue-r23/world-circuit.jpg)来自 34332 步完整往返，保留交通与河道碰撞。用 checks/c03-liyue-r23/gallery.mjs 拼接，未裁掉场景或 HUD。
+- 重复生成时 Forge 拒绝覆盖已有报告。改为每次创建独立编译目录，仅在校验区块完全相同时使用既有测试输入。复跑 [编译、依赖及离线包校验](checks/c03-liyue-r23/logs/world-build.txt)通过，离线版本 a2883a1a416764ae。保留构建工具的原始大文件提醒。
+- 新增试验中，从观星岛西飞后过早开始坠剑会落到山脊，实测坡度约 53°，超过原剑尖可固定的坡度，使用普通落击。后续同时检验陡坡保护及飞越山脊后落到地表的动作。Android 入口正在对实际包复测。未测真机。

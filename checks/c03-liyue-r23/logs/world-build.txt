@@ -1,0 +1,196 @@
+{"base":"ad7bb3427d72304143adcfbce78909a860276620c29c92d761e58e528d0363b9","candidate":"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080","fixtureIds":["entry-collar","loading-bay"]}
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "7ed321b72ca9bd70b835e4fa82dec6141d57aee6ccab5b7cf9c8a0dbf17ce7bf",
+  "districts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "windstars-underground-review",
+      "title": "S6-B · 完整地下矿区试走",
+      "study": [
+        "prism-atrium",
+        "ore-line",
+        "miners-loop",
+        "selenite-fan",
+        "selenite-throat",
+        "dry-descent",
+        "tide-hall",
+        "vault-link",
+        "river-balcony",
+        "fern-descent",
+        "drowned-river",
+        "echo-run",
+        "echo-pool",
+        "low-adit",
+        "copper-slope",
+        "night-bank",
+        "abyss-north"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 25,
+      "models": 25,
+      "distinct": 4,
+      "triangles": 8888
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "windstars-underground-review",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "echo-strata",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -113,
+        -9.7,
+        -85.5,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-dry-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -106,
+        -9.7,
+        -118.4,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "gallery-seep-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -97.5,
+        -26,
+        -160,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "underground-erosion-survey",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -84,
+        -26,
+        -162,
+        "L-2"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "west-continuation-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "level": "warning",
+      "code": "LAYER_REVIEW",
+      "item": "windstars-underground-review",
+      "msg": "子工程已保持各自种子、保护圈与原通道 ID；需要组合后的真实跨层试玩",
+      "at": [
+        -144,
+        -5.2,
+        -65,
+        "L-1"
+      ]
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}
+
+PASS frozen districts 928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080 approved dependencies 12
+vite v6.4.6 building for production...
+transforming...
+✓ 293 modules transformed.
+rendering chunks...
+computing gzip size...
+.studio-build/c03-r23/web/index.html                         10.01 kB │ gzip:   3.78 kB
+.studio-build/c03-r23/web/assets/field-CZX1Cbg7.css           4.53 kB │ gzip:   1.63 kB
+.studio-build/c03-r23/web/assets/index-eEEb2bj1.css          25.85 kB │ gzip:   6.73 kB
+.studio-build/c03-r23/web/assets/field-C-fWtBb3.js            7.22 kB │ gzip:   3.83 kB
+.studio-build/c03-r23/web/assets/three-DPMinFG4.js          699.19 kB │ gzip: 187.95 kB
+.studio-build/c03-r23/web/assets/index-CZ_kQcLm.js          841.79 kB │ gzip: 293.08 kB
+.studio-build/c03-r23/web/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 22.26s
+Offline shell a2883a1a416764ae 34 files
+PASS exploration payload 4 scripts, no courtyard or editor
