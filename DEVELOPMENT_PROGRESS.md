@@ -920,3 +920,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 体验包与回下载
 - 源码 7a4137b，制品 e9a1fc1。[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e9a1fc167ecb3621f00f4dfc9150029174dca748/WindStars-Explore-R23.5.apk)与 [Web 包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e9a1fc167ecb3621f00f4dfc9150029174dca748/WindStars-Explore-R23.5.zip)已分别回下载，与原件逐字节相同。见[结果](checks/c03-liyue-r23/logs/downloads-r23p5.txt)。
 - 包名 art.windstars.explore.r23p5，版本 0.4.0-R23.5（24）。使用临时测试签名，不覆盖旧版本，不读取正式存档。Android 8 以上且系统 WebView 支持 WebGL 2。未接真机。继续检查断网重载、全图绕飞和交通回归，入口见 checks/c03-liyue-r23/README.md。
+
+### C03 R23.5 · 交通与水线回归
+- [四种触屏横屏尺寸、缆车、陡坡、镜月湖](checks/c03-liyue-r23/logs/ui-cable-water-r23p5.txt)与[手动收翼入水的画面](checks/c03-liyue-r23/lake-r23p5.jpg)。缆车途中择点被拒绝，恢复后正常抵达山腰并步行离开。陡坡没有错误固定剑尖。镜月湖记录 235 个样本，视线未被水面隔开。
+- 恢复入口 tests/c03-field.mjs 的 PANEL、ALTITUDE、RIDGE 和 WATERLINE。继续复查离线包、长途飞行和全图交通，Android 真机未测。

@@ -63,6 +63,11 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - [带渲染的复测](logs/arrivals-r23p5.txt)与[高空坠剑、矿厅关键帧](altitude-r23p5.jpg)。拍摄时重新跑了全部起点，键盘和模拟手柄通过。观星岛出发后落差 124.16 米，剑先触地，14 步后脚落地。矿厅贴顶时双角距顶 0.122 米，翼面距顶 0.206 米。该轮 230 步内人物保持可见，眼睛未出画，镜头最大单步移动 0.391 米，最大转角 3.93°。
 - [构建、入口、协议、存档](logs/build-r23p5.txt)及[独立测试签名与资源验证](logs/package-r23p5.txt)。[内置资源比较](logs/payload-r23p5.txt)中 31 个文件与 R23.4 逐字节相同。变更限于入口页面、主脚本、试验点脚本和离线缓存标识。Vite 仍会提示部分脚本超过 500 kB。
 
+### 触屏、缆车和水线
+
+- [四种横屏、缆车、陡坡与湖面记录](logs/ui-cable-water-r23p5.txt)。844×390、667×375、640×360 无需滚动，568×320 可纵向滚动到最底部，没有选项文字被截断。蓄力取消、空中切换限制和暂停通过。在缆车上选地点会保留原位置。关闭面板后继续行驶，抵达山腰下车，步行和试验点都能正常使用。
+- [收翼入湖的实景](lake-r23p5.jpg)。此次先滑翔再手动收翼，沿水线记录 235 个样本。未记录到眼睛在水下而镜头滞留水上的情况。另测陡坡坠剑，未产生不安全的插剑固定点，能正常恢复站立。
+
 ## R23.4 逐点起降与移动物件
 
 - 从草原短时滑翔落地后马上选「草原灵体」，一个木桶会滚到原起点。[R23.3 失败记录](logs/liftoff-before.txt)与[物件位置、旧落点及周围站立检查](logs/arrival-cause-r23p3.txt)记录了该时刻。原落点仍会被拒绝。
@@ -165,6 +170,7 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 
 ```sh
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
+node checks/c03-liyue-r23/gallery.mjs lake v03-shots/lake v03-shots/lake.jpg R23.5
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs
 bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.5
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 FILM=1 OUT=v03-shots/direct-film node tests/c03-field.mjs
