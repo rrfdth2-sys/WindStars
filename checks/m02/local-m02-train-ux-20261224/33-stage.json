@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "Source only, opt-in experiment, no performance claim",
+  "base": "c6565b871f71005892c5afe9e9cb108589df84ab",
+  "input": "7f5208764ed1689568e8f7535e8b9db8cc894cca250abe9945189a8eca2641a3",
+  "output": "cdfd01f237a9361844c8ef4abb97b4861a6627f1eb65f42bde80f9be6ecff252",
+  "count": 872,
+  "layers": [
+    {
+      "commit": "f76fea0eb4e6157877d2b0ebb8e3d0fa55ed3d75",
+      "blob": "aa146992487bcadd02fa924724972537c556706e",
+      "sha256": "eb19ceace19fab46182e9cab9b6f810375fe691197eb596ef96e2cd8d01a5bd1",
+      "only": [
+        "src/world/sealed-cells.ts"
+      ]
+    },
+    {
+      "commit": "1f307fb63ebe71202cd17f5336c78b0638ebf0b0",
+      "blob": "df85ecae1de647b2160fd4f5b6f36313845a47e5",
+      "sha256": "69a887f31273270f077dd0bcb42ae471441352a6097d5b0da98c89f266fd4a7b",
+      "only": [
+        "src/world/sealed-cells.ts",
+        "src/world/local-index.ts"
+      ]
+    },
+    {
+      "commit": "5c06ce22cfc652ad7afcfe46483022dbfa714515",
+      "blob": "221018c373b80eefa8faa8a289b2da94c86b59ab",
+      "sha256": "0828c8f35a35bd7f9e441269c61b3b0b1d2cf0ec4604d1f9acb2532e983c8e81",
+      "only": [
+        "src/main.ts",
+        "src/world/m03-static-submit.local.ts"
+      ]
+    }
+  ],
+  "delta": {
+    "src/main.ts": {
+      "before": "f69c9bf5390fd6ca306452270ff6ef8e893beb66d1b58f0ffadeb4e0769ab158",
+      "after": "087db646f99dc114da28b9980dcc5e069c27f613ff76c1ddb80bf5ae2c6cf47c"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "ef845173e1dbafcfd3724764b0c8e68b63c9f1e586036c55e13b2e77efc0a932",
+      "after": "0a05365f18ac032b6a2ae5969723f9e16182c0acbc9160b93b54d0caf2d80bb2"
+    },
+    "src/world/local-index.ts": {
+      "before": null,
+      "after": "d52a998fbd4ea8bdab3ec6a134f8ff036cbe369ecf59e583269992c1b2a09aab"
+    },
+    "src/world/m03-static-submit.local.ts": {
+      "before": null,
+      "after": "1c113ea19fb7d4b311b26d0aded58a332ecf99ac9920ff9d8bc62e063f445166"
+    }
+  },
+  "patch": "7d762fc98ea6197d8f6fd3e54222dad68ba260f2dd2c9b4160ce0dcd25cbfced",
+  "restored": 4,
+  "newTrackM": 0,
+  "mountRidge": 1,
+  "sourceOrderingUnchanged": true,
+  "default": "OFF",
+  "edge": "NOT RUN",
+  "android": "NOT RUN"
+}
