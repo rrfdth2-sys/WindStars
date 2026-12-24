@@ -1,0 +1,1179 @@
+{
+  "status": "PASS_NATIVE_BASELINE",
+  "world": "windstars",
+  "build": "M02 private unified field + sealed Forge",
+  "lane": "M04-C",
+  "inputs": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+  },
+  "versions": {
+    "node": "v24.14.0",
+    "three": "180",
+    "rapier": "0.17.3"
+  },
+  "source": {
+    "src/physics.ts": "5c833ddc0ec4aa068e07d2cbcefa882559388320d00551d7d96f0c8409ab3918",
+    "src/game.ts": "31d1a682e18fc480205aa4de68400aaec9d74bc9c922c8bd05960b976713fcb2",
+    "src/main.ts": "de30ae3f551c13180842e008e777b34a3e69f9832e8d11ecb794f38420862146",
+    "studio/forge/rustic-lots.ts": "80556e51b6babac749b8db787144b6ef1ccd3f55c9062f08ba0d4bb4735895a2",
+    "studio/forge/rustic-probe.ts": "b1026fe33adfdfaa8d210e2fef89cd18fbcaf7d7e09c2afc08002bd76b7aa91a",
+    "studio/forge/settlement-trial.ts": "488c5c3c162cd96657090a101baf728d41d45ef266e58f590739ccf6f9f77ddf",
+    "checks/v01-f/e/layout.json": "4dec71b39312455d1710e6d63563123849175258bfd100b27c98183aaffc1859",
+    "studio/forge/rustic-probe.json": "2e2cf1d720dd11fc7f423ebd29bc49ddcaf2d8e80593d8dd53993725114ba0bb",
+    "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59"
+  },
+  "scope": "Native WorldCore, existing landscape and assets, scenery, two local earthworks, all five Creekwind plots, no train dispatch. Geometry stats are per visible submesh before frustum/render passes.",
+  "station": {
+    "id": "m02.creekwind-sw",
+    "title": "溪风村西南站",
+    "sM": 68.73603589196898,
+    "side": -1,
+    "center": [
+      300.896457985063,
+      20.92,
+      121.598716147894
+    ]
+  },
+  "bridge": {
+    "id": "cw-brook-span",
+    "entry": [
+      344.35,
+      18.314,
+      84.3,
+      "L0"
+    ],
+    "exit": [
+      355.7,
+      17.161,
+      61.6,
+      "L0"
+    ],
+    "status": "protected, no changes"
+  },
+  "r4": [
+    134,
+    8.14,
+    172,
+    "L0"
+  ],
+  "assets": {
+    "e09Approved": [
+      "Bush_Common_Flowers",
+      "CommonTree_1",
+      "CommonTree_5",
+      "Fern_1",
+      "Flower_3_Group",
+      "Pine_2",
+      "Pine_5",
+      "Prop_Crate",
+      "Prop_Vine1",
+      "Prop_Wagon",
+      "Prop_WoodenFence_Single",
+      "RockPath_Round_Wide",
+      "Rock_Medium_1",
+      "Rock_Medium_3",
+      "TwistedTree_1"
+    ],
+    "e10b": [
+      {
+        "id": "kaykit:dungeon:torch_mounted",
+        "role": "mount-decor",
+        "layers": [
+          "L-1"
+        ],
+        "owner": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "sourceSha256": "29f1cb66f59d63b8076ca412e83de474a01aa38f27ae974846ee993caf97e16d",
+        "colliders": 0
+      },
+      {
+        "id": "kaykit:resource-bits:Parts_Cog",
+        "role": "floor-decor",
+        "layers": [
+          "L-1"
+        ],
+        "owner": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "sourceSha256": "85103a0fd958df1223dbb3f05dd821f0b7d2dc890da170fe127d9130ef77ac4c",
+        "colliders": 0
+      },
+      {
+        "id": "kaykit:dungeon:bottle_B_brown",
+        "role": "floor-decor",
+        "layers": [
+          "L-1"
+        ],
+        "owner": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "sourceSha256": "ee00907854ffa4e4b45bcfa4ce9401053dc136e81f052dab028ef920afcfc403",
+        "colliders": 0
+      },
+      {
+        "id": "kaykit:resource-bits:Copper_Bar",
+        "role": "floor-decor",
+        "layers": [
+          "L-1"
+        ],
+        "owner": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "sourceSha256": "a457f9fe099142925405663286cb41c4c943bf6a269e7d274165dc3677954478",
+        "colliders": 0
+      },
+      {
+        "id": "kaykit:resource-bits:Copper_Nugget_Large",
+        "role": "floor-decor",
+        "layers": [
+          "L-1"
+        ],
+        "owner": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "sourceSha256": "ee4b741b900f0c82ac2ebb73f80de076900c15969318b6260b4b6eb760ab30e4",
+        "colliders": 0
+      }
+    ],
+    "approvedL0RoofOrDoor": 0,
+    "decision": "Reuse existing V01-B S101 house, wood, stone, glass and moving leaf. No new E09/E10-B admission. No character asset used as scenery."
+  },
+  "rows": [
+    {
+      "id": "cw-home",
+      "lane": "M04-C",
+      "layer": "L0",
+      "asset": "ws_v01b_cottage_single_s101",
+      "version": "V01-B S101 LOD0 + finishEaves",
+      "role": "private/HOLD native door dwelling",
+      "collision": {
+        "owner": "mountDwelling",
+        "count": 38,
+        "movingDoor": 1
+      },
+      "pivot": [
+        -0.455,
+        0.37,
+        2.38
+      ],
+      "fit": {
+        "samples": 593,
+        "minEmbed": 0.615,
+        "minFreeboard": 0.032,
+        "frontRise": 0.033
+      },
+      "foundation": [
+        {
+          "tag": "foundation_plinth",
+          "points": 572,
+          "minEmbedM": 0.61462,
+          "minFreeboardM": 0.145122,
+          "terrainMaxErrorM": 0.000002,
+          "colliderMaxErrorM": 0.000001
+        },
+        {
+          "tag": "entry_step_0",
+          "points": 21,
+          "minEmbedM": 0.719229,
+          "minFreeboardM": 0.032408,
+          "terrainMaxErrorM": 0.000002,
+          "colliderMaxErrorM": 0
+        }
+      ],
+      "archive": {
+        "status": "MATCH",
+        "partition": "14_Creek",
+        "archiveRootId": 25761,
+        "sourceBuild": "51069d23aa5a617901b2d63caefbdad1e01fa04e4f5f7af909b11fd010c37866",
+        "partitionSHA256": "0738ce1d74383a48f7ccbcb3aa9f2cc69221881a8afd762def6d1664a69b3110",
+        "sourceMatrixColumnMajor": [
+          0.19080899537654483,
+          0,
+          0.981627183447664,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -0.981627183447664,
+          0,
+          0.19080899537654483,
+          0,
+          306,
+          18.916,
+          93,
+          1
+        ],
+        "rows": [
+          {
+            "objectId": 25765,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0",
+            "geometry": 12155,
+            "material": [
+              867
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25766,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0_1",
+            "geometry": 12156,
+            "material": [
+              868
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25767,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0_2",
+            "geometry": 12157,
+            "material": [
+              869
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25768,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0_3",
+            "geometry": 12158,
+            "material": [
+              870
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25769,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0_4",
+            "geometry": 12159,
+            "material": [
+              871
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25770,
+            "label": "dev.lot.cw-home/ws_v01b_cottage_single_s101_lod0/ws_v01b_cottage_single_s101_lod0_1/mesh_0_5",
+            "geometry": 12160,
+            "material": [
+              872
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25773,
+            "label": "dev.lot.cw-home",
+            "geometry": 12161,
+            "material": [
+              873
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25774,
+            "label": "dev.lot.cw-home",
+            "geometry": 12162,
+            "material": [
+              874
+            ],
+            "maxMatrixDelta": 0
+          }
+        ]
+      },
+      "root": "dev.lot.cw-home",
+      "sourceMatrix": [
+        0.19080899537654483,
+        0,
+        0.981627183447664,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.981627183447664,
+        0,
+        0.19080899537654483,
+        0,
+        306,
+        18.916,
+        93,
+        1
+      ],
+      "transform": {
+        "position": [
+          306,
+          18.916,
+          93
+        ],
+        "yawDeg": -79,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "tile": "14_Creek/cw-home",
+      "route": "cw-west",
+      "metrics": {
+        "draws": 8,
+        "triangles": 1248,
+        "vertices": 2514,
+        "materials": 8,
+        "textureBindings": 5,
+        "instances": 0,
+        "instancedDraws": 0,
+        "pointLights": 0,
+        "bufferBytes": 87936,
+        "materialNames": [
+          "mat_glass_window",
+          "mat_plaster_wall",
+          "mat_roof_clay_tile",
+          "mat_stone_masonry",
+          "mat_wood_dark",
+          "mat_wood_timber",
+          "MeshStandardMaterial",
+          "MeshStandardMaterial"
+        ],
+        "localAABB": [
+          [
+            -3.393275,
+            -0.569561,
+            -2.92
+          ],
+          [
+            3.393275,
+            5.424608,
+            3.127275
+          ]
+        ],
+        "worldAABB": [
+          [
+            302.486181,
+            18.346439,
+            89.111907
+          ],
+          [
+            309.513819,
+            24.340608,
+            96.888093
+          ]
+        ]
+      },
+      "screen": {
+        "status": "PASS_STATIC",
+        "witness": null,
+        "conservativeRadiusM": 4.61456,
+        "nearestPath": "cw-west",
+        "pathEdgeM": 0.998976,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "north-rev3-trestle",
+          "xyz": [
+            322.517028,
+            21.99298,
+            103.131452
+          ],
+          "sM": 17.5
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": 13.432193,
+        "m03GapM": 14.428997,
+        "plantOriginGapM": 4.68618
+      },
+      "contactProxy": {
+        "door": 1,
+        "pathDistanceM": 5.613536,
+        "stationXZDistanceM": 29.05052
+      }
+    },
+    {
+      "id": "cw-loft",
+      "lane": "M04-C",
+      "layer": "L0",
+      "asset": "ws_v01b_cottage_loft_s101",
+      "version": "V01-B S101 LOD0 + finishEaves",
+      "role": "private/HOLD native door dwelling",
+      "collision": {
+        "owner": "mountDwelling",
+        "count": 38,
+        "movingDoor": 1
+      },
+      "pivot": [
+        -1.415,
+        0.42,
+        2.57
+      ],
+      "fit": {
+        "samples": 693,
+        "minEmbed": 0.515,
+        "minFreeboard": 0.023,
+        "frontRise": 0.093
+      },
+      "foundation": [
+        {
+          "tag": "foundation_plinth",
+          "points": 672,
+          "minEmbedM": 0.515145,
+          "minFreeboardM": 0.022658,
+          "terrainMaxErrorM": 0.000002,
+          "colliderMaxErrorM": 0.000001
+        },
+        {
+          "tag": "entry_step_0",
+          "points": 21,
+          "minEmbedM": 0.93073,
+          "minFreeboardM": 0.0401,
+          "terrainMaxErrorM": 0.000002,
+          "colliderMaxErrorM": 0
+        }
+      ],
+      "archive": {
+        "status": "MATCH",
+        "partition": "14_Creek",
+        "archiveRootId": 25746,
+        "sourceBuild": "51069d23aa5a617901b2d63caefbdad1e01fa04e4f5f7af909b11fd010c37866",
+        "partitionSHA256": "0738ce1d74383a48f7ccbcb3aa9f2cc69221881a8afd762def6d1664a69b3110",
+        "sourceMatrixColumnMajor": [
+          0.10452846326765342,
+          0,
+          0.9945218953682734,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -0.9945218953682734,
+          0,
+          0.10452846326765342,
+          0,
+          326,
+          17.745,
+          107,
+          1
+        ],
+        "rows": [
+          {
+            "objectId": 25750,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0",
+            "geometry": 12146,
+            "material": [
+              858
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25751,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_1",
+            "geometry": 12147,
+            "material": [
+              859
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25752,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_2",
+            "geometry": 12148,
+            "material": [
+              860
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25753,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_3",
+            "geometry": 12149,
+            "material": [
+              861
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25754,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_4",
+            "geometry": 12150,
+            "material": [
+              862
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25755,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_5",
+            "geometry": 12151,
+            "material": [
+              863
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25756,
+            "label": "dev.lot.cw-loft/ws_v01b_cottage_loft_s101_lod0/ws_v01b_cottage_loft_s101_lod0_1/mesh_0_6",
+            "geometry": 12152,
+            "material": [
+              864
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25759,
+            "label": "dev.lot.cw-loft",
+            "geometry": 12153,
+            "material": [
+              865
+            ],
+            "maxMatrixDelta": 0
+          },
+          {
+            "objectId": 25760,
+            "label": "dev.lot.cw-loft",
+            "geometry": 12154,
+            "material": [
+              866
+            ],
+            "maxMatrixDelta": 0
+          }
+        ]
+      },
+      "root": "dev.lot.cw-loft",
+      "sourceMatrix": [
+        0.10452846326765342,
+        0,
+        0.9945218953682734,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.9945218953682734,
+        0,
+        0.10452846326765342,
+        0,
+        326,
+        17.745,
+        107,
+        1
+      ],
+      "transform": {
+        "position": [
+          326,
+          17.745,
+          107
+        ],
+        "yawDeg": -84,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "tile": "14_Creek/cw-loft",
+      "route": "cw-ring",
+      "metrics": {
+        "draws": 9,
+        "triangles": 1488,
+        "vertices": 2994,
+        "materials": 9,
+        "textureBindings": 6,
+        "instances": 0,
+        "instancedDraws": 0,
+        "pointLights": 0,
+        "bufferBytes": 104736,
+        "materialNames": [
+          "mat_glass_window",
+          "mat_plaster_wall",
+          "mat_rammed_earth",
+          "mat_roof_slate",
+          "mat_stone_masonry",
+          "mat_wood_dark",
+          "mat_wood_timber",
+          "MeshStandardMaterial",
+          "MeshStandardMaterial"
+        ],
+        "localAABB": [
+          [
+            -3.605203,
+            -0.822667,
+            -3.15
+          ],
+          [
+            3.605203,
+            6.674936,
+            3.327275
+          ]
+        ],
+        "worldAABB": [
+          [
+            322.49041,
+            16.922333,
+            103.085282
+          ],
+          [
+            329.50959,
+            24.419936,
+            110.914718
+          ]
+        ]
+      },
+      "screen": {
+        "status": "HOLD_CLOSED_RETURN_PROXIMITY",
+        "witness": {
+          "scope": "Baseline mesh vs conservative 1.28 m half-sweep from rail head to +2.60 m; no moving-car collision claim",
+          "testedStations": 219,
+          "positiveStations": 20,
+          "materials": [
+            "mat_roof_slate",
+            "mat_wood_dark"
+          ],
+          "first": {
+            "run": "north-rev3-trestle",
+            "sM": 18.4,
+            "xyz": [
+              322.048239,
+              21.905561,
+              103.894731
+            ],
+            "material": "mat_roof_slate",
+            "triangle": 8
+          }
+        },
+        "conservativeRadiusM": 4.905939,
+        "nearestPath": "cw-ring",
+        "pathEdgeM": 0.727112,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "rev3-true-shape",
+          "xyz": [
+            321.751282,
+            21.848941,
+            104.378234
+          ],
+          "sM": 0.3
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": -1.243419,
+        "m03GapM": 22.694327,
+        "plantOriginGapM": 9.170453
+      },
+      "contactProxy": {
+        "door": 1,
+        "pathDistanceM": 5.633051,
+        "stationXZDistanceM": 29.039806
+      }
+    },
+    {
+      "id": "cw-store",
+      "lane": "M04-C",
+      "layer": "L0",
+      "asset": "ws_v01b_side_lean_v1_s347",
+      "version": "side-lean-v1",
+      "role": "private/HOLD closed facade",
+      "collision": {
+        "owner": "mountDecorativeFronts"
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "root": "facade:cw-store",
+      "sourceMatrix": [
+        0.5299192642332049,
+        0,
+        0.848048096156426,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.848048096156426,
+        0,
+        0.5299192642332049,
+        0,
+        349,
+        17.966,
+        90,
+        1
+      ],
+      "transform": {
+        "position": [
+          349,
+          17.966,
+          90
+        ],
+        "yawDeg": -58,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "tile": "14_Creek/cw-store",
+      "route": "cw-ring",
+      "metrics": {
+        "draws": 8,
+        "triangles": 2688,
+        "vertices": 5380,
+        "materials": 6,
+        "textureBindings": 4,
+        "instances": 0,
+        "instancedDraws": 0,
+        "pointLights": 0,
+        "bufferBytes": 188288,
+        "materialNames": [
+          "mat_glass_window",
+          "mat_roof_slate",
+          "mat_stone_masonry",
+          "mat_wood_dark",
+          "mat_wood_timber",
+          "MeshStandardMaterial"
+        ],
+        "localAABB": [
+          [
+            -2.581499,
+            -0.548073,
+            -2.69
+          ],
+          [
+            3.480494,
+            4.397402,
+            2.87
+          ]
+        ],
+        "worldAABB": [
+          [
+            345.350764,
+            17.417927,
+            86.385282
+          ],
+          [
+            352.649236,
+            22.363402,
+            94.083004
+          ]
+        ]
+      },
+      "screen": {
+        "status": "PASS_STATIC",
+        "witness": null,
+        "conservativeRadiusM": 4.51118,
+        "nearestPath": "cw-ring",
+        "pathEdgeM": 0.766081,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "north-high-bridge",
+          "xyz": [
+            336.350274,
+            23.450687,
+            82.349682
+          ],
+          "sM": 12.95
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": 8.942018,
+        "m03GapM": 51.332631,
+        "plantOriginGapM": 4.555178
+      },
+      "contactProxy": {
+        "door": 0,
+        "pathDistanceM": 5.277261,
+        "stationXZDistanceM": 57.553711
+      }
+    },
+    {
+      "id": "cw-shop",
+      "lane": "M04-C",
+      "layer": "L0",
+      "asset": "ws_v01b_bench_farm_v1_s331",
+      "version": "bench-farm-v1",
+      "role": "private/HOLD closed facade",
+      "collision": {
+        "owner": "mountDecorativeFronts"
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "root": "facade:cw-shop",
+      "sourceMatrix": [
+        0.7071067811865475,
+        0,
+        -0.7071067811865476,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865475,
+        0,
+        323,
+        20.081,
+        80,
+        1
+      ],
+      "transform": {
+        "position": [
+          323,
+          20.081,
+          80
+        ],
+        "yawDeg": 45,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "tile": "14_Creek/cw-shop",
+      "route": "cw-ring",
+      "metrics": {
+        "draws": 7,
+        "triangles": 3084,
+        "vertices": 6172,
+        "materials": 6,
+        "textureBindings": 4,
+        "instances": 0,
+        "instancedDraws": 0,
+        "pointLights": 0,
+        "bufferBytes": 216008,
+        "materialNames": [
+          "mat_glass_window",
+          "mat_rammed_earth",
+          "mat_roof_clay_tile",
+          "mat_stone_masonry",
+          "mat_wood_dark",
+          "MeshStandardMaterial"
+        ],
+        "localAABB": [
+          [
+            -3.315548,
+            -0.650435,
+            -3.1
+          ],
+          [
+            3.315548,
+            4.27364,
+            3.13
+          ]
+        ],
+        "worldAABB": [
+          [
+            318.463523,
+            19.430565,
+            75.463523
+          ],
+          [
+            327.536477,
+            24.35464,
+            84.536477
+          ]
+        ]
+      },
+      "screen": {
+        "status": "PASS_STATIC",
+        "witness": null,
+        "conservativeRadiusM": 4.559579,
+        "nearestPath": "cw-ring",
+        "pathEdgeM": 1.406252,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "north-fern-bridge",
+          "xyz": [
+            323.017552,
+            23.458669,
+            70
+          ],
+          "sM": 26.55
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": 4.110437,
+        "m03GapM": 35.431292,
+        "plantOriginGapM": 3.748274
+      },
+      "contactProxy": {
+        "door": 0,
+        "pathDistanceM": 5.965831,
+        "stationXZDistanceM": 47.106473
+      }
+    },
+    {
+      "id": "cw-inn",
+      "lane": "M04-C",
+      "layer": "L0",
+      "asset": "ws_v01b_ridge_stone_v1_s317",
+      "version": "ridge-stone-v1",
+      "role": "private/HOLD closed facade",
+      "collision": {
+        "owner": "mountDecorativeFronts"
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "root": "facade:cw-inn",
+      "sourceMatrix": [
+        -0.9271838545667874,
+        0,
+        0.37460659341591224,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.37460659341591224,
+        0,
+        -0.9271838545667874,
+        0,
+        331,
+        16.844,
+        121,
+        1
+      ],
+      "transform": {
+        "position": [
+          331,
+          16.844,
+          121
+        ],
+        "yawDeg": -158,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "tile": "14_Creek/cw-inn",
+      "route": "cw-ring",
+      "metrics": {
+        "draws": 8,
+        "triangles": 2688,
+        "vertices": 5380,
+        "materials": 6,
+        "textureBindings": 4,
+        "instances": 0,
+        "instancedDraws": 0,
+        "pointLights": 0,
+        "bufferBytes": 188288,
+        "materialNames": [
+          "mat_glass_window",
+          "mat_roof_slate",
+          "mat_stone_masonry",
+          "mat_wood_dark",
+          "mat_wood_timber",
+          "MeshStandardMaterial"
+        ],
+        "localAABB": [
+          [
+            -2.716292,
+            -0.561197,
+            -2.63
+          ],
+          [
+            2.716292,
+            4.112627,
+            2.75
+          ]
+        ],
+        "worldAABB": [
+          [
+            327.496282,
+            16.282803,
+            117.543965
+          ],
+          [
+            334.503718,
+            20.956627,
+            124.456035
+          ]
+        ]
+      },
+      "screen": {
+        "status": "PASS_STATIC",
+        "witness": null,
+        "conservativeRadiusM": 3.865326,
+        "nearestPath": "cw-ring",
+        "pathEdgeM": 2.237931,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "m02.creekwind-sw.village-south",
+          "xyz": [
+            321.912282,
+            19.38,
+            126.944158
+          ],
+          "sM": 19.044898
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": 5.663755,
+        "m03GapM": 26.507397,
+        "plantOriginGapM": 17.635019
+      },
+      "contactProxy": {
+        "door": 0,
+        "pathDistanceM": 6.103257,
+        "stationXZDistanceM": 30.109495
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "cw-home",
+      "start": [
+        300.896454,
+        20.932099,
+        121.598717
+      ],
+      "end": [
+        300.863647,
+        20.93203,
+        121.622269
+      ],
+      "ticks": 3671,
+      "distanceM": 88.868521,
+      "returnErrorM": 0.040385,
+      "maxTickM": 0.035722,
+      "walls": 0,
+      "wet": 0,
+      "airTicks": 3,
+      "maxAirGapM": 0.01489,
+      "insideTicks": 77,
+      "swingTicks": 46,
+      "thresholdTicks": 18,
+      "minSideClearanceM": 0.154203,
+      "clearance": {
+        "widthM": 0.91,
+        "heightM": 1.98,
+        "capsuleRadiusM": 0.3,
+        "bodyHeightM": 1.72
+      },
+      "maxDoorPoseErrorM": 0.000015,
+      "maxDoorAngleErrorRad": 0,
+      "events": [
+        {
+          "tick": 1724,
+          "action": "开门",
+          "at": [
+            302.655823,
+            19.149506,
+            93.648781
+          ],
+          "phase": 1
+        },
+        {
+          "tick": 1816,
+          "action": "inside",
+          "at": [
+            304.699615,
+            19.2781,
+            93.2528
+          ],
+          "local": [
+            0.00003,
+            0.3621,
+            1.324729
+          ]
+        },
+        {
+          "tick": 1945,
+          "action": "关门",
+          "at": [
+            302.585663,
+            19.15585,
+            93.66256
+          ],
+          "phase": 0
+        }
+      ],
+      "trajectorySHA256": "98cf97363c21a51f0a77c98bffef48dca60d2ee281352d4964c7842c67bcc07b"
+    },
+    {
+      "id": "cw-loft",
+      "start": [
+        300.863647,
+        20.93203,
+        121.622269
+      ],
+      "end": [
+        300.874573,
+        20.932097,
+        121.614304
+      ],
+      "ticks": 4773,
+      "distanceM": 116.599856,
+      "returnErrorM": 0.013521,
+      "maxTickM": 0.035233,
+      "walls": 0,
+      "wet": 0,
+      "airTicks": 2,
+      "maxAirGapM": 0.013989,
+      "insideTicks": 77,
+      "swingTicks": 46,
+      "thresholdTicks": 20,
+      "minSideClearanceM": 0.149257,
+      "clearance": {
+        "widthM": 0.91,
+        "heightM": 2.01,
+        "capsuleRadiusM": 0.3,
+        "bodyHeightM": 1.72
+      },
+      "maxDoorPoseErrorM": 0.000015,
+      "maxDoorAngleErrorRad": 0,
+      "events": [
+        {
+          "tick": 2270,
+          "action": "开门",
+          "at": [
+            322.31488,
+            17.952883,
+            106.431252
+          ],
+          "phase": 1
+        },
+        {
+          "tick": 2365,
+          "action": "inside",
+          "at": [
+            324.387085,
+            18.15687,
+            106.204567
+          ],
+          "local": [
+            -0.959671,
+            0.41187,
+            1.520934
+          ]
+        },
+        {
+          "tick": 2494,
+          "action": "关门",
+          "at": [
+            322.238373,
+            17.955689,
+            106.435364
+          ],
+          "phase": 0
+        }
+      ],
+      "trajectorySHA256": "d3e3aae2dacb7f2b64f8283a0cce7d9be693e1c995df3c2c52486841e14a2e22"
+    }
+  ],
+  "browser": "NOT RUN",
+  "android": "NOT RUN"
+}
