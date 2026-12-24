@@ -10,6 +10,9 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] || '.');
 if (!process.argv[3]) throw Error('usage: node run.mjs <R8-source> <R8-web>');
 const web = resolve(process.argv[3]);
+const suites = { core: 'cases.ts', contact: 'contact.ts' };
+const suite = process.argv[4] ?? 'core';
+assert(Object.hasOwn(suites, suite), 'unknown native suite');
 const req = createRequire(join(root, 'package.json'));
 const { buildSync } = req('esbuild');
 const hash = (b) => createHash('sha256').update(b).digest('hex');
@@ -58,7 +61,8 @@ const assembly = here('host.ts')
   .replace('/* MERGE */', () => merge)
   .replace('/* CLEAR */', () => clear)
   .replace('/* TRAIN_KEYS */', () => gate);
-const code = assembly + '\n' + here('cases.ts');
+const cases = here(suites[suite]);
+const code = assembly + '\n' + cases;
 const bundle = buildSync({
   absWorkingDir: root,
   stdin: { contents: code, resolveDir: root, loader: 'ts', sourcefile: 'c03-contracts.ts' },
@@ -104,7 +108,8 @@ const audit = {
   entry: hash(main),
   game: hash(read('src/game.ts')),
   physics: hash(read('src/physics.ts')),
-  tests: hash(here('run.mjs') + here('host.ts') + here('cases.ts')),
+  suite,
+  tests: hash(here('run.mjs') + here('host.ts') + cases),
   node: process.versions.node,
   versions: Object.fromEntries(
     ['three', '@dimforge/rapier3d-compat', 'esbuild', 'typescript'].map((p) => [

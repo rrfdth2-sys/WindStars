@@ -1,0 +1,601 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "1edc107c6ec890a4d3e5319d51144c775ef5d339ff065020c8f36891df9d8bef",
+  "entry": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "game": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "contact",
+  "tests": "18bdd7ff375587dcb6c117eb44625a8e653a58ee8acbfea1b852df51209eda67",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "normal / four hits against one target / in front",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 29,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 34,
+            "grounded": true
+          }
+        ],
+        "lost": 106,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "normal / four hits against one target / behind the actor",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "normal / four hits against one target / beyond reach",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "normal / four hits against one target / above the arc",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "normal / four hits against one target / behind solid wall",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 1 / in front",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 57,
+            "grounded": true
+          }
+        ],
+        "lost": 57,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 1 / behind actor",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 1 / occluded",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 1 / outside",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 2 / in front",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 82,
+            "grounded": true
+          }
+        ],
+        "lost": 82,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 2 / behind actor",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 2 / occluded",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 2 / outside",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 3 / in front",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 126,
+            "grounded": true
+          }
+        ],
+        "lost": 126,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 3 / behind actor",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 126,
+            "grounded": true
+          }
+        ],
+        "lost": 126,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 3 / occluded",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "charge 3 / outside",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "dive / in range",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 68,
+            "action": "plungeLand",
+            "damage": 45,
+            "grounded": true
+          }
+        ],
+        "lost": 45,
+        "playerMoved": 0.000005,
+        "lift": 0
+      }
+    },
+    {
+      "name": "drive / in range",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 22,
+            "action": "lunge",
+            "damage": 32,
+            "grounded": true
+          },
+          {
+            "tick": 40,
+            "action": "thrust",
+            "damage": 46,
+            "grounded": true
+          }
+        ],
+        "lost": 78,
+        "playerMoved": 3.108945,
+        "lift": 0
+      }
+    },
+    {
+      "name": "dive / occluded",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 68,
+            "action": "plungeLand",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0.000005,
+        "lift": 0
+      }
+    },
+    {
+      "name": "drive / occluded",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 22,
+            "action": "lunge",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 40,
+            "action": "thrust",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 0,
+        "playerMoved": 0.53079,
+        "lift": 0
+      }
+    },
+    {
+      "name": "aerial / uninterrupted practice-target chain",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 13,
+            "action": "riser",
+            "damage": 34,
+            "grounded": true
+          },
+          {
+            "tick": 29,
+            "action": "chase",
+            "damage": 54,
+            "grounded": false
+          },
+          {
+            "tick": 45,
+            "action": "returnCut",
+            "damage": 54,
+            "grounded": false
+          },
+          {
+            "tick": 67,
+            "action": "wheelCut",
+            "damage": 54,
+            "grounded": false
+          },
+          {
+            "tick": 89,
+            "action": "plungeLand",
+            "damage": 45,
+            "grounded": true
+          }
+        ],
+        "lost": 241,
+        "playerMoved": 7.512081,
+        "lift": 3.1154
+      }
+    },
+    {
+      "name": "interruption / charge cancelled then fresh cut",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 172,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "interruption / real enemy breaks attack before contact",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 36,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0.066732,
+        "lift": 0,
+        "actorDamage": 11
+      }
+    },
+    {
+      "name": "target removed / original AI stops taking damage at zero",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 37,
+            "action": "slash2",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 64,
+            "action": "slash3",
+            "damage": 0,
+            "grounded": true
+          },
+          {
+            "tick": 101,
+            "action": "slash4",
+            "damage": 0,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0.004196,
+        "lift": 0,
+        "despawned": true
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 25,
+  "total": 25
+}
