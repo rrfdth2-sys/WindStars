@@ -1,0 +1,68 @@
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index af6aa13cfd0449bf664f812d56784396225b3d3e..0ea26aa6d39131b01d263dccd6032e31d0727ea8 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -85,7 +85,15 @@ export async function prepareUnifiedYard(){
+   }
+   const drives={passenger:owner("passenger"),mine:owner("mine")};
+   host.phys.world.updateSceneQueries();mounted=true;
+-  const safeFloor=()=>!host.busy()&&host.phys.grounded&&host.phys.capsule.isEnabled()&&
++  const guardedCall=import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING==="1"&&closedReceiver;
++  const safeFloor=guardedCall?()=>{
++   if(host.busy()||!host.phys.grounded||!host.phys.capsule.isEnabled())return false;
++   const p=host.game.p,hit=host.phys.world.castRayAndGetNormal(
++    new R.Ray(p.clone().add(new T.Vector3(0,.18,0)),{x:0,y:-1,z:0}),.26,true,
++    undefined,undefined,host.phys.capsule,undefined,c=>c.isEnabled()&&!c.isSensor());
++   return !!hit&&rig.physical.get(hit.collider.handle)?.group==="deck"&&hit.normal.y>=.96&&
++     hit.timeOfImpact>=.165&&!waters.sample(p,host.game.time??0);
++  }:()=>!host.busy()&&host.phys.grounded&&host.phys.capsule.isEnabled()&&
+    !!host.phys.world.castRayAndGetNormal(new R.Ray(host.game.p.clone().add(new T.Vector3(0,.18,0)),{x:0,y:-1,z:0}),.26,true,
+     undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled());
+   const absent={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+@@ -154,9 +162,16 @@ export async function prepareUnifiedYard(){
+     plate=null;
+    };
+   }
++  function recallFromStore(){
++   const mine=drives.mine,q=mine.cart.view(),state=desk.state();
++   return !mine.target()&&!plate&&!passenger.busy()&&mine.current().zone==="mine-store"&&
++    rig.travel.mine.stationary&&q.v===0&&q.arm==="brake"&&
++    (state.phase==="idle"||state.hold==="cancelled");
++  }
+   const queue=(action:NonNullable<typeof pending>)=>{
+    if(!safeFloor()||!host.uiAvailable()){host.toast("请站到换乘站台的安全位置");return;}
+    if(drives.mine.target()||pending||plate||passenger.busy())return;
++   if(guardedCall&&(action==="mine-to-platform"?!recallFromStore():drives.mine.current().zone!=="platform"))return;
+    if(action==="mine-to-store")desk.cancel();
+    pending=action;
+   };
+@@ -178,7 +193,15 @@ export async function prepareUnifiedYard(){
+    rig.prepareFixed(dt);
+    if(pending){
+     const desired=pending;pending=null;readyToDock=false;
+-    if(safeFloor()&&(desired==="mine-to-platform"||desk.reset(rig.tick)))desk.startMineYard(desired);
++    if(guardedCall&&desired==="mine-to-platform"){
++     // Only a fresh click after cancellation at the proved store berth may
++     // retry. The desk rechecks both trains, points, obstacles and shaft.
++     if(host.uiAvailable()&&safeFloor()&&recallFromStore()){
++      const cancelled=desk.state().hold==="cancelled";
++      if((cancelled&&!desk.reset(rig.tick))||!desk.startMineYard(desired))
++       host.toast("联锁未确认，请等车辆和道岔停稳后再召车");
++     }
++    }else if(safeFloor()&&(desired==="mine-to-platform"||desk.reset(rig.tick)))desk.startMineYard(desired);
+     authorized=false;return;
+    }
+    const cmd=plate?{kind:"door-open"} as const:desk.step(rig.tick),mine=drives.mine;
+@@ -189,10 +212,10 @@ export async function prepareUnifiedYard(){
+    if(authorized&&cmd.kind==="run"&&!mine.target())mine.begin(cmd.to,()=>authorized);
+    if(mine.target())mine.step(dt);
+    if(cmd.kind==="yard-complete"&&mine.current().zone==="mine-store")storeParking();
+-   const text=plate?"踏板已放下 · 矿车锁定":cmd.kind==="rider-confirmation"?"矿车到站 · 登乘未开放":cmd.kind==="brake-both"?"联锁停车":mine.target()?"矿车运行中":"已停稳";
++   const text=plate?"踏板已放下 · 矿车锁定":cmd.kind==="rider-confirmation"?"矿车到站 · 登乘未开放":cmd.kind==="brake-both"?(guardedCall&&recallFromStore()?"已取消 · 站稳后可重新召车":"联锁停车"):mine.target()?"矿车运行中":"已停稳";
+    if(lastVisible!==text){lastVisible=text;status.textContent=text;}
+    ui.hidden=host.busy()||!host.uiAvailable()||host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10;
+-   button("call").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="mine-store";
++   button("call").disabled=guardedCall?!recallFromStore()||!safeFloor():!safeFloor()||!!mine.target()||mine.current().zone!=="mine-store";
+    button("park").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="platform"||!!plate;
+    if(seatTrial){
+     button("sit").disabled=!canSit()||passenger.busy();
