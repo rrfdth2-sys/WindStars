@@ -106,3 +106,31 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" gait > gait-after.jso
 ```
 
 [复核回执](walk-proof.json)记录两份差分的独立应用、tsc、既有 23 项、核心 42 项与伤害对照 25 项。核心仅两处半径观测从 idle 变为 walk，其他观测相同。
+
+## 阶段六　角色姿态更新开销
+
+[差分](pose-cost.patch)接在低速修复之后。脚部解算复用本角色的临时向量。尾部避让从同帧更新过的脚骨祖先矩阵读取膝和髋，非直接父级关系保留旧读法。握柄在查询旋转后直接用该次更新的手掌和骨盆矩阵转换挂点。没有跨帧复用骨骼、跳帧、少算碰撞或缓存世界查询结果。
+
+[优化前](pose-before.json)、[优化后](pose-after.json)和[逐项比较](pose-comparison.json)。地面起停转向与跳跃、剑术、空连和飞行下落、客座、游泳五条输入序列，每条使用 60、20、10 Hz 三种姿态采样频率，模拟始终为 60 Hz。累计 7,092 个模拟步，3,546 帧，230,490 份骨骼世界矩阵。各组按顺序对全部 65 根骨骼的 16 个双精度矩阵分量计算摘要，前后一致。每步位移、速度、姿态、朝向、步态相位、拔剑进度和结算动作也一致。
+
+|Character.update 内的调用|优化前|优化后|减少|
+|---|---:|---:|---:|
+|Object3D.updateWorldMatrix|261,080|148,545|43.10%|
+|Matrix4.multiplyMatrices|216,138|122,938|43.12%|
+|Vector3.clone|10,246|182|98.22%|
+|射线 / 地面 / 尾部扫掠|12,630 / 10,177 / 17,050|12,630 / 10,177 / 17,050|0|
+
+这是调用数。各行有嵌套，不能相加为总耗时，亦不能推算整机帧率。计数只在隔离测试进程内安装，逐场景还原。比较器验证 15 组的名称、顺序、动作和计数，另有 7 个缺项或不一致的反例。独立副本重新应用三份补丁后，姿态结果文件逐字节复现。类型检查、原 23 项、42 项操控、25 项伤害和 15 组姿态复核通过。此前步态冲刺和场站关板两项 HOLD 保留。
+
+[私有 Web 对照](pose-web.json)核对同一 R8 输入、95 个文件、原模型、70 个静态文件、5 个控件以及入口可达的 23 个 JS 模块。两个参数均为完整目录，并需同级构建回执。无浏览器、GPU、Android 或发布验收。
+
+```sh
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" pose > pose-before.json
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/pose-cost.patch"
+git -C "$R8_SOURCE" apply --check "$PATCH"
+git -C "$R8_SOURCE" apply "$PATCH"
+git -C "$R8_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" pose > pose-after.json
+node tests/c03-world-motion/compare-pose.mjs pose-before.json pose-after.json
+node tests/c03-world-motion/check-web.mjs "$R8_WEB" "$PRIVATE_BUILD"
+```

@@ -1,0 +1,130 @@
+--- a/src/animation/tail.ts
++++ b/src/animation/tail.ts
+@@ -112,9 +112,19 @@
+     this.previous.copy(this.frame);
+     this.links[0].joint.getWorldPosition(this.origin);
+     for (const leg of this.legs) {
+-      pose.get("thigh" + leg.s).getWorldPosition(leg.a);
+-      pose.get("calf" + leg.s).getWorldPosition(leg.b);
+-      pose.get("foot" + leg.s).getWorldPosition(leg.c);
++      const thigh = pose.get("thigh" + leg.s);
++      const calf = pose.get("calf" + leg.s);
++      const foot = pose.get("foot" + leg.s);
++      // Reading the foot refreshes this entire chain in Three. Only reuse
++      // those matrices for direct parents, and only in this pose pass.
++      foot.getWorldPosition(leg.c);
++      if (foot.parent === calf && calf.parent === thigh) {
++        leg.a.setFromMatrixPosition(thigh.matrixWorld);
++        leg.b.setFromMatrixPosition(calf.matrixWorld);
++      } else {
++        thigh.getWorldPosition(leg.a);
++        calf.getWorldPosition(leg.b);
++      }
+     }
+     const land = (1 - water) * (flying ? 0 : 1);
+     const gait = Math.min(1, m.speed / 2.1) * land;
+--- a/src/animation/sword.ts
++++ b/src/animation/sword.ts
+@@ -1,4 +1,4 @@
+-import { Quaternion, Vector3 } from "three";
++import { Matrix4, Quaternion, Vector3 } from "three";
+ import type { Physics } from "../physics";
+ import { ease, type Pose } from "./pose";
+ import type { MotionSample } from "./motion";
+@@ -24,6 +24,7 @@
+   private v = new Vector3();
+   private axis = new Vector3();
+   private origin = new Vector3();
++  private inverseHand = new Matrix4();
+   private before = [
+     new Quaternion(),
+     new Quaternion(),
+@@ -44,9 +45,11 @@
+         .getWorldQuaternion(this.b)
+         .invert()
+         .multiply(hip.getWorldQuaternion(this.a));
+-      bone.position.copy(
+-        hand.worldToLocal(hip.localToWorld(this.v.copy(socket))),
+-      );
++      // The two quaternion queries above have just refreshed both world
++      // matrices. Keep the same two point transforms without a second walk.
++      bone.position.copy(socket)
++        .applyMatrix4(hip.matrixWorld)
++        .applyMatrix4(this.inverseHand.copy(hand.matrixWorld).invert());
+       bone.quaternion.copy(turn).multiply(stow);
+       return;
+     }
+@@ -103,7 +106,9 @@
+         .invert()
+         .multiply(hip.getWorldQuaternion(this.a));
+       if (catchGrip === 1) bone.position.copy(palm);
+-      else bone.position.copy(hand.worldToLocal(hip.localToWorld(pos)));
++      else bone.position.copy(pos)
++        .applyMatrix4(hip.matrixWorld)
++        .applyMatrix4(this.inverseHand.copy(hand.matrixWorld).invert());
+       bone.quaternion.copy(turn).multiply(tilt).multiply(stow);
+       if (w < 0.8)
+         power.draw(
+@@ -120,8 +125,8 @@
+       } else return;
+     }
+     if (!m.spiral.planted) {
+-      bone.getWorldPosition(this.origin);
+       this.axis.copy(Y).applyQuaternion(bone.getWorldQuaternion(this.q));
++      this.origin.setFromMatrixPosition(bone.matrixWorld);
+       const max = phys.ray(this.origin, this.axis, 1.105);
+       bone.scale.y = Math.max(0.15, (max - 0.02) / 1.085);
+     }
+--- a/src/animation/ground.ts
++++ b/src/animation/ground.ts
+@@ -18,6 +18,10 @@
+   private travel = 0;
+   private weight = 0;
+   private offset = new Vector3();
++  private forward = new Vector3();
++  private right = new Vector3();
++  private ankles = [new Vector3(), new Vector3()];
++  private probe = new Vector3();
+   // TailPose consumes these after the same pose update. No separate clock.
+   stride = 0;
+   airborne = 0;
+@@ -330,8 +334,8 @@
+       pelvis.position.x -= steps.advance * sin(pose.spin);
+       pelvis.position.z -= steps.advance * cos(pose.spin);
+     }
+-    const forward = new Vector3(-sin(yaw), 0, -cos(yaw));
+-    const right = new Vector3(cos(yaw), 0, -sin(yaw));
++    const forward = this.forward.set(-sin(yaw), 0, -cos(yaw));
++    const right = this.right.set(cos(yaw), 0, -sin(yaw));
+     const floor = (p: Vector3) =>
+       deck ? this.offset.y : phys.surface(p.x, base.y, p.z);
+     let lowest = 0;
+@@ -358,8 +362,8 @@
+         toeReach * (1 - cos(rollOff)) + rig.ankleHeight * sin(rollOff);
+       const followThrough = sin(PI * clamp(swing / 0.39));
+       along -= drive * (0.038 + 0.122 * followThrough);
+-      const point = base
+-        .clone()
++      const point = this.ankles[s > 0 ? 1 : 0]
++        .copy(base)
+         .addScaledVector(
+           right,
+           rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake),
+@@ -413,7 +417,7 @@
+       const valid = Math.abs(h - base.y) < 0.4;
+       const ground = valid ? h : base.y;
+       if (planted && valid) lowest = Math.min(lowest, ground - base.y + 0.014);
+-      const toe = floor(point.clone().addScaledVector(forward, 0.15));
++      const toe = floor(this.probe.copy(point).addScaledVector(forward, 0.15));
+       const slope =
+         valid && Math.abs(toe - ground) < 0.14
+           ? clamp(Math.atan((toe - ground) / 0.15), -0.4, 0.4)
+@@ -514,7 +518,7 @@
+           : 0.12 + speed * 0.97 + 0.14 * move * sin(phase) * s + 0.29 * brake,
+       );
+       const thigh = rig.get("thigh" + s);
+-      const v = point.sub(thigh.getWorldPosition(new Vector3()));
++      const v = point.sub(thigh.getWorldPosition(this.probe));
+       let z = v.dot(forward);
+       const lateral = v.dot(right);
+       // Analytical sagittal IK with lateral hip correction. Bind axes include

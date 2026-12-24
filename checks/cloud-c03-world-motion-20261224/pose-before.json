@@ -1,0 +1,797 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "25e870ec2ea0dbb9a4575e18158627e031467756a2587948f066a795cb62a983",
+  "entry": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "game": "267b2bd71a34f7f7576035d3720c9df0237e23e25bf8b466c2cca8cc19373e91",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "pose",
+  "tests": "31cfdf02a4f3d31135d4946467006a77139299638095880a5d00d94940932ad8",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "ground / 60 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "frames": 684,
+        "ticks": 684,
+        "stages": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 53226,
+          "localRefresh": 53226,
+          "matrixProducts": 43812,
+          "inversions": 684,
+          "vectorCopies": 2432,
+          "rays": 2452,
+          "surfaces": 2452,
+          "tailSweeps": 3420
+        },
+        "matrices": 44460,
+        "matrices64": "a587725b161b8d086857027bdc6952608a518d7ec39c9633cfdb8ca2bea8c22f",
+        "motion": "bbfc9cdef717f54845ef5346e88fec004bcda14e805033cc2d61e1e5c24666dc",
+        "contacts": []
+      }
+    },
+    {
+      "name": "attack / 60 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "frames": 540,
+        "ticks": 540,
+        "stages": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "tracks": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 41346,
+          "localRefresh": 41346,
+          "matrixProducts": 34444,
+          "inversions": 167,
+          "vectorCopies": 2164,
+          "rays": 3113,
+          "surfaces": 2160,
+          "tailSweeps": 2700
+        },
+        "matrices": 35100,
+        "matrices64": "2ae790d61c61c5d174f57dc2ec60617d7a79690b37b9999eabad79d52cee4678",
+        "motion": "2a11bed17e227d33f54d4d3db143dc707ef242db6ec14d23ee3449ce96419b57",
+        "contacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "heavy",
+          "lunge",
+          "thrust"
+        ]
+      }
+    },
+    {
+      "name": "air / 60 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "frames": 402,
+        "ticks": 402,
+        "stages": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "flight",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "tracks": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "takeoff",
+          "pull-up",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 30170,
+          "localRefresh": 30170,
+          "matrixProducts": 25082,
+          "inversions": 207,
+          "vectorCopies": 1200,
+          "rays": 1763,
+          "surfaces": 1231,
+          "tailSweeps": 2010
+        },
+        "matrices": 26130,
+        "matrices64": "2a2310f1d9de9a4262c52bb017c5c4feab6ee55bed8fd7ad62e9b8a0ce60ca8b",
+        "motion": "ae0645a8adb7074eeca43e88965fa048ed0fee7501cc013b4c5c31ce8b8fe061",
+        "contacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand",
+          "plungeLand"
+        ]
+      }
+    },
+    {
+      "name": "seat / 60 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "frames": 234,
+        "ticks": 234,
+        "stages": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 14445,
+          "localRefresh": 14445,
+          "matrixProducts": 11949,
+          "inversions": 194,
+          "vectorCopies": 960,
+          "rays": 1081,
+          "surfaces": 936,
+          "tailSweeps": 715
+        },
+        "matrices": 15210,
+        "matrices64": "0136642ec1aa030b355fd12954fa218a585121dc833074e705b85230dd7a293e",
+        "motion": "4d45f81b8debb4abaad036e3edeb117dd0ee71569df43c4ade07fb70034ce755",
+        "contacts": [
+          "slash1"
+        ]
+      }
+    },
+    {
+      "name": "water / 60 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 60,
+        "frames": 504,
+        "ticks": 504,
+        "stages": [
+          "swim"
+        ],
+        "tracks": [
+          "tread",
+          "float",
+          "tread",
+          "crawl",
+          "dive-entry",
+          "descend",
+          "submerged",
+          "ascend",
+          "resurface",
+          "tread"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 34776,
+          "localRefresh": 34776,
+          "matrixProducts": 28728,
+          "inversions": 504,
+          "vectorCopies": 10,
+          "rays": 0,
+          "surfaces": 0,
+          "tailSweeps": 2520
+        },
+        "matrices": 32760,
+        "matrices64": "1e40b902fac79f57c41b2359c88ef0fbaa77bffc9f9b160576c8f511bc109900",
+        "motion": "f694bb7568a4b1c66453d4d9ba65b2614e642b5fe8362e1787ddd9a84618db88",
+        "contacts": []
+      }
+    },
+    {
+      "name": "ground / 20 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "frames": 228,
+        "ticks": 684,
+        "stages": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 17742,
+          "localRefresh": 17742,
+          "matrixProducts": 14604,
+          "inversions": 228,
+          "vectorCopies": 822,
+          "rays": 818,
+          "surfaces": 818,
+          "tailSweeps": 1140
+        },
+        "matrices": 14820,
+        "matrices64": "7fceb4bafcae3b017101608e2959db7dbcb6f9a0ef08ec2c554d03b3697d2761",
+        "motion": "bbfc9cdef717f54845ef5346e88fec004bcda14e805033cc2d61e1e5c24666dc",
+        "contacts": []
+      }
+    },
+    {
+      "name": "attack / 20 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "frames": 180,
+        "ticks": 540,
+        "stages": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "tracks": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 13818,
+          "localRefresh": 13818,
+          "matrixProducts": 11512,
+          "inversions": 57,
+          "vectorCopies": 724,
+          "rays": 1040,
+          "surfaces": 720,
+          "tailSweeps": 900
+        },
+        "matrices": 11700,
+        "matrices64": "35b9844e385d48c08c61d226e5c8fa96159ef62b2c0898724726e4e99d0777be",
+        "motion": "2a11bed17e227d33f54d4d3db143dc707ef242db6ec14d23ee3449ce96419b57",
+        "contacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "heavy",
+          "lunge",
+          "thrust"
+        ]
+      }
+    },
+    {
+      "name": "air / 20 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "frames": 134,
+        "ticks": 402,
+        "stages": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "flight",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "tracks": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "takeoff",
+          "pull-up",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 10054,
+          "localRefresh": 10054,
+          "matrixProducts": 8358,
+          "inversions": 69,
+          "vectorCopies": 404,
+          "rays": 590,
+          "surfaces": 412,
+          "tailSweeps": 670
+        },
+        "matrices": 8710,
+        "matrices64": "2e41831bcb9b8d981f92e326cf61a44dffd7ad91a8c74d76ced784716ecb5ba1",
+        "motion": "ae0645a8adb7074eeca43e88965fa048ed0fee7501cc013b4c5c31ce8b8fe061",
+        "contacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand",
+          "plungeLand"
+        ]
+      }
+    },
+    {
+      "name": "seat / 20 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "frames": 78,
+        "ticks": 234,
+        "stages": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 4830,
+          "localRefresh": 4830,
+          "matrixProducts": 3996,
+          "inversions": 64,
+          "vectorCopies": 336,
+          "rays": 361,
+          "surfaces": 312,
+          "tailSweeps": 240
+        },
+        "matrices": 5070,
+        "matrices64": "8d55f71289c62d9a72b35c2683db99e5a8fd42d13f2fcdb8001e62470ea27347",
+        "motion": "4d45f81b8debb4abaad036e3edeb117dd0ee71569df43c4ade07fb70034ce755",
+        "contacts": [
+          "slash1"
+        ]
+      }
+    },
+    {
+      "name": "water / 20 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 20,
+        "frames": 168,
+        "ticks": 504,
+        "stages": [
+          "swim"
+        ],
+        "tracks": [
+          "tread",
+          "float",
+          "tread",
+          "crawl",
+          "dive-entry",
+          "descend",
+          "submerged",
+          "ascend",
+          "resurface",
+          "tread"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 11592,
+          "localRefresh": 11592,
+          "matrixProducts": 9576,
+          "inversions": 168,
+          "vectorCopies": 10,
+          "rays": 0,
+          "surfaces": 0,
+          "tailSweeps": 840
+        },
+        "matrices": 10920,
+        "matrices64": "7e5ba7a30a9a3417690be5a8c6a706f46e5f8fff87494d02b84d1bff563061ca",
+        "motion": "f694bb7568a4b1c66453d4d9ba65b2614e642b5fe8362e1787ddd9a84618db88",
+        "contacts": []
+      }
+    },
+    {
+      "name": "ground / 10 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "frames": 114,
+        "ticks": 684,
+        "stages": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "land",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 8876,
+          "localRefresh": 8876,
+          "matrixProducts": 7306,
+          "inversions": 114,
+          "vectorCopies": 422,
+          "rays": 411,
+          "surfaces": 411,
+          "tailSweeps": 570
+        },
+        "matrices": 7410,
+        "matrices64": "1193b22a77f66e160d2abf0659d64824de1ea979cdb839ee708e4c391a0b3262",
+        "motion": "bbfc9cdef717f54845ef5346e88fec004bcda14e805033cc2d61e1e5c24666dc",
+        "contacts": []
+      }
+    },
+    {
+      "name": "attack / 10 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "frames": 90,
+        "ticks": 540,
+        "stages": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "tracks": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle",
+          "charge",
+          "heavy",
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 6930,
+          "localRefresh": 6930,
+          "matrixProducts": 5774,
+          "inversions": 29,
+          "vectorCopies": 364,
+          "rays": 521,
+          "surfaces": 360,
+          "tailSweeps": 450
+        },
+        "matrices": 5850,
+        "matrices64": "b55d6c1e77f41eb33d226d2c8866f80e5e3b21b11bccecdef2ded32180552f5e",
+        "motion": "2a11bed17e227d33f54d4d3db143dc707ef242db6ec14d23ee3449ce96419b57",
+        "contacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "heavy",
+          "lunge",
+          "thrust"
+        ]
+      }
+    },
+    {
+      "name": "air / 10 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "frames": 67,
+        "ticks": 402,
+        "stages": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "flight",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "tracks": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle",
+          "takeoff",
+          "pull-up",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 5055,
+          "localRefresh": 5055,
+          "matrixProducts": 4203,
+          "inversions": 34,
+          "vectorCopies": 208,
+          "rays": 299,
+          "surfaces": 209,
+          "tailSweeps": 335
+        },
+        "matrices": 4355,
+        "matrices64": "49a6eea23dfc2a042f6fe77675ce17b9a808c941fb00ac4556345753c7d7e4c0",
+        "motion": "ae0645a8adb7074eeca43e88965fa048ed0fee7501cc013b4c5c31ce8b8fe061",
+        "contacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand",
+          "plungeLand"
+        ]
+      }
+    },
+    {
+      "name": "seat / 10 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "frames": 39,
+        "ticks": 234,
+        "stages": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "tracks": [
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 2424,
+          "localRefresh": 2424,
+          "matrixProducts": 2006,
+          "inversions": 32,
+          "vectorCopies": 180,
+          "rays": 181,
+          "surfaces": 156,
+          "tailSweeps": 120
+        },
+        "matrices": 2535,
+        "matrices64": "b0589ccaff3ad23734e7229ceee81c7639f26ea06f31b5befdd3f39aa1d63f96",
+        "motion": "4d45f81b8debb4abaad036e3edeb117dd0ee71569df43c4ade07fb70034ce755",
+        "contacts": [
+          "slash1"
+        ]
+      }
+    },
+    {
+      "name": "water / 10 Hz pose samples, 60 Hz simulation",
+      "ok": true,
+      "result": {
+        "hz": 10,
+        "frames": 84,
+        "ticks": 504,
+        "stages": [
+          "swim"
+        ],
+        "tracks": [
+          "tread",
+          "float",
+          "tread",
+          "crawl",
+          "dive-entry",
+          "descend",
+          "submerged",
+          "ascend",
+          "resurface",
+          "tread"
+        ],
+        "events": [],
+        "counters": {
+          "worldRefresh": 5796,
+          "localRefresh": 5796,
+          "matrixProducts": 4788,
+          "inversions": 84,
+          "vectorCopies": 10,
+          "rays": 0,
+          "surfaces": 0,
+          "tailSweeps": 420
+        },
+        "matrices": 5460,
+        "matrices64": "a24f79ac3610b7a799938312faf52ca027c72f3c2d28200cd43f1eaae6188b12",
+        "motion": "f694bb7568a4b1c66453d4d9ba65b2614e642b5fe8362e1787ddd9a84618db88",
+        "contacts": []
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 15,
+  "total": 15
+}
