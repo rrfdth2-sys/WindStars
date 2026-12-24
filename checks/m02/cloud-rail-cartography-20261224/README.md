@@ -3,6 +3,19 @@
 **隔离 Web R8 ON · 2026-12-24 · 测绘基线**  
 95 个文件，27,962,788 B，清单 `72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d`。实体量、站籍、地图显示和实驾记录分别核算。全网通车 **HOLD**。本分支新增轨道 **0 m**，新增公开站、通车里程、运行闭环、行车授权均为 **0**。Android、签发均未执行。
 
+## 图册
+
+[下载 12 页矢量 PDF](output/pdf/M02-R8-rail-atlas.pdf) · 内含中文书签、可检索桩号和来源。下表各张均可单独打开 SVG。
+
+| 世界与分层 | 施工与断面 | 站籍与对照 |
+|---|---|---|
+| [01 全世界铁路三维轴测](drawings/01-world-axon.svg) | [05 地下轴测与十区里程](drawings/05-forge-axon.svg) | [09 地表四线纵断面](drawings/09-profiles.svg) |
+| [02 地表 L0](drawings/02-surface.svg) | [06 Forge 标高、坡度与横滚](drawings/06-forge-profile.svg) | [10 独立构建与模板](drawings/10-references.svg) |
+| [03 地下 L−1](drawings/03-shallow.svg) | [07 12° 典型横断面](drawings/07-bank-section.svg) | [11 站位与设备坐标](drawings/11-stations.svg) |
+| [04 地下 L−2](drawings/04-deep.svg) | [08 原井、车场及归档断点](drawings/08-shaft-yard.svg) | [12 历史首环计程](drawings/12-circuit.svg) |
+
+![R8 世界轴测与工程量，含封闭工程](drawings/01-world-axon.svg)
+
 ## 工程量
 
 | 层 | 固定中心线 m | 两种岔位全部绘出 m | 归档内既有端头 m | 每组互斥岔位只计一次后的轴线 m |
@@ -24,7 +37,7 @@
 
 | 独立回执 | 本次复核 | 未证明 |
 |---|---|---|
-| [R8 车场召车与恢复](https://github.com/rrfdth2-sys/WindStars/commit/ef75f30933ef553dbd5a2f4b44686c6fca0cb0a1) | 原矿车空载召车 16.886921 m，库位与月台 XYZ、桩号复核；落座后刷新回安全地面 | 载客联运、车场矿车入井 |
+| [R8 车场召车与恢复](https://github.com/rrfdth2-sys/WindStars/commit/ef75f30933ef553dbd5a2f4b44686c6fca0cb0a1) | 原矿车空载召车 16.886921 m，库位与月台 XYZ、桩号复核；落座后刷新后回安全地面 | 载客联运、车场矿车入井 |
 | [R8 原井实触](https://github.com/rrfdth2-sys/WindStars/commit/1ac8029b49a7f070cedfc9d74837a7c09718a0a8) | 信号位 s=2.55，低台与高台中心均为 s=36.08331，实升 58.435195 m、3,019 步，带针运行 0。高口外净驶出 4.392302 m，19 个移动采样、864 次轨头读取，s=43.25061 停稳 | R8 下降、换车联运、全世界连续实驾 |
 | [另一构建 R4/R5](https://github.com/rrfdth2-sys/WindStars/commit/76e6ccf57a88e25788bd564c5f63df638404afe9) | 原井升降往返的独立记录 | 不计入 R8 |
 | [独立 Forge 原生回执](https://github.com/rrfdth2-sys/WindStars/commit/c610305a071cfa769ec98f447b8b1a8082414a78) | 原生夹具终点 s=1034.450733，返回 s=6.021541。起点 s=6 | 不提供 R8 运行授权 |
@@ -45,3 +58,31 @@
 - `surface.json`、`below.json` 以边 ID 索引，`independent.json` 单独存放历史几何。每四个整数表示 Δs、ΔX、ΔY、ΔZ，分段首点相对零，单位 0.1 mm。以原线最大 0.75 m 间距自适应细分，七个段内点控制细分，再对量化结果每段十一点独立比对。全部数据含对照共 9,382 点、102,092 次复核，最大抽样残差 0.749 mm。精度描述只针对数学中心线。坡度与转角半径采用 ≤0.02 m 采样，半径取相邻切线夹角与对应弦长，指标是离散估计。
 - Node 24。只校验已发布数据可执行 `node --test tests/geometry.test.mjs`。完整复算需具备授权的原始恢复目录，以及具有 [锁定对象](data/references.json) 的本地 Git 仓库。执行 `node tools/derive.mjs "$RECOVERY" "$LOCAL_GIT"` 逐一比较派生文件的 SHA-256，明确追加 `--write` 才会在此目录重建。也可传由锁定对象挑选字段的 JSON，以每项的 `keys` 顺序及 `subsetSHA256` 验证。
 - 输入约定为 `$RECOVERY/review/source-c03-region-r8-yard-occupancy`，同级恢复根目录含 `c03-composite-r8-on`、清单回执、`c03-composite-r8-shaft` 和 `c03-composite-r8-seated-reload`。复用原项目锁定的 esbuild、TypeScript、Three.js。脚本在内存编译线路、区域及 Forge 工法，从两个宿主中仅抽取纯构造函数。未启动游戏、修改地图、重存用户数据或签发任何包。
+
+## 图纸复核
+
+平面统一向右为 +X、向下为 +Z，竖向为 +Y。轴测先将 XYZ 映至 `(√3·(X+Z)/2, (Z−X)/2−Y)`，再等比缩放平移。图 03、04 的坐标窗完全相同。图 06 的 [2,082 对纵坡与横滚](data/forge-profile.json) 按原切线每 ≤0.5 m 采样，极值采用更细的 ≤0.02 m 测量。图 09 各线使用自己的里程原点，不把不同方向拼成运营通路。
+
+| 范围 | 最大绝对纵坡 % | 最小平面半径 m | 最大绝对横滚 ° |
+|---|---:|---:|---:|
+| 地表 R8 | 15.954669 | 6.038565 | 0 |
+| 潮汐下侧 | 0 | 6.249025 | 0 |
+| 封闭 Forge | 15.607934 | 15.334614 | 12 |
+
+图 07 使用原安装器 `installUndergroundChain` 的构件描述。只用本地接收器记录中心、半尺寸和姿态，不启动 Rapier 物理世界。52,211 个盒体在区 05、s=427.086581 m 处的局部切面窗口内命中 31 个，保留相邻块搭接。发布的[切面](data/forge-section.json)只存二维交多边形及基向量。以原始 `railFrame` 核定名义双轨顶中心距 1.060 m。局部 +R 减 −R 的图面纵差 −0.220386 m，世界 Y 差 −0.218720 m。此处的俯仰使两值有别。未做动态净空、安全限速或碰撞验收。
+
+在本目录运行以下命令。第一组完全离线且只读，第二组需原始恢复目录，最后一组重建图册。
+
+```sh
+node --test tests/*.test.mjs
+node tools/draw.mjs --check
+
+node tools/forge-profile.mjs "$RECOVERY"
+node tools/forge-section.mjs "$RECOVERY"
+
+node tools/draw.mjs
+/usr/bin/python3 tools/atlas-pdf.py
+python tools/compact-pdf.py
+```
+
+PDF 导出依赖 Pycairo、Noto Sans CJK SC 与 Poppler，压缩复核使用 fontTools、PyMuPDF 与 pypdf。逐页比较压缩前后的渲染像素及文本，再检查 12 个中文书签。此次输出 609,102 B，SHA-256 为 `0639dd10513890cd9916a6eeb942ddcba99a594a7d4db7bbb2434cb642c3c96a`。不同字体版本可能产生不同 PDF 字节，SVG 与数据校验独立。

@@ -16,3 +16,5 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ## 2026-12-24 · M02 云端独立测绘
 
 [工程与复核入口](checks/m02/cloud-rail-cartography-20261224/README.md) · 分支 `feature/cloud-m02-rail-cartography-20261224`，基于 develop@f5043d1。只核算隔离 R8 ON，原地图与主干未改。第一阶段甲完成 95 文件清单、122 个节点、104 条测量边及 13 个接触关系核验。原源码复算及 7 项独立校验通过，封闭井车接收口保挡、0–5.8 m NO-GO。全图通车、真机、性能和签发未验。
+
+第一阶段乙沿用 [966825b](https://github.com/rrfdth2-sys/WindStars/commit/966825befef4932a4d17be665a9051bdc239e65b) 的同一测绘数据。完成 [12 张矢量图](checks/m02/cloud-rail-cartography-20261224/drawings)及[带书签 PDF](checks/m02/cloud-rail-cartography-20261224/output/pdf/M02-R8-rail-atlas.pdf)。12 项离线校验通过，复算 2,082 对坡度与横滚值以及 31 个局部构件截面。每页文字与渲染一致，压缩版 PDF 为 609,102 B。R8 去重轴线 2,584.483318 m 含封闭 Forge，本次新增 0 m。历史首环和独立候选不提供 R8 通车证明。下一步审查原地图的真实显示与接驳边界。
