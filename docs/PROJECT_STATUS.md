@@ -1,5 +1,15 @@
 # WindStars · 项目进度总账
 
+## 2026-12-24 · 08:05 早间交接 · R7/R8（北京时间）
+
+- [R7 bb9dc5d](https://github.com/rrfdth2-sys/WindStars/commit/bb9dc5df2e1e9dac42ceb795b743f31e197a52a9)：只读计时，450步/636300刚体访问，安全守卫累计1419.3ms（3.154ms/步）；235725查询包围检查302.5ms。计时含附加控制窗口与开销，不能与单帧直接相减。Rapier P50 167.7ms；普通固定步与查询仍是主要优化方向。
+- [R8 e66570e](https://github.com/rrfdth2-sys/WindStars/commit/e66570e03212b50b98dbbd5ce3c5e890f307416e)：银岭封闭接收端两道岔占用，原始每臂23细盒查询由包住全部顶点、外扩50mm的宽盒作预排除；宽盒阳性或不明仍逐项原查询，保留原筛选顺序与安全联锁。0/audit/1原生隔离夹具650姿态、1300反馈（185占用/1115空）全等，2144次宽盒阴性逐项验证全通过；细查59800→10488，含宽盒13088（−78.1%），物理快照/原道岔动态206帧每模式全等。
+- [R8 d60954d](https://github.com/rrfdth2-sys/WindStars/commit/d60954d1ea8e5f4225c0676c39e33bc96df59683)：完整95文件世界OFF/ON固定低画质265×146实触控，空间查询172865/330步→139829/402步，平均523.8333→347.8333（每步−176，−33.6%）。相同软件环境全帧模拟P50 333.6→238.7ms；转视角样本3/7不足，**流畅度HOLD**，不得当作手机/Windows GPU帧率。
+- [R8 ef75f30](https://github.com/rrfdth2-sys/WindStars/commit/ef75f30933ef553dbd5a2f4b44686c6fca0cb0a1)：同一R8 ON完整构建银岭原矿车实际触屏召车、放踏板、步行入车、落座 revision1、普通刷新安全回原站台PASS；支撑gap=0.010195770263671883m、法线Y=1，6个旧合成键及其他三车不变，接收端仍封闭，无异常，两个挡架激活、52211原碰撞保留。不宣称全网贯通或原井R8往返通过。
+- Windows 三任务的最终远端阶段仍为 P0 [346c498](https://github.com/rrfdth2-sys/WindStars/commit/346c4987ba515982b835f61fe31fa4a7da16453a)、M02 [365bd37](https://github.com/rrfdth2-sys/WindStars/commit/365bd3707bf8163ff480c8e6587740cc3655a985)、M03 [ca8bba6](https://github.com/rrfdth2-sys/WindStars/commit/ca8bba687e99947db3a4bcda15cc1014ed1df62b)。电脑离线，P0第六阶段待原回执；真实本地Edge/Android未验。
+
+保持全局红线：不动正式地图或B25，不合主干/关PR，不恢复0–5.8m档案轨接，挡架保留、新轨0m、不发APK、Android NOT RUN。仅隔离证据与候选补丁，不代表正式版本放行。
+
 ## 2026-12-24 · 06:50 R6 回归与固定分辨率性能补记（北京时间）
 
 - 同一 R6 ON 95 文件构建：[bc66772](https://github.com/rrfdth2-sys/WindStars/commit/bc6677222b5e6d7b0db4101af348a4da71b7e040) 原 Tide 载人升井 +58.435194823m、高侧固定轨出口 +5.243172414m；3019 次实际升降移动步、带针运行0、816 次轨头读取；不安全下车实拒，6个旧合成键一致，无异常。范围仅原车升井与高侧固定轨，不是车场轨接或R6完整往返。
