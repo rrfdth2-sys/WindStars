@@ -1,0 +1,40 @@
+{
+  "stage": "15-fine",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore",
+    "12-guards",
+    "13-cover",
+    "14-samples"
+  ],
+  "source": {
+    "src/world/sealed-cells.ts": {
+      "before": "ef845173e1dbafcfd3724764b0c8e68b63c9f1e586036c55e13b2e77efc0a932",
+      "after": "6582babc61fcb15aad142336572629b57084922043de3521cd36b71a206f8d21"
+    },
+    "tests/p0-build.mjs": {
+      "before": "f89777fe6b162933b8407a7984f06909a2cefc8e6fd3fe9abeb10b8a573d4cdc",
+      "after": "c72185a05e8af88f6b5ede7c984dc7e07f08522530168004c0cd366715d3d9ae"
+    },
+    "tests/p0-sealed-native.mjs": {
+      "before": "09c05269e36bf5500959117d734099469e7c6aef26e20f4663b83987a802dcb6",
+      "after": "d082cd88dd6f9bb1a738477848b3c2df92d097da3130c02ea6a71bc34a226756"
+    },
+    "tests/p0-timing.mjs": {
+      "before": "9856eb79b6f83a78139b48331b444ffe02434f560de609fd0cab99c4d1545582",
+      "after": "8b0c783bb022ca919ff09cc5b45eb23b35b7d88cdd0f888437d547f8afae28bc"
+    }
+  },
+  "patchSHA256": "eb19ceace19fab46182e9cab9b6f810375fe691197eb596ef96e2cd8d01a5bd1",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

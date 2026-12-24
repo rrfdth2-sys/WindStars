@@ -1,0 +1,251 @@
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 1abc37bad317451d8f5285a9db0285109dd07788..5adddfd1ad51c60eaeb84fbc8c0925803ec393a3 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -48,6 +48,9 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+   if (pending.has(world) || owned.length !== 52211 || pins.length !== 2 || pins[0] === pins[1]) return;
++  // A 6 m cell is contained in one original 24 m cell, including negative
++  // coordinates. Keep the complete overhang bounds, safety halos, motion
++  // sweeps, permanent wakes and native all-solid query tree unchanged.
+   const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
+   for (const h of owned) {
+     const c = world.getCollider(h);
+@@ -58,7 +61,7 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+     // Enclose the entire oriented solid, including all overhang across seams.
+     const box = swept(p, p, Math.hypot(...half) + .05);
+     if (!box) return;
+-    const key = p.map(n => Math.floor(n / 24)).join(",");
++    const key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
+     let cell = grid.get(key);
+     if (!cell) {
+       cell = {...box, live:false, handles:[]};
+@@ -251,9 +254,21 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // its contact normal. Keep the exact input set and order on EVERY native
+   // refresh. Only the solver runs with distant closed cells suspended.
+   // This private, synchronous call runs no gameplay or rendering callbacks.
+-  const cold=cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
++  // Avoid walking hundreds of tiny lists twice per native index rebuild.
++  // Wakes are monotone, so count changes invalidate this list exactly.
++  // Iterate original handles in registration order, independent of grid size.
++  const ordered:R.Collider[]|undefined=import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
++  const cold=ordered?[]:cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
+   const query=w.queryPipeline, originalUpdate=query.update;
+   function forIndex(on:boolean) {
++    if(ordered){
++      if(ordered.length!==total-state.active){
++        ordered.length=0;
++        for(const [h,cell] of byHandle)if(!cell.live)ordered.push(get(h));
++      }
++      for(let i=0;i<ordered.length;i++)ordered[i].setEnabled(on);
++      return;
++    }
+     for (const {cell,solids} of cold) if (!cell.live) {
+       for (const c of solids) c.setEnabled(on);
+     }
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index c884ca18f43193c2c64374ee8b556983e18ed6a4..a5eec896c42d707a56daffc1cc4b88a5249d874d 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover", "samples", "fine"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,9 +26,11 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const cover = mode === "cover" || mode === "samples";
++  const samples = mode === "samples" || mode === "fine";
++  const cover = mode === "cover" || samples;
++  env.VITE_WS_PRIVATE_P0_FINE_SEALED = mode === "fine" ? "1":"0";
+   const restore = mode === "restore" || cover;
+-  env.VITE_WS_PRIVATE_P0_YARD_SAMPLES = mode === "samples" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_YARD_SAMPLES = samples ? "1":"0";
+   const pages = mode === "pages" || restore;
+   env.VITE_WS_PRIVATE_P0_GROUND_COVER = cover ? "1":"0";
+   const cells = mode === "cells" || pages;
+diff --git a/tests/p0-sealed-native.mjs b/tests/p0-sealed-native.mjs
+index 5bd95127cf7c5f4572f1e4508b6ed7b501513e3d..fbb7c0075658487c149e2c9c1e753a7546aaf02e 100644
+--- a/tests/p0-sealed-native.mjs
++++ b/tests/p0-sealed-native.mjs
+@@ -11,7 +11,8 @@ const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAl
+ const old=process.env.NODE_ENV;
+ process.env.NODE_ENV="production";
+ globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
+-async function test(enabled){
++const compareFine=process.argv[2]==="fine";
++async function test(enabled,fine=false){
+   const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
+   const v=await createServer({configFile:false,mode:"production",logLevel:"error",
+     cacheDir:resolve("checks/p0/work/sealed-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+@@ -19,6 +20,7 @@ async function test(enabled){
+     define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
+       "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
+       "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++      "import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED":fine?'"1"':'"0"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":enabled?'"1"':'"0"',
+       "import.meta.env.VITE_WS_M02_UNIFIED":'"1"',"import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""'},
+     plugins:[{name:"pinned-district",enforce:"pre",resolveId(id,src){
+@@ -90,6 +92,19 @@ async function test(enabled){
+       checks.push({id,...extra});
+       return live;
+     };
++    // Read exactly the same original set at the raw native index boundary.
++    // Restrict the full JS census to the first explicit update, outside timing.
++    const witness=[];
++    if(compareFine){
++      const pipeline=w.queryPipeline,original=pipeline.update;
++      pipeline.update=function(...args){
++        if(!witness.length){
++          const enabled=owned.filter(c=>c.isEnabled()).length;
++          assert.equal(enabled,52211);witness.push(enabled);
++        }
++        return original.apply(this,args);
++      };
++    }
+     const start=performance.now();
+     armSealedCells(phys,canvas);
+     const armMs=performance.now()-start;
+@@ -111,6 +126,39 @@ async function test(enabled){
+       if(s!==410)assert(stops.some(c=>c.handle===h[0]));
+       assert.equal(check("resident-"+s,{h}),first);
+     }
++    let evidence;
++    if(compareFine){
++      assert.deepEqual(witness,[52211]);
++      const ends=stops.map(c=>c.translation());
++      let halo=0;
++      for(const c of owned){
++        const p=c.translation(),h=c.halfExtents(),r=Math.hypot(h.x,h.y,h.z)+.05;
++        if(ends.some(a=>["x","y","z"].every(k=>Math.abs(p[k]-a[k])<=16+r))){
++          halo++;assert(c.isEnabled());
++        }
++      }
++      const steps=[],qp=w.queryPipeline,pp=w.physicsPipeline,index=qp.update,solve=pp.step;
++      let solver,indexMs,solveCount,indexCount;
++      qp.update=function(...args){
++        const now=performance.now();try{return index.apply(this,args);}
++        finally{indexCount++;indexMs+=performance.now()-now;}
++      };
++      pp.step=function(...args){
++        const now=performance.now();try{return solve.apply(this,args);}
++        finally{solveCount++;solver+=performance.now()-now;}
++      };
++      try{
++        for(let i=0;i<16;i++){
++          solver=indexMs=solveCount=indexCount=0;
++          const t=performance.now();w.step();const ms=performance.now()-t;
++          assert.equal(solveCount,1);assert.equal(indexCount,1);
++          steps.push({i,ms,solver,indexMs,solveCount,indexCount,live:meta().active});
++        }
++      }finally{pp.step=solve;qp.update=index;}
++      const avg=key=>steps.slice(2).reduce((sum,r)=>sum+r[key],0)/(steps.length-2);
++      evidence={fine,halo,witness,steps,meanAfterTwo:{ms:avg("ms"),solver:avg("solver"),indexMs:avg("indexMs")}};
++      check("settled",{halo,p:new T.Vector3().copy(phys.body.translation()).toArray()});
++    }
+     const watch=(s,r)=>owned.filter(c=>new T.Vector3().copy(c.translation()).distanceTo(at(s))<r);
+     const ahead=watch(814,4);
+     assert(ahead.length>30);
+@@ -157,22 +205,47 @@ async function test(enabled){
+     const got=w.getCollider(direct.handle);
+     assert.equal(got,direct);assert(got.isEnabled());
+     check("direct-handle",{h:got.handle});
++    if(compareFine){
++      // Reuse the measured lift coordinates from 3016d7a, as a synthetic
++      // boundary sweep only. No shaft service or rider is started here.
++      const lift=[[-95.871696,-25.936,-169.016202],[-95.871696,-3,-169.016202],[-95.871696,32.499195,-169.016202]];
++      // Use casts between the three measured poses, not instant teleports
++      // that manufacture kilometre-per-second kinematic velocities.
++      const capsule=new R.Capsule(.56,.30);
++      let atIndex=0;
++      for(const i of [1,2,1,0]){
++        const from=new T.Vector3(...lift[atIndex]),to=new T.Vector3(...lift[i]);
++        const h=w.castShape(from,new T.Quaternion(),to.clone().sub(from),capsule,.01,1,true);
++        if(h)assert(h.collider.isEnabled());
++        check("lift-"+atIndex+"-"+i,{hit:h?[h.collider.handle,h.time_of_impact]:null});
++        atIndex=i;
++      }
++      evidence.lift=lift;
++    }
+     let n=0;
+     w.forEachCollider(c=>{if(c.isEnabled()&&!old.has(c.handle))n++;});
+     assert.equal(n,52211);
+     check("enumerate",{n});
+     if(enabled)assert.equal(meta().fallback,"forEachCollider");
+     assert.equal(hash(),initialHash);
+-    const proof={enabled,version:R.version(),roster,initialHash,history,checks,mountMs,armMs};
++    const proof={enabled,evidence,version:R.version(),roster,initialHash,history,checks,mountMs,armMs};
+     w.free();return proof;
+   }finally{await v.close();}
+ }
+ try{
+-  const off=await test(false),on=await test(true);
++  const reverse=compareFine&&process.argv[3]==="reverse";
++  const a=await test(compareFine,reverse),b=await test(true,compareFine&&!reverse);
++  const [off,on]=reverse?[b,a]:[a,b];
+   assert.deepEqual(on.roster,off.roster);
+   assert.equal(on.initialHash,off.initialHash);
+   assert.deepEqual(on.checks,off.checks);
+-  console.log(JSON.stringify({status:"PASS",scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
++  if(compareFine){
++    assert(on.history[0].live<off.history[0].live);
++    assert(on.history[0].state.cells>off.history[0].state.cells);
++    assert.equal(on.history.length,off.history.length);
++    for(const [i,r] of on.history.entries())assert(r.live<=off.history[i].live,r.id);
++  }
++  console.log(JSON.stringify({status:"PASS",reverse,comparison:compareFine?"24m vs 6m":undefined,scope:"Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+     terrain:sha(readFileSync(district)),off,on},null,2));
+ }finally{
+   delete globalThis.location;
+diff --git a/tests/p0-timing.mjs b/tests/p0-timing.mjs
+index f81fc9852b6519bd4c6d4e54185ffbd4bcf325e0..44cc3d2c052848902c489fac182781b08c0f205c 100644
+--- a/tests/p0-timing.mjs
++++ b/tests/p0-timing.mjs
+@@ -28,13 +28,13 @@ for(const tag of tags){
+       continue;
+     }
+     const [name,site,q]=entry.split("/"),build=JSON.parse(read(name+".build.json"));
+-    if(["indexed-clean","sync-clean","samples-cover","samples-clean"].includes(name)){
++    if(["indexed-clean","sync-clean","samples-cover","samples-clean","fine-active"].includes(name)){
+       const enabled=name!=="sync-clean";
+-      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples"}[name]);
++      assert.equal(build.mode,{"indexed-clean":"cells","sync-clean":"sync","samples-cover":"cover","samples-clean":"samples","fine-active":"fine"}[name]);
+       for(const state of [boot,after]){
+         const p=state.physical;
+         if(enabled){
+-          assert(p&&p.total===52211&&p.cells===93&&p.pinned>2);
++          assert(p&&p.total===52211&&(name==="fine-active"?p.cells>93:p.cells===93)&&p.pinned>2);
+           assert(p.active>=p.pinned&&p.active<p.total);
+           assert.equal(p.fallback,"");
+           assert.deepEqual(p.buffers,[true,true]);
+@@ -85,8 +85,10 @@ for(const tag of tags){
+ }
+ const pairs=[];
+ const sealed=samples.some(s=>s.entry.startsWith("indexed-clean/"));
+-const single=samples.some(s=>s.entry.startsWith("samples-clean/"));
+-const original=single?"samples-cover/":sealed?"sync-clean/":"original/";
++const fine=samples.some(s=>s.entry.startsWith("fine-active/"));
++const single=!fine&&samples.some(s=>s.entry.startsWith("samples-clean/"));
++const original=fine?"samples-clean/":single?"samples-cover/":sealed?"sync-clean/":"original/";
++if(fine)assert(samples.every(c=>c.entry.startsWith("fine-active/")||c.entry.startsWith(original)));
+ if(single)assert(samples.every(c=>c.entry.startsWith("samples-clean/")||c.entry.startsWith(original)));
+ if(sealed)assert(samples.every(c=>c.entry.startsWith("indexed-clean/")||c.entry.startsWith(original)));
+ for(const x of samples.filter(c=>c.entry.startsWith(original))){
+@@ -96,6 +98,10 @@ for(const x of samples.filter(c=>c.entry.startsWith(original))){
+   for(const k of ["gpu","res","owners","sealed","shaft"])assert.deepEqual(y.boot[k],x.boot[k]);
+   for(const k of ["resolution","dpr","renderScale"])assert.deepEqual(y.perf[k],x.perf[k]);
+   assert.deepEqual(y.perf.stats.colliders,x.perf.stats.colliders);
++  if(fine)for(const s of ["boot","after"]){
++    assert(y[s].physical.active<x[s].physical.active);
++    assert(y[s].physical.pinned<=x[s].physical.pinned);
++  }
+   pairs.push([x.entry,y.entry]);
+ }
+ assert(pairs.length>0 && pairs.length*2===samples.length&&new Set(pairs.flat()).size===samples.length);

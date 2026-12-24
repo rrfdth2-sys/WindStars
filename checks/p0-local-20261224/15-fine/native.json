@@ -1,0 +1,5080 @@
+{
+  "schema": "windstars.p0-fine-cells.v1",
+  "scope": "No gameplay authority. Native timings are isolated CPU wall clock. Earlier runs and control included. One full-map paired browser meter at Q0 only.",
+  "sourceDigests": {
+    "fine-native": "ef0a713c0a05994691a1cfd94a70a2c8464af2b894c753eeea224ddf9723186f",
+    "fine-ordered": "45704a0d1a31004a80e436112220d8b0f768fd1c5ec824bcf4df9bb351384c84",
+    "fine-final": "524f02f2d417e691a0f112b944c7f41b2b9bb894be33ab57e2ea60b5cb7de625",
+    "fine-meter": "f3c178ef1fb6c310097772f63952f31946feca1f3382101635225315121f4f69"
+  },
+  "builds": [
+    {
+      "name": "original",
+      "mode": "default",
+      "hash": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "name": "fine-empty",
+      "mode": "default",
+      "hash": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "name": "fine-zero",
+      "mode": "off",
+      "hash": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "name": "samples-clean",
+      "mode": "samples",
+      "hash": {
+        "files": 93,
+        "bytes": 27970728,
+        "sha256": "b8a4380bf1fcaf5634dc86cfdf3d3864f4a7b435755e7f15f8960209fa790b84"
+      }
+    },
+    {
+      "name": "fine-base",
+      "mode": "samples",
+      "hash": {
+        "files": 93,
+        "bytes": 27970728,
+        "sha256": "b8a4380bf1fcaf5634dc86cfdf3d3864f4a7b435755e7f15f8960209fa790b84"
+      }
+    },
+    {
+      "name": "fine-active",
+      "mode": "fine",
+      "hash": {
+        "files": 93,
+        "bytes": 27970873,
+        "sha256": "2ec3c9ee91446df8cc55b2d1a13f664305029a71c368d479160902de581c94e0"
+      }
+    }
+  ],
+  "preliminary": {
+    "runtimeSha": "ea5b4fdda0a56a50048a28e14a1c877243c38b839d568b8740af85ce22ffe3e8",
+    "testSha": "4054e7ee78cf051a4d14d23aa9a1c1d724a2c446129aa45d0f2929f289c80151",
+    "rejected": "Only change to initial 24 m run was 6 m cell width. Full tree walk retained the short cell lists. Slower.",
+    "initial": {
+      "status": "PASS",
+      "comparison": "24m vs 6m",
+      "scope": "Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "off": {
+        "enabled": true,
+        "evidence": {
+          "fine": false,
+          "halo": 1917,
+          "witness": [
+            52211
+          ],
+          "steps": [
+            {
+              "i": 0,
+              "ms": 242.07909999999993,
+              "solver": 224.04520000000002,
+              "indexMs": 17.57679999999982,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 1,
+              "ms": 27.22990000000027,
+              "solver": 10.617999999999938,
+              "indexMs": 16.447200000000066,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 2,
+              "ms": 23.618600000000242,
+              "solver": 8.470100000000002,
+              "indexMs": 15.028699999999844,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 3,
+              "ms": 24.684700000000248,
+              "solver": 8.157000000000153,
+              "indexMs": 16.349099999999908,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 4,
+              "ms": 23.006199999999808,
+              "solver": 8.34940000000006,
+              "indexMs": 14.512700000000223,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 5,
+              "ms": 22.586599999999635,
+              "solver": 7.727899999999863,
+              "indexMs": 14.753999999999905,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 6,
+              "ms": 31.760200000000168,
+              "solver": 10.463400000000092,
+              "indexMs": 21.083700000000135,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 7,
+              "ms": 24.5011999999997,
+              "solver": 10.92049999999972,
+              "indexMs": 13.376800000000003,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 8,
+              "ms": 27.921299999999974,
+              "solver": 11.574799999999868,
+              "indexMs": 16.127599999999802,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 9,
+              "ms": 23.3442,
+              "solver": 9.770899999999983,
+              "indexMs": 13.352100000000064,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 10,
+              "ms": 22.825199999999768,
+              "solver": 8.796399999999721,
+              "indexMs": 13.959699999999884,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 11,
+              "ms": 22.232500000000073,
+              "solver": 8.891300000000228,
+              "indexMs": 13.274999999999636,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 12,
+              "ms": 24.519399999999678,
+              "solver": 8.397300000000087,
+              "indexMs": 16.048299999999927,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 13,
+              "ms": 20.308399999999892,
+              "solver": 7.720499999999902,
+              "indexMs": 12.524499999999989,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 14,
+              "ms": 22.19930000000022,
+              "solver": 8.760699999999815,
+              "indexMs": 13.372600000000148,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 15,
+              "ms": 21.119300000000294,
+              "solver": 7.879199999999855,
+              "indexMs": 13.171800000000076,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            }
+          ],
+          "meanAfterTwo": {
+            "ms": 23.901935714285692,
+            "solver": 8.991385714285668,
+            "indexMs": 14.781185714285682
+          },
+          "lift": [
+            [
+              -95.871696,
+              -25.936,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              -3,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              32.499195,
+              -169.016202
+            ]
+          ]
+        },
+        "version": "0.17.3",
+        "roster": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+        "history": [
+          {
+            "id": "arm",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 1,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "index-repeat",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-2",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 1,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-410",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 2,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 16,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 34,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 19,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "velocity-lookahead",
+            "live": 12260,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 12260,
+              "pinned": 3318,
+              "live": 17,
+              "steps": 17,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 8,
+              "updates": 1,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 36,
+              "nearby": 3,
+              "predicted": 8,
+              "fullIndexes": 21,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "kinematic-sweep",
+            "live": 16875,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 16875,
+              "pinned": 3318,
+              "live": 21,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 12,
+              "updates": 2,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 24,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "controller",
+            "live": 19447,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 19447,
+              "pinned": 3318,
+              "live": 27,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 1,
+              "changes": 18,
+              "updates": 3,
+              "fallback": "",
+              "last": "controller",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 26,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "ray",
+            "live": 21192,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 21192,
+              "pinned": 3318,
+              "live": 31,
+              "steps": 18,
+              "queries": 4,
+              "controllers": 1,
+              "changes": 22,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "repeat",
+            "live": 21192,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 21192,
+              "pinned": 3318,
+              "live": 31,
+              "steps": 18,
+              "queries": 5,
+              "controllers": 1,
+              "changes": 22,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-cast",
+            "live": 23162,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 23162,
+              "pinned": 3318,
+              "live": 35,
+              "steps": 18,
+              "queries": 6,
+              "controllers": 1,
+              "changes": 26,
+              "updates": 5,
+              "fallback": "",
+              "last": "query:castShape",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 28,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-point-rays",
+            "live": 24287,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 24287,
+              "pinned": 3318,
+              "live": 36,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 27,
+              "updates": 6,
+              "fallback": "",
+              "last": "query:intersectionsWithShape",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 29,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "direct-handle",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-0-1",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 10,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-2",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 11,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-2-1",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 12,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-0",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "enumerate",
+            "live": 52211,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 52211,
+              "pinned": 3318,
+              "live": 93,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 84,
+              "updates": 8,
+              "fallback": "forEachCollider",
+              "last": "forEachCollider",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "arm"
+          },
+          {
+            "id": "index-repeat"
+          },
+          {
+            "id": "resident-2",
+            "h": [
+              2.5799e-319,
+              1.8501248359680176,
+              0.9048270583152771,
+              0,
+              -0.4257792830467224
+            ]
+          },
+          {
+            "id": "resident-410",
+            "h": [
+              2.04474e-319,
+              1.6225472688674927,
+              0.4258924722671509,
+              0.05873747169971466,
+              0.9028652906417847
+            ]
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "h": [
+              2.57996e-319,
+              1.8333324193954468,
+              -0.8801421523094177,
+              0.0510227307677269,
+              -0.47196027636528015
+            ]
+          },
+          {
+            "id": "settled",
+            "halo": 1917,
+            "p": [
+              117.43495178222656,
+              -18.076690673828125,
+              -54.600311279296875
+            ]
+          },
+          {
+            "id": "velocity-lookahead",
+            "n": 371,
+            "body": [
+              -216.2865753173828,
+              -5.375421047210693,
+              -43.874267578125
+            ]
+          },
+          {
+            "id": "kinematic-sweep",
+            "n": 367,
+            "body": [
+              171.63525390625,
+              -15.23740005493164,
+              -202.68292236328125
+            ]
+          },
+          {
+            "id": "controller",
+            "move": [
+              1.0969387292861938,
+              1.2317872047424316,
+              -1.5451247692108154
+            ],
+            "hits": 3
+          },
+          {
+            "id": "ray",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "repeat",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "shape-cast",
+            "h": 1.9632e-319,
+            "t": 1.994091272354126
+          },
+          {
+            "id": "shape-point-rays",
+            "overlaps": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "touches": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "allRays": [
+              [
+                2.29434e-319,
+                2.156583786010742
+              ],
+              [
+                2.29464e-319,
+                2.1544246673583984
+              ]
+            ]
+          },
+          {
+            "id": "direct-handle",
+            "h": 1.3374e-320
+          },
+          {
+            "id": "lift-0-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-2",
+            "hit": null
+          },
+          {
+            "id": "lift-2-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-0",
+            "hit": null
+          },
+          {
+            "id": "enumerate",
+            "n": 52211
+          }
+        ],
+        "mountMs": 524.5740000000001,
+        "armMs": 43.8440999999998
+      },
+      "on": {
+        "enabled": true,
+        "evidence": {
+          "fine": true,
+          "halo": 1917,
+          "witness": [
+            52211
+          ],
+          "steps": [
+            {
+              "i": 0,
+              "ms": 97.04259999999977,
+              "solver": 80.58209999999963,
+              "indexMs": 16.134099999999307,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 1,
+              "ms": 28.132300000000214,
+              "solver": 10.669600000000173,
+              "indexMs": 16.967400000000453,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 2,
+              "ms": 26.622400000000198,
+              "solver": 8.310500000000502,
+              "indexMs": 18.099500000000262,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 3,
+              "ms": 23.59019999999964,
+              "solver": 7.867999999999483,
+              "indexMs": 15.538399999999456,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 4,
+              "ms": 24.98820000000069,
+              "solver": 7.831100000000333,
+              "indexMs": 17.013200000000325,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 5,
+              "ms": 23.520400000000336,
+              "solver": 8.377400000000307,
+              "indexMs": 14.981899999999769,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 6,
+              "ms": 26.528000000000247,
+              "solver": 6.891599999999926,
+              "indexMs": 19.40729999999985,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 7,
+              "ms": 23.600400000000263,
+              "solver": 7.714299999999639,
+              "indexMs": 15.689400000000205,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 8,
+              "ms": 28.247199999999793,
+              "solver": 10.060199999999895,
+              "indexMs": 17.921400000000176,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 9,
+              "ms": 27.972499999999854,
+              "solver": 9.485800000000381,
+              "indexMs": 18.262899999999718,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 10,
+              "ms": 27.568899999999303,
+              "solver": 9.224599999999555,
+              "indexMs": 18.088400000000547,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 11,
+              "ms": 28.452000000000226,
+              "solver": 9.085000000000036,
+              "indexMs": 19.175599999999577,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 12,
+              "ms": 31.62379999999939,
+              "solver": 10.130799999999908,
+              "indexMs": 21.258200000000215,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 13,
+              "ms": 34.761100000000624,
+              "solver": 12.935499999999593,
+              "indexMs": 21.63250000000062,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 14,
+              "ms": 28.983000000000175,
+              "solver": 12.251500000000306,
+              "indexMs": 16.48239999999987,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 15,
+              "ms": 29.945999999999913,
+              "solver": 11.12880000000041,
+              "indexMs": 18.50890000000072,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            }
+          ],
+          "meanAfterTwo": {
+            "ms": 27.600292857142904,
+            "solver": 9.378221428571448,
+            "indexMs": 18.004285714285807
+          },
+          "lift": [
+            [
+              -95.871696,
+              -25.936,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              -3,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              32.499195,
+              -169.016202
+            ]
+          ]
+        },
+        "version": "0.17.3",
+        "roster": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+        "history": [
+          {
+            "id": "arm",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 1,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "index-repeat",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-2",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 1,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-410",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 2,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 16,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 34,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 19,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "velocity-lookahead",
+            "live": 9066,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 9066,
+              "pinned": 2339,
+              "live": 100,
+              "steps": 17,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 51,
+              "updates": 1,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 36,
+              "nearby": 20,
+              "predicted": 51,
+              "fullIndexes": 21,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "kinematic-sweep",
+            "live": 12925,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 12925,
+              "pinned": 2339,
+              "live": 140,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 91,
+              "updates": 2,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 24,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "controller",
+            "live": 15090,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15090,
+              "pinned": 2339,
+              "live": 165,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 1,
+              "changes": 116,
+              "updates": 3,
+              "fallback": "",
+              "last": "controller",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 26,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "ray",
+            "live": 15873,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15873,
+              "pinned": 2339,
+              "live": 172,
+              "steps": 18,
+              "queries": 4,
+              "controllers": 1,
+              "changes": 123,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "repeat",
+            "live": 15873,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15873,
+              "pinned": 2339,
+              "live": 172,
+              "steps": 18,
+              "queries": 5,
+              "controllers": 1,
+              "changes": 123,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-cast",
+            "live": 16592,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 16592,
+              "pinned": 2339,
+              "live": 180,
+              "steps": 18,
+              "queries": 6,
+              "controllers": 1,
+              "changes": 131,
+              "updates": 5,
+              "fallback": "",
+              "last": "query:castShape",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 28,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-point-rays",
+            "live": 17233,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17233,
+              "pinned": 2339,
+              "live": 186,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 137,
+              "updates": 7,
+              "fallback": "",
+              "last": "query:intersectionsWithRay",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "direct-handle",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-0-1",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 10,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-2",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 11,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-2-1",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 12,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-0",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "enumerate",
+            "live": 52211,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 52211,
+              "pinned": 2339,
+              "live": 567,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 518,
+              "updates": 9,
+              "fallback": "forEachCollider",
+              "last": "forEachCollider",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "arm"
+          },
+          {
+            "id": "index-repeat"
+          },
+          {
+            "id": "resident-2",
+            "h": [
+              2.5799e-319,
+              1.8501248359680176,
+              0.9048270583152771,
+              0,
+              -0.4257792830467224
+            ]
+          },
+          {
+            "id": "resident-410",
+            "h": [
+              2.04474e-319,
+              1.6225472688674927,
+              0.4258924722671509,
+              0.05873747169971466,
+              0.9028652906417847
+            ]
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "h": [
+              2.57996e-319,
+              1.8333324193954468,
+              -0.8801421523094177,
+              0.0510227307677269,
+              -0.47196027636528015
+            ]
+          },
+          {
+            "id": "settled",
+            "halo": 1917,
+            "p": [
+              117.43495178222656,
+              -18.076690673828125,
+              -54.600311279296875
+            ]
+          },
+          {
+            "id": "velocity-lookahead",
+            "n": 371,
+            "body": [
+              -216.2865753173828,
+              -5.375421047210693,
+              -43.874267578125
+            ]
+          },
+          {
+            "id": "kinematic-sweep",
+            "n": 367,
+            "body": [
+              171.63525390625,
+              -15.23740005493164,
+              -202.68292236328125
+            ]
+          },
+          {
+            "id": "controller",
+            "move": [
+              1.0969387292861938,
+              1.2317872047424316,
+              -1.5451247692108154
+            ],
+            "hits": 3
+          },
+          {
+            "id": "ray",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "repeat",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "shape-cast",
+            "h": 1.9632e-319,
+            "t": 1.994091272354126
+          },
+          {
+            "id": "shape-point-rays",
+            "overlaps": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "touches": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "allRays": [
+              [
+                2.29434e-319,
+                2.156583786010742
+              ],
+              [
+                2.29464e-319,
+                2.1544246673583984
+              ]
+            ]
+          },
+          {
+            "id": "direct-handle",
+            "h": 1.3374e-320
+          },
+          {
+            "id": "lift-0-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-2",
+            "hit": null
+          },
+          {
+            "id": "lift-2-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-0",
+            "hit": null
+          },
+          {
+            "id": "enumerate",
+            "n": 52211
+          }
+        ],
+        "mountMs": 505.91649999999936,
+        "armMs": 36.97260000000006
+      }
+    }
+  },
+  "orderedBeforeInlining": {
+    "runtimeSha": "4a5f6e2c8b459b30719d6b5dece6894584053c0ce71ba53349e3fd5aa8eec1a8",
+    "reverse": {
+      "status": "PASS",
+      "reverse": true,
+      "comparison": "24m vs 6m",
+      "scope": "Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "off": {
+        "enabled": true,
+        "evidence": {
+          "fine": false,
+          "halo": 1917,
+          "witness": [
+            52211
+          ],
+          "steps": [
+            {
+              "i": 0,
+              "ms": 194.65980000000036,
+              "solver": 177.63540000000012,
+              "indexMs": 16.809700000000703,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 1,
+              "ms": 22.82709999999952,
+              "solver": 7.6117999999996755,
+              "indexMs": 15.061200000000099,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 2,
+              "ms": 23.852200000000266,
+              "solver": 7.10950000000048,
+              "indexMs": 16.553400000000693,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 3,
+              "ms": 31.694000000000415,
+              "solver": 14.80200000000059,
+              "indexMs": 16.661299999999756,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 4,
+              "ms": 28.242299999999886,
+              "solver": 11.84729999999945,
+              "indexMs": 16.215699999999742,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 5,
+              "ms": 29.577100000000428,
+              "solver": 12.197000000000116,
+              "indexMs": 17.235099999999875,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 6,
+              "ms": 29.039700000000266,
+              "solver": 10.934299999999894,
+              "indexMs": 17.986399999999776,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 7,
+              "ms": 28.928600000000188,
+              "solver": 11.429699999999684,
+              "indexMs": 17.350399999999354,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 8,
+              "ms": 32.951600000000326,
+              "solver": 12.58219999999983,
+              "indexMs": 20.120899999999892,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 9,
+              "ms": 31.42410000000018,
+              "solver": 13.543899999999667,
+              "indexMs": 17.76180000000022,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 10,
+              "ms": 32.03600000000006,
+              "solver": 14.343400000000656,
+              "indexMs": 17.600099999999657,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 11,
+              "ms": 19.70800000000054,
+              "solver": 7.025300000000243,
+              "indexMs": 12.61869999999999,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 12,
+              "ms": 20.963600000000042,
+              "solver": 8.395499999999629,
+              "indexMs": 12.481699999999364,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 13,
+              "ms": 25.36279999999988,
+              "solver": 11.233500000000276,
+              "indexMs": 14.064300000000003,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 14,
+              "ms": 19.933899999999994,
+              "solver": 7.42489999999998,
+              "indexMs": 12.435199999999895,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            },
+            {
+              "i": 15,
+              "ms": 21.040100000000166,
+              "solver": 7.729000000000269,
+              "indexMs": 13.25,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 6008
+            }
+          ],
+          "meanAfterTwo": {
+            "ms": 26.768142857143044,
+            "solver": 10.756964285714341,
+            "indexMs": 15.881071428571301
+          },
+          "lift": [
+            [
+              -95.871696,
+              -25.936,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              -3,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              32.499195,
+              -169.016202
+            ]
+          ]
+        },
+        "version": "0.17.3",
+        "roster": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+        "history": [
+          {
+            "id": "arm",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 1,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "index-repeat",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-2",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 1,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-410",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 2,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 0,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "live": 6008,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 6008,
+              "pinned": 3318,
+              "live": 9,
+              "steps": 16,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 34,
+              "nearby": 3,
+              "predicted": 0,
+              "fullIndexes": 19,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "velocity-lookahead",
+            "live": 12260,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 12260,
+              "pinned": 3318,
+              "live": 17,
+              "steps": 17,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 8,
+              "updates": 1,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 36,
+              "nearby": 3,
+              "predicted": 8,
+              "fullIndexes": 21,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "kinematic-sweep",
+            "live": 16875,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 16875,
+              "pinned": 3318,
+              "live": 21,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 12,
+              "updates": 2,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 24,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "controller",
+            "live": 19447,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 19447,
+              "pinned": 3318,
+              "live": 27,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 1,
+              "changes": 18,
+              "updates": 3,
+              "fallback": "",
+              "last": "controller",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 26,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "ray",
+            "live": 21192,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 21192,
+              "pinned": 3318,
+              "live": 31,
+              "steps": 18,
+              "queries": 4,
+              "controllers": 1,
+              "changes": 22,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "repeat",
+            "live": 21192,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 21192,
+              "pinned": 3318,
+              "live": 31,
+              "steps": 18,
+              "queries": 5,
+              "controllers": 1,
+              "changes": 22,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-cast",
+            "live": 23162,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 23162,
+              "pinned": 3318,
+              "live": 35,
+              "steps": 18,
+              "queries": 6,
+              "controllers": 1,
+              "changes": 26,
+              "updates": 5,
+              "fallback": "",
+              "last": "query:castShape",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 28,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-point-rays",
+            "live": 24287,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 24287,
+              "pinned": 3318,
+              "live": 36,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 27,
+              "updates": 6,
+              "fallback": "",
+              "last": "query:intersectionsWithShape",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 29,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "direct-handle",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-0-1",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 10,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-2",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 11,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-2-1",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 12,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-0",
+            "live": 25577,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 25577,
+              "pinned": 3318,
+              "live": 37,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 28,
+              "updates": 7,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "enumerate",
+            "live": 52211,
+            "state": {
+              "total": 52211,
+              "cells": 93,
+              "active": 52211,
+              "pinned": 3318,
+              "live": 93,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 84,
+              "updates": 8,
+              "fallback": "forEachCollider",
+              "last": "forEachCollider",
+              "scans": 38,
+              "nearby": 7,
+              "predicted": 8,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "arm"
+          },
+          {
+            "id": "index-repeat"
+          },
+          {
+            "id": "resident-2",
+            "h": [
+              2.5799e-319,
+              1.8501248359680176,
+              0.9048270583152771,
+              0,
+              -0.4257792830467224
+            ]
+          },
+          {
+            "id": "resident-410",
+            "h": [
+              2.04474e-319,
+              1.6225472688674927,
+              0.4258924722671509,
+              0.05873747169971466,
+              0.9028652906417847
+            ]
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "h": [
+              2.57996e-319,
+              1.8333324193954468,
+              -0.8801421523094177,
+              0.0510227307677269,
+              -0.47196027636528015
+            ]
+          },
+          {
+            "id": "settled",
+            "halo": 1917,
+            "p": [
+              117.43495178222656,
+              -18.076690673828125,
+              -54.600311279296875
+            ]
+          },
+          {
+            "id": "velocity-lookahead",
+            "n": 371,
+            "body": [
+              -216.2865753173828,
+              -5.375421047210693,
+              -43.874267578125
+            ]
+          },
+          {
+            "id": "kinematic-sweep",
+            "n": 367,
+            "body": [
+              171.63525390625,
+              -15.23740005493164,
+              -202.68292236328125
+            ]
+          },
+          {
+            "id": "controller",
+            "move": [
+              1.0969387292861938,
+              1.2317872047424316,
+              -1.5451247692108154
+            ],
+            "hits": 3
+          },
+          {
+            "id": "ray",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "repeat",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "shape-cast",
+            "h": 1.9632e-319,
+            "t": 1.994091272354126
+          },
+          {
+            "id": "shape-point-rays",
+            "overlaps": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "touches": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "allRays": [
+              [
+                2.29434e-319,
+                2.156583786010742
+              ],
+              [
+                2.29464e-319,
+                2.1544246673583984
+              ]
+            ]
+          },
+          {
+            "id": "direct-handle",
+            "h": 1.3374e-320
+          },
+          {
+            "id": "lift-0-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-2",
+            "hit": null
+          },
+          {
+            "id": "lift-2-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-0",
+            "hit": null
+          },
+          {
+            "id": "enumerate",
+            "n": 52211
+          }
+        ],
+        "mountMs": 485.8113999999996,
+        "armMs": 47.696899999999914
+      },
+      "on": {
+        "enabled": true,
+        "evidence": {
+          "fine": true,
+          "halo": 1917,
+          "witness": [
+            52211
+          ],
+          "steps": [
+            {
+              "i": 0,
+              "ms": 154.40909999999985,
+              "solver": 137.0061999999998,
+              "indexMs": 16.8117000000002,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 1,
+              "ms": 25.15639999999985,
+              "solver": 8.507399999999961,
+              "indexMs": 16.086199999999735,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 2,
+              "ms": 24.07930000000033,
+              "solver": 7.577899999999772,
+              "indexMs": 16.264400000000023,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 3,
+              "ms": 21.85169999999971,
+              "solver": 7.7598000000002685,
+              "indexMs": 13.812600000000202,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 4,
+              "ms": 20.928800000000138,
+              "solver": 8.569100000000162,
+              "indexMs": 12.199499999999716,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 5,
+              "ms": 20.146900000000187,
+              "solver": 6.6414999999997235,
+              "indexMs": 13.346299999999701,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 6,
+              "ms": 19.52520000000004,
+              "solver": 6.826799999999821,
+              "indexMs": 12.522799999999734,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 7,
+              "ms": 20.04280000000017,
+              "solver": 7.037700000000314,
+              "indexMs": 12.829999999999927,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 8,
+              "ms": 18.917399999999816,
+              "solver": 5.617000000000189,
+              "indexMs": 13.12039999999979,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 9,
+              "ms": 26.655599999999595,
+              "solver": 7.473500000000058,
+              "indexMs": 19.006800000000112,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 10,
+              "ms": 17.903299999999945,
+              "solver": 5.3913000000002285,
+              "indexMs": 12.376299999999901,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 11,
+              "ms": 18.201900000000023,
+              "solver": 5.154399999999896,
+              "indexMs": 12.890300000000025,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 12,
+              "ms": 19.01890000000003,
+              "solver": 4.961999999999989,
+              "indexMs": 13.919000000000324,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 13,
+              "ms": 17.41220000000021,
+              "solver": 5.596199999999953,
+              "indexMs": 11.675600000000031,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 14,
+              "ms": 17.1545000000001,
+              "solver": 5.162499999999909,
+              "indexMs": 11.856500000000324,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            },
+            {
+              "i": 15,
+              "ms": 16.835000000000036,
+              "solver": 4.953199999999924,
+              "indexMs": 11.726000000000113,
+              "solveCount": 1,
+              "indexCount": 1,
+              "live": 4414
+            }
+          ],
+          "meanAfterTwo": {
+            "ms": 19.905250000000024,
+            "solver": 6.337350000000015,
+            "indexMs": 13.396178571428566
+          },
+          "lift": [
+            [
+              -95.871696,
+              -25.936,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              -3,
+              -169.016202
+            ],
+            [
+              -95.871696,
+              32.499195,
+              -169.016202
+            ]
+          ]
+        },
+        "version": "0.17.3",
+        "roster": {
+          "metres": 1040.450733282509,
+          "regions": 10,
+          "parts": 52211,
+          "endBuffers": 2,
+          "routable": false,
+          "owners": 3,
+          "scope": "PHYSICAL INSTALLATION ONLY"
+        },
+        "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+        "history": [
+          {
+            "id": "arm",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 1,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "index-repeat",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 0,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-2",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 1,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-410",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 2,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 0,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 2,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 3,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "live": 4414,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 4414,
+              "pinned": 2339,
+              "live": 49,
+              "steps": 16,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 0,
+              "updates": 0,
+              "fallback": "",
+              "last": "armed",
+              "scans": 34,
+              "nearby": 20,
+              "predicted": 0,
+              "fullIndexes": 19,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "velocity-lookahead",
+            "live": 9066,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 9066,
+              "pinned": 2339,
+              "live": 100,
+              "steps": 17,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 51,
+              "updates": 1,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 36,
+              "nearby": 20,
+              "predicted": 51,
+              "fullIndexes": 21,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "kinematic-sweep",
+            "live": 12925,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 12925,
+              "pinned": 2339,
+              "live": 140,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 0,
+              "changes": 91,
+              "updates": 2,
+              "fallback": "",
+              "last": "swept-body",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 24,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "controller",
+            "live": 15090,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15090,
+              "pinned": 2339,
+              "live": 165,
+              "steps": 18,
+              "queries": 3,
+              "controllers": 1,
+              "changes": 116,
+              "updates": 3,
+              "fallback": "",
+              "last": "controller",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 26,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "ray",
+            "live": 15873,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15873,
+              "pinned": 2339,
+              "live": 172,
+              "steps": 18,
+              "queries": 4,
+              "controllers": 1,
+              "changes": 123,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "repeat",
+            "live": 15873,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 15873,
+              "pinned": 2339,
+              "live": 172,
+              "steps": 18,
+              "queries": 5,
+              "controllers": 1,
+              "changes": 123,
+              "updates": 4,
+              "fallback": "",
+              "last": "query:castRayAndGetNormal",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 27,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-cast",
+            "live": 16592,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 16592,
+              "pinned": 2339,
+              "live": 180,
+              "steps": 18,
+              "queries": 6,
+              "controllers": 1,
+              "changes": 131,
+              "updates": 5,
+              "fallback": "",
+              "last": "query:castShape",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 28,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "shape-point-rays",
+            "live": 17233,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17233,
+              "pinned": 2339,
+              "live": 186,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 137,
+              "updates": 7,
+              "fallback": "",
+              "last": "query:intersectionsWithRay",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 30,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "direct-handle",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 9,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-0-1",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 10,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-2",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 11,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-2-1",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 12,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "lift-1-0",
+            "live": 17534,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 17534,
+              "pinned": 2339,
+              "live": 187,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 138,
+              "updates": 8,
+              "fallback": "",
+              "last": "direct-handle",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          },
+          {
+            "id": "enumerate",
+            "live": 52211,
+            "state": {
+              "total": 52211,
+              "cells": 567,
+              "active": 52211,
+              "pinned": 2339,
+              "live": 567,
+              "steps": 18,
+              "queries": 13,
+              "controllers": 1,
+              "changes": 518,
+              "updates": 9,
+              "fallback": "forEachCollider",
+              "last": "forEachCollider",
+              "scans": 38,
+              "nearby": 60,
+              "predicted": 51,
+              "fullIndexes": 31,
+              "buffers": [
+                true,
+                true
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "arm"
+          },
+          {
+            "id": "index-repeat"
+          },
+          {
+            "id": "resident-2",
+            "h": [
+              2.5799e-319,
+              1.8501248359680176,
+              0.9048270583152771,
+              0,
+              -0.4257792830467224
+            ]
+          },
+          {
+            "id": "resident-410",
+            "h": [
+              2.04474e-319,
+              1.6225472688674927,
+              0.4258924722671509,
+              0.05873747169971466,
+              0.9028652906417847
+            ]
+          },
+          {
+            "id": "resident-1038.450733282509",
+            "h": [
+              2.57996e-319,
+              1.8333324193954468,
+              -0.8801421523094177,
+              0.0510227307677269,
+              -0.47196027636528015
+            ]
+          },
+          {
+            "id": "settled",
+            "halo": 1917,
+            "p": [
+              117.43495178222656,
+              -18.076690673828125,
+              -54.600311279296875
+            ]
+          },
+          {
+            "id": "velocity-lookahead",
+            "n": 371,
+            "body": [
+              -216.2865753173828,
+              -5.375421047210693,
+              -43.874267578125
+            ]
+          },
+          {
+            "id": "kinematic-sweep",
+            "n": 367,
+            "body": [
+              171.63525390625,
+              -15.23740005493164,
+              -202.68292236328125
+            ]
+          },
+          {
+            "id": "controller",
+            "move": [
+              1.0969387292861938,
+              1.2317872047424316,
+              -1.5451247692108154
+            ],
+            "hits": 3
+          },
+          {
+            "id": "ray",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "repeat",
+            "hit": [
+              2.4802e-319,
+              1.6249558925628662,
+              0.697939395904541,
+              0.20753273367881775,
+              -0.6854274868965149
+            ]
+          },
+          {
+            "id": "shape-cast",
+            "h": 1.9632e-319,
+            "t": 1.994091272354126
+          },
+          {
+            "id": "shape-point-rays",
+            "overlaps": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "touches": [
+              2.29434e-319,
+              2.29464e-319
+            ],
+            "allRays": [
+              [
+                2.29434e-319,
+                2.156583786010742
+              ],
+              [
+                2.29464e-319,
+                2.1544246673583984
+              ]
+            ]
+          },
+          {
+            "id": "direct-handle",
+            "h": 1.3374e-320
+          },
+          {
+            "id": "lift-0-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-2",
+            "hit": null
+          },
+          {
+            "id": "lift-2-1",
+            "hit": null
+          },
+          {
+            "id": "lift-1-0",
+            "hit": null
+          },
+          {
+            "id": "enumerate",
+            "n": 52211
+          }
+        ],
+        "mountMs": 578.2394999999999,
+        "armMs": 43.210000000000036
+      }
+    }
+  },
+  "final": {
+    "status": "PASS",
+    "reverse": false,
+    "comparison": "24m vs 6m",
+    "scope": "Real sealed geometry and Physics in isolation, synthetic approach, motion and roster. No new route or game entry.",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "off": {
+      "enabled": true,
+      "evidence": {
+        "fine": false,
+        "halo": 1917,
+        "witness": [
+          52211
+        ],
+        "steps": [
+          {
+            "i": 0,
+            "ms": 310.93510000000015,
+            "solver": 296.328,
+            "indexMs": 14.205799999999726,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 1,
+            "ms": 27.822499999999764,
+            "solver": 13.018199999999979,
+            "indexMs": 14.637300000000323,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 2,
+            "ms": 26.668299999999817,
+            "solver": 10.168999999999869,
+            "indexMs": 16.358999999999924,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 3,
+            "ms": 25.586099999999988,
+            "solver": 9.853000000000065,
+            "indexMs": 15.549800000000232,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 4,
+            "ms": 25.858600000000024,
+            "solver": 12.165100000000166,
+            "indexMs": 13.559099999999944,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 5,
+            "ms": 24.065799999999854,
+            "solver": 10.301899999999932,
+            "indexMs": 13.635200000000168,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 6,
+            "ms": 26.48109999999997,
+            "solver": 11.723899999999958,
+            "indexMs": 14.6266999999998,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 7,
+            "ms": 25.50610000000006,
+            "solver": 10.376999999999953,
+            "indexMs": 14.982600000000275,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 8,
+            "ms": 26.009799999999814,
+            "solver": 9.996500000000196,
+            "indexMs": 15.771700000000237,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 9,
+            "ms": 23.33010000000013,
+            "solver": 9.248899999999594,
+            "indexMs": 13.971100000000206,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 10,
+            "ms": 25.82479999999987,
+            "solver": 10.070799999999963,
+            "indexMs": 15.680199999999786,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 11,
+            "ms": 25.07679999999982,
+            "solver": 10.253500000000258,
+            "indexMs": 14.734199999999873,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 12,
+            "ms": 23.6886999999997,
+            "solver": 10.283100000000104,
+            "indexMs": 13.321899999999914,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 13,
+            "ms": 24.796600000000126,
+            "solver": 9.771699999999782,
+            "indexMs": 14.949200000000019,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 14,
+            "ms": 26.18100000000004,
+            "solver": 11.166499999999814,
+            "indexMs": 14.911000000000058,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          },
+          {
+            "i": 15,
+            "ms": 25.417899999999918,
+            "solver": 10.029099999999744,
+            "indexMs": 15.304399999999987,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 6008
+          }
+        ],
+        "meanAfterTwo": {
+          "ms": 25.320835714285653,
+          "solver": 10.386428571428528,
+          "indexMs": 14.81115000000003
+        },
+        "lift": [
+          [
+            -95.871696,
+            -25.936,
+            -169.016202
+          ],
+          [
+            -95.871696,
+            -3,
+            -169.016202
+          ],
+          [
+            -95.871696,
+            32.499195,
+            -169.016202
+          ]
+        ]
+      },
+      "version": "0.17.3",
+      "roster": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+      "history": [
+        {
+          "id": "arm",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 0,
+            "queries": 0,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 1,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "index-repeat",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 0,
+            "queries": 0,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-2",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 0,
+            "queries": 1,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-410",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 0,
+            "queries": 2,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 0,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "settled",
+          "live": 6008,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 6008,
+            "pinned": 3318,
+            "live": 9,
+            "steps": 16,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 34,
+            "nearby": 3,
+            "predicted": 0,
+            "fullIndexes": 19,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "velocity-lookahead",
+          "live": 12260,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 12260,
+            "pinned": 3318,
+            "live": 17,
+            "steps": 17,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 8,
+            "updates": 1,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 36,
+            "nearby": 3,
+            "predicted": 8,
+            "fullIndexes": 21,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "kinematic-sweep",
+          "live": 16875,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 16875,
+            "pinned": 3318,
+            "live": 21,
+            "steps": 18,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 12,
+            "updates": 2,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 24,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "controller",
+          "live": 19447,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 19447,
+            "pinned": 3318,
+            "live": 27,
+            "steps": 18,
+            "queries": 3,
+            "controllers": 1,
+            "changes": 18,
+            "updates": 3,
+            "fallback": "",
+            "last": "controller",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 26,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "ray",
+          "live": 21192,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 21192,
+            "pinned": 3318,
+            "live": 31,
+            "steps": 18,
+            "queries": 4,
+            "controllers": 1,
+            "changes": 22,
+            "updates": 4,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 27,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "repeat",
+          "live": 21192,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 21192,
+            "pinned": 3318,
+            "live": 31,
+            "steps": 18,
+            "queries": 5,
+            "controllers": 1,
+            "changes": 22,
+            "updates": 4,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 27,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "shape-cast",
+          "live": 23162,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 23162,
+            "pinned": 3318,
+            "live": 35,
+            "steps": 18,
+            "queries": 6,
+            "controllers": 1,
+            "changes": 26,
+            "updates": 5,
+            "fallback": "",
+            "last": "query:castShape",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 28,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "shape-point-rays",
+          "live": 24287,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 24287,
+            "pinned": 3318,
+            "live": 36,
+            "steps": 18,
+            "queries": 9,
+            "controllers": 1,
+            "changes": 27,
+            "updates": 6,
+            "fallback": "",
+            "last": "query:intersectionsWithShape",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 29,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "direct-handle",
+          "live": 25577,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 25577,
+            "pinned": 3318,
+            "live": 37,
+            "steps": 18,
+            "queries": 9,
+            "controllers": 1,
+            "changes": 28,
+            "updates": 7,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-0-1",
+          "live": 25577,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 25577,
+            "pinned": 3318,
+            "live": 37,
+            "steps": 18,
+            "queries": 10,
+            "controllers": 1,
+            "changes": 28,
+            "updates": 7,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-1-2",
+          "live": 25577,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 25577,
+            "pinned": 3318,
+            "live": 37,
+            "steps": 18,
+            "queries": 11,
+            "controllers": 1,
+            "changes": 28,
+            "updates": 7,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-2-1",
+          "live": 25577,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 25577,
+            "pinned": 3318,
+            "live": 37,
+            "steps": 18,
+            "queries": 12,
+            "controllers": 1,
+            "changes": 28,
+            "updates": 7,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-1-0",
+          "live": 25577,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 25577,
+            "pinned": 3318,
+            "live": 37,
+            "steps": 18,
+            "queries": 13,
+            "controllers": 1,
+            "changes": 28,
+            "updates": 7,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "enumerate",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 93,
+            "active": 52211,
+            "pinned": 3318,
+            "live": 93,
+            "steps": 18,
+            "queries": 13,
+            "controllers": 1,
+            "changes": 84,
+            "updates": 8,
+            "fallback": "forEachCollider",
+            "last": "forEachCollider",
+            "scans": 38,
+            "nearby": 7,
+            "predicted": 8,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "arm"
+        },
+        {
+          "id": "index-repeat"
+        },
+        {
+          "id": "resident-2",
+          "h": [
+            2.5799e-319,
+            1.8501248359680176,
+            0.9048270583152771,
+            0,
+            -0.4257792830467224
+          ]
+        },
+        {
+          "id": "resident-410",
+          "h": [
+            2.04474e-319,
+            1.6225472688674927,
+            0.4258924722671509,
+            0.05873747169971466,
+            0.9028652906417847
+          ]
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "h": [
+            2.57996e-319,
+            1.8333324193954468,
+            -0.8801421523094177,
+            0.0510227307677269,
+            -0.47196027636528015
+          ]
+        },
+        {
+          "id": "settled",
+          "halo": 1917,
+          "p": [
+            117.43495178222656,
+            -18.076690673828125,
+            -54.600311279296875
+          ]
+        },
+        {
+          "id": "velocity-lookahead",
+          "n": 371,
+          "body": [
+            -216.2865753173828,
+            -5.375421047210693,
+            -43.874267578125
+          ]
+        },
+        {
+          "id": "kinematic-sweep",
+          "n": 367,
+          "body": [
+            171.63525390625,
+            -15.23740005493164,
+            -202.68292236328125
+          ]
+        },
+        {
+          "id": "controller",
+          "move": [
+            1.0969387292861938,
+            1.2317872047424316,
+            -1.5451247692108154
+          ],
+          "hits": 3
+        },
+        {
+          "id": "ray",
+          "hit": [
+            2.4802e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "repeat",
+          "hit": [
+            2.4802e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "shape-cast",
+          "h": 1.9632e-319,
+          "t": 1.994091272354126
+        },
+        {
+          "id": "shape-point-rays",
+          "overlaps": [
+            2.29434e-319,
+            2.29464e-319
+          ],
+          "touches": [
+            2.29434e-319,
+            2.29464e-319
+          ],
+          "allRays": [
+            [
+              2.29434e-319,
+              2.156583786010742
+            ],
+            [
+              2.29464e-319,
+              2.1544246673583984
+            ]
+          ]
+        },
+        {
+          "id": "direct-handle",
+          "h": 1.3374e-320
+        },
+        {
+          "id": "lift-0-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-2",
+          "hit": null
+        },
+        {
+          "id": "lift-2-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-0",
+          "hit": null
+        },
+        {
+          "id": "enumerate",
+          "n": 52211
+        }
+      ],
+      "mountMs": 556.0369000000001,
+      "armMs": 41.05809999999974
+    },
+    "on": {
+      "enabled": true,
+      "evidence": {
+        "fine": true,
+        "halo": 1917,
+        "witness": [
+          52211
+        ],
+        "steps": [
+          {
+            "i": 0,
+            "ms": 184.39750000000004,
+            "solver": 165.52709999999934,
+            "indexMs": 18.422599999999875,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 1,
+            "ms": 30.355400000000373,
+            "solver": 13.760099999999511,
+            "indexMs": 15.874499999999898,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 2,
+            "ms": 23.549299999999675,
+            "solver": 7.997199999999793,
+            "indexMs": 15.317399999999907,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 3,
+            "ms": 23.926100000000588,
+            "solver": 9.849300000000767,
+            "indexMs": 13.73989999999958,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 4,
+            "ms": 23.118599999999788,
+            "solver": 6.749200000000201,
+            "indexMs": 16.198599999999715,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 5,
+            "ms": 31.141700000000128,
+            "solver": 11.757000000000517,
+            "indexMs": 19.108400000000074,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 6,
+            "ms": 32.262399999999616,
+            "solver": 10.84059999999954,
+            "indexMs": 21.13889999999992,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 7,
+            "ms": 30.23199999999997,
+            "solver": 13.930699999999888,
+            "indexMs": 15.948099999999613,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 8,
+            "ms": 27.78769999999986,
+            "solver": 9.11160000000018,
+            "indexMs": 18.4363000000003,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 9,
+            "ms": 31.948599999999715,
+            "solver": 13.564400000000205,
+            "indexMs": 18.154599999999846,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 10,
+            "ms": 21.831500000000233,
+            "solver": 7.3815999999997075,
+            "indexMs": 14.205500000000029,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 11,
+            "ms": 26.26550000000043,
+            "solver": 10.82970000000023,
+            "indexMs": 15.126999999999498,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 12,
+            "ms": 24.864300000000185,
+            "solver": 10.388100000000122,
+            "indexMs": 14.285600000000159,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 13,
+            "ms": 23.555100000000493,
+            "solver": 8.27430000000004,
+            "indexMs": 15.08929999999964,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 14,
+            "ms": 22.53319999999985,
+            "solver": 8.018199999999524,
+            "indexMs": 14.329800000000432,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          },
+          {
+            "i": 15,
+            "ms": 23.413400000000365,
+            "solver": 8.70849999999973,
+            "indexMs": 14.51130000000012,
+            "solveCount": 1,
+            "indexCount": 1,
+            "live": 4414
+          }
+        ],
+        "meanAfterTwo": {
+          "ms": 26.173528571428637,
+          "solver": 9.814314285714318,
+          "indexMs": 16.113621428571346
+        },
+        "lift": [
+          [
+            -95.871696,
+            -25.936,
+            -169.016202
+          ],
+          [
+            -95.871696,
+            -3,
+            -169.016202
+          ],
+          [
+            -95.871696,
+            32.499195,
+            -169.016202
+          ]
+        ]
+      },
+      "version": "0.17.3",
+      "roster": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "initialHash": "34bc90465f83275356844f958a491ac3838feccedecdf47609990a87e8db4e1e",
+      "history": [
+        {
+          "id": "arm",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 0,
+            "queries": 0,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 1,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "index-repeat",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 0,
+            "queries": 0,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-2",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 0,
+            "queries": 1,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-410",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 0,
+            "queries": 2,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 0,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 2,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 3,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "settled",
+          "live": 4414,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 4414,
+            "pinned": 2339,
+            "live": 49,
+            "steps": 16,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 0,
+            "updates": 0,
+            "fallback": "",
+            "last": "armed",
+            "scans": 34,
+            "nearby": 20,
+            "predicted": 0,
+            "fullIndexes": 19,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "velocity-lookahead",
+          "live": 9066,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 9066,
+            "pinned": 2339,
+            "live": 100,
+            "steps": 17,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 51,
+            "updates": 1,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 36,
+            "nearby": 20,
+            "predicted": 51,
+            "fullIndexes": 21,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "kinematic-sweep",
+          "live": 12925,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 12925,
+            "pinned": 2339,
+            "live": 140,
+            "steps": 18,
+            "queries": 3,
+            "controllers": 0,
+            "changes": 91,
+            "updates": 2,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 24,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "controller",
+          "live": 15090,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 15090,
+            "pinned": 2339,
+            "live": 165,
+            "steps": 18,
+            "queries": 3,
+            "controllers": 1,
+            "changes": 116,
+            "updates": 3,
+            "fallback": "",
+            "last": "controller",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 26,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "ray",
+          "live": 15873,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 15873,
+            "pinned": 2339,
+            "live": 172,
+            "steps": 18,
+            "queries": 4,
+            "controllers": 1,
+            "changes": 123,
+            "updates": 4,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 27,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "repeat",
+          "live": 15873,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 15873,
+            "pinned": 2339,
+            "live": 172,
+            "steps": 18,
+            "queries": 5,
+            "controllers": 1,
+            "changes": 123,
+            "updates": 4,
+            "fallback": "",
+            "last": "query:castRayAndGetNormal",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 27,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "shape-cast",
+          "live": 16592,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 16592,
+            "pinned": 2339,
+            "live": 180,
+            "steps": 18,
+            "queries": 6,
+            "controllers": 1,
+            "changes": 131,
+            "updates": 5,
+            "fallback": "",
+            "last": "query:castShape",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 28,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "shape-point-rays",
+          "live": 17233,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17233,
+            "pinned": 2339,
+            "live": 186,
+            "steps": 18,
+            "queries": 9,
+            "controllers": 1,
+            "changes": 137,
+            "updates": 7,
+            "fallback": "",
+            "last": "query:intersectionsWithRay",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 30,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "direct-handle",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 18,
+            "queries": 9,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-0-1",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 18,
+            "queries": 10,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-1-2",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 18,
+            "queries": 11,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-2-1",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 18,
+            "queries": 12,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "lift-1-0",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 18,
+            "queries": 13,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "id": "enumerate",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 18,
+            "queries": 13,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "forEachCollider",
+            "last": "forEachCollider",
+            "scans": 38,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 31,
+            "buffers": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "arm"
+        },
+        {
+          "id": "index-repeat"
+        },
+        {
+          "id": "resident-2",
+          "h": [
+            2.5799e-319,
+            1.8501248359680176,
+            0.9048270583152771,
+            0,
+            -0.4257792830467224
+          ]
+        },
+        {
+          "id": "resident-410",
+          "h": [
+            2.04474e-319,
+            1.6225472688674927,
+            0.4258924722671509,
+            0.05873747169971466,
+            0.9028652906417847
+          ]
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "h": [
+            2.57996e-319,
+            1.8333324193954468,
+            -0.8801421523094177,
+            0.0510227307677269,
+            -0.47196027636528015
+          ]
+        },
+        {
+          "id": "settled",
+          "halo": 1917,
+          "p": [
+            117.43495178222656,
+            -18.076690673828125,
+            -54.600311279296875
+          ]
+        },
+        {
+          "id": "velocity-lookahead",
+          "n": 371,
+          "body": [
+            -216.2865753173828,
+            -5.375421047210693,
+            -43.874267578125
+          ]
+        },
+        {
+          "id": "kinematic-sweep",
+          "n": 367,
+          "body": [
+            171.63525390625,
+            -15.23740005493164,
+            -202.68292236328125
+          ]
+        },
+        {
+          "id": "controller",
+          "move": [
+            1.0969387292861938,
+            1.2317872047424316,
+            -1.5451247692108154
+          ],
+          "hits": 3
+        },
+        {
+          "id": "ray",
+          "hit": [
+            2.4802e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "repeat",
+          "hit": [
+            2.4802e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "shape-cast",
+          "h": 1.9632e-319,
+          "t": 1.994091272354126
+        },
+        {
+          "id": "shape-point-rays",
+          "overlaps": [
+            2.29434e-319,
+            2.29464e-319
+          ],
+          "touches": [
+            2.29434e-319,
+            2.29464e-319
+          ],
+          "allRays": [
+            [
+              2.29434e-319,
+              2.156583786010742
+            ],
+            [
+              2.29464e-319,
+              2.1544246673583984
+            ]
+          ]
+        },
+        {
+          "id": "direct-handle",
+          "h": 1.3374e-320
+        },
+        {
+          "id": "lift-0-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-2",
+          "hit": null
+        },
+        {
+          "id": "lift-2-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-0",
+          "hit": null
+        },
+        {
+          "id": "enumerate",
+          "n": 52211
+        }
+      ],
+      "mountMs": 330.6161000000002,
+      "armMs": 34.13469999999961
+    }
+  }
+}
