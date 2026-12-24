@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "scope": "09 to 17, precise UTF-8 changes only",
+  "basis": "d1cd1a4bb993e0c74301e7ceb573c1f02fd568c4",
+  "hash": "SHA-256",
+  "patch": "6dd612d44b8580df185cb41f039de35430a8fe7e974be875fe8a091a6027e37a",
+  "patchBytes": 62077,
+  "files": {
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "f11f5c7d75c7a4c42d581b2cab9e97bb838014023213f01a2d14bca196d0c454",
+      "after": "c25f5818c0b76e302455cc175fa25ce7a7f99dd698731ae40967066919616e8e"
+    },
+    "tests/m02-r20-landing.local.mjs": {
+      "before": null,
+      "after": "417d46119bf1c49ec7428fdc60d52bf17fb626bd95a7eb6a2f6234bc8065960c"
+    },
+    "src/cartography/m02-world-ride.ts": {
+      "before": "3513c9f0d3e6a1dfd3a71821f5a2802b7cc52b70329b8860ecadbb7850a746b0",
+      "after": "1695e4b6a21340d8b39bbc06b1f9138d7b4a41d9f9247c4e999ebda111ef0bae"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "403b0787790596a9a635f9cffcaa8923a60d190bf2706819613e0701943ecf96",
+      "after": "d5261c64c3ac6edebe95d21044fed43b428315e560e140b21e74149e7d59727a"
+    },
+    "tests/m02-r20-landing-build.local.mjs": {
+      "before": null,
+      "after": "1d529078e63c19f1855a79af712d0b46ea370806a5d65ac517a7c086478f8e8c"
+    },
+    "tests/m02-r20-wayside.local.mjs": {
+      "before": null,
+      "after": "308efc98932972adf67d1833b31cdd20c8235fdd212c48a92579b76f8de2308f"
+    },
+    "src/cartography/m02-wayside-step.ts": {
+      "before": null,
+      "after": "d50002e2c97ac52e3439eb734c441218353107a26cf10905f100cfabd42de2f5"
+    },
+    "tests/m02-r20-summon-native.local.mjs": {
+      "before": "c02a00bb3c833a9bc5ee7cf6d01c0c92f19c1aa401cd263efd77122ab8d0172d",
+      "after": "e79ee3f9e8b7598e40494bcddb64b59460f634950b391670f5b49048a0cf8578"
+    },
+    "tests/m02-r20-yard-safety.local.mjs": {
+      "before": null,
+      "after": "b88aa736eb91bf0a080885bd4ccdfd77dbb64e952081ca27d20ae68fc395aa9c"
+    },
+    "src/cartography/m02-unified-yard.local.ts": {
+      "before": "57a0ff2ae8037048fe10c5665e770bfcbfeda6ad9e68cbdc33aacf0fa0a2deb0",
+      "after": "da2b5f9ea1399e09a18a8c4e1cd3cace6788a0325232addf169d153bfbccba46"
+    },
+    "tests/m02-r20-summon-edge.local.mjs": {
+      "before": "4749612207fe51cdcf51dffe1ac8fbaed78f66bdd1b9067ceca6cecd36c603e9",
+      "after": "a63e00c9452aa88574bb5bb44eae4bac991a67717ceaabb9ecfc7735e5505b53"
+    },
+    "tests/m02-r20-boarding-parity.local.mjs": {
+      "before": null,
+      "after": "a891bf91624ee0e770a82baf069d0efb0e62da63cfe436bda5245f6c978f27c0"
+    },
+    "tests/m02-r20-landing-survey.local.mjs": {
+      "before": null,
+      "after": "fd1a56104975b22dc8a6c8ef41d01536033eeebabb767fa3084a713a0db69660"
+    }
+  },
+  "series": [
+    {
+      "path": "01-r20-yard.patch",
+      "sha256": "c1736efbfa9f8f2ee20a4ddd21b6961d66174c08052d381f2cba261b9305143f"
+    },
+    {
+      "path": "02-wheel.patch",
+      "sha256": "209ec3aa110f307c0f575cb39665ec96d4f68147a83a0fbc60b15155529efbd8"
+    },
+    {
+      "path": "03-edge.patch",
+      "sha256": "fdb9d8d137bbf7cc0855181c01f10e4b98145b012377ee3dc18ef7101a405ecc"
+    },
+    {
+      "path": "04.patch",
+      "sha256": "de975cb7077a521006b28a8ffbd99180d7f78fc3b83454713332f6d4e8c32ca0"
+    },
+    {
+      "path": "05.patch",
+      "sha256": "29eab0c65dec72752c5ed8a526cc2b2036ea081785421e0f6d8b7b264f8716ba"
+    },
+    {
+      "path": "06.patch",
+      "sha256": "ac3368afb9184231d4f389efbb0219dcd64b0b0cf4b3d22e594bb7dc8142a114"
+    },
+    {
+      "path": "07.patch",
+      "sha256": "f6fb890344c89b3c91939320547135526e96bfaabbb39387b3a34d03abc5fc94"
+    },
+    {
+      "path": "08.patch",
+      "sha256": "592d8f353e92e32572e931baf7ffdff19ea3e1c94e7fb69e4c7d481cbde5507b"
+    },
+    {
+      "path": "09.patch",
+      "sha256": "b0ee9bb65f8df843bf68a4d669111be04c0683d05aa46ab42cf3e17ba1d5f1aa"
+    },
+    {
+      "path": "10.patch",
+      "sha256": "736667e0ca51eaf98ee0dbfdd2ab2ac390506ccb15ae7477dde140b382ab7fcb"
+    },
+    {
+      "path": "11.patch",
+      "sha256": "cf5398ca421b1be84f7f56e2bb0add5b22e9672afe674f85fbba5d51369a0bf9"
+    },
+    {
+      "path": "12.patch",
+      "sha256": "2f0028cc951d7eaf74e5b7270885816baf8f7bea1a69fe92873be3a5d516e971"
+    },
+    {
+      "path": "13.patch",
+      "sha256": "0f2dc84d0ca4ce4e6a8b71c1679af62b22c9fb4c1bb95b6fc1c5d9b03cfc6c4b"
+    },
+    {
+      "path": "14.patch",
+      "sha256": "8138e62a945208ec3932d7e66aef4588e227a3c87d3723a1bd341cf3f7205e1e"
+    },
+    {
+      "path": "15.patch",
+      "sha256": "9b4d6bf31b3ec0ab2ddb7113111fe9cb09ca631119a1769b32c629dcd6df5c86"
+    },
+    {
+      "path": "16.patch",
+      "sha256": "c3ab19f66c57f03420ceae8f8596f59d62c281374dd0dae8b5e374ce50a3e286"
+    },
+    {
+      "path": "17.patch",
+      "sha256": "9830139b9f325d092f7482586cb3fe14f56957dfd8d3ffdeff34e21840806de5"
+    }
+  ],
+  "stagePaths": 21,
+  "checkedApplyOperations": 40,
+  "seriesForwardReverse": true,
+  "threeCombinedPatchesForwardReverse": true,
+  "originalBaselineFiles": 803,
+  "unchangedRootPins": 12,
+  "untouchedPreviewChunks": 3,
+  "priorReportPreserved": true,
+  "reviewedOriginalPatch": "bc124ad03e53d05a1c6574a0ae166dd169128a6c7feefcf1958551a4fe92929a",
+  "reviewedSpeedPatch": "a13b727e89078a42c9f1e72539f32696c73e73230d225302e13c7cbe13f04399",
+  "newRailMetres": 0,
+  "browser": "NOT RUN",
+  "android": "NOT RUN",
+  "performance": "NOT RUN"
+}

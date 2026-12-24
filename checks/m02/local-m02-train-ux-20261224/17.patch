@@ -1,0 +1,126 @@
+diff --git a/tests/m02-r20-speed-entry.local.mjs b/tests/m02-r20-speed-entry.local.mjs
+index 3cca085fdfdec95d274550fe322bfa6b233fe4cd..f26a12f907bfc1512c6f32ed7292d6b8630b7ba1 100644
+--- a/tests/m02-r20-speed-entry.local.mjs
++++ b/tests/m02-r20-speed-entry.local.mjs
+@@ -9,11 +9,12 @@ import {pathToFileURL} from "node:url";
+ import * as T from "three";
+ import {verify} from "./m02-r20-summon-build.local.mjs";
+ const [root,mode]=process.argv.slice(2);
+-const waysideMode=mode==="--wayside"||mode==="--wayside-before";
++const surveyMode=mode==="--landing-survey";
++const waysideMode=surveyMode||mode==="--wayside"||mode==="--wayside-before";
+ const landingMode=waysideMode||mode==="--landing-before"||mode==="--landing";
+ const shaftMode=mode==="--shaft",coachMode=mode==="--coach"||mode==="--coach-loss";
+ assert(landingMode||[undefined,"--shaft","--coach","--coach-loss"].includes(mode));
+-assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing|--wayside-before|--wayside]");
++assert(root,"Usage: node tests/m02-r20-speed-entry.local.mjs WEB [--shaft|--coach|--coach-loss|--landing-before|--landing|--wayside-before|--wayside|--landing-survey]");
+ const web=resolve(root),{receipt,probe}=verify(web),enabled=receipt.source.riderSpeed.enabled;
+ assert(probe.enabled&&receipt.source.riderSpeed.bundleChecked);
+ const dir=join(web,"assets"),files=readdirSync(dir);
+@@ -28,6 +29,14 @@ const yardURL=coachMode?one("m02-unified-yard."):null;
+ let omitted=0,exposed=0;
+ const hook=registerHooks({load(url,context,next){
+  const r=next(url,context);
++ if(surveyMode&&url===dual){
++   const src=Buffer.from(r.source).toString("utf8");
++   const anchor=src.indexOf("原车旁"),exit=src.indexOf("正在制动 · 停稳后再点下车");
++   const steps=[...src.slice(0,anchor).matchAll(/function ([\w$]+)\([\w$,]+\)\{const\{world:[\w$]+,capsule:[\w$]+\}=/g)];
++   const frame=src.slice(exit-175,exit).match(/\.find\(([\w$]+)\([\w$]+\.at\(1\)\),[\w$]+\.view\(\)\.s\)/);
++   assert(anchor>0&&exit>0&&steps.length===1&&frame,"Unrecognized compiled landing functions");
++   return {...r,source:src+"\nexport {"+steps[0][1]+" as surveySteps,"+frame[1]+" as surveyFrame};"};
++ }
+  if(url!==main&&url!==jade&&url!==yardURL)return r;
+  const code=Buffer.from(r.source).toString("utf8");
+  if(url===yardURL){
+@@ -197,7 +206,12 @@ function controls(service,h){
+  }
+  return {panel,action,slider,advance,up,down,choose,dests,record,set,text,states,refresh};
+ }
+-if(waysideMode){
++if(surveyMode){
++ const {Physics,meadow}=await import(main),{mountHeads}=await import(jade);
++ const {surveySteps,surveyFrame}=await import(dual);
++ const {surveyLandings}=await import("./m02-r20-landing-survey.local.mjs");
++ await surveyLandings({receipt,probe,Physics,meadow,openLake,mountHeads,makeHost,example,R,surveySteps,surveyFrame});
++}else if(waysideMode){
+  const {Physics,meadow}=await import(main),{mountHeads}=await import(jade);
+  const {waysideRegression}=await import("./m02-r20-wayside.local.mjs");
+  await waysideRegression({mode,receipt,probe,Physics,meadow,openLake,mountHeads,makeHost,example,controls,R,omitted});
+diff --git a/tests/m02-r20-landing-survey.local.mjs b/tests/m02-r20-landing-survey.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3a595e30015ce1906928d27a0d670aabeaa9666
+--- /dev/null
++++ b/tests/m02-r20-landing-survey.local.mjs
+@@ -0,0 +1,72 @@
++// Read the actual compiled clearance predicate at fixed intervals. The train
++// and character stay at the original home. Streaming is confined to this test.
++import assert from "node:assert/strict";
++
++export async function surveyLandings({receipt,probe,Physics,meadow,openLake,mountHeads,makeHost,example,R,surveySteps,surveyFrame}){
++ const start=example("silver-foothills").construction.stop,phys=new Physics(),world=phys.world;
++ const host=makeHost(start.platform.center,phys);
++ let infra,lane,heads,shell;
++ host.intertieCapture=(i,line,parts,body)=>{
++   assert(!infra);infra=i;lane=line.routes.main;shell=body;heads=mountHeads(world,line,parts);
++ };
++ meadow(host.scene);
++ const rail=await openLake(host,false);
++ phys.finishSeatedRail(host.game.p);world.updateSceneQueries();rail.draw(1);rail.restoreHero();
++ const stock=rail.map().dynamic.vehicles[0],actor=host.game.p.clone(),initial=rail.state(),body=shell.translation();
++ const floors=new Map([...infra.floors].map(([id,set])=>[id,new Set([...set].map(c=>c.handle))]));
++ const steps=surveySteps(phys,infra.platforms,floors,()=>10.35);
++ const route=[...infra.platforms].sort((a,b)=>a.sM-b.sM);
++ assert.equal(route.length,4);assert.equal(stock.id,"m02.north-ring.cart");assert.equal(initial.s,route[0].sM);
++ const groups=[],counts={platform:0,terrain:0,rejected:0,markerSkipped:0};
++ const rays={total:0,missing:0,other:0,knownFloors:0,ground:0,groundWithinStep:0};
++ let nearestGround=null,previous=null,index=0,total=0;
++ const audit=(s,f)=>{
++   const center=f.p.clone().addScaledVector(f.f,-.18).addScaledVector(f.u,.705);
++   for(const side of [-1,1]){
++     const {x,z}=center.clone().addScaledVector(f.right,side*2.02);
++     const y=center.y+1.1;
++     const h=world.castRayAndGetNormal(new R.Ray({x,y,z},{x:0,y:-1,z:0}),8,true,undefined,undefined,undefined,undefined,
++       c=>c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle);
++     rays.total++;
++     if(!h){rays.missing++;continue}
++     const c=h.collider,chunk=phys.chunks.get(Math.floor(x/32)+","+Math.floor(z/32));
++     if(chunk?.[0]?.handle===c.handle){
++       const delta=Math.abs(y-h.timeOfImpact-center.y);rays.ground++;
++       if(delta<=.42)rays.groundWithinStep++;
++       if(!nearestGround||delta<nearestGround.stepM)nearestGround={s,side,stepM:delta,normalY:h.normal.y};
++     }else if([...floors.values()].some(list=>list.has(c.handle)))rays.knownFloors++;
++     else rays.other++;
++   }
++ };
++ for(let n=1;;n++){
++   const s=Number((initial.s+n/10).toFixed(6));if(s>=route.at(-1).sM)break;
++   total++;
++   if(route.some(q=>Math.abs(q.sM-s)<=.04)){counts.markerSkipped++;previous=null;continue}
++   const f=surveyFrame(lane.at(s));phys.stream(f.p);audit(s,f);
++   const stop=steps.find(f,s);
++   if(!stop){counts.rejected++;previous=null;continue}
++   const foot=steps.read(stop);
++   assert(foot&&Math.abs(foot.y-stop.center[1]-.015)<1e-6);
++   assert(Math.abs(stop.deckY-stop.center[1])<=.42&&heads.supports(s));
++   if(stop.id){assert(floors.get(stop.id)?.has(stop.surface.handle));counts.platform++}
++   else counts.terrain++;
++   if(!previous||previous.id!==stop.id||previous.side!==stop.side){
++     previous={id:stop.id,side:stop.side,firstM:s,lastM:s,samples:0,maxStepM:0};groups.push(previous);
++   }
++   previous.lastM=s;previous.samples++;
++   previous.maxStepM=Math.max(previous.maxStepM,Math.abs(stop.deckY-stop.center[1]));
++   index++;
++ }
++ assert.equal(total,counts.platform+counts.terrain+counts.rejected+counts.markerSkipped);
++ assert.equal(rays.total,2*(total-counts.markerSkipped));
++ assert.equal(rays.total,rays.ground+rays.other+rays.knownFloors+rays.missing);
++ assert(index>0&&groups.some(g=>g.id==="m02.north-ring.pine"&&g.firstM<=42.9&&g.lastM>=42.9));
++ phys.stream(actor);assert.deepEqual(rail.state(),initial);assert.deepEqual(rail.map().dynamic.vehicles[0],stock);
++ assert.deepEqual(shell.translation(),body);assert(actor.equals(host.game.p)&&phys.capsule.isEnabled()&&!rail.busy());
++ assert.equal(host.trace.saves,0);
++ console.log(JSON.stringify({status:"PASS_STATIC_SAMPLE",build:receipt.result,entry:probe.entry,vehicle:stock.id,
++   scope:"Static compiled waysideSteps and railFrame with surveyed works, streamed terrain and measured heads. No driving, route grant, transfer sweep or other moving services. Group endpoints describe discrete samples only.",
++   stepM:.1,wetSampleTime:10.35,route:route.map(q=>({id:q.id,s:q.sM})),total,counts,groups,rays,nearestGround,
++   heads:heads.measurements(),actorAndVehicleUnchanged:true,saves:host.trace.saves,browser:"NOT RUN",android:"NOT RUN"},null,2));
++ world.free();
++}

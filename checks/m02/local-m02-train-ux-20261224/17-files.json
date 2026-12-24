@@ -1,0 +1,22 @@
+{
+  "basis": "f15258e77585336e310ab47235a83fee8e6962a1",
+  "algorithm": "SHA-256",
+  "files": {
+    "tests/m02-r20-speed-entry.local.mjs": {
+      "before": "9e25adfa1bf8e83c503bd1a8c1aa07299ee585b0f5d7c1712ba87ffb188b2174",
+      "after": "c25f5818c0b76e302455cc175fa25ce7a7f99dd698731ae40967066919616e8e"
+    },
+    "tests/m02-r20-landing-survey.local.mjs": {
+      "before": null,
+      "after": "fd1a56104975b22dc8a6c8ef41d01536033eeebabb767fa3084a713a0db69660"
+    }
+  },
+  "patch": "9830139b9f325d092f7482586cb3fe14f56957dfd8d3ffdeff34e21840806de5",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "f15258e77585336e310ab47235a83fee8e6962a1",
+  "trial": {
+    "files": 93,
+    "bytes": 27961517,
+    "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+  }
+}
