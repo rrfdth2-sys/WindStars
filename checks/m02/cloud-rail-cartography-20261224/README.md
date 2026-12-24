@@ -5,6 +5,8 @@
 
 [原地图与导航接口审查](MAP-AUDIT.md) · 五层地图、三服务、11 个原始站标。地表按注册线扣重后显示 825.749642 m。矿脉层井车默认视窗遮挡已复现，定位后显示。
 
+[离线只读分层图](navigation/preview.html) · [操作与接口](navigation/README.md) · [四幅预览](navigation/sample.png) · [复验数据](data/navigation-check.json)。下载 HTML 后在本地打开，点“开启只读图”。默认关闭，工程层另开。未接入正式地图。
+
 ## 图册
 
 [下载 12 页矢量 PDF](output/pdf/M02-R8-rail-atlas.pdf) · 内含中文书签、可检索桩号和来源。下表各张均可单独打开 SVG。
@@ -56,7 +58,7 @@
 
 ## 数据与复核
 
-- [工程节点、边、设备和里程](data/survey.json)、[独立构建](data/comparisons.json)、[输入散列](data/source-hashes.json)、[公开 Git 对象](data/references.json)。公开目录只含派生测量结果及程序，未附原始工程、模型、贴图、网格、角色或存档。
+- [工程节点、边、设备和里程](data/survey.json)、[独立构建](data/comparisons.json)、[输入散列](data/source-hashes.json)、[锁定 Git 对象](data/references.json)。此目录只含派生测量结果及程序，未附原始工程、模型、贴图、网格、角色或存档。
 - `surface.json`、`below.json` 以边 ID 索引，`independent.json` 单独存放历史几何。每四个整数表示 Δs、ΔX、ΔY、ΔZ，分段首点相对零，单位 0.1 mm。以原线最大 0.75 m 间距自适应细分，七个段内点控制细分，再对量化结果每段十一点独立比对。全部数据含对照共 9,382 点、102,092 次复核，最大抽样残差 0.749 mm。精度描述只针对数学中心线。坡度与转角半径采用 ≤0.02 m 采样，半径取相邻切线夹角与对应弦长，指标是离散估计。
 - Node 24。只校验已发布数据可执行 `node --test tests/geometry.test.mjs`。完整复算需具备授权的原始恢复目录，以及具有 [锁定对象](data/references.json) 的本地 Git 仓库。执行 `node tools/derive.mjs "$RECOVERY" "$LOCAL_GIT"` 逐一比较派生文件的 SHA-256，明确追加 `--write` 才会在此目录重建。也可传由锁定对象挑选字段的 JSON，以每项的 `keys` 顺序及 `subsetSHA256` 验证。
 - 输入约定为 `$RECOVERY/review/source-c03-region-r8-yard-occupancy`，同级恢复根目录含 `c03-composite-r8-on`、清单回执、`c03-composite-r8-shaft` 和 `c03-composite-r8-seated-reload`。复用原项目锁定的 esbuild、TypeScript、Three.js。脚本在内存编译线路、区域及 Forge 工法，从两个宿主中仅抽取纯构造函数。未启动游戏、修改地图、重存用户数据或签发任何包。

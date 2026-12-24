@@ -1,0 +1,327 @@
+/* The caller owns a new panel. No unscoped selector, no remote resources. */
+.m02-locator {
+  --m-ink: #163548;
+  --m-teal: #00786f;
+  --m-mute: #4d6873;
+  color: var(--m-ink);
+  background: #fff;
+  border: 1px solid #b9d2d2;
+  border-radius: 22px;
+  padding: 22px;
+  font:
+    15px/1.5 'Noto Sans CJK SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  max-width: 1010px;
+  margin: auto;
+  text-align: left;
+  isolation: isolate;
+}
+.m02-locator,
+.m02-locator * {
+  box-sizing: border-box;
+}
+.m02-locator [hidden] {
+  display: none !important;
+}
+.m02-locator button,
+.m02-locator select,
+.m02-locator input {
+  min-height: 44px;
+  border: 1px solid #bed1cf;
+  color: var(--m-ink);
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font: inherit;
+}
+.m02-locator button {
+  cursor: pointer;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.m02-locator button:hover {
+  background: #eef8f5;
+}
+.m02-locator button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.m02-locator button:focus-visible,
+.m02-locator canvas:focus-visible,
+.m02-locator input:focus-visible,
+.m02-locator select:focus-visible {
+  outline: 3px solid #c86c20;
+  outline-offset: 2px;
+}
+.m02-locator .m02-top,
+.m02-locator .m02-actions,
+.m02-locator .m02-keys,
+.m02-locator .m02-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.m02-locator .m02-top {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.m02-locator .m02-top small {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--m-teal);
+  font-weight: 700;
+}
+.m02-locator .m02-top h2 {
+  font-size: 28px;
+  margin: 1px 0;
+  letter-spacing: 0.03em;
+}
+.m02-locator .m02-tag,
+.m02-locator .m02-count,
+.m02-locator .m02-caption,
+.m02-locator footer {
+  font-size: 14px;
+  color: var(--m-mute);
+}
+.m02-locator .m02-tag {
+  background: #edf5f3;
+  border-radius: 9px;
+  padding: 7px 11px;
+}
+.m02-locator .m02-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.m02-locator .m02-levels button {
+  padding: 7px 3px;
+  white-space: normal;
+}
+.m02-locator .m02-levels button[aria-pressed='true'] {
+  background: var(--m-ink);
+  border-color: var(--m-ink);
+  color: white;
+}
+.m02-locator .m02-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+  gap: 18px;
+}
+.m02-locator .m02-map,
+.m02-locator .m02-side {
+  min-width: 0;
+}
+.m02-locator .m02-holder {
+  position: relative;
+}
+.m02-locator canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border: 1px solid #d6e2dd;
+  border-radius: 15px;
+}
+.m02-locator canvas:active {
+  cursor: grabbing;
+}
+.m02-locator .m02-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.m02-locator .m02-zoom span {
+  color: var(--m-mute);
+  margin-right: auto;
+  font-size: 13px;
+}
+.m02-locator .m02-zoom button {
+  min-width: 44px;
+  padding: 5px 10px;
+  background: #fffffff5;
+  box-shadow: 0 2px 7px #18344810;
+}
+.m02-locator .m02-keys {
+  font-size: 14px;
+  gap: 8px 17px;
+  margin-top: 10px;
+}
+.m02-locator .m02-key:before {
+  content: '';
+  display: inline-block;
+  width: 21px;
+  height: 4px;
+  vertical-align: middle;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+.m02-locator .m02-c0:before {
+  background: #007971;
+}
+.m02-locator .m02-c1:before {
+  background: #1b58a8;
+}
+.m02-locator .m02-c2:before {
+  background: #b45417;
+}
+.m02-locator .m02-toggle {
+  margin-left: auto;
+}
+.m02-locator .m02-toggle:before {
+  display: inline-block;
+  content: '';
+  width: 14px;
+  border-top: 2px dashed #7852a0;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.m02-locator .m02-toggle[aria-pressed='true'] {
+  color: white;
+  background: #624185;
+  border-color: #624185;
+}
+.m02-locator .m02-toggle[aria-pressed='true']:before {
+  border-color: white;
+}
+.m02-locator .m02-caption {
+  margin: 7px 0 0;
+}
+.m02-locator .m02-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m02-locator .m02-actions button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.m02-locator .m02-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: #eef6f6;
+}
+.m02-locator .m02-card h3 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+.m02-locator .m02-card p {
+  font-size: 14px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.m02-locator .m02-card .m02-distance {
+  font-weight: 600;
+  color: var(--m-teal);
+  margin-bottom: 13px;
+}
+.m02-locator .m02-search,
+.m02-locator .m02-code {
+  font-size: 14px;
+  color: var(--m-mute);
+}
+.m02-locator .m02-search select {
+  flex: 1;
+  min-width: 140px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.m02-locator .m02-filter {
+  width: 100%;
+}
+.m02-locator .m02-count {
+  margin: 0;
+}
+.m02-locator .m02-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 250px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}
+.m02-locator .m02-row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  text-align: left;
+  align-items: center;
+  border-color: transparent;
+  border-bottom-color: #dfebea;
+  border-radius: 7px;
+  font-size: 15px;
+  padding: 6px 9px;
+}
+.m02-locator .m02-row small {
+  font-size: 13px;
+  color: var(--m-mute);
+}
+.m02-locator .m02-row[data-readonly='true'] small {
+  color: #90451a;
+}
+.m02-locator .m02-row[aria-pressed='true'] {
+  color: #005b53;
+  border-color: var(--m-teal);
+  background: #eaf8f5;
+}
+.m02-locator footer {
+  margin-top: 16px;
+  border-top: 1px solid #d8e6e3;
+  padding-top: 12px;
+}
+@media (max-width: 775px) {
+  .m02-locator {
+    padding: 12px;
+    border-radius: 15px;
+  }
+  .m02-locator .m02-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .m02-locator .m02-levels {
+    gap: 3px;
+  }
+  .m02-locator .m02-levels button {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .m02-locator .m02-top h2 {
+    font-size: 24px;
+  }
+  .m02-locator .m02-tag {
+    font-size: 13px;
+  }
+  .m02-locator .m02-keys {
+    gap: 6px 12px;
+  }
+  .m02-locator .m02-rows {
+    max-height: 288px;
+  }
+}
+@media (max-width: 440px) {
+  .m02-locator .m02-levels button {
+    white-space: pre-line;
+  }
+  .m02-locator .m02-zoom {
+    margin-top: 6px;
+  }
+  .m02-locator .m02-keys {
+    margin-top: 4px;
+  }
+  .m02-locator .m02-zoom span {
+    max-width: 6em;
+    line-height: 1.4;
+  }
+  .m02-locator .m02-toggle {
+    margin-left: 0;
+  }
+}
