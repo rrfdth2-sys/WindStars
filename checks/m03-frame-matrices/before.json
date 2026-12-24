@@ -1,0 +1,83 @@
+{
+  "ledger": "299805f18ea04cc69a81a95b7d1e34da1a7baf40",
+  "mirrorEnabled": false,
+  "revision": "5c06ce22cfc652ad7afcfe46483022dbfa714515",
+  "p014": "7ee4e106d897eaca7d7da8b48dea2b1641c50a6f",
+  "priorPatch": "0828c8f35a35bd7f9e441269c61b3b0b1d2cf0ec4604d1f9acb2532e983c8e81",
+  "files": {
+    "src/sky.ts": "4b4aab74586bf083159450a168c5635e299c6121a5e0722d27eec441768c6165",
+    "src/main.ts": "df630ec53a543620e4af75a38df41029abdc441815bf7ae0b60c0196d7749333",
+    "src/world/m03-static-submit.local.ts": "1c113ea19fb7d4b311b26d0aded58a332ecf99ac9920ff9d8bc62e063f445166",
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/world/yard-samples.ts": "0b630292a3c72426c7a748d23fc42a55b607e1c5391a45d43307122c42125ec4"
+  },
+  "sourceFiles": 810,
+  "sourceDigest": "893dde69380c6749ff8ca8223a2f7234ea5d1c4d7d6d22288fe4844a5121d7ac",
+  "originalBuild": {
+    "files": 93,
+    "bytes": 27973760,
+    "sha256": "399f9b6b70276bd748b0e438ca5bd2e9237668d4aea0e4a3d39d041a8d6ee625"
+  },
+  "q1": {
+    "counts": {
+      "reflection": {
+        "calls": 4280,
+        "tri": 2188349
+      },
+      "shadow": {
+        "calls": 163,
+        "tri": 519081
+      },
+      "main": {
+        "calls": 2192,
+        "tri": 2558618
+      }
+    },
+    "top": [
+      [
+        "reflection/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry",
+        {
+          "calls": 2614,
+          "tri": 41520
+        }
+      ],
+      [
+        "reflection/m02.ridge-tide / MeshLambertMaterial / BoxGeometry",
+        {
+          "calls": 399,
+          "tri": 121404
+        }
+      ],
+      [
+        "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry",
+        {
+          "calls": 399,
+          "tri": 121404
+        }
+      ],
+      [
+        "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry",
+        {
+          "calls": 301,
+          "tri": 13764
+        }
+      ]
+    ],
+    "camera": [
+      -0.00010586706775939096,
+      20.475389000946727,
+      121.2081680855576
+    ],
+    "quaternion": [
+      -0.05746832034166356,
+      0,
+      0,
+      0.9983473304201839
+    ]
+  },
+  "three": "0.180.0",
+  "dependencies": {
+    "node_modules/three/src/renderers/WebGLRenderer.js": "35cea4871231c3fddc3517dcd03fc876bdb8f9e73f1a77042b35e3de0498c4cd",
+    "node_modules/three/src/core/Object3D.js": "cfed8e6018386737493550ffc71df046538d687843c0ff5a3206eaa5994b07f1"
+  }
+}
