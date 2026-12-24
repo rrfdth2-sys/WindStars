@@ -136,3 +136,28 @@ node tests/m04-a-sight.mjs "$RECOVERY" "$RAILS" "$OUT/pair" "$BEFORE"
 ```
 
 首区起步机位在低画质 28 米裁剪范围之外。该机位通向两块岩石中心的静态射线均未以目标岩体为首个命中。保留原机位作远景对照，近入口机位单独复测。
+
+## 双区整合交付
+
+**PASS**　[已生成的纯数据方案](receipts/pair/habitat.plan.json) 含 219 行植株变换、地面颜色、旧树岩锚点和区域边界。文件 56,771 字节，无网格或贴图。直接复用即可，无需重新跑 Forge。必须与 [原生回执](receipts/pair/native.json) 一起保留。方案文件的 SHA-256 为 `94d8e3b8997e40048eb2f41f69d2d10fd5a8765c9895df1d491c408af5b12800`，解析后对象摘要为 `cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54`。
+
+**最小运行部分**　[渲染模块](../../src/cartography/m04-a-surface.ts) 和上述方案。按 [现有接入代码](../../tools/m04-a/overlay.mjs) 在 paintWorld 之后调用一次 `mountHabitat(scene, assets.scenery.scene, plan)`，在原 `lod(camera, quality, underground)` 后调用返回对象的 `update(camera, quality, underground)`。只在独立候选显式引入。原地图默认关闭。运行时 `setVisual(false)` 恢复原色、旧材质并移除新增可见批次，`dispose()` 释放本专项持有的实例资源。没有物理开关。后续宿主由综合预览负责人核对接口，不移植或覆盖其他专项的 Vite 配置。
+
+**已验证的 R8 构建**　按前文准备私有副本并执行一次 attach。PAIR 指向本分支的 checks/m04-a/receipts/pair。下列第二条开启本专项，第三条仅用于隔离采集。正式构建入口不受影响。
+
+```sh
+node tools/m04-a/build.mjs "$RECOVERY" "$OUT/off"
+node tools/m04-a/build.mjs "$RECOVERY" "$OUT/on" on "$PAIR/habitat.plan.json"
+node tools/m04-a/build.mjs "$RECOVERY" "$OUT/compare" compare "$PAIR/habitat.plan.json"
+```
+
+[三份清单与采集入口](receipts/pair/comparison.json) 和 [实际资源比对](receipts/pair/web.json) 确认关闭版与原 R8 的 95 文件相同。开启后增加 61,082 字节。专用对照版含采集接口。另两份无该接口。[GLES](receipts/pair/shader.json) 实测双区 10 组程序均编译链接成功。
+
+**本地编辑用工程**　[Blender 回读](receipts/pair/blender.json) 证明 4.3.2 单线程后台重开后，219 株、原树岩和选区坡面共 242 个网格部件、13 份链接网格与 14 个机位的变换通过，最大矩阵元素误差 2.39 × 10⁻⁷。选区使用源贴图采样和实例色作工作色板。游戏着色、天气和交互留在 R8。工程和中间文件只留在本地，禁止加入补丁。仅在需要复建工程时使用以下命令。
+
+```sh
+node tools/m04-a/study.mjs "$RECOVERY" "$RAILS" "$PAIR/habitat.plan.json" "$BEFORE" "$OUT/selection.private.json"
+blender --background --factory-startup --disable-autoexec --threads 1 --python-exit-code 1 --python tools/m04-a/study.py -- "$OUT/selection.private.json" "$OUT/Meadow.blend" "$OUT/blender.json"
+```
+
+**HOLD**　重浏览器由云根协调。**NOT RUN**　Chromium 原始同机位截图、全渲染通道 DrawCall / 三角面、帧隔、安卓、签发及其他综合宿主。原有机位之外的两处路口来自原路线测点。对照版 [采集脚本](../../tests/m04-a-frames.mjs) 已做语法检查，尚无浏览器结果。只有在云根分配单一测试槽时，才以 `WS_M04_BROWSER_SLOT=M04-A` 环境调用 `node tests/m04-a-frames.mjs "$OUT/compare" "$PAIR" "$BEFORE" "$CHROMIUM" "$RECOVERY/yard-synthetic-save.json" "$OUT/capture"`。使用全新隔离上下文，静帧和实时采样分开。
