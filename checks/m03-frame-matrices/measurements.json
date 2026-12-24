@@ -1,0 +1,623 @@
+{
+  "base": "5c06ce22cfc652ad7afcfe46483022dbfa714515",
+  "patch": "47add88b8e51099dee70979066b0df17ee8e716dd53e0b260b4eec7843db999d",
+  "raw": "7aa66f157144bb2fc14abab77772d783e528b6baf1a3221e9b153d763d6c5963",
+  "script": "a34d733d15ef07e24cdd2a685fcc0b0a39e1c7d80d1b5583a7ad52d1fd7d5892",
+  "fixture": "e4bbb479a1f8d026c336c29206cab53f242ab322a597776ac947ddb979a4cf78",
+  "bench": "860da2553d12a12d1b29637ca3de9b3e33aff62957f3d6e7c45f920859e04677",
+  "scope": "One isolated Q1 meadow WebGL2 frame. Synthetic v2, exact same step. Replays exclude game loop, simulation and presentation. No FPS inference.",
+  "timing": "Milliseconds. CPU wall clock for both passes. One pixel synchronous read outside CPU measurement. GPU EXT_disjoint_timer_query_webgl2 where valid. Paired deltas ON minus OFF. Nearest-rank percentiles.",
+  "browser": "159.0.4402.78",
+  "device": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "entry": "paired/meadow/1",
+  "source": {
+    "files": 93,
+    "bytes": 27992808,
+    "sha256": "26ce7c0ac25c8debc85b1045c68013143a213dd4a3f8d79702d3fe0295eeb665"
+  },
+  "bootMs": 27035,
+  "errors": 0,
+  "blocked": 0,
+  "warnings": 1,
+  "initializationDeprecations": 1,
+  "step": 31,
+  "camera": [
+    -0.00010586706775939096,
+    20.475389000946727,
+    121.2081680855576
+  ],
+  "rotation": [
+    -0.05746832034166356,
+    0,
+    0,
+    0.9983473304201839
+  ],
+  "passes": {
+    "reflection": {
+      "calls": 4280,
+      "tri": 2188349
+    },
+    "shadow": {
+      "calls": 163,
+      "tri": 519081
+    },
+    "main": {
+      "calls": 2192,
+      "tri": 2558618
+    }
+  },
+  "visibility": [
+    [
+      "reflection",
+      true
+    ],
+    [
+      "shadow",
+      true
+    ],
+    [
+      "main",
+      true
+    ]
+  ],
+  "repeat": {
+    "pixels": 319200,
+    "different": 0,
+    "over8": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "unpooled": {
+    "pixels": 319200,
+    "different": 0,
+    "over8": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "segments": 1182,
+  "colliders": 66225,
+  "bodies": 1414,
+  "hashes": {
+    "handles": "c77dec14d94a1616bdd8b61d851ab5d1a94b608d09bb2b669cc91665ba76519e",
+    "statics": "69516813a61631d0e29640df919c8af1bf639d69073e1332cdd872ae8232b55b",
+    "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+    "probeHash": "55b8dfc170ec0b7709a21e463f3d8d46a24f356dc047476a02a9e39f31f604f5"
+  },
+  "probes": 81,
+  "buffers": [
+    true,
+    true
+  ],
+  "keys": 8,
+  "owners": 3,
+  "paired": {
+    "offCount": 2,
+    "onCount": 1,
+    "between": {
+      "nodes": 18015,
+      "changed": 1,
+      "exceptDome": 0
+    },
+    "equal": {
+      "nodes": 18015,
+      "changed": 0,
+      "exceptDome": 0
+    },
+    "viewport": [
+      760,
+      420
+    ],
+    "target": [
+      512,
+      320
+    ],
+    "front": {
+      "control": {
+        "calls": 6635,
+        "tri": 5266048
+      },
+      "candidate": {
+        "calls": 6635,
+        "tri": 5266048
+      },
+      "image": {
+        "pixels": 319200,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      },
+      "reflection": {
+        "pixels": 163840,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      }
+    },
+    "real": {
+      "pixels": 319200,
+      "different": 0,
+      "over8": 0,
+      "max": 0,
+      "mae": 0
+    },
+    "realReflection": {
+      "pixels": 163840,
+      "different": 0,
+      "over8": 0,
+      "max": 0,
+      "mae": 0
+    },
+    "warmup": 4,
+    "rows": [
+      {
+        "block": 0,
+        "enabled": false,
+        "cpu": 58.400000005960464,
+        "throughReadback": 59.1000000089407,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 0,
+        "enabled": true,
+        "cpu": 56.70000000298023,
+        "throughReadback": 57.900000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 0,
+        "enabled": true,
+        "cpu": 66.70000000298023,
+        "throughReadback": 67.59999999403954,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 0,
+        "enabled": false,
+        "cpu": 58.6000000089407,
+        "throughReadback": 59.5,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 1,
+        "enabled": true,
+        "cpu": 55.29999999701977,
+        "throughReadback": 55.900000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 1,
+        "enabled": false,
+        "cpu": 57.79999999701977,
+        "throughReadback": 58.599999994039536,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 1,
+        "enabled": false,
+        "cpu": 73.8999999910593,
+        "throughReadback": 75.19999998807907,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 1,
+        "enabled": true,
+        "cpu": 67.3999999910593,
+        "throughReadback": 68.59999999403954,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 2,
+        "enabled": false,
+        "cpu": 65.29999999701977,
+        "throughReadback": 66.19999998807907,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 2,
+        "enabled": true,
+        "cpu": 50.30000001192093,
+        "throughReadback": 51.1000000089407,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 2,
+        "enabled": true,
+        "cpu": 58.20000000298023,
+        "throughReadback": 59.20000000298023,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 2,
+        "enabled": false,
+        "cpu": 70,
+        "throughReadback": 70.90000000596046,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 3,
+        "enabled": true,
+        "cpu": 68.79999999701977,
+        "throughReadback": 70.19999998807907,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 3,
+        "enabled": false,
+        "cpu": 78.80000001192093,
+        "throughReadback": 79.70000000298023,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 3,
+        "enabled": false,
+        "cpu": 81.5,
+        "throughReadback": 82.29999999701977,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 3,
+        "enabled": true,
+        "cpu": 54.3999999910593,
+        "throughReadback": 55.3999999910593,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 4,
+        "enabled": false,
+        "cpu": 62.30000001192093,
+        "throughReadback": 63.20000000298023,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 4,
+        "enabled": true,
+        "cpu": 50.70000000298023,
+        "throughReadback": 51.70000000298023,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 4,
+        "enabled": true,
+        "cpu": 54.79999999701977,
+        "throughReadback": 55.79999999701977,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 4,
+        "enabled": false,
+        "cpu": 54,
+        "throughReadback": 54.70000000298023,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 5,
+        "enabled": true,
+        "cpu": 52.30000001192093,
+        "throughReadback": 53,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 5,
+        "enabled": false,
+        "cpu": 59.70000000298023,
+        "throughReadback": 60.400000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 5,
+        "enabled": false,
+        "cpu": 54.400000005960464,
+        "throughReadback": 55,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 5,
+        "enabled": true,
+        "cpu": 48.79999999701977,
+        "throughReadback": 50.5,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 6,
+        "enabled": false,
+        "cpu": 51.29999999701977,
+        "throughReadback": 52.099999994039536,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 6,
+        "enabled": true,
+        "cpu": 46.900000005960464,
+        "throughReadback": 47.6000000089407,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 6,
+        "enabled": true,
+        "cpu": 48.599999994039536,
+        "throughReadback": 49.3999999910593,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 6,
+        "enabled": false,
+        "cpu": 52.20000000298023,
+        "throughReadback": 53,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 7,
+        "enabled": true,
+        "cpu": 54.900000005960464,
+        "throughReadback": 55.900000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 7,
+        "enabled": false,
+        "cpu": 54,
+        "throughReadback": 54.900000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 7,
+        "enabled": false,
+        "cpu": 60.19999998807907,
+        "throughReadback": 61.19999998807907,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 7,
+        "enabled": true,
+        "cpu": 50.400000005960464,
+        "throughReadback": 51.1000000089407,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 8,
+        "enabled": false,
+        "cpu": 63.70000000298023,
+        "throughReadback": 64.8999999910593,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 8,
+        "enabled": true,
+        "cpu": 54.70000000298023,
+        "throughReadback": 55.5,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 8,
+        "enabled": true,
+        "cpu": 51.400000005960464,
+        "throughReadback": 52.400000005960464,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 8,
+        "enabled": false,
+        "cpu": 60.79999999701977,
+        "throughReadback": 61.599999994039536,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 9,
+        "enabled": true,
+        "cpu": 49,
+        "throughReadback": 49.80000001192093,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 9,
+        "enabled": false,
+        "cpu": 56.099999994039536,
+        "throughReadback": 56.79999999701977,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 9,
+        "enabled": false,
+        "cpu": 55.20000000298023,
+        "throughReadback": 56.099999994039536,
+        "calls": 6635,
+        "tri": 5266048
+      },
+      {
+        "block": 9,
+        "enabled": true,
+        "cpu": 49.20000000298023,
+        "throughReadback": 50,
+        "calls": 6635,
+        "tri": 5266048
+      }
+    ],
+    "turn": {
+      "control": {
+        "calls": 317,
+        "tri": 1757250
+      },
+      "candidate": {
+        "calls": 317,
+        "tri": 1757250
+      },
+      "image": {
+        "pixels": 319200,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      },
+      "reflection": {
+        "pixels": 163840,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      }
+    },
+    "turnChanged": 319192,
+    "back": {
+      "control": {
+        "calls": 6635,
+        "tri": 5266048
+      },
+      "candidate": {
+        "calls": 6635,
+        "tri": 5266048
+      },
+      "image": {
+        "pixels": 319200,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      },
+      "reflection": {
+        "pixels": 163840,
+        "different": 0,
+        "over8": 0,
+        "max": 0,
+        "mae": 0
+      }
+    }
+  },
+  "gpu": {
+    "status": "MEASURED",
+    "ms": [
+      37.37251,
+      38.44686,
+      42.63792,
+      40.44663,
+      37.98099,
+      38.98494,
+      53.48099,
+      33.35288,
+      48.72388,
+      31.46748,
+      36.00679,
+      44.61795,
+      46.45494,
+      51.95436,
+      56.82493,
+      34.30006,
+      35.50653,
+      31.85158,
+      38.31763,
+      36.66441,
+      35.34831,
+      42.80882,
+      35.3529,
+      32.46891,
+      34.06504,
+      29.28948,
+      30.34826,
+      34.0337,
+      34.64482,
+      36.30921,
+      41.38969,
+      29.99397,
+      46.65801,
+      33.18964,
+      32.60566,
+      36.03852,
+      30.85764,
+      35.98387,
+      44.78003,
+      30.72952
+    ]
+  },
+  "summary": {
+    "cpu": {
+      "off": {
+        "n": 20,
+        "p50": 58.6000000089407,
+        "p95": 78.80000001192093
+      },
+      "on": {
+        "n": 20,
+        "p50": 52.30000001192093,
+        "p95": 67.3999999910593
+      },
+      "deltaP50": -6.299999997019768,
+      "deltaP95": -11.400000020861626,
+      "fasterPairs": 17,
+      "fasterBlocks": 9,
+      "meanDelta": -6.934999999403954
+    },
+    "throughReadback": {
+      "off": {
+        "n": 20,
+        "p50": 59.5,
+        "p95": 79.70000000298023
+      },
+      "on": {
+        "n": 20,
+        "p50": 53,
+        "p95": 68.59999999403954
+      },
+      "deltaP50": -6.5,
+      "deltaP95": -11.100000008940697,
+      "fasterPairs": 17,
+      "fasterBlocks": 9,
+      "meanDelta": -6.839999996870756
+    },
+    "gpu": {
+      "off": {
+        "n": 20,
+        "p50": 38.98494,
+        "p95": 53.48099
+      },
+      "on": {
+        "n": 20,
+        "p50": 33.18964,
+        "p95": 42.63792
+      },
+      "deltaP50": -5.795300000000005,
+      "deltaP95": -10.843069999999997,
+      "fasterPairs": 17,
+      "fasterBlocks": 9,
+      "meanDelta": -7.085178999999999
+    }
+  }
+}
