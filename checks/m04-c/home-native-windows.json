@@ -1,0 +1,483 @@
+{
+  "status": "PASS_WEB_SOURCE_NATIVE_PAIR",
+  "lane": "M04-C",
+  "world": "windstars",
+  "layer": "L0",
+  "target": "windows",
+  "stockSource": {
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/main.ts": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+    "studio/forge/rustic-lots.ts": "80556e51b6babac749b8db787144b6ef1ccd3f55c9062f08ba0d4bb4735895a2",
+    "studio/forge/rustic-probe.ts": "b1026fe33adfdfaa8d210e2fef89cd18fbcaf7d7e09c2afc08002bd76b7aa91a",
+    "studio/forge/settlement-trial.ts": "488c5c3c162cd96657090a101baf728d41d45ef266e58f590739ccf6f9f77ddf",
+    "checks/v01-f/e/layout.json": "4dec71b39312455d1710e6d63563123849175258bfd100b27c98183aaffc1859",
+    "studio/forge/rustic-probe.json": "2e2cf1d720dd11fc7f423ebd29bc49ddcaf2d8e80593d8dd53993725114ba0bb",
+    "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59"
+  },
+  "foundationOrder": [
+    "cw-loft",
+    "cw-home"
+  ],
+  "builds": {
+    "stock": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75",
+    "off": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75",
+    "on": "314f7660d9dcaaca0a447d6e5a6e2e68515be0eed66694a775de0a8625cd89cd"
+  },
+  "source": {
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/main.ts": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+    "studio/forge/rustic-probe.ts": "b1026fe33adfdfaa8d210e2fef89cd18fbcaf7d7e09c2afc08002bd76b7aa91a",
+    "studio/forge/rustic-lots.ts": "80556e51b6babac749b8db787144b6ef1ccd3f55c9062f08ba0d4bb4735895a2",
+    "studio/forge/settlement-trial.ts": "0c4ae8bf5b7cf62c0b33b9a79f3c3d460b6ccab00c5c0f84121f6f938b895ae6",
+    "studio/forge/m04-c-cottages.ts": "446d6f9d534528fc38b95c84a0c740d6001019c9d5a11637e5b27920377ab4b4",
+    "studio/forge/m04-c-cottages.json": "fdb69a021b00c0674a8e4e55760f1a0d210f2ceb06a581c4b4b5a984d5a85164",
+    "studio/forge/m04-c-joinery.ts": "166c100c76445048727031f3253dcada0c8b62e9861298a7ce533f30167aadba",
+    "studio/forge/m04-c-facade.ts": "4a0f248aed1569312c3fc7c295d94a3f6941d024e2c00c6bc85fbdba88513f5a",
+    "studio/forge/m04-c-roof.ts": "6a1ce1dd021c8d606709acec89111eff91fa8c0542828c86b9f3d3a7afa8f0e6"
+  },
+  "versions": {
+    "node": "v24.14.0",
+    "three": "180",
+    "rapier": "0.17.3"
+  },
+  "bodiesAndColliders": [
+    7,
+    668
+  ],
+  "afterRelease": [
+    7,
+    533
+  ],
+  "rapierBeforeWalk": "8858c8061bf94dafe36a26bd60e8172c259815e16b8470fe6d71bc238d325e48",
+  "rapierAfterWalk": "8c7a6359c8de3ce8184d73108e1d0dc62b1193e1ac2c959f0aa2ae35fabb8773",
+  "syntheticSaveKeysPreserved": 6,
+  "identicalFixedSteps": 8403,
+  "routes": [
+    {
+      "id": "cw-home",
+      "start": [
+        300.896454,
+        20.932099,
+        121.598717
+      ],
+      "end": [
+        300.928467,
+        20.93213,
+        121.576004
+      ],
+      "ticks": 3649,
+      "distanceM": 88.526288,
+      "returnErrorM": 0.039252,
+      "maxTickM": 0.037857,
+      "walls": 0,
+      "wet": 0,
+      "airTicks": 2,
+      "maxAirGapM": 0.014247,
+      "insideTicks": 72,
+      "swingTicks": 46,
+      "thresholdTicks": 20,
+      "minSideClearanceM": 0.154775,
+      "clearance": {
+        "widthM": 0.91,
+        "heightM": 1.98,
+        "capsuleRadiusM": 0.3,
+        "bodyHeightM": 1.72
+      },
+      "maxDoorPoseErrorM": 0.000015,
+      "maxDoorAngleErrorRad": 0,
+      "events": [
+        {
+          "tick": 1715,
+          "action": "开门",
+          "at": [
+            302.588043,
+            19.155598,
+            93.66304
+          ],
+          "phase": 1
+        },
+        {
+          "tick": 1807,
+          "action": "inside",
+          "at": [
+            304.69101,
+            19.277676,
+            93.254448
+          ],
+          "local": [
+            0.000006,
+            0.361676,
+            1.333492
+          ]
+        },
+        {
+          "tick": 1930,
+          "action": "关门",
+          "at": [
+            302.654297,
+            19.149533,
+            93.649757
+          ],
+          "phase": 0
+        }
+      ],
+      "trajectorySHA256": "6574dba8f2b333cc01a734928766f57b554598900db71e704b44271d3493ed03"
+    },
+    {
+      "id": "cw-loft",
+      "start": [
+        300.928467,
+        20.93213,
+        121.576004
+      ],
+      "end": [
+        300.921875,
+        20.932,
+        121.580536
+      ],
+      "ticks": 4754,
+      "distanceM": 116.292068,
+      "returnErrorM": 0.008,
+      "maxTickM": 0.036565,
+      "walls": 0,
+      "wet": 0,
+      "airTicks": 2,
+      "maxAirGapM": 0.015209,
+      "insideTicks": 73,
+      "swingTicks": 46,
+      "thresholdTicks": 20,
+      "minSideClearanceM": 0.153436,
+      "clearance": {
+        "widthM": 0.91,
+        "heightM": 2.01,
+        "capsuleRadiusM": 0.3,
+        "bodyHeightM": 1.72
+      },
+      "maxDoorPoseErrorM": 0.000015,
+      "maxDoorAngleErrorRad": 0,
+      "events": [
+        {
+          "tick": 2260,
+          "action": "开门",
+          "at": [
+            322.241364,
+            17.955937,
+            106.430176
+          ],
+          "phase": 1
+        },
+        {
+          "tick": 2356,
+          "action": "inside",
+          "at": [
+            324.405914,
+            18.156907,
+            106.202324
+          ],
+          "local": [
+            -0.959934,
+            0.411907,
+            1.501973
+          ]
+        },
+        {
+          "tick": 2480,
+          "action": "关门",
+          "at": [
+            322.313843,
+            17.953417,
+            106.42485
+          ],
+          "phase": 0
+        }
+      ],
+      "trajectorySHA256": "0d9c438eec633b0285c96b575ad76553ec323a9bb08735cc2f236317919d60ae"
+    }
+  ],
+  "lots": [
+    {
+      "id": "cw-home",
+      "tile": "14_Creek/cw-home",
+      "mesh": {
+        "fixed": {
+          "triangles": 5912,
+          "smallestFaceM2": 0.000024227095122286713,
+          "repeatedTriangles": 0,
+          "instanceVerticesChecked": 2052
+        },
+        "leaf": {
+          "triangles": 294,
+          "smallestFaceM2": 0.0000025215935450795257,
+          "repeatedTriangles": 0,
+          "instanceVerticesChecked": 0
+        },
+        "nearFrameChecks": 1862,
+        "minimumVisualCapsuleGapM": 0.089831
+      },
+      "screen": {
+        "status": "PASS_STATIC",
+        "witness": null,
+        "conservativeRadiusM": 4.652684,
+        "nearestPath": "cw-west",
+        "pathEdgeM": 0.960851,
+        "pathSegments": 467,
+        "railSections": 33,
+        "railPitchM": 0.05,
+        "railSamples": 11906,
+        "nearest": {
+          "run": "north-rev3-trestle",
+          "xyz": [
+            322.517028,
+            21.99298,
+            103.131452
+          ],
+          "sM": 17.5
+        },
+        "passengerHalfSweepM": 1.28,
+        "railEnvelopeMarginM": 13.394068,
+        "m03GapM": 14.390872,
+        "plantOriginGapM": 4.648055
+      },
+      "role": "existing moving leaf and shell, visual trim only",
+      "sourceAsset": "ws_v01b_cottage_single_s101",
+      "matrix": [
+        0.19080899537654483,
+        0,
+        0.981627183447664,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.981627183447664,
+        0,
+        0.19080899537654483,
+        0,
+        306,
+        18.916,
+        93,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        -0.455,
+        0.37,
+        2.38
+      ],
+      "levels": [
+        {
+          "distance": 2,
+          "level": 0,
+          "draws": 11,
+          "stats": {
+            "draws": 11,
+            "triangles": 7454,
+            "vertices": 12774,
+            "materials": 9,
+            "textureBindings": 5,
+            "instances": 19,
+            "instancedDraws": 1,
+            "pointLights": 0,
+            "bufferBytes": 397588,
+            "materialNames": [
+              "mat_glass_window",
+              "mat_plaster_wall",
+              "mat_roof_clay_tile",
+              "mat_stone_masonry",
+              "mat_wood_dark",
+              "mat_wood_timber",
+              "MeshStandardMaterial",
+              "M04C_CedarSlate",
+              "MeshStandardMaterial"
+            ],
+            "localAABB": [
+              [
+                -3.444942,
+                -0.569561,
+                -3.071527
+              ],
+              [
+                3.444942,
+                5.486108,
+                3.127275
+              ]
+            ],
+            "worldAABB": [
+              [
+                302.39095,
+                18.346439,
+                89.051172
+              ],
+              [
+                309.60905,
+                24.402108,
+                96.948828
+              ]
+            ]
+          }
+        },
+        {
+          "distance": 14.98,
+          "level": 0,
+          "draws": 10,
+          "stats": {
+            "draws": 10,
+            "triangles": 7160,
+            "vertices": 12190,
+            "materials": 9,
+            "textureBindings": 5,
+            "instances": 19,
+            "instancedDraws": 1,
+            "pointLights": 0,
+            "bufferBytes": 380056,
+            "materialNames": [
+              "mat_glass_window",
+              "mat_plaster_wall",
+              "mat_roof_clay_tile",
+              "mat_stone_masonry",
+              "mat_wood_dark",
+              "mat_wood_timber",
+              "MeshStandardMaterial",
+              "MeshStandardMaterial",
+              "M04C_CedarSlate"
+            ],
+            "localAABB": [
+              [
+                -3.444942,
+                -0.569561,
+                -3.071527
+              ],
+              [
+                3.444942,
+                5.486108,
+                3.127275
+              ]
+            ],
+            "worldAABB": [
+              [
+                302.39095,
+                18.346439,
+                89.051172
+              ],
+              [
+                309.60905,
+                24.402108,
+                96.948828
+              ]
+            ]
+          }
+        },
+        {
+          "distance": 15.05,
+          "level": 1,
+          "draws": 10,
+          "stats": {
+            "draws": 10,
+            "triangles": 2596,
+            "vertices": 4976,
+            "materials": 9,
+            "textureBindings": 5,
+            "instances": 10,
+            "instancedDraws": 1,
+            "pointLights": 0,
+            "bufferBytes": 162610,
+            "materialNames": [
+              "mat_glass_window",
+              "mat_plaster_wall",
+              "mat_roof_clay_tile",
+              "mat_stone_masonry",
+              "mat_wood_dark",
+              "mat_wood_timber",
+              "MeshStandardMaterial",
+              "MeshStandardMaterial",
+              "M04C_CedarSlate"
+            ],
+            "localAABB": [
+              [
+                -3.444942,
+                -0.569561,
+                -3.071527
+              ],
+              [
+                3.444942,
+                5.486108,
+                3.127275
+              ]
+            ],
+            "worldAABB": [
+              [
+                302.410413,
+                18.346439,
+                89.051172
+              ],
+              [
+                309.589587,
+                24.402108,
+                96.948828
+              ]
+            ]
+          }
+        },
+        {
+          "distance": 34.05,
+          "level": 2,
+          "draws": 8,
+          "stats": {
+            "draws": 8,
+            "triangles": 1248,
+            "vertices": 2514,
+            "materials": 8,
+            "textureBindings": 5,
+            "instances": 0,
+            "instancedDraws": 0,
+            "pointLights": 0,
+            "bufferBytes": 87936,
+            "materialNames": [
+              "mat_glass_window",
+              "mat_plaster_wall",
+              "mat_roof_clay_tile",
+              "mat_stone_masonry",
+              "mat_wood_dark",
+              "mat_wood_timber",
+              "MeshStandardMaterial",
+              "MeshStandardMaterial"
+            ],
+            "localAABB": [
+              [
+                -3.393275,
+                -0.569561,
+                -2.92
+              ],
+              [
+                3.393275,
+                5.424608,
+                3.127275
+              ]
+            ],
+            "worldAABB": [
+              [
+                302.486181,
+                18.346439,
+                89.111907
+              ],
+              [
+                309.513819,
+                24.340608,
+                96.888093
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Native WorldCore and Forge on staged source. No renderer, train dispatch, signing or client storage.",
+  "browser": "NOT RUN",
+  "android": "NOT RUN"
+}

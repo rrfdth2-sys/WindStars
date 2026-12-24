@@ -7,7 +7,13 @@ const prefix="/e10b-assets/objects/";
 const media:Record<string,string>={bin:"application/octet-stream",gltf:"model/gltf+json",png:"image/png",jpg:"image/jpeg"};
 export default defineConfig({
   base: "./",
-  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false" },
+  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false",
+    // M04-C needs an explicit compile-time zero. An absent env key can
+    // leave an unreachable dynamic chunk in the otherwise stock Web output.
+    "import.meta.env.VITE_WS_PRIVATE_M04_C": JSON.stringify(
+      process.env.VITE_WS_PRIVATE_M04_C==="1" && process.env.WS_M02_UNIFIED==="1" &&
+      process.env.WS_RECOVERY_SEALED_FORGE==="1" && !process.env.WS_ANDROID_RAIL_PREVIEW ? "1" : "0")
+  },
   plugins:[{
     name:"windstars-exact-e10b-development-cache",
     apply:"serve",

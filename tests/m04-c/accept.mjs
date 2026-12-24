@@ -2,13 +2,18 @@
 import assert from 'node:assert/strict';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {readFileSync as read} from 'node:fs';
+import {readFileSync as read,existsSync} from 'node:fs';
 import {T,R,host,fixture,save,repo,source,json,round,sha,nativeURL} from './host.mjs';
 import {metrics,clearance,bearing,fingerprint,fmt} from './survey.mjs';
 import {walk} from './walk.mjs';
 
-const base=json(join(repo,'checks/m04-c/baseline.json'));
-export const settings=json(join(source,'studio/forge/m04-c-cottages.json'));
+const base=json(process.env.M04C_STOCK||join(repo,'checks/m04-c/baseline.json'));
+assert.equal(base.status,'PASS_NATIVE_BASELINE');
+for(const name of ['src/main.ts','src/physics.ts','src/game.ts','studio/forge/rustic-probe.ts',
+  'studio/forge/rustic-lots.ts','checks/v01-f/e/layout.json','src/resources/e10b-approved.json'])
+  assert.equal(base.source[name],sha(read(join(source,name))),'Use the matching stock run for '+name);
+const recipeFile=join(source,'studio/forge/m04-c-cottages.json');
+export const settings=existsSync(recipeFile)?json(recipeFile):null;
 const V=T.Vector3;
 const addon='m04-c/creekwind/';
 const frames=(f,cb)=>{f.scene.updateMatrixWorld(true);for(const h of f.homes)cb(h)};
@@ -177,13 +182,14 @@ function validationFailures(f,rows){
   return {refusal,doubleRelease:true,rapierSnapshotUnchanged:before};
 }
 export async function accept(mode='1'){
-  const on=mode==='1';
-  const m=await host({mode,full:true,extra:on?'export {mountCottageFinish} from "./studio/forge/m04-c-cottages";':''});
+  const on=mode==='1',stock=mode==='stock';
+  assert.equal(stock,settings===null);
+  const m=await host({mode:stock?'':mode,full:true,extra:on?'export {mountCottageFinish} from "./studio/forge/m04-c-cottages";':''});
   const f=await fixture(m,{full:true});
   const verify=memory(m,f.game.p);
   const hashes=fingerprint(['src/physics.ts','src/game.ts','src/main.ts','studio/forge/rustic-probe.ts','studio/forge/rustic-lots.ts',
-    'studio/forge/settlement-trial.ts','studio/forge/m04-c-cottages.ts','studio/forge/m04-c-cottages.json',
-    'studio/forge/m04-c-joinery.ts','studio/forge/m04-c-facade.ts','studio/forge/m04-c-roof.ts']);
+    'studio/forge/settlement-trial.ts',...(stock?[]:['studio/forge/m04-c-cottages.ts','studio/forge/m04-c-cottages.json',
+    'studio/forge/m04-c-joinery.ts','studio/forge/m04-c-facade.ts','studio/forge/m04-c-roof.ts'])]);
   for(const h of f.homes){
     const row=base.rows.find(r=>r.id===h.plot.id);
     assert.deepEqual(bearing(f,h),row.foundation);
@@ -219,7 +225,7 @@ export async function accept(mode='1'){
   const afterRelease=sizes();
   f.phys.world.free();
   return {status:'PASS_NATIVE',world:'windstars',lane:'M04-C',build:'M02 private unified + sealed Forge',
-    mode,source:hashes,versions:{node:process.version,three:T.REVISION,rapier:R.version()},
+    mode,source:hashes,foundationOrder:f.homes.map(h=>h.plot.id),versions:{node:process.version,three:T.REVISION,rapier:R.version()},
     recipes:rows.map(r=>r.report),originalCollisionOwner:'Native Forge / mountDwelling, mountDecorativeFronts, Physics and WorldCore',
     bodiesAndColliders:counts,afterRelease,rapierBeforeWalk:original,rapierAfterWalk:collisionAfter,
     checks,routes,identicalFixedSteps:routes.reduce((n,r)=>n+r.ticks,0),syntheticSaveKeysPreserved:saved,

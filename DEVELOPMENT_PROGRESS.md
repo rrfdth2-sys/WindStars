@@ -571,3 +571,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### M04-C · cw-home Blender 回读（2026-12-24）
 - 继 16ed3560，单线程 Blender 5.3.1 重开独立工程，原材质贴图 5 / 5、门轴及 3 份实际 GLB 通过回读。48,768 个有序角点最大位置误差 2.15e−7 m。工程与 GLB 留在本机，隔离候选仍为 HOLD。
 - [步骤与边界](docs/M04-C.md) 和 [脱敏回执](checks/m04-c/home-blender.json)。浏览器、真机和签发 NOT RUN。
+
+### M04-C · 双版本整包与物理回归（2026-12-24）
+- 继 2180ed61，堵住 Vite 缺省值残留未引用精修块的问题。恢复版、Git 版分别实建原包、默认关闭和开启 Web。原包与关闭清单 SHA-256 完全一致，开启各增 20,676 B。私有模型与场景资产摘要不变。
+- 三组原生逐步路线和前后 Rapier 快照在各自版本内完全一致，恢复版 8,403 步，Git 版 8,444 步。见 [复核步骤](docs/M04-C.md) 与 [恢复版原生回执](checks/m04-c/home-native-windows.json)。浏览器、真机和签发 NOT RUN。

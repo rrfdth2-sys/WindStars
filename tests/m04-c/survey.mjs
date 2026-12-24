@@ -213,7 +213,9 @@ export async function survey(){
         stationXZDistanceM:round(Math.hypot(p.x-f.station.center[0],p.z-f.station.center[2]))}});
   }
   assert.equal(rows.find(r=>r.id==='cw-home').screen.status,'PASS_STATIC');
+  const rapierBeforeWalk=sha(f.phys.world.takeSnapshot());
   const route= ['cw-home','cw-loft'].map(id=>walk(f,id));
+  const rapierAfterWalk=sha(f.phys.world.takeSnapshot());
   const end=f.m.liveFoundations(f.world,f.cw).length;
   f.release();
   assert.equal(end,5);assert.equal(m.liveFoundations(f.world,f.cw).length,0);
@@ -227,7 +229,7 @@ export async function survey(){
     scope:'Native WorldCore, existing landscape and assets, scenery, two local earthworks, all five Creekwind plots, no train dispatch. Geometry stats are per visible submesh before frustum/render passes.',
     station:f.station,bridge:{id:bridge.id,entry:bridge.points[0],exit:bridge.points.at(-1),status:'protected, no changes'},
     r4:m.districts.find(d=>d.id==='jade-valley').structures.find(a=>a.id==='jade-home-2').at,
-    assets:roleReview(m),rows,routes,browser:'NOT RUN',android:'NOT RUN'};
+    assets:roleReview(m),rows,routes,rapierBeforeWalk,rapierAfterWalk,browser:'NOT RUN',android:'NOT RUN'};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const report=await survey();
