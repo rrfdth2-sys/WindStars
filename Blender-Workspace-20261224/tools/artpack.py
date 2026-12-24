@@ -24,6 +24,7 @@ def audit(folder=WORLD):
 
 class Pack:
     def __init__(self,folder=WORLD):
+        self.folder=folder
         self._handle=open(folder/'geometry.bin','rb')
         self.binary=mmap.mmap(self._handle.fileno(),0,access=mmap.ACCESS_READ)
         self.meta=get(folder/'receipt.json')

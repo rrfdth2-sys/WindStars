@@ -47,7 +47,7 @@ class Paint:
     def image(self,src,data=False):
         key=(src['id'],data)
         if key not in self.images:
-            path=ap.WORLD/'textures'/(str(src['id'])+'.png')
+            path=self.p.folder/'textures'/(str(src['id'])+'.png')
             img=bpy.data.images.load(str(path),check_existing=False)
             img.name='WS %03d • '%src['id']+(src['name'] or 'runtime')
             assert tuple(img.size)==(src['width'],src['height'])
