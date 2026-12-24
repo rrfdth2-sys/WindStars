@@ -1,0 +1,25 @@
+// Offline. No engine, game source, network, or assets required.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+const read=name=>readFileSync(new URL(name,import.meta.url));
+const json=name=>JSON.parse(read(name));
+const m=json("manifest.json"),n=json("native.json"),{api,base:a,shared:b}=n;
+for(const [name,h] of Object.entries(m.sha256))assert.equal(createHash("sha256").update(read(name)).digest("hex"),h,name);
+assert.equal(api.version,"0.17.3");
+assert(api.rawEnum8&&api.publicEnum8===null&&api.wasmCount===526&&api.wasmCuboid);
+assert.equal(api.publicNames.length+api.wasmCompound.length,0);
+for(const v of [api.desc,api.raw])assert(v.includes("cuboid")&&!v.some(k=>/compound/i.test(k)));
+assert.equal(a.dt,Math.fround(1/60));assert.equal(a.dt,b.dt);
+assert.equal(n.emitted,52211);assert.equal(n.anchors.dropStep,32);assert.equal(n.anchors.boxM,454.18607744181537);
+assert.deepEqual(a.localHandleLabels,b.localHandleLabels);
+assert.equal(a.poseShapeAttributesSHA256,b.poseShapeAttributesSHA256);
+assert.deepEqual([a.colliders,b.colliders,a.fixedParents,b.fixedParents,a.eligible,b.eligible],[10,10,0,3,10,0]);
+assert.deepEqual(a.unfiltered,b.unfiltered);assert.deepEqual(a.unfiltered,a.standaloneOnly);
+assert.deepEqual(a.unfiltered.points,[12770,12771]);assert.deepEqual(a.unfiltered.rays,[[12770,0],[12771,0]]);
+assert.deepEqual(a.unfiltered.boxInitial,[]);
+assert.deepEqual(a.unfiltered.boxAfterStep1,[16243,16244,16245]);
+assert.deepEqual(a.unfiltered.dropAtStep32,[41374]);
+assert(Object.values(b.standaloneOnly).every(row=>row.length===0));
+assert.equal(n.status,"HOLD");assert.equal(m.decision,"HOLD");assert.deepEqual(m.appChanges,[]);
+console.log("Verified HOLD. No exposed compound constructor. 10 -> 10 colliders, 0 -> 3 fixed bodies, 10 -> 0 eligible solids.");

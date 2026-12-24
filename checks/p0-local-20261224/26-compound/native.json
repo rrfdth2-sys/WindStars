@@ -1,0 +1,266 @@
+{
+  "status": "HOLD",
+  "source": "P0-23 73ddb3e32ed42cdfa07b80fe6457f70aa12cc854",
+  "api": {
+    "version": "0.17.3",
+    "esSHA256": "e0f7783dae9d3d175ec62c0cafdad84261d8c64c5f7da6ae5b24e858cf9ab759",
+    "wasmSHA256": "ed77ae07ee0177f8128a4c2e3b4321b31ac8f424e7d894bbec2e7acc1d546447",
+    "rawEnum8": true,
+    "publicEnum8": null,
+    "publicNames": [],
+    "desc": [
+      "ball",
+      "capsule",
+      "cone",
+      "convexHull",
+      "convexMesh",
+      "cuboid",
+      "cylinder",
+      "heightfield",
+      "polyline",
+      "roundCone",
+      "roundConvexHull",
+      "roundConvexMesh",
+      "roundCuboid",
+      "roundCylinder",
+      "roundTriangle",
+      "segment",
+      "triangle",
+      "trimesh",
+      "voxels"
+    ],
+    "raw": [
+      "ball",
+      "capsule",
+      "cone",
+      "convexHull",
+      "convexMesh",
+      "cuboid",
+      "cylinder",
+      "halfspace",
+      "heightfield",
+      "polyline",
+      "roundCone",
+      "roundConvexHull",
+      "roundConvexMesh",
+      "roundCuboid",
+      "roundCylinder",
+      "roundTriangle",
+      "segment",
+      "triangle",
+      "trimesh",
+      "voxels",
+      "voxelsFromPoints"
+    ],
+    "wasmCount": 526,
+    "wasmCompound": [],
+    "wasmCuboid": true
+  },
+  "scope": "Original descriptor samples only. Native overlap at recorded poses. No dynamic replay, scene benchmark, vehicle or device run.",
+  "anchors": {
+    "tieM": 360.54113845426576,
+    "boxM": 454.18607744181537,
+    "dropM": 410,
+    "dropStep": 32,
+    "boxCCD": true,
+    "boxKg": 5,
+    "ballRadius": 0.2
+  },
+  "emitted": 52211,
+  "fields": [
+    "collisionGroups",
+    "solverGroups",
+    "isSensor",
+    "isEnabled",
+    "friction",
+    "frictionCombineRule",
+    "restitution",
+    "restitutionCombineRule",
+    "activeEvents",
+    "activeHooks",
+    "activeCollisionTypes",
+    "density",
+    "contactSkin",
+    "contactForceEventThreshold"
+  ],
+  "base": {
+    "colliders": 10,
+    "fixedParents": 0,
+    "dt": 0.01666666753590107,
+    "eligible": 10,
+    "localHandleLabels": [
+      [
+        12770,
+        "tie"
+      ],
+      [
+        12771,
+        "tie"
+      ],
+      [
+        16242,
+        "box"
+      ],
+      [
+        16243,
+        "box"
+      ],
+      [
+        16244,
+        "box"
+      ],
+      [
+        16245,
+        "box"
+      ],
+      [
+        41368,
+        "drop"
+      ],
+      [
+        41369,
+        "drop"
+      ],
+      [
+        41374,
+        "drop"
+      ],
+      [
+        41375,
+        "drop"
+      ]
+    ],
+    "poseShapeAttributesSHA256": "897415a0f51a9333490b4e8dd1971a463fcdf9932fa8ecabde94d971ebb8341c",
+    "unfiltered": {
+      "points": [
+        12770,
+        12771
+      ],
+      "rays": [
+        [
+          12770,
+          0
+        ],
+        [
+          12771,
+          0
+        ]
+      ],
+      "boxInitial": [],
+      "boxAfterStep1": [
+        16243,
+        16244,
+        16245
+      ],
+      "dropAtStep32": [
+        41374
+      ]
+    },
+    "standaloneOnly": {
+      "points": [
+        12770,
+        12771
+      ],
+      "rays": [
+        [
+          12770,
+          0
+        ],
+        [
+          12771,
+          0
+        ]
+      ],
+      "boxInitial": [],
+      "boxAfterStep1": [
+        16243,
+        16244,
+        16245
+      ],
+      "dropAtStep32": [
+        41374
+      ]
+    }
+  },
+  "shared": {
+    "colliders": 10,
+    "fixedParents": 3,
+    "dt": 0.01666666753590107,
+    "eligible": 0,
+    "localHandleLabels": [
+      [
+        12770,
+        "tie"
+      ],
+      [
+        12771,
+        "tie"
+      ],
+      [
+        16242,
+        "box"
+      ],
+      [
+        16243,
+        "box"
+      ],
+      [
+        16244,
+        "box"
+      ],
+      [
+        16245,
+        "box"
+      ],
+      [
+        41368,
+        "drop"
+      ],
+      [
+        41369,
+        "drop"
+      ],
+      [
+        41374,
+        "drop"
+      ],
+      [
+        41375,
+        "drop"
+      ]
+    ],
+    "poseShapeAttributesSHA256": "897415a0f51a9333490b4e8dd1971a463fcdf9932fa8ecabde94d971ebb8341c",
+    "unfiltered": {
+      "points": [
+        12770,
+        12771
+      ],
+      "rays": [
+        [
+          12770,
+          0
+        ],
+        [
+          12771,
+          0
+        ]
+      ],
+      "boxInitial": [],
+      "boxAfterStep1": [
+        16243,
+        16244,
+        16245
+      ],
+      "dropAtStep32": [
+        41374
+      ]
+    },
+    "standaloneOnly": {
+      "points": [],
+      "rays": [],
+      "boxInitial": [],
+      "boxAfterStep1": [],
+      "dropAtStep32": []
+    }
+  }
+}
