@@ -1,0 +1,711 @@
+diff --git a/src/land.ts b/src/land.ts
+index 65dedd10ee6cbf879525692742f4aeac9d147bc6..f3d77944cfb74a6aadfc42fd58d9b476e785d81a 100644
+--- a/src/land.ts
++++ b/src/land.ts
+@@ -1,5 +1,6 @@
+ import { ravineTransition } from "./cartography/valley-pass";
+ import { makeGroundPages, useGroundPages } from "./world/height-pages";
++import { useGroundCover, registerSolidFloor } from "./world/ground-cover";
+ import { ravineGeology } from "./cartography/ravine-geology";
+ import { cleared, pigment, raised, exteriorCell, exteriorDistricts, withinWorld } from "./cartography/active";
+ import { sculptBed } from "./cartography/water/bed";
+@@ -447,6 +448,7 @@ export function terrain(scene: T.Scene, withRock=true) {
+       tile.addLevel(simple, 107);
+       scene.add(tile);
+       tiles.push(tile);
++      if (useGroundCover && !cut) registerSolidFloor(scene,tile);
+     }
+   if(exteriorDistricts.length)exteriorTerrain(scene,withRock);
+   return (quality: number) => {
+diff --git a/src/main.ts b/src/main.ts
+index d619f801b140bb389e0ee47ffaa4fe87d7c8e610..a3efde1d187b1912e493522dbe0688ba0b928328 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -16,6 +16,7 @@ import { pool, waters } from "./cartography/water/map";
+ import { depthRegion } from "./world/strata";
+ import { scenery } from "./world/scenery";
+ import { installSurfaceCells } from "./world/surface-cells";
++import { useGroundCover, installGroundCover } from "./world/ground-cover";
+ import { starCourt } from "./world/starCourt";
+ import { CaveGuide } from "./exploration/wayfinding";
+ import { showWayLayer } from "./exploration/wayfinding-menu";
+@@ -248,6 +249,7 @@ async function boot() {
+       releasePhysics:q=>phys.finishSeatedRail(q)
+     });
+   }
++  const renderCovered = useGroundCover ? installGroundCover(scene,camera,renderer) : undefined;
+   if (import.meta.env.VITE_WS_PRIVATE_P0_SURFACE === "1" &&
+       import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW)
+     installSurfaceCells(scene);
+@@ -1440,7 +1442,8 @@ async function boot() {
+         camera.position.y > 0 &&
+         hypot(camera.position.x, camera.position.z) < 163,
+     );
+-    renderer.render(scene, camera);
++    if (useGroundCover && renderCovered) renderCovered();
++    else renderer.render(scene, camera);
+     if (quality >= 2)
+       grade.apply(
+         renderer,
+diff --git a/src/world/ground-cover.ts b/src/world/ground-cover.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8fca75df2e9600d5129aa2dd1999e1fe3aa7359
+--- /dev/null
++++ b/src/world/ground-cover.ts
+@@ -0,0 +1,194 @@
++import * as T from "three";
++
++// Private render-only proof for the non-service underground survey.
++// The main camera must see a continuous opaque patch strictly between
++// itself and an entire immutable visual batch. No physical hooks here.
++export const useGroundCover = import.meta.env.VITE_WS_PRIVATE_P0_GROUND_COVER === "1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED === "1" && import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++  import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES === "1" &&
++  !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++
++let certified:WeakMap<T.Scene,T.LOD[]>|undefined;
++
++// Called by the original land builder ONLY for complete 52 m base tiles.
++// Near and far share a metre lattice and their complete border. Within a
++// tile each far triangle is confined to a 4 m block. All cut tiles and
++// exterior meshes are excluded even when an opening seems far away.
++export function registerSolidFloor(scene:T.Scene,tile:T.LOD) {
++  certified??=new WeakMap();
++  let tiles=certified.get(scene);
++  if(!tiles){tiles=[];certified.set(scene,tiles);}
++  tiles.push(tile);
++}
++
++const N=130,EDGE=260,STRIDE=N+1;
++const pad=.125;
++type Rect={x:number;z:number;X:number;Z:number};
++type Test=()=>boolean;
++
++function terrainCover(scene:T.Scene,tiles:T.LOD[],camera:T.PerspectiveCamera){
++  const lo=new Float32Array(N*N).fill(Infinity);
++  const hi=new Float32Array(N*N).fill(-Infinity);
++  const holes=new Uint32Array(STRIDE*STRIDE);
++  const identity=new T.Matrix4(),valid:Test[]=[];
++  for(const tile of tiles){
++    const near=tile.levels[0]?.object,far=tile.levels[1]?.object;
++    if(!(near instanceof T.Mesh)||!(far instanceof T.Mesh)||tile.levels.length!==2)return;
++    const g=near.geometry,other=far.geometry,p=g.getAttribute("position");
++    const material=near.material,idx=g.index,coarse=other.index;
++    if(!(material instanceof T.MeshLambertMaterial)||material!==far.material||
++        material.name!=="valley-floor"||!idx||idx.count!==52*52*6||!coarse||
++        !(p instanceof T.BufferAttribute)||p!==other.getAttribute("position")||p.count!==53*53||p.itemSize!==3)return;
++    const vx=p.version,vi=idx.version,vc=coarse.version,shader=material.onBeforeCompile;
++    const x0=p.getX(0),z0=p.getZ(0);
++    if(x0%52||z0%52||x0< -EDGE||z0< -EDGE||x0+52>EDGE||z0+52>EDGE)return;
++    for(let j=0;j<53;j++)for(let i=0;i<53;i++){
++      const k=i+53*j;
++      if(p.getX(k)!==x0+i||p.getZ(k)!==z0+j||!Number.isFinite(p.getY(k)))return;
++    }
++    for(let j=0;j<52;j+=4)for(let i=0;i<52;i+=4){
++      const id=(x0+i+EDGE)/4+N*((z0+j+EDGE)/4);
++      if(lo[id]!==Infinity)return;
++      for(let v=j;v<=j+4;v++)for(let u=i;u<=i+4;u++){
++        const y=p.getY(u+53*v);
++        lo[id]=Math.min(lo[id],y);hi[id]=Math.max(hi[id],y);
++      }
++    }
++    // Matrix worlds are current in Scene.onBeforeRender. Either LOD is
++    // permitted. A changed binding, material or clip path disables culling.
++    valid.push(()=>tile.parent===scene&&tile.visible&&tile.autoUpdate&&tile.levels.length===2&&
++      tile.levels[0].object===near&&tile.levels[1].object===far&&near.parent===tile&&far.parent===tile&&
++      tile.layers.test(camera.layers)&&near.layers.test(camera.layers)&&far.layers.test(camera.layers)&&
++      near.matrixWorld.equals(identity)&&far.matrixWorld.equals(identity)&&near.geometry===g&&far.geometry===other&&
++      g.index===idx&&other.index===coarse&&idx.version===vi&&coarse.version===vc&&
++      g.getAttribute("position")===p&&other.getAttribute("position")===p&&p.version===vx&&
++      g.drawRange.start===0&&g.drawRange.count>=idx.count&&other.drawRange.start===0&&other.drawRange.count>=coarse.count&&
++      near.material===material&&far.material===material&&material.onBeforeCompile===shader&&
++      material.visible&&material.depthTest&&material.depthWrite&&material.colorWrite&&
++      material.side===T.FrontSide&&material.depthFunc===T.LessEqualDepth&&!material.polygonOffset&&
++      !material.transparent&&material.opacity===1&&!material.alphaTest&&!material.wireframe&&
++      !material.alphaMap&&!material.displacementMap&&!material.clippingPlanes?.length);
++  }
++  if(!valid.length)return;
++  // Inclusive integral image of unproved ground. Each covered rectangle
++  // can be checked for holes in constant time, including negative tiles.
++  for(let z=0;z<N;z++)for(let x=0;x<N;x++){
++    const k=(z+1)*STRIDE+x+1;
++    holes[k]=+(lo[x+N*z]===Infinity)+holes[k-STRIDE]+holes[k-1]-holes[k-STRIDE-1];
++  }
++  function covered(x:number,z:number,X:number,Z:number){
++    return x>=0&&z>=0&&X<N&&Z<N&&
++      holes[(Z+1)*STRIDE+X+1]+holes[z*STRIDE+x]===
++      holes[(Z+1)*STRIDE+x]+holes[z*STRIDE+X+1];
++  }
++  const start:Rect={x:0,z:0,X:0,Z:0},end={...start};
++  const eye=new T.Vector3();
++  function section(a:T.Box3,t:number,r:Rect) {
++    r.x=Math.floor((eye.x+(a.min.x-eye.x)*t+EDGE-pad)/4);
++    r.X=Math.floor((eye.x+(a.max.x-eye.x)*t+EDGE+pad)/4);
++    r.z=Math.floor((eye.z+(a.min.z-eye.z)*t+EDGE-pad)/4);
++    r.Z=Math.floor((eye.z+(a.max.z-eye.z)*t+EDGE+pad)/4);
++  }
++  function lower(r:Rect){
++    let h=Infinity;
++    for(let z=r.z;z<=r.Z;z++)for(let x=r.x;x<=r.X;x++)h=Math.min(h,lo[x+N*z]);
++    return h;
++  }
++  function upper(r:Rect){
++    let h=-Infinity;
++    for(let z=r.z;z<=r.Z;z++)for(let x=r.x;x<=r.X;x++)h=Math.max(h,hi[x+N*z]);
++    return h;
++  }
++  const stops=[.0625,.125,.1875,.25,.375,.5,.625,.75];
++  function hidden(a:T.Box3) {
++    if(a.max.y>=eye.y-pad||a.isEmpty())return false;
++    const m=camera.matrixWorldInverse.elements;
++    const depth=-m[14]-m[2]*(m[2]>=0?a.max.x:a.min.x)
++      -m[6]*(m[6]>=0?a.max.y:a.min.y)-m[10]*(m[10]>=0?a.max.z:a.min.z);
++    if(!(depth>1))return false;
++    // All segments start beyond the near clip plane. For an on-screen
++    // point, the proof ends before 75% of its depth, leaving a depth gap.
++    const t0=(camera.near+.16)/depth;
++    section(a,t0,start);
++    if(!covered(start.x,start.z,start.X,start.Z)||
++        eye.y+(a.min.y-eye.y)*t0<=upper(start)+pad)return false;
++    for(const t of stops){
++      if(t<=t0)continue;
++      section(a,t,end);
++      if(!covered(Math.min(start.x,end.x),Math.min(start.z,end.z),
++          Math.max(start.X,end.X),Math.max(start.Z,end.Z)))return false;
++      // Continuous opaque height field. Every ray was above the local
++      // maximum at t0 and is now below the local minimum, so it crossed
++      // a front face. Cells in the swept rectangle have no opening.
++      if(eye.y+(a.max.y-eye.y)*t<lower(end)-pad)return true;
++    }
++    return false;
++  }
++  return {hidden,ready:()=>{
++    eye.setFromMatrixPosition(camera.matrixWorld);
++    return Number.isFinite(eye.x+eye.y+eye.z)&&camera.near>=.05&&camera.near<.5&&
++      camera.far<=1200&&camera.far>1&&valid.every(check=>check());
++  }};
++}
++
++
++// Source visual batches are stored below their pool after installation.
++// Take their exact transformed box once, then validate bindings every frame.
++export function installGroundCover(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer) {
++  const tiles=certified?.get(scene),forge=scene.children.find(o=>o.name==="m02.forge.recovered.closed-survey");
++  if(!useGroundCover||!tiles||!forge||renderer.getRenderTarget()!==null)return;
++  const gl=renderer.getContext();
++  if(!(gl.getParameter(gl.DEPTH_BITS)>=24)||renderer.capabilities.logarithmicDepthBuffer)return;
++  const cover=terrainCover(scene,tiles,camera);
++  if(!cover)return;
++  const identity=new T.Matrix4();
++  const batches:{mesh:T.InstancedMesh;box:T.Box3;valid:Test}[]=[];
++  for(const mesh of forge.children) {
++    if(!(mesh instanceof T.InstancedMesh)||!mesh.name.startsWith("m02.forge.visual.")||
++        mesh.castShadow||mesh.children.length||mesh.morphTexture||mesh.count===0)continue;
++    const geom=mesh.geometry,material=mesh.material,count=mesh.count;
++    if(!(geom instanceof T.BoxGeometry)||!(material instanceof T.MeshLambertMaterial)||
++        material.transparent||material.opacity!==1||material.displacementMap||!material.depthTest)continue;
++    const instances=mesh.instanceMatrix,version=instances.version;
++    const p=geom.getAttribute("position");
++    if(!(p instanceof T.BufferAttribute))continue;
++    const pv=p.version,shader=material.onBeforeCompile;
++    mesh.computeBoundingBox();
++    const box=mesh.boundingBox?.clone().expandByScalar(.01);
++    if(!box||box.isEmpty()||![...box.min.toArray(),...box.max.toArray()].every(Number.isFinite))continue;
++    batches.push({mesh,box,valid:()=>mesh.visible&&!mesh.castShadow&&!mesh.children.length&&
++      mesh.matrixWorld.equals(identity)&&mesh.geometry===geom&&geom.getAttribute("position")===p&&p.version===pv&&
++      mesh.material===material&&material.onBeforeCompile===shader&&material.depthTest&&material.depthFunc===T.LessEqualDepth&&!material.polygonOffset&&!material.displacementMap&&
++      mesh.instanceMatrix===instances&&instances.version===version&&mesh.count===count&&!mesh.morphTexture});
++  }
++  if(!batches.length)return;
++  const old=scene.onBeforeRender,masked:T.InstancedMesh[]=[];
++  let main=false;
++  const view=new T.Frustum(),projection=new T.Matrix4();
++  scene.onBeforeRender=function(...args) {
++    old.apply(this,args);
++    const [r,,cam]=args;
++    if(!main||r!==renderer||cam!==camera||r.getRenderTarget()!==null||
++        r.xr.enabled||r.clippingPlanes.length||r.localClippingEnabled||
++        scene.overrideMaterial||!scene.matrixWorld.equals(identity)||
++        !forge.matrixWorld.equals(identity)||!cover.ready())return;
++    view.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),
++      camera.coordinateSystem,camera.reversedDepth);
++    for(const {mesh,box,valid} of batches){
++      if(!valid()||!mesh.boundingSphere||!view.intersectsSphere(mesh.boundingSphere)||!cover.hidden(box))continue;
++      masked.push(mesh);
++      mesh.visible=false;
++    }
++  };
++  // Scope all temporary masks to the single main render invocation. Never
++  // carry them across a render exception, reflection, tick or save request.
++  return function renderCovered() {
++    main=true;
++    try { renderer.render(scene,camera); }
++    finally {
++      main=false;
++      for(const mesh of masked)mesh.visible=true;
++      masked.length=0;
++    }
++  };
++}
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index 6ffbad778bd521c50fe0139637278e90050ffe39..6a29b93f1c82fc3c2ed76a98dcd37c6dab530466 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -27,6 +27,12 @@ export function p0Audit(){
+         const code=inject(source,start," const baseline=new Set<number>();phys.world.forEachCollider(c=>baseline.add(c.handle));\n"+start);
+         return inject(code,at,"canvas.__p0Buffers=[...s.buffers];canvas.__p0Owned=new Set();phys.world.forEachCollider(c=>{if(!baseline.has(c.handle))canvas.__p0Owned.add(c.handle);});"+at);
+       }
++      if(f.endsWith("/src/world/ground-cover.ts")){
++        const code=inject(source,"      masked.push(mesh);","      masked.push(mesh);state.excluded.add(mesh);");
++        return inject(code,"  return function renderCovered() {",
++          "  const state=scene.__p0Cover={excluded:new Set(),render:null};"+
++          "return state.render=function renderCovered(){state.excluded.clear();");
++      }
+       if(f.endsWith("/src/world/scatter-ahead.ts")){
+         const setup="  function steady(";
+         let code=inject(source,setup,`  const visits={demand:0, idle:0, reused:0, activated:0, stable:0, retired:0, maxBytes:0, errors:0};
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 3f291620db805e3d9a095b173f79f63db52b42ee..18f37c058c96d5a0a8dc2cd45c41c5ad21586da1 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore", "cover"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,10 +26,12 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const pages = mode === "pages" || mode === "restore";
++  const restore = mode === "restore" || mode === "cover";
++  const pages = mode === "pages" || restore;
++  env.VITE_WS_PRIVATE_P0_GROUND_COVER = mode === "cover" ? "1":"0";
+   const cells = mode === "cells" || pages;
+   const sync = mode === "sync" || cells;
+-  env.VITE_WS_PRIVATE_P0_RESTORE_CELLS = mode === "restore" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_RESTORE_CELLS = restore ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_GROUND_PAGES = pages ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_SEALED_CELLS = cells ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_STREAM_SYNC = sync ? "1":"0";
+@@ -48,7 +50,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/sealed-cells.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-cover-native.mjs b/tests/p0-cover-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3983f0bc86e92579c93d14fcd7513b08022e9381
+--- /dev/null
++++ b/tests/p0-cover-native.mjs
+@@ -0,0 +1,223 @@
++// Isolated native replay of the real combined terrain mount. Only the two
++// already pinned JSON inputs may be read by the game's loader.
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {readFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import {createHash} from "node:crypto";
++import {shaftCivilSHA} from "../tools/m02-shaft-pin.mjs";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++const old=process.env.NODE_ENV,fetch0=globalThis.fetch;
++const sources=new Map([["./v01f/return-closed.json","return.json"],["./v01f/ridge-tide-site.json","shaft.json"]]);
++const read=name=>readFileSync(resolve("../../inputs",name));
++const pins={field:sha(readFileSync(district)),shaft:sha(read("shaft.json")),closed:sha(read("return.json"))};
++assert.equal(pins.field,"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
++assert.equal(pins.shaft,shaftCivilSHA);
++assert.equal(pins.closed,"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868");
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++// art.ts creates a decorative texture on import. This native run does
++// not render the gradient or atlas symbols. The Web entry tests both
++// with the actual browser. No test shim is used for terrain or physics.
++globalThis.Path2D=class {moveTo(){} lineTo(){} closePath(){}};
++class Ui extends EventTarget {
++  dataset={};style={};classList={add(){},remove(){},toggle(){}};
++  getContext(type){
++    assert.equal(type,"2d");
++    return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){}};
++  }
++}
++const nodes=new Map();
++globalThis.document=Object.assign(new Ui(),{
++  createElement(){return new Ui();},body:new Ui(),getElementById(k){
++    if(!nodes.has(k))nodes.set(k,new Ui());
++    return nodes.get(k);
++  }
++});
++globalThis.window=new EventTarget();
++globalThis.fetch=async (name,options)=>{
++  assert(sources.has(name)&&options.redirect==="error"&&options.mode==="same-origin");
++  return new Response(read(sources.get(name)),{status:200});
++};
++async function test() {
++  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const flags={M02_UNIFIED:1,M02_UNIFIED_YARD:1,M02_WORLD:1,M02_DUAL:1,M02_THROUGH:1,U01_JOINT:1,
++    U01_G:1,U01_REGIONAL:1,U01_NORTH:1,U01_SIGHT:1,U01_V2_COPY:1,U01_G_MANUAL_LIFT:1,U01_G_S43:1,
++    U01_RETURN_MOUTH_PILOT:"lap",U01_RETURN_COLD:pins.closed,M02_SHAFT_PIN:pins.shaft,
++    PRIVATE_P0_GROUND_PAGES:1,PRIVATE_P0_GROUND_COVER:1,PRIVATE_FORGE_VISUAL_TILES:1,ANDROID_RAIL_PREVIEW:"",RECOVERY_SEALED_FORGE:1};
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/cover-ssr"),resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++    optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null},
++    define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++      ...Object.fromEntries(Object.entries(flags).map(([k,f])=>["import.meta.env.VITE_WS_"+k,JSON.stringify(String(f))]))},
++    plugins:[{name:"pinned-district",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    }}]});
++  try{
++    const R=(await v.ssrLoadModule(es)).default;
++    await R.init();assert.equal(R.version(),"0.17.3");
++    const {Physics}=await v.ssrLoadModule("/src/physics.ts");
++    const land=await v.ssrLoadModule("/src/land.ts");
++    const mount=await v.ssrLoadModule("/src/cartography/m02-dual-entry.ts");
++    await mount.mountM02Landscape();
++    const {mountRecoveredSealedForge}=await v.ssrLoadModule("/src/cartography/m02-forge-co-install-recovery.local.ts");
++    const {installGroundCover,useGroundCover}=await v.ssrLoadModule("/src/world/ground-cover.ts");
++    assert(useGroundCover);
++    land.beginGroundPages();
++    const scene=new T.Scene(),quality=land.terrain(scene);
++    const phys=new Physics(),canvas={dataset:{m02Unified:JSON.stringify({owners:[1,2,3]})}};
++    mountRecoveredSealedForge({scene,phys,canvas});
++    const sealed=JSON.parse(canvas.dataset.m02RecoveredForge);
++    assert.equal(sealed.parts,52211);assert.equal(sealed.routable,false);
++    const forge=scene.getObjectByName("m02.forge.recovered.closed-survey");
++    const tiles=scene.children.filter(t=>t.isLOD);
++    const full=tiles.filter(t=>t.levels[0].object.geometry.index.count===52*52*6);
++    const cut=tiles.filter(t=>!full.includes(t));
++    assert.equal(tiles.length,100);assert(full.length>0&&cut.length>0);
++    const source=[...forge.children];
++    assert(source.every(m=>m.isInstancedMesh&&m.visible&&!m.castShadow));
++    assert.equal(source.reduce((n,m)=>m.count+n,0),sealed.parts);
++    const camera=new T.PerspectiveCamera(56,760/420,.07,950);
++    const views={"tide":{"camera":[-90.0199966430664,-23.790315858505256,-195.43863220139798],"quaternion":[-0.05746832034166405,0,0,0.9983473304201839]},"meadow":{"camera":[-0.00007939890201669189,20.47531652169868,121.20830541465916],"quaternion":[-0.05746832034166356,0,0,0.9983473304201839]}};
++    // A separate synthetic viewpoint directly below the grass camera.
++    // Keep the same forward direction with the Forge actually in view.
++    views.belowGround={camera:[0,-8,121],quaternion:views.meadow.quaternion};
++    const setView=v=>{
++      camera.position.fromArray(v.camera);
++      camera.quaternion.fromArray(v.quaternion);
++    };
++    setView(views.meadow);
++    let target=null,depthBits=16,fail=false,hidden=[];
++    const renderer={
++      clippingPlanes:[],localClippingEnabled:false,xr:{enabled:false},capabilities:{logarithmicDepthBuffer:false},
++      getContext:()=>({DEPTH_BITS:3414,getParameter:()=>depthBits}),
++      getRenderTarget:()=>target,
++      render(scene,cam){
++        scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);
++        scene.onBeforeRender(this,scene,cam);
++        hidden=source.filter(m=>!m.visible);
++        if(fail)throw Error("injected");
++      }
++    };
++    const old=scene.onBeforeRender;
++    assert.equal(installGroundCover(scene,camera,renderer),undefined);
++    assert.equal(scene.onBeforeRender,old);
++    depthBits=24;
++    const t0=performance.now(),run=installGroundCover(scene,camera,renderer);
++    assert(run,"terrain or batches refused at install");
++    const installMs=performance.now()-t0;
++    const frustum=new T.Frustum(),vp=new T.Matrix4();
++    const sample=()=>{
++      run();
++      assert(source.every(m=>m.visible));
++      frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
++      const visible=source.filter(m=>frustum.intersectsObject(m));
++      assert(hidden.every(m=>visible.includes(m)));
++      const count=v=>v.reduce((n,m)=>n+m.count,0);
++      return {batches:visible.length,instances:count(visible),excluded:hidden.length,skipped:count(hidden)};
++    };
++    // Intersect actual triangles using THREE's independent front-side raycaster.
++    // Check eight corners and the centre, on both meshes for every hidden box.
++    const grounds=[0,1].map(l=>full.map(t=>{
++      const m=t.levels[l].object;
++      m.geometry.computeBoundingBox();
++      return m;
++    }));
++    const witness=createHash("sha256");
++    let checks=0,maxFraction=0;
++    function rayProof(list){
++      const ray=new T.Raycaster();
++      for(const mesh of list){
++        const box=mesh.boundingBox;
++        for(let i=0;i<9;i++){
++          const point=i===8?box.getCenter(new T.Vector3()):new T.Vector3();
++          if(i!==8)point.set(i&1?box.min.x:box.max.x,i&2?box.min.y:box.max.y,i&4?box.min.z:box.max.z);
++          const length=point.distanceTo(camera.position);
++          ray.set(camera.position,point.sub(camera.position).normalize());
++          ray.near=camera.near;ray.far=.8*length;
++          for(const [l,floor] of grounds.entries()){
++            const possible=floor.filter(m=>ray.ray.intersectsBox(m.geometry.boundingBox));
++            const hit=ray.intersectObjects(possible,false)[0];
++            assert(hit&&hit.distance>0&&hit.distance<ray.far,mesh.name+" "+i+" "+l);
++            checks++;maxFraction=Math.max(maxFraction,hit.distance/length);
++            witness.update(JSON.stringify([mesh.name,i,l,hit.distance,hit.faceIndex])+"\n");
++          }
++        }
++      }
++    }
++    const results={};
++    for(const [name,vw] of Object.entries(views)){
++      setView(vw);
++      const rows=results[name]=[];
++      for(let q=0;q<=3;q++){
++        quality(q);
++        const result=sample();
++        rows.push(result);
++        if(q===0)rayProof(hidden);
++        else assert.deepEqual(result,rows[0]);
++      }
++    }
++    assert.equal(results.tide[0].skipped,0);
++    assert(results.belowGround[0].instances>5000);
++    assert.equal(results.belowGround[0].skipped,0);
++    assert(results.meadow[0].skipped>0,JSON.stringify(results.meadow[0]));
++    const bypass=[];
++    setView(views.meadow);
++    function guard(name,object,key,value){
++      const before=object[key];object[key]=value;
++      try{assert.equal(sample().excluded,0,name);bypass.push(name);}
++      finally{object[key]=before;}
++    }
++    const near=full[0].levels[0].object;
++    guard("missing floor",full[0],"visible",false);
++    guard("missing LOD",full[0],"autoUpdate",false);
++    guard("non-opaque",near.material,"transparent",true);
++    guard("depth",near.material,"depthWrite",false);
++    guard("shader",near.material,"onBeforeCompile",()=>{});
++    guard("range",near.geometry.drawRange,"count",0);
++    guard("material override",scene,"overrideMaterial",new T.MeshBasicMaterial());
++    guard("clipping",renderer,"localClippingEnabled",true);
++    guard("XR",renderer.xr,"enabled",true);
++    guard("clip near",camera,"near",.02);
++    guard("shifted terrain",full[0].position,"x",full[0].position.x+.001);
++    guard("shifted Forge root",forge.position,"z",1);
++    target={};assert.equal(sample().excluded,0);target=null;bypass.push("offscreen");
++    renderer.render(scene,camera);assert.equal(hidden.length,0);bypass.push("direct render");
++    assert(sample().excluded>0);
++    const first=hidden[0];
++    first.castShadow=true;
++    sample();assert(!hidden.includes(first));first.castShadow=false;bypass.push("caster");
++    fail=true;assert.throws(run,/injected/);assert(hidden.length>0&&source.every(o=>o.visible));fail=false;
++    bypass.push("exception restoration");
++    const cutChecks=[];
++    for(const tile of cut){
++      camera.position.set(tile.position.x,80,tile.position.z);
++      camera.lookAt(0,-8,0);
++      const r=sample();
++      assert.equal(r.skipped,0);
++      cutChecks.push({center:[tile.position.x,tile.position.z],...r});
++    }
++    setView(views.meadow);
++    assert(sample().skipped>0);
++    const t1=performance.now();
++    for(let i=0;i<100;i++)run();
++    const loopMs=performance.now()-t1;
++    const w=phys.world;
++    let active=0,total=0;
++    w.forEachCollider(c=>{total++;active+=+c.isEnabled();});
++    assert(total>=52211&&total===active);w.free();
++    return {sealed,total,active,views,installMs,loopMs,full:full.length,cut:cut.length,cutChecks,
++      source:source.length,results,bypass,checks,maxFraction,hash:witness.digest("hex")};
++  }finally{await v.close();}
++}
++try{
++  console.log(JSON.stringify({status:"PASS",pins,
++    scope:"Pinned landscape and actual 52,211-part installation. CPU scene and exact near and far triangle raycasts. Stub renderer, UI and three-owner metadata only. 100 calls include matrix updates. No live services, no GPU or FPS measurement.",
++    result:await test()},null,2));
++}finally{
++  globalThis.fetch=fetch0;
++  for(const k of ["document","Path2D","window","location"])delete globalThis[k];
++  if(old===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=old;
++}
+diff --git a/tests/p0-ground-compare.mjs b/tests/p0-ground-compare.mjs
+index 4e0b88d728fa9f5a50e1fdc56065932e42dd7bb3..5daa1904b43f7a6585b5e887c9c651fb307ffe9c 100644
+--- a/tests/p0-ground-compare.mjs
++++ b/tests/p0-ground-compare.mjs
+@@ -10,6 +10,7 @@ const sha=b=>createHash("sha256").update(b).digest("hex");
+ const logs=tags.map(s=>JSON.parse(read(s+".web.json")));
+ const rows=logs.flatMap(r=>r.cases);
+ const build=c=>JSON.parse(read(c.entry.split("/")[0]+".build.json"));
++const cover=rows.some(c=>build(c).mode==="cover");
+ const restore=rows.some(c=>build(c).mode==="restore");
+ // The two-stage replay can reuse the previous pages-only run. Check all
+ // file hashes via the full manifest and keep the input log digest below.
+@@ -23,7 +24,7 @@ const {mode,browser,script,fixture}=logs[0];
+ assert.equal(cases.length,2);
+ assert(mode==="settle"||mode==="audit");
+ for(const l of logs)assert(l.status==="PASS"&&l.browser===browser&&l.mode===mode&&l.script===script&&l.fixture===fixture);
+-const [a,b]=(restore?["pages","restore"]:["cells","pages"]).map(target=>cases.find(c=>build(c).mode===target));
++const [a,b]=(cover?["restore","cover"]:restore?["pages","restore"]:["cells","pages"]).map(target=>cases.find(c=>build(c).mode===target));
+ assert(a&&b);
+ assert.deepEqual(a.seed,b.seed);assert.deepEqual(a.oldAfter.hashes,b.oldAfter.hashes);
+ assert.deepEqual(a.boot.res,b.boot.res);assert.equal(a.boot.gpu,b.boot.gpu);
+@@ -59,7 +60,26 @@ function frame(f,enabled){
+     assert(span("hit")>1000000&&h.hits>0);
+     assert(h.totals.added-h.totals.evicted<=512);
+   }else assert(h.totals.hit===0&&h.totals.miss===0&&h.hits===0);
+-  return {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync};
++  const extra={};
++  if(cover){
++    const main=visibility.find(v=>v.pass==="main");
++    assert(main&&points.actualVsRepeat?.different===0);
++    assert.equal(points.originalForge,52211);
++    assert.equal(points.repeated.calls,draw);assert.equal(points.repeated.tri,tri);
++    for(const v of visibility)if(!enabled||v!==main)assert(v.excluded===0&&v.skipped===0);
++    const group=f.groups["main/sealed"]??{calls:0,tri:0};
++    assert.equal(group.tri,main.actualForge*12);
++    if(enabled){
++      assert.equal(points.actualVsFull.different,0);
++      assert.equal(points.actualVsFull.pixels,viewport[0]*viewport[1]);
++      assert.equal(points.fullCount.tri-tri,main.skipped*12);
++      assert(points.fullCount.calls>=draw&&points.fullCount.calls-draw<=main.excluded);
++      if(entrySite==="tide")assert.equal(main.skipped,0);
++      else assert(main.skipped>0&&main.excluded>0);
++    }else assert.equal(points.fullCount,undefined);
++    extra.counts=f.counts;extra.groups=f.groups;
++  }
++  return {quality,draw,tri,position,camera,quaternion,viewport,checks,visibility,points,scatter,sync,...extra};
+ }
+ function sample(c,idx){
+   const {frame:f,back:g,travel,inputs,boot,after,bootMs,entry,source,oldAtBoot,oldAfter,releaseStep,errors,faults,full}=c;
+@@ -92,8 +112,20 @@ function sample(c,idx){
+   return {entry,source,boot,after,bootMs,inputs,travel,releaseStep,errors,faults,full,footGap,
+     oldAtBoot:oldAtBoot.hashes,oldAfter:oldAfter.hashes,copy:oldAfter.position,first:frame(f,idx),returned};
+ }
++const entrySite=a.entry.split("/")[1];
+ const samples=[a,b].map(sample);
+-for(const k of ["camera","position","draw","tri","quaternion","viewport","quality"])assert.deepEqual(a.frame[k],b.frame[k]);
++for(const k of ["camera","position","quaternion","viewport","quality"])assert.deepEqual(a.frame[k],b.frame[k]);
++if(cover){
++  assert.deepEqual(b.frame.points.fullCount,{calls:a.frame.draw,tri:a.frame.tri});
++  assert.equal(a.frame.sync.steps,b.frame.sync.steps);
++  assert.equal(a.frame.sync.updates,b.frame.sync.updates);
++  const first=c=>c.frame.visibility.find(v=>v.pass==="main");
++  assert.equal(first(a).actualForge,first(b).actualForge+first(b).skipped);
++  for(const k of ["base","submitted","needed"])assert.equal(first(a)[k],first(b)[k]);
++  for(const pick of [f=>f.visibility.filter(v=>v.pass!=="main"),f=>Object.fromEntries(Object.entries(f.groups).filter(([k])=>k!=="main/sealed"))])
++    assert.deepEqual(pick(a.frame),pick(b.frame));
++  assert.deepEqual(a.oldAtBoot.position,b.oldAtBoot.position);
++}else for(const k of ["draw","tri"])assert.deepEqual(a.frame[k],b.frame[k]);
+ assert.deepEqual(a.frame.checks.probes,b.frame.checks.probes);
+ for(const k of mode==="settle"?["frame","back"]:["frame"]){
+   assert.deepEqual(inventory(a[k]),inventory(b[k]));
+@@ -111,7 +143,7 @@ if(restore){
+       assert.equal(r,null);assert(steps[1].resident>2);
+     }else{
+       assert.equal(r.step,1);assert.equal(r.steps,1);assert(steps[1].colliders>52211);
+-      if(c===a)assert.equal(steps[1].resident,null);
++      if(c===a&&!cover)assert.equal(steps[1].resident,null);
+       else assert(steps[1].resident>2&&steps[1].resident<52211);
+       assert(steps[2].resident>2&&steps[2].resident<52211);
+     }
+@@ -119,11 +151,11 @@ if(restore){
+   assert.equal(a.frame.sync.steps,b.frame.sync.steps);
+   assert.equal(a.frame.sync.updates,b.frame.sync.updates);
+ }
+-const builds=(restore?["original","restore-default","restore-off","pages-clean","restore-clean"]:
++const builds=(cover?["original","cover-default","cover-off","restore-clean","cover-clean"]:restore?["original","restore-default","restore-off","pages-clean","restore-clean"]:
+   ["original","pages-default","pages-off","indexed-clean","pages-clean"]).map(tag=>{
+   const b=JSON.parse(read(tag+".build.json"));return {tag,mode:b.mode,hash:b.receipt.result};
+ });
+ assert.deepEqual(builds[0].hash,builds[1].hash);assert.deepEqual(builds[0].hash,builds[2].hash);
+-console.log(JSON.stringify({schema:restore?"windstars.p0-restore.v1":"windstars.p0-ground.v1",verification:"PASS",mode,browser,script,fixture,builds,
++console.log(JSON.stringify({schema:cover?"windstars.p0-cover.v1":restore?"windstars.p0-restore.v1":"windstars.p0-ground.v1",verification:"PASS",mode,browser,script,fixture,builds,
+   scope:"Whole Windows headless Edge entry. Instrumented terrain and stream samples; wall clock, no FPS claim. All 81 initial rays compared. In settle mode only the 54 fixed rays are compared on return. Public enumeration is after the last regular game state.",
+   sources:tags.map((name,i)=>({name,utc:logs[i].utc,end:logs[i].end,sha256:sha(read(name+".web.json"))})),samples},null,2));
+diff --git a/tests/p0-replay.mjs b/tests/p0-replay.mjs
+index 462bf63e70ece350170727306f3b5ba444b4e4e6..b17f011b3bcee5189a1b99ca02e1c4f14b081cd8 100644
+--- a/tests/p0-replay.mjs
++++ b/tests/p0-replay.mjs
+@@ -28,13 +28,15 @@ export function replay({scene,camera,renderer:r,quality,sky,canvas,t}){
+     return pixels;
+   };
+   const main=read();
+-  function render(){
++  function render(covered=true){
+     const old={calls:r.info.render.calls,tri:r.info.render.triangles};
+     sky.reflect(r,camera,quality>0&&camera.position.y>0&&Math.hypot(camera.position.x,camera.position.z)<163);
+-    r.render(scene,camera);
++    if(covered&&scene.__p0Cover)scene.__p0Cover.render();
++    else r.render(scene,camera);
+     return {pixels:read(),count:{calls:r.info.render.calls-old.calls,tri:r.info.render.triangles-old.tri}};
+   }
+   const repeat=render(),restore=new Map(),state=new Map();
++  const full=scene.__p0Cover?render(false):null;
+   function include(obj,visible){restore.set(obj,obj.visible);state.set(obj,visible);}
+   const aligned=[];
+   scene.traverse(o=>{
+@@ -71,13 +73,14 @@ export function replay({scene,camera,renderer:r,quality,sky,canvas,t}){
+       prior.apply(this,args);
+       for(const [o,v] of state)o.visible=v;
+     };
+-    original=render();
++    original=render(false);
+   }finally{
+     scene.onBeforeRender=prior;
+     for(const [o,v] of restore)o.visible=v;
+   }
+   return {t,quality,aligned,originalForge:fallback.reduce((s,m)=>s+m.count,0),
+     repeated:repeat.count,unpooled:original.count,
++    fullCount:full?.count,actualVsFull:full?compare(main,full.pixels):undefined,
+     actualVsRepeat:compare(main,repeat.pixels),actualVsUnpooled:compare(main,original.pixels),
+     repeatVsUnpooled:compare(repeat.pixels,original.pixels)};
+ }
+diff --git a/tests/p0-visibility.mjs b/tests/p0-visibility.mjs
+index 04f9cf6d58df08f64411ca9d0c7820de2dcf113e..3d9ea8d0aa3368d6105c5f24be763224cca008a4 100644
+--- a/tests/p0-visibility.mjs
++++ b/tests/p0-visibility.mjs
+@@ -18,11 +18,16 @@ export function checkFrame(scene,cam,pass,draws) {
+   const sphere=new T.Sphere(),matrix=new T.Matrix4();
+   let base=0,needed=0,submitted=0,missing=0,unexpected=0;
+   let expectedForge=0,actualForge=0,badForgeWords=0;
++  let excluded=0,skipped=0;
+   scene.traverse(o=>{
+     if(!o.isInstancedMesh||!o.visible||o.name.startsWith("p0/")||!family(o.name)||
+        (pass==="shadow"&&!o.castShadow)||!o.material.visible||!o.layers.test(cam.layers)||
+        !frustum.intersectsObject(o))return;
+     if(family(o.name)==="tiles"){
++      if(pass==="main"&&scene.__p0Cover?.excluded.has(o)){
++        skipped+=o.count;excluded++;
++        return;
++      }
+       const list=tiles.get(o.material)??[];
+       list.push(o.instanceMatrix.array);
+       tiles.set(o.material,list);expectedForge+=o.count;
+@@ -53,8 +58,9 @@ export function checkFrame(scene,cam,pass,draws) {
+   }
+   for(const [k,n] of required)missing+=Math.max(0,n-(seen.get(k)??0));
+   for(const [k,n] of seen)unexpected+=Math.max(0,n-(sources.get(k)??0));
+-  const ok=missing===0&&unexpected===0&&badForgeWords===0&&expectedForge===actualForge&&tiles.size===0;
+-  return {pass,base,needed,submitted,missing,unexpected,expectedForge,actualForge,badForgeWords,ok};
++  const masked=pass==="main"&&scene.__p0Cover?scene.__p0Cover.excluded.size:0;
++  const ok=excluded===masked&&missing===0&&unexpected===0&&badForgeWords===0&&expectedForge===actualForge&&tiles.size===0;
++  return {pass,base,needed,submitted,missing,unexpected,expectedForge,actualForge,badForgeWords,excluded,skipped,ok};
+ }
+ export function recordVisibility(scene){
+   const passes=new Map();
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 50cebdb561162311a745cbad0dc6fe5730b4bd67..5fa2021b91706ef965dddbd84af2d7ee90d2e4af 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -50,7 +50,8 @@ try{
+     report.cases.push(row);flush();
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+     try{
+-      const fixedCapture=site==="home"&&mode==="settle";
++      const fixedCapture=site==="home"&&mode==="settle"||
++        ((mode==="settle"||mode==="audit")&&["restore","cover"].includes(meta.mode));
+       await ctx.addInitScript(({old,url,fixedCapture})=>{
+         if(location.origin!==url)return;
+         if(!sessionStorage.getItem("p0-seeded")){

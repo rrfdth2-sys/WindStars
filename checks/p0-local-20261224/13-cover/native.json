@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "pins": {
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "closed": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868"
+  },
+  "scope": "Pinned landscape and actual 52,211-part installation. CPU scene and exact near and far triangle raycasts. Stub renderer, UI and three-owner metadata only. 100 calls include matrix updates. No live services, no GPU or FPS measurement.",
+  "result": {
+    "sealed": {
+      "metres": 1040.450733282509,
+      "regions": 10,
+      "parts": 52211,
+      "endBuffers": 2,
+      "routable": false,
+      "owners": 3,
+      "scope": "PHYSICAL INSTALLATION ONLY"
+    },
+    "total": 52219,
+    "active": 52219,
+    "views": {
+      "tide": {
+        "camera": [
+          -90.0199966430664,
+          -23.790315858505256,
+          -195.43863220139798
+        ],
+        "quaternion": [
+          -0.05746832034166405,
+          0,
+          0,
+          0.9983473304201839
+        ]
+      },
+      "meadow": {
+        "camera": [
+          -0.00007939890201669189,
+          20.47531652169868,
+          121.20830541465916
+        ],
+        "quaternion": [
+          -0.05746832034166356,
+          0,
+          0,
+          0.9983473304201839
+        ]
+      },
+      "belowGround": {
+        "camera": [
+          0,
+          -8,
+          121
+        ],
+        "quaternion": [
+          -0.05746832034166356,
+          0,
+          0,
+          0.9983473304201839
+        ]
+      }
+    },
+    "installMs": 55.749299999999494,
+    "loopMs": 77.9416999999994,
+    "full": 90,
+    "cut": 10,
+    "cutChecks": [
+      {
+        "center": [
+          -130,
+          -78
+        ],
+        "batches": 186,
+        "instances": 19983,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          -130,
+          -26
+        ],
+        "batches": 241,
+        "instances": 28761,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          -78,
+          -182
+        ],
+        "batches": 206,
+        "instances": 24433,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          -78,
+          -78
+        ],
+        "batches": 141,
+        "instances": 16010,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          78,
+          182
+        ],
+        "batches": 438,
+        "instances": 52211,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          78,
+          234
+        ],
+        "batches": 438,
+        "instances": 52211,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          130,
+          234
+        ],
+        "batches": 438,
+        "instances": 52211,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          182,
+          130
+        ],
+        "batches": 376,
+        "instances": 45441,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          182,
+          182
+        ],
+        "batches": 438,
+        "instances": 52211,
+        "excluded": 0,
+        "skipped": 0
+      },
+      {
+        "center": [
+          234,
+          130
+        ],
+        "batches": 396,
+        "instances": 48890,
+        "excluded": 0,
+        "skipped": 0
+      }
+    ],
+    "source": 438,
+    "results": {
+      "tide": [
+        {
+          "batches": 0,
+          "instances": 0,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 0,
+          "instances": 0,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 0,
+          "instances": 0,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 0,
+          "instances": 0,
+          "excluded": 0,
+          "skipped": 0
+        }
+      ],
+      "meadow": [
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 281,
+          "skipped": 32701
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 281,
+          "skipped": 32701
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 281,
+          "skipped": 32701
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 281,
+          "skipped": 32701
+        }
+      ],
+      "belowGround": [
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 0,
+          "skipped": 0
+        },
+        {
+          "batches": 339,
+          "instances": 40719,
+          "excluded": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "bypass": [
+      "missing floor",
+      "missing LOD",
+      "non-opaque",
+      "depth",
+      "shader",
+      "range",
+      "material override",
+      "clipping",
+      "XR",
+      "clip near",
+      "shifted terrain",
+      "shifted Forge root",
+      "offscreen",
+      "direct render",
+      "caster",
+      "exception restoration"
+    ],
+    "checks": 5058,
+    "maxFraction": 0.7407874773894171,
+    "hash": "4598d3ff5bbf57700f06b117afe21af678f9cda5ebc50f82ac4ac80982e7fa0e"
+  }
+}
