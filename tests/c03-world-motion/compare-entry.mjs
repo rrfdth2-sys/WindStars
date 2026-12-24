@@ -9,6 +9,10 @@ const hex=(s)=>assert.match(s,/^[a-f0-9]{64}$/);
 const feedback=mode==='feedback';
 const hz=[10,20,30,60,120,'mixed'];
 const scripts=['slash','charge','cancel','aerial','dive','ground'];
+// The initial feedback comparison had six scripts. Later runs cover both drive branches.
+assert([48,54].includes(a.total));
+if(a.total===54)scripts.splice(5,0,'drive');
+const series=scripts.length*hz.length;
 for(const s of [a,b]){
   assert.equal(s.suite,'entry');
   assert.equal(s.webManifest,'72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d');
@@ -17,9 +21,9 @@ for(const s of [a,b]){
   assert.equal(s.webFiles,95);
   assert.equal(s.rig.bones,65);
   assert.equal(s.rig.clips,28);
-  assert.equal(s.cases.length,48);
-  assert.equal(s.total,48);
-  assert.equal(new Set(s.cases.map(c=>c.name)).size,48);
+  assert.equal(s.cases.length,series+12);
+  assert.equal(s.total,series+12);
+  assert.equal(new Set(s.cases.map(c=>c.name)).size,series+12);
   assert.equal(s.pass,s.cases.filter(c=>c.ok===true).length);
   assert.equal(s.state,s.pass===s.total?'PASS_NATIVE':'HOLD');
 }
@@ -27,8 +31,8 @@ for(const k of ['tests','game','physics','rig','versions','node','sourceFiles'])
 assert.notEqual(a.sourceTree,b.sourceTree);
 if(feedback)assert.notEqual(a.entry,b.entry);
 else assert.equal(a.entry,b.entry);
-assert.equal(a.pass,feedback?33:48);
-assert.equal(b.pass,48);
+assert.equal(a.pass,feedback?series-3:series+12);
+assert.equal(b.pass,series+12);
 const count=()=>({calls:0,matrixProducts:0,worldRefresh:0});
 const work=[count(),count()];
 const fixed=[],notes=[];
@@ -40,9 +44,9 @@ for(const [i,x] of a.cases.entries()){
   assert.equal(y.failure,undefined);
   if(!x.ok)fixed.push(x.name);
   const r=structuredClone(x.result);
-  if(i<36){
-    assert.equal(r.hz,hz[Math.floor(i/6)]);
-    assert.equal(r.name,scripts[i%6]);
+  if(i<series){
+    assert.equal(r.hz,hz[Math.floor(i/scripts.length)]);
+    assert.equal(r.name,scripts[i%scripts.length]);
     assert.equal(x.name,r.name+' / '+r.hz+' Hz entry');
     hex(r.path);
     hex(r.ribbonDigest);
@@ -67,19 +71,19 @@ for(const [i,x] of a.cases.entries()){
     }
     if(feedback)assert.deepEqual(x.trailWork,y.trailWork);
     else for(const k of ['matrixProducts','worldRefresh'])assert(y.trailWork[k]<=x.trailWork[k]);
-  }else if(feedback && [39,41].includes(i)){
-    const [tick,level]=i===39?[60,2]:[99,3];
+  }else if(feedback && [3,5].includes(i-series)){
+    const [tick,level]=i===series+3?[60,2]:[99,3];
     assert.equal(r.steps,tick);
     assert.equal(r.actual,level);
     assert.equal(r.meter,level);
     assert.equal(r.particles,(level-1)*12);
     notes.push({tick,level,from:r.particles,to:y.result.particles});
     r.particles=level*12;
-  }else if(feedback && i===42){
+  }else if(feedback && i===series+6){
     assert.equal(r.glowing,true);
     assert.equal(r.steps,0);
     r.glowing=false;
-  }else if(feedback && i===46){
+  }else if(feedback && i===series+10){
     assert.equal(x.ok,false);
     assert.equal(x.failure,'effect remained after control release while paused');
   }
@@ -97,4 +101,4 @@ if(!feedback){
 }
 console.log(JSON.stringify({mode,scope:'Native entry bodies. No GPU or frame-time measurement.',
   before:a.sourceTree,after:b.sourceTree,tests:a.tests,pass:[a.pass,b.pass],fixed,notes,sampledMismatch,
-  series:36,ticks,frames,samePaths:true,sameImpacts:true,sameRibbonDigests:true,traceBlade:work},null,2));
+  series,ticks,frames,samePaths:true,sameImpacts:true,sameRibbonDigests:true,traceBlade:work},null,2));

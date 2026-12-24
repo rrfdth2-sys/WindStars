@@ -282,3 +282,36 @@ git -C "$FIVE_PATCH_SOURCE" apply -R --check "$PATCH"
 node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" entry > entry-glow.json
 node tests/c03-world-motion/compare-entry.mjs feedback entry-measure.json entry-glow.json
 ```
+
+## 剑轨采样与交接范围
+
+第七份 [blade-trace.patch](blade-trace.patch) 仅作用在 src/effects.ts。当前姿态下先更新一次剑骨，再用这一次的世界矩阵采两个端点。没有跨帧缓存，也没有增加技能。入口测试增加地面突进及直刺，覆盖两类端点。在第六份差分的[对照](entry-drive-before.json)与第七份的[候选](entry-drive-after.json)中均为 54/54。
+
+[逐项比较](entry-drive-comparison.json)覆盖 42 组、9,136 个物理步、6,921 个呈现帧。路径、命中顺序、光点状态、剑轨顶点及描边摘要都一致。仅统计 traceBlade 调用内的矩阵乘法，由 21,688 降到 13,688 次，世界矩阵刷新由 24,399 降到 15,399 次，均减少 36.89%。没有 GPU 和设备帧率数据。
+
+手工复跑时，先用下列入口比较两份副本。上节 48 项为 [32d977c](https://github.com/rrfdth2-sys/WindStars/tree/32d977c18d689b672efaa1adab480bd3ab38f9a0/tests/c03-world-motion) 的脚本。加入突进后使用本阶段的 54 项。
+
+```sh
+node tests/c03-world-motion/run.mjs "$SIX_PATCH_SOURCE" "$R8_WEB" entry > before.json
+node tests/c03-world-motion/run.mjs "$SEVEN_PATCH_SOURCE" "$R8_WEB" entry > after.json
+node tests/c03-world-motion/compare-entry.mjs trace before.json after.json
+```
+
+原版全新副本按序重建，类型检查、项目 23 项通过。操控 42、实际扣血 25、飞行 16、姿态 15、鞋底 11、起停 32、多频率 48 各项通过，逐案内容和五份差分副本相同。[七份差分的私有编译回执](effects-web.json)为 95 文件，27,964,525 字节，70 个静态文件一致，主入口依赖 23 个模块，保留原 R20 模型。[触摸预检](touch-effects-preflight.json)仅检查本地入口及合成数据指纹，未启动浏览器。
+
+### 最小接入
+
+- 只处理上下车后误走、误触发攻击，以及多指保持归属时，取 [input-ownership.patch](input-ownership.patch) 一份即可。只涉及 src/main.ts，沿用原入口和开关。该独立版本已有 42 项操控和 25 项扣血证据。
+- 完整动作优化候选按下列顺序复现。每份补丁独立核对，作用域共八个源码文件。保留原角色和原开关。不要在已有差分的同一副本重复应用。
+- 完整候选另包含步态、姿态运算、普通跟随镜头、支撑脚、蓄力显示与剑轨优化。没有修改正式地图、铁路、物理限值或存档格式。早前列出的 HOLD 仍有效。无手动视角切换或实机结论。
+
+```sh
+set -eu
+D="$PWD/checks/cloud-c03-world-motion-20261224"
+for name in input-ownership short-walk pose-cost camera-elapsed foot-transfer charge-feedback blade-trace
+do
+  git -C "$R8_CLEAN_PRIVATE_COPY" apply --check "$D/$name.patch"
+  git -C "$R8_CLEAN_PRIVATE_COPY" apply "$D/$name.patch"
+  git -C "$R8_CLEAN_PRIVATE_COPY" apply -R --check "$D/$name.patch"
+done
+```

@@ -1,0 +1,26 @@
+--- a/src/effects.ts
++++ b/src/effects.ts
+@@ -216,15 +216,19 @@
+     while(this.count&&this.fading[this.count-1]>.15)this.count--;
+     const history=this.history;
+     if(active){
++      // Both endpoints are sampled from the same pose. Refresh the bone
++      // chain once, keeping the transform local to this trace.
++      bone.updateWorldMatrix(true,false);
++      const matrix=bone.matrixWorld;
+       if(drive){
+         // Span across the advancing tip. A root-to-tip strip collapses
+         // when the sword is moving parallel to its edge.
+         const width=.115*Math.sin(Math.PI*clamp((t-drive.delay)/(drive.pulse+.068)));
+-        bone.localToWorld(this.origin.set(width,.89,-width*.61));
+-        bone.localToWorld(this.top.set(-width,1.078,width*.61));
++        this.origin.set(width,.89,-width*.61).applyMatrix4(matrix);
++        this.top.set(-width,1.078,width*.61).applyMatrix4(matrix);
+       }else{
+-        bone.localToWorld(this.origin.set(0,.31,0));
+-        bone.localToWorld(this.top.set(0,1.078,0));
++        this.origin.set(0,.31,0).applyMatrix4(matrix);
++        this.top.set(0,1.078,0).applyMatrix4(matrix);
+       }
+       this.count=Math.min(12,this.count+1);
+       this.fading.copyWithin(1,0,11);

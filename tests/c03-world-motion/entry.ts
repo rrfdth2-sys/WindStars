@@ -8,6 +8,7 @@ const cuts = {
   cancel: { end: 206, inputs: [[0,'hold'],[74,'cancel'],[101,'attack']], hits: ['slash1'] },
   aerial: { end: 258, inputs: [[0,'E'],[16,'Q'],[33,'Q'],[50,'Q']], hits: ['riser','chase','returnCut','wheelCut','plungeLand'] },
   dive: { end: 168, inputs: [[0,'jump'],[52,'attack']], hits: ['plungeLand'] },
+  drive: { end: 158, inputs: [[0,'Q'],[12,'Q']], hits: ['lunge','thrust'] },
   ground: { end: 300, inputs: [[0,'tiny'],[92,'forward'],[169,'inverse'],[230,'stop']], hits: [] },
 };
 const drive = (io,code)=>{
@@ -102,6 +103,10 @@ function series(f,r,name,hz) {
     assert.deepEqual(d.light,[12,24,36]);
     assert(d.ribbons.heavy>0);
   }
+  // On sparse schedules a short active window can land on a single frame.
+  // Require both ribbons at 30 Hz or faster and keep all observed samples.
+  if(name==='drive' && typeof hz==='number' && hz>=30)
+    for(const key of script.hits)assert(d.ribbons[key]>0,key+' trail absent');
   if(name==='cancel')assert(!d.ribbons.heavy && !d.states.includes('heavy'));
   assert(!d.lightMismatch.length,'visible gathering tier differs from the charge meter');
 }
