@@ -1,0 +1,1806 @@
+{
+  "status": "PASS",
+  "prior": "c003403579c8fa6caf286a001c5d2e769402f54615d169bffed7ed08e4c904a7",
+  "guard": "all original assertions plus native call counts",
+  "scope": "Old 36 m one-step order. Full = every sealed native handle, pose, size, enable, sensor and group matches the original digest at that event. Isolated synthetic controls.",
+  "wakes": [
+    {
+      "id": "remote-approach",
+      "solverMode": false,
+      "measured": 20,
+      "indexes": 19,
+      "ix": {
+        "steps": 20,
+        "deferred": 18,
+        "stepBuilds": 2,
+        "explicit": 16,
+        "demand": 1,
+        "reads": 1,
+        "maxChanges": 2,
+        "maxCells": 13,
+        "maxAge": 16,
+        "interior": 0,
+        "why": {
+          "castRay": 1,
+          "edit": 1
+        },
+        "age": 0
+      },
+      "state": {
+        "total": 52211,
+        "cells": 567,
+        "active": 52211,
+        "pinned": 2339,
+        "live": 567,
+        "steps": 20,
+        "queries": 16,
+        "controllers": 1,
+        "changes": 518,
+        "updates": 9,
+        "fallback": "",
+        "last": "swept-body",
+        "scans": 42,
+        "nearby": 60,
+        "predicted": 431,
+        "fullIndexes": 19,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "events": [
+        {
+          "kind": "enter",
+          "solves": 18,
+          "indexes": 10,
+          "live": 12925,
+          "registered": 12925,
+          "full": false,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "exit",
+          "solves": 19,
+          "indexes": 10,
+          "live": 12925,
+          "registered": 12925,
+          "full": false,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 11,
+          "live": 52211,
+          "registered": 12925,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 12,
+          "live": 52211,
+          "registered": 15090,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "controller",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 13,
+          "live": 52211,
+          "registered": 15873,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:castRayAndGetNormal",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 14,
+          "live": 52211,
+          "registered": 16592,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:castShape",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 15,
+          "live": 52211,
+          "registered": 17214,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:intersectionsWithShape",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 16,
+          "live": 52211,
+          "registered": 17233,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:intersectionsWithRay",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 17,
+          "live": 52211,
+          "registered": 17534,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "direct-handle",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "enter",
+          "solves": 19,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "exit",
+          "solves": 20,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "index",
+          "solves": 20,
+          "indexes": 19,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 20
+        }
+      ],
+      "solver": null
+    },
+    {
+      "id": "remote-approach",
+      "solverMode": true,
+      "measured": 20,
+      "indexes": 19,
+      "ix": {
+        "steps": 20,
+        "deferred": 18,
+        "stepBuilds": 2,
+        "explicit": 16,
+        "demand": 1,
+        "reads": 1,
+        "maxChanges": 2,
+        "maxCells": 13,
+        "maxAge": 16,
+        "interior": 0,
+        "why": {
+          "castRay": 1,
+          "edit": 1
+        },
+        "age": 0
+      },
+      "state": {
+        "total": 52211,
+        "cells": 567,
+        "active": 52211,
+        "pinned": 2339,
+        "live": 567,
+        "steps": 20,
+        "queries": 16,
+        "controllers": 1,
+        "changes": 518,
+        "updates": 9,
+        "fallback": "",
+        "last": "swept-body",
+        "scans": 42,
+        "nearby": 60,
+        "predicted": 431,
+        "fullIndexes": 19,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "events": [
+        {
+          "kind": "enter",
+          "solves": 18,
+          "indexes": 10,
+          "live": 12925,
+          "registered": 12925,
+          "full": false,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "exit",
+          "solves": 19,
+          "indexes": 10,
+          "live": 12925,
+          "registered": 12925,
+          "full": false,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 11,
+          "live": 52211,
+          "registered": 12925,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 12,
+          "live": 52211,
+          "registered": 15090,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "controller",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 13,
+          "live": 52211,
+          "registered": 15873,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:castRayAndGetNormal",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 14,
+          "live": 52211,
+          "registered": 16592,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:castShape",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 15,
+          "live": 52211,
+          "registered": 17214,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:intersectionsWithShape",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 16,
+          "live": 52211,
+          "registered": 17233,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "query:intersectionsWithRay",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 17,
+          "live": 52211,
+          "registered": 17534,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "direct-handle",
+          "phase": 19
+        },
+        {
+          "kind": "index",
+          "solves": 19,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "enter",
+          "solves": 19,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 2080.9552786315135,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "exit",
+          "solves": 20,
+          "indexes": 18,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 20
+        },
+        {
+          "kind": "index",
+          "solves": 20,
+          "indexes": 19,
+          "live": 52211,
+          "registered": 52211,
+          "full": true,
+          "stops": [
+            true,
+            true
+          ],
+          "speed": 0,
+          "last": "swept-body",
+          "phase": 20
+        }
+      ],
+      "solver": {
+        "indexed": 4,
+        "mesh": 2,
+        "shallow": 2,
+        "tiles": 13,
+        "activated": 1,
+        "invalidated": 1,
+        "steps": 20,
+        "bypass": 3,
+        "masked": 0,
+        "peak": 3,
+        "restored": 17,
+        "scans": 41,
+        "visits": 168,
+        "remaining": 2,
+        "unvisited": 12
+      }
+    }
+  ],
+  "history": {
+    "off": {
+      "hash": "cb47310b4bbf3d8b907eea791b202d7eb8f2cbb610d1f000d7137426da9d6056",
+      "checks": [
+        {
+          "id": "arm"
+        },
+        {
+          "id": "index-repeat"
+        },
+        {
+          "id": "resident-2",
+          "h": [
+            2.58016e-319,
+            1.8501248359680176,
+            0.9048270583152771,
+            0,
+            -0.4257792830467224
+          ]
+        },
+        {
+          "id": "resident-410",
+          "h": [
+            2.045e-319,
+            1.6225472688674927,
+            0.4258924722671509,
+            0.05873747169971466,
+            0.9028652906417847
+          ]
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "h": [
+            2.5802e-319,
+            1.8333324193954468,
+            -0.8801421523094177,
+            0.0510227307677269,
+            -0.47196027636528015
+          ]
+        },
+        {
+          "id": "settled",
+          "halo": 1917,
+          "p": [
+            117.43495178222656,
+            -18.076690673828125,
+            -54.600311279296875
+          ]
+        },
+        {
+          "id": "velocity-lookahead",
+          "n": 371,
+          "body": [
+            -216.2865753173828,
+            -5.375421047210693,
+            -43.874267578125
+          ]
+        },
+        {
+          "id": "dirty-ray",
+          "h": 4e-323,
+          "t": 0
+        },
+        {
+          "id": "static-edit",
+          "h": 2.58026e-319
+        },
+        {
+          "id": "kinematic-sweep",
+          "n": 367,
+          "body": [
+            171.63525390625,
+            -15.23740005493164,
+            -202.68292236328125
+          ]
+        },
+        {
+          "id": "controller",
+          "move": [
+            1.0969387292861938,
+            1.2317872047424316,
+            -1.5451247692108154
+          ],
+          "hits": 3
+        },
+        {
+          "id": "ray",
+          "hit": [
+            2.48046e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "repeat",
+          "hit": [
+            2.48046e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "shape-cast",
+          "h": 1.96347e-319,
+          "t": 1.994091272354126
+        },
+        {
+          "id": "shape-point-rays",
+          "overlaps": [
+            2.2946e-319,
+            2.2949e-319
+          ],
+          "touches": [
+            2.2946e-319,
+            2.2949e-319
+          ],
+          "allRays": [
+            [
+              2.2946e-319,
+              2.156583786010742
+            ],
+            [
+              2.2949e-319,
+              2.1544246673583984
+            ]
+          ]
+        },
+        {
+          "id": "direct-handle",
+          "h": 1.34e-320
+        },
+        {
+          "id": "lift-0-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-2",
+          "hit": null
+        },
+        {
+          "id": "lift-2-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-0",
+          "hit": null
+        },
+        {
+          "id": "remote-ray",
+          "handle": 5e-323,
+          "t": 2
+        },
+        {
+          "id": "remote-approach",
+          "pose": [
+            510,
+            39.748294830322266,
+            510
+          ]
+        },
+        {
+          "id": "dynamic-contact",
+          "drop": [
+            [
+              1.1982969045639038,
+              -3.1634998321533203
+            ],
+            [
+              1.1438688039779663,
+              -3.3269996643066406
+            ],
+            [
+              1.0867156982421875,
+              -3.490499496459961
+            ],
+            [
+              1.0268375873565674,
+              -3.6539993286132812
+            ],
+            [
+              0.964234471321106,
+              -3.8174991607666016
+            ],
+            [
+              0.8989063501358032,
+              -3.980998992919922
+            ],
+            [
+              0.830853283405304,
+              -4.144498825073242
+            ],
+            [
+              0.7600751519203186,
+              -4.3079986572265625
+            ],
+            [
+              0.6865720748901367,
+              -4.471498489379883
+            ],
+            [
+              0.6103439331054688,
+              -4.634998321533203
+            ],
+            [
+              0.5313908457756042,
+              -4.798498153686523
+            ],
+            [
+              0.44971272349357605,
+              -4.961997985839844
+            ],
+            [
+              0.36530962586402893,
+              -5.125497817993164
+            ],
+            [
+              0.2781815528869629,
+              -5.288997650146484
+            ],
+            [
+              0.18832847476005554,
+              -5.452497482299805
+            ],
+            [
+              0.20613369345664978,
+              0
+            ],
+            [
+              0.21972927451133728,
+              0
+            ],
+            [
+              0.2298119068145752,
+              0
+            ],
+            [
+              0.23728927969932556,
+              0
+            ],
+            [
+              0.24283456802368164,
+              0
+            ],
+            [
+              0.2469470202922821,
+              0
+            ],
+            [
+              0.2499968558549881,
+              9.313225746154785e-10
+            ],
+            [
+              0.25225865840911865,
+              0
+            ],
+            [
+              0.2539360225200653,
+              0
+            ],
+            [
+              0.2551799714565277,
+              0
+            ],
+            [
+              0.2561025023460388,
+              6.402842700481415e-10
+            ],
+            [
+              0.2567867040634155,
+              0
+            ],
+            [
+              0.25729623436927795,
+              0
+            ],
+            [
+              0.2576785385608673,
+              0
+            ],
+            [
+              0.25796663761138916,
+              -1.406957328420333e-10
+            ],
+            [
+              0.2581842541694641,
+              -1.406957328420333e-10
+            ],
+            [
+              0.25834882259368896,
+              6.499311089314119e-10
+            ],
+            [
+              0.25847339630126953,
+              -4.656612873077393e-10
+            ],
+            [
+              0.2585677206516266,
+              4.656612873077393e-10
+            ],
+            [
+              0.2586391270160675,
+              0
+            ],
+            [
+              0.2586931884288788,
+              0
+            ],
+            [
+              0.25873416662216187,
+              -2.3283064365386963e-10
+            ],
+            [
+              0.25876516103744507,
+              1.1641532182693481e-10
+            ],
+            [
+              0.2587886452674866,
+              0
+            ],
+            [
+              0.258806437253952,
+              0
+            ],
+            [
+              0.25881990790367126,
+              -5.820766091346741e-11
+            ],
+            [
+              0.25883010029792786,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "reverse",
+          "pose": [
+            781,
+            1.996593713760376,
+            790
+          ]
+        },
+        {
+          "id": "enumerate",
+          "n": 52211
+        }
+      ],
+      "history": [
+        {
+          "id": "remote-ray",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 19,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 40,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 17,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 19,
+            "deferred": 18,
+            "stepBuilds": 1,
+            "explicit": 15,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": null
+        },
+        {
+          "id": "remote-approach",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 20,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 19,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 20,
+            "deferred": 18,
+            "stepBuilds": 2,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": null
+        },
+        {
+          "id": "dynamic-contact",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 62,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 61,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 62,
+            "deferred": 18,
+            "stepBuilds": 44,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": null
+        },
+        {
+          "id": "reverse",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 64,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 63,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 64,
+            "deferred": 18,
+            "stepBuilds": 46,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": null
+        },
+        {
+          "id": "enumerate",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 64,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "forEachCollider",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 63,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 64,
+            "deferred": 18,
+            "stepBuilds": 46,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": null
+        }
+      ]
+    },
+    "on": {
+      "hash": "cb47310b4bbf3d8b907eea791b202d7eb8f2cbb610d1f000d7137426da9d6056",
+      "checks": [
+        {
+          "id": "arm"
+        },
+        {
+          "id": "index-repeat"
+        },
+        {
+          "id": "resident-2",
+          "h": [
+            2.58016e-319,
+            1.8501248359680176,
+            0.9048270583152771,
+            0,
+            -0.4257792830467224
+          ]
+        },
+        {
+          "id": "resident-410",
+          "h": [
+            2.045e-319,
+            1.6225472688674927,
+            0.4258924722671509,
+            0.05873747169971466,
+            0.9028652906417847
+          ]
+        },
+        {
+          "id": "resident-1038.450733282509",
+          "h": [
+            2.5802e-319,
+            1.8333324193954468,
+            -0.8801421523094177,
+            0.0510227307677269,
+            -0.47196027636528015
+          ]
+        },
+        {
+          "id": "settled",
+          "halo": 1917,
+          "p": [
+            117.43495178222656,
+            -18.076690673828125,
+            -54.600311279296875
+          ]
+        },
+        {
+          "id": "velocity-lookahead",
+          "n": 371,
+          "body": [
+            -216.2865753173828,
+            -5.375421047210693,
+            -43.874267578125
+          ]
+        },
+        {
+          "id": "dirty-ray",
+          "h": 4e-323,
+          "t": 0
+        },
+        {
+          "id": "static-edit",
+          "h": 2.58026e-319
+        },
+        {
+          "id": "kinematic-sweep",
+          "n": 367,
+          "body": [
+            171.63525390625,
+            -15.23740005493164,
+            -202.68292236328125
+          ]
+        },
+        {
+          "id": "controller",
+          "move": [
+            1.0969387292861938,
+            1.2317872047424316,
+            -1.5451247692108154
+          ],
+          "hits": 3
+        },
+        {
+          "id": "ray",
+          "hit": [
+            2.48046e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "repeat",
+          "hit": [
+            2.48046e-319,
+            1.6249558925628662,
+            0.697939395904541,
+            0.20753273367881775,
+            -0.6854274868965149
+          ]
+        },
+        {
+          "id": "shape-cast",
+          "h": 1.96347e-319,
+          "t": 1.994091272354126
+        },
+        {
+          "id": "shape-point-rays",
+          "overlaps": [
+            2.2946e-319,
+            2.2949e-319
+          ],
+          "touches": [
+            2.2946e-319,
+            2.2949e-319
+          ],
+          "allRays": [
+            [
+              2.2946e-319,
+              2.156583786010742
+            ],
+            [
+              2.2949e-319,
+              2.1544246673583984
+            ]
+          ]
+        },
+        {
+          "id": "direct-handle",
+          "h": 1.34e-320
+        },
+        {
+          "id": "lift-0-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-2",
+          "hit": null
+        },
+        {
+          "id": "lift-2-1",
+          "hit": null
+        },
+        {
+          "id": "lift-1-0",
+          "hit": null
+        },
+        {
+          "id": "remote-ray",
+          "handle": 5e-323,
+          "t": 2
+        },
+        {
+          "id": "remote-approach",
+          "pose": [
+            510,
+            39.748294830322266,
+            510
+          ]
+        },
+        {
+          "id": "dynamic-contact",
+          "drop": [
+            [
+              1.1982969045639038,
+              -3.1634998321533203
+            ],
+            [
+              1.1438688039779663,
+              -3.3269996643066406
+            ],
+            [
+              1.0867156982421875,
+              -3.490499496459961
+            ],
+            [
+              1.0268375873565674,
+              -3.6539993286132812
+            ],
+            [
+              0.964234471321106,
+              -3.8174991607666016
+            ],
+            [
+              0.8989063501358032,
+              -3.980998992919922
+            ],
+            [
+              0.830853283405304,
+              -4.144498825073242
+            ],
+            [
+              0.7600751519203186,
+              -4.3079986572265625
+            ],
+            [
+              0.6865720748901367,
+              -4.471498489379883
+            ],
+            [
+              0.6103439331054688,
+              -4.634998321533203
+            ],
+            [
+              0.5313908457756042,
+              -4.798498153686523
+            ],
+            [
+              0.44971272349357605,
+              -4.961997985839844
+            ],
+            [
+              0.36530962586402893,
+              -5.125497817993164
+            ],
+            [
+              0.2781815528869629,
+              -5.288997650146484
+            ],
+            [
+              0.18832847476005554,
+              -5.452497482299805
+            ],
+            [
+              0.20613369345664978,
+              0
+            ],
+            [
+              0.21972927451133728,
+              0
+            ],
+            [
+              0.2298119068145752,
+              0
+            ],
+            [
+              0.23728927969932556,
+              0
+            ],
+            [
+              0.24283456802368164,
+              0
+            ],
+            [
+              0.2469470202922821,
+              0
+            ],
+            [
+              0.2499968558549881,
+              9.313225746154785e-10
+            ],
+            [
+              0.25225865840911865,
+              0
+            ],
+            [
+              0.2539360225200653,
+              0
+            ],
+            [
+              0.2551799714565277,
+              0
+            ],
+            [
+              0.2561025023460388,
+              6.402842700481415e-10
+            ],
+            [
+              0.2567867040634155,
+              0
+            ],
+            [
+              0.25729623436927795,
+              0
+            ],
+            [
+              0.2576785385608673,
+              0
+            ],
+            [
+              0.25796663761138916,
+              -1.406957328420333e-10
+            ],
+            [
+              0.2581842541694641,
+              -1.406957328420333e-10
+            ],
+            [
+              0.25834882259368896,
+              6.499311089314119e-10
+            ],
+            [
+              0.25847339630126953,
+              -4.656612873077393e-10
+            ],
+            [
+              0.2585677206516266,
+              4.656612873077393e-10
+            ],
+            [
+              0.2586391270160675,
+              0
+            ],
+            [
+              0.2586931884288788,
+              0
+            ],
+            [
+              0.25873416662216187,
+              -2.3283064365386963e-10
+            ],
+            [
+              0.25876516103744507,
+              1.1641532182693481e-10
+            ],
+            [
+              0.2587886452674866,
+              0
+            ],
+            [
+              0.258806437253952,
+              0
+            ],
+            [
+              0.25881990790367126,
+              -5.820766091346741e-11
+            ],
+            [
+              0.25883010029792786,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "reverse",
+          "pose": [
+            781,
+            1.996593713760376,
+            790
+          ]
+        },
+        {
+          "id": "enumerate",
+          "n": 52211
+        }
+      ],
+      "history": [
+        {
+          "id": "remote-ray",
+          "live": 17534,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 17534,
+            "pinned": 2339,
+            "live": 187,
+            "steps": 19,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 138,
+            "updates": 8,
+            "fallback": "",
+            "last": "direct-handle",
+            "scans": 40,
+            "nearby": 60,
+            "predicted": 51,
+            "fullIndexes": 17,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 19,
+            "deferred": 18,
+            "stepBuilds": 1,
+            "explicit": 15,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": false,
+            "seam": false,
+            "edit": false,
+            "guard": true
+          },
+          "solver": {
+            "indexed": 4,
+            "mesh": 2,
+            "shallow": 2,
+            "tiles": 13,
+            "activated": 1,
+            "invalidated": 0,
+            "steps": 19,
+            "bypass": 2,
+            "masked": 3,
+            "peak": 3,
+            "restored": 17,
+            "scans": 40,
+            "visits": 168,
+            "remaining": 3,
+            "unvisited": 12
+          }
+        },
+        {
+          "id": "remote-approach",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 20,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 19,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 20,
+            "deferred": 18,
+            "stepBuilds": 2,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": {
+            "indexed": 4,
+            "mesh": 2,
+            "shallow": 2,
+            "tiles": 13,
+            "activated": 1,
+            "invalidated": 1,
+            "steps": 20,
+            "bypass": 3,
+            "masked": 0,
+            "peak": 3,
+            "restored": 17,
+            "scans": 41,
+            "visits": 168,
+            "remaining": 2,
+            "unvisited": 12
+          }
+        },
+        {
+          "id": "dynamic-contact",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 62,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 61,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 62,
+            "deferred": 18,
+            "stepBuilds": 44,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": {
+            "indexed": 4,
+            "mesh": 2,
+            "shallow": 2,
+            "tiles": 13,
+            "activated": 1,
+            "invalidated": 1,
+            "steps": 62,
+            "bypass": 45,
+            "masked": 0,
+            "peak": 3,
+            "restored": 17,
+            "scans": 41,
+            "visits": 168,
+            "remaining": 2,
+            "unvisited": 12
+          }
+        },
+        {
+          "id": "reverse",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 64,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 63,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 64,
+            "deferred": 18,
+            "stepBuilds": 46,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": {
+            "indexed": 4,
+            "mesh": 2,
+            "shallow": 2,
+            "tiles": 13,
+            "activated": 1,
+            "invalidated": 1,
+            "steps": 64,
+            "bypass": 47,
+            "masked": 0,
+            "peak": 3,
+            "restored": 17,
+            "scans": 41,
+            "visits": 168,
+            "remaining": 2,
+            "unvisited": 12
+          }
+        },
+        {
+          "id": "enumerate",
+          "live": 52211,
+          "state": {
+            "total": 52211,
+            "cells": 567,
+            "active": 52211,
+            "pinned": 2339,
+            "live": 567,
+            "steps": 64,
+            "queries": 16,
+            "controllers": 1,
+            "changes": 518,
+            "updates": 9,
+            "fallback": "forEachCollider",
+            "last": "swept-body",
+            "scans": 42,
+            "nearby": 60,
+            "predicted": 431,
+            "fullIndexes": 63,
+            "buffers": [
+              true,
+              true
+            ]
+          },
+          "local": {
+            "steps": 64,
+            "deferred": 18,
+            "stepBuilds": 46,
+            "explicit": 16,
+            "demand": 1,
+            "reads": 1,
+            "maxChanges": 2,
+            "maxCells": 13,
+            "maxAge": 16,
+            "interior": 0,
+            "why": {
+              "castRay": 1,
+              "edit": 1
+            },
+            "age": 0
+          },
+          "inside": {
+            "near": true,
+            "floor": true,
+            "seam": true,
+            "edit": true,
+            "guard": true
+          },
+          "solver": {
+            "indexed": 4,
+            "mesh": 2,
+            "shallow": 2,
+            "tiles": 13,
+            "activated": 1,
+            "invalidated": 1,
+            "steps": 64,
+            "bypass": 47,
+            "masked": 0,
+            "peak": 3,
+            "restored": 17,
+            "scans": 41,
+            "visits": 168,
+            "remaining": 2,
+            "unvisited": 12
+          }
+        }
+      ]
+    }
+  }
+}

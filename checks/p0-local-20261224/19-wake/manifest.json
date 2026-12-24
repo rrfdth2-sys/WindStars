@@ -1,0 +1,60 @@
+{
+  "stage": "19-wake",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground",
+    "11-restore",
+    "12-guards",
+    "13-cover",
+    "14-samples",
+    "15-fine",
+    "16-local",
+    "17-solver",
+    "18-parked"
+  ],
+  "source": {
+    "src/world/local-index.ts": {
+      "before": "5f6380ca49fa4cbaace26e897a6b8a16eeee91709dbbaf3925daf462bad7b9f3",
+      "after": "6b363f6091ab84c43e60212db73b43a79d017e8347dd4e1c9bbce87ae3ed4c6d"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "4a023de78da0ddf3eb65790e0f625a68a680a33e54efb9ede6c632ef64a3270a",
+      "after": "4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "17bff535ab81163266348f3fae476471864337fba27ead2fcbd57ff86c3dd320",
+      "after": "d0944223f4d4911fd14486a127c62ed581902285cac6f0c85a89df8251f00018"
+    },
+    "tests/p0-build.mjs": {
+      "before": "40639411e8f7b5562fc10af66cb2ea74617e9fc1aa8af37b9ca7084a04de3f75",
+      "after": "77bffe13ec797d28d364db27c36d06d9119a64ff749c7adac6f5fc11e9944c03"
+    },
+    "tests/p0-memo-native.mjs": {
+      "before": "abedcd4cda49328361dde277168a4c197eca06e924d618721453eaaed9b00674",
+      "after": "e5c9d385ad631dddab5513a245eb721d5a2c6c8bf1bf0c227c032b6159a9a20b"
+    },
+    "tests/p0-parked-apply.mjs": {
+      "before": null,
+      "after": "68f8b664a47a367af892a243b1460b6a48a77da9f701bc8776daeebe579ebf3d"
+    },
+    "tests/p0-wake-compare.mjs": {
+      "before": null,
+      "after": "041ee882b388196985f67d4ba1f78fb1f0015fee8dcaf9dfa07d33279711bba2"
+    },
+    "tests/p0-wake.mjs": {
+      "before": null,
+      "after": "27ccaeba3ae4ac47bc0769954f7249ff50d78b39c305aecb7ccdc0b61876a172"
+    }
+  },
+  "patchSHA256": "5d941e82188478841034b31bd1249dbdc7b430dd72265736dad74b5084e56dc7",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

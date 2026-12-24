@@ -1,0 +1,561 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 6c5c66cadf6c59fcfcedeeb0e4f33f9e78dc077f..2e2953bdfebf4bdbe60e4238627025d199713a0a 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -97,12 +97,23 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     if(regions)regions.run(enabled() && this===pp && args[5]===w.bodies && args[6]===w.colliders &&
+       !args[10] && !args[11],()=>solve.apply(this,args));
+     else solve.apply(this,args);
+-    due=enabled() && this===pp;
++    // The final pre-step wake changes the update policy, not the fact
++    // that a successful native solve is followed by a pipeline update.
++    due=this===pp && args[5]===w.bodies && args[6]===w.colliders;
+   };
+   qp.update=function(...args){
+     const step=due;
+     due=false;
+-    if(!enabled())return rebuild.apply(this,args);
++    if(!enabled()){
++      const result=rebuild.apply(this,args);
++      if(this===qp && args[0]===w.colliders){
++        // Account only for completed pass-through builds. The full wake's
++        // explicit flush and the post-solve update are distinct events.
++        if(step){stats.steps++;stats.stepBuilds++;}else stats.explicit++;
++        age=0;invalid=false;grid.clear();
++      }
++      return result;
++    }
+     if(step){
+       stats.steps++;
+       if(!invalid && this===qp && args[0]===w.colliders && age<59 && poses(false)){
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 4c7c1e855401904538b6ba7a9ea6ee035bd03230..1280426fcdab116280d54be1d79c475588fadef1 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -133,6 +133,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   }
+   function all(reason: string) {
+     if (!state.fallback) state.fallback = reason;
++    if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+     flush();
+   }
+@@ -171,6 +172,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
+   function beforeStep() {
++    if (armed && state.active===total) return;
+     regions?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+@@ -208,11 +210,11 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   if (state.fallback || cells.every(c=>c.live)) return;
+ 
+   type AnyHost = Record<string,any>;
+-  function wrap(obj: AnyHost, name:string, check:(args:any[])=>void) {
++  function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];
+     if (typeof prior !== "function") return;
+     obj[name]=function(...args:any[]) {
+-      if (armed && state.active<total) check(args);
++      if (armed && (state.active<total || observeFull)) check(args);
+       return prior.apply(this,args);
+     };
+   }
+@@ -226,12 +228,15 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   for (const name of ["projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith",
+       "intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot","debugRender",
+       "createCharacterController","createVehicleController","createPidController","createRigidBody",
+-      "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name));
++      "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name),true);
+   wrap(w,"getCollider",a=>{
+     const cell=byHandle.get(a[0]);
+     if (cell && !cell.live) { activate(cell,"direct-handle"); flush(); }
+   });
+-  wrap(w,"step",()=>{ state.steps++; beforeStep(); });
++  // A sweep can wake the final cell before the solver runs. Keep counting
++  // subsequent steps and explicit full-world requests after ownership passes
++  // to Rapier, without repeating wake work or changing any collision bits.
++  wrap(w,"step",()=>{ state.steps++; beforeStep(); },true);
+   wrap(w,"createCollider",a=>{if(a[1])all("new-attachment");});
+   wrap(w,"removeCollider",a=>{
+     if (!a[0] || a[0].parent() || byHandle.has(a[0].handle)) all("removed-attachment");
+@@ -282,7 +287,12 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     }
+   }
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+-    if (!armed || state.active===total) return originalUpdate.apply(this,args);
++    if (!armed) return originalUpdate.apply(this,args);
++    if (state.active===total) {
++      const result=originalUpdate.apply(this,args);
++      if (this===query && args[0]===w.colliders) state.fullIndexes++;
++      return result;
++    }
+     if (this!==query || args[0]!==w.colliders) {
+       all("unknown-index");
+       return originalUpdate.apply(this,args);
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index 3c7d6687e3626de9a72c9bbde3a80bc28cbc01d4..8afd4c004705cda9d3409b447941edab2c86257f 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -1,14 +1,35 @@
+ // Test-only Vite hooks. No probe, data getters or method overrides in clean builds.
+ import assert from "node:assert/strict";
++import {readFileSync} from "node:fs";
++import {createHash} from "node:crypto";
++import {resolve} from "node:path";
+ import {watchHeight} from "./p0-height-watch.mjs";
+ export function p0Audit(){
+   let main=false, rail=false;
++  // Test the parked-only integration without even resolving stage 17.
++  const solo=process.env.WS_P0_LOCAL16==="1";
++  const pins=new Map([
++    ["src/world/local-index.ts","d52a998fbd4ea8bdab3ec6a134f8ff036cbe369ecf59e583269992c1b2a09aab"],
++    ["src/world/sealed-cells.ts","0a05365f18ac032b6a2ae5969723f9e16182c0acbc9160b93b54d0caf2d80bb2"]
++  ]),seen=new Set();
+   function inject(source,needle,body){
+     assert.equal(source.split(needle).length,2,needle);
+     return source.replace(needle,()=>body);
+   }
+   return {
+     name:"p0-read-only-census",enforce:"pre",
++    load(id){
++      if(!solo)return;
++      const file=id.replaceAll("\\","/");
++      assert(!file.endsWith("/src/world/solver-regions.ts"),"stage 17 dependency");
++      for(const [name,hash] of pins){
++        if(file!==resolve(name).replaceAll("\\","/"))continue;
++        const bytes=readFileSync("checks/p0/work/patch-16-local/new/"+name);
++        assert.equal(createHash("sha256").update(bytes).digest("hex"),hash);
++        seen.add(name);
++        return bytes.toString("utf8");
++      }
++    },
+     transform(source,id){
+       const f=id.replaceAll("\\","/");
+       if(process.env.WS_P0_SIM==="1"){
+@@ -126,6 +147,9 @@ export function p0Audit(){
+ `+at);
+       return 'import {beginP0} from "../tests/p0-audit.mjs";\n'+inject(code,end,"    finishP0?.();\n"+end);
+     },
+-    buildEnd(error){if(!error)assert(main&&rail,"missing runtime ownership hooks");}
++    buildEnd(error){
++      if(!error)assert(main&&rail,"missing runtime ownership hooks");
++      if(!error&&solo)assert.equal(seen.size,pins.size,"missing stage 16 sources");
++    }
+   };
+ }
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index d8c2d0bc9b0cd56eb666ca0d70c0ea42dfd658e6..ad4c5fdc91e1070fb10fb52632fc181ea961cd09 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -25,11 +25,17 @@ Object.assign(env, {
+   WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN:"1", WS_M02_YARD_SAFE_RELOAD_OPTIN:"1",
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
++const solo=process.argv[5]==="parked16";
++if(solo){
++  assert(mode==="local"&&audit==="audit");
++  env.WS_P0_LOCAL16="1";
++  env.WS_P0_SIM="1";
++}
+ if(mode !== "default") {
+   if(mode==="cost"){assert.equal(audit,"audit");env.WS_P0_COST="1";}
+   const instrument=mode==="sim"||mode==="memo";
+   if(instrument&&audit==="audit")env.WS_P0_SIM="1";
+-  env.VITE_WS_PRIVATE_P0_CLEAR_MEMO = mode==="memo"?"1":"0";
++  env.VITE_WS_PRIVATE_P0_CLEAR_MEMO = mode==="memo"||solo?"1":"0";
+   env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS = mode==="solver"||instrument?"1":"0";
+   const local = mode === "local" || mode === "cost" || mode === "solver" || instrument, fine = mode === "fine" || local;
+   env.VITE_WS_PRIVATE_P0_LOCAL_INDEX = local ? "1":"0";
+@@ -64,5 +70,16 @@ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+ const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-cost.mjs","tests/p0-sim.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs","tests/p0-projection.mjs","tests/p0-sync-watch.mjs","src/cartography/m02-loaded-field-preview.ts","src/cartography/m02-shaft-entry.ts","studio/forge/rustic-fronts.ts","tests/p0-height-watch.mjs","src/world/height-pages.ts","src/world/ground-cover.ts","src/world/yard-samples.ts","src/world/sealed-cells.ts","src/world/local-index.ts","src/world/solver-regions.ts","src/world/parked-occupancy.ts","src/cartography/m02-transfer-native-fixture.ts","src/cartography/m02-forge-co-install-recovery.local.ts"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
++if(solo){
++  assert.equal(env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS,"0");
++  assert.equal(env.VITE_WS_PRIVATE_P0_LOCAL_INDEX,"1");
++  const pin=JSON.parse(fs.readFileSync(join(checks,"16-local/manifest.json"))).source;
++  for(const f of ["src/world/local-index.ts","src/world/sealed-cells.ts"]){
++    record.files[f]=sha(join(scratch,"patch-16-local","new",f));
++    assert.equal(record.files[f],pin[f].after);
++  }
++  delete record.files["src/world/solver-regions.ts"];
++  record.isolation={base:16,parked:true,solver:false};
++}
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+ console.log(tag,mode,audit,record.elapsedMs,receipt.result);
+diff --git a/tests/p0-memo-native.mjs b/tests/p0-memo-native.mjs
+index c9186fa39ae2080dd863a60fd8b245ec2e79719d..ea1951c71dd06eff8200060fa00162e442179d01 100644
+--- a/tests/p0-memo-native.mjs
++++ b/tests/p0-memo-native.mjs
+@@ -6,14 +6,34 @@ import {readFileSync,realpathSync} from "node:fs";
+ import {resolve} from "node:path";
+ import * as T from "three";
+ import {createServer} from "vite";
++import {p0Audit} from "./p0-audit-plugin.mjs";
++const base16=process.argv[2]==="base16";
++if(base16){
++  process.env.NODE_ENV="production";
++  process.env.WS_P0_LOCAL16="1";
++  globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++}
+ const recipe=n=>JSON.parse(readFileSync("studio/examples/m02/"+n+".json"));
+ async function run(enabled){
+   const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const names=new Set(),load=p0Audit().load;
++  const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
+   const v=await createServer({configFile:false,mode:"production",logLevel:"error",
+     cacheDir:resolve("checks/p0/work/memo-ssr"),
+     resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+     server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true,include:[]},
++    plugins:base16?[{name:"sealed-sixteen",enforce:"pre",
++      resolveId(id,src){return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;},
++      load(id){const source=load(id);if(source)names.add(id.split("/").at(-1));return source;}
++    }]:[],
+     define:{"import.meta.env.VITE_WS_M02_UNIFIED":'"1"',
++      ...(base16?{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++        "import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE":'"1"',
++        "import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES":'"1"',
++        "import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS":'"0"',
++        "import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX":'"1"',
++        "import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED":'"1"',
++        "import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS":'"1"'}:{}),
+       "import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""',
+       "import.meta.env.VITE_WS_PRIVATE_P0_POINTS":'"1"',
+       "import.meta.env.VITE_WS_PRIVATE_P0_CLEAR_MEMO":enabled?'"1"':'"0"'}});
+@@ -27,7 +47,9 @@ async function run(enabled){
+     const r=recipe("ridge-transfer.candidate");
+     const donor=recipe("ridge-tide-link.candidate").map.runs.find(q=>q.id===r.source.mineLead);
+     const site=buildTransferSite(r,donor,"2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090");
+-    const w=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene();
++    const phys=base16?new (await v.ssrLoadModule("/src/physics.ts")).Physics():null;
++    const w=phys?.world??new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene();
++    const canvas={dataset:{m02Unified:JSON.stringify({owners:[1,2,3]})}};
+     w.timestep=1/60;
+     const rig=mountIsolatedTransfer(scene,w,site,r,{nodes:[],faces:[],solids:[]},undefined,true,true,true,false,true);
+     for(const role of ["passenger","mine"]){
+@@ -35,6 +57,19 @@ async function run(enabled){
+       rig.initial(role,route.lane.at(berth.sM),berth.facing);
+     }
+     w.step();
++    let armed,parked;
++    if(base16){
++      const {mountRecoveredSealedForge}=await mod("m02-forge-co-install-recovery.local");
++      const {armSealedCells}=await v.ssrLoadModule("/src/world/sealed-cells.ts");
++      mountRecoveredSealedForge({phys,scene,canvas});
++      armSealedCells(phys,canvas);
++      assert.deepEqual([...names].sort(),["local-index.ts","sealed-cells.ts"]);
++      assert.equal(canvas.__p0SolverRead,undefined);
++      armed=canvas.__p0SealedRead();
++      assert.equal(armed.total,52211);
++      assert(armed.active>0&&armed.active<armed.total);
++      assert.deepEqual(armed.buffers,[true,true]);
++    }
+     let calls=0;const original=w.intersectionWithShape,events=[],counts={};
+     w.intersectionWithShape=function(...args){
+       if(args[2]?.halfExtents?.x===.23)calls++;
+@@ -60,6 +95,13 @@ async function run(enabled){
+     clear("first");clear("repeat");clear("east","east");clear("east-repeat","east");
+     for(let i=0;i<6;i++){rig.prepareFixed(1/60);w.step();}
+     clear("six-steps");
++    if(base16){
++      parked={sealed:canvas.__p0SealedRead(),local:canvas.__p0LocalRead()};
++      assert.equal(parked.local.steps,6);
++      assert.equal(parked.sealed.steps,6);
++      assert.equal(parked.sealed.fallback,"");
++      assert.deepEqual(parked.sealed.buffers,[true,true]);
++    }
+     if(enabled)for(const key of ["repeat","east-repeat","six-steps"])assert.equal(counts[key],0,key);
+     mine.stationary=false;clear("moving");mine.stationary=true;
+     assert.equal(counts.moving,46);
+@@ -99,7 +141,9 @@ async function run(enabled){
+     sample("before-refresh");
+     w.updateSceneQueries();blocked("after-refresh",owner);
+     b.setNextKinematicTranslation(park);w.step();clear("final");
+-    const result={enabled,version:R.version(),events,counts,calls,colliders:w.colliders.len(),
++    const link=base16?{base:16,loaded:[...names].sort(),solver:false,armed,parked,after:canvas.__p0SealedRead()}:undefined;
++    if(link)assert.deepEqual(link.after.buffers,[true,true]);
++    const result={enabled,version:R.version(),link,events,counts,calls,colliders:w.colliders.len(),
+       bodies:w.bodies.len(),stock:rig.travel.mine.c.length+rig.travel.passenger.c.length,
+       receiverActive:pin.isEnabled()&&!pin.isSensor(),blockedRequests:4};
+     w.free();return result;
+@@ -109,4 +153,9 @@ const a=await run(false),b=await run(true);
+ assert.deepEqual(b.events,a.events);
+ assert.equal(b.stock,a.stock);assert.equal(b.bodies,a.bodies);assert.equal(b.colliders,a.colliders);
+ assert(b.calls<a.calls);
+-console.log(JSON.stringify({status:"PASS",scope:"Real stock and closed two-branch yard, synthetic controls. No civil terrain, browser or automatic driving.",a,b},null,2));
++if(base16){
++  assert.deepEqual(a.link.armed,b.link.armed);
++  for(const k of ["total","active","live","cells","buffers","fallback"])
++    assert.deepEqual(a.link.after[k],b.link.after[k],k);
++}
++console.log(JSON.stringify({status:"PASS",scope:base16?"Production stage 16 index and sealed source only. Native S43, sealed assembly and synthetic controls. No service or desktop performance measurement.":"Real stock and closed two-branch yard, synthetic controls. No civil terrain, browser or automatic driving.",a,b},null,2));
+diff --git a/tests/p0-parked-apply.mjs b/tests/p0-parked-apply.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..de63e2d50ce37cf0d3b3bef288a156d46d9d1910
+--- /dev/null
++++ b/tests/p0-parked-apply.mjs
+@@ -0,0 +1,47 @@
++// Extract only the two parking files for a pinned stage 16 installation.
++// No checkout, dependency copies or edits to any shared input.
++import {readFileSync,mkdirSync,existsSync,writeFileSync,readdirSync} from "node:fs";
++import {resolve,join} from "node:path";
++import {execFileSync} from "node:child_process";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++const root=resolve("checks/p0"),dir=join(root,"work/verify-parked16");
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const get=f=>JSON.parse(readFileSync(join(root,f)));
++const p="src/cartography/m02-transfer-native-fixture.ts",n="src/world/parked-occupancy.ts";
++const single=get("18-parked/manifest.json"),patch=join(root,"18-parked/changes.patch");
++assert.equal(sha(readFileSync(patch)),single.patchSHA256);
++const base=get("original.sha256.json").original,source=readFileSync("../../source/"+p);
++assert.equal(sha(source),base[p]);
++assert.equal(sha(source),single.source[p].before);
++assert.equal(single.source[n].before,null);
++assert(!base[n]);
++for(const parent of single.parents){
++  const history=get(parent+"/manifest.json").source;
++  assert(!history[p]&&!history[n]);
++}
++assert.equal(single.parents.at(-1),"17-solver");
++const runtime=get("parked-only.build.json");
++assert.deepEqual(runtime.isolation,{base:16,parked:true,solver:false});
++for(const k of ["src/world/local-index.ts","src/world/sealed-cells.ts"])
++  assert.equal(runtime.files[k],get("16-local/manifest.json").source[k].after);
++assert(!runtime.files["src/world/solver-regions.ts"]);
++assert(!existsSync(dir));
++mkdirSync(join(dir,"src/cartography"),{recursive:true});
++writeFileSync(join(dir,p),source,{flag:"wx"});
++const git=(...options)=>execFileSync("git",["-c","core.autocrlf=false","apply","--whitespace=error-all",...options,
++  "--include="+p,"--include="+n,patch],{cwd:dir,windowsHide:true});
++git("--check");git();
++const files=readdirSync(dir,{recursive:true}).map(f=>f.replaceAll("\\","/")).filter(f=>f.endsWith(".ts")).sort();
++assert.deepEqual(files,[p,n]);
++for(const k of files){
++  assert.equal(sha(readFileSync(join(dir,k))),single.source[k].after);
++  assert.equal(runtime.files[k],single.source[k].after);
++}
++git("--reverse","--check");git("--reverse");
++assert.deepEqual(readFileSync(join(dir,p)),source);
++assert(!existsSync(join(dir,n)));
++console.log(JSON.stringify({status:"PASS",base:16,interveningChangesToBoth:0,patch:single.patchSHA256,
++  applied:Object.fromEntries(files.map(k=>[k,single.source[k]])),reverse:"byte-equal original and helper absent",
++  runtime:runtime.receipt.result,stage16:Object.fromEntries(["src/world/local-index.ts","src/world/sealed-cells.ts"].map(k=>[k,runtime.files[k]])),
++  scope:"Only the two unchanged preimages, verified against all prior manifests. The full game entry is a separate check. No actual integration branch edits."},null,2));
+diff --git a/tests/p0-wake-compare.mjs b/tests/p0-wake-compare.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4522aa4ce94678024a7244bd1e679afbca9d88bf
+--- /dev/null
++++ b/tests/p0-wake-compare.mjs
+@@ -0,0 +1,108 @@
++// Compare the entry's seeded, fixed-step audit with previously verified
++// captures. The clean timing window is intentionally not repeated here.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++const read=f=>fs.readFileSync("checks/p0/"+f);
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const json=f=>JSON.parse(read(f));
++const log=json("wake-entry.web.json");
++const omit=(row,...keys)=>Object.fromEntries(Object.entries(row).filter(([k])=>!keys.includes(k)));
++assert.equal(log.status,"PASS");
++assert.equal(log.mode,"settle");
++assert.deepEqual(log.cases.map(v=>v.entry),["parked-only/meadow/0","wake-base/meadow/0"]);
++const samples=log.cases.map((c,i)=>{
++  const tag=i?"sim-candidate":"local-candidate";
++  const before=json(tag+".web.json"),ref=before.cases[0];
++  const build=json(c.entry.split("/")[0]+".build.json");
++  const f=c.frame,x=ref.frame,h=f.checks,b=x.checks;
++  assert.equal(c.status,"PASS");
++  assert.equal(before.status,"PASS");
++  assert.equal(before.browser,log.browser);
++  assert.equal(before.fixture,log.fixture);
++  assert.deepEqual(c.errors,[]);assert.deepEqual(c.faults,[]);
++  assert.deepEqual(c.seed,ref.seed);
++  assert.deepEqual(c.oldAtBoot,ref.oldAtBoot);
++  assert.deepEqual(c.oldAtBoot.hashes,c.oldAfter.hashes);
++  assert.equal(c.oldAfter.hashes.length,8);
++  assert.equal(build.audit,"audit");
++  assert.deepEqual(build.receipt.result,c.source);
++  assert.equal(build.files["src/main.ts"],"39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86");
++  const base=json(i?"wake-base.build.json":"local-after.build.json");
++  for(const p of ["src/world/sealed-cells.ts","src/world/local-index.ts"]){
++    assert.equal(build.files[p],i?sha(fs.readFileSync(p)):base.files[p]);
++  }
++  for(const p of ["src/cartography/m02-transfer-native-fixture.ts","src/world/parked-occupancy.ts"])
++    assert.equal(build.files[p],json("18-parked/manifest.json").source[p].after);
++  if(!i){
++    assert.deepEqual(build.isolation,{base:16,parked:true,solver:false});
++    assert(!build.files["src/world/solver-regions.ts"]);
++    assert.equal(h.solver,null);
++  }else{
++    assert.deepEqual(h.solver,b.solver);
++    assert.equal(f.sync.ground.solver.enabled,11336);
++    assert.equal(f.sync.ground.solver.steps.masked,6193);
++  }
++  assert.deepEqual(omit(f,"checks","sync","simCost"),omit(x,"checks","sync","simCost"));
++  assert.equal(f.sync.steps,31);
++  assert.deepEqual(f.frameImage,x.frameImage);
++  assert.equal(sha(read("wake-entry-"+(i+1)+"-first.png")),x.frameImage.sha256);
++  assert.equal(sha(read(tag+"-1-first.png")),x.frameImage.sha256);
++  for(const k of ["steps","streams","changed","grounded","motion"])assert.deepEqual(f.sync[k],x.sync[k]);
++  assert.deepEqual(omit(h,"physical","local","solver"),omit(b,"physical","local","solver"));
++  assert.deepEqual(omit(h.local,"reads"),omit(b.local,"reads"));
++  assert.deepEqual(omit(h.physical,"initial","after"),omit(b.physical,"initial","after"));
++  for(const part of ["initial","after"]){
++    const a=b.physical[part],z=h.physical[part];
++    assert.deepEqual(omit(a,"queries"),omit(z,"queries"));
++    assert.equal(a.queries-z.queries,i?0:5428);
++  }
++  assert.equal(h.probes.length,81);assert(h.capsule);
++  assert.equal(h.total,66225);assert.equal(h.enabled,17529);
++  assert.equal(h.buffers.length,2);assert(h.buffers.every(v=>v.active));
++  assert.deepEqual(omit(f.sync.queries,"intersectionWithShape"),omit(x.sync.queries,"intersectionWithShape"));
++  assert.equal(x.sync.queries.intersectionWithShape-f.sync.queries.intersectionWithShape,i?0:5428);
++  assert.equal(f.sync.queryCalls["intersectionWithShape/callback"].count,308);
++  assert.equal(f.simCost.length,21);
++  for(const t of f.simCost)assert.deepEqual(t.queries,{dispatch:4,"yard-obstacle":304});
++  for(const side of [c.boot,c.after]){
++    assert.equal(side.ready,"1");assert.equal(side.owners.length,3);
++    assert.deepEqual(side.res,[653,361]);assert.equal(side.gpu,ref.boot.gpu);
++    assert(side.gpu.includes("RX 7700S")&&side.gpu.includes("Direct3D11"));
++    assert(!side.jade&&!side.yard.grant&&side.shaft.noPublicRouting);
++    assert(side.shaft.cap.hit>0&&side.shaft.cap.hit<1);
++    assert.deepEqual(side.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++    assert(side.sealed.parts===52211&&!side.sealed.routable);
++    assert.deepEqual(side.physical.buffers,[true,true]);
++    assert.equal(side.physical.fallback,"");
++    assert.equal(side.local.steps,side.physical.steps);
++    assert.equal(1+side.local.explicit+side.local.stepBuilds,side.physical.fullIndexes);
++    assert.equal(side.local.steps,side.local.deferred+side.local.stepBuilds);
++    if(i)assert(side.solver.steps===side.local.steps&&side.solver.restored===side.solver.steps&&side.solver.bypass===0);
++    else assert.equal(side.solver,null);
++  }
++  assert.deepEqual(c.boot.owners,ref.boot.owners);
++  assert.deepEqual(c.boot.shaft,ref.boot.shaft);
++  const t=c.travel,back=c.back,foot=back.checks.probes.find(v=>v.group==="feet");
++  assert(t.start[10].x<0&&t.east[10].x>.4&&t.west[10].x<-.4);
++  for(const key of ["KeyD","KeyA"])for(const e of ["keydown","keyup"])
++    assert(c.inputs.some(([a,,trusted,k])=>trusted&&key===k&&a===e));
++  assert(back.sync.steps>=c.releaseStep+48);
++  assert(back.checks.capsule&&back.sync.grounded&&foot.hit&&Math.abs(foot.hit[1]-2)<.07);
++  assert.equal(back.checks.probes.length,81);
++  assert.deepEqual(back.checks.buffers,h.buffers);
++  assert.equal(c.full.sealed,52211);assert.equal(c.full.after.fallback,"forEachCollider");
++  assert.deepEqual(c.full.after.buffers,[true,true]);
++  return {entry:c.entry,build:c.source,variant:build.isolation,reference:tag,referenceHash:sha(read(tag+".web.json")),
++    prefs:c.seed.prefs,bootMs:c.bootMs,boot:c.boot,after:c.after,oldAtBoot:c.oldAtBoot.hashes,oldAfter:c.oldAfter.hashes,
++    camera:f.camera,position:f.position,quaternion:f.quaternion,draw:f.draw,tri:f.tri,counts:f.counts,frameImage:f.frameImage,
++    steps:f.sync.steps,checks:h,queries:f.sync.queries,queryCalls:f.sync.queryCalls,simCalls:f.simCost.map(t=>[t.n,t.queries]),
++    before:{draw:x.draw,tri:x.tri,frameImage:x.frameImage,probeHash:b.probeHash,queries:x.sync.queries},
++    inputs:c.inputs,travel:Object.fromEntries(Object.entries(t).map(([k,v])=>[k,[v[10].x,v[10].z]])),
++    release:c.releaseStep,returnStep:back.sync.steps,grounded:back.sync.grounded,foot,returned:back.checks,
++    full:c.full,errors:c.errors,faults:c.faults};
++});
++assert.deepEqual(samples[0].checks.probes,samples[1].checks.probes);
++assert.deepEqual(samples[0].frameImage,samples[1].frameImage);
++console.log(JSON.stringify({status:"PASS",scope:"One serial Windows audit. Frozen step 31 vs stored same-device captures. No clean performance, high quality, or mobile run.",
++  log:sha(read("wake-entry.web.json")),start:log.utc,end:log.end,browser:log.browser,script:log.script,fixture:log.fixture,samples},null,2));
+diff --git a/tests/p0-wake.mjs b/tests/p0-wake.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe06184b13e514153fb82e45ea1321a347fe0365
+--- /dev/null
++++ b/tests/p0-wake.mjs
+@@ -0,0 +1,95 @@
++// Reassemble the historical test order, unchanged assertions. Witness each
++// native step and complete index rebuild below both regional wrappers.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {spawnSync} from "node:child_process";
++import {createHash} from "node:crypto";
++const sha=s=>createHash("sha256").update(s).digest("hex");
++const s=fs.readFileSync("tests/p0-sealed-native.mjs","utf8");
++const start=s.indexOf("    if(compareSolver){\n      // Here"),end=s.indexOf("    const p0=at(185)",start);
++assert(start>0&&end>start);
++const block=s.slice(start,end);
++const before=s.replace(block,"").replace("    let n=0;\n    w.forEachCollider",block+"    let n=0;\n    w.forEachCollider");
++assert.equal(sha(before),"c003403579c8fa6caf286a001c5d2e769402f54615d169bffed7ed08e4c904a7");
++const prior=process.argv[2]==="prior";
++const probe=`
++    const rawQ=w.queryPipeline,rawP=w.physicsPipeline;
++    const build=rawQ.update,run=rawP.step;
++    let measured=0,indexes=0;
++    const events=[];
++    const count=()=>owned.reduce((n,c)=>n+Number(c.isEnabled()),0);
++    function mark(kind){
++      const live=count(),s=meta();
++      const entry={kind,solves:measured,indexes,live,registered:s?.active??null,
++        full:live===owned.length?hash()===initialHash:false,stops:stops.map(c=>c.isEnabled()&&!c.isSensor()),
++        speed:Math.hypot(...Object.values(phys.body.linvel())),last:s?.last,phase:s?.steps};
++      assert.deepEqual(entry.stops,[true,true]);
++      if(kind==="index"||measured===20)assert(entry.full);
++      events.push(entry);
++    }
++    rawQ.update=function(...args){
++      assert(this===rawQ&&args[0]===w.colliders);
++      const result=build.apply(this,args);indexes++;
++      if(measured>=19&&measured<=20)mark("index");
++      return result;
++    };
++    rawP.step=function(...args){
++      assert(this===rawP&&args[5]===w.bodies&&args[6]===w.colliders);
++      if(measured===18||measured===19)mark("enter");
++      const result=run.apply(this,args);measured++;
++      if(measured===19||measured===20)mark("exit");
++      return result;
++    };
++    const start=performance.now();`;
++const gate=`
++          if(id==="remote-approach"){
++            console.log("AT_WAKE "+JSON.stringify({id,solverMode,measured,indexes,ix,state,events,solver:solverRead()}));
++          }
++          ${prior?"":`assert.equal(state.steps,measured,id);
++          assert.equal(state.fullIndexes,indexes,id);
++          assert.equal(ix.steps,measured,id);
++          if(state.active===state.total){
++            assert.equal(ix.age,0,id);
++            assert.equal(ix.deferred+ix.stepBuilds,measured,id);
++          }`}
++          assert.equal(ix.steps,state.steps);`;
++const seen=before.replace("    const start=performance.now();",probe).replace("          assert.equal(ix.steps,state.steps);",gate);
++assert(seen.includes(probe)&&seen.includes(gate));
++const wakes=[];
++let history=null;
++for(const reverse of prior?[false,true]:[false]){
++  const x=spawnSync(process.execPath,["--input-type=module","-","solver",...(reverse?["reverse"]:[])],
++    {input:seen,encoding:"utf8",windowsHide:true,maxBuffer:4*1024*1024});
++  const rows=x.stdout.split("\n").filter(t=>t.startsWith("AT_WAKE ")).map(t=>JSON.parse(t.slice(8)));
++  if(prior){
++    if(!x.status||!x.stderr.includes("19 !== 20")||rows.length!==1)throw Error(x.stderr.slice(-750));
++    assert.equal(rows[0].solverMode,reverse);
++    assert.equal(rows[0].ix.steps,19);
++  }else{
++    if(x.status||rows.length!==2)throw Error(x.stderr.slice(-830));
++    const output=JSON.parse(x.stdout.split("\n").filter(t=>!t.startsWith("AT_WAKE ")).join("\n"));
++    assert.equal(output.status,"PASS");
++    assert.deepEqual(output.off.checks,output.on.checks);
++    const data=s=>({hash:s.initialHash,checks:s.checks,
++      history:s.history.filter(h=>["remote-ray","remote-approach","dynamic-contact","reverse","enumerate"].includes(h.id))});
++    history={off:data(output.off),on:data(output.on)};
++  }
++  wakes.push(...rows);
++}
++for(const w of wakes){
++  assert.equal(w.measured,20);
++  assert.equal(w.state.steps,w.measured);
++  assert.equal(w.state.active,w.state.total);
++  assert.equal(w.state.fallback,"");
++  const enter=w.events.find(e=>e.kind==="enter"&&e.solves===19);
++  assert(enter.full&&enter.registered===52211&&enter.speed>2000);
++  const refresh=w.events.filter(e=>e.kind==="index"&&e.phase===20);
++  assert.deepEqual(refresh.map(e=>e.solves),[19,20]);
++  assert.equal(refresh[1].indexes,refresh[0].indexes+1);
++  assert.equal(refresh[1].indexes,w.indexes);
++  assert(refresh.every(e=>e.full&&e.registered===52211));
++  if(w.solverMode)assert.equal(w.solver.masked,0);
++}
++console.log(JSON.stringify({status:prior?"HOLD":"PASS",prior:sha(before),guard:prior?"19 !== 20":"all original assertions plus native call counts",
++  scope:"Old 36 m one-step order. Full = every sealed native handle, pose, size, enable, sensor and group matches the original digest at that event. Isolated synthetic controls.",
++  wakes,history},null,2));

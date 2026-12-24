@@ -1,0 +1,1008 @@
+{
+  "status": "PASS",
+  "scope": "Production stage 16 index and sealed source only. Native S43, sealed assembly and synthetic controls. No service or desktop performance measurement.",
+  "a": {
+    "enabled": false,
+    "version": "0.17.3",
+    "link": {
+      "base": 16,
+      "loaded": [
+        "local-index.ts",
+        "sealed-cells.ts"
+      ],
+      "solver": false,
+      "armed": {
+        "total": 52211,
+        "cells": 567,
+        "active": 2339,
+        "pinned": 2339,
+        "live": 29,
+        "steps": 0,
+        "queries": 0,
+        "controllers": 0,
+        "changes": 0,
+        "updates": 0,
+        "fallback": "",
+        "last": "armed",
+        "scans": 858,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 1,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "parked": {
+        "sealed": {
+          "total": 52211,
+          "cells": 567,
+          "active": 2339,
+          "pinned": 2339,
+          "live": 29,
+          "steps": 6,
+          "queries": 814,
+          "controllers": 0,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 6006,
+          "nearby": 0,
+          "predicted": 0,
+          "fullIndexes": 1,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 6,
+          "deferred": 6,
+          "stepBuilds": 0,
+          "explicit": 0,
+          "demand": 0,
+          "reads": 514,
+          "maxChanges": 0,
+          "maxCells": 0,
+          "maxAge": 6,
+          "interior": 0,
+          "why": {},
+          "age": 6
+        }
+      },
+      "after": {
+        "total": 52211,
+        "cells": 567,
+        "active": 52211,
+        "pinned": 2339,
+        "live": 567,
+        "steps": 8,
+        "queries": 1262,
+        "controllers": 0,
+        "changes": 538,
+        "updates": 1,
+        "fallback": "",
+        "last": "swept-body",
+        "scans": 7722,
+        "nearby": 0,
+        "predicted": 538,
+        "fullIndexes": 2,
+        "buffers": [
+          true,
+          true
+        ]
+      }
+    },
+    "events": [
+      {
+        "id": "first",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "repeat",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "east",
+        "side": "east",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "east-repeat",
+        "side": "east",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "six-steps",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "moving",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "re-check",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "still",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "queued",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "occupied",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "occupied-again",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "returned",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "returned-repeat",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "resized",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "original-size",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "rotation",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "parked",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "disabled",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "enabled",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "extra-non-vehicle",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "retagged",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "unexpected.vehicle"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "retagged-back",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "before-raw-move",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "before-refresh",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "after-refresh",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "final",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      }
+    ],
+    "counts": {
+      "first": 46,
+      "repeat": 46,
+      "east": 46,
+      "east-repeat": 46,
+      "six-steps": 46,
+      "moving": 46,
+      "re-check": 46,
+      "still": 46,
+      "queued": 46,
+      "occupied": 46,
+      "occupied-again": 46,
+      "returned": 46,
+      "returned-repeat": 46,
+      "resized": 46,
+      "original-size": 46,
+      "rotation": 46,
+      "parked": 46,
+      "disabled": 46,
+      "enabled": 46,
+      "extra-non-vehicle": 46,
+      "retagged": 46,
+      "retagged-back": 46,
+      "before-raw-move": 46,
+      "before-refresh": 46,
+      "after-refresh": 46,
+      "final": 46
+    },
+    "calls": 1932,
+    "colliders": 55392,
+    "bodies": 858,
+    "stock": 3,
+    "receiverActive": true,
+    "blockedRequests": 4
+  },
+  "b": {
+    "enabled": true,
+    "version": "0.17.3",
+    "link": {
+      "base": 16,
+      "loaded": [
+        "local-index.ts",
+        "sealed-cells.ts"
+      ],
+      "solver": false,
+      "armed": {
+        "total": 52211,
+        "cells": 567,
+        "active": 2339,
+        "pinned": 2339,
+        "live": 29,
+        "steps": 0,
+        "queries": 0,
+        "controllers": 0,
+        "changes": 0,
+        "updates": 0,
+        "fallback": "",
+        "last": "armed",
+        "scans": 858,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 1,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "parked": {
+        "sealed": {
+          "total": 52211,
+          "cells": 567,
+          "active": 2339,
+          "pinned": 2339,
+          "live": 29,
+          "steps": 6,
+          "queries": 124,
+          "controllers": 0,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 6006,
+          "nearby": 0,
+          "predicted": 0,
+          "fullIndexes": 1,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 6,
+          "deferred": 6,
+          "stepBuilds": 0,
+          "explicit": 0,
+          "demand": 0,
+          "reads": 8,
+          "maxChanges": 0,
+          "maxCells": 0,
+          "maxAge": 6,
+          "interior": 0,
+          "why": {},
+          "age": 6
+        }
+      },
+      "after": {
+        "total": 52211,
+        "cells": 567,
+        "active": 52211,
+        "pinned": 2339,
+        "live": 567,
+        "steps": 8,
+        "queries": 472,
+        "controllers": 0,
+        "changes": 538,
+        "updates": 1,
+        "fallback": "",
+        "last": "swept-body",
+        "scans": 7722,
+        "nearby": 0,
+        "predicted": 538,
+        "fullIndexes": 2,
+        "buffers": [
+          true,
+          true
+        ]
+      }
+    },
+    "events": [
+      {
+        "id": "first",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "repeat",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "east",
+        "side": "east",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "east-repeat",
+        "side": "east",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "six-steps",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "moving",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "re-check",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "still",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "queued",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "occupied",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "occupied-again",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "returned",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "returned-repeat",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "resized",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "original-size",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "rotation",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "parked",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "disabled",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "enabled",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "extra-non-vehicle",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "retagged",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "unexpected.vehicle"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "retagged-back",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "before-raw-move",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "before-refresh",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "after-refresh",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [
+            "m02.ridge-tide.exchange.car.mine.body.0"
+          ],
+          "stage": "dock"
+        }
+      },
+      {
+        "id": "final",
+        "side": "west",
+        "raw": {
+          "valid": true,
+          "moving": false,
+          "set": "through",
+          "blade": "through",
+          "pin": "through",
+          "runningHeadProved": true,
+          "occupied": [],
+          "stage": "dock"
+        }
+      }
+    ],
+    "counts": {
+      "first": 46,
+      "repeat": 0,
+      "east": 46,
+      "east-repeat": 0,
+      "six-steps": 0,
+      "moving": 46,
+      "re-check": 46,
+      "still": 0,
+      "queued": 46,
+      "occupied": 46,
+      "occupied-again": 28,
+      "returned": 46,
+      "returned-repeat": 0,
+      "resized": 46,
+      "original-size": 46,
+      "rotation": 46,
+      "parked": 46,
+      "disabled": 46,
+      "enabled": 46,
+      "extra-non-vehicle": 0,
+      "retagged": 46,
+      "retagged-back": 46,
+      "before-raw-move": 0,
+      "before-refresh": 46,
+      "after-refresh": 28,
+      "final": 46
+    },
+    "calls": 968,
+    "colliders": 55392,
+    "bodies": 858,
+    "stock": 3,
+    "receiverActive": true,
+    "blockedRequests": 4
+  }
+}

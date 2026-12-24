@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "base": 16,
+  "interveningChangesToBoth": 0,
+  "patch": "50365924ab3e3b34bb85ec52d80d5d94e3b090c6ed3a0dcc8a30334160132c91",
+  "applied": {
+    "src/cartography/m02-transfer-native-fixture.ts": {
+      "before": "aedce9b5516457eb5de246e8605e77fb35acb81b55ab5f7886a321f878ae7e1f",
+      "after": "c67ddd84ffa134ac1ba9efff7765fdaa1bcbac7bcec6df6bab15e77decb746bf"
+    },
+    "src/world/parked-occupancy.ts": {
+      "before": null,
+      "after": "3dbc086016d124fcfc05c36fb7a4d5a07e8c01346dce78cd2a5a9a6612c6a148"
+    }
+  },
+  "reverse": "byte-equal original and helper absent",
+  "runtime": {
+    "files": 93,
+    "bytes": 27994789,
+    "sha256": "b74f9be7c5a265e5bf39f802a2341d064bd315e98a45af1dda1872cfdffcdcad"
+  },
+  "stage16": {
+    "src/world/local-index.ts": "d52a998fbd4ea8bdab3ec6a134f8ff036cbe369ecf59e583269992c1b2a09aab",
+    "src/world/sealed-cells.ts": "0a05365f18ac032b6a2ae5969723f9e16182c0acbc9160b93b54d0caf2d80bb2"
+  },
+  "scope": "Only the two unchanged preimages, verified against all prior manifests. The full game entry is a separate check. No actual integration branch edits."
+}
