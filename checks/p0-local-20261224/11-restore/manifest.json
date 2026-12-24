@@ -1,0 +1,32 @@
+{
+  "stage": "11-restore",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface",
+    "03-points",
+    "04-timing",
+    "05-preload",
+    "06-crossing",
+    "07-index",
+    "08-sealed",
+    "09-meter",
+    "10-ground"
+  ],
+  "source": {
+    "src/main.ts": {
+      "before": "92d02bc538c3ab6a47293bff06b8f51961d5c31dfa6855296f776b993ad57f8e",
+      "after": "9aa80404c18ca046d16b727a18d15f992db2831a48d7e4e1be6a1a917a84c0a2"
+    },
+    "tests/p0-build.mjs": {
+      "before": "0c5e70e15777938b921a1a850109da34f773a6cd96c8d11d6c363f79bdc330cb",
+      "after": "8d18eaf438a3cd825e669f731c3f7ca4b1b0b1f2e36be4eace8ec25bb39514b3"
+    },
+    "tests/p0-ground-compare.mjs": {
+      "before": "13747cc4a4649adeba78a5e56e74e942afa465580242010f511d80ab8e5382e3",
+      "after": "f62e3b496e9a1ab64759a6e339c01254f6b85d37b7fd21ef5184ddf02c179fe1"
+    }
+  },
+  "patchSHA256": "56be942bc6dcbcee08ef394599e503ffb3d9a0571b6c8786f16ef212bf6135c8",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

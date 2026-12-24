@@ -1,0 +1,122 @@
+diff --git a/src/main.ts b/src/main.ts
+index cbf0180693a07788f3b74136105de43f5503bd09..d619f801b140bb389e0ee47ffaa4fe87d7c8e610 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -445,6 +445,12 @@ async function boot() {
+     const pos = world.restore(book.data.position);
+     if(androidPreviewScope&&(!pos||!previewContains(pos)))throw Error("铁路试玩拒绝范围外起点");
+     if (pos) {
++      // World.restore and the preview boundary run first with every original
++      // collider live. The following Physics.warp still sets the same target
++      // and performs the same native step. Its motion guard sees that target
++      // before solving. The final arm below is a no-op after this one.
++      if (useSealedCells && import.meta.env.VITE_WS_PRIVATE_P0_RESTORE_CELLS === "1")
++        armSealedCells(phys, canvas);
+       yaw = book.data.position.yaw;
+       game.warp(pos.x, pos.y - (pool(pos) ? 0.058 : 0), pos.z, -yaw);
+     } else {
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 56cbc6259a94b390e70c12fdec10955071117608..3f291620db805e3d9a095b173f79f63db52b42ee 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream", "sync", "cells", "pages", "restore"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,9 +26,11 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  const cells = mode === "cells" || mode === "pages";
++  const pages = mode === "pages" || mode === "restore";
++  const cells = mode === "cells" || pages;
+   const sync = mode === "sync" || cells;
+-  env.VITE_WS_PRIVATE_P0_GROUND_PAGES = mode === "pages" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_RESTORE_CELLS = mode === "restore" ? "1":"0";
++  env.VITE_WS_PRIVATE_P0_GROUND_PAGES = pages ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_SEALED_CELLS = cells ? "1":"0";
+   env.VITE_WS_PRIVATE_P0_STREAM_SYNC = sync ? "1":"0";
+   const features = sync ? "stream" : mode;
+diff --git a/tests/p0-ground-compare.mjs b/tests/p0-ground-compare.mjs
+index 31dd3330bb6fc1b5b021d5b7216643e40ef6ed88..4e0b88d728fa9f5a50e1fdc56065932e42dd7bb3 100644
+--- a/tests/p0-ground-compare.mjs
++++ b/tests/p0-ground-compare.mjs
+@@ -1,5 +1,5 @@
+-// Paired full-entry audit of exact ground-page reuse. The same two physical
+-// and visual configurations are retained across both page settings.
++// Paired full-entry audit. Compare either exact ground-page reuse or
++// the timing of activation after the original restore authorization.
+ import fs from "node:fs";
+ import assert from "node:assert/strict";
+ import {createHash} from "node:crypto";
+@@ -8,13 +8,22 @@ assert(tags.length&&tags.every(s=>/^[a-z][a-z0-9-]+$/.test(s)));
+ const read=s=>fs.readFileSync("checks/p0/"+s);
+ const sha=b=>createHash("sha256").update(b).digest("hex");
+ const logs=tags.map(s=>JSON.parse(read(s+".web.json")));
+-const cases=logs.flatMap(r=>r.cases);
++const rows=logs.flatMap(r=>r.cases);
++const build=c=>JSON.parse(read(c.entry.split("/")[0]+".build.json"));
++const restore=rows.some(c=>build(c).mode==="restore");
++// The two-stage replay can reuse the previous pages-only run. Check all
++// file hashes via the full manifest and keep the input log digest below.
++const cases=restore?rows.filter(c=>build(c).mode!=="cells"):rows;
++if(cases.length!==rows.length){
++  assert.equal(rows.length,3);
++  assert.deepEqual(build(cases.find(c=>build(c).mode==="pages")).receipt.result,
++    JSON.parse(read("restore-a.build.json")).receipt.result);
++}
+ const {mode,browser,script,fixture}=logs[0];
+ assert.equal(cases.length,2);
+ assert(mode==="settle"||mode==="audit");
+ for(const l of logs)assert(l.status==="PASS"&&l.browser===browser&&l.mode===mode&&l.script===script&&l.fixture===fixture);
+-const build=c=>JSON.parse(read(c.entry.split("/")[0]+".build.json"));
+-const [a,b]=["cells","pages"].map(target=>cases.find(c=>build(c).mode===target));
++const [a,b]=(restore?["pages","restore"]:["cells","pages"]).map(target=>cases.find(c=>build(c).mode===target));
+ assert(a&&b);
+ assert.deepEqual(a.seed,b.seed);assert.deepEqual(a.oldAfter.hashes,b.oldAfter.hashes);
+ assert.deepEqual(a.boot.res,b.boot.res);assert.equal(a.boot.gpu,b.boot.gpu);
+@@ -46,7 +55,7 @@ function frame(f,enabled){
+   else assert(h.restore.steps===1&&h.restore.ms>0);
+   assert(h.steps.length>=2&&h.steps[0].n===1&&h.steps[1].n===2);
+   assert(h.samples>0&&h.streamMs>0);
+-  if(enabled){
++  if(restore||enabled){
+     assert(span("hit")>1000000&&h.hits>0);
+     assert(h.totals.added-h.totals.evicted<=512);
+   }else assert(h.totals.hit===0&&h.totals.miss===0&&h.hits===0);
+@@ -93,10 +102,28 @@ for(const k of mode==="settle"?["frame","back"]:["frame"]){
+ }
+ const calls=h=>h.terrain.after.all-h.terrain.before.all;
+ assert.equal(calls(a.frame.sync.ground),calls(b.frame.sync.ground));
+-const builds=["original","pages-default","pages-off","indexed-clean","pages-clean"].map(tag=>{
++if(restore){
++  assert.deepEqual(a.oldAtBoot.position,b.oldAtBoot.position);
++  for(const c of [a,b]){
++    const {steps,restore:r}=c.frame.sync.ground;
++    assert.equal(steps[0].resident,null);
++    if(c.seed.position===null){
++      assert.equal(r,null);assert(steps[1].resident>2);
++    }else{
++      assert.equal(r.step,1);assert.equal(r.steps,1);assert(steps[1].colliders>52211);
++      if(c===a)assert.equal(steps[1].resident,null);
++      else assert(steps[1].resident>2&&steps[1].resident<52211);
++      assert(steps[2].resident>2&&steps[2].resident<52211);
++    }
++  }
++  assert.equal(a.frame.sync.steps,b.frame.sync.steps);
++  assert.equal(a.frame.sync.updates,b.frame.sync.updates);
++}
++const builds=(restore?["original","restore-default","restore-off","pages-clean","restore-clean"]:
++  ["original","pages-default","pages-off","indexed-clean","pages-clean"]).map(tag=>{
+   const b=JSON.parse(read(tag+".build.json"));return {tag,mode:b.mode,hash:b.receipt.result};
+ });
+ assert.deepEqual(builds[0].hash,builds[1].hash);assert.deepEqual(builds[0].hash,builds[2].hash);
+-console.log(JSON.stringify({schema:"windstars.p0-ground.v1",verification:"PASS",mode,browser,script,fixture,builds,
++console.log(JSON.stringify({schema:restore?"windstars.p0-restore.v1":"windstars.p0-ground.v1",verification:"PASS",mode,browser,script,fixture,builds,
+   scope:"Whole Windows headless Edge entry. Instrumented terrain and stream samples; wall clock, no FPS claim. All 81 initial rays compared. In settle mode only the 54 fixed rays are compared on return. Public enumeration is after the last regular game state.",
+   sources:tags.map((name,i)=>({name,utc:logs[i].utc,end:logs[i].end,sha256:sha(read(name+".web.json"))})),samples},null,2));
