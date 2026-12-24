@@ -924,3 +924,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.5 · 交通与水线回归
 - [四种触屏横屏尺寸、缆车、陡坡、镜月湖](checks/c03-liyue-r23/logs/ui-cable-water-r23p5.txt)与[手动收翼入水的画面](checks/c03-liyue-r23/lake-r23p5.jpg)。缆车途中择点被拒绝，恢复后正常抵达山腰并步行离开。陡坡没有错误固定剑尖。镜月湖记录 235 个样本，视线未被水面隔开。
 - 恢复入口 tests/c03-field.mjs 的 PANEL、ALTITUDE、RIDGE 和 WATERLINE。继续复查离线包、长途飞行和全图交通，Android 真机未测。
+
+### C03 R23.5 · 内置资源、普通构建与触屏回归
+- [断网加载 APK 资源](checks/c03-liyue-r23/offline-r23p5.jpg)和[隔离读档记录](checks/c03-liyue-r23/logs/offline-r23p5.txt)。只使用包内资源，五层均能进入，重载恢复流芳花园，不覆盖原存档。普通构建通过。模拟环境为 Linux Chromium，未连接 Android 真机。
+- [触屏回归](checks/c03-liyue-r23/logs/field-r23p5.txt)核对了实战、攀爬、暗河、备用落点、全部起降和直接入水。60 Hz 直接俯冲入水在第 321 步眼睛和镜头位于水线两侧，继续检查连续画面。入口 tests/c03-field-entry.mjs，长途绕飞与原交通回归继续执行。

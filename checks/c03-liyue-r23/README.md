@@ -33,6 +33,14 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - 既有 C02 运动与碰撞先解算位置、速度、转动、地面距离。角色依据这些数据前倾、屈膝、后掠双臂、转头与摆尾，剑鞘随气流转向。低顶收翼，转弯时压低内侧翼。平飞和俯冲的翼展样本分别约 4.60 和 2.29 米。[四档动画采样](logs/flight-route.txt)下复查 826 个固定物理步，沿用原控制轨迹。
 - 正常动力飞行的目标平速为 17 米/秒，向上 11 米/秒，俯冲 17 米/秒，实际速度受惯性和风影响。每秒消耗 5.4% 翼力，退出后每秒恢复 4.8%。翼力用尽或高度超过 145 米时结束动力飞行，空中进入滑翔。4 秒后可再次按翼键，需要翼力高于 15%。
 
+## R23.5 安装包复查
+
+[APK 内置资源的十个画面](offline-r23p5.jpg) · [断网重载记录](logs/offline-r23p5.txt)。在 Chromium 用 Android 宿主的本地来源加载 APK 内置资源，外部请求全部拦截。启动后显示 0.4.0-R23.5 · B24。检查 16 个快捷起点、起飞与滑翔、地面村庄、矿厅、地下河、山腰索道、流芳花园和地图。重新加载后恢复流芳花园所在区域与楼层，未改动旧存档槽，未发生页面错误或包外请求。此项不包含 Android 安装或设备性能。
+
+[普通构建](logs/base-build-r23p5.txt)和[构建隔离核对](logs/isolation-r23p5.txt)。普通构建的 21 个文件中，18 个与本次镜头修改前一致。脚本及其入口、缓存引用有变动。普通脚本未包含试验菜单、独立存档前缀和新增的两处矿厅镜头计算。未发布为正式版本。
+
+[最终触屏状态回归](logs/field-r23p5.txt)关闭 GPU 提交。覆盖五层 16 处起降和视线、野外锁定与空中连段、两处攀爬、暗河石幕、地图槽位和木桶占位时的备用落点。直接俯冲入水的 646 步里只有一次入水，最深 4.74 米，水下未持续飞行。第 321 步角色眼部在水下而相机还在水上，需与滑翔收翼路线分开看。
+
 ## R23.5 起飞视线
 
 ![四个起点相同触屏操作下的原始游戏画面对照](framing-r23p5.jpg)
@@ -176,6 +184,7 @@ bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R2
 WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 FILM=1 OUT=v03-shots/direct-film node tests/c03-field.mjs
 bash checks/c03-liyue-r23/encode.sh v03-shots/direct-film v03-shots/direct.mp4 R23.5 direct
 node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.5.apk v03-shots/field-offline
+node checks/c03-liyue-r23/gallery.mjs offline v03-shots/field-offline v03-shots/offline.jpg R23.5
 ```
 
 离线检查由 Chromium 提取指定 APK 内的页面和数据，模拟 Android 宿主的版本响应和本地 HTTPS 来源。禁止从外部补资源，发现页面错误或请求了缺失文件即失败。此检查不能覆盖手机 WebView 驱动与安装权限。
