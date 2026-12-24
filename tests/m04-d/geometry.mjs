@@ -5,8 +5,10 @@ import assert from 'node:assert/strict'
 import {boot,json} from './world.mjs'
 import {atlas} from './survey.mjs'
 
-const r=json('studio/examples/m04-d/swallow-pass.json')
-const b=json('src/preview/m04-d/swallow-pass.generated.json')
+const ridge=process.argv.includes('--ridge')
+const id=ridge?'ridge-dye':'swallow-pass'
+const r=json('studio/examples/m04-d/'+id+'.json')
+const b=json('src/preview/m04-d/'+id+'.generated.json')
 const h=await boot()
 const lines=atlas()
 const {scene,world,phys,nature,mod,land,scenery}=h
@@ -33,12 +35,17 @@ function count(o){
 function diff(a,b){return Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]))}
 function aabb(box){return [box.min.toArray(),box.max.toArray()]}
 try{
- const before=count(scene)
+ if(ridge)await (await import('./settlement.mjs')).settlement(h)
+ const original=count(scene)
  const {mountM04D}=await mod('preview/m04-d/index')
- const pack=mountM04D({scene,collection:scenery.scene,height:land.height,world,
-   toast(){throw Error('visual-only touched exploration')},clearance:()=>0},
-   {visual:true,discovery:false})
- const after=count(scene),delta=diff(before,after)
+ const host={scene,collection:scenery.scene,height:land.height,world,
+   toast(){throw Error('visual-only touched exploration')},clearance:()=>0}
+ const mode={visual:true,discovery:false}
+ const pack=ridge?(await mod('preview/m04-d/ridge')).mountRidge(host,mode,h.canvas.dataset):mountM04D(host,mode)
+ const after=count(scene)
+ if(ridge)scene.remove(pack.visual.root)
+ const before=ridge?count(scene):original,delta=diff(before,after)
+ if(ridge)scene.add(pack.visual.root)
  const {root,items}=pack.visual
  scene.updateMatrixWorld(true)
  const all=new Box(),list=[]
@@ -67,7 +74,7 @@ try{
        actual.fromBufferAttribute(geo.attributes.position,k).applyMatrix4(matrix)
        piece.expandByPoint(actual)
        if(role==='plants')contact=Math.min(contact,actual.y-h.floor(actual.x,actual.z))
-       if(role==='landmarks'){
+       if(role==='landmarks'&&!mesh.name.includes('morning-dye')){
          const d=actual.y-h.floor(actual.x,actual.z)
          if(d>0)floorData.minTop=Math.min(floorData.minTop,d)
          floorData.maxTop=Math.max(floorData.maxTop,d)
@@ -121,7 +128,7 @@ try{
  for(const [x,z] of r.chips)measure(x,z,'inlay')
  for(const {at:[x,z]} of r.sites)measure(x,z,'site')
  for(const {xyz:[x,,z]} of b.plants)measure(x,z,'E09')
- for(const w of b.wings){
+ for(const w of b.wings??[]){
    const p=new V(...w.center)
    phys.stream(p)
    const y=p.y-phys.ray(p,down,7)
@@ -132,7 +139,18 @@ try{
    assert(owner)
    attachment.push({plot:w.plot,pivot:w.pivot,proxyY:y,proxyTop:owner[4],rail:lines.gap(p).distance})
  }
- const cameras=[
+ if(ridge){
+   const [x,,z]=b.scroll.at
+   measure(x,z,'dye')
+   for(const dx of [-1.55,1.55])for(const dz of [-2.59,2.59])measure(x+dx,z+dz,'pin')
+   assert.equal(list.find(m=>m.name.includes('morning-dye')).tris,1872)
+ }
+ const cameras=ridge?[
+   ['entrance',[-115.7,32.1,-208.2],b.landing],
+   ['cloth',[-118.65,31.8,-224.65],b.scroll.at],
+   ['outside',[0,21,115],[7,19,91]],
+   ['edge-south',[-123,30.5,-215.8],b.scroll.at],
+   ['edge-north',[-123,30.5,-216.2],b.scroll.at]]:[
    ['entrance',[112.8,9.9,-6.7],[126.8,8.9,-14]],
    ['brook',[155,16,-7.6],[146,20,-31]],
    ['pine',b.sight,[148,25.9187,-41]],
@@ -151,13 +169,14 @@ try{
      candidateTriangles:rows.reduce((s,m)=>s+m.tris,0),instances:rows.reduce((s,m)=>s+m.instances,0)})
    if(view==='outside')assert(!shown.length)
    if(view==='pine')assert.equal(shown.filter(i=>i.role==='wings'&&i.lod===0).length,2)
-   for(const w of b.wings)assert(shown.filter(i=>i.mesh.name.includes('plate-'+w.plot)).length<=1)
+   if(view==='cloth')assert(shown.some(i=>i.mesh.name.includes('morning-dye')))
+   for(const w of b.wings??[])assert(shown.filter(i=>i.mesh.name.includes('plate-'+w.plot)).length<=1)
    pack.draw(cam,quality,true,false,1/60)
    assert.equal(root.visible,false)
  }
  pack.dispose()
  assert.equal(scene.children.includes(root),false)
- const summary={before,after,delta,all:aabb(all),list,contacts,floorData,footprint,attachment,transforms,
+ const summary={...(ridge?{original}:{}),before,after,delta,all:aabb(all),list,contacts,floorData,footprint,attachment,transforms,
    m02:{hashes:lines.hashes,segments:lines.segments},cameras,projected,renderPass:'NOT RUN'}
  if(process.env.M04D_AUDIT)write(process.env.M04D_AUDIT,JSON.stringify(summary,(_,v)=>typeof v==='number'?+v.toFixed(7):v,2)+'\n')
  const worst=(fn)=>Math.min(...footprint.map(fn))

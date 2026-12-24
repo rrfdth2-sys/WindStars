@@ -15,7 +15,7 @@ mkdir "$out"
 export TMPDIR="$out"
 export BLENDER_USER_CONFIG="$out/blender-config"
 export GOMAXPROCS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 UV_THREADPOOL_SIZE=1 RAYON_NUM_THREADS=1
-unset WS_M04_D WS_M04_D_DISCOVERY WS_M04_D_VISUAL WS_M04_D_QA
+unset WS_M04_D WS_M04_D_RIDGE WS_M04_D_DISCOVERY WS_M04_D_VISUAL WS_M04_D_QA
 node node_modules/typescript/bin/tsc --noEmit
 M04D_AUDIT="$out/compile.json" node tests/m04-d/compile.mjs
 M04D_AUDIT="$out/negative.json" node tests/m04-d/session.mjs

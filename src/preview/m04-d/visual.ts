@@ -104,7 +104,7 @@ export function installTrail(scene:T.Scene,collection:T.Object3D,route:Trail,flo
       }
     }
   }
-  return {root,items,draw,dispose(){
+  return {root,items,draw,material,add,dispose(){
     root.removeFromParent()
     for(const {mesh} of items){
       if(mesh instanceof T.InstancedMesh)mesh.dispose()

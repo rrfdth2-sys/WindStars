@@ -1,0 +1,1282 @@
+{
+  "lane": "M04-D",
+  "id": "ridge-dye",
+  "layer": "L0",
+  "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "build": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "inputs": "c9585ba6d107ee216b7a8a2f0f74ffe4d9fc6cbd9b249661140d2450395b048d",
+    "flagAbsent": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "explicitOff": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "enabled": {
+      "files": 93,
+      "bytes": 27901444,
+      "sha256": "67af52fa94898220972d9b7f398fcdf712a6bf9dabdb04039e005c43eae8bcbd"
+    },
+    "unmodifiedAssets": 70,
+    "assetBytes": 22781157,
+    "assetsHash": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "entryBefore": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "entryAfter": "3f4ade2b6008591c5d46051151e5edaac60fde06a516ddba25c742dc547855f2",
+    "chunks": [
+      {
+        "name": "assets/ridge--FR9Hp4q.js",
+        "bytes": 26031,
+        "sha256": "4247f7c8bf77bc90709ce34b8b481171b656e28391f827fcb71d96fd0b75a038"
+      }
+    ],
+    "deltaBytes": 27103,
+    "diagnostics": false,
+    "android": "NOT RUN",
+    "browser": "NOT RUN"
+  },
+  "donor": "C03 R8 restored scene + original cottage facades and settlement + M02 services",
+  "default": "OFF",
+  "optIn": [
+    "WS_M04_D=1",
+    "WS_M04_D_RIDGE=1"
+  ],
+  "assets": {
+    "forge": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "source": "2c52f33487d2e2ec634c87c7141ac2a74378e8866bf4ec3bfa240152af16fb5b",
+      "derived": "5523ed4f3de125a57b94012ca70dae2f5e7e304f6c20e9af3f675b82fdfce1b3",
+      "platform": {
+        "id": "m02.silver-ridge.b",
+        "title": "岩台北站",
+        "center": [
+          -112.6071592,
+          29.0568,
+          -208.8988776
+        ],
+        "nose": [
+          -115.1876,
+          29.0568,
+          -210.3285
+        ],
+        "grade": -0.0835,
+        "slopeM": 10.5,
+        "end": [
+          -124.3722,
+          28.1806,
+          -215.4171
+        ],
+        "dry": [
+          -126.121642,
+          28.194281,
+          -216.386353
+        ]
+      },
+      "e09": [
+        {
+          "id": "qtn:nature:Flower_3_Group",
+          "model": "Flower_3_Group",
+          "license": "CC0-1.0",
+          "triangles": 755,
+          "instances": 8,
+          "collision": "none"
+        },
+        {
+          "id": "qtn:nature:Fern_1",
+          "model": "Fern_1",
+          "license": "CC0-1.0",
+          "triangles": 288,
+          "instances": 6,
+          "collision": "none"
+        }
+      ],
+      "rejected": [],
+      "minGap": 5.7016825,
+      "maxGrade": 0.5142428,
+      "triangles": 7768,
+      "sourceBytesAdded": 0
+    },
+    "blend": {
+      "blender": "4.3.2",
+      "meshParts": 5,
+      "tris": {
+        "松岚初照.LOD0": 1872
+      },
+      "artSource": "eba3b68b24f336406b8c9c5253cbb6db3df0f02748e09da082d4d6c4a22c38a0"
+    },
+    "pivot": [
+      -125.65,
+      28.5970744,
+      -224.65
+    ],
+    "scale": 1,
+    "yawDegrees": -90,
+    "units": "metres, Y up",
+    "source": "ridge-cloth.ts, original painted silk and cedar hems. E09 existing flower and fern only.",
+    "roles": "landmarks, decorative planting only. No underground asset or collider.",
+    "transform": "Baked world vertices, mesh identity. Each E09 root uses XYZ, yaw in radians and scalar scale.",
+    "roots": [
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -126.68,
+          28.5304681,
+          -220.82
+        ],
+        "yaw": 1.6077275,
+        "scale": 0.295,
+        "tint": 16761457
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -124.44,
+          28.0471209,
+          -219.31
+        ],
+        "yaw": -1.4333516,
+        "scale": 0.343,
+        "tint": 16761457
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -123.15,
+          27.8464228,
+          -220.41
+        ],
+        "yaw": 1.808772,
+        "scale": 0.291,
+        "tint": 16761457
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -122.05,
+          27.5142892,
+          -222.08
+        ],
+        "yaw": -1.2323072,
+        "scale": 0.339,
+        "tint": 16761457
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -120.68,
+          27.013903,
+          -223.5
+        ],
+        "yaw": -2.6978427,
+        "scale": 0.354,
+        "tint": 16750995
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -120.66,
+          26.7257056,
+          -225.15
+        ],
+        "yaw": 0.142192,
+        "scale": 0.306,
+        "tint": 16750995
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -122.82,
+          27.5070448,
+          -227.7
+        ],
+        "yaw": -2.8988872,
+        "scale": 0.358,
+        "tint": 16750995
+      },
+      {
+        "model": "Flower_3_Group",
+        "xyz": [
+          -123.76,
+          27.9923639,
+          -228.99
+        ],
+        "yaw": 0.745308,
+        "scale": 0.293,
+        "tint": 16750995
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -126.3,
+          29.1249587,
+          -227.7
+        ],
+        "yaw": 0.9935636,
+        "scale": 0.272,
+        "tint": 8376765
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -127.65,
+          29.6472756,
+          -227.88
+        ],
+        "yaw": -1.8464711,
+        "scale": 0.317,
+        "tint": 8376765
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -129.62,
+          30.1983436,
+          -225.84
+        ],
+        "yaw": 1.1946081,
+        "scale": 0.268,
+        "tint": 8376765
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -129.8,
+          30.0093289,
+          -223.7
+        ],
+        "yaw": -1.6454266,
+        "scale": 0.313,
+        "tint": 8376765
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -128.14,
+          29.1449927,
+          -222
+        ],
+        "yaw": 1.3956351,
+        "scale": 0.264,
+        "tint": 8376765
+      },
+      {
+        "model": "Fern_1",
+        "xyz": [
+          -127.65,
+          28.8636996,
+          -221.25
+        ],
+        "yaw": -1.4443821,
+        "scale": 0.309,
+        "tint": 8376765
+      }
+    ],
+    "material": "indigo-enamel plus existing E09 plant materials",
+    "inlays": [
+      {
+        "key": "turn",
+        "at": [
+          -125.32,
+          28.1733191,
+          -220
+        ],
+        "glyph": "fan"
+      },
+      {
+        "key": "cloth",
+        "at": [
+          -121.78,
+          27.1601283,
+          -224.65
+        ],
+        "glyph": "feather"
+      },
+      {
+        "key": "return",
+        "at": [
+          -128.45,
+          29.8780546,
+          -226.7
+        ],
+        "glyph": "pinion"
+      }
+    ],
+    "chipsXZDegrees": [
+      [
+        -124.99,
+        -220.79,
+        -75
+      ],
+      [
+        -122.45,
+        -221.8,
+        -22
+      ],
+      [
+        -121.5,
+        -223.19,
+        15
+      ],
+      [
+        -122.27,
+        -225.92,
+        18
+      ],
+      [
+        -122.7,
+        -228.25,
+        41
+      ],
+      [
+        -124.64,
+        -228.01,
+        60
+      ],
+      [
+        -126.78,
+        -228.5,
+        108
+      ],
+      [
+        -128.93,
+        -225.13,
+        151
+      ],
+      [
+        -128.16,
+        -223.4,
+        184
+      ],
+      [
+        -128.34,
+        -221.75,
+        193
+      ],
+      [
+        -126.27,
+        -220.24,
+        213
+      ]
+    ]
+  },
+  "geometry": {
+    "aabb": [
+      [
+        -130.2294524,
+        26.7151235,
+        -229.2289913
+      ],
+      [
+        -120.3972518,
+        30.4028028,
+        -219.0183481
+      ]
+    ],
+    "original": {
+      "meshes": 19320,
+      "geometries": 10632,
+      "materials": 743,
+      "textures": 62,
+      "instances": 82042,
+      "instanced": 1939,
+      "triangles": 10006273,
+      "pointLights": 10,
+      "bodies": 557,
+      "colliders": 62812
+    },
+    "withPass": {
+      "meshes": 19338,
+      "geometries": 10641,
+      "materials": 744,
+      "textures": 62,
+      "instances": 82075,
+      "instanced": 1948,
+      "triangles": 10022745,
+      "pointLights": 10,
+      "bodies": 557,
+      "colliders": 62812
+    },
+    "both": {
+      "meshes": 19343,
+      "geometries": 10643,
+      "materials": 745,
+      "textures": 62,
+      "instances": 82097,
+      "instanced": 1951,
+      "triangles": 10033158,
+      "pointLights": 10,
+      "bodies": 557,
+      "colliders": 62812
+    },
+    "ridgeDelta": {
+      "meshes": 5,
+      "geometries": 2,
+      "materials": 1,
+      "textures": 0,
+      "instances": 22,
+      "instanced": 3,
+      "triangles": 10413,
+      "pointLights": 0,
+      "bodies": 0,
+      "colliders": 0
+    },
+    "tileM": 24,
+    "batches": [
+      {
+        "name": "m04d/ridge-dye/-6/-10/landmarks/inlay/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "-6/-10",
+        "tris": 773,
+        "instances": 0,
+        "aabb": [
+          [
+            -129.0706024,
+            26.9515171,
+            -228.8764343
+          ],
+          [
+            -121.231987,
+            30.0829506,
+            -219.4519958
+          ]
+        ],
+        "cullBox": [
+          [
+            -129.0706024,
+            26.9515171,
+            -228.8764343
+          ],
+          [
+            -121.231987,
+            30.0829506,
+            -219.4519958
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      },
+      {
+        "name": "m04d/ridge-dye/-6/-10/plants/Flower_3_Group-Plane021/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "-6/-10",
+        "tris": 5680,
+        "instances": 8,
+        "aabb": [
+          [
+            -126.8351275,
+            26.7151235,
+            -229.2289913
+          ],
+          [
+            -120.4270556,
+            29.0538746,
+            -219.0544101
+          ]
+        ],
+        "cullBox": [
+          [
+            -127.0985844,
+            26.4651235,
+            -229.5135121
+          ],
+          [
+            -120.1406652,
+            29.3038746,
+            -218.7590492
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/ridge-dye/-6/-10/plants/Flower_3_Group-Plane021_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "-6/-10",
+        "tris": 360,
+        "instances": 8,
+        "aabb": [
+          [
+            -126.9122731,
+            27.1699098,
+            -229.2092825
+          ],
+          [
+            -120.3972518,
+            29.1264422,
+            -219.0183481
+          ]
+        ],
+        "cullBox": [
+          [
+            -127.1758881,
+            26.9199098,
+            -229.5864887
+          ],
+          [
+            -120.1107634,
+            29.3764422,
+            -218.7256489
+          ]
+        ],
+        "material": "Flowers"
+      },
+      {
+        "name": "m04d/ridge-dye/-6/-10/plants/Fern_1-Fern_1/LOD0",
+        "role": "plants",
+        "lod": 0,
+        "tile": "-6/-10",
+        "tris": 1728,
+        "instances": 6,
+        "aabb": [
+          [
+            -130.2294524,
+            28.8398026,
+            -228.3075874
+          ],
+          [
+            -125.9827308,
+            30.4028028,
+            -220.8110679
+          ]
+        ],
+        "cullBox": [
+          [
+            -131.5301195,
+            28.5372307,
+            -229.8575564
+          ],
+          [
+            -124.3613208,
+            31.1026139,
+            -219.4106433
+          ]
+        ],
+        "material": "Leaves"
+      },
+      {
+        "name": "m04d/ridge-dye/-6/-10/landmarks/morning-dye/LOD0",
+        "role": "landmarks",
+        "lod": 0,
+        "tile": "-6/-10",
+        "tris": 1872,
+        "instances": 0,
+        "aabb": [
+          [
+            -127.2679977,
+            27.9006138,
+            -227.3726196
+          ],
+          [
+            -124.0319977,
+            29.5969257,
+            -221.921524
+          ]
+        ],
+        "cullBox": [
+          [
+            -127.2679977,
+            27.9006138,
+            -227.3726196
+          ],
+          [
+            -124.0319977,
+            29.5969257,
+            -221.921524
+          ]
+        ],
+        "material": "m04d/indigo-enamel"
+      }
+    ],
+    "lod": {
+      "low": [
+        25,
+        37
+      ],
+      "high": [
+        40,
+        53
+      ],
+      "roles": [
+        "plants",
+        "landmarks"
+      ],
+      "hysteresis": 1.5,
+      "windMargin": 0.25
+    },
+    "measured": "Native scene inventory including inactive geometry. Pre-shader vertices, not rendered passes.",
+    "cameras": [
+      [
+        "entrance",
+        [
+          -115.7,
+          32.1,
+          -208.2
+        ],
+        [
+          -126.121642,
+          28.194281,
+          -216.386353
+        ]
+      ],
+      [
+        "cloth",
+        [
+          -118.65,
+          31.8,
+          -224.65
+        ],
+        [
+          -125.65,
+          28.5970744,
+          -224.65
+        ]
+      ],
+      [
+        "outside",
+        [
+          0,
+          21,
+          115
+        ],
+        [
+          7,
+          19,
+          91
+        ]
+      ],
+      [
+        "edge-south",
+        [
+          -123,
+          30.5,
+          -215.8
+        ],
+        [
+          -125.65,
+          28.5970744,
+          -224.65
+        ]
+      ],
+      [
+        "edge-north",
+        [
+          -123,
+          30.5,
+          -216.2
+        ],
+        [
+          -125.65,
+          28.5970744,
+          -224.65
+        ]
+      ]
+    ],
+    "frustum": [
+      {
+        "view": "entrance",
+        "quality": 0,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "cloth",
+        "quality": 0,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "outside",
+        "quality": 0,
+        "candidateMeshes": 0,
+        "candidateTriangles": 0,
+        "instances": 0
+      },
+      {
+        "view": "edge-south",
+        "quality": 0,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "edge-north",
+        "quality": 0,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "entrance",
+        "quality": 2,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "cloth",
+        "quality": 2,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "outside",
+        "quality": 2,
+        "candidateMeshes": 0,
+        "candidateTriangles": 0,
+        "instances": 0
+      },
+      {
+        "view": "edge-south",
+        "quality": 2,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      },
+      {
+        "view": "edge-north",
+        "quality": 2,
+        "candidateMeshes": 5,
+        "candidateTriangles": 10413,
+        "instances": 22
+      }
+    ],
+    "renderPass": "NOT RUN"
+  },
+  "support": {
+    "collision": "Original M02 station and ramp, then base terrain. No candidate physics.",
+    "rail": {
+      "hashes": {
+        "surface.json": "b0911b8d37a33e49e09a3ff4c9d110f7775010e754053a675cd8799b91e8e46f",
+        "below.json": "8183e91f2a7e38d22d307069af0e16e33cf4efe0201bb9243eebbfbc1f070391"
+      },
+      "segments": 7362
+    },
+    "points": 33,
+    "minAxis": 5.7016825,
+    "headCappedAt2_4m": 2.4,
+    "maxGroundError": 0.0000032,
+    "plants": [
+      {
+        "model": "Flower_3_Group",
+        "min": -0.0734508,
+        "max": -0.008405
+      },
+      {
+        "model": "Fern_1",
+        "min": -0.0709438,
+        "max": -0.0457621
+      }
+    ],
+    "inlays": {
+      "triangles": 773,
+      "maxTop": 0.0330029,
+      "minTop": 0.0109971,
+      "maxChordError": 3e-7
+    }
+  },
+  "saves": "No S14 progress persistence or reward. S1 scoped session key unchanged.",
+  "limits": {
+    "previousStepScreen": "Stopping on the original platform seam gave 2 or 3 transient ungrounded ticks in two trials. Walk through the seam.",
+    "browser": "NOT RUN",
+    "screens": "NOT RUN",
+    "allPassCallsAndIntervals": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "screen": {
+    "walk": {
+      "departure": [
+        -112.6071625,
+        29.068833,
+        -208.89888
+      ],
+      "returned": [
+        -112.7044067,
+        29.0689093,
+        -208.9528351
+      ],
+      "gap": 0.1112097,
+      "ticks": 1034,
+      "distance": 62.1909273,
+      "maxStep": 0.0802935,
+      "minHead": 2.4,
+      "maxFoot": 0.0509366,
+      "standFailures": 0,
+      "air": 0,
+      "contacts": [],
+      "minRail": 2.0199822,
+      "minField": 5.4821009,
+      "health": 100,
+      "points": [
+        {
+          "index": 0,
+          "tick": 18,
+          "xyz": [
+            -112.6071625,
+            29.068833,
+            -208.89888
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 1,
+          "tick": 51,
+          "xyz": [
+            -114.5602646,
+            29.0689799,
+            -209.9809418
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 2,
+          "tick": 133,
+          "xyz": [
+            -119.6921082,
+            28.6401202,
+            -212.8241577
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 3,
+          "tick": 230,
+          "xyz": [
+            -124.2806244,
+            28.193627,
+            -215.3662872
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 4,
+          "tick": 271,
+          "xyz": [
+            -126.0396423,
+            28.2008292,
+            -216.3414307
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 5,
+          "tick": 325,
+          "xyz": [
+            -125.3366928,
+            28.1898581,
+            -219.9065704
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 6,
+          "tick": 365,
+          "xyz": [
+            -123.2232819,
+            27.7908732,
+            -221.4524231
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 7,
+          "tick": 445,
+          "xyz": [
+            -121.7958755,
+            27.2006594,
+            -224.6026917
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 8,
+          "tick": 479,
+          "xyz": [
+            -121.8426666,
+            27.0991312,
+            -226.7056274
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 9,
+          "tick": 521,
+          "xyz": [
+            -123.4411392,
+            27.8709093,
+            -228.3556366
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 10,
+          "tick": 575,
+          "xyz": [
+            -126.3862457,
+            29.2160956,
+            -228.5965576
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 11,
+          "tick": 619,
+          "xyz": [
+            -128.3462982,
+            29.8748213,
+            -226.7329865
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 12,
+          "tick": 668,
+          "xyz": [
+            -128.6449738,
+            29.5983893,
+            -223.4432526
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 13,
+          "tick": 712,
+          "xyz": [
+            -127.4486923,
+            28.7564398,
+            -220.7032623
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 14,
+          "tick": 794,
+          "xyz": [
+            -126.1492538,
+            28.2112738,
+            -216.4798584
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 15,
+          "tick": 834,
+          "xyz": [
+            -124.4736023,
+            28.1681143,
+            -215.4706573
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 16,
+          "tick": 933,
+          "xyz": [
+            -119.8625107,
+            28.623963,
+            -212.9185638
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 17,
+          "tick": 1003,
+          "xyz": [
+            -115.8398819,
+            29.0079008,
+            -210.6899719
+          ],
+          "region": "windstars.base.site.silver"
+        },
+        {
+          "index": 18,
+          "tick": 1052,
+          "xyz": [
+            -112.7044067,
+            29.0689093,
+            -208.9528351
+          ],
+          "region": "windstars.base.site.silver"
+        }
+      ],
+      "trace": "8653efe1d307f4d75ec56f310037b2374eac95a2693ff6cb960bf421e447dc66"
+    },
+    "ride": [
+      {
+        "event": "Tide Hall",
+        "tick": 17,
+        "ui": "m02.ridge-tide",
+        "serial": 0,
+        "s": 1.8,
+        "v": 0,
+        "phase": "walk",
+        "at": "m02.tide-ledge.b",
+        "car": [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        "hero": [
+          -90.0199966,
+          -25.5739015,
+          -198.2400055
+        ],
+        "collider": true,
+        "grounded": true
+      },
+      {
+        "event": "board",
+        "tick": 50,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 1.8,
+        "v": 0,
+        "phase": "ride",
+        "at": "m02.tide-ledge.b",
+        "car": [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        "hero": [
+          -89.84,
+          -24.937,
+          -196.22
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "stop signal",
+        "tick": 203,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 2.55,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        "hero": [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "west locked",
+        "tick": 268,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 2.55,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        "hero": [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "carrier",
+        "tick": 2141,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 36.08331,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        "hero": [
+          -95.9029531,
+          -24.9369999,
+          -169.1934679
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "dock secured",
+        "tick": 2154,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 36.08331,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        "hero": [
+          -95.9029531,
+          -24.9369999,
+          -169.1934679
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "in transfer",
+        "tick": 2203,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 36.08331,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -95.8717,
+          -25.93591,
+          -169.0162
+        ],
+        "hero": [
+          -95.9029531,
+          -24.9369103,
+          -169.1934679
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "high dock",
+        "tick": 5284,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 36.08331,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -95.8717,
+          32.4992,
+          -169.0162
+        ],
+        "hero": [
+          -95.9029531,
+          33.498196,
+          -169.1934679
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "clear carrier",
+        "tick": 5637,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 42.09194,
+        "v": 1.14545,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -94.82831,
+          32.49919,
+          -163.09886
+        ],
+        "hero": [
+          -94.8595654,
+          33.4981948,
+          -163.2761221
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "off-station brake",
+        "tick": 5670,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 42.43836,
+        "v": 0,
+        "phase": "ride",
+        "at": "",
+        "car": [
+          -94.76815,
+          32.49919,
+          -162.75769
+        ],
+        "hero": [
+          -94.7994091,
+          33.4981948,
+          -162.9349584
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "ridge stop",
+        "tick": 11615,
+        "ui": "m02.ridge-tide",
+        "serial": 1,
+        "s": 153.90034,
+        "v": 0,
+        "phase": "ride",
+        "at": "m02.silver-ridge.b",
+        "car": [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        "hero": [
+          -113.4286548,
+          29.5558,
+          -207.044708
+        ],
+        "collider": false,
+        "grounded": true
+      },
+      {
+        "event": "foot",
+        "tick": 11660,
+        "ui": "m02.ridge-tide",
+        "serial": 2,
+        "s": 153.90034,
+        "v": 0,
+        "phase": "walk",
+        "at": "m02.silver-ridge.b",
+        "car": [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        "hero": [
+          -112.6071625,
+          29.0688006,
+          -208.89888
+        ],
+        "collider": true,
+        "grounded": true
+      }
+    ],
+    "scope": "Separate rail and S14 foot screenings. They do not establish an uninterrupted visit."
+  },
+  "continuous": {
+    "status": "HOLD",
+    "reason": "Paired canonical sessions still in progress"
+  }
+}

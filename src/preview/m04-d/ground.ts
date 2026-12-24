@@ -35,7 +35,7 @@ function sections(vertices:XZ[]){
   return polygons
 }
 
-function motif(a:Ink,x:number,z:number,angle:number,s:number,floor:Ground){
+export function motif(a:Ink,x:number,z:number,angle:number,s:number,floor:Ground){
   const c=Math.cos(angle)*s,d=Math.sin(angle)*s
   const at=([u,v]:XZ):XZ=>[x+u*c-v*d,z+u*d+v*c]
   const drape=([x,z]:XZ,h:number)=>new T.Vector3(x,floor(x,z)+h,z)

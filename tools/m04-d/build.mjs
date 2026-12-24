@@ -15,7 +15,10 @@ const option=(key,base='0')=>{
  return value==='1'
 }
 const enabled=option(''),visual=enabled&&option('_VISUAL','1')
-const discovery=enabled&&option('_DISCOVERY','1')
+const ridge=option('_RIDGE')
+if(ridge)assert(enabled,'The S14 visit is an additional opt-in inside M04-D')
+const discovery=enabled&&option('_DISCOVERY',visual?'1':'0')
+if(!visual)assert(!discovery,'A hidden route must not record discoveries')
 const measure=option('_QA')
 if(!enabled)assert(!option('_VISUAL')&&!option('_DISCOVERY'),'First enable the private candidate')
 assert(process.argv.length===4,'node tools/m04-d/build.mjs AUTHORIZED_RECOVERY NEW_PRIVATE_OUTPUT')
@@ -40,8 +43,10 @@ function after(marker,snippet){
 }
 if(enabled){
  after('  const route = pilgrimage(world, book.data, p);',
-   '  const m04d = (await import("./preview/m04-d/index")).mountM04D({scene,collection:assets.scenery.scene,height,world,toast,\n'+
-   '    clearance:(o,d,l)=>lod.clearance(o,d,phys.ray(o,d,l))},'+JSON.stringify({visual,discovery})+');')
+   (ridge?'  const m04d = (await import("./preview/m04-d/ridge")).mountRidge(':
+     '  const m04d = (await import("./preview/m04-d/index")).mountM04D(')+
+   '{scene,collection:assets.scenery.scene,height,world,toast,\n'+
+   '    clearance:(o,d,l)=>lod.clearance(o,d,phys.ray(o,d,l))},'+JSON.stringify({visual,discovery})+(ridge?',canvas.dataset':'')+');')
  after('    world.tick(p);',
    '    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);')
  after('    lod(camera, quality, underground);',
@@ -71,7 +76,7 @@ run(['tools/m02-unified-web.mjs',...['field-habitat-v1','return.json','shaft.jso
 const receipt=JSON.parse(read(out+'.receipt.json'))
 assert.equal(receipt.source.world,'5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4')
 assert.equal(hash(read(main)),hash(baseline))
-const result={lane:'M04-D',enabled,visual,discovery,measure,base:hash(baseline),entry:hash(code),
+const result={lane:'M04-D',enabled,visual,discovery,measure,ridge,base:hash(baseline),entry:hash(code),
   world:receipt.source.world,build:receipt.result}
 write(out+'.m04d.json',JSON.stringify(result,null,2)+'\n',{flag:'wx',mode:0o600})
 console.log('M04-D',JSON.stringify(result))
