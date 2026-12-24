@@ -1,3 +1,4 @@
+import {styleEvidence,sightEvidence} from "./sight.mjs";
 import assert from "node:assert/strict";
 import {writeFileSync as write,readFileSync as read} from "node:fs";
 import {join} from "node:path";
@@ -14,7 +15,7 @@ const rows=(path,value)=>write(path,"[\n"+value.map(x=>JSON.stringify(x)).join("
 export function sourceVersions() {
   return Object.fromEntries(["src/cartography/m04-a-surface.ts","studio/forge/m04-a-habitat.ts","src/world/scenery.ts",
     "src/world/bloom.ts","src/world/plots.json","src/render.ts","src/physics.ts","src/land.ts","src/resources/registry.ts",
-    "src/cartography/layout.ts","src/resources/e09-data.json","studio/forge/scatter.ts"].map(p=>[p,hash(read(p))]));
+    "src/cartography/layout.ts","src/resources/e09-data.json","src/resources/e10b-approved.json","studio/forge/scatter.ts"].map(p=>[p,hash(read(p))]));
 }
 function owners(base){
   const {phys,canvas,nature}=base,c=canvas.forgeColdReadOnly();
@@ -40,14 +41,16 @@ function rawOwner(base) {
   return digest(rows);
 }
 const delta=(before,after)=>Object.fromEntries(names(before).map(k=>[k,after[k]-before[k]]));
-function cameraEvidence(base,layer,view,quality=0,below=false){
+export function cameraEvidence(base,layer,view,quality=0,below=false){
   const {scene,T}=base;
   const c=new T.PerspectiveCamera(view.fov,16/9,.07,950);
   c.position.fromArray(view.position);c.lookAt(...view.target);c.updateMatrixWorld(true);
   base.terrain(quality);base.lod(c,quality,below);layer.update(c,quality,below);
   const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
   let objects=0,triangles=0,instances=0;
+  const tileObjects=[];
   for(const tile of layer.tiles){
+    const last=objects;
     for(const b of tile.batches){
       const m=b.mesh;
       assert(m.frustumCulled);
@@ -56,9 +59,10 @@ function cameraEvidence(base,layer,view,quality=0,below=false){
       assert(m.boundingBox.equals(b.tiers[tile.level()].box)&&m.boundingSphere.equals(b.tiers[tile.level()].sphere));
       objects++;instances+=m.count;triangles+=m.count*m.geometry.index.count/3;
     }
+    tileObjects.push(objects-last);
   }
   assert(layer.tiles.every(t=>t.node.parent===scene));
-  return {levels:layer.tiles.map(t=>t.level()),objects,instances,triangles};
+  return {levels:layer.tiles.map(t=>t.level()),objects,instances,triangles,tileObjects};
 }
 function cameraTests(base,layer,stamps) {
   const views=stamps.map((s,i)=>{
@@ -97,6 +101,27 @@ function tileEvidence(base,tile,zone,patch) {
   const support={roots:0,clear:0,wet:0,inRock:0,unsupported:0,minUp:1,maxRapierErrorM:0,minStemEmbedM:Infinity,
     maxStemEmbedM:0,minRootToWalkM:Infinity,minBentEnvelopeToWalkM:Infinity,minStaticVertexToWalkM:Infinity,
     minCameraDistanceM:Infinity,vertices:0};
+  const ownFloors=new Set();
+  for(const p of patch.plants){
+    const i=Math.floor(p.xyz[0]/52),j=Math.floor(p.xyz[2]/52);
+    ownFloors.add(i+","+j);
+  }
+  const highDetail=[0,1,2,3].map(quality=>{
+    base.terrain(quality);
+    const clearance=[];
+    scene.traverse(o=>{
+      if(!o.isLOD||o.levels[0]?.object?.material?.name!=="valley-floor")return;
+      const [x,,z]=o.position.toArray();
+      if(!ownFloors.has((x-26)/52+","+(z-26)/52))return;
+      const floorLOD=o.levels[1].distance;
+      const worst=tile.center.distanceTo(o.position)+(quality===0?28:36);
+      clearance.push({floor:xyz(o.position),floorLOD,marginM:round(floorLOD-worst)});
+    });
+    assert.equal(clearance.length,ownFloors.size);
+    return {quality,clearance};
+  });
+  base.terrain(0);
+  assert(highDetail.every(r=>r.clearance.every(c=>c.marginM>=0)),JSON.stringify(highDetail));
   const sums=[0,1,2,3].map(level=>({level,objects:0,triangles:0,instances:0}));
   for(const b of tile.batches) {
     const {mesh:m,stamps,tiers,padding}=b,n=m.geometry.index.count/3;
@@ -163,7 +188,7 @@ function tileEvidence(base,tile,zone,patch) {
   assert(support.minUp>.85&&support.maxRapierErrorM<.00004&&support.minBentEnvelopeToWalkM>=.7,JSON.stringify(support));
   assert(sums[0].objects<=6&&sums[0].triangles<=24500&&sums[1].triangles<sums[0].triangles&&sums[2].triangles<sums[1].triangles);
   return {id:zone.id,renderTile:tile.node.name,layer:"L0",bounds:zone.bounds,pivot:[0,0,0],scaleMode:"uniform",
-    staticAABB:box(union),cullAABB:box(tile.box),center:xyz(tile.center),lod:sums,batches:log,
+    staticAABB:box(union),cullAABB:box(tile.box),highDetail,center:xyz(tile.center),lod:sums,batches:log,
     collisionOwner:"None for all additions. Native R8 terrain, trees and stones remain authoritative.",
     support:Object.fromEntries(Object.entries(support).map(([k,v])=>[k,round(v,8)])),items:items.sort((a,b)=>a.index-b.index)};
 }
@@ -171,11 +196,19 @@ function tileEvidence(base,tile,zone,patch) {
 export async function certify(base,proof,baseline,out,cli=false) {
   const {scene,collection,T,mod}=base;
   const {plan}=proof;
+  const e10b=json("src/resources/e10b-approved.json").rows;
+  const excluded=e10b.filter(a=>!a.layers.includes("L0")).map(a=>({id:a.id,role:a.role,layers:a.layers}));
+  assert.equal(excluded.length,5);
+  assert(!proof.assets.some(a=>excluded.some(ex=>ex.id===a.id)),"Ineligible layer");
   const {mountHabitat}=await mod("cartography/m04-a-surface");
   const zones=plan.islands.map(p=>sites.find(z=>z.id===p.site));
   const originals=zones.map(z=>json(join(baseline,z.id+"-before.json")));
   const guard=owners(base),raw=rawOwner(base),before=census(scene);
+  const slots=new Map();
+  scene.traverse(o=>{if(o.isInstancedMesh&&o.material?.name==="Rocks")slots.set(o,o.material);});
   const layer=mountHabitat(scene,collection,plan);
+  const stoneSlots=new Set([...layer.rocks].map(m=>slots.get(m))).size;
+  assert([...layer.rocks].every(m=>m.material===layer.mineral));
   scene.updateMatrixWorld(true);
   const after=census(scene),added=delta(before,after);
   assert.deepEqual(owners(base),guard);
@@ -183,6 +216,7 @@ export async function certify(base,proof,baseline,out,cli=false) {
   assert.equal(added.triangles,proof.triangles);
   const shader=shaderEvidence(layer,T),cameras=cameraTests(base,layer,originals);
   layer.setVisual(false);
+  for(const [mesh,slot] of slots)assert.equal(mesh.material,slot);
   assert.deepEqual(owners(base),guard);assert.deepEqual(census(scene),before);assert.equal(rawOwner(base),raw);
   layer.setVisual(true);
   for(const tile of layer.tiles)tile.update({position:tile.center},0,false);
@@ -191,6 +225,11 @@ export async function certify(base,proof,baseline,out,cli=false) {
   console.log("Mounted and restored",added,guard.forge);
   const tiles=layer.tiles.map((tile,i)=>tileEvidence(base,tile,zones[i],plan.islands[i]));
   console.log("Root, envelope and LOD",tiles.map(t=>[t.id,t.support,t.lod]));
+  const style=styleEvidence(base,layer,plan,zones);
+  const sight=sightEvidence(base,layer,originals,zones,cameraEvidence);
+  console.log("Seams and local visibility",style.map(s=>[s.seamCopies,s.maxSeamDeltaBefore,s.maxSeamDeltaAfter]),
+    sight.map(s=>s.tests.map(t=>t.clearTips)));
+  for(const tile of layer.tiles)tile.update({position:tile.center},0,false);
   const grid=zones.map((zone,i)=>{
     const stamp=sceneStamp(base,zone),original=originals[i];
     for(const k of ["grid","groundAABB","route","cameras","rail","colliders","bodies"])
@@ -200,6 +239,15 @@ export async function certify(base,proof,baseline,out,cli=false) {
   });
   console.log("Physical grid unchanged",grid.map(g=>g.grid.physicalSHA256));
   const originalWalk=json(join(baseline,"walk-before.json"));
+  const walkCameras=originalWalk.passed.slice(0,-1).map((p,i)=>{
+    const position=p.xyz.slice(),target=originalWalk.passed[i+1].xyz.slice();
+    position[1]+=1.65;target[1]+=1.43;
+    return cameraEvidence(base,layer,{position,target,fov:53});
+  });
+  const itineraryViews={samples:walkCameras.length,q:0,fov:53,eyeHeight:1.65,
+    peaks:Object.fromEntries(["objects","instances","triangles"].map(k=>[k,Math.max(...walkCameras.map(r=>r[k]))])),
+    countsSHA256:digest(walkCameras)};
+  assert(itineraryViews.peaks.objects<=6*tiles.length);
   let route;
   {
     let min=Infinity;
@@ -214,6 +262,7 @@ export async function certify(base,proof,baseline,out,cli=false) {
     console.log("Walk matches unmodified R8",route);
   }
   layer.dispose();assert.equal(rawOwner(base),raw);
+  for(const [mesh,slot] of slots)assert.equal(mesh.material,slot);
   const stamps=tiles.map(t=>{
     const {items,...rest}=t;
     const file=t.id+"-transforms.json";
@@ -222,14 +271,16 @@ export async function certify(base,proof,baseline,out,cli=false) {
   });
   const result={world:plan.world,lane:plan.lane,layer:"L0",schema:plan.schema,status:"PASS_NATIVE_R8",
     stage:cli?"Forge surface-habitat":"Static prototype",recipe:proof.recipe,build:base.build,source:sourceVersions(),blender:"No new model. Existing E09 and native bloom.",
-    test:cli?"npm run forge -- surface-habitat":"node tests/m04-a-proof.mjs",planSHA256:digest(plan),assets:proof.assets,
+    test:cli?"npm run forge -- surface-habitat":"node tests/m04-a-proof.mjs",planSHA256:digest(plan),assets:proof.assets,excluded,
     bedrock:"Unmoved plots and proxies, see matching before receipts",cameraReference:"Before receipts in this order",
     before,after,added,ownersBefore:guard,ownersAfterReenable:again,
-    rollback:{originalRGBAndTRS:raw,rechecked:true},shader,grid,stamps,cameras,route,
+    rollback:{originalRGBAndTRS:raw,stoneSlots,allRockBatchesRestored:slots.size,rechecked:true},shader,grid,stamps,cameras,itineraryViews,route,
     sourceDeltaBytes:proof.sourceDeltaBytes,rejected:proof.rejected,
     lodM:{q0:[13,21,28],other:[13,21,36],underground:"culled"},
     notes:["Resource counts include invisible hosts and both old LODs. Per-view counts are native CPU frustum tests.",
       "Draw calls across passes, frame intervals, screenshots and Android NOT RUN. No physics owner in the visual layer."]};
+  save(join(out,"sight.json"),{lane:"M04-A",world:plan.world,build:base.build,planSHA256:digest(plan),
+    layer:"L0",test:"certify / tests/m04-a-sight.mjs",status:"PASS_NATIVE_LOCAL_RAYS",style,sight});
   save(join(out,"native.json"),result);
   save(join(out,"habitat.plan.json"),plan);
   return result;

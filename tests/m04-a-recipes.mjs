@@ -16,10 +16,10 @@ const rejected=[
   site({ribbonWidth:Infinity}),site({ribbonWidth:.64}),site({ribbonWidth:1.26})
 ];
 for(const delta of rejected)assert.throws(()=>validateMeadow({...seed,...delta}));
-for(const name of ["windcomb","windcomb-thin","windcomb-broad"]){
+for(const name of ["windcomb","windcomb-thin","windcomb-broad","petalshade","meadow-pair"]){
   const valid=json("studio/examples/m04-a/"+name+".json");
   assert.equal(validateMeadow(valid),valid);
 }
 await assert.rejects(run(["surface-habitat","bad"]));
 await assert.rejects(run(["surface-habitat",".",".",".","studio/examples/m04-a/windcomb.json","."]),/Keep prior proof/);
-console.log("PASS",rejected.length,"wrong fields/ranges, 3 recipes, CLI usage + overwrite protection");
+console.log("PASS",rejected.length,"wrong fields/ranges, 5 recipes, CLI usage + overwrite protection");

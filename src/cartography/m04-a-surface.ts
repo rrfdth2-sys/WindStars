@@ -23,6 +23,38 @@ export type Island = {
 };
 export type Habitat = { world: "windstars"; lane: "M04-A"; schema: 1; islands: Island[] };
 
+// A build receipt is also checked at the Vite boundary. Keep model, transform
+// and footprint limits here so an invalid local plan cannot mount extra scenery.
+function checkIsland(patch: Island) {
+  const wind = patch.site === "windcomb";
+  const expected = wind ? [-38,114,-19,135] : [-63,111,-42,132];
+  const rockSlots = wind ? [[-29.01969,120.8582],[-32.51497,129.5648]]
+                         : [[-56.50741,121.7648],[-53.76458,124.61217]];
+  const tree = wind ? [-27.42764,125.10043] : [-48.08399,118.84665];
+  const mismatch = (p:Triple,ref:number[]) =>
+    p.length !== 3 || !p.every(Number.isFinite) || Math.hypot(p[0]-ref[0],p[2]-ref[1])>.00006;
+  if ((!wind && patch.site !== "petalshade") || patch.bounds.length!==4 ||
+      patch.bounds.some((v,i)=>v!==expected[i]) || patch.rocks.length!==2 ||
+      patch.rocks.some((p,i)=>mismatch(p,rockSlots[i])) || mismatch(patch.crown.root,tree) ||
+      patch.crown.tint!==(wind?0xe7bf57:0xff8b9d) || patch.plants.length<25 || patch.plants.length>160)
+    throw Error("Unexpected meadow host");
+  const [x0,z0,x1,z1]=expected;
+  const within=(x:number,z:number)=>x>x0&&x<x1&&z>z0&&z<z1;
+  const kinds=["Fern_1","Flower_3_Group","Bush_Common_Flowers",wind?"bloom5":"bloom9"];
+  for (const p of patch.plants) {
+    const [x,y,z]=p.xyz;
+    if (!kinds.includes(p.kind) || p.xyz.length!==3 || ![x,y,z,p.s,...p.q].every(Number.isFinite) ||
+        !within(x,z) || y<6.9 || y>21.6 || p.s<.16 || p.s>.8 || p.q.length!==4 ||
+        Math.abs(Math.hypot(...p.q)-1)>.00001 || ![0,1,2].includes(p.through) ||
+        !Number.isInteger(p.tint) || p.tint<0 || p.tint>0xffffff)
+      throw Error("Invalid measured plant");
+  }
+  for (const [x,z,...rgb] of patch.washes) {
+    if (!within(x,z) || !Number.isInteger(x)||!Number.isInteger(z)||rgb.length!==3 ||
+        !rgb.every(n=>Number.isFinite(n)&&n>.3&&n<1.85)) throw Error("Invalid terrain tint");
+  }
+}
+
 const focusMaterial = (original: T.Material, islands: Island[]) => {
   // Match exact existing matrix roots in the vertex shader, never a whole 48 m tile.
   const mat = original.clone();
@@ -172,6 +204,7 @@ export function mountHabitat(scene: T.Scene, collection: T.Object3D, plan: Habit
   if (plan.world !== "windstars" || plan.lane !== "M04-A" || plan.schema !== 1 ||
       !plan.islands.length || plan.islands.length > 2 || new Set(plan.islands.map(p => p.site)).size !== plan.islands.length)
     throw Error("M04-A habitat mismatch");
+  plan.islands.forEach(checkIsland);
   const tiles = plan.islands.map(p => plantTile(scene, collection, p));
   const rocks = new Set<T.InstancedMesh>();
   const crowns: { mesh: T.InstancedMesh; i: number; was: T.Color; tint: T.Color }[] = [];
@@ -211,7 +244,7 @@ export function mountHabitat(scene: T.Scene, collection: T.Object3D, plan: Habit
     for (const root of patch.rocks) rocks.add(pin(root, /^cc0\/Rock_Medium_[13]\//, "Rocks").mesh);
     const [x0,z0,x1,z1] = patch.bounds;
     const map = new Map(patch.washes.map(row => [row[0]+","+row[1],row]));
-    const found = new Set<string>();
+    const found = new Map<string,T.Color[]>();
     for (const mesh of floors) {
       const { position, color } = mesh.geometry.attributes;
       if (position.getX(0)>x1 || position.getZ(0)>z1 ||
@@ -225,14 +258,37 @@ export function mountHabitat(scene: T.Scene, collection: T.Object3D, plan: Habit
         const was=new T.Color().fromBufferAttribute(color as T.BufferAttribute,i);
         const tint=was.clone().multiply(new T.Color(row[2],row[3],row[4]));
         paints.push({rgb: color as T.BufferAttribute,i,was,tint});
-        found.add(k);
+        const group=found.get(k)??[];
+        group.push(tint);
+        found.set(k,group);
       }
+    }
+    // B24 samples its seeded colour jitter separately on each tile. Where a
+    // painted vertex has two copies, blend in linear colour once and retain
+    // the distinct source values for exact deactivation.
+    for (const colors of found.values()) {
+      if (colors.length < 2) continue;
+      const common = new T.Color(0,0,0);
+      for (const c of colors) common.add(c);
+      common.multiplyScalar(1/colors.length);
+      for (const c of colors) c.copy(common);
     }
     if (found.size !== patch.washes.length) throw Error("M04-A terrain vertex or seam missing");
   }
-  const materials = new Set([...rocks].map(r => r.material));
-  const source = [...materials][0];
-  if (materials.size !== 1 || Array.isArray(source)) throw Error("M04-A expects the shared Rocks material");
+  // R8 gives Rock_Medium_1 and _3 separate material slots (16,17) with
+  // identical settings and one map. Only share the accent when the live materials agree.
+  const original = new Map<T.InstancedMesh,T.MeshStandardMaterial>();
+  for (const mesh of rocks) {
+    if (!(mesh.material instanceof T.MeshStandardMaterial)) throw Error("Expected R8 stone shader");
+    original.set(mesh,mesh.material);
+  }
+  const source=[...original.values()][0];
+  if (!source || [...original.values()].some(v=>
+    v.map!==source.map || v.normalMap!==source.normalMap || v.side!==source.side ||
+    v.roughness!==source.roughness || v.metalness!==source.metalness || v.flatShading!==source.flatShading ||
+    v.vertexColors!==source.vertexColors || v.alphaTest!==source.alphaTest ||
+    v.transparent!==source.transparent || !v.color.equals(source.color) || !v.emissive.equals(source.emissive) ||
+    v.customProgramCacheKey()!==source.customProgramCacheKey())) throw Error("Changed stone slot");
   const mineral = focusMaterial(source,plan.islands);
   let enabled = false, closed = false;
   function setVisual(on: boolean) {
@@ -241,7 +297,7 @@ export function mountHabitat(scene: T.Scene, collection: T.Object3D, plan: Habit
       if (on) scene.add(tile.node);
       else tile.node.removeFromParent();
     }
-    for (const mesh of rocks) mesh.material = on ? mineral : source;
+    for (const [mesh,prior] of original) mesh.material = on ? mineral : prior;
     for (const c of crowns) {
       c.mesh.setColorAt(c.i,on ? c.tint : c.was);
       c.mesh.instanceColor!.needsUpdate = true;

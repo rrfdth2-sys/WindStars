@@ -1,0 +1,1666 @@
+{
+  "world": "windstars",
+  "lane": "M04-A",
+  "layer": "L0",
+  "schema": 1,
+  "status": "PASS_NATIVE_R8",
+  "stage": "Forge surface-habitat",
+  "recipe": {
+    "schema": 1,
+    "id": "windstars.forge.surface.m04-a.v1",
+    "world": "windstars",
+    "lane": "M04-A",
+    "layer": "L0",
+    "sites": [
+      {
+        "site": "windcomb",
+        "seed": 296364,
+        "flowerDensity": 1,
+        "ribbonWidth": 1
+      },
+      {
+        "site": "petalshade",
+        "seed": 1327234,
+        "flowerDensity": 1,
+        "ribbonWidth": 1
+      }
+    ]
+  },
+  "build": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "source": {
+    "src/cartography/m04-a-surface.ts": "91ddb24c54474bdf0f088d6accf4c66f782dfaa554c520097a288ee85d7e602d",
+    "studio/forge/m04-a-habitat.ts": "109a30696367931a49213baf503e919c89d0f6ea1850e2d2db960f09acc05bc4",
+    "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+    "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+    "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+    "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+    "src/cartography/layout.ts": "c99a81982742ba8cb4f641e8da9bce865b75d0619feba15b75424de2110daa6c",
+    "src/resources/e09-data.json": "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
+    "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+    "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad"
+  },
+  "blender": "No new model. Existing E09 and native bloom.",
+  "test": "npm run forge -- surface-habitat",
+  "planSHA256": "cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54",
+  "assets": [
+    {
+      "id": "qtn:nature:Fern_1",
+      "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+      "role": "herb/shrub",
+      "collision": "none",
+      "license": "CC0-1.0",
+      "triangles": 288
+    },
+    {
+      "id": "qtn:nature:Bush_Common_Flowers",
+      "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+      "role": "herb/shrub",
+      "collision": "none",
+      "license": "CC0-1.0",
+      "triangles": 1368
+    },
+    {
+      "id": "qtn:nature:Flower_3_Group",
+      "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+      "role": "herb/shrub",
+      "collision": "none",
+      "license": "CC0-1.0",
+      "triangles": 755
+    },
+    {
+      "id": "qtn:nature:CommonTree_1",
+      "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+      "role": "retained crown",
+      "collision": "trunk",
+      "license": "CC0-1.0",
+      "triangles": 6265
+    },
+    {
+      "id": "qtn:nature:CommonTree_5",
+      "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
+      "role": "retained crown",
+      "collision": "trunk",
+      "license": "CC0-1.0",
+      "triangles": 3182
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_1",
+      "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8",
+      "role": "retained rock",
+      "collision": "box",
+      "license": "CC0-1.0",
+      "triangles": 342
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_3",
+      "sha256": "9a575b911372cf91693aa3a56aea8137ec2251c2b99fb34a31272ee64503047f",
+      "role": "retained rock",
+      "collision": "box",
+      "license": "CC0-1.0",
+      "triangles": 522
+    }
+  ],
+  "excluded": [
+    {
+      "id": "kaykit:dungeon:torch_mounted",
+      "role": "mount-decor",
+      "layers": [
+        "L-1"
+      ]
+    },
+    {
+      "id": "kaykit:resource-bits:Parts_Cog",
+      "role": "floor-decor",
+      "layers": [
+        "L-1"
+      ]
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "role": "floor-decor",
+      "layers": [
+        "L-1"
+      ]
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Bar",
+      "role": "floor-decor",
+      "layers": [
+        "L-1"
+      ]
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Nugget_Large",
+      "role": "floor-decor",
+      "layers": [
+        "L-1"
+      ]
+    }
+  ],
+  "bedrock": "Unmoved plots and proxies, see matching before receipts",
+  "cameraReference": "Before receipts in this order",
+  "before": {
+    "materials": 793,
+    "geometries": 8167,
+    "meshObjects": 12647,
+    "instancedDraws": 2012,
+    "instances": 88985,
+    "triangles": 11177918,
+    "pointLights": 10
+  },
+  "after": {
+    "materials": 794,
+    "geometries": 8167,
+    "meshObjects": 12659,
+    "instancedDraws": 2024,
+    "instances": 89217,
+    "triangles": 11214848,
+    "pointLights": 10
+  },
+  "added": {
+    "materials": 1,
+    "geometries": 0,
+    "meshObjects": 12,
+    "instancedDraws": 12,
+    "instances": 232,
+    "triangles": 36930,
+    "pointLights": 0
+  },
+  "ownersBefore": {
+    "bodies": 1414,
+    "colliders": 66219,
+    "blockers": 1045,
+    "blockersSHA256": "62530af1e571ea3116c9fd60b7c9c66880ff6be13238f6e9f486f7137c555881",
+    "forge": {
+      "armed": true,
+      "cold": true,
+      "retained": 52211,
+      "active": 2,
+      "buffersEnabled": true,
+      "hotReason": "cold-no-near-interaction"
+    }
+  },
+  "ownersAfterReenable": {
+    "bodies": 1414,
+    "colliders": 66219,
+    "blockers": 1045,
+    "blockersSHA256": "62530af1e571ea3116c9fd60b7c9c66880ff6be13238f6e9f486f7137c555881",
+    "forge": {
+      "armed": true,
+      "cold": true,
+      "retained": 52211,
+      "active": 2,
+      "buffersEnabled": true,
+      "hotReason": "cold-no-near-interaction"
+    }
+  },
+  "rollback": {
+    "originalRGBAndTRS": "0aa6c4ccbed7d02e15d39931714240c61cb570bdcf56131dfde5474332b2fe76",
+    "stoneSlots": 2,
+    "allRockBatchesRestored": 219,
+    "rechecked": true
+  },
+  "shader": {
+    "status": "THREE hook expansion only",
+    "vertex": "578088fdb565fffa163a0ce9c4747558ad42df5b6be2ed47e432e81c1dca6724",
+    "fragment": "ab858910235f7f52068cb829078abd523965d5cb4d74c5abb39c22b9838b5f6e"
+  },
+  "grid": [
+    {
+      "zone": "windcomb",
+      "ground": [
+        [
+          -38,
+          14.96593,
+          114
+        ],
+        [
+          -19,
+          21.08216,
+          135
+        ]
+      ],
+      "grid": {
+        "stepM": 0.5,
+        "samples": 1677,
+        "legal": 1391,
+        "capsuleClear": 1391,
+        "wet": 0,
+        "minNormalY": 0.86548,
+        "maxTerrainRapierErrorM": 9.5e-7,
+        "elevation": [
+          14.96593,
+          21.08216
+        ],
+        "pathFieldMin": 18.00169,
+        "xyzSHA256": "2d7e0e61f675550348627f5c7f450c076ffb196bbce86786339f35c959acbd0a",
+        "physicalSHA256": "62abac4849c78129f76d84f10e933ebc6e7ebab93d75a2bbf73af989124cc0d1"
+      },
+      "colliders": 66225,
+      "bodies": 1414,
+      "rail": {
+        "line": "I",
+        "edge": "I02",
+        "layer": "L0",
+        "witnessXYZ": [
+          87.1413,
+          10.8772,
+          152.5971
+        ],
+        "lowerM": 107.246
+      },
+      "yard": {
+        "id": "D-14117256",
+        "xyz": [
+          -67.24561133,
+          30.46589664,
+          -180.58135706
+        ],
+        "lowerM": 296.03
+      }
+    },
+    {
+      "zone": "petalshade",
+      "ground": [
+        [
+          -63,
+          7.43621,
+          111
+        ],
+        [
+          -42,
+          16.30629,
+          132
+        ]
+      ],
+      "grid": {
+        "stepM": 0.5,
+        "samples": 1849,
+        "legal": 1646,
+        "capsuleClear": 1644,
+        "wet": 0,
+        "minNormalY": 0.8704,
+        "maxTerrainRapierErrorM": 9.5e-7,
+        "elevation": [
+          7.43621,
+          16.30629
+        ],
+        "pathFieldMin": 36.98581,
+        "xyzSHA256": "88debe51211f6794eefb21a3bbb313fbf6e7bb880ff12d18c71af57acc92c820",
+        "physicalSHA256": "70d48386586b2f0c600b115df4f59f3903d80b10f78b5c100bb5b2417e9a5f92"
+      },
+      "colliders": 66228,
+      "bodies": 1414,
+      "rail": {
+        "line": "I",
+        "edge": "I02",
+        "layer": "L0",
+        "witnessXYZ": [
+          87.1413,
+          10.8772,
+          152.5971
+        ],
+        "lowerM": 130.43
+      },
+      "yard": {
+        "id": "D-14117256",
+        "xyz": [
+          -67.24561133,
+          30.46589664,
+          -180.58135706
+        ],
+        "lowerM": 291.612
+      }
+    }
+  ],
+  "stamps": [
+    {
+      "id": "windcomb",
+      "renderTile": "m04-a/L0/windcomb",
+      "layer": "L0",
+      "bounds": [
+        -38,
+        114,
+        -19,
+        135
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "scaleMode": "uniform",
+      "staticAABB": [
+        [
+          -36.45573,
+          17.7182,
+          119.12459
+        ],
+        [
+          -20.98967,
+          21.91855,
+          131.96086
+        ]
+      ],
+      "cullAABB": [
+        [
+          -37.83966,
+          16.77255,
+          118.0094
+        ],
+        [
+          -20.05125,
+          22.55955,
+          132.92869
+        ]
+      ],
+      "highDetail": [
+        {
+          "quality": 0,
+          "clearance": [
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 60,
+              "marginM": 11.60493
+            }
+          ]
+        },
+        {
+          "quality": 1,
+          "clearance": [
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 107,
+              "marginM": 50.60493
+            }
+          ]
+        },
+        {
+          "quality": 2,
+          "clearance": [
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 142,
+              "marginM": 85.60493
+            }
+          ]
+        },
+        {
+          "quality": 3,
+          "clearance": [
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 190,
+              "marginM": 133.60493
+            }
+          ]
+        }
+      ],
+      "center": [
+        -28.94545,
+        19.66605,
+        125.46905
+      ],
+      "lod": [
+        {
+          "level": 0,
+          "objects": 6,
+          "triangles": 16854,
+          "instances": 106
+        },
+        {
+          "level": 1,
+          "objects": 6,
+          "triangles": 10071,
+          "instances": 48
+        },
+        {
+          "level": 2,
+          "objects": 5,
+          "triangles": 4504,
+          "instances": 11
+        },
+        {
+          "level": 3,
+          "objects": 0,
+          "triangles": 0,
+          "instances": 0
+        }
+      ],
+      "batches": [
+        {
+          "name": "m04-a/L0/windcomb/Bush_Common_Flowers/0",
+          "id": "qtn:nature:Bush_Common_Flowers",
+          "role": "E09 L0 foliage",
+          "material": "Leaves_NormalTree",
+          "program": "windstars-canopy-pigment",
+          "bufferInstances": 3,
+          "trianglesEach": 900,
+          "active": [
+            3,
+            3,
+            2
+          ],
+          "marginM": 0.038,
+          "lodAABB": [
+            [
+              [
+                -28.94988,
+                18.48157,
+                120.57227
+              ],
+              [
+                -24.58074,
+                21.99935,
+                130.18438
+              ]
+            ],
+            [
+              [
+                -28.94988,
+                18.48157,
+                120.57227
+              ],
+              [
+                -24.58074,
+                21.99935,
+                130.18438
+              ]
+            ],
+            [
+              [
+                -28.94988,
+                18.48157,
+                120.57227
+              ],
+              [
+                -24.58074,
+                21.99935,
+                130.18438
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -28.61714,
+              18.77361,
+              120.81458
+            ],
+            [
+              -24.91453,
+              21.91855,
+              129.78624
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/windcomb/Bush_Common_Flowers/1",
+          "id": "qtn:nature:Bush_Common_Flowers",
+          "role": "E09 L0 foliage",
+          "material": "Flowers",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 3,
+          "trianglesEach": 468,
+          "active": [
+            3,
+            3,
+            2
+          ],
+          "marginM": 0.038,
+          "lodAABB": [
+            [
+              [
+                -28.93849,
+                18.78957,
+                120.60653
+              ],
+              [
+                -24.60493,
+                21.98668,
+                130.14941
+              ]
+            ],
+            [
+              [
+                -28.93849,
+                18.78957,
+                120.60653
+              ],
+              [
+                -24.60493,
+                21.98668,
+                130.14941
+              ]
+            ],
+            [
+              [
+                -28.93849,
+                18.78957,
+                120.60653
+              ],
+              [
+                -24.60493,
+                21.98668,
+                130.14941
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -28.4964,
+              19.06128,
+              120.82637
+            ],
+            [
+              -25.03867,
+              21.90506,
+              129.78199
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/windcomb/Fern_1/0",
+          "id": "qtn:nature:Fern_1",
+          "role": "E09 L0 foliage",
+          "material": "Leaves",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 9,
+          "trianglesEach": 288,
+          "active": [
+            9,
+            3,
+            0
+          ],
+          "marginM": 0.0285,
+          "lodAABB": [
+            [
+              [
+                -37.83966,
+                17.64508,
+                118.0094
+              ],
+              [
+                -22.36884,
+                22.26366,
+                131.92342
+              ]
+            ],
+            [
+              [
+                -30.15661,
+                17.79909,
+                120.10814
+              ],
+              [
+                -23.47949,
+                22.26366,
+                131.92342
+              ]
+            ],
+            null
+          ],
+          "staticAABB": [
+            [
+              -36.2449,
+              18.30298,
+              119.12459
+            ],
+            [
+              -23.49487,
+              21.35832,
+              130.13977
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/windcomb/Flower_3_Group/0",
+          "id": "qtn:nature:Flower_3_Group",
+          "role": "E09 L0 foliage",
+          "material": "Leaves",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 4,
+          "trianglesEach": 710,
+          "active": [
+            4,
+            3,
+            2
+          ],
+          "marginM": 0.0275,
+          "lodAABB": [
+            [
+              [
+                -33.11292,
+                18.23373,
+                120.10806
+              ],
+              [
+                -24.71334,
+                21.84902,
+                130.87996
+              ]
+            ],
+            [
+              [
+                -28.30033,
+                18.23373,
+                120.10806
+              ],
+              [
+                -24.71334,
+                21.84902,
+                130.87996
+              ]
+            ],
+            [
+              [
+                -28.30033,
+                18.23373,
+                120.10806
+              ],
+              [
+                -24.71334,
+                21.84902,
+                130.87996
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -32.95535,
+              18.36661,
+              120.15033
+            ],
+            [
+              -24.76109,
+              21.79401,
+              130.59312
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/windcomb/Flower_3_Group/1",
+          "id": "qtn:nature:Flower_3_Group",
+          "role": "E09 L0 foliage",
+          "material": "Flowers",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 4,
+          "trianglesEach": 45,
+          "active": [
+            4,
+            3,
+            2
+          ],
+          "marginM": 0.0275,
+          "lodAABB": [
+            [
+              [
+                -33.1656,
+                18.77988,
+                119.98491
+              ],
+              [
+                -24.69356,
+                21.96296,
+                130.95665
+              ]
+            ],
+            [
+              [
+                -28.34131,
+                18.77988,
+                119.98491
+              ],
+              [
+                -24.69356,
+                21.96296,
+                130.95665
+              ]
+            ],
+            [
+              [
+                -28.34131,
+                18.77988,
+                119.98491
+              ],
+              [
+                -24.69356,
+                21.96296,
+                130.95665
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -33.03796,
+              18.8792,
+              120.02187
+            ],
+            [
+              -24.72646,
+              21.9047,
+              130.70555
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/windcomb/bloom5/0",
+          "id": "src/world/bloom.ts#bloom5",
+          "role": "existing meadow flower",
+          "material": "bloom/wind+foot",
+          "program": "x*mvPosition;\n    `\n    );\n  }-pigment",
+          "bufferInstances": 83,
+          "trianglesEach": 86,
+          "active": [
+            83,
+            33,
+            3
+          ],
+          "marginM": 0.9306,
+          "lodAABB": [
+            [
+              [
+                -37.48394,
+                16.77255,
+                119.34757
+              ],
+              [
+                -20.05125,
+                22.55955,
+                132.92869
+              ]
+            ],
+            [
+              [
+                -37.48394,
+                16.96761,
+                119.77468
+              ],
+              [
+                -20.05125,
+                22.46584,
+                132.53954
+              ]
+            ],
+            [
+              [
+                -28.15985,
+                16.96761,
+                128.00398
+              ],
+              [
+                -23.48651,
+                20.52887,
+                132.53954
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -36.45573,
+              17.7182,
+              120.33684
+            ],
+            [
+              -20.98967,
+              21.62654,
+              131.96086
+            ]
+          ]
+        }
+      ],
+      "collisionOwner": "None for all additions. Native R8 terrain, trees and stones remain authoritative.",
+      "support": {
+        "roots": 99,
+        "clear": 99,
+        "wet": 0,
+        "inRock": 0,
+        "unsupported": 0,
+        "minUp": 0.88541961,
+        "maxRapierErrorM": 9.5e-7,
+        "minStemEmbedM": 0.01399909,
+        "maxStemEmbedM": 0.03600071,
+        "minRootToWalkM": 1.37668151,
+        "minBentEnvelopeToWalkM": 0.89362996,
+        "minStaticVertexToWalkM": 0.95879945,
+        "minCameraDistanceM": 1.33463787,
+        "vertices": 22680
+      },
+      "transforms": "windcomb-transforms.json",
+      "sha256": "be2fd8e65db035fd15d9708bd4bb4ec89e5dbc6373f4ad753977971642560a41"
+    },
+    {
+      "id": "petalshade",
+      "renderTile": "m04-a/L0/petalshade",
+      "layer": "L0",
+      "bounds": [
+        -63,
+        111,
+        -42,
+        132
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "scaleMode": "uniform",
+      "staticAABB": [
+        [
+          -61.96151,
+          9.93591,
+          116.31739
+        ],
+        [
+          -46.29947,
+          14.58139,
+          131.42933
+        ]
+      ],
+      "cullAABB": [
+        [
+          -62.83812,
+          9.07884,
+          114.74278
+        ],
+        [
+          -45.02918,
+          15.2246,
+          132.31095
+        ]
+      ],
+      "highDetail": [
+        {
+          "quality": 0,
+          "clearance": [
+            {
+              "floor": [
+                -78,
+                0,
+                130
+              ],
+              "floorLOD": 60,
+              "marginM": 4.27357
+            },
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 60,
+              "marginM": 0.85751
+            }
+          ]
+        },
+        {
+          "quality": 1,
+          "clearance": [
+            {
+              "floor": [
+                -78,
+                0,
+                130
+              ],
+              "floorLOD": 107,
+              "marginM": 43.27357
+            },
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 107,
+              "marginM": 39.85751
+            }
+          ]
+        },
+        {
+          "quality": 2,
+          "clearance": [
+            {
+              "floor": [
+                -78,
+                0,
+                130
+              ],
+              "floorLOD": 142,
+              "marginM": 78.27357
+            },
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 142,
+              "marginM": 74.85751
+            }
+          ]
+        },
+        {
+          "quality": 3,
+          "clearance": [
+            {
+              "floor": [
+                -78,
+                0,
+                130
+              ],
+              "floorLOD": 190,
+              "marginM": 126.27357
+            },
+            {
+              "floor": [
+                -26,
+                0,
+                130
+              ],
+              "floorLOD": 190,
+              "marginM": 122.85751
+            }
+          ]
+        }
+      ],
+      "center": [
+        -53.93365,
+        12.15172,
+        123.52686
+      ],
+      "lod": [
+        {
+          "level": 0,
+          "objects": 6,
+          "triangles": 20076,
+          "instances": 126
+        },
+        {
+          "level": 1,
+          "objects": 6,
+          "triangles": 13026,
+          "instances": 70
+        },
+        {
+          "level": 2,
+          "objects": 6,
+          "triangles": 5434,
+          "instances": 26
+        },
+        {
+          "level": 3,
+          "objects": 0,
+          "triangles": 0,
+          "instances": 0
+        }
+      ],
+      "batches": [
+        {
+          "name": "m04-a/L0/petalshade/Fern_1/0",
+          "id": "qtn:nature:Fern_1",
+          "role": "E09 L0 foliage",
+          "material": "Leaves",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 10,
+          "trianglesEach": 288,
+          "active": [
+            10,
+            5,
+            2
+          ],
+          "marginM": 0.0325,
+          "lodAABB": [
+            [
+              [
+                -61.39411,
+                10.09308,
+                114.74278
+              ],
+              [
+                -45.02918,
+                14.95382,
+                130.56625
+              ]
+            ],
+            [
+              [
+                -56.17898,
+                11.32196,
+                114.74278
+              ],
+              [
+                -45.8227,
+                14.95382,
+                130.08316
+              ]
+            ],
+            [
+              [
+                -55.89883,
+                12.11685,
+                114.74278
+              ],
+              [
+                -45.94658,
+                14.95382,
+                130.08316
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -59.68628,
+              10.74826,
+              117.48825
+            ],
+            [
+              -46.64601,
+              13.83917,
+              128.29549
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/petalshade/Flower_3_Group/0",
+          "id": "qtn:nature:Flower_3_Group",
+          "role": "E09 L0 foliage",
+          "material": "Leaves",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 4,
+          "trianglesEach": 710,
+          "active": [
+            4,
+            4,
+            2
+          ],
+          "marginM": 0.027,
+          "lodAABB": [
+            [
+              [
+                -58.74396,
+                10.56011,
+                117.38311
+              ],
+              [
+                -47.17199,
+                14.52727,
+                128.26141
+              ]
+            ],
+            [
+              [
+                -58.74396,
+                10.56011,
+                117.38311
+              ],
+              [
+                -47.17199,
+                14.52727,
+                128.26141
+              ]
+            ],
+            [
+              [
+                -53.57736,
+                12.78202,
+                121.03868
+              ],
+              [
+                -47.17199,
+                14.52727,
+                128.26141
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -58.66798,
+              10.66416,
+              117.48007
+            ],
+            [
+              -47.28554,
+              14.46797,
+              128.1881
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/petalshade/Flower_3_Group/1",
+          "id": "qtn:nature:Flower_3_Group",
+          "role": "E09 L0 foliage",
+          "material": "Flowers",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 4,
+          "trianglesEach": 45,
+          "active": [
+            4,
+            4,
+            2
+          ],
+          "marginM": 0.027,
+          "lodAABB": [
+            [
+              [
+                -58.84473,
+                10.99389,
+                117.31338
+              ],
+              [
+                -47.19397,
+                14.63939,
+                128.37303
+              ]
+            ],
+            [
+              [
+                -58.84473,
+                10.99389,
+                117.31338
+              ],
+              [
+                -47.19397,
+                14.63939,
+                128.37303
+              ]
+            ],
+            [
+              [
+                -53.67641,
+                13.3814,
+                120.98537
+              ],
+              [
+                -47.19397,
+                14.63939,
+                128.37303
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -58.77249,
+              11.0866,
+              117.44626
+            ],
+            [
+              -47.32075,
+              14.58139,
+              128.28285
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/petalshade/Bush_Common_Flowers/0",
+          "id": "qtn:nature:Bush_Common_Flowers",
+          "role": "E09 L0 foliage",
+          "material": "Leaves_NormalTree",
+          "program": "windstars-canopy-pigment",
+          "bufferInstances": 2,
+          "trianglesEach": 900,
+          "active": [
+            2,
+            2,
+            1
+          ],
+          "marginM": 0.041,
+          "lodAABB": [
+            [
+              [
+                -57.34749,
+                11.27083,
+                117.05416
+              ],
+              [
+                -54.472,
+                13.48042,
+                129.10126
+              ]
+            ],
+            [
+              [
+                -57.34749,
+                11.27083,
+                117.05416
+              ],
+              [
+                -54.472,
+                13.48042,
+                129.10126
+              ]
+            ],
+            [
+              [
+                -57.34749,
+                11.80289,
+                127.23351
+              ],
+              [
+                -55.57719,
+                13.48042,
+                129.10126
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -57.19531,
+              11.46051,
+              117.34783
+            ],
+            [
+              -54.72132,
+              13.24196,
+              128.83689
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/petalshade/Bush_Common_Flowers/1",
+          "id": "qtn:nature:Bush_Common_Flowers",
+          "role": "E09 L0 foliage",
+          "material": "Flowers",
+          "program": "windstars-foliage-pigment",
+          "bufferInstances": 2,
+          "trianglesEach": 468,
+          "active": [
+            2,
+            2,
+            1
+          ],
+          "marginM": 0.041,
+          "lodAABB": [
+            [
+              [
+                -57.21931,
+                11.53736,
+                117.14459
+              ],
+              [
+                -54.55316,
+                13.45796,
+                129.09459
+              ]
+            ],
+            [
+              [
+                -57.21931,
+                11.53736,
+                117.14459
+              ],
+              [
+                -54.55316,
+                13.45796,
+                129.09459
+              ]
+            ],
+            [
+              [
+                -57.21931,
+                12.16461,
+                127.35496
+              ],
+              [
+                -55.65301,
+                13.45796,
+                129.09459
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -57.02855,
+              11.63115,
+              117.39613
+            ],
+            [
+              -54.75506,
+              13.20652,
+              128.84458
+            ]
+          ]
+        },
+        {
+          "name": "m04-a/L0/petalshade/bloom9/0",
+          "id": "src/world/bloom.ts#bloom9",
+          "role": "existing meadow flower",
+          "material": "bloom/wind+foot",
+          "program": "x*mvPosition;\n    `\n    );\n  }-pigment",
+          "bufferInstances": 104,
+          "trianglesEach": 110,
+          "active": [
+            104,
+            53,
+            18
+          ],
+          "marginM": 0.83987,
+          "lodAABB": [
+            [
+              [
+                -62.83812,
+                9.07884,
+                115.44554
+              ],
+              [
+                -45.40784,
+                15.2246,
+                132.31095
+              ]
+            ],
+            [
+              [
+                -62.83812,
+                9.07884,
+                115.44554
+              ],
+              [
+                -45.70925,
+                15.13339,
+                132.31095
+              ]
+            ],
+            [
+              [
+                -62.66923,
+                9.07884,
+                116.61661
+              ],
+              [
+                -46.10802,
+                15.02214,
+                130.55894
+              ]
+            ]
+          ],
+          "staticAABB": [
+            [
+              -61.96151,
+              9.93591,
+              116.31739
+            ],
+            [
+              -46.29947,
+              14.37435,
+              131.42933
+            ]
+          ]
+        }
+      ],
+      "collisionOwner": "None for all additions. Native R8 terrain, trees and stones remain authoritative.",
+      "support": {
+        "roots": 120,
+        "clear": 120,
+        "wet": 0,
+        "inRock": 0,
+        "unsupported": 0,
+        "minUp": 0.89310801,
+        "maxRapierErrorM": 4.8e-7,
+        "minStemEmbedM": 0.01399953,
+        "maxStemEmbedM": 0.03600028,
+        "minRootToWalkM": 1.31575699,
+        "minBentEnvelopeToWalkM": 0.86116227,
+        "minStaticVertexToWalkM": 1.06405292,
+        "minCameraDistanceM": 1.39594754,
+        "vertices": 26424
+      },
+      "transforms": "petalshade-transforms.json",
+      "sha256": "f604d561fe0cbcf320ce8046a80032e6c15ff972507332827655f81e2676a3e4"
+    }
+  ],
+  "cameras": [
+    {
+      "site": "windcomb",
+      "views": [
+        {
+          "levels": [
+            1,
+            3
+          ],
+          "objects": 6,
+          "instances": 48,
+          "triangles": 10071,
+          "tileObjects": [
+            6,
+            0
+          ]
+        },
+        {
+          "levels": [
+            0,
+            3
+          ],
+          "objects": 6,
+          "instances": 106,
+          "triangles": 16854,
+          "tileObjects": [
+            6,
+            0
+          ]
+        },
+        {
+          "levels": [
+            0,
+            2
+          ],
+          "objects": 6,
+          "instances": 106,
+          "triangles": 16854,
+          "tileObjects": [
+            6,
+            0
+          ]
+        },
+        {
+          "levels": [
+            2,
+            3
+          ],
+          "objects": 5,
+          "instances": 11,
+          "triangles": 4504,
+          "tileObjects": [
+            5,
+            0
+          ]
+        },
+        {
+          "levels": [
+            3,
+            3
+          ],
+          "objects": 0,
+          "instances": 0,
+          "triangles": 0,
+          "tileObjects": [
+            0,
+            0
+          ]
+        },
+        {
+          "levels": [
+            3,
+            3
+          ],
+          "objects": 0,
+          "instances": 0,
+          "triangles": 0,
+          "tileObjects": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "site": "petalshade",
+      "views": [
+        {
+          "levels": [
+            0,
+            1
+          ],
+          "objects": 6,
+          "instances": 70,
+          "triangles": 13026,
+          "tileObjects": [
+            0,
+            6
+          ]
+        },
+        {
+          "levels": [
+            2,
+            0
+          ],
+          "objects": 6,
+          "instances": 126,
+          "triangles": 20076,
+          "tileObjects": [
+            0,
+            6
+          ]
+        },
+        {
+          "levels": [
+            3,
+            0
+          ],
+          "objects": 6,
+          "instances": 126,
+          "triangles": 20076,
+          "tileObjects": [
+            0,
+            6
+          ]
+        },
+        {
+          "levels": [
+            0,
+            1
+          ],
+          "objects": 9,
+          "instances": 166,
+          "triangles": 25596,
+          "tileObjects": [
+            3,
+            6
+          ]
+        },
+        {
+          "levels": [
+            0,
+            2
+          ],
+          "objects": 10,
+          "instances": 126,
+          "triangles": 18184,
+          "tileObjects": [
+            4,
+            6
+          ]
+        },
+        {
+          "levels": [
+            3,
+            3
+          ],
+          "objects": 0,
+          "instances": 0,
+          "triangles": 0,
+          "tileObjects": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "itineraryViews": {
+    "samples": 35,
+    "q": 0,
+    "fov": 53,
+    "eyeHeight": 1.65,
+    "peaks": {
+      "objects": 12,
+      "instances": 170,
+      "triangles": 27411
+    },
+    "countsSHA256": "1a1a64ddf1d12f184c51b03957eca66d7309e0aa73eb36bdbc61523852dbddbc"
+  },
+  "route": {
+    "status": "PASS_NATIVE_ADVENTURE_ROUND_TRIP",
+    "fixedSteps": 1961,
+    "hz": 60,
+    "sha256": "7286ffc8e7496786aadd17f663d4cf2b5ee3fd9baf3b387d128abb4b2975879a",
+    "endpoint": [
+      0.00783,
+      18.31082,
+      115.06036
+    ],
+    "minRootToActorM": 1.3164,
+    "sameAsOriginal": true,
+    "forge": {
+      "retained": 52211,
+      "buffersEnabled": true
+    }
+  },
+  "sourceDeltaBytes": 0,
+  "rejected": {
+    "windcomb": {
+      "walk": 320,
+      "proxy": 13,
+      "realStoneFace": 10,
+      "cluster": 120,
+      "capsule": 1,
+      "lens": 2
+    },
+    "petalshade": {
+      "proxy": 15,
+      "walk": 29,
+      "lens": 7,
+      "cluster": 53,
+      "realStoneFace": 9,
+      "existing": 1,
+      "edge": 5
+    }
+  },
+  "lodM": {
+    "q0": [
+      13,
+      21,
+      28
+    ],
+    "other": [
+      13,
+      21,
+      36
+    ],
+    "underground": "culled"
+  },
+  "notes": [
+    "Resource counts include invisible hosts and both old LODs. Per-view counts are native CPU frustum tests.",
+    "Draw calls across passes, frame intervals, screenshots and Android NOT RUN. No physics owner in the visual layer."
+  ]
+}

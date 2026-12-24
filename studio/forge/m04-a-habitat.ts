@@ -33,11 +33,11 @@ export function validateMeadow(value:unknown):MeadowRecipe {
   knownKeys(value,["schema","id","world","lane","layer","sites"]);
   const r=value as MeadowRecipe;
   if (r.schema!==1||r.id!==windcombSample.id||r.world!=="windstars"||r.lane!=="M04-A"||r.layer!=="L0"||
-      !Array.isArray(r.sites)||!r.sites.length||r.sites.length>1) throw Error("Not a measured dry L0 recipe");
+      !Array.isArray(r.sites)||!r.sites.length||r.sites.length>2) throw Error("Not a measured dry L0 recipe");
   if (new Set(r.sites.map(o=>o?.site)).size!==r.sites.length) throw Error("Duplicate habitat");
   for (const o of r.sites) {
     knownKeys(o,["site","seed","flowerDensity","ribbonWidth"]);
-    if (o.site!=="windcomb"||!Number.isSafeInteger(o.seed)||o.seed<0||o.seed>0x7fffffff||
+    if ((o.site!=="windcomb"&&o.site!=="petalshade")||!Number.isSafeInteger(o.seed)||o.seed<0||o.seed>0x7fffffff||
         !Number.isFinite(o.flowerDensity)||o.flowerDensity<.55||o.flowerDensity>1.25||
         !Number.isFinite(o.ribbonWidth)||o.ribbonWidth<.65||o.ribbonWidth>1.25)
       throw Error("Unsupported site or habitat range");
@@ -128,6 +128,24 @@ function gardener(site: Survey, options:Options) {
       }
     }
   }
+  // Arcs follow the under-canopy drip line and step down around the tall west slab.
+  // This layout deliberately leaves an uneven crescent of bare ground on the uphill side.
+  function halos(rows:[number,number,number,number,number,number,number,number][]) {
+    const colors = [0xffd7db,0xff8a9f,0xffefbc,0xe1d2ff,0x9ac4ff];
+    for (const [cx,cz,rx,rz,start,end,baseCount,tone] of rows) {
+      const count = Math.round(baseCount*options.flowerDensity);
+      let n = 0;
+      for (let i=0;i<14*count && n<count;i++) {
+        const a=start+(end-start)*rng();
+        const d=1+.38*options.ribbonWidth*symmetric()+.065*Math.sin(5*a+cx);
+        const x=cx+rx*d*Math.cos(a),z=cz+rz*d*Math.sin(a);
+        const size=.27+.25*rng()+.065*Math.cos(a*2);
+        const color=rng()>.32?colors[tone]:colors[(tone+1)%colors.length];
+        const through=n%6===2?2:n%3===1?1:0;
+        if (place("bloom9",x,z,size,color,through,Math.PI*.6-a+.8*symmetric())) n++;
+      }
+    }
+  }
   function clumps(kind:Plant,points:[number,number,number,number,Tier][]) {
     for(const [x,z,s,tint,tier] of points)
       for(let i=0;i<12;i++) {
@@ -135,7 +153,7 @@ function gardener(site: Survey, options:Options) {
         if (place(kind,x+u,z+v,s,tint,tier,rng()*Math.PI*2)) break;
       }
   }
-  return { plants, clumps, drifts, corridor, rejected:()=>Object.fromEntries(groups) };
+  return { plants, clumps, drifts, halos, corridor, rejected:()=>Object.fromEntries(groups) };
 }
 function comb(g: ReturnType<typeof gardener>) {
   // Small cool fronds shadow the split, higher chartreuse foliage faces the sun.
@@ -162,6 +180,32 @@ function comb(g: ReturnType<typeof gardener>) {
     [-35.52,126.45,1.08,-1.43,.88,7,3],[-21.63,125.75,.53,.91,.62,6,2],
   ],"bloom5",[0xffdb71,0xfff0cf,0x92cfff,0x9891ff],.52);
 }
+function grove(g:ReturnType<typeof gardener>) {
+  // A silver-green collar around tree 141 opens towards the saddle.
+  // Smaller fern fans and taller pink/ivory spires bridge the shade to open ground.
+  g.clumps("Fern_1",[
+    [-49.27,118.4,.55,0x84d8c7,2],[-48.18,119.71,.40,0x8fd8b9,1],
+    [-47.07,119.83,.34,0xc9ec9d,0],[-50.06,119.44,.29,0x97dbc1,0],
+    [-47.89,117.96,.38,0xfbf6b1,1],[-49.16,121.76,.37,0x89b49c,0],
+    [-53.62,118.78,.40,0x85d2ca,1],[-52.5,126.93,.52,0xa9c5aa,2],
+    [-55.44,127.75,.44,0xb9d991,0],[-59.31,119.04,.31,0x9bd5c5,0],
+  ]);
+  g.clumps("Flower_3_Group",[
+    [-48.82,119.43,.34,0xffc7bc,1],[-47.56,121.53,.44,0xffd7db,2],
+    [-53.06,127.85,.42,0xffc79c,2],[-58.37,117.85,.33,0xc5ddff,1],
+  ]);
+  g.clumps("Bush_Common_Flowers",[
+    [-56.42,128.08,.72,0x539498,2],[-55.17,117.93,.51,0x719594,1],
+  ]);
+  g.halos([
+    [-48.08,118.85,1.87,1.81,.20,3.83,24,0],
+    [-48.08,118.85,2.43,3.43,.69,2.18,16,1],
+    [-53.76,124.61,3.13,3.89,.96,2.97,18,2],
+    [-53.76,124.61,4.72,5.34,.59,1.89,17,1],
+    [-56.5,121.76,4.41,4.19,3.12,5.72,20,3],
+    [-56.5,121.76,5.86,5.21,2.07,3.19,9,4],
+  ]);
+}
 function wash(site:Survey,g:ReturnType<typeof gardener>) {
   const rows:Island["washes"]=[], [x0,z0,x1,z1]=site.bounds;
   // Cool leaf shade meets warm bands on the dry windward shoulder.
@@ -180,10 +224,20 @@ function wash(site:Survey,g:ReturnType<typeof gardener>) {
       if (p.kind.startsWith("bloom")) sun=Math.max(sun,d);
       else shade=Math.max(shade,d*.75);
     }
+    const grove=site.site==="petalshade";
+    const c=grove?.12*Math.sin(x*.65+z*.57):0;
+    if (grove) {
+      // The warm carpet breaks into cooler violet flecks behind the elder tree.
+      const root=site.roots[2];
+      const u=(x-root[0])/4.22,v=(z-root[2])/3.6;
+      shade=Math.max(shade,.92*Math.exp(-u*u-v*v));
+      sun=Math.max(sun,.47*Math.exp(-6*(Math.hypot(u,v)-.68-c)**2));
+    }
     const m=mask*(.84+.12*Math.cos(1.41*x+z*.38)+.10*Math.sin(1.72*z));
     if (m*Math.max(sun,shade)<.07) continue;
     const f=(u:number)=>Math.round((1+u*m)*1000)/1000;
-    rows.push([x,z,f(.39*sun-.36*shade),f(.10*sun-.23*shade),f(-.09*sun+.26*shade)]);
+    if (grove) rows.push([x,z,f((.46+c)*sun-.18*shade),f(-.12*sun-.29*shade),f(.37*sun+.62*shade)]);
+    else rows.push([x,z,f(.39*sun-.36*shade),f(.10*sun-.23*shade),f(-.09*sun+.26*shade)]);
   }
   return rows;
 }
@@ -196,11 +250,11 @@ export function meadowHabitats(value:unknown,surveys:Survey[]) {
     const site=surveys[i];
     if (site.site!==options.site || site.roots.length!==3) throw Error("Missing R8 anchor");
     const g=gardener(site,options);
-    comb(g);
+    if (site.site==="windcomb") comb(g); else grove(g);
     rejected[site.site]=g.rejected();
     if (g.plants.length<25||g.plants.length>160) throw Error("Trial outside composition envelope");
     const island:Island={site:site.site,bounds:site.bounds,rocks:site.roots.slice(0,2),
-      crown:{root:site.roots[2],tint:0xe7bf57},washes:wash(site,g),plants:g.plants};
+      crown:{root:site.roots[2],tint:site.site==="windcomb"?0xe7bf57:0xff8b9d},washes:wash(site,g),plants:g.plants};
     return island;
   });
   const rows=islands.flatMap(p=>p.plants);
