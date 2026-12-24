@@ -866,3 +866,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [旧版](checks/c03-liyue-r23/logs/direct-r23p2.txt)与[新版](checks/c03-liyue-r23/logs/direct-r23p3.txt)在入水前相同位置的俯冲竖直速度均为 −16.706 米/秒。旧版下到 −8.988 米还在振翼。新版在 −2.552 米已为潜泳，至 −4.622 米松手悬停，浮至 −0.612 米后重新振翼到 8.189 米。只触发一次入水，沿用原水阻、上浮和翼键冷却。
 - [构建与兼容验证](checks/c03-liyue-r23/logs/build-r23p3.txt)通过。统一启动页、游戏菜单和独立测试宿主的版本来源 src/practice/field-release.json。离线壳 e4b2d237ea46b258，包名 art.windstars.explore.r23p3，[内置文件逐个比对](checks/c03-liyue-r23/logs/package-r23p3.txt)通过。增加高空地平线下的薄云渐隐，继续复测相同机位与完整路线。
 - R23.2 已通过[离线加载及重载](checks/c03-liyue-r23/logs/offline-r23p2.txt)、[五层画面](checks/c03-liyue-r23/offline-r23p2.jpg)、[四档横屏与缆车交接](checks/c03-liyue-r23/logs/host-checks-r23p2.txt)。后者末尾另启的全程步行测试在软件渲染并发时等到 120 秒仍未就绪，未进入路线。需单独复测。R23.3 从 tests/c03-field.mjs 的 POWER_ENTRY、TOUR、ALTITUDE 和 tests/c03-field-network.mjs 继续。未验证 Android 真机或实体手柄。
+
+### C03 R23.3 · 全图体验包交付
+- 游戏源码 d4f9ffe，独立制品 e283ce2 已推送。[Android 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.apk)与 [Web 资源](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.zip)均已[回下载并比对](checks/c03-liyue-r23/logs/downloads-r23p3.txt)。原制品及正式应用保留。独立测试包使用临时证书，不共享旧应用存档。[试飞说明与对照](checks/c03-liyue-r23/README.md)。
+- 安装包资源经离线模拟已进入风语草原，版本页显示 0.4.0-R23.3 · B24。继续复查地图与重启、绕飞和实录。恢复入口 tests/c03-explore-offline.mjs、tests/c03-field-tour.mjs 和 checks/c03-liyue-r23/encode.sh。安卓硬件帧率、发热仍未实测。

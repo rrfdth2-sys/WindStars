@@ -1,10 +1,10 @@
-# 风与群星 · 全图探索 R23.2
+# 风与群星 · 全图探索 R23.3
 
-[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.apk)　[Web 资源包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/WindStars-Explore-R23.2.zip)　[SHA-256](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/82d2f8ecc41e0341bb4f84115890a5419738a052/SHA256SUMS.txt)　[GitHub 回下载校验](logs/downloads-r23p2.txt)
+[Android 独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.apk)　[Web 资源包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.zip)　[SHA-256](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/SHA256SUMS.txt)　[GitHub 回下载校验](logs/downloads-r23p3.txt)
 
-Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.2」，版本 0.4.0-R23.2（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p2`。可与旧版演武场、全图 R23、R23.1、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
+Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.3」，版本 0.4.0-R23.3（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p3`。可与旧版演武场、全图 R23、R23.1、R23.2、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
 
-[R23 记录 · 风语草原至镜月湖](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4) · [空岛坠剑与低顶转向](altitude-r23p2.jpg) · [旧翼和新翼对照](flight-detail.jpg)
+[R23.3 俯冲入湖实测](powered-r23p3.jpg) · [R23 记录 · 风语草原至镜月湖](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4) · [空岛坠剑与低顶转向](altitude-r23p2.jpg) · [旧翼和新翼对照](flight-detail.jpg)
 
 ## 在全图上试
 
@@ -13,6 +13,7 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 | 想试的内容 | 起点 | 操作 |
 | --- | --- | --- |
 | 风之翼 | 风语草原 | 点翼键起飞，推摇杆前进，按住「升」爬高，按住「俯冲」下降。再点翼键滑翔，点「收翼」落下。 |
+| 俯冲入湖、上浮起飞 | 风语草原 | 原地起飞后向前穿过花田。越过湖岸再按住「俯冲」。入水后继续按住可深潜，松开可悬停。按「升」上浮，等翼键恢复后在水面重新起飞。 |
 | 锁定、突进 | 草原灵体 | 靠近正前方灵体会出现标记。点「突进」后再点「直刺」。长按普攻蓄力，松开出招。 |
 | 空中连段 | 风岸守卫 | 上挑命中接追斩、反挑、回旋和下劈。敌人会反击或被击倒。 |
 | 攀爬、入水 | 山麓岩台、草坡石台、镜月湖畔 | 朝前推杆抓墙，继续推可翻上去，点「蹬」可离墙。在湖畔朝前跑入水。 |
@@ -22,12 +23,19 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 「无限翼力」默认关。打开后只补充翼力，体力、滑翔消耗和高度限制不变。手动选定一个可用的地点后可立即重新起飞。普通飞行仍有原冷却。「剑技」和「风霜」在地面停稳后可以互切。键鼠用 WASD、R、空格、Shift、Z、E、Q、F、M，分别对应移动、翼键、上升或收翼、冲刺或俯冲、攻击、两个技能、交互、地图。标准手柄用 LT 切换飞行与滑翔，A 上升或收翼，RB 俯冲。
 
-
 ## 风之翼与身体动作
 
 - [同动作比较](flight-detail.jpg)从上到下为悬停、前飞、俯冲、滑翔。两翼保留原挂点，每侧由翼根、翼肘、翼腕和翼尖分段变形。主羽采用冰白渐变，青色覆羽与金色翼梁呼应璃月的角饰。沿用原 GLB 和一套材质，[原 65 个关节和 28 个动画均保留](logs/wing-skin.txt)。新增 6 个翼关节，三角面由 169,202 增至 173,138。
 - 既有 C02 运动与碰撞先解算位置、速度、转动、地面距离。角色依据这些数据前倾、屈膝、后掠双臂、转头与摆尾，剑鞘随气流转向。低顶收翼，转弯时压低内侧翼。平飞和俯冲的翼展样本分别约 4.60 和 2.29 米。[四档动画采样](logs/flight-route.txt)下复查 826 个固定物理步，沿用原控制轨迹。
 - 正常动力飞行的目标平速为 17 米/秒，向上 11 米/秒，俯冲 17 米/秒，实际速度受惯性和风影响。每秒消耗 5.4% 翼力，退出后每秒恢复 4.8%。翼力用尽或高度超过 145 米时结束动力飞行，空中进入滑翔。4 秒后可再次按翼键，需要翼力高于 15%。
+
+## R23.3 实测
+
+![飞越草原后直接入湖、潜泳悬停并重新起飞的原游戏画面](powered-r23p3.jpg)
+
+- [入水时的旧版和新版](entry-r23p3.jpg)使用同一组触屏输入。两版在水面上方 8.425 米处的竖直速度都是 −16.706 米/秒。旧版在水下 8.988 米依然展开双翼。新版入水后只触发一次涟漪，在 4.622 米深处松开摇杆后能保持深度。上浮后重新展翼到水面之上 8.189 米。[旧读数](logs/direct-r23p2.txt) · [新读数](logs/direct-r23p3.txt)
+- [动力入水测试](logs/powered-entry-after.txt)分别检查正常与无限翼力。深水按翼键不能起飞，已恢复到水面的上升冲量可以正常离水。每个物理步只移动一次角色胶囊。[失败基线](logs/powered-entry-before.txt)
+- [构建与存档兼容](logs/build-r23p3.txt)和 [APK 校验](logs/package-r23p3.txt)。地图摘要和 12 个核准依赖与 R23.2 相同，包内 35 个资源文件与 Web 资源逐个相同。
 
 ## R23.2 全图复查
 
@@ -35,6 +43,8 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - [高空坠剑与矿厅低顶](altitude-r23p2.jpg)。正常翼力下从浮光观星岛向西越过山脊，再滑翔坠剑。落差约 124.18 米，剑尖先触地，14 个物理步后双脚落下。提前出招落在陡坡时不固定剑尖。折光矿厅向上飞到低顶，两个样本中角尖和翼面距顶最小值分别为 10.8、16.4 厘米。
 - [入湖和划水对照](shoreline.jpg)。镜头根据水线与眼睛位置过渡，保留手动俯仰。呼吸侧略高出水面，剑鞘后掠。[235 个样本](logs/waterline.txt)中没有出现眼睛深入水下超过 5 厘米、镜头仍在水面上方超过 5 厘米的情况。稳定划水时角色距镜头约 4.40 米。
 - [构建和兼容检查](logs/build-r23p2.txt)和[包内一致性](logs/package-r23p2.txt)。独立 APK 和 Web 包均保留 35 个文件，含 12 个核准的地图依赖。未覆盖正式应用或合并其他分支。
+- [离线模拟画面](offline-r23p2.jpg)与[重启记录](logs/offline-r23p2.txt)。[四种横屏尺寸和缆车交接](logs/host-checks-r23p2.txt)通过。日志末尾的连续路线测试在并行录制时触发了 120 秒的启动等待上限，该次没有进入通行测试。
+- [四方向绕飞数据](logs/normal-tour-r23p2.txt)通过。普通翼力自动用尽四次后均可滑翔恢复，横向总航程约 1.66 公里。该次只测状态和位移。
 
 ## 先前版本实测
 
@@ -60,15 +70,19 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 npm ci
 npm run build:c03-world
 node tests/c03-apk-entry.mjs
+node tests/c03-wing-water.mjs
+WS_NAV_TIMEOUT=300000 POWER_ENTRY=1 OUT=v03-shots/entry node tests/c03-field.mjs
+node checks/c03-liyue-r23/gallery.mjs powered v03-shots/entry v03-shots/entry.jpg R23.3
+WS_NAV_TIMEOUT=300000 TOUR=1 OUT=v03-shots/tour node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 SPOTS=1 DEVICES=1 ALTITUDE=1 OUT=v03-shots/altitude node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 ALTITUDE=1 RIDGE=1 FAST=1 node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 PANEL=1 FAST=1 node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.2
+node checks/c03-liyue-r23/gallery.mjs altitude v03-shots/altitude v03-shots/altitude.jpg R23.3
 WS_NAV_TIMEOUT=300000 node tests/c03-field-network.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 OUT=v03-shots/field node tests/c03-field.mjs
-node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.2
-node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.2
-node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.2
+node checks/c03-liyue-r23/gallery.mjs circuit v03-shots v03-shots/circuit.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs flight v03-shots/field v03-shots/flight.jpg R23.3
+node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg R23.3
 ```
 
 全图 Web 目录为 `.studio-build/c03-r23/web`。Vite 开发时先构建，再设置 `VITE_C03_WORLD=1`。只跑状态检查可用 `FAST=1`，该选项关闭 GPU 绘制，不用于视觉验收。APK 可使用 Android 35 SDK、ECJ 3.39.0 与脚本 `checks/c03-liyue-r23/package.sh` 本地重建。脚本从原 Android 宿主和全图目录生成独立输出，使用新临时凭证，不读取正式密钥。重建的签名不同，请用独立测试环境。
@@ -78,8 +92,8 @@ node checks/c03-liyue-r23/gallery.mjs field v03-shots/field v03-shots/trials.jpg
 ```sh
 WS_NAV_TIMEOUT=300000 WATERLINE=1 OUT=v03-shots/lake node tests/c03-field.mjs
 WS_NAV_TIMEOUT=300000 NORMAL_WING=1 FILM=1 OUT=v03-shots/flight-film node tests/c03-field.mjs
-bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.2
-node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.2.apk v03-shots/field-offline
+bash checks/c03-liyue-r23/encode.sh v03-shots/flight-film v03-shots/field.mp4 R23.3
+node tests/c03-apk-boot.mjs /path/to/WindStars-Explore-R23.3.apk v03-shots/field-offline
 ```
 
 离线检查由 Chromium 提取指定 APK 内的页面和数据，模拟 Android 宿主的版本响应和本地 HTTPS 来源。禁止从外部补资源，发现页面错误或请求了缺失文件即失败。此检查不能覆盖手机 WebView 驱动与安装权限。
