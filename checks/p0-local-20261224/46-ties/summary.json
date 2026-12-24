@@ -1,0 +1,92 @@
+{
+  "phase": "P0-46",
+  "status": "HOLD",
+  "reason": "All sampled ordinary sleeper centers carry the original capsule. Joining neighboring solids with a convex proxy would fill open spaces.",
+  "source": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "priorStage": "9143db8d9c514205b276843fd62e92fc4f83ea50",
+  "sourceVerified": 882,
+  "p37SHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "method": "Windows local SSR, original closed engineering line and Physics, all installed colliders retained. Per-query filter omits only one sleeper in the second cast. Not a movement test.",
+  "geometry": {
+    "engine": "0.17.3",
+    "step": 0.016666666666666666,
+    "inventory": 14467,
+    "instanced": 52211,
+    "allTies": 1681,
+    "ordinary": 1488,
+    "protected": 193,
+    "originalSteelsUnchanged": true,
+    "center": {
+      "hit": 1488,
+      "swordFloor": 1488,
+      "next": {
+        "mesh": 1488
+      },
+      "lossM": [
+        0.11081790924072266,
+        0.11439985036849976
+      ],
+      "solidRoadbedBelowM": [
+        0.3822363615036011,
+        0.41334784030914307
+      ],
+      "capsuleOnTie": 1488,
+      "capsuleDeltaM": [
+        0.019762754440307617,
+        0.11442974209785461
+      ],
+      "capsuleLower": 1488
+    },
+    "stand": {
+      "sample": 18,
+      "yes": 18
+    },
+    "gaps": {
+      "pairs": 1470,
+      "clear": 1470,
+      "floor": {
+        "mesh": 1470
+      },
+      "dropM": [
+        0.11054295778274437,
+        0.11437106609344383
+      ]
+    },
+    "rawDigest": "b45e72427b5b55561d117db232e3fb67e308df9f669283e760aa0db371a28dc2"
+  },
+  "capsuleDropP05P50P95M": [
+    0.11095133423805237,
+    0.11179527640342712,
+    0.11384657025337219
+  ],
+  "capsuleDropAbove10cm": 1484,
+  "unchangedShape": "Capsule half-height 0.56 m, radius 0.30 m",
+  "clock": "60 Hz configured, no time stepping",
+  "sleeperSizeM": [
+    0.24,
+    0.102,
+    1.72
+  ],
+  "spacingM": 0.62,
+  "gapMidpointTestRadiusM": 0.01,
+  "previousCensusOnly": {
+    "phase": "P0-30",
+    "site": "tide",
+    "step": 105,
+    "forgeEnabled": 2395,
+    "tiesEnabledIncludingProtected": 114
+  },
+  "action": {
+    "runtimeChanged": false,
+    "removed": 0,
+    "merged": 0,
+    "retained": 14467
+  },
+  "notRun": [
+    "candidate and live movement",
+    "new interlock, passenger and save tests",
+    "new full-world active census",
+    "FPS, solver cost and memory",
+    "Android"
+  ]
+}
