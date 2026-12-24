@@ -1,0 +1,27 @@
+{
+  "parent": "3ae2505119e3034fdb15ba9bcceb87fe4544e28d",
+  "runtime": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "underlyingSource": "b49d548bdfd9412e86d9b42b67b2f3cb6672dbdf4637cb975329e2dc6c3c687a",
+  "inputs": 882,
+  "runtimeChanges": [],
+  "diagnosticOnly": true,
+  "zipSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "sourceFiles": {
+    "world/solver-regions.ts": "1c14b5e0b3a7282be2e6410968dccb69ecba2bcca5b4dcad8d928137b6926f18",
+    "world/local-index.ts": "5b064ea83d6935d522b98816bdd7f89bd7af6f743ee3578e54ba7026515e43fc",
+    "world/sealed-cells.ts": "c6d3fced3a21bfafa46ca9378ea1255a6625223f2f6eeeec6a7f97188c1e7ccf",
+    "world/p0-census.ts": "bd6b83791008a590cc922f636dbcdb849c9be296522d1154dd8628a253bbf927",
+    "cartography/m02-transfer-native-fixture.ts": "c67ddd84ffa134ac1ba9efff7765fdaa1bcbac7bcec6df6bab15e77decb746bf",
+    "cartography/m02-s43-install.ts": "c29b6ecab45c1ef4c06d098fd62975441d8aee936dead12cb5c5c1fb2c812a40",
+    "cartography/m02-loaded-field-preview.ts": "d7265911e4228ae02d24e19101bd1612a303d2d36864b9f94f0bf443d29002a2",
+    "cartography/m02-loaded-lift-device.ts": "9b9579bd665e0cc8186e2de4fe7b966b8735386725653c6f72cc4f6613f96030",
+    "cartography/m02-jade-west-return-entry.ts": "fb8b90f4399facf6e35527aa7e6a3e1dac61db96eff007167ee151d7843f05d2"
+  },
+  "observedInputs": "18674f0bb13a90b7eda591c50c23fa9bb65266a7a34935b155f57905c5575aae",
+  "tsc": "PASS",
+  "steps": [
+    "Start in the P0-35 input copy. Put before.json beside source with original inputs and SHA256 pins. No secrets or assets are included.",
+    "From the dedicated P0 Windows root, use checks/p0/work/43-nonforge to hold the copies of observer.mjs, copy.ts, probe.mjs, build.mjs, driver.mjs and the private source subdirectory.",
+    "Run observer.mjs, check the instrumented tree with tsc --noEmit, then build.mjs opt and probe.mjs read. The game requires the actual pinned private inputs locally. Review archived evidence separately via review.mjs."
+  ]
+}
