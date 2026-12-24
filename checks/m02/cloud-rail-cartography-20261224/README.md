@@ -7,6 +7,14 @@
 
 [离线只读分层图](navigation/preview.html) · [操作与接口](navigation/README.md) · [四幅预览](navigation/sample.png) · [复验数据](data/navigation-check.json)。下载 HTML 后在本地打开，点“开启只读图”。默认关闭，工程层另开。未接入正式地图。
 
+## 同版证据总图
+
+[单页总览 SVG](evidence.svg)把原图登记、工程补层、封闭 Forge 与两份 R8 回执分开着色。主平面和两处放大均以相同的 XZ 纵横比例投影，不同窗口的比例尺各自标注。井下以 open 静态状态留空两种活动岔段。03–05 图的工程轴线与原图登记口径有别。
+
+![世界平面、井口及车场实测区间和归档断点](evidence.svg)
+
+蓝色只标原井高口 H01 和车场 K01、K02、P02 这两份回执所覆盖的区间。K、P 的颜色表示空载召车，不能与原井载车上升合计。低口一侧的推算距离没有着蓝。井轴不补线，H 参照点与 Y 端头之间无连接边。
+
 ## 图册
 
 [下载 12 页矢量 PDF](output/pdf/M02-R8-rail-atlas.pdf) · 内含中文书签、可检索桩号和来源。下表各张均可单独打开 SVG。
@@ -80,6 +88,7 @@
 ```sh
 node --test tests/*.test.mjs
 node tools/draw.mjs --check
+node tools/evidence.mjs
 
 node tools/forge-profile.mjs "$RECOVERY"
 node tools/forge-section.mjs "$RECOVERY"
@@ -90,3 +99,5 @@ python tools/compact-pdf.py
 ```
 
 PDF 导出依赖 Pycairo、Noto Sans CJK SC 与 Poppler，压缩复核使用 fontTools、PyMuPDF 与 pypdf。逐页比较压缩前后的渲染像素及文本，再检查 12 个中文书签。此次输出 609,102 B，SHA-256 为 `0639dd10513890cd9916a6eeb942ddcba99a594a7d4db7bbb2434cb642c3c96a`。不同字体版本可能产生不同 PDF 字节，SVG 与数据校验独立。
+
+另可执行 `python tools/review-book.py "$EMPTY_OUTPUT"`，向单独指定的空目录输出总览 PNG 和含首张证据总览的 13 页阅读版。该导出不覆盖原图册，逐页比较压缩和合订前后的像素、文字与书签。所需依赖同上，若更新了底层数据，先用 `node tools/evidence.mjs --write` 明确重建总览。
