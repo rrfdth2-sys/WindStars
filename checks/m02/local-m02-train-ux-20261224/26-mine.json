@@ -1,0 +1,130 @@
+{
+  "node": "v24.14.0",
+  "cmd": [
+    "node",
+    "tests/m02-r20-summon-native.local.mjs",
+    "evidence/web-core",
+    "--cabin-mine"
+  ],
+  "sha256": "0fd938d6a5c863d57ba9479fe40d12d5cda3c750676f32e8bd7abb852b125b31",
+  "candidate": {
+    "files": 93,
+    "bytes": 27990177,
+    "sha256": "94f965e644df8a116e9f28feefaeea9dd4c37aa3339cd57844877f2ce94f6280"
+  },
+  "exit": 0,
+  "stdout": {
+    "status": "PASS",
+    "observation": "stable interior",
+    "mode": "--cabin-mine",
+    "entry": "compiled prepareUnifiedYard / mount / native buttons + Physics",
+    "build": {
+      "files": 93,
+      "bytes": 27990177,
+      "sha256": "94f965e644df8a116e9f28feefaeea9dd4c37aa3339cd57844877f2ce94f6280"
+    },
+    "omittedWebGLBoot": 1,
+    "compiled": {
+      "entry": "assets/index-BGs_r1lE.js",
+      "mainHash": "d4363e86f1b97dd1c078a59b9e1004e73d571d1af61cc2a567be5bd4544c9830",
+      "callbacks": {
+        "move": "d3ee51f1dea33cd8dc957a051ea7c22c24ac4b8b336ee9233ad5100027f7b513",
+        "follow": "a6cff22b2e075f69148e7ae3a0df4beb67e568e32899bc03ec7abd7aa67367df",
+        "photo": "13b40b84ed82ea04e6e645c647c2f1bbab56af4e21017bf210eb812f763f505e"
+      },
+      "cases": [
+        {
+          "mode": "mine standing",
+          "outside": false,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        },
+        {
+          "mode": "mine seated",
+          "outside": false,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        }
+      ]
+    },
+    "sourceFollowSHA256": "f61ced4ba6ca5db46c03d2a2d8f8d304c3d2f3d547968834f69b1569fc961855",
+    "stats": {
+      "frames": 1347,
+      "insideFrames": 297,
+      "seatFrames": 82,
+      "standingFrames": 215,
+      "corners": 1188,
+      "minWallM": 0.03207229697712255,
+      "maxEyeStepM": 0.04643983060859273,
+      "maxFootStepM": 0.04152784477452441,
+      "maxAngleError": 2.220446049250313e-16,
+      "nearRestored": 1,
+      "walkedM": 6.789276067866021,
+      "seatTicks": 82,
+      "releases": 1,
+      "clears": 2,
+      "arrivalSteps": 692,
+      "aisleM": 0.6040988729432974,
+      "protectedRetractions": 2
+    },
+    "receiver": {
+      "closed": true,
+      "donorMounted": false,
+      "bufferEnabled": true,
+      "bufferSolid": true,
+      "authority": false
+    },
+    "unmovedPassenger": true,
+    "openBucketNoVista": true,
+    "safeSaveTargets": 2,
+    "unchangedSyntheticKeys": 6,
+    "notices": [
+      "踏板或车厢里有人，不能收起",
+      "请走到坐板旁的平整车内地面",
+      "请走到坐板旁的平整车内地面",
+      "请走到坐板旁的平整车内地面",
+      "请站到换乘站台的安全位置",
+      "请站到换乘站台的安全位置",
+      "请走到坐板旁的平整车内地面",
+      "踏板或车厢里有人，不能收起"
+    ],
+    "routeGrant": false,
+    "scope": "Measured original cap in a separate world. Real streamed terrain and one player capsule. No renderer or real saves.",
+    "edge": "NOT RUN",
+    "webTouch": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+}

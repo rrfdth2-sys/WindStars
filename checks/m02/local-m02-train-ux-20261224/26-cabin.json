@@ -1,0 +1,159 @@
+{
+  "node": "v24.14.0",
+  "cmd": [
+    "node",
+    "tests/m02-r20-speed-entry.local.mjs",
+    "evidence/web-core",
+    "--cabin-still"
+  ],
+  "sha256": "a81aef5d88b51e7a58fb4bbcda36eb12523508f5545d4e7a28e04b36eb693696",
+  "candidate": {
+    "files": 93,
+    "bytes": 27990177,
+    "sha256": "94f965e644df8a116e9f28feefaeea9dd4c37aa3339cd57844877f2ce94f6280"
+  },
+  "exit": 0,
+  "stdout": {
+    "status": "PASS",
+    "mode": "--cabin-still",
+    "build": {
+      "files": 93,
+      "bytes": 27990177,
+      "sha256": "94f965e644df8a116e9f28feefaeea9dd4c37aa3339cd57844877f2ce94f6280"
+    },
+    "entry": [
+      "assets/index-BGs_r1lE.js",
+      "assets/m02-dual-entry-bcfly6UZ.js",
+      "assets/m02-unified-yard.local-DJK7jVwq.js"
+    ],
+    "vista": {
+      "samples": 30,
+      "denied": [
+        "coach.window hidden",
+        "rear-left.bench hidden",
+        "seat.rear-left hidden",
+        "opposite side only",
+        "mullion",
+        "opaque glass",
+        "panel closed",
+        "input unavailable",
+        "another owner"
+      ],
+      "autoReturns": 3,
+      "explicitReturns": 1,
+      "minRangeM": 5.179555910803381,
+      "maxRangeM": 21.558410791518646,
+      "clearRangeM": 10.919266568418648,
+      "obstructedRangeM": 8.09323410729521,
+      "minAimDot": 0.9999999999999997,
+      "travelSamples": 0,
+      "travelM": 0,
+      "minYawDot": 0.9999999999999998
+    },
+    "compiled": {
+      "entry": "assets/index-BGs_r1lE.js",
+      "mainHash": "d4363e86f1b97dd1c078a59b9e1004e73d571d1af61cc2a567be5bd4544c9830",
+      "callbacks": {
+        "move": "d3ee51f1dea33cd8dc957a051ea7c22c24ac4b8b336ee9233ad5100027f7b513",
+        "follow": "a6cff22b2e075f69148e7ae3a0df4beb67e568e32899bc03ec7abd7aa67367df",
+        "photo": "13b40b84ed82ea04e6e645c647c2f1bbab56af4e21017bf210eb812f763f505e"
+      },
+      "cases": [
+        {
+          "mode": "coach standing",
+          "outside": false,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        },
+        {
+          "mode": "coach seated",
+          "outside": false,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        },
+        {
+          "mode": "coach orbit",
+          "outside": true,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509005
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509005
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        },
+        {
+          "mode": "coach returned",
+          "outside": false,
+          "lensDenied": true,
+          "moves": [
+            {
+              "x": 72,
+              "heading": 0.36,
+              "lookX": 0.35227423327509
+            },
+            {
+              "x": -72,
+              "heading": -0.36,
+              "lookX": -0.35227423327509
+            },
+            {
+              "x": 0,
+              "heading": 0,
+              "lookX": 0
+            }
+          ]
+        }
+      ]
+    },
+    "bufferUnchanged": true,
+    "mineUnchanged": true,
+    "publicRoute": false,
+    "browser": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+}
