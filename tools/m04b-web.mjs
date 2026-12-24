@@ -21,6 +21,12 @@ const list=inventory(out),result=JSON.parse(read(out+'.receipt.json')).result
 assert.equal(sha(JSON.stringify(list)),result.sha256)
 const retained=l=>l.filter(i=>!i.name.startsWith('assets/')&&!['index.html','sw.js'].includes(i.name))
 assert.deepEqual(retained(list),retained(inventory(base)))
+const artist=list.filter(f=>f.name.endsWith('.js')&&read(join(out,f.name),'utf8').includes('windstars/m04b/dry-wall'))
+assert.equal(artist.length,mode==='off'?0:1,'compiled dry-wall entry count')
+if(artist.length){
+ const code=read(join(out,artist[0].name),'utf8')
+ assert(code.includes('mica-brow')&&(code.includes('copper-slit')===(mode==='paired')))
+}
 if(mode==='off')assert.equal(result.sha256,r8,'OFF must be byte-identical')
 else assert.notEqual(result.sha256,r8,'candidate not compiled')
 console.log(JSON.stringify({mode,...result,unchangedPublic:retained(list).length,android:'NOT RUN'}))

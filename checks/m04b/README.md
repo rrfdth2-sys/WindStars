@@ -27,3 +27,23 @@ node tools/m04b-web.mjs "$RECOVERY" ../off-web off
 ```
 
 所有输出用新路径。移除候选只需退回原 R8 构建。此阶段新外观、浏览器、Android 和签发均为 NOT RUN。
+
+## R2 · 折光大矿厅北壁
+
+前序 `501e608`。真实 Web 入口只在显式指定候选时导入模块。原 `src/main.ts` 以 SHA-256 锁定，在原图完成分批着色后挂入独立可移除的纯视觉节点。默认构建无该模块，原位移、存档、灯池、水文与碰撞仍由旧世界管理。只允许通过检查的配方进入 Web 构建。
+
+- 北壁 `mica-brow` 沿旧岩壳分层取样，控制厚度和断层走向。在旧 E09 石台下保留石趾，错开上层可站区。晶体以青瓷绿、浅玉色为主，矿灯取原挂架，暖色写入顶点。步行带内只有按原三角形裁切的矿物纹理，3 mm 偏置后仍在旧网格边界外侧。
+- 原生实测回执含实际三角形世界 AABB、旋转矩阵、实例计数、瓦片边界、原碰撞对照、G04 角色和 E09 旧岩石接合。逐片求三角形相交链，检查所有晶体、独立灯件及碎石能否连回原壁。远景单独测试。墙锚以接缝前后 4 mm 的原三角网格射线交叉确认。E09 旧箱体单独查验，射线不改碰撞开关。
+- 主通行轨迹按每段角色胶囊轴的包围盒外扩半径，另计全宽 2.2 m、高 1.72 m 的保守走廊。高处用 4 cm 间距实测可站脚点，逐点核对旧顶棚、岩壁、实体表面与胶囊到三角形的最近距离。高处采样余量独立列报。M02 的地表和地下共 104 条 XYZ 折线按段包围盒减去车辆球形外廓和 2 cm 采样余量。旧矿轨与装卸轨另查。保留封闭 Forge 区，候选无运营或通行权。
+- 参考 [地下 V2](https://github.com/rrfdth2-sys/WindStars/commit/95a46cc) 的分阶明度、顶点暖色和折面处理，参考 [地表 R4](https://github.com/rrfdth2-sys/WindStars/commit/4cfd6b508d817cddd16d029c3b2b446082b1d26c) 的深色边缘与克制灯色。原图仍完整保留。
+- [北壁构建核验](atrium-stage.json) 和 [原生详表](atrium-native.json)。近景每瓦片 3 个可绘制网格，远景 1 个，剔除后 0 个。此项只计候选几何批次。原生视锥检查包含近景、入口、批次外和 9 个短摇镜采样位。WebGL 全帧、浏览器截图和 Android 仍为 NOT RUN。
+
+### 从独立副本复验北壁
+
+`ATLAS` 指向 M02 实测仓库 `checks/m02/cloud-rail-cartography-20261224/data`。原生检查会锁定两个轨迹文件的散列。输出使用此前不存在的新路径。
+
+```sh
+node tests/m04b-native.mjs "$RECOVERY" ../atrium-native.json atrium "$ATLAS"
+node tools/m04b-web.mjs "$RECOVERY" ../atrium-web atrium
+node tests/m04b-verify.mjs ../off-native.json ../atrium-native.json ../atrium-web ../atrium-stage.json
+```

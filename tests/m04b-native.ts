@@ -1,11 +1,13 @@
+import {compileRelief} from '../studio/forge/m04b-relief'
+import {mountRelief} from '../src/cartography/m04b-lamina.local'
+import {auditTile,viewsProof} from './m04b-proof'
+import recipe from '../studio/examples/m04b-lamina.json'
 import * as T from 'three'
 import {host} from './m04b-runtime'
 import {armColdForge} from '../src/cartography/m02-forge-cold-cohort.local'
 import {cellAt,underground} from '../src/cartography/cells'
 import {waters} from '../src/cartography/water/map'
 import {districts,studies} from '../src/cartography/active'
-import {readFileSync,writeFileSync} from 'node:fs'
-import {join} from 'node:path'
 import assert from 'node:assert/strict'
 
 type Host=Awaited<ReturnType<typeof host>>
@@ -96,12 +98,9 @@ export async function run({web,sha}:{web:string,sha:Function}){
   cartography:sha(JSON.stringify(districts)),syntheticSave:sha(JSON.stringify(save)),seals:registry(h)})
  const base=geometry(scene)
  const before=stamp()
- if(process.env.M04B_PRIVATE_SHELL){
-  const a=rock.geometry
-  writeFileSync(process.env.M04B_PRIVATE_SHELL,JSON.stringify({position:Array.from(a.attributes.position.array),stratum:Array.from(a.attributes.stratum.array),index:Array.from(a.index!.array),plan,features:studies[0].features}),{flag:'wx'})
- }
- const additions={}
- assert.equal(mode,'off')
+ const sites=compileRelief(recipe,districts).sites.slice(0,mode==='off'?0:mode==='atrium'?1:2)
+ const made=sites.length?mountRelief(scene,sites):null
+ scene.updateMatrixWorld(true)
  const after=stamp()
  assert.deepEqual(after,before,'candidate changed authoritative data')
  const current=geometry(scene)
@@ -112,9 +111,22 @@ export async function run({web,sha}:{web:string,sha:Function}){
  const seals=registry(h)
  assert(seals.receiver)
  const {history,stops,...motion}=walk(h,sha)
- const views={}
- const result={status:'NATIVE',mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
- host:{...before,geology:rock.userData.survey,receiver:seals.receiver},base,current,checks,walk:motion,stops,additions,views,
+ const getCold=()=>((canvas as any).forgeColdReadOnly?.()??JSON.parse(canvas.dataset.m02ForgeCold!))
+ const afterWalk=getCold()
+ assert(afterWalk.buffersEnabled&&afterWalk.retained===52211)
+ const additions=made?made.tiles.map((t,i)=>auditTile(h,t,sites[i],history,atlas,sha)):[]
+ const views=viewsProof(h,made)
+ const afterVisualChecks=getCold()
+ assert(afterVisualChecks.buffersEnabled&&afterVisualChecks.cold===afterWalk.cold)
+ if(made){
+   made.dispose()
+   assert.deepEqual(geometry(scene),base)
+ }
+ const world={id:'windstars',district:'windstars-underground-review',candidate:'R8 ON + M04-B dry wall visual trial',
+  baseWeb:'72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d',lane:'M04-B',source:'2026-12-23 R8 + G04 / Three 0.180.0 / Rapier 0.17.3',
+  assetRole:'visual only',collisionOwner:'original Physics. No added colliders or bodies.'}
+ const result={status:'NATIVE',world,afterWalk,afterVisualChecks,mode,scope:'Real WorldCore, R8 terrain and rail entry, Rapier 60 Hz movement. Synthetic storage, CPU DOM shell. No WebGL, UI, Android or player save.',
+ unchangedOnMount:true,unmountRestoresInventory:true,host:{...before,geology:rock.userData.survey,receiver:seals.receiver},base,current,checks,walk:motion,stops,additions,views,
  actualDrawCalls:'NOT RUN',screenshots:'NOT RUN',android:'NOT RUN'}
  phys.world.free()
  return result

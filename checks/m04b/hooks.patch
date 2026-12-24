@@ -17,3 +17,18 @@
 +    output(args[2],plan);print(plan);return;
    }
    if (command === "cottage") {
+--- a/vite.m02-world.config.ts
++++ b/vite.m02-world.config.ts
+@@ -5,4 +5,5 @@
+ import {defineConfig} from "vite";
+ import main from "./vite.config";
++import {dryMinePlugins} from "./tools/m04b-plugin.mjs";
+ import {railRecipe} from "./tools/u01-rail-mount.mjs";
+ import {shaftCivilSHA,shaftPath} from "./tools/m02-shaft-pin.mjs";
+@@ -313,5 +314,5 @@
+     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
+     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
+-  plugins:[{
++  plugins:[...dryMinePlugins(f),{
+     name:"witness-pinned-m02-field",
+     enforce:"pre",
