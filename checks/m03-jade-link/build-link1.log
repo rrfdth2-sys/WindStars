@@ -1,0 +1,43 @@
+{
+  "node": "v24.14.0",
+  "tag": "link1",
+  "mode": "build",
+  "jobs": [
+    {
+      "label": "windows production matrix",
+      "exit": 0,
+      "stdout": "windows default 27947490 f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103\nwindows off 27947490 f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103\nwindows jade 27950161 90dddea0034c6c21e826ec755736ece0a9c99a78eae2b0c36e52ab5de79f4de7\nwindows all 27960850 997c37f4b49f378eef0fd73e2454b1ffb15c7bc7d0d636bbc82e1ae78eb4f87e\nPASS_JADE_LINK_BUILD_MATRIX { single: 2671, overBoth: 2662 }\n",
+      "stderr": ""
+    },
+    {
+      "label": "windows inventory",
+      "exit": 0,
+      "stdout": "windows default 27947490 f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103\nwindows off 27947490 f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103\nwindows jade 27950161 90dddea0034c6c21e826ec755736ece0a9c99a78eae2b0c36e52ab5de79f4de7\nwindows all 27960850 997c37f4b49f378eef0fd73e2454b1ffb15c7bc7d0d636bbc82e1ae78eb4f87e\nPASS_JADE_LINK_BUILD_MATRIX { single: 2671, overBoth: 2662 }\n",
+      "stderr": ""
+    },
+    {
+      "label": "windows static UI contract",
+      "exit": 0,
+      "stdout": "PASS_JADE_OFFLINE_UI_CONTRACT 50c50f4ee5372d2334f4ded8f4fc831a6c7947b7d8a347ca2249d092575af159 browser NOT RUN\n",
+      "stderr": ""
+    },
+    {
+      "label": "public production matrix",
+      "exit": 0,
+      "stdout": "public default 25808250 42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038\npublic off 25808250 42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038\npublic jade 25810916 c14db4a074b1623abf2bdc1e985d79a04134a6e96ac6f9e90a615e4eb942fc82\npublic all 25821618 7cf2822ebb85d60224fcb235582e48efd897452736672c8a378810c5a4e97d63\nPASS_JADE_LINK_BUILD_MATRIX { single: 2666, overBoth: 2668 }\n",
+      "stderr": ""
+    },
+    {
+      "label": "public inventory",
+      "exit": 0,
+      "stdout": "public default 25808250 42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038\npublic off 25808250 42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038\npublic jade 25810916 c14db4a074b1623abf2bdc1e985d79a04134a6e96ac6f9e90a615e4eb942fc82\npublic all 25821618 7cf2822ebb85d60224fcb235582e48efd897452736672c8a378810c5a4e97d63\nPASS_JADE_LINK_BUILD_MATRIX { single: 2666, overBoth: 2668 }\n",
+      "stderr": ""
+    },
+    {
+      "label": "public static UI contract",
+      "exit": 0,
+      "stdout": "PASS_JADE_OFFLINE_UI_CONTRACT 216f656c57b561d22753223d26f339c347d70d280a9c87a0aec3f97c9616a922 browser NOT RUN\n",
+      "stderr": ""
+    }
+  ]
+}

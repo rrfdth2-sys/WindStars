@@ -10,6 +10,8 @@
 
 3. GitHub 匹配源码原生复测 `9461776607cab321d8c8588011ab179039497eea`，远端树 `ef067cf49561762141ee0e3bd14462c2d97c8a23`。已回读复测回执和报告。
 
+4. 默认关闭的提示和回放 `4298aa208e2f67528c2190efeffba3f3352979fd`，远端树 `a5576022a151bc71b349a603bdb9dcdd5a445da8`。公开入口仅追加 14 行，源码变更限于 src/main.ts 与 src/cartography/m03-jade-link.local.ts。
+
 真实 Edge/Web 昼夜、触控、摄影画面、Android 与自动存档时序 NOT RUN。镜月湖北岸冷启动差异与历史浏览器生命周期分别 HOLD。未改正式地图、挡架、既有两处美术或任何签发路径。
 
 ## Windows 原生联运实测
@@ -53,3 +55,31 @@ GitHub 对照摄影点为 (174,0.757063,173.802399)，基础地形高 8 m，脚�
 - 两份实际 main.ts 初始化与 HUD 语句由 [回放脚本](../../tests/m03-jade-link-hud.local.mjs) 独立打包，在原生逐步记录上执行。Windows 显示去程 1129 步、返程 1181 步，隐藏 301 步。GitHub 显示 1025 / 1074 步，隐藏 284 步。均通过 9 种开关拒载、28 种让位/拒绝场景、原标识缺失与偏移、方向修正、传送后重置和两处美术并存检查。回放见 [Windows](hud.windows.json) 与 [GitHub](hud.public.json)。未声称实帧排版、触控或实际摄影通过。
 - 两份源码均通过 `tsc --noEmit --incremental false`。首次公开子集复制漏掉原始 m02-shaft-civil.d.mts，公有对照报告 TS7016。按远端 blob ecf02a6b6f3913f67f2a0a0cf9f1384f0aa0b9ec 恢复该 337 字节声明到私有对照后重跑正常。见 compile-j1.log、compile-j2.log 和 declaration.json。没有修改原始声明或降低严格性。
 - 复跑步骤为先运行 native 生成回执与临时轨迹，再执行 `node tests/m03-jade-link-hud.local.mjs checks/m03-jade-link/hud.replay.json checks/m03-jade-link/native.replay.json`。内存回放不访问用户存档。需要新文件名以保留原始回执。
+
+## 生产入口编译与边界
+
+代码保持默认关闭。两份工程各自串行执行 4 次统一 Web 编译，再独立复算文件清单并检查离线入口。完整 8 组数值见 [Windows](build.windows.json) 和 [GitHub](build.public.json)，运行输出见 build-link1.log。原始候选资源和构建产物只留在本地 private 内。没有新增贴图、模型或音频。
+
+| 版本 | Windows 字节 | GitHub 对照字节 |
+|---|---:|---:|
+| 未设开关 | 27,947,490 | 25,808,250 |
+| 显式关闭 | 27,947,490 | 25,808,250 |
+| 仅步行提示 | 27,950,161 | 25,810,916 |
+| 步行提示、溪崖和月弦 | 27,960,850 | 25,821,618 |
+| 单开增量 | 2,671 | 2,666 |
+| 对原两候选共存版增量 | 2,662 | 2,668 |
+
+默认及显式关闭清单均与各自 `347d4f6` 的原清单完全一致。Windows 原清单为 `f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103`。GitHub 原清单为 `42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038`。两个原艺术模块均保持原源码，提示模块单独构建为 2239 字节。文件体积不能替代移动端帧率或内存实测。
+
+复测时先设置 M03_INPUTS，使用当前基线的 checks/m03-mirror-north/build.windows.json 或 build.public.json。单独源码子集可用 M03_JADE_PREVIOUS 指向原回执。标签须未占用，当前实测标签为 link1。
+
+```powershell
+node tests/m03-jade-link-build.local.mjs --preflight
+node tests/m03-jade-link-build.local.mjs --build replay1
+node tests/m03-jade-link-build.local.mjs --verify replay1
+node tests/m03-jade-link-touch.local.mjs --preflight replay1
+```
+
+离线预检识别到 Windows 径向摇杆与 GitHub 线性摇杆，检查了原页面入口、上下车和 HUD 选择器、开关产物、日夜合成存档及 7 个受保护键。见 [Windows](web-contract.windows.json) 和 [GitHub](web-contract.public.json)。真正的 Edge 试跑需协调独占窗口后再启用 WS_M02_UNIFIED_CHROME_RELEASED=1，分别使用 --run link1 day 和 --run link1 night，末尾加一个全新的结果标签。脚本只在新建隔离上下文使用合成起点，对原车只触发上车、下车、返车，禁止据此宣称驾驶通过。
+
+回退时移除 VITE_WS_PRIVATE_M03_JADE_LINK 或置 0，原两候选开关不动。要撤去源码可在匹配版本上先检查对应代码补丁再反向应用，GitHub 也可按提交逆序正常回退。不涉及正式地图迁移、车站注册、挡架、档案转换、Android 签发或 APK。

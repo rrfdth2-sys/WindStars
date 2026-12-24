@@ -1,0 +1,98 @@
+{
+  "status": "PASS_JADE_LINK_BUILD_MATRIX",
+  "base": "347d4f6f47f0ca8f68655448a787c5671a1111e6",
+  "files": {
+    "tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
+    "tools/m02-world-preview.mjs": "a7eaa8481c613c6032a6d16d0e200a9b1f07bdc30794cce1b3273b073b50c1e9",
+    "src/main.ts": "572a96e0d2a02e25ea33df900754fdc5fe70f46493765aa8c8e6dad59f8866e3",
+    "src/cartography/m03-mirror-north.local.ts": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+    "src/cartography/m03-creekwind-fork.local.ts": "a5e1a6e0ad53df0ab033b435ea9269277df81107b01a1864deeecac079b22ade",
+    "src/cartography/m03-jade-link.local.ts": "ab48e9a1336475a3c4ee7c56125ddfcbc8dc3673fd68cc401639cc011c606112",
+    "tests/m03-jade-link-build.local.mjs": "97a0834e0742b0ce18055a18f9628de62ed3ecf47d919708421a4bbd3b210a5c",
+    "tests/m03-creekwind-host.local.mjs": "349fbb1cc463f90ddf57d790214ed9bb9dd4199662922e86349418ae1d1e6c95",
+    "vite.m02-world.config.ts": "710649e287fdb0edeac665d6741e40f2a9df7131561a7c23ee46f90f13a7fd30",
+    "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "c03": true,
+  "observer": true,
+  "variant": "windows",
+  "baseSHA256": "acce1b2b70cc3c9cb720a7582ca6e5d1486e22e009479ce07c2a77040d0a341c",
+  "node": "v24.14.0",
+  "pin": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+  },
+  "runs": {
+    "default": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "jade": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false
+    },
+    "off": {
+      "files": 93,
+      "bytes": 27947490,
+      "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "jade": null,
+      "originalReceiptSHA256": "53222e96f1086c3245977831456926db1eb57d8d902fdd8ecb203d5a84fba7f4",
+      "closedReturnAuthorized": false
+    },
+    "jade": {
+      "files": 94,
+      "bytes": 27950161,
+      "sha256": "90dddea0034c6c21e826ec755736ece0a9c99a78eae2b0c36e52ab5de79f4de7",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": null,
+      "fork": null,
+      "jade": {
+        "name": "assets/m03-jade-link.local-B7iD4r16.js",
+        "bytes": 2239,
+        "sha256": "08b2e557eea506558386f107a53fc0e72fbc0408ec7d05bb0f2a32450eca7dde"
+      },
+      "originalReceiptSHA256": "58a761838edc92f1e3fe55c7950cca7185bb70d6fea97a5538ca513aeb1370a9",
+      "closedReturnAuthorized": false
+    },
+    "all": {
+      "files": 96,
+      "bytes": 27960850,
+      "sha256": "997c37f4b49f378eef0fd73e2454b1ffb15c7bc7d0d636bbc82e1ae78eb4f87e",
+      "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+      "north": {
+        "name": "assets/m03-mirror-north.local-nDpIMnq_.js",
+        "bytes": 4506,
+        "sha256": "5b98b647e6e0154c632b6fcedad01597a970a9d6e0f2055d7f55b06271dc853e"
+      },
+      "fork": {
+        "name": "assets/m03-creekwind-fork.local-DQzBKYlg.js",
+        "bytes": 5653,
+        "sha256": "b39b354b82c2a583e949e2ea0f0037c3a13c3d35077c1e837efc7fc3f69032b3"
+      },
+      "jade": {
+        "name": "assets/m03-jade-link.local-CsLAgrf2.js",
+        "bytes": 2239,
+        "sha256": "959c3d9dea3a15657c2d50692032bc9894e0f32a3af624871311b38c8116195e"
+      },
+      "originalReceiptSHA256": "05306c60c0dad7fcf62a41e3f518677402a76b908e461e700984b99ae78c9578",
+      "closedReturnAuthorized": false
+    }
+  },
+  "deltaBytes": {
+    "single": 2671,
+    "overBoth": 2662
+  },
+  "scope": "Serial unified production build; full inventory before and after",
+  "browser": "NOT RUN",
+  "device": "NOT RUN",
+  "signing": "NOT RUN",
+  "android": "NOT RUN"
+}
