@@ -1,0 +1,26 @@
+{
+  "basis": "44a62673cc75d87ac96329ebac69637c47c9b7e4",
+  "algorithm": "SHA-256",
+  "files": {
+    "src/cartography/m02-world-ride.ts": {
+      "before": "3513c9f0d3e6a1dfd3a71821f5a2802b7cc52b70329b8860ecadbb7850a746b0",
+      "after": "b55359adfad9ae4c0bb237aa1c148001eadafed2e114a041c2dfbf1f42beb6ff"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "403b0787790596a9a635f9cffcaa8923a60d190bf2706819613e0701943ecf96",
+      "after": "d5261c64c3ac6edebe95d21044fed43b428315e560e140b21e74149e7d59727a"
+    },
+    "tests/m02-r20-landing-build.local.mjs": {
+      "before": null,
+      "after": "1d529078e63c19f1855a79af712d0b46ea370806a5d65ac517a7c086478f8e8c"
+    }
+  },
+  "patch": "cf5398ca421b1be84f7f56e2bb0add5b22e9672afe674f85fbba5d51369a0bf9",
+  "replay": "git apply --check, apply, verify all postimages, reverse and verify all preimages",
+  "priorStage": "44a62673cc75d87ac96329ebac69637c47c9b7e4",
+  "trial": {
+    "files": 93,
+    "bytes": 27958304,
+    "sha256": "e8083d47c58a84ea0f239939fe50145968e2173cb14d4f7385d19faf37567eac"
+  }
+}

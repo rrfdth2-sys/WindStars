@@ -1,0 +1,148 @@
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+index acec65cc310f04ea006295400d0fd7d06e464e7a..1cc13a722ecc49625dca563cfc9d17182d22eb55 100644
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -625,6 +625,15 @@ export async function mountWorldRail(o:Props){
+     b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+   }
+   const floorHandles=new Map([...i.floors].map(([id,s])=>[id,new Set([...s].map(c=>c.handle))]));
++  // The isolated Web flag is defined only by the pinned R20 yard builder.
++  const guardedLanding=import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING==="1"&&o.combined&&through&&
++    spec.id==="m02.silver-foothills"&&o.vehicleId==="m02.north-ring.cart"&&!sample&&!bank&&!eastPocket&&
++    !lift&&!shaft&&!turnout&&!o.lap&&!o.pointDrive;
++  function landingAuthority(){
++    const v=vehicle.view();
++    return v.v===0&&v.arm==="brake"&&!receivingHold&&!o.claimBlocked?.()&&
++      obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor();
++  }
+   function stationAt(){
+     const v=vehicle.view();
+     if(v.v===0&&o.lap&&Math.abs(v.s-o.lap.endM)<=stationToleranceM){
+@@ -635,7 +644,7 @@ export async function mountWorldRail(o:Props){
+   }
+   function stationFoot(p:WorldRailPlatform){
+     const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);
+-    const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,c=>!!owned?.has(c.handle));
++    const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,guardedLanding?c=>!!owned?.has(c.handle)&&solid(c):c=>!!owned?.has(c.handle));
+     if(!floor||floor.normal.y<.84)return null;
+     // This private interlayer service saves the supported passenger stance.
+     // Its original station floor and the cold World.restore ray must have
+@@ -693,6 +702,7 @@ export async function mountWorldRail(o:Props){
+     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
+     const p=stationAt();
+     if(!p){if(bank&&vehicle.view().s<bankShift)canvas.dataset[silver?"m02SilverWestExitRefused":"m02JadeBankExitRefused"]="closed";if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
++    if(guardedLanding&&!landingAuthority()){note="请等待原车停稳并确认乘降权";return;}
+     const foot=stationFoot(p),s=seat();
+     if(!foot||!transferClear(s,foot,p)){note="站台落点暂不安全";return;}
+     phase="exit";serial++;elapsed=0;anchor=p;from=s;to=foot;
+@@ -835,15 +845,25 @@ export async function mountWorldRail(o:Props){
+       }else if(trip==="run"&&v.blockedBy&&v.v===0)halt(true);
+       game.p.copy(seat());
+     }else{
++      let checkedFoot:T.Vector3|null=null;
++      if(guardedLanding&&phase==="exit"){
++        // Reverse the same smoothstep and sine arc from its current phase.
++        // Keep the sole seat claim and disabled capsule. No save or release.
++        checkedFoot=anchor&&stationFoot(anchor);
++        if(!anchor||!checkedFoot||checkedFoot.distanceTo(to)>.045||!landingAuthority()||!transferClear(from,to,anchor)){
++          [from,to]=[to,from];elapsed=transferS-elapsed;
++          phase="board";anchor=null;
++        }
++      }
+       elapsed=Math.min(transferS,elapsed+dt);
+       const u=T.MathUtils.smoothstep(elapsed,0,transferS);
+       game.p.copy(from).lerp(to,u).addScaledVector(up,.20*Math.sin(Math.PI*u));
+       if(elapsed>=transferS){
+-        if(phase==="board"){phase="ride";note="";renderWeight=1;}
++        if(phase==="board"){phase="ride";note=guardedLanding&&!anchor?"落脚点已变化，仍在车上":"";renderWeight=1;}
+         else{
+           // Recheck footing at the real final phase, rather than retaining a
+           // successful result from a previous frame/world chunk.
+-          const foot=anchor&&stationFoot(anchor);
++          const foot=guardedLanding?checkedFoot:anchor&&stationFoot(anchor);
+           if(!foot||foot.distanceTo(to)>.045){phase="ride";game.p.copy(seat());note="站台暂被占用，仍在车上";}
+           else{
+             game.p.copy(foot);game.prev.copy(foot);phase="walk";renderWeight=0;
+@@ -952,7 +972,7 @@ export async function mountWorldRail(o:Props){
+       ?v.blockedBy==="s43.physical-end-buffer"?"已到实体试验限位 · 禁止下车":v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
+       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+-          "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
++          "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?(guardedLanding&&!anchor?"落脚点已变化，正在返回车内":"正在上车"):"正在下车"):
+       berth?berth.p.title+" · 矿车已停稳":"";
+     bankState();
+     const currentFrame=vehicle.at(1),d=canvas.dataset;
+diff --git a/tools/m02-world-preview.mjs b/tools/m02-world-preview.mjs
+index 11e5122930dd5f8c34ed5006743c813bc77ba7b2..f37efa78a15a8806b1c8462f5bce3360da316b3b 100644
+--- a/tools/m02-world-preview.mjs
++++ b/tools/m02-world-preview.mjs
+@@ -119,18 +119,22 @@ try{
+  ].every(key=>process.env[key]==="1");
+  const yardMode=process.env.VITE_WS_PRIVATE_YARD_PRESENTATION??"1";
+  const riderMode=process.env.WS_PRIVATE_R20_RIDER_SPEED??"1";
++ const landingMode=process.env.WS_PRIVATE_R20_SAFE_BOARDING??"0";
+  if(r20Yard){
+    assert(["","0","1"].includes(yardMode),"Unexpected R20 yard presentation flag");
+    assert(["0","1"].includes(riderMode),"Unexpected R20 rider speed flag");
++   assert(["0","1"].includes(landingMode),"Unexpected R20 landing mode");
+    process.env.WS_M02_UNIFIED_RIDER_SPEED=riderMode;
+  }
+  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false},
+    // The in-memory loader avoids creating .vite-temp in shared node_modules.
+-   ...(r20Yard?{configLoader:"runner",define:{"import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION":enc(yardMode)}}:{})});
++   ...(r20Yard?{configLoader:"runner",define:{"import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION":enc(yardMode),
++     "import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING":enc(landingMode)}}:{})});
+  const result=inventory(outDir);
+  if(r20Yard){
+    const chunks=result.filter(f=>f.name.endsWith(".js")).map(f=>read(join(outDir,f.name),"utf8"));
+    assert.equal(chunks.some(js=>js.includes("m02SpeedPanel")),riderMode==="1","R20 rider speed bundle mismatch");
++   assert.equal(chunks.some(js=>js.includes("落脚点已变化，正在返回车内")),landingMode==="1","R20 guarded landing mismatch");
+    for(const marker of ["yard.mine.planked-body","yard-mobile-presentation","m02YardPresentation"])
+      assert.equal(chunks.some(js=>js.includes(marker)),yardMode==="1","R20 yard bundle mismatch: "+marker);
+  }
+@@ -153,7 +157,8 @@ try{
+  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
+  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+    ...(r20Yard?{yardPresentation:{enabled:yardMode==="1",bundleChecked:true},
+-     riderSpeed:{enabled:riderMode==="1",bundleChecked:true}}:{}),
++     riderSpeed:{enabled:riderMode==="1",bundleChecked:true},
++     ...(landingMode==="1"?{guardedLanding:{enabled:true,bundleChecked:true}}:{})}:{}),
+    ...(c03Bytes?{c03Model:{sha256:c03ModelSHA,source:"R20 Integrated Full World",commit:"6514f043d7d1e4bf97ab13f4f128903595fb80de"}}:{}),
+    ...(process.env.WS_M02_MINI_FRAME_METER_OPTIN==="1"?{miniFrameMeter:{scope:process.env.WS_ANDROID_RAIL_PREVIEW,stepCadence:"unchanged",measure:"JS wall timings; no GPU/internal Rapier profiler"}}:{}),
+    ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN",mouthPilot:process.env.WS_U01_RETURN_MOUTH_PILOT??null}}:{}),
+diff --git a/tests/m02-r20-landing-build.local.mjs b/tests/m02-r20-landing-build.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..61cbb13ceca885f03eceac9b261e91706755c3a2
+--- /dev/null
++++ b/tests/m02-r20-landing-build.local.mjs
+@@ -0,0 +1,30 @@
++// Compare both outputs with the archived rider speed build without launching WebGL.
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {resolve,join} from "node:path";
++import {verify} from "./m02-r20-summon-build.local.mjs";
++
++const [base,control,trial]=process.argv.slice(2);
++assert(base&&control&&trial,"Usage: node tests/m02-r20-landing-build.local.mjs SPEED DEFAULT TRIAL");
++const open=s=>verify(resolve(s));
++const original=open(base),off=open(control),on=open(trial);
++assert.equal(original.receipt.result.sha256,"7cdf50977cf5191f1dd8edb5afca126b280cf5f912689a2c5fe04b6f1d7fa631");
++assert.deepEqual(off.inv,original.inv);
++assert.deepEqual(off.receipt,original.receipt);
++assert.notEqual(on.receipt.result.sha256,off.receipt.result.sha256);
++const {guardedLanding,...retained}=on.receipt.source;
++assert.deepEqual(guardedLanding,{enabled:true,bundleChecked:true});
++assert.deepEqual(retained,original.receipt.source);
++const data=inv=>inv.filter(f=>!f.name.endsWith(".js")&&f.name!=="index.html");
++assert.deepEqual(data(on.inv),data(original.inv));
++const check=(root,item,active)=>{
++ const body=read(join(root,item.probe.entry[1]),"utf8");
++ assert.equal(body.includes("落脚点已变化，正在返回车内"),active);
++ assert(body.includes("m02SpeedPanel")&&item.probe.enabled);
++ assert.equal(item.receipt.source.closedReturn.authorized,false);
++ assert.equal(item.receipt.source.shaft.publicRoute,false);
++ return {build:item.receipt.result,entry:item.probe.entry,guardedLanding:active};
++};
++console.log(JSON.stringify({status:"PASS",original:check(base,original,false),control:check(control,off,false),
++ trial:check(trial,on,true),sameDefaultFiles:off.inv.length,defaultReceiptEqual:true,sameDataFiles:data(on.inv).length,
++ closedReturnAuthorised:false,publicShaft:false,scope:"Inventory, entry linkage and opt-in only",browser:"NOT RUN",android:"NOT RUN"},null,2));
