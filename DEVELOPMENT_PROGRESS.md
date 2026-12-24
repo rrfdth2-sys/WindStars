@@ -829,3 +829,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - [构建及 27 组间隙数据](checks/c03-liyue-r23/logs/r23p1-build.txt)覆盖 60、15、10 Hz 动画采样和 60 Hz 物理。最小头顶、翼顶、侧墙间距分别为 7.48、11.82、6.25 厘米。平地滑翔重落地时靴面最低点从约 −3.9 毫米改善至 +0.6 毫米，回到冲刺后极值为 −0.1 毫米。
 - B24 资源目录指纹 71a0308ba143fca4。独立体验包 art.windstars.explore.r23p1 使用临时测试签名。[APK 与 35 个包内文件校验](checks/c03-liyue-r23/logs/r23p1-package.txt)通过。未覆盖原应用或签发正式包，未做 Android 真机测试。
 - 从 src/animation/flight.ts、src/animation/ground.ts 和 tests/c03-field.mjs 恢复。下一步在观星岛、矿厅复核网格高度，复查小屏和 R23.1 离线读档，上传制品与录像。
+
+### C03 R23.1 · 观星岛落剑与折光矿厅
+- 接续 a1255a6。[连续动作关键帧](checks/c03-liyue-r23/world-altitude.jpg)和[网格读数](checks/c03-liyue-r23/logs/field-altitude.txt)来自 844 × 390 的 Chromium 触屏模拟。两处试验各用一次起点选择。离开观星岛后，直至落地恢复未换点、改坐标或补翼力。
+- L+2 西飞越过山脊后滑翔，落差 124.16 米。重复点击未重置下落，剑尖在 12.597 米处先接地，此时最低靴面高 15.227 米，14 个物理步后落地。L−1 矿厅顶面距角色根节点 1.732 米时，角尖与翼面仍有 0.125 和 0.178 米间隙，可俯冲回厅内地板。
+- 从 tests/c03-field-altitude.mjs 恢复。飞入镜月湖时观察到镜头与角色分处水面两侧，交界处短暂遮挡。继续复查出水画面与独立包启动。

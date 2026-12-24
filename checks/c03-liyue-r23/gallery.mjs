@@ -53,7 +53,7 @@ const plans = {
     ["inverted", "收翼倒转"],
     ["descent", "旋身坠剑"],
     ["sword-first", "剑尖先触地"],
-    ["feet", "屈膝落地"],
+    ["feet", "双脚随后着地"],
     ["hall", "进入折光大矿厅"],
     ["underground", "贴顶收翼"],
   ],
