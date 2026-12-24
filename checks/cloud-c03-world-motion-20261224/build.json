@@ -1,0 +1,36 @@
+{
+  "patch": "41e64da709b2ce79be10354b98a6232369b3fc04022f5a99bfca516c10b0c93b",
+  "before": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "after": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "cleanApplyAndReverse": true,
+  "tests": "542e1e31bba13b70c798b2bd1813df64616a81bd0fc16fe65b363f1f81df58fc",
+  "baselinePassed": 34,
+  "patchedPassed": 42,
+  "unchangedGreenCases": 34,
+  "tsc": "PASS",
+  "originalMath": [
+    19,
+    2,
+    2
+  ],
+  "baselineWeb": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "candidateWeb": {
+    "files": 95,
+    "bytes": 27963008,
+    "sha256": "45cbd8c948531463c4c5ee57bc981d4e8fef184644503ff6cb349229f7f69b21"
+  },
+  "privateAssetsIdentical": 70,
+  "sourceReceiptsIdentical": true,
+  "browser": "NOT RUN",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "attempts": [
+    "HOLD layout fixture absent in staging",
+    "HOLD build output present but receipt requires existing shaft harness",
+    "PASS copied checks + tests, Web receipt verified"
+  ]
+}

@@ -1,0 +1,81 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -803,6 +803,7 @@
+     Space: "jump",
+   };
+   let stickId=-1,heading=0,directed=false;
++  const held: Partial<Record<"jump" | "run", number>> = {};
+   // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+   // A numeric owner is the captured attack button pointer, not a device index.
+   type AttackSource = "mouse" | "keyboard" | "pad" | number;
+@@ -846,6 +847,7 @@
+   function releaseControls(){
+     keys.clear();
+     up=down=directed=false;
++    held.jump = held.run = undefined;
+     centerStick();
+     attackOwner=undefined;
+     pointers.clear();
+@@ -871,7 +873,14 @@
+   onkeydown = (e) => {
+     start();
+     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
+-    if (e.repeat || dialog.open || (rail?.busy()&&e.code==="KeyX")) return;
++    if (e.repeat || dialog.open) return;
++    // A docked passenger owns the avatar even when no train consumes keys.
++    // Keep train commands above this guard and allow free-camera navigation.
++    if (!lens && rail?.busy() &&
++        (Object.hasOwn(commands, e.code) || /^(Key[WASDZ]|ShiftLeft|ShiftRight|ControlLeft)$/.test(e.code))) {
++      e.preventDefault();
++      return;
++    }
+     if (
+       e.code === "KeyH" ||
+       (document.body.classList.contains("hidden") && e.code === "Escape")
+@@ -966,19 +975,24 @@
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+     if(e.pointerId===stickId)centerStick();
+   };
+-  el("jump").onpointerdown = (e) => {
+-    if(rail?.busy())return;
+-    el("jump").setPointerCapture(e.pointerId);
+-    up = true;
+-    if (!lens) game.press("jump");
+-  };
+-  el("run").onpointerdown = (e) => {
+-    if(rail?.busy())return;
+-    el("run").setPointerCapture(e.pointerId);
+-    down = true;
+-  };
+-  el("jump").onlostpointercapture = () => (up = false);
+-  el("run").onlostpointercapture = () => (down = false);
++  for (const code of ["jump", "run"] as const) {
++    const button = el(code);
++    button.onpointerdown = (e) => {
++      if (rail?.busy() || dialog.open || held[code] !== undefined) return;
++      button.setPointerCapture(e.pointerId);
++      held[code] = e.pointerId;
++      if (code === "jump") {
++        up = true;
++        if (!lens) game.press("jump");
++      } else down = true;
++    };
++    button.onpointerup = button.onpointercancel = button.onlostpointercapture = (e) => {
++      if (held[code] !== e.pointerId) return;
++      held[code] = undefined;
++      if (code === "jump") up = false;
++      else down = false;
++    };
++  }
+   const key = (s: string) => Number(keys.has(s)),
+     dir = new V();
+   let shoulder = 0, swimDrop = 0;
+@@ -1011,6 +1025,8 @@
+       return;
+     }
+     const transported=rail?.tick(dt);
++    // An axis pressed during stand-up must pass through neutral before walking.
++    if (transported && !rail?.busy()) pad.clear();
+     if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
+     world.tick(p);
+     school.tick(dt,p,quality);

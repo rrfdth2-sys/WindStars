@@ -24,3 +24,24 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" > native-result.json
 ```
 
 基线预期退出码 1，详情看 JSON 中的失败项。Node 24.24、Three.js 0.180、Rapier 0.17.3、esbuild 0.25.12。测试在内存中提取输入、相机、客座路由函数，以合成 DOM 事件调用原始函数。R20 几何、骨骼和动画由工程的 Meshopt 与 GLTFLoader 解析，跳过纹理解码和绘制。物理按原有每秒 60 步执行。除出生点地形外使用独立碰撞平面，座椅回调使用项目原函数和测试座面。没有浏览器、GPU 或 Android 成绩。
+
+## 阶段二　输入补丁
+
+[最小差分](input-ownership.patch)只修改 R8 副本中的 src/main.ts。先交给驾驶控制处理，再过滤乘坐过渡中的步行按键。交还步行时要求手柄回中。跳跃、奔跑各自记住首个指针，只有对应指针松开、取消、丢失捕获或统一释放时才结束。摄影移动和驾驶操作保留。未改模型、骨架、速度、冷却、物理、铁路、地图、存档或默认技能模式。
+
+[同一套 42 项的修复回执](input-fixed.json)全部通过，原先 34 项成功记录逐项一致。起身时 Q 和 Z 不再在站立后出招，W 和手柄轴测得的 36 步位移均从 2.463974 m 降为 0.000003 m，回中后可重新移动。额外手指松开不再打断奔跑或触发滑翔。工程 tsc --noEmit 与原有 c03-math 19+2+2 项通过。
+
+[私有编译校验](build.json)使用原 R8 参数和锁定输入。独立编译目录第一轮缺布局校验文件，第二轮已生成 Web 但缺回执要读取的既有测试，补齐后第三轮通过。最终 95 个文件，静态资产与基线逐字节一致。未上传构建文件。Web 编译成功尚不代表真实游戏、性能或手机验收。
+
+在全新 R8 源码副本中应用并复跑。从本审计分支根目录执行，R8_SOURCE 与 R8_WEB 均使用绝对路径，保留原 Web 作资产和指纹基准。
+
+```sh
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/input-ownership.patch"
+git -C "$R8_SOURCE" apply --check "$PATCH"
+git -C "$R8_SOURCE" apply "$PATCH"
+git -C "$R8_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" > input-fixed.json
+(cd "$R8_SOURCE" && node node_modules/typescript/bin/tsc --noEmit && node tests/c03-math.mjs)
+```
+
+只在未叠加其他改动的副本上回退，可执行 `git -C "$R8_SOURCE" apply -R "$PATCH"`。对照 [build.json](build.json) 中的 before 和 after 校验 src/main.ts。
