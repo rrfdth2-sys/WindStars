@@ -1,0 +1,74 @@
+diff --git a/vite.config.ts b/vite.config.ts
+index 8e8ef44..c0afa73 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -8,6 +8,13 @@ const media:Record<string,string>={bin:"application/octet-stream",gltf:"model/gl
+ export default defineConfig({
+   base: "./",
+   define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false",
++    // The R20 private unified Web preview is the only eligible host. Default off.
++    "import.meta.env.VITE_WS_PRIVATE_M04_MAP": JSON.stringify(
++      process.env.WS_M02_UNIFIED==="1" && process.env.WS_RECOVERY_SEALED_FORGE==="1" &&
++      process.env.WS_M02_YARD_SAFE_RELOAD_OPTIN==="1" && process.env.WS_PRIVATE_R20_CABIN_VIEW==="1" &&
++      !process.env.WS_ANDROID_RAIL_PREVIEW && !process.env.WS_M03_RIVER_LOOKOUT_RECEIPT &&
++      ["ab","abd"].includes(process.env.VITE_WS_PRIVATE_M04_MAP ?? "")
++        ? process.env.VITE_WS_PRIVATE_M04_MAP : "off"),
+     // M04-C needs an explicit compile-time zero. An absent env key can
+     // leave an unreachable dynamic chunk in the otherwise stock Web output.
+     "import.meta.env.VITE_WS_PRIVATE_M04_C": JSON.stringify(
+diff --git a/src/main.ts b/src/main.ts
+index e5c963f..fb87ebe 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -224,6 +224,19 @@ async function boot() {
+   if(world.cavern.artsReady)await world.cavern.artsReady;
+   batch(scene);
+   const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
++  const mapMode = import.meta.env.VITE_WS_PRIVATE_M04_MAP;
++  const meadow04 = (mapMode === "ab" || mapMode === "abd") && __WS_PRIVATE_CREEK__ &&
++    import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW
++    ? await (async () => {
++        const { mountHabitat } = await import("./cartography/m04-a-surface");
++        const { mountRelief } = await import("./cartography/m04b-lamina.local");
++        const plan = (await import("../checks/m04-a/receipts/pair/habitat.plan.json")).default;
++        const sites = (await import("./preview/m04b-sites.local.json")).default;
++        const surface = mountHabitat(scene, assets.scenery.scene, plan as Parameters<typeof mountHabitat>[2]);
++        mountRelief(scene, sites as Parameters<typeof mountRelief>[1]);
++        return surface;
++      })()
++    : undefined;
+   // Cull local lights and decorative effects independently of landmark silhouettes.
+   const details: { node: T.Object3D; pos: T.Vector3; range: number }[] = [];
+   scene.updateMatrixWorld(true);
+@@ -278,6 +291,13 @@ async function boot() {
+       import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW)
+     installSurfaceCells(scene);
+   const route = pilgrimage(world, book.data, p);
++  // Both routes share this single observer. It has no vehicle or player setters.
++  const m04d = mapMode === "abd" && meadow04
++    ? (await import("./preview/m04-d/ridge")).mountRidge({
++        scene, collection: assets.scenery.scene, height, world, toast,
++        clearance: (o,d,l) => lod.clearance(o,d,phys.ray(o,d,l))
++      }, {visual:true, discovery:true}, canvas.dataset)
++    : undefined;
+   const contact = mesh(
+     scene,
+     new T.PlaneGeometry(1.44, 0.96).rotateX(-PI / 2),
+@@ -1071,6 +1091,8 @@ async function boot() {
+     if (transported && !rail?.busy()) pad.clear();
+     if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
+     world.tick(p);
++    m04d?.step(p, !transported && !rail?.busy() && phys.grounded && !game.air &&
++      !game.climb && !game.glide && !game.fly && !game.swim);
+     school.tick(dt,p,quality);
+     if (zone.opened && record(book.data.visits, gateId)) save();
+     if(transported)return;
+@@ -1300,6 +1322,8 @@ async function boot() {
+       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
+     );
+     lod(camera, quality, underground);
++    meadow04?.update(camera, quality, underground);
++    m04d?.draw(camera, quality, underground, !paused && !lens && !rail?.busy(), dt);
+     creekwindFork?.(p, camera, quality, underground);
+     rail?.restoreHero();
+     hero.update(
