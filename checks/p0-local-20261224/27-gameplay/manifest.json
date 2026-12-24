@@ -1,0 +1,71 @@
+{
+  "stage": "P0-27",
+  "previousHead": "461d529c534a1726d6ac340d43819d9e19c17c09",
+  "acceptance": "Gameplay only, 22:29 revision. Preserve historical holds. No app edits.",
+  "appChanges": [],
+  "source": {
+    "solid": {
+      "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+      "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "src/main.ts": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86",
+      "src/valley.ts": "f994fdfdeee572dcc607b33678167fe5424b6b66c936bff65510c1427de27939",
+      "src/world/sealed-cells.ts": "6780bdc19a95f939ea46fb146b85d645c4cca4bc6fcf8a5b85fb5cc96c970fa7",
+      "src/world/local-index.ts": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517",
+      "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+      "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+      "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "src/cartography/m02-forge-co-install-recovery.local.ts": "2fbea08ff01279b40c6622fd37d5527f9da92887d60c1df877ae4c74d12f56ef",
+      "studio/forge/m02-underground-batch.ts": "446fb042ba4997ddf094b13759fd56f10e0233fe913c90bde3ff49bee1f4f72b",
+      "tests/p0-100-lib.mjs": "e4618ca2ad834298db76c0db53622bfba1938b02a9e3e601447c56e63db85eb5",
+      "tests/p0-bolt-contact.mjs": "31f5e334535f807d51f0bae6f6ccad37ddeb049b85021cd9f82ae95861640f0c",
+      "tests/p0-bolt-pairs.mjs": "7502bd4c1b506500fdfe05fcd0cdc56831961bbd41df0dc0d2aa16312419a28a"
+    },
+    "bend": {
+      "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+      "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "src/main.ts": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86",
+      "src/valley.ts": "f994fdfdeee572dcc607b33678167fe5424b6b66c936bff65510c1427de27939",
+      "src/world/sealed-cells.ts": "5c83b9afb962c424d74e4d7cb6c67a41f3a29a4ddb7f1f32cb73b328af6913ce",
+      "src/world/local-index.ts": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517",
+      "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+      "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+      "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "src/cartography/m02-forge-co-install-recovery.local.ts": "541bf4bbdba99f87bb0cecb04c7376fd75935c75f2564381a698608f32b18e99",
+      "studio/forge/m02-underground-batch.ts": "7decaf98e61756a7af2366072a3ea32dcecda5ba0d57604ba76814350e4c3bfa",
+      "studio/forge/p0-north-bend.ts": "98afb63405c9a3ff842a6c691f2830eb4d51ece0c5a88f61e329ed79cf81d789",
+      "tests/p0-100-lib.mjs": "e4618ca2ad834298db76c0db53622bfba1938b02a9e3e601447c56e63db85eb5"
+    }
+  },
+  "scan": {
+    "tsFiles": 252,
+    "matches": {
+      "src/world/local-index.ts": [
+        189
+      ],
+      "src/world/scenery.ts": [
+        672
+      ],
+      "src/world/sealed-cells.ts": [
+        37,
+        245,
+        251
+      ]
+    }
+  },
+  "previous": {
+    "entry.json": "c2b3b85d6836c9216ad8c991a27c3b04f90af2ba8c0aec9831fa11175e523d47",
+    "entry-review.json": "de8e4cbd31ad762cd3ffed57df0c632044d95afc7a6ab6f959671b8d524fa0dd",
+    "base.json": "27a19617362cd1fcd784c6c3c3394cf1f13221904b1028154fefb173e163bb5d",
+    "trial.json": "8599b7531f6089b03df648a951275371c290849ea3f529f2f465302a225d5119",
+    "probes.json": "ac4b0bf3ca3ae5a98a393dfa30a0f55d288095a31ac8473dff49544eebd51bce"
+  },
+  "files": {
+    "bend.json": "277a32896aec0da28fd72a963360a66ad6b3adaec231ca58e4a693f8cf164590",
+    "crate-base.json": "ee9760b6cd23da53dfa7f589fd34549e502f4f08f642c9cf782adca9dafd3027",
+    "crate-mask.json": "9cf2d13032383baa59b35da79e4ae3a5af05e15b991cc792f2f2729fa6b54d96",
+    "p0-crate-settle.mjs": "772ffed99c10498f68bb1396e4970163595e15dc6cb04a96e9404fc6d85a4162",
+    "p0-gameplay.mjs": "c89418631cb896492dea9e4b2a8b92daf68f8ffb8e05a32d8b41310ac7e06853",
+    "review.mjs": "43ec05432711d5b406912ab2320bfa588ec5b6873267555cd491a9d33b10491b",
+    "solid.json": "2412799ce782d67d36c0096a4b68e9b6c36e7ba815cbf833ad2829baca40b30d"
+  }
+}

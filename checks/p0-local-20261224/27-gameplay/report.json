@@ -1,0 +1,289 @@
+{
+  "scope": "New isolated gameplay observations. No changes to historical grades or public service.",
+  "gates": {
+    "shell": "PASS",
+    "walking": "PASS",
+    "bogiesAndClearance": "PASS",
+    "brakes": "PASS",
+    "buffers": "PASS",
+    "priorEntry": "PASS",
+    "rayFunction": "PASS",
+    "oldFloors": "PASS",
+    "appearance": "PASS"
+  },
+  "sample": "PASS",
+  "stock": [
+    52211,
+    49666
+  ],
+  "segment": [
+    5011,
+    2466
+  ],
+  "mesh": {
+    "meshes": 47,
+    "boxes": 1948,
+    "triangles": 23376,
+    "openEdges": 0,
+    "inverted": 0
+  },
+  "solid": {
+    "walk": [
+      {
+        "s": 359.33,
+        "offset": 0,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.5208865571057455,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      },
+      {
+        "s": 453.3,
+        "offset": 1.43,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.7047558796344995,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      },
+      {
+        "s": 459.33,
+        "offset": -1.43,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.7181468109417628,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      }
+    ],
+    "cart": [
+      {
+        "s": 357.7,
+        "mark": 360.4,
+        "order": "brake",
+        "brakeS": 360.4175713848663,
+        "stoppedAt": 361.53022547701534,
+        "peak": 2.2801157115976016,
+        "pass": true
+      },
+      {
+        "s": 451.4,
+        "mark": 454.45,
+        "order": "brake",
+        "brakeS": 454.47792198709107,
+        "stoppedAt": 455.9414972716222,
+        "peak": 2.556040046586224,
+        "pass": true
+      },
+      {
+        "s": 457.4,
+        "mark": 460.3,
+        "order": "emergency",
+        "brakeS": 460.33138161093257,
+        "stoppedAt": 461.018251768968,
+        "peak": 2.625832409052135,
+        "pass": true
+      }
+    ],
+    "support": {
+      "wheel": 4660,
+      "maxError": 0.0025882174968719363,
+      "minNormal": 0.9877033233642578,
+      "sweeps": 6498,
+      "overlaps": 6498,
+      "failures": []
+    },
+    "activeEnd": 7160,
+    "steps": 120
+  },
+  "bend": {
+    "walk": [
+      {
+        "s": 359.33,
+        "offset": 0,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.5208865571057455,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      },
+      {
+        "s": 453.3,
+        "offset": 1.43,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.7047558796344995,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      },
+      {
+        "s": 459.33,
+        "offset": -1.43,
+        "steps": 40,
+        "grounded": 40,
+        "wall": 0,
+        "overlaps": 0,
+        "forwardM": 1.7181468109417628,
+        "canStand": true,
+        "maxDifferenceM": 0,
+        "pass": true
+      }
+    ],
+    "cart": [
+      {
+        "s": 357.7,
+        "mark": 360.4,
+        "order": "brake",
+        "brakeS": 360.4175713848663,
+        "stoppedAt": 361.53022547701534,
+        "peak": 2.2801157115976016,
+        "pass": true
+      },
+      {
+        "s": 451.4,
+        "mark": 454.45,
+        "order": "brake",
+        "brakeS": 454.47792198709107,
+        "stoppedAt": 455.9414972716222,
+        "peak": 2.556040046586224,
+        "pass": true
+      },
+      {
+        "s": 457.4,
+        "mark": 460.3,
+        "order": "emergency",
+        "brakeS": 460.33138161093257,
+        "stoppedAt": 461.018251768968,
+        "peak": 2.625832409052135,
+        "pass": true
+      }
+    ],
+    "support": {
+      "wheel": 4660,
+      "maxError": 0.0025882174968719363,
+      "minNormal": 0.9877033233642578,
+      "sweeps": 6498,
+      "overlaps": 6498,
+      "failures": []
+    },
+    "activeEnd": 5818,
+    "steps": 120
+  },
+  "oldEntry": {
+    "samples": 81,
+    "hit": 57,
+    "changedHandles": 36,
+    "changedQueryOutputs": 0,
+    "internalMiss": 2591,
+    "missingFloors": [
+      0,
+      0
+    ],
+    "floorMaxDifferenceM": 0.0000022649765014648438
+  },
+  "crate": {
+    "settled": "PASS",
+    "base": {
+      "firstSleepStep": 153,
+      "asleepLast60": true,
+      "stillLast60": true,
+      "driftM": 0,
+      "peakSpeed": 1.914881554420098,
+      "minSignedContactAfter6": -0.026696233078837395,
+      "supportedLast60": true,
+      "endSignedContact": -0.001346086384728551,
+      "endFloor": {
+        "belowM": 0.6257486939430237,
+        "normal": [
+          -0.010680457577109337,
+          0.99994295835495,
+          -0.000039767721318639815
+        ],
+        "kind": "other"
+      },
+      "stock": 52211,
+      "temporaryMask": [
+        0
+      ],
+      "active": 8819,
+      "pass": true
+    },
+    "mask": {
+      "firstSleepStep": 156,
+      "asleepLast60": true,
+      "stillLast60": true,
+      "driftM": 0,
+      "peakSpeed": 1.8961069970274564,
+      "minSignedContactAfter6": -0.008805304765701294,
+      "supportedLast60": true,
+      "endSignedContact": -0.001268406049348414,
+      "endFloor": {
+        "belowM": 0.6243659257888794,
+        "normal": [
+          -0.010680457577109337,
+          0.99994295835495,
+          -0.000039767721318639815
+        ],
+        "kind": "other"
+      },
+      "stock": 52211,
+      "temporaryMask": [
+        637
+      ],
+      "active": 8819,
+      "pass": true
+    },
+    "columns": "step, centre metres, rotation degrees, largest corner metres",
+    "step6": [
+      6,
+      0.013153792825600493,
+      1.762691283020215,
+      0.03426072549760232
+    ],
+    "peakPosition": [
+      17,
+      0.03619145998680021,
+      4.7085608528931004,
+      0.09253135210457127
+    ],
+    "peakAngle": [
+      17,
+      0.03619145998680021,
+      4.7085608528931004,
+      0.09253135210457127
+    ],
+    "peakCorner": [
+      17,
+      0.03619145998680021,
+      4.7085608528931004,
+      0.09253135210457127
+    ],
+    "end": [
+      360,
+      0.003942271384818239,
+      0.46192443093609337,
+      0.007748231053623659
+    ]
+  },
+  "liveRide": "NOT RUN",
+  "platformAndBoarding": "NOT RUN",
+  "switchAndLift": "NOT RUN",
+  "deviceFPS": "NOT RUN",
+  "release": "HOLD"
+}
