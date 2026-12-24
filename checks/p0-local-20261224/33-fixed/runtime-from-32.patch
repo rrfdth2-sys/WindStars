@@ -1,0 +1,87 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index c6ddd23..833ebd8 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -16,4 +16,10 @@ type Leaf = Bounds & {i: number};
+ type Host = Record<string, any>;
+ 
++// A successful S43 center check may be shared only inside a single
++// completed physics step. No occupancy, pin, ray or authority result is shared.
++type PoseStamp={revision:number;still:ReadonlyMap<number,R.Collider>};
++let readers:WeakMap<R.World,()=>PoseStamp|undefined>|undefined;
++export const dockPoseStamp=(w:R.World)=>readers?.get(w)?.();
++
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+@@ -75,4 +81,7 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   }
+   if (!poses(true)) return;
++  const stamp=import.meta.env.VITE_WS_PRIVATE_P0_FIXED33==="1"&&still&&regions
++    ?{revision:0,still}:undefined;
++  let solving=false;
+   // Track native geometry edits even through cached JS collider references.
+   // The lift also writes the exact same f32 pose when stationary. Compare the
+@@ -82,4 +91,5 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     if (typeof prior!=="function")return;
+     raw[name]=function(...args:any[]) {
++      if(stamp&&!rebuilding)stamp.revision++;
+       if(!rebuilding && enabled()){
+         if(raw===cset && name!=="createCollider")regions?.edit(args[0]);
+@@ -101,8 +111,10 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   for(const name of ["rbSetEnabled","rbSetBodyType","rbSetTranslation","rbSetRotation"])watch(bset,name);
+   pp.step=function(...args){
++    if(stamp){solving=true;stamp.revision++}
+     due=false;
+     if(regions)regions.run(enabled() && this===pp && args[5]===w.bodies && args[6]===w.colliders &&
+       !args[10] && !args[11],()=>solve.apply(this,args));
+     else solve.apply(this,args);
++    if(stamp)solving=false;
+     // The final pre-step wake changes the update policy, not the fact
+     // that a successful native solve is followed by a pipeline update.
+@@ -210,4 +222,10 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     return compute.apply(this,args);
+   };
++  if(stamp){
++    const installed=pp.step;
++    (readers??=new WeakMap()).set(w,()=>enabled()&&!invalid&&!rebuilding&&!solving&&!due&&
++      w.physicsPipeline===pp&&pp.step===installed&&w.bodies.raw===bset&&w.colliders.raw===cset
++      ?stamp:undefined);
++  }
+   Object.defineProperty(canvas,"__p0LocalRead",{value:()=>({...stats,age,why:{...stats.why}})});
+ }
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+index d824767..806e0fb 100644
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -2,4 +2,5 @@
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
++import { dockPoseStamp } from "../world/local-index";
+ import { markSteel } from "../world/dock-sweep";
+ import { parkedSteel } from "../world/parked-steel";
+@@ -124,7 +125,24 @@ export function createS43Carrier(o:{world:R.World;scene:T.Scene;old:Lane;branch:
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  )?rows.map(e=>[Object.freeze(e.active(0).p),Object.freeze(e.active(1).p)] as const):null;
++ // The dock-sweep leaf map only loses membership. Body commands, even
++ // through a raw reference, and edits relative to a parent revoke it.
++ // Validate registration once per map change, then keep the first positive
++ // physical center check of this step. Never carry it over a step or edit.
++ let roster:ReadonlyMap<number,R.Collider>|undefined,rosterSize=-1,eligible=false;
++ let previous:ReturnType<typeof dockPoseStamp>,revision=-1,side=-1;
+  function observe():S43Observation{
+    const index=t<.001?0:t>.999?1:null,target=index===0?"main":index===1?"west":null;
+-   const settled=index!==null&&rows.every((e,i)=>new V().copy(e.c.translation()).distanceTo(staticEndpointTargets?staticEndpointTargets[i][index]:e.active(index).p)<.002);
++   const state=import.meta.env.VITE_WS_PRIVATE_P0_FIXED33==="1"&&staticEndpointTargets&&stage==="dock"
++     ?dockPoseStamp(world):undefined;
++   if(state&&(roster!==state.still||rosterSize!==state.still.size)){
++     roster=state.still;rosterSize=roster.size;
++     eligible=rows.every(e=>state.still.get(e.c.handle)===e.c);
++     previous=undefined;
++   }
++   const repeat=!!state&&eligible&&state===previous&&revision===state.revision&&side===index;
++   const settled=index!==null&&(repeat||rows.every((e,i)=>new V().copy(e.c.translation()).distanceTo(staticEndpointTargets?staticEndpointTargets[i][index]:e.active(index).p)<.002));
++   if(state&&eligible&&settled){
++     previous=state;revision=state.revision;side=index!;
++   }else previous=undefined;
+    const locked=settled&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(index!))<.002;
+    // Independent surface rays use liveness of actual colliders, not an
