@@ -442,7 +442,11 @@ export class Character {
     }
     this.wall.apply(this.pose, this.root, sample, action, phys, landed);
     this.fitKnees();
-    this.mount.apply(this.pose, sample, phys, this.powerGrip, .36*wind + .64*flow);
+    // The same belt swivel that trails the sheathed sword below a wing
+    // keeps it parallel to the hips during a stroke. Ease it back to the
+    // normal hang when treading water or leaving the shore.
+    const swimTrail = water.weight * T.MathUtils.smoothstep(-water.pitch, 0.17, 1.08);
+    this.mount.apply(this.pose, sample, phys, this.powerGrip, Math.max(.36*wind + .64*flow, swimTrail));
     if(dive.planted){
       // Keep the contact fixed in world space while the body folds over the
       // grip. Only the visual pose pivots. The host still moves the capsule.

@@ -844,3 +844,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.1 · 二次离线启动与各层首帧检查
 - 接续 df4dbad。R23.1 通过[APK 内置资源的两次启动](checks/c03-liyue-r23/logs/offline-r23p1.txt)和[画面检查](checks/c03-liyue-r23/packaged-world.jpg)。在 Chromium 模拟的离线 WebView 来源下从草原起飞、滑翔，切到谷地、矿厅、暗河、山腰、花园，查看地图。重载恢复 windstars.base.network.iris（L+2），原存档槽未变化，无包外资源请求或页面异常。未实测 Android 设备。
 - 逐图检查发现选栖灯谷后镜头太近，花园、天台、观星岛初始位置与发光地标重叠。R23.1 体验包可转动镜头或往前走开。下一步移开试验落点并复核视线，不改地图、锚点和存档协议。入口 src/practice/field.ts，截图脚本 checks/c03-liyue-r23/gallery.mjs。
+
+### C03 R23.2 · 全图换点视线、飞入湖泊和再次起飞
+- 接续 0a077bf。[四处视线对照](checks/c03-liyue-r23/arrivals.jpg)覆盖栖灯谷、流芳花园、观澜天台和浮光观星岛。移开试验落点，保留原地图、锚点、碰撞和发光地标。只在成功主动切换试验点后刷新起飞键。正常飞行、合上菜单和换点失败都保留原冷却。
+- [16 个地点和高空路线](checks/c03-liyue-r23/logs/arrivals.txt)均已通过。模拟键鼠、标准手柄分别起飞至收翼落地，落地后取样仍有 0.65 秒冷却。[观星岛到谷地](checks/c03-liyue-r23/altitude-r23p2.jpg)按正常翼力下降约 124.18 米，剑尖先触地，14 步后脚落地。提前落在陡坡不强行插剑。折光矿厅两次贴顶，角尖和翼面实测间距至少 10.8 和 16.4 厘米。
+- [收翼入湖对照](checks/c03-liyue-r23/shoreline.jpg)复查入水、上浮和划水。原路线在 273、274、298、299 帧出现眼睛在水下而镜头仍在水面上的遮挡。探索镜头按水线与眼睛高度跟随，沿用原防穿墙探测。水面游姿略抬高，剑鞘随腰部转到身后。[235 个采样点](checks/c03-liyue-r23/logs/waterline.txt)未再出现此类遮挡，划水时眼睛最低高出水面 13.2 厘米，剑鞘末端最高在水下 23.1 厘米。
+- [构建、存档及内容包检查](checks/c03-liyue-r23/logs/build-r23p2.txt)与[独立包校验](checks/c03-liyue-r23/logs/package-r23p2.txt)通过。离线壳 a8bdecd7666f6d20，原 B24 区块和 12 个核准依赖保持不变。由 src/practice/field.ts、tests/c03-field.mjs 和 tests/c03-apk-boot.mjs 恢复。继续核对离线重载、默认翼力录像、全图通行与独立制品。未在真机或实体手柄测试。

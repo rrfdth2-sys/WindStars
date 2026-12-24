@@ -98,7 +98,7 @@ async function fail(err: unknown) {
 }
 async function boot() {
   const progress = playtest ? el("loading").querySelector("small") : null;
-  if(progress) progress.textContent = exploring ? "全图探索 R23.1　·　正在准备角色" : "云上演武场　·　正在准备角色";
+  if(progress) progress.textContent = exploring ? "全图探索 R23.2　·　正在准备角色" : "云上演武场　·　正在准备角色";
   const fieldModule = exploring ? await import("./practice/field") : undefined;
   const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;
@@ -1058,8 +1058,28 @@ async function boot() {
     swimDrop = T.MathUtils.damp(swimDrop, game.swim ? 0.56 : 0, 9, dt);
     wallDrop=T.MathUtils.damp(wallDrop,arena?.trial || game.climb ? .4 : 0,9,dt);
     target.y += 1.46-swimDrop-wallDrop-.91*game.motion.spiral.invert;
-    const back = camera.getWorldDirection(new V()).negate();
-    const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
+    // In the open world keep the lens on the swimmer's side of the
+    // waterline. Use the last posed eyes in this frame's interpolated
+    // root, before the normal shoulder, terrain and wall probes. Never
+    // write back to the user's orbit, zoom or travel direction.
+    const back = new V();
+    let followDistance = distance;
+    if (field && swimDrop > 0.001) {
+      const swim = swimDrop / 0.56;
+      followDistance -= swim * Math.min(1.91, (distance - 2.2) * 0.48);
+      target.y -= 0.16 * swim;
+      if (game.swim && game.motion.depth > 0) {
+        const surface = p.y + game.motion.depth;
+        const eyes = hero.bone("eyes").getWorldPosition(back).y;
+        const crossing = T.MathUtils.smoothstep(surface - eyes, -0.04, 0.07);
+        const assist = 1 - T.MathUtils.smoothstep(Math.abs(pitch), 0.22, 0.65);
+        const limit = Math.asin(clamp((surface - 0.12 - target.y) / followDistance, -1, 1));
+        const dip = assist * crossing * clamp(pitch - limit, 0, 0.19);
+        camera.rotation.x = -pitch + dip;
+      }
+    }
+    camera.getWorldDirection(back).negate();
+    const boom = (world.inside(p) ? Math.min(2.82, followDistance) : followDistance) + 0.22;
     const probe = (origin: T.Vector3) =>
       Math.max(
         0.09,

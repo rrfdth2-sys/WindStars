@@ -89,6 +89,11 @@ export async function altitude({ page, go, move, release, tap, shot, choose }) {
   assert(start.ground && start.layer === "L+2");
   await tap("#R");
   await go(12);
+  const opened = await read("open-wings");
+  assert(
+    opened.fly && opened.at[1] > start.at[1] && Math.max(...opened.room) < 0.1,
+    "clear of the observatory roof on takeoff",
+  );
   await move(0, 1, "jump");
   await go(68);
   await release();

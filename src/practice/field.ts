@@ -19,10 +19,12 @@ type Start = readonly [
   heading?: number,
 ];
 const east = Math.PI / 2;
+// Start on walkable paths, away from the luminous travel stones. Leave
+// the back of each arrival clear for the default third-person camera.
 const starts: readonly Start[] = [
   ["meadow", "风语草原", "L0", "起飞与着陆", 0, 115],
   ["spar", "草原灵体", "L0", "突进与锁定", -10, 98],
-  ["village", "栖灯谷", "L0", "坡道与屋檐", 110, 196, 8.055],
+  ["village", "栖灯谷", "L0", "坡道与屋檐", 117.67, 196, 8.055, east],
   ["station", "古镇索道", "L0", "步行与乘车", 58, 92],
   ["rock", "山麓岩台", "L0", "直推攀爬", 138.74, -46.28],
   ["bluff", "草坡石台", "L0", "翻越与蹬离", 28.31, 103.84, undefined, Math.PI],
@@ -33,9 +35,9 @@ const starts: readonly Start[] = [
   ["river", "琉璃暗河", "L-2", "向前潜过石幕", -84, -160, -26],
   ["spring", "星泉密殿", "L-2", "地下回廊", -144, -200, -26, east],
   ["lift", "听云索道", "L+1", "换乘升降台", 145, -140, 78.3],
-  ["garden", "流芳花园", "L+2", "悬桥与滑翔", 145, -132, 112, east],
-  ["pier", "观澜天台", "L+2", "云舟码头", 196, -132, 112],
-  ["spire", "浮光观星岛", "L+2", "高空俯冲", 207, -180, 122, -east],
+  ["garden", "流芳花园", "L+2", "悬桥与滑翔", 152.5, -132, 112, east],
+  ["pier", "观澜天台", "L+2", "云舟码头", 196, -139.25, 112],
+  ["spire", "浮光观星岛", "L+2", "高空俯冲", 207, -178, 122, -east],
 ];
 
 export function exploration(
@@ -45,7 +47,7 @@ export function exploration(
   release: () => void,
   transfer: (x: number, y: number, z: number, view: number) => void,
 ) {
-  document.title = "风与群星之境 · 全图探索 R23.1";
+  document.title = "风与群星之境 · 全图探索 R23.2";
   const entry = document.createElement("button");
   entry.id = "field-open";
   entry.title = "选择全图试验点和技能  T";
@@ -55,7 +57,7 @@ export function exploration(
   info.id = "field-lab";
   info.setAttribute("aria-labelledby", "field-title");
   info.innerHTML = `
-    <header><div><h2 id="field-title">全图试验</h2><small>R23.1</small></div>
+    <header><div><h2 id="field-title">全图试验</h2><small>R23.2</small></div>
     <div class="field-options"><button id="field-arts" aria-pressed="true"></button>
     <button id="field-refill" aria-pressed="false">无限翼力</button>
     <button id="field-close" aria-label="返回探索">×</button></div></header>
@@ -134,6 +136,9 @@ export function exploration(
         return;
       }
       transfer(safe.x, safe.y, safe.z, view);
+      // Only an explicit, successful change of trial starts a fresh
+      // flight. Closing the menu or travelling normally keeps the cooldown.
+      game.cd.R = 0;
       info.close();
       game.toast(title + " · " + hint);
     };

@@ -3,10 +3,10 @@
 # This is an isolated playtest. No release credentials are read or retained.
 set -euo pipefail
 umask 077
-revision=23.1
-id=art.windstars.explore.r23p1
+revision=23.2
+id=art.windstars.explore.r23p2
 code=24
-hash=71a0308ba143fca4
+hash=a8bdecd7666f6d20
 name="WindStars-Explore-R$revision"
 grep -Fq "$hash" .studio-build/c03-r23/web/sw.js
 cmp public/liora.glb .studio-build/c03-r23/web/liora.glb

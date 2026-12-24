@@ -13,7 +13,8 @@ const group = process.env.PANEL
 const out = process.env.OUT || "v03-shots/" + group;
 mkdirSync(out, { recursive: true });
 process.env.VITE_C03_WORLD = "1";
-const film = !!process.env.FILM;
+const inspectLake = !!process.env.WATERLINE;
+const film = !!process.env.FILM || inspectLake;
 await withBrowser(async (page) => {
   await manual(page);
   await page.addInitScript(() =>
@@ -64,6 +65,9 @@ await withBrowser(async (page) => {
   };
   const release = () =>
     cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  const waterline = inspectLake
+    ? (await import("./c03-field-waterline.mjs")).observeWaterline(page, out)
+    : null;
   let frame = 0;
   const go = async (n, record = false) => {
     if (!record || !film)
@@ -77,6 +81,11 @@ await withBrowser(async (page) => {
           r.render = draw;
         }
       }, n);
+    if (waterline) {
+      await waterline.advance(frame, n / 2);
+      frame += n / 2;
+      return;
+    }
     for (let i = 0; i < n; i += 2) {
       await page.evaluate(() => tick((now += 1000 / 30)));
       await page.screenshot({
@@ -128,7 +137,7 @@ await withBrowser(async (page) => {
     return s;
   };
   const shot = async (name, visible = true) => {
-    if (visible && !process.env.FAST) {
+    if (visible && !process.env.FAST && !inspectLake) {
       if (!film) await page.evaluate(() => tick((now += 0.01)));
       await page.screenshot({
         path: out + "/" + name + ".png",
@@ -157,6 +166,16 @@ await withBrowser(async (page) => {
   assert(await page.locator("#map").isVisible());
   const first = await shot("start");
   assert(first.layer === "L0" && first.ground && first.sword);
+  if (process.env.SPOTS) {
+    const { checkViews } = await import("./c03-field-views.mjs");
+    await checkViews({ page, choose, shot });
+    if (!process.env.DEVICES && !process.env.ALTITUDE) return;
+  }
+  if (process.env.DEVICES) {
+    const { verifyFlightInputs } = await import("./c03-flight-inputs.mjs");
+    await verifyFlightInputs(page, go, () => choose("meadow"));
+    if (!process.env.ALTITUDE) return;
+  }
   if (process.env.PANEL) {
     const { panel } = await import("./c03-field-panel.mjs");
     return panel({ page, choose, go, move, release, shot, menu, tap });
@@ -183,7 +202,12 @@ await withBrowser(async (page) => {
     assert((await state()).sword);
     console.log("PASS pause and sword / exploration abilities");
   }
-  await tap("#field-refill");
+  const freeFlight = !process.env.NORMAL_WING;
+  if (freeFlight) await tap("#field-refill");
+  assert.equal(
+    await page.locator("#field-refill").getAttribute("aria-pressed"),
+    String(freeFlight),
+  );
   if (!process.env.FOCUS) {
     await choose("meadow", true);
     await go(10, true);
@@ -195,6 +219,7 @@ await withBrowser(async (page) => {
     await release();
     const up = await shot("rise");
     assert(up.vy > 7 && up.fly);
+    assert(freeFlight ? up.wing > 0.99 : up.wing < 0.95);
     await move(0.2, 0.979);
     await go(62, true);
     await release();
@@ -246,6 +271,13 @@ await withBrowser(async (page) => {
       "PASS streamed flight beyond old arena radius, dive, glide, lake entry and resurface",
       frame,
     );
+    if (waterline) {
+      await move(1, 0);
+      await go(110, true);
+      await release();
+      await go(242, true);
+      waterline.verify();
+    }
     if (film) return;
     // The route above ends in the lake. Also check a dry fall from flight.
     await choose("meadow");

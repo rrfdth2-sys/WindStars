@@ -1,12 +1,40 @@
 // Run in the repo root. Assemble actual, uncropped WebGL frames only.
 // Pass the field screenshots folder, or v03-shots for the crossing.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, unlinkSync, rmdirSync } from "node:fs";
+import {
+  mkdtempSync,
+  writeFileSync,
+  unlinkSync,
+  rmdirSync,
+  existsSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const [kind, root, out] = process.argv.slice(2);
 const plans = {
+  water: [
+    "收翼入湖与上浮",
+    "左 R23   /   右 R23.2   ·   相同触屏操作",
+    ["flight273", "入水   ·   原跟拍"],
+    ["lake273", "入水   ·   镜头跟过水面"],
+    ["flight298", "上浮   ·   原跟拍"],
+    ["lake298", "上浮   ·   保持角色可见"],
+    ["flight323", "水面划水   ·   原跟拍"],
+    ["lake323", "水面划水   ·   近景与呼吸姿态"],
+  ],
+  arrivals: [
+    "试验起点与角色视线",
+    "左 R23   /   右 R23.2   ·   保留原有建筑与地标",
+    ["village", "栖灯谷   ·   原起点"],
+    ["village", "栖灯谷   ·   面向村道"],
+    ["garden", "流芳花园   ·   原起点"],
+    ["garden", "流芳花园   ·   面向悬桥"],
+    ["pier", "观澜天台   ·   原起点"],
+    ["pier", "观澜天台   ·   面向云舟码头"],
+    ["spire", "浮光观星岛   ·   原起点"],
+    ["spire", "浮光观星岛   ·   错开地标"],
+  ],
   circuit: [
     "五层连续探索",
     "全程步行、游泳及搭乘交通   /   无传送",
@@ -74,7 +102,7 @@ const plans = {
 };
 assert(
   kind in plans && root && out,
-  "node gallery.mjs circuit|flight|field|altitude|offline path output.jpg",
+  "node gallery.mjs circuit|flight|field|altitude|offline|water|arrivals path output.jpg [revision] [before]",
 );
 if (process.argv[5]) assert(/^R[0-9]+(?:\.[0-9]+)?$/.test(process.argv[5]));
 const [title, sub, ...frames] = plans[kind];
@@ -117,12 +145,47 @@ filters.push(
 
 const tmp = mkdtempSync(resolve(tmpdir(), "c03-footage-"));
 const manifest = resolve(tmp, "gallery.ffconcat");
-const files = frames.map(([key]) =>
-  resolve(root, (kind === "circuit" ? "field-r23-" : "") + key + ".png"),
-);
-assert(files.every((p) => !p.includes("'") && !p.includes("\n")));
-writeFileSync(manifest, files.map((p) => "file '" + p + "'\n").join(""));
+const compare = kind === "water" || kind === "arrivals";
+const converted = [];
 try {
+  const files = frames.map(([key], i) => {
+    const before = compare && i % 2 === 0;
+    const folder = before ? process.argv[6] : root;
+    assert(folder, "A comparison requires a prior capture directory");
+    if (before && kind === "water") {
+      // The continuous movie uses JPEG. Decode the original image
+      // losslessly to PNG so the concat demuxer sees one codec.
+      const path = resolve(tmp, key + ".png");
+      converted.push(path);
+      execFileSync(
+        "ffmpeg",
+        [
+          "-filter_threads",
+          "1",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          resolve(folder, key + ".jpg"),
+          "-frames:v",
+          "1",
+          "-threads",
+          "1",
+          path,
+        ],
+        { stdio: "inherit" },
+      );
+      return path;
+    }
+    return resolve(
+      folder,
+      (kind === "circuit" ? "field-r23-" : "") + key + ".png",
+    );
+  });
+  assert(files.every((p) => !p.includes("'") && !p.includes("\n")));
+  writeFileSync(manifest, files.map((p) => "file '" + p + "'\n").join(""));
   execFileSync(
     "ffmpeg",
     [
@@ -154,6 +217,7 @@ try {
   );
   console.log("Placed", files.length, "uncropped game frames in", out);
 } finally {
-  unlinkSync(manifest);
+  for (const path of converted) if (existsSync(path)) unlinkSync(path);
+  if (existsSync(manifest)) unlinkSync(manifest);
   rmdirSync(tmp);
 }

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 const [apk, dir] = process.argv.slice(2);
 assert(apk && dir, "node tests/c03-apk-boot.mjs file.apk output-dir");
-const field = /WindStars-Explore-R23(?:\.1)?\.apk$/i.test(apk);
+const field = /WindStars-Explore-R23(?:\.[12])?\.apk$/i.test(apk);
 const revision = Number(apk.match(/-R(\d+(?:\.\d+)?)\.apk$/i)?.[1] || 19);
 mkdirSync(dir, { recursive: true });
 const root = "https://appassets.androidplatform.net/";

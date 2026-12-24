@@ -127,7 +127,9 @@ export class WaterPose {
     this.pitch = MathUtils.damp(this.pitch, pitch, 10, dt);
     // C02's equilibrium is only 0.636 m above the capsule bottom.
     // Compensate visually around the hips, never move the root or collider.
-    const hip = clamp(m.depth, 0.42, 0.79) - 0.56 + 0.41 * glide;
+    // The collar and the breathing side of a stroke should break
+    // the surface. This lift fades out with the prone underwater pose.
+    const hip = clamp(m.depth, 0.42, 0.79) - 0.54 + 0.465 * glide;
     this.height =
       MathUtils.lerp(hip, 0.84, this.deep) + 0.028 * sin(4 * PI * this.phase);
     this.roll = MathUtils.damp(
