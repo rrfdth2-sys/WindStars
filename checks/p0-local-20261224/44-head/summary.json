@@ -1,0 +1,238 @@
+{
+  "stage": "P0-44",
+  "status": "HOLD",
+  "reason": "Up-facing solid rail-head end triggers production cart support interlock",
+  "scope": "Windows isolated Rapier + production RailCart with matched probe, closed survey only",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "parent": "272b093f3a01ce580db2e11c11e3ebffed8cd374",
+  "flag": "VITE_WS_PRIVATE_P0_FORGE_HEAD44=1",
+  "default": "OFF",
+  "sourceSHA256": "b49d548bdfd9412e86d9b42b67b2f3cb6672dbdf4637cb975329e2dc6c3c687a",
+  "baselineFilesVerified": 882,
+  "p37SHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "tsc": "PASS",
+  "fixedStep": 0.016666666666666666,
+  "visualHash": "30f3baf8965933e4f24ecbb27a4aa9c24f6b5afb7ffd907d6870548daf62e09d",
+  "forgeStock": {
+    "original": 14467,
+    "initial": 11529,
+    "revised": 12460
+  },
+  "ordinaryHeads": {
+    "original": 4996,
+    "initial": 2058,
+    "revised": 2989
+  },
+  "endGuard": {
+    "samples": 748,
+    "signature": "4366c45306806f168ad1ba0f5ab90825e5e7a259bcf9ed64276d62e62a3f90b6",
+    "fail": 315,
+    "baseFailures": 0,
+    "newFailures": 315,
+    "examples": [
+      [
+        [
+          49.09497848748981,
+          -0.53,
+          false,
+          0.12610121071338654,
+          0.17105470597743988
+        ],
+        [
+          49.09497848748981,
+          -0.53,
+          true,
+          0.9869607090950012,
+          0.17130711674690247
+        ]
+      ],
+      [
+        [
+          51.66746163159564,
+          -0.53,
+          false,
+          0.13521239161491394,
+          0.16991674900054932
+        ],
+        [
+          51.66746163159564,
+          -0.53,
+          true,
+          0.9812033176422119,
+          0.1700766533613205
+        ]
+      ],
+      [
+        [
+          63.43278414381969,
+          -0.53,
+          false,
+          0.14453396201133728,
+          0.16977722942829132
+        ],
+        [
+          63.43278414381969,
+          -0.53,
+          true,
+          0.9837560653686523,
+          0.1706184595823288
+        ]
+      ],
+      [
+        [
+          64.53634532392647,
+          -0.53,
+          false,
+          0.14416956901550293,
+          0.1702084243297577
+        ],
+        [
+          64.53634532392647,
+          -0.53,
+          true,
+          0.9856164455413818,
+          0.17101672291755676
+        ]
+      ]
+    ],
+    "newGridFailures": 0,
+    "sameGrid": true
+  },
+  "cart": {
+    "start": 47.06497848748981,
+    "frontAxle": 49.09497848748981,
+    "initialSpeed": 0,
+    "original": [
+      [
+        1,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ],
+      [
+        2,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ],
+      [
+        3,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ],
+      [
+        4,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ],
+      [
+        5,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ],
+      [
+        6,
+        47.06497848748981,
+        0,
+        "RUN",
+        null
+      ]
+    ],
+    "revised": [
+      [
+        1,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ],
+      [
+        2,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ],
+      [
+        3,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ],
+      [
+        4,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ],
+      [
+        5,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ],
+      [
+        6,
+        47.06497848748981,
+        0,
+        "OBSTACLE",
+        "support"
+      ]
+    ],
+    "activeAfterQueriesOnly": [
+      2415,
+      2251
+    ],
+    "physicsSteps": [
+      0,
+      0
+    ]
+  },
+  "notRun": [
+    "full entry",
+    "public service",
+    "passenger",
+    "switch and lift",
+    "GPU and FPS",
+    "performance and memory",
+    "Android"
+  ],
+  "receiptSHA256": {
+    "44-base.json": "7b0a524be1ecee628325f392d80ed669304c5ec0ae2a6a887dda08d155527411",
+    "44-diag-base.json": "f6b5b83f149f7918929089853cec1e93bbd8e20ab8a6440a9e6323f936f92682",
+    "44-diag-head.json": "303bf5381645b75802cdf2fcd02e0be9ff51f1ff0c222d51d5e4337b0db99951",
+    "44-guard-base.json": "dfbe43bc859c9d8d636ccac578b7af6a7ebc63ce7afd20f4b40ed59b630697da",
+    "44-guard-head.json": "2539da816a9ced377ae79eb08559827d89e7e0b824ced02c4fa3f181f2310c5c",
+    "44-head.json": "eccbf679320def767c7e3259e6c99a22ee178c280dba7cd10118ec7ad6d7f730",
+    "44-revised.json": "314d1469c3cb47f76cc59652db6fcf5c123d3c6dbe19608f7a11a3a4c51e479f",
+    "44-safe.json": "12289c479867d3660c8bf33d3fd680a4d3d73cee2bb76b36797d4c1937f2d970",
+    "44-stop-base.json": "8f03b9a8661aa3dfb8347fd48dd5df61dcf37900584605b3fd59b87cb637296a",
+    "44-stop-head.json": "ddd280128e75fce99a4ee62f892da768603f29c2c87eb7e133b4535dac9c007a",
+    "44-verified.json": "b25cae6b195fdc9667fa1d66a9320442dd0406a2d4f4bd419a3b12e2c68e96d0",
+    "initial-check.json": "e3e57dc2e851ddfdb35fca2edec1140dfaac44c25fa096273e08f59fdf12b641",
+    "initial-HOLD.patch": "55b752fccaa7808b9ea12c51651a3084951bdb7dab94c0bd46df091cf1a017d0",
+    "p0-44-diagnose.mjs": "8eea198be30385c3e4b90dbe418f757e83d3df0a2849c8c7f07e80df278a656b",
+    "p0-44-guard.mjs": "a11c104fc0805315485e54620928e1b4ddf5686f8163614f438a1492903ef692",
+    "p0-44-lib.mjs": "58492adb4765e05a80d46a40ae88bf0151bcdb0dfc7f23e54774a87ce56d5fa1",
+    "p0-44-pass.mjs": "d07efa130795c5c8d785d9e9dac559c917f2a61609cefb29123fbd7cc1d51482",
+    "p0-44-revised.mjs": "84a488c0913cc6e0e2b607a04b07a9adc75cfae69a271a0bafef13afc777d998",
+    "p0-44-safe.mjs": "d234f23992c97b1d35d119bdea58092c4e718d3a97e461274aaed0de1a076595",
+    "p0-44-stop.mjs": "b46cd0b3c46dc90565cbb90ddbf86b3beab1f30f8c2510e01459744b25d15bdc",
+    "p0-44-survey.mjs": "ec59eceb01cf30034ac8fa93fc2a8c1d49f63471e864ba12d7818669fe812d1f",
+    "patch-check.json": "86d83dc32481b55a08671929ed7fa4535331838e54c00ea60b2d20be3080efce",
+    "README.zh-CN.md": "ec517735b35d3bfb075e8ad1e1fc6fc864866c196f93fab47760dfaa8b84c82e",
+    "runtime-from-35.patch": "5aaa23669a2c6f8793d78d52b46001363a5934683258a8718c28124b07b49109",
+    "verify.mjs": "f1d2f1db333eb8eb4bb998ca0941546b049996225e38d98f84a60cf86ee4aa0e"
+  }
+}

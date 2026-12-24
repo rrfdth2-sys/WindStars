@@ -1,0 +1,173 @@
+diff --git a/src/world/p0-bend-window.ts b/src/world/p0-bend-window.ts
+index 5d045cf6dc73db0df60f6a45297a3d61ed405c6c..7312fc2b988b1eb6cca6903a4d0d8b684f5f6ef2 100644
+--- a/src/world/p0-bend-window.ts
++++ b/src/world/p0-bend-window.ts
+@@ -17,4 +17,11 @@ export const forgeBend = Object.freeze(ordinary ? {
+ // and solid layouts if the ordinary-edge prerequisite is not enabled.
+ export const civilEnabled=ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_CIVIL==="1";
+ export const civilCount=3528;
+-export const forgeBendStock = 52211 - (civilEnabled ? 17874-civilCount : 0) - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes;
++// P0-44 is opt-in on the existing private, non-routable civil build.
++export const heads44=civilEnabled && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_HEAD44==="1" &&
++  import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1" &&
++  import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1" &&
++  import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED==="1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++export const headWake44=new WeakMap<object,number>();
++export const forgeBendStock = 52211 - (civilEnabled ? 17874-civilCount : 0) - forgeBend.boxes - forgeBend.bolts + forgeBend.meshes - (heads44 ? 4996-2989 : 0);
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 6c2edffae5358e1903c8a07ede34f8b9e49165dd..65be7110aa6727ce1dd63108fc23c8fdbdf731f8 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -5,7 +5,7 @@ import {t32} from "./p0-clock";
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
+-import {forgeBend,forgeBendStock} from "./p0-bend-window";
++import {forgeBend,forgeBendStock,heads44,headWake44} from "./p0-bend-window";
+ import {dockSweep} from "./dock-sweep";
+ import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+@@ -60,6 +60,7 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+   // sweeps, permanent wakes and native all-solid query tree unchanged.
+   const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
++  let headRuns44=0;
+   for (const h of owned) {
+     const c = world.getCollider(h);
+     if (!c?.isValid() || byHandle.has(h) || c.parent() || c.isSensor() || !c.isEnabled()) return;
+@@ -76,7 +77,9 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+       if(c.shapeType()!==R.ShapeType.Cuboid)return;
+       const p = vec(c.translation()), half = vec(c.halfExtents());
+       if (!finite(p) || !finite(half) || half.some(x => x <= 0)) return;
+-      box = swept(p, p, Math.hypot(...half) + .05);
++      const wake=heads44?headWake44.get(c):undefined;
++      if(wake!==undefined)headRuns44++;
++      box = swept(p, p, Math.max(Math.hypot(...half),wake??0) + .05);
+       if (!box) return;
+       key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
+     }
+@@ -92,6 +95,7 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+     cell.handles.push(h);
+     byHandle.set(h, cell);
+   }
++  if(shared&&heads44&&headRuns44!==748)throw Error("Missing sealed head wake bounds");
+   if (!pins.every(h => byHandle.has(h))) return;
+   const cells = [...grid.values()];
+   // Both original solid end stops and every cell touching a 16 m halo stay
+diff --git a/studio/forge/m02-underground-batch.ts b/studio/forge/m02-underground-batch.ts
+index 86cf7dd0c91f1dcc0edf8bdab47c876bb5a0ecfb..eb1a7b10293980b449368488b7d173caf26023ad 100644
+--- a/studio/forge/m02-underground-batch.ts
++++ b/studio/forge/m02-underground-batch.ts
+@@ -1,6 +1,7 @@
+ import * as T from "three";
+ import {civilRuns} from "./p0-civil-runs";
+-import {civilEnabled,civilCount} from "../../src/world/p0-bend-window";
++import {headRuns} from "./p0-head-runs";
++import {civilEnabled,civilCount,heads44,headWake44} from "../../src/world/p0-bend-window";
+ import {northBend} from "./p0-north-bend";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "../../src/cartography/rail-line";
+@@ -65,6 +66,7 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+  const root=new T.Group();root.name=line.id;scene.add(root);
+  const steel=new Set<number>(),footing=new Set<number>(),roadbed=new Set<number>(),boxes=new Map<number,T.Matrix4[]>();
+  const pilot=northBend(line);
++ const heads=pilot&&heads44?headRuns(line):undefined;
+  const draw=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
+   const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,r,new T.Vector3(...s)));boxes.set(color,list);
+  };
+@@ -73,9 +75,18 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+   draw(p,r,s,color);return c.handle;
+  };
+  mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support"){
+-   if(pilot?.share(p)){draw(p.position,p.rotation,p.size,p.color);return}
++   if(pilot?.share(p)||heads?.collect(p)){draw(p.position,p.rotation,p.size,p.color);return}
+    const c=stamp(p.position,p.rotation,p.size,p.color);if(p.kind==="steel")steel.add(c);
+  }},root);
++ if(heads){
++  const count=heads.finish(({p,q,size},_id,_hand,_row,_first,n,wake)=>{
++   const c=phys.world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
++    .setRotation(q).setTranslation(p.x,p.y,p.z));
++   steel.add(c.handle);
++   if(n>1)headWake44.set(c,wake);
++  });
++  if(count.before!==4996||count.after!==2989)throw Error("Private head roster changed");
++ }
+  pilot?.finish(phys.world,steel);
+  const at=(s:number,x:number,y:number,size:RailVec,color:number)=>{
+    const f=railFrame(lane.at(s));return stamp(f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y),f.q,size,color);
+diff --git a/studio/forge/p0-civil-runs.ts b/studio/forge/p0-civil-runs.ts
+index d55a51de333c52d53307af78ae1b9650c40dcffc..3d814fea44dc3457ac0d8a776b1e0429c478eef1 100644
+--- a/studio/forge/p0-civil-runs.ts
++++ b/studio/forge/p0-civil-runs.ts
+@@ -14,7 +14,7 @@ export const civilKinds=["footing","roadbed","cap","wallLeft","wallRight","roof"
+ // Fit the complete oriented source boxes into one solid in the mid-frame.
+ // Bound excess thickness in both transverse directions. Shorten on curves
+ // instead of bridging the bend or shaving the original walkable surface.
+-function fit(row:Part[],i:number,n:number):Box|undefined {
++export function fit(row:readonly Box[],i:number,n:number):Box|undefined {
+  const a=row[i],b=row[i+n-1];
+  if(n===1)return a;
+  const p=a.p.clone().lerp(b.p,.5),q=a.q.clone().slerp(b.q,.5),inv=q.clone().invert();
+diff --git b/studio/forge/p0-head-runs.ts b/studio/forge/p0-head-runs.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4430543cf46e8abd2eae8b7075d48ba7f75d5041
+--- /dev/null
++++ b/studio/forge/p0-head-runs.ts
+@@ -0,0 +1,56 @@
++// Private sealed alignment only. Collect the original running-surface boxes
++// by edge and rail. Keep both end approaches and each edge/cell seam intact.
++import type {RailPart} from "../../src/cartography/rail-fixed-track";
++import type {RailLine,RailVec} from "../../src/cartography/rail-line";
++import {fit} from "./p0-civil-runs";
++import * as T from "three";
++
++type Box={p:T.Vector3;q:T.Quaternion;size:RailVec};
++type Source=Box & {key:string};
++const cell=(p:T.Vector3)=>p.toArray().map(x=>Math.floor(Math.fround(x)/6)).join(",");
++const radius=(b:Box)=>Math.hypot(...b.size.map(x=>Math.fround(x/2)));
++const center=(b:Box)=>new T.Vector3(...b.p.toArray().map(Math.fround));
++const end=(b:Box,k:number)=>new T.Vector3(k*(b.size[0]/2-.003),0,0).applyQuaternion(b.q).add(b.p);
++export function headRuns(line:RailLine){
++ const lane=line.routes.main;
++ if(line.id!=="m02.forge.recovered.closed-survey"||lane.edges.length!==20||
++   lane!==line.routes.siding||line.switchM!==lane.lengthM||line.gaugeM!==1.06)throw Error("Unpinned head run");
++ const edges=new Map(lane.edges.slice(1,-1).map(e=>[e.id,{n:Math.ceil(e.lengthM/.37),rails:[[],[]] as Source[][],next:0}]));
++ function collect(p:RailPart){
++   if(p.kind!=="steel"||p.color!==0xc1d4d3)return false;
++   const edge=edges.get(p.id);if(!edge)return false;
++   if(p.size[1]!==.032||p.size[2]!==.077)throw Error("Head section changed");
++   const rail=edge.rails[edge.next++%2];
++   rail.push({p:p.position,q:p.rotation,size:p.size,key:cell(p.position)});
++   return true;
++ }
++ function finish(emit:(box:Box,edge:string,hand:number,row:readonly Source[],first:number,n:number,wake:number)=>void){
++   let before=0,after=0;
++   for(const [id,edge] of edges)for(const [hand,row] of edge.rails.entries()){
++     if(row.length!==edge.n)throw Error("Head sequence changed");
++     before+=row.length;
++     // Retain six native spans on both sides of engineering joints.
++     // At high cant a vertical wheel probe can hit a side instead of the top.
++     const low=row.map(b=>Math.abs(new T.Vector3(0,0,1).applyQuaternion(b.q).y)<.14);
++     const interior=(i:number)=>i>=6&&i+6<row.length&&low[i-1]&&low[i]&&low[i+1]&&
++       row[i-1].key===row[i].key&&row[i+1].key===row[i].key;
++     for(let i=0;i<row.length;){
++       let n=1,solid:Box=row[i],wake=0;
++       if(interior(i))while(n<8&&interior(i+n)&&row[i+n].key===row[i].key&&
++          end(row[i+n-1],1).distanceTo(end(row[i+n],-1))<1e-5)n++;
++       for(;n>1;n--){
++         const v=fit(row,i,n);
++         if(!v||v.size[0]>3.2||v.size[1]>.035||v.size[2]>.082||cell(v.p)!==row[i].key)continue;
++         // Bound all original activation spheres in the same 6 m source cell.
++         // Grow only the wake radius, never the solid, for the corner overhang.
++         const r=radius(v),p=center(v);
++         wake=Math.max(r,...row.slice(i,i+n).map(b=>p.distanceTo(center(b))+radius(b)))+.0001;
++         solid=v;break;
++       }
++       emit(solid,id,hand,row,i,n,wake);after++;i+=n;
++     }
++   }
++   return {before,after};
++ }
++ return {collect,finish};
++}
