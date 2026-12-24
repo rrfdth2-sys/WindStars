@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 03:59 P0-46 地下普通枕木支撑审计（北京时间）
+
+- [35066c5](https://github.com/rrfdth2-sys/WindStars/blob/35066c5714a2faceb5d10dce54ac20c431cf3387/checks/p0-local-20261224/46-ties/README.zh-CN.md) 隔离报告与脱敏汇总已回读。Windows 原生 1,488 根普通枕木均支撑角色；过滤单根后胶囊落点中位下降 11.18 cm，1,470 处相邻间隙均真实存在，实心连续代理会填实。HOLD，实际减量 0，Forge 保留 14,467；P0-35/37 不变。新增 FPS、车辆、乘降及 Android NOT RUN；冻结、正式地图、挡架和 NO-GO 保留，未发 APK。停止重复逐件筛查，下一轮查主要渲染及区域更新瓶颈。
+
 ## 2026-12-25 · 03:49 P0-45 平共面轨头筛查（北京时间）
 
 - [9143db8](https://github.com/rrfdth2-sys/WindStars/blob/9143db8d9c514205b276843fd62e92fc4f83ea50/checks/p0-local-20261224/45-flat/README.zh-CN.md) 隔离提交并回读；4,996普通轨头、4,960相邻对无一满足平坦共面同向必要条件。减量0，Forge保14,467，未放宽轮轨判据，HOLD不实施。新车辆、行走、净空、挡架、FPS及Android测试NOT RUN。保P0-35及P0-37原预览、正式地图冻结及NO-GO未改，未发APK。
