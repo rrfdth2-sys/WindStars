@@ -8,7 +8,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { compileFunction } from 'node:vm';
 
-const [root, web, disk, flora, seedFile] = process.argv.slice(2).map((x) => resolve(x));
+const [root, web, disk, flora, seedFile] = process.argv.slice(2, 7).map((x) => resolve(x));
+const mode = process.argv[7] ?? 'yard';
+assert(['yard', 'field'].includes(mode) && process.argv.length <= 8, 'unknown world lane');
+const field = mode === 'field';
 assert(seedFile, 'usage: node yard.mjs <R8-source> <R8-web> <districts.json> <flora.json> <synthetic fixture>');
 const req = createRequire(join(root, 'package.json'));
 const here = (p) => read(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
@@ -39,11 +42,12 @@ const main = read(join(root, 'src/main.ts'), 'utf8');
 const source = here('host.ts'),
   transform = req('esbuild').transformSync;
 const report = {
-  scope:
-    'L1 R8 native, original rail owners and stationary yard; simulated DOM. No browser, GPU, audio, screen, device or real saves.',
+  scope: field
+    ? 'Native R8 world, original districts and rail, real scenery camera clearance, simulated controls, memory saves. No GPU/device/browser.'
+    : 'L1 R8 native, original rail owners and stationary yard; simulated DOM. No browser, GPU, audio, screen, device or real saves.',
   state: 'HOLD',
   main: sha(main),
-  test: sha(here('yard.mjs') + source),
+  test: sha(here('yard.mjs') + source + (field ? here('field.mjs') : '')),
   inputs: expected,
   events: [],
   ticks: 0,
@@ -234,9 +238,14 @@ function segment(text, start, end) {
   return text.slice(i, j);
 }
 function connect(deps) {
+  const base = field ? source
+    .replace(segment(source, 'const world = { inside:', '    input = () => ({ checked: false });'),
+      () => 'const world = activeWorld, lod = activeLod,\n')
+    .replace('new T.PerspectiveCamera(53, 16 / 9, 0.1, 500)', () =>
+      segment(main, 'new T.PerspectiveCamera(', ',\n    scene = new T.Scene();')) : source;
   const body = (
     segment(source, 'const checkPose =', 'function trainKeys(') +
-    segment(source, 'function controls(game, rail)', 'function fixture(')
+    segment(base, 'function controls(game, rail)', 'function fixture(')
   )
     .replace('/* PHOTO */', () => segment(main, 'function photo()', '  const guides ='))
     .replace(
@@ -355,6 +364,8 @@ try {
     allowedStep,
     LEGACY_EDGE,
     androidPreviewScope: undefined,
+    activeWorld: world,
+    activeLod: lod,
   });
   const canvas = new Element();
   let io,
@@ -455,6 +466,12 @@ try {
   };
   tick(22);
   assert(status().grounded && phys.grounded && !game.air);
+  if (field) {
+    const { runField } = await import('./field.mjs');
+    const { ground } = await mod('land');
+    await runField({ io, tick, game, hero, phys, rail, report, note, V, T, step, ground,
+      localStorage, old, copy, copyPrefix, origin, prepareV2Copy, world, initial, round, horizontal, status });
+  } else {
   const fixedPassenger = status().passenger,
     cart = status().mine.id;
   assert(status().recovery.landing?.dry);
@@ -573,6 +590,7 @@ try {
     publicRoute: false,
   });
   report.state = 'PASS_NATIVE_YARD';
+  }
 } catch (e) {
   console.error(e.stack?.slice(0, 1200));
   report.error = String(e.message).replaceAll(root, '<source>').slice(0, 220);
