@@ -1,0 +1,78 @@
+{
+  "stage": "P0-39",
+  "decision": "HOLD",
+  "scope": "Isolated native CPU measurements, not FPS. First and last are independent restores of the same unchanged yard. No game runtime patch.",
+  "nearestRank": true,
+  "rows": [
+    {
+      "mode": "original",
+      "p50ms": 1.7159,
+      "p95ms": 2.4416,
+      "meanMs": 1.8253,
+      "moving": 852,
+      "changedPose": 0,
+      "maxComponentDelta": 0,
+      "maxLinearSpeed": 0.005662223432140959,
+      "maxAngularSpeed": 0.000001711989216544706
+    },
+    {
+      "mode": "velocity",
+      "p50ms": 1.2871,
+      "p95ms": 1.7456,
+      "meanMs": 1.3698,
+      "moving": 0,
+      "changedPose": 76,
+      "maxComponentDelta": 5.960464477539063e-8,
+      "maxLinearSpeed": 0,
+      "maxAngularSpeed": 0
+    },
+    {
+      "mode": "confirm",
+      "p50ms": 1.2653,
+      "p95ms": 1.7515,
+      "meanMs": 1.348,
+      "moving": 852,
+      "changedPose": 0,
+      "maxComponentDelta": 0,
+      "maxLinearSpeed": 0.005662223432140959,
+      "maxAngularSpeed": 0.000001711989216544706
+    }
+  ],
+  "gainAgainstFirst": 0.4288,
+  "gainAgainstRecheck": -0.0218,
+  "baselineDelta": 0.4506,
+  "walks": [
+    {
+      "name": "35-water B",
+      "frames": 69,
+      "steps": 414,
+      "simulationMs": 66.729,
+      "nativeStepMsPerFrame": 40.1667,
+      "warmMs": 5.7942,
+      "maskMs": 1.4333,
+      "treeMs": 1.0362,
+      "kinematicWritesPerStep": 7,
+      "queriesPerStep": 337.8213,
+      "nativePercentOfSimulation": 60.1937
+    },
+    {
+      "name": "38-draw A",
+      "frames": 66,
+      "steps": 396,
+      "simulationMs": 70.9667,
+      "nativeStepMsPerFrame": 42.7652,
+      "warmMs": 5.9864,
+      "maskMs": 1.5803,
+      "treeMs": 1.1742,
+      "kinematicWritesPerStep": 7,
+      "queriesPerStep": 337.6616,
+      "nativePercentOfSimulation": 60.2609
+    }
+  ],
+  "notRun": [
+    "new full-world FPS or image A/B",
+    "new player, rider and interlock regression",
+    "real saves",
+    "Android"
+  ]
+}

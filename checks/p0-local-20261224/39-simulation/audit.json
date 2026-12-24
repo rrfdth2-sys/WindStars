@@ -1,0 +1,224 @@
+{
+  "stage": "P0-39",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "parent": "a12078d24c8dcf4f10a212395bd40d7fbad86d9d",
+  "previewSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "sourceCount": 882,
+  "sourceSHA256": "b49d548bdfd9412e86d9b42b67b2f3cb6672dbdf4637cb975329e2dc6c3c687a",
+  "runtimeChanged": false,
+  "web": {
+    "files": 103,
+    "bytes": 28169022,
+    "sha256": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897"
+  },
+  "sha256": {
+    "33-fixed/web-query-tide.json": "f1343a0ab33e2bdc6fc00e9df5738eb038be7cf13a9ab821b0b8c5e1d17f17f9",
+    "35-water/summary.json": "717cc239742bf5436301cf12fe57029e894737aefdd34186275655f632045c8c",
+    "35-water/web-opt-meadow.json": "c78f6c9110ce257ffcda3b5a4112845fc29e74c5931e464de93d4d5da0550144",
+    "38-draw/summary.json": "5be0308341c23fdf525a1362702d0164cd6e3470297157321410c961dab50d7e",
+    "38-draw/web-query-meadow.json": "3c679c27cdc726614fbd066d9c477fc962a8bee104b76791350e4fc052fcca2b"
+  },
+  "shadow33": {
+    "inventory": {
+      "movable": 1414,
+      "kinematic": 1396,
+      "kinematicStill": 345,
+      "sleeping": 18,
+      "dynamic": 18,
+      "activeIsland": 0
+    },
+    "tagged": 1182,
+    "quiet": 330,
+    "meaning": "Earlier post-exit diagnostic, not the current bench."
+  },
+  "history": [
+    {
+      "name": "35-water B",
+      "web": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "mode": "opt",
+      "sum": {
+        "step": 414,
+        "native": 2771.5,
+        "mask": 98.9,
+        "tree": 71.5,
+        "builds": 9,
+        "warm": 399.8,
+        "control": 45,
+        "motion": 3519.3,
+        "stream": 28.8,
+        "kinematic": 2.4,
+        "writes": 2898,
+        "sim": 4604.3,
+        "render": 3699,
+        "frame": 8562.8,
+        "frames": 69,
+        "queries": 139858,
+        "controllerCalls": 414,
+        "demand": 0,
+        "contact": 0,
+        "foot": 0,
+        "free": 0,
+        "other": 0,
+        "player": 0,
+        "unbounded": 0,
+        "contactCalls": 0,
+        "footCalls": 0,
+        "freeCalls": 0,
+        "hitTime": 0
+      },
+      "finalSessionCounters": {
+        "solver": {
+          "indexed": 9580,
+          "mesh": 6668,
+          "shallow": 2912,
+          "tiles": 2577,
+          "activated": 3387,
+          "invalidated": 0,
+          "steps": 1308,
+          "bypass": 0,
+          "masked": 6193,
+          "peak": 6193,
+          "restored": 1308,
+          "scans": 1850926,
+          "visits": 28966,
+          "remaining": 6193,
+          "unvisited": 2257
+        },
+        "cells": {
+          "total": 14467,
+          "cells": 529,
+          "active": 2395,
+          "pinned": 2135,
+          "live": 36,
+          "steps": 1308,
+          "queries": 443835,
+          "controllers": 1308,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 305670,
+          "nearby": 8,
+          "predicted": 0,
+          "fullIndexes": 28,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 1308,
+          "deferred": 1288,
+          "stepBuilds": 20,
+          "explicit": 7,
+          "demand": 0,
+          "reads": 436984,
+          "maxChanges": 13,
+          "maxCells": 8,
+          "maxAge": 59,
+          "interior": 0,
+          "why": {
+            "periodic": 20
+          },
+          "age": 10
+        }
+      }
+    },
+    {
+      "name": "38-draw A",
+      "web": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897",
+      "mode": "query",
+      "sum": {
+        "step": 396,
+        "native": 2822.5,
+        "mask": 104.3,
+        "tree": 77.5,
+        "builds": 9,
+        "warm": 395.1,
+        "control": 43,
+        "motion": 3563.1,
+        "stream": 31,
+        "kinematic": 2.3,
+        "writes": 2772,
+        "sim": 4683.8,
+        "render": 3650.6,
+        "frame": 8602.6,
+        "frames": 66,
+        "queries": 133714,
+        "controllerCalls": 396,
+        "demand": 0,
+        "contact": 0,
+        "foot": 0,
+        "free": 0,
+        "other": 0,
+        "player": 0,
+        "unbounded": 0,
+        "contactCalls": 0,
+        "footCalls": 0,
+        "freeCalls": 0,
+        "hitTime": 0
+      },
+      "finalSessionCounters": {
+        "solver": {
+          "indexed": 9580,
+          "mesh": 6668,
+          "shallow": 2912,
+          "tiles": 2577,
+          "activated": 3387,
+          "invalidated": 0,
+          "steps": 1235,
+          "bypass": 0,
+          "masked": 6193,
+          "peak": 6193,
+          "restored": 1235,
+          "scans": 1747704,
+          "visits": 28832,
+          "remaining": 6193,
+          "unvisited": 2282
+        },
+        "cells": {
+          "total": 14467,
+          "cells": 529,
+          "active": 2395,
+          "pinned": 2135,
+          "live": 36,
+          "steps": 1235,
+          "queries": 419015,
+          "controllers": 1235,
+          "changes": 0,
+          "updates": 0,
+          "fallback": "",
+          "last": "armed",
+          "scans": 288734,
+          "nearby": 8,
+          "predicted": 0,
+          "fullIndexes": 27,
+          "buffers": [
+            true,
+            true
+          ]
+        },
+        "local": {
+          "steps": 1235,
+          "deferred": 1216,
+          "stepBuilds": 19,
+          "explicit": 7,
+          "demand": 0,
+          "reads": 412660,
+          "maxChanges": 13,
+          "maxCells": 8,
+          "maxAge": 59,
+          "interior": 0,
+          "why": {
+            "periodic": 19
+          },
+          "age": 23
+        }
+      }
+    }
+  ],
+  "files": {
+    "p0-39-park.mjs": "0179bc09752454f0a8c5e7abc122964de2986fe2a7279e3043477b924f0cfb6a",
+    "diagnosis.json": "7509cc0765d39b1a6c6dbfe9243d63e01a80da1865356d257e578bb0772c5ade"
+  }
+}
