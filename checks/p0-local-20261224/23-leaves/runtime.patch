@@ -1,0 +1,115 @@
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+index 9d7cc6983c9765ec2acbc4210072f8670d164fea..ab9e6f6c17e9ed64cbfb159f49127b07478161d4 100644
+--- a/src/world/dock-sweep.ts
++++ b/src/world/dock-sweep.ts
+@@ -10,7 +10,7 @@ export function markSteel(rows:readonly {body:R.RigidBody}[]) {
+ }
+ 
+ type Band={radius:number;count:number};
+-type Entry={body:R.RigidBody;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
++type Entry={body:R.RigidBody;leaf?:R.Collider;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
+ 
+ // Call only after the full initial sweep. Both sets of areas wake
+ // monotonically. Rapier can report a nonzero velocity even when the
+@@ -24,6 +24,13 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     "rbSetBodyType","rbSetEnabled","rbSleep","remove"];
+   if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!=="function"||Object.hasOwn(raw,n)))return;
+   const parked=new Map<number,Entry>();
++  // Only uncommanded, body-centred S43 boxes can skip a post-step pose
++  // comparison. A separate collider edit also ends this privilege.
++  const colliders:Record<string,any>=w.colliders.raw;
++  const edits=["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent"];
++  const still=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&Object.isExtensible(colliders)&&
++    edits.every(n=>typeof colliders[n]==="function"&&!Object.hasOwn(colliders,n))
++    ? new Map<number,R.Collider>():undefined;
+   const dt=w.timestep;
+   w.forEachRigidBody(body=>{
+     if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
+@@ -33,7 +40,16 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     const {x,y,z}=body.translation(),n=body.nextTranslation(),v=body.linvel();
+     const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
+     if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
+-    parked.set(body.handle,{body,bound,radius:bound.radius,reach,x,y,z});
++    const entry:Entry={body,bound,radius:bound.radius,reach,x,y,z};
++    parked.set(body.handle,entry);
++    if(still){
++      const c=body.collider(0),p=c.translation(),q=c.rotation(),a=body.rotation(),b=body.nextRotation();
++      if(c.parent()!==body||!c.isEnabled()||c.isSensor()||c.shapeType()!==R.ShapeType.Cuboid||
++        p.x!==x||p.y!==y||p.z!==z||!Number.isFinite(q.x+q.y+q.z+q.w)||
++        [a,b].some(t=>q.x!==t.x||q.y!==t.y||q.z!==t.z||q.w!==t.w))return;
++      entry.leaf=c;
++      still.set(c.handle,c);
++    }
+   });
+   if(!parked.size)return;
+   const stats={initial:parked.size,reused:0,revoked:0,expanded:0,confirmed:0};
+@@ -42,10 +58,19 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+   for(const name of names){
+     const original=raw[name];
+     raw[name]=function(...args:any[]){
++      const leaf=still&&parked.get(args[0])?.leaf;
++      if(leaf)still!.delete(leaf.handle);
+       if(parked.delete(args[0]))stats.revoked++;
+       return original.apply(this,args);
+     };
+   }
++  if(still)for(const name of edits){
++    const original=colliders[name];
++    colliders[name]=function(...args:any[]){
++      still.delete(args[0]);
++      return original.apply(this,args);
++    };
++  }
+   Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
+   const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
+     const row=parked.get(b.handle);
+@@ -69,5 +94,5 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     row.reach=r;
+     stats.confirmed++;
+   }
+-  return Object.assign(reuse,{confirmed});
++  return Object.assign(reuse,{confirmed,still});
+ }
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 89a5e6c1d13df2c6eca8169f0dba5089743c73b8..c6ddd23531c3884dbbf131e1f47f95314a8da279 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -17,7 +17,8 @@ type Host = Record<string, any>;
+ 
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+-    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions) {
++    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions,
++    still?:ReadonlyMap<number,R.Collider>) {
+   const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
+   const rebuild = qp.update, solve = pp.step;
+   const cset = w.colliders.raw, bset = w.bodies.raw;
+@@ -45,8 +46,14 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   function poses(save:boolean) {
+     grid.clear();
+     let changes=0;
++    // Full snapshots always inspect every collider. A changed registration,
++    // a command or an offset edit restores the original comparison.
++    const quiet=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&!save&&
++      w.bodies.raw===bset&&w.colliders.raw===cset?still:undefined;
+     for(let i=0;i<moving.length;i++){
+-      const {c,radius}=moving[i], j=i*7, p=c.translation(), q=c.rotation();
++      const {c,radius}=moving[i];
++      if(quiet?.get(c.handle)===c)continue;
++      const j=i*7, p=c.translation(), q=c.rotation();
+       if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return false;
+       if(save){
+         old[j]=p.x;old[j+1]=p.y;old[j+2]=p.z;
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 8df794356381f1955dc4e8cb84f99293e2fc707f..d0fe1bbaa4fa40342505940ecc38968231861756 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -325,7 +325,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions);
++      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions,reuse?.still);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});

@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "reference": "358a0fd07f2583ece4702bc5ed0ea66b6b4051c2082c31175ba8bd4c3aaaecf9",
+  "source": "5d7f9c452eb8946a99f7df07f919f4ecc23d7cb0e04b3a57c862a222564d8ee7",
+  "measured": {
+    "dock": true,
+    "calls": 968,
+    "version": "0.17.3",
+    "stock": 3,
+    "bodies": 858,
+    "colliders": 55392,
+    "motion": {
+      "total": 852,
+      "initial": {
+        "initial": 852,
+        "reused": 5112,
+        "revoked": 0,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 852
+      },
+      "raw": {
+        "initial": 852,
+        "reused": 47712,
+        "revoked": 427,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 425
+      },
+      "phases": [
+        "unlock",
+        "move",
+        "lock",
+        "dock",
+        "unlock",
+        "move",
+        "lock",
+        "dock"
+      ],
+      "log": [
+        {
+          "side": "store",
+          "n": 50,
+          "seen": {
+            "valid": true,
+            "moving": false,
+            "set": "store",
+            "blade": "store",
+            "pin": "store",
+            "runningHeadProved": true,
+            "occupied": [],
+            "stage": "dock"
+          }
+        },
+        {
+          "side": "through",
+          "n": 50,
+          "seen": {
+            "valid": true,
+            "moving": false,
+            "set": "through",
+            "blade": "through",
+            "pin": "through",
+            "runningHeadProved": true,
+            "occupied": [],
+            "stage": "dock"
+          }
+        }
+      ],
+      "sha256": "d76fbfd957d2e49d1b65ccbd3cd26b89a5a34875bea412befad59aa4968c4cc8",
+      "steps": 107,
+      "scans": 44527,
+      "after": {
+        "initial": 852,
+        "reused": 48137,
+        "revoked": 427,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 425
+      }
+    },
+    "blockedRequests": 4,
+    "events": 26,
+    "eventsSHA256": "d820b1af821d57b9307a3123ff5b4ed3c8382407b271d92dd5f1a6bc7d09f865",
+    "buffers": [
+      true,
+      true
+    ]
+  },
+  "guards": {
+    "before": 425,
+    "after": 417,
+    "revoked": [
+      "offset",
+      "relative rotation",
+      "direct",
+      "raw rotation",
+      "target rotation",
+      "target position",
+      "body type",
+      "body disabled"
+    ],
+    "checked": 7666
+  }
+}

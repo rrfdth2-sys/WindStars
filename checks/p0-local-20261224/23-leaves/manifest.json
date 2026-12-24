@@ -1,0 +1,61 @@
+{
+  "stage": "23-leaves",
+  "repository": "rrfdth2-sys/WindStars",
+  "parent": "04ef570b1cf4580e05ffd59bcd45d3540d4f70cc",
+  "tree": "d731af7fb19a09455b9e267c10667b9065b8db1a",
+  "base": "Independent P0 22-dock after images, not the combined core or the Windows draft",
+  "flag": "VITE_WS_PRIVATE_P0_DOCK_LEAVES=1",
+  "default": "OFF",
+  "source": {
+    "src/world/dock-sweep.ts": {
+      "before": "9db62d4e9e076111b911015c7280545610516a13db4f1f12c80030ce541d3530",
+      "after": "2c70a9a649713242d225c8197df75fa9236c752b4e17513e2bbd8d7a21d98d52"
+    },
+    "src/world/local-index.ts": {
+      "before": "e9d0d1f3134ad225fafd5b4723e75e52dfffe0a11d91b8bfcb9ac16eb2760cb5",
+      "after": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "dc76face664df988fa082561a61c63d398023e1fd0fbe29d17524bedd69dbada",
+      "after": "6780bdc19a95f939ea46fb146b85d645c4cca4bc6fcf8a5b85fb5cc96c970fa7"
+    },
+    "tests/p0-leaf-proof.mjs": {
+      "before": null,
+      "after": "4e3617463e5309eef4375de3e2de86cd2cd5a42d86cc552c702623002fd3b190"
+    },
+    "tests/p0-leaf-native.mjs": {
+      "before": null,
+      "after": "1ed876adf608cd3561b9309e10ea15e9efa313e7cbe1ee884f184ce633fede10"
+    },
+    "tests/p0-leaf-run.mjs": {
+      "before": null,
+      "after": "ffe7b9023764a0c1fbd531ceda97d3c8b75617d57db07be58cd0c85dce251234"
+    }
+  },
+  "unchanged": {
+    "src/world/solver-regions.ts": "4cf65f8ea2d4732e2a352690c5e10e4eedda6dd728d8fe31676e14ab56842ccc",
+    "src/physics.ts": "cde4c5373701f1b5cd08d533a27417f99981dc4f812c822c04c2cca16837cc27",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/main.ts": "39e218c2fc3d2765792368684e21e4ddc594139e91f395c163e19145132c4a86",
+    "tests/p0-memo-native.mjs": "e5c9d385ad631dddab5513a245eb721d5a2c6c8bf1bf0c227c032b6159a9a20b",
+    "tests/p0-dock-native.mjs": "d4704266e19727d6713e4004c3a1bf33f76a21095662605e104438dfb81770e8",
+    "tests/p0-dock-audit.mjs": "864cccd3332d1db687c85025a4646f3e64cad1431ce64e99da638082f13159a8",
+    "tests/p0-dock-cloud.mjs": "f677af273f3655145085f02e030a2b045ca856770542c3474b3f77110b2fec5c",
+    "tests/p0-dock-web.mjs": "81cee8c1eaacfc04ace582eeb49f84171da4c17f98978ee8f65d2b04fd186f23"
+  },
+  "patches": {
+    "runtime.patch": {
+      "files": 3,
+      "sha256": "d093b0c02cee4943b9e63f4ddb45482d3c45a3395e75673aa5d453aaaaa31c0f",
+      "bytes": 6230,
+      "roundtrip": "PASS"
+    },
+    "changes.patch": {
+      "files": 6,
+      "sha256": "e2b453643443a26fb363dc94789214b2cedb47fe3f9360d083b0fec265e70e94",
+      "bytes": 17778,
+      "roundtrip": "PASS"
+    }
+  },
+  "patchSHA256": "e2b453643443a26fb363dc94789214b2cedb47fe3f9360d083b0fec265e70e94"
+}

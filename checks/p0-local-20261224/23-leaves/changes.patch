@@ -1,0 +1,307 @@
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+index 9d7cc6983c9765ec2acbc4210072f8670d164fea..ab9e6f6c17e9ed64cbfb159f49127b07478161d4 100644
+--- a/src/world/dock-sweep.ts
++++ b/src/world/dock-sweep.ts
+@@ -10,7 +10,7 @@ export function markSteel(rows:readonly {body:R.RigidBody}[]) {
+ }
+ 
+ type Band={radius:number;count:number};
+-type Entry={body:R.RigidBody;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
++type Entry={body:R.RigidBody;leaf?:R.Collider;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
+ 
+ // Call only after the full initial sweep. Both sets of areas wake
+ // monotonically. Rapier can report a nonzero velocity even when the
+@@ -24,6 +24,13 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     "rbSetBodyType","rbSetEnabled","rbSleep","remove"];
+   if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!=="function"||Object.hasOwn(raw,n)))return;
+   const parked=new Map<number,Entry>();
++  // Only uncommanded, body-centred S43 boxes can skip a post-step pose
++  // comparison. A separate collider edit also ends this privilege.
++  const colliders:Record<string,any>=w.colliders.raw;
++  const edits=["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent"];
++  const still=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&Object.isExtensible(colliders)&&
++    edits.every(n=>typeof colliders[n]==="function"&&!Object.hasOwn(colliders,n))
++    ? new Map<number,R.Collider>():undefined;
+   const dt=w.timestep;
+   w.forEachRigidBody(body=>{
+     if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
+@@ -33,7 +40,16 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     const {x,y,z}=body.translation(),n=body.nextTranslation(),v=body.linvel();
+     const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
+     if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
+-    parked.set(body.handle,{body,bound,radius:bound.radius,reach,x,y,z});
++    const entry:Entry={body,bound,radius:bound.radius,reach,x,y,z};
++    parked.set(body.handle,entry);
++    if(still){
++      const c=body.collider(0),p=c.translation(),q=c.rotation(),a=body.rotation(),b=body.nextRotation();
++      if(c.parent()!==body||!c.isEnabled()||c.isSensor()||c.shapeType()!==R.ShapeType.Cuboid||
++        p.x!==x||p.y!==y||p.z!==z||!Number.isFinite(q.x+q.y+q.z+q.w)||
++        [a,b].some(t=>q.x!==t.x||q.y!==t.y||q.z!==t.z||q.w!==t.w))return;
++      entry.leaf=c;
++      still.set(c.handle,c);
++    }
+   });
+   if(!parked.size)return;
+   const stats={initial:parked.size,reused:0,revoked:0,expanded:0,confirmed:0};
+@@ -42,10 +58,19 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+   for(const name of names){
+     const original=raw[name];
+     raw[name]=function(...args:any[]){
++      const leaf=still&&parked.get(args[0])?.leaf;
++      if(leaf)still!.delete(leaf.handle);
+       if(parked.delete(args[0]))stats.revoked++;
+       return original.apply(this,args);
+     };
+   }
++  if(still)for(const name of edits){
++    const original=colliders[name];
++    colliders[name]=function(...args:any[]){
++      still.delete(args[0]);
++      return original.apply(this,args);
++    };
++  }
+   Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
+   const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
+     const row=parked.get(b.handle);
+@@ -69,5 +94,5 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     row.reach=r;
+     stats.confirmed++;
+   }
+-  return Object.assign(reuse,{confirmed});
++  return Object.assign(reuse,{confirmed,still});
+ }
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 89a5e6c1d13df2c6eca8169f0dba5089743c73b8..c6ddd23531c3884dbbf131e1f47f95314a8da279 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -17,7 +17,8 @@ type Host = Record<string, any>;
+ 
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+-    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions) {
++    envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions,
++    still?:ReadonlyMap<number,R.Collider>) {
+   const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
+   const rebuild = qp.update, solve = pp.step;
+   const cset = w.colliders.raw, bset = w.bodies.raw;
+@@ -45,8 +46,14 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+   function poses(save:boolean) {
+     grid.clear();
+     let changes=0;
++    // Full snapshots always inspect every collider. A changed registration,
++    // a command or an offset edit restores the original comparison.
++    const quiet=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&!save&&
++      w.bodies.raw===bset&&w.colliders.raw===cset?still:undefined;
+     for(let i=0;i<moving.length;i++){
+-      const {c,radius}=moving[i], j=i*7, p=c.translation(), q=c.rotation();
++      const {c,radius}=moving[i];
++      if(quiet?.get(c.handle)===c)continue;
++      const j=i*7, p=c.translation(), q=c.rotation();
+       if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return false;
+       if(save){
+         old[j]=p.x;old[j+1]=p.y;old[j+2]=p.z;
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 8df794356381f1955dc4e8cb84f99293e2fc707f..d0fe1bbaa4fa40342505940ecc38968231861756 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -325,7 +325,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions);
++      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions,reuse?.still);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+diff --git a/tests/p0-leaf-native.mjs b/tests/p0-leaf-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b6314d3aa31254c4daae96b896ba1d7abc9199e3
+--- /dev/null
++++ b/tests/p0-leaf-native.mjs
+@@ -0,0 +1,71 @@
++// Reuse the pinned P0-22 fixture and its already measured ON result.
++// Only the new candidate runs. Extra writes follow all original assertions.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++import {spawnSync} from "node:child_process";
++const hash=b=>createHash("sha256").update(b).digest("hex");
++const seed=fs.readFileSync("tests/p0-dock-native.mjs","utf8");
++assert.equal(hash(seed),"d4704266e19727d6713e4004c3a1bf33f76a21095662605e104438dfb81770e8");
++const raw=fs.readFileSync("checks/p0/22-dock/native.json");
++assert.equal(createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),"9790841c849750adbff732401947c56cdc8b9872");
++const ref=JSON.parse(raw).sides[1];
++function transform(s,id){
++ if(!id.endsWith("/src/world/local-index.ts"))return;
++ const before="if(quiet?.get(c.handle)===c)continue;";
++ const after="if(quiet?.get(c.handle)===c){globalThis.check23(old,c,i);continue;}";
++ if(!s.includes(before))throw Error("probe mismatch");
++ return s.replace(before,after).replace("if (!poses(true)) return;","globalThis.still23=still; if (!poses(true)) return;");
++}
++function setup(){
++ globalThis.checks23=0;
++ globalThis.check23=(old,c,i)=>{
++   const p=c.translation(),q=c.rotation();
++   for(const [k,x] of [p.x,p.y,p.z,q.x,q.y,q.z,q.w].entries())if(old[i*7+k]!==x)throw Error("moved leaf");
++   globalThis.checks23++;
++ };
++}
++function guards(){
++  const still=globalThis.still23,rows=rig.points.east.rows;
++  assert.equal(still.size,425);assert(!still.has(rows[0].c.handle));
++  assert(rig.points.west.rows.every(r=>!still.has(r.c.handle)));
++  const before=still.size,revoked=[];
++  const edits=[
++    ["offset",({c})=>c.setTranslationWrtParent({x:.001,y:0,z:0})],
++    ["relative rotation",({c})=>c.setRotationWrtParent({x:0,y:.001,z:0,w:1})],
++    ["direct",({c})=>c.setTranslation(c.translation())],
++    ["raw rotation",({c})=>{const q=c.rotation();w.colliders.raw.coSetRotation(c.handle,q.x,q.y,q.z,q.w)}],
++    ["target rotation",({body})=>body.setNextKinematicRotation(body.rotation())],
++    ["target position",({body})=>body.setNextKinematicTranslation(body.translation())],
++    ["body type",({body})=>body.setBodyType(R.RigidBodyType.Dynamic,true)],
++    ["body disabled",({body})=>body.setEnabled(false)]
++  ];
++  let i=1;
++  for(const [name,act] of edits){
++    const row=rows[i++];assert.equal(still.get(row.c.handle),row.c);
++    act(row);
++    assert(!still.has(row.c.handle),name);revoked.push(name);
++  }
++  assert.equal(still.size,before-edits.length);
++  assert(globalThis.checks23>1000);
++  return {before,after:still.size,revoked,checked:globalThis.checks23};
++}
++const suffix=String.raw`
++edit('    define:{','    define:{"import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES":\'"1"\',');
++edit('    plugins:base16?[{','    plugins:base16?[{transform:'+transform.toString()+',');
++edit('    w.free();return result;', '    result.guards=('+guards.toString()+')();w.free();return result;');
++edit('    const R=(await v.ssrLoadModule(es)).default;', '    ('+setup.toString()+')();const R=(await v.ssrLoadModule(es)).default;');
++`;
++const code=seed.slice(0,seed.indexOf("const p=spawnSync"))+suffix+
++ "src=src.slice(0,src.indexOf('const a=await run(false)'))+'console.log(JSON.stringify(await run(true)));';console.log(JSON.stringify(src));";
++const pre=spawnSync(process.execPath,["--input-type=module","-"],{input:"const transform="+transform.toString()+",setup="+setup.toString()+",guards="+guards.toString()+";\n"+code,encoding:"utf8"});
++if(pre.status)throw Error(pre.stderr.slice(-800));
++const src=JSON.parse(pre.stdout),child=spawnSync(process.execPath,["--input-type=module","-"],{input:src,encoding:"utf8"});
++if(child.status)throw Error(child.stderr.slice(-1100));
++const x=JSON.parse(child.stdout);
++const measured={dock:x.dock,calls:x.calls,version:x.version,stock:x.stock,bodies:x.bodies,colliders:x.colliders,
++  motion:x.motion,blockedRequests:x.blockedRequests,events:x.events.length,eventsSHA256:hash(JSON.stringify(x.events)),buffers:x.link.after.buffers};
++assert.deepEqual(measured,ref);
++const out={status:"PASS",reference:hash(raw),source:hash(src),measured,guards:x.guards};
++fs.writeFileSync("checks/p0/23-native.json",JSON.stringify(out,null,2)+"\n",{flag:"wx"});
++console.log(out.status,out.guards,measured.events,measured.motion.steps);
+diff --git a/tests/p0-leaf-proof.mjs b/tests/p0-leaf-proof.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..730529540c23bbc4e27bf267ceeec814f64cde0d
+--- /dev/null
++++ b/tests/p0-leaf-proof.mjs
+@@ -0,0 +1,36 @@
++// Verify the specific parked S43 colliders on the existing native rig before enabling the candidate.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++const fixture=fs.readFileSync("tests/p0-memo-native.mjs","utf8");
++assert.equal(createHash("sha256").update(fixture).digest("hex"),"e5c9d385ad631dddab5513a245eb721d5a2c6c8bf1bf0c227c032b6159a9a20b");
++const code=fixture.slice(0,fixture.indexOf("    let armed,parked;"))
++ .replace('import {p0Audit} from "./p0-audit-plugin.mjs";','')
++ .replace("const base16=process.argv[2]===\"base16\";","const base16=true;")
++ .replace("load=p0Audit().load","load=()=>null");
++function inspect(){
++ const rows=[...rig.points.west.rows,...rig.points.east.rows],series=[];
++ const vec=p=>[p.x,p.y,p.z,...("w" in p?[p.w]:[])],same=(p,q)=>p.every((x,i)=>x===q[i]);
++ const pose=c=>[...vec(c.translation()),...vec(c.rotation())];
++ const from=rows.map(r=>pose(r.c));
++ for(let n=0;n<=6;n++){
++   let current=0,target=0,single=0,moved=0;
++   for(let i=0;i<rows.length;i++){
++     const {body,c}=rows[i],now=pose(c);
++     if(same(pose(body),now))current++;
++     if(same([...vec(body.nextTranslation()),...vec(body.nextRotation())],now))target++;
++     if(c.parent()===body&&body.numColliders()===1&&body.collider(0)===c&&body.bodyType()===R.RigidBodyType.KinematicPositionBased)single++;
++     if(!same(from[i],now))moved++;
++   }
++   series.push({n,current,target,single,moved});
++   if(n<6){rig.prepareFixed(1/60);w.step()}
++ }
++ assert.equal(rows.length,852);
++ console.log(JSON.stringify({version:R.version(),count:rows.length,series}));
++}
++const src=code+"("+inspect.toString()+")();\n  }finally{await v.close()}\n}\nawait run(true);";
++const {spawnSync}=await import("node:child_process");
++const p=spawnSync(process.execPath,["--input-type=module","-"],{input:src,encoding:"utf8"});
++if(p.status)throw Error(p.stderr.slice(-900));
++const out=JSON.parse(p.stdout);
++fs.writeFileSync("checks/p0/23-proof.json",JSON.stringify(out,null,2)+"\n",{flag:"wx"});console.log(out);
+\ No newline at end of file
+diff --git a/tests/p0-leaf-run.mjs b/tests/p0-leaf-run.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6111424b62d33fcd8c10b14394f9611bb505d36
+--- /dev/null
++++ b/tests/p0-leaf-run.mjs
+@@ -0,0 +1,66 @@
++// One short serial A/B. This adapts only the pinned diagnostic scripts.
++// Both enter the same full game. No clock changes or pose writes.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {spawnSync} from "node:child_process";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++function load(type,hash){
++ const t=fs.readFileSync("tests/p0-dock-"+type+".mjs","utf8");
++ assert.equal(sha(t),hash);return t;
++}
++function edit(s,a,b){assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b)}
++function instrument(s){
++ const edit=(a,b)=>{if(s.split(a).length!==2)throw Error(a);s=s.replace(a,()=>b)};
++ edit("  function poses(save:boolean) {",`
++  let fetchCount=0,skips=0;
++  function poses(save:boolean){
++    fetchCount=skips=0;
++    const t=performance.now(),ok=probe(save),ms=performance.now()-t;
++    // Independent full-precision witness reads are outside the interval.
++    let verified=0;
++    if(skips){
++      for(let i=0;i<moving.length;i++){
++        const c=moving[i].c;
++        if(still?.get(c.handle)!==c)continue;
++        const p=c.translation(),q=c.rotation(),j=i*7;
++        if(old[j]!==p.x||old[j+1]!==p.y||old[j+2]!==p.z||
++            old[j+3]!==q.x||old[j+4]!==q.y||old[j+5]!==q.z||old[j+6]!==q.w)
++          throw Error("P0-23 stale query leaf at "+stats.steps+" "+i);
++        verified++;
++      }
++    }
++    globalThis.__p21?.pose([stats.steps,+save,+ok,fetchCount,skips,verified,ms]);
++    return ok;
++  }
++  function probe(save:boolean) {`);
++ edit("if(quiet?.get(c.handle)===c)continue;","if(quiet?.get(c.handle)===c){skips++;continue;}fetchCount++;");
++ edit("  pp.step=function(...args){\n    due=false;","  pp.step=function(...args){\n    const t23=performance.now();due=false;");
++ edit("    // The final pre-step wake","    globalThis.__p21?.solver(performance.now()-t23);\n    // The final pre-step wake");
++ return s;
++}
++let audit=load("audit","864cccd3332d1db687c85025a4646f3e64cad1431ce64e99da638082f13159a8");
++audit=edit(audit,"sweeps:[],events:[]","sweeps:[],events:[],poses:[],solves:[]");
++audit=edit(audit,"    cost(start){","    pose(a){if(active)data.poses.push(a)},solver(t){if(active)data.solves.push(t)},\n    cost(start){");
++audit=edit(audit,'    if(file==="src/world/sealed-cells.ts"){',
++ '    if(file==="src/world/local-index.ts")s=('+instrument.toString()+')(s);\n    if(file==="src/world/sealed-cells.ts"){');
++for(const [a,b] of [[36,30],[78,42],[96,48],[162,66],[288,96]])audit=edit(audit,"n==="+a,"n==="+b);
++let build=load("cloud","f677af273f3655145085f02e030a2b045ca856770542c3474b3f77110b2fec5c").replaceAll("dock-confirm-audit","leaf23-paired");
++build=edit(build,'fs.copyFileSync("tests/p0-dock-audit.mjs",join(lab,"tests/p0-audit-plugin.mjs"));',
++ 'const actual='+JSON.stringify(audit)+';assert.equal(sha(read(join(lab,"tests/p0-audit-plugin.mjs"))),"d0944223f4d4911fd14486a127c62ed581902285cac6f0c85a89df8251f00018");fs.writeFileSync(join(lab,"tests/p0-audit-plugin.mjs"),actual);');
++build=edit(build,'sha(read("tests/p0-dock-audit.mjs"))','sha(actual)');
++build=edit(build,'[["a21",false],["b22",true]]','[["a22",false],["b23",true]]');
++build=edit(build,"(enabled?'env.VITE_WS_PRIVATE_P0_DOCK_SWEEP=\"1\";':'')+",
++ "'env.VITE_WS_PRIVATE_P0_DOCK_SWEEP=\"1\";'+(enabled?'env.VITE_WS_PRIVATE_P0_DOCK_LEAVES=\"1\";':'')+");
++build=edit(build,`assert.equal(js.includes('"__p0DockSweepRead"'),enabled);`,`assert(js.includes("__p0DockSweepRead")&&(!enabled||js.includes("P0-23 stale query leaf")));`);
++build=edit(build,"22-build.json","23-build.json");
++let web=load("web","81cee8c1eaacfc04ace582eeb49f84171da4c17f98978ee8f65d2b04fd186f23").replaceAll("dock-confirm-audit","leaf23-paired");
++web=edit(web,'process.argv[2]==="--candidate-only"?["b22"]:["a21","b22"]','["a22","b23"]');
++web=edit(web,"cloud22-","cloud23-").replace("timeout:180000","timeout:360000").replace("timeout:780000","timeout:480000");
++web=edit(web,'from "./p0-fixture.mjs"','from "./tests/p0-fixture.mjs"');
++const mode=process.argv[2];assert(["build","web"].includes(mode));
++const job=mode==="build"?build:web;
++console.log(mode,sha(job),sha(audit));
++const out=spawnSync(process.execPath,["--input-type=module","-"],{input:job,stdio:["pipe","inherit","inherit"]});
++if(out.error)throw out.error;
++process.exitCode=out.status??1;
