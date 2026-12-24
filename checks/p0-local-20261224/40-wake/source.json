@@ -1,0 +1,204 @@
+{
+  "stage": "P0-40",
+  "parent": "e97b28052b7065f0409311e45b29ab16cedff62e",
+  "runtime": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "zipSHA256": "9d23d63a3e8e2981263648aac849b7695aed84e60abb6b7476b7312f8fb40dae",
+  "inputsSHA256": "b49d548bdfd9412e86d9b42b67b2f3cb6672dbdf4637cb975329e2dc6c3c687a",
+  "inputs": 882,
+  "runtimeChanges": [],
+  "files": {
+    "src/world/sealed-cells.ts": {
+      "sha256": "c6d3fced3a21bfafa46ca9378ea1255a6625223f2f6eeeec6a7f97188c1e7ccf",
+      "source": [
+        {
+          "firstLine": 159,
+          "lines": [
+            "  function reach(box: Bounds | null, why: string) {",
+            "    if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }",
+            "    if (overlaps(union,box)) for (const cell of cells) {",
+            "      if (!cell.live && overlaps(cell,box)) activate(cell,why);",
+            "    }",
+            "    flush();"
+          ]
+        },
+        {
+          "firstLine": 192,
+          "lines": [
+            "  function beforeStep() {",
+            "    if (armed && state.active===total) return;",
+            "    regions?.begin();",
+            "    const dt = w.timestep;",
+            "    if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all(\"invalid-step\"); return; }",
+            "    w.forEachRigidBody(b => {",
+            "      if (b.isFixed() || state.fallback) return;",
+            "      const bound = radii.get(b.handle);",
+            "      if (!bound || bound.count !== b.numColliders()) { all(\"unknown-body\"); return; }",
+            "      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP===\"1\" && reuse?.(b,bound,dt,regions))return;",
+            "      const p=b.translation(), n=b.nextTranslation(), v=b.linvel();",
+            "      const speed = Math.hypot(v.x,v.y,v.z);",
+            "      const r = bound.radius + 12 + speed*(dt+.5);",
+            "      const x=Math.min(p.x,n.x), y=Math.min(p.y,n.y), z=Math.min(p.z,n.z);",
+            "      const X=Math.max(p.x,n.x), Y=Math.max(p.y,n.y), Z=Math.max(p.z,n.z);",
+            "      if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all(\"invalid-motion\"); return; }",
+            "      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);",
+            "      state.scans++;",
+            "      if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||"
+          ]
+        },
+        {
+          "firstLine": 216,
+          "lines": [
+            "      for (const cell of cells) {",
+            "        if (cell.live) continue;",
+            "        const a=Math.max(cell.min[0]-X,x-cell.max[0],0);",
+            "        const b=Math.max(cell.min[1]-Y,y-cell.max[1],0);",
+            "        const c=Math.max(cell.min[2]-Z,z-cell.max[2],0);",
+            "        // Lower bound on distance from the swept segment, even on diagonals.",
+            "        if (a*a+b*b+c*c<=rr) {",
+            "          if (speed>1) state.predicted++; else state.nearby++;",
+            "          activate(cell,\"swept-body\");",
+            "        }",
+            "      }",
+            "      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP===\"1\")reuse?.confirmed(b,bound,p,n,r);",
+            "    });"
+          ]
+        },
+        {
+          "firstLine": 243,
+          "lines": [
+            "      return prior.apply(this,args);",
+            "    };",
+            "  }",
+            "  for (const name of [\"castRay\",\"castRayAndGetNormal\",\"intersectionsWithRay\",\"castShape\",",
+            "      \"intersectionWithShape\",\"intersectionsWithShape\",\"intersectionsWithPoint\",\"collidersWithAabbIntersectingAabb\"]) {",
+            "    wrap(w,name,a=>{",
+            "      state.queries++;",
+            "      reach(queryBounds(name,a),\"query:\"+name);",
+            "    });",
+            "  }"
+          ]
+        },
+        {
+          "firstLine": 264,
+          "lines": [
+            "  wrap(w,\"step\",()=>{ state.steps++;const t=performance.now();beforeStep();t32.warm+=performance.now()-t; },true);"
+          ]
+        }
+      ]
+    },
+    "src/world/solver-regions.ts": {
+      "sha256": "1c14b5e0b3a7282be2e6410968dccb69ecba2bcca5b4dcad8d928137b6926f18",
+      "source": [
+        {
+          "firstLine": 70,
+          "lines": [
+            "  let prepared=false,safe=false;",
+            "  const wake=(k:number)=>{",
+            "    stats.visits++;",
+            "    const group=tiles.get(k);",
+            "    if(!group)return;",
+            "    for(const h of group)if(cold.delete(h))stats.activated++;",
+            "    // Permanent activation for the session. Reversals cannot re-suspend.",
+            "    tiles.delete(k);"
+          ]
+        },
+        {
+          "firstLine": 83,
+          "lines": [
+            "    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number){",
+            "      if(!safe || !cold.size)return;",
+            "      stats.scans++;",
+            "      // Every body, including sleeping props and independent distant traffic.",
+            "      // Include the entire actual next segment and an omnidirectional buffer",
+            "      // at least as large as the previous stage, plus three seconds at speed.",
+            "      const r=band.radius+12+speed*(3+dt);",
+            "      const a=cell(x-r),b=cell(y-r),c=cell(z-r),A=cell(X+r),B=cell(Y+r),C=cell(Z+r);",
+            "      const old=last.get(band);",
+            "      if(old && old[0]===a && old[1]===b && old[2]===c && old[3]===A && old[4]===B && old[5]===C)return;",
+            "      const now:Span=[a,b,c,A,B,C];",
+            "      if(!valid(now)){safe=false;return;}",
+            "      visit(now,wake);last.set(band,now);",
+            "    },"
+          ]
+        }
+      ]
+    },
+    "src/world/dock-sweep.ts": {
+      "sha256": "2c70a9a649713242d225c8197df75fa9236c752b4e17513e2bbd8d7a21d98d52",
+      "source": [
+        {
+          "firstLine": 15,
+          "lines": [
+            "// Call only after the full initial sweep. Both sets of areas wake",
+            "// monotonically. Rapier can report a nonzero velocity even when the",
+            "// current and target positions match exactly. Compare the live reach",
+            "// on every step. Still visit the region guard for the full 3 s sweep.",
+            "export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>){"
+          ]
+        },
+        {
+          "firstLine": 21,
+          "lines": [
+            "  const raw:Record<string,any>=w.bodies.raw;",
+            "  const names=[\"rbSetNextKinematicTranslation\",\"rbSetNextKinematicRotation\",",
+            "    \"rbSetTranslation\",\"rbSetRotation\",\"rbSetLinvel\",\"rbSetAngvel\",",
+            "    \"rbSetBodyType\",\"rbSetEnabled\",\"rbSleep\",\"remove\"];",
+            "  if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!==\"function\"||Object.hasOwn(raw,n)))return;"
+          ]
+        },
+        {
+          "firstLine": 58,
+          "lines": [
+            "  for(const name of names){",
+            "    const original=raw[name];",
+            "    raw[name]=function(...args:any[]){",
+            "      const leaf=still&&parked.get(args[0])?.leaf;",
+            "      if(leaf)still!.delete(leaf.handle);",
+            "      if(parked.delete(args[0]))stats.revoked++;",
+            "      return original.apply(this,args);",
+            "    };",
+            "  }",
+            "  if(still)for(const name of edits){"
+          ]
+        },
+        {
+          "firstLine": 75,
+          "lines": [
+            "  const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{",
+            "    const row=parked.get(b.handle);",
+            "    if(!row||row.body!==b||row.bound!==bound||row.radius!==bound.radius||w.bodies.raw!==raw)return false;",
+            "    const {x,y,z}=row;",
+            "    const v=b.linvel(),speed=Math.hypot(v.x,v.y,v.z);",
+            "    if(!(bound.radius+12+speed*(dt+.5)<=row.reach)){stats.expanded++;return false;}",
+            "    regions?.sweep(bound,x,y,z,x,y,z,speed,dt);",
+            "    stats.reused++;",
+            "    return true;",
+            "  };",
+            "  type Point={x:number;y:number;z:number};",
+            "  // Only the existing full path may certify a larger reach. Its completed"
+          ]
+        }
+      ]
+    },
+    "src/world/local-index.ts": {
+      "sha256": "5b064ea83d6935d522b98816bdd7f89bd7af6f743ee3578e54ba7026515e43fc",
+      "source": [
+        {
+          "firstLine": 48,
+          "lines": [
+            "    grid.clear();",
+            "    let changes=0;",
+            "    // Full snapshots always inspect every collider. A changed registration,",
+            "    // a command or an offset edit restores the original comparison.",
+            "    const quiet=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES===\"1\"&&!save&&",
+            "      w.bodies.raw===bset&&w.colliders.raw===cset?still:undefined;",
+            "    for(let i=0;i<moving.length;i++){",
+            "      const {c,radius}=moving[i];",
+            "      if(quiet?.get(c.handle)===c)continue;",
+            "      const j=i*7, p=c.translation(), q=c.rotation();"
+          ]
+        }
+      ]
+    }
+  }
+}

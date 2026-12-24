@@ -1,0 +1,130 @@
+{
+  "stage": "P0-40",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "web": {
+    "files": 103,
+    "bytes": 28169022,
+    "sha256": "12a2f4696dfe02a3566dc6b56fcec32708ab666ffbcbe3e5c8698bbd93689897"
+  },
+  "status": "HOLD",
+  "runtimeChanged": false,
+  "source": "Existing Windows full-world captures of P0-35. No new browser run.",
+  "window": "After idle (or preIdle for Tide) to afterWalk, includes key dispatch and settling. Different from the timed key-only FPS window.",
+  "meaning": "warm is the entire pre-step hook, not just the expense of visiting tiles. Separate query-time reach() scans have no measured candidate counts. CPU time share is not an FPS prediction.",
+  "windows": [
+    {
+      "file": "35-water/web-opt-meadow.json",
+      "start": "afterIdle",
+      "end": "afterWalk",
+      "steps": 534,
+      "frames": 89,
+      "solverSweeps": 755076,
+      "fullSweepsBeforeUnionReject": 123888,
+      "dockReusesDerived": 631188,
+      "perStep": {
+        "solverChecks": 1414,
+        "fullSweeps": 232,
+        "dockReuses": 1182,
+        "tileCalls": 4.0955
+      },
+      "tileCalls": 2187,
+      "removedKeys": 25,
+      "activated": 0,
+      "sealedChanges": 0,
+      "queries": 180638,
+      "fullIndexes": 10,
+      "maskedAtEnd": 6193,
+      "solverBypasses": 0,
+      "timeMs": {
+        "warm": 507.9,
+        "frame": 10860.6,
+        "sim": 5840.3,
+        "native": 3526.7
+      },
+      "meanMsPerFrame": {
+        "warm": 5.7067,
+        "frame": 122.0292,
+        "sim": 65.6213,
+        "native": 39.6258
+      },
+      "warmSharePct": 4.6765,
+      "warmMsPerStep": 0.9511
+    },
+    {
+      "file": "38-draw/web-query-meadow.json",
+      "start": "afterIdle",
+      "end": "afterWalk",
+      "steps": 522,
+      "frames": 87,
+      "solverSweeps": 738108,
+      "fullSweepsBeforeUnionReject": 121104,
+      "dockReusesDerived": 617004,
+      "perStep": {
+        "solverChecks": 1414,
+        "fullSweeps": 232,
+        "dockReuses": 1182,
+        "tileCalls": 3.9559
+      },
+      "tileCalls": 2065,
+      "removedKeys": 0,
+      "activated": 0,
+      "sealedChanges": 0,
+      "queries": 176533,
+      "fullIndexes": 10,
+      "maskedAtEnd": 6193,
+      "solverBypasses": 0,
+      "timeMs": {
+        "warm": 515.5,
+        "frame": 11248.7,
+        "sim": 6123.5,
+        "native": 3708.6
+      },
+      "meanMsPerFrame": {
+        "warm": 5.9253,
+        "frame": 129.2954,
+        "sim": 70.3851,
+        "native": 42.6276
+      },
+      "warmSharePct": 4.5828,
+      "warmMsPerStep": 0.9875
+    },
+    {
+      "file": "35-water/web-opt-tide.json",
+      "start": "preIdle",
+      "end": "afterWalk",
+      "steps": 301,
+      "frames": 66,
+      "solverSweeps": 425614,
+      "fullSweepsBeforeUnionReject": 69832,
+      "dockReusesDerived": 355782,
+      "perStep": {
+        "solverChecks": 1414,
+        "fullSweeps": 232,
+        "dockReuses": 1182,
+        "tileCalls": 0
+      },
+      "tileCalls": 0,
+      "removedKeys": 0,
+      "activated": 0,
+      "sealedChanges": 0,
+      "queries": 113271,
+      "fullIndexes": 5,
+      "maskedAtEnd": 6193,
+      "solverBypasses": 0,
+      "timeMs": {
+        "warm": 310.4,
+        "frame": 5020.7,
+        "sim": 3817.9,
+        "native": 2204.8
+      },
+      "meanMsPerFrame": {
+        "warm": 4.703,
+        "frame": 76.0712,
+        "sim": 57.847,
+        "native": 33.4061
+      },
+      "warmSharePct": 6.1824,
+      "warmMsPerStep": 1.0312
+    }
+  ]
+}
