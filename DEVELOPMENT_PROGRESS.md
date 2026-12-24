@@ -899,3 +899,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.4 · 全图包与回下载
 - 游戏提交 2b2c972，制品 92b2222。[Android 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.apk)和 [Web 包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/92b222269e3aa4ddb09df500d13557afaa8c229b/WindStars-Explore-R23.4.zip)已[从 GitHub 回下载验证](checks/c03-liyue-r23/logs/downloads-r23p4.txt)。新测试标识 art.windstars.explore.r23p4，临时签名，与原版和此前试验版并存。地图与存档格式保持原状，进度单独保存。
 - 已在 Chromium 模拟的本地资源来源进入风语草原。继续以 tests/c03-apk-boot.mjs 复查断网重载，LIFTOFF=1 检查逐点实景，tests/c03-field-network.mjs 检查同场跨层。Android 真机和实体手柄仍未验证。
+
+### C03 R23.4 · 实景逐点复核与断网恢复
+- [地表实景](checks/c03-liyue-r23/surface-r23p4.jpg)、[矿厅至高空](checks/c03-liyue-r23/vertical-r23p4.jpg)。16 处可起降，4 处有视线遮挡，后续用相同输入对照。完整构建、剑技与通行回归通过。APK 内置资源经 Chromium 离线验证，重载恢复流芳花园。未接 Android 真机。
+- [R23.3 默认翼力入湖与再起飞实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/32be36d2a0c5f64fe8b8aa37c848857869193b4e/WindStars-Explore-R23.3-flight.mp4)已回下载核对。323 个画面连续且各不相同。恢复入口 tests/c03-field-liftoff.mjs，继续逐帧核对树冠、矿厅晶体和索道横梁。

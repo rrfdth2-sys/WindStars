@@ -1,0 +1,34 @@
+> wind-and-stars@0.4.0 prebuild
+> npm run assets
+
+
+> wind-and-stars@0.4.0 assets
+> node tools/assets.mjs
+
+94004 71 28
+120612 22266
+
+> wind-and-stars@0.4.0 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 294 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          9.26 kB │ gzip:   3.39 kB
+dist/assets/index-eEEb2bj1.css          25.85 kB │ gzip:   6.73 kB
+dist/assets/index-DqupQmmU.js          593.24 kB │ gzip: 254.08 kB
+dist/assets/three-DPMinFG4.js          699.19 kB │ gzip: 187.95 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1m 12s
+
+> wind-and-stars@0.4.0 postbuild
+> node tools/offline.mjs
+
+Offline shell 24b57d8511c12355 20 files

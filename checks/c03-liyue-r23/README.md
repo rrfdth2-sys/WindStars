@@ -37,6 +37,9 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - [R23.4 现场画面](barrel-r23p4.jpg)与[连击记录](logs/barrel-r23p4.txt)。同一时刻原落点受阻，角色改在东侧 1.25 米处站稳，锁定同一个敌人，突进打掉 32 点生命，直刺击倒。只有「草原灵体」有这一个备用点。两个位置都需通过地面、角色胶囊、当前层和存档恢复校验。若均无效，保留当前位置。没有挪动木桶或放宽碰撞。
 - [五层逐点起降](logs/liftoff-r23p4.txt)使用默认翼力和触屏输入。16 处分别起飞、上升、转入滑翔、收翼并在原层站稳，每次 180 个物理步，共 2,880 步。最大单步位移 0.213 米，落地后翼键仍有 1.58 秒冷却。洞顶下的暗河起点爬升约 4.26 米，露天约 7.7 米。这次仅记录状态。
 - [构建、协议与入口](logs/build-r23p4.txt)。该次末尾存档测试的本地服务端口被沙箱拦截，[单独重跑的 21 项存档与内容库检查](logs/storage-r23p4.txt)全部通过。[包名和签名](logs/package-r23p4.txt) · [两版内置资源核对](logs/payload-r23p4.txt)。35 个资源中仅入口、试验点脚本与缓存版本相关的 4 个文件有变化。
+- [地表八处](surface-r23p4.jpg)、[银月门到空岛八处](vertical-r23p4.jpg)和[带渲染的记录](logs/lift-views-r23p4.txt)。操作均通过，画面复查发现银月门、矿厅、听云索道和浮光观星岛有实物进入角色与镜头之间。下次复测要同时检查可见性。
+- [从 R23.4 APK 读取的画面](offline-r23p4.jpg)及[离线重载](logs/offline-r23p4.txt)。Chromium 模拟 WebView 本地来源，禁用外部请求。草原进入后起飞、滑翔、收翼，查看五层和地图，冷重载后恢复流芳花园，无未打包请求。Android 硬件未测。
+- [普通构建](logs/base-build-r23p4.txt)与[剑技及移动回归](logs/combat-traversal-r23p4.txt)通过，后者有 105 条 PASS。
 
 ## R23.3 连续绕飞
 
@@ -48,6 +51,8 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 - [沿途 10 个实景](tour-r23p3.jpg) · [原始读数与全程统计](logs/tour-r23p3.txt) · [441 个采样点](logs/tour-r23p3.csv) · [矢量轨迹](tour.svg)。每 15 步记录一次，模式变化时额外采样。里程和最大值由每一步实时统计，沿途只在指定节点绘图。此路线覆盖地表上空和高空，地下路线另测。
 
 ## R23.3 实测
+
+[草原动力俯冲入水 · 连续实录](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/32be36d2a0c5f64fe8b8aa37c848857869193b4e/WindStars-Explore-R23.3-flight.mp4)。正常翼力，不提前收翼，不切滑翔。第 161 帧进入游泳，第 298 帧重新振翼，最深 4.74 米。[操作记录](logs/flight-r23p3.txt) · [323 帧及编码核对](logs/video-r23p3.txt) · [回下载](logs/download-flight-r23p3.txt)。按 30 Hz 游戏时间播放，共 10.77 秒。录制速度不能代表手机帧率。
 
 ![飞越草原后直接入湖、潜泳悬停并重新起飞的原游戏画面](powered-r23p3.jpg)
 
