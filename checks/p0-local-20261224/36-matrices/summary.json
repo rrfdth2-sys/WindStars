@@ -1,0 +1,1201 @@
+{
+  "stage": "P0-36",
+  "base": "f853b82a3d76727992b400f8ae752fe51e89f0f7",
+  "upstream": "e47e9999281e6e4115305f9a882214ffbfaa4eee",
+  "default": "OFF",
+  "status": "PASS paired views, matrix counts and short route checks. HOLD sustained performance and formal integration.",
+  "guards": {
+    "paired": true,
+    "crossings": true,
+    "underground": true,
+    "water": true,
+    "matrices": true
+  },
+  "browser": "159.0.4402.78",
+  "quality": "Windows RX 7700S Q1, 1280 x 720 at 1x, adaptive off. P0-35 water samples active, matrix flag OFF (query) / ON (opt).",
+  "scope": "One sequential full-world test. Grass OFF then ON, Tide ON then OFF. Separate contexts. Built-in 10 s idle samples, cumulative idle counters include UI dispatch. Walk from first movement keydown to last keyup including reversals. Draw and triangle medians include all passes. Per-frame CPU means nest matrix timings.",
+  "proof": "After timing on ON variant, compare no reuse twice and then reuse at the same step. Water sampling remains active on both. Read actual reflected color only where present. Diagnostic shoreline uses the same mounted scene without warping the player.",
+  "relative": {
+    "meadow": {
+      "idleFPS": 11.1,
+      "idleP95": -9.3,
+      "walkFPS": 8.83,
+      "walkP95": -12.32,
+      "walkCPU": -13.39,
+      "walkSim": -4.87
+    },
+    "tide": {
+      "idleFPS": 18.31,
+      "idleP95": -5.92,
+      "walkFPS": -26.08,
+      "walkP95": 40.1,
+      "walkCPU": 20.81,
+      "walkSim": 40
+    }
+  },
+  "pairs": [
+    {
+      "step": 1217,
+      "bank": null,
+      "counts": [
+        {
+          "primaryPass": 1,
+          "mirrorPass": 1,
+          "primaryWorld": 1,
+          "mirrorWorld": 1,
+          "primaryWorldMs": 4.300000004470348,
+          "mirrorWorldMs": 4
+        },
+        {
+          "primaryPass": 1,
+          "mirrorPass": 1,
+          "primaryWorld": 0,
+          "mirrorWorld": 1,
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 5.899999998509884
+        }
+      ],
+      "draw": [
+        4305,
+        4305
+      ],
+      "tri": [
+        5161591,
+        5161591
+      ],
+      "before": {
+        "main": {
+          "draw": 1878,
+          "tri": 2533630,
+          "yard": 323
+        },
+        "mirror": {
+          "draw": 2270,
+          "tri": 2109708,
+          "yard": 915
+        },
+        "shadow": {
+          "draw": 157,
+          "tri": 518253,
+          "yard": 0
+        }
+      },
+      "after": {
+        "main": {
+          "draw": 1878,
+          "tri": 2533630,
+          "yard": 323
+        },
+        "mirror": {
+          "draw": 2270,
+          "tri": 2109708,
+          "yard": 915
+        },
+        "shadow": {
+          "draw": 157,
+          "tri": 518253,
+          "yard": 0
+        }
+      },
+      "diff": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "texture": {
+        "pixels": 163840,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "noise": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "textureNoise": {
+        "pixels": 163840,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "waterVisible": [
+        true,
+        true,
+        true
+      ],
+      "restored": [
+        2552,
+        2552
+      ],
+      "samePixels": true,
+      "sameSubmissions": true,
+      "matrixPass": true
+    },
+    {
+      "step": 1271,
+      "bank": {
+        "from": [
+          -10,
+          3.4214134460014796,
+          74
+        ],
+        "to": [
+          -14.899999999999999,
+          0,
+          60.84
+        ],
+        "ground": 1.2214134460014794,
+        "beds": [
+          -0.25481129559428156,
+          -1.7090046081817856,
+          -3.0670915355161172,
+          -4.46635731112885,
+          -6.022327037932725
+        ]
+      },
+      "counts": [
+        {
+          "primaryPass": 1,
+          "mirrorPass": 1,
+          "primaryWorld": 1,
+          "mirrorWorld": 1,
+          "primaryWorldMs": 4.5,
+          "mirrorWorldMs": 4
+        },
+        {
+          "primaryPass": 1,
+          "mirrorPass": 1,
+          "primaryWorld": 0,
+          "mirrorWorld": 1,
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 4
+        }
+      ],
+      "draw": [
+        4937,
+        4937
+      ],
+      "tri": [
+        3829332,
+        3829332
+      ],
+      "before": {
+        "main": {
+          "draw": 1225,
+          "tri": 1613906,
+          "yard": 323
+        },
+        "mirror": {
+          "draw": 3563,
+          "tri": 1698709,
+          "yard": 2636
+        },
+        "shadow": {
+          "draw": 149,
+          "tri": 516717,
+          "yard": 0
+        }
+      },
+      "after": {
+        "main": {
+          "draw": 1225,
+          "tri": 1613906,
+          "yard": 323
+        },
+        "mirror": {
+          "draw": 3563,
+          "tri": 1698709,
+          "yard": 2636
+        },
+        "shadow": {
+          "draw": 149,
+          "tri": 516717,
+          "yard": 0
+        }
+      },
+      "diff": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "texture": {
+        "pixels": 163840,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "noise": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "textureNoise": {
+        "pixels": 163840,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "waterVisible": [
+        true,
+        true,
+        true
+      ],
+      "restored": [
+        2552,
+        2552
+      ],
+      "samePixels": true,
+      "sameSubmissions": true,
+      "matrixPass": true
+    },
+    {
+      "step": 1295,
+      "bank": null,
+      "counts": [
+        {
+          "primaryPass": 1,
+          "mirrorPass": 0,
+          "primaryWorld": 1,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 6,
+          "mirrorWorldMs": 0
+        },
+        {
+          "primaryPass": 1,
+          "mirrorPass": 0,
+          "primaryWorld": 1,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 5.200000002980232,
+          "mirrorWorldMs": 0
+        }
+      ],
+      "draw": [
+        165,
+        165
+      ],
+      "tri": [
+        838882,
+        838882
+      ],
+      "before": {
+        "main": {
+          "draw": 122,
+          "tri": 483108,
+          "yard": 0
+        },
+        "mirror": {
+          "draw": 0,
+          "tri": 0,
+          "yard": 0
+        },
+        "shadow": {
+          "draw": 43,
+          "tri": 355774,
+          "yard": 0
+        }
+      },
+      "after": {
+        "main": {
+          "draw": 122,
+          "tri": 483108,
+          "yard": 0
+        },
+        "mirror": {
+          "draw": 0,
+          "tri": 0,
+          "yard": 0
+        },
+        "shadow": {
+          "draw": 43,
+          "tri": 355774,
+          "yard": 0
+        }
+      },
+      "diff": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "texture": null,
+      "noise": {
+        "pixels": 921600,
+        "changed": 0,
+        "alpha": 0,
+        "over8": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "textureNoise": null,
+      "waterVisible": [
+        false,
+        false,
+        false
+      ],
+      "restored": [
+        2552,
+        2552
+      ],
+      "samePixels": true,
+      "sameSubmissions": true,
+      "matrixPass": true
+    }
+  ],
+  "notRun": [
+    "Android",
+    "live user saves",
+    "full train journey, emergency brake and lift cycle",
+    "long-term performance",
+    "independent GPU time",
+    "separate shadow map readback"
+  ],
+  "rows": [
+    {
+      "mode": "query",
+      "site": "meadow",
+      "entryMs": 23519,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "idle": {
+        "sum": {
+          "step": 510,
+          "native": 4584.9,
+          "mask": 138.7,
+          "tree": 83.7,
+          "builds": 9,
+          "warm": 543.2,
+          "control": 60.4,
+          "motion": 5584.5,
+          "stream": 1.6,
+          "kinematic": 4.5,
+          "writes": 3570,
+          "sim": 7114.8,
+          "render": 5196.1,
+          "frame": 12710.5,
+          "frames": 85,
+          "queries": 173315,
+          "controllerCalls": 510,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 0,
+          "footCalls": 0,
+          "freeCalls": 0,
+          "hitTime": 0,
+          "primaryPass": 85,
+          "mirrorPass": 85,
+          "primaryWorld": 85,
+          "mirrorWorld": 85,
+          "primaryWorldMs": 458,
+          "mirrorWorldMs": 450.4
+        },
+        "perStep": {
+          "primaryWorldMs": 0.898,
+          "mirrorWorldMs": 0.883,
+          "native": 8.99,
+          "mask": 0.272,
+          "tree": 0.164,
+          "warm": 1.065,
+          "control": 0.118,
+          "motion": 10.95,
+          "stream": 0.003,
+          "kinematic": 0.009,
+          "sim": 13.951,
+          "render": 10.188,
+          "frame": 24.923,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 5.388,
+          "mirrorWorldMs": 5.299,
+          "native": 53.94,
+          "mask": 1.632,
+          "tree": 0.985,
+          "warm": 6.391,
+          "control": 0.711,
+          "motion": 65.7,
+          "stream": 0.019,
+          "kinematic": 0.053,
+          "sim": 83.704,
+          "render": 61.131,
+          "frame": 149.535,
+          "hitTime": 0
+        },
+        "scenario": [
+          114,
+          624
+        ],
+        "fps": 6.899,
+        "p95ms": 195.8,
+        "p50ms": 141.3,
+        "draw": 4268,
+        "tri": 5148936,
+        "world": 28481,
+        "renderMs": 53.8,
+        "simMs": 76.4,
+        "n": 69
+      },
+      "walk": {
+        "sum": {
+          "step": 408,
+          "native": 2953.3,
+          "mask": 101.8,
+          "tree": 74.2,
+          "builds": 9,
+          "warm": 406.3,
+          "control": 45.1,
+          "motion": 3709.5,
+          "stream": 27.7,
+          "kinematic": 2.5,
+          "writes": 2856,
+          "sim": 4843.3,
+          "render": 3785.8,
+          "frame": 8910.4,
+          "frames": 68,
+          "queries": 137792,
+          "controllerCalls": 408,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 0,
+          "footCalls": 0,
+          "freeCalls": 0,
+          "hitTime": 0,
+          "primaryPass": 68,
+          "mirrorPass": 68,
+          "primaryWorld": 68,
+          "mirrorWorld": 68,
+          "primaryWorldMs": 344.8,
+          "mirrorWorldMs": 345.5
+        },
+        "perStep": {
+          "primaryWorldMs": 0.845,
+          "mirrorWorldMs": 0.847,
+          "native": 7.238,
+          "mask": 0.25,
+          "tree": 0.182,
+          "warm": 0.996,
+          "control": 0.111,
+          "motion": 9.092,
+          "stream": 0.068,
+          "kinematic": 0.006,
+          "sim": 11.871,
+          "render": 9.279,
+          "frame": 21.839,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 5.071,
+          "mirrorWorldMs": 5.081,
+          "native": 43.431,
+          "mask": 1.497,
+          "tree": 1.091,
+          "warm": 5.975,
+          "control": 0.663,
+          "motion": 54.551,
+          "stream": 0.407,
+          "kinematic": 0.037,
+          "sim": 71.225,
+          "render": 55.674,
+          "frame": 131.035,
+          "hitTime": 0
+        },
+        "scenario": [
+          642,
+          1050
+        ],
+        "draw": 4276,
+        "tri": 5154184,
+        "drawP95": 4309,
+        "triP95": 5159873,
+        "fps": 7.533,
+        "p95ms": 168,
+        "p50ms": 129.1,
+        "intervals": 68,
+        "duration": 9026.4,
+        "xDelta": 8.985,
+        "allGrounded": false,
+        "grounded": 71,
+        "rows": 87,
+        "rangeY": [
+          18.209,
+          19.219
+        ],
+        "x0": [
+          [
+            792,
+            true
+          ],
+          [
+            900,
+            true
+          ],
+          [
+            1044,
+            true
+          ]
+        ]
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 25,
+        "stepBuilds": 17,
+        "restored": 1188,
+        "steps": 1188,
+        "bypass": 0,
+        "fallback": ""
+      }
+    },
+    {
+      "mode": "opt",
+      "site": "meadow",
+      "entryMs": 11269,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "idle": {
+        "sum": {
+          "step": 563,
+          "native": 4704.6,
+          "mask": 142,
+          "tree": 93.7,
+          "builds": 10,
+          "warm": 558.5,
+          "control": 65.7,
+          "motion": 5723.4,
+          "stream": 1.7,
+          "kinematic": 4.9,
+          "writes": 3941,
+          "sim": 7268.5,
+          "render": 4710.3,
+          "frame": 12369.7,
+          "frames": 94,
+          "queries": 191341,
+          "controllerCalls": 563,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 0,
+          "footCalls": 0,
+          "freeCalls": 0,
+          "hitTime": 0,
+          "primaryPass": 94,
+          "mirrorPass": 94,
+          "primaryWorld": 0,
+          "mirrorWorld": 94,
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 462.9
+        },
+        "perStep": {
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 0.822,
+          "native": 8.356,
+          "mask": 0.252,
+          "tree": 0.166,
+          "warm": 0.992,
+          "control": 0.117,
+          "motion": 10.166,
+          "stream": 0.003,
+          "kinematic": 0.009,
+          "sim": 12.91,
+          "render": 8.366,
+          "frame": 21.971,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 4.924,
+          "native": 50.049,
+          "mask": 1.511,
+          "tree": 0.997,
+          "warm": 5.941,
+          "control": 0.699,
+          "motion": 60.887,
+          "stream": 0.018,
+          "kinematic": 0.052,
+          "sim": 77.324,
+          "render": 50.11,
+          "frame": 131.593,
+          "hitTime": 0
+        },
+        "scenario": [
+          108,
+          671
+        ],
+        "fps": 7.665,
+        "p95ms": 177.6,
+        "p50ms": 126.8,
+        "draw": 4269,
+        "tri": 5149020,
+        "world": 28481,
+        "renderMs": 47.2,
+        "simMs": 74.1,
+        "n": 76
+      },
+      "walk": {
+        "sum": {
+          "step": 414,
+          "native": 2850.6,
+          "mask": 97,
+          "tree": 71.5,
+          "builds": 8,
+          "warm": 398.4,
+          "control": 43.1,
+          "motion": 3578,
+          "stream": 28.6,
+          "kinematic": 3,
+          "writes": 2898,
+          "sim": 4675,
+          "render": 3327.3,
+          "frame": 8267,
+          "frames": 69,
+          "queries": 139838,
+          "controllerCalls": 414,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 0,
+          "footCalls": 0,
+          "freeCalls": 0,
+          "hitTime": 0,
+          "primaryPass": 69,
+          "mirrorPass": 69,
+          "primaryWorld": 0,
+          "mirrorWorld": 69,
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 328.1
+        },
+        "perStep": {
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 0.793,
+          "native": 6.886,
+          "mask": 0.234,
+          "tree": 0.173,
+          "warm": 0.962,
+          "control": 0.104,
+          "motion": 8.643,
+          "stream": 0.069,
+          "kinematic": 0.007,
+          "sim": 11.292,
+          "render": 8.037,
+          "frame": 19.969,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 0,
+          "mirrorWorldMs": 4.755,
+          "native": 41.313,
+          "mask": 1.406,
+          "tree": 1.036,
+          "warm": 5.774,
+          "control": 0.625,
+          "motion": 51.855,
+          "stream": 0.414,
+          "kinematic": 0.043,
+          "sim": 67.754,
+          "render": 48.222,
+          "frame": 119.812,
+          "hitTime": 0
+        },
+        "scenario": [
+          689,
+          1103
+        ],
+        "draw": 4273,
+        "tri": 5154492,
+        "drawP95": 4319,
+        "triP95": 5160439,
+        "fps": 8.198,
+        "p95ms": 147.3,
+        "p50ms": 119.8,
+        "intervals": 69,
+        "duration": 8416.8,
+        "xDelta": 9.104,
+        "allGrounded": false,
+        "grounded": 70,
+        "rows": 86,
+        "rangeY": [
+          18.208,
+          19.218
+        ],
+        "x0": [
+          [
+            839,
+            true
+          ],
+          [
+            953,
+            true
+          ],
+          [
+            1097,
+            true
+          ]
+        ]
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 25,
+        "stepBuilds": 17,
+        "restored": 1337,
+        "steps": 1337,
+        "bypass": 0,
+        "fallback": ""
+      }
+    },
+    {
+      "mode": "query",
+      "site": "tide",
+      "entryMs": 10357,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "idle": {
+        "sum": {
+          "step": 676,
+          "native": 4986.2,
+          "mask": 180,
+          "tree": 108.7,
+          "builds": 12,
+          "warm": 681.8,
+          "control": 73.4,
+          "motion": 6235,
+          "stream": 2.3,
+          "kinematic": 6.3,
+          "writes": 4732,
+          "sim": 8475.8,
+          "render": 1966.7,
+          "frame": 11339.3,
+          "frames": 168,
+          "queries": 257982,
+          "controllerCalls": 676,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 336,
+          "footCalls": 336,
+          "freeCalls": 336,
+          "hitTime": 0,
+          "primaryPass": 168,
+          "mirrorPass": 0,
+          "primaryWorld": 168,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 791.6,
+          "mirrorWorldMs": 0
+        },
+        "perStep": {
+          "primaryWorldMs": 1.171,
+          "mirrorWorldMs": 0,
+          "native": 7.376,
+          "mask": 0.266,
+          "tree": 0.161,
+          "warm": 1.009,
+          "control": 0.109,
+          "motion": 9.223,
+          "stream": 0.003,
+          "kinematic": 0.009,
+          "sim": 12.538,
+          "render": 2.909,
+          "frame": 16.774,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 4.712,
+          "mirrorWorldMs": 0,
+          "native": 29.68,
+          "mask": 1.071,
+          "tree": 0.647,
+          "warm": 4.058,
+          "control": 0.437,
+          "motion": 37.113,
+          "stream": 0.014,
+          "kinematic": 0.037,
+          "sim": 50.451,
+          "render": 11.707,
+          "frame": 67.496,
+          "hitTime": 0
+        },
+        "scenario": [
+          108,
+          784
+        ],
+        "fps": 14.981,
+        "p95ms": 103,
+        "p50ms": 60.7,
+        "draw": 164,
+        "tri": 838880,
+        "world": 28485,
+        "renderMs": 11,
+        "simMs": 46.1,
+        "n": 149
+      },
+      "walk": {
+        "sum": {
+          "step": 209,
+          "native": 1620.8,
+          "mask": 63,
+          "tree": 26.3,
+          "builds": 3,
+          "warm": 228.1,
+          "control": 26.8,
+          "motion": 2030.9,
+          "stream": 1.5,
+          "kinematic": 1,
+          "writes": 1463,
+          "sim": 2763.7,
+          "render": 529.8,
+          "frame": 3568.1,
+          "frames": 42,
+          "queries": 77942,
+          "controllerCalls": 209,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 84,
+          "footCalls": 84,
+          "freeCalls": 84,
+          "hitTime": 0,
+          "primaryPass": 42,
+          "mirrorPass": 0,
+          "primaryWorld": 42,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 212.6,
+          "mirrorWorldMs": 0
+        },
+        "perStep": {
+          "primaryWorldMs": 1.017,
+          "mirrorWorldMs": 0,
+          "native": 7.755,
+          "mask": 0.301,
+          "tree": 0.126,
+          "warm": 1.091,
+          "control": 0.128,
+          "motion": 9.717,
+          "stream": 0.007,
+          "kinematic": 0.005,
+          "sim": 13.223,
+          "render": 2.535,
+          "frame": 17.072,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 5.062,
+          "mirrorWorldMs": 0,
+          "native": 38.59,
+          "mask": 1.5,
+          "tree": 0.626,
+          "warm": 5.431,
+          "control": 0.638,
+          "motion": 48.355,
+          "stream": 0.036,
+          "kinematic": 0.024,
+          "sim": 65.802,
+          "render": 12.614,
+          "frame": 84.955,
+          "hitTime": 0
+        },
+        "scenario": [
+          802,
+          1011
+        ],
+        "draw": 165,
+        "tri": 838882,
+        "drawP95": 167,
+        "triP95": 839356,
+        "fps": 11.436,
+        "p95ms": 121.2,
+        "p50ms": 79.1,
+        "intervals": 42,
+        "duration": 3672.5,
+        "xDelta": 4.745,
+        "allGrounded": true,
+        "grounded": 61,
+        "rows": 61,
+        "rangeY": [
+          -25.574,
+          -25.574
+        ],
+        "x0": []
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 23,
+        "stepBuilds": 19,
+        "restored": 1321,
+        "steps": 1321,
+        "bypass": 0,
+        "fallback": ""
+      }
+    },
+    {
+      "mode": "opt",
+      "site": "tide",
+      "entryMs": 9840,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "idle": {
+        "sum": {
+          "step": 677,
+          "native": 4724.8,
+          "mask": 170.6,
+          "tree": 111,
+          "builds": 12,
+          "warm": 675.8,
+          "control": 71.7,
+          "motion": 5939.6,
+          "stream": 3.3,
+          "kinematic": 5,
+          "writes": 4739,
+          "sim": 8170.6,
+          "render": 2201.3,
+          "frame": 11367.7,
+          "frames": 195,
+          "queries": 263188,
+          "controllerCalls": 677,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 390,
+          "footCalls": 390,
+          "freeCalls": 390,
+          "hitTime": 0,
+          "primaryPass": 195,
+          "mirrorPass": 0,
+          "primaryWorld": 195,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 900.4,
+          "mirrorWorldMs": 0
+        },
+        "perStep": {
+          "primaryWorldMs": 1.33,
+          "mirrorWorldMs": 0,
+          "native": 6.979,
+          "mask": 0.252,
+          "tree": 0.164,
+          "warm": 0.998,
+          "control": 0.106,
+          "motion": 8.773,
+          "stream": 0.005,
+          "kinematic": 0.007,
+          "sim": 12.069,
+          "render": 3.252,
+          "frame": 16.791,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 4.617,
+          "mirrorWorldMs": 0,
+          "native": 24.23,
+          "mask": 0.875,
+          "tree": 0.569,
+          "warm": 3.466,
+          "control": 0.368,
+          "motion": 30.459,
+          "stream": 0.017,
+          "kinematic": 0.026,
+          "sim": 41.901,
+          "render": 11.289,
+          "frame": 58.296,
+          "hitTime": 0
+        },
+        "scenario": [
+          109,
+          786
+        ],
+        "fps": 17.724,
+        "p95ms": 96.9,
+        "p50ms": 48.6,
+        "draw": 164,
+        "tri": 838880,
+        "world": 28485,
+        "renderMs": 10.7,
+        "simMs": 33.8,
+        "n": 177
+      },
+      "walk": {
+        "sum": {
+          "step": 213,
+          "native": 1926.1,
+          "mask": 72.1,
+          "tree": 32,
+          "builds": 3,
+          "warm": 276.8,
+          "control": 35.2,
+          "motion": 2416.1,
+          "stream": 0.6,
+          "kinematic": 2.1,
+          "writes": 1491,
+          "sim": 3316.5,
+          "render": 548.6,
+          "frame": 4154.7,
+          "frames": 36,
+          "queries": 78231,
+          "controllerCalls": 213,
+          "demand": 0,
+          "contact": 0,
+          "foot": 0,
+          "free": 0,
+          "other": 0,
+          "player": 0,
+          "unbounded": 0,
+          "contactCalls": 72,
+          "footCalls": 72,
+          "freeCalls": 72,
+          "hitTime": 0,
+          "primaryPass": 36,
+          "mirrorPass": 0,
+          "primaryWorld": 36,
+          "mirrorWorld": 0,
+          "primaryWorldMs": 211.5,
+          "mirrorWorldMs": 0
+        },
+        "perStep": {
+          "primaryWorldMs": 0.993,
+          "mirrorWorldMs": 0,
+          "native": 9.043,
+          "mask": 0.338,
+          "tree": 0.15,
+          "warm": 1.3,
+          "control": 0.165,
+          "motion": 11.343,
+          "stream": 0.003,
+          "kinematic": 0.01,
+          "sim": 15.57,
+          "render": 2.576,
+          "frame": 19.506,
+          "hitTime": 0
+        },
+        "perFrame": {
+          "primaryWorldMs": 5.875,
+          "mirrorWorldMs": 0,
+          "native": 53.503,
+          "mask": 2.003,
+          "tree": 0.889,
+          "warm": 7.689,
+          "control": 0.978,
+          "motion": 67.114,
+          "stream": 0.017,
+          "kinematic": 0.058,
+          "sim": 92.125,
+          "render": 15.239,
+          "frame": 115.408,
+          "hitTime": 0
+        },
+        "scenario": [
+          804,
+          1017
+        ],
+        "draw": 165,
+        "tri": 838882,
+        "drawP95": 168,
+        "triP95": 839516,
+        "fps": 8.453,
+        "p95ms": 169.8,
+        "p50ms": 109.1,
+        "intervals": 36,
+        "duration": 4259,
+        "xDelta": 4.791,
+        "allGrounded": true,
+        "grounded": 55,
+        "rows": 55,
+        "rangeY": [
+          -25.574,
+          -25.574
+        ],
+        "x0": []
+      },
+      "guard": {
+        "rest": true,
+        "old": 8,
+        "board": "ride",
+        "exit": "walk",
+        "playerBody": "true",
+        "locked": true,
+        "forgeBuffers": [
+          true,
+          true
+        ],
+        "forgeActive": 2395,
+        "solverMasked": 6193,
+        "fullIndexes": 23,
+        "stepBuilds": 19,
+        "restored": 1361,
+        "steps": 1361,
+        "bypass": 0,
+        "fallback": ""
+      }
+    }
+  ]
+}
