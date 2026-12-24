@@ -1,6 +1,7 @@
 // Original skinned character. Coordinates are in metres, facing -Z.
 import { readFileSync } from "node:fs";
 import { fitKnee } from "../src/animation/knee.mjs";
+import { windJoints, windWing } from "./liyue/windWing.mjs";
 import { asset } from "./model.mjs";
 import * as T from "three";
 const { PI, sin, cos, abs, max, min } = Math,
@@ -180,6 +181,7 @@ for (const s of [-1, 1])
   bone("flex" + s, ...origins["calf" + s].toArray(), "thigh" + s);
 // Append after the existing joints. Slide the carrier on its own belt socket.
 bone("scabbard", 0.296, 0.938, -0.135, "pelvis");
+windJoints(bone);
 // The supplied front elevation is 802 px from sole (813) to horn (11).
 // Fit the original construction coordinates to those landmarks BEFORE
 // writing inverse bind matrices. The capsule and animation clock are unchanged.
@@ -2446,23 +2448,7 @@ for (const s of [-1, 1]) {
         }
   }
   fitRange(trainStart, "train", s);
-  for (let j = 0; j < 16; j++) {
-    let a = j / 15;
-    stroke(
-      "wing" + s,
-      (t, v) => mix(j % 3 === 0 ? 0x207fa4 : 0x8df2ff, milk, t + 0.16 * cos(v)),
-      [
-        [s * 0.072, 1.338, 0.12],
-        [s * 0.459, 1.64 - a * 0.186, 0.19],
-        [s * (1.016 - a * 0.43), 1.69 - a * 0.554, 0.249],
-        [s * (1.46 - a * 0.76), 1.81 - a * 0.998, 0.321],
-        [s * (2.04 - a * 1.36), 2.143 - a * 1.64, 0.474],
-      ],
-      0.12,
-      0.28,
-      true,
-    );
-  }
+  windWing(s, patch);
 }
 const spine = ["tail", "tailMid", "fin", "tailBend", "tailFan", "tailTip"];
 function tailWeight(u) {

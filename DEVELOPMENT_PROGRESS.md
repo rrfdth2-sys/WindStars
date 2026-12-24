@@ -788,3 +788,10 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22.1 五层连续探索与交付位置
 - 接续 9f869b3。固定补丁运行时代码重新执行 WS_NAV_TIMEOUT=240000 npm run test:s2x，完整通过 [11 条记录](checks/c03-liyue-r22/logs/s2x-patch.txt)。涵盖地下河、矿井、五层步行和交通往返、缆车中断、旧内容包与桥上存档恢复、文件导入导出和卸载回退。仅为软件绘制提高自动测试导航时限，保留原用例和断言。
 - 恢复时先读 [R22.1 操作和复现说明](checks/c03-liyue-r22/README.md)。游戏代码 9136ff6，独立 APK 与 Web 包 5ea5be9，含最新视频的制品提交 1aad0d4。测试分支 feature/c03-touch-skill-polish，无合并，无正式签名改动。下一步为 Android 真机和实体手柄验证。
+
+### C03 R23 · 璃月风之翼造型与蒙皮
+- 从 R22.1 的 4ea328e 接续，GitHub 同步、工作区干净。用户优先要求改善飞行与风之翼，先在 feature/c03-touch-skill-polish 实现此项。保留 C02 输入与碰撞，不涉及其他开发分支。
+- 原创翼型参考用户提供的璃月设定中羽冠、腰饰和尾鳍。双面青金翼梁、宝石、覆羽与冰白主羽并入原 GLB 和一套材质。每侧原翼根后追加翼肘、腕、尖，翼面跨关节连续赋权。[相同悬停帧，左原版右换翼](checks/c03-liyue-r23/wing-shape.jpg)。
+- 运行 npm run audit:models、node tests/c03-wing-skin.mjs <R22.1的liora.glb> 和 node tools/liyue/export.mjs。原 65 关节顺序与非翼顶点属性摘要相同，28 片段，三角面 169202 → 173138，材质 1 → 1，5122 个翼顶点有混合权重。修复单手展示导出时把新加的左手握姿一并烘焙的问题。[结果](checks/c03-liyue-r23/logs/wing-skin.txt)
+- 新测试入口 tests/c03-flight.mjs 与 tests/c03-court-flight.mjs。[原版演武场触控](checks/c03-liyue-r23/logs/court-before.txt)与[独立飞行路线](checks/c03-liyue-r23/logs/lane-before.txt)已记录。换翼后与 4ea328e 的同输入位置、速度、朝向、动作名称逐 tick 一致。[造型阶段采样](checks/c03-liyue-r23/logs/bind-views.txt)
+- 本批使用原翼根运动检查造型。后续接入关节驱动与全身姿态，再做演武场录像、离线测试和独立体验包。环境为 Linux Chromium SwiftShader，未测安卓真机。

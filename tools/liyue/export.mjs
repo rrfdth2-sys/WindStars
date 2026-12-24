@@ -56,7 +56,9 @@ for (const s of [-1, 1]) {
 const jointRest = new Map();
 for (const node of root.listSkins()[0].listJoints()) {
   const { gripRotation, gripOffset } = node.getExtras();
-  if (!gripRotation) continue;
+  // Both hands have two-handed charge keys, but this export holds the
+  // sword only in the right hand. Keep the free hand in its rest pose.
+  if (!gripRotation || /_L$|^palm-1$/.test(node.getName())) continue;
   jointRest.set(node.getName(), [...node.getTranslation()]);
   node.setRotation(gripRotation);
   if (gripOffset) node.setTranslation(gripOffset);
@@ -65,7 +67,11 @@ assert.equal(jointRest.size, 16);
 const plain = new NodeIO();
 await plain.write(out + "/Liyue.glb", doc);
 const decoded = (await plain.read(out + "/Liyue.glb")).getRoot();
-assert.equal(decoded.listSkins()[0].listJoints().length, 64);
+const jointsInFile = decoded.listSkins()[0].listJoints();
+assert.equal(jointsInFile.length, 71);
+assert.equal(jointsInFile[64].getName(), "scabbard");
+assert.deepEqual(jointsInFile.slice(65).map(j => j.getName()),
+  [-1, 1].flatMap(s => ["wingElbow", "wingWrist", "wingTip"].map(name => name + s)));
 assert.equal(decoded.listAnimations().length, 28);
 assert.equal(decoded.listTextures().length, 1);
 
@@ -140,7 +146,7 @@ const mesh = (await plain.read(out + "/Sword.glb"))
   .listPrimitives()[0];
 assert.equal(mesh.getIndices().getCount(), faces.length);
 console.log(
-  "PASS plain GLB round-trip, 62 joints + 2 knee helpers, 28 clips, embedded painted eyes, weapon triangles",
+  "PASS plain GLB round-trip, 65 original joints + 6 wing joints, 28 clips, embedded painted eyes, weapon triangles",
   faces.length / 3,
 );
 

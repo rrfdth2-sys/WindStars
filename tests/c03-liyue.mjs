@@ -72,7 +72,7 @@ await withBrowser(async (page) => {
       )
         throw Error("Missing eye atlas");
       if (finger() < 0.7) throw Error("Hand did not relax after holstering");
-      if (skeleton.bones.length !== 64 || file.animations.length !== 28)
+      if (skeleton.bones.length !== 71 || file.animations.length !== 28)
         throw Error("Unexpected rig");
     }
     // The blade is part of the live mesh. Limit drawing to its triangles
@@ -444,7 +444,7 @@ await withBrowser(async (page) => {
       advance(28, 1);
       return window.jointCount;
     });
-    assert.equal(count, process.env.BASELINE ? 62 : 64);
+    assert.equal(count, process.env.BASELINE ? 62 : 71);
     const poses = [];
     for (let i = 0; i < 36; i++) {
       poses.push(
@@ -564,6 +564,6 @@ await withBrowser(async (page) => {
     "PASS model views with Character.update and current game skin",
     process.env.BASELINE
       ? "baseline"
-      : "eye atlas, 62 joints + 2 knee helpers, open / close / cancel grip",
+      : "eye atlas, 65 original joints + 6 wing joints, open / close / cancel grip",
   );
 });

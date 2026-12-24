@@ -118,7 +118,7 @@ export class Character {
       strength.value = clamp(sun.intensity * 0.54);
     };
     material.customProgramCacheKey = () =>
-      atlas ? "liyue-face-5" : "liora-g01-1";
+      atlas ? "liyue-wing-6" : "liora-g01-1";
     material.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, {
         keyDirection: direction,
@@ -187,6 +187,14 @@ export class Character {
           outgoingLight=mix(outgoingLight,soft,.81*strand);
           outgoingLight=mix(outgoingLight,satin,.96*fringe);
           outgoingLight=mix(outgoingLight,skinTone,.95*face);
+          // The wing UV strip is white. Its width encodes how much light
+          // reaches each quill through the vane, even on the shaded side.
+          if(abs(vMapUv.y-.64)<.018 && vMapUv.x<.11) {
+            float light = saturate((vMapUv.x-.05)*25.);
+            vec3 silk = base * mix(vec3(.33,.50,.78),vec3(.97,1.,1.),.34+.66*keyStrength);
+            outgoingLight = mix(outgoingLight,silk,.32+.36*light);
+            outgoingLight += light*light * vec3(.026,.139,.19)*(.72+.28*rim);
+          }
           if(vMapUv.x>.15)outgoingLight=base*mix(vec3(.54,.64,.9),vec3(1.),keyStrength);
         #endif
         #include <opaque_fragment>`,
