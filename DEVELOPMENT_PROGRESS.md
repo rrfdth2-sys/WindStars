@@ -870,3 +870,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### C03 R23.3 · 全图体验包交付
 - 游戏源码 d4f9ffe，独立制品 e283ce2 已推送。[Android 体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.apk)与 [Web 资源](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/e283ce27c308ec02da9e44044606cf596ffc9625/WindStars-Explore-R23.3.zip)均已[回下载并比对](checks/c03-liyue-r23/logs/downloads-r23p3.txt)。原制品及正式应用保留。独立测试包使用临时证书，不共享旧应用存档。[试飞说明与对照](checks/c03-liyue-r23/README.md)。
 - 安装包资源经离线模拟已进入风语草原，版本页显示 0.4.0-R23.3 · B24。继续复查地图与重启、绕飞和实录。恢复入口 tests/c03-explore-offline.mjs、tests/c03-field-tour.mjs 和 checks/c03-liyue-r23/encode.sh。安卓硬件帧率、发热仍未实测。
+
+### C03 R23.3 · 从空岛到矿厅
+- [同机位对照](checks/c03-liyue-r23/high-r23p3.jpg)确认高空山脊上方的亮带消失。[16 个起点与操控记录](checks/c03-liyue-r23/logs/arrivals-r23p3.txt)及[飞行、坠剑和低顶画面](checks/c03-liyue-r23/altitude-r23p3.jpg)来自全图 Web 版。键盘与模拟标准手柄均能爬升、平飞、俯冲、滑翔、收翼和落地。实测空岛坠剑落差 124.18 米，剑尖比双脚早 14 个物理步触地。触屏为 Chromium 模拟，未测手机或实体手柄。
+- 继续用 tests/c03-field.mjs 的 TOUR 和 POWER_ENTRY 参数记录默认翼力的绕飞和俯冲入水。另以 tests/c03-field-network.mjs 复跑五层路线。

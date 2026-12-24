@@ -4,7 +4,7 @@
 
 Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与群星 · 全图探索 R23.3」，版本 0.4.0-R23.3（24）。使用临时测试签名和独立包名 `art.windstars.explore.r23p3`。可与旧版演武场、全图 R23、R23.1、R23.2、正式版共存。旧应用和存档均保留。测试包不会自动导入旧进度。Web 版解压后用 HTTP 静态服务器打开。
 
-[R23.3 俯冲入湖实测](powered-r23p3.jpg) · [R23 记录 · 风语草原至镜月湖](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4) · [空岛坠剑与低顶转向](altitude-r23p2.jpg) · [旧翼和新翼对照](flight-detail.jpg)
+[R23.3 俯冲入湖实测](powered-r23p3.jpg) · [R23 记录 · 风语草原至镜月湖](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/93c37829aefd86fd3b842870deba24ff245c72c1/WindStars-Meadow-Lake-R23.mp4) · [空岛坠剑与矿厅收翼](altitude-r23p3.jpg) · [旧翼和新翼对照](flight-detail.jpg)
 
 ## 在全图上试
 
@@ -35,6 +35,8 @@ Android 8 及以上，系统 WebView 需要支持 WebGL 2。应用名「风与�
 
 - [入水时的旧版和新版](entry-r23p3.jpg)使用同一组触屏输入。两版在水面上方 8.425 米处的竖直速度都是 −16.706 米/秒。旧版在水下 8.988 米依然展开双翼。新版入水后只触发一次涟漪，在 4.622 米深处松开摇杆后能保持深度。上浮后重新展翼到水面之上 8.189 米。[旧读数](logs/direct-r23p2.txt) · [新读数](logs/direct-r23p3.txt)
 - [动力入水测试](logs/powered-entry-after.txt)分别检查正常与无限翼力。深水按翼键不能起飞，已恢复到水面的上升冲量可以正常离水。每个物理步只移动一次角色胶囊。[失败基线](logs/powered-entry-before.txt)
+- [高空远景对照](high-r23p3.jpg)使用相同起点、操作与镜头。飞离浮光观星岛后，旧版山脊上方的竖直亮带已消失，头顶云层保留。
+- [空岛坠剑与矿厅收翼](altitude-r23p3.jpg)使用默认翼力。滑翔后以约 124.18 米落差坠剑，剑尖触地时鞋底仍高出地面 2.63 米，14 个物理步后双脚落地。折光大矿厅贴顶采样时角尖与翼面到顶部分别有 10.8、16.4 厘米。[触屏、键盘和模拟手柄日志](logs/arrivals-r23p3.txt)含 16 处落点检查，另跑键盘与标准手柄模拟的起飞、升降、滑翔和着陆。
 - [构建与存档兼容](logs/build-r23p3.txt)和 [APK 校验](logs/package-r23p3.txt)。地图摘要和 12 个核准依赖与 R23.2 相同，包内 35 个资源文件与 Web 资源逐个相同。
 
 ## R23.2 全图复查
