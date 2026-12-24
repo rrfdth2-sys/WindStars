@@ -1,0 +1,1491 @@
+diff --git a/src/cartography/m03-creekwind-fork.local.ts b/src/cartography/m03-creekwind-fork.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..39c7f0a38ababf226303ad5165bc06dac447060f
+--- /dev/null
++++ b/src/cartography/m03-creekwind-fork.local.ts
+@@ -0,0 +1,245 @@
++// Creekwind, L0. One dry fork between cw-main[80] and cw-west[0].
++// The original cartographic field, paths, flowers and rail geometry stay authoritative.
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
++import type { Physics } from "../physics";
++import { exteriorDistricts } from "./active";
++import { onSpan } from "./paths";
++import { waters } from "./water/map";
++import { minerLanternParts } from "./miner-lanterns";
++
++type XYZ = [number, number, number];
++type Site = { at: XYZ; yaw: number; scale: number };
++const sites: Site[] = [
++  { at: [291.7, 21.37619, 113.43], yaw: .79, scale: .72 },
++  { at: [293.55, 21.12242, 111.42], yaw: 1.02, scale: 1 },
++  { at: [294.65, 20.97692, 108.91], yaw: 1.32, scale: .81 },
++];
++const outline = [
++  [-.23, .21], [.18, .21], [.34, .105], [.31, -.127],
++  [.16, -.215], [-.23, -.18], [-.33, -.04], [-.317, .126],
++] as const;
++const up = new T.Vector3(0, 1, 0);
++const down = new T.Vector3(0, -1, 0);
++const envelope = .405; // circumscribes every rock, lamp and eave in both LODs
++const name = "m03.creekwind.cliff-fork";
++// V2 warm stone, iron and star hues (95a46cc), R4 eaves and edge (4cfd6b5).
++const palette = {
++  foot: 0x494341, seam: 0x51585a, stone: 0x817d72, cut: 0x968779,
++  iron: 0x443a29, wood: 0x603a2b, brass: 0xc38144, amber: 0xfbc873,
++  slate: 0x2a5365, tile: 0x326172, ridge: 0x294c61, jade: 0x81ddd3,
++};
++
++// A sloping, hard-cut skirt, a narrow bedding joint and a dry cap. The front
++// face of the upper course is planar, so the inlay can bite into it.
++function stone(detail: boolean) {
++  const position: number[] = [], colors: number[] = [];
++  function face(a: XYZ, b: XYZ, c: XYZ, tint: number, shade = 1) {
++    position.push(...a, ...b, ...c);
++    const color = new T.Color(tint).multiplyScalar(shade);
++    for (let i = 0; i < 3; i++) colors.push(color.r, color.g, color.b);
++  }
++  const ring = (y: number, k: number, shift = 0): XYZ[] =>
++    outline.map(([x, z]) => [x * k + shift, y, z * k]);
++  let low = ring(0, 1);
++  function course(y: number, k: number, tint: number, shift = 0) {
++    const high = ring(y, k, shift);
++    for (let i = 0; i < low.length; i++) {
++      const j = (i + 1) % low.length;
++      const shade = [1, .87, .93, .79, .95, .85, .96, .91][i];
++      face(low[i], low[j], high[j], tint, shade);
++      face(low[i], high[j], high[i], tint, shade);
++    }
++    low = high;
++  }
++  if (detail) {
++    course(.169, .94, palette.foot, -.014);
++    course(.208, .79, palette.seam, -.018);
++    course(.223, .76, palette.foot);
++    course(.246, .81, palette.cut);
++  } else course(.246, .81, palette.foot);
++  course(.422, .81, palette.stone);
++  course(.49, .64, palette.cut, -.012);
++  for (let i = 1; i + 1 < low.length; i++)
++    face(low[0], low[i], low[i + 1], palette.stone);
++
++  if (detail) {
++    // Flush copper-edged four-point star. Four facets echo the existing atlas glyph.
++    const z = .21 * .81;
++    const petals: XYZ[] = [[0, .414, z], [.025, .356, z], [.109, .334, z],
++      [.025, .312, z], [0, .254, z], [-.025, .312, z], [-.109, .334, z], [-.025, .356, z]];
++    for (let i = 0; i < petals.length; i++)
++      face(petals[(i + 1) % petals.length], petals[i], [0, .334, z + .016],
++        i % 2 ? palette.brass : palette.jade);
++  }
++  const g = new T.BufferGeometry();
++  g.setAttribute("position", new T.Float32BufferAttribute(position, 3));
++  g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
++  g.computeVertexNormals();
++  return g;
++}
++
++// Use the mine's own cage/lens proportions. Only the weather hood, ferrules
++// and short timber seat are peculiar to this outdoor fork. Never edit a donor.
++function lantern(detail: boolean) {
++  const pieces: T.BufferGeometry[] = [];
++  function add(g: T.BufferGeometry, color: number) {
++    const flat = g.index ? g.toNonIndexed() : g;
++    if (g !== flat) g.dispose();
++    const v = flat.getAttribute("position");
++    const rgb = new Float32Array(v.count * 3), c = new T.Color(color);
++    for (let i = 0; i < rgb.length; i += 3) c.toArray(rgb, i);
++    flat.setAttribute("color", new T.BufferAttribute(rgb, 3));
++    pieces.push(flat);
++  }
++  const bar = (size: XYZ, pos: XYZ, tint: number, roll = 0) =>
++    add(new T.BoxGeometry(...size).rotateZ(roll).translate(...pos), tint);
++  bar([.144, .222, .144], [0, .59, 0], palette.wood);
++  if (detail) {
++    bar([.221, .048, .211], [0, .507, 0], palette.iron);
++    bar([.179, .027, .179], [0, .67, 0], palette.brass);
++  }
++  const y = .86;
++  const lens = minerLanternParts.find(p => p.lens)!;
++  for (const p of minerLanternParts) {
++    if (p.lens || (!detail && p.p[0] !== 0)) continue;
++    const g = p.g.clone().scale(p.s[0], p.s[1], p.s[2]).translate(p.p[0], y + p.p[1], p.p[2]);
++    add(g, p.p[1] === .16 ? palette.slate : palette.iron);
++  }
++  // A shallow copper drip edge below two stepped, blue-green tiled shoulders.
++  bar([.452, .039, .359], [0, 1.035, 0], palette.ridge);
++  if (detail) bar([.459, .014, .364], [0, 1.02, 0], palette.brass);
++  for (const sign of [-1, 1]) {
++    bar([.246, .048, .374], [sign * .109, 1.081, 0], palette.tile, -sign * .34);
++    if (detail) for (const z of [-.16, -.06, .04, .14])
++      bar([.24, .022, .017], [sign * .117, 1.105, z], palette.slate, -sign * .34);
++  }
++  bar([.075, .068, .398], [0, 1.135, 0], palette.ridge);
++  const frame = mergeGeometries(pieces);
++  pieces.forEach(p => p.dispose());
++  const glass = lens.g.clone().scale(lens.s[0], lens.s[1], lens.s[2]).translate(0, y, 0);
++  return { frame, glass };
++}
++
++// The footprint, perimeter and rendered rock use the same vertices and yaw.
++// Accept only the streamed ground. A character, rail, sensor, ledge or a
++// missing support cannot stand in for it, even when close to the surveyed Y.
++function inspect(phys: Physics, ground: R.Collider) {
++  const district = exteriorDistricts.find(d => d.id === "creekwind");
++  if (!district || !["cw-main", "cw-west"].every(id =>
++    district.ways.some(w => w.id === id && w.surface === "earth-v1" &&
++      w.points.some(([x, y, z]) => x === 296 && z === 113 && y === 20.624)))) return "route";
++  const bearings = [];
++  for (const { at: [x, y, z], yaw, scale } of sites) {
++    const q = new T.Quaternion().setFromAxisAngle(up, yaw);
++    const radius = envelope * scale;
++    let edge = Infinity;
++    for (const w of district.ways) {
++      for (let i = 1; i < w.points.length; i++) {
++        const { d } = onSpan(x, z, w.points[i - 1], w.points[i]);
++        edge = Math.min(edge, d - w.width * .5 - radius);
++      }
++    }
++    if (!(edge >= 1)) return "clearance";
++    const hits = [];
++    // Include all four corners of the clearance box, even outside the cut skirt.
++    const corners = [[-.34, -.215], [-.34, .215], [.34, -.215], [.34, .215]];
++    for (const [u, v] of [[0, 0], ...outline, ...corners]) {
++      const at = new T.Vector3(u * scale, .35, v * scale).applyQuaternion(q);
++      at.x += x; at.z += z; at.y += y;
++      const hit = phys.world.castRayAndGetNormal(new R.Ray(at, down), .70, true,
++        R.QueryFilterFlags.EXCLUDE_SENSORS, undefined, phys.capsule);
++      if (!hit || hit.collider.handle !== ground.handle || !(hit.normal.y >= .94)) return "support";
++      at.y -= hit.timeOfImpact;
++      if (!(Math.abs(at.y - y) < (hits.length ? .11 : .008)) ||
++          waters.sample(at, 10.35, .04)) return "survey-or-water";
++      hits.push({ xyz: at.toArray(), normalY: hit.normal.y });
++    }
++    const ys = hits.map(h => h.xyz[1]), low = Math.min(...ys), high = Math.max(...ys);
++    if (high - low > .165 * scale) return "relief";
++    const base = low - .018;
++    const half = (base + 1.18 * scale - high) / 2;
++    if (phys.world.intersectionWithShape(new T.Vector3(x, high + half + .01, z), q,
++      new R.Cuboid(.34 * scale, half, .215 * scale),
++      R.QueryFilterFlags.EXCLUDE_SENSORS, undefined, phys.capsule)) return "blocked";
++    bearings.push({ x, z, base, yaw, scale, edge, hits });
++  }
++  return bearings;
++}
++
++function build(bearings: Exclude<ReturnType<typeof inspect>, string>) {
++  const body = new T.MeshLambertMaterial({ vertexColors: true });
++  const glass = new T.MeshBasicMaterial({ color: palette.amber });
++  const root = new T.Group();
++  root.name = name;
++  root.visible = false;
++  const center = bearings[1];
++  root.position.set(center.x, center.base, center.z);
++  root.rotation.y = center.yaw;
++  root.updateMatrix();
++  const inv = root.matrix.clone().invert();
++  for (const detail of [true, false]) {
++    const level = new T.Group();
++    level.name = detail ? "near" : "middle";
++    level.visible = false;
++    const rocks = new T.InstancedMesh(stone(detail), body, bearings.length);
++    rocks.name = "strata";
++    rocks.receiveShadow = true;
++    bearings.forEach(({ x, base, z, yaw, scale }, i) => {
++      const m = new T.Matrix4().makeRotationY(yaw).scale(new T.Vector3().setScalar(scale));
++      rocks.setMatrixAt(i, m.setPosition(x, base, z).premultiply(inv));
++    });
++    rocks.computeBoundingSphere();
++    const { frame, glass: lens } = lantern(detail);
++    const cage = new T.Mesh(frame, body);
++    cage.name = "cage";
++    cage.receiveShadow = true;
++    const core = new T.Mesh(lens, glass);
++    core.name = "amber";
++    level.add(rocks, cage, core);
++    root.add(level);
++  }
++  root.updateMatrixWorld(true);
++  return root;
++}
++
++/** Private Web build only. Tick from the existing scenery LOD loop.
++ * No world stepping, query refresh, chunk loads, game state or save writes. */
++export function createCreekwindFork(scene: T.Scene, phys: Physics, canvas: HTMLCanvasElement) {
++  const focus = new T.Vector3(...sites[1].at);
++  let root: T.Group | undefined;
++  let level = -1, checked = false;
++  return (p: T.Vector3, camera: T.Camera, quality: number, underground: boolean) => {
++    if (!root) {
++      if (checked || underground || !(p.distanceToSquared(focus) <= 28 ** 2)) return;
++      const ground = phys.chunks.get(`${Math.floor(focus.x / 32)},${Math.floor(focus.z / 32)}`)?.[0];
++      if (!ground) return; // wait for ordinary player streaming
++      checked = true;
++      const before = [phys.world.colliders.len(), phys.world.bodies.len()];
++      const bearings = inspect(phys, ground);
++      if (typeof bearings === "string" || scene.getObjectByName(name)) {
++        canvas.dataset.m03CreekwindFork = JSON.stringify({
++          status: "HOLD", reason: typeof bearings === "string" ? bearings : "duplicate",
++        });
++        return;
++      }
++      root = build(bearings);
++      scene.add(root);
++      canvas.dataset.m03CreekwindFork = JSON.stringify({
++        status: "MOUNTED_VISUAL_ONLY", bearings, before,
++        after: [phys.world.colliders.len(), phys.world.bodies.len()],
++      });
++    }
++    const d2 = camera.position.distanceToSquared(focus);
++    const near = (quality === 0 ? 9 : 13) + (level === 0 ? 1 : 0);
++    const far = (quality === 0 ? 20 : 26) + (level >= 0 ? 2 : 0);
++    const next = underground || d2 > far ** 2 ? -1 : d2 < near ** 2 ? 0 : 1;
++    if (level === next) return;
++    root.visible = next >= 0;
++    root.children[0].visible = next === 0;
++    root.children[1].visible = next === 1;
++    level = next;
++    canvas.dataset.m03CreekwindForkLod = String(level);
++  };
++}
+diff --git a/src/cartography/m03-jade-link.local.ts b/src/cartography/m03-jade-link.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4288fcd4db070dcf51bf51c4351cb8b84ca5d4d
+--- /dev/null
++++ b/src/cartography/m03-jade-link.local.ts
+@@ -0,0 +1,81 @@
++// Optional, in-memory captions along the existing footpath. No map object,
++// destination, route grant, persistent target or render loop is registered.
++import type {WorldCore} from "../world/world";
++import type {Layer} from "../core/protocol";
++import {districts} from "./active";
++import {layout,networkId} from "./layout";
++
++type Position = Readonly<{x:number;y:number;z:number}>;
++type Marker = WorldCore["markers"][number];
++const distance=(n:number)=>Math.max(1,Math.round(n))+" m";
++
++export function createJadeLink(markers:readonly Marker[],status:Readonly<DOMStringMap>){
++  const valley=districts.find(d=>d.id==="jade-valley");
++  const lane=valley?.ways.find(w=>w.id==="jade-lane");
++  const bridge=valley?.ways.find(w=>w.id==="jade-crossing");
++  const trail=valley?.ways.find(w=>w.id==="jade-trail");
++  const portal=layout.features.find(f=>f.kind==="portal"&&f.id==="jade-portal");
++  const mark=markers.find(m=>m.id===networkId("jade-entrance"));
++  // Never adapt a different survey by name alone.
++  if(!mark||mark.title!=="听水洞入口"||mark.layer!=="L0"||
++     mark.at.x!==176||mark.at.y!==8||mark.at.z!==194||
++     !lane||lane.points.at(-1)?.[0]!==144||lane.points.at(-1)?.[2]!==196||
++     !bridge||bridge.width!==3.8||bridge.points[0][0]!==144||bridge.points.at(-1)?.[0]!==162||
++     !bridge.points.every(p=>p[1]>=8.07&&p[1]<=8.34&&p[2]===196&&p[3]==="L0")||
++     !trail||trail.points[0][0]!==162||trail.points[0][2]!==196||
++     !portal||portal.width!==6||portal.height!==5||
++     portal.points[0].join(",")!=="174,-6,157,L-1"||portal.points.at(-1)?.join(",")!=="174,8,192,L0")return;
++
++  const west=bridge.points[0][0],east=bridge.points.at(-1)![0],turn=portal.points[0][0];
++  const pathZ=bridge.points[0][2],mouthZ=portal.points.at(-1)![2],laneX=139.475,photoZ=174;
++  const cave=mark.title.slice(0,-2);
++  let last=NaN,extreme=0,direction=0;
++  function reset(){last=NaN;direction=0}
++
++  return ({x,y,z}:Position,layer:Layer,visible:boolean):string|undefined=>{
++    // The existing rider UI publishes these values after rail.updateUI().
++    // Stay clear of the platform, stair, sign and historical marker.
++    if(!(x>=139&&x<=174.48&&z>=173.55&&z<=197.25)||
++       status.m02Station!=="m02.jade-west-return.bank"||status.m02Speed!=="0.00000"||
++       status.m02Cart!=="141.03000,8.62000,203.62000"){
++      reset();return;
++    }
++    const approach=Math.abs(x-laneX)<=.48&&z>pathZ;
++    const crossing=Math.abs(z-pathZ)<=.48;
++    const ramp=Math.abs(x-turn)<=.48&&z<pathZ;
++    const below=z<mouthZ;
++    // Bridge crown rises 27 cm. The cover follows a 2-in-5 slope.
++    const deckY=below?8+(z-mouthZ)*.4:x>=west&&x<=east?8.205:8.055;
++    if(!(approach||crossing||ramp)||layer!==(below?"L-1":"L0")||
++       !(Math.abs(y-deckY)<.26)||Math.hypot(x-mark.at.x,z-mark.at.z)<1.77){
++      reset();return;
++    }
++    // Unwrap the two bends to one distance. A pause, camera turn or small
++    // stick correction should not reverse the caption. Discard stale jumps.
++    const s=approach?laneX+pathZ-z:ramp?turn+pathZ-z:x;
++    if(!Number.isFinite(last)||Math.abs(s-last)>2){
++      direction=s<=laneX+.6?1:0;extreme=s;
++    }
++    last=s;
++    if(direction>=0&&s<extreme-.6){direction=-1;extreme=s}
++    if(direction<=0&&s>extreme+.6){direction=1;extreme=s}
++    if(direction>0)extreme=Math.max(extreme,s);
++    if(direction<0)extreme=Math.min(extreme,s);
++    if(!visible)return;
++    if(z<=photoZ+.65)return "◇ "+cave+"摄影点 · 原路回站";
++    if(!direction)return;
++    if(direction<0){
++      if(z<pathZ-.42)return "◇ 向南回"+trail.title+" "+distance(pathZ-z);
++      if(x>east+.25)return "◇ 向西回"+bridge.title+" "+distance(x-east);
++      if(x>west+.25)return "◇ "+bridge.title+" · 向西 "+distance(x-west);
++      if(x>laneX+.6)return "◇ 向西回栖月西岸 "+distance(x-laneX);
++      return "◇ 栖月西岸 · 沿原阶回站";
++    }
++    if(z>pathZ+.42)return "◇ 向北至"+lane.title;
++    if(x<west-.25)return "◇ 向东至"+bridge.title+" "+distance(west-x);
++    if(x<east-.25)return "◇ "+bridge.title+" · 向东 "+distance(east-x);
++    if(x<turn-.42)return "◇ 向东至坡口转弯处 "+distance(turn-x);
++    if(!below)return "◇ "+mark.title+" · 向北下坡";
++    return "◇ 向北至摄影点 "+distance(z-photoZ);
++  };
++}
+diff --git a/src/cartography/m03-mirror-north.local.ts b/src/cartography/m03-mirror-north.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a9992697989976ce34a96b710f46dba5c28e2055
+--- /dev/null
++++ b/src/cartography/m03-mirror-north.local.ts
+@@ -0,0 +1,207 @@
++// Mirror North, L0. A fixed sighting arc on the dry side of the old walk.
++// It neither advertises a destination nor grants passage to the water.
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
++import type {Physics} from "../physics";
++
++type Water = Pick<typeof import("./water/map").waters,"surface">;
++const name = "m03.mirror-north.moon-arc";
++const center = new T.Vector3(28.50, 3.373629, -76.45);
++const yaw = Math.atan2(-center.x, -center.z);
++const rotation = new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0), yaw);
++const present = new WeakSet<T.Scene>();
++const down = new T.Vector3(0,-1,0);
++// Underground V2 (95a46cc) and the eave, ridge and joinery of R4 (4cfd6b5).
++const ink = {
++  stone: 0x817d72, iron: 0x51585a, oak: 0x71553f, pale: 0xb99667, jade: 0x81ddd3,
++  timber: 0x603a2b, slate: 0x2a5365, tile: 0x326172, ridge: 0x294c61,
++  copper: 0xc38144, amber: 0xfbc873,
++};
++
++// Negative and positive X feet are a single instanced assembly. The etched
++// rule and the open arc are a second batch. No image, bloom or light source.
++function batch() {
++  const parts: T.BufferGeometry[] = [];
++  function add(g: T.BufferGeometry, tint: number) {
++    const flat = g.index ? g.toNonIndexed() : g;
++    if (flat !== g) g.dispose();
++    flat.deleteAttribute("uv");
++    const c = new T.Color(tint);
++    const rgb = new Float32Array(flat.getAttribute("position").count * 3);
++    for (let i = 0; i < rgb.length; i += 3) c.toArray(rgb, i);
++    flat.setAttribute("color", new T.BufferAttribute(rgb, 3));
++    parts.push(flat);
++  }
++  const bar = (w:number,h:number,d:number,x:number,y:number,tint:number,tilt=0) =>
++    add(new T.BoxGeometry(w,h,d).rotateZ(tilt).translate(x,y,0),tint);
++  const cap = (w:number,h:number,d:number,y:number,k:number,tint:number) =>
++    add(new T.CylinderGeometry(k,1,h,4,1,false,Math.PI/4)
++      .scale(w/Math.SQRT2,1,d/Math.SQRT2).translate(0,y,0),tint);
++  function finish() {
++    const joined = mergeGeometries(parts);
++    for (const part of parts) part.dispose();
++    return joined;
++  }
++  return {add,bar,cap,finish};
++}
++
++function pier(near:boolean) {
++  const b = batch();
++  b.cap(.36,.214,.38,.107,.80,ink.stone);
++  b.bar(.144,.812,.16,0,.602,ink.timber);
++  b.bar(.238,.103,.25,0,.972,ink.slate);
++  b.cap(.268,.084,.28,1.051,.62,ink.tile);
++  if (near) {
++    b.bar(.288,.042,.30,0,.219,ink.iron);
++    b.bar(.162,.043,.176,0,.301,ink.copper);
++    b.bar(.188,.047,.184,0,.918,ink.iron);
++    b.bar(.172,.028,.182,0,1.099,ink.copper);
++  }
++  return b.finish();
++}
++
++// These three inlays are convex. A closed triangle fan on either face and
++// a narrow rim also close the diameter of each half moon. This avoids
++// pulling a general-purpose extrusion and triangulator into the Web build.
++function phase(side:number) {
++  const n = side ? 9 : 12;
++  const vertices:number[] = [];
++  for (const z of [-.063,.063]) for (let i=0;i<n;i++) {
++    const a = (side===1 ? .5 : -.5)*Math.PI + i*Math.PI/(side ? 8 : 6);
++    vertices.push(.043*Math.cos(a),.043*Math.sin(a),z);
++  }
++  const index:number[] = [];
++  for (let i=1;i<n-1;i++) index.push(0,i+1,i, n,n+i,n+i+1);
++  for (let i=0;i<n;i++) {
++    const j = (i+1)%n;
++    index.push(n+i,i,j, n+i,j,n+j);
++  }
++  const g = new T.BufferGeometry();
++  g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
++  g.setIndex(index);
++  const flat = g.toNonIndexed();
++  g.dispose();
++  flat.computeVertexNormals();
++  return flat;
++}
++
++function sight(near:boolean) {
++  const b = batch();
++  // Through mortises. Both open ends of the arc terminate inside the shoes.
++  b.bar(1.286,.144,.118,0,.753,ink.oak);
++  for (const side of [-1,1]) b.bar(.104,.104,.132,side*.48,.839,ink.ridge);
++  b.add(new T.TorusGeometry(.48,.032,4,near?18:10,Math.PI).translate(0,.817,0),ink.copper);
++  // An open semicircle frames the landscape. The three inlaid discs read as
++  // waxing, full and waning phases from either side of the wooden rule.
++  if (near) {
++    b.bar(1.182,.036,.172,0,.827,ink.slate);
++    for (const i of [-1,0,1]) {
++      const disk = phase(i);
++      b.add(disk.translate(.22*i,.747,0), i ? ink.pale : ink.amber);
++    }
++  }
++  for (const k of near ? [1,2,3,4,5] : [3]) {
++    const a = Math.PI*k/6;
++    b.bar(k===3 ? .064 : .035,k===3 ? .114 : .081,.077,.48*Math.cos(a),
++      .817+.48*Math.sin(a), k===3 ? ink.jade : ink.iron, a-Math.PI/2);
++  }
++  return b.finish();
++}
++
++function assemble(base:number) {
++  const root = new T.Group();
++  root.name = name;
++  root.position.set(center.x,base,center.z);
++  root.quaternion.copy(rotation);
++  const material = new T.MeshLambertMaterial({vertexColors:true});
++  for (const near of [true,false]) {
++    const group = new T.Group();
++    group.name = near ? "near" : "middle";
++    const supports = new T.InstancedMesh(pier(near),material,2);
++    supports.name = "piers";
++    for (const [i,u] of [-.64,.64].entries()) {
++      supports.setMatrixAt(i,new T.Matrix4().makeTranslation(u,0,0));
++    }
++    supports.computeBoundingSphere();
++    const hoop = new T.Mesh(sight(near),material);
++    hoop.name = "sight";
++    supports.receiveShadow = hoop.receiveShadow = true;
++    group.add(supports,hoop);
++    group.visible = false;
++    root.add(group);
++  }
++  root.visible = false;
++  root.updateMatrixWorld(true);
++  return root;
++}
++
++function inspect(phys:Physics, terrain:R.Collider, water:Water) {
++  const samples = [];
++  let low = Infinity, high = -Infinity;
++  // Center and 8 points per base span the entire tapered skirt. All feet
++  // use the lower datum so the single wooden rule stays level on this slope.
++  const probes = [[0,0,center.y]];
++  for (const [u,y] of [[-.64,3.380598],[.64,3.371157]]) {
++    for (const du of [0,-.18,.18]) for (const v of [0,-.19,.19]) {
++      probes.push([u+du,v,y]);
++    }
++  }
++  for (const [u,v,expected] of probes) {
++    const p = new T.Vector3(u,.4,v).applyQuaternion(rotation).add(center);
++    const hit = phys.world.castRayAndGetNormal(new R.Ray(p,down),.8,true,
++      R.QueryFilterFlags.EXCLUDE_SENSORS,undefined,phys.capsule);
++    if (!hit || hit.collider.handle !== terrain.handle || !(hit.normal.y >= .96)) return "unsupported";
++    p.y -= hit.timeOfImpact;
++    const anchor = v===0 && (u===0 || Math.abs(u)===.64);
++    if (!(Math.abs(p.y-expected) < (anchor ? .008 : .062))) return "ground-changed";
++    if (water.surface(p.x,p.z,0) || water.surface(p.x,p.z,10.35) ||
++        water.surface(p.x,p.z,19.25)) return "wet";
++    low = Math.min(low,p.y);
++    high = Math.max(high,p.y);
++    samples.push({xyz:p.toArray(),ny:hit.normal.y});
++  }
++  if (high-low > .095) return "relief";
++  const base = low-.018;
++  // Reject existing solids, including anything hidden between the feet.
++  // This is a read-only query shape, never added to the Rapier world.
++  const occupied = phys.world.intersectionWithShape(
++    new T.Vector3(center.x,base+.70,center.z),rotation,new R.Cuboid(.84,.72,.20),
++    R.QueryFilterFlags.EXCLUDE_SENSORS,undefined,phys.capsule,undefined,
++    c=>c.handle!==terrain.handle);
++  return occupied ? "blocked" : {base,high,samples};
++}
++
++/** Only the original frame callback advances visibility. No extra frame
++ * request, query refresh, collision objects, interaction or storage. */
++export function createMirrorNorth(scene:T.Scene,phys:Physics,canvas:HTMLCanvasElement,water:Water) {
++  let checked=false,level=-1,root:T.Group|undefined;
++  return (p:T.Vector3,camera:T.Camera,quality:number,underground:boolean) => {
++    if (!root) {
++      if (checked || underground || !(p.distanceToSquared(center)<=27**2)) return;
++      const key=Math.floor(center.x/32)+","+Math.floor(center.z/32);
++      const terrain=phys.chunks.get(key)?.[0];
++      if (!terrain) return;
++      checked=true;
++      const result=present.has(scene) ? "duplicate" : inspect(phys,terrain,water);
++      if (typeof result==="string") {
++        canvas.dataset.m03MirrorNorth=JSON.stringify({status:"HOLD",reason:result});
++        return;
++      }
++      root=assemble(result.base);
++      scene.add(root);
++      present.add(scene);
++      canvas.dataset.m03MirrorNorth=JSON.stringify({status:"VISUAL_ONLY",...result});
++    }
++    const d=camera.position.distanceToSquared(center);
++    const near=(quality===0?10:14)+(level===0?1:0);
++    const far=(quality===0?22:27)+(level>=0?2:0);
++    const next=underground||d>far**2 ? -1 : d<near**2 ? 0 : 1;
++    if (next===level) return;
++    root.visible=next>=0;
++    root.children[0].visible=next===0;
++    root.children[1].visible=next===1;
++    level=next;
++    canvas.dataset.m03MirrorNorthLod=String(level);
++  };
++}
+diff --git a/src/cartography/miner-lanterns.ts b/src/cartography/miner-lanterns.ts
+index 22a20e7dd0ba121280023b0f50bf90d305431aea..123f300d4aa33f1a58530a558b08cb524d4508c6 100644
+--- a/src/cartography/miner-lanterns.ts
++++ b/src/cartography/miner-lanterns.ts
+@@ -14,4 +14,6 @@ const parts=[
+  ...[[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,z])=>({g:box,p:[x*.086,.001,z*.086],s:[.028,.27,.028],lens:false})),
+ ] as const;
++// The optional Creekwind hood reuses the cage and lens without modifying these geometries.
++export { parts as minerLanternParts };
+ 
+ /** Decoration only: shared geometry without point lights or new collision. */
+diff --git a/src/main.ts b/src/main.ts
+index e1e15179a9016dbb730370c6e4c3e2e075810e95..64ca101db01925610fc39251de583bc3f4d18260 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -184,8 +184,23 @@ async function boot() {
+   );
+   const wayfinding = new CaveGuide(scene, world, phys);
++  const jadeLink = import.meta.env.VITE_WS_PRIVATE_M03_JADE_LINK === "1" &&
++    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
++    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++    import.meta.env.VITE_WS_U01_V2_COPY === "1" &&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
++    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
++    ? (await import("./cartography/m03-jade-link.local")).createJadeLink(world.markers, canvas.dataset)
++    : undefined;
+   const court = starCourt(scene, phys);
+   const gateId = "windstars.base.moon.open";
+   if (book.data.visits.includes(gateId)) zone.unlock();
+   const lod = scenery(scene, phys, assets.scenery.scene);
++  const creekwindFork = import.meta.env.VITE_WS_PRIVATE_M03_CREEKWIND_FORK === "1" &&
++    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
++    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
++    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
++    ? (await import("./cartography/m03-creekwind-fork.local")).createCreekwindFork(scene, phys, canvas)
++    : undefined;
+   bloom(scene);
+   const cascades=falls(scene,phys,assets.scenery.scene);
+@@ -193,4 +208,11 @@ async function boot() {
+   expedition(scene,phys,assets.scenery.scene);
+   const school=reef(scene,phys,assets.scenery.scene);
++  const mirrorNorthArc = import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_NORTH === "1" &&
++    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
++    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
++    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
++    ? (await import("./cartography/m03-mirror-north.local")).createMirrorNorth(scene, phys, canvas, waters)
++    : undefined;
+   if(world.cavern.artsReady)await world.cavern.artsReady;
+   batch(scene);
+@@ -1235,4 +1257,5 @@ async function boot() {
+         (range * (quality === 0 ? 1 : 1.7)) ** 2;
+     const ridingLayer=shaftLayer(),underground = ridingLayer?ridingLayer!=="L0":!!depthRegion(p);
++    mirrorNorthArc?.(p, camera, quality, underground);
+     // The decorative far-mountain skirts extend down to -24 m at the NW vault.
+     range.forEach(
+@@ -1240,4 +1263,5 @@ async function boot() {
+     );
+     lod(camera, quality, underground);
++    creekwindFork?.(p, camera, quality, underground);
+     rail?.restoreHero();
+     hero.update(
+@@ -1376,4 +1400,10 @@ async function boot() {
+       routeHud.classList.toggle("chart-tracking",!!target&&!wet);
+       if(target&&!wet)routeHud.textContent=target;
++      if(jadeLink){
++        const cue=jadeLink(p,layer,!target && !wet && !signed && wayfinding.signs && !wayfinding.target &&
++          !lens && !dialog.open && !!rail && !rail.busy() && phys.grounded && !game.air &&
++          !game.fly && !game.glide && !game.climb && !game.swim);
++        if(cue)routeHud.textContent=cue;
++      }
+       radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
+     }
+diff --git a/studio/forge/m04-c-cottages.json b/studio/forge/m04-c-cottages.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..928189ed3e3e7acabedb00caaa390ba92c483427
+--- /dev/null
++++ b/studio/forge/m04-c-cottages.json
+@@ -0,0 +1,34 @@
++{
++  "schema": "windstars.forge.cottage-finish/1",
++  "world": "windstars",
++  "district": "creekwind",
++  "layer": "L0",
++  "lane": "M04-C",
++  "admission": "HOLD",
++  "units": "m",
++  "style": "creekwind-slate-cedar",
++  "render": {
++    "nearM": 15,
++    "farM": 34,
++    "hysteresis": 0.12,
++    "leafM": 9
++  },
++  "lots": [
++    {
++      "plot": "cw-home",
++      "asset": "ws_v01b_cottage_single_s101",
++      "source": "rustic-probe",
++      "mark": "brook",
++      "tileRows": 19,
++      "pitchDeg": 32
++    },
++    {
++      "plot": "cw-store",
++      "asset": "ws_v01b_side_lean_v1_s347",
++      "source": "rustic-fronts",
++      "mark": "plane",
++      "tileRows": 17,
++      "pitchDeg": 33
++    }
++  ]
++}
+diff --git a/studio/forge/m04-c-cottages.ts b/studio/forge/m04-c-cottages.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b69e611d523fc12be700b0e994a50441129009d2
+--- /dev/null
++++ b/studio/forge/m04-c-cottages.ts
+@@ -0,0 +1,214 @@
++// Private, additive trim for already mounted houses only. No world, actor,
++// collider, storage or clock parameter. IDs, positions and pivots are borrowed.
++import * as T from "three";
++import layout from "../../checks/v01-f/e/layout.json";
++import recipe from "./m04-c-cottages.json";
++import seats from "./rustic-seats.json";
++import fronts from "./rustic-fronts.json";
++import {check} from "../../src/core/protocol";
++import {Parts,point as p,X,Z,V} from "./m04-c-joinery";
++import {roof,ridgeRows,type Form,type Pane} from "./m04-c-roof";
++import {facade,leafFinish} from "./m04-c-facade";
++
++type Lot=typeof recipe.lots[number];
++type Source={
++  root:T.Group;
++  shell:T.Group;
++  base:{max:number[];min:number[]};
++  halfW:number;halfD:number;plate:number;
++  opening:{min:number[];max:number[]};
++  panel?:T.Mesh<T.BoxGeometry>;
++  windows:number;
++  annexRoof?:{limits:{min:number[];max:number[]}};
++};
++const prefix="m04-c/creekwind/";
++const active=new WeakSet<T.Scene>();
++const close=(v:number,w:number)=>Math.abs(v-w)<.0001;
++
++function getSource(root:T.Group,row:Lot):Source{
++  if(row.source==="rustic-fronts"){
++    const stock=fronts.rows.find(r=>r.plot===row.plot);
++    check(row.plot==="cw-store"&&row.mark==="plane"&&row.pitchDeg===33&&stock&&
++      stock.grammar==="side-lean-v1"&&stock.asset===row.asset&&stock.shutters.length===1&&
++      root.name==="facade:"+stock.plot&&root.userData.windstars_v01b?.asset_id===stock.asset&&
++      root.userData.windstars_v01b?.lod===1&&stock.annexRoof,
++      "Expected the original closed S347 lean-to");
++    return {root,shell:root,base:stock.foundation,halfW:stock.wallHalf[0],halfD:stock.wallHalf[1],
++      plate:stock.eaveY,opening:stock.shutters[0],windows:2,annexRoof:stock.annexRoof};
++  }
++  check(row.plot==="cw-home"&&row.source==="rustic-probe"&&row.mark==="brook"&&row.pitchDeg===32,
++    "No surveyed clearance for this house");
++  const seat=seats.lots.cottage_single;
++  const shell=root.children[0],leaf=root.children[1],panel=leaf?.children[0];
++  check(root.name==="dev.lot.cw-home"&&seat.assetId===row.asset&&seat.state==="HOLD"&&
++    shell instanceof T.Group&&shell.userData.windstars_v01b?.asset_id===row.asset&&
++    leaf instanceof T.Group&&leaf.position.distanceTo(new V().fromArray(seat.door.hinge_pos))<.00001&&
++    panel instanceof T.Mesh&&panel.geometry instanceof T.BoxGeometry,"Expected the original single S101 portal");
++  const {width,height,depth}=panel.geometry.parameters;
++  check([width,height,depth].every((v,i)=>close(v,seat.movingLeaf.size[i]))&&
++    panel.position.distanceTo(p(width/2,height/2,depth/2))<.00001,"Unexpected leaf dimensions");
++  const boxes=shell.userData.windstars_v01b.collision_boxes as {tag:string;min:number[];max:number[]}[];
++  const walls=boxes.filter(v=>v.tag.startsWith("wall_"));
++  const halfW=seat.envelope.width/2,halfD=seat.envelope.depth/2;
++  check(walls.length>0&&walls.every(a=>close(a.max[1],walls[0].max[1]))&&
++    close(Math.max(...walls.map(a=>a.max[0])),halfW)&&close(Math.max(...walls.map(a=>a.max[2])),halfD),
++    "Wall reference mismatch");
++  return {root,shell,base:seat.base,halfW,halfD,plate:walls[0].max[1],
++    opening:{min:seat.door.opening_bounds_min,max:seat.door.opening_bounds_max},panel,windows:4};
++}
++
++function measure(o:Source,row:Lot){
++  const glass:T.Mesh[]=[],cover:T.Mesh[]=[];
++  o.shell.traverse(n=>{
++    if(!(n instanceof T.Mesh)||Array.isArray(n.material))return;
++    if(n.material.name==="mat_glass_window")glass.push(n);
++    if(/^mat_roof_(?:clay_tile|slate)$/.test(n.material.name))cover.push(n);
++  });
++  check(cover.length===1&&glass.length===1&&cover[0].material instanceof T.MeshStandardMaterial&&
++    cover[0].material.map?.image&&cover[0].geometry.index&&glass[0].geometry.index,
++    "Missing measured S101 material");
++  const {halfW,halfD,plate}=o,roofMat=cover[0].material;
++  const pos=cover[0].geometry.getAttribute("position"),vs: T.Vector3[]=[];
++  for(let i=0;i<pos.count;i++)vs.push(new V().fromBufferAttribute(pos,i));
++  const roofZ=Math.max(...vs.map(v=>v.z));
++  const gable=vs.filter(v=>close(Math.abs(v.z),roofZ));
++  const roofX=Math.max(...gable.map(v=>v.x));
++  const edge=gable.find(v=>close(v.x,roofX))!;
++  const tip=gable.reduce((a,b)=>a.y>b.y?a:b);
++  const pitch=(tip.y-edge.y)/(edge.x-Math.abs(tip.x)),ridge=edge.y+edge.x*pitch;
++  check(Math.abs(T.MathUtils.radToDeg(Math.atan(pitch))-row.pitchDeg)<.01&&
++    roofX>halfW+.2&&roofX<halfW+.6&&roofZ>halfD+.2&&roofZ<halfD+.6&&
++    Math.abs(ridge-halfW*pitch-plate)<.20,"Unexpected original roof section");
++  const g=glass[0].geometry,i=g.index!,a=g.getAttribute("position");
++  check(i.count===o.windows*36,"Unrecognized glazing");
++  const windows:Pane[]=[];
++  for(let j=0;j<i.count;j+=36){
++    const box=new T.Box3();
++    for(let k=0;k<36;k++)box.expandByPoint(new V().fromBufferAttribute(a,i.getX(j+k)));
++    const center=box.getCenter(new V()),size=box.getSize(new V());
++    const front=size.z<size.x?Z.clone().multiplyScalar(Math.sign(center.z)):X.clone().multiplyScalar(Math.sign(center.x));
++    check(close(Math.min(size.x,size.z),.03)&&size.y>.45&&front.lengthSq()===1,"Window orientation changed");
++    windows.push({center,width:Math.max(size.x,size.z),height:size.y,front});
++  }
++  const {min,max}=o.opening;
++  const form:Form={id:row.plot,halfW,halfD,plate,ridge,pitch,roofX,roofZ,floor:o.base.max[1],
++    feet:o.base.min[1],windows,doorX:(min[0]+max[0])/2,doorW:max[0]-min[0],
++    lintel:max[1],mark:row.mark as Form["mark"],rows:row.tileRows,stone:!!o.panel};
++  if(o.annexRoof){
++    // Isolate the secondary plane by its original depth and check the
++    // measured top corners against the hash-pinned closed-front envelope.
++    const annex=vs.filter(q=>Math.abs(q.z)<roofZ-.1),limits=o.annexRoof.limits;
++    const bounds=new T.Box3().setFromPoints(annex);
++    check(annex.length>=8&&bounds.min.distanceTo(new V().fromArray(limits.min))<.00002&&
++      bounds.max.distanceTo(new V().fromArray(limits.max))<.00002,"Unexpected secondary roof");
++    const start=annex.reduce((a,b)=>a.y>b.y?a:b),end=annex.reduce((a,b)=>a.x>b.x?a:b);
++    check(start.x<halfW&&end.x>roofX&&end.y<start.y&&end.y>2.15,"Lean-to seat changed");
++    form.annex={start,end,zMin:bounds.min.z,zMax:bounds.max.z};
++  }
++  if(o.panel){
++    const stones:T.Mesh[]=[];
++    o.shell.traverse(obj=>{if(obj instanceof T.Mesh&&obj.material.name==="mat_stone_masonry")stones.push(obj)});
++    check(stones.length===1&&stones[0].geometry.index?.count===144,"Unexpected hearth mesh");
++    const stone=stones[0].geometry,hull=new T.Box3();
++    for(let i=108;i<144;i++)hull.expandByPoint(new V().fromBufferAttribute(stone.attributes.position,stone.index!.getX(i)));
++    check(hull.max.y>ridge&&hull.min.y<plate,"Unbacked hearth cap");
++    form.stack={center:hull.getCenter(new V()),size:hull.getSize(new V())};
++  }
++  return {form,roofMat};
++}
++const mesh=(g:T.BufferGeometry,material:T.Material)=>{
++  const item=new T.Mesh(g,material);item.name=g.name;item.frustumCulled=true;item.receiveShadow=true;
++  return item;
++};
++function level(s:Form,near:boolean,mat:T.Material){
++  const group=new T.Group(),name=s.id+(near?"/near":"/mid");
++  group.name=name;
++  const b=new Parts(name);
++  roof(b,s,near);facade(b,s,near);
++  group.add(mesh(b.finish(),mat));
++  const count=near?s.rows:Math.ceil(s.rows/2),g=ridgeRows(s,near);
++  const ribs=new T.InstancedMesh(g,mat,count);
++  ribs.name=name+"/tile-runs";ribs.receiveShadow=true;ribs.frustumCulled=true;
++  const transform=new T.Matrix4(),tint=new T.Color();
++  for(let i=0;i<count;i++){
++    const z=T.MathUtils.lerp(-s.roofZ+.103,s.roofZ-.103,i/(count-1));
++    ribs.setMatrixAt(i,transform.makeTranslation(0,0,z));
++    ribs.setColorAt(i,tint.setScalar(.93+.025*((i*3)%7)));
++  }
++  ribs.instanceMatrix.needsUpdate=true;ribs.instanceColor!.needsUpdate=true;
++  ribs.computeBoundingBox();ribs.computeBoundingSphere();
++  group.add(ribs);
++  return group;
++}
++function addLOD(name:string,levels:[T.Object3D,number][],hysteresis:number){
++  const lod=new T.LOD();lod.name=name;
++  for(const [object,distance] of levels){
++    lod.addLevel(object,distance,hysteresis);object.visible=distance===0;
++  }
++  return lod;
++}
++function disposePart(o:T.Object3D){
++  o.removeFromParent();
++  o.traverse(c=>{
++    if(c instanceof T.InstancedMesh)c.dispose();
++    if(c instanceof T.Mesh)c.geometry.dispose();
++  });
++}
++const lotSource=(scene:T.Scene,row:Lot)=>{
++  const at=layout.plots.find(p=>p.id===row.plot);
++  const name=row.source==="rustic-probe"?"dev.lot.":"facade:";
++  const root=scene.getObjectByName(name+row.plot);
++  check(root instanceof T.Group&&at&&root.parent===scene&&!root.getObjectByName(prefix+row.plot)&&
++    root.position.distanceTo(p(at.x,at.anchorY,at.z))<.00001&&root.scale.equals(p(1,1,1))&&
++    root.quaternion.angleTo(new T.Quaternion().setFromAxisAngle(p(0,1,0),T.MathUtils.degToRad(at.yaw)))<1e-6,
++    "Unexpected original Forge placement");
++  check(Number.isInteger(row.tileRows)&&row.tileRows>=12&&row.tileRows<=23,"Tile budget");
++  const binding=getSource(root,row);
++  return {...binding,...measure(binding,row)};
++};
++
++// Mount and release are synchronous after the existing async assembly.
++// Three.LOD uses the real render camera. No extra requestAnimationFrame.
++export function mountCottageFinish(scene:T.Scene,settings:typeof recipe=recipe){
++  const {nearM,farM,hysteresis,leafM}=settings.render;
++  check(!active.has(scene)&&settings.schema==="windstars.forge.cottage-finish/1"&&
++    settings.world==="windstars"&&settings.district==="creekwind"&&settings.layer==="L0"&&
++    settings.units==="m"&&settings.lane==="M04-C"&&settings.admission==="HOLD"&&
++    nearM>=10&&nearM<=18&&farM>nearM&&farM<=40&&hysteresis>=.05&&hysteresis<=.22&&leafM>=5&&leafM<=nearM&&
++    settings.lots.length>0&&new Set(settings.lots.map(a=>a.plot)).size===settings.lots.length,
++    "Invalid cottage scope or duplicate mount");
++  const ready=settings.lots.map(row=>lotSource(scene,row));
++  const mat=new T.MeshLambertMaterial({name:"M04C_CedarSlate",vertexColors:true});
++  const undo:(()=>void)[]=[()=>mat.dispose()];
++  const release=()=>{
++    if(!undo.length)return;
++    while(undo.length)undo.pop()!();
++    active.delete(scene);
++  };
++  try{
++    for(const {root,form:s,panel,roofMat} of ready){
++      const near=level(s,true,mat);
++      undo.push(()=>disposePart(near));
++      const mid=level(s,false,mat);
++      undo.push(()=>disposePart(mid));
++      const lod=addLOD(prefix+s.id,[[near,0],[mid,nearM],[new T.Group(),farM]],hysteresis);
++      lod.userData={lane:settings.lane,plot:s.id,layer:"L0",tile:"14_Creek/"+s.id,role:"visual-only"};
++      root.add(lod);
++      undo.push(()=>lod.removeFromParent());
++      // Preserve the original texture, UVs and roughness in all three levels.
++      // No material or texture mutation on a shared E09 scenery asset.
++      const original=roofMat.color.clone();
++      if(roofMat.name==="mat_roof_clay_tile")roofMat.color.setRGB(.074,.64,.96);
++      else roofMat.color.setRGB(.29,.78,.99);
++      undo.push(()=>{roofMat.color.copy(original)});
++      if(panel){
++        const {width,height,depth}=panel.geometry.parameters;
++        const leaf=mesh(leafFinish(width,height,depth,s.mark),mat);
++        const hinge=addLOD(prefix+s.id+"/panel",[[leaf,0],[new T.Group(),leafM]],hysteresis);
++        panel.add(hinge);undo.push(()=>disposePart(hinge));
++      }
++    }
++    active.add(scene);
++    return release;
++  }catch(error){release();throw error}
++}
+diff --git a/studio/forge/m04-c-facade.ts b/studio/forge/m04-c-facade.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1deb6ca38098b175c3516b9961129d999489b486
+--- /dev/null
++++ b/studio/forge/m04-c-facade.ts
+@@ -0,0 +1,282 @@
++import * as T from "three";
++import {Parts,point as p,paint as ink,X,Y,Z,type P} from "./m04-c-joinery";
++import {roofHeight,seal,type Form} from "./m04-c-roof";
++
++const signs=[-1,1];
++function framing(b:Parts,s:Form,near:boolean){
++  const {halfW:w,halfD:d,plate:y,floor:f}=s;
++  for(const n of signs){
++    const z=n*(d+.032);
++    b.part(n>0?"entry-frame":"garden-frame");
++    if(s.stone)b.box(0,y-.067,z,2*w+.07,.176,.111,ink.heart);
++    b.box(0,y-.008,n*(d+.087),2*w+.08,.026,.025,ink.cedar);
++    for(const a of signs){
++      // The original outer corners already carry the actual roof loads.
++      // A jacket rises from the real plinth with a projecting bracket head.
++      const x=a*(w-.086);
++      if(s.stone)b.box(x,(y+f-.10)*.5,n*(d+.023),.173,y-f-.09,.104,ink.oak);
++      b.box(a*(w+.023),(y+f-.10)*.5,n*(d-.082),.103,y-f-.09,.167,ink.heart);
++      b.box(x,y-.202,z,.286,.134,.164,ink.heart);
++      if(near){
++        b.box(x,f+.114,n*(d+.036),.191,.228,.089,ink.cool);
++        b.box(x,f+.236,n*(d+.052),.191,.03,.068,ink.copper);
++        b.box(x,y-.136,n*(d+.072),.27,.038,.1,ink.copper);
++        b.box(x,y-.26,n*(d+.073),.206,.081,.09,ink.cedar);
++        b.post(p(x,y-.345,n*(d+.042)),p(x,y-.102,n*(s.roofZ-.095)),.095,.081,ink.oak);
++        b.box(x,y-.058,n*(s.roofZ-.113),.157,.11,.229,ink.heart);
++        b.box(x,y-.06,n*(s.roofZ-.019),.103,.058,.08,ink.copper);
++      }
++    }
++    // Open gable truss against the existing triangular panel. Faceted
++    // infill fits the authored slope, including the shallower farm roof.
++    b.part(n>0?"entry-truss":"garden-truss");
++    const depth=n*(d+.052),peak=roofHeight(s,0)-.158,rise=peak-y;
++    b.box(0,y+rise*.5,depth,.127,rise+.052,.09,ink.heart);
++    for(const a of signs){
++      const foot=w-.057;
++      b.post(p(a*foot,y+.018,z),p(.015*a,peak-.018,z),.112,.105,ink.oak);
++      b.post(p(a*(w-.195),y+.011,depth),p(.025*a,y+rise*.715,depth),.089,.097,ink.oak);
++      b.box(a*w*.50,y+rise*.203,z,.083,rise*.43,.071,ink.heart);
++      if(near){
++        for(const t of [.23,.73]){
++          b.box(a*w*t,y+rise*(1-t)*.47,n*(d+.017),.054,rise*(1-t)*.953,.057,ink.cedar);
++        }
++        for(const t of [.32,.66]){
++          b.box(a*w*t,y-.064,n*(d+.094),.113,.128,.113,ink.heart);
++          b.box(a*w*t,y-.064,n*(d+.154),.066,.078,.014,ink.copper);
++        }
++      }
++    }
++    const normal=Z.clone().multiplyScalar(n);
++    const r=Math.min(.34,rise*.226),k=y+.43*rise;
++    b.box(0,k,n*(d+.096),r*1.36,r*1.36,.081,ink.heart);
++    if(near&&n>0){
++      // Slim spreading slats read as a fan from the west path.
++      for(const side of signs)for(let i=1;i<=4;i++){
++        const angle=T.MathUtils.degToRad(16*i);
++        const at=(v:number)=>p(side*Math.sin(angle)*r*v,k+Math.cos(angle)*r*v,n*(d+.075));
++        b.post(at(.24),at(1.55),.034,.041,i%2?ink.copper:ink.cedar,undefined,1.4);
++      }
++    }
++    seal(b,p(0,k,n*(d+.138)),normal,r,s.mark,near);
++    // Broad sill rails never span the moving or boarded door.
++    const ledge=s.stone?f+.52:f+.733;
++    b.box(n*(w+.021),ledge,0,.067,.085,2*d-.13,ink.heart);
++    if(n<0)b.box(0,ledge,-d-.021,w*2-.13,.086,.067,ink.heart);
++    else for(const a of signs){
++      const end=s.doorX+a*(s.doorW*.5+.083);
++      b.box((a*(w-.073)+end)/2,ledge,d+.021,Math.abs(a*(w-.073)-end),.086,.067,ink.heart);
++    }
++    if(!near||s.annex&&n>0)continue;
++    // Side wall battens and tapered ties remain inside the stone base plan.
++    for(const side of signs){
++      const at=side*d*.615;
++      b.box(n*(w+.022),(f+y)*.5,at,.065,y-f,.11,ink.oak);
++      b.post(p(n*(w+.035),y-.64,at),p(n*(w+.035),y-.147,at+side*.485),.075,.07,ink.oak,undefined,1,X);
++      b.box(n*(w+.035),y-.172,at,.092,.11,.275,ink.cedar);
++    }
++    b.box(n*(w+.033),f+.094,0,.072,.146,2*d-.2,ink.oak);
++    b.box(n*(w+.043),f+.17,0,.048,.032,2*d-.191,ink.cedar);
++  }
++}
++function masonry(b:Parts,s:Form){
++  if(!s.stone)return; // S317/S331/S347 already contain modelled masonry.
++  const foundation=[ink.cool,ink.stone,ink.dust,0x817d72,0x958880,0x897f76];
++  const h=.153;
++  for(const [i,normal] of [Z,X,p(0,0,-1),p(-1,0,0)].entries()){
++    b.part("plinth-"+i);
++    const side=Y.clone().cross(normal),width=(i%2?s.halfD:s.halfW)+.076,depth=(i%2?s.halfW:s.halfD)+.078;
++    for(let row=0;row<2;row++){
++      // The hidden third course is below the lowest surveyed ground.
++      const length=2*width/(i%2?7:9),offset=row%2?.5:0;
++      const y=s.floor-.01-(row+.5)*h;
++      for(let j=0;j<(i%2?7:9)+(row%2);j++){
++        const x=Math.max(-width,-width+(j-offset)*length),end=Math.min(width,-width+(j+1-offset)*length);
++        if(i===0&&x<s.doorX+.71&&end>s.doorX-.71)continue;
++        const q=normal.clone().multiplyScalar(depth).addScaledVector(Y,y).addScaledVector(side,(x+end)*.5);
++        const tint=(3*row+5*j+i+(j*j%7))%foundation.length;
++        b.inset(q,normal,end-x-.008,h-.009,.008+.002*(j%3),foundation[tint],.012);
++      }
++    }
++  }
++}
++function windowTrim(b:Parts,s:Form,near:boolean){
++  for(const [i,{center,width:w,height:h,front:n}] of s.windows.entries()){
++    b.part("lattice-"+i);
++    const u=Y.clone().cross(n);
++    const at=(x:number,y:number,z:number)=>center.clone().addScaledVector(n,z).addScaledVector(u,x).addScaledVector(Y,y);
++    const rail=(x:number,y:number,z:number,x2:number,y2:number,t:number,d:number,c:number)=>
++      b.post(at(x,y,z),at(x2,y2,z),t,d,c,undefined,1,n);
++    // Keep the transparent source pane, jambs, transom and original muntins.
++    // The new grid sits within the jamb depth, outboard of the old cross.
++    if(near){
++      for(const a of signs){
++        rail(a*w*.25,-h*.51,.045,a*w*.25,h*.51,.023,.032,ink.oak);
++        rail(-w*.515,a*h*.25,.05,w*.515,a*h*.25,.022,.031,ink.cedar);
++        rail(0,a*h*.25,.071,w*.25,0,.018,.023,ink.copper);
++        rail(0,a*h*.25,.071,-w*.25,0,.018,.023,ink.copper);
++      }
++      // A pair of bronze straps follows the existing exterior shutter boards.
++      if(s.id==="cw-home")for(const a of signs)for(const y of [-.29,.29]){
++        const dx=w/2+.086;
++        rail(a*dx,y,.173,a*(dx+.309),y,.039,.018,ink.smoke);
++        const tx=a*(dx+.26);
++        b.face(ink.gold,[at(tx-.016,y,.183),at(tx,y-.016,.183),at(tx+.016,y,.183),at(tx,y+.016,.183)]);
++      }
++    }
++    rail(-w*.5-.104,h*.5+.079,.148,w*.5+.104,h*.5+.079,.051,.061,ink.heart);
++    rail(-w*.5-.091,h*.5+.101,.159,w*.5+.091,h*.5+.101,.017,.055,ink.copper);
++    rail(-w*.5-.089,-h*.5-.03,.16,w*.5+.089,-h*.5-.03,.026,.039,ink.cedar);
++  }
++}
++
++function entrance(b:Parts,s:Form,near:boolean){
++  const {doorX:x,doorW:w,halfD:z,lintel:t,floor:f}=s;
++  b.part("portal");
++  for(const side of signs){
++    const px=x+side*(w/2+.067);
++    b.box(px,(f+t)/2,z+.031,.102,t-f,.069,ink.heart);
++    if(near){
++      b.box(px,f+.103,z+.032,.113,.206,.081,ink.cool);
++      b.box(px,f+.222,z+.046,.109,.029,.066,ink.copper);
++      b.box(px,t-.103,z+.044,.126,.088,.087,ink.cedar);
++      b.box(px,t+.04,z+.072,.146,.129,.161,ink.oak);
++    }
++  }
++  b.box(x,t+.073,z+.063,w+.44,.099,.149,ink.oak);
++  b.box(x,t+.138,z+.087,w+.535,.057,.247,ink.slate);
++  b.box(x,t+.128,z+.21,w+.54,.024,.018,ink.copper);
++  const dy=Math.min(s.plate-.18,t+.295);
++  b.box(x,dy,z+.055,.555,.194,.116,ink.indigo);
++  if(near){
++    for(const n of signs){
++      b.box(x+n*.23,dy,z+.11,.022,.172,.024,ink.copper);
++      b.box(x,dy+n*.076,z+.11,.47,.017,.028,ink.copper);
++    }
++    seal(b,p(x,dy,z+.115),Z,.088,s.mark,true);
++  }
++  // The lamp is a faceted paper shade with a visible bracket. It emits
++  // no light and projects away from the opening on the share of solid wall.
++  const lampX=x+(s.id==="cw-home"?1:-1)*(w*.5+.36);
++  const top=Math.min(s.plate-.092,t+.296),cz=z+.23;
++  b.part("paper-lamp");
++  b.box(lampX,top,z+.122,.068,.064,.315,ink.heart);
++  b.post(p(lampX,top-.18,z+.012),p(lampX,top-.019,cz),.038,.044,ink.oak);
++  b.rod(p(lampX,top-.112,cz),p(lampX,top-.022,cz),.014,ink.smoke,5);
++  const at=(dy:number)=>p(lampX,top+dy,cz);
++  const n=near?8:5;
++  b.rod(at(-.447),at(-.363),.091,ink.amber,n,.128);
++  b.rod(at(-.363),at(-.198),.128,ink.light,n);
++  b.rod(at(-.198),at(-.124),.128,ink.amber,n,.084);
++  b.rod(at(-.138),at(-.087),.112,ink.indigo,n,.062);
++  b.rod(at(-.476),at(-.434),.069,ink.heart,n,.103);
++  if(near){
++    for(let k=0;k<n;k++){
++      const a=(2*k)*Math.PI/n,dir=p(Math.cos(a),0,Math.sin(a));
++      b.rod(at(-.37).addScaledVector(dir,.127),at(-.19).addScaledVector(dir,.127),.005,ink.copper,4);
++    }
++    b.rod(at(-.511),at(-.463),.022,ink.sakura,6,.016);
++    b.rod(at(-.588),at(-.499),.034,ink.jade,6,.012);
++  }
++}
++// A short split cloth over the fixed boards and a cedar drying screen on
++// the original S347 annex. No handles, open door silhouette or extra steps.
++function storehouse(b:Parts,s:Form,near:boolean){
++  const lean=s.annex;
++  if(!lean)return;
++  const x=s.doorX,z=s.halfD,t=s.lintel-.016;
++  b.part("dyers-cloth");
++  b.rod(p(x-.465,t,z+.124),p(x+.465,t,z+.124),.023,ink.heart,6);
++  for(const sign of signs){
++    b.box(x+sign*.432,t,z+.072,.05,.046,.145,ink.copper);
++    const mid=x+sign*.19;
++    // Folds lie outboard of the two solid battens already on the door.
++    const vertex=(u:number,v:number)=>p(mid+u*.175,t-v*(sign<0?.469:.495)+.017*u*v,
++      z+.126+.012*v+.021*Math.cos(Math.PI*u));
++    for(let i=0;i<4;i++){
++      const a=i*.5-1,c=a+.5;
++      const shade=[.76,.98,1.09,.83][i];
++      b.face(sign<0?ink.indigo:ink.jade,[vertex(a,1),vertex(c,1),vertex(c,0),vertex(a,0)],shade,.18);
++      if(near){
++        const lifted=(u:number,v:number)=>vertex(u,v).addScaledVector(Z,.003);
++        b.face(ink.linen,[lifted(a,.94),lifted(c,.94),lifted(c,.904),lifted(a,.904)]);
++        const wave=(u:number)=>.60-.23*(1-Math.abs(u));
++        b.face(ink.sea,[lifted(a,wave(a)+.052),lifted(c,wave(c)+.052),lifted(c,wave(c)),lifted(a,wave(a))]);
++      }
++    }
++    if(near){
++      b.rod(p(mid,t-.12,z+.146),p(mid,t-.12,z+.155),.034,ink.gold,7);
++      for(const u of [-.12,.12])b.box(mid+u,t-.002,z+.128,.052,.071,.054,ink.jade);
++    }
++  }
++  const front=lean.zMax-.125,back=lean.zMin+.125,edge=lean.end.x-.125;
++  const over=lean.end.y-.074,len=front-back,center=(front+back)*.5;
++  b.part("annex-screen");
++  for(const n of signs){
++    const postZ=n>0?front-.065:back+.065;
++    b.box(edge+.004,(s.floor+over)*.5,postZ,.092,over-s.floor,.14,ink.heart);
++    b.box(edge+.018,s.floor+.11,postZ,.102,.225,.161,ink.cool);
++    b.box(edge+.039,s.floor+.225,postZ,.069,.033,.147,ink.copper);
++    b.box(edge+.021,over-.082,postZ,.105,.141,.199,ink.oak);
++  }
++  b.box(edge+.001,over-.056,center,.114,.124,len,ink.heart);
++  b.box(edge+.018,s.floor+.29,center,.093,.113,len,ink.heart);
++  b.box(edge+.021,over-.20,center,.071,.076,len-.11,ink.cedar);
++  b.inset(p(edge+.001,1.50,center),X,len-.348,.815,.018,ink.bark,.022);
++  const count=near?14:6;
++  for(let i=0;i<count;i++){
++    const at=back+.20+(len-.40)*(i+.5)/count;
++    b.box(edge+.035,1.50,at,.058,.826,near?.054:.091,i%3===0?ink.cedar:ink.oak);
++  }
++  for(const n of signs){
++    b.box(edge+.041,1.50+n*.416,center,.086,.072,len-.241,ink.heart);
++    if(near)b.box(edge+.079,1.50+n*.407,center,.025,.017,len-.28,ink.copper);
++  }
++  b.part("annex-brackets");
++  const left=s.halfW+.083,right=edge-.078;
++  for(const n of signs){
++    const face=n>0?front:back;
++    b.box((left+right)/2,over-.04,face,(right-left)+.16,.134,.093,ink.heart);
++    b.box(right,(s.floor+over)*.5,face,.13,over-s.floor,.101,ink.oak);
++    if(near){
++      b.post(p(left,over-.094,face+n*.023),p(right,over-.704,face+n*.023),.069,.076,ink.cedar);
++      b.box((left+right)/2,.77,face,right-left,.084,.089,ink.heart);
++      b.box(right,.51,face+n*.019,.148,.35,.107,ink.cool);
++      b.box(right,.682,face+n*.061,.159,.045,.063,ink.copper);
++    }
++  }
++}
++export function facade(b:Parts,s:Form,near:boolean){
++  framing(b,s,near);if(near)masonry(b,s);windowTrim(b,s,near);entrance(b,s,near);
++  if(s.id==="cw-store")storehouse(b,s,near);
++}
++// Child of the existing rotating panel. No replacement latch, proxy, hinge,
++// tick or interaction. Inset from the panel edges through the full sweep.
++export function leafFinish(width:number,height:number,depth:number,mark:Form["mark"]){
++  const b=new Parts("leaf"),z=depth*.5;
++  b.part("board");
++  const w=width-.062;
++  for(let i=0;i<5;i++){
++    const x=w*((i+.5)/5-.5);
++    b.inset(p(x,0,z-.001),Z,w/5-.006,height-.083,.0045,i%2?ink.oak:ink.cedar,.005);
++  }
++  b.part("stiles");
++  for(const n of signs){
++    b.box(n*(width/2-.043),0,z+.004,.05,height-.061,.009,ink.heart);
++    for(const k of [.218,.434]){
++      b.box(0,n*height*k,z+.006,width-.063,k>.4?.068:.045,.008,ink.heart);
++    }
++    b.inset(p(0,n*height*.325,z+.005),Z,width-.16,height*.159,.006,ink.oak,.018);
++    b.box(-width*.283,n*height*.327,z+.011,.27,.041,.005,ink.smoke);
++    for(const dx of [.095,-.095])b.rod(p(-width*.283+dx,n*height*.327,z+.012),
++      p(-width*.283+dx,n*height*.327,z+.015),.011,ink.gold,5);
++  }
++  b.part("inlay");
++  b.inset(p(0,.172,z+.004),Z,.452,.43,.006,ink.heart,.016);
++  // Shallow inlay keeps the original door handle proud of the finish.
++  seal(b,p(0,.172,z+.011),Z,.155,mark,true);
++  const geo=b.finish(),a=geo.getAttribute("position");
++  for(let i=0;i<a.count;i++)if(a.getZ(i)>z+.01)a.setZ(i,z+.01+(a.getZ(i)-z-.01)*.13);
++  geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
++  return geo;
++}
+diff --git a/studio/forge/m04-c-joinery.ts b/studio/forge/m04-c-joinery.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6940b238da62b103f743a065c8737db092fe2f01
+--- /dev/null
++++ b/studio/forge/m04-c-joinery.ts
+@@ -0,0 +1,103 @@
++// Small opaque finish parts only. All values are in the parent S101 metre
++// frame (+Y up, +Z front). One indexed draw per batch. Naming the face spans
++// lets the local Blender adapter recover the parts without per-part draws.
++import * as T from "three";
++
++export const V=T.Vector3;
++export const point=(x:number,y:number,z:number)=>new V(x,y,z);
++export const X=point(1,0,0),Y=point(0,1,0),Z=point(0,0,1);
++export type P=T.Vector3;
++export type Pigment=number;
++type Section=readonly [number,number][];
++type Span={label:string;first:number;count:number};
++export const paint={
++  under:0x253746,slate:0x294c61,tile:0x326172,rim:0x497e88,glaze:0x75a5a5,
++  oak:0x714532,cedar:0x986346,heart:0x54322b,bark:0x402c2a,smoke:0x334249,
++  sakura:0xb15c48,copper:0xc38144,gold:0xe8b96a,light:0xf5dba0,
++  stone:0x968779,cool:0x72848c,dust:0xa29b85,moss:0x768671,
++  jade:0x47786e,sea:0x81cbb8,linen:0xe7caa7,amber:0xf8b965,indigo:0x384e61,
++};
++const pigments=new Map<number,T.Color>();
++function pigment(code:number){
++  const saved=pigments.get(code);if(saved)return saved;
++  const c=new T.Color(code);pigments.set(code,c);return c;
++}
++const clamp8=(v:number)=>Math.max(0,Math.min(255,Math.round(v*255)));
++const square:Section=[[-1,-1],[1,-1],[1,1],[-1,1]];
++const clipped:Section=[[-.72,-1],[.72,-1],[1,-.72],[1,.72],[.72,1],[-.72,1],[-1,.72],[-1,-.72]];
++
++export class Parts{
++  private xyz:number[]=[];
++  private color:number[]=[];
++  private index:number[]=[];
++  readonly spans:Span[]=[];
++  constructor(readonly prefix:string){}
++  part(label:string){
++    const prior=this.spans.at(-1);
++    if(prior)prior.count=this.index.length-prior.first;
++    this.spans.push({label:this.prefix+"/"+label,first:this.index.length,count:0});
++    return this;
++  }
++  // CCW from outside. UV-independent colour ramps are exportable to glTF.
++  face(c: Pigment,ps:readonly P[],gain=1,tone=0){
++    const base=this.xyz.length/3,v=pigment(c);
++    if(ps.length<3||!this.spans.length)throw Error("Missing named face");
++    for(let k=0;k<ps.length;k++){
++      const p=ps[k],t=gain*(1+(k===1||k===2?tone:0));
++      this.xyz.push(p.x,p.y,p.z);
++      this.color.push(clamp8(v.r*t),clamp8(v.g*t),clamp8(v.b*t));
++      if(k>=2)this.index.push(base,base+k-1,base+k);
++    }
++  }
++  // Cross sections are CCW in (local X,local Z). Use the closest stable frame
++  // even on roof rafters that run parallel to the front normal.
++  post(a:P,b:P,w:number,d:number,c:Pigment,section:Section=square,
++       endScale=1,front:P=Z,cap=true){
++    const along=b.clone().sub(a);
++    if(!(w>0&&d>0&&endScale>0&&along.lengthSq()>1e-9))throw Error("Invalid section");
++    along.normalize();
++    const outward=Math.abs(along.dot(front))>.999?Y:front;
++    const side=along.clone().cross(outward).normalize();
++    const normal=side.clone().cross(along).normalize();
++    const ring=(center:P,k:number)=>section.map(([u,v])=>center.clone()
++      .addScaledVector(side,u*w*k*.5).addScaledVector(normal,v*d*k*.5));
++    const low=ring(a,1),high=ring(b,endScale);
++    for(let i=0;i<low.length;i++){
++      const j=(i+1)%low.length;
++      const value=1+.14*(section[i][1]+section[j][1])*.5;
++      this.face(c,[low[i],high[i],high[j],low[j]],value,.06);
++    }
++    if(cap){this.face(c,low,.72);this.face(c,high.reverse(),1.13)}
++  }
++  box(x:number,y:number,z:number,w:number,h:number,d:number,c:Pigment,chamfer=false){
++    this.post(point(x,y-h/2,z),point(x,y+h/2,z),w,d,c,chamfer?clipped:square);
++  }
++  rod(a:P,b:P,r:number,c:Pigment,n=7,rEnd=r){
++    const ring:Section=Array.from({length:n},(_,i)=>[Math.cos(Math.PI*2*i/n),Math.sin(Math.PI*2*i/n)]);
++    this.post(a,b,2*r,2*r,c,ring,rEnd/r);
++  }
++  // Short chamfered and tapered inset, given the normal of a facade.
++  inset(origin:P,front:P,w:number,h:number,depth:number,c:Pigment,bevel=.014){
++    if(Math.min(w,h)<=bevel*2||depth<=0)throw Error("Invalid inset");
++    const right=Y.clone().cross(front);
++    const loop=(k:number,d:number)=>square.map(([x,y])=>origin.clone()
++      .addScaledVector(right,x*(w*.5-k)).addScaledVector(Y,y*(h*.5-k)).addScaledVector(front,d));
++    const lower=loop(0,0),top=loop(bevel,depth);
++    for(let j=0;j<4;j++){
++      const k=(j+1)%4;
++      this.face(c,[lower[j],lower[k],top[k],top[j]],[.53,.84,1.22,.92][j]);
++    }
++    this.face(c,top,.97,.075);
++  }
++  finish(){
++    this.part("end");this.spans.pop();
++    if(!this.xyz.length||!this.xyz.every(Number.isFinite)||!this.spans.every(s=>s.count>0&&s.count%3===0))
++      throw Error("Incomplete finish geometry");
++    const g=new T.BufferGeometry();
++    g.setAttribute("position",new T.Float32BufferAttribute(this.xyz,3));
++    g.setAttribute("color",new T.Uint8BufferAttribute(this.color,3,true));
++    g.setIndex(this.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
++    g.userData.parts=this.spans;g.name=this.prefix;
++    return g;
++  }
++}
+diff --git a/studio/forge/m04-c-roof.ts b/studio/forge/m04-c-roof.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4a82081ac3f83489f6e386fdbfe7d5df7c28191
+--- /dev/null
++++ b/studio/forge/m04-c-roof.ts
+@@ -0,0 +1,163 @@
++// Eaves face ±X, gables face ±Z. Fit to the actual top faces of the sealed
++// source mesh. No changes to lower roof planes, the door opening or COL.
++import * as T from "three";
++import {Parts,point as p,paint as ink,Y,Z,type P} from "./m04-c-joinery";
++
++export type Pane={center:P;width:number;height:number;front:P};
++export type Form={
++  id:string;halfW:number;halfD:number;plate:number;floor:number;
++  doorX:number;doorW:number;lintel:number;roofX:number;roofZ:number;
++  ridge:number;pitch:number;feet:number;windows:Pane[];
++  mark:"brook"|"plane"|"maple"|"barley";rows:number;stone:boolean;
++  stack?:{center:P;size:P};
++  annex?:{start:P;end:P;zMin:number;zMax:number};
++};
++export const roofHeight=(s:Form,x:number)=>s.ridge-Math.abs(x)*s.pitch;
++const signs=[-1,1];
++
++// A single folded tile run, repeated in this lot only. Five facets catch the
++// low side light. A small arched medallion finishes each exposed end.
++export function ridgeRows(s:Form,near:boolean){
++  const b=new Parts(s.id+"/tile"),steps=near?5:3,rad=near?.052:.046;
++  for(const side of signs){
++    b.part(side>0?"sun":"shade");
++    const u=p(side,-s.pitch,0).normalize(),normal=p(side*s.pitch,1,0).normalize();
++    const end=p(side*(s.roofX-.012),roofHeight(s,s.roofX-.012),0);
++    const start=p(side*.105,roofHeight(s,.105),0);
++    const vec=(a:number)=>normal.clone().multiplyScalar(Math.sin(a)*rad-.008)
++      .addScaledVector(Z,side*Math.cos(a)*rad);
++    const curve: P[]=Array.from({length:steps+1},(_,i)=>vec(i*Math.PI/steps));
++    for(let i=0;i<steps;i++){
++      const a=curve[i],c=curve[i+1];
++      b.face(i===Math.floor(steps/2)?ink.rim:ink.tile,
++        [start.clone().add(a),end.clone().add(a),end.clone().add(c),start.clone().add(c)],.90,.06);
++    }
++    if(near){
++      const c=end.clone().addScaledVector(u,.031);
++      const circle=Array.from({length:6},(_,j)=>normal.clone().multiplyScalar(Math.cos(j*Math.PI/3))
++        .addScaledVector(Z,side*Math.sin(j*Math.PI/3)));
++      const rim=circle.map(v=>c.clone().addScaledVector(v,.049));
++      // Open-backed six-sided end: the rear is wholly inside the fascia.
++      const base=circle.map(v=>end.clone().addScaledVector(u,-.047).addScaledVector(v,.068));
++      for(let i=0;i<6;i++){
++        const j=(i+1)%6;b.face(i%2?ink.slate:ink.tile,[base[i],base[j],rim[j],rim[i]]);
++      }
++      b.face(ink.rim,rim);c.addScaledVector(u,.0008);
++      b.face(ink.copper,[c.clone().addScaledVector(normal,.028),c.clone().addScaledVector(Z,side*.023),
++        c.clone().addScaledVector(normal,-.028),c.clone().addScaledVector(Z,-side*.023)]);
++    }
++  }
++  return b.finish();
++}
++
++// A four-point star set inside a bronze-rimmed diamond. The short leaves
++// change with the house trade. All the relief faces sit on a backed plate.
++export function seal(b:Parts,center:P,out:P,r:number,mark:Form["mark"],near:boolean){
++  const side=Y.clone().cross(out);
++  const q=(x:number,y:number,t:number)=>center.clone().addScaledVector(side,x*r)
++    .addScaledVector(Y,y*r).addScaledVector(out,t*r);
++  const diamond=(size:number,z:number)=>[q(-size,0,z),q(0,-size,z),q(size,0,z),q(0,size,z)];
++  let prev=diamond(.94,-.065);
++  for(const [size,offset,c] of [[1,0,ink.heart],[.92,.045,ink.copper],[.78,.10,ink.indigo]]){
++    const next=diamond(size,offset);
++    for(let i=0;i<4;i++){
++      const j=(i+1)%4;b.face(c,[prev[i],prev[j],next[j],next[i]]);
++    }
++    prev=next;
++  }
++  b.face(ink.indigo,prev);
++  const n=mark==="maple"?5:4;
++  for(let i=0;i<n;i++){
++    const a=i*2*Math.PI/n+(n===4?0:Math.PI*.1),u=Math.cos(a),v=Math.sin(a);
++    const tip=q(.70*u,.70*v,.106),mid=q(0,0,.185);
++    const width=mark==="plane"?.24:.14;
++    b.face(ink.light,[mid,q(.20*u+width*v,.20*v-width*u,.106),tip]);
++    b.face(ink.gold,[mid,tip,q(.20*u-width*v,.20*v+width*u,.106)]);
++  }
++  if(near)b.rod(q(0,0,.137),q(0,0,.24),r*.16,ink.sea,6,r*.085);
++}
++export function roof(b:Parts,s:Form,near:boolean){
++  const {ridge:h,roofX:x,roofZ:z}=s;
++  const top=(n:number)=>roofHeight(s,n);
++  b.part("ridge-crown");
++  b.box(0,h-.012,0,.30,.105,2*z+.07,ink.under);
++  b.rod(p(0,h+.058,-z-.046),p(0,h+.058,z+.046),.118,ink.slate,near?9:5);
++  // The end scrolls rise away from the original roof, with a short visible pin.
++  for(const n of signs){
++    b.part(n>0?"front-crest":"rear-crest");
++    b.post(p(0,h+.06,n*(z-.29)),p(0,h+.174,n*(z+.095)),.238,.14,ink.rim,undefined,.68,Y);
++    b.post(p(0,h+.16,n*(z+.084)),p(0,h+.25,n*(z+.125)),.17,.106,ink.copper,undefined,.55,Y);
++    b.rod(p(0,h,n*(z+.024)),p(0,h,n*(z+.084)),.149,ink.smoke,near?8:5);
++    if(near){
++      const normal=Z.clone().multiplyScalar(n);
++      seal(b,p(0,h,n*(z+.086)),normal,.118,s.mark,true);
++      for(const off of [.20,.28]){
++        b.rod(p(0,h+.06,n*(z-off)),p(0,h+.06,n*(z-off-.03)),.126,ink.copper,9);
++      }
++    }
++    b.part(n>0?"front-bargeboard":"rear-bargeboard");
++    for(const a of signs){
++      const at=(xx:number,v:number,w:number)=>p(xx*a,top(xx)+v,n*(z+w));
++      b.post(at(.009,-.045,0),at(x,-.045,0),.195,.105,ink.heart);
++      b.post(at(.017,.028,.038),at(x,.028,.038),.091,.069,ink.slate);
++      b.post(at(.034,-.044,.055),at(x-.015,-.044,.055),.025,.023,ink.copper);
++      if(near){
++        // Solid swept return, including the cheek below the copper line.
++        for(const face of [.015,.08]){
++          const shape=[at(x-.32,.024,face),at(x-.012,.013,face),at(x+.024,.185,face),at(x-.32,.055,face)];
++          if(a*n*(face>.04?1:-1)<0)shape.reverse();
++          b.face(ink.slate,shape);
++        }
++        b.post(at(x-.32,.055,.045),at(x+.024,.185,.045),.105,.076,ink.tile,undefined,.62);
++        b.post(at(x-.30,.083,.061),at(x+.023,.204,.061),.023,.062,ink.gold);
++        b.rod(at(x-.069,-.03,.058),at(x-.069,-.03,.083),.04,ink.copper,6);
++      }
++    }
++  }
++  for(const side of signs){
++    const edge=top(x);
++    b.part(side>0?"east-eave":"west-eave");
++    b.box(side*(x-.075),edge-.125,0,.132,.156,z*2+.025,ink.heart);
++    b.box(side*(x-.013),edge-.174,0,.025,.025,z*2,ink.copper);
++    if(near){
++      // Low ridges interrupt the existing texture but keep the actual slate
++      // or clay UVs visible. The flashing lands in the original chimney.
++      for(let j=1;j<=8;j++){
++        const xx=(x-.12)*j/9+.07;
++        b.post(p(side*xx,top(xx)+.002,-z+.03),p(side*xx,top(xx)+.002,z-.03),
++          .038,.013,j%3?ink.slate:ink.tile,undefined,1,Y);
++      }
++      for(let j=0;j<7;j++) {
++        const zz=T.MathUtils.lerp(-z+.21,z-.21,j/6);
++        b.box(side*(x-.166),edge-.213,zz,.255,.087,.089,ink.oak);
++        b.box(side*(x-.046),edge-.21,zz,.024,.081,.09,ink.cedar);
++      }
++    }
++  }
++  if(s.stack){
++    const {center:c,size:v}=s.stack,cap=c.y+v.y/2;
++    b.part("hearth-cap");
++    b.box(c.x,cap-.097,c.z,v.x+.048,.049,v.z+.046,ink.smoke);
++    b.box(c.x,cap-.006,c.z,v.x+.115,.075,v.z+.116,ink.cool,true);
++    b.box(c.x,cap+.039,c.z,v.x+.051,.033,v.z+.051,ink.stone,true);
++    b.box(c.x,cap+.055,c.z,v.x*.73,.013,v.z*.65,ink.under);
++    if(near){
++      for(const a of signs)for(const n of signs){
++        b.box(c.x+a*(v.x*.5-.028),cap-.065,c.z+n*(v.z*.5+.017),.056,.138,.025,ink.copper);
++      }
++      b.box(c.x,cap-.393,c.z,v.x+.025,.038,v.z+.024,ink.smoke);
++    }
++  }
++  if(s.annex){
++    const {start,end,zMin,zMax}=s.annex;
++    b.part("lean-to");
++    b.box(end.x-.036,end.y-.074,(zMax+zMin)/2,.08,.11,zMax-zMin,ink.heart);
++    b.box(end.x-.001,end.y-.081,(zMax+zMin)/2,.026,.024,zMax-zMin,ink.copper);
++    for(const t of [zMin,zMax])b.post(p(start.x,start.y-.028,t),p(end.x,end.y-.028,t),.112,.076,ink.slate);
++    const count=near?11:5;
++    for(let i=0;i<count;i++){
++      const t=T.MathUtils.lerp(zMin+.077,zMax-.077,i/(count-1));
++      b.rod(p(start.x,start.y,t),p(end.x,end.y,t),.034,ink.tile,near?5:3);
++    }
++  }
++}
+diff --git a/studio/forge/settlement-trial.ts b/studio/forge/settlement-trial.ts
+index 2dae900ad2a51c959e9e4a55d0ad39411b164bab..39801a0b2d69816d52d317250c26a7dd487f0fa0 100644
+--- a/studio/forge/settlement-trial.ts
++++ b/studio/forge/settlement-trial.ts
+@@ -193,4 +193,18 @@ export async function mountSettlement(
+     if (__WS_PRIVATE_FACADES__)
+       undo.push(await (await import("./rustic-fronts")).mountDecorativeFronts(scene, phys, world));
++    if (__WS_PRIVATE_CREEK__ && __WS_PRIVATE_FACADES__ &&
++        import.meta.env.VITE_WS_PRIVATE_M04_C === "1" &&
++        import.meta.env.VITE_WS_M02_WORLD === "1" &&
++        import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
++        import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
++        !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW) {
++      try {
++        const { mountCottageFinish } = await import("./m04-c-cottages");
++        undo.push(mountCottageFinish(scene));
++      } catch (error) {
++        // Never take the original playable settlement down with a trim module.
++        console.warn("M04-C HOLD; base settlement retained", error);
++      }
++    }
+     const { tick, interact } = world;
+     world.tick = function (p) {
+diff --git a/vite.config.ts b/vite.config.ts
+index dae72108abbcca8ee885dbbf84c6410b7dd25841..8e8ef446a179aadfe1928efaa9c002f3b369fb45 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -8,5 +8,11 @@ const media:Record<string,string>={bin:"application/octet-stream",gltf:"model/gl
+ export default defineConfig({
+   base: "./",
+-  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false" },
++  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false",
++    // M04-C needs an explicit compile-time zero. An absent env key can
++    // leave an unreachable dynamic chunk in the otherwise stock Web output.
++    "import.meta.env.VITE_WS_PRIVATE_M04_C": JSON.stringify(
++      process.env.VITE_WS_PRIVATE_M04_C==="1" && process.env.WS_M02_UNIFIED==="1" &&
++      process.env.WS_RECOVERY_SEALED_FORGE==="1" && !process.env.WS_ANDROID_RAIL_PREVIEW ? "1" : "0")
++  },
+   plugins:[{
+     name:"windstars-exact-e10b-development-cache",
