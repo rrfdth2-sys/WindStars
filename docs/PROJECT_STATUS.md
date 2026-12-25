@@ -1,5 +1,13 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 23:55 P0-52 端部常驻碰撞守卫与按需预热（北京时间）
+
+- [55eb5fc](https://github.com/rrfdth2-sys/WindStars/commit/55eb5fc29bc2b92adea7ba9b65175c873420a90b) 隔离分支新增 [supplement.patch](https://github.com/rrfdth2-sys/WindStars/blob/55eb5fc29bc2b92adea7ba9b65175c873420a90b/checks/p0-local-20261224/52-guarded/supplement.patch)，blob aad4f216e412e103945d6e2c6339392d024223eb，37,661 字符回读；新增可移植 guarded planner、原生测试与原始 JSON。默认 legacy，P0-51 原注册器不改；新模块只返回预热计划/附加唤醒，不主动禁用其他实体。
+- 7,784 碰撞体仍全量注册。已确认全部活动玩家/车辆/井/动态体、当前→预测轨迹、域与 owner geometry epoch 正确时，可将远端 16 m 保护域按需激活，真正双挡架2个持续保留；原 legacy 1,791 常驻。缺失/异常/未知/越界/epoch 变动等13种条件全量7,784回退，任一演员接近端部提前唤醒整保护域，双端活动时2,409激活不变。
+- 同一7,784候选，32m 区域 legacy 2,036→guarded 247 激活（−87.87%）；已确认无活动轨迹的远端1,791→2。云端原生 ABBA 40测量步每组，平均求解1.352→0.134 ms（−90.12%），显式查询刷新约0.380→0.075 ms；四组各160/160轮查询命中。非整游戏/设备 FPS。
+- 低端显式隔离反向权限从24m预热至13.49189m制动；高端从1016.45073m至1028.64381m制动；额外非Forge真障碍在1017.45060m扫掠拒绝。端部冷出生支撑先于求解预热，80/80步接地、0重叠，行走1.708/1.653m，双挡架始终在。结构dry-run、语法、strict TS、隔离原生PASS；精确P0-49实际宿主的完整actor/epoch/域和查询管线仍HOLD，完整游戏、真实存档/乘降/升降、Android/FPS NOT RUN。
+- 继续优先取回本机 P0-49 准确源和既有调度器，不能将两份隔离补丁直接视为已运行整图；保留原包与默认关闭。无正式地图/主干/B25/挡架/NO-GO/里程/APK变化。
+
 ## 2026-12-25 · 23:50 P0-51 Forge 可移植接入与区块预热（北京时间）
 
 - [490b3dc](https://github.com/rrfdth2-sys/WindStars/commit/490b3dc06b5c34a54373916cc4e31f8e9b970bd3) 单文件 [adapter.patch](https://github.com/rrfdth2-sys/WindStars/blob/490b3dc06b5c34a54373916cc4e31f8e9b970bd3/checks/p0-local-20261224/51-register/adapter.patch)，blob a95d48987eaf14e9482c22faf3d3ef37022a8be7，41,501 字符已回读。包含 3 个 TS 模块、原生可复测、原始 JSON 及接入 README；补丁解析、只新增文件 dry-run、结构化 Physics 接口严格类型核验无诊断，非整工程编译。远端原源适配，不是 P0-49 私有宿主，未直接改运行源码。
