@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-25 · 23:50 P0-51 Forge 可移植接入与区块预热（北京时间）
+
+- [490b3dc](https://github.com/rrfdth2-sys/WindStars/commit/490b3dc06b5c34a54373916cc4e31f8e9b970bd3) 单文件 [adapter.patch](https://github.com/rrfdth2-sys/WindStars/blob/490b3dc06b5c34a54373916cc4e31f8e9b970bd3/checks/p0-local-20261224/51-register/adapter.patch)，blob a95d48987eaf14e9482c22faf3d3ef37022a8be7，41,501 字符已回读。包含 3 个 TS 模块、原生可复测、原始 JSON 及接入 README；补丁解析、只新增文件 dry-run、结构化 Physics 接口严格类型核验无诊断，非整工程编译。远端原源适配，不是 P0-49 私有宿主，未直接改运行源码。
+- 默认 OFF 原 52,211 碰撞与视觉 hash 原样；明确开启生成 7,784，319 shared mesh、52,211 渲染实例不变；932 个 6 m 单元、18,279 成员关系、4,260 跨格碰撞（最多 12 格）。59,720 实心角点、73,400 Float32 网格顶点实际 bounds 全包含；8 组区块/跨层/边界预热与全量 AABB 穷举一致，非法/远区越界请求全量安全回退。双挡架、非 Forge 碰撞不误注册，模拟创建故障回滚 PASS。
+- 1,791 常驻端部起步，47 m 与 758 m 两处按真实路线预热新增 92/72，原控制器正常制动/急停至 50.41319/759.37907 m；额外真实非 Forge 障碍触发 sweep 并停于47.22579 m；三处胶囊步行各 40 步共 120 步接地，实际移动1.48–1.71 m。原生注册与隔离功能 PASS，P0-49 完整宿主/存档/乘降/实际升降/完整游戏/FPS/Android NOT RUN，集成 HOLD。
+- 下一阶段需将补丁安装到准确私有基线，更新注册入口 roster 门槛和唯一调度器；严禁与旧 P0-29/30/44/46 发射器叠加，保回退原包。无正式地图、B25、主干、挡架、NO-GO、里程、APK 变动。
+
 ## 2026-12-25 · 23:20 P0-50 游戏性优先地下碰撞原生隔离候选（北京时间）
 
 - [e5fac73](https://github.com/rrfdth2-sys/WindStars/commit/e5fac73b744b657006d90f0d767c4f1b5a99da53) 隔离分支 feature/local-p0-region-performance-20261224，新增唯一可复跑脚本 [p0-50-native.mjs](https://github.com/rrfdth2-sys/WindStars/blob/e5fac73b744b657006d90f0d767c4f1b5a99da53/checks/p0-local-20261224/50-playable/p0-50-native.mjs)，blob 1b23ccf9ad7c189a3837a89c63a2fa03ff9f7e2f，逐字回读。以旧源两份真实封闭施工包重建 1,040.450733 m、10 区、20 边，不是 P0-49 完整私有运行环境。
