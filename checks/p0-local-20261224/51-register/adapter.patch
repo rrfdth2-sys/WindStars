@@ -1,0 +1,668 @@
+diff --git a/studio/forge/p0-playable-forge.ts b/studio/forge/p0-playable-forge.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-playable-forge.ts
+@@ -0,0 +1,95 @@
++/**
++ * P0-51, default-off Forge adapter. Explicitly use only for the private
++ * sealed 1,040.450733 m two-package chain; no service/port/track authority.
++ * Do not stack this with P0-29/30/44/46 emitters. The archived private
++ * P0-49 runtime is NOT present in this source tree; adapting the host is HOLD.
++ */
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import {compileUndergroundChain,installUndergroundChain,type Batch} from "./m02-underground-batch";
++import {mountRailTrack,type RailPart} from "../../src/cartography/rail-fixed-track";
++import {railFrame,railHeadTopM} from "../../src/cartography/rail-volume";
++import type {RailVec} from "../../src/cartography/rail-line";
++import type {Physics} from "../../src/physics";
++import {civilRuns} from "./p0-playable-civil";
++import {createForgeOverlapRegistry,forgeSharedBounds,type ForgeSharedSpan} from "./p0-playable-registry";
++export const playableStock=7784,playableShared=319;
++type Compiled=ReturnType<typeof compileUndergroundChain>;
++const V=T.Vector3;
++const originalLineId="m02.forge.recovered.closed-survey";
++const batchIds=["m02.bluedepth.west-trunk","m02.bluedepth.northwest-arc"];
++const edgeIds=["east.1","east.2","east.3","east.4","range.1","range.2","range.3","range.4","bend.1","bend.2","bend.3","bend.4","west.1","west.2","west.3","west.4","arc.1","arc.2","arc.3","arc.4"].map(s=>"m02.bluedepth."+s);
++export function installUndergroundChainOptIn(id:string,batches:readonly Batch[],phys:Physics,scene:T.Scene,enabled=false){
++ if(!enabled)return installUndergroundChain(id,batches,phys,scene);
++ if(id!==originalLineId||batches.length!==2||batches.some((b,i)=>b.id!==batchIds[i]||b.portAuthority!==false))throw Error("P0-51 sealed source mismatch");
++ const compiled=compileUndergroundChain(id,batches),lane=compiled.line.routes.main;
++ if(compiled.regions.length!==10||lane.edges.length!==edgeIds.length||lane.edges.some((e,i)=>e.id!==edgeIds[i])||Math.abs(lane.lengthM-1040.450733282509)>1e-6)throw Error("P0-51 chain geometry drift");
++ return mountPlayable(compiled,phys,scene);
++}
++function mountPlayable({line,regions,joins}:Compiled,phys:Physics,scene:T.Scene){
++ const w=phys.world,lane=line.routes.main,root=new T.Group();root.name=line.id;
++ const steel=new Set<number>(),footing=new Set<number>(),roadbed=new Set<number>(),boxes=new Map<number,T.Matrix4[]>(),owned:number[]=[],meshBounds=new Map<number,ForgeSharedSpan>();
++ const types={solidTrack:0,walkMesh:0,railStrip:0,civil:0,buffers:0},stats={removedDecorative:0,pooledBeds:0,pooledTies:0,pooledHeads:0};
++ const draw=(p:T.Vector3,q:T.Quaternion,size:RailVec,color:number)=>{const list=boxes.get(color)??[];list.push(new T.Matrix4().compose(p,q,new V(...size)));boxes.set(color,list)};
++ const solid=(p:T.Vector3,q:T.Quaternion,size:RailVec,type:keyof typeof types)=>{
++  const c=w.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2).setTranslation(p.x,p.y,p.z).setRotation(q));owned.push(c.handle);types[type]++;return c.handle;
++ };
++ const newMesh=(v:number[],indices:number[],kind:"walkMesh"|"railStrip")=>{
++  const c=w.createCollider(R.ColliderDesc.trimesh(new Float32Array(v),new Uint32Array(indices)));owned.push(c.handle);
++  meshBounds.set(c.handle,forgeSharedBounds(c));types[kind]++;return c.handle;
++ };
++ let g:T.BoxGeometry|undefined;const materials:T.MeshLambertMaterial[]=[];
++ try{
++  const parts:RailPart[]=[];mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support"){parts.push(p);draw(p.position,p.rotation,p.size,p.color)}},root);
++  const endEdges=new Set([lane.edges[0].id,lane.edges[lane.edges.length-1].id]);
++  const chunks=new Map<string,{v:number[];indices:number[]}>();let j=0;
++  function trackPart(e:typeof lane.edges[number],s:number,k:RailPart["kind"]){
++   const p=parts[j++];if(!p||p.id!==e.id||p.kind!==k)throw Error("P0-51 rail emitter drift");
++   if(endEdges.has(e.id)){const h=solid(p.position,p.rotation,p.size,"solidTrack");if(k==="steel")steel.add(h);return}
++   const key=e.id+"@"+Math.floor(s/6),chunk=chunks.get(key)??{v:[],indices:[]};chunks.set(key,chunk);
++   if(k==="steel"&&p.color===0xc1d4d3){stats.pooledHeads++;return}
++   if(k==="bed"||k==="tie"&&(p.color===0x71564a||p.color===0x7c6152)){
++    const ix=chunk.v.length/3,[x,y,z]=p.size.map(a=>a/2);
++    const vs:[number,number,number][]=[[-x,-y,-z],[-x,-y,z],[-x,y,-z],[-x,y,z],[x,-y,-z],[x,-y,z],[x,y,-z],[x,y,z]];
++    for(const a of vs)chunk.v.push(...new V(...a).applyQuaternion(p.rotation).add(p.position).toArray());
++    chunk.indices.push(...[0,1,2,1,3,2,4,6,5,5,6,7,0,4,1,1,4,5,2,3,6,3,7,6,0,2,4,2,6,4,1,5,3,3,5,7].map(a=>a+ix));
++    if(k==="bed")stats.pooledBeds++;else stats.pooledTies++;
++   }else stats.removedDecorative++;
++  }
++  for(const e of lane.edges){
++   const n=Math.ceil(e.lengthM/.37);for(let k=0;k<n;k++)for(let q=0;q<8;q++)trackPart(e,(k+.5)*e.lengthM/n,q<6?"steel":"bed");
++   for(let s=.22;s<e.lengthM;s+=.62)for(let q=0;q<7;q++)trackPart(e,s,"tie");
++   if(!endEdges.has(e.id))for(let s=0;s<e.lengthM;s+=6){
++    const stop=Math.min(s+6,e.lengthM),n=Math.max(1,Math.ceil((stop-s)/.18)),verts:number[]=[],faces:number[]=[];
++    for(const side of [-1,1]){
++     const off=verts.length/3;
++     for(let k=0;k<=n;k++){
++      const f=railFrame(e.at(s+(stop-s)*k/n)),ctr=f.p.clone().addScaledVector(f.right,.53*side).addScaledVector(f.u,railHeadTopM);
++      for(const sign of [-1,1])verts.push(...ctr.clone().addScaledVector(f.right,sign*.055).toArray());
++      if(k){const a=off+(k-1)*2,b=a+2;faces.push(a,a+1,b,a+1,b+1,b)}
++     }
++    }
++    steel.add(newMesh(verts,faces,"railStrip"));
++   }
++  }
++  if(j!==parts.length)throw Error("P0-51 rail stream count");
++  for(const ch of chunks.values())if(ch.v.length)newMesh(ch.v,ch.indices,"walkMesh");
++  civilRuns(lane,regions,draw,({p,q,size},kind)=>{const h=solid(p,q,size,"civil");if(kind===0)footing.add(h);if(kind===1)roadbed.add(h)});
++  const buffers=[0,lane.lengthM].map(s=>{const f=railFrame(lane.at(s)),p=f.p.clone().addScaledVector(f.u,1.3),size:RailVec=[.32,3.20,4.1];draw(p,f.q,size,0x43494e);return solid(p,f.q,size,"buffers")});
++  const partCount=[...boxes.values()].reduce((n,r)=>n+r.length,0);
++  if(partCount!==52211||owned.length!==playableStock||meshBounds.size!==playableShared||types.solidTrack!==3935||types.civil!==3528||types.walkMesh!==159||types.railStrip!==160)throw Error("P0-51 expected roster drift");
++  // Validate before mutating host rendering; shared shape spans are checked
++  // from actual Rapier vertices and match the existing P0-29 Shared API.
++  const registry=createForgeOverlapRegistry(w,owned,buffers,meshBounds);
++  g=new T.BoxGeometry(1,1,1);
++  for(const [color,items] of boxes){
++   const mat=new T.MeshLambertMaterial({color});materials.push(mat);
++   const inst=new T.InstancedMesh(g,mat,items.length);items.forEach((m,i)=>inst.setMatrixAt(i,m));inst.computeBoundingSphere();root.add(inst);
++  }
++  scene.add(root);w.updateSceneQueries();
++  return {line,regions,joins,steel,footing,roadbed,buffers,partCount,owned,meshBounds,registry,types,stats};
++ }catch(e){
++  for(const h of owned){const c=w.getCollider(h);if(c?.isValid())w.removeCollider(c,false)}
++  scene.remove(root);g?.dispose();for(const m of materials)m.dispose();w.updateSceneQueries();throw e;
++ }
++}
+diff --git a/studio/forge/p0-playable-registry.ts b/studio/forge/p0-playable-registry.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-playable-registry.ts
+@@ -0,0 +1,106 @@
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import type {RailVec} from "../../src/cartography/rail-line";
++type Triplet=[number,number,number];
++export type ForgeBounds={min:Triplet;max:Triplet};
++export type ForgeSharedSpan=ForgeBounds & {key:string};
++export type ForgeMotion={from:RailVec;to:RailVec;radiusM:number};
++export type ForgeOwnedBox=ForgeBounds & {handle:number};
++const GRID=6,PADDING=.05,MAX_CELLS=8192;
++const valid=(p:readonly number[])=>p.length===3&&p.every(Number.isFinite);
++const intersects=(a:ForgeBounds,b:ForgeBounds)=>a.min.every((v,i)=>v<=b.max[i]&&a.max[i]>=b.min[i]);
++const bounds=(min:readonly number[],max:readonly number[]):ForgeBounds=>({min:[min[0],min[1],min[2]],max:[max[0],max[1],max[2]]});
++const validBox=(x:ForgeBounds)=>valid(x.min)&&valid(x.max)&&x.min.every((v,i)=>v<=x.max[i]);
++const swept=(a:RailVec,b:RailVec,r:number):ForgeBounds|null=>
++ valid(a)&&valid(b)&&Number.isFinite(r)&&r>=0
++ ?bounds(a.map((v,i)=>Math.min(v,b[i])-r),a.map((v,i)=>Math.max(v,b[i])+r)):null;
++const key=(x:number,y:number,z:number)=>x+","+y+","+z;
++const cellIndex=(v:number)=>Math.floor(v/GRID);
++function cellKeys(b:ForgeBounds):string[]|null{
++ if(!validBox(b))return null;
++ const a=b.min.map(cellIndex),z=b.max.map(cellIndex),n=a.reduce((v,q,i)=>v*(z[i]-q+1),1);
++ if(!a.every(Number.isSafeInteger)||!z.every(Number.isSafeInteger)||n>MAX_CELLS||!Number.isFinite(n))return null;
++ const out:string[]=[];for(let x=a[0];x<=z[0];x++)for(let y=a[1];y<=z[1];y++)for(let q=a[2];q<=z[2];q++)out.push(key(x,y,q));return out;
++}
++const boxKey=(b:ForgeBounds)=>key(...b.min.map((v,i)=>cellIndex((v+b.max[i])/2)) as Triplet);
++// In world coordinates, Rapier 0.17.3 TriMesh has identity transform. Use
++// the actual Float32 vertices, not nominal sample centers, with overhang.
++export function forgeSharedBounds(c:R.Collider):ForgeSharedSpan{
++ const p=c.translation(),q=c.rotation();
++ if(c.shapeType()!==R.ShapeType.TriMesh||[p.x,p.y,p.z,q.x,q.y,q.z].some(x=>x!==0)||Math.abs(q.w)!==1)throw Error("Forge shared mesh transform");
++ const vs=c.vertices();if(!vs||vs.length<3||vs.length%3||!vs.every(Number.isFinite))throw Error("Forge shared mesh vertices");
++ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
++ vs.forEach((v,k)=>{const i=k%3;lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)});
++ const b=bounds(lo.map(x=>x-PADDING),hi.map(x=>x+PADDING));
++ return {...b,key:boxKey(b)};
++}
++export function forgeSolidBounds(c:R.Collider):ForgeBounds{
++ const p=c.translation(),q=c.rotation(),h=c.halfExtents();
++ if(c.shapeType()!==R.ShapeType.Cuboid||!h||![p.x,p.y,p.z,q.x,q.y,q.z,q.w,h.x,h.y,h.z].every(Number.isFinite)||Math.min(h.x,h.y,h.z)<=0)throw Error("Forge solid bounds");
++ const m=new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion(q.x,q.y,q.z,q.w)).elements;
++ const a=[p.x,p.y,p.z],r=a.map((_,k)=>PADDING+Math.abs(m[k])*h.x+Math.abs(m[k+4])*h.y+Math.abs(m[k+8])*h.z);
++ return bounds(a.map((v,i)=>v-r[i]),a.map((v,i)=>v+r[i]));
++}
++// No visibility/frustum coupling. Cells have complete membership for each
++// collider whose padded AABB crosses them. Reads are owner-scoped and no
++// handles outside this Forge installation can be touched.
++export function createForgeOverlapRegistry(world:R.World,owned:readonly number[],pins:readonly number[],shared:ReadonlyMap<number,ForgeSharedSpan>){
++ if(new Set(owned).size!==owned.length||pins.length!==2||pins[0]===pins[1]||pins.some(h=>!owned.includes(h)||shared.has(h)))throw Error("Forge roster");
++ const grid=new Map<string,number[]>(),byHandle=new Map<number,ForgeOwnedBox>();
++ for(const h of owned){
++  const c=world.getCollider(h);if(!c?.isValid()||c.parent()||c.isSensor()||!c.isEnabled())throw Error("Forge ownership");
++  const span=shared.get(h),real=span?forgeSharedBounds(c):forgeSolidBounds(c);
++  if(span&&(!validBox(span)||span.key!==boxKey(span)||!real.min.every((v,i)=>span.min[i]<=v&&real.max[i]<=span.max[i])))throw Error("Forge mesh span excludes geometry");
++  const b=span??real,cells=cellKeys(b);if(!cells)throw Error("Forge cell span");
++  byHandle.set(h,{handle:h,min:[...b.min],max:[...b.max]});
++  for(const k of cells){const xs=grid.get(k)??[];xs.push(h);grid.set(k,xs)}
++ }
++ if([...shared.keys()].some(h=>!byHandle.has(h)))throw Error("Forge shared not owned");
++ const pinHalos=pins.map(h=>{const p=world.getCollider(h).translation();return swept([p.x,p.y,p.z],[p.x,p.y,p.z],16)!});
++ const ordinal=new Map(owned.map((h,i)=>[h,i]));
++ const ordered=(s:Set<number>)=>[...s].sort((a,b)=>ordinal.get(a)!-ordinal.get(b)!);
++ function collect(a:ForgeBounds|null,marked:Set<number>){
++  const cells=a&&cellKeys(a);if(!a||!cells)return false;
++  for(const k of cells)for(const h of grid.get(k)??[])if(intersects(a,byHandle.get(h)!))marked.add(h);
++  return true;
++ }
++ // Precompute fixed end halos exactly once. Normal prewarm only enumerates
++ // the touched grid cells and sorts the selected handles by original order.
++ const pinned=new Set<number>(pins);
++ for(const a of pinHalos)if(!collect(a,pinned))throw Error("Forge pin halo bounds");
++ const orderedPinned=ordered(pinned);
++ function plan(motion:readonly ForgeMotion[]){
++  const marked=new Set<number>(orderedPinned);
++  // Invalid/huge swept intents fail open to the complete owner roster rather
++  // than removing support or reviving unrelated world state.
++  for(const m of motion)if(!collect(swept(m.from,m.to,m.radiusM),marked))return {handles:[...owned],fallback:true};
++  return {handles:ordered(marked),fallback:false};
++ }
++ // In a production host pass plan.handles to its existing owner-aware
++ // regional scheduler. This optional additive wake never sleeps anything
++ // and must not be wrapped around the same host's private solver twice.
++ function wake(motion:readonly ForgeMotion[]){
++  const result=plan(motion);let changes=0;
++  // Check owner validity first: partial activation on a stale roster is unsafe.
++  const cols=result.handles.map(h=>world.getCollider(h));if(cols.some(c=>!c?.isValid()||c.parent()||c.isSensor()))throw Error("Forge stale roster");
++  for(const c of cols)if(!c.isEnabled()){c.setEnabled(true);changes++}
++  if(changes){world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries()}
++  return {...result,changes};
++ }
++ return {plan,wake,byHandle:byHandle as ReadonlyMap<number,ForgeOwnedBox>,cells:grid as ReadonlyMap<string,readonly number[]>,pins:[...pins],pinHalos:pinHalos as readonly ForgeBounds[],cellM:GRID};
++}
++
++// Break a curved rail itinerary into small real-chainage segments. The
++// caller supplies the lead/lag window for bogies, braking and the vehicle
++// body, and its swept envelope radius. This only requests collision warmth;
++// no movement permission is inferred. Invalid chainage returns conservative
++// intent that the registry resolves to its full-owner fallback.
++export function forgeLaneMotion(lane:{lengthM:number;at(s:number):{position:RailVec}},fromM:number,toM:number,radiusM:number):ForgeMotion[]{
++ const bad:ForgeMotion[]=[{from:[NaN,0,0],to:[0,0,0],radiusM:0}];
++ if(![lane.lengthM,fromM,toM,radiusM].every(Number.isFinite)||radiusM<0||Math.min(fromM,toM)<0||Math.max(fromM,toM)>lane.lengthM)return bad;
++ const count=Math.max(1,Math.ceil(Math.abs(toM-fromM)/2));
++ if(count>2048)return bad;
++ const result:ForgeMotion[]=[];
++ for(let i=0;i<count;i++){const a=lane.at(fromM+(toM-fromM)*i/count).position,b=lane.at(fromM+(toM-fromM)*(i+1)/count).position;if(!valid(a)||!valid(b))return bad;result.push({from:a,to:b,radiusM})}
++ return result;
++}
+diff --git a/studio/forge/p0-playable-civil.ts b/studio/forge/p0-playable-civil.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-playable-civil.ts
+@@ -0,0 +1,76 @@
++// Private, fixed civil works only. The steel, sleepers, end stops and
++// operating services never pass through this generator.
++import * as T from "three";
++import {railFrame} from "../../src/cartography/rail-volume";
++import type {RailLine,RailVec} from "../../src/cartography/rail-line";
++
++type Lane=RailLine["routes"]["main"];
++type Box={p:T.Vector3;q:T.Quaternion;size:RailVec};
++type Part=Box & {s:number;edge:number};
++type Region={s0:number;s1:number};
++type Draw=(p:T.Vector3,q:T.Quaternion,size:RailVec,color:number)=>void;
++export const civilKinds=["footing","roadbed","cap","wallLeft","wallRight","roof"] as const;
++
++// Fit the complete oriented source boxes into one solid in the mid-frame.
++// Bound excess thickness in both transverse directions. Shorten on curves
++// instead of bridging the bend or shaving the original walkable surface.
++function fit(row:Part[],i:number,n:number):Box|undefined {
++ const a=row[i],b=row[i+n-1];
++ if(n===1)return a;
++ const p=a.p.clone().lerp(b.p,.5),q=a.q.clone().slerp(b.q,.5),inv=q.clone().invert();
++ const lo=new T.Vector3(Infinity,Infinity,Infinity),hi=new T.Vector3(-Infinity,-Infinity,-Infinity);
++ const c=new T.Vector3(),r=new T.Vector3(),rot=new T.Matrix4(),rel=new T.Quaternion();
++ for(let j=i;j<i+n;j++){
++  const part=row[j];
++  const m=rot.makeRotationFromQuaternion(rel.copy(inv).multiply(part.q)).elements;
++  const [x,y,z]=part.size;
++  const span=(k:number)=>(Math.abs(m[k])*x+Math.abs(m[k+4])*y+Math.abs(m[k+8])*z)/2;
++  c.copy(part.p).sub(p).applyQuaternion(inv);
++  r.set(span(0),span(1),span(2));
++  lo.min(c.sub(r));hi.max(c.addScaledVector(r,2));
++ }
++ const d=hi.clone().sub(lo).addScalar(.001);
++ if(d.y-a.size[1]>.035||d.z-a.size[2]>.055)return;
++ return {p:p.add(lo.lerp(hi,.5).applyQuaternion(q)),q,size:[d.x,d.y,d.z]};
++}
++
++export function civilRuns(lane:Lane,regions:readonly Region[],draw:Draw,
++ install:(b:Box,kind:number,source:readonly Part[],first:number,count:number)=>void){
++ // Never span a work-package seam, a source-edge joint, or either original
++ // 16 m terminal safety neighborhood. Bounds for activation use the whole OBB.
++ const protectedEnd=(s:number)=>s<16.5||s>lane.lengthM-16.5;
++ let edge=0;
++ for(const r of regions){
++  const rows:Part[][]=civilKinds.map(()=>[]);
++  const n=Math.ceil((r.s1-r.s0)/.35),ds=(r.s1-r.s0)/n;
++  for(let i=0;i<n;i++){
++   const s=r.s0+(i+.5)*ds;
++   while(edge+1<lane.edges.length&&s>=lane.edges[edge].s1)edge++;
++   const f=railFrame(lane.at(s));
++   function part(k:number,x:number,y:number,size:RailVec,color:number){
++    const p=f.p.clone().addScaledVector(f.right,x).addScaledVector(f.u,y);
++    draw(p,f.q,size,color);
++    rows[k].push({p,q:f.q,size,s,edge});
++   }
++   part(0,0,-1.42,[ds+.13,.55,5.65],0x454951);
++   part(1,0,-.78,[ds+.14,.96,5.48],0x4c5256);
++   part(2,0,-.372,[ds+.14,.13,2.35],0x61594d);
++   part(3,-2.40,1.40,[ds+.25,3.60,.49],0x485050);
++   part(4, 2.40,1.40,[ds+.25,3.60,.49],0x485050);
++   part(5,0,3.58,[ds+.28,.58,5.10],0x40494b);
++  }
++  rows.forEach((row,k)=>{
++   for(let i=0;i<n;){
++    let count=1;
++    if(!protectedEnd(row[i].s)){
++     while(count<9&&i+count<n&&row[i+count].edge===row[i].edge&&!protectedEnd(row[i+count].s))count++;
++    }
++    let solid=fit(row,i,count);
++    while(!solid&&count>1)solid=fit(row,i,--count);
++    if(!solid)throw Error("Missing civil envelope");
++    install(solid,k,row,i,count);
++    i+=count;
++   }
++  });
++ }
++}
+diff --git a/tests/p0-51-playable-registry.mjs b/tests/p0-51-playable-registry.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/p0-51-playable-registry.mjs
+@@ -0,0 +1,86 @@
++// P0-51 native in-memory test against checked-in source. No file writes.
++// Node 24 and exact Rapier 0.17.3. A and B use the real two sealed packages
++// and module entry point, not a rebuilt toy itinerary; no actual private host.
++import {createRequire} from "node:module";
++import {posix as path,resolve} from "node:path";
++import {readFileSync} from "node:fs";
++import {fileURLToPath,pathToFileURL} from "node:url";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++const root=fileURLToPath(new URL("../",import.meta.url)),deps=process.env.WS_P0_51_DEPS||root;
++const nr=createRequire(resolve(deps,"package.json")),ts=nr("typescript"),T=nr("three");
++const {default:R}=await import(pathToFileURL(resolve(deps,"node_modules/@dimforge/rapier3d-compat/rapier.es.js")).href);
++await R.init();assert.equal(R.version(),"0.17.3");
++const paths=["src/cartography/rail-line.ts","src/cartography/rail-volume.ts","src/cartography/rail-fixed-track.ts","src/cartography/rail-cart.ts","studio/forge/m02-underground-batch.ts","studio/forge/p0-playable-civil.ts","studio/forge/p0-playable-registry.ts","studio/forge/p0-playable-forge.ts"];
++const sources=Object.fromEntries(paths.map(p=>[p,readFileSync(resolve(root,p),"utf8").replace(/\r\n/g,"\n")]));
++const batches=["bluedepth-west-trunk.candidate","bluedepth-northwest-arc.candidate"].map(n=>JSON.parse(readFileSync(resolve(root,"studio/examples/m02/"+n+".json"),"utf8")));
++const sha=x=>createHash("sha256").update(x).digest("hex");
++assert.equal(sha(JSON.stringify(sources)),"3122dc5e62a37db200dd4b4b59c000dd324420bd5ab984a639620af70b6fcc2c","tested source changed; revalidate instead of promoting");
++assert.equal(sha(JSON.stringify(batches)),"2f2ec69b03962adbdfdac3458cf2e192a0f4e255c526da16699ee80a611242fe","tested construction package changed");
++const cache={};function req(p){if(cache[p])return cache[p].exports;const module={exports:{}};cache[p]=module;const x=ts.transpileModule(sources[p],{reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}});assert(!(x.diagnostics??[]).some(q=>q.category===ts.DiagnosticCategory.Error),JSON.stringify(x.diagnostics?.map(q=>q.messageText)));new Function("require","exports","module",x.outputText)(name=>name==="three"?T:name==="@dimforge/rapier3d-compat"?{__esModule:true,default:R}:req(path.normalize(path.join(path.dirname(p),name+".ts"))),module.exports,module);return module.exports;}
++const {installUndergroundChainOptIn}=req("studio/forge/p0-playable-forge.ts"),{forgeLaneMotion}=req("studio/forge/p0-playable-registry.ts"),{railFrame,bogieOffsets}=req("src/cartography/rail-volume.ts"),{createRailCart}=req("src/cartography/rail-cart.ts"),id="m02.forge.recovered.closed-survey",V=T.Vector3;
++function visual(scene){const ls=[];scene.getObjectByName(id).traverse(m=>{if(m.isInstancedMesh)ls.push([m.count,m.material.type,m.material.color.getHex(),sha(new Uint8Array(m.instanceMatrix.array.buffer))])});return {count:ls.reduce((n,a)=>n+a[0],0),hash:sha(JSON.stringify(ls)),groups:ls.length};}
++const a=new R.World({x:0,y:-9.81,z:0}),sa=new T.Scene();const off=installUndergroundChainOptIn(id,batches,{world:a},sa);assert.equal(a.colliders.len(),52211);assert.equal(off.partCount,52211);assert(!("registry" in off));const visA=visual(sa);a.free();
++const w=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),external=w.createCollider(R.ColliderDesc.cuboid(1,1,1).setTranslation(999,999,999));external.setEnabled(false);
++let badId=false;try{installUndergroundChainOptIn("other",batches,{world:w},scene,true)}catch{badId=true}assert(badId);assert.equal(w.colliders.len(),1);assert.equal(scene.children.length,0);
++let partial=false,n=0,old=w.createCollider;w.createCollider=function(...args){if(n++===23)throw Error("synthetic emitter failure");return old.apply(this,args)};try{installUndergroundChainOptIn(id,batches,{world:w},scene,true)}catch(e){partial=e.message==="synthetic emitter failure"}finally{w.createCollider=old}
++assert(partial);assert.equal(w.colliders.len(),1);assert.equal(scene.children.length,0);assert(external.isValid()&&!external.isEnabled());
++const B=installUndergroundChainOptIn(id,batches,{world:w},scene,true),reg=B.registry,lane=B.line.routes.main,at=s=>railFrame(lane.at(s)),up=new V(0,1,0),down=new V(0,-1,0);
++assert.equal(B.owned.length,7784);assert.equal(w.colliders.len(),7785);assert.equal(B.meshBounds.size,319);assert(!B.owned.includes(external.handle));assert(external.isValid()&&!external.isEnabled());assert.deepEqual(visual(scene),visA);
++let corners=0,vertices=0,memberships=0,overhang=0,maxCells=0,negative=0;
++for(const h of B.owned){
++ const c=w.getCollider(h),rec=reg.byHandle.get(h),span=B.meshBounds.get(h);assert(rec);
++ if(span){for(let i=0;i<c.vertices().length;i+=3){for(let k=0;k<3;k++)assert(span.min[k]<=c.vertices()[i+k]&&c.vertices()[i+k]<=span.max[k]);vertices++}}
++ else {const p=c.translation(),q=c.rotation(),half=c.halfExtents(),rot=new T.Quaternion(q.x,q.y,q.z,q.w);for(const x of [-half.x,half.x])for(const y of [-half.y,half.y])for(const z of [-half.z,half.z]){const v=new V(x,y,z).applyQuaternion(rot).add(new V(p.x,p.y,p.z)).toArray();assert(v.every((v,i)=>rec.min[i]<=v&&v<=rec.max[i]));corners++}}
++ const lo=rec.min.map(v=>Math.floor(v/6)),hi=rec.max.map(v=>Math.floor(v/6));let ccount=0;
++ for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++){assert(reg.cells.get([i,j,k].join(",")).includes(h));ccount++;if(i<0||j<0||k<0)negative++}
++ if(ccount>1)overhang++;maxCells=Math.max(maxCells,ccount);memberships+=ccount;
++}
++const intersect=(a,b)=>a.min.every((v,i)=>v<=b.max[i]&&a.max[i]>=b.min[i]),box=m=>({min:m.from.map((v,i)=>Math.min(v,m.to[i])-m.radiusM),max:m.from.map((v,i)=>Math.max(v,m.to[i])+m.radiusM)});
++const brute=m=>B.owned.filter(h=>B.buffers.includes(h)||[...reg.pinHalos,...m.map(box)].some(a=>intersect(a,reg.byHandle.get(h))));
++const cases=[
++ ["pins-only",[]],
++ ["near historic support",forgeLaneMotion(lane,45,52,3.2)],
++ ["negative diagonal",forgeLaneMotion(lane,449,462,3.2)],
++ ["package join both ways",forgeLaneMotion(lane,762,754,3.2)],
++ ["grade transition",forgeLaneMotion(lane,959,964,3.2)],
++ ["player stride",[{from:at(454.186).p.toArray(),to:at(455.2).p.toArray(),radiusM:1.1}]],
++ ["measured shaft swept",[{from:[-95.871696,-25.936,-169.016202],to:[-95.871696,32.499195,-169.016202],radiusM:2.0}]],
++ ["explicit cell seam",[{from:[-96,-24,-174],to:[-90,-18,-168],radiusM:.05}]]
++];const planChecks=[];
++for(const [name,m] of cases){const p=reg.plan(m);assert(!p.fallback);assert.deepEqual(p.handles,brute(m));planChecks.push({name,motions:m.length,count:p.handles.length,pins:B.buffers.every(h=>p.handles.includes(h))})}
++const invalid=reg.plan([{from:[NaN,0,0],to:[0,0,0],radiusM:2}]),huge=reg.plan([{from:[0,0,0],to:[1e6,1e6,1e6],radiusM:1}]),badRail=reg.plan(forgeLaneMotion(lane,-1,4,2));for(const p of [invalid,huge,badRail]){assert(p.fallback);assert.deepEqual(p.handles,B.owned)}
++function coldOnly(m=[]){const plan=new Set(reg.plan(m).handles);for(const h of B.owned)w.getCollider(h).setEnabled(plan.has(h));w.updateSceneQueries();return plan.size}
++const basePins=coldOnly();assert(!external.isEnabled());const pins=B.buffers.map((h,i)=>{const f=at(i?lane.lengthM:0),d=f.f.clone().multiplyScalar(i?1:-1),o=f.p.clone().addScaledVector(f.u,1.3).addScaledVector(d,-.6);const hit=w.castRay(new R.Ray(o,d),1,true,undefined,undefined,undefined,undefined,c=>c.handle===h&&c.isEnabled());assert(hit);return hit.timeOfImpact});
++function drive(s,mark,order,obstacle=false){
++ const startActive=coldOnly();let wakeCalls=0,woken=0,afterInitial=0,stats={wheel:0,sweep:0,overlap:0,failures:[]};
++ const bodyShape=new R.Cuboid(1.7,(2.775-.352)/2,1.145),bodyPos=f=>new V(0,(2.775+.352)/2,0).applyQuaternion(f.q).add(f.p),solid=c=>!c.isSensor()&&c.isEnabled();
++ const wake=(a,b)=>{const lo=Math.max(0,Math.min(a,b)-2.65),hi=Math.min(lane.lengthM,Math.max(a,b)+2.65),q=reg.wake(forgeLaneMotion(lane,lo,hi,3.2));assert(!q.fallback);wakeCalls++;woken+=q.changes;assert(!external.isEnabled())};
++ wake(s,s);afterInitial=woken;let obst;
++ if(obstacle){const p=bodyPos(at(50.7));obst=w.createCollider(R.ColliderDesc.cuboid(.35,.38,.35).setTranslation(p.x,p.y,p.z));w.updateSceneQueries();assert(!B.owned.includes(obst.handle))}
++ function probe(a,b){wake(a,b);const len=Math.abs(b-a),n=Math.max(1,Math.ceil(len/.26));let prev=at(a);const fail=why=>{if(stats.failures.length<8)stats.failures.push([a,b,why]);return {freeM:0,blockerId:why}};
++ for(const axle of bogieOffsets)for(const side of [-.53,.53]){const f=at(b+axle),o=f.p.clone().addScaledVector(f.right,side).addScaledVector(up,.38);const h=w.castRayAndGetNormal(new R.Ray(o,down),.29,true,undefined,undefined,undefined,undefined,c=>B.steel.has(c.handle)&&c.isEnabled());stats.wheel++;if(!h||h.normal.y<.92||Math.abs(h.timeOfImpact-.174)>.024)return fail("support")}
++ for(let j=1;j<=n;j++){const f=at(a+(b-a)*j/n),p=bodyPos(prev),q=bodyPos(f);stats.sweep++;if(w.castShape(p,prev.q,q.clone().sub(p),bodyShape,.022,1,true,undefined,undefined,undefined,undefined,solid))return fail("sweep");stats.overlap++;if(w.intersectionWithShape(q,f.q,bodyShape,undefined,undefined,undefined,undefined,solid))return fail("overlap");prev=f}
++ return {freeM:len,blockerId:null};}
++ const cart=createRailCart(B.line,probe,{fixedLane:"main",startM:s});assert(!cart.input("siding")&&cart.view().denied==="FIXED_LANE");assert(!cart.input("reverse")&&cart.view().denied==="ONE_WAY");assert(cart.input("power"));
++ let braking=false,peak=0;for(let k=0;k<310;k++){const prev=cart.view();if(!braking&&prev.s>=mark){braking=true;assert(cart.input(order))}cart.step(1/60);const q=cart.view();peak=Math.max(peak,q.v);if(q.blockedBy||q.reason==="QUERY_FAULT"||braking&&q.v===0)break}
++ const q=cart.view(),endActive=B.owned.filter(h=>w.getCollider(h).isEnabled()).length;
++ if(obstacle){assert(q.blockedBy&&["sweep","overlap"].includes(q.blockedBy)&&q.s<50.7);assert(obst.isEnabled());w.removeCollider(obst,false);w.updateSceneQueries()}
++ else{assert(braking&&q.v===0&&!q.blockedBy&&stats.failures.length===0);assert(woken>afterInitial)}
++ return {s,mark,order,obstacle,peak,final:[q.tick,q.s,q.v,q.reason,q.blockedBy],stats,startActive,afterInitial,endActive,wakeCalls,woken};
++}
++const drives=[drive(47.064978,49.6,"brake"),drive(756.5,759,"emergency"),drive(47.064978,51,"brake",true)];
++function walk(s,lat){
++ const startActive=coldOnly();const f=at(s),dir=f.f.clone().setY(0).normalize(),p=f.p.clone().addScaledVector(f.right,lat);let wake=reg.wake([{from:p.toArray(),to:p.clone().addScaledVector(dir,3).toArray(),radiusM:2.25}]);assert(!wake.fallback);
++ const ctl=w.createCharacterController(.01);ctl.enableAutostep(.25,.20,true);ctl.enableSnapToGround(.18);ctl.setApplyImpulsesToDynamicBodies(false);
++ const body=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased()),col=w.createCollider(R.ColliderDesc.capsule(.56,.30),body);
++ const o=p.clone().addScaledVector(up,2),h=w.castRay(new R.Ray(o,down),4,true,undefined,undefined,col,undefined,c=>c.isEnabled()&&!c.isSensor());assert(h);p.y=o.y-h.timeOfImpact+.87;
++ body.setTranslation(p,true);body.setNextKinematicTranslation(p);w.propagateModifiedBodyPositionsToColliders();w.updateSceneQueries();const p0=p.clone();let ground=0,overlap=0,extra=0;
++ for(let k=0;k<40;k++){const d=dir.clone().multiplyScalar(k<34?.05:0).addScaledVector(down,.018);const request=reg.wake([{from:p.toArray(),to:p.clone().add(d).toArray(),radiusM:1.25}]);extra+=request.changes;ctl.computeColliderMovement(col,d);const m=ctl.computedMovement();if(ctl.computedGrounded())ground++;p.add(new V(m.x,m.y,m.z));body.setTranslation(p,true);body.setNextKinematicTranslation(p);w.propagateModifiedBodyPositionsToColliders();w.updateSceneQueries();const hit=w.intersectionWithShape(p,{x:0,y:0,z:0,w:1},new R.Capsule(.56,.30),undefined,undefined,col,undefined,c=>c.isEnabled()&&!c.isSensor());if(hit)overlap++}
++ const travel=p.clone().sub(p0).dot(dir);assert(ground===40&&travel>1.4&&overlap<=1);w.removeRigidBody(body);w.removeCharacterController(ctl);w.updateSceneQueries();
++ return {s,lat,ground,travel,overlap,basePins:startActive,woken:wake.changes+extra};
++}
++const walks=[walk(40.06,0),walk(454.186,-.53),walk(758.12,1.43)];
++assert(external.isValid()&&!external.isEnabled());assert.deepEqual(visual(scene),visA);
++const rec={engine:R.version(),laneM:lane.lengthM,defaultOff:{stock:52211,visual:visA},candidate:{stock:B.owned.length,shared:B.meshBounds.size,types:B.types,stats:B.stats,visual:visual(scene)},registration:{corners,vertices,memberships,overhang,maxCells,negative,cells:reg.cells.size,pins,basePins,invalidFallback:invalid.handles.length,hugeFallback:huge.handles.length,badChainageFallback:badRail.handles.length,externalUntouched:true,badIdRejected:badId,partialRollback:partial,planChecks},drives,walks,scope:{nativeRegistry:"PASS",host:"HOLD",save:"NOT RUN",boarding:"NOT RUN",lift:"NOT RUN",fullGame:"NOT RUN",Android:"NOT RUN",FPS:"NOT RUN"}};
++console.log(JSON.stringify(rec));w.free();
+diff --git a/checks/p0-local-20261224/51-register/README.zh-CN.md b/checks/p0-local-20261224/51-register/README.zh-CN.md
+new file mode 100644
+--- /dev/null
++++ b/checks/p0-local-20261224/51-register/README.zh-CN.md
+@@ -0,0 +1,38 @@
++# P0-51 · 可移植 Forge 碰撞注册候选，默认 OFF
++
++**原生隔离 API / 注册 / 预热 PASS；完整游戏接入 HOLD。** 2026-12-26（北京时间）原生云端执行。
++范围：`e5fac73b744b657006d90f0d767c4f1b5a99da53` 中真实的 1040.450733m 封闭线路、两份施工包、20边10区；不是缺少私有资产及补丁的 P0-49 整图。保持0米新轨，封闭权不变、双挡架保留，未修改正式地图、B25、原PR或 main/develop，未签发 APK。不得把本报告宣传为正式通车或测得整图 FPS。
++
++## 安装与复跑（隔离分支）
++
++在本证据提交的干净独立工作区执行（不要在 main/develop、已验 P0-49 或玩家存档目录执行）：
++
++```sh
++git apply --check checks/p0-local-20261224/51-register/adapter.patch
++git apply checks/p0-local-20261224/51-register/adapter.patch
++node tests/p0-51-playable-registry.mjs
++```
++
++Node v24.24.0 / Rapier 0.17.3，已有 Three 与 TypeScript 依赖。非默认依赖根通过 `WS_P0_51_DEPS` 明确指定包含 node_modules/package.json 的目录。无网络或私有资源。测试入口比对实际源码/施工包指纹；任一不符直接停止，不要删断言。
++本补丁只新增三个可调用生产形态的模块、原生测试及证据；不触碰现有挂载调用，默认完全不使用。原生用 `installUndergroundChainOptIn(..., false)` 回到原安装器；真实显式开启 `true` 仅允许固定封闭链，并在生成期间错误时回滚本次新增物理体和渲染组。回退独立候选时保持 flag OFF 并 `git apply -R --check` 后回退本补丁。
++
++## 实际调用及注册 API
++
++- `studio/forge/p0-playable-forge.ts` 导出 `installUndergroundChainOptIn(id,batches,phys,scene,enabled=false)`。B 候选返回原 `line/regions/joins/steel/footing/roadbed/buffers/partCount`，额外 `owned`、`meshBounds`、`registry`。实际渲染实例/材质组保持52211/15。
++- 普段18边移除18920个装饰独立碰撞；保端边3935、土建连续实心3528、双挡架2；159个路基/枕木共享实体表面、160个连续轨头支撑条，合计7784个登记碰撞。真实32位网格顶点取包围域并外扩0.05m，兼容 P0-29 Shared 的 `{key,min,max}`（网格 world transform 保持单位）。
++- `registry.plan(motion)` 按世界坐标6m完整重叠空间单元，实际归属碰撞体AABB和运动体扫掠相交判定，始终包含两挡架及16m端部邻域。端部常驻缓存一次；正常只枚举相交空间单元并原注册顺序返回选中句柄，不遍历相机可见性。非法/超大/越界意图全量安全回退。 `forgeLaneMotion(lane,fromM,toM,radiusM)` 沿真实弯曲里程每≤2m分段；调用者必须扩展到前后轴、车身、制动前瞻和外部运动。它不放行轨道。
++- `registry.wake` 仅为单一原生隔离主机提供附加唤醒，不禁用任何其他物理体。真实私有主机应把 `plan(...).handles` 交给已经存在的唯一 owner-regional 调度器；不可叠加两个调度器或用它代替当前正式联锁和碰撞准备。
++
++## P0-49 私有源码接入锚点（尚未执行）
++
++私有实际代码及资源不在当前云端/远端项目，不能把旧源码当作 P0-49。获得精确本机快照后须先核对实际 `src/cartography/m02-forge-co-install-recovery.local.ts`（P0-29 archived `registerSealedCells(phys.world,owned,[...s.buffers],s.meshBounds)` 调用锚点）与 `src/world/sealed-cells.ts`。用一个独立实验 flag，显式选择新 adapter，关闭时保留原 P0-49 输入、既有 P0-30 工法/运行标志。新 adapter 已包含 P0-30 civilRuns，不叠加旧 100m/ordinary/civil/head/sleeper 运行工法。
++
++P0-29 的真实注册补丁 `checks/p0-local-20261224/29-forge/runtime-from-23.patch` 显示，Shared `ReadonlyMap<number, Bounds & {key:string}>` 验证了全部实际 TriMesh 顶点及固定 world frame，还硬编码 `forgeBend.meshes / forgeBendStock`。**不得直接替换原门槛或删除验证。** 仅为新 flag 添加独立数量门：`owned.length===7784 && shared.size===319`，且维持有限范围、原 body/shape/sensor/pins/唯一所有权、错误回退检查，原分支计数保持不变。实际私有版可能已修改，需根据准确现场实现确认。旧注册器按 key 聚合完整overhang，不能改成只看中心。保持原载具/井/道岔、查询预热和外物探测。没有本机实际入口回归前开关必须 OFF。
++
++## 实测回执
++
++见 `receipt.json`：真实52,211原始登记→7,784候选，渲染实例矩阵、颜色材质SHA相同。319网格、59,720实心角点、73,400真实网格顶点、932区格、18,279成员关系、4,260跨单元碰撞体；8组实际线路/负坐标/边界/曾测井坐标扫掠意图与全量AABB穷举精确一致。无效/大跨越/越界输入均回退7784；双挡架真实射线存在，非Forge外部体未误注册或唤醒，安装中途模拟异常回滚，默认OFF原始安装保持。不是物理接触流形/每毫米相等验收。
++
++原 RailCart 在独立装配中从端部常驻1791个体启动，历史49m反例与758m施工接口处真实步进预热分别新增92/72个，使常用制动到50.413190589m、急停到759.379074624m。新增非Forge实体障碍被车体扫掠实际命中，于47.225791744m停住，未放开物理安全。三处Rapier胶囊控制器共120步全部接地、行走分别1.483/1.709/1.623m；原40.06m初始1次重叠（P0-50相同），随后解除。原生测试夹具自己只在候选所有权集合内设置冷态再唤醒，这不替代既有正式调度器。原固定线路拒绝侧线/倒行权限，未开通原封闭轨道。
++
++类型核验：使用实际 remote 轨道相关 TS、Three/Rapier 类型与结构化 `Physics{world:R.World}` 测试边界，三个新模块 strict/noEmit 零诊断；完整私有工程类型构建未运行。P0-50隔离CPU A/B已另有证据；P0-51不重复新FPS或CPU。未测真实玩家存档/上下车、实际载车升降、正式道岔、全图轨道运行、真实浏览器渲染和帧率/Android。推广仍HOLD。
+diff --git a/checks/p0-local-20261224/51-register/receipt.json b/checks/p0-local-20261224/51-register/receipt.json
+new file mode 100644
+--- /dev/null
++++ b/checks/p0-local-20261224/51-register/receipt.json
+@@ -0,0 +1,237 @@
++{
++  "origin": "e5fac73b744b657006d90f0d767c4f1b5a99da53",
++  "sourceHash": "3122dc5e62a37db200dd4b4b59c000dd324420bd5ab984a639620af70b6fcc2c",
++  "batchHash": "2f2ec69b03962adbdfdac3458cf2e192a0f4e255c526da16699ee80a611242fe",
++  "typecheck": {
++    "strict": true,
++    "noEmit": true,
++    "diagnostics": [],
++    "scope": "actual remote rail TS and installed Three/Rapier type declarations; Physics structural world stub only, full host NOT RUN"
++  },
++  "raw": {
++    "engine": "0.17.3",
++    "laneM": 1040.450733282509,
++    "defaultOff": {
++      "stock": 52211,
++      "visual": {
++        "count": 52211,
++        "hash": "81c471232c0857f6c59237fc5e65b9da109166147902c2e485d263a27013cf52",
++        "groups": 15
++      }
++    },
++    "candidate": {
++      "stock": 7784,
++      "shared": 319,
++      "types": {
++        "solidTrack": 3935,
++        "walkMesh": 159,
++        "railStrip": 160,
++        "civil": 3528,
++        "buffers": 2
++      },
++      "stats": {
++        "removedDecorative": 18920,
++        "pooledBeds": 4996,
++        "pooledTies": 1488,
++        "pooledHeads": 4996
++      },
++      "visual": {
++        "count": 52211,
++        "hash": "81c471232c0857f6c59237fc5e65b9da109166147902c2e485d263a27013cf52",
++        "groups": 15
++      }
++    },
++    "registration": {
++      "corners": 59720,
++      "vertices": 73400,
++      "memberships": 18279,
++      "overhang": 4260,
++      "maxCells": 12,
++      "negative": 18279,
++      "cells": 932,
++      "pins": [
++        0.43999794125556946,
++        0.44000062346458435
++      ],
++      "basePins": 1791,
++      "invalidFallback": 7784,
++      "hugeFallback": 7784,
++      "badChainageFallback": 7784,
++      "externalUntouched": true,
++      "badIdRejected": true,
++      "partialRollback": true,
++      "planChecks": [
++        {
++          "name": "pins-only",
++          "motions": 0,
++          "count": 1791,
++          "pins": true
++        },
++        {
++          "name": "near historic support",
++          "motions": 4,
++          "count": 1864,
++          "pins": true
++        },
++        {
++          "name": "negative diagonal",
++          "motions": 7,
++          "count": 1865,
++          "pins": true
++        },
++        {
++          "name": "package join both ways",
++          "motions": 4,
++          "count": 1852,
++          "pins": true
++        },
++        {
++          "name": "grade transition",
++          "motions": 3,
++          "count": 2042,
++          "pins": true
++        },
++        {
++          "name": "player stride",
++          "motions": 1,
++          "count": 1802,
++          "pins": true
++        },
++        {
++          "name": "measured shaft swept",
++          "motions": 1,
++          "count": 1791,
++          "pins": true
++        },
++        {
++          "name": "explicit cell seam",
++          "motions": 1,
++          "count": 1791,
++          "pins": true
++        }
++      ]
++    },
++    "drives": [
++      {
++        "s": 47.064978,
++        "mark": 49.6,
++        "order": "brake",
++        "obstacle": false,
++        "peak": 1.9634899181289904,
++        "final": [
++          206,
++          50.41319058904051,
++          0,
++          "BRAKE",
++          null
++        ],
++        "stats": {
++          "wheel": 1612,
++          "sweep": 1871,
++          "overlap": 1871,
++          "failures": []
++        },
++        "startActive": 1791,
++        "afterInitial": 73,
++        "endActive": 1883,
++        "wakeCalls": 404,
++        "woken": 92
++      },
++      {
++        "s": 756.5,
++        "mark": 759,
++        "order": "emergency",
++        "obstacle": false,
++        "peak": 2.0004310786362476,
++        "final": [
++          180,
++          759.3790746240135,
++          0,
++          "EMERGENCY",
++          null
++        ],
++        "stats": {
++          "wheel": 1404,
++          "sweep": 1620,
++          "overlap": 1620,
++          "failures": []
++        },
++        "startActive": 1791,
++        "afterInitial": 49,
++        "endActive": 1863,
++        "wakeCalls": 352,
++        "woken": 72
++      },
++      {
++        "s": 47.064978,
++        "mark": 51,
++        "order": "brake",
++        "obstacle": true,
++        "peak": 0.5132993733011055,
++        "final": [
++          48,
++          47.22579174377938,
++          0,
++          "OBSTACLE",
++          "sweep"
++        ],
++        "stats": {
++          "wheel": 348,
++          "sweep": 279,
++          "overlap": 278,
++          "failures": [
++            [
++              47.22579174377938,
++              48.47579174377938,
++              "sweep"
++            ]
++          ]
++        },
++        "startActive": 1791,
++        "afterInitial": 73,
++        "endActive": 1869,
++        "wakeCalls": 88,
++        "woken": 78
++      }
++    ],
++    "walks": [
++      {
++        "s": 40.06,
++        "lat": 0,
++        "ground": 40,
++        "travel": 1.4828382174882655,
++        "overlap": 1,
++        "basePins": 1791,
++        "woken": 140
++      },
++      {
++        "s": 454.186,
++        "lat": -0.53,
++        "ground": 40,
++        "travel": 1.709313937607053,
++        "overlap": 0,
++        "basePins": 1791,
++        "woken": 21
++      },
++      {
++        "s": 758.12,
++        "lat": 1.43,
++        "ground": 40,
++        "travel": 1.6233482056109603,
++        "overlap": 0,
++        "basePins": 1791,
++        "woken": 28
++      }
++    ],
++    "scope": {
++      "nativeRegistry": "PASS",
++      "host": "HOLD",
++      "save": "NOT RUN",
++      "boarding": "NOT RUN",
++      "lift": "NOT RUN",
++      "fullGame": "NOT RUN",
++      "Android": "NOT RUN",
++      "FPS": "NOT RUN"
++    }
++  }
++}
