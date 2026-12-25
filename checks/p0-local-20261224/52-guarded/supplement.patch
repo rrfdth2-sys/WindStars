@@ -1,0 +1,704 @@
+diff --git a/studio/forge/p0-playable-guarded.ts b/studio/forge/p0-playable-guarded.ts
+new file mode 100644
+--- /dev/null
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -0,0 +1,111 @@
++/**
++ * P0-52: optional complete-actor prewarm and guarded end halos. The P0-51
++ * registry, original end bodies and true stoppers are unchanged. Default
++ * legacy mode, no production hook or disabling API. The caller must derive
++ * a complete expected roster and domain from the real host, not the camera.
++ */
++import R from "@dimforge/rapier3d-compat";
++import type {RailVec} from "../../src/cartography/rail-line";
++import type {createForgeOverlapRegistry,ForgeBounds,ForgeMotion} from "./p0-playable-registry";
++type Registry=ReturnType<typeof createForgeOverlapRegistry>;
++export type ForgeActorRole="player"|"vehicle"|"lift"|"dynamic";
++export type ForgeActorId={id:string;role:ForgeActorRole};
++export type ForgeActorFrame=ForgeActorId & {
++ at:RailVec;next:RailVec;
++ /** Conservatively circumscribe the entire moving collider and cargo. */
++ radiusM:number;
++ /** Optional extra future/approach motions, actual analytic path segments. */
++ itinerary?:readonly ForgeMotion[];
++};
++export type ForgeGuardFrame={
++ /** Host has positive evidence all current movers are accounted for. */
++ complete:boolean;expected:readonly ForgeActorId[];actors:readonly ForgeActorFrame[];
++ /** Current owner topology/pose registration epoch, from the real host. */
++ geometryEpoch?:string|number;
++};
++const maxCells=8192,maxActors=256,maxMotions=2048;
++const minimumRadius:Record<ForgeActorRole,number>={player:1.15,vehicle:2.70,lift:3.0,dynamic:.05};
++const valid=(p:readonly number[]|null|undefined)=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
++const validBox=(a:ForgeBounds)=>valid(a.min)&&valid(a.max)&&a.min.every((v,i)=>v<=a.max[i]);
++const intersects=(a:ForgeBounds,b:ForgeBounds)=>a.min.every((v,i)=>v<=b.max[i]&&a.max[i]>=b.min[i]);
++const contains=(a:ForgeBounds,b:ForgeBounds)=>a.min.every((v,i)=>v<=b.min[i]&&a.max[i]>=b.max[i]);
++const tuple=(a:readonly number[]):[number,number,number]=>[a[0],a[1],a[2]];
++const box=(m:ForgeMotion):ForgeBounds=>({
++ min:tuple(m.from.map((v,i)=>Math.min(v,m.to[i])-m.radiusM)),
++ max:tuple(m.from.map((v,i)=>Math.max(v,m.to[i])+m.radiusM))
++});
++function cellKeys(b:ForgeBounds,d:number){
++ if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;
++ const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);
++ if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;
++ const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(","));
++ return keys;
++}
++type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
++type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number};
++export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
++ // Domain is authoritative host/world bounds. Omitted or malformed => full
++ // fallback in guarded mode, not an invented magic world extent.
++ const active=policy.enabled===true,domain=policy.domain,epoch=policy.geometryEpoch;
++ const knownEpoch=typeof epoch==="string"&&epoch.length>0||typeof epoch==="number"&&Number.isSafeInteger(epoch);
++ const {pins,pinHalos,byHandle,cells,cellM}=registry,ordinal=new Map(owned.map((h,i)=>[h,i]));
++ if(pins.length!==2||pinHalos.length!==2||new Set(owned).size!==owned.length||owned.length!==byHandle.size||
++    owned.some(h=>!byHandle.has(h))||pins.some(h=>!ordinal.has(h)))throw Error("Guarded Forge ownership");
++ const sort=(s:Set<number>)=>[...s].sort((a,b)=>ordinal.get(a)!-ordinal.get(b)!);
++ function collect(a:ForgeBounds,s:Set<number>){const ks=cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
++ const haloHandles=pinHalos.map(a=>{const s=new Set<number>();if(!collect(a,s))throw Error("Guarded Forge pin halo");return [...s]});
++ const fallback=(reason:string):Result=>({handles:[...owned],fallback:true,reason,halos:[true,true],policy:active?"guarded":"legacy"});
++ function evaluate(frame:ForgeGuardFrame):Result{
++  // Complete expected roster must match all observations exactly, including
++  // a real player. Unknown actors and missing/duplicate roles fail open.
++  if(frame?.complete!==true||!Array.isArray(frame.expected)||!Array.isArray(frame.actors)||
++     !frame.expected.length||frame.expected.length>maxActors||frame.actors.length!==frame.expected.length)return fallback("incomplete-roster");
++  const expected=new Map<string,ForgeActorRole>();
++  const good=(a:ForgeActorId)=>typeof a?.id==="string"&&a.id.length>0&&Object.hasOwn(minimumRadius,a.role);
++  const expectedRows:readonly ForgeActorId[]=frame.expected,actorRows:readonly ForgeActorFrame[]=frame.actors;
++  for(const e of expectedRows){if(!good(e)||expected.has(e.id))return fallback("invalid-expected");expected.set(e.id,e.role)}
++  if([...expected.values()].filter(r=>r==="player").length!==1)return fallback("player-roster");
++  const seen=new Set<string>(),motions:ForgeMotion[]=[];
++  if(active&&(!knownEpoch||frame.geometryEpoch!==epoch))return fallback("geometry-epoch");
++  if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
++  const add=(m:ForgeMotion)=>{
++   if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
++   const b=box(m);if(!validBox(b)||(active&&domain&&!contains(domain,b))||!cellKeys(b,cellM))return false;
++   motions.push(m);return true;
++  };
++  for(const a of actorRows){
++   if(!good(a)||seen.has(a.id)||expected.get(a.id)!==a.role||!Number.isFinite(a.radiusM)||a.radiusM<minimumRadius[a.role]||
++      !valid(a.at)||!valid(a.next)||a.itinerary!==undefined&&!Array.isArray(a.itinerary))return fallback("invalid-actor");
++   seen.add(a.id);
++   if(!add({from:a.at,to:a.next,radiusM:a.radiusM}))return fallback("out-of-domain-or-motion");
++   let prev:RailVec=a.next;const itinerary:readonly ForgeMotion[]=a.itinerary??[];
++   for(const m of itinerary){
++    if(!valid(m?.from)||!valid(m?.to)||!Number.isFinite(m.radiusM)||m.radiusM<0)return fallback("invalid-itinerary");
++    const r=Math.max(a.radiusM,m.radiusM);
++    // Any disjoint submitted lookahead is safely connected by an additional
++    // sweep instead of silently leaving a gap between itinerary islands.
++    if(!prev.every((v,k)=>v===m.from[k])&&!add({from:prev,to:m.from,radiusM:r}))return fallback("itinerary-gap");
++    if(!add({from:m.from,to:m.to,radiusM:r}))return fallback("itinerary");
++    prev=m.to;
++   }
++  }
++  if(seen.size!==expected.size)return fallback("missing-actor");
++  if(!active){const p=registry.plan(motions);return {handles:p.handles,fallback:p.fallback,reason:p.fallback?"legacy-fallback":"",halos:[true,true],policy:"legacy"}}
++  const selected=new Set<number>(pins),halos=[false,false];
++  for(const m of motions){
++   const b=box(m);if(!collect(b,selected))return fallback("cell-cover");
++   for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
++  }
++  return {handles:sort(selected),fallback:false,reason:"",halos,policy:"guarded"};
++ }
++ // Optional additive-only native wake. The real host must merge with its
++ // existing owner-aware solver and query pipeline; never double-wrap it.
++ function wakeFrame(frame:ForgeGuardFrame){
++  const plan=evaluate(frame),cols=plan.handles.map(h=>world.getCollider(h));
++  if(cols.some(c=>!c?.isValid()||c.parent()||c.isSensor()))throw Error("Guarded Forge stale collider");
++  let changes=0;for(const c of cols)if(!c.isEnabled()){c.setEnabled(true);changes++}
++  if(changes){world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries()}
++  return {...plan,changes};
++ }
++ return {planFrame:evaluate,wakeFrame,haloSizes:haloHandles.map(a=>a.length),enabled:active};
++}
+diff --git a/tests/p0-52-guarded.mjs b/tests/p0-52-guarded.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/p0-52-guarded.mjs
+@@ -0,0 +1,108 @@
++// P0-52 focused native tests. Requires P0-51 adapter.patch applied first,
++// then P0-52 supplement.patch. Actual remote source/route fingerprints pinned.
++// No game entry, renderer, user save or files written by the executable test.
++import {createRequire} from "node:module";
++import {posix as path,resolve} from "node:path";
++import {readFileSync} from "node:fs";
++import {fileURLToPath,pathToFileURL} from "node:url";
++import {createHash} from "node:crypto";
++import {performance} from "node:perf_hooks";
++import assert from "node:assert/strict";
++const root=fileURLToPath(new URL("../",import.meta.url)),deps=process.env.WS_P0_52_DEPS||root;
++const nr=createRequire(resolve(deps,"package.json")),ts=nr("typescript"),T=nr("three");
++const {default:R}=await import(pathToFileURL(resolve(deps,"node_modules/@dimforge/rapier3d-compat/rapier.es.js")).href);
++await R.init();assert.equal(R.version(),"0.17.3");
++const paths=["src/cartography/rail-line.ts","src/cartography/rail-volume.ts","src/cartography/rail-fixed-track.ts","src/cartography/rail-cart.ts","studio/forge/m02-underground-batch.ts","studio/forge/p0-playable-civil.ts","studio/forge/p0-playable-registry.ts","studio/forge/p0-playable-forge.ts","studio/forge/p0-playable-guarded.ts"];
++const sources=Object.fromEntries(paths.map(p=>[p,readFileSync(resolve(root,p),"utf8").replace(/\r\n/g,"\n")]));
++const batches=["bluedepth-west-trunk.candidate","bluedepth-northwest-arc.candidate"].map(n=>JSON.parse(readFileSync(resolve(root,"studio/examples/m02/"+n+".json"),"utf8")));
++const sha=x=>createHash("sha256").update(x).digest("hex");
++assert.equal(sha(JSON.stringify(sources)),"c0b49a0583ebb33ecdc65b767a3b288ff249bd81fab73ccd3320348f90ef24ee","tested source changed; revalidate");
++assert.equal(sha(JSON.stringify(batches)),"2f2ec69b03962adbdfdac3458cf2e192a0f4e255c526da16699ee80a611242fe","tested route changed");
++const cache={};function req(p){if(cache[p])return cache[p].exports;const module={exports:{}};cache[p]=module;
++const x=ts.transpileModule(sources[p],{reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}});
++assert(!(x.diagnostics??[]).some(q=>q.category===ts.DiagnosticCategory.Error),JSON.stringify(x.diagnostics?.map(q=>q.messageText)));
++new Function("require","exports","module",x.outputText)(name=>name==="three"?T:name==="@dimforge/rapier3d-compat"?{__esModule:true,default:R}:req(path.normalize(path.join(path.dirname(p),name+".ts"))),module.exports,module);return module.exports;}
++const {installUndergroundChainOptIn}=req("studio/forge/p0-playable-forge.ts"),{forgeLaneMotion}=req("studio/forge/p0-playable-registry.ts"),{createGuardedForgePlanner}=req("studio/forge/p0-playable-guarded.ts"),{railFrame,bogieOffsets}=req("src/cartography/rail-volume.ts"),{createRailCart}=req("src/cartography/rail-cart.ts"),id="m02.forge.recovered.closed-survey",V=T.Vector3;
++const w=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),external=w.createCollider(R.ColliderDesc.cuboid(.2,.2,.2).setTranslation(999,999,999));external.setEnabled(false);
++const B=installUndergroundChainOptIn(id,batches,{world:w},scene,true),reg=B.registry,lane=B.line.routes.main,len=lane.lengthM,at=s=>railFrame(lane.at(s)),xyz=s=>at(s).p.toArray(),up=new V(0,1,0),down=new V(0,-1,0);
++assert.equal(B.owned.length,7784);const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(const b of reg.byHandle.values())for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],b.min[i]);hi[i]=Math.max(hi[i],b.max[i])}
++const domain={min:lo.map(v=>v-200),max:hi.map(v=>v+200)},geometryEpoch='p0-51-immutable-fixture',legacy=createGuardedForgePlanner(w,reg,B.owned,{domain}),guard=createGuardedForgePlanner(w,reg,B.owned,{domain,geometryEpoch,enabled:true}),unknown=createGuardedForgePlanner(w,reg,B.owned,{geometryEpoch,enabled:true});
++const actor=(id,role,a,b=a,r=role==="player"?1.15:role==="vehicle"?3.2:3,itinerary)=>({id,role,at:a,next:b,radiusM:r,itinerary}),frame=actors=>({complete:true,geometryEpoch,expected:actors.map(a=>({id:a.id,role:a.role})),actors});
++const center=xyz(454.186),far=[center[0],center[1]+100,center[2]],player=actor("player","player",far),vehicle=(s,t=s,more)=>actor("cart","vehicle",xyz(s),xyz(t),3.2,more);
++const inter=(a,b)=>a.min.every((v,i)=>v<=b.max[i]&&a.max[i]>=b.min[i]),box=(a,b,r)=>({min:a.map((v,i)=>Math.min(v,b[i])-r),max:a.map((v,i)=>Math.max(v,b[i])+r)});
++function oracle(f){
++ const boxes=[];for(const a of f.actors){boxes.push(box(a.at,a.next,a.radiusM));let prev=a.next;
++ for(const m of a.itinerary??[]){const r=Math.max(a.radiusM,m.radiusM);boxes.push(box(prev,m.from,r),box(m.from,m.to,r));prev=m.to}}
++ const halos=reg.pinHalos.map(h=>boxes.some(b=>inter(h,b)));const covered=[...boxes,...reg.pinHalos.filter((_,i)=>halos[i])];
++ return {handles:B.owned.filter(h=>B.buffers.includes(h)||covered.some(b=>inter(b,reg.byHandle.get(h)))),halos};
++}
++const cases=[
++ ["center local",frame([player,vehicle(454.186)])],
++ ["32m AABB",frame([player,actor("cart","vehicle",center,center,32)])],
++ ["far known player",frame([player])],
++ ["low portal cold spawn",frame([actor("player","player",xyz(6))])],
++ ["high portal cold spawn",frame([actor("player","player",xyz(len-6))])],
++ ["approach low",frame([player,vehicle(28,5,forgeLaneMotion(lane,28,5,3.2))])],
++ ["approach high",frame([player,vehicle(len-28,len-5,forgeLaneMotion(lane,len-28,len-5,3.2))])],
++ ["depart low",frame([player,vehicle(5,28,forgeLaneMotion(lane,5,28,3.2))])],
++ ["depart high",frame([player,vehicle(len-5,len-28,forgeLaneMotion(lane,len-5,len-28,3.2))])],
++ ["both terminals and moving player",frame([actor("player","player",center,xyz(455)),actor("lowCart","vehicle",xyz(23),xyz(9)),actor("highCart","vehicle",xyz(len-23),xyz(len-9))])],
++ ["world negative seam",frame([actor("player","player",[-96,-24,-174],[-90,-18,-168],1.15)])],
++ ["measured shaft sweep",frame([player,actor("lift","lift",[-95.871696,-25.936,-169.016202],[-95.871696,32.499195,-169.016202],3.2)])],
++ ["itinerary gap bridge",frame([player,vehicle(40,45,[{from:xyz(49),to:xyz(54),radiusM:1}])])]
++],plans=[];
++for(const [name,f] of cases){const l=legacy.planFrame(f),g=guard.planFrame(f),expected=oracle(f);assert(!l.fallback&&!g.fallback);assert.deepEqual(g.handles,expected.handles);assert.deepEqual(g.halos,expected.halos);assert(g.handles.every(h=>l.handles.includes(h)));assert(B.buffers.every(h=>g.handles.includes(h)));plans.push({name,legacy:l.handles.length,guarded:g.handles.length,halos:g.halos})}
++assert.deepEqual(plans.find(p=>p.name==="far known player").halos,[false,false]);assert.equal(plans.find(p=>p.name==="far known player").guarded,2);assert(plans.find(p=>p.name==="low portal cold spawn").halos[0]);assert(plans.find(p=>p.name==="high portal cold spawn").halos[1]);assert.deepEqual(plans.find(p=>p.name==="both terminals and moving player").halos,[true,true]);
++const validFrame=frame([player,vehicle(454.186)]),bad=[["incomplete",{...validFrame,complete:false}],["missing vehicle",{...validFrame,actors:[player]}],["duplicate actor",{...validFrame,actors:[player,player]}],["wrong expected role",{...validFrame,expected:[{id:"player",role:"player"},{id:"cart",role:"lift"}]}],["no player",frame([vehicle(454)])],["no coordinate",frame([{...player,at:undefined}])],["invalid radius",frame([player,{...vehicle(454),radiusM:.1}])],["unknown actor",frame([player,{...vehicle(454),role:"misc"}])],["out of domain",frame([actor("player","player",[1e6,1e6,1e6])])],["missing itinerary coordinates",frame([player,{...vehicle(454),itinerary:[{}]}])],["unknown body bounds",frame([player,{...vehicle(454),radiusM:NaN}])],["owner geometry changed",{...validFrame,geometryEpoch:"new-geometry"}],["owner epoch missing",{...validFrame,geometryEpoch:undefined}]];
++const failChecks=bad.map(([name,f])=>{const p=guard.planFrame(f);assert(p.fallback);assert.deepEqual(p.handles,B.owned);return {name,reason:p.reason,count:p.handles.length}});
++const u=unknown.planFrame(validFrame);assert(u.fallback&&u.reason==="unknown-domain"&&u.handles.length===7784);
++function setMask(planner,f){const plan=planner.planFrame(f);assert(!plan.fallback);const set=new Set(plan.handles);for(const h of B.owned)w.getCollider(h).setEnabled(set.has(h));w.updateSceneQueries();assert(!external.isEnabled());return plan}
++const transition=[setMask(guard,cases[3][1]).handles.length,setMask(guard,cases[2][1]).handles.length,setMask(guard,cases[4][1]).handles.length,setMask(guard,cases[2][1]).handles.length];
++assert(transition[0]>2&&transition[1]===2&&transition[2]>2&&transition[3]===2);
++const buffers=B.buffers.map((h,j)=>{const f=at(j?len:0),d=f.f.clone().multiplyScalar(j?1:-1),o=f.p.clone().addScaledVector(f.u,1.3).addScaledVector(d,-.6);const hit=w.castRay(new R.Ray(o,d),1,true,undefined,undefined,undefined,undefined,c=>c.handle===h&&c.isEnabled());assert(hit);return hit.timeOfImpact});
++function walkSpawn(s,lat,forward){
++ // No solver step before snapped player envelope is prewarmed.
++ const f=at(s),dir=f.f.clone().setY(0).normalize().multiplyScalar(forward),p=f.p.clone().addScaledVector(f.right,lat);
++ const plan=setMask(guard,frame([actor("player","player",p.toArray(),p.clone().addScaledVector(dir,2.6).toArray(),1.5)]));assert(plan.halos[s<len/2?0:1]);
++ const o=p.clone().addScaledVector(up,2),hit=w.castRay(new R.Ray(o,down),4,true,undefined,undefined,undefined,undefined,c=>c.isEnabled()&&!c.isSensor());assert(hit&&B.owned.includes(hit.collider.handle));p.y=o.y-hit.timeOfImpact+.87;
++ const ctl=w.createCharacterController(.01);ctl.enableAutostep(.25,.20,true);ctl.enableSnapToGround(.18);ctl.setApplyImpulsesToDynamicBodies(false);
++ const body=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(p.x,p.y,p.z)),col=w.createCollider(R.ColliderDesc.capsule(.56,.30),body);w.updateSceneQueries();w.step();const p0=p.clone();let ground=0,overlap=0;
++ for(let k=0;k<40;k++){const d=dir.clone().multiplyScalar(k<34?.05:0).addScaledVector(down,.018),q=guard.wakeFrame(frame([actor("player","player",p.toArray(),p.clone().add(d).toArray(),1.5)]));assert(!q.fallback);
++ ctl.computeColliderMovement(col,d);const v=ctl.computedMovement();ground+=+ctl.computedGrounded();p.add(new V(v.x,v.y,v.z));body.setNextKinematicTranslation(p);w.step();w.updateSceneQueries();const h=w.intersectionWithShape(p,{x:0,y:0,z:0,w:1},new R.Capsule(.56,.30),undefined,undefined,col,undefined,c=>c.isEnabled()&&!c.isSensor());if(h)overlap++}
++ const travel=p.clone().sub(p0).dot(dir);assert(ground===40&&travel>1.3&&overlap<=1);w.removeRigidBody(body);w.removeCharacterController(ctl);w.updateSceneQueries();return {s,lat,forward,firstWarmCount:plan.handles.length,initialFloor:true,firstSolveAfterWarm:true,ground,overlap,travel,halos:plan.halos};
++}
++const walks=[walkSpawn(6,1.43,1),walkSpawn(len-6,-1.43,-1)];
++function drive(endpoint,obstacle=false){
++ const reverse=endpoint===0,forward=reverse?-1:1;let s;
++ for(const off of [24,28,32,36]){const p=reverse?off:len-off;if(!guard.planFrame(frame([player,vehicle(p)])).halos[endpoint]){s=p;break}}
++ assert(Number.isFinite(s));
++ const mark=reverse?14:len-14,start=setMask(guard,frame([player,vehicle(s)]));assert(!start.halos[endpoint]);
++ const shape=new R.Cuboid(1.7,(2.775-.352)/2,1.145),pos=f=>new V(0,(2.775+.352)/2,0).applyQuaternion(f.q).add(f.p),solid=c=>!c.isSensor()&&c.isEnabled();
++ let woken=0,peak=0,wakeCount=0,firstHalo=null,predictedBeforeCurrent=false,obst;const stats={wheel:0,sweeps:0,overlaps:0,failures:[]};
++ if(obstacle){const p=pos(at(reverse?17:len-18));obst=w.createCollider(R.ColliderDesc.cuboid(.35,.38,.35).setTranslation(p.x,p.y,p.z));w.updateSceneQueries()}
++ function probe(a,b){
++  const motions=forgeLaneMotion(lane,Math.max(0,Math.min(a,b)-2.65),Math.min(len,Math.max(a,b)+2.65),3.2);
++  const f=frame([player,vehicle(a,b,motions)]),z=guard.wakeFrame(f);assert(!z.fallback);woken+=z.changes;wakeCount++;
++  if(z.halos[endpoint]&&firstHalo===null){firstHalo=a;predictedBeforeCurrent=!guard.planFrame(frame([player,vehicle(a)])).halos[endpoint]}
++  const d=Math.abs(b-a),n=Math.max(1,Math.ceil(d/.26));let prev=at(a);const fail=why=>{if(stats.failures.length<6)stats.failures.push([a,b,why]);return {freeM:0,blockerId:why}};
++  for(const axle of bogieOffsets)for(const side of [-.53,.53]){const p=at(b+axle),o=p.p.clone().addScaledVector(p.right,side).addScaledVector(up,.38);const h=w.castRayAndGetNormal(new R.Ray(o,down),.29,true,undefined,undefined,undefined,undefined,c=>B.steel.has(c.handle)&&c.isEnabled());stats.wheel++;if(!h||h.normal.y<.92||Math.abs(h.timeOfImpact-.174)>.024)return fail("support")}
++  for(let j=1;j<=n;j++){const f=at(a+(b-a)*j/n),p=pos(prev),q=pos(f);stats.sweeps++;if(w.castShape(p,prev.q,q.clone().sub(p),shape,.022,1,true,undefined,undefined,undefined,undefined,solid))return fail("sweep");stats.overlaps++;if(w.intersectionWithShape(q,f.q,shape,undefined,undefined,undefined,undefined,solid))return fail("overlap");prev=f}
++  return {freeM:d,blockerId:null};
++ }
++ const cart=createRailCart(B.line,probe,{fixedLane:"main",startM:s,...(reverse?{localReverse:{minimum:()=>6,maxMps:1.4}}:{})});assert(!cart.input("siding")&&cart.view().denied==="FIXED_LANE");if(reverse)assert(cart.input("reverse"));else assert(!cart.input("reverse")&&cart.view().denied==="ONE_WAY");assert(cart.input("power"));
++ let braking=false;for(let k=0;k<1100;k++){const p=cart.view();if(!braking&&(reverse?p.s<=mark:p.s>=mark)){braking=true;assert(cart.input("brake"))}cart.step(1/60);const q=cart.view();peak=Math.max(peak,Math.abs(q.v));if(q.blockedBy||q.reason==="QUERY_FAULT"||braking&&q.v===0)break}
++ const q=cart.view();assert(firstHalo!==null&&predictedBeforeCurrent);if(obstacle){assert(q.blockedBy&&["sweep","overlap"].includes(q.blockedBy));assert(obst.isEnabled());w.removeCollider(obst,false);w.updateSceneQueries()}else{assert(braking&&!q.blockedBy&&q.v===0&&stats.failures.length===0)}
++ return {endpoint,reverse,obstacle,start:s,mark,initialActive:start.handles.length,peak,final:[q.tick,q.s,q.v,q.reason,q.blockedBy],firstHalo,predictedBeforeCurrent,wakeCount,woken,finalActive:B.owned.filter(h=>w.getCollider(h).isEnabled()).length,stats};
++}
++const drives=[drive(0),drive(1),drive(1,true)];
++// CPU timing is native candidate B only, same actor mask policy ABBA. No
++// full game frame/render/hardware timing, and no direct P0-49 A/B.
++const samples=[];const benchFrame=cases[1][1],summary=a=>{const s=[...a].sort((a,b)=>a-b);return {n:a.length,mean:a.reduce((p,q)=>p+q,0)/a.length,p50:s[Math.ceil(.5*s.length)-1],p95:s[Math.ceil(.95*s.length)-1]}};
++for(const [name,p] of [["legacy",legacy],["guarded",guard],["guarded",guard],["legacy",legacy]]){
++ const plan=setMask(p,benchFrame),f=at(454.186),base=f.p.clone().addScaledVector(f.u,.99),body=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(base.x,base.y,base.z));w.createCollider(R.ColliderDesc.capsule(.56,.3),body);w.updateSceneQueries();const stepTimes=[],refresh=[],hits=[];
++ for(let i=0;i<48;i++){const s=454.186+(i%24)*.015,fr=at(s),v=fr.p.clone().addScaledVector(fr.u,.99);body.setNextKinematicTranslation(v);let t=performance.now();w.step();stepTimes.push(performance.now()-t);t=performance.now();w.updateSceneQueries();refresh.push(performance.now()-t);let n=0;for(const axle of bogieOffsets)for(const side of [-.53,.53]){const g=at(s+axle),o=g.p.clone().addScaledVector(g.right,side).addScaledVector(up,.38);if(w.castRay(new R.Ray(o,down),.29,true,undefined,undefined,undefined,undefined,c=>B.steel.has(c.handle)&&c.isEnabled()))n++}hits.push(n)}
++ w.removeRigidBody(body);w.updateSceneQueries();const h=hits.slice(8).reduce((p,q)=>p+q,0);assert.equal(h,160);samples.push({name,activeForge:plan.handles.length,step:summary(stepTimes.slice(8)),explicitRefresh:summary(refresh.slice(8)),headHits:h})
++}
++assert(external.isValid()&&!external.isEnabled());assert.equal(B.owned.length,7784);
++const result={engine:R.version(),laneM:len,stock:B.owned.length,domain,haloSizes:guard.haloSizes,plans,failChecks,unknownDomain:u.reason,transition,buffers,walks,drives,samples,externalUntouched:true,scope:{native:"PASS",privateHost:"HOLD",FPS:"NOT RUN",Android:"NOT RUN",save:"NOT RUN",boarding:"NOT RUN",lift:"NOT RUN"}};
++console.log(JSON.stringify(result));w.free();
+diff --git a/checks/p0-local-20261224/52-guarded/README.zh-CN.md b/checks/p0-local-20261224/52-guarded/README.zh-CN.md
+new file mode 100644
+--- /dev/null
++++ b/checks/p0-local-20261224/52-guarded/README.zh-CN.md
+@@ -0,0 +1,35 @@
++# P0-52 · 两端物理常驻按需预热（默认 OFF）
++
++实际代码/原生隔离验收 PASS，P0-49 私有完整游戏主机接入 HOLD。此补丁为 [P0-51](https://github.com/rrfdth2-sys/WindStars/commit/490b3dc06b5c34a54373916cc4e31f8e9b970bd3) 的可移植补充，保留全部7784个登记体、52,211原视觉实例、真双挡架和封闭权限。**只改候选活动集合方案，不删除端部物理体、不开通线路，无新轨。**
++
++## 用法
++
++在干净隔离工作区（基于本证据提交，不能改 main/develop、B25 或已验 P0-49）：
++
++```sh
++git apply --check checks/p0-local-20261224/51-register/adapter.patch
++git apply checks/p0-local-20261224/51-register/adapter.patch
++git apply --check checks/p0-local-20261224/52-guarded/supplement.patch
++git apply checks/p0-local-20261224/52-guarded/supplement.patch
++node tests/p0-52-guarded.mjs
++```
++
++Node 24.24.0 / Rapier 0.17.3，用被钉固的真实两份封闭线路包和 P0-51 三模块，严格源指纹；已有依赖目录可由 WS_P0_52_DEPS 指定。测试脚本不产生文件、不取私人资源。关闭新工法仍用 P0-51 原 plan（1,791端部常驻），原安装 flag 默认不接入。可独立反向应用 supplement，不覆盖 P0-51。
++
++## 安全边界及真实主机接入
++
++`createGuardedForgePlanner(world,registry,owned,{enabled:true,domain,geometryEpoch})`。默认 enabled=false 沿用旧端部16m常驻；仅在真实 host 提供权威 world domain、当前 geometryEpoch、真实完整 actor roster 后启用。每个 `ForgeGuardFrame` 须含 complete:true、与 expected 完全一致的当前 players/vehicles/lifts/dynamic bodies 及 geometryEpoch，携带位置、下一物理位置、实际可包围完整形体的半径和未来轨迹。必须包括所有独立运行车、井、可影响该区的其他运动体，不能从相机视锥、当前骑乘状态、主观“空闲”或菜单 flag 推断 complete。未知/不完整/重复名单、缺玩家、越界/非有限坐标、半径不足、几何 epoch 不符、无权威域和异常轨迹，均回退全7784个。几何编辑/拓扑变化必须失效旧 epoch，重新构建准确注册表后才允许继续局部预热。
++
++真实双挡架 always pinned。16m 原端部安全域只有在 swept AABB 或预测轨迹抵达时提前请求整域；两个端部同时有活动体则都保留。连续实际里程折线和不连续附加轨迹之间的桥接扫掠都预热。避免把“当前位置不在安全域”误当作下一步也不进入；初生/读档/传送必须在求解前完成真实坐标预热。端部实体始终注册，组件几何与原档位不变。
++
++组件仅生成 owner-scoped plan，或对独立原生测试提供 additive wakeFrame（只唤醒不禁用）。实际私有 P0-49 不能直接用该辅助器关碰撞：必须把 guarded plan 合并到现有唯一 owner/solver/query 调度，并保留旧 query pipeline 的按需查询保障、外部障碍、永久恢复、联锁及制动。P0-29 archived registerSealedCells 将 pin halo 无条件常驻，需新增独立 opt-in 分支而非删旧门槛。完整私有主机、现有 actor inventory/epoch 来源、实际 lift/dock/rail 调用点均不在当前远端输入，因此 host 接入继续 HOLD。试验 domain 只是按当前隔离路线 bounds 再外扩200m，不得照抄为真实世界疆界。无实际完整游戏/存档/乘降/升降/道岔/Android验收，不准签发或发布。
++
++## 原生实际结果
++
++同一7784体，原 legacy vs guarded，真实中心454.186m：
++- 32m AABB同等运动覆盖，2,036→247启用（−87.87%）；中心短近域1818→29。已确认远处玩家无Forge动线时1791→2，仅双挡架保持真碰撞。低端近生899、高端894，两个端部有活动体时均为2409，不错误关远端。
++- 白盒独立 oracle 用全量 AABB 穷举，13组预热名单/负格/两端/跨层坐标/断续轨迹结果与新索引一致。13种异常输入及未知域100%全量回退。真实端部控制器移动驱动、非Forge动态外部句柄不改变，成对端部挡架射线距离未变。native fixture 冷/热转换899→2→894→2只针对候选所属实体，不是正式调度器。
++- 两端初始出生支撑先预热再求解，2组80步全接地、0重叠、实际位移1.708/1.653m。原 RailCart 在纯隔离环境的真实反向测试授权局部下端（非上线授权）从24m到13.491893m刹停，高端正向从1016.450733m到1028.643812m刹停，预测比当前-only判定更早触发正确端部域。新放置非Forge实物障碍被车身扫掠命中，于1017.450596m停车。原固定线侧线拒绝及无反向许可时反向拒绝不变，未解除挡架或封闭线。
++- ABBA每组8步热身、40原生固定步，合成同胶囊同轨段32m AABB，仅改变激活池。求解 wall time 均值 legacy 1.337/1.367 ms → guarded 0.155/0.112 ms，平均降低约90.1%；显式索引刷新 0.381/0.379 → 0.087/0.062 ms；每组160/160轮位命中。云端CPU隔离微基准，不是 Windows/Android、不是整图帧率，更不是相比私有P0-49的新FPS。真实完整载客、旧档、角色、设备性能均 NOT RUN。
++
++回执包含所有逐项结果及最终阶段完整 native A/B 数值。新模块 strict/noEmit 零诊断（实际远端 rail TS 与已装 Three/Rapier 类型；未做私有整图编译）。不改正式地图、B25、main/develop、PR、0–5.8m NO-GO、挡架或签发；无 APK。
+diff --git a/checks/p0-local-20261224/52-guarded/receipt.json b/checks/p0-local-20261224/52-guarded/receipt.json
+new file mode 100644
+--- /dev/null
++++ b/checks/p0-local-20261224/52-guarded/receipt.json
+@@ -0,0 +1,430 @@
++{
++  "origin": "490b3dc06b5c34a54373916cc4e31f8e9b970bd3",
++  "sourceHash": "c0b49a0583ebb33ecdc65b767a3b288ff249bd81fab73ccd3320348f90ef24ee",
++  "batchHash": "2f2ec69b03962adbdfdac3458cf2e192a0f4e255c526da16699ee80a611242fe",
++  "typecheck": {
++    "strict": true,
++    "noEmit": true,
++    "diagnostics": [],
++    "scope": "new guarded module, exact checked-in registry/rail types and existing dependencies; full game NOT RUN"
++  },
++  "raw": {
++    "engine": "0.17.3",
++    "laneM": 1040.450733282509,
++    "stock": 7784,
++    "domain": {
++      "min": [
++        -423.5950655133878,
++        -236.78311939355018,
++        -415.54648867961845
++      ],
++      "max": [
++        399.07678644388574,
++        191.38112653039948,
++        319.5435329266872
++      ]
++    },
++    "haloSizes": [
++      898,
++      893
++    ],
++    "plans": [
++      {
++        "name": "center local",
++        "legacy": 1818,
++        "guarded": 29,
++        "halos": [
++          false,
++          false
++        ]
++      },
++      {
++        "name": "32m AABB",
++        "legacy": 2036,
++        "guarded": 247,
++        "halos": [
++          false,
++          false
++        ]
++      },
++      {
++        "name": "far known player",
++        "legacy": 1791,
++        "guarded": 2,
++        "halos": [
++          false,
++          false
++        ]
++      },
++      {
++        "name": "low portal cold spawn",
++        "legacy": 1791,
++        "guarded": 899,
++        "halos": [
++          true,
++          false
++        ]
++      },
++      {
++        "name": "high portal cold spawn",
++        "legacy": 1791,
++        "guarded": 894,
++        "halos": [
++          false,
++          true
++        ]
++      },
++      {
++        "name": "approach low",
++        "legacy": 2264,
++        "guarded": 1372,
++        "halos": [
++          true,
++          false
++        ]
++      },
++      {
++        "name": "approach high",
++        "legacy": 2278,
++        "guarded": 1381,
++        "halos": [
++          false,
++          true
++        ]
++      },
++      {
++        "name": "depart low",
++        "legacy": 2264,
++        "guarded": 1372,
++        "halos": [
++          true,
++          false
++        ]
++      },
++      {
++        "name": "depart high",
++        "legacy": 2278,
++        "guarded": 1381,
++        "halos": [
++          false,
++          true
++        ]
++      },
++      {
++        "name": "both terminals and moving player",
++        "legacy": 2409,
++        "guarded": 2409,
++        "halos": [
++          true,
++          true
++        ]
++      },
++      {
++        "name": "world negative seam",
++        "legacy": 1791,
++        "guarded": 2,
++        "halos": [
++          false,
++          false
++        ]
++      },
++      {
++        "name": "measured shaft sweep",
++        "legacy": 1791,
++        "guarded": 2,
++        "halos": [
++          false,
++          false
++        ]
++      },
++      {
++        "name": "itinerary gap bridge",
++        "legacy": 2030,
++        "guarded": 241,
++        "halos": [
++          false,
++          false
++        ]
++      }
++    ],
++    "failChecks": [
++      {
++        "name": "incomplete",
++        "reason": "incomplete-roster",
++        "count": 7784
++      },
++      {
++        "name": "missing vehicle",
++        "reason": "incomplete-roster",
++        "count": 7784
++      },
++      {
++        "name": "duplicate actor",
++        "reason": "invalid-actor",
++        "count": 7784
++      },
++      {
++        "name": "wrong expected role",
++        "reason": "invalid-actor",
++        "count": 7784
++      },
++      {
++        "name": "no player",
++        "reason": "player-roster",
++        "count": 7784
++      },
++      {
++        "name": "no coordinate",
++        "reason": "invalid-actor",
++        "count": 7784
++      },
++      {
++        "name": "invalid radius",
++        "reason": "invalid-actor",
++        "count": 7784
++      },
++      {
++        "name": "unknown actor",
++        "reason": "invalid-expected",
++        "count": 7784
++      },
++      {
++        "name": "out of domain",
++        "reason": "out-of-domain-or-motion",
++        "count": 7784
++      },
++      {
++        "name": "missing itinerary coordinates",
++        "reason": "invalid-itinerary",
++        "count": 7784
++      },
++      {
++        "name": "unknown body bounds",
++        "reason": "invalid-actor",
++        "count": 7784
++      },
++      {
++        "name": "owner geometry changed",
++        "reason": "geometry-epoch",
++        "count": 7784
++      },
++      {
++        "name": "owner epoch missing",
++        "reason": "geometry-epoch",
++        "count": 7784
++      }
++    ],
++    "unknownDomain": "unknown-domain",
++    "transition": [
++      899,
++      2,
++      894,
++      2
++    ],
++    "buffers": [
++      0.43999794125556946,
++      0.44000062346458435
++    ],
++    "walks": [
++      {
++        "s": 6,
++        "lat": 1.43,
++        "forward": 1,
++        "firstWarmCount": 899,
++        "initialFloor": true,
++        "firstSolveAfterWarm": true,
++        "ground": 40,
++        "overlap": 0,
++        "travel": 1.707868224827227,
++        "halos": [
++          true,
++          false
++        ]
++      },
++      {
++        "s": 1034.450733282509,
++        "lat": -1.43,
++        "forward": -1,
++        "firstWarmCount": 894,
++        "initialFloor": true,
++        "firstSolveAfterWarm": true,
++        "ground": 40,
++        "overlap": 0,
++        "travel": 1.6530407118897756,
++        "halos": [
++          false,
++          true
++        ]
++      }
++    ],
++    "drives": [
++      {
++        "endpoint": 0,
++        "reverse": true,
++        "obstacle": false,
++        "start": 24,
++        "mark": 14,
++        "initialActive": 285,
++        "peak": 1.4,
++        "final": [
++          513,
++          13.491892579200844,
++          0,
++          "BRAKE",
++          null
++        ],
++        "firstHalo": 24,
++        "predictedBeforeCurrent": true,
++        "wakeCount": 1019,
++        "woken": 1041,
++        "finalActive": 1326,
++        "stats": {
++          "wheel": 4076,
++          "sweeps": 5204,
++          "overlaps": 5204,
++          "failures": []
++        }
++      },
++      {
++        "endpoint": 1,
++        "reverse": false,
++        "obstacle": false,
++        "start": 1016.450733282509,
++        "mark": 1026.450733282509,
++        "initialActive": 285,
++        "peak": 3.1,
++        "final": [
++          355,
++          1028.6438116402542,
++          0,
++          "BRAKE",
++          null
++        ],
++        "firstHalo": 1016.450733282509,
++        "predictedBeforeCurrent": true,
++        "wakeCount": 704,
++        "woken": 1046,
++        "finalActive": 1331,
++        "stats": {
++          "wheel": 2816,
++          "sweeps": 6735,
++          "overlaps": 6735,
++          "failures": []
++        }
++      },
++      {
++        "endpoint": 1,
++        "reverse": false,
++        "obstacle": true,
++        "start": 1016.450733282509,
++        "mark": 1026.450733282509,
++        "initialActive": 285,
++        "peak": 1.6021165399905515,
++        "final": [
++          83,
++          1017.4505964577983,
++          0,
++          "OBSTACLE",
++          "sweep"
++        ],
++        "firstHalo": 1016.450733282509,
++        "predictedBeforeCurrent": true,
++        "wakeCount": 160,
++        "woken": 1046,
++        "finalActive": 1331,
++        "stats": {
++          "wheel": 640,
++          "sweeps": 636,
++          "overlaps": 635,
++          "failures": [
++            [
++              1017.4505964577983,
++              1020.2873246955235,
++              "sweep"
++            ]
++          ]
++        }
++      }
++    ],
++    "samples": [
++      {
++        "name": "legacy",
++        "activeForge": 2036,
++        "step": {
++          "n": 40,
++          "mean": 1.3369434999999839,
++          "p50": 1.2882589999999254,
++          "p95": 1.6455480000004172
++        },
++        "explicitRefresh": {
++          "n": 40,
++          "mean": 0.38078130000001237,
++          "p50": 0.3408659999995507,
++          "p95": 0.5944890000000669
++        },
++        "headHits": 160
++      },
++      {
++        "name": "guarded",
++        "activeForge": 247,
++        "step": {
++          "n": 40,
++          "mean": 0.15492782499998156,
++          "p50": 0.11933099999987462,
++          "p95": 0.36743599999954313
++        },
++        "explicitRefresh": {
++          "n": 40,
++          "mean": 0.08713880000000244,
++          "p50": 0.05225900000004913,
++          "p95": 0.22300799999993615
++        },
++        "headHits": 160
++      },
++      {
++        "name": "guarded",
++        "activeForge": 247,
++        "step": {
++          "n": 40,
++          "mean": 0.11210877500011521,
++          "p50": 0.09260999999969499,
++          "p95": 0.17703800000072079
++        },
++        "explicitRefresh": {
++          "n": 40,
++          "mean": 0.062241374999985055,
++          "p50": 0.049944999999752326,
++          "p95": 0.11435299999993731
++        },
++        "headHits": 160
++      },
++      {
++        "name": "legacy",
++        "activeForge": 2036,
++        "step": {
++          "n": 40,
++          "mean": 1.3668333500000245,
++          "p50": 1.3557899999996152,
++          "p95": 1.5795889999999417
++        },
++        "explicitRefresh": {
++          "n": 40,
++          "mean": 0.379299800000058,
++          "p50": 0.33649900000000343,
++          "p95": 0.6005480000003445
++        },
++        "headHits": 160
++      }
++    ],
++    "externalUntouched": true,
++    "scope": {
++      "native": "PASS",
++      "privateHost": "HOLD",
++      "FPS": "NOT RUN",
++      "Android": "NOT RUN",
++      "save": "NOT RUN",
++      "boarding": "NOT RUN",
++      "lift": "NOT RUN"
++    }
++  }
++}
