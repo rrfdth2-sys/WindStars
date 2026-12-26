@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 16:38 P0-63 RX7700S 首次转镜真实 GPU 验证（北京时间）
+
+- [ba15c41](https://github.com/rrfdth2-sys/WindStars/commit/ba15c41a8d888064f1c64823c00de80797bb844a) [实测报告](https://github.com/rrfdth2-sys/WindStars/blob/ba15c41a8d888064f1c64823c00de80797bb844a/checks/p0-local-20261224/63-r8-61r-rx7700s-20261226/README.zh-CN.md) blob `c5a77f155ef22e5649ca3db7f72a1417bb63ec96` 实读，21文件回读。原生Edge159 D3D11 RX7700S KHR_parallel_shader_compile真实可用；无实验强开，Q1 1280×720，独立新会话61→61-R→回退61，均Check-First-Turn.cmd。候选未含62。
+- 游戏就绪35.181→35.1665→34.6545s，第三点提交4150.1→169.1→4177.5ms，冷圈最大间隔4271.0→350.3→4337.9ms，页面至冷圈结束56.682→48.854→53.329s。首动至主画面响应1706.4→424.1→946.3ms；就绪到真实拖动时刻有差，不能保证任何时刻都更快。热圈最大267.0→400.2→283.7ms，热圈均值193.20→198.12→194.11ms，仍卡顿，不晋升。
+- 4角+65/+130/+195/-65分别2/6/18/2程序全部提前就绪，移动帧新链接28→0→28，首次真实程序日志6222.3→45.0→6237.5ms，三版最终133程序/266shader日志/原状态和uniform查询皆保留，无错误。14材质、12批7帧，单批最长10.4ms、批CPU合68.8ms，54次查询总0.1ms。独立GPU反序第三点4027.3→129.6ms；Q2第三点提交4073.0→197.2ms（独立口径）。真机未复核三缓冲逐像素或可见屏幕/Android，云端反射严格HOLD保留。
+- 两包测试前后校验通过，原61回退真实跑通；保护基线、存档、正式地图、main/develop/PR、原G/B25/签发、NO-GO双挡架均未改，新轨0m，无APK。用户已收到真机冷转实证。下一R8-65受控合流62物理+63异步，小候选中明确默认/设备不支持回退，64独立继续地表剩余绘制。
+
 ## 2026-12-26 · 16:17 R8-62 RX7700S 真机同轮 ABBA（北京时间）
 
 - [055bcc0](https://github.com/rrfdth2-sys/WindStars/commit/055bcc0744ae6dc21d107e67befa7ea87001453c) [原始报告](https://github.com/rrfdth2-sys/WindStars/blob/055bcc0744ae6dc21d107e67befa7ea87001453c/checks/p0-local-20261224/62-r8-rx7700s-20261226/README.zh-CN.md) blob `8d9f754601867641310a93623bc5561027d533cf` 实读；2提交16文件回读。同台7735H/RX7700S、Edge159无头WebGL2 ANGLE D3D11，1280×720 DPR1 1×，Q1同天气和时钟、ABBA 16窗1076帧6435步，当轮旧61对照而非混历史数。
