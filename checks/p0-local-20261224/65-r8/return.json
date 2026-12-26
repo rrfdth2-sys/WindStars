@@ -1,0 +1,430 @@
+{
+  "mode": "Actual fixed-step controls and world, no GPU. Two lunges with an on-foot return toward the starting mark. No relocation or reset.",
+  "traces": {
+    "62": {
+      "offset": 0.150352,
+      "height": -0.036829,
+      "yaw": -0.000467,
+      "trace": "8e61788f7a362d369351675c23ec962f41c966f6f3573140a178404297f1c98b",
+      "ticks": 528,
+      "guardedSteps": 528,
+      "noWarp": true,
+      "stepSHA": "07198335e569fdb3e6d102964492aea3577e4e7f06eb930e71dc8e249fb1aaf1",
+      "firstThree": [
+        {
+          "label": "first",
+          "frame": 1,
+          "step": 96,
+          "active": 106,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 0.00014,
+          "rise": -0.00013
+        },
+        {
+          "label": "first",
+          "frame": 2,
+          "step": 102,
+          "active": 1181,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 1.132408,
+          "rise": -0.30356
+        },
+        {
+          "label": "first",
+          "frame": 3,
+          "step": 108,
+          "active": 2119,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 2.829735,
+          "rise": -0.957838
+        },
+        {
+          "label": "repeat",
+          "frame": 1,
+          "step": 342,
+          "active": 106,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 0.000146,
+          "rise": -0.00009
+        },
+        {
+          "label": "repeat",
+          "frame": 2,
+          "step": 348,
+          "active": 1181,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 1.132942,
+          "rise": -0.319489
+        },
+        {
+          "label": "repeat",
+          "frame": 3,
+          "step": 354,
+          "active": 2119,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 2.830269,
+          "rise": -0.985584
+        }
+      ],
+      "last": {
+        "first": {
+          "label": "first",
+          "frame": 8,
+          "step": 138,
+          "active": 2119,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 2.830879,
+          "rise": -0.958357
+        },
+        "recover": {
+          "label": "recover",
+          "frame": 13,
+          "step": 216,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 0.002976,
+          "rise": -0.001354
+        },
+        "back": {
+          "label": "back",
+          "frame": 12,
+          "step": 288,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "start",
+          "metres": 4.778398,
+          "rise": 1.2955
+        },
+        "align": {
+          "label": "align",
+          "frame": 5,
+          "step": 318,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "turn",
+          "metres": 1.98053,
+          "rise": -0.345488
+        },
+        "rest": {
+          "label": "rest",
+          "frame": 3,
+          "step": 336,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "brake",
+          "metres": 0.109896,
+          "rise": -0.02713
+        },
+        "repeat": {
+          "label": "repeat",
+          "frame": 8,
+          "step": 384,
+          "active": 2119,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 2.831413,
+          "rise": -0.986115
+        },
+        "settle": {
+          "label": "settle",
+          "frame": 12,
+          "step": 456,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 0.002751,
+          "rise": -0.001211
+        },
+        "walk": {
+          "label": "walk",
+          "frame": 4,
+          "step": 480,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "start",
+          "metres": 1.542336,
+          "rise": -0.813314
+        },
+        "release": {
+          "label": "release",
+          "frame": 2,
+          "step": 492,
+          "active": 106,
+          "ground": true,
+          "anim": "brake",
+          "action": "brake",
+          "metres": 0.109284,
+          "rise": -0.064785
+        },
+        "toggle": {
+          "label": "toggle",
+          "frame": 1,
+          "step": 498,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 0.004538,
+          "rise": 0.725958
+        },
+        "flight": {
+          "label": "flight",
+          "frame": 4,
+          "step": 522,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 3.205707,
+          "rise": 3.484007
+        },
+        "flightRelease": {
+          "label": "flightRelease",
+          "frame": 1,
+          "step": 528,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 1.212912,
+          "rise": 0.914009
+        }
+      }
+    },
+    "65": {
+      "offset": 0.150352,
+      "height": -0.036829,
+      "yaw": -0.000467,
+      "trace": "8e61788f7a362d369351675c23ec962f41c966f6f3573140a178404297f1c98b",
+      "ticks": 528,
+      "guardedSteps": 528,
+      "noWarp": true,
+      "stepSHA": "07198335e569fdb3e6d102964492aea3577e4e7f06eb930e71dc8e249fb1aaf1",
+      "firstThree": [
+        {
+          "label": "first",
+          "frame": 1,
+          "step": 96,
+          "active": 106,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 0.00014,
+          "rise": -0.00013
+        },
+        {
+          "label": "first",
+          "frame": 2,
+          "step": 102,
+          "active": 1181,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 1.132408,
+          "rise": -0.30356
+        },
+        {
+          "label": "first",
+          "frame": 3,
+          "step": 108,
+          "active": 2119,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 2.829735,
+          "rise": -0.957838
+        },
+        {
+          "label": "repeat",
+          "frame": 1,
+          "step": 342,
+          "active": 106,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 0.000146,
+          "rise": -0.00009
+        },
+        {
+          "label": "repeat",
+          "frame": 2,
+          "step": 348,
+          "active": 1181,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 1.132942,
+          "rise": -0.319489
+        },
+        {
+          "label": "repeat",
+          "frame": 3,
+          "step": 354,
+          "active": 2119,
+          "ground": true,
+          "anim": "lunge",
+          "action": "lunge",
+          "metres": 2.830269,
+          "rise": -0.985584
+        }
+      ],
+      "last": {
+        "first": {
+          "label": "first",
+          "frame": 8,
+          "step": 138,
+          "active": 2119,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 2.830879,
+          "rise": -0.958357
+        },
+        "recover": {
+          "label": "recover",
+          "frame": 13,
+          "step": 216,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 0.002976,
+          "rise": -0.001354
+        },
+        "back": {
+          "label": "back",
+          "frame": 12,
+          "step": 288,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "start",
+          "metres": 4.778398,
+          "rise": 1.2955
+        },
+        "align": {
+          "label": "align",
+          "frame": 5,
+          "step": 318,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "turn",
+          "metres": 1.98053,
+          "rise": -0.345488
+        },
+        "rest": {
+          "label": "rest",
+          "frame": 3,
+          "step": 336,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "brake",
+          "metres": 0.109896,
+          "rise": -0.02713
+        },
+        "repeat": {
+          "label": "repeat",
+          "frame": 8,
+          "step": 384,
+          "active": 2119,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 2.831413,
+          "rise": -0.986115
+        },
+        "settle": {
+          "label": "settle",
+          "frame": 12,
+          "step": 456,
+          "active": 106,
+          "ground": true,
+          "anim": "idle",
+          "action": "lunge",
+          "metres": 0.002751,
+          "rise": -0.001211
+        },
+        "walk": {
+          "label": "walk",
+          "frame": 4,
+          "step": 480,
+          "active": 106,
+          "ground": true,
+          "anim": "run",
+          "action": "start",
+          "metres": 1.542336,
+          "rise": -0.813314
+        },
+        "release": {
+          "label": "release",
+          "frame": 2,
+          "step": 492,
+          "active": 106,
+          "ground": true,
+          "anim": "brake",
+          "action": "brake",
+          "metres": 0.109284,
+          "rise": -0.064785
+        },
+        "toggle": {
+          "label": "toggle",
+          "frame": 1,
+          "step": 498,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 0.004538,
+          "rise": 0.725958
+        },
+        "flight": {
+          "label": "flight",
+          "frame": 4,
+          "step": 522,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 3.205707,
+          "rise": 3.484007
+        },
+        "flightRelease": {
+          "label": "flightRelease",
+          "frame": 1,
+          "step": 528,
+          "active": 106,
+          "ground": false,
+          "anim": "flight",
+          "action": "brake",
+          "metres": 1.212912,
+          "rise": 0.914009
+        }
+      }
+    }
+  },
+  "same": true
+}

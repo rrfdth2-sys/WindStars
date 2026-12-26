@@ -53,7 +53,8 @@ for(const [arm,work,srcHash,webHash] of [['65',w65,candidate,prod],['62',w62,old
   if(resume&&existsSync(join(dir,'private.json'))){
    // A previous wrapper compared the ride to its brake fixture label after the controller had completed.
    // Only accept completed evidence bound to the exact same scenario source and pinned inventory.
-   const prior=read(join(out,'driver-'+arm+'.mjs'),'utf8');
+   const initial=join(out,'driver-'+arm+'.mjs');
+   const prior=read(existsSync(initial)?initial:driver,'utf8');
    assert(prior===oldTest||prior===test);
    const row=json(join(dir,'private.json'));
    assert.equal(row.source,srcHash);assert.equal(row.main,inventory.files['src/main.ts']);
@@ -103,5 +104,7 @@ for(const [arm,work,srcHash,webHash] of [['65',w65,candidate,prod],['62',w62,old
  }
 }
 data.same=true;
-save(join(out,'native.json'),data);
+const resultFile=join(out,'native.json');
+if(resume&&existsSync(resultFile))assert.deepEqual(json(resultFile),data);
+else save(resultFile,data);
 console.log('PASS 62 vs 65 on all three native traces, passenger protection HOLD');
