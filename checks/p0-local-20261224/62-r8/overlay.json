@@ -1,0 +1,77 @@
+{
+  "base": "0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78",
+  "patch": {
+    "id": "62",
+    "bytes": 6372,
+    "sha256": "c2ebdc814d5e2e1a1d2ce46d7523b4f0bdcfc1aedda871c4c8e76c18cff58647",
+    "paths": [
+      "src/cartography/m02-s43-carrier.ts",
+      "src/world/dock-sweep.ts",
+      "src/world/sealed-cells.ts"
+    ]
+  },
+  "flag": "VITE_WS_PRIVATE_P0_S43_62",
+  "source": {
+    "id": "WindStars-R8-62",
+    "original": "7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21",
+    "manifest": "2f0aa16dc20943c4ccd8862c589979fdbe8be2cd687e6de44c602c2f62b66ad2",
+    "changed": 3,
+    "untouched": 844,
+    "paths": [
+      {
+        "path": "src/cartography/m02-s43-carrier.ts",
+        "before": "308924c5e2a78d00911a40083dcc9928b3ed556032953bed32dcf251e524d62b",
+        "after": "28e21abfd98e0cfcc9079d58c919162b67582a9f4652354ee4814c0f3d613a9e"
+      },
+      {
+        "path": "src/world/dock-sweep.ts",
+        "before": "087ba0ea63ff3e3a7950f94b9c81e94c9d2b68d7518d5de0fa997852c1c4ee80",
+        "after": "95544fe480c8653e984704e6847b9cb9256aa06a6223078a5347bac07d530456"
+      },
+      {
+        "path": "src/world/sealed-cells.ts",
+        "before": "8dbf716439d05f83791793692bfa2c41cde85c135084b8c4ff65d7adc123949c",
+        "after": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5"
+      }
+    ],
+    "modes": {
+      "coach": {
+        "count": 847,
+        "sha256": "a65aaf3c1a03b7e15e2e14ac7092f2194235ae903b382141e3f19d849bbed931"
+      }
+    },
+    "originalRechecked": true,
+    "roundTrip": true,
+    "focus": {
+      "commit": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+      "parent": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "patch": "17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd",
+      "file": "src/cartography/m02-coach-service.local.ts",
+      "before": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+      "after": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+      "beforeTree": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+      "afterTree": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+      "src": "2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2",
+      "roundTrip": true,
+      "insertions": 12
+    }
+  },
+  "control": {
+    "files": 98,
+    "bytes": 28047213,
+    "sha256": "8f3adf48df6422f40712a63c67a6c534116b2094d343194d0ff261708391c78e"
+  },
+  "candidate": {
+    "files": 99,
+    "bytes": 28050861,
+    "sha256": "6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707"
+  },
+  "identicalNonScript": 70,
+  "identicalFixed": 70,
+  "identicalWorld": true,
+  "originalRecheckedAfterBuild": true,
+  "disabled": [
+    "P0-60",
+    "WARM59"
+  ]
+}

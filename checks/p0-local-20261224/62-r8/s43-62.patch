@@ -1,0 +1,111 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -2,6 +2,7 @@
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
++import {markSteel} from "../world/dock-sweep";
+ import type {RailLine} from "./rail-line";
+ import {railFrame,railSteels} from "./rail-volume";
+ import type {S43Side,S43Observation} from "./m02-s43-scoped-route";
+@@ -149,6 +150,16 @@
+    o.segments===71&&o.vehicleId==="m02.ridge-tide.exchange.local-shunting"&&
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  )?rows.map(e=>[Object.freeze(e.active(0).p),Object.freeze(e.active(1).p)] as const):null;
++ // R8-61 ships the swept-region and unchanged-leaf guards but never
++ // registers these rows. Use only the three measured, both-arm mechanisms.
++ // The lock pin, feedback, occupancy, endpoint rays and throw stay live.
++ if(import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1"&&
++    import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++    import.meta.env.VITE_WS_PRIVATE_P0_FORGE_58==="1"&&
++    import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1"&&
++    import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&
++    staticEndpointTargets&&n===(o.id==="m02.ridge-tide.switch"?55:71)&&rows.length===6*n)
++   markSteel(rows);
+  function observe():S43Observation{
+    const index=t<.001?0:t>.999?1:null,target=index===0?"main":index===1?"west":null;
+    const settled=index!==null&&rows.every((e,i)=>new V().copy(e.c.translation()).distanceTo(staticEndpointTargets?staticEndpointTargets[i][index]:e.active(index).p)<.002);
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+--- a/src/world/dock-sweep.ts
++++ b/src/world/dock-sweep.ts
+@@ -16,7 +16,7 @@
+ // monotonically. Rapier can report a nonzero velocity even when the
+ // current and target positions match exactly. Compare the live reach
+ // on every step. Still visit the region guard for the full 3 s sweep.
+-export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>){
++export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>,fail?:(why:string)=>void){
+   if(!steel || R.version()!=="0.17.3")return;
+   const raw:Record<string,any>=w.bodies.raw;
+   const names=["rbSetNextKinematicTranslation","rbSetNextKinematicRotation",
+@@ -27,10 +27,15 @@
+   // Only uncommanded, body-centred S43 boxes can skip a post-step pose
+   // comparison. A separate collider edit also ends this privilege.
+   const colliders:Record<string,any>=w.colliders.raw;
+-  const edits=["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent"];
++  const checked=import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1";
++  const edits=["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent",
++    ...(checked?["coSetShape","coSetHalfExtents","coSetEnabled","coSetSensor","coSetContactSkin",
++      "coSetActiveCollisionTypes","coSetActiveHooks","coSetActiveEvents","coSetCollisionGroups",
++      "coSetSolverGroups","remove"]:[])];
+   const still=import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&Object.isExtensible(colliders)&&
+     edits.every(n=>typeof colliders[n]==="function"&&!Object.hasOwn(colliders,n))
+     ? new Map<number,R.Collider>():undefined;
++  if(checked&&(!still||!fail))return;
+   const dt=w.timestep;
+   w.forEachRigidBody(body=>{
+     if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
+@@ -41,12 +46,18 @@
+     const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
+     if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
+     const entry:Entry={body,bound,radius:bound.radius,reach,x,y,z};
+-    parked.set(body.handle,entry);
++    if(!checked)parked.set(body.handle,entry);
+     if(still){
+       const c=body.collider(0),p=c.translation(),q=c.rotation(),a=body.rotation(),b=body.nextRotation();
+       if(c.parent()!==body||!c.isEnabled()||c.isSensor()||c.shapeType()!==R.ShapeType.Cuboid||
+         p.x!==x||p.y!==y||p.z!==z||!Number.isFinite(q.x+q.y+q.z+q.w)||
+         [a,b].some(t=>q.x!==t.x||q.y!==t.y||q.z!==t.z||q.w!==t.w))return;
++      if(checked){
++        if(!c.isValid()||!body.isValid()||w.colliders.get(c.handle)!==c||w.bodies.get(body.handle)!==body||
++           c.activeHooks()||c.activeEvents()||c.contactSkin()!==0||c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT||
++           c.collisionGroups()!==0xffffffff||c.solverGroups()!==0xffffffff)return;
++        parked.set(body.handle,entry);
++      }
+       entry.leaf=c;
+       still.set(c.handle,c);
+     }
+@@ -67,11 +78,19 @@
+   if(still)for(const name of edits){
+     const original=colliders[name];
+     colliders[name]=function(...args:any[]){
+-      still.delete(args[0]);
++      // Changing a parked leaf outside the normal motion command is
++      // unexpected. Invalidate both shortcuts before the native mutation.
++      const leaf=checked&&still.get(args[0]);
++      if(leaf){
++        const body=leaf.parent();
++        if(body&&parked.delete(body.handle))stats.revoked++;
++        still.delete(args[0]);
++        fail!("s43-leaf-edit:"+name);
++      }else if(!checked)still.delete(args[0]);
+       return original.apply(this,args);
+     };
+   }
+-  Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
++  Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size,leaves:still?.size})});
+   const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions,
+     observe?:(body:R.RigidBody,band:Band,p:Point,n:Point,speed:number,dt:number)=>void)=>{
+     const row=parked.get(b.handle);
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -365,7 +365,7 @@
+     return;
+   }
+ 
+-  if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse=dockSweep(w,canvas,radii);
++  if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse=dockSweep(w,canvas,radii,all);
+ 
+   type AnyHost = Record<string,any>;
+   function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
