@@ -1,0 +1,977 @@
+{
+  "baseline": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+  "candidate": "4547f323d6a61b361c587a40cedd955c6e243688c76ae494fa39384287660ea2",
+  "webReference": "115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a",
+  "stock": {
+    "fault": {
+      "comparedTo": "57.1 archived stock receipt",
+      "samePath": true,
+      "sameEvents": true,
+      "trace": "4a824332272a039b6df14b66ec3097bb91dce5f026e0ed3c93baa29fe42f2d5c",
+      "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eventsSHA": "2e284263fe87388a8361fd212fe59ed9a83665d4340eb75c863e530a15e0fe6c",
+      "state": "PASS_FAULT",
+      "ticks": 27,
+      "firstFallback": {
+        "tick": 25,
+        "active": 7784,
+        "why": "shape-change:setRadius",
+        "speed": 0,
+        "air": false,
+        "fly": false,
+        "action": "idle",
+        "ground": true,
+        "phase": null
+      },
+      "updatesWithRegistration": 9,
+      "start": 106,
+      "peak": 7784,
+      "peakTick": 25,
+      "end": 7784,
+      "mean": 959.111111,
+      "all": 3,
+      "selectedPeak": 47,
+      "reads": 9864,
+      "updates": 8,
+      "explicit": 5,
+      "demand": 0,
+      "stepUpdates": 3,
+      "woken": 7678,
+      "retired": 0,
+      "solverBypass": 3,
+      "peakBodyMps": 2.531547
+    },
+    "raw": {
+      "comparedTo": "57.1 archived stock receipt",
+      "samePath": true,
+      "sameEvents": true,
+      "trace": "4a824332272a039b6df14b66ec3097bb91dce5f026e0ed3c93baa29fe42f2d5c",
+      "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eventsSHA": "2e284263fe87388a8361fd212fe59ed9a83665d4340eb75c863e530a15e0fe6c",
+      "state": "PASS_RAW",
+      "ticks": 27,
+      "firstFallback": {
+        "tick": 25,
+        "active": 7784,
+        "why": "query56-player-edit",
+        "speed": 0,
+        "air": false,
+        "fly": false,
+        "action": "idle",
+        "ground": true,
+        "phase": null
+      },
+      "updatesWithRegistration": 9,
+      "start": 106,
+      "peak": 7784,
+      "peakTick": 25,
+      "end": 7784,
+      "mean": 959.111111,
+      "all": 3,
+      "selectedPeak": 47,
+      "reads": 9864,
+      "updates": 8,
+      "explicit": 5,
+      "demand": 0,
+      "stepUpdates": 3,
+      "woken": 7678,
+      "retired": 0,
+      "solverBypass": 3,
+      "peakBodyMps": 2.531547
+    },
+    "brake": {
+      "comparedTo": "57.1 archived stock receipt",
+      "samePath": true,
+      "sameEvents": true,
+      "trace": "54cb20556189077680e66cc0f7dcf4e4cf20621ed92ff5070c920edad72276e9",
+      "coachTrace": "508a7dc9388392b831eb81904d084181f5f6ccabc195634044ce81bb2cdaa97d",
+      "eventsSHA": "18d4c62f9f66725f090f99eb3745f867b6c109e63e3e3fc99910428a76dbdd42",
+      "state": "PASS_BRAKE",
+      "ticks": 766,
+      "firstFallback": null,
+      "updatesWithRegistration": 85,
+      "start": 106,
+      "peak": 106,
+      "peakTick": 1,
+      "end": 106,
+      "mean": 106,
+      "all": 0,
+      "selectedPeak": 47,
+      "reads": 277124,
+      "updates": 84,
+      "explicit": 84,
+      "demand": 81,
+      "stepUpdates": 0,
+      "woken": 0,
+      "retired": 0,
+      "solverBypass": 0,
+      "peakBodyMps": 4.207613,
+      "emergency": {
+        "at": 734,
+        "speed": 0.454294467544242,
+        "after": 0,
+        "atNext": 735,
+        "grantRefused": "unlocked",
+        "advanceM": 0,
+        "held": "user-stop",
+        "door": false,
+        "rest": 0,
+        "still": 30,
+        "unchanged": 8
+      }
+    },
+    "mine": {
+      "comparedTo": "57.1 archived stock receipt",
+      "samePath": true,
+      "sameEvents": true,
+      "trace": "32cce4f363a0e339158761dfdba06cd0a2cab52824d5b5ea32907a563fcf2c41",
+      "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eventsSHA": "d3f05eb492b52f341c6e4a8c8ba899f9d5fff589d1339d891b3818976cdcb221",
+      "state": "PASS_MINE",
+      "ticks": 1388,
+      "firstFallback": null,
+      "updatesWithRegistration": 466,
+      "start": 106,
+      "peak": 106,
+      "peakTick": 1,
+      "end": 106,
+      "mean": 106,
+      "all": 0,
+      "selectedPeak": 47,
+      "reads": 588146,
+      "updates": 465,
+      "explicit": 416,
+      "demand": 411,
+      "stepUpdates": 49,
+      "woken": 0,
+      "retired": 0,
+      "solverBypass": 0,
+      "peakBodyMps": 4.207613,
+      "mine": [
+        {
+          "tick": 1384,
+          "vehicle": "m02.ridge-tide.exchange.car.mine",
+          "passengerDisabled": true,
+          "epoch": 1,
+          "opens": 1,
+          "closes": 0,
+          "open": true,
+          "parts": 8,
+          "fixed": true
+        },
+        {
+          "tick": 1388,
+          "vehicle": "m02.ridge-tide.exchange.car.mine",
+          "passengerDisabled": true,
+          "epoch": 2,
+          "opens": 1,
+          "closes": 1,
+          "open": false,
+          "parts": 0,
+          "fixed": false
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "wall": {
+      "comparison": {
+        "ticks": 219,
+        "observationsSHA": "50b2aa24e6882b06f1ac3f2610f614c2f596b0983b5320862cab607c761a3882",
+        "trace": "27aea20dd1f3f24a59c84e1f09578e5e4a3746e0a69cddeee066d85ae764e1f0",
+        "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 5,
+        "eventsSHA": "2ae81833a993048d0f1dfedde169b64f69e15d6e8ea9020d57b3509010d19c54",
+        "contactsEqual": true,
+        "noRescueWarp": true,
+        "unequal": 0,
+        "maxDeltaM": 0,
+        "endDeltaM": 0
+      },
+      "baseline": {
+        "state": "PASS_EXTENSION_WALL",
+        "ticks": 219,
+        "firstFallback": {
+          "tick": 36,
+          "active": 7784,
+          "why": "out-of-domain-or-motion",
+          "speed": 26.725044,
+          "air": false,
+          "fly": false,
+          "action": "lunge",
+          "ground": true,
+          "phase": null
+        },
+        "updatesWithRegistration": 194,
+        "observedActiveScans": 9,
+        "start": 106,
+        "peak": 7784,
+        "peakTick": 36,
+        "end": 7784,
+        "mean": 6556.922374,
+        "all": 184,
+        "selectedPeak": 47,
+        "reads": 76285,
+        "updates": 193,
+        "explicit": 9,
+        "demand": 2,
+        "stepUpdates": 184,
+        "woken": 7678,
+        "retired": 0,
+        "solverBypass": 184,
+        "peakBodyMps": 33.231407
+      },
+      "candidate": {
+        "state": "PASS_EXTENSION_WALL",
+        "ticks": 219,
+        "firstFallback": null,
+        "updatesWithRegistration": 14,
+        "observedActiveScans": 11,
+        "start": 106,
+        "peak": 1415,
+        "peakTick": 38,
+        "end": 106,
+        "mean": 701.579909,
+        "all": 0,
+        "selectedPeak": 1144,
+        "reads": 81775,
+        "updates": 13,
+        "explicit": 10,
+        "demand": 4,
+        "stepUpdates": 3,
+        "woken": 1309,
+        "retired": 1309,
+        "solverBypass": 0,
+        "peakBodyMps": 33.231407
+      },
+      "points": [
+        {
+          "s": "restored",
+          "tick": 24,
+          "position": [
+            -0.000084,
+            18.298243,
+            114.999565
+          ],
+          "grounded": true
+        },
+        {
+          "s": "stopped",
+          "tick": 219,
+          "position": [
+            -0.000655,
+            17.810605,
+            113.338654
+          ],
+          "grounded": true
+        },
+        {
+          "s": "extension-finish",
+          "tick": 219,
+          "position": [
+            -0.000655,
+            17.810605,
+            113.338654
+          ],
+          "grounded": true,
+          "layer": "L0"
+        }
+      ],
+      "wall": {
+        "gap": 2.380003,
+        "first": 38,
+        "hits": 80,
+        "peak": 31.376779,
+        "distance": 1.65725,
+        "clearance": 0.722751,
+        "drift": 0.003662,
+        "held": 120,
+        "grounded": true
+      }
+    },
+    "slope": {
+      "comparison": {
+        "ticks": 690,
+        "observationsSHA": "22b108adae55693d2fdc0a70d5aec20b37078866f07e0f76c5d8cee4459355c3",
+        "trace": "89ae7e863922b2541e9011c89c685032eb2ee367af52238e5205c94ca857742e",
+        "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 11,
+        "eventsSHA": "e99d6c15cd2d8a979c9de712ff3e87d91d0b43c9d932eb5f1165260c9e34ed66",
+        "contactsEqual": true,
+        "noRescueWarp": true,
+        "unequal": 0,
+        "maxDeltaM": 0,
+        "endDeltaM": 0
+      },
+      "baseline": {
+        "state": "PASS_EXTENSION_SLOPE",
+        "ticks": 690,
+        "firstFallback": null,
+        "updatesWithRegistration": 135,
+        "observedActiveScans": 30,
+        "start": 106,
+        "peak": 344,
+        "peakTick": 602,
+        "end": 344,
+        "mean": 337.502899,
+        "all": 0,
+        "selectedPeak": 259,
+        "reads": 252998,
+        "updates": 134,
+        "explicit": 134,
+        "demand": 130,
+        "stepUpdates": 0,
+        "woken": 238,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 4.632294
+      },
+      "candidate": {
+        "state": "PASS_EXTENSION_SLOPE",
+        "ticks": 690,
+        "firstFallback": null,
+        "updatesWithRegistration": 135,
+        "observedActiveScans": 30,
+        "start": 106,
+        "peak": 344,
+        "peakTick": 602,
+        "end": 344,
+        "mean": 337.502899,
+        "all": 0,
+        "selectedPeak": 259,
+        "reads": 252998,
+        "updates": 134,
+        "explicit": 134,
+        "demand": 130,
+        "stepUpdates": 0,
+        "woken": 238,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 4.632294
+      },
+      "points": [
+        {
+          "s": "field-start",
+          "tick": 22,
+          "position": [
+            -106,
+            -25.987823,
+            -156.140793
+          ],
+          "grounded": true,
+          "layer": "L-2"
+        },
+        {
+          "s": "extension-finish",
+          "tick": 690,
+          "position": [
+            -106.00647,
+            -9.6879,
+            -114.843979
+          ],
+          "grounded": true,
+          "layer": "L-1"
+        }
+      ],
+      "slope": {
+        "checked": 668,
+        "path": "e429a844367f95b7d89f394deacf8a1e6d713bbf33e7984ff18aa36795da3292",
+        "air": 2,
+        "offGround": [
+          {
+            "tick": 599,
+            "xyz": [
+              -106.00647,
+              -9.70357,
+              -120.10195
+            ],
+            "action": "start",
+            "air": true,
+            "drop": -0.02845478057861328,
+            "recovered": 601
+          },
+          {
+            "tick": 600,
+            "xyz": [
+              -106.00647,
+              -9.68233,
+              -120.03384
+            ],
+            "action": "start",
+            "air": true,
+            "drop": -0.02124309539794922,
+            "recovered": 601
+          }
+        ],
+        "wet": 0,
+        "minHP": 100,
+        "maxStep": 0.07720490364834477,
+        "maxDrop": 0.005573272705078125,
+        "metres": 44.815559342195705,
+        "rise": 16.2999,
+        "strictGround": "HOLD",
+        "exitRestorable": true,
+        "start": {
+          "tick": 22,
+          "xyz": [
+            -106,
+            -25.98782,
+            -156.14079
+          ],
+          "layer": "L-2"
+        },
+        "finish": {
+          "tick": 690,
+          "xyz": [
+            -106.00647,
+            -9.6879,
+            -114.84398
+          ],
+          "layer": "L-1"
+        }
+      }
+    },
+    "lake": {
+      "comparison": {
+        "ticks": 730,
+        "observationsSHA": "06e8b2974d3972cc3153ac9cd44a773cd8cf383d23990a87bd7b8e2901e9a5fb",
+        "trace": "f6cc21c03901b21fbe5bdf8d9061ca77a4155e288ff49e7d3b35b49ea9e41e9f",
+        "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 12,
+        "eventsSHA": "f868477e42df712051b4760e30e289af4dbec0afa655f7d7a9f60434daabf9a1",
+        "contactsEqual": true,
+        "noRescueWarp": true,
+        "unequal": 0,
+        "maxDeltaM": 0,
+        "endDeltaM": 0
+      },
+      "baseline": {
+        "state": "PASS_EXTENSION_LAKE",
+        "ticks": 730,
+        "firstFallback": null,
+        "updatesWithRegistration": 18,
+        "observedActiveScans": 25,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 276853,
+        "updates": 17,
+        "explicit": 7,
+        "demand": 2,
+        "stepUpdates": 10,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 3.925166
+      },
+      "candidate": {
+        "state": "PASS_EXTENSION_LAKE",
+        "ticks": 730,
+        "firstFallback": null,
+        "updatesWithRegistration": 18,
+        "observedActiveScans": 25,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 276853,
+        "updates": 17,
+        "explicit": 7,
+        "demand": 2,
+        "stepUpdates": 10,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 3.925166
+      },
+      "points": [
+        {
+          "s": "field-start",
+          "tick": 22,
+          "position": [
+            -0.002234,
+            -0.627717,
+            50.001896
+          ],
+          "grounded": false,
+          "layer": "L0"
+        },
+        {
+          "s": "floating",
+          "tick": 22,
+          "position": [
+            -0.002234,
+            -0.627717,
+            50.001896
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 0.627717
+        },
+        {
+          "s": "dive",
+          "tick": 57,
+          "position": [
+            -0.019482,
+            -2.292938,
+            50.012733
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 2.292938
+        },
+        {
+          "s": "hold",
+          "tick": 177,
+          "position": [
+            -0.189462,
+            -2.292932,
+            50.057377
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 2.292932
+        },
+        {
+          "s": "both",
+          "tick": 222,
+          "position": [
+            -0.247466,
+            -2.292938,
+            50.054173
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 2.292938
+        },
+        {
+          "s": "ascend",
+          "tick": 242,
+          "position": [
+            -0.265699,
+            -1.507542,
+            50.049583
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 1.507542
+        },
+        {
+          "s": "swim",
+          "tick": 287,
+          "position": [
+            -0.284067,
+            -1.514085,
+            48.412697
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 1.514085
+        },
+        {
+          "s": "surface",
+          "tick": 329,
+          "position": [
+            -0.274654,
+            -0.677945,
+            47.163769
+          ],
+          "grounded": false,
+          "layer": "L0",
+          "depth": 0.677945
+        },
+        {
+          "s": "shore",
+          "tick": 730,
+          "position": [
+            -0.339192,
+            -0.659615,
+            66.073936
+          ],
+          "grounded": true,
+          "layer": "L0"
+        },
+        {
+          "s": "extension-finish",
+          "tick": 730,
+          "position": [
+            -0.339192,
+            -0.659615,
+            66.073936
+          ],
+          "grounded": true,
+          "layer": "L0"
+        }
+      ],
+      "water": {
+        "body": "moon-lake",
+        "drift": 0.175744,
+        "dive": 1.665221,
+        "rise": 0.785397,
+        "swim": 1.636887,
+        "restoreError": 0
+      }
+    },
+    "gallery": {
+      "comparison": {
+        "ticks": 332,
+        "observationsSHA": "63034be4058e740725fe259d862b267821b489438a9d18d2a87f6b6c21b2f672",
+        "trace": "609858ea589ac595174875f346ff28232f8e19626789e5638ce6562963653ea3",
+        "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 11,
+        "eventsSHA": "69c4b38f4927d0431b3528703a20a1a888d4d2a97d118869410a04aaf74c1339",
+        "contactsEqual": true,
+        "noRescueWarp": true,
+        "unequal": 0,
+        "maxDeltaM": 0,
+        "endDeltaM": 0
+      },
+      "baseline": {
+        "state": "PASS_EXTENSION_GALLERY",
+        "ticks": 332,
+        "firstFallback": null,
+        "updatesWithRegistration": 9,
+        "observedActiveScans": 12,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 128285,
+        "updates": 8,
+        "explicit": 3,
+        "demand": 0,
+        "stepUpdates": 5,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 3.815883
+      },
+      "candidate": {
+        "state": "PASS_EXTENSION_GALLERY",
+        "ticks": 332,
+        "firstFallback": null,
+        "updatesWithRegistration": 9,
+        "observedActiveScans": 12,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 128285,
+        "updates": 8,
+        "explicit": 3,
+        "demand": 0,
+        "stepUpdates": 5,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 3.815883
+      },
+      "points": [
+        {
+          "s": "field-start",
+          "tick": 22,
+          "position": [
+            -84,
+            -27.627717,
+            -176.005203
+          ],
+          "grounded": false,
+          "layer": "L-2"
+        },
+        {
+          "s": "floating",
+          "tick": 22,
+          "position": [
+            -84,
+            -27.627717,
+            -176.005203
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 0.627717
+        },
+        {
+          "s": "dive",
+          "tick": 57,
+          "position": [
+            -84,
+            -29.292938,
+            -176.035568
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 2.292938
+        },
+        {
+          "s": "hold",
+          "tick": 177,
+          "position": [
+            -84,
+            -29.292932,
+            -176.245926
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 2.292932
+        },
+        {
+          "s": "both",
+          "tick": 222,
+          "position": [
+            -84,
+            -29.292932,
+            -176.333145
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 2.292932
+        },
+        {
+          "s": "ascend",
+          "tick": 242,
+          "position": [
+            -84,
+            -28.507543,
+            -176.372345
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 1.507543
+        },
+        {
+          "s": "swim",
+          "tick": 287,
+          "position": [
+            -84.000008,
+            -28.514079,
+            -176.978058
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 1.514079
+        },
+        {
+          "s": "reverse",
+          "tick": 332,
+          "position": [
+            -84.000008,
+            -28.507285,
+            -175.260849
+          ],
+          "grounded": false,
+          "layer": "L-2",
+          "depth": 1.507285
+        },
+        {
+          "s": "extension-finish",
+          "tick": 332,
+          "position": [
+            -84.000008,
+            -28.507285,
+            -175.260849
+          ],
+          "grounded": false,
+          "layer": "L-2"
+        }
+      ],
+      "water": {
+        "body": "drowned-river",
+        "drift": 0.210358,
+        "dive": 1.66522,
+        "rise": 0.785389,
+        "swim": 0.605713,
+        "reverse": 1.717209,
+        "restoreError": 0
+      }
+    },
+    "blocked": {
+      "comparison": {
+        "ticks": 906,
+        "observationsSHA": "2142769d0ef72dcf972aea8c6458c4fa383ab36c1930c8f871e678ef67d73687",
+        "trace": "c2e7b402757d60dfc72fd75c8cde37b9b00b5611c495f4a4dc50f7632677a005",
+        "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": 10,
+        "eventsSHA": "4f61e5eb262361e2576718c37eeb8c86a155f0ab38d26653f32d067e54aa56eb",
+        "contactsEqual": true,
+        "noRescueWarp": true,
+        "unequal": 0,
+        "maxDeltaM": 0,
+        "endDeltaM": 0
+      },
+      "baseline": {
+        "state": "PASS_EXTENSION_BLOCKED",
+        "ticks": 906,
+        "firstFallback": null,
+        "updatesWithRegistration": 102,
+        "observedActiveScans": 31,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 336398,
+        "updates": 101,
+        "explicit": 51,
+        "demand": 47,
+        "stepUpdates": 50,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 4.207613
+      },
+      "candidate": {
+        "state": "PASS_EXTENSION_BLOCKED",
+        "ticks": 906,
+        "firstFallback": null,
+        "updatesWithRegistration": 102,
+        "observedActiveScans": 31,
+        "start": 106,
+        "peak": 106,
+        "peakTick": 1,
+        "end": 106,
+        "mean": 106,
+        "all": 0,
+        "selectedPeak": 47,
+        "reads": 336398,
+        "updates": 101,
+        "explicit": 51,
+        "demand": 47,
+        "stepUpdates": 50,
+        "woken": 0,
+        "retired": 0,
+        "solverBypass": 0,
+        "peakBodyMps": 4.207613
+      },
+      "points": [
+        {
+          "s": "restored",
+          "tick": 24,
+          "position": [
+            -49.520645,
+            24.919957,
+            -198.995667
+          ],
+          "grounded": true
+        },
+        {
+          "s": "v2-before-station",
+          "tick": 24,
+          "position": [
+            -49.520645,
+            24.919957,
+            -198.995667
+          ],
+          "grounded": true
+        },
+        {
+          "s": "ramp-foot",
+          "tick": 446,
+          "position": [
+            -57.60598,
+            29.942656,
+            -202.03978
+          ],
+          "grounded": true
+        },
+        {
+          "s": "outside-ramp",
+          "tick": 570,
+          "position": [
+            -61.04723,
+            31.243973,
+            -203.43895
+          ],
+          "grounded": true
+        },
+        {
+          "s": "at-coach-berth",
+          "tick": 686,
+          "position": [
+            -61.756313,
+            31.243996,
+            -202.82872
+          ],
+          "grounded": true
+        },
+        {
+          "s": "choose",
+          "tick": 686,
+          "position": [
+            -61.756313,
+            31.243996,
+            -202.82872
+          ],
+          "grounded": true
+        },
+        {
+          "s": "track-blocked",
+          "tick": 906,
+          "position": [
+            -61.756313,
+            31.24384,
+            -202.82872
+          ],
+          "grounded": true
+        },
+        {
+          "s": "extension-finish",
+          "tick": 906,
+          "position": [
+            -61.756313,
+            31.24384,
+            -202.82872
+          ],
+          "grounded": true,
+          "layer": "L+1"
+        }
+      ],
+      "obstruction": {
+        "realAvatar": true,
+        "realCart": true,
+        "crossMisses": 2,
+        "disabledMiss": true,
+        "firstHit": 844,
+        "when": 844,
+        "hits": 62,
+        "decision": "brake-both",
+        "initialSpeed": 1.8204891964634489,
+        "stopSpeed": 0,
+        "arm": "brake",
+        "travelToBlock": 1.518984557733955,
+        "brakingDistance": 0,
+        "frames": 2,
+        "clearDistance": 14.899935448641148,
+        "held": 60,
+        "oldKeys": 8,
+        "otherTrainUnchanged": true,
+        "support": [
+          {
+            "normalY": 0.9999999999999999,
+            "errorM": 0.0000011470317840822641,
+            "raisedMiss": true
+          },
+          {
+            "normalY": 0.9999999999999999,
+            "errorM": 0.0000011470317840822641,
+            "raisedMiss": true
+          }
+        ]
+      }
+    }
+  }
+}
