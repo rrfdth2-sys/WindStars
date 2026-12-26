@@ -1,0 +1,176 @@
+--- a/src/physics.ts
++++ b/src/physics.ts
+@@ -1 +1,2 @@
++import {static60} from "./world/solver-regions";
+ import {previewFootDelta} from "./cartography/m02-android-preview-scope";
+@@ -82,3 +83,3 @@
+   disc(x: number, y: number, z: number, r: number, h: number) {
+-    return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
++    return static60(this.world,this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z)));
+   }
+@@ -93,3 +94,3 @@
+   ) {
+-    return this.world.createCollider(
++    return static60(this.world,this.world.createCollider(
+       C.cuboid(w / 2, h / 2, d / 2)
+@@ -97,3 +98,3 @@
+         .setRotation({ x: 0, y: sin(yaw / 2), z: 0, w: cos(yaw / 2) }),
+-    );
++    ));
+   }
+--- a/src/cartography/m02-loaded-field-preview.ts
++++ b/src/cartography/m02-loaded-field-preview.ts
+@@ -3,2 +3,3 @@
+ import * as T from "three";
++import {static60} from "../world/solver-regions";
+ import R from "@dimforge/rapier3d-compat";
+@@ -74,3 +75,3 @@
+     color=p.role==="foundation"?0x555a57:0x625d56;
+-   solid(p.id,pt,q,size,color,false);
++   static60(world,solid(p.id,pt,q,size,color,false),true);
+    const batch=civil.get(color)??[];batch.push({pt,q,s:vec(size)});civil.set(color,batch);
+@@ -98,3 +99,3 @@
+     if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001){
+-     if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
++     if(id.includes("scope.geometry"))running.add(static60(world,solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false),true).handle);
+      if(returnCold&&id==="m02.jade.running"&&closedAsset&&(!!intertie||
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -340,3 +340,3 @@
+     flush();
+-    regions?.end();
++    regions?.end(useForge55&&retirement&&!state.fallback?guard?.coverage():undefined,elapsed);
+   }
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -4,2 +4,3 @@
+ import R from "@dimforge/rapier3d-compat";
++import {forgeSolidBounds} from "../../studio/forge/p0-playable-registry";
+ 
+@@ -63,2 +64,82 @@
+ 
++// P0-60. Only explicitly constructed standalone boxes and upright columns
++// can enter this second set. Identity is the collider object in this world,
++// not just its recyclable native slot. A geometry write retires that identity.
++type Stamp60={world:R.World;shape:number[];field:boolean};
++const sources60=import.meta.env.VITE_WS_PRIVATE_P0_STATIC_60==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_P0_FORGE_58==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"
++  ?new WeakMap<R.Collider,Stamp60>():undefined;
++function shape60(c:R.Collider){
++  const p=c.translation(),q=c.rotation(),k=c.shapeType();
++  if(!c.isEnabled()||c.parent()||c.isSensor()||c.activeHooks()||c.activeEvents()||c.contactSkin()!==0||
++     c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT||Math.abs(Math.hypot(q.x,q.y,q.z,q.w)-1)>.00001||
++     !(Math.max(Math.abs(p.x),Math.abs(p.z))<=2048&&Math.abs(p.y)<=256))return;
++  let h:number[];
++  if(k===R.ShapeType.Cuboid){const v=c.halfExtents();h=[v.x,v.y,v.z]}
++  else if(k===R.ShapeType.Cylinder&&q.x===0&&q.z===0)h=[c.radius(),c.halfHeight(),c.radius()];
++  else return;
++  const s=[k,p.x,p.y,p.z,q.x,q.y,q.z,q.w,...h,c.collisionGroups(),c.solverGroups()];
++  if(s.every(Number.isFinite)&&h.every(n=>n>0&&n<=64))return s;
++}
++export function static60(world:R.World,c:R.Collider,field=false){
++  if(sources60&&R.version()==="0.17.3"){
++    const shape=shape60(c);
++    if(shape)sources60.set(c,{world,shape,field});
++  }
++  return c;
++}
++type Area60={min:readonly number[];max:readonly number[]};
++type Block60={min:number[];max:number[];ids:number[];hot:boolean;until:number};
++function extra60(w:R.World){
++  const cells=new Map<string,Block60>(),members=new Set<number>(),sleep:number[]=[];
++  let previous:readonly Area60[]|undefined,next=Infinity,changed=false;
++  const stats={registered:0,field:0,blocks:0,revoked:0,masked:0,wakes:0,retired:0};
++  function add(c:R.Collider){
++    const tag=sources60?.get(c);
++    if(!tag||tag.world!==w||!c.isValid()||w.getCollider(c.handle)!==c)return;
++    const s=shape60(c);
++    if(!s||!s.every((v,i)=>v===tag.shape[i]))return;
++    const [k,x,y,z,,,,,a,b,d]=s;
++    const p=[x,y,z],key=p.map(n=>Math.floor(n/6)).join(",");
++    const box=k===R.ShapeType.Cuboid?forgeSolidBounds(c):
++      {min:[x-a-.05,y-b-.05,z-d-.05],max:[x+a+.05,y+b+.05,z+d+.05]};
++    // A home cell owns the WHOLE padded extent, including every overhang.
++    const g=cells.get(key)??{min:box.min,max:box.max,ids:[] as number[],hot:false,until:0};
++    for(let j=0;j<3;j++){
++      g.min[j]=Math.min(g.min[j],box.min[j]);g.max[j]=Math.max(g.max[j],box.max[j]);
++    }
++    g.ids.push(c.handle);members.add(c.handle);cells.set(key,g);
++    stats.registered++;if(tag.field)stats.field++;stats.blocks=cells.size;
++  }
++  function edit(h:number){
++    if(members.delete(h)){stats.revoked++;changed=true;}
++  }
++  function select(areas:readonly Area60[]|undefined,elapsed:number){
++    if(!areas?.length||!(elapsed>=0&&Number.isFinite(elapsed)))return;
++    if(areas===previous&&!changed&&elapsed<next)return sleep;
++    if(areas.some(a=>a.min.length!==3||a.max.length!==3||a.min.some((x,j)=>
++      !(Number.isFinite(x)&&Number.isFinite(a.max[j])&&x<=a.max[j]))))return;
++    next=Infinity;sleep.length=0;
++    // P0-53 supplies immutable coverage, including all real vehicle and lift
++    // proxies. Its reference changes on every replan. Keep the original 6 m
++    // exit margin and age only by successfully completed simulation steps.
++    for(const g of cells.values()){
++      const m=g.hot?6:0;
++      const near=areas.some(a=>g.min[0]<=a.max[0]+m&&g.max[0]>=a.min[0]-m&&
++        g.min[1]<=a.max[1]+m&&g.max[1]>=a.min[1]-m&&g.min[2]<=a.max[2]+m&&g.max[2]>=a.min[2]-m);
++      if(near){
++        if(!g.hot&&previous)stats.wakes++;
++        g.hot=true;g.until=Infinity;
++      }else if(g.hot){
++        if(g.until===Infinity)g.until=elapsed+1.5;
++        if(elapsed>=g.until){g.hot=false;stats.retired++}
++        else next=Math.min(next,g.until);
++      }
++      if(!g.hot)for(const h of g.ids)if(members.has(h))sleep.push(h);
++    }
++    changed=false;previous=areas;return sleep;
++  }
++  return {add,edit,select,stats};
++}
++
+ export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
+@@ -69,2 +150,4 @@
+   const last=new WeakMap<Band,Span>();
++  const extra=sources60?extra60(w):undefined;
++  let areas:readonly Area60[]|undefined,elapsed=0;
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+@@ -74,3 +157,3 @@
+     const b=bounds(c);
+-    if(!b || !valid(b))return;
++    if(!b || !valid(b)){extra?.add(c);return;}
+     const mesh=c.shapeType()===R.ShapeType.TriMesh;
+@@ -95,3 +178,3 @@
+   };
+-  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size,...(extra?{static60:{...extra.stats}}:{})});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+@@ -118,4 +201,4 @@
+     },
+-    end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    end(coverage?:readonly Area60[],time=0){areas=coverage;elapsed=time;prepared=safe;},
++    edit(h:number){extra?.edit(h);if(cold.delete(h))stats.invalidated++;},
+     run(allowed:boolean,solve:()=>void){
+@@ -124,2 +207,3 @@
+       stats.steps++;
++      if(extra)extra.stats.masked=0;
+       if(!apply){stats.bypass++;stats.masked=0;return solve();}
+@@ -129,3 +213,5 @@
+       }
+-      stats.masked=handles.length;
++      const far=extra?.select(areas,elapsed);
++      if(extra)extra.stats.masked=far?.length??0;
++      stats.masked=handles.length+(far?.length??0);
+       stats.peak=Math.max(stats.peak,handles.length);
+@@ -134,7 +220,9 @@
+       // are no callbacks, event consumers or gameplay queries in the pair.
+-      let i=0;
++      let i=0,j=0;
+       try{
+         for(;i<handles.length;i++)set(handles[i],false);
++        if(far)for(;j<far.length;j++)set(far[j],false);
+         solve();
+       }finally{
++        if(far)while(j>0)set(far[--j],true);
+         while(i>0)set(handles[--i],true);
