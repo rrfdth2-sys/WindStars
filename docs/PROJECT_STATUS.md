@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 08:23 M02 第46阶段误攀修复（北京时间）
+
+- [4ed7aeb](https://github.com/rrfdth2-sys/WindStars/commit/4ed7aebecd5618dddd93edc4b10d0e943c699d12) 四文件远端回读；[46-native.json](https://github.com/rrfdth2-sys/WindStars/blob/4ed7aebecd5618dddd93edc4b10d0e943c699d12/checks/m02/local-m02-train-ux-20261224/46-native.json) 原生 Adventure.tick+Physics.move 真实旧场景，92 历史位置/接地样本匹配。D19触墙误攀离地40→0步，E21 30→0；持续顶墙0.2s才起攀、主动跳落稳、反向走3.006m、跨块支撑、输入重置、默认OFF逐步一致和回退通过。仅 src/game.ts 最小补丁，开关 VITE_WS_PRIVATE_M02_WALK_CLIMB=1。隔离 PASS，原 A 保留，完整联合 HOLD；物理源和后续 P0 不同，Windows/完整Web/同车实乘回乘/联锁/真实旧档/Android NOT RUN。下一独立短上下文 M02-47 续办既有正常召车、乘降或车厢体验，不重做46，不涉及C03/P0重叠核心。未改主干/地图/挡架/冻结/APK。
+
 ## 2026-12-26 · 08:21–08:24 P0-53 宿主接入及 C03 操控修复（北京时间）
 
 - **P0-53** [89cf9467](https://github.com/rrfdth2-sys/WindStars/tree/89cf9467bb9e598e2a50f3d14b88fb2b853339e3/checks/p0-local-20261224/53-host)，7 个文件；原单一调度器、真实两份封闭施工包 1,040.450733 m、7,784 登记碰撞、52,211 渲染实例。隔离 480 60Hz 步正常全量回退 0/480，481 检查中 24 次规划、457 次覆盖复用；缺一辆车、越界、geometry epoch 更新均恢复 7,784。原控制器越过49.095m，制动50.413m、急停759.379m、实体障碍扫掠停47.226m，双挡架、40/40接地通过。局部宿主 PASS，真实玩家/车辆/升降输入为隔离注入；Windows 离线、准确私有 P0-49 主机/ZIP 未取得、真实乘降/升降/旧档、完整游戏同画质 FPS/P95/Android NOT RUN。新增开关默认 OFF。不改正式图/NO-GO/里程。原调度器仍单调唤醒，活动744→975→1018→4089→4296，已派 P0-54 独立新短上下文，针对远区退出与防反复激活的高收益热点；旧任务停止。
