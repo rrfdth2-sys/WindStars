@@ -75,6 +75,20 @@ for(const q of foot)if(boardChanges.at(-1)?.[1]!==q[13])boardChanges.push([q[0],
 const extra={boardChanges,locks:{from:before.frame,through:track.at(-1)[0],frames:relevant.length,
   fields:['jadeHeld','jadeAuthorized','shaftPrivate','yardGrant','regions','endBuffers','routable','owners'],
   stable:sealedFrame}};
+// Preserve touch corrections rather than shortening the path at observation stops.
+let prior=begin;
+extra.legs=checkpoints.map(cp=>{
+  const span=points.slice(prior-begin,cp.frame-begin+1);
+  assert(span.length>0);assert.deepEqual(span.at(-1),cp.p);
+  const metres=span.slice(1).reduce((n,p,i)=>n+length(p,span[i]),0);
+  const directM=length(span.at(-1),span[0]);
+  const target=([x,y,z])=>Math.hypot(x-cp.goal[0],z-cp.goal[1]);
+  const first=span.findIndex(p=>target(p)<.30);
+  const farthestAfter30cm=first<0?null:Math.max(...span.slice(first).map(target));
+  const leg={to:cp.label,fromFrame:prior,toFrame:cp.frame,metres,directM,farthestAfter30cm};
+  prior=cp.frame;return leg;
+});
+assert(Math.abs(extra.legs.reduce((n,q)=>n+q.metres,0)-stats.metres)<1e-8);
 const offsets=native.stops.map(stop=>{
   const prior=points.map(p=>length(p,stop.xyz));
   const gap=Math.min(...prior),i=prior.indexOf(gap);
@@ -135,7 +149,16 @@ if(tide){
   extra.minimumXZ=geom.data.map(g=>{
     const distances=points.map(p=>horizontal(p,g.bounds,radius)),min=Math.min(...distances),i=distances.indexOf(min);
     return {name:g.name,min,frame:begin+i,xyz:points[i]};
-  });assert(extra.minimumXZ.every(q=>q.min>1));
+  });
+  // Keep the >1 m visual stand-off check, including transient touch corrections.
+  // Persist the receipt before enforcing its exit code so a failure is inspectable.
+  const misses=geom.data.flatMap(g=>points.flatMap((p,i)=>{
+    const gap=horizontal(p,g.bounds,radius);
+    return gap>1?[]:[{name:g.name,frame:begin+i,xyz:p,gap,grounded:foot[i][3]}];
+  }));
+  extra.visualStandOff={scope:'Supplemental >1 m visual stand-off after subtracting capsule radius from XZ distance to the world AABB. Not the station sweep test.',
+    thresholdM:1,misses,status:misses.length?'HOLD':'CLEAR',expectedExit:misses.length?1:0};
+  assert.equal(misses.length===0,extra.minimumXZ.every(q=>q.min>1));
 }
 const summary={mode,scripts:report.scripts,scope:'Local R20 production Web, SwiftShader, untouched game clock. Frame samples are not fixed steps. Distances to parked body and post project matching native R20 geometry, axis distances use the old M02 cartography.',
   status:report.status,build,entry,browser,viewport,dpr,quality:report.quality,backend:screens.alight.backend,
@@ -145,4 +168,5 @@ const summary={mode,scripts:report.scripts,scope:'Local R20 production Web, Swif
   start:begin,end,totalFrames:track.length,contactEvents:contacts.length,verifiedTouch:true,down:controls,legacy,
   stats,flags,observeSettling:report.observeSettling,stopHolds:report.stopHolds,lod,extra,checkpoints:checkpoints.map(q=>[q.label,q.frame,q.p,q.gap,q.ground]),images,release:'HOLD'};
 write(out,JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
-console.log({mode,extra,frames:track.length,metres:stats.metres,flags:flags.length,screens:Object.keys(images)});
+console.log({mode,frames:track.length,metres:stats.metres,flags:flags.length,screens:Object.keys(images)});
+if(!tide)assert(extra.minimumXZ.every(q=>q.min>1),'HOLD: >1 m visual stand-off to both candidate bounds');

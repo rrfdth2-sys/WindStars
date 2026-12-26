@@ -2,6 +2,7 @@
 
 本轮使用一份独立的原 R20 工作副本。原包、GLB、构建输出、浏览器状态和完整输入记录都留在私有目录。GitHub 只保留候选、复核工具、摘要和抽样坐标。不要用本分支的整个 `src/main.ts` 覆盖 R20，它还包含其他历史候选。
 
+在本分支检出根目录可先执行 `sha256sum -c checks/m03-moon-walk/SHA256SUMS`。然后用 `node checks/m03-moon-walk/audit.mjs` 只读核对本目录回执的哈希关联、轨迹一致性、原始联锁及 HOLD 退出码。该命令无需私有资源，也不能代替重新运行游戏。清单列出本轮相对 `ed6d0d6` 的所有变化，清单自身除外。下列复核步骤在另一空目录运行。
 
 ## 输入与隔离
 
@@ -110,9 +111,9 @@ cmp private/steering.json "$C/steering.json"
 
 ## 统一网页与取景
 
-以下命令分开执行，任何一次只开一个重任务。测试加载上节核过清单的生产构建。所有应用请求由本地拦截器从同一个构建目录应答，地址栏的 WebView 域名仅作同源标识。没有联网部署，浏览器上下文用完即关闭。每次只在初始站台注入一次经原迁移函数构造的测试起点。地表起点按归档的 `tests/u01-g-dual-touch.mjs` 使用草原原点 (0, 18.279682575062147, 115)，地下起点使用潮汐区域原点 (−106, −26, −199)。写入区域相对坐标，启动后再核对实际位置与站台中心距离。时钟固定在 10:21，画质为 0，关闭自适应，启动时设置七个旧键哨兵，并让游戏写自己的私有副本。这里只核对合成键。
+以下命令分开执行，任何一次只开一个重任务。云端因工作盘空间不足，在三份关闭版各自完成独立构建、逐文件比较和回执归档之后，对本次产生的三份相同输出缓存作了硬链接去重。去重后 93 个文件的内容及各自清单哈希再次通过。开启版构建和源文件未参与缓存去重。网页临时目录单独保存新画面和日志，沿用原来的一份开启版构建。测试加载上节核过清单的生产构建。所有应用请求由本地拦截器从同一个构建目录应答，地址栏的 WebView 域名仅作同源标识。没有联网部署，浏览器上下文用完即关闭。每次只在初始站台注入一次经原迁移函数构造的测试起点。地表起点按归档的 `tests/u01-g-dual-touch.mjs` 使用草原原点 (0, 18.279682575062147, 115)，地下起点使用潮汐区域原点 (−106, −26, −199)。写入区域相对坐标，启动后再核对实际位置与站台中心距离。时钟固定在 10:21，画质为 0，关闭自适应，启动时设置七个旧键哨兵，并让游戏写自己的私有副本。这里只核对合成键。
 
-严格模式未设置 `M03_OBSERVE_SETTLE`。首次保留的严格中断可在 [b98a9a4 的脚本版本](https://github.com/rrfdth2-sys/WindStars/tree/b98a9a4ecae3bad847158e797ef2e972b71c9540/checks/m03-moon-walk) 核对。该次 `web.mjs` 的 SHA-256 为 `9c3a04a8018b1818725257cd9dd4f3029aea003de0fd18702acdee4b714a7672`。原始帧号、姿态和停步时机受机器负载和输入事件到达时机影响。若新的严格检查没有在相同位置中断，不应伪造同一回执。
+严格模式未设置 `M03_OBSERVE_SETTLE`。首次保留的严格中断可在 [b98a9a4 的脚本版本](https://github.com/rrfdth2-sys/WindStars/tree/b98a9a4ecae3bad847158e797ef2e972b71c9540/checks/m03-moon-walk) 核对。该次 `web.mjs` 的 SHA-256 为 `9c3a04a8018b1818725257cd9dd4f3029aea003de0fd18702acdee4b714a7672`。原始帧号、姿态和停步时机受机器负载和输入事件到达时机影响。若新的严格检查没有在相同位置中断，以该次实际记录为准。
 
 ```bash
 unset M03_OBSERVE_SETTLE
@@ -125,18 +126,29 @@ else
 fi
 ```
 
-下一组银月路线保持默认严格停步，S12 另开一次独立观察模式。后者在松开摇杆后检测到失去接地时，会等待原游戏自行恢复并记入回执。最多观察八次，随后仍须满足接地、胶囊启用和未游泳断言。若无法满足，立即退出。它不改应用、接触判定或原 0.80 米余量要求，既有失败继续保留。S12 另取坡头附近实帧，读取画布会增加墙钟耗时。
+银月路线保持默认严格停步。本次沿用上文已经取得的 S12 严格中断回执，不追加第四轮 S12 渲染。`M03_OBSERVE_SETTLE` 仅为脚本中的可选观察分支，本阶段没有用它补齐中断路线。下列命令只复核银月路线。网页正常重登车后退出 0。本次摘要脚本另有两帧没有满足对景观包围盒大于 1 米的补充要求，因此先保存摘要，再按原门槛退出 1。保留退出码并核对具体原因，其他错误直接停止。
 
 ```bash
 unset M03_OBSERVE_SETTLE
 node "$C/web.mjs" silver private/web/on private/silver-web
-node "$C/web-report.mjs" private/silver-web private/web-silver.json
-export M03_OBSERVE_SETTLE=1
-node "$C/web.mjs" tide private/web/on private/tide-web
-node "$C/web-report.mjs" private/tide-web private/web-s12.json
+if node "$C/web-report.mjs" private/silver-web private/web-silver.json; then
+  echo "No visual stand-off miss in this run"
+else
+  code=$?
+  test "$code" -eq 1
+  node -e "const q=require('./private/web-silver.json');require('node:assert')(q.status==='RETURNED_TO_SAME_CART'&&q.extra.visualStandOff.status==='HOLD'&&q.extra.visualStandOff.misses.length>0);console.log(q.extra.visualStandOff)"
+  echo "Visual stand-off HOLD. web-report.mjs exited $code"
+fi
+```
+
+私有画册额外要求当时的 S12 中断目录，按 `s12-web-hold.json` 逐项比对原始记录、轨迹、指针事件和取景帧的 SHA-256。它不能接受另一轮画面冒充历史记录。可选的第四个参数为当时银月第一次遇到楼阁中断的目录。没有相应原始材料时，只做上文的独立路径验证和静态回执检查。
+
+```bash
+node "$C/proof.mjs" private/silver-web private/tide-c private/WindStars-M03-R20-evidence.html private/silver-web-b
+node "$C/proof-check.mjs" private/WindStars-M03-R20-evidence.html private/proof-qa.json
 ```
 
 - 乘降点按原按钮。行走、转向和双指缩放只向原页面发送浏览器触摸事件。控制器、时步、相机和角色位置都不由观察器改写。上车、下车和重登车都核对原站、服务、原车位置、处理序号和三车停靠表。远离车站后，界面的默认车信息会变化，此时只使用三车停靠表作连续核对。
-- `observer.mjs` 在原场景绘制结束时记录帧序号、角色位置、接地、胶囊、当前服务、乘坐阶段、处理序号、两处分级、三车表、原登车条件、翡翠线与竖井、车场的联锁字段、封存 Forge 的区域及端点和提交量。Web 的步行长度对相邻渲染帧的三维位置求和。每个渲染帧可包含多个固定步，不能用其估算物理步数或漏掉的接触事件。读回画布、软件渲染及自动化开销均在运行中，时间不代表设备性能。
+- `observer.mjs` 在原场景绘制结束时记录帧序号、角色位置、接地、胶囊、当前服务、乘坐阶段、处理序号、两处分级、三车表、原登车条件、翡翠线与竖井、车场的联锁字段、封存 Forge 的区域及端点和提交量。Web 的步行长度对相邻渲染帧的三维位置求和。`extra.legs` 分段记录触屏行程、停步点间直线距离和首次进入目标 30 厘米范围后的最大水平偏差。原样计入触控越过目标后的回调。每个渲染帧可包含多个固定步，不能用其估算物理步数或漏掉的接触事件。读回画布、软件渲染及自动化开销均在运行中，时间不代表设备性能。
 - `original` 是应用完成渲染的游戏画布。比较帧只在同一个同步回调中隐藏一处景观、重绘、恢复并再次重绘，核对相机参数。比较数字用恢复与隐藏两次重绘作差，`replay` 另外记录恢复重绘相对原帧的差异。恢复重绘时另按实际绘制的网格与目标统计，主画面单列。重绘没有占用行走帧序号。`trailhead-arrival` 和 `lake-arrival` 在本次转向或缩放之前保存，与两个拉近后的观察点分列。每个测试目录中的 `record.json` 记录运行时三个脚本的哈希，汇总前校验。地标绘制成本不代表整帧提速。
-- `web-report.mjs` 复核浏览器生成的触控事件、轨迹、停步点、原帧、旧键摘要及绘制差值。网页汇总和原帧哈希与当次实际取样绑定，换机后不能用整份 JSON 逐字节比较。复核前保留各次独立目录。GitHub 不含原始 PNG、游戏构建、测试浏览器目录及原始存档。
+- `web-report.mjs` 复核浏览器生成的触控事件、轨迹、停步点、原帧、旧键摘要及绘制差值。网页汇总和原帧哈希与当次实际取样绑定，换机后不能用整份 JSON 逐字节比较。复核前保留各次独立目录。画册分列银月实走、独立 S12 严格中断和银月旧走法中止，帧号独立。本轮提供的私有证据包含楼阁旧帧。HTML 未内嵌游戏模型、真实存档或网页运行代码。GitHub 不含原始 PNG、游戏构建、测试浏览器目录及原始存档。
