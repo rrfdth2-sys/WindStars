@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 12:45 C03 连击预输入及蓄力时序（北京时间）
+
+- [4930ce4](https://github.com/rrfdth2-sys/WindStars/commit/4930ce4f4e72a263efb2a665a0da37794b16519c) 与复现 [c95f4db](https://github.com/rrfdth2-sys/WindStars/commit/c95f4db57a33a660eac8f6a5e1847458aaa199aa)，[回执](https://github.com/rrfdth2-sys/WindStars/blob/4930ce4f4e72a263efb2a665a0da37794b16519c/checks/cloud-c03-timing-20261226/README.md) blob `95fa8fbed03a2cc401a64748f3ee8cc81a4aacb0`。55 文件回读、源候选 273 文件 SHA-256 `a8fc8ec213681ccb7744b88583fb909a6eb221a46f2219691141043785835332`。真实 R8 `game.ts`、`animation/motion.ts` 两处时序增量：预输入42/53→53/53，最早有效松手四连实扣43→106；蓄力姿态与底层减速第8步关联，8/24→24/24。旧美术 e74 仅缓冲数值联合53/53、tail15/15，未引入AR2。原入口54/54、111步法对照相同、65骨28动作、70静态文件不变，实际960×540 Web 受信触摸四连/取消/零残移，控制时间戳非帧率。
+- 出生坡地空连仍10/12：0°末击高差4.779m>2.2m原限制、−90°首击固定方形障碍且后续高度/朝向未命中；原星庭平地四向241伤害。38步短移0.420296m，19步正常蓄力减速，原目标积分0.446114m，取消次步恢复正常，未发现吞杆；不改原物理/伤害门槛。满推四步短离地HOLD，真实敌人连追失败保留，E→Q→轻普攻第51步击败、角色满血，不替代失败记录。Android/真机FPS NOT RUN。下一短任务只制作精简可逆组合源码与实证对接，避免重复渲染和云盘资源耗尽；正式图/B25/主干/PR/旧档/挡架与0新轨不动，无APK。
+
 ## 2026-12-26 · 12:06 C03 小横屏触摸及换乘 UI（北京时间）
 
 - [3ad40a2](https://github.com/rrfdth2-sys/WindStars/commit/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e)，[README](https://github.com/rrfdth2-sys/WindStars/blob/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e/checks/cloud-c03-touch-20261226/README.md) blob `f80de2e600f7b411316e8a2e8aebe0591087401f`，[差分](https://github.com/rrfdth2-sys/WindStars/blob/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e/checks/cloud-c03-touch-20261226/touch-layout.patch) blob `738cc314c9f3a6cbe5b4c267119c87a6a33f134d` 回读。16 文件全量及干净克隆正反差分复核。真实完整 R8，原小横屏攻击中心被面板覆盖，Chromium 触摸交给禁用收板键。仅 `src/style.css` 最小调整，960×540 20 目标中心14→20，九角色控件内区19,315→25,596/25,596，攻击内区126→2,724/2,724，Q/E各0→1,517/1,517；1280×840同样20/20。回中Q右向点积1，三指攻击、摇杆、相机独立捕获，取消后漂移0m；真实触摸召车、开板、进车、落座起身、返回站台 PASS，坐/起各0m漂移。原技能54/54、65骨/28动作、70静态资源保持，95文件生产构建。额外七尺寸仅布局验证，320高度拥挤；软件启动/可选截图超时留原记录。未测收板、四向空连10/12及旧38步短移HOLD，Android/签发 NOT RUN。
