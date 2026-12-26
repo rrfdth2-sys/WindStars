@@ -1,5 +1,13 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 14:20 RX 7700S 同源 P0-55/56/57.1 实测（北京时间）
+
+- [55/56 35a9127](https://github.com/rrfdth2-sys/WindStars/blob/35a9127fc49d20e12a3ec0131fdf68fa113df111/checks/p0-local-20261224/56-r8-rx7700s-20261226/README.zh-CN.md) blob `2bcd0c5e2852028a4acfb4d073681fe328328ec1`， [57.1 8c25f74](https://github.com/rrfdth2-sys/WindStars/blob/8c25f749a6f036080ca6e9e70b6bd4a54c6aeebc/checks/p0-local-20261224/57.1-r8-rx7700s-20261226/README.zh-CN.md) blob `1c8e3cd08c5f2a3504e7fedbefb12e2dc2780b24`，实读。真实 Windows RX 7700S / Ryzen7 7735H / Edge159 ANGLE D3D11，1280×720固定1×Q1，同合成档规则/天气/时钟，各独立顺序无头上下文。测 rAF 及 CPU 提交，不是显示器呈现、GPU完成时间、EXE或Android。55/56 28窗1850间隔，57.1 18窗1112间隔。
+- 55→56轨道同车召回576步（前96帧）：重建572→255，FPS4.80→5.84，模拟187.6→151.7ms；全程16.886921m，636步632→315重建、4.87→5.83FPS。地下静止56三轮7.39/7.58/8.35，55 7.60；走6.74→7.14。地表静止5.60→4.85、预热转4.29→4.45、走4.99→4.56。静止及召车等所有上述55/56窗口Forge活动106；常规场景未证明稳态提升。
+- 57.1 地表静止5.48、冷转3.30（含尾帧全时长约2.34）、预热4.67、走4.99 FPS；地下静止7.76、冷转4.74、预热6.31、走6.75。地表静止5108 draw/5938841三角面，提交68.1ms、模拟103.3ms、Rapier41.1ms；地下164 draw/838880面，提交11.3ms、模拟107.3ms、Rapier43.3ms。活动106不代表非Forge物理已优化。
+- 57.1 真机 Q 3.38FPS、飞行3.44FPS，正常动作触发 out-of-domain-or-motion 106→7784；客车停稳/开门9.77→5.31FPS，Rapier40.8→151.0ms、draw432相同、模拟82.2→166.8ms，空车收板仍全量；矿车开合活动106。硬件性能HOLD。
+- 本机阶段预报的附加诊断：57.1同角度首次提交4796.9ms，18次 getProgramInfoLog 调用累计4369.5ms，主线程GC 9.55ms；再次同视角提交147.1ms。预报待独立诊断回执确认，不能断言全部是 shader 编译。P0-59同画质绘制提交/冷转镜诊断与P0-58正常动作物理回退并行，均独立小补丁。当前真机验证仍运行，合规源、原地图/存档、双挡架不变，新轨0m，无Android/APK。
+
 ## 2026-12-26 · 13:45 M03 双景步行往返（旧 R20 独立候选）
 
 - [a96eea1](https://github.com/rrfdth2-sys/WindStars/commit/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44)，[阶段报告](https://github.com/rrfdth2-sys/WindStars/blob/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44/checks/m03-moon-walk/RESULT.md) blob `b1f2b29a2ee7c2f476429209d4efd6a38285639a`，[M02交接](https://github.com/rrfdth2-sys/WindStars/blob/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44/checks/m03-moon-walk/M02.md) blob `86b2f55edea40372ffe0656fbb25ce2393a82cea` 实读，54文件回读一致。原银月南麓车站→银月林径牌→绕旧楼阁→镜月北岸月弦架→返回同车。三车原生219.081m / 4204步全程接地，景观ON/OFF轨迹字节同；R20统一网页真实触控累计283.172m（含触控反复修正，非路线长度），1580步行采样帧均接地，459触摸指针，回同车同座，原有星光013/014收集，七旧键同。
