@@ -1,0 +1,85 @@
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -155,4 +155,10 @@
+    position:RailVec;facing:1|-1;stationary:boolean};
+  const travel:Record<ExchangeRole,Witness>=Object.create(null);
++ // Private closed-yard trial. Retain identities only, never poses or occupancy.
++ const leaves76:{role:ExchangeRole;i:number;c:R.Collider;b:R.RigidBody;id:string}[]=[];
++ const cs76=world.colliders,bs76=world.bodies,rawC76=cs76.raw,rawB76=bs76.raw;
++ const local76=import.meta.env.VITE_WS_PRIVATE_P0_OCCUPY_76==="1"&&
++   import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++   import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"&&occupiedPassengerEastRoundTripTrial&&R.version()==="0.17.3";
+  const passengerVisual=createM02PassengerPreview(locomotive,stationaryPassengerDoorTrial);
+  group.add(passengerVisual.root);
+@@ -175,4 +181,5 @@
+       if(role==="passenger")object.mesh.visible=false;
+       if(import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION==="1"&&role==="mine"&&mineVisual){object.mesh.visible=false;mineVisual.bodyPose(H,q);}
++      if(local76)leaves76.push({role,i,c:object.c,b,id:r.vehicles[role].id+".body."+i});
+       bodies.push(b);colls.push(object.c);shells.push(object.mesh);
+    }
+@@ -208,13 +215,44 @@
+    armBounds.set(id,bounds);
+  }
+- const occupied=(id:Key)=>{
++ // The original predicate admits only vehicle tags. Check the entire mutable
++ // tag map and the three mounted leaves afresh. A different topology, open
++ // cabin, uncertain pose or unexpected body takes the normal world path.
++ function emptyStock76(){
++   if(!local76||!occupScoped||occupMode!=="1"||board||travel.passenger?.stationary!==false||
++      travel.mine?.stationary!==true||points.west.stage!=="dock"||points.east.stage!=="dock"||
++      world.colliders!==cs76||world.bodies!==bs76||cs76.raw!==rawC76||bs76.raw!==rawB76||
++      cs76.len()!==21793||bs76.len()!==1414||physical.size!==3406||leaves76.length!==3)return;
++   let count=0,foreign=false;
++   physical.forEach(tag=>{if(tag.group==="vehicle")count++;if(tag.group==="intrusion")foreign=true});
++   if(count!==3||foreign)return;
++   for(const {role,i,c,b,id} of leaves76){
++     const t=travel[role],unit=transferVehicleProfiles[role].cells[i],n=role==="mine"?1:2;
++     if(!t||t.role!==role||t.c.length!==n||t.group.length!==n||t.c[i]!==c||t.group[i]!==b||
++        !unit||physical.get(c.handle)?.id!==id||!occupFilter(c)||cs76.get(c.handle)!==c||
++        bs76.get(b.handle)!==b||!c.isValid()||!b.isValid()||c.parent()!==b||b.numColliders()!==1||
++        b.collider(0)!==c||!b.isEnabled()||!c.isEnabled()||c.isSensor()||c.contactSkin()!==0||
++        b.bodyType()!==R.RigidBodyType.KinematicPositionBased||c.shapeType()!==R.ShapeType.Cuboid||
++        c.intersectsShape!==R.Collider.prototype.intersectsShape)return;
++     const p=c.translation(),q=c.rotation(),h=c.halfExtents(),a=b.translation(),u=b.rotation();
++     if(!(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<=2048&&
++        Math.abs(q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w-1)<.00001&&
++        p.x===a.x&&p.y===a.y&&p.z===a.z&&q.x===u.x&&q.y===u.y&&q.z===u.z&&q.w===u.w&&
++        h.x===Math.fround(unit.lengthM/2)&&h.y===Math.fround((unit.topAboveRailM-unit.bottomAboveRailM)/2)&&
++        h.z===Math.fround(unit.widthM/2)))return;
++   }
++   return leaves76;
++ }
++ const occupied=(id:Key,stock?:typeof leaves76)=>{
+    const q=modes[id],found=new Set<R.Collider>();let arm=0;
+    if(occupScoped)occupStats.calls++;
+    for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const){
+      const bound=armBounds.get(id)?.[arm++];
++     // Each fine box lies inside the original padded arm envelope. Query
++     // live Rapier colliders only. Preserve QBVH tie order on a multi-hit.
++     const near=bound&&stock?stock.filter(({c})=>c.intersectsShape(bound.shape,bound.p,bound.rot)):undefined;
+      let rejected=false;
+      if(bound){
+        occupStats.broadTests++;
+-       rejected=!world.intersectionWithShape(bound.p,bound.rot,bound.shape,undefined,undefined,undefined,undefined,occupFilter);
++       rejected=near?near.length===0:!world.intersectionWithShape(bound.p,bound.rot,bound.shape,undefined,undefined,undefined,undefined,occupFilter);
+        if(rejected){occupStats.broadRejects++;if(occupMode==="1")continue;}
+      }
+@@ -222,5 +260,7 @@
+      for(let s=0;s<5.01;s+=.22){
+        const f=railFrame(l.at(o+s));
+-       const seen=world.intersectionWithShape(f.p.clone().addScaledVector(f.u,.70),f.q,new R.Cuboid(.23,.9,1.38),
++       const p=f.p.clone().addScaledVector(f.u,.70),shape=new R.Cuboid(.23,.9,1.38);
++       const hits=near?.filter(({c})=>c.intersectsShape(shape,p,f.q));
++       const seen=hits&&hits.length<2?hits[0]?.c:world.intersectionWithShape(p,f.q,shape,
+          undefined,undefined,undefined,undefined,occupFilter);
+        if(occupScoped)occupStats.fineTests++;
+@@ -245,6 +285,7 @@
+    check(Number.isFinite(h)&&h>0&&h<=1/30,"native fixed tick");
+    const any=travel.mine?.c[0]??travel.passenger?.c[0];check(any,"vehicles are not mounted");
++   const stock=emptyStock76();
+    for(const id of keys){
+-     const blocks=occupied(id);
++     const blocks=occupied(id,stock);
+      points[id]!.update(h,{s:0,v:0,arm:"brake",body:blocks[0]??any});
+    }
