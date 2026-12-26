@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 14:49 R8-61 区域渲染/物理联合完整试玩（北京时间）
+
+- [0c3ab0e](https://github.com/rrfdth2-sys/WindStars/commit/0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78) [README](https://github.com/rrfdth2-sys/WindStars/blob/0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78/checks/p0-local-20261224/61-r8/README.zh-CN.md) blob `9ebbc7d8044ac1217a55f516b7ff11045a3bfa20` 实读，两提交20文件回读。完整 R8-57.1 + 58.1 + 59 主补丁，两个应用顺序、单独逆向同，847源SHA256 `7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21`，31开关含VITE_WS_PRIVATE_P0_FORGE_58和VITE_WS_PRIVATE_P0_TERRAIN59，暖预热OFF、不含60。生产Web 98项28,047,213B，70固定资源同，清单 `8f3adf48df6422f40712a63c67a6c534116b2094d343194d0ff261708391c78e`。
+- 同包原生独立Q 99步位移2.831909m，36步7784→1181，40步4670非Forge求解休眠，12次索引更新；站外自然行走14.282928m后召车/紧停766步、活动106、八旧键不改；27步半径异常恢复全量7784，保原保护。软件Chromium真实高画质Web草原出生5324→4685draw，主相机Forge 328→14，实际Q 114步20次采样2.8334m、继而飞60步12.624m/升9.883m，零全量和求解绕过，飞后活动106。
+- 61生产冻结1280×720Q1三机位，右转14647→4869、结构3372→2631、地下394→264draw；三主画面/阴影像素一致，水反射2像素差最大1级，496省略无样本/地下109有样本保留。真实Web非硬件FPS；客车开门全量保护、首次转镜慢仍HOLD。
+- 独立私有 ZIP 121项17,788,888B SHA256 `8f8d080a34fe7556e3e644f89116e278ea5cd2f1bff10ceb8e8235e875a9e1f9` 回读一致，已向用户交付，独立R8-61资料目录。保持正式地图、原G/B25/main/develop/PR1–6、5.8m NO-GO双挡架，封闭Forge不新授权，新轨0m，无APK。RX7700S同机代表性新版本硬件实测已开始，额度39%，60非Forge继续，未混入此版。
+
 ## 2026-12-26 · 14:33 P0-59 区域绘制批次实现及40%重点模式（北京时间）
 
 - [a696c134](https://github.com/rrfdth2-sys/WindStars/commit/a696c13482f9069cfb4bbad714652dc2635f2aa7)，[README](https://github.com/rrfdth2-sys/WindStars/blob/a696c13482f9069cfb4bbad714652dc2635f2aa7/checks/p0-local-20261224/59-r8-terrain/README.zh-CN.md) blob `2eff4e0dc9e2fa3d9e33a0a03957fed26c5c5a77`，[WARM](https://github.com/rrfdth2-sys/WindStars/blob/a696c13482f9069cfb4bbad714652dc2635f2aa7/checks/p0-local-20261224/59-r8-terrain/WARM.zh-CN.md) blob `0a4b0496f16d7468ce8c5e2b02b36942b809d505` 实读，三阶段19文件回读。原57.1同场景SwiftShader WebGL2 Q1同帧7机位：静止5160→4518(-12.44%)、右转14697→4892(-66.71%)、结构3385→2644(-21.89%)、左转1655→1360、岸边3833→3436、开口2126→1991、地下394→264(-32.99%) draw。右转固定回返结构主4857→111、反射4918→111；保原S43活动道岔和阴影163draw/519081三角面。
