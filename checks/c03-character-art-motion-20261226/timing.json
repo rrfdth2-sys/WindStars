@@ -1,0 +1,826 @@
+{
+  "r20Sources": {
+    "src/animation/actions.ts": "41f261e1f8a81a8c13954a13eb2309292e516f67218df0ff1458c1a4537bcfb9",
+    "src/animation/powerGrip.ts": "afde298ecb5fda1fa5a66f2ad36cf7e8c9bcb9368b3ef01352c9d0e8a80bddf8",
+    "src/animation/beats.ts": "1c4a1fa4449c0983eebe823f9820ec689fd2884be8616b897f5961675b1f8b76",
+    "src/effects.ts": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3"
+  },
+  "candidateSources": {
+    "src/animation/actions.ts": "2afa9744c757118629ea75e375c62fa5b388f4d780f92ba6ecceac675f2bf9af",
+    "src/animation/powerGrip.ts": "f51fe74cbed91f419de53cd443f3cd1074a371929b52d47ba53c95b911e0d974",
+    "src/animation/beats.ts": "05dc17a863800a599e9aef17fcddda8f50c510cffe5825df1267dd02fb5f1fbf",
+    "src/effects.ts": "d82552ae6184c50bc41a0fbcbd265517a92e7ca91cafce7fd3d943ef18e32c7d",
+    "src/animation/c03Grounded.ts": "a17931fdb6737afc68e20c8b80eb52065c33ebfd4ac6473cf305cc4f810e271a"
+  },
+  "unchanged": {
+    "src/main.ts": "50f540b2ee807ba01c4ac9196331249bd4ed1c4ea9e2a303b71eff478aa9369e",
+    "src/game.ts": "f50fb55b542e759d199c0ceb7bdd3d1963b319f2bc7044c2a95b95909cb95620",
+    "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+    "src/physics.ts": "1313048643201182d9836c9fd8c5b60f2e42671f3359b8002e8d6a676e4cae72",
+    "src/animation/swordSteps.ts": "7a76208685feb0bc29b8cc23613da19363cbcd7352df2d9901d099b523809407",
+    "src/animation/ground.ts": "b2038073a58189ede05c7c7c7809cb642cb0457e3690ec284aae57e23cf70bc8",
+    "src/animation/motion.ts": "3a16103361afcf4b72e43b4e36fc6e6fb8a2c5b5ecb127bd1cd3b1c82360d138"
+  },
+  "allChangedSourcePaths": [
+    "src/animation/actions.ts",
+    "src/animation/beats.ts",
+    "src/animation/c03Grounded.ts",
+    "src/animation/powerGrip.ts",
+    "src/effects.ts"
+  ],
+  "build": {
+    "beforeJsAndGzipBytes": [
+      3677949,
+      1325804
+    ],
+    "afterJsAndGzipBytes": [
+      3679118,
+      1326450
+    ]
+  },
+  "timing": [
+    {
+      "from": 1,
+      "oldFirstTick": 7,
+      "newFirstTick": 5,
+      "link": 0.333,
+      "extraMs": 33.333333,
+      "oldBuffer": 0.225,
+      "newBuffer": 0.259
+    },
+    {
+      "from": 2,
+      "oldFirstTick": 10,
+      "newFirstTick": 7,
+      "link": 0.367,
+      "extraMs": 50,
+      "oldBuffer": 0.233,
+      "newBuffer": 0.2668
+    },
+    {
+      "from": 3,
+      "oldFirstTick": 12,
+      "newFirstTick": 10,
+      "link": 0.417,
+      "extraMs": 33.333333,
+      "oldBuffer": 0.245,
+      "newBuffer": 0.2668
+    }
+  ],
+  "armLengths": {
+    "source": {
+      "checks": 4732,
+      "maxLocalDeltaMm": 0
+    },
+    "candidate": {
+      "checks": 4732,
+      "maxLocalDeltaMm": 0
+    }
+  },
+  "touch": [
+    {
+      "name": "original",
+      "input": [
+        0,
+        23,
+        48,
+        75
+      ],
+      "before": [
+        14,
+        37,
+        64,
+        101
+      ],
+      "after": [
+        14,
+        37,
+        64,
+        101
+      ],
+      "damage": [
+        19,
+        24,
+        29,
+        34
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "earliest chain",
+      "input": [
+        0,
+        6,
+        28,
+        54
+      ],
+      "before": [
+        14,
+        42,
+        70
+      ],
+      "after": [
+        14,
+        34,
+        59,
+        95
+      ],
+      "damage": [
+        19,
+        24,
+        29,
+        34
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "before first",
+      "input": [
+        0,
+        5
+      ],
+      "before": [
+        14
+      ],
+      "after": [
+        14
+      ],
+      "damage": [
+        19
+      ],
+      "queueOnRelease": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "at first",
+      "input": [
+        0,
+        6
+      ],
+      "before": [
+        14
+      ],
+      "after": [
+        14,
+        34
+      ],
+      "damage": [
+        19,
+        24
+      ],
+      "queueOnRelease": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "before second",
+      "input": [
+        0,
+        23,
+        30
+      ],
+      "before": [
+        14,
+        37
+      ],
+      "after": [
+        14,
+        37
+      ],
+      "damage": [
+        19,
+        24
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "at second",
+      "input": [
+        0,
+        23,
+        31
+      ],
+      "before": [
+        14,
+        37
+      ],
+      "after": [
+        14,
+        37,
+        62
+      ],
+      "damage": [
+        19,
+        24,
+        29
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "before third",
+      "input": [
+        0,
+        23,
+        48,
+        58
+      ],
+      "before": [
+        14,
+        37,
+        64
+      ],
+      "after": [
+        14,
+        37,
+        64
+      ],
+      "damage": [
+        19,
+        24,
+        29
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "at third",
+      "input": [
+        0,
+        23,
+        48,
+        59
+      ],
+      "before": [
+        14,
+        37,
+        64
+      ],
+      "after": [
+        14,
+        37,
+        64,
+        100
+      ],
+      "damage": [
+        19,
+        24,
+        29,
+        34
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "repeated releases",
+      "input": [
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        28,
+        28,
+        28,
+        54,
+        54,
+        54
+      ],
+      "before": [
+        14,
+        42,
+        70
+      ],
+      "after": [
+        14,
+        34,
+        59,
+        95
+      ],
+      "damage": [
+        19,
+        24,
+        29,
+        34
+      ],
+      "queueOnRelease": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "display": {
+    "method": "60 Hz Adventure. Skip poses at lower rates. For 120 Hz sample each simulation tick twice. No hardware FPS claim.",
+    "before": [
+      {
+        "hz": 60,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.75588,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.25663,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstTrail": [
+          6,
+          29,
+          56,
+          93
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 30,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.75971,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.23153,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          38,
+          64,
+          102
+        ],
+        "firstTrail": [
+          8,
+          30,
+          58,
+          94
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 20,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.66261,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.25663,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          15,
+          39,
+          66,
+          102
+        ],
+        "firstTrail": [
+          9,
+          33,
+          60,
+          96
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 15,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.78652,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.23153,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          16,
+          40,
+          64,
+          104
+        ],
+        "firstTrail": [
+          12,
+          32,
+          60,
+          96
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 10,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.59887,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.1287,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          18,
+          42,
+          66,
+          102
+        ],
+        "firstTrail": [
+          12,
+          36,
+          66,
+          102
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 120,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.7542,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.25663,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstTrail": [
+          5,
+          28,
+          55,
+          92
+        ],
+        "lightAtFirstRender": [
+          0.96,
+          0.96,
+          0.96,
+          0.96
+        ],
+        "sheathed": true
+      }
+    ],
+    "after": [
+      {
+        "hz": 60,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.77287,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.26917,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstTrail": [
+          10,
+          32,
+          60,
+          94
+        ],
+        "lightAtFirstRender": [
+          1.08998,
+          1.10998,
+          1.14,
+          1.17999
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 30,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.77711,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.26917,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          38,
+          64,
+          102
+        ],
+        "firstTrail": [
+          12,
+          34,
+          62,
+          96
+        ],
+        "lightAtFirstRender": [
+          1.08998,
+          1.07613,
+          1.14,
+          1.13952
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 20,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.68145,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.24725,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          15,
+          39,
+          66,
+          102
+        ],
+        "firstTrail": [
+          12,
+          36,
+          63,
+          96
+        ],
+        "lightAtFirstRender": [
+          1.09,
+          1.11,
+          1.14,
+          1.18
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 15,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.80538,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.18335,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          16,
+          40,
+          64,
+          104
+        ],
+        "firstTrail": [
+          16,
+          36,
+          64,
+          100
+        ],
+        "lightAtFirstRender": [
+          1.09,
+          1.11,
+          1.14,
+          1.18
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 10,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.61771,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.18335,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          18,
+          42,
+          66,
+          102
+        ],
+        "firstTrail": [
+          18,
+          42,
+          66,
+          102
+        ],
+        "lightAtFirstRender": [
+          1.09,
+          1.11,
+          1.14,
+          1.18
+        ],
+        "sheathed": true
+      },
+      {
+        "hz": 120,
+        "maxWrist": 0.6954,
+        "maxKnee": 1.7722,
+        "maxGripMm": 0,
+        "maxSupportMm": 0.26917,
+        "impact": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstRenderedAfter": [
+          14,
+          37,
+          64,
+          101
+        ],
+        "firstTrail": [
+          9,
+          31,
+          59,
+          93
+        ],
+        "lightAtFirstRender": [
+          1.08998,
+          1.10998,
+          1.14,
+          1.17999
+        ],
+        "sheathed": true
+      }
+    ]
+  },
+  "metric": "RMS of vector second differences of sword tip in metres per sample squared. 60 Hz, same fixed taps. Excludes partial draw and idle.",
+  "smoothness": [
+    {
+      "frames": [
+        10,
+        116
+      ],
+      "from": 0.146134,
+      "to": 0.123116,
+      "reductionPercent": 15.751297
+    },
+    {
+      "frames": [
+        10,
+        20
+      ],
+      "from": 0.244226,
+      "to": 0.216556,
+      "reductionPercent": 11.32967
+    },
+    {
+      "frames": [
+        21,
+        27
+      ],
+      "from": 0.049513,
+      "to": 0.048736,
+      "reductionPercent": 1.569285
+    },
+    {
+      "frames": [
+        28,
+        42
+      ],
+      "from": 0.124069,
+      "to": 0.118935,
+      "reductionPercent": 4.13802
+    },
+    {
+      "frames": [
+        44,
+        52
+      ],
+      "from": 0.138879,
+      "to": 0.099424,
+      "reductionPercent": 28.409623
+    },
+    {
+      "frames": [
+        54,
+        70
+      ],
+      "from": 0.169296,
+      "to": 0.148048,
+      "reductionPercent": 12.550799
+    },
+    {
+      "frames": [
+        71,
+        79
+      ],
+      "from": 0.067613,
+      "to": 0.054219,
+      "reductionPercent": 19.8098
+    },
+    {
+      "frames": [
+        80,
+        101
+      ],
+      "from": 0.154497,
+      "to": 0.117286,
+      "reductionPercent": 24.085257
+    },
+    {
+      "frames": [
+        102,
+        116
+      ],
+      "from": 0.087461,
+      "to": 0.063109,
+      "reductionPercent": 27.843267
+    }
+  ]
+}

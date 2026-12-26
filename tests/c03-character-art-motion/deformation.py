@@ -9,7 +9,10 @@ import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
 
-before, after, output=map(Path,sys.argv[sys.argv.index("--")+1:])
+args=sys.argv[sys.argv.index("--")+1:]
+before, after, output=map(Path,args[:3])
+assert args[3:] in ([],["--full"])
+full = args[3:]==["--full"]
 n=91612
 def load(dir):
     info=json.loads((dir/"capture.json").read_text())
@@ -74,6 +77,7 @@ def normals(v):
     return np.cross(y-x,z-x)
 
 frames=[0,5,9,12,14,18,23,27,33,37,39,48,54,60,62,64,69,75,80,86,90,96,99,101,106,116,132,155]
+if full: frames=list(range(156))
 rows=[]
 for k in frames:
     reference=pose(ap,am[k])

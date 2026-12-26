@@ -134,7 +134,18 @@ if (mode === 'art') {
     assert(skin.after[k].sum <= skin.before[k].sum, k)
   }
 } else {
-  assert(candidate.maxAbsoluteTipLateralM < 0.12)
+  // Same facing, fixed target, same stationary R20 court. Do not use this
+  // centring test as a gameplay collision rule or apply it at sparse poses.
+  assert(candidate.maxAbsoluteTipLateralM < 0.01)
+  assert(candidate.stats.every((x) => x.bladeTipM[2] < -1.65))
+  assert(candidate.stats.every((x, i) => Math.abs(x.bladeTipM[0]) < Math.abs(base.stats[i].bladeTipM[0])))
+  assert.equal(skin.sampledFrames, 156)
+  assert(skin.after.armsCuffsHands.frames < skin.before.armsCuffsHands.frames)
+  assert(skin.after.armsCuffsHands.sum < skin.before.armsCuffsHands.sum)
+  for (const k of ['torsoHemLegs', 'bowTies', 'bladeAndScabbard', 'tail', 'ribbons']) {
+    assert.equal(skin.after[k].frames, 0, k)
+  }
+  assert(base.stats[0].drawAtTrail < 1 && candidate.stats[0].visibleTrail === 10)
   assert(candidate.stats.every((x) => x.drawAtTrail === 1 && x.alphaAtHit > 1))
   assert(candidate.peakCalls <= base.peakCalls)
   assert(candidate.peakTriangles <= base.peakTriangles)

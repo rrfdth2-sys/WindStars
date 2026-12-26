@@ -21,6 +21,8 @@ function store(name, bytes) {
 await withBrowser(
   async (page, context, url, browser) => {
     data.browser = browser.version()
+    // Software WebGL under shared load can take minutes to finish a readback.
+    page.setDefaultTimeout(360000)
     await manual(page)
     await page.addInitScript(() => {
       let seed = 7093
@@ -186,7 +188,7 @@ await withBrowser(
         },
         { n, draw },
       )
-    const photo = async (name) => store(name, await page.screenshot({ timeout: 90000 }))
+    const photo = async (name) => store(name, await page.screenshot({ timeout: 360000 }))
     const tap = async (id) => page.locator('#' + id).tap()
     await tap('home')
     data.idle = (await advance(36, true)).at(-1)
@@ -246,15 +248,21 @@ await withBrowser(
     // Use the original touch orbit control and current game camera.
     const cdp = await page.context().newCDPSession(page)
     data.orbit = {}
-    for (const [name, px] of [
+    for (const [name, target] of [
       ['front', 628],
-      ['quarter', -157],
-      ['side', -157],
-      ['rear', -157],
+      ['quarter', 471],
+      ['side', 314],
+      ['rear', 157],
     ]) {
-      await tap('home')
-      await advance(26)
-      const start = px > 0 ? 100 : 450
+      // KeyT is the court's reset action. Check the observed angle before
+      // dragging because a prior touch click can be coalesced by the browser.
+      await page.keyboard.press('KeyT')
+      const startPose = (await advance(26)).at(-1)
+      const azimuth = (point, player) => Math.atan2(point[0] - player[0], point[2] - player[2])
+      const from = azimuth(startPose.camera, startPose.player)
+      assert(Math.abs(from) < 1e-6, 'court did not reset to rear view')
+      const px = Math.round(target + from / 0.005)
+      const start = 100
       for (const [type, x] of [
         ['touchStart', start],
         ['touchMove', start + px],
@@ -262,6 +270,10 @@ await withBrowser(
       ])
         await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y: 100 }] : [] })
       data.orbit[name] = (await advance(10, true)).at(-1).camera
+      assert(
+        Math.abs(azimuth(data.orbit[name], startPose.player) + target * 0.005) < 1e-6,
+        'wrong orbit angle',
+      )
       await photo('court-' + name)
     }
     console.log(data.start, data.study, data.hits, data.label)

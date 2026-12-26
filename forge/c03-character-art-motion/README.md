@@ -37,3 +37,74 @@ node "$T/compare.mjs" "$OUT/base" "$OUT/art" "$OUT/deformation.json" art
 - 仅重写位置、法线和颜色三个 meshopt 视图。其他压缩流按字节复制。无新贴图、材质、透明层、着色器、运行时动画循环或动力学。
 
 [核验记录与剩余限制](../../checks/c03-character-art-motion-20261226/README.md)
+
+## B · 单手剑四连击
+
+动作和造型可以分别应用。动作基于 [四连击数据](four-cuts.json) 和 [离线生成器](motion.mjs)。传入四个 R20 原始文本的文件名到文本映射，`compose(input, recipe)` 返回 5 个路径及其文本。也可使用命令行。生成器锁定原件的 SHA-256，拒绝混用另一个版本、重叠关键帧或覆盖输出目录。测试使用 Node.js 24.24.0。
+
+```sh
+# SRC 是只读的 R20 工程，QA 须是它的独立副本，OUT 为私有工作目录
+node "$F/motion.mjs" "$SRC" "$OUT/motion"
+# 可选第三个参数为自定义四击 JSON 的路径
+```
+
+在 **QA 独立副本** 里采用生成的目录结构。合并 `$OUT/motion/src/` 中的文件到 `$QA/src/`。同时测试造型时使用上文生成的 `silver.glb`。重新生成另一套配方时换空的输出路径。原工程、原 GLB、私有工程文件和测试截图均不要加入仓库。
+
+| 生成位置 | 调整范围 |
+|---|---|
+| `src/animation/actions.ts` | 仅修改 slash1 至 slash4 的 19 个身体关键帧。前两击增加左臂向外的平滑弧线，避开背发。 |
+| `src/animation/powerGrip.ts` | 第三和第四击的 11 个双手握持关键帧。相邻同向斜率取调和平均，转向和端点切线归零。离线计算切线。 |
+| `src/animation/beats.ts` | 仅修改前三击现有的 buffer 字段。保留连击衔接、闪避、接触、持续时间和末击退出。 |
+| `src/effects.ts` | 复用原剑光网格。首击出鞘后再起光，已有剑光随接触时机变亮并衰减。 |
+| `src/animation/c03Grounded.ts` | 提供无状态的剑光强度函数与连击时间查询。无新的按键处理、队列或时钟。 |
+
+- `body` 的第一个数是原帧时间，第二个数组是新的关键帧。长度用米，角度用弧度，时间用秒。第三、四击的 `grip` 记录相对双肩中心的手掌位置和剑轴角。
+- `freeArm` 依次为额外外展角、首击抬臂开始和用时、首击单独结束时的回落开始和用时、次击回落开始和用时。首击接到第二击时两段在最大外展处延续。三、四击保持原有双手支撑机制。
+- `bladeLight(name, age, dt)` 根据当前招式年龄返回现有轨迹的权重。低频渲染跨越接触点时补一次亮度峰值。权重会参与着色器计算，并非最终屏幕透明度。
+- `nextTapWindow(name, age, pending)` 返回 `open, link, contact, remaining, canBuffer` 或 `null`。它只描述固定 60 Hz 下前三击的可预输入时间。HUD 或工坊可以读取，不能替代实际队列、角色状态和输入归属判断。原控制器的短按与可排队的蓄力松手共用该段窗口。未改蓄力档位和按住时间。
+- 回退动作时从同一 R20 备份恢复上述 4 个原文件，移除这次生成的 `c03Grounded.ts`。回退发型只需替换 GLB。请勿将候选整文件直接覆盖其他 C03 分支，整合时按对应差异合并。
+
+### 重放 B 阶段检查
+
+先用每个工程自己的 TypeScript 和 Vite 做生产构建。在每份测试工程的根目录执行 `node node_modules/typescript/bin/tsc --noEmit`、`VITE_C03_COURT=1 node node_modules/vite/bin/vite.js build --base=./` 和 `node tools/offline.mjs`。不要触发资产再生成的生命周期脚本。下面的相对测试路径从本分支根目录解析，SRC、QA 与 OUT 建议使用绝对路径。需要测试主机安装的 Chromium、Blender 和本地依赖。
+
+```sh
+node "$T/recipe.mjs" "$SRC" "$QA" "$OUT/reproduction" > "$OUT/recipe.json"
+node "$T/cadence.mjs" "$SRC" "$OUT/base-cadence.json"
+node "$T/cadence.mjs" "$QA" "$OUT/crest-cadence.json"
+node "$T/touch.mjs" "$SRC" "$OUT/base-touch.json"
+node "$T/touch.mjs" "$QA" "$OUT/crest-touch.json"
+node "$T/verify.mjs" "$SRC" "$QA" "$OUT" crest > "$OUT/crest-summary.json"
+node "$T/production.mjs" "$SRC" "$OUT/prod-base"
+node "$T/production.mjs" "$QA" "$OUT/prod-crest"
+node "$T/film.mjs" "$SRC" "$OUT/film-base"
+node "$T/film.mjs" "$QA" "$OUT/film-crest" "$OUT/film-base/film.json"
+# 若已生成 A 阶段 base 数据，可复用同一批次。每个目标几何文件只创建一次
+node "$T/web.mjs" "$SRC" "$OUT/base"
+node "$T/skin.mjs" "$SRC/public/liora.glb" "$OUT/base"
+node "$T/web.mjs" "$QA" "$OUT/crest"
+node "$T/skin.mjs" "$QA/public/liora.glb" "$OUT/crest"
+blender -b --factory-startup --python-exit-code 4 -P "$T/deformation.py" -- "$OUT/base" "$OUT/crest" "$OUT/skin-crest.json" --full
+node "$T/compare.mjs" "$OUT/base" "$OUT/crest" "$OUT/skin-crest.json" motion > "$OUT/crest-court.json"
+```
+
+完成原项目回归后，可用下列步骤把结果整理成不含原件的 JSON。它会核验两份生产构建的在线与离线触屏截图摘要、310 张画布帧、真实骨骼轨迹、相交姿态和原始测试文件的一致性。检查时保留所有原始日志在私有目录。
+
+```sh
+TABS="$(pwd)/$T"
+(
+  set -e
+  cd "$QA"
+  node node_modules/typescript/bin/tsc --noEmit > "$OUT/crest-tsc.log" 2>&1
+  VITE_C03_COURT=1 node node_modules/vite/bin/vite.js build --base=./ > "$OUT/crest-vite.log" 2>&1
+  node tools/offline.mjs
+  node "$TABS/rig-suite.mjs" > "$OUT/crest-rig.log" 2>&1
+  for suite in c06 c03-drive c03-obstacles c03-court c03-court-charge c03-orbit
+  do
+    CHAIN=1 VITE_C03_COURT=1 node "tests/$suite.mjs" > "$OUT/crest-$suite.log" 2>&1
+  done
+  unset VITE_C03_COURT
+  VITE_WS_M02_WORLD=1 OUT="$OUT/rail-crest" node tests/c03-handoff.mjs > "$OUT/rail-crest.log" 2>&1
+)
+node "$T/qualification.mjs" "$SRC" "$QA" "$OUT" crest > "$OUT/qualification.json"
+```
