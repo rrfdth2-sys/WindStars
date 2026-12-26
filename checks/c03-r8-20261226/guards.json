@@ -1,0 +1,73 @@
+{
+  "verified": [
+    {
+      "profile": "R8-clean",
+      "host": {
+        "files": 829,
+        "bytes": 9391227,
+        "sha256": "dce6d04efeb67f69e82a904c8bbcd46c7d5d340e8b5270a83a20635a99687906"
+      },
+      "unchanged": 825,
+      "compared": "in-memory overlay",
+      "effects": {
+        "prior": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+        "R20": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+        "C03B": "d82552ae6184c50bc41a0fbcbd265517a92e7ca91cafce7fd3d943ef18e32c7d",
+        "both": "75da6d123f4e36234fdb2cdf0ed76f73bc8822e3e455f79b7dcf961c934129c9",
+        "existingSkillsRetained": false,
+        "exactReversibleHunks": 3,
+        "appliedToMain": false
+      }
+    },
+    {
+      "profile": "R8-c8c6189",
+      "host": {
+        "files": 829,
+        "bytes": 9397078,
+        "sha256": "0ec8935293a380b551ed2b8566168a1c0eaa0015f5a42e966d361f7227557a86"
+      },
+      "unchanged": 825,
+      "compared": "full tree + web",
+      "effects": {
+        "prior": "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15",
+        "R20": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+        "C03B": "d82552ae6184c50bc41a0fbcbd265517a92e7ca91cafce7fd3d943ef18e32c7d",
+        "both": "75da6d123f4e36234fdb2cdf0ed76f73bc8822e3e455f79b7dcf961c934129c9",
+        "existingSkillsRetained": true,
+        "exactReversibleHunks": 3,
+        "appliedToMain": false
+      }
+    },
+    {
+      "profile": "R8-P0-54",
+      "host": {
+        "files": 840,
+        "bytes": 9483490,
+        "sha256": "a5e44d8825eabf705a93d915061b69d9f5a800e0a4ca84a577bd43b62c875f7e"
+      },
+      "unchanged": 836,
+      "compared": "full tree + web",
+      "effects": {
+        "prior": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+        "R20": "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+        "C03B": "d82552ae6184c50bc41a0fbcbd265517a92e7ca91cafce7fd3d943ef18e32c7d",
+        "both": "75da6d123f4e36234fdb2cdf0ed76f73bc8822e3e455f79b7dcf961c934129c9",
+        "existingSkillsRetained": false,
+        "exactReversibleHunks": 3,
+        "appliedToMain": false
+      }
+    }
+  ],
+  "rejected": [
+    "existing output",
+    "nested output",
+    "second application",
+    "already baked donor",
+    "shifted src/effects.ts",
+    "shifted src/game.ts",
+    "shifted src/main.ts",
+    "shifted src/controls.ts",
+    "shifted src/physics.ts",
+    "shifted src/animation/beats.ts"
+  ]
+}
