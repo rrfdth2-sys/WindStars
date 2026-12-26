@@ -1,0 +1,190 @@
+{
+ "note": "Isolate V8 events in ticks 31-300. Cost and plan times in ms. Proxy = end used heap minus start plus net bytes reclaimed across GC events. All JS and observer allocations included. Excludes native memory. No heap leak or FPS inference.",
+ "individual": {
+  "A1": {
+   "plan": {
+    "plans": 106,
+    "p50": 4.694,
+    "p95": 8.547,
+    "mean": 5.336,
+    "sum": 565.662,
+    "perStep": 2.095
+   },
+   "events": 40,
+   "counts": {
+    "Scavenge": 38,
+    "IncrementalMarking": 1,
+    "MarkSweepCompact": 1
+   },
+   "cost": 127.167,
+   "maxCost": 27.58,
+   "startMiB": 254.69,
+   "endMiB": 287.58,
+   "maxObservedMiB": 332.38,
+   "allocationProxyMiB": 2536.81
+  },
+  "B1": {
+   "plan": {
+    "plans": 106,
+    "p50": 2.868,
+    "p95": 5.366,
+    "mean": 3.315,
+    "sum": 351.381,
+    "perStep": 1.301
+   },
+   "events": 34,
+   "counts": {
+    "Scavenge": 32,
+    "IncrementalMarking": 1,
+    "MarkSweepCompact": 1
+   },
+   "cost": 64.719,
+   "maxCost": 7.003,
+   "startMiB": 220.25,
+   "endMiB": 284.78,
+   "maxObservedMiB": 332.8,
+   "allocationProxyMiB": 2196.95
+  },
+  "B2": {
+   "plan": {
+    "plans": 106,
+    "p50": 2.688,
+    "p95": 5.098,
+    "mean": 3.151,
+    "sum": 334.011,
+    "perStep": 1.237
+   },
+   "events": 34,
+   "counts": {
+    "Scavenge": 32,
+    "IncrementalMarking": 1,
+    "MarkSweepCompact": 1
+   },
+   "cost": 61.125,
+   "maxCost": 5.752,
+   "startMiB": 222.07,
+   "endMiB": 313.94,
+   "maxObservedMiB": 331.24,
+   "allocationProxyMiB": 2227.53
+  },
+  "A2": {
+   "plan": {
+    "plans": 106,
+    "p50": 4.617,
+    "p95": 7.692,
+    "mean": 4.951,
+    "sum": 524.803,
+    "perStep": 1.944
+   },
+   "events": 40,
+   "counts": {
+    "Scavenge": 38,
+    "IncrementalMarking": 1,
+    "MarkSweepCompact": 1
+   },
+   "cost": 62.597,
+   "maxCost": 5.748,
+   "startMiB": 252.55,
+   "endMiB": 277.9,
+   "maxObservedMiB": 333.47,
+   "allocationProxyMiB": 2527.25
+  }
+ },
+ "pooled": {
+  "A": {
+   "plans": {
+    "grass": {
+     "plans": 212,
+     "p50": 4.694,
+     "p95": 7.726,
+     "mean": 5.144,
+     "sum": 1090.465,
+     "perStep": 2.019
+    },
+    "stand": {
+     "plans": 44,
+     "p50": 4.255,
+     "p95": 6.919,
+     "mean": 4.807,
+     "sum": 211.489,
+     "perStep": 1.356
+    },
+    "Q": {
+     "plans": 42,
+     "p50": 5.449,
+     "p95": 7.692,
+     "mean": 5.653,
+     "sum": 237.441,
+     "perStep": 2.473
+    },
+    "walk": {
+     "plans": 26,
+     "p50": 4.456,
+     "p95": 9.99,
+     "mean": 5.31,
+     "sum": 138.067,
+     "perStep": 2.301
+    },
+    "flight": {
+     "plans": 52,
+     "p50": 3.643,
+     "p95": 6.453,
+     "mean": 4.281,
+     "sum": 222.626,
+     "perStep": 3.71
+    }
+   },
+   "avgProxyMiB": 2532.03,
+   "avgEvents": 40,
+   "avgCostMs": 94.882
+  },
+  "B": {
+   "plans": {
+    "grass": {
+     "plans": 212,
+     "p50": 2.815,
+     "p95": 5.357,
+     "mean": 3.233,
+     "sum": 685.392,
+     "perStep": 1.269
+    },
+    "stand": {
+     "plans": 44,
+     "p50": 2.414,
+     "p95": 3.201,
+     "mean": 2.538,
+     "sum": 111.694,
+     "perStep": 0.716
+    },
+    "Q": {
+     "plans": 42,
+     "p50": 3.548,
+     "p95": 6.571,
+     "mean": 4.132,
+     "sum": 173.56,
+     "perStep": 1.808
+    },
+    "walk": {
+     "plans": 26,
+     "p50": 2.824,
+     "p95": 5.357,
+     "mean": 3.727,
+     "sum": 96.899,
+     "perStep": 1.615
+    },
+    "flight": {
+     "plans": 52,
+     "p50": 2.646,
+     "p95": 4.818,
+     "mean": 2.954,
+     "sum": 153.584,
+     "perStep": 2.56
+    }
+   },
+   "avgProxyMiB": 2212.24,
+   "avgEvents": 34,
+   "avgCostMs": 62.922
+  }
+ },
+ "diff": 0.75
+}
