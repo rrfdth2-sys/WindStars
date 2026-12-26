@@ -1,0 +1,176 @@
+{
+ "native": {
+  "A-switch": {
+   "steps": 127,
+   "trace": "a2cbc7755516007d55d029218b41789c9dfb5b4780c21e253a32fb2112e19f39",
+   "dock": null,
+   "bypass": 0,
+   "fullIndexes": 105,
+   "testSHA256": "e22fb78ba2b8b4e83471306b4f13a82203c8066dfc23becae1b6956bef1db771",
+   "fallback": null
+  },
+  "B-switch": {
+   "steps": 129,
+   "trace": "56203f29431e66a9c48d3f678c7fc4ce67641bfe204eed2cdf30d71177a92a34",
+   "dock": {
+    "initial": 1182,
+    "reused": 106714,
+    "revoked": 427,
+    "expanded": 800,
+    "confirmed": 800,
+    "remaining": 755,
+    "leaves": 755
+   },
+   "bypass": 2,
+   "fullIndexes": 109,
+   "testSHA256": "e3f8b43cd86e7d5a7a03e7d18cd97236d255f1112ea5b778b5ec6fb8a94410b4",
+   "fallback": {
+    "tick": 128,
+    "active": 7784,
+    "why": "s43-leaf-edit:coSetEnabled"
+   }
+  },
+  "B-wall": {
+   "steps": 137,
+   "trace": "7c1e79f38e79263f30dbb4a2429cde1707645c39d5a6a135c2ccbf7f5dcd1911",
+   "dock": {
+    "initial": 1182,
+    "reused": 161134,
+    "revoked": 0,
+    "expanded": 800,
+    "confirmed": 800,
+    "remaining": 1182,
+    "leaves": 1182
+   },
+   "bypass": 0,
+   "fullIndexes": 12,
+   "testSHA256": "fa435ad957018a98c80f9450924ed4918c67ecfebaa752e2373bfc4404f5d4dd",
+   "fallback": null
+  },
+  "B-fault": {
+   "steps": 27,
+   "trace": "4a824332272a039b6df14b66ec3097bb91dce5f026e0ed3c93baa29fe42f2d5c",
+   "dock": {
+    "initial": 1182,
+    "reused": 27568,
+    "revoked": 0,
+    "expanded": 800,
+    "confirmed": 800,
+    "remaining": 1182,
+    "leaves": 1182
+   },
+   "bypass": 3,
+   "fullIndexes": 9,
+   "testSHA256": "c716194167d0c11f8db43786df9bfb3bf26eceee989afcf433181563d549262f",
+   "fallback": {
+    "tick": 25,
+    "active": 7784,
+    "why": "shape-change:setRadius"
+   }
+  },
+  "B-brake": {
+   "steps": 766,
+   "trace": "54cb20556189077680e66cc0f7dcf4e4cf20621ed92ff5070c920edad72276e9",
+   "dock": {
+    "initial": 1182,
+    "reused": 905412,
+    "revoked": 0,
+    "expanded": 0,
+    "confirmed": 0,
+    "remaining": 1182,
+    "leaves": 1182
+   },
+   "bypass": 0,
+   "fullIndexes": 85,
+   "testSHA256": "c412fc40d5268c0d7e2879f01a4e62888c1781968c07ea53d5058447a4092c09",
+   "fallback": null
+  },
+  "off-dash": {
+   "steps": 99,
+   "trace": "d86e682bbf7a882734314f4db04ee48c78102a42c3d09cff491fd361144c2e5a",
+   "dock": null,
+   "bypass": 0,
+   "fullIndexes": 12,
+   "testSHA256": "fd2d1e5f322d2504c30a068b0b93687f981deee04038a6894c2426c02748f16b",
+   "fallback": null
+  }
+ },
+ "brake": {
+  "at": 734,
+  "speed": 0.454294467544242,
+  "atNext": 735,
+  "after": 0,
+  "advanceM": 0,
+  "held": "user-stop",
+  "door": false,
+  "rest": 0,
+  "still": 30,
+  "unchanged": 8
+ },
+ "offMatches61": true,
+ "mechanism": {
+  "sizes": [
+   330,
+   426,
+   426
+  ],
+  "selected": "east",
+  "long": [
+   [
+    99.98799133300781,
+    0.0006740064127370715,
+    0.9999982118606567,
+    -0.001754349796101451
+   ],
+   [
+    99.98799896240234,
+    0,
+    1,
+    0
+   ],
+   [
+    99.98799133300781,
+    0.0006740064127370715,
+    0.9999982118606567,
+    -0.0017543500289320946
+   ]
+  ],
+  "moves": [
+   {
+    "target": "store",
+    "steps": 50,
+    "released": true,
+    "motion": true,
+    "relocked": true
+   },
+   {
+    "target": "through",
+    "steps": 50,
+    "released": true,
+    "motion": true,
+    "relocked": true
+   }
+  ],
+  "trace": "78012ab30a71b65e8cf90284ada93db26571c5994ede75b1d1579bf558aa55f8",
+  "peakStillSpeed": 0.005662223432140959,
+  "first": {
+   "tick": 28,
+   "revoked": 1,
+   "leaves": 1181
+  },
+  "unsupported": {
+   "reason": "s43-leaf-edit:coSetEnabled",
+   "active": 7784,
+   "retained": 2
+  }
+ },
+ "candidateObstacle": {
+  "gap": 2.3800034523010254,
+  "hits": 80,
+  "clearance": 0.7227505493164103,
+  "peak": 31.376779000361704,
+  "distance": 1.6572495352593912,
+  "drift": 0.001159754032502371
+ },
+ "passengerDoor": "HOLD - not retested, no change to owner"
+}

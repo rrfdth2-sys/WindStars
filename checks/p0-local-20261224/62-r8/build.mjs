@@ -6,8 +6,9 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 process.umask(0o077);
-assert.equal(process.argv.length,6,'node build.mjs CHECKS57 WORK61 REC NEW_WORK');
-const [c57,base,rec,out]=process.argv.slice(2).map(x=>resolve(x));
+const off=process.argv[6]==='--off';
+assert.equal(process.argv.length,off?7:6,'node build.mjs CHECKS57 WORK61 REC NEW_WORK [--off]');
+const [c57,base,rec,out]=process.argv.slice(2,6).map(x=>resolve(x));
 const here=dirname(fileURLToPath(import.meta.url)),inputs=join(c57,'inputs.mjs');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 assert.equal(hash(read(inputs)),'a2430837ec2f331132e46f5c5d8099816e08228e881c7d255349cad56bbb3262');
@@ -45,9 +46,9 @@ assert.equal(b.count,a.count);assert.deepEqual(Object.keys(delta(a,b)),paths);
 apply(true);assert.deepEqual(source(src),a);apply();assert.deepEqual(source(src),b);
 assert.deepEqual(source(original),a);
 const proof=json(join(base,'source.json'));assert.equal(hash(read(join(base,'source.json'))),'b7bf32b71efd171425b7485b93a6e96fb1729dcab85f0770f286fbc885b1af7e');
-const flags={...recipe.flags,VITE_WS_PRIVATE_P0_S43_62:'1'};
-assert.equal(Object.keys(flags).length,32);
-const profile={...recipe,id:'WindStars-R8-62',baseCommit:'0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78',
+const flags=off?{...recipe.flags}:{...recipe.flags,VITE_WS_PRIVATE_P0_S43_62:'1'};
+assert.equal(Object.keys(flags).length,off?31:32);
+const profile={...recipe,id:off?'WindStars-R8-62-off':'WindStars-R8-62',baseCommit:'0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78',
  baseSource:a.sha256,baseWeb:web.manifest,patches:[{id:'62',bytes:patch.length,sha256:hash(patch),paths}],flags,
  result:{sha256:b.sha256,files:b.count}};
 save(join(out,'recipe.json'),profile);
@@ -62,7 +63,7 @@ let driver=sub(raw,'INPUTS',pathToFileURL(inputs).href);
 driver=sub(driver,'assert.equal(w.manifest.files,profile.expectedWebFiles);',
  'const newChunk=w.files.filter(f=>/^assets\\/dock-sweep-[\\w-]+\\.js$/.test(f.name));assert(newChunk.length<=1);assert.equal(w.manifest.files,profile.expectedWebFiles+newChunk.length);');
 driver=sub(driver,'assert.equal(graph.size,26);',
- 'assert.equal(graph.size,26+newChunk.length);assert(newChunk.every(f=>graph.has(f.name)));assert.equal(js.split("s43-leaf-edit:").length,2);assert(!js.includes("static60"));');
+ 'assert.equal(graph.size,26+newChunk.length);assert(newChunk.every(f=>graph.has(f.name)));assert.equal(js.split("s43-leaf-edit:").length,'+(off?1:2)+');assert(!js.includes("static60"));');
 const run=join(out,'run62.mjs');write(run,driver,{flag:'wx'});
 execFileSync(process.execPath,[run,out,rec],{cwd:out,env:baseEnv(),stdio:'inherit'});
 const w=webInventory(join(out,'web-coach')),nonJs=x=>x.files.filter(f=>!f.name.endsWith('.js')&&f.name!=='index.html');
@@ -73,6 +74,6 @@ assert.deepEqual(webInventory(join(base,'web-coach')),web);
 write(join(out,'web.manifest.json'),JSON.stringify(w.files),{flag:'wx'});
 const verified={base:profile.baseCommit,patch:profile.patches[0],flag:'VITE_WS_PRIVATE_P0_S43_62',source:changes,
   control:web.manifest,candidate:w.manifest,identicalNonScript:nonJs(w).length,identicalFixed:w.fixed.length,
-  identicalWorld:true,originalRecheckedAfterBuild:true,disabled:['P0-60','WARM59']};
+  identicalWorld:true,originalRecheckedAfterBuild:true,disabled:['P0-60','WARM59',...(off?['P0-62']:[])]};
 save(join(out,'overlay.json'),verified);
 console.log('Verified',JSON.stringify(verified.candidate));

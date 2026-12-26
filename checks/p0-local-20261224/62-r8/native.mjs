@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 process.umask(0o077);
 const [mode,lane,...paths]=process.argv.slice(2);
-assert(paths.length===8&&['A','B','off'].includes(mode)&&['grass','slope','brake','fault','switch','wall','door','dash'].includes(lane),
+assert(paths.length===8&&['A','B','off'].includes(mode)&&['grass','slope','brake','fault','switch','wall','dash'].includes(lane),
  'node native.mjs A|B|off LANE CHECKS57 NATIVE61 WORK61 WORK62 REC SEED CHECKS56 NEW_DIR');
 const [checks,native,a,b,rec,seed,c56,out]=paths.map(p=>resolve(p));
 const local=dirname(fileURLToPath(import.meta.url));
@@ -22,7 +22,7 @@ const source61='7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21
 assert.equal(s.sha256,mode==='A'?source61:'a65aaf3c1a03b7e15e2e14ac7092f2194235ae903b382141e3f19d849bbed931');
 assert.equal(w.manifest.sha256,mode==='A'?web61:'6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707');
 assert.equal(proof.source,s.sha256);assert.equal(proof.receipt,w.receipt);assert.equal(s.count,847);
-const ref=['brake','slope','door'].includes(lane)?'brake':lane==='fault'?'fault':'dash';
+const ref=lane==='brake'||lane==='slope'?'brake':lane==='fault'?'fault':'dash';
 const dir=join(native,ref),host=text(join(dir,'host.ts'));
 assert.equal(hash(host),'ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef');
 let code=text(join(dir,'yard.mjs'));
@@ -79,17 +79,6 @@ if(lane==='slope'){
   '  assert(report.slope.checked===668&&report.slope.exitRestorable);assert.equal(keysOK(),8);'
  ].join('\n')+'\n');
 }
-if(lane==='door'){
- // Only follow the original empty-call, stop and door controls. Stop before
- // boarding. The R8-61 passenger owner still takes over from the mine owner.
- edit('const lane="brake";','const lane="ride";');
- edit(part("        walk('aisle',aisle,.085);","      }\n    }\n  }\n  report.dock62="),[
-  '        assert(firstFallback&&firstFallback.why==="dock55-owner"&&p0().active===7784);',
-  '        assert.equal(keysOK(),8);assert(q().v===0&&q().fixed&&q().door);',
-  '        tick(2);assert(q().door&&q().fixed&&q().ground&&!q().hold&&q().v===0);',
-  '        mark("door-held",{unchanged:keysOK()});'
- ].join('\n')+'\n');
-}
 if(lane==='switch'||lane==='wall'){
  const extra=text(join(local,'stress.mjs'));
  edit("      name: 'pinned-r8-world',","      name: 'pinned-r8-world',\n    transform:"+extra.slice(extra.indexOf('function expose('),extra.indexOf('function exercise(')).trim()+',');
@@ -101,11 +90,11 @@ const child=spawnSync(process.execPath,[join(out,'yard.mjs'),root,web,join(rec,'
  {cwd:out,env:baseEnv(),encoding:'utf8',maxBuffer:16*1024*1024,stdio:['ignore','pipe','inherit']});
 const line=child.stdout?.split('\n').find(l=>l.startsWith('C03_REPORT '));assert(line,child.error);
 const r=JSON.parse(line.slice(11));save(join(out,'private.json'),r);
-assert.equal(child.status,0,r.error);assert.equal(r.state,'PASS_'+(lane==='door'?'RIDE':ref.toUpperCase()));
+assert.equal(child.status,0,r.error);assert.equal(r.state,'PASS_'+ref.toUpperCase());
 assert.equal(r.main,s.files['src/main.ts']);assert.equal(r.test,hash(code+host));assert(r.settlement);
 assert.equal(r.path.worldSteps,r.ticks);assert.equal(r.ticks,r.samples.length);assert.equal(r.ticks,r.solver.steps);
 assert.equal(!!r.dock62,mode==='B');assert(r.path.noRescueWarp);
-if(!['fault','switch','door'].includes(lane))assert(!r.firstFallback&&r.solver.bypass===0);
+if(!['fault','switch'].includes(lane))assert(!r.firstFallback&&r.solver.bypass===0);
 if(['dash','fault','brake'].includes(lane)){
  const pin=json(join(native,'native.json')).lanes[lane];
  assert.equal(r.path.trace,pin.trace);assert.equal(r.ticks,pin.ticks);
