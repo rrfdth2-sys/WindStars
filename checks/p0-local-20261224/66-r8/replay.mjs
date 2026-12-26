@@ -8,8 +8,8 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 process.umask(0o077);
 const [arm,lane,...args]=process.argv.slice(2);
-assert(['A','B','off'].includes(arm)&&['grass','lower','brake','fault','profile','guard'].includes(lane)&&args.length===6,
- 'node replay.mjs A|B|off grass|lower|brake|fault|profile|guard CHECKS57 NATIVE65 WORK REC SEED NEW_DIR');
+assert(['A','B','off'].includes(arm)&&['grass','lower','brake','fault','profile','guard','residual'].includes(lane)&&args.length===6,
+ 'node replay.mjs A|B|off grass|lower|brake|fault|profile|guard|residual CHECKS57 NATIVE65 WORK REC SEED NEW_DIR');
 const [c57,n65,work,rec,seed,out]=args.map(p=>resolve(p)),root=join(work,'coach'),web=join(work,'web-coach');
 const H=x=>createHash('sha256').update(x).digest('hex');
 function pin(f,h){const b=read(f);assert.equal(H(b),h,f);return b.toString()}
@@ -79,7 +79,7 @@ if(lane==='lower'){
     legacy:keysOK(),restorable:world.restore(world.locate(game.p,0)).distanceTo(game.p)<.10};
   assert(report.motion.restorable);
 `);
-}else if(lane==='grass'||lane==='profile'){
+}else if(lane==='grass'||lane==='profile'||lane==='residual'){
  edit(section('  tick(24,4);','  report.dock62='),`  tick(30,6);mark('restored',verifyInitial());const spawn=game.p.clone();
   tick(78,6);assert(phys.grounded&&horizontal(spawn,game.p)<.05&&p0().active===106);
   tapKey('KeyQ');assert.equal(game.queue[0]?.code,'drive');tick(48,6);
@@ -96,6 +96,10 @@ if(lane==='lower'){
 `);
 }else if(lane==='fault'){
  edit('const lane="dash";','const lane="fault";');
+ // This is the public Collider setter. The outer sealed-cells guard fires
+ // before the lower-level raw query-owner watcher. Keep its original reason.
+ edit("assert.equal(at.fallback,'query56-player-edit');",
+   "assert.equal(at.fallback,'shape-change:setRadius');assert.notEqual(capsule.radius(),radius);");
 }
 if(lane==='profile'||lane==='guard'||lane==='fault'){
  // Extra counters only in the separate diagnostic runs. No instrumented
@@ -140,15 +144,15 @@ if(lane==='guard'){
   const clean=inspect('public-extra-arg',()=>desk.snapshot(rig.tick,true));
   assert(Object.values(clean.obstacle).every(x=>x===false));
   assert.equal(inspect('idle-reset',()=>desk.reset(rig.tick)),false);
-  const id='east',arm66=rig.points[id],read=()=>rig.feedback(id);
+  const id='east',arm66=rig.points[id],readFeedback=()=>rig.feedback(id);
   const ready=(x,side)=>x.valid&&!x.moving&&x.set===side&&x.pin===side&&x.runningHeadProved&&!x.occupied.length;
-  assert(ready(read(),'through'));
+  assert(ready(readFeedback(),'through'));
   const digest=createHash('sha256');
   for(const target of ['store','through']){
     assert(rig.request(id,target));assert(!rig.request(id,target==='store'?'through':'store'));
     const at=report.ticks;let unlocked=false,moved=false,relocked=false,full=0;
     for(let i=0;i<80;i++){
-      tick(1,6);const state=read(),sample=report.samples.at(-1);
+      tick(1,6);const state=readFeedback(),sample=report.samples.at(-1);
       assert(state.valid&&!state.occupied.length&&!p0().fallback);
       assert.equal(canvas.__p0DockSweepRead().revoked,arm66.rows.length);
       if(!state.pin)unlocked=true;
@@ -185,6 +189,24 @@ if(lane==='guard'){
   assert(!p0().fallback&&keysOK()===0);
 `);
 }
+if(lane==='residual'){
+ assert.equal(arm,'A');
+ edit("      name: 'pinned-r8-world',",`      name: 'pinned-r8-world',
+      transform(code,id){
+        if(!id.endsWith('/world/sealed-cells.ts'))return;
+        const add=(a,b)=>{assert.equal(code.split(a).length,2,a);code=code.replace(a,()=>b)};
+        add('    regions?.begin();guard?.begin();','    const s66=globalThis.__left66,t66=performance.now();regions?.begin();guard?.begin();');
+        add('    w.forEachRigidBody(b => {','    const b66=performance.now();w.forEachRigidBody(b => {');
+        add('    if(retirement&&phys.body!==originalPlayer)','    const e66=performance.now();if(retirement&&phys.body!==originalPlayer)');
+        add('      const plan=guard.close();','      const plan=guard.close();if(s66)s66.close+=performance.now()-e66;');
+        add('        if(plan)protect(plan.handles,guard.coverage());','        const c66=performance.now();if(plan)protect(plan.handles,guard.coverage());if(s66)s66.protect+=performance.now()-c66;');
+        add('    regions?.end();','    regions?.end();if(s66){s66.sweeps+=e66-b66;s66.guard+=performance.now()-t66;s66.passes++;}');
+        return code;
+      },`);
+ edit('      meter.begin();',`      globalThis.__left66={close:0,protect:0,sweeps:0,guard:0,passes:0};meter.begin();`);
+ edit("      const row=report.samples.at(-1),state=status();",`      const row=report.samples.at(-1),state=status();
+      Object.assign(row,globalThis.__left66);globalThis.__left66=null;assert.equal(row.passes,1);`);
+}
 put('host.ts',host);put('yard.mjs',code);
 const run=spawnSync(process.execPath,[join(out,'yard.mjs'),root,web,join(rec,'field-habitat-v1/districts.json'),join(rec,'flora.json'),seed],
  {cwd:out,env:baseEnv(),encoding:'utf8',maxBuffer:16*1024*1024,stdio:['ignore','pipe','inherit']});
@@ -198,7 +220,7 @@ assert.equal(r.state,'PASS_'+r.lane.toUpperCase());
 assert(r.path.noRescueWarp&&r.path.worldSteps===r.ticks&&r.solver.steps===r.ticks&&s.length===r.ticks);
 assert(s.every(x=>x.health===100&&x.solves===1&&x.outers===1&&x.sim>0&&x.cpu>0));
 if(lane==='fault'){
- assert(r.firstFallback.why==='query56-player-edit'&&s.slice(-3).every(x=>x.active===7784&&x.n>0));
+ assert(r.firstFallback.why==='shape-change:setRadius'&&s.slice(-3).every(x=>x.active===7784&&x.n>0));
  r.diagnostic={before:s[23].n,after:s.slice(-3).map(x=>x.n),active:s.at(-1).active};
 }
 else assert(!r.firstFallback&&r.solver.bypass===0);
