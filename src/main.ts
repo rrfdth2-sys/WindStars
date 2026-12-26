@@ -200,7 +200,15 @@ async function boot() {
   const optics=diveOptics(scene,sky);
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
-  const mirrorNorthArc = import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_NORTH === "1" &&
+  const moonWalk = import.meta.env.VITE_WS_PRIVATE_M03_MOON_WALK === "1" &&
+    __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+    import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+    import.meta.env.VITE_WS_U01_V2_COPY === "1" &&
+    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
+    !import.meta.env.VITE_WS_M03_RIVER_LOOKOUT
+    ? (await import("./cartography/m03-moon-walk.local")).createMoonWalk(scene, phys, canvas, waters)
+    : undefined;
+  const mirrorNorthArc = !moonWalk && import.meta.env.VITE_WS_PRIVATE_M03_MIRROR_NORTH === "1" &&
     __WS_PRIVATE_CREEK__ && import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
     import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
     !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW &&
@@ -1189,6 +1197,7 @@ async function boot() {
       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
     );
     lod(camera, quality, underground);
+    moonWalk?.(p, camera, quality, underground);
     creekwindFork?.(p, camera, quality, underground);
     rail?.restoreHero();
     hero.update(
