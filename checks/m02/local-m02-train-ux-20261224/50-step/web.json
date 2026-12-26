@@ -1,0 +1,743 @@
+{
+  "state": "PASS",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "web": "9a43a5d74df3535466b55ed3c8d663097bfe1a7f68b3aedd538aaba24b545c10",
+  "driver": "117df8907a800a97a5cbba0723f27dba78026d0a00d903977fd400f615c9b65e",
+  "viewport": {
+    "width": 480,
+    "height": 300
+  },
+  "origin": "M02-48 isolated exterior V2",
+  "events": [
+    {
+      "name": "start",
+      "tick": 42,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": false,
+      "active": 106,
+      "fallback": "",
+      "hidden": true,
+      "station": true,
+      "start": [
+        -12.802,
+        2.799
+      ],
+      "old": 8,
+      "offline": true,
+      "cannotCall": true,
+      "receiver": true,
+      "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "foot",
+      "label": "foot",
+      "steps": 210,
+      "pushes": [
+        [
+          "KeyW",
+          26
+        ],
+        [
+          "KeyW",
+          3
+        ]
+      ],
+      "delta": 8.707,
+      "error": 0.004,
+      "tick": 258,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": false,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "align",
+      "label": "align",
+      "steps": 54,
+      "pushes": [
+        [
+          "KeyD",
+          6
+        ]
+      ],
+      "delta": 0.888,
+      "error": 0.049,
+      "tick": 312,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": false,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "up",
+      "label": "up",
+      "steps": 102,
+      "pushes": [
+        [
+          "KeyW",
+          10
+        ],
+        [
+          "KeyW",
+          1
+        ]
+      ],
+      "delta": 3.868,
+      "error": 0.002,
+      "tick": 420,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": true,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "berth",
+      "label": "berth",
+      "steps": 48,
+      "pushes": [
+        [
+          "KeyA",
+          5
+        ]
+      ],
+      "delta": -0.727,
+      "error": 0.049,
+      "tick": 468,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": true,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "platform",
+      "label": "platform",
+      "steps": 30,
+      "pushes": [
+        [
+          "KeyW",
+          2
+        ]
+      ],
+      "delta": 0.262,
+      "error": 0.014,
+      "tick": 498,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": true,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "choose",
+      "tick": 504,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "yard",
+      "deck": true,
+      "active": 106,
+      "fallback": "",
+      "hidden": false
+    },
+    {
+      "name": "arrived",
+      "tick": 1218,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": false,
+      "fixed": false,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 0,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "open",
+      "tick": 1236,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 0,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "aisle",
+      "label": "aisle",
+      "steps": 126,
+      "pushes": [
+        [
+          "KeyW",
+          18
+        ]
+      ],
+      "delta": 2.766,
+      "error": 0.08,
+      "tick": 1362,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 0,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "inside-refused",
+      "tick": 1380,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "window",
+      "label": "window",
+      "steps": 42,
+      "pushes": [
+        [
+          "KeyD",
+          4
+        ]
+      ],
+      "delta": 0.565,
+      "error": 0.083,
+      "tick": 1422,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "ready",
+      "tick": 1428,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "seated",
+      "tick": 1470,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "seated",
+      "capsule": false,
+      "cabin": false,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "space-clear",
+      "tick": 1506,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "seated",
+      "capsule": false,
+      "cabin": false,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "standing",
+      "tick": 1554,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "doorway",
+      "label": "doorway",
+      "steps": 42,
+      "pushes": [
+        [
+          "KeyA",
+          4
+        ]
+      ],
+      "delta": -0.571,
+      "error": 0.041,
+      "tick": 1596,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": true,
+      "deck": false,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "plate",
+      "label": "plate",
+      "steps": 84,
+      "pushes": [
+        [
+          "KeyS",
+          11
+        ]
+      ],
+      "delta": -1.668,
+      "error": 0.098,
+      "tick": 1680,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 1,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "plate-refused",
+      "tick": 1698,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 2,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "deck",
+      "label": "deck",
+      "steps": 48,
+      "pushes": [
+        [
+          "KeyS",
+          5
+        ]
+      ],
+      "delta": -0.728,
+      "error": 0.076,
+      "tick": 1746,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": true,
+      "fixed": true,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 2,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "closed",
+      "tick": 1764,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": false,
+      "fixed": false,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 2,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "return-gate",
+      "label": "return-gate",
+      "steps": 54,
+      "pushes": [
+        [
+          "KeyD",
+          6
+        ]
+      ],
+      "delta": 0.884,
+      "error": 0.024,
+      "tick": 1818,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": false,
+      "fixed": false,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": true,
+      "blocked": 2,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "down",
+      "label": "down",
+      "steps": 78,
+      "pushes": [
+        [
+          "KeyS",
+          10
+        ]
+      ],
+      "delta": -4.422,
+      "error": 0.018,
+      "tick": 1896,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": false,
+      "fixed": false,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": false,
+      "blocked": 2,
+      "queued": 0,
+      "active": 1164,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": false
+    },
+    {
+      "name": "world",
+      "label": "world",
+      "steps": 156,
+      "pushes": [
+        [
+          "KeyS",
+          19
+        ],
+        [
+          "KeyS",
+          1
+        ]
+      ],
+      "delta": -8.7,
+      "error": 0.018,
+      "tick": 2052,
+      "ground": true,
+      "anim": "idle",
+      "quality": 2,
+      "phase": "docked",
+      "door": false,
+      "fixed": false,
+      "seat": "walk",
+      "capsule": true,
+      "cabin": false,
+      "deck": false,
+      "blocked": 2,
+      "queued": 0,
+      "active": 106,
+      "fallback": "",
+      "speed": 0,
+      "legs": 1,
+      "distance": 18.73928984933547,
+      "brake": "brake",
+      "hidden": true
+    },
+    {
+      "name": "end",
+      "state": "PASS",
+      "frames": 335,
+      "steps": 2010,
+      "airFrames": 0,
+      "climbFrames": 0,
+      "errors": 0
+    }
+  ],
+  "input": "Window keyboard movement, Playwright pointer clicks and held Space",
+  "browser": "158.0.8127.0",
+  "fresh": true,
+  "stats": {
+    "frames": 335,
+    "steps": 2010,
+    "solves": 2010,
+    "walkFrames": 179,
+    "airFrames": 0,
+    "climbFrames": 0,
+    "bad": 0,
+    "fallbacks": 0,
+    "peak": 2.4,
+    "clicks": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "presses": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "minQuality": 2,
+    "legacy": 8
+  },
+  "errors": [],
+  "assets": 89
+}
