@@ -1,5 +1,5 @@
 {
-  "scope": "R20 production build. Partial attempts retained as limitations. Neither counts as a walk or a successful return.",
+  "scope": "R20 production build. Partial attempts retained as limitations. None count as a walk or a successful return.",
   "fields": [
     "frame",
     "station",
@@ -39,7 +39,8 @@
         "bytes": 523894
       },
       "status": "INCOMPLETE",
-      "reason": "Original 780-second startup wait elapsed. The first frame arrived at 920.446 seconds. An error-handling capture confirmed the unmounted station only."
+      "reason": "Original 780-second startup wait elapsed. The first frame arrived at 920.446 seconds. An error-handling capture confirmed the unmounted station only.",
+      "mode": "tide"
     },
     {
       "build": "13d5dedb13d3f9ac52fb0a4d154696918e247c9a07d60c3258e13f9e6293512b",
@@ -109,7 +110,35 @@
         true
       ],
       "status": "INCOMPLETE",
-      "reason": "The tab crashed at first post-alighting capture. The cause was not confirmed."
+      "reason": "The tab crashed at first post-alighting capture. The cause was not confirmed.",
+      "mode": "tide"
+    },
+    {
+      "mode": "silver",
+      "build": "13d5dedb13d3f9ac52fb0a4d154696918e247c9a07d60c3258e13f9e6293512b",
+      "initial": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -39.017463767587934,
+          5.9955,
+          -69.82076650547553
+        ],
+        "yaw": 0
+      },
+      "firstError": "Error: 存档保护 · 无法还原原位置，未改写进度",
+      "ready": false,
+      "steps": [
+        "open",
+        "dom",
+        "failure",
+        "last"
+      ],
+      "taps": [],
+      "frames": 0,
+      "record": "e20930d1620a2b8b55e45265b2419d11fefade3a6e3c1bcbcd17be856c8558c9",
+      "status": "INCOMPLETE",
+      "reason": "The synthetic initialization used absolute coordinates in a region-relative slot. R20 refused restoration before the first frame. The next harness subtracts the original meadow origin before seeding. No save or restore code was changed."
     }
   ]
 }

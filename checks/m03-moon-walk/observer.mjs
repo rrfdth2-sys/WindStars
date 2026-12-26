@@ -1,11 +1,29 @@
 // Test context only. Observe Three's own scene notifications, without changing
 // application sources, the animation clock, camera, input or rail service.
-export function observe({origin,original,sign,arc}) {
+export function observe({origin,original,sign,arc,contactStrip}) {
   if(location.origin!==origin||sessionStorage.getItem("m03-seeded"))return;
   for(const [k,v] of Object.entries(original))localStorage.setItem(k,v);
   sessionStorage.setItem("m03-seeded","1");
   let current,inspect=false,frames=0;
-  const track=[],events=[];
+  const track=[],events=[],seam=[];
+  let prior=null,following=false;
+  // In the optional S12 walk retain rendered contact frames, not simulated
+  // poses. Readbacks are synchronous and may affect wall time; no clock hook.
+  const supportFrame=(r,c,d)=>{
+    if(!contactStrip||seam.length>=16||d.m02AvatarCollider!=='true'||d.m02RidePhase!=='walk')return;
+    const xyz=d.m02Player.split(',').map(Number),grounded=d.m02Feet==='true';
+    const inRange=Math.abs(xyz[0]+91.75)<.25&&Math.abs(xyz[2]+198.24)<.13;
+    if(!following&&!inRange)return;
+    const frame=()=>({frame:frames,xyz,grounded,pose:camera(c),image:r.domElement.toDataURL('image/png')});
+    if(!grounded&&inRange){
+      if(prior&&seam.at(-1)?.frame!==prior.frame)seam.push(prior);
+      prior=null;seam.push(frame());following=true;
+    }else if(following&&grounded){
+      prior=frame();seam.push(prior);following=false;
+    }else if(inRange&&grounded&&(!prior||Math.abs(xyz[0]-prior.xyz[0])>.002)){
+      prior=frame();
+    }
+  };
   for(const type of ['pointerdown','pointerup','pointermove','pointercancel']){
     document.addEventListener(type,e=>events.push([frames,e.type,e.isTrusted,e.pointerType,e.target.closest?.('#stick')?'stick':e.target.closest?.('[data-m02]')?.dataset.m02??e.target.id,e.clientX,e.clientY]),true);
   }
@@ -22,6 +40,7 @@ export function observe({origin,original,sign,arc}) {
       track.push([frames,performance.now(),d.m02Player,d.m02Feet==='true',d.m02AvatarCollider==='true',
         d.m02DualActive,d.m02RidePhase,d.m02RideRevision,d.m03SilverTrailheadLod,d.m03MirrorNorthLod,
         d.m02DualTrains,r.info.render.calls,r.info.render.triangles]);
+      supportFrame(r,c,d);
     };
   });
   const camera=c=>({xyz:c.position.toArray(),direction:c.getWorldDirection(c.position.clone()).toArray(),fov:c.fov,aspect:c.aspect});
@@ -64,6 +83,7 @@ export function observe({origin,original,sign,arc}) {
       }
       return {changed,strong,absolute,bounds:changed?[loX,loY,hiX,hiY]:null};
     };
+    const submissions=[],restore=[];
     const draw=visible=>{
       node.visible=visible;
       const a={...r.info.render};r.render(s,c);const b={...r.info.render};
@@ -72,10 +92,25 @@ export function observe({origin,original,sign,arc}) {
     inspect=true;
     try{
       const a=pixels(),off=draw(false),b=pixels(),hidden=canvas.toDataURL('image/png');
+      // Count the restored marker's actual material submissions. A water
+      // target, if present, is reported separately from the visible pass.
+      node.traverse(mesh=>{
+        if(!mesh.isMesh)return;
+        const old=mesh.onAfterRender,own=Object.hasOwn(mesh,'onAfterRender');
+        restore.push(()=>{if(own)mesh.onAfterRender=old;else delete mesh.onAfterRender});
+        mesh.onAfterRender=function(renderer,scene,camera,geometry,material,group){
+          old.apply(this,arguments);
+          const instances=mesh.isInstancedMesh?mesh.count:1;
+          const total=geometry.index?.count??geometry.attributes.position.count;
+          const count=Math.min(group?.count??Infinity,geometry.drawRange.count,total);
+          submissions.push({part:mesh.name,pass:renderer.getRenderTarget()?'target':camera===c?'main':'other',
+            material:material.type,instances,triangles:instances*count/3});
+        };
+      });
       const on=draw(true),z=pixels(),restored=canvas.toDataURL('image/png');
-      return {state,pose,size,backend,live,off,on,change:diff(z,b),replay:diff(z,a),
+      return {state,pose,size,backend,live,off,on,submissions,change:diff(z,b),replay:diff(z,a),
         samePose:JSON.stringify(pose)===JSON.stringify(camera(c)),images:{original,hidden,restored}};
-    }finally{node.visible=before;inspect=false;}
+    }finally{for(const undo of restore)undo();node.visible=before;inspect=false;}
   }
-  globalThis.m03Probe={status,capture,read:()=>({track,events})};
+  globalThis.m03Probe={status,capture,read:()=>({track,events}),seam:()=>seam};
 }

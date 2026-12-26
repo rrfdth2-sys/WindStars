@@ -28,7 +28,12 @@ const berth=underground?json('source/studio/examples/m02/tide-ledge.route.json')
 const seed=migrate({open:[0,1],found:[5,20]});
 Object.assign(seed.clock,{hour:10.35,flow:false,mode:0});
 Object.assign(seed.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
-const fixture=structuredClone(seed),base=underground?[-106,-26,-199]:[0,0,0];
+// The surface slot is relative to the meadow, not absolute world XYZ.
+// Use the world origin in the original R20 dual-service touch test.
+const orig=read('source/tests/u01-g-dual-touch.mjs');
+assert.equal(sha(orig),'d0f03058a24ec3f479954a6a06c816fe9a8ba16b5d50de80dd29643acb0a0255');
+const meadow=JSON.parse(orig.toString().match(/offset=isJ\?\[0,0,0\]:(\[[.0-9,]+\]);/)[1]);
+const fixture=structuredClone(seed),base=underground?[-106,-26,-199]:meadow;
 fixture.position={region:underground?'windstars.base.network.tide-hall':'windstars.base.site.meadow',layer:underground?'L-2':'L0',
   xyz:berth.platform.center.map((v,i)=>v-base[i]+(i===1?.015:0)),yaw:underground?2.4:0};
 const original={[SLOT]:JSON.stringify(fixture),[OLD]:JSON.stringify({open:[0,1],found:[5,20]}),
@@ -36,7 +41,7 @@ const original={[SLOT]:JSON.stringify(fixture),[OLD]:JSON.stringify({open:[0,1],
 for(const key of ['windstars.u01-g-copy-v2.','windstars.u01-g-ridge-tide-shaft-copy-v2.','windstars.u01-g-jade-mirror-copy-v2.'])
   original[key+SLOT]=JSON.stringify({...seed,visits:[mode,key]});
 const slot='windstars.u01-g-m02-unified-copy-v2.'+SLOT;
-const report={status:'HOLD',mode,entry:origin+'/index.html',build:web.result,initial:fixture.position,quality:0,
+const report={status:'HOLD',release:'HOLD',observeSettling:process.env.M03_OBSERVE_SETTLE==='1',stopHolds:[],mode,entry:origin+'/index.html',build:web.result,initial:fixture.position,originXYZ:base,platformXYZ:berth.platform.center,quality:0,
   scope:'Local R20 unified Web production bundle, fresh Playwright context, simulated mobile viewport and browser-generated touch. No Android, user saves, driving, P0 or dispatch changes.',
   errors:[],logs:[],screens:{},checkpoints:[],legacy:[],visited:[]};
 const flush=()=>write(join(out,'record.json'),JSON.stringify(report,null,2)+'\n');
@@ -50,7 +55,7 @@ const viewport={width:1050,height:590},dpr=.85;
 report.browser=browser.version();report.viewport=viewport;report.dpr=dpr;
 try{
   const ctx=await browser.newContext({viewport,deviceScaleFactor:dpr,hasTouch:true,isMobile:true,serviceWorkers:'block',locale:'zh-CN'});
-  await ctx.addInitScript(observe,{origin,original,sign,arc});
+  await ctx.addInitScript(observe,{origin,original,sign,arc,contactStrip:underground&&report.observeSettling});
   await ctx.route('**/*',async r=>{
     const u=new URL(r.request().url()),n=u.pathname;
     if(u.origin!==origin||!allowed.has(n)){
@@ -100,6 +105,17 @@ try{
     return r;
   };
   const ui=async name=>{const png=await page.screenshot({path:join(out,name+'-ui.png'),timeout:480000});report.screens[name].hud=sha(png);flush()};
+  const contactStrip=async()=>{
+    if(!underground||!report.observeSettling||report.seam)return;
+    const samples=await page.evaluate(()=>globalThis.m03Probe.seam());
+    report.seam=samples.map(({image,...frame})=>{
+      const bytes=Buffer.from(image.split(',')[1],'base64');
+      assert(bytes.length>3000);
+      write(join(out,'seam-'+frame.frame+'.png'),bytes,{flag:'wx'});
+      return {...frame,sha256:sha(bytes),bytes:bytes.length};
+    });
+    log('seam frames',report.seam.map(q=>[q.frame,q.xyz,q.grounded]));
+  };
   const trace=async()=>{
     const r=await page.evaluate(()=>globalThis.m03Probe.read());
     write(join(out,'trace.json'),JSON.stringify(r)+'\n');
@@ -113,6 +129,7 @@ try{
     log('dom',[tapTime(),report.visited.length]);
     const before=await wait(q=>q.ready&&q.frame>=3&&q.view&&q.board&&q.ground&&q.station===berth.id,'original station',3600000);
     log('station',{seconds:tapTime(),...before});assert.equal(before.owner,expected);
+    assert(Math.hypot(...before.p.map((q,i)=>q-berth.platform.center[i]))<.08);
     assert(before.sealed.regions===10&&before.sealed.endBuffers===2&&!before.sealed.routable&&before.sealed.owners===3);
     assert(before.trains.length===3&&before.held&&before.authorized===false&&before.shaft&&before.grant===false);
     assert(before.trains.every(t=>t[2]===0&&t[3]===0));await storage('start');
@@ -155,24 +172,66 @@ try{
       try{for(let i=1;i<=3;i++)await send('touchMove',pts(width+delta*i/3));}finally{await release()}
       await after(await state(),3);
     };
-    async function walk([label,x,z],tol=.23,attempt=0){
+    // Move continuously around the original bend between observations. Only
+    // the real on-screen stick is driven. All coordinates are feedback from
+    // the live canvas. No time, avatar, gamepad, camera or physics overrides.
+    function guidePath(origin,goals){
+      const pts=[[origin[0],origin[2]],...goals.map(q=>q.slice(1))],segments=[];
+      let sum=0;
+      for(const [i,[x,z]]of pts.slice(1).entries()){
+        const [a,b]=pts[i],u=x-a,v=z-b,len=Math.hypot(u,v);
+        assert(len>0);segments.push({a,b,u,v,len,at:sum});sum+=len;
+      }
+      return p=>{
+        let drift=Infinity,pos=0;
+        for(const {a,b,u,v,len,at}of segments){
+          const t=Math.max(0,Math.min(1,((p[0]-a)*u+(p[2]-b)*v)/(len*len)));
+          const cross=Math.hypot(p[0]-a-u*t,p[2]-b-v*t);
+          if(cross<drift){drift=cross;pos=at+len*t;}
+        }
+        const look=Math.min(sum,pos+(drift>.65?.65:1.95));
+        const segment=segments.find(q=>q.at+q.len>=look)??segments.at(-1);
+        const f=(look-segment.at)/segment.len;
+        return {x:segment.a+segment.u*f,z:segment.b+segment.v*f,drift,pos};
+      };
+    }
+    async function walk([label,x,z],tol=.23,attempt=0,guide=[]){
       let s=await state(),pressed=false,lastMove=null,tries=0;
-      const t=Date.now();id++;
+      const t=Date.now(),steer=guide.length>1?guidePath(s.p,guide):null;id++;
+      let best=-1,stalled=0;
       try{for(;;){
         assert(s.capsule&&!s.swim&&s.p&&s.authorized===false&&s.held&&s.grant===false&&s.shaft);
-        const dx=x-s.p[0],dz=z-s.p[2],l=Math.hypot(dx,dz);
-        if(l<=tol)break;
-        if(Date.now()-t>1800000||++tries>320)throw Error('stuck at '+label+' '+JSON.stringify(compact(s)));
-        const a=yaw(s),speed=Math.max(tol<.05?.013:.03,Math.min(.975,l*(tol<.05?.55:.68)));
+        const remaining=Math.hypot(x-s.p[0],z-s.p[2]);
+        if(remaining<=tol)break;
+        const aim=steer?steer(s.p):{x,z,drift:0,pos:0};
+        const dx=aim.x-s.p[0],dz=aim.z-s.p[2],l=Math.hypot(dx,dz);
+        if(steer){
+          if(aim.pos>best+.06){best=aim.pos;stalled=0;}else stalled++;
+        }
+        if(!l||Date.now()-t>(steer?3600000:1800000)||++tries>(steer?550:320))throw Error('stuck at '+label+' '+JSON.stringify(compact(s)));
+        const a=yaw(s),speed=Math.max(tol<.05?.013:.03,Math.min(steer?(aim.drift>.65?.51:.85):.975,l*(tol<.05?.55:.68)));
         const radius=(.12+.88*(Math.sqrt(.74**2+4*.26*speed)-.74)/.52)*.355*b.width;
         const pt={x:cx+(dx*Math.cos(a)+dz*Math.sin(a))*radius/l,y:cy+(dz*Math.cos(a)-dx*Math.sin(a))*radius/l,id};
         if(!pressed){await send('touchStart',[pt]);pressed=true;lastMove=pt;}
         else if(Math.hypot(pt.x-lastMove.x,pt.y-lastMove.y)>(tol<.05?.08:.32)){await send('touchMove',[pt]);lastMove=pt;}
         s=await after(s);
-        if(tries%12===0)console.log('toward',label,tries,tapTime(),l.toFixed(3),s.frame,s.p,s.stick);
-        if(tries%18===0){await release();pressed=false;id++;s=await after(await state(),2);}
+        if(tries%12===0)console.log('toward',label,tries,tapTime(),remaining.toFixed(3),s.frame,s.p,s.stick,aim.drift.toFixed(3));
+        if(steer?stalled>=6:tries%18===0){await release();pressed=false;stalled=0;id++;s=await after(await state(),2);}
       }}finally{if(pressed)await release();}
-      s=await after(await state(),2);const gap=Math.hypot(x-s.p[0],z-s.p[2]);
+      s=await after(await state(),2);
+      // A transient contact loss remains a recorded HOLD. In the optional
+      // observational run, release all input and wait for natural support.
+      if(!s.ground){
+        const hold={label,frame:s.frame,p:s.p};report.stopHolds.push(hold);log('HOLD contact',hold);
+        if(report.observeSettling){
+          for(let i=0;i<8&&!s.ground;i++){
+            assert(s.capsule&&!s.swim&&s.held&&!s.authorized&&s.grant===false);s=await after(s);
+          }
+          if(s.ground){hold.restoredFrame=s.frame;hold.restoredAt=s.p;log('support returned',hold)}
+        }
+        assert(s.capsule&&s.ground&&!s.swim);
+      }
+      const gap=Math.hypot(x-s.p[0],z-s.p[2]);
       if(gap>tol*1.35&&attempt<4)return walk([label,x,z],tol,attempt+1);
       if(gap>Math.min(.42,1.8*tol))throw Error(label+' stopped short '+gap+' '+JSON.stringify(compact(s)));
       assert(s.capsule&&s.ground&&!s.swim);assert.deepEqual(s.trains,before.trains);
@@ -188,14 +247,19 @@ try{
       await walk(['ramp',-93.75,-198.24],.095);
       await look(1.76,.13);await snap('ramp');await walk(['crest',-91.75,-198.24],.085);
       await snap('crest');await walk(['return-side',-90.43,-198.115],.008);
-      await look(-2.78,.33);await snap('return-side');
+      await look(-2.78,.33);await snap('return-side');await contactStrip();
     }else{
       const dist=(x,z)=>Math.hypot(x,z*1.06)+4*Math.sin(x*.08)+3*Math.cos(z*.12);
       const goals=plan(dist);
-      let back=false;
+      let back=false,guide=[];
       for(const goal of route(goals)){
         const [name]=goal;
-        const q=await walk(goal,['foot','ramp','turn','nose'].includes(name)?.145:.27);
+        if(name.startsWith('ring')){
+          guide.push(goal);
+          if(!(back?['ring-40','ring-44']:['ring-32','ring0','ring28']).includes(name))continue;
+        }
+        const tolerance=['foot','ramp','turn','nose'].includes(name)?.105:['moon','silver'].includes(name)?.145:.22;
+        const q=await walk(goal,tolerance,0,guide);guide=[];
         if(['silver','moon'].includes(name))assert(!q.owner&&!q.board&&q.phase==='walk');
         if(name==='silver'&&!back){
           assert.equal(q.a,'VISUAL_ONLY');await look(.015,-.06);await zoom(205);
@@ -236,7 +300,7 @@ try{
     report.status='RETURNED_TO_SAME_CART';log('complete',report.walk);
   }catch(e){
     log('failure',String(e.stack).slice(0,1700));
-    if(!report.errors.includes('browser tab crashed'))try{log('last',await state());await trace();await snap('last')}catch{}
+    if(!report.errors.includes('browser tab crashed'))try{log('last',await state());await trace();await contactStrip();await snap('last')}catch{}
     throw e;
   }
 }finally{flush();await browser.close()}
