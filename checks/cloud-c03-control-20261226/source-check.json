@@ -1,0 +1,153 @@
+{
+  "base": "3b0f873dae953b5b2ff712698177d01ba66d476f",
+  "scope": "Source, fixture, build and patch verification. Only hashes are exported. The previous 25 cases were not rerun.",
+  "pinnedBlobs": {
+    "6514f043d7d1e4bf97ab13f4f128903595fb80de": {
+      "src/character.ts": "cd4da5d11589d46cb4ba568dee992af67cbac919",
+      "src/main.ts": "ea0979af5840ba141779c9a2c6d2eefbd94c2f16",
+      "src/game.ts": "2ac1eae0cae42fdfbfce2ab870ea2054bc8074a9",
+      "src/controls.ts": "1c94a98ece88b21f328a7e202ee71e3cf6c5c1b5",
+      "src/physics.ts": "ed292c92c842a6529dfaf5a84c2fdddff4b568a2",
+      "src/animation/beats.ts": "cff6ed2b2b9abec7e8f63c9fc07fe1718078156e",
+      "src/animation/swordAssist.ts": "fd356c20de8674cdda0365ef832f3b4c608890e9",
+      "tsconfig.json": "eff03076b5c55181b35ee92f60ae6ec531daebec",
+      "package.json": "a7e055313bee7184a604a625849bca29b4d22d7a"
+    },
+    "5d143860c6f33340f9ab96c7189e4588de9b647f": {
+      "src/cartography/m02-dual-entry.ts": "fb316a85fb84e485f83f23300e36c042b3d87c78",
+      "src/cartography/m02-docked-passenger.local.ts": "8cdbf484e3bf0c7a60d8c67a601640cabb5f5f43",
+      "src/cartography/m02-jade-mirror-entry.ts": "b456431874e6b011ab155788f216658c3620f764",
+      "src/core/m02-save-scope.ts": "065c663069e518bba54b89916e456b8347748b5b",
+      "src/cartography/m02-world-ride.ts": "c2debf6b74d8bd3b342fea9e750fd5faf346da77",
+      "src/core/u01-v2-copy.ts": "7a422ebb9782cf7d09ced4d813e4c56ce384ab0d"
+    }
+  },
+  "originalModel": {
+    "archiveRef": "5cb2fb35fe126d6a44573c311432afbe5d1cd5c7",
+    "archive": "a70be34a964eb852124d266c6e0d3c0947bd7721b25e972a0f3e26cfbac404cc",
+    "lioraGLB": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "identicalToDonorAndBuiltWeb": true
+  },
+  "priorCandidate": {
+    "releaseComparison": "2b5574579eb3c30d6acd266f37bc170a434b3383e5912eefcbd699f4ce2a06fe",
+    "gameBefore": "f50fb55b542e759d199c0ceb7bdd3d1963b319f2bc7044c2a95b95909cb95620",
+    "metadata": {
+      "scope": "Native fixed-step replay. Simulated DOM, pad and bench. Original R20 character, Rapier, combat and rail callbacks. No browser, GPU or device.",
+      "profile": "R20 + yard adapters",
+      "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+      "entry": "50f540b2ee807ba01c4ac9196331249bd4ed1c4ea9e2a303b71eff478aa9369e",
+      "game": "b689ef3dc3b7e488fff4270d8b01c5661242d7edc3ddd01eabea90db88f3eadc",
+      "physics": "1313048643201182d9836c9fd8c5b60f2e42671f3359b8002e8d6a676e4cae72",
+      "controls": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+      "linkedFiles": 80,
+      "otherSources": "61e85f136d77478d7dcd63f3a6bbc1ddc836e134dbcfc761dbb7d3388d972dc9",
+      "tests": "3bd617b3788bedd7981b78c19f9fca2efe688e16c3448307efe9b48da1f26523",
+      "versions": {
+        "three": "0.180.0",
+        "@dimforge/rapier3d-compat": "0.17.3",
+        "esbuild": "0.25.12",
+        "typescript": "5.9.3"
+      },
+      "node": "24.24.0"
+    },
+    "testExecution": false,
+    "r20GameWithShortWalk": "3ec555fc996ddd15a1e69ef2659f5863bb55e9d6fbe36365e7bb0d9dd1e41fe1",
+    "r20GameWithShortWalkAndFix": "921c03ad34f0b41972fa698e75beb3895bc4052ff5c521b17d409a14ed11208c",
+    "r20GameReverseIdentical": true
+  },
+  "fullWorld": {
+    "hostMatched": 38,
+    "inputsMatched": 5,
+    "originalCharacterAndEntryMatched": 10,
+    "patchesInOrder": {
+      "input-ownership.patch": "41e64da709b2ce79be10354b98a6232369b3fc04022f5a99bfca516c10b0c93b",
+      "short-walk.patch": "3ad6751ca83c0e850cd367cc5d9ed2e9dd4004070789b6fffb0d61fb8d578036",
+      "pose-cost.patch": "9ce44f3e5b182e7b7876a06178c9508b6b64ab3fb51713b91fef87480b110b32",
+      "camera-elapsed.patch": "e0785a2acfbd426e149bbbb5c356e05ea4ddba41bebc3dfde45e2b4873d2cc82",
+      "foot-transfer.patch": "f3b317017faf5628f1fcbd245061c9e02ec7dbb83e78ba3eb31a0738ed5dc1e0",
+      "charge-feedback.patch": "ee0c750790528a2fa13ed50975f50ba3c51755823a6471bab338bebce7c285fe",
+      "blade-trace.patch": "327ec81de0d4f71b852f3034b2eb3cb14f92b4b307557bcfacc0ff19bffd1d1e",
+      "release-ownership.patch": "3afd1c8a15d668e51f769efc562b56db81126f70f6977f453fc24e2b4b57e12e"
+    },
+    "fieldGame": "267b2bd71a34f7f7576035d3720c9df0237e23e25bf8b466c2cca8cc19373e91",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "builds": {
+      "clean": {
+        "files": 95,
+        "bytes": 27962788,
+        "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+        "receipt": "a8c1cb7be2638c58e3bb702caac384c4a49987b14025580dc7ff7218e7de7c8a",
+        "comparedWithIndependentBuild": true
+      },
+      "before": {
+        "files": 95,
+        "bytes": 27964605,
+        "sha256": "dd483e21434c17844621bbe1894b279dd2bd66c5c4ce4f25fb776cd0b6530e07",
+        "receipt": "27ebe58ae257ca86bfbfadb36037013a159ad2ec77d3a9ec9d40cd8f685f210c",
+        "comparedWithIndependentBuild": true
+      },
+      "final": {
+        "files": 95,
+        "bytes": 27964639,
+        "sha256": "702ffd66be297602fcedd1a36360d513b10940f0d348a2144ede69025f69803b",
+        "receipt": "80b58c5325ff4005be94faa81aad24051adeabcbb1bbac9b16121d402ccfcb77",
+        "comparedWithIndependentBuild": true
+      }
+    }
+  },
+  "candidate": {
+    "patch": "c529dbd51cc9ff9ac58879b7f442853668e604c6692ebcd606aecb107756fcd9",
+    "changed": [
+      "src/game.ts"
+    ],
+    "srcFiles": 273,
+    "srcTreeFormat": "SHA-256 of compact sorted [relative path under src, file SHA-256] rows",
+    "beforeTree": "d088254483a845e41f566686905bb06f6bed277e889a45d10d5d731a793c859a",
+    "finalTree": "3b4955df29e71849332e93f62f1b7988023c956d91ee9602472a7630c0aa39e6",
+    "game": {
+      "before": "7dcf8799c06e98031857e1fb02939ef64a43afff31c4cf4782e571986c97395e",
+      "intermediate": "019b17e5333bc837d75b8f7d5b11d63f5901140787fd17160b14b3c6f519d4e5",
+      "final": "554b9eca2917843b64c2c9ede47df728299c7ffb6bedab37d2ff404e5828aea7"
+    },
+    "reverseIdentical": true,
+    "allEarlierPatchesReversible": true,
+    "tscNoEmitExit": 0
+  },
+  "airObserver": {
+    "patch": "ed74ad38a6dbc1238f97e08162ad51cefccaab86573b59ddd8e305edb570b040",
+    "filesAsRun": {
+      "field.mjs": "27d9a0bbd7099e6b5bab45e54e56a11178414918913d3d308a8ace7c04a01214",
+      "geometry.mjs": "a1503b121dbb0754055aab3d621254e58aa5109098e8e642573bb00810b12644",
+      "host.ts": "bb4f2d4da094b340c45e2afedfcc4676f12d635c33d5c6ac7979070358c22bc2",
+      "yard.mjs": "608419e21440e7e4c2b8b921d773da60d9b255c87bbf1e6e126978245d9aa0fc"
+    }
+  },
+  "originalHarness": {
+    "run.mjs": "ccdc82d76d60678b6e8d34b04cce4163dac0ca65e6e35c5f8fcb733babab6b42",
+    "entry.ts": "3d4122f363189994bd5e91f26ba5d0444b5dabd9925acac94852ca3fd2d4e12c",
+    "entry-loader.mjs": "57341709009d827545e2dfd54c5d54f441ab3e552f0541af1451ce16fb484ea3",
+    "host.ts": "bb4f2d4da094b340c45e2afedfcc4676f12d635c33d5c6ac7979070358c22bc2",
+    "yard.mjs": "608419e21440e7e4c2b8b921d773da60d9b255c87bbf1e6e126978245d9aa0fc",
+    "field.mjs": "0b90c458cf07a60a48d6e319511845b793eb5a6757f9e099647cb7ccb0bf3d5b"
+  },
+  "scriptsAsRun": {
+    "yard.mjs": "ca18464eef6ed81c2ca10605bdbb8ce86d7c277c1b6c3d6febe6c1ad840b5a37",
+    "turn-world.mjs": "14c8d81ab75fb3902e999becc051415c09c208077dcbfd7a6a045a6e41f9f27d",
+    "host.ts": "bb4f2d4da094b340c45e2afedfcc4676f12d635c33d5c6ac7979070358c22bc2",
+    "entry-loader.mjs": "57341709009d827545e2dfd54c5d54f441ab3e552f0541af1451ce16fb484ea3",
+    "run.mjs": "edf3946156652e62a9eecf1a86b2f3ce1fd2593ae37970fadbc1c67e84dbafe3",
+    "turn-entry.ts": "66239413767a56b74ee641a31b3f47163ff11eed858f42b823ecc74fa90d09f7",
+    "turn-web.mjs": "ffbfc68ee13d43b12235530141cbb285f705a996536b41f0ab91b0c9052284c4",
+    "turn-prepare.mjs": "dd8af568ca72a0fdb44673f327eaef3b044e8a471943f2ae8245d8daf88e6178",
+    "check-web.mjs": "4da87e29c74fb33e31b63d16e66e72494917616c638fe4aa5c5a5a62fea5c182",
+    "pending-touch.mjs": "0704b0674944e99f100f79419b2aee01391ff3288c53041e433738e2a5a30834"
+  },
+  "earlyWebLayout": {
+    "viewport": [
+      960,
+      540
+    ],
+    "deviceScaleFactor": 0.5,
+    "script": "9e0fe7d2e6face2b17a29712ccf010657ff9f62e236c175dbff04d3df6fcce4a"
+  }
+}

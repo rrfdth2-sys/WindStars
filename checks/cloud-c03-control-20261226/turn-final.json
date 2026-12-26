@@ -1,0 +1,501 @@
+{
+    "scope": "Native R8 world, original districts and rail, real scenery camera clearance, simulated controls, memory saves. No GPU/device/browser.",
+    "state": "PASS_NATIVE_CHARGE_TURN",
+    "main": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+    "characterSources": {
+        "src/game.ts": "554b9eca2917843b64c2c9ede47df728299c7ffb6bedab37d2ff404e5828aea7",
+        "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+        "src/effects.ts": "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15",
+        "src/controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+        "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+        "src/animation/motion.ts": "f606dfc20a6e3e1f991d3d3d6d962542d1f8885b44976a74d68b23837c615712",
+        "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71",
+        "src/animation/tail.ts": "08c7005a4ce7f27b35c731bfa65f309599a6ce9b010014ef5c27e92505a74a78",
+        "src/animation/sword.ts": "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58"
+    },
+    "test": "ae557ea71eea30aea6bcc4cb45012df19d42b33b390a6ba9f34e02e653ed5b67",
+    "inputs": {
+        "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+        "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+        "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+        "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+        "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+        "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+    },
+    "events": [
+        {
+            "s": "mounted",
+            "tick": 0,
+            "owners": 3,
+            "bones": 65,
+            "clips": 28,
+            "colliders": 66100,
+            "closedShaft": true,
+            "closedForge": true
+        },
+        {
+            "s": "world-restored",
+            "tick": 0,
+            "valid": true
+        },
+        {
+            "s": "live metal opponent / reverse micro-step into first charge",
+            "tick": 166,
+            "ok": true
+        },
+        {
+            "s": "second charge / reverse micro-step",
+            "tick": 379,
+            "ok": true
+        },
+        {
+            "s": "second charge / centred within dead zone",
+            "tick": 592,
+            "ok": true
+        },
+        {
+            "s": "second charge / ordinary reverse",
+            "tick": 805,
+            "ok": true
+        },
+        {
+            "s": "side step during charge / -0.3",
+            "tick": 941,
+            "ok": true
+        },
+        {
+            "s": "side step during charge / 0.3",
+            "tick": 1077,
+            "ok": true
+        },
+        {
+            "s": "side step during charge / 0.54",
+            "tick": 1213,
+            "ok": true
+        },
+        {
+            "s": "memory copy unchanged",
+            "tick": 1213,
+            "protectedKeys": 6,
+            "copyReopened": true,
+            "privateStorageOnly": true
+        }
+    ],
+    "ticks": 1213,
+    "contacts": [
+        "heavy",
+        "heavy",
+        "heavy",
+        "heavy"
+    ],
+    "cases": [
+        {
+            "name": "live metal opponent / reverse micro-step into first charge",
+            "ok": true,
+            "at": 22,
+            "hpStart": 95,
+            "stick": [
+                0,
+                -0.3
+            ],
+            "shaped": 0.162242,
+            "startCharge": 1,
+            "stepsHeld": 28,
+            "yawErrorDeg": [
+                142.2,
+                112.338,
+                88.74702,
+                70.110146,
+                55.387015,
+                43.755742,
+                34.567036,
+                27.307959,
+                21.573287,
+                17.042897,
+                13.463889,
+                10.636472,
+                8.402813,
+                6.638222,
+                5.244196,
+                4.142914,
+                3.272902,
+                2.585593,
+                2.042618,
+                1.613669,
+                1.274798,
+                1.007091,
+                0.795602,
+                0.628525
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                -2.3e-05,
+                0.034538
+            ],
+            "releaseTier": 1,
+            "errorAtRelease": 0.628525,
+            "firstWithin5": 16,
+            "hits": [
+                {
+                    "step": 24,
+                    "action": "heavy",
+                    "hp": 95,
+                    "horizontal": 3.649408,
+                    "radius": 5.1,
+                    "vertical": 1.16665,
+                    "dot": 1,
+                    "ray": 3.663119,
+                    "room": 3.663119,
+                    "clear": true,
+                    "frontArc": true,
+                    "sword": true,
+                    "lost": 57
+                }
+            ],
+            "hpEnd": 38,
+            "health": 100,
+            "steps": 144,
+            "contacts": [
+                "heavy"
+            ],
+            "motion": "356bde46c518a503de2a833e25dee6eaee3912f67d1563305e2a8136e7089014"
+        },
+        {
+            "name": "second charge / reverse micro-step",
+            "ok": true,
+            "at": 166,
+            "stick": [
+                0,
+                -0.3
+            ],
+            "shaped": 0.162242,
+            "startCharge": 2,
+            "stepsHeld": 61,
+            "yawErrorDeg": [
+                142.2,
+                112.338,
+                88.74702,
+                70.110146,
+                55.387015,
+                43.755742,
+                34.567036,
+                27.307959,
+                21.573287,
+                17.042897,
+                13.463889,
+                10.636472,
+                8.402813,
+                6.638222,
+                5.244196,
+                4.142914,
+                3.272902,
+                2.585593,
+                2.042618,
+                1.613669,
+                1.274798,
+                1.007091,
+                0.795602,
+                0.628525
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                -0.003091,
+                0.02076
+            ],
+            "releaseTier": 2,
+            "errorAtRelease": 0.628525,
+            "firstWithin5": 16,
+            "lostFrontBack": [
+                0,
+                82
+            ],
+            "steps": 213,
+            "contacts": [
+                "heavy"
+            ],
+            "motion": "3f8980625716d1a1a95fedca2acde06d2cda7b4c1782fb1e057f351fcc56be0b"
+        },
+        {
+            "name": "second charge / centred within dead zone",
+            "ok": true,
+            "at": 379,
+            "stick": [
+                0,
+                -0.119
+            ],
+            "shaped": 0,
+            "startCharge": 2,
+            "stepsHeld": 61,
+            "yawErrorDeg": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 0,
+            "deltaXZ": [
+                -0.000106,
+                -0.000549
+            ],
+            "releaseTier": 2,
+            "errorAtRelease": 0,
+            "firstWithin5": 1,
+            "lostFrontBack": [
+                82,
+                0
+            ],
+            "steps": 213,
+            "contacts": [
+                "heavy"
+            ],
+            "motion": "9e358c527dda287f0009496fe8523c14ab2ee65c12cabe6cfd28a225e4eb4e14"
+        },
+        {
+            "name": "second charge / ordinary reverse",
+            "ok": true,
+            "at": 592,
+            "stick": [
+                0,
+                -0.62
+            ],
+            "shaped": 0.50439,
+            "startCharge": 2,
+            "stepsHeld": 61,
+            "yawErrorDeg": [
+                142.2,
+                112.338,
+                88.74702,
+                70.110146,
+                55.387015,
+                43.755742,
+                34.567036,
+                27.307959,
+                21.573287,
+                17.042897,
+                13.463889,
+                10.636472,
+                8.402813,
+                6.638222,
+                5.244196,
+                4.142914,
+                3.272902,
+                2.585593,
+                2.042618,
+                1.613669,
+                1.274798,
+                1.007091,
+                0.795602,
+                0.628525
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                -0.003758,
+                0.090591
+            ],
+            "releaseTier": 2,
+            "errorAtRelease": 0.628525,
+            "firstWithin5": 16,
+            "lostFrontBack": [
+                0,
+                82
+            ],
+            "steps": 213,
+            "contacts": [
+                "heavy"
+            ],
+            "motion": "3a359be6a11eab78f23b1fe138bd7853826b9037bf37a4412c27fb331db8d3ee"
+        },
+        {
+            "name": "side step during charge / -0.3",
+            "ok": true,
+            "at": 805,
+            "stick": [
+                -0.3,
+                0
+            ],
+            "shaped": 0.162242,
+            "startCharge": 1,
+            "stepsHeld": 28,
+            "yawErrorDeg": [
+                71.1,
+                56.169,
+                44.37351,
+                35.055073,
+                27.693508,
+                21.877871,
+                17.283518,
+                13.653979,
+                10.786644,
+                8.521448,
+                6.731944,
+                5.318236,
+                4.201406,
+                3.319111,
+                2.622098,
+                2.071457,
+                1.636451,
+                1.292796,
+                1.021309,
+                0.806834,
+                0.637399,
+                0.503545,
+                0.397801,
+                0.314263
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                -0.038455,
+                -0.012581
+            ],
+            "releaseTier": 1,
+            "errorAtRelease": 0.314263,
+            "firstWithin5": 13,
+            "afterCancel": {
+                "charge": 0,
+                "queued": 0,
+                "impacts": 0
+            },
+            "steps": 136,
+            "contacts": [],
+            "motion": "c035f63471220ddd134e1bfcbca8d03383ecdc5935518653f303363a3bb36bc5"
+        },
+        {
+            "name": "side step during charge / 0.3",
+            "ok": true,
+            "at": 941,
+            "stick": [
+                0.3,
+                0
+            ],
+            "shaped": 0.162242,
+            "startCharge": 1,
+            "stepsHeld": 28,
+            "yawErrorDeg": [
+                71.1,
+                56.169,
+                44.37351,
+                35.055073,
+                27.693508,
+                21.877871,
+                17.283518,
+                13.653979,
+                10.786644,
+                8.521448,
+                6.731944,
+                5.318236,
+                4.201406,
+                3.319111,
+                2.622098,
+                2.071457,
+                1.636451,
+                1.292796,
+                1.021309,
+                0.806834,
+                0.637399,
+                0.503545,
+                0.397801,
+                0.314263
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                0.032824,
+                -0.007622
+            ],
+            "releaseTier": 1,
+            "errorAtRelease": 0.314263,
+            "firstWithin5": 13,
+            "afterCancel": {
+                "charge": 0,
+                "queued": 0,
+                "impacts": 0
+            },
+            "steps": 136,
+            "contacts": [],
+            "motion": "70a7b36298af809880a83b6288e09a9b5339247b0aa5398ad0e0b1771eaa1a6d"
+        },
+        {
+            "name": "side step during charge / 0.54",
+            "ok": true,
+            "at": 1077,
+            "stick": [
+                0.54,
+                0
+            ],
+            "shaped": 0.412407,
+            "startCharge": 1,
+            "stepsHeld": 28,
+            "yawErrorDeg": [
+                71.1,
+                56.169,
+                44.37351,
+                35.055073,
+                27.693508,
+                21.877871,
+                17.283518,
+                13.653979,
+                10.786644,
+                8.521448,
+                6.731944,
+                5.318236,
+                4.201406,
+                3.319111,
+                2.622098,
+                2.071457,
+                1.636451,
+                1.292796,
+                1.021309,
+                0.806834,
+                0.637399,
+                0.503545,
+                0.397801,
+                0.314263
+            ],
+            "poseInterruptions": [],
+            "forwardSteps": 24,
+            "deltaXZ": [
+                0.084899,
+                -0.012886
+            ],
+            "releaseTier": 1,
+            "errorAtRelease": 0.314263,
+            "firstWithin5": 13,
+            "afterCancel": {
+                "charge": 0,
+                "queued": 0,
+                "impacts": 0
+            },
+            "steps": 136,
+            "contacts": [],
+            "motion": "8dfaa297bc2ba02022e534a0bd18be9acc8e40b5ac5e881e6b31843dd34604ca"
+        }
+    ],
+    "pass": 7,
+    "total": 7
+}

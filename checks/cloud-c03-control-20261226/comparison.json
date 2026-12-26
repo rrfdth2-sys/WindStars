@@ -1,0 +1,203 @@
+{
+  "state": "HOLD",
+  "scope": "Charge steering only. The full field, ramp closure and small layout remain on hold.",
+  "base": "3b0f873dae953b5b2ff712698177d01ba66d476f",
+  "game": [
+    "7dcf8799c06e98031857e1fb02939ef64a43afff31c4cf4782e571986c97395e",
+    "554b9eca2917843b64c2c9ede47df728299c7ffb6bedab37d2ff404e5828aea7"
+  ],
+  "changed": [
+    "src/game.ts"
+  ],
+  "world": {
+    "passes": [
+      1,
+      7
+    ],
+    "total": 7,
+    "ticks": 1213,
+    "identicalMotion": 7,
+    "live": {
+      "stick": [
+        0,
+        -0.3
+      ],
+      "shaped": 0.162242,
+      "displacementXZ": [
+        -0.000023,
+        0.034538
+      ],
+      "errorDegrees": [
+        180,
+        0.628525
+      ],
+      "firstWithin5": [
+        null,
+        16
+      ],
+      "impactTick": 24,
+      "facingDot": [
+        -1,
+        1
+      ],
+      "lost": [
+        0,
+        57
+      ],
+      "hp": [
+        95,
+        38
+      ]
+    },
+    "practiceFrontBack": [
+      [
+        82,
+        0
+      ],
+      [
+        0,
+        82
+      ]
+    ]
+  },
+  "entry": {
+    "passes": [
+      9,
+      19
+    ],
+    "total": 19,
+    "baselineCasesIdentical": 9,
+    "identicalPhysicalTraces": 8,
+    "at60Hz": {
+      "poseBreaks": [
+        9,
+        0
+      ],
+      "lightOrMeterBreaks": [
+        22,
+        0
+      ]
+    },
+    "rejectedWallFailures": 6,
+    "originalSkills": {
+      "passes": [
+        54,
+        54
+      ],
+      "total": 54
+    },
+    "math": [
+      19,
+      2,
+      2
+    ]
+  },
+  "web": {
+    "state": [
+      "HOLD",
+      "PASS_WEB_CHARGE_TURN"
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 840
+    },
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "steeringXZ": [
+      [
+        0.234394,
+        0.000076
+      ],
+      [
+        0.244396,
+        0.000061
+      ]
+    ],
+    "neutralQXZ": [
+      [
+        0.000469,
+        -3.983276
+      ],
+      [
+        0.684681,
+        0.000168
+      ]
+    ],
+    "rightDot": [
+      0.000118,
+      1
+    ],
+    "smallViewport": "attack obscured",
+    "android": false
+  },
+  "field": {
+    "passes": [
+      10,
+      10
+    ],
+    "total": 12,
+    "ticks": 2700,
+    "trajectory": "12aa670b4b527d38cebcffcb8578b37c62da72550e59a9635f0704325e6890d3",
+    "priorCasesIdentical": 12,
+    "directions": [
+      {
+        "angle": 0,
+        "lost": 196,
+        "misses": [
+          [
+            "plungeLand",
+            "height"
+          ]
+        ]
+      },
+      {
+        "angle": 90,
+        "lost": 241,
+        "misses": []
+      },
+      {
+        "angle": 180,
+        "lost": 241,
+        "misses": []
+      },
+      {
+        "angle": -90,
+        "lost": 99,
+        "misses": [
+          [
+            "riser",
+            "occlusion"
+          ],
+          [
+            "returnCut",
+            "height"
+          ],
+          [
+            "wheelCut",
+            "facing"
+          ]
+        ]
+      }
+    ]
+  },
+  "yard": {
+    "state": "HOLD",
+    "ticks": 1272,
+    "unchanged": true,
+    "stood": {
+      "s": "stood",
+      "tick": 1092,
+      "seatQueue": [],
+      "movedM": 0,
+      "contacts": [],
+      "grounded": true,
+      "actorOffsetM": 0.146269
+    },
+    "remaining": "dock.open after retract"
+  },
+  "legacy": {
+    "protectedKeys": 6,
+    "playerSaveUsed": false,
+    "shortWalk": 0.420296,
+    "shortWalkRerun": false
+  }
+}

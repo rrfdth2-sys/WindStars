@@ -1,0 +1,29 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -1046,5 +1046,8 @@
+       this.warp(0, ground(0, 115), 115, 0);
+     const sp = hypot(v.x, v.z);
+-    if (this.left <= 0 && !this.air && !this.swim) {
++    // A grounded charge can still steer at its reduced walking speed.
++    // Keep the charge pose when the stick crosses a gait threshold.
++    const charging = this.chargeProgress >= .28;
++    if (!charging && this.left <= 0 && !this.air && !this.swim) {
+       if(reverse&&old>1.1)this.play("turn",.19);
+       else if(old<.13&&sp>.13)this.play("start",.135);
+@@ -1054,6 +1057,8 @@
+     // idle threshold. Require progress in the intended direction, measured
+     // in the support frame. Neither a moving deck nor a blocked stick turns us.
++    // At a wall Rapier can alternate tiny corrections in both directions.
++    const chargeSteer = charging && !this.phys.wall;
+     const shortWalk = foot && this.phys.grounded && sp < 0.21 &&
+-      this.left <= 0 && this.hold < 0 && stride > 0 &&
++      this.left <= 0 && (this.hold < 0 || chargeSteer) && stride > 0 &&
+       this.phys.relative.x * dir.x + this.phys.relative.z * dir.z > 0;
+     if (
+@@ -1067,5 +1072,5 @@
+       this.left > 0
+         ? this.action
+-        : this.chargeProgress >= .28
++        : charging
+           ? "charge"
+           : this.fly

@@ -91,3 +91,8 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 
 - 接续 dfe7baa。仅在 [src/game.ts 差分](checks/cloud-c03-world-motion-20261224/release-ownership.patch) 隔离后一次按住的取消。四连遭遇后一次取消时，练习目标实扣由 72 恢复到 106。三个蓄力档恢复为 57、82、126。接口和时限不变，无 main.ts 改动。
 - 原 R20 角色与既有车站回调的原生定向检查由 14/25 到 24/25。10 项恢复，14 项对照不变。部分蓄力的 38 步移动同为 0.420296 m，低于 0.5 m，保留 HOLD。旧键保护与角色模块类型检查通过。[范围及复跑](checks/cloud-c03-world-motion-20261224/README.md)。本次无完整 R8、浏览器、实际列车或 Android 结论。
+
+### 2026-12-26　蓄力微步转身
+
+- 基于 3b0f873 的独立 [C03 操控候选](checks/cloud-c03-control-20261226/README.md)。原 R8 上叠加既有八份差分，本次只改 [src/game.ts](checks/cloud-c03-control-20261226/charge-turn.patch)。完整世界中金属敌人原先在出招时落于背后，修复后相同位置、相同第 24 步实扣 57。转向 1/7 → 7/7，入口定向 9/19 → 19/19，原技能 54/54 保持一致。原 R20、65 骨、28 动作保留。
+- Chromium SwiftShader 触摸轻推后回中点 Q，右向点积 0.000118 → 1。保留 [HOLD 和原始证据](checks/cloud-c03-control-20261226/comparison.json)，包括四向空连 10/12、车站第 1,272 步收板及 960×540 首试按钮遮挡。38 步 0.420296 m 引用旧记录，未复跑旧定向套件。未接触玩家旧档、正式地图、Android 或签包。

@@ -1,0 +1,533 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "dd013236fd98ffcf107d126588cf5694f63b05cfcaa7d1d8460fa23100e4b443",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "7dcf8799c06e98031857e1fb02939ef64a43afff31c4cf4782e571986c97395e",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "turn",
+  "tests": "3f99cb6323bfe7d592d653d65b8e73f83de590c69ffe88c5de6f46a8d62ba02c",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "charge and steer / -0.3 at 10 Hz",
+      "ok": false,
+      "result": {
+        "hz": 10,
+        "x": -0.3,
+        "frames": 22,
+        "poseBreaks": 0,
+        "lightBreaks": 0,
+        "sequence": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90
+        ],
+        "motion": "6a4b231db3e2171df5f7ddb4b3a500f7e78693cce25c7414bd3c7d998202db48",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge facing"
+    },
+    {
+      "name": "charge and steer / 0.54 at 10 Hz",
+      "ok": false,
+      "result": {
+        "hz": 10,
+        "x": 0.54,
+        "frames": 22,
+        "poseBreaks": 1,
+        "lightBreaks": 3,
+        "sequence": [
+          "idle",
+          "charge",
+          "start",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          71.1,
+          56.169,
+          44.37351,
+          35.055073,
+          27.693508,
+          21.877871,
+          17.283518,
+          13.653979,
+          10.786644,
+          8.521448,
+          6.731944,
+          5.318236,
+          4.201406,
+          3.319111,
+          2.622098,
+          2.071457,
+          1.636451,
+          1.292796,
+          1.021309,
+          0.806834,
+          0.637399
+        ],
+        "motion": "42aa6df3819cee729faa2c59c91a893ac53c43293fa5dd018b476e54af866e75",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge pose\n\n1 !== 0\n"
+    },
+    {
+      "name": "charge and steer / -0.3 at 30 Hz",
+      "ok": false,
+      "result": {
+        "hz": 30,
+        "x": -0.3,
+        "frames": 64,
+        "poseBreaks": 0,
+        "lightBreaks": 0,
+        "sequence": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90
+        ],
+        "motion": "6a4b231db3e2171df5f7ddb4b3a500f7e78693cce25c7414bd3c7d998202db48",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge facing"
+    },
+    {
+      "name": "charge and steer / 0.54 at 30 Hz",
+      "ok": false,
+      "result": {
+        "hz": 30,
+        "x": 0.54,
+        "frames": 64,
+        "poseBreaks": 4,
+        "lightBreaks": 11,
+        "sequence": [
+          "idle",
+          "charge",
+          "start",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          71.1,
+          56.169,
+          44.37351,
+          35.055073,
+          27.693508,
+          21.877871,
+          17.283518,
+          13.653979,
+          10.786644,
+          8.521448,
+          6.731944,
+          5.318236,
+          4.201406,
+          3.319111,
+          2.622098,
+          2.071457,
+          1.636451,
+          1.292796,
+          1.021309,
+          0.806834,
+          0.637399
+        ],
+        "motion": "42aa6df3819cee729faa2c59c91a893ac53c43293fa5dd018b476e54af866e75",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge pose\n\n4 !== 0\n"
+    },
+    {
+      "name": "charge and steer / -0.3 at 60 Hz",
+      "ok": false,
+      "result": {
+        "hz": 60,
+        "x": -0.3,
+        "frames": 128,
+        "poseBreaks": 0,
+        "lightBreaks": 0,
+        "sequence": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90
+        ],
+        "motion": "6a4b231db3e2171df5f7ddb4b3a500f7e78693cce25c7414bd3c7d998202db48",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge facing"
+    },
+    {
+      "name": "charge and steer / 0.54 at 60 Hz",
+      "ok": false,
+      "result": {
+        "hz": 60,
+        "x": 0.54,
+        "frames": 128,
+        "poseBreaks": 9,
+        "lightBreaks": 22,
+        "sequence": [
+          "idle",
+          "charge",
+          "start",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          71.1,
+          56.169,
+          44.37351,
+          35.055073,
+          27.693508,
+          21.877871,
+          17.283518,
+          13.653979,
+          10.786644,
+          8.521448,
+          6.731944,
+          5.318236,
+          4.201406,
+          3.319111,
+          2.622098,
+          2.071457,
+          1.636451,
+          1.292796,
+          1.021309,
+          0.806834,
+          0.637399
+        ],
+        "motion": "42aa6df3819cee729faa2c59c91a893ac53c43293fa5dd018b476e54af866e75",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge pose\n\n9 !== 0\n"
+    },
+    {
+      "name": "charge and steer / -0.3 at 120 Hz",
+      "ok": false,
+      "result": {
+        "hz": 120,
+        "x": -0.3,
+        "frames": 256,
+        "poseBreaks": 0,
+        "lightBreaks": 0,
+        "sequence": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90
+        ],
+        "motion": "6a4b231db3e2171df5f7ddb4b3a500f7e78693cce25c7414bd3c7d998202db48",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge facing"
+    },
+    {
+      "name": "charge and steer / 0.54 at 120 Hz",
+      "ok": false,
+      "result": {
+        "hz": 120,
+        "x": 0.54,
+        "frames": 256,
+        "poseBreaks": 18,
+        "lightBreaks": 44,
+        "sequence": [
+          "idle",
+          "charge",
+          "start",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "errors": [
+          90,
+          90,
+          90,
+          71.1,
+          56.169,
+          44.37351,
+          35.055073,
+          27.693508,
+          21.877871,
+          17.283518,
+          13.653979,
+          10.786644,
+          8.521448,
+          6.731944,
+          5.318236,
+          4.201406,
+          3.319111,
+          2.622098,
+          2.071457,
+          1.636451,
+          1.292796,
+          1.021309,
+          0.806834,
+          0.637399
+        ],
+        "motion": "42aa6df3819cee729faa2c59c91a893ac53c43293fa5dd018b476e54af866e75",
+        "impacts": [
+          [
+            "heavy",
+            1
+          ]
+        ]
+      },
+      "failure": "charge pose\n\n18 !== 0\n"
+    },
+    {
+      "name": "wall / blocked micro-step -0.36",
+      "ok": true,
+      "wall": true,
+      "progressM": 0.0001,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "wall / blocked micro-step -0.3",
+      "ok": true,
+      "wall": true,
+      "progressM": 0.000099,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "wall / blocked micro-step -0.22",
+      "ok": true,
+      "wall": true,
+      "progressM": 0.0001,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "wall / blocked micro-step 0.22",
+      "ok": true,
+      "wall": true,
+      "progressM": -0.000087,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "wall / blocked micro-step 0.3",
+      "ok": true,
+      "wall": true,
+      "progressM": -0.000091,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "wall / blocked micro-step 0.36",
+      "ok": true,
+      "wall": true,
+      "progressM": -0.0001,
+      "facingDeg": 0,
+      "charge": 1
+    },
+    {
+      "name": "after rotating camera / forward on stick follows new heading",
+      "ok": false,
+      "camera": 1.570796,
+      "movedX": 0.03456,
+      "errorDeg": 90,
+      "failure": "The expression evaluated to a falsy value:\n\n  assert(!f.impacts.length && r.movedX > 0.01 && r.errorDeg < 5)\n"
+    },
+    {
+      "name": "real hit during a held turn / no delayed heavy",
+      "ok": true,
+      "health": 89,
+      "actions": [
+        "slash1"
+      ]
+    },
+    {
+      "name": "seat owns held turn / ignored release and neutral return",
+      "ok": true,
+      "residualM": 0.000008,
+      "yawChange": 0,
+      "freshM": 1.64876
+    },
+    {
+      "name": "pad stick drift within dead zone then deliberate reverse",
+      "ok": false,
+      "drift": 0,
+      "reverseError": 180,
+      "failure": "The expression evaluated to a falsy value:\n\n  assert(!f.impacts.length && r.reverseError < 5)\n"
+    },
+    {
+      "name": "pre-charge tap / later stick cannot redirect a committed sword",
+      "ok": true,
+      "before": 0,
+      "after": 0,
+      "contacts": [
+        "slash1"
+      ]
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 9,
+  "total": 19
+}

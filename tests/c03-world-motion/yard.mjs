@@ -10,8 +10,9 @@ import { compileFunction } from 'node:vm';
 
 const [root, web, disk, flora, seedFile] = process.argv.slice(2, 7).map((x) => resolve(x));
 const mode = process.argv[7] ?? 'yard';
-assert(['yard', 'field'].includes(mode) && process.argv.length <= 8, 'unknown world lane');
-const field = mode === 'field';
+assert(['yard', 'field', 'turn'].includes(mode) && process.argv.length <= 8, 'unknown world lane');
+const field = mode !== 'yard';
+const fieldFile = mode === 'turn' ? 'turn-world.mjs' : 'field.mjs';
 assert(seedFile, 'usage: node yard.mjs <R8-source> <R8-web> <districts.json> <flora.json> <synthetic fixture>');
 const req = createRequire(join(root, 'package.json'));
 const here = (p) => read(fileURLToPath(new URL(p, import.meta.url)), 'utf8');
@@ -51,7 +52,7 @@ const report = {
     'src/game.ts','src/character.ts','src/effects.ts','src/controls.ts','src/physics.ts',
     'src/animation/motion.ts','src/animation/ground.ts','src/animation/tail.ts','src/animation/sword.ts',
   ].map(p=>[p,sha(read(join(root,p)))])) }),
-  test: sha(here('yard.mjs') + source + (field ? here('field.mjs') : '')),
+  test: sha(here('yard.mjs') + source + (field ? here(fieldFile) : '')),
   inputs: expected,
   events: [],
   ticks: 0,
@@ -471,7 +472,7 @@ try {
   tick(22);
   assert(status().grounded && phys.grounded && !game.air);
   if (field) {
-    const { runField } = await import('./field.mjs');
+    const { runField } = await import('./' + fieldFile);
     const { ground } = await mod('land');
     await runField({ io, tick, game, hero, phys, rail, report, note, V, T, step, ground,
       localStorage, old, copy, copyPrefix, origin, prepareV2Copy, world, initial, round, horizontal, status });
