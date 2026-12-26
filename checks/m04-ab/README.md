@@ -1,6 +1,6 @@
 # M04-A+B+D · R8 六区独立预览
 
-风梳双岩、霞荫花湾来自 `1a99603`。折光大矿厅、巡矿环线来自 `c4469dc`。归燕隘和岩台晒染坡来自 `6609965`。原入口仅在 Vite 构建时转换。保留碰撞、道路、水系、存档、封闭区与 0–5.8 m 挡架。
+风梳双岩、霞荫花湾来自 `1a99603`。折光大矿厅、巡矿环线来自 `c4469dc`。归燕隘和岩台晒染坡由 `6609965` 更新至 `683f1c6`。原入口仅在 Vite 构建时转换。保留碰撞、道路、水系、存档、封闭区与 0–5.8 m 挡架。
 
 ## 移交
 
@@ -18,9 +18,23 @@ node tools/m04-ab-build.mjs /private/recovery /new/tour tour
 
 [清单](manifest.json) 列出两版提交、源码、配方、布局、原资产、构建输入哈希及实际包围盒。A 使用已审定双区计划及原回执，B 用原 G04 编译器现场复算并校验两矿区计划。复用 R8 已安装依赖，实测 Node 24.24、Vite 6.4.6、Three 0.180.0、Rapier 0.17.3。原生回放另需 @napi-rs/canvas 和已校验铁路数据。包内不含私有模型、完整世界或 Web 产物。
 
+## 12 月 26 日 · 实景观察
+
+[本次 Web 构建](observe-web.json) · [观察判定与回归](observation.json)
+
+实测在双岩观察位仰望，画面内看不到双岩。旧版只按水平方向和逻辑步数计时，选择路线后游记仍从 0/6 记为 1/6。现在四处地表与矿壁观察都要求停稳、层高正确、朝向合适，并且地标观察点投影在主相机画面内。镜头过高或过低时，按提示向下或向上看。观察时间累计到三分之一秒，每个主画面最多记 50 毫秒，最少七帧。开地图、离开页面、切入镜头模式或移动会中断观察。投影核验覆盖取景边界，不判断每个像素是否被遮挡。归燕隘双翼与岩台同车规则继续由 D 判定。
+
+[引导检查](../../tests/m04-tour/journal-check.mjs) 中的位置为单元测试样本。下列复查使用本地测试角色在原生入口实走生成的落脚点，按每画面六个逻辑步施压。测试相机只用于判定回归。脚本从测试报告和对应的本地副本恢复，不接受角色坐标参数。已有接续点时直接使用最后一条命令。
+
+```sh
+node tests/m04-tour/handoffs.mjs /private/recovery /private/rail-data meadow /new/train.json.home.local.json /new/train.json /private/feet/meadow
+node tests/m04-tour/handoffs.mjs /private/recovery /private/rail-data return /new/tide.json.slot.local.json /new/tide.json /private/feet/return
+node tests/m04-tour/view-cases.mjs /private/recovery /private/rail-data /private/feet
+```
+
 ## 12 月 26 日 · 可接续探索
 
-[综合实走与原始 XYZ](exploration.json) · [当前构建](tour-web.json) · [D 来源核对](d-compat.json) · [原车和坡口记录](tour-native.json) · [首段与旧档](tide-native.json)
+[综合实走与原始 XYZ](exploration.json) · [观察修订前构建](tour-web.json) · [D 来源核对](d-compat.json) · [原车和坡口记录](tour-native.json) · [首段与旧档](tide-native.json)
 
 原生实走累计约 2,089.66 m、46,774 步。一个试游角色有两次实际存档接续。首次在潮汐廊站，第二次在风语草原，均通过原 V2 副本和原位置恢复。两次之后均未重置位置。距离按每段角色三维位移累计，含升降、乘降、落稳以及站台诊断多走的 2.73 m。全程最低生命 100，无涉水。游记在重载时清空。回执对应两个版本，尚未在最终版本单次启动中连续记满六处。
 
@@ -64,7 +78,7 @@ node tests/m04-tour/journal-check.mjs /private/recovery /private/rail-data
 
 | 从哪里出发 | 走法与观察 |
 | --- | --- |
-| 风语草原 | 选 01，沿西侧草坡看风梳双岩、霞荫花湾，再绕回原地。到点站稳，朝箭头转身片刻。 |
+| 风语草原 | 选 01，沿西侧草坡看风梳双岩、霞荫花湾，再绕回原地。到点站稳，转向箭头并按提示上下调整镜头，让景点在画面中停留片刻。 |
 | 风语草原 | 选 02，向东绕过林带，沿旧屋东侧穿过高架，过桥时走西侧，别在桥南货箱和守卫旁停。依次找石印、羽痕、双岩与松下羽印。用普通第三人称回望溪水，使两翼重合。可在地图选择暂时返回。 |
 | 风语草原 | 选 03，走西洞干坡下到折光大矿厅。看北壁，向东转进巡矿环线看铁染层。循干道下到潮汐廊站。 |
 | 潮汐廊站 | 读档后可选 04。上原车，前进到信号机，选「载车井·银岭」，验锁后前进。升降机停稳后启动。出上层后制动，选「手动停靠」及岩台北站，再前进。 |

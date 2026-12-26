@@ -69,6 +69,11 @@ function attachRidge(source,tour){
       '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast);');
     after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
       '    if(m04tour.active())m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
+    // The map can skip rendering entirely. Discard partial views across pauses.
+    after('    dialog.classList.add("atlas-dialog");','    m04tour.pause();');
+    after('  document.addEventListener("visibilitychange", () => {','    m04tour.pause();');
+    after('    renderer.render(scene, camera);',
+      '    if(m04tour.active())m04tour.observe(camera,dt,!paused&&!lens&&!rail?.busy()&&!document.hidden);');
     // The original clear, walk and tracking controls also dismiss our guide.
     after('        control("wayClear","清除导航",()=>{','          m04tour.clear();');
     after('          wayfinding.select(goal);','          m04tour.clear();');

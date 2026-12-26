@@ -1,5 +1,6 @@
 // Optional player directions only. No setters for physics, rail, inventory, saves or camera.
-import {walks,watch,bridge,swallow,type Walk,type XZ} from "./paths"
+import {Vector3,type Camera} from "three"
+import {walks,watch,bridge,swallow,type Walk,type XZ,type Viewpoint} from "./paths"
 
 type P=Readonly<{x:number;y:number;z:number}>
 type Layer=(p:P)=>string
@@ -72,13 +73,39 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
   let leg:Leg|undefined,i=0,held=0,standing=false
   let x=NaN,y=NaN,z=NaN
   const seen=new Set<string>()
+  let focus:Viewpoint|undefined,correction=""
+  const clip=new Vector3(),origin=new Vector3()
+  function pause(){
+    focus=undefined
+    held=0
+    correction=""
+  }
   const begin=(next?:Leg,index=0)=>{
-    leg=next;i=index;held=0;standing=false;x=NaN
+    leg=next;i=index;pause();standing=false;x=NaN
   }
   const add=(name:string,note?:string)=>{
     if(seen.has(name))return
     seen.add(name)
     if(note)toast(name+" · "+note)
+  }
+  // Called once after the main scene render. Fixed-step catch-up is never viewing time.
+  function observe(camera:Camera,dt:number,playing:boolean){
+    const v=focus
+    if(!v)return
+    if(!playing||!Number.isFinite(dt)||dt<=0){pause();return}
+    clip.set(v.look[0],v.y+1.46,v.look[1]).project(camera)
+    if(!(Math.abs(clip.x)<=.96&&Math.abs(clip.y)<=.96&&Math.abs(clip.z)<=1)){
+      held=0
+      correction=clip.y<-.96?"向下看":clip.y>.96?"向上看":"将景点移入画面"
+      return
+    }
+    correction=""
+    // At least seven distinct rendered frames and a third of a second at normal rates.
+    held+=Math.min(.05,dt)
+    if(held+1e-8<1/3)return
+    add(v.stamp,v.note)
+    pause()
+    if(leg&&road(leg)&&i+1<walks[leg].length)i++
   }
   function step(p:P,onFoot:boolean,yaw:number,busy:boolean){
     if(!leg)return
@@ -90,7 +117,7 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
       return
     }
     if(busy){
-      held=0;standing=false
+      pause();standing=false
       if(view.m02DualActive!==train)return
       if(leg==="mines"&&view.m02Station===tide)begin("up")
       if(leg==="dye"&&view.m02Station===ridge){
@@ -109,14 +136,17 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
     const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
     if(leg==="pass"&&i===south+18&&onFoot&&r<=1.25&&Math.abs(p.y-24.40867)<1.2&&
        !seen.has("归燕隘")&&layer(p)==="L0"&&d.star())add("归燕隘")
-    const settled=standing&&onFoot&&dist<.032
+    const settled=standing&&onFoot&&dist<.006
     standing=onFoot
     if(v&&!seen.has(v.stamp)){
       const ok=settled&&r<=1.22&&Math.abs(p.y-v.y)<1&&layer(p)===v.layer
-      held=ok&&Math.cos(relative(p,v.look,yaw))>.91?held+1:0
-      if(held<20)return
-      add(v.stamp,v.note)
-      held=0
+      if(!ok||!(Math.cos(relative(p,v.look,yaw))>.91)){pause();return}
+      if(focus!==v||Math.hypot(origin.x-x,origin.y-y,origin.z-z)>.045){
+        pause()
+        origin.set(x,y,z)
+        focus=v
+      }
+      return
     }else if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")){
       return
     }else if(r>radius(leg,i))return
@@ -136,7 +166,9 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
     if(leg==="dye"&&d.ridge()==="back")return "站台已到 · 乘原车返回"
     if(v&&!seen.has(v.stamp)&&r<=1.22){
       const angle=relative(p,v.look,yaw)
-      return !standing?"在地面站稳":Math.cos(angle)>.91?"保持视角 · "+v.stamp:arrow(angle)+" 转身看向"+v.stamp
+      if(!standing)return "在地面站稳"
+      if(!(Math.cos(angle)>.91))return arrow(angle)+" 转身看向"+v.stamp
+      return (correction||(focus?"保持视角":"停步观察"))+" · "+v.stamp
     }
     if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")&&r<.7)
       return "立在羽印上 · 回望溪水，让双翼重合"
@@ -216,6 +248,6 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
     if(!count&&!leg)note("可在风语草原出生处、潮汐廊站或已勘查的步道接续。")
     list.prepend(panel)
   }
-  return {step,hint,menu,clear:()=>begin(),active:()=>!!leg,
+  return {step,observe,pause,hint,menu,clear:()=>begin(),active:()=>!!leg,
     snapshot:()=>({leg,index:i,visited:[...seen]})}
 }

@@ -7,7 +7,7 @@ import {choose} from "./journal.mjs"
 const [root,atlas]=process.argv.slice(2)
 assert(root&&atlas,"RECOVERY RAIL_DATA")
 assert.throws(()=>pairedPlugins({WS_M04_TOUR:"1"}),/requires/)
-await withHost(root,atlas,async ({mod,land})=>{
+await withHost(root,atlas,async ({mod,land,T})=>{
   const {makeTour}=await mod("preview/m04-tour/guide")
   const {mines,watch,meadow,pass}=await mod("preview/m04-tour/paths")
   const {terrainSurface}=await mod("cartography/ravine-habitat")
@@ -18,6 +18,18 @@ await withHost(root,atlas,async ({mod,land})=>{
   const d={star:()=>false,ridge:()=>"idle"}
   const g=makeTour(()=>layer,view,d,m=>messages.push(m))
   const step=(yaw=0,ground=true)=>g.step(p,ground,yaw,false)
+  const cam=new T.PerspectiveCamera(53,16/9,.07,950)
+  const target=new T.Vector3(),back=new T.Vector3()
+  const frame=(angle,pitch=.115,dt=1/60,playing=true)=>{
+    target.set(p.x,p.y+1.46,p.z)
+    cam.rotation.set(-pitch,-angle,0,"YXZ")
+    cam.getWorldDirection(back).negate()
+    // A short in-game boom puts even the nearby copper wall well outside a vertical view.
+    cam.position.copy(target).addScaledVector(back,2.82)
+    cam.lookAt(target)
+    cam.updateMatrixWorld(true)
+    g.observe(cam,dt,playing)
+  }
   assert.equal(g.hint(p,0),"")
   const check=(id,predicate)=>{assert(predicate,id);seen.push(id)}
   const manifest=json("checks/m04-ab/manifest.json")
@@ -42,13 +54,41 @@ await withHost(root,atlas,async ({mod,land})=>{
     const v=watch.mines[i]
     if(!v)continue
     const yaw=Math.atan2(v.look[0]-x,z-v.look[1])
-    const still=(a=yaw,foot=true)=>{for(let j=0;j<22;j++)step(a,foot)}
+    const still=(a=yaw,foot=true,pitch=.115,n=22,dt=1/60,play=true)=>{
+      for(let j=0;j<n;j++){step(a,foot);frame(a,pitch,dt,play)}
+    }
     const none=()=>!g.snapshot().visited.includes(v.stamp)
     layer="L0";still();check(v.stamp+" layer",none())
     layer="L-1";still(yaw,false);check(v.stamp+" grounded",none())
     move(x,y-2,z);still();check(v.stamp+" height",none())
     move(x,y,z);still(yaw+Math.PI);check(v.stamp+" heading",none())
-    still();check(v.stamp+" hold",!none())
+    // A map, physics ticks, hidden frames and off-screen camera angles must not grant stamps.
+    for(let n=0;n<120;n++)step(yaw)
+    check(v.stamp+" no rendered frames",none())
+    const panel=document.createElement("div")
+    g.menu(panel,p,()=>{})
+    check(v.stamp+" map alone",none())
+    still(yaw,true,-1.30);check(v.stamp+" over sky",none()&&g.hint(p,yaw).includes("向下看"))
+    still(yaw,true,1.37);check(v.stamp+" down at feet",none()&&g.hint(p,yaw).includes("向上看"))
+    still(yaw,true,.115,35,.1,false);check(v.stamp+" paused",none())
+    still(yaw,true,.115,25,NaN);check(v.stamp+" invalid dt",none())
+    still(yaw,true,.115,5,2)
+    g.pause()
+    still(yaw,true,.115,5,2);check(v.stamp+" split by atlas",none())
+    still(yaw,true,1.38,1)
+    still(yaw,true,.115,5,2);check(v.stamp+" out of frame resets",none())
+    still(yaw,false,.115,1)
+    for(let n=0;n<31;n++){p.x+=.005;step(yaw);frame(yaw)}
+    check(v.stamp+" slow drift",none())
+    p.x=x;step(yaw)
+    for(let n=0;n<6;n++){
+      for(let j=0;j<6;j++)step(yaw)
+      frame(yaw,.115,1.5)
+    }
+    check(v.stamp+" six dropped frames",none())
+    step(yaw);frame(yaw,.115,.1)
+    check(v.stamp+" seventh stable frame",!none())
+    still();check(v.stamp+" hold",g.snapshot().visited.filter(s=>s===v.stamp).length===1)
   }
   check("boarding hint",g.snapshot().leg==="up"&&g.hint(p,0).includes("上车"))
   g.clear()

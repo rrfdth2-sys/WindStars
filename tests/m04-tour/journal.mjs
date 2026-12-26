@@ -21,7 +21,21 @@ export async function bindTour(s,note){
     {ridge:()=>d.visit.snapshot().phase,star:()=>!!d.base.session.snapshot().collected.length},
     message=>note({tick:s.pos().tick,message}))
   const step=s.step
-  let yaw=0,last="",leg
+  let yaw=0,last="",leg,aiming=false
+  // Synthetic default walking camera for the native input harness only.
+  // Web acceptance observes the actual, post-render camera in the game.
+  const {T,lod}=s,cam=new T.PerspectiveCamera(53,16/9,.07,950)
+  const target=new T.Vector3(),back=new T.Vector3()
+  function sample(){
+    target.copy(p);target.y+=1.46
+    cam.rotation.set(-.115,-yaw,0,"YXZ")
+    cam.getWorldDirection(back).negate()
+    const boom=(world.inside(p)?2.82:6.25)+.22
+    const range=Math.max(.09,lod.clearance(target,back,phys.ray(target,back,boom))-.22)
+    cam.position.copy(target).addScaledVector(back,range)
+    cam.lookAt(target);cam.updateMatrixWorld(true)
+    g.observe(cam,1/60,true)
+  }
   function emit(force=false){
     const now=g.snapshot()
     const cue=g.hint(p,yaw)
@@ -31,13 +45,14 @@ export async function bindTour(s,note){
     }
   }
   s.step=(dir,fast)=>{
-    if(dir?.lengthSq())yaw=Math.atan2(dir.x,-dir.z)
+    if(dir?.lengthSq()){yaw=Math.atan2(dir.x,-dir.z);aiming=false}
     const result=step(dir,fast)
     const foot=!r.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim
     g.step(p,foot,yaw,r.busy())
+    if(aiming&&foot)sample()
     if(s.pos().tick%6===0)emit()
     return result
   }
   s.guide=g
-  return {g,emit,look:(a)=>{yaw=a},select:(badge)=>{const state=choose(g,p,badge);emit(true);return state}}
+  return {g,emit,look:(a)=>{yaw=a;aiming=true},select:(badge)=>{const state=choose(g,p,badge);emit(true);return state}}
 }
