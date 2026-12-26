@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 12:06 C03 小横屏触摸及换乘 UI（北京时间）
+
+- [3ad40a2](https://github.com/rrfdth2-sys/WindStars/commit/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e)，[README](https://github.com/rrfdth2-sys/WindStars/blob/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e/checks/cloud-c03-touch-20261226/README.md) blob `f80de2e600f7b411316e8a2e8aebe0591087401f`，[差分](https://github.com/rrfdth2-sys/WindStars/blob/3ad40a218a1bf1841aa4b461dd1887a3fc82de2e/checks/cloud-c03-touch-20261226/touch-layout.patch) blob `738cc314c9f3a6cbe5b4c267119c87a6a33f134d` 回读。16 文件全量及干净克隆正反差分复核。真实完整 R8，原小横屏攻击中心被面板覆盖，Chromium 触摸交给禁用收板键。仅 `src/style.css` 最小调整，960×540 20 目标中心14→20，九角色控件内区19,315→25,596/25,596，攻击内区126→2,724/2,724，Q/E各0→1,517/1,517；1280×840同样20/20。回中Q右向点积1，三指攻击、摇杆、相机独立捕获，取消后漂移0m；真实触摸召车、开板、进车、落座起身、返回站台 PASS，坐/起各0m漂移。原技能54/54、65骨/28动作、70静态资源保持，95文件生产构建。额外七尺寸仅布局验证，320高度拥挤；软件启动/可选截图超时留原记录。未测收板、四向空连10/12及旧38步短移HOLD，Android/签发 NOT RUN。
+- 新短上下文专修真实空连/短移，必要时同已验 AR e74cadf7 缓冲差分做输入释放联合验证，不重复角色美术或改 M02 收板。保持正式图、B25、主干、PR、原档、挡架及0新轨，未签APK。M02-48独立保持新HUD与客车面板共同验证，待焦点阶段统一清单。
+
 ## 2026-12-26 · 11:28 P0-55 开舱局部登记及实际上坡优化（北京时间）
 
 - [f5d454bc](https://github.com/rrfdth2-sys/WindStars/commit/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d) 45 文件提交后回读；[完整回执](https://github.com/rrfdth2-sys/WindStars/blob/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d/checks/p0-local-20261224/55-r8/README.zh-CN.md) blob `f2a96dbd5825dc48218ec7cf5f13230a35716c91`，[review.json](https://github.com/rrfdth2-sys/WindStars/blob/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d/checks/p0-local-20261224/55-r8/review.json) blob `693240d12a033075e3e08324c0f685a3b3225f9d` 回读。完整 R8 实际 Web 开舱/收舱活动 7,784→106，两固定步等窗共288步重建288→5；真实原生3542步六次局部重新登记、一次正确拒收，零全量回退；52种异常仍全量保护。原生同段1818步累计重建53/54/55 =1645/1854/1270。保留原车辆流程、双挡架和52,211视觉实例/材质，70静态资源不变。Web 低画质 SwiftShader 收舱帧内 P50/P95 54→55 为403.7/907→262.9/481.6ms，rAF 间隔反而变长；未证明净帧率，硬件 NOT RUN，不能替代设备测试。
