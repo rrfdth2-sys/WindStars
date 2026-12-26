@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 const [src,web,review]=process.argv.slice(2,5).map(p=>resolve(p));
 const {source,webInventory,sha,pin}=await import(pathToFileURL(join(review,'inputs.mjs')));
 const base=source(src),inv=webInventory(web);
-assert.equal(base.sha256,'5f616e9d12c6d5a2fe46bd106fe94762756bbed652a7f3cde575927d0a381ad8');
-assert.equal(inv.manifest.sha256,'21ca3067338376477ff5ee986e548487e6e620011e3cdf1595ff860c894b91a2');
+const original=base.sha256==='a65aaf3c1a03b7e15e2e14ac7092f2194235ae903b382141e3f19d849bbed931';
+if(!original)assert.equal(base.sha256,'5f616e9d12c6d5a2fe46bd106fe94762756bbed652a7f3cde575927d0a381ad8');
+assert.equal(inv.manifest.sha256,original?'6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707':'21ca3067338376477ff5ee986e548487e6e620011e3cdf1595ff860c894b91a2');
 const files=new Map(inv.files.map(f=>['/'+f.name,f]));
 const require=createRequire(join(src,'package.json'));
 const {chromium}=require('playwright');
@@ -30,7 +31,7 @@ await ctx.route('**/*',async route=>{
     if(['/favicon.ico','/__windstars_installed_build.json'].includes(u.pathname))return route.fulfill({status:204});
     const f=files.get(decodeURIComponent(u.pathname));assert(f,u.pathname);
     let body=read(join(web,f.name));assert.equal(sha(body),f.sha256);seen.add(f.name);
-    if(f.name==='assets/index-8STH-u3W.js'){
+    if(f.name===(original?'assets/index-Di-qE9uI.js':'assets/index-8STH-u3W.js')){
       const anchor='v.renderBegin(),';
       const text=body.toString();assert.equal(text.split(anchor).length,2);
       body=text.replace(anchor,'window.__frame64(s,d,a,y,i,h,b),'+anchor);
@@ -76,20 +77,25 @@ const poses=[
  ['yard',[-62,33,-215],[-58,30.1,-219]],['yard-edge',[-71.5,31,-199],[-60,30,-183]],
  ['below',[-4,-22,-172],[15,-20,-181]],['meadow-end']
 ];
-const list=process.argv[7]?JSON.parse(process.argv[7]):q===1?poses.map(([p])=>p):['meadow','tower-mirror','shaft-low','yard','right','meadow-end'];
-const check=await page.evaluate(async poses=>{
+// The separately verified 62 source and Web have no additional scene pools.
+const evidence=original?JSON.parse(read(process.argv[7],'utf8')):null;
+if(original)assert.equal(evidence.web,'21ca3067338376477ff5ee986e548487e6e620011e3cdf1595ff860c894b91a2');
+const expected=evidence?.modes['Q'+q].cases;
+if(original)assert.equal(expected.length,q===1?11:6);
+const list=original?expected.map(r=>r.pose):process.argv[7]?JSON.parse(process.argv[7]):q===1?poses.map(([p])=>p):['meadow','tower-mirror','shaft-low','yard','right','meadow-end'];
+const check=await page.evaluate(async ({poses,original})=>{
  const {r,scene:s,camera:c,sky,canvas:e,quality:q,grade}=window.__frozen64;
  const gl=r.getContext(),draw=r.renderBufferDirect,begin=c.clone(),steps=e.__p0SealedRead().steps;
  const fail=(ok,k)=>{if(!ok)throw Error(k)};
  const pools=s.children.filter(x=>x.name.startsWith('p0-64/support/'));
  const mats=new Map(pools.map(x=>[x.material,x.material.onBeforeCompile]));
- const src=Array.from(mats.keys()),regular=Object.getPrototypeOf(src[0]).onBeforeCompile;
+ const src=Array.from(mats.keys()),regular=original?null:Object.getPrototypeOf(src[0]).onBeforeCompile;
  const arrays=pools.flatMap(x=>[x.instanceMatrix,x.geometry.attributes.wsView64,x.geometry.attributes.wsNormal64]);
  const otherArrays=pools.flatMap(x=>[x.geometry.index,x.geometry.attributes.position,x.geometry.attributes.uv,x.geometry.attributes.normal]);
  const bytes=a=>a.reduce((n,x)=>n+x.array.byteLength,0);
  const resource={pools:pools.length,materials:src.length,boxes:pools.reduce((n,x)=>n+x.instanceMatrix.count,0)/2,
   attributes:bytes(arrays),geometry:bytes(otherArrays),maxAttributes:r.capabilities.maxAttributes,glDepth:gl.getParameter(gl.DEPTH_BITS),samples:gl.getParameter(gl.SAMPLES)};
- fail(pools.length>0&&pools.length===src.length*2,'unsupported selection');
+ fail(original?pools.length===0:pools.length>0&&pools.length===src.length*2,'unsupported selection');
  const originals=new Map(),baseVisibility=new Map();
  s.traverse(o=>{baseVisibility.set(o,o.visible);if(!o.isInstancedMesh&&mats.has(o.material))originals.set(o.material,o.geometry)});
  const checkEqual=(x,y,k)=>fail(x.length===y.length&&x.every((v,i)=>Object.is(y[i],v)),k);
@@ -180,6 +186,12 @@ const check=await page.evaluate(async poses=>{
    else if(Array.isArray(eye)){c.position.set(...eye);c.lookAt(...aim)}
    c.updateMatrixWorld();
    console.log('probe start '+name);
+   if(original){
+     const x=shot(false);
+     rows.push({name,calls:x.stats.calls,tri:x.stats.tri,main:await digest(x.pixels.main),shadow:await digest(x.pixels.shadow),
+       passes:Object.fromEntries(Object.entries(x.stats.passes).map(([k,p])=>[k,[p.calls,p.tri]]))});
+     continue;
+   }
    const a=shot(false),b=shot(false),x=shot(true),y=shot(true);
    for(const other of [a,x,y]){
     checkEqual(b.order,other.order,'sequence '+name);
@@ -202,7 +214,20 @@ const check=await page.evaluate(async poses=>{
   }
  }finally{r.renderBufferDirect=draw;bind(true);c.copy(begin)}
  return {resource,rows};
-},list.map(n=>poses.find(p=>p[0]===n)));
-write(out,JSON.stringify({state,source:base.sha256,web:inv.manifest.sha256,assets:seen.size,browser:browser.version(),errors,...check},null,1)+'\n',{flag:'wx'});
+},{original,poses:list.map(n=>poses.find(p=>p[0]===n))});
+if(original){
+ assert.deepEqual(errors,[]);assert.equal(state.hour,'10:21');assert.equal(state.steps,24);assert.equal(state.active,106);
+ assert.equal(check.resource.samples,4);assert.equal(check.resource.glDepth,24);assert(state.webgl.includes('SwiftShader'));
+ assert.equal(check.rows.length,expected.length);
+ for(const [i,v] of check.rows.entries()){
+   const e=expected[i];
+   assert.equal(v.name,e.pose);assert.equal(v.calls,e.calls[0]);assert.equal(v.tri,e.triangles);
+   assert.deepEqual(v.passes,Object.fromEntries(Object.entries(e.passData).map(([k,x])=>[k,[x[0],x[2]]])));
+   assert.equal(v.main,e.mainHash,v.name+' main');assert.equal(v.shadow,e.shadowHash,v.name+' shadow');
+ }
+ const {steps,view,programs,hour,objects}=state;
+ write(out,JSON.stringify({q,steps,view,programs,hour,objects,source:base.sha256,web:inv.manifest.sha256,
+  comparedTo:evidence.web,assets:seen.size,browser:browser.version(),errors,...check},null,1)+'\n',{flag:'wx'});
+}else write(out,JSON.stringify({state,source:base.sha256,web:inv.manifest.sha256,assets:seen.size,browser:browser.version(),errors,...check},null,1)+'\n',{flag:'wx'});
 assert.deepEqual(errors,[]);console.log('Done',check.resource);
 }finally{await browser.close()}

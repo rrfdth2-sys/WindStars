@@ -13,6 +13,9 @@ for q,path in enumerate(sys.argv[1:3],1):
  assert d['resource']['materials']==9 and d['resource']['boxes']==520
  mode=report['modes']['Q'+str(q)]={k:d[k] for k in ['resource','browser','assets']}
  mode.update(hour=state['hour'],programs=state['programs'],cases=[],shadowAndFinalRGBA=True,boxViews=0,changedBytesMax=0,reflect=dict(count=0,pixels=0,ab=0,aa=0,bb=0,maxAB=0,maxSelf=0,inside=0))
+ expected=[['meadow','right','turn-back','left','tower-mirror','tower-top','shaft-low','yard','yard-edge','below','meadow-end'],
+           ['meadow','tower-mirror','shaft-low','yard','right','turn-back']][q-1]
+ assert [r['name'] for r in d['rows']]==expected
  for i,r in enumerate(d['rows']):
   a,b=r['before'],r['after']
   assert r['orderSame'] and r['floats']==r['matrices']*41 and r['repeatBytes']==0 and a['tri']==b['tri']
@@ -33,7 +36,7 @@ for q,path in enumerate(sys.argv[1:3],1):
    assert v['size']==(1280*720 if name=='main' else [1024,1536][q-1]**2)
    assert v['colors']>100 and v['base']==v['candidate'] and v['ab']['pixels']==0
    case[name+'Hash']=v['base']
-   if v['aa']['pixels'] or v['bb']['pixels']:case[name+'Self']=[v['aa']['pixels'],v['bb']['pixels']]
+   assert v['aa']['pixels']==v['bb']['pixels']==0
   if 'mirror' in px:
    v=px['mirror'];f=mode['reflect'];f['count']+=1;f['pixels']+=v['size']
    assert v['size']==[512*320,768*480][q-1] and v['colors']>100
@@ -42,7 +45,9 @@ for q,path in enumerate(sys.argv[1:3],1):
    f['inside']+=v['inside']
    case['mirror']={k:v[k] for k in ('aa','ab','bb','stable','footprint','inside','base','candidate')}
   mode['cases'].append(case)
- assert mode['reflect']['inside']==0
+ f=mode['reflect']
+ assert f['count']==[6,4][q-1] and f['inside']==0
+ assert max(f['maxSelf'],f['maxAB'])<=1 and f['ab']<=max(f['aa'],f['bb'])
  print('Q',q,'n',len(d['rows']),'boxes',mode['boxViews'],'max',mode['changedBytesMax'],'mirror',mode['reflect'])
 report['passData']=['A calls','B calls','triangles each','box views each','B support calls']
 with Path(sys.argv[3]).open('x') as f:json.dump(report,f,indent=1);f.write('\n')
