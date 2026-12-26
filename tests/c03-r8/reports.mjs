@@ -368,6 +368,53 @@ assert.deepEqual(
 )
 assert.deepEqual([isolated.draws, isolated.triangles, isolated.cameraShared], [2, 338404, true])
 
+const clock = take('clock')
+const calibration = take('aligned-original').single
+const [display, original] = clock.observations
+assert.deepEqual(clock.taps, [0, 23, 48, 75])
+assert.deepEqual(
+  clock.contact,
+  active.D.impacts.map((q) => q.step),
+)
+assert.deepEqual(
+  clock.observations.map((r) => [
+    r.name,
+    r.firstDisplaySteps,
+    r.equalActionAndAge,
+    r.sameAgeAdjacent,
+    r.sameClipAtFourMarkers,
+    r.markerOffsetInSteps,
+  ]),
+  [
+    ['surface', 6, 103, 52, true, [0, -1, -1, 0]],
+    ['aligned', 1, 155, 0, true, [0, 0, 0, 0]],
+  ],
+)
+assert.equal(display.sameAgeAdjacent, surface.b.clock.noAgeAdvance)
+assert.notEqual(display.poseClock, clock.reference)
+assert.equal(original.poseClock, clock.reference)
+assert.deepEqual(
+  [calibration.mode, calibration.model, calibration.manifest, calibration.controlledRAF, calibration.layer],
+  ['aligned', shape.original, surface.a.manifest, true, 'L0'],
+)
+assert.deepEqual(
+  [
+    calibration.filmCount,
+    calibration.bones,
+    calibration.clips,
+    calibration.peakSceneDraws,
+    calibration.visibleActorPasses,
+  ],
+  [155, 65, 28, 2349, 2],
+)
+assert.deepEqual(calibration.clock, {
+  nominalDisplayIntervals: 155,
+  switches: 5,
+  noAgeAdvance: 0,
+  oneStep: 150,
+  twoSteps: 0,
+})
+
 console.log(
   JSON.stringify(
     {

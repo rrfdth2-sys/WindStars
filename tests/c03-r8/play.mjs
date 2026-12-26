@@ -71,7 +71,11 @@ const record = {
 const matrices = [],
   loaded = new Set()
 const film = manual && ['surface', 'aligned'].includes(mode) && process.env.C03_FILM === '1'
-if (film) record.film = []
+const jpegQuality = mode === 'aligned' ? 0.92 : 0.965
+if (film) {
+  record.film = []
+  record.jpegQuality = jpegQuality
+}
 mkdirSync(out, { mode: 0o700 })
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_BIN || '/usr/bin/chromium',
@@ -297,7 +301,7 @@ try {
           if (film) row.jpeg = canvas.toDataURL('image/jpeg', quality).split(',')[1]
           return row
         },
-        { n, label, savePose, audit, film: film && ordinal > 0, quality: mode === 'aligned' ? 0.945 : 0.965 },
+        { n, label, savePose, audit, film: film && ordinal > 0, quality: jpegQuality },
       )
       const { png, buf, jpeg, ...row } = frame
       if (jpeg) {

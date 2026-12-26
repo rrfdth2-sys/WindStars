@@ -226,3 +226,15 @@ node "$T/seat-view.mjs" "$OUT/D/source" "$BASE/liora.glb" "$OUT/D/liora.glb" "$O
 ```
 
 只读取原生记录第 995 至 1,058 步，重放 64 个实际关节矩阵组。两版各使用对应 GLB、同一份原角色着色器与独立固定正交相机。镜头涵盖两版全部姿态，保留每步的世界位置。逐份比较上传到 WebGL 的 65 个骨骼矩阵是否与原生记录逐字节相同。角色以外没有加载车体、植被、地面或碰撞。未更新表情与眨眼。不能用该视图证明站台按钮可用、脚底支撑、与车体的间隙或正式渲染效果。
+
+## 第七阶段 · 对已有时间记录做离线核验
+
+下面只需要原生 D、两套完整地表记录和一套原版短校准。已有记录可直接使用，无须再次运行世界。校准使用第五阶段相同的浏览器、缩放和入口。其生成命令仅供缺失原始记录且有充足空间时参考。
+
+```sh
+# C03_DPR=0.82 C03_FILM=1 node "$T/play.mjs" aligned "$BASE" "$SEED" "$OUT/view-aligned-base"
+node "$T/verify-play.mjs" "$OUT/view-aligned-base"
+node "$T/timing.mjs" "$OUT/native-D" "$OUT/view-surface-base" "$OUT/view-surface-D" "$OUT/view-aligned-base"
+```
+
+完整回放和短校准的第一段显示时长不同。两版完整回放须产生逐步相同的动作和年龄，原版短校准须与固定步记录逐步一致。没有 D 版短校准。原文件的照片质量参数分别为 0.965 与 0.92。报告中的画面标记不能代替伤害读数。
