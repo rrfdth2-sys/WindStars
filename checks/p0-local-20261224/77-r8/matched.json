@@ -1,0 +1,629 @@
+{
+  "stats": [
+    {
+      "id": "A1",
+      "state": "2dec50d66c5c536e44d89d0bbb9f1d659a9111d251b875ba7cc9e010bf9acd83",
+      "test": "aa0ad85e90d2e9730d0008f929fab313a2107e274b5b3fa4ba1ee3e718a1a389",
+      "steps": 156,
+      "solves": 156,
+      "emptySteps": 132,
+      "remoteSteps": 0,
+      "changes": [],
+      "minActive": 106,
+      "maxActive": 106,
+      "pose": "b7f25b71a6d1ef8a6d82418a1202f2bf52cf861aa4da6c400cf1221a56a7fa2e",
+      "postWake": "e0dd0c1badabf130c1068299c52bccf47933385f6a6a525579539924e931e869",
+      "legacy": 8
+    },
+    {
+      "id": "Bfirst",
+      "state": "2dec50d66c5c536e44d89d0bbb9f1d659a9111d251b875ba7cc9e010bf9acd83",
+      "test": "8a3e742937e629a2c1e16d091b905174dd6bd1ef156ed6c9e039ddf3a4ac7c4f",
+      "steps": 156,
+      "solves": 156,
+      "emptySteps": 132,
+      "remoteSteps": 64,
+      "changes": [
+        [
+          37,
+          {
+            "nextP": 0,
+            "nextQ": 0,
+            "atP": 0,
+            "atQ": 0,
+            "enable": 0,
+            "disable": 2
+          }
+        ],
+        [
+          101,
+          {
+            "nextP": 2,
+            "nextQ": 2,
+            "atP": 2,
+            "atQ": 2,
+            "enable": 2,
+            "disable": 0
+          }
+        ]
+      ],
+      "minActive": 106,
+      "maxActive": 106,
+      "pose": "c6860a2c52a49ca097c2940a1120b88d06eec0ea738eb096797234916b054467",
+      "postWake": "e0dd0c1badabf130c1068299c52bccf47933385f6a6a525579539924e931e869",
+      "legacy": 8
+    },
+    {
+      "id": "Bsecond",
+      "state": "2dec50d66c5c536e44d89d0bbb9f1d659a9111d251b875ba7cc9e010bf9acd83",
+      "test": "8a3e742937e629a2c1e16d091b905174dd6bd1ef156ed6c9e039ddf3a4ac7c4f",
+      "steps": 156,
+      "solves": 156,
+      "emptySteps": 132,
+      "remoteSteps": 64,
+      "changes": [
+        [
+          37,
+          {
+            "nextP": 0,
+            "nextQ": 0,
+            "atP": 0,
+            "atQ": 0,
+            "enable": 0,
+            "disable": 2
+          }
+        ],
+        [
+          101,
+          {
+            "nextP": 2,
+            "nextQ": 2,
+            "atP": 2,
+            "atQ": 2,
+            "enable": 2,
+            "disable": 0
+          }
+        ]
+      ],
+      "minActive": 106,
+      "maxActive": 106,
+      "pose": "c6860a2c52a49ca097c2940a1120b88d06eec0ea738eb096797234916b054467",
+      "postWake": "e0dd0c1badabf130c1068299c52bccf47933385f6a6a525579539924e931e869",
+      "legacy": 8
+    },
+    {
+      "id": "A2",
+      "state": "2dec50d66c5c536e44d89d0bbb9f1d659a9111d251b875ba7cc9e010bf9acd83",
+      "test": "aa0ad85e90d2e9730d0008f929fab313a2107e274b5b3fa4ba1ee3e718a1a389",
+      "steps": 156,
+      "solves": 156,
+      "emptySteps": 132,
+      "remoteSteps": 0,
+      "changes": [],
+      "minActive": 106,
+      "maxActive": 106,
+      "pose": "b7f25b71a6d1ef8a6d82418a1202f2bf52cf861aa4da6c400cf1221a56a7fa2e",
+      "postWake": "e0dd0c1badabf130c1068299c52bccf47933385f6a6a525579539924e931e869",
+      "legacy": 8
+    }
+  ],
+  "path": {
+    "walkM": 0,
+    "maxStepM": 0.048519,
+    "maxVerticalM": 0.048519,
+    "airTicks": 3,
+    "climbTicks": 0,
+    "noRescueWarp": true,
+    "worldSteps": 156,
+    "trace": "0ff1f78684505643c2bf681be9e9cef8927aef37d15c46b69e3db9eac69aa3be",
+    "coachTrace": "87860dc395fd981f3e7ac25718f3af5864d725430d98e485946e47926377ae33"
+  },
+  "service": {
+    "legacy": 8,
+    "phase": "calling",
+    "s": 1.5419684426031481,
+    "v": 1.5327438039143904,
+    "heads": 16068,
+    "shapes": 2678
+  },
+  "segment": {
+    "startS": 0.000027430555555555684,
+    "endS": 0.43320929392935137,
+    "endV": 0.8238938362004385,
+    "movement": 0.43318186337379583,
+    "headChecks": 6396,
+    "shapeChecks": 1066
+  },
+  "motion": {
+    "lo": 37,
+    "hi": 100,
+    "perRun": [
+      {
+        "name": "A1",
+        "n": 64,
+        "solves": 64,
+        "trees": 64,
+        "reads": 31437,
+        "poseWrites": 256,
+        "cpu": {
+          "mean": 38.2839,
+          "p50": 36.556,
+          "p95": 52.221,
+          "max": 77.016
+        },
+        "wall": {
+          "mean": 34.9275,
+          "p50": 33.17,
+          "p95": 44.922,
+          "max": 73.489
+        },
+        "treeMs": {
+          "mean": 7.9481,
+          "p50": 7.462,
+          "p95": 10.35,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "Bfirst",
+        "n": 64,
+        "solves": 64,
+        "trees": 3,
+        "reads": 31693,
+        "poseWrites": 0,
+        "cpu": {
+          "mean": 38.3498,
+          "p50": 34.176,
+          "p95": 61.749,
+          "max": 82.38
+        },
+        "wall": {
+          "mean": 34.3642,
+          "p50": 31.85,
+          "p95": 50.195,
+          "max": 78.663
+        },
+        "treeMs": {
+          "mean": 0.4411,
+          "p50": 0,
+          "p95": 0,
+          "max": 20.824
+        }
+      },
+      {
+        "name": "Bsecond",
+        "n": 64,
+        "solves": 64,
+        "trees": 3,
+        "reads": 31693,
+        "poseWrites": 0,
+        "cpu": {
+          "mean": 34.4416,
+          "p50": 32.28,
+          "p95": 51.686,
+          "max": 58.86
+        },
+        "wall": {
+          "mean": 30.5362,
+          "p50": 29.464,
+          "p95": 36.544,
+          "max": 55.654
+        },
+        "treeMs": {
+          "mean": 0.4105,
+          "p50": 0,
+          "p95": 0,
+          "max": 18.442
+        }
+      },
+      {
+        "name": "A2",
+        "n": 64,
+        "solves": 64,
+        "trees": 64,
+        "reads": 31437,
+        "poseWrites": 256,
+        "cpu": {
+          "mean": 33.4062,
+          "p50": 31.806,
+          "p95": 44.45,
+          "max": 58.427
+        },
+        "wall": {
+          "mean": 30.1383,
+          "p50": 30.086,
+          "p95": 34.868,
+          "max": 38.123
+        },
+        "treeMs": {
+          "mean": 6.8625,
+          "p50": 6.739,
+          "p95": 7.932,
+          "max": 8.458
+        }
+      }
+    ],
+    "pooled": [
+      {
+        "name": "A",
+        "n": 128,
+        "solves": 128,
+        "trees": 128,
+        "reads": 62874,
+        "poseWrites": 512,
+        "cpu": {
+          "mean": 35.8451,
+          "p50": 34.312,
+          "p95": 52.221,
+          "max": 77.016
+        },
+        "wall": {
+          "mean": 32.5329,
+          "p50": 31.11,
+          "p95": 43.071,
+          "max": 73.489
+        },
+        "treeMs": {
+          "mean": 7.4053,
+          "p50": 6.954,
+          "p95": 9.018,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "B",
+        "n": 128,
+        "solves": 128,
+        "trees": 6,
+        "reads": 63386,
+        "poseWrites": 0,
+        "cpu": {
+          "mean": 36.3957,
+          "p50": 33.299,
+          "p95": 56.609,
+          "max": 82.38
+        },
+        "wall": {
+          "mean": 32.4502,
+          "p50": 30.921,
+          "p95": 47.057,
+          "max": 78.663
+        },
+        "treeMs": {
+          "mean": 0.4258,
+          "p50": 0,
+          "p95": 0,
+          "max": 20.824
+        }
+      }
+    ]
+  },
+  "withWake": {
+    "lo": 37,
+    "hi": 101,
+    "perRun": [
+      {
+        "name": "A1",
+        "n": 65,
+        "solves": 65,
+        "trees": 65,
+        "reads": 31948,
+        "poseWrites": 260,
+        "cpu": {
+          "mean": 38.2172,
+          "p50": 36.556,
+          "p95": 52.221,
+          "max": 77.016
+        },
+        "wall": {
+          "mean": 34.9025,
+          "p50": 33.184,
+          "p95": 44.922,
+          "max": 73.489
+        },
+        "treeMs": {
+          "mean": 7.9252,
+          "p50": 7.462,
+          "p95": 10.35,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "Bfirst",
+        "n": 65,
+        "solves": 65,
+        "trees": 4,
+        "reads": 32204,
+        "poseWrites": 8,
+        "cpu": {
+          "mean": 38.3256,
+          "p50": 34.677,
+          "p95": 61.749,
+          "max": 82.38
+        },
+        "wall": {
+          "mean": 34.3842,
+          "p50": 32.023,
+          "p95": 50.195,
+          "max": 78.663
+        },
+        "treeMs": {
+          "mean": 0.5402,
+          "p50": 0,
+          "p95": 0,
+          "max": 20.824
+        }
+      },
+      {
+        "name": "Bsecond",
+        "n": 65,
+        "solves": 65,
+        "trees": 4,
+        "reads": 32204,
+        "poseWrites": 8,
+        "cpu": {
+          "mean": 34.4016,
+          "p50": 32.28,
+          "p95": 51.686,
+          "max": 58.86
+        },
+        "wall": {
+          "mean": 30.5467,
+          "p50": 29.546,
+          "p95": 36.544,
+          "max": 55.654
+        },
+        "treeMs": {
+          "mean": 0.502,
+          "p50": 0,
+          "p95": 0,
+          "max": 18.442
+        }
+      },
+      {
+        "name": "A2",
+        "n": 65,
+        "solves": 65,
+        "trees": 65,
+        "reads": 31948,
+        "poseWrites": 260,
+        "cpu": {
+          "mean": 33.3789,
+          "p50": 31.806,
+          "p95": 44.45,
+          "max": 58.427
+        },
+        "wall": {
+          "mean": 30.1492,
+          "p50": 30.164,
+          "p95": 34.868,
+          "max": 38.123
+        },
+        "treeMs": {
+          "mean": 6.8587,
+          "p50": 6.739,
+          "p95": 7.932,
+          "max": 8.458
+        }
+      }
+    ],
+    "pooled": [
+      {
+        "name": "A",
+        "n": 130,
+        "solves": 130,
+        "trees": 130,
+        "reads": 63896,
+        "poseWrites": 520,
+        "cpu": {
+          "mean": 35.798,
+          "p50": 33.945,
+          "p95": 52.221,
+          "max": 77.016
+        },
+        "wall": {
+          "mean": 32.5258,
+          "p50": 31.11,
+          "p95": 43.071,
+          "max": 73.489
+        },
+        "treeMs": {
+          "mean": 7.392,
+          "p50": 6.948,
+          "p95": 9.018,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "B",
+        "n": 130,
+        "solves": 130,
+        "trees": 8,
+        "reads": 64408,
+        "poseWrites": 16,
+        "cpu": {
+          "mean": 36.3636,
+          "p50": 33.299,
+          "p95": 56.609,
+          "max": 82.38
+        },
+        "wall": {
+          "mean": 32.4654,
+          "p50": 31.044,
+          "p95": 47.057,
+          "max": 78.663
+        },
+        "treeMs": {
+          "mean": 0.5211,
+          "p50": 0,
+          "p95": 0,
+          "max": 20.824
+        }
+      }
+    ]
+  },
+  "recall": {
+    "lo": 25,
+    "hi": 156,
+    "perRun": [
+      {
+        "name": "A1",
+        "n": 132,
+        "solves": 132,
+        "trees": 122,
+        "reads": 75083,
+        "poseWrites": 524,
+        "cpu": {
+          "mean": 41.5792,
+          "p50": 39.066,
+          "p95": 63.45,
+          "max": 84.89
+        },
+        "wall": {
+          "mean": 38.6806,
+          "p50": 35.355,
+          "p95": 61.487,
+          "max": 82.428
+        },
+        "treeMs": {
+          "mean": 7.4398,
+          "p50": 7.393,
+          "p95": 10.905,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "Bfirst",
+        "n": 132,
+        "solves": 132,
+        "trees": 61,
+        "reads": 75339,
+        "poseWrites": 272,
+        "cpu": {
+          "mean": 42.4484,
+          "p50": 38.122,
+          "p95": 67.459,
+          "max": 239.601
+        },
+        "wall": {
+          "mean": 38.7748,
+          "p50": 36.19,
+          "p95": 51.992,
+          "max": 261.67
+        },
+        "treeMs": {
+          "mean": 3.4538,
+          "p50": 0,
+          "p95": 8.002,
+          "max": 20.824
+        }
+      },
+      {
+        "name": "Bsecond",
+        "n": 132,
+        "solves": 132,
+        "trees": 61,
+        "reads": 75339,
+        "poseWrites": 272,
+        "cpu": {
+          "mean": 39.9488,
+          "p50": 38.047,
+          "p95": 58.254,
+          "max": 94.344
+        },
+        "wall": {
+          "mean": 36.2266,
+          "p50": 33.422,
+          "p95": 55.654,
+          "max": 69.758
+        },
+        "treeMs": {
+          "mean": 3.5971,
+          "p50": 0,
+          "p95": 8.871,
+          "max": 18.442
+        }
+      },
+      {
+        "name": "A2",
+        "n": 132,
+        "solves": 132,
+        "trees": 122,
+        "reads": 75083,
+        "poseWrites": 524,
+        "cpu": {
+          "mean": 36.8518,
+          "p50": 35.549,
+          "p95": 53.677,
+          "max": 65.135
+        },
+        "wall": {
+          "mean": 33.5664,
+          "p50": 32.083,
+          "p95": 45.736,
+          "max": 57.075
+        },
+        "treeMs": {
+          "mean": 6.4797,
+          "p50": 6.839,
+          "p95": 8.296,
+          "max": 9.653
+        }
+      }
+    ],
+    "pooled": [
+      {
+        "name": "A",
+        "n": 264,
+        "solves": 264,
+        "trees": 244,
+        "reads": 150166,
+        "poseWrites": 1048,
+        "cpu": {
+          "mean": 39.2155,
+          "p50": 36.661,
+          "p95": 58.427,
+          "max": 84.89
+        },
+        "wall": {
+          "mean": 36.1235,
+          "p50": 33.999,
+          "p95": 54.741,
+          "max": 82.428
+        },
+        "treeMs": {
+          "mean": 6.9597,
+          "p50": 7.047,
+          "p95": 9.612,
+          "max": 27.038
+        }
+      },
+      {
+        "name": "B",
+        "n": 264,
+        "solves": 264,
+        "trees": 122,
+        "reads": 150678,
+        "poseWrites": 544,
+        "cpu": {
+          "mean": 41.1986,
+          "p50": 38.122,
+          "p95": 61.749,
+          "max": 239.601
+        },
+        "wall": {
+          "mean": 37.5007,
+          "p50": 35.791,
+          "p95": 52.765,
+          "max": 261.67
+        },
+        "treeMs": {
+          "mean": 3.5255,
+          "p50": 0,
+          "p95": 8.619,
+          "max": 20.824
+        }
+      }
+    ]
+  }
+}
