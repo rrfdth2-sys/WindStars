@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 09:40 P0-54 完整 R8 区域退出及 C03-AR 角色精修（北京时间）
+
+- P0-54 [4752f42](https://github.com/rrfdth2-sys/WindStars/commit/4752f42bb8f62f75a718b0fa79178b7c8d5fcd73) + [7d86e346](https://github.com/rrfdth2-sys/WindStars/commit/7d86e346ab0953e0c5cb0c9dd1a5775e5a52a736)（19 文件远端回读）；[原始 review.json](https://github.com/rrfdth2-sys/WindStars/blob/7d86e346ab0953e0c5cb0c9dd1a5775e5a52a736/checks/p0-local-20261224/54-r8/review.json) blob `340cbb2b50879ade3ccea0b9f9a1c387dc58aaf0`。完整私有 R8 而非 P0-49，实际生产 Web 342 步零回退；Forge 52,211→7,784，场景总 66,220→21,793，438 视觉分块、52,211 实例及材质摘要一致。原生两轮正反覆盖后 53 活动 7,622，54 为 203（−97.34%），700 轮轨射线、双挡架及冷复访 203→679→203；不是封闭线路载客或 FPS。已有 C03 ownership 原生对照 1,818 步乘降，踏板首次命中胶囊正确拒绝，再行走 0.5593m 后安全收起，旧键未变。原版输入依旧 HOLD，开舱形状修改永久全量回退 7,784，索引更新 941→1,150，净效益未判；OFF 产物相差 78 字节，以干净 R8 回滚。P0-55 新阶段查已知 owner 变形后恢复区域调度及全图同画质帧时，不改原联锁；Windows 离线，Android NOT RUN。
+- C03-AR [1081d93e](https://github.com/rrfdth2-sys/WindStars/commit/1081d93ec13f7ba895f62d1ab255ecc760cc982a) 与 [e74cadf7](https://github.com/rrfdth2-sys/WindStars/commit/e74cadf7c0eb07731e58dd8d2f71408d78fbcd33)；[回执](https://github.com/rrfdth2-sys/WindStars/blob/e74cadf7c0eb07731e58dd8d2f71408d78fbcd33/checks/c03-character-art-motion-20261226/README.md) blob `240c876834446bd46cf5045bc9541c01c2fa0f11`。真实 R20 演武场：27 束背发、两条结带精修，156 姿态结带交叉 156→0、手臂 66→20（仍有残留）；四连击重心/握剑/剑光调整，维持原节奏 14/37/64/101 命中与 106 总伤，输入缓冲提前 33.3/50/33.3ms。65 骨、28 动作、169,202 三角面、原材质及绘制批次不变；GLB +1,616B，gzip +646B。真实 Chromium 在线/离线、原生/演武场多项回归；六页报告和 15 秒对比视频已送用户。完整 R8、Windows/Android/移动性能 NOT RUN；AR2 继续独立整图实景载入、残留穿插收口和 Forge 配方，不重复 C03 控制器。
+- 两条新短上下文已启动，原任务完成并停止；其余四线继续。全程 B25/正式地图/main/develop/PR1–6/原挡架/旧档保留，新轨 0m；无 APK、无私有资产上传。
+
 ## 2026-12-26 · 09:05 M04-D 探索回路及站牌接触测绘（北京时间）
 
 - [683f1c6](https://github.com/rrfdth2-sys/WindStars/commit/683f1c690c483c527c76e582a3dc45e1e5fa5dec) D协作阶段12文件回读：归燕隘原出生点往返575.088m全程无伤，摄影谜题4类误领奖励修复；岩台原车回乘12,735步/步行62.192m，轨迹与历史两组匹配，3正22负判定通过。旧测试定位文件缺失，以原S12真实站台坐标初始化一次，其后无重定位。12文件22,834B私有overlay，WS_M04_D=1 WS_M04_D_RIDGE=1 默认OFF，浏览器/Android NOT RUN。
