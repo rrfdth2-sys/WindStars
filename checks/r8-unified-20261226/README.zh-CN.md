@@ -1,5 +1,7 @@
 # R8-57 · 完整世界预览
 
+最新私有包请用 [57.1 桌面交接](PC-HANDOFF.zh-CN.md)。下文属于加入 M02-49 前的 57 原版联合回执，两次生产清单独立。
+
 [生产构建](web-coach.json) 与[空档启动](native-survey.json)通过。唯一候选采用 [P0-56](https://github.com/rrfdth2-sys/WindStars/commit/c6e61934069dfb3be57b28180effd37d9bfe5fb6)、[M02-48](https://github.com/rrfdth2-sys/WindStars/commit/3e5097fc8f43ddb9e1676ced600eff539823afa1)、[C03 联合操作](https://github.com/rrfdth2-sys/WindStars/commit/a6d9b67274b53a4d51b7aee5cf97edc41df17426)。另保留所有原版和独立候选。
 
 | 检查 | 实测 |
