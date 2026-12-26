@@ -1,0 +1,490 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+index 8308e46..3ef0bee 100644
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -1,7 +1,7 @@
+ // Silver Ridge · one existing coach, one existing consist owner, one physics step.
+ // Empty commissioning and a sealed seated return have different authorities.
+ import * as T from "three";
+-import {deploy67} from "../world/p0-coach67";
++import {deploy67,command72,type TripKind72} from "../world/p0-coach67";
+ import R from "@dimforge/rapier3d-compat";
+ import type {buildTransferSite} from "../../studio/forge/m02-transfer-site";
+ import type {mountIsolatedTransfer} from "./m02-transfer-native-fixture";
+@@ -98,6 +98,15 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+  const observePlayer=()=>({on:seated()&&rider.view().revision===rev&&locked(rev)?id:null,
+       safePlatform:!rider.busy()&&safeFloor()});
+  const permission=()=>lease===rig.tick&&!hold&&fence();
++
++ let observed72:TransferSnapshot|undefined;
++ const scope72=(kind:TripKind72,run:()=>void)=>{
++   if(import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72!=="1"||import.meta.env.VITE_WS_PRIVATE_P0_COACH_67!=="1")return run();
++   observed72=undefined;
++   command72(world,{kind,train,rig,actor,revision:rider.view().revision,
++     read:()=>({s:observed72,phase,live:permission()&&seated()&&actor===phys.capsule&&stockLive()&&
++       rider.view().revision===rev&&drives.passenger===train&&desk.state().phase==="idle"})},run);
++ };
+  function checkRoute(){
+    lease=-1;
+    if(!seated()||!fence()||!rig.points.east.pin.isEnabled())return false;
+@@ -107,6 +116,7 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+       p.id!==id||!p.body.length||p.body.some(zone=>!eastZones.some(z=>z===zone))||
+       eastZones.some(z=>s.obstacle[z]!==false||s.occupied[z].some(k=>k!==id))||
+       !e.valid||e.moving||e.pin!=="through"||e.blade!=="through"||e.set!=="through"||!e.runningHeadProved)return false;
++   if(import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72==="1")observed72=s;
+    lease=rig.tick;return true;
+  }
+  function stop(reason:string){
+@@ -193,11 +203,13 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+    if(phase==="outbound"){
+      phase="east";host.toast("东端停稳 · 此处不开门，乘原车返回");return;
+    }
++   scope72("release",()=>{
+    if(!train.finishSeatedCoachEastTrip(actor,rev)||
+       !rider.releaseBenchFollower(rev,r=>rig.sealedCoachRider(actor,r,true))||!seal(false)){
+      stop("return-seal");return;
+    }
+    phase="docked";lease=-1;host.toast("已回银岭 · 请起身，沿原踏板下车");
++   });
+  }
+  function add(name:string,label:string,action:()=>void){
+    const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.yard=name;b.hidden=true;
+@@ -213,7 +225,7 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+     if(rider.stand())exitRevision=rider.view().revision+1;
+     else host.toast("请等过道腾空");
+   }),
+-  go=add("depart","驶往东端",()=>depart(false)),back=add("return","返回银岭",()=>depart(true)),
++  go=add("depart","驶往东端",()=>scope72("depart",()=>depart(false))),back=add("return","返回银岭",()=>scope72("return",()=>depart(true))),
+   brake=add("stop","紧急停车",()=>stop("user-stop")),
+   reset=add("restart","重置车次",()=>{if(phase==="hold"&&train.cart.view().v===0)location.reload();});
+  const protectedStock=[...stock.group,...stock.c,actor];
+@@ -279,7 +291,7 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+    rig.prepareFixed(dt);
+    if(!hold&&!stockLive())stop("identity");
+    if(phase==="calling")recall(dt);
+-   else if(phase==="outbound"||phase==="inbound"||phase==="east")move(dt);
++   else if(phase==="outbound"||phase==="inbound"||phase==="east")scope72("move",()=>move(dt));
+    else if(phase==="hold"&&train.target()&&train.cart.view().v!==0)train.step(dt);
+    const busy=rider.tick(dt);
+    if(train.coachEastState()&&seated())follow();
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+index 59529b8..45ac12e 100644
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -13,7 +13,7 @@ import type {Physics} from "../physics";
+ 
+ type V = [number, number, number];
+ type Bounds = {min: V; max: V};
+-type Mover = {c: R.Collider; radius: number};
++type Mover = {c: R.Collider; radius: number; bound?:{count:number}};
+ type Leaf = Bounds & {i: number; proof?:Proof56; checked?:number};
+ type Host = Record<string, any>;
+ 
+@@ -151,7 +151,10 @@ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+       for(const leaf of list){
+         if(leaf.min.some((n,i)=>n>box.max[i] || leaf.max[i]<box.min[i]))continue;
+         const c=moving[leaf.i].c;
+-        if(c.handle===exclude)continue;
++        // The floor's dirty sphere also covers the moving walls, seats
++        // and threshold. Excluding only the floor cannot exclude its siblings.
++        if(c.handle===exclude&&(import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72!=="1"||
++            moving[leaf.i].bound?.count===1))continue;
+         // A ray starting strictly inside the old upright player capsule
+         // already enters that leaf's original AABB at time zero. Its current
+         // narrow-phase pose and the caller's predicate remain authoritative.
+diff --git a/src/world/p0-coach67.ts b/src/world/p0-coach67.ts
+index f8f5891..0510eea 100644
+--- a/src/world/p0-coach67.ts
++++ b/src/world/p0-coach67.ts
+@@ -25,6 +25,18 @@ function aligned(q:R.Rotation,expected:Q){
+   return near(a.lengthSq(),1)&&a.normalize().angleTo(expected)<.0001;
+ }
+ 
++// Acquire no authority here. Observe only the original, synchronous service
++// command and its existing same-tick dispatch snapshot.
++export type TripKind72="depart"|"return"|"move"|"release";
++type Scope72={kind:TripKind72;rig:Rig;train:Train;actor:R.Collider;revision:number;
++  read:()=>{s?:TransferSnapshot;live:boolean;phase:string}};
++type Invoke72=(event:Scope72,run:()=>void)=>void;
++const trips72=new WeakMap<R.World,{run:Invoke72;active:()=>boolean}>();
++export function command72(w:R.World,event:Scope72,run:()=>void){
++  const trip=trips72.get(w);
++  if(trip)trip.run(event,run);else run();
++}
++
+ // Single synchronous handoff from the production "deploy" handler, after its
+ // unchanged permissions. A missing, unrecognised or stale witness grants nothing.
+ export function deploy67(w:R.World,rig:Rig,train:Train,site:Site,s:TransferSnapshot,
+@@ -55,7 +67,8 @@ export function frame67(w:R.World,key:string){
+   if(key!==car)return;
+   const p=opened.get(w);if(!p)return;
+   const {train}=p,{s,v}=train.cart.view();
+-  if(v!==0||!p.live()||p.rig.openBoardingRole!=="passenger")throw Error("unproved coach");
++  const ride=import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72==="1"&&trips72.get(w)?.active();
++  if((ride?!(v>=0&&v<=1.18):v!==0||!p.live())||p.rig.openBoardingRole!=="passenger")throw Error("unproved coach");
+   return {point:train.point().position,next:train.at(s+v*w.timestep).position,v,extent:6};
+ }
+ 
+@@ -84,16 +97,24 @@ for(const x of [-1.12,1.12])for(const z of [-.44,.44]){
+ 
+ export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:RailVec,
+     bands:Map<number,Band>,moving:{c:R.Collider;bound:Band;radius:number}[],
+-    solid:(c:R.Collider,b:R.RigidBody|null)=>boolean,box:(c:R.Collider,x:number,y:number,z:number)=>boolean){
++    solid:(c:R.Collider,b:R.RigidBody|null,enabled?:boolean)=>boolean,box:(c:R.Collider,x:number,y:number,z:number)=>boolean){
+   const stock=rig.travel.passenger;
+   if(!stock||stock.group.length!==2||stock.c.length!==2||R.version()!=="0.17.3")return;
+   const [loco,body]=stock.group,[front,hull]=stock.c,band=bands.get(body.handle),slot=moving.find(m=>m.c===hull);
+   if(!band||!slot||slot.bound!==band||band.count!==1||loco===body||front===hull)return;
+   const origin=new V(...berth),radius=3,meters={epoch:0,opens:0,closes:0,refusals:0,validations:0,prewarms:0,woken:0,rebinds:0};
+   Object.defineProperty(canvas,"__p0Coach67",{value:()=>({...meters,open:opened.has(w),count:band.count,radius:band.radius})});
+-  function tag(c:R.Collider,parent:R.RigidBody|null,name:string,group:string){
++  function tag(c:R.Collider,parent:R.RigidBody|null,name:string,group:string,enabled=true){
+     const t=rig.physical.get(c.handle);
+-    return t?.id===name&&t.group===group&&solid(c,parent)&&w.colliders.get(c.handle)===c;
++    return t?.id===name&&t.group===group&&solid(c,parent,enabled)&&w.colliders.get(c.handle)===c;
++  }
++  // The two surveyed platform edges meet at s=8. Reverse itinerary math can
++  // select either adjacent edge at that exact seam. Record the last validated
++  // inbound target, never infer arrival from a nearby point or from speed.
++  let arrival72:{train:Train;s:number;tick:number;velocity:V}|undefined;
++  function arrive72(train:Train,s:number){
++    const velocity=vec(loco.nextTranslation()).sub(vec(loco.translation())).divideScalar(w.timestep);
++    arrival72={train,s,tick:rig.tick,velocity};
+   }
+   function stopped(open:boolean){
+     const proof=opened.get(w)??pending.get(w);
+@@ -104,16 +125,23 @@ export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:Rail
+         w.timestep!==Math.fround(1/60)||rig.openBoardingRole!==(open?"passenger":null))return;
+     const {site,train}=proof,{deck,contract}=site,p=train.point(),b=train.current(),q=train.cart.view();
+     const f=railFrame(p),d=railFrame(deck.rail),side=d.right;
++    const returned=import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72==="1"&&arrival72?.train===train&&
++      arrival72.s===q.s&&q.s===q.limitM&&q.edge===p.edgeId&&p.edgeId===id+".platform.e1"&&
++      site.lanes.common.lane.edges.length===2&&Math.abs(site.lanes.common.lane.edges[0].s1-8)<1e-10&&
++      Math.abs(site.lanes.common.lane.edges[1].s0-8)<1e-10&&
++      new V(...site.lanes.common.lane.at(8).position).distanceTo(f.p)<1e-9;
+     if(!(contract.hub===id&&contract.vehicles.passenger===car&&train.role==="passenger"&&
+        train.target()===null&&!train.coachEastState()&&!train.dockRollActive()&&q.v===0&&q.arm==="brake"&&
+-       !q.blockedBy&&q.parked&&q.edge===edge&&b.zone==="platform"&&b.id===id+".passenger.platform"&&
+-       b.runId===id+".platform"&&near(b.sM,8)&&b.facing===-1&&p.edgeId===edge&&deck.rail.edgeId===edge&&
++       !q.blockedBy&&q.parked&&(returned||q.edge===edge&&p.edgeId===edge)&&b.zone==="platform"&&b.id===id+".passenger.platform"&&
++       b.runId===id+".platform"&&near(b.sM,8)&&b.facing===-1&&deck.rail.edgeId===edge&&
+        deck.side===1&&near(deck.widthM,2.6)&&near(deck.lengthM,10)&&near(deck.doorLongitudinalM,-1.98)&&
+        near(f.bankRad,0)&&near(d.bankRad,0)&&near(d.f.y,0)&&near(d.f.length(),1)&&
+        f.f.clone().add(d.f).length()<.0001&&d.p.distanceTo(origin)<.0001&&f.p.distanceTo(origin)<.0001&&
+        new V(...stock.position).distanceTo(origin)<.0001&&new V(...train.at(q.s+q.v*w.timestep).position).distanceTo(origin)<.0001&&
+        new V(...deck.center).distanceTo(origin.clone().addScaledVector(side,2.7).addScaledVector(d.u,.766))<.0001))return;
+-    // Arrival can leave <=4 mm/s of native kinematic residual for one tick.
++    // On the return the kinematic locomotive retains the preceding, proved
++    // half-millimetre step in linvel until the next solve. Require that exact
++    // vector for at most this interval. The fixed coach must be motionless.
+     // Never accept a pending displacement, angular velocity or unbraked train.
+     for(const [i,a] of [loco,body].entries()){
+       const c=i?hull:front,at=origin.clone().addScaledVector(f.f,i?-1.98:2.38).addScaledVector(f.u,i?1.541:1.496);
+@@ -123,7 +151,9 @@ export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:Rail
+          loc.distanceTo(at)<.0001&&vec(c.translation()).distanceTo(at)<.0001&&loc.equals(vec(a.nextTranslation()))&&
+          aligned(rot,f.q)&&aligned(c.rotation(),f.q)&&aligned(next,f.q)&&
+          rot.x===next.x&&rot.y===next.y&&rot.z===next.z&&rot.w===next.w&&
+-         vec(a.linvel()).length()<=((i&&open)?0:.005)&&vec(a.angvel()).length()===0&&
++         (vec(a.linvel()).length()<=((i&&open)?0:.005)||!i&&open&&returned&&arrival72&&
++          rig.tick>=arrival72.tick&&rig.tick<=arrival72.tick+1&&arrival72.velocity.length()<.033&&
++          vec(a.linvel()).distanceTo(arrival72.velocity)<.00001)&&vec(a.angvel()).length()===0&&
+          loc.distanceTo(origin)+(i?radius:Math.hypot(1.8,1.09,.81))<6))return;
+     }
+     if(!box(front,3.60,2.18,1.62))return;
+@@ -132,19 +162,21 @@ export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:Rail
+   function closedOK(){
+     try{return !!stopped(false)&&box(hull,4.4,2.17,1.76)}catch{return false}
+   }
+-  function openOK(p:Plate,cs:R.Collider[]){
+-    const pose=stopped(true);
++  function openOK(p:Plate,cs:R.Collider[],moving?:Proof){
++    const deck=moving&&railFrame(moving.site.deck.rail);
++    const pose=deck?{f:{f:deck.f.clone().negate(),u:deck.u,q:new Q().copy(body.rotation() as Q).normalize()},side:deck.right}:stopped(true);
+     if(!pose||cs.length!==boxes.length||new Set(cs).size!==boxes.length||
+         hull.shapeType()!==R.ShapeType.ConvexPolyhedron||!floor(hull.vertices()))return false;
+     const {f,side}=pose,center=vec(body.translation());
++    const dockCenter=moving?origin.clone().addScaledVector(f.f,-1.98).addScaledVector(f.u,1.541):center;
+     const sill=origin.clone().addScaledVector(f.f,-1.98).addScaledVector(side,.88).addScaledVector(f.u,.766);
+     const edge=sill.clone().addScaledVector(side,.52),at=sill.clone().addScaledVector(side,.26).addScaledVector(f.u,-.028);
+     const rot=new Q().setFromUnitVectors(new V(1,0,0),side.clone().negate());
+-    if(!(tag(p.c,null,id+".boarding-plate","board-plate")&&near(p.length,.52)&&box(p.c,.566,.056,.75)&&
++    if(!(tag(p.c,null,id+".boarding-plate","board-plate",!moving)&&near(p.length,.52)&&box(p.c,.566,.056,.75)&&
+        p.edge.distanceTo(edge)<.0001&&p.sill.distanceTo(sill)<.0001&&p.at.distanceTo(at)<.0001&&
+        vec(p.c.translation()).distanceTo(at)<.0001&&aligned(p.rot,rot)&&aligned(p.c.rotation(),rot)&&
+-       at.distanceTo(center)+Math.hypot(.283,.028,.375)<radius&&
+-       at.clone().addScaledVector(f.u,.86).distanceTo(center)+Math.hypot(.29,.89,.43)<radius))return false;
++       at.distanceTo(dockCenter)+Math.hypot(.283,.028,.375)<radius&&
++       at.clone().addScaledVector(f.u,.86).distanceTo(dockCenter)+Math.hypot(.29,.89,.43)<radius))return false;
+     for(const [i,[name,x,y,z,a,b,c]] of boxes.entries()){
+       const part=cs[i],loc=new V(x,y,z).applyQuaternion(f.q).add(center);
+       if(!(body.collider(i+1)===part&&tag(part,body,id+".coach-cabin."+name,"coach-cabin")&&box(part,a,b,c)&&
+@@ -153,10 +185,176 @@ export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:Rail
+     }
+     return true;
+   }
+-  return {body,hull,front,band,slot,meters,radius,closed:band.radius,closedLeaf:slot.radius,origin,
+-    n:boxes.length,openOK,closedOK,
++  return {body,hull,front,band,slot,loco,stock,tag,box,meters,radius,closed:band.radius,closedLeaf:slot.radius,origin,
++    n:boxes.length,openOK,closedOK,arrive72,
+     publish:(on:boolean)=>{if(on)opened.set(w,pending.get(w)!);else opened.delete(w)},
+     ownsBody:(h:number)=>h===body.handle||h===loco.handle,
+     shape:(s:R.Shape,on:boolean)=>on?s instanceof R.ConvexPolyhedron&&floor(s.vertices):
+       s instanceof R.Cuboid&&near(s.halfExtents.x,2.2)&&near(s.halfExtents.y,1.085)&&near(s.halfExtents.z,.88)};
+ }
++// The existing dock owns membership. This observer can only accept one
++// original seal / two-unit trip / original unseal, or latch full protection.
++type Hooks72={
++  all:(why:string)=>void;failed:()=>boolean;check:()=>void;prewarm:(p:R.Vector,r:number)=>void;
++  rebind:(b:R.RigidBody,band:Band,from:R.RigidBodyType,to:R.RigidBodyType)=>boolean;
++  indexed:()=>number;active:()=>number;
++};
++export function armTrip72(w:R.World,canvas:HTMLCanvasElement,rig:Rig,coach:NonNullable<ReturnType<typeof armCoach67>>,
++    hooks:Hooks72,roster:()=>{p:Plate;parts:R.Collider[]}|undefined){
++  const {body,hull,front,loco,stock,band,slot,tag,box,origin}=coach;
++  const eastPin=rig.points.east.pin,receiver=rig.receiverBuffer;
++  const doors=["left","right"].map(k=>rig.passengerVisual.root.getObjectByName("coach."+k+"-door"));
++  const metrics={runs:0,checks:0,seals:0,releases:0,prewarms:0,woken:0,targets:0,reason:""};
++  const fail=(key:string)=>{metrics.reason||=key;hooks.all("trip72-"+key);return false};
++  type Motion={proof:Proof;actor:R.Collider;revision:number;gate:R.Collider;
++    start:number;back:boolean;at:number;prior:number;tick:number;live:Scope72["read"]};
++  let journey:Motion|undefined,gate:R.Collider|undefined;
++  let op:{event:Scope72;created:number;types:number;targets:number;plates:number;drop:number;raw:number}|undefined;
++  const safe=(fn:()=>boolean)=>{try{return fn()}catch{return false}};
++  const active=()=>!!journey;
++  Object.defineProperty(canvas,"__p0Trip72",{value:()=>({...metrics,active:active(),tick:journey?.tick})});
++  const gateOK=(c:R.Collider)=>{
++    const at=new V(0,.105,-.845).applyQuaternion(body.rotation() as Q).add(vec(body.translation()));
++    return body.numColliders()===16&&body.collider(15)===c&&
++      tag(c,body,id+".passenger-open-cabin.threshold","passenger-cabin-threshold")&&box(c,.93,1.76,.07)&&
++      aligned(c.rotation(),new Q().copy(body.rotation() as Q).normalize())&&vec(c.translation()).distanceTo(at)<.0001&&
++      Math.hypot(.465,.985,.88)<3;
++  };
++  function proofOK(s:TransferSnapshot,proof:Proof){
++    const p=s.vehicles.passenger,m=s.vehicles.mine,e=s.points.east;
++    const ids=(e as typeof e&{occupied:string[]}).occupied;
++    const path=["platform","east","surface"] as const;
++    return s.tick===rig.tick&&Number.isSafeInteger(s.tick)&&s.topology===proof.site.contract.topology&&
++      s.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
++      !rig.points.donor&&rig.points.east.pin===eastPin&&eastPin.isValid()&&eastPin.isEnabled()&&!eastPin.isSensor()&&
++      !!receiver&&receiver===rig.receiverBuffer&&receiver.isValid()&&receiver.isEnabled()&&!receiver.isSensor()&&
++      e.valid===true&&e.moving===false&&e.runningHeadProved===true&&e.pin==="through"&&e.blade==="through"&&e.set==="through"&&
++      Array.isArray(ids)&&ids.every(k=>k===car+".body.0"||k===car+".body.1")&&
++      s.player.on===car&&s.shaft.authorisedVehicle===null&&p.id===car&&Number.isFinite(p.vMps)&&p.vMps>=0&&p.vMps<=1.18&&
++      Array.isArray(p.body)&&p.body.length>0&&new Set(p.body).size===p.body.length&&
++      p.body.every(z=>path.some(a=>a===z))&&path.every(z=>{
++        const list=s.occupied[z];
++        return s.obstacle[z]===false&&Array.isArray(list)&&
++          (p.body.includes(z)?list.length===1&&list[0]===car:list.length===0);
++      })&&m.id===id+".car.mine"&&m.planted===true&&m.stopped===true&&m.brake===true&&m.vMps===0&&
++      m.berth==="mine-store"&&Array.isArray(m.body)&&m.body.length===1&&m.body[0]==="mine-store"&&
++      Array.isArray(s.occupied["mine-store"])&&s.occupied["mine-store"].length===1&&s.occupied["mine-store"][0]===m.id;
++  }
++  // Independent stationing on the surveyed two original runs. The installation
++  // is mirrored, the arriving and returning cart's signed s still increases.
++  const length=18.73928984933547;
++  function expected(m:Motion,s:number,i=-1){
++    const lanes=m.proof.site.lanes,delta=s-m.start;
++    const d=(m.back?length-delta:delta)+(i===0?-2.38:i===1?1.98:0);
++    const p=d<=8?lanes.common.lane.at(8+d):lanes.surface.lane.at(d-8);
++    const f=railFrame({...p,tangent:p.tangent.map(x=>-x) as unknown as RailVec,bankRad:-p.bankRad});
++    if(i>=0)f.p.addScaledVector(f.u,i?1.541:1.496);
++    return f;
++  }
++  function validate(){
++    if(!journey||op||hooks.failed())return false;
++    const m=journey,{proof,actor}=m,{train,site}=proof,r=roster(),q=train.cart.view(),state=train.coachEastState();
++    const {s,live,phase}=m.live(),d=m.at-m.start,pivot=expected(m,m.at);
++    const check=(ok:boolean,k:string)=>ok||fail(k);
++    metrics.checks++;
++    if(!check(!!r&&opened.get(w)===proof&&proof.rig===rig&&rig.tick===m.tick&&w.timestep===Math.fround(1/60)&&
++       !!s&&live,"lease")||!check(!!s&&proofOK(s,proof),"dispatch")||!check(actor.isValid()&&!actor.isSensor()&&!actor.isEnabled()&&w.colliders.get(actor.handle)===actor&&
++       rig.occupiedPassengerEastRoundTripTrial&&rig.openBoardingRole==="passenger"&&
++       doors.every(o=>!!o&&o.position.x===0)&&m.gate===gate,"seat-or-door")||!check(gateOK(m.gate),"threshold"))return false;
++    const held=state?.state===(m.back?"platform-held":"surface-held");
++    if(!check(!!state&&!state.tripped&&!train.dockRollActive()&&train.role==="passenger"&&
++       train.poseOrientation()===(m.back?1:-1)&&phase===(m.back?"inbound":held&&phase==="east"?"east":"outbound")&&
++       (held?train.target()===null&&train.current().zone===(m.back?"platform":"surface")&&q.v===0&&q.arm==="brake"&&near(d,length):
++        state.state==="moving"&&train.current().zone===(m.back?"surface":"platform")&&
++        train.target()?.zone===(m.back?"platform":"surface")&&q.arm==="power")&&
++       !q.blockedBy&&q.s===m.at&&Number.isFinite(q.v)&&q.v>=0&&q.v<=1.18&&d>=0&&d<=length+.00001&&
++       near(q.limitM,m.start+length)&&m.at>=m.prior&&m.at-m.prior<=1.18/60&&
++       (held||near(m.at-m.prior,q.v/60))&&near(site.lanes.common.lane.lengthM,16)&&
++       new V(...stock.position).distanceTo(pivot.p)<.0001&&new V(...train.point().position).distanceTo(pivot.p)<.0001&&
++       rig.travel.passenger===stock&&stock.role==="passenger"&&stock.facing===-1&&stock.stationary===(q.v===0)&&
++       stock.group.length===2&&stock.group[0]===loco&&stock.group[1]===body&&stock.c.length===2&&stock.c[0]===front&&stock.c[1]===hull&&
++       band.count===16&&band.radius===3&&slot.bound===band&&slot.radius===3,"route"))return false;
++    for(const [i,b] of [loco,body].entries()){
++      const c=i?hull:front,from=expected(m,m.prior,i),to=expected(m,m.at,i);
++      if(!check(b.isValid()&&b.isEnabled()&&w.bodies.get(b.handle)===b&&b.bodyType()===kin&&
++          b.numColliders()===(i?16:1)&&b.collider(0)===c&&tag(c,b,car+".body."+i,"vehicle")&&
++          vec(b.translation()).distanceTo(from.p)<.0001&&aligned(b.rotation(),from.q)&&
++          vec(c.translation()).distanceTo(from.p)<.0001&&aligned(c.rotation(),from.q)&&
++          vec(b.nextTranslation()).distanceTo(to.p)<.0001&&aligned(b.nextRotation(),to.q)&&
++          vec(b.linvel()).length()<1.4&&vec(b.angvel()).length()<.3&&from.p.distanceTo(to.p)<.024&&
++          to.p.distanceTo(pivot.p)+(i?3:Math.hypot(1.8,1.09,.81))<6,"pose-"+i))return false;
++    }
++    if(!check(box(front,3.60,2.18,1.62)&&coach.openOK(r!.p,r!.parts,proof),"contents"))return false;
++    if(m.back&&held&&q.s===q.limitM&&Math.abs(d-length)<1e-10)coach.arrive72(train,m.at);
++    return true;
++  }
++  function run(event:Scope72,fn:()=>void){
++    if(hooks.failed())return fn();
++    const {kind,actor,revision,train}=event,m=journey,proof=opened.get(w);
++    const begin=kind==="depart",end=kind==="release",back=kind==="return";
++    if(!safe(()=>!op&&!!proof&&proof.rig===rig&&proof.train===train&&rig===event.rig&&!!roster()&&
++        Number.isSafeInteger(revision)&&revision>0&&!actor.isEnabled()&&!actor.isSensor()&&
++        (begin?!m&&!gate&&proof.live():!!m&&m.proof===proof&&actor===m.actor&&revision===m.revision&&
++         rig.tick===m.tick+(kind==="move"?1:0)))){
++      fail("owner");return fn();
++    }
++    if(begin){
++      hooks.check();
++      if(hooks.failed())return fn();
++    }
++    if(begin||end){
++      const n=hooks.active();hooks.prewarm(origin,6+12+6);metrics.prewarms++;metrics.woken+=hooks.active()-n;
++    }
++    const before=w.colliders.len(),indexed=hooks.indexed(),at=train.cart.view().s;
++    const t=op={event,created:0,types:0,targets:0,plates:0,drop:0,raw:0};
++    metrics.runs++;
++    try{fn()}catch(e){fail("aborted");throw e}finally{op=undefined}
++    if(hooks.failed())return;
++    if(!safe(()=>{
++      const r=roster(),q=train.cart.view();
++      if(!r||t.types!==+(begin||end)||t.created!==+begin||t.drop!==+end||t.raw!==+end||
++          t.plates!==+(begin||end)||w.colliders.len()!==before+Number(begin)-Number(end)||
++          (begin||end)&&hooks.indexed()<=indexed)return false;
++      if(begin||end){
++        if(!gate||t.targets!==(begin?2:0))return false;
++        if(end){
++          if(!m?.back||gate.isValid()||!r.p.c.isEnabled()||!coach.openOK(r.p,r.parts))return false;
++        }else if(!gateOK(gate)||r.p.c.isEnabled())return false;
++        band.count=body.numColliders();
++        if(!hooks.rebind(body,band,begin?fixed:kin,begin?kin:fixed))return false;
++        coach.meters.rebinds++;
++        if(end){metrics.releases++;journey=gate=undefined;return true}
++        metrics.seals++;
++      }else if(t.targets!==(back||event.read().phase==="east"?0:4)||!m||at!==m.at)return false;
++      const start=begin||back?at:m!.start;
++      journey={proof:proof!,actor,revision,gate:gate!,start,back:back||!!m?.back,at:q.s,prior:at,tick:rig.tick,live:event.read};
++      return true;
++    })){fail("transition");return}
++    if(begin||end||back)hooks.check();
++  }
++  trips72.set(w,{run,active});
++  return {active,validate,owns:(h:number)=>gate?.handle===h,busy:()=>!!op,
++    create:(parent:R.RigidBody)=>!!op&&op.event.kind==="depart"&&parent===body&&++op.created===1,
++    plate:(h:number,on:boolean)=>safe(()=>{
++      const r=roster();
++      if(!op||!r||r.p.c.handle!==h||++op.plates!==1)return false;
++      if(op.event.kind==="release")return on===true&&op.types===1&&!!gate&&gateOK(gate);
++      if(op.event.kind!=="depart"||on!==false||op.created!==1||body.numColliders()!==16)return false;
++      gate=body.collider(15);return gateOK(gate);
++    }),
++    remove:(c:R.Collider)=>!!op&&op.event.kind==="release"&&c===gate&&op.plates===1&&++op.drop===1,
++    rawRemove:(h:number)=>!!op&&op.event.kind==="release"&&h===gate?.handle&&op.drop===1&&++op.raw===1,
++    type:(h:number,to:number)=>!!op&&h===body.handle&&++op.types===1&&
++      (op.event.kind==="depart"&&op.plates===1&&to===kin||op.event.kind==="release"&&to===fixed),
++    target:(key:string,a:number[])=>safe(()=>{
++      if(!op||!key.startsWith("rbSetNextKinematic"))return false;
++      const start=op.event.kind==="depart",i=start?1:Math.floor(op.targets/2),rot=op.targets%2;
++      if(!(start?op.types===1&&op.targets<2:op.event.kind==="move"&&!!journey&&op.targets<4)||
++          a[0]!==stock.group[i].handle||key!==(rot?"rbSetNextKinematicRotation":"rbSetNextKinematicTranslation"))return false;
++      const pose=start?{p:vec(body.translation()),q:new Q().copy(body.rotation() as Q).normalize()}:
++         expected(journey!,op.event.train.cart.view().s,i);
++      if(!(rot?aligned({x:a[1],y:a[2],z:a[3],w:a[4]},pose.q):new V(a[1],a[2],a[3]).distanceTo(pose.p)<.0001))return false;
++      op.targets++;metrics.targets++;return true;
++    })
++  };
++}
+diff --git a/src/world/p0-dock55.ts b/src/world/p0-dock55.ts
+index 6871a0d..144dd5d 100644
+--- a/src/world/p0-dock55.ts
++++ b/src/world/p0-dock55.ts
+@@ -2,7 +2,7 @@
+ // berth may change membership. Never change geometry, move a vehicle, bypass
+ // an interlock or grant a route here. Rapier remains the source of truth.
+ import R from "@dimforge/rapier3d-compat";
+-import {armCoach67} from "./p0-coach67";
++import {armCoach67,armTrip72} from "./p0-coach67";
+ import {Quaternion,Vector3} from "three";
+ import type {mountIsolatedTransfer} from "../cartography/m02-transfer-native-fixture";
+ import type {RailVec} from "../cartography/rail-line";
+@@ -50,8 +50,8 @@ function floor(v:Float32Array,y:number){
+   }
+   return mask===255;
+ }
+-function solid(c:R.Collider,parent:R.RigidBody|null){
+-  return c.isValid()&&c.isEnabled()&&!c.isSensor()&&c.parent()===parent&&
++function solid(c:R.Collider,parent:R.RigidBody|null,enabled=true){
++  return c.isValid()&&c.isEnabled()===enabled&&!c.isSensor()&&c.parent()===parent&&
+     c.contactSkin()===0&&!c.activeHooks()&&!c.activeEvents()&&
+     c.collisionGroups()===0xffffffff&&c.solverGroups()===0xffffffff&&
+     c.activeCollisionTypes()===R.ActiveCollisionTypes.DEFAULT;
+@@ -89,7 +89,7 @@ export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Ba
+   const meters={epoch:0,opens:0,closes:0,refusals:0,validations:0,prewarms:0,woken:0,rebinds:0};
+   const bad=(why:string)=>{hooks.all("dock55-"+why);return false};
+   const mineSlot={body,hull,band,slot,closed,closedLeaf,meters,radius,n:8};
+-  const member=(h:number)=>h===hull.handle||h===coach?.hull.handle||h===coach?.front.handle||h===plate?.c.handle||parts.some(c=>c.handle===h);
++  const member=(h:number)=>trip?.owns(h)||h===hull.handle||h===coach?.hull.handle||h===coach?.front.handle||h===plate?.c.handle||parts.some(c=>c.handle===h);
+   const same=()=>!owner.duplicate&&owner.same()&&w.bodies.raw===bodies&&w.colliders.raw===raw&&
+     w.bodies.get(body.handle)===body&&w.colliders.get(hull.handle)===hull&&
+     body.isValid()&&body.isEnabled()&&solid(hull,body)&&bands.get(body.handle)===band&&slot.bound===band;
+@@ -133,12 +133,15 @@ export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Ba
+     }
+     return true;
+   }
++  const trip=import.meta.env.VITE_WS_PRIVATE_P0_TRIP_72==="1"&&coach?
++    armTrip72(w,canvas,rig,coach,hooks,()=>passenger&&plate&&isClosed()?{p:plate,parts}:undefined):undefined;
+   function validate(){
+-    if(change)return bad("reentrant-step");
++    if(change||trip?.busy())return bad("reentrant-step");
+     meters.validations++;
+     try{
+       if(passenger&&coach){
+         coach.meters.validations++;
++        if(trip?.active())return trip.validate()||bad("trip-roster");
+         return !!plate&&isClosed()&&coach.openOK(plate,parts)||bad("coach-roster");
+       }
+       return (plate?isOpen(plate,parts):isClosed())||bad("live-roster");
+@@ -159,15 +162,15 @@ export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Ba
+       return original.apply(this,args);
+     };
+   }
+-  watch(bodies,"rbSetBodyType",([h,type])=>!!change&&h===change.body.handle&&
++  watch(bodies,"rbSetBodyType",([h,type])=>!!trip?.type(h,type)||!!change&&h===change.body.handle&&
+     type===(change.open?fixed:kin)&&++change.types===1);
+   watch(raw,"coSetShape",([h])=>!!change&&h===change.hull.handle&&++change.shapes===1&&
+     change.body.bodyType()===fixed);
+   for(const key of ["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent",
+     "coSetHalfExtents","coSetRadius","coSetHalfHeight","coSetRoundRadius","coSetEnabled","coSetSensor",
+     "coSetCollisionGroups","coSetSolverGroups","coSetActiveHooks","coSetActiveEvents",
+-    "coSetActiveCollisionTypes","coSetContactSkin"])watch(raw,key,([h])=>!member(h));
+-  watch(raw,"remove",([h])=>!member(h)||!!change&&!change.open&&
++    "coSetActiveCollisionTypes","coSetContactSkin"])watch(raw,key,([h,on])=>!member(h)||key==="coSetEnabled"&&!!trip?.plate(h,on));
++  watch(raw,"remove",([h])=>!member(h)||!!trip?.rawRemove(h)||!!change&&!change.open&&
+     [...change.drops].some(c=>c.handle===h));
+   for(const key of ["rbSetTranslation","rbSetRotation","rbSetEnabled"])
+     watch(bodies,key,([h])=>h!==body.handle||!plate&&!change);
+@@ -175,8 +178,8 @@ export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Ba
+   if(coach)for(const key of ["rbSetTranslation","rbSetRotation","rbSetEnabled","rbSetLinvel","rbSetAngvel",
+       "rbSetNextKinematicTranslation","rbSetNextKinematicRotation"]){
+     // The stock close sequence restores the same target before removing the walls.
+-    watch(bodies,key,([h])=>!coach.ownsBody(h)||(!passenger&&change?.body!==coach.body)||
+-      !!change&&!change.open&&change.body===coach.body&&h===coach.body.handle&&key.startsWith("rbSetNextKinematic"));
++    watch(bodies,key,a=>!coach.ownsBody(a[0])||!!trip?.target(key,a)||(!passenger&&change?.body!==coach.body)||
++      !!change&&!change.open&&change.body===coach.body&&a[0]===coach.body.handle&&key.startsWith("rbSetNextKinematic"));
+   }
+ 
+   owner.run=(opening,fn,role)=>{
+@@ -245,8 +248,9 @@ export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Ba
+     shape:(c:R.Collider,s:R.Shape)=>!!change&&c===change.hull&&change.shapes===0&&
+       (coach&&c===coach.hull?coach.shape(s,change.open):change.open?s instanceof R.ConvexPolyhedron&&floor(s.vertices,berth[1]+.466-body.translation().y):
+         s instanceof R.Cuboid&&near(s.halfExtents.x,1.2)&&near(s.halfExtents.y,1.104)&&near(s.halfExtents.z,.62)),
+-    create:(parent:R.RigidBody)=>!!change&&change.open&&parent===change.body&&++change.creates<=change.n,
++    create:(parent:R.RigidBody)=>!!trip?.create(parent)||!!change&&change.open&&parent===change.body&&++change.creates<=change.n,
+     remove:(c:R.Collider)=>{
++      if(trip?.remove(c))return true;
+       if(!change||change.open||change.drops.has(c)||!(parts.includes(c)||plate?.c===c))return false;
+       change.drops.add(c);return true;
+     },
