@@ -1,0 +1,85 @@
+{
+  "source": "P0-67 native ABBA before validation amendment. No Web timing.",
+  "controls": {
+    "A": {
+      "callbackMs": 30.2172,
+      "firstStepMs": 507.6015,
+      "callbackPlusStepMs": 537.8187,
+      "segmentMeanMs": 27.5723,
+      "rapierSolverMeanMs": 16.6668,
+      "trees": 1078,
+      "queryCalls": 29552
+    },
+    "B": {
+      "callbackMs": 45.7831,
+      "firstStepMs": 32.5465,
+      "callbackPlusStepMs": 78.3295,
+      "segmentMeanMs": 15.3904,
+      "rapierSolverMeanMs": 6.6791,
+      "trees": 80,
+      "queryCalls": 61712
+    }
+  },
+  "strict": {
+    "driver": "3ef291f2a92a2eb83672f67918fee8ad903a479545015a4f1e43d0cdced95c16",
+    "ticks": 2444,
+    "state": "20ab1a36324a88694a5363da1c1b056a7ed308466c3e44da81f81bd8755fe632",
+    "contacts": "1847a971d4d653e63bd80c3b41b55ea857636328a48f564f4721f5e8f192ddf3",
+    "legacy": 8,
+    "opened": 106,
+    "last": 106,
+    "bypass": 0,
+    "first": null,
+    "trees": 80,
+    "reads": 61712,
+    "simMeanMs": 16.1086
+  },
+  "guards": {
+    "unknown": {
+      "tick": 1379,
+      "why": "dock55-owner",
+      "active": 7784,
+      "strict": false
+    },
+    "cross": {
+      "tick": 1379,
+      "why": "dock55-owner",
+      "active": 7784,
+      "strict": false
+    },
+    "misalign": {
+      "tick": 1379,
+      "why": "dock55-owner",
+      "active": 7784,
+      "strict": false
+    },
+    "motion": {
+      "tick": 1383,
+      "why": "dock55-unexpected-rbSetNextKinematicTranslation",
+      "active": 7784,
+      "strict": false
+    },
+    "seal": {
+      "tick": 1645,
+      "why": "new-attachment",
+      "active": 7784,
+      "strict": false
+    },
+    "broken": {
+      "tick": 1379,
+      "why": "dock55-owner",
+      "active": 7784,
+      "strict": true
+    },
+    "partial": {
+      "tick": 1379,
+      "why": "dock55-owner",
+      "active": 7784,
+      "strict": true
+    }
+  },
+  "walk": 562,
+  "carriedBySeatController": 55,
+  "checks": 8992,
+  "penetrations": 0
+}
