@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 09:05 M04-D 探索回路及站牌接触测绘（北京时间）
+
+- [683f1c6](https://github.com/rrfdth2-sys/WindStars/commit/683f1c690c483c527c76e582a3dc45e1e5fa5dec) D协作阶段12文件回读：归燕隘原出生点往返575.088m全程无伤，摄影谜题4类误领奖励修复；岩台原车回乘12,735步/步行62.192m，轨迹与历史两组匹配，3正22负判定通过。旧测试定位文件缺失，以原S12真实站台坐标初始化一次，其后无重定位。12文件22,834B私有overlay，WS_M04_D=1 WS_M04_D_RIDGE=1 默认OFF，浏览器/Android NOT RUN。
+- [station-contact.md](https://github.com/rrfdth2-sys/WindStars/blob/683f1c690c483c527c76e582a3dc45e1e5fa5dec/docs/m04-d/station-contact.md) blob183bf15c616ef66fb00123dd5440869b5c264207回读。原岩台北站坡口经过或减速1–2cm短失地；偏站牌0.14m造成约0.057m胶囊重叠，真实句柄 m02.silver-ridge.b.station-sign 触发误攀、连续40步离地。18段压力序列9异常（非独立概率），HOLD，未改原碰撞/站台/联锁；沿中线提示已补充。将实证交给 M02-47及主A+B+D综合候选，尽量复用46误攀修复，不改正式地图。D协作阶段停止，不另派第七条；冻结、挡架、主干/旧档/APK皆保留。
+
 ## 2026-12-26 · 08:55 C03 蓄力微步转向修复（北京时间）
 
 - [c8c6189](https://github.com/rrfdth2-sys/WindStars/commit/c8c61898c7af9cd48c63b5fa64318d73b519f88a)，[原始回执](https://github.com/rrfdth2-sys/WindStars/blob/c8c61898c7af9cd48c63b5fa64318d73b519f88a/checks/cloud-c03-control-20261226/README.md) blob4b7746aed661406288219f98831b8a867d1be287 回读。确证完整 R8 私有源恢复（不是P0-49），现有原生三服务/66,100碰撞及生产入口 Web；仅 src/game.ts 差分，保原R20 65骨/28动作、摇杆曲线与伤害/速度/碰撞条件。
