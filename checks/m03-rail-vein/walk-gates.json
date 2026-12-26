@@ -1,0 +1,171 @@
+{
+  "scope": "ON/OFF parity of the real native R20 walk with the same fixed-step stick sequence. No driving. Grounding and rail clearance remain separate strict gates.",
+  "originalSHA256": "8299e3bc22c4f78f9297eee1829e4a70f69ce9772b961f8e1b1a2661d21e108d",
+  "candidateSHA256": "baec30f8f4a95f623ea835f053367d1bdd27c0bf0b39f742bb05c772f259d209",
+  "source": "c346ddcda7d616d0ecff3bb5ed3caf78a6e8d990a524d00a48497961dee02646",
+  "compared": [
+    "pin",
+    "route",
+    "base",
+    "step",
+    "roster",
+    "radius",
+    "sweep",
+    "begin",
+    "end",
+    "deltaM",
+    "start",
+    "endCounts",
+    "ticks",
+    "metres",
+    "outM",
+    "regions",
+    "air",
+    "faults",
+    "stops",
+    "snapshots",
+    "trace",
+    "sample"
+  ],
+  "trace": "69734683afe65ad2ab2c4451c6b4b726a4f9cec1d73ee4e94350405513db91e9",
+  "metric": {
+    "minRailM": 0.44957823514938466,
+    "minOuterM": 1.5589227175712597,
+    "minHeadM": 4.955558490753174,
+    "maxFootGapM": 0.0373710632324219,
+    "maxMoveM": 0.059179197590331745,
+    "minBoxM": 1.7736148972134016,
+    "minSpurM": 1.7736148972134016
+  },
+  "step": 0.016666666666666666,
+  "steps": 1357,
+  "metres": 72.59722262161024,
+  "canStandStops": 22,
+  "groundedStops": 21,
+  "ungroundedStops": [
+    {
+      "label": "nose",
+      "heading": "return",
+      "tick": 1311,
+      "xyz": [
+        -91.75191497802734,
+        -25.57274757385254,
+        -198.24012756347656
+      ],
+      "metres": 70.79749957129577,
+      "grounded": false,
+      "canStand": true,
+      "floorY": -25.58753050327301,
+      "layer": "L-2",
+      "region": "windstars.base.network.tide-hall"
+    }
+  ],
+  "inner": {
+    "from": {
+      "label": "south",
+      "heading": "out",
+      "tick": 127,
+      "xyz": [
+        -95.10675048828125,
+        -25.98799835205078,
+        -199.9707794189453
+      ],
+      "metres": 6.9411166815578795,
+      "grounded": true,
+      "canStand": true,
+      "floorY": -25.999999771118162,
+      "layer": "L-2",
+      "region": "windstars.base.network.tide-hall"
+    },
+    "to": {
+      "label": "south",
+      "heading": "return",
+      "tick": 1209,
+      "xyz": [
+        -95.15101623535156,
+        -25.987878189086913,
+        -200
+      ],
+      "metres": 65.45744157536734,
+      "grounded": true,
+      "canStand": true,
+      "floorY": -25.999999771118162,
+      "layer": "L-2",
+      "region": "windstars.base.network.tide-hall"
+    },
+    "distanceM": 58.51632489380946,
+    "ungrounded": 0,
+    "lookout": {
+      "label": "lookout",
+      "heading": "out",
+      "tick": 593,
+      "xyz": [
+        -120.54651641845703,
+        -25.987901077270507,
+        -199.54408264160156
+      ],
+      "metres": 32.54178759323844,
+      "grounded": true,
+      "canStand": true,
+      "floorY": -25.999999771118162,
+      "layer": "L-2",
+      "region": "windstars.base.network.vault-link"
+    },
+    "turn": {
+      "label": "west",
+      "heading": "out",
+      "tick": 677,
+      "xyz": [
+        -124.26365661621094,
+        -25.987891540527343,
+        -200.00169372558594
+      ],
+      "metres": 36.28700347673501,
+      "grounded": true,
+      "canStand": true,
+      "floorY": -25.999999771118162,
+      "layer": "L-2",
+      "region": "windstars.base.network.vault-link"
+    }
+  },
+  "platform": {
+    "sameParkedCar": "-90.02000,-25.93600,-196.22000",
+    "owner": "m02.ridge-tide",
+    "s": 1.8000000000000007,
+    "reboard": true,
+    "deltaM": 0.08138047641293893,
+    "air": [
+      {
+        "tick": 1310,
+        "heading": "return",
+        "xyz": [
+          -91.75191497802734,
+          -25.57274757385254,
+          -198.24012756347656
+        ],
+        "gap": 0.014782929420471214
+      }
+    ]
+  },
+  "fallback": {
+    "count": 5,
+    "station": "m02.jade-west-return.bank",
+    "cart": "141.03000,8.62000,203.62000",
+    "note": "m02-jade-mirror-entry updateUI uses its default service when no owner is active. Ignore the fallback cart/label on foot. Compare the roster and actual board events instead."
+  },
+  "nativeParity": "PASS",
+  "originalStrictSafety": "HOLD",
+  "holds": [
+    "Stop sample not grounded",
+    "Any ungrounded step",
+    "Station-side rail gap below 0.8 m"
+  ],
+  "notRun": [
+    "full production Web launch",
+    "active service",
+    "M02/P0 integrated version",
+    "Windows",
+    "Android",
+    "sustained frame time"
+  ]
+}
