@@ -1,0 +1,473 @@
+{
+  "scope": "R20 three actual parked services, sealed Forge and yard, synthetic first platform, original fixed-step physics. No renderer.",
+  "on": "4f8705b661b6e85043034f108419d4aa138995eb729b0172592bcec1a4a63f9a",
+  "off": "338ef43c8b0ba4cf37f51e009b093e385a1201eb2d82159476246219d164f8f0",
+  "single": "81cabab91c523fcfe292b2f86e71a41823adf59de95bd9609d5b9122e8b2f00f",
+  "rawStepEquality": true,
+  "checked": [
+    "pin",
+    "source",
+    "which",
+    "service",
+    "station",
+    "fixture",
+    "step",
+    "blockers",
+    "body",
+    "post",
+    "railSource",
+    "walk",
+    "stops",
+    "regions",
+    "air",
+    "faults",
+    "maxAbsFloorGapM",
+    "minimumOverheadM",
+    "snaps",
+    "ticks",
+    "controls",
+    "trace",
+    "sample"
+  ],
+  "offline": "No network or old saves",
+  "controls": "b2f980d25aa5e3af2ac5f129fcbff31be6d9bce0597ef8926e0c111767978821",
+  "trace": "a722b66e25b18c67f77a973f7428f77bfcad94dcab9ce541aea90fe4dbcbd46f",
+  "ticks": 4027,
+  "walk": {
+    "samples": 4028,
+    "metres": 211.13160270793256,
+    "maxStep": 0.06456252194816299,
+    "deltaM": 0.0244351509395605,
+    "rail": {
+      "ids": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08"
+      ],
+      "segments": 317,
+      "radius": 0.30000001192092896,
+      "sweep": 1.145,
+      "nearest": {
+        "value": 0.5028529994326065,
+        "index": 3986,
+        "xyz": [
+          -40.77252960205078,
+          5.99254430770874,
+          -68.63900756835938
+        ],
+        "id": "N01",
+        "s": 1.4855311665666973,
+        "along": [
+          -39.74016957075144,
+          -66.98723151828035
+        ],
+        "gap": 0.5028529994326065
+      },
+      "countBelow080": 175
+    },
+    "parked": {
+      "value": 1.0241284825198815,
+      "index": 4003,
+      "xyz": [
+        -40.054386138916016,
+        5.993466987609863,
+        -69.1175308227539
+      ]
+    },
+    "signPost": {
+      "value": 0.14348070369459248,
+      "index": 30,
+      "xyz": [
+        -40.253456115722656,
+        5.9926420593261716,
+        -68.99004364013672
+      ]
+    }
+  },
+  "roster": [
+    [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+    ],
+    [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+    ],
+    [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+    ]
+  ],
+  "interlocks": {
+    "held": true,
+    "authorized": false,
+    "shaftPrivate": true,
+    "cap": {
+      "id": "m02.ridge-link.saddle.limit",
+      "contact": [
+        0.20599928319454192,
+        0.2059992980957031
+      ],
+      "hit": 0.5514186024665833
+    },
+    "forge": {
+      "metres": 1040.450733282509,
+      "regions": 10,
+      "parts": 52211,
+      "endBuffers": 2,
+      "routable": false,
+      "owners": 3,
+      "scope": "PHYSICAL INSTALLATION ONLY"
+    },
+    "routeGrant": false
+  },
+  "markers": [
+    [
+      "silver",
+      "out",
+      333,
+      [
+        -51.5,
+        11.012510452781942,
+        -77
+      ]
+    ],
+    [
+      "moon",
+      "out",
+      1955,
+      [
+        28.5,
+        3.3225346773185733,
+        -76.45
+      ]
+    ],
+    [
+      "moon",
+      "return",
+      2065,
+      [
+        28.5,
+        3.3225346773185733,
+        -76.45
+      ]
+    ],
+    [
+      "silver",
+      "return",
+      3728,
+      [
+        -51.5,
+        11.012510452781942,
+        -77
+      ]
+    ]
+  ],
+  "boot": [
+    65583,
+    1390
+  ],
+  "atStart": {
+    "colliders": 65573,
+    "bodies": 1390,
+    "chunks": {
+      "-1,-2": 1,
+      "-1,-3": 6,
+      "-1,-4": 3,
+      "-2,-2": 4,
+      "-2,-3": 4,
+      "-2,-4": 5,
+      "-3,-2": 4,
+      "-3,-3": 11,
+      "-3,-4": 10
+    },
+    "fixed": 65525
+  },
+  "atEnd": {
+    "colliders": 65573,
+    "bodies": 1390,
+    "chunks": {
+      "-1,-2": 1,
+      "-1,-3": 6,
+      "-1,-4": 3,
+      "-2,-2": 4,
+      "-2,-3": 4,
+      "-2,-4": 5,
+      "-3,-2": 4,
+      "-3,-3": 11,
+      "-3,-4": 10
+    },
+    "fixed": 65525
+  },
+  "births": [
+    {
+      "i": 0,
+      "tick": 0,
+      "xyz": [
+        -39.028587341308594,
+        5.992555274963379,
+        -69.81329345703125
+      ],
+      "before": [
+        65573,
+        1390
+      ],
+      "after": [
+        65573,
+        1390
+      ]
+    },
+    {
+      "i": 1,
+      "tick": 1428,
+      "xyz": [
+        3.4470789432525635,
+        2.7708438777923585,
+        -86.4124984741211
+      ],
+      "before": [
+        65562,
+        1390
+      ],
+      "after": [
+        65562,
+        1390
+      ]
+    }
+  ],
+  "snaps": [
+    {
+      "k": "start",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.01746368408203,
+        5.992600574493408,
+        -69.82077026367188
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 0,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "board-start",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.01746368408203,
+        5.992600574493408,
+        -69.82077026367188
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 0,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "board-end",
+      "active": "m02.silver-foothills",
+      "canBoard": false,
+      "phase": "ride",
+      "xyz": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "ground": true,
+      "capsule": false,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 1,
+      "cart": "-37.94703,5.48050,-68.10771",
+      "ticks": 32
+    },
+    {
+      "k": "exit-start",
+      "active": "m02.silver-foothills",
+      "canBoard": false,
+      "phase": "ride",
+      "xyz": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "ground": true,
+      "capsule": false,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 1,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "exit-end",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.017463767587934,
+        5.995500095367431,
+        -69.82076650547553
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 2,
+      "cart": "-37.94703,5.48050,-68.10771",
+      "ticks": 32
+    },
+    {
+      "k": "silver",
+      "active": "",
+      "canBoard": false,
+      "phase": "walk",
+      "xyz": [
+        -50.28196716308594,
+        9.80600799560547,
+        -74.11956024169922
+      ],
+      "ground": true,
+      "capsule": true
+    },
+    {
+      "k": "moon",
+      "active": "",
+      "canBoard": false,
+      "phase": "walk",
+      "xyz": [
+        29.93274688720703,
+        4.005152359008789,
+        -80.32733917236328
+      ],
+      "ground": true,
+      "capsule": true
+    },
+    {
+      "k": "overlook",
+      "active": "",
+      "canBoard": false,
+      "phase": "walk",
+      "xyz": [
+        32.76468276977539,
+        4.021434440612793,
+        -80.38609313964844
+      ],
+      "ground": true,
+      "capsule": true
+    },
+    {
+      "k": "moon",
+      "active": "",
+      "canBoard": false,
+      "phase": "walk",
+      "xyz": [
+        29.971433639526367,
+        4.005373134613037,
+        -80.31820678710938
+      ],
+      "ground": true,
+      "capsule": true
+    },
+    {
+      "k": "silver",
+      "active": "",
+      "canBoard": false,
+      "phase": "walk",
+      "xyz": [
+        -50.299625396728516,
+        9.809483184814454,
+        -74.12065124511719
+      ],
+      "ground": true,
+      "capsule": true
+    },
+    {
+      "k": "station",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.03752899169922,
+        5.992588176727295,
+        -69.80712890625
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 2,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "back",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.03752899169922,
+        5.992588176727295,
+        -69.80712890625
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 2,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "board-start",
+      "active": "m02.silver-foothills",
+      "canBoard": true,
+      "phase": "walk",
+      "xyz": [
+        -39.03752899169922,
+        5.992588176727295,
+        -69.80712890625
+      ],
+      "ground": true,
+      "capsule": true,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 2,
+      "cart": "-37.94703,5.48050,-68.10771"
+    },
+    {
+      "k": "board-end",
+      "active": "m02.silver-foothills",
+      "canBoard": false,
+      "phase": "ride",
+      "xyz": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "ground": true,
+      "capsule": false,
+      "station": "m02.silver-foothills.foot",
+      "s": 3.6,
+      "rev": 3,
+      "cart": "-37.94703,5.48050,-68.10771",
+      "ticks": 32
+    }
+  ],
+  "strict": "HOLD"
+}
