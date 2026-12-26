@@ -120,3 +120,19 @@ blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
   "$OUT/rate-B" "$OUT/rate-C" "$OUT/rate-D"
 node "$T/verify-rates.mjs" "$OUT/raw-rates.json" "$OUT/rate-B" "$OUT/rate-C" "$OUT/rate-D"
 ```
+
+## 第四阶段 · 同一 D 配方在 P0-54 上的独立构建
+
+在第一阶段的 P54B 旁生成 P54D。沿用 P0-54 的入口与特效，禁止将 c8c6189 的控制文件复制进去。两份 D 源码须使用相同的角色姿态文件和角色模型。
+
+```sh
+node "$F/prepare.mjs" "$P54" "$MODEL" "$OUT/P54D" D
+cmp "$OUT/P54D/source/src/animation/actions.ts" "$OUT/D/source/src/animation/actions.ts"
+cmp "$OUT/P54D/liora.glb" "$OUT/D/liora.glb"
+(cd "$OUT/P54D/source" && node node_modules/typescript/bin/tsc --noEmit)
+node "$PDRIVER" 54 "$CTRL" "$OUT/P54D/source" "$REC" "$OUT/P54D/original-web"
+node "$F/assemble.mjs" "$OUT/P54D" "$BASE54"
+node "$T/follow-guard.mjs" "$P54" "$MODEL" "$OUT/P54B" "$OUT/P54D" D
+```
+
+没有私有原件时，可在仓库根目录执行 `node tests/c03-r8/reports.mjs`。只需 Node，无需安装依赖。这会校验仓库中各份摘要和配方之间的对应关系。重跑游戏、重新测量蒙皮仍需要私有输入。
