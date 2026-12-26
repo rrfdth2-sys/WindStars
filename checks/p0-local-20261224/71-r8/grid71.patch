@@ -1,0 +1,376 @@
+diff --git a/src/world/p0-owner53.ts b/src/world/p0-owner53.ts
+index e4c779f..388d287 100644
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -86,7 +86,7 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+   const capsule=use58&&player.numColliders()===1?player.collider(0):undefined;
+   let bounded=false,priorBounded=false,prior:{x:number;y:number;z:number;distance:number}|undefined;
+   const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53,
+-    playerPath58:use58?()=>bounded:undefined});
++    playerPath58:use58?()=>bounded:undefined,gridCanvas:use58&&import.meta.env.VITE_WS_PRIVATE_P0_GRID71==='1'?canvas:undefined});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+   const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
+   let ok=roster.services.length===3&&roster.yard.length===2&&new Set(fleet).size===5&&
+@@ -210,7 +210,7 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+     const m=rosterBodies.get(body.handle);
+     if(!useForge55||!m||m.body!==body||m.band!==band||m.type!==from||body.bodyType()!==to||
+         epochByWorld.get(w)!==epoch||roster.version!==version||!ok||fault)return false;
+-    m.type=to;last=[];return true;
++    planner.grid71?.clear();m.type=to;last=[];return true;
+   }
+-  return {begin,observe,close,watch,rebind,coverage:():readonly ForgeBounds[]=>last};
++  return {begin,observe,close,watch,rebind,stopGrid:planner.grid71?.stop,coverage:():readonly ForgeBounds[]=>last};
+ }
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 94adc4d..03bbaf5 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -179,8 +179,9 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     state.changes++;
+     state.last = reason;
+   }
++  let stopGrid:(()=>void)|undefined;
+   function all(reason: string) {
+-    if (!state.fallback) state.fallback = reason;
++    if (!state.fallback) {stopGrid?.();state.fallback = reason;}
+     if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+     flush();
+@@ -238,6 +239,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   const originalPlayer=phys.body;
+   const guard=useForge52&&registry?
+     guardOwner53(w,registry,[...byHandle.keys()],phys.body,radii,canvas):undefined;
++  stopGrid=guard?.stopGrid;
+   // The guarded plan protects the current swept volumes AND both required
+   // end halos. Keep the enlarged exit band through every covered-plan reuse.
+   // Give a departing cell a fresh grace period, even after a long stationary
+diff --git a/studio/forge/grid71.ts b/studio/forge/grid71.ts
+new file mode 100644
+index 0000000..b694b77
+--- /dev/null
++++ b/studio/forge/grid71.ts
+@@ -0,0 +1,181 @@
++import type {ForgeBounds, ForgeMotion} from "./p0-playable-registry";
++import type {ForgeActorFrame} from "./p0-playable-guarded";
++
++type Bin={key:string;xyz:number[]};
++type Slot={
++  id:string;role:string;from:number[];to:number[];radius:number;
++  range:number[];volume:number;index:number;keys?:string[];
++};
++type Job={request:number;generation:number;rows:Slot[];at:number;plan:number};
++type Reply={request:number;generation:number;epoch:number;ids:Uint16Array;ms:number};
++const same=(a:readonly number[],b:readonly number[])=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
++const matches=(s:Slot,m:ForgeMotion)=>m.radiusM===s.radius&&same(s.from,m.from)&&same(s.to,m.to);
++const integer=(x:number)=>Number.isInteger(x)&&x>=-2147483648&&x<=2147483647;
++const before=([x,y,z]:number[],[X,Y,Z]:number[])=>x<X||x===X&&(y<Y||y===Y&&z<Z);
++const inside=([x,y,z]:number[],r:number[])=>x>=r[0]&&y>=r[1]&&z>=r[2]&&x<=r[3]&&y<=r[4]&&z<=r[5];
++
++// Exact previous-sweep prefetch. The baseline path remains the only producer
++// for a miss. This object never receives native handles, the world or a save.
++export function grid71(bins:Bin[],epoch:number,canvas:HTMLCanvasElement){
++  const t=performance.now();
++  const stat={plans:0,starts:0,errors:0,unavailable:0,timeouts:0,requests:0,received:0,
++    submitted:0,ready:0,discarded:0,changed:0,late:0,skipped:0,hits:0,misses:0,expired:0,
++    volumeHit:0,volumeMiss:0,candidateKeys:0,bins:bins.length,peakRows:0,peakBytes:0,
++    tx:0,rx:0,setupMs:0,packMs:0,postMs:0,applyMs:0,workerMs:0,latencyMs:0,maxLatencyMs:0,
++    maxApplyMs:0,planMs:0,maxPlanMs:0,appliedPlans:0,mixedPlans:0};
++  let worker:Worker|undefined, generation=0, pending:Job|undefined, failed=0;
++  let disabled=false, enabled=false, useCount=0, missCount=0, started=0;
++  const slots:(Slot|undefined)[]=[];
++  const read=()=>({...stat,generation,pending:!!pending,disabled});
++  Object.defineProperty(canvas,"__p0Worker71",{value:read});
++  function clear(){
++    generation++;
++    stat.discarded+=pending?.rows.length??0;
++    pending=undefined;
++    slots.length=0;
++    if(worker){worker.onmessage=null;worker.onerror=null;worker.onmessageerror=null;worker.terminate();worker=undefined}
++    enabled=false;
++  }
++  function stop(){
++    disabled=true;
++    clear();
++    globalThis.removeEventListener?.("pagehide",stop);
++  }
++  function fail(){
++    stat.errors++;
++    if(++failed>=2)stop();else clear();
++  }
++  function accept(data:Reply){
++    const now=performance.now(),job=pending;
++    if(!job||data?.epoch!==epoch||data.generation!==generation||data.request!==job.request){
++      stat.discarded++;return;
++    }
++    const {rows}=job,{ids,ms}=data;
++    if(!(ids instanceof Uint16Array)||ids.byteLength!==ids.buffer.byteLength||ids.length>32768+rows.length||
++       !Number.isFinite(ms)||ms<0||ids[rows.length-1]!==ids.length)throw Error("grid71 packet");
++    const elapsed=now-job.at;
++    stat.received++;stat.workerMs+=ms;stat.rx+=ids.byteLength;stat.latencyMs+=elapsed;
++    stat.maxLatencyMs=Math.max(stat.maxLatencyMs,elapsed);
++    // Verify no holes, duplicates, foreign bins or reorderings on delivery.
++    // One numeric count over occupied cells per new row, outside simulate.
++    const batch:string[][]=[];
++    let offset=rows.length;
++    for(let i=0;i<rows.length;i++){
++      const r=rows[i],end=ids[i],keys:string[]=[];
++      if(end<offset||end>ids.length||end-offset>r.volume)throw Error("grid71 length");
++      let expected=0,prev:Bin|undefined;
++      for(const bin of bins)if(inside(bin.xyz,r.range))expected++;
++      if(end-offset!==expected)throw Error("grid71 incomplete");
++      for(;offset<end;offset++){
++        const bin=bins[ids[offset]];
++        if(!bin||!inside(bin.xyz,r.range)||prev&&!before(prev.xyz,bin.xyz))throw Error("grid71 cell");
++        keys.push(bin.key);prev=bin;
++      }
++      batch.push(keys);
++    }
++    pending=undefined;
++    rows.forEach((s,i)=>{
++      if(slots[s.index]!==s){stat.discarded++;return}
++      s.keys=batch[i];stat.ready++;
++    });
++    const elapsedApply=performance.now()-now;
++    stat.applyMs+=elapsedApply;stat.maxApplyMs=Math.max(stat.maxApplyMs,elapsedApply);
++  }
++  function send(){
++    if(!enabled||disabled||pending)return;
++    const begin=performance.now(),rows:Slot[]=[];
++    let total=0;
++    for(const s of slots)if(s&&!s.keys){
++      const cost=Math.min(bins.length,s.volume);
++      if(rows.length===64||total+cost>32768){stat.skipped++;continue}
++      rows.push(s);total+=cost;
++    }
++    if(!rows.length){stat.packMs+=performance.now()-begin;return}
++    try{
++      const ranges=new Int32Array(rows.length*6),transfer:ArrayBuffer[]=[ranges.buffer];
++      rows.forEach((s,i)=>ranges.set(s.range,6*i));
++      let grid:Int32Array<ArrayBuffer>|undefined;
++      if(!worker){
++        grid=new Int32Array(bins.length*3);
++        bins.forEach((s,i)=>grid!.set(s.xyz,3*i));
++        transfer.push(grid.buffer);
++        const setUp=performance.now();
++        const w=worker=new Worker(new URL("./grid71.worker.ts",import.meta.url),{type:"module",name:"forge-grid-71"});
++        generation++;stat.starts++;
++        w.onmessage=e=>{if(worker===w)try{accept(e.data)}catch{fail()}};
++        w.onerror=e=>{if(worker===w){e.preventDefault();fail()}};
++        w.onmessageerror=()=>{if(worker===w)fail()};
++        const cost=performance.now()-setUp;stat.setupMs+=cost;stat.packMs-=cost;
++      }
++      const request=++stat.requests,bytes=ranges.byteLength+(grid?.byteLength??0);
++      stat.peakBytes=Math.max(stat.peakBytes,bytes);stat.peakRows=Math.max(stat.peakRows,rows.length);
++      stat.tx+=bytes;stat.submitted+=rows.length;
++      const at=performance.now();stat.packMs+=at-begin;
++      pending={request,generation,rows,at,plan:stat.plans};
++      worker.postMessage({epoch,generation,request,ranges,grid},transfer);
++      stat.postMs+=performance.now()-at;
++    }catch{fail()}
++  }
++  function begin(actors:readonly ForgeActorFrame[],keys:IterableIterator<string>|undefined){
++    started=performance.now();
++    stat.plans++;useCount=missCount=0;
++    if(pending&&(stat.plans-pending.plan>120||started-pending.at>60000)){
++      stat.timeouts++;fail();
++    }
++    if(disabled)return;
++    // Detect changed sources even if a replacement preserves the cell count.
++    if(!keys){stop();return}
++    let n=0;
++    for(const key of keys)if(bins[n++]?.key!==key){stop();return}
++    if(n!==bins.length){stop();return}
++    if(actors.length>64||actors.some(a=>!a||a.itinerary!==undefined)){
++      if(slots.length||pending)clear();
++      return;
++    }
++    // Never let a previous non-player slot leak into either player path.
++    for(let i=0;i<slots.length;i++){
++      const s=slots[i],a=actors[i];
++      if(s&&(!a||s.id!==a.id||s.role!==a.role)){clear();break}
++    }
++    enabled=true;slots.length=actors.length;
++  }
++  function probe(i:number,a:ForgeActorFrame,m:ForgeMotion,b:ForgeBounds){
++    if(!enabled||a.role==="player")return false;
++    let s=slots[i];
++    if(s&&(s.id!==a.id||s.role!==a.role||!matches(s,m))){
++      if(s.keys)stat.expired++;
++      stat.changed++;s=slots[i]=undefined;
++    }
++    if(s?.keys)return true;
++    missCount++;stat.misses++;
++    if(!s){
++      const range=[...b.min,...b.max].map(v=>Math.floor(v/6));
++      const volume=(range[3]-range[0]+1)*(range[4]-range[1]+1)*(range[5]-range[2]+1);
++      if(!range.every(integer)||!(volume>=1&&volume<=8192)){stat.skipped++;return false}
++      s=slots[i]={id:a.id,role:a.role,index:i,from:[...m.from],to:[...m.to],radius:m.radiusM,range,volume};
++    }else if(pending)stat.late++;
++    stat.volumeMiss+=s.volume;
++    return false;
++  }
++  function take(i:number,m:ForgeMotion){
++    const s=enabled?slots[i]:undefined;
++    if(!s?.keys)return;
++    if(!matches(s,m)){
++      slots[i]=undefined;stat.expired++;stat.changed++;stat.misses++;missCount++;
++      return;
++    }
++    stat.hits++;useCount++;stat.volumeHit+=s.volume;stat.candidateKeys+=s.keys.length;
++    return s.keys;
++  }
++  function end(){
++    send();
++    if(useCount){stat.appliedPlans++;if(missCount)stat.mixedPlans++}
++    const dt=performance.now()-started;
++    stat.planMs+=dt;stat.maxPlanMs=Math.max(stat.maxPlanMs,dt);
++  }
++  if(typeof Worker!=="function"||!bins.length||bins.length>8192||!bins.every(b=>b.xyz.every(integer))){
++    stat.unavailable++;disabled=true;
++  }else globalThis.addEventListener?.("pagehide",stop,{once:true});
++  stat.setupMs=performance.now()-t;
++  return {begin,probe,take,end,clear,stop};
++}
+diff --git a/studio/forge/grid71.worker.ts b/studio/forge/grid71.worker.ts
+new file mode 100644
+index 0000000..a287ae4
+--- /dev/null
++++ b/studio/forge/grid71.worker.ts
+@@ -0,0 +1,55 @@
++// Only integer coordinates of occupied cells and inclusive range endpoints.
++// No game imports, actor IDs, handles, geometry buffers or world references.
++type Job71 = {epoch:number;generation:number;request:number;grid?:Int32Array;ranges:Int32Array};
++let epoch71 = -1, generation71 = -1;
++let xyz71:Int32Array | undefined;
++let order71:Uint16Array;
++const scope71 = self as unknown as {
++  onmessage:(event:MessageEvent<Job71>)=>void;
++  postMessage:(data:unknown, transfer:ArrayBuffer[])=>void;
++};
++scope71.onmessage = ({data:{epoch,generation,request,grid,ranges}}) => {
++  const start=performance.now();
++  if(grid){
++    if(xyz71 || !(grid instanceof Int32Array) || !grid.length || grid.length%3 || grid.length>8192*3)
++      throw Error("grid71 source");
++    xyz71=grid; epoch71=epoch; generation71=generation;
++    // Reproduce the old x/y/z enumeration order, including negative coordinates.
++    order71=Uint16Array.from({length:grid.length/3},(_,i)=>i);
++    order71.sort((a,b)=>grid[3*a]-grid[3*b]||grid[3*a+1]-grid[3*b+1]||grid[3*a+2]-grid[3*b+2]);
++  }
++  const xyz=xyz71;
++  if(!xyz || epoch!==epoch71 || generation!==generation71 || !(ranges instanceof Int32Array) ||
++     !ranges.length || ranges.length%6 || ranges.length>64*6)throw Error("grid71 request");
++  const count=ranges.length/6;
++  let limit=0;
++  for(let r=0;r<ranges.length;r+=6){
++    let n=1;
++    for(let i=0;i<3;i++){
++      const len=ranges[r+i+3]-ranges[r+i]+1;
++      if(len<1 || (n*=len)>8192)throw Error("grid71 cover");
++    }
++    limit+=Math.min(order71.length,n);
++  }
++  if(limit>32768)throw Error("grid71 budget");
++  const result=new Uint16Array(count+limit);
++  let end=count;
++  for(let j=0;j<count;j++){
++    const r=6*j, x=ranges[r], y=ranges[r+1], z=ranges[r+2];
++    const X=ranges[r+3], Y=ranges[r+4], Z=ranges[r+5];
++    let lo=0,hi=order71.length;
++    while(lo<hi){
++      const mid=(lo+hi)>>>1;
++      if(xyz[3*order71[mid]]<x)lo=mid+1;else hi=mid;
++    }
++    for(let i=lo;i<order71.length;i++){
++      const id=order71[i],k=3*id;
++      if(xyz[k]>X)break;
++      if(xyz[k+1]>=y&&xyz[k+1]<=Y&&xyz[k+2]>=z&&xyz[k+2]<=Z)result[end++]=id;
++    }
++    result[j]=end;
++  }
++  const ids=result.slice(0,end);
++  scope71.postMessage({epoch,generation,request,ids,ms:performance.now()-start},[ids.buffer]);
++};
++export {};
+diff --git a/studio/forge/p0-playable-guarded.ts b/studio/forge/p0-playable-guarded.ts
+index 8094319..876ce8b 100644
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -4,6 +4,7 @@
+  * legacy mode, no production hook or disabling API. The caller must derive
+  * a complete expected roster and domain from the real host, not the camera.
+  */
++import {grid71} from "./grid71";
+ import R from "@dimforge/rapier3d-compat";
+ import type {RailVec} from "../../src/cartography/rail-line";
+ import type {createForgeOverlapRegistry,ForgeBounds,ForgeMotion} from "./p0-playable-registry";
+@@ -42,7 +43,7 @@ function cellKeys(b:ForgeBounds,d:number){
+  return keys;
+ }
+ type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
+-type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
++type Policy={gridCanvas?:HTMLCanvasElement;enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
+ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
+  // Domain is authoritative host/world bounds. Omitted or malformed => full
+  // fallback in guarded mode, not an invented magic world extent.
+@@ -58,6 +59,8 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+  const bins=active&&policy.playerPath58&&cellM===6&&cells.size>0&&cells.size<=maxCells
+    ?Array.from(cells.keys(),key=>({key,xyz:key.split(",").map(Number)})):undefined;
+  const usable=bins?.every(({key,xyz})=>xyz.length===3&&xyz.every(Number.isSafeInteger)&&xyz.join(",")===key);
++ const grid=import.meta.env.VITE_WS_PRIVATE_P0_GRID71==="1"&&policy.gridCanvas&&usable&&bins&&
++   typeof epoch==="number"&&knownEpoch?grid71(bins,epoch,policy.gridCanvas):undefined;
+  function playerKeys(b:ForgeBounds){
+   if(!bins||!usable||cells.size!==bins.length)return null;
+   const lo=b.min.map(v=>Math.floor(v/cellM)),hi=b.max.map(v=>Math.floor(v/cellM));
+@@ -70,7 +73,7 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+  }
+  function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
+  const haloHandles=pinHalos.map(a=>{const s=new Set<number>();if(!collect(a,s))throw Error("Guarded Forge pin halo");return [...s]});
+- const fallback=(reason:string):Result=>({handles:[...owned],fallback:true,reason,halos:[true,true],policy:active?"guarded":"legacy"});
++ const fallback=(reason:string):Result=>{grid?.clear();return {handles:[...owned],fallback:true,reason,halos:[true,true],policy:active?"guarded":"legacy"}};
+  function evaluate(frame:ForgeGuardFrame):Result{
+   // Complete expected roster must match all observations exactly, including
+   // a real player. Unknown actors and missing/duplicate roles fail open.
+@@ -84,6 +87,7 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+   const seen=new Set<string>(),motions:ForgeMotion[]=[];
+   if(active&&(!knownEpoch||frame.geometryEpoch!==epoch))return fallback("geometry-epoch");
+   if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
++  grid?.begin(actorRows,registry.cells===cells&&registry.byHandle===byHandle&&registry.cellM===cellM?cells.keys():undefined);
+   let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;
+   const add=(m:ForgeMotion,player=false)=>{
+    if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
+@@ -91,7 +95,7 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+    if(player&&bins&&policy.playerPath58?.()){
+     const keys=playerKeys(b);if(!keys)return false;
+     playerCover={motion:m,keys};
+-   }else if(!cellKeys(b,cellM))return false;
++   }else if(!grid?.probe(motions.length,actorRows[motions.length],m,b)&&!cellKeys(b,cellM))return false;
+    motions.push(m);return true;
+   };
+   for(const a of actorRows){
+@@ -114,12 +118,16 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+   if(seen.size!==expected.size)return fallback("missing-actor");
+   if(!active){const p=registry.plan(motions);return {handles:p.handles,fallback:p.fallback,reason:p.fallback?"legacy-fallback":"",halos:[true,true],policy:"legacy"}}
+   const selected=new Set<number>(pins),halos=[false,false];
++  let index=0;
+   for(const m of motions){
+-   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;
++   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:grid?.take(index,m);
++   index++;
+    if(!collect(b,selected,keys))return fallback("cell-cover");
+    for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
+   }
+-  return {handles:sort(selected),fallback:false,reason:"",halos,policy:"guarded"};
++  const handles=sort(selected);
++  grid?.end();
++  return {handles,fallback:false,reason:"",halos,policy:"guarded"};
+  }
+  // Optional additive-only native wake. The real host must merge with its
+  // existing owner-aware solver and query pipeline; never double-wrap it.
+@@ -130,5 +138,5 @@ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:
+   if(changes){world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries()}
+   return {...plan,changes};
+  }
+- return {planFrame:evaluate,wakeFrame,haloSizes:haloHandles.map(a=>a.length),enabled:active};
++ return {planFrame:evaluate,grid71:grid,wakeFrame,haloSizes:haloHandles.map(a=>a.length),enabled:active};
+ }
