@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 14:26 RX 7700S 冷转镜和高画质实测收口（北京时间）
+
+- [80c3859](https://github.com/rrfdth2-sys/WindStars/blob/80c3859943f4cb6718c011e088c966b19fa95d28/checks/p0-local-20261224/57.1-rx7700s-extra-20261226/README.zh-CN.md) blob `498f3aef681806e347e628e4210e61fa6f8f2286` 实读。三版首圈同角度18次 getProgramInfoLog 同步等待分别4575.8/4431.0/4369.5ms；二圈0次，57.1提交4796.9→147.1ms、绘制12837→12821/约463万面，GC9.55→0.79ms。独立GPU查询480有效区间（可能含CPU供给等待，不等于GPU纯工作时间，与CPU耗时不可相加），未强制finish。首次长帧另有12316次首传缓冲、29首传纹理、18新建/首用程序，不能只归因为shader编译。
+- 高Q2 720p 1×单独8窗441间隔：地表静止5.49、首次转镜1.72、预热4.86、走5.39；地下静止8.46、首次转镜4.98、预热6.39、走7.42 FPS，单轮波动不证明高档优于中档。54有效窗3403帧间隔、480独立GPU区间（含额外首转跟踪）全部保留，报告及54图/原日志在本机，私有HTML已送用户。硬件整体HOLD，正式地图、资源、个人数据、AI应用、原G/B25/main/develop/PR1–6未改；Android未测。后续不重复本轮旧基线，优先实装区域渲染、物理分区和正常动作回退小补丁，再同源实测。
+
 ## 2026-12-26 · 14:20 RX 7700S 同源 P0-55/56/57.1 实测（北京时间）
 
 - [55/56 35a9127](https://github.com/rrfdth2-sys/WindStars/blob/35a9127fc49d20e12a3ec0131fdf68fa113df111/checks/p0-local-20261224/56-r8-rx7700s-20261226/README.zh-CN.md) blob `2bcd0c5e2852028a4acfb4d073681fe328328ec1`， [57.1 8c25f74](https://github.com/rrfdth2-sys/WindStars/blob/8c25f749a6f036080ca6e9e70b6bd4a54c6aeebc/checks/p0-local-20261224/57.1-r8-rx7700s-20261226/README.zh-CN.md) blob `1c8e3cd08c5f2a3504e7fedbefb12e2dc2780b24`，实读。真实 Windows RX 7700S / Ryzen7 7735H / Edge159 ANGLE D3D11，1280×720固定1×Q1，同合成档规则/天气/时钟，各独立顺序无头上下文。测 rAF 及 CPU 提交，不是显示器呈现、GPU完成时间、EXE或Android。55/56 28窗1850间隔，57.1 18窗1112间隔。
