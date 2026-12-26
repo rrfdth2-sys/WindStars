@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 12:57 C03 精简合流源码移交（北京时间）
+
+- [a6d9b67](https://github.com/rrfdth2-sys/WindStars/commit/a6d9b67274b53a4d51b7aee5cf97edc41df17426)，[使用及回退](https://github.com/rrfdth2-sys/WindStars/blob/a6d9b67274b53a4d51b7aee5cf97edc41df17426/checks/cloud-c03-owner-20261226/README.md) blob `60bc63c455dc13041064bf33dd994454c26ec368`，7 文件远端逐字节回读。28,410B `overlay.patch` 及 `control.mjs`/manifest/receipt，M02-48 客车+56 query（或已有触控客车）去重 input-ownership，复用22条客车 CSS class 隔离；不覆盖原大世界 main.ts/轨道/存档/联锁和 Service Worker。六种起点正反、11 份差分顺序重放、10 冲突拒绝及严格 TypeScript 均通过；joint/jointTouch 285 src SHA-256 `46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907`，845全源码 `71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8`。真实源码合流，非生产Web/原生实玩/Android通过。已交唯一 P0-57 综合构建 owner，禁止重叠手动拼装，优先真实同版入口验证。保所有既有 HOLD、冻结范围、双挡架与0新轨。本 C03 精简阶段收工，P0/M02/M03仍运行；云盘空间不足，并非额度已耗完。
+
 ## 2026-12-26 · 12:55 P0-56 查询优化、M04 实景、C03-AR2 完整 R8 角色 D（北京时间）
 
 - P0-56 [c6e61934](https://github.com/rrfdth2-sys/WindStars/commit/c6e61934069dfb3be57b28180effd37d9bfe5fb6)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/c6e61934069dfb3be57b28180effd37d9bfe5fb6/checks/p0-local-20261224/56-r8/README.zh-CN.md) blob `a136ed0f055ca2792c743d99eb4826e8e160b8d2`，[review](https://github.com/rrfdth2-sys/WindStars/blob/c6e61934069dfb3be57b28180effd37d9bfe5fb6/checks/p0-local-20261224/56-r8/review.json) blob `2b7aa017307ec6324fefc78cd63c996c690874ff`，46 文件读回。真实R8 原生到站692步重建683→366，其中intersection635→77，收舱每115步116→2，完整3542步2768→1047（−62.2%）；四轮同画质软件 Web 每移动段572→255，合并帧内416.7/845.2→369.4/696.1ms，但 rAF 1016.6/2333.3→1033.3/2799.9ms，净性能 HOLD。外层查询量不变、额外候选核查开销增加，30逐步守卫射线均保留。实车目标区障碍启用当步双车制动，收板真实胶囊占据拒绝，59故障保持全量，47等距钢轨不同实体94独立命中/94负例确认支撑等效。同一 M04 坡道活动278–344，与55一致，原两步短离地HOLD。误突进8192格上限未改、合法主动突进NOT RUN。M02-48 cc86dd39 5路径只读适配通过，未运行合包；已启动 P0-57 单一宿主owner做真正同源全R8性能+铁路合流及短验证，优先完整地图和原正常入口。原资产、OFF、双挡架保留。
