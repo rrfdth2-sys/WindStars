@@ -1,0 +1,430 @@
+{
+  "baseline": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+  "candidate": "bc7a57f7d739273a75e8987e0f77e56352bf1e166947f25d6e364172efaad3c8",
+  "webReference": "115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a",
+  "matched58": {
+    "native.json": "cc09432b27414f1a839098b629fd340cffd5d704e2d9e239f5d1fc7c02f1fd48",
+    "gameplay.json": "ecf238307fe6bc351e5f9da5c18973a3ad4de230760ac5b530e8e1c22ae38b69"
+  },
+  "safety": {
+    "normal": 15,
+    "retained": 61,
+    "identicalOutcomes": true
+  },
+  "proof": {
+    "candidate": "bc7a57f7d739273a75e8987e0f77e56352bf1e166947f25d6e364172efaad3c8",
+    "occupiedLimit": 4096,
+    "boxes": 523,
+    "checks": 2142208,
+    "negative": 11,
+    "geometricSHA": "417d1cdfd90155efb8589c1602fd247886f6b5c0ae1d0a23f589cd1872a7d920",
+    "synthetic": {
+      "steps": 6,
+      "bypass": 4,
+      "restored": 2
+    },
+    "box": {
+      "tick": 40,
+      "now": [
+        -9,
+        -8,
+        -2,
+        8,
+        9,
+        15
+      ],
+      "speed": 39.21295333215917,
+      "r": 131.15240925276538,
+      "volume": 5832,
+      "visited": 188,
+      "live": 328,
+      "registered": 2577,
+      "unvisited": 1564,
+      "remaining": 4998
+    },
+    "stockQ": {
+      "trace": "d86e682bbf7a882734314f4db04ee48c78102a42c3d09cff491fd361144c2e5a",
+      "bypass": 0,
+      "masked40": 4670
+    }
+  },
+  "short": {
+    "order": [
+      "original",
+      "on",
+      "on",
+      "original"
+    ],
+    "from": 25,
+    "to": 99,
+    "comparison": {
+      "ticks": 279,
+      "observationsSHA": "d14426fe9af38e04db11db487a076886500a40e3e945d68f4b6f4471e731a751",
+      "trace": "7d40b5fd2b9976ecebd58a5bf7ea071beb4b5b5001714574667dbf9d4b90ca11",
+      "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "events": 6,
+      "eventsSHA": "3788f085ccdf73faac219bbde2c72abcd3f406a29014dd67ee86e460e8725d30",
+      "contactsEqual": true,
+      "noRescueWarp": true,
+      "unequal": 0,
+      "maxDeltaM": 0,
+      "endDeltaM": 0
+    },
+    "baseline": {
+      "pooled": {
+        "n": 150,
+        "stepMs": {
+          "p50": 32.271032,
+          "p95": 45.66093,
+          "max": 697.039878,
+          "mean": 40.485126
+        },
+        "simMs": {
+          "p50": 39.38502,
+          "p95": 55.242068,
+          "max": 718.659237,
+          "mean": 47.88388
+        },
+        "solveMs": {
+          "p50": 24.111853,
+          "p95": 35.975334,
+          "max": 669.330189,
+          "mean": 31.230413
+        },
+        "rebuildMs": {
+          "p50": 7.100328,
+          "p95": 10.506007,
+          "max": 36.33678,
+          "mean": 7.304507
+        }
+      },
+      "runs": [
+        {
+          "n": 75,
+          "stepMs": {
+            "p50": 32.239084,
+            "p95": 39.353803,
+            "max": 697.039878,
+            "mean": 40.363342
+          },
+          "simMs": {
+            "p50": 39.110916,
+            "p95": 50.768265,
+            "max": 718.659237,
+            "mean": 47.705601
+          },
+          "solveMs": {
+            "p50": 23.654973,
+            "p95": 29.626563,
+            "max": 669.330189,
+            "mean": 31.240418
+          },
+          "rebuildMs": {
+            "p50": 6.968598,
+            "p95": 9.653159,
+            "max": 23.772887,
+            "mean": 6.876387
+          }
+        },
+        {
+          "n": 75,
+          "stepMs": {
+            "p50": 32.587631,
+            "p95": 53.230417,
+            "max": 568.524691,
+            "mean": 40.606911
+          },
+          "simMs": {
+            "p50": 40.073671,
+            "p95": 60.95956,
+            "max": 583.652508,
+            "mean": 48.062159
+          },
+          "solveMs": {
+            "p50": 25.74339,
+            "p95": 42.1362,
+            "max": 545.03498,
+            "mean": 31.220408
+          },
+          "rebuildMs": {
+            "p50": 7.529967,
+            "p95": 16.246349,
+            "max": 36.33678,
+            "mean": 7.732627
+          }
+        }
+      ],
+      "focus": [
+        [
+          {
+            "tick": 36,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 697.039878,
+            "simMs": 718.659237
+          },
+          {
+            "tick": 37,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 26.732211,
+            "simMs": 34.353335
+          },
+          {
+            "tick": 38,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 36.887305,
+            "simMs": 42.481964
+          },
+          {
+            "tick": 39,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 24.986831,
+            "simMs": 31.984532
+          },
+          {
+            "tick": 40,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 33.181212,
+            "simMs": 40.715234
+          },
+          {
+            "tick": 41,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 34.13966,
+            "simMs": 40.292484
+          }
+        ],
+        [
+          {
+            "tick": 36,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 568.524691,
+            "simMs": 583.652508
+          },
+          {
+            "tick": 37,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 29.502835,
+            "simMs": 40.303899
+          },
+          {
+            "tick": 38,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 27.664806,
+            "simMs": 33.234639
+          },
+          {
+            "tick": 39,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 32.943439,
+            "simMs": 40.777746
+          },
+          {
+            "tick": 40,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 25.99468,
+            "simMs": 31.789813
+          },
+          {
+            "tick": 41,
+            "active": 7784,
+            "masked": 0,
+            "stepMs": 35.065037,
+            "simMs": 41.818881
+          }
+        ]
+      ],
+      "at136": 7784,
+      "at279": 7784,
+      "updatesWithRegistration": 72
+    },
+    "combined": {
+      "pooled": {
+        "n": 150,
+        "stepMs": {
+          "p50": 25.135491,
+          "p95": 41.139344,
+          "max": 356.436119,
+          "mean": 29.086981
+        },
+        "simMs": {
+          "p50": 32.939584,
+          "p95": 67.214629,
+          "max": 683.017269,
+          "mean": 42.33482
+        },
+        "solveMs": {
+          "p50": 13.864396,
+          "p95": 23.6871,
+          "max": 330.288066,
+          "mean": 16.934935
+        },
+        "rebuildMs": {
+          "p50": 0,
+          "p95": 8.727018,
+          "max": 10.256771,
+          "mean": 0.789373
+        }
+      },
+      "runs": [
+        {
+          "n": 75,
+          "stepMs": {
+            "p50": 21.872086,
+            "p95": 36.799309,
+            "max": 96.716419,
+            "mean": 24.522402
+          },
+          "simMs": {
+            "p50": 29.396775,
+            "p95": 50.862271,
+            "max": 103.770566,
+            "mean": 32.23816
+          },
+          "solveMs": {
+            "p50": 11.184032,
+            "p95": 19.307357,
+            "max": 83.283766,
+            "mean": 13.488165
+          },
+          "rebuildMs": {
+            "p50": 0,
+            "p95": 6.514892,
+            "max": 9.642973,
+            "mean": 0.697756
+          }
+        },
+        {
+          "n": 75,
+          "stepMs": {
+            "p50": 27.319354,
+            "p95": 45.061449,
+            "max": 356.436119,
+            "mean": 33.65156
+          },
+          "simMs": {
+            "p50": 35.794685,
+            "p95": 96.858093,
+            "max": 683.017269,
+            "mean": 52.43148
+          },
+          "solveMs": {
+            "p50": 15.590087,
+            "p95": 26.209825,
+            "max": 330.288066,
+            "mean": 20.381705
+          },
+          "rebuildMs": {
+            "p50": 0,
+            "p95": 9.779028,
+            "max": 10.256771,
+            "mean": 0.880991
+          }
+        }
+      ],
+      "focus": [
+        [
+          {
+            "tick": 36,
+            "active": 1181,
+            "masked": 6189,
+            "stepMs": 64.172575,
+            "simMs": 84.086279
+          },
+          {
+            "tick": 37,
+            "active": 1181,
+            "masked": 5600,
+            "stepMs": 36.984885,
+            "simMs": 64.841471
+          },
+          {
+            "tick": 38,
+            "active": 1415,
+            "masked": 4998,
+            "stepMs": 32.219745,
+            "simMs": 46.706913
+          },
+          {
+            "tick": 39,
+            "active": 1880,
+            "masked": 4998,
+            "stepMs": 36.369585,
+            "simMs": 50.862271
+          },
+          {
+            "tick": 40,
+            "active": 2119,
+            "masked": 4670,
+            "stepMs": 31.590413,
+            "simMs": 45.844939
+          },
+          {
+            "tick": 41,
+            "active": 2119,
+            "masked": 4670,
+            "stepMs": 21.872086,
+            "simMs": 27.760441
+          }
+        ],
+        [
+          {
+            "tick": 36,
+            "active": 1181,
+            "masked": 6189,
+            "stepMs": 72.27381,
+            "simMs": 94.637179
+          },
+          {
+            "tick": 37,
+            "active": 1181,
+            "masked": 5600,
+            "stepMs": 62.710313,
+            "simMs": 96.858093
+          },
+          {
+            "tick": 38,
+            "active": 1415,
+            "masked": 4998,
+            "stepMs": 45.061449,
+            "simMs": 67.214629
+          },
+          {
+            "tick": 39,
+            "active": 1880,
+            "masked": 4998,
+            "stepMs": 41.139344,
+            "simMs": 58.36917
+          },
+          {
+            "tick": 40,
+            "active": 2119,
+            "masked": 4670,
+            "stepMs": 39.909754,
+            "simMs": 58.449409
+          },
+          {
+            "tick": 41,
+            "active": 2119,
+            "masked": 4670,
+            "stepMs": 29.925284,
+            "simMs": 38.153016
+          }
+        ]
+      ],
+      "at136": 106,
+      "at279": 106,
+      "updatesWithRegistration": 12
+    }
+  }
+}

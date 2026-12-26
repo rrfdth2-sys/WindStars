@@ -10,11 +10,15 @@ const expected={
   "cause-spawn.json": "5d8e72ca67ead8b50bcf09bc10169706cf64154533481c4390d087f8be95616f",
   "gameplay.json": "53d1e6aa80890b49ccfed5a214dcf8aed77ab4079196211a9a24c73f6a0ba89a",
   "native.json": "a8a5a739fcc1bee4db8457d052c57a3b5f3ab651709742938477c1c8ffbc0cfd",
+  "overlay-58.1.json": "1c424d616b34b140df97c4fc6f2786222e75d9c573b1f5d424a3da554093157e",
   "overlay.json": "c1486c16e5c5f00942d20f969a5624ad68aaa962d4f91fdb22c095a75ec7fdfd",
   "q-tail.json": "63dfae0783f1664226686852bed41440f78192839d5224af3464855f55de90da",
+  "regions.json": "bb5e9dc4bcd04bdb1a0089408842fa822834c0ca3f5e46b84ff5f8817f6c3ba8",
   "safety.json": "d133eebd01ef83f6a8aa7bcba5a722619b256cb570dd3bb4dca165c2fb1dc28e",
   "timing.json": "8a675e91703cbb63825663bb8e4c9de0b25152c1eb51a6c49e936c417090dab2",
+  "player58.1.patch": "0d94e9dee6f09b383b88cec31c847a8987c669ac977469241797a9bcfc30a7ff",
   "player58.patch": "ed12f4a1baffa33c3ddea9077e98584c68a5da8d6243bbad9583a64ffe14b623",
+  "regions-only.patch": "dc9676d4a81fb8f6ed594c99d9c56507208d3aa3fb984103d3fb7d6f1ed155c6",
   "cause.mjs": "3a939f85ed20c3a9b29953683abe31ec888dcf71fd38e806594b52fad80ee367",
   "compare.mjs": "2c00d85586cd8cd29b086dc3b0ce4ee62c7c5e481f5af7bfe6ddd42085b1fad3",
   "field.mjs": "b2480fd499dd25663754ba0e24dfbf44b2d15252406b142cb0357300d1657c0b",
@@ -22,12 +26,17 @@ const expected={
   "meter.mjs": "359cda78922c11a8a31a0df99ec60bb5d1001a9bd477716e8125134552e0e33f",
   "native.mjs": "27e590fddde8f89e95093ff621a3afe39180c1afb1399c5ad19f92f8fc96dd6b",
   "overlay.mjs": "613c35e6bc5657b9d2720176e788184f6fa50a76a26ef95a15d18b30f4116f07",
+  "prepare-58.1.mjs": "db8d4ce7277581b1f62087ed02b1b1ce5317e2e07b9d30144af46b154e263887",
   "q-tail.mjs": "57c0ba777c726e39611782894c624ded0b9ee2735d0adbf312df3aa0d93a935e",
+  "regions.mjs": "539d1209770223b5309ebf2e22f31628d5b0d7fcdba9ed3e044cd92c245b7b00",
   "review.mjs": "1e74b370626c26e323012a025166eb027bd69f65dacc593e671c9a66c5bdcb26",
   "safety.mjs": "24787ce92aa39a520b5479b2bde961f1712905cfc03f59c794b3a44d461f6b12",
+  "short-58.1.mjs": "736cb3cc93542e3e65461dae1c9a393e01a31da03144c25f468a2bca5f5cfe19",
   "timing.mjs": "6be1c98a9326e128ac50e0bf58024b21decf519928c3fa2e4a7f8a31da9a9665",
   "bench.sh": "b34ee1691e65ff8058926f9ee878e02b1a83f95df632662f8e8d29aac3045fa6",
-  "replay.sh": "791f7cab7a8fd27b726192f87115bb36674ca5ef7c02b2aab3c4d5ae752b4907"
+  "replay-58.1.sh": "5740205aae159e215bf92f3ca414c836b3e066c2f7085becc7d4e4f22e18ddf0",
+  "replay.sh": "791f7cab7a8fd27b726192f87115bb36674ca5ef7c02b2aab3c4d5ae752b4907",
+  "combined.json": "339ad1f0e197b22ea6a298300a801d8a3d5ab173802bf49df7c2c00c5416f2c4"
 };
 for(const [file,digest] of Object.entries(expected))assert.equal(sha(file),digest,file);
 const overlay=get('overlay'),safety=get('safety'),native=get('native'),game=get('gameplay'),timing=get('timing');
@@ -143,6 +152,46 @@ for(const v of ['baseline','candidate']){
     }
   }
 }
+const merged=get('combined'),proof=get('regions'),profile=get('overlay-58.1');
+assert.equal(profile.source,overlay.source);assert.equal(profile.webReference,overlay.webReference);
+assert.equal(profile.patchSHA,sha('player58.1.patch'));
+assert(profile.reverse&&profile.replay&&profile.typecheck.diagnostics===0&&Object.keys(profile.files).length===4);
+assert.equal(profile.candidate,merged.candidate);assert.equal(merged.baseline,overlay.source);
+assert.equal(proof.candidate,profile.candidate);
+assert.deepEqual(proof,merged.proof);
+assert(proof.occupiedLimit===4096&&proof.boxes===523&&proof.checks===proof.boxes*4096&&proof.negative===11);
+assert.deepEqual(proof.synthetic,{steps:6,bypass:4,restored:2});
+assert(proof.box.tick===40&&proof.box.volume===5832&&proof.box.visited===188&&proof.box.live===328);
+assert(proof.stockQ.masked40===proof.box.remaining-proof.box.live&&proof.stockQ.bypass===0);
+assert.equal(proof.stockQ.trace,native.dash.comparison.trace);
+for(const name of ['native','gameplay']){
+  const fresh=get(name);fresh.candidate=profile.candidate;
+  if(name==='native'){
+    const d=fresh.dash;d.solverBypassTicks=[];
+    for(const x of [d.candidate,d.windows.action.candidate,d.windows.afterTrigger.candidate]){
+      assert.equal(x.solverBypass,1);x.solverBypass=0;
+    }
+  }
+  const signature=createHash('sha256').update(JSON.stringify(fresh)).digest('hex');
+  assert.equal(signature,merged.matched58[name+'.json']);
+}
+assert(merged.safety.normal===15&&merged.safety.retained===61&&merged.safety.identicalOutcomes);
+matchup(merged.short.comparison);
+assert.deepEqual(merged.short.order,['original','on','on','original']);
+const {baseline,combined}=merged.short;
+assert(baseline.at136===7784&&combined.at136===106&&combined.at279===106);
+assert(baseline.updatesWithRegistration===72&&combined.updatesWithRegistration===12);
+for(const v of [baseline,combined]){
+  assert(v.pooled.n===150&&v.runs.every(r=>r.n===75));
+  for(const k of ['stepMs','solveMs','simMs','rebuildMs']){
+    assert(v.pooled[k].p50<=v.pooled[k].p95&&v.pooled[k].p95<=v.pooled[k].max);
+    assert(Math.abs(v.pooled[k].mean-(v.runs[0][k].mean+v.runs[1][k].mean)/2)<.000002);
+  }
+}
+for(const xs of combined.focus){
+  assert.deepEqual(xs.map(s=>s.active),[1181,1181,1415,1880,2119,2119]);
+  assert.deepEqual(xs.map(s=>s.masked),[6189,5600,4998,4998,4670,4670]);
+}
 console.log(JSON.stringify({files:Object.keys(expected).length,dash:dash.comparison.ticks,spawn:spawn.comparison.ticks,
-  geometryChecks:o.compared,faults:safety.faults.length,doorFallback:spawn.candidate.firstFallback.tick,
+  geometryChecks:o.compared,solverChecks:proof.checks,faults:safety.faults.length,doorFallback:spawn.candidate.firstFallback.tick,
   checked:'Public hashes and receipt invariants only. No live host replay.'}));
