@@ -1,0 +1,631 @@
+{
+  "sources": {
+    "baseline": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+    "candidate": "4547f323d6a61b361c587a40cedd955c6e243688c76ae494fa39384287660ea2",
+    "webReference": "115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a"
+  },
+  "range": [
+    25,
+    99
+  ],
+  "order": "original, on, on, original, then repeat, independent processes",
+  "units": "milliseconds, nearest-rank. Original first two runs remain in timing.json.",
+  "baseline": {
+    "first": {
+      "n": 150,
+      "simMs": {
+        "p50": 33.17536,
+        "p95": 48.105959,
+        "max": 616.099262,
+        "mean": 41.855781
+      },
+      "stepMs": {
+        "p50": 27.364533,
+        "p95": 40.406746,
+        "max": 599.411215,
+        "mean": 35.095759
+      },
+      "solveMs": {
+        "p50": 20.891785,
+        "p95": 29.198225,
+        "max": 575.900711,
+        "mean": 27.201112
+      },
+      "rebuildMs": {
+        "p50": 6.430014,
+        "p95": 9.353744,
+        "max": 36.660811,
+        "mean": 6.305825
+      }
+    },
+    "repeat": {
+      "n": 150,
+      "simMs": {
+        "p50": 37.546684,
+        "p95": 66.836587,
+        "max": 920.917456,
+        "mean": 54.194723
+      },
+      "stepMs": {
+        "p50": 29.996963,
+        "p95": 54.669064,
+        "max": 905.061031,
+        "mean": 45.749929
+      },
+      "solveMs": {
+        "p50": 22.565204,
+        "p95": 42.432091,
+        "max": 879.055556,
+        "mean": 36.110796
+      },
+      "rebuildMs": {
+        "p50": 6.931742,
+        "p95": 14.816363,
+        "max": 32.389806,
+        "mean": 7.690257
+      }
+    },
+    "all": {
+      "n": 300,
+      "simMs": {
+        "p50": 34.337377,
+        "p95": 63.027011,
+        "max": 920.917456,
+        "mean": 48.025252
+      },
+      "stepMs": {
+        "p50": 28.088116,
+        "p95": 50.513971,
+        "max": 905.061031,
+        "mean": 40.422844
+      },
+      "solveMs": {
+        "p50": 21.297357,
+        "p95": 38.985198,
+        "max": 879.055556,
+        "mean": 31.655954
+      },
+      "rebuildMs": {
+        "p50": 6.600903,
+        "p95": 11.57334,
+        "max": 36.660811,
+        "mean": 6.998041
+      }
+    },
+    "focus": [
+      [
+        {
+          "tick": 36,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 616.099262,
+          "stepMs": 599.411215,
+          "solveMs": 575.900711
+        },
+        {
+          "tick": 37,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 48.105959,
+          "stepMs": 38.690319,
+          "solveMs": 22.385953
+        },
+        {
+          "tick": 38,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 31.636804,
+          "stepMs": 25.891225,
+          "solveMs": 19.75849
+        },
+        {
+          "tick": 39,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 38.482466,
+          "stepMs": 31.210529,
+          "solveMs": 23.217371
+        },
+        {
+          "tick": 40,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 33.080967,
+          "stepMs": 27.041264,
+          "solveMs": 19.572338
+        },
+        {
+          "tick": 41,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 39.026088,
+          "stepMs": 32.708473,
+          "solveMs": 23.606319
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 565.135349,
+          "stepMs": 534.636227,
+          "solveMs": 491.716101
+        },
+        {
+          "tick": 37,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 36.443231,
+          "stepMs": 27.312674,
+          "solveMs": 20.642627
+        },
+        {
+          "tick": 38,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 33.641355,
+          "stepMs": 27.856676,
+          "solveMs": 19.723447
+        },
+        {
+          "tick": 39,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 35.347455,
+          "stepMs": 28.792012,
+          "solveMs": 20.959065
+        },
+        {
+          "tick": 40,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 30.606144,
+          "stepMs": 25.259298,
+          "solveMs": 18.888815
+        },
+        {
+          "tick": 41,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 30.562849,
+          "stepMs": 25.65667,
+          "solveMs": 19.393608
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 920.917456,
+          "stepMs": 905.061031,
+          "solveMs": 879.055556
+        },
+        {
+          "tick": 37,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 51.666585,
+          "stepMs": 41.841148,
+          "solveMs": 32.347382
+        },
+        {
+          "tick": 38,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 45.658599,
+          "stepMs": 37.324417,
+          "solveMs": 28.223687
+        },
+        {
+          "tick": 39,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 43.194604,
+          "stepMs": 35.327558,
+          "solveMs": 26.18236
+        },
+        {
+          "tick": 40,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 44.786812,
+          "stepMs": 36.749789,
+          "solveMs": 27.594005
+        },
+        {
+          "tick": 41,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 44.211922,
+          "stepMs": 36.381012,
+          "solveMs": 27.299169
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 802.33292,
+          "stepMs": 780.224197,
+          "solveMs": 754.857728
+        },
+        {
+          "tick": 37,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 35.854008,
+          "stepMs": 28.472876,
+          "solveMs": 21.782238
+        },
+        {
+          "tick": 38,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 39.099485,
+          "stepMs": 32.061833,
+          "solveMs": 24.859382
+        },
+        {
+          "tick": 39,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 35.276144,
+          "stepMs": 28.605646,
+          "solveMs": 22.40539
+        },
+        {
+          "tick": 40,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 34.569846,
+          "stepMs": 27.947392,
+          "solveMs": 21.453561
+        },
+        {
+          "tick": 41,
+          "active": 7784,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 33.819691,
+          "stepMs": 27.875913,
+          "solveMs": 21.447712
+        }
+      ]
+    ]
+  },
+  "candidate": {
+    "first": {
+      "n": 150,
+      "simMs": {
+        "p50": 25.198897,
+        "p95": 65.938867,
+        "max": 129.326537,
+        "mean": 29.280833
+      },
+      "stepMs": {
+        "p50": 19.578929,
+        "p95": 39.875723,
+        "max": 114.78785,
+        "mean": 22.779831
+      },
+      "solveMs": {
+        "p50": 10.484145,
+        "p95": 26.676081,
+        "max": 96.857385,
+        "mean": 13.193948
+      },
+      "rebuildMs": {
+        "p50": 0,
+        "p95": 6.324143,
+        "max": 10.349432,
+        "mean": 0.651354
+      }
+    },
+    "repeat": {
+      "n": 150,
+      "simMs": {
+        "p50": 25.963109,
+        "p95": 71.253575,
+        "max": 409.584981,
+        "mean": 32.831919
+      },
+      "stepMs": {
+        "p50": 20.05205,
+        "p95": 50.164397,
+        "max": 387.632717,
+        "mean": 25.719108
+      },
+      "solveMs": {
+        "p50": 11.154016,
+        "p95": 29.669975,
+        "max": 291.623183,
+        "mean": 15.28502
+      },
+      "rebuildMs": {
+        "p50": 0,
+        "p95": 6.327228,
+        "max": 7.492503,
+        "mean": 0.611883
+      }
+    },
+    "all": {
+      "n": 300,
+      "simMs": {
+        "p50": 25.262914,
+        "p95": 68.226417,
+        "max": 409.584981,
+        "mean": 31.056376
+      },
+      "stepMs": {
+        "p50": 19.830404,
+        "p95": 46.921321,
+        "max": 387.632717,
+        "mean": 24.24947
+      },
+      "solveMs": {
+        "p50": 10.799312,
+        "p95": 26.676081,
+        "max": 291.623183,
+        "mean": 14.239484
+      },
+      "rebuildMs": {
+        "p50": 0,
+        "p95": 6.324143,
+        "max": 10.349432,
+        "mean": 0.631618
+      }
+    },
+    "focus": [
+      [
+        {
+          "tick": 36,
+          "active": 1181,
+          "masked": 6189,
+          "bypass": 0,
+          "simMs": 78.199098,
+          "stepMs": 62.949647,
+          "solveMs": 47.150314
+        },
+        {
+          "tick": 37,
+          "active": 1181,
+          "masked": 5600,
+          "bypass": 0,
+          "simMs": 69.879306,
+          "stepMs": 39.875723,
+          "solveMs": 12.602739
+        },
+        {
+          "tick": 38,
+          "active": 1415,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 53.570373,
+          "stepMs": 34.611381,
+          "solveMs": 21.514476
+        },
+        {
+          "tick": 39,
+          "active": 1880,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 49.894304,
+          "stepMs": 36.388008,
+          "solveMs": 23.606479
+        },
+        {
+          "tick": 40,
+          "active": 2119,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 129.326537,
+          "stepMs": 114.78785,
+          "solveMs": 96.857385
+        },
+        {
+          "tick": 41,
+          "active": 2119,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 103.226306,
+          "stepMs": 95.109631,
+          "solveMs": 65.453333
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 1181,
+          "masked": 6189,
+          "bypass": 0,
+          "simMs": 65.938867,
+          "stepMs": 48.285831,
+          "solveMs": 33.675306
+        },
+        {
+          "tick": 37,
+          "active": 1181,
+          "masked": 5600,
+          "bypass": 0,
+          "simMs": 46.431877,
+          "stepMs": 29.252849,
+          "solveMs": 12.329766
+        },
+        {
+          "tick": 38,
+          "active": 1415,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 45.241608,
+          "stepMs": 30.905778,
+          "solveMs": 18.057437
+        },
+        {
+          "tick": 39,
+          "active": 1880,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 49.404402,
+          "stepMs": 35.234043,
+          "solveMs": 23.307918
+        },
+        {
+          "tick": 40,
+          "active": 2119,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 97.249257,
+          "stepMs": 82.569096,
+          "solveMs": 63.85735
+        },
+        {
+          "tick": 41,
+          "active": 2119,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 68.990312,
+          "stepMs": 63.180006,
+          "solveMs": 38.068781
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 1181,
+          "masked": 6189,
+          "bypass": 0,
+          "simMs": 64.603646,
+          "stepMs": 50.164397,
+          "solveMs": 37.383635
+        },
+        {
+          "tick": 37,
+          "active": 1181,
+          "masked": 5600,
+          "bypass": 0,
+          "simMs": 71.253575,
+          "stepMs": 46.921321,
+          "solveMs": 15.10062
+        },
+        {
+          "tick": 38,
+          "active": 1415,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 47.116356,
+          "stepMs": 32.782726,
+          "solveMs": 19.551352
+        },
+        {
+          "tick": 39,
+          "active": 1880,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 53.365449,
+          "stepMs": 37.973789,
+          "solveMs": 24.847093
+        },
+        {
+          "tick": 40,
+          "active": 2119,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 106.021463,
+          "stepMs": 91.374826,
+          "solveMs": 73.22354
+        },
+        {
+          "tick": 41,
+          "active": 2119,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 88.099404,
+          "stepMs": 79.602646,
+          "solveMs": 46.259228
+        }
+      ],
+      [
+        {
+          "tick": 36,
+          "active": 1181,
+          "masked": 6189,
+          "bypass": 0,
+          "simMs": 76.986053,
+          "stepMs": 62.654391,
+          "solveMs": 49.906395
+        },
+        {
+          "tick": 37,
+          "active": 1181,
+          "masked": 5600,
+          "bypass": 0,
+          "simMs": 68.226417,
+          "stepMs": 41.232779,
+          "solveMs": 13.473484
+        },
+        {
+          "tick": 38,
+          "active": 1415,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 46.379471,
+          "stepMs": 32.754919,
+          "solveMs": 19.992521
+        },
+        {
+          "tick": 39,
+          "active": 1880,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 50.21392,
+          "stepMs": 36.137194,
+          "solveMs": 24.27038
+        },
+        {
+          "tick": 40,
+          "active": 2119,
+          "masked": 0,
+          "bypass": 1,
+          "simMs": 115.85716,
+          "stepMs": 102.056702,
+          "solveMs": 82.653112
+        },
+        {
+          "tick": 41,
+          "active": 2119,
+          "masked": 4998,
+          "bypass": 0,
+          "simMs": 100.720563,
+          "stepMs": 94.401937,
+          "solveMs": 63.969751
+        }
+      ]
+    ]
+  }
+}
