@@ -1,0 +1,3965 @@
+{
+ "changed": [
+  "src/cartography/m02-s43-carrier.ts"
+ ],
+ "sameInputFiles": 848,
+ "sameFixedAndCSS": 71,
+ "fixedDigest": "37fb3825e7f4c28e241ec9ec82b4e9ef7fab819793b1d5e76c515b59d1da5f8c",
+ "normalizedChanges": [
+  "assets/m02-s43-carrier.js"
+ ],
+ "A": {
+  "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+  "main": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
+  "test": "9fda6fbfda50b8c48376fda1d35097fb699e1ce729b209b282bcdf129f777138",
+  "ticks": 388,
+  "initialCount": 21792,
+  "solver": {
+   "indexed": 9580,
+   "mesh": 6668,
+   "shallow": 2912,
+   "tiles": 2577,
+   "activated": 5093,
+   "invalidated": 0,
+   "steps": 388,
+   "bypass": 2,
+   "masked": 0,
+   "peak": 6193,
+   "restored": 386,
+   "scans": 547218,
+   "visits": 69759,
+   "remaining": 4487,
+   "unvisited": 1348
+  },
+  "dock62": {
+   "initial": 1182,
+   "reused": 327652,
+   "revoked": 853,
+   "expanded": 800,
+   "confirmed": 800,
+   "remaining": 329,
+   "leaves": 329
+  },
+  "path": {
+   "walkM": 4.957273,
+   "maxStepM": 0.653563,
+   "maxVerticalM": 0.260956,
+   "airTicks": 3,
+   "climbTicks": 0,
+   "noRescueWarp": true,
+   "worldSteps": 388,
+   "trace": "5b25583a91cd763616f3aa52c63f0842c46bb17a1ea254cdadf6682f83e7bd4f",
+   "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "nonForge": 14008,
+  "guard": {
+   "owned": 7784,
+   "bodies": 1414,
+   "dynamics": 18,
+   "kinematic": 1395,
+   "groups": 37,
+   "vehicles": 5,
+   "lifts": 2,
+   "plans": 119,
+   "checks": 387,
+   "covered": 268,
+   "selected": 47,
+   "fallbacks": 0,
+   "reason": "",
+   "halos": [
+    false,
+    false
+   ],
+   "epoch": 1
+  },
+  "buffers": [
+   true,
+   true
+  ],
+  "actor": "34715f7dbec6e0fbd29b42bc488ae423bea07e445d853dd119338f7237d854fa",
+  "props": "6a086414abb05fa4e4cf0f042e4002a31bb04b8b2b87d284bd14172551eba098",
+  "storage": "fb05634d03fad42f9d2f5e7a8d82cc47b4d677a91cb1b134da84526b68d8a6ea",
+  "mixedHUD": "10306229411782ca8974ba6ffba6a725e74f5afc88d621dd3647e0d227d806dc",
+  "gameplay": "3c2c90d2b9d20940a0eb4f089ddb846f2cbcf195e009a22a57c6038b6f86201e",
+  "movement": {
+   "walk": 2.002593994140625,
+   "dash": 2.8308792592677685,
+   "legacy": 0
+  },
+  "sizes": [
+   192,
+   330,
+   426,
+   426
+  ],
+  "visible": [
+   0,
+   330,
+   426,
+   426
+  ],
+  "counts": {
+   "KinematicPositionBased.Capsule": 1,
+   "static.Cylinder": 249,
+   "static.Cuboid": 13115,
+   "static.TriMesh": 6990,
+   "Dynamic.Cuboid": 6,
+   "Dynamic.Cylinder": 6,
+   "Dynamic.Ball": 6,
+   "KinematicPositionBased.Cuboid": 1398,
+   "KinematicPositionBased.TriMesh": 12,
+   "static.HeightField": 9
+  },
+  "groups": [
+   {
+    "id": "m02.return.foothill.s43.turnout",
+    "n": 32,
+    "pinM": [
+     284.209,
+     22.787,
+     133.097
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     279.5465,
+     23.541,
+     134.3933
+    ],
+    "heights": {
+     "24": 64,
+     "32": 64,
+     "62": 64
+    },
+    "heads": 64,
+    "pinDigest": "3cdceff4c28d34ac97779d285658fb8a7703caa8a01922895547d4a71cd819bf",
+    "visual": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "visible": 0,
+    "fixedCuts": "451227a9d4fa6d382681caad250913d270e0a8a5b48f4aa1a4c77c6a6e739a2e"
+   },
+   {
+    "id": "m02.ridge-tide.switch",
+    "n": 55,
+    "pinM": [
+     -98.19,
+     -25.796,
+     -196.22
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -93.2694,
+     -25.746,
+     -195.69
+    ],
+    "heights": {
+     "24": 110,
+     "32": 110,
+     "62": 110
+    },
+    "heads": 110,
+    "pinDigest": "96540de029ba9c947afc6ec399b7486ea745083116377f8283c7af2fbeed5ff9",
+    "visual": "c59f893ceac6d49627f7fdca2bf505078e6fe1b940f243a8344fd4d91316d25e",
+    "visible": 330,
+    "fixedCuts": "7a312641f491edee22d94f5518cada5e7deb9c64123ff860a92dfb19fc9b0bb9"
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "n": 71,
+    "pinM": [
+     -69.646,
+     30.6,
+     -189.834
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -67.3831,
+     30.6559,
+     -194.2474
+    ],
+    "heights": {
+     "24": 142,
+     "32": 142,
+     "62": 142
+    },
+    "heads": 142,
+    "pinDigest": "74b05e2583845d59ac532fdcda1068bf7e8e76167683a6751466bf1f51cb1153",
+    "visual": "bcfa0f36805d9c8b51d4008797b28b9d0430ea2909473b240b2759f64fdc69ad",
+    "visible": 426,
+    "fixedCuts": "8a71c975b8ee51710b21c86ce1593c291cf76982342c99402904aef5b96c19e4"
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "n": 71,
+    "pinM": [
+     -60.344,
+     30.328,
+     -214.047
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -62.6062,
+     30.6558,
+     -209.6366
+    ],
+    "heights": {
+     "24": 142,
+     "32": 142,
+     "62": 142
+    },
+    "heads": 142,
+    "pinDigest": "5c1382fedafdde5c08e08adf652f2336d17af64cdb4f73613df3b25273a97d0f",
+    "visual": "377b9463662c95469bf7aa4e74f5cf01386513ba1f3a7fc4d0b29e7fae164093",
+    "visible": 426,
+    "fixedCuts": "702b696e5bae3b13f327395c9735692d3eba6cdab479b312590930a6b2b669f3"
+   }
+  ],
+  "motion": [
+   {
+    "id": "east",
+    "first": 1,
+    "revoked": 426
+   },
+   {
+    "id": "west",
+    "first": 427,
+    "revoked": 852
+   }
+  ],
+  "throws": [
+   {
+    "id": "east",
+    "target": "store",
+    "start": 186,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 1.5516148823301223,
+    "peakLift": 0.36219024658203125,
+    "pin": "94d3c88a4bc2877718aa8cdb06f529a3a55dc54e6c88ca060237bdf5e262ec82",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "through",
+      null,
+      true,
+      0
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.0625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.16666666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.1875
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.25
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.29166666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3541666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.43749999999999983
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333315
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666646
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4999999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6041666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6875000000000001
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333335
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7500000000000002
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333336
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.791666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8125000000000003
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8333333333333337
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666671
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8750000000000004
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333338
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666672
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9375000000000006
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333339
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666673
+     ],
+     [
+      "lock",
+      true,
+      "store",
+      "store",
+      true,
+      1
+     ],
+     [
+      "dock",
+      false,
+      "store",
+      "store",
+      true,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "east",
+    "target": "through",
+    "start": 236,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 1.5516148823301223,
+    "peakLift": 0.09000015258789062,
+    "pin": "4d170072b3d916286c9a27f56f1005d9cc13df51e21be88ca902ee22c8332d28",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "store",
+      null,
+      true,
+      1
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9374999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8749999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8124999999999997
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7916666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333329
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7499999999999996
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666662
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333328
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6874999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666661
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6249999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.604166666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333325
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.49999999999999917
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666585
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333254
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4374999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.35416666666666596
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.291666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.24999999999999936
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666602
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333268
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.18749999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.166666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999932
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666599
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333266
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.062499999999999334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666005
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333332673
+     ],
+     [
+      "lock",
+      true,
+      "through",
+      "through",
+      true,
+      0
+     ],
+     [
+      "dock",
+      false,
+      "through",
+      "through",
+      true,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "west",
+    "target": "store",
+    "start": 286,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 0.9760119412269322,
+    "peakLift": 0.09538459777832031,
+    "pin": "9420d9d6a77f2e9eb3245bd20e1f94b995ade6516c5bfad9f928caa7cf16c5d4",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "through",
+      null,
+      true,
+      0
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.0625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.16666666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.1875
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.25
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.29166666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3541666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.43749999999999983
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333315
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666646
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4999999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6041666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6875000000000001
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333335
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7500000000000002
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333336
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.791666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8125000000000003
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8333333333333337
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666671
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8750000000000004
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333338
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666672
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9375000000000006
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333339
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666673
+     ],
+     [
+      "lock",
+      true,
+      "store",
+      "store",
+      true,
+      1
+     ],
+     [
+      "dock",
+      false,
+      "store",
+      "store",
+      true,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "west",
+    "target": "through",
+    "start": 336,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 0.9760119412269322,
+    "peakLift": 0.09000015258789062,
+    "pin": "b565ceae9e6af295ed8414ce3ac4ff517fc9ccbbe8b423759a5791839d25fb26",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "store",
+      null,
+      true,
+      1
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9374999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8749999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8124999999999997
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7916666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333329
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7499999999999996
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666662
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333328
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6874999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666661
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6249999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.604166666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333325
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.49999999999999917
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666585
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333254
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4374999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.35416666666666596
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.291666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.24999999999999936
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666602
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333268
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.18749999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.166666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999932
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666599
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333266
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.062499999999999334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666005
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333332673
+     ],
+     [
+      "lock",
+      true,
+      "through",
+      "through",
+      true,
+      0
+     ],
+     [
+      "dock",
+      false,
+      "through",
+      "through",
+      true,
+      0
+     ]
+    ]
+   }
+  ],
+  "support": [
+   {
+    "id": "m02.ridge-tide.switch",
+    "index": 0,
+    "centres": 110,
+    "seams": 108,
+    "rayMaxMM": 0.0005314350128293732,
+    "treadMaxMM": 0.0005382299423095649,
+    "minNormal": 1,
+    "wheelMaxMM": 0.046961933374403686,
+    "wheels": 218
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.0013461112975954315,
+    "treadMaxMM": 0.023378133773815923,
+    "minNormal": 0.9999999146459895,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.02985692024232156,
+    "treadMaxMM": 0.03401756286622315,
+    "minNormal": 0.9999995172920718,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 1,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.0013759136199831268,
+    "treadMaxMM": 0.012500286102307134,
+    "minNormal": 0.9999999999999998,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.02985692024232156,
+    "treadMaxMM": 0.03401756286622315,
+    "minNormal": 0.9999994538718987,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 1,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.0013759136199831268,
+    "treadMaxMM": 0.017387866973889166,
+    "minNormal": 0.9999999999999998,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.0013461112975954315,
+    "treadMaxMM": 0.01920580863953858,
+    "minNormal": 0.999999855261544,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   }
+  ],
+  "display": {
+   "frames": 203,
+   "rows": 86382,
+   "maxError": 7.62933416353917e-06
+  },
+  "sampled": true,
+  "nonS43": "3669bff440943547bc7955ed7c7b7c191fb635c03b0be70adf7e89ce8e57acfd",
+  "unrelated": 20414,
+  "cleanSteps": 386,
+  "fault": {
+   "why": "s43-leaf-edit:coSetEnabled",
+   "missingDenied": true,
+   "restoredProved": true,
+   "active": 7784,
+   "ticks": 2,
+   "revoked": 853
+  },
+  "eastTrace": "e0ea0dbfe8a788e5da33411aa447ebf2a162878661e38199f3f5757b1cb705e6"
+ },
+ "B": {
+  "source": "21362a884747949add083f5cfdc546f2a452ae2c4bbaadf8c1c2d27e87637f87",
+  "main": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
+  "test": "727dabe7b187038f97f90f0d4aa52731a84e814d3fbcc510394dfe6c1614ae88",
+  "ticks": 388,
+  "initialCount": 21004,
+  "solver": {
+   "indexed": 9580,
+   "mesh": 6668,
+   "shallow": 2912,
+   "tiles": 2577,
+   "activated": 5093,
+   "invalidated": 0,
+   "steps": 388,
+   "bypass": 2,
+   "masked": 0,
+   "peak": 6193,
+   "restored": 386,
+   "scans": 242262,
+   "visits": 41204,
+   "remaining": 4487,
+   "unvisited": 1348
+  },
+  "dock62": {
+   "initial": 394,
+   "reused": 109216,
+   "revoked": 285,
+   "expanded": 268,
+   "confirmed": 268,
+   "remaining": 109,
+   "leaves": 109
+  },
+  "path": {
+   "walkM": 4.957273,
+   "maxStepM": 0.653563,
+   "maxVerticalM": 0.260956,
+   "airTicks": 3,
+   "climbTicks": 0,
+   "noRescueWarp": true,
+   "worldSteps": 388,
+   "trace": "5b25583a91cd763616f3aa52c63f0842c46bb17a1ea254cdadf6682f83e7bd4f",
+   "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "nonForge": 13220,
+  "guard": {
+   "owned": 7784,
+   "bodies": 626,
+   "dynamics": 18,
+   "kinematic": 607,
+   "groups": 37,
+   "vehicles": 5,
+   "lifts": 2,
+   "plans": 119,
+   "checks": 387,
+   "covered": 268,
+   "selected": 47,
+   "fallbacks": 0,
+   "reason": "",
+   "halos": [
+    false,
+    false
+   ],
+   "epoch": 1
+  },
+  "buffers": [
+   true,
+   true
+  ],
+  "actor": "34715f7dbec6e0fbd29b42bc488ae423bea07e445d853dd119338f7237d854fa",
+  "props": "6a086414abb05fa4e4cf0f042e4002a31bb04b8b2b87d284bd14172551eba098",
+  "storage": "fb05634d03fad42f9d2f5e7a8d82cc47b4d677a91cb1b134da84526b68d8a6ea",
+  "mixedHUD": "0447ad47250bb16c71441015e04769bfd645d7db1b06573462a5bf879e893294",
+  "gameplay": "3c2c90d2b9d20940a0eb4f089ddb846f2cbcf195e009a22a57c6038b6f86201e",
+  "movement": {
+   "walk": 2.002593994140625,
+   "dash": 2.8308792592677685,
+   "legacy": 0
+  },
+  "sizes": [
+   192,
+   110,
+   142,
+   142
+  ],
+  "visible": [
+   0,
+   330,
+   426,
+   426
+  ],
+  "counts": {
+   "KinematicPositionBased.Capsule": 1,
+   "static.Cylinder": 249,
+   "static.Cuboid": 13115,
+   "static.TriMesh": 6990,
+   "Dynamic.Cuboid": 6,
+   "Dynamic.Cylinder": 6,
+   "Dynamic.Ball": 6,
+   "KinematicPositionBased.Cuboid": 610,
+   "KinematicPositionBased.TriMesh": 12,
+   "static.HeightField": 9
+  },
+  "groups": [
+   {
+    "id": "m02.return.foothill.s43.turnout",
+    "n": 32,
+    "pinM": [
+     284.209,
+     22.787,
+     133.097
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     279.5465,
+     23.541,
+     134.3933
+    ],
+    "heights": {
+     "24": 64,
+     "32": 64,
+     "62": 64
+    },
+    "heads": 64,
+    "pinDigest": "3cdceff4c28d34ac97779d285658fb8a7703caa8a01922895547d4a71cd819bf",
+    "visual": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "visible": 0,
+    "fixedCuts": "451227a9d4fa6d382681caad250913d270e0a8a5b48f4aa1a4c77c6a6e739a2e"
+   },
+   {
+    "id": "m02.ridge-tide.switch",
+    "n": 55,
+    "pinM": [
+     -98.19,
+     -25.796,
+     -196.22
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -93.2694,
+     -25.7785,
+     -195.69
+    ],
+    "heights": {
+     "97": 110
+    },
+    "heads": 110,
+    "pinDigest": "96540de029ba9c947afc6ec399b7486ea745083116377f8283c7af2fbeed5ff9",
+    "visual": "c59f893ceac6d49627f7fdca2bf505078e6fe1b940f243a8344fd4d91316d25e",
+    "visible": 330,
+    "fixedCuts": "7a312641f491edee22d94f5518cada5e7deb9c64123ff860a92dfb19fc9b0bb9"
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "n": 71,
+    "pinM": [
+     -69.646,
+     30.6,
+     -189.834
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -67.3831,
+     30.6234,
+     -194.2474
+    ],
+    "heights": {
+     "97": 142
+    },
+    "heads": 142,
+    "pinDigest": "74b05e2583845d59ac532fdcda1068bf7e8e76167683a6751466bf1f51cb1153",
+    "visual": "bcfa0f36805d9c8b51d4008797b28b9d0430ea2909473b240b2759f64fdc69ad",
+    "visible": 426,
+    "fixedCuts": "8a71c975b8ee51710b21c86ce1593c291cf76982342c99402904aef5b96c19e4"
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "n": 71,
+    "pinM": [
+     -60.344,
+     30.328,
+     -214.047
+    ],
+    "pinHalfMM": [
+     14,
+     22,
+     14
+    ],
+    "firstHeadM": [
+     -62.6063,
+     30.6233,
+     -209.6366
+    ],
+    "heights": {
+     "97": 142
+    },
+    "heads": 142,
+    "pinDigest": "5c1382fedafdde5c08e08adf652f2336d17af64cdb4f73613df3b25273a97d0f",
+    "visual": "377b9463662c95469bf7aa4e74f5cf01386513ba1f3a7fc4d0b29e7fae164093",
+    "visible": 426,
+    "fixedCuts": "702b696e5bae3b13f327395c9735692d3eba6cdab479b312590930a6b2b669f3"
+   }
+  ],
+  "motion": [
+   {
+    "id": "east",
+    "first": 1,
+    "revoked": 142
+   },
+   {
+    "id": "west",
+    "first": 143,
+    "revoked": 284
+   }
+  ],
+  "throws": [
+   {
+    "id": "east",
+    "target": "store",
+    "start": 186,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 1.5516148823301223,
+    "peakLift": 0.36219024658203125,
+    "pin": "94d3c88a4bc2877718aa8cdb06f529a3a55dc54e6c88ca060237bdf5e262ec82",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "through",
+      null,
+      true,
+      0
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.0625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.16666666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.1875
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.25
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.29166666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3541666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.43749999999999983
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333315
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666646
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4999999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6041666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6875000000000001
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333335
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7500000000000002
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333336
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.791666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8125000000000003
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8333333333333337
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666671
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8750000000000004
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333338
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666672
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9375000000000006
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333339
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666673
+     ],
+     [
+      "lock",
+      true,
+      "store",
+      "store",
+      true,
+      1
+     ],
+     [
+      "dock",
+      false,
+      "store",
+      "store",
+      true,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "east",
+    "target": "through",
+    "start": 236,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 1.5516148823301223,
+    "peakLift": 0.09000015258789062,
+    "pin": "4d170072b3d916286c9a27f56f1005d9cc13df51e21be88ca902ee22c8332d28",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "store",
+      null,
+      true,
+      1
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9374999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8749999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8124999999999997
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7916666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333329
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7499999999999996
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666662
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333328
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6874999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666661
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6249999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.604166666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333325
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.49999999999999917
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666585
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333254
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4374999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.35416666666666596
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.291666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.24999999999999936
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666602
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333268
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.18749999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.166666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999932
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666599
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333266
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.062499999999999334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666005
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333332673
+     ],
+     [
+      "lock",
+      true,
+      "through",
+      "through",
+      true,
+      0
+     ],
+     [
+      "dock",
+      false,
+      "through",
+      "through",
+      true,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "west",
+    "target": "store",
+    "start": 286,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 0.9760119412269322,
+    "peakLift": 0.09538459777832031,
+    "pin": "9420d9d6a77f2e9eb3245bd20e1f94b995ade6516c5bfad9f928caa7cf16c5d4",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "through",
+      null,
+      true,
+      0
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.0625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.16666666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.1875
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.25
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.29166666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3541666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333332
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.43749999999999983
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333315
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666646
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4999999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6041666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.625
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6875000000000001
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333335
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666669
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7500000000000002
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333336
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.791666666666667
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8125000000000003
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8333333333333337
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666671
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8750000000000004
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333338
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666672
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9375000000000006
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333339
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666673
+     ],
+     [
+      "lock",
+      true,
+      "store",
+      "store",
+      true,
+      1
+     ],
+     [
+      "dock",
+      false,
+      "store",
+      "store",
+      true,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "west",
+    "target": "through",
+    "start": 336,
+    "steps": 50,
+    "reverseRefused": true,
+    "peakTravel": 0.9760119412269322,
+    "peakLift": 0.09000015258789062,
+    "pin": "b565ceae9e6af295ed8414ce3ac4ff517fc9ccbbe8b423759a5791839d25fb26",
+    "trace": [
+     [
+      "unlock",
+      true,
+      "store",
+      null,
+      true,
+      1
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9791666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9583333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9374999999999999
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.9166666666666665
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8958333333333331
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8749999999999998
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8541666666666664
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.833333333333333
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.8124999999999997
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7916666666666663
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7708333333333329
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7499999999999996
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7291666666666662
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.7083333333333328
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6874999999999994
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6666666666666661
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6458333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.6249999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.604166666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5833333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5624999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5416666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.5208333333333325
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.49999999999999917
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.47916666666666585
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.45833333333333254
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4374999999999992
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.4166666666666659
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3958333333333326
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.3749999999999993
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.35416666666666596
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.33333333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.31249999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.291666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.2708333333333327
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.24999999999999936
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.22916666666666602
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.20833333333333268
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.18749999999999933
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.166666666666666
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.14583333333333265
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.12499999999999932
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.10416666666666599
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.08333333333333266
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.062499999999999334
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.041666666666666005
+     ],
+     [
+      "move",
+      true,
+      null,
+      null,
+      false,
+      0.020833333333332673
+     ],
+     [
+      "lock",
+      true,
+      "through",
+      "through",
+      true,
+      0
+     ],
+     [
+      "dock",
+      false,
+      "through",
+      "through",
+      true,
+      0
+     ]
+    ]
+   }
+  ],
+  "support": [
+   {
+    "id": "m02.ridge-tide.switch",
+    "index": 0,
+    "centres": 110,
+    "seams": 108,
+    "rayMaxMM": 0.00015401840208761897,
+    "treadMaxMM": 0.00019192695618897027,
+    "minNormal": 1,
+    "wheelMaxMM": 0.046276479959486694,
+    "wheels": 218
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.001932144165051053,
+    "treadMaxMM": 0.020621418952954107,
+    "minNormal": 0.9999998837648966,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.030765891075146268,
+    "treadMaxMM": 0.034241080284130865,
+    "minNormal": 0.9999994908578714,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 1,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.00015401840208761897,
+    "treadMaxMM": 0.011278390884411627,
+    "minNormal": 0.9999999999999998,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.east",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.030765891075146268,
+    "treadMaxMM": 0.03768324851990967,
+    "minNormal": 0.9999994521022076,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 1,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.00015401840208761897,
+    "treadMaxMM": 0.016165971755993658,
+    "minNormal": 0.9999999999999998,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   },
+   {
+    "id": "m02.ridge-tide.exchange.points.west",
+    "index": 0,
+    "centres": 142,
+    "seams": 140,
+    "rayMaxMM": 0.001932144165051053,
+    "treadMaxMM": 0.026119947433483892,
+    "minNormal": 0.9999998837648966,
+    "wheelMaxMM": 0,
+    "wheels": 0
+   }
+  ],
+  "display": {
+   "frames": 203,
+   "rows": 86382,
+   "maxError": 1.5082865985505123e-05
+  },
+  "sampled": true,
+  "nonS43": "3669bff440943547bc7955ed7c7b7c191fb635c03b0be70adf7e89ce8e57acfd",
+  "unrelated": 20414,
+  "cleanSteps": 386,
+  "fault": {
+   "why": "s43-leaf-edit:coSetEnabled",
+   "missingDenied": true,
+   "restoredProved": true,
+   "active": 7784,
+   "ticks": 2,
+   "revoked": 285
+  },
+  "eastTrace": "e0ea0dbfe8a788e5da33411aa447ebf2a162878661e38199f3f5757b1cb705e6"
+ }
+}
