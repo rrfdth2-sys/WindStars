@@ -1,0 +1,559 @@
+{
+  "scope": "Native fixed-step replay. Simulated DOM, pad and bench. Original R20 character, Rapier, combat and rail callbacks. No browser, GPU or device.",
+  "profile": "integrated source",
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "554b9eca2917843b64c2c9ede47df728299c7ffb6bedab37d2ff404e5828aea7",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "controls": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+  "linkedFiles": 81,
+  "otherSources": "8b4cc4411a64f3597c19f9df2dacc88c7ae3209de15f13ccbcf6dc171bf147f1",
+  "tests": "3bd617b3788bedd7981b78c19f9fca2efe688e16c3448307efe9b48da1f26523",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "node": "24.24.0",
+  "cases": [
+    {
+      "name": "buffered second strike / pointercancel",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "buffered second strike / lostpointercapture",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "buffered second strike / mouse drag",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "latched heavy / tier 1",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "heavy",
+        "level": 1,
+        "remaining": 0.24
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 57,
+            "grounded": true
+          }
+        ],
+        "lost": 57,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "latched heavy / tier 2",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "heavy",
+        "level": 2,
+        "remaining": 0.24
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 82,
+            "grounded": true
+          }
+        ],
+        "lost": 82,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "latched heavy / tier 3",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "heavy",
+        "level": 3,
+        "remaining": 0.24
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 126,
+            "grounded": true
+          }
+        ],
+        "lost": 126,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "cancel a sole hold / no attack",
+      "ok": true,
+      "result": {
+        "log": [],
+        "lost": 0,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "full blur while a second hold exists",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "control / second strike without later input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "control / tier 1 without later input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 50,
+            "action": "heavy",
+            "damage": 57,
+            "grounded": true
+          }
+        ],
+        "lost": 57,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "control / tier 2 without later input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 81,
+            "action": "heavy",
+            "damage": 82,
+            "grounded": true
+          }
+        ],
+        "lost": 82,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "control / tier 3 without later input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 128,
+            "action": "heavy",
+            "damage": 126,
+            "grounded": true
+          }
+        ],
+        "lost": 126,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "exploration / camera drag after touch release",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "pad disconnect after valid touch release",
+      "ok": true,
+      "preserved": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          }
+        ],
+        "lost": 43,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "early tap is never resurrected",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "hard cancel / direct command with no held input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "explicit reset / pending release and newer hold",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "dodge still interrupts the link",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          }
+        ],
+        "lost": 19,
+        "playerMoved": 4.414773,
+        "lift": 0
+      }
+    },
+    {
+      "name": "enemy interruption cancels pending and held input",
+      "ok": true,
+      "health": 89,
+      "after": [
+        "slash1"
+      ]
+    },
+    {
+      "name": "seat entry clears both inputs / free exit and fresh movement",
+      "ok": true,
+      "afterStandM": 0.000004,
+      "freshM": 2.109282,
+      "after": [
+        "slash1"
+      ]
+    },
+    {
+      "name": "original terrain / stop and resume after a cancelled touch",
+      "ok": false,
+      "movedM": 0.420296,
+      "restM": 0.001377,
+      "resumedM": 1.499054,
+      "failure": "initial 38-step walk below 0.5 m"
+    },
+    {
+      "name": "saves / synthetic v2 copy can persist without replacing original slots",
+      "ok": true,
+      "result": {
+        "protectedKeys": 6,
+        "writesToOriginal": 0,
+        "invalidRejected": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "four taps / extra cancelled press after tap two / pointercancel",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          },
+          {
+            "tick": 59,
+            "action": "slash3",
+            "damage": 29,
+            "grounded": true
+          },
+          {
+            "tick": 95,
+            "action": "slash4",
+            "damage": 34,
+            "grounded": true
+          }
+        ],
+        "lost": 106,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "four taps / extra cancelled press after tap two / lostpointercapture",
+      "ok": true,
+      "preserved": true,
+      "saved": {
+        "code": "slash",
+        "level": 0,
+        "remaining": 0.175
+      },
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          },
+          {
+            "tick": 59,
+            "action": "slash3",
+            "damage": 29,
+            "grounded": true
+          },
+          {
+            "tick": 95,
+            "action": "slash4",
+            "damage": 34,
+            "grounded": true
+          }
+        ],
+        "lost": 106,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    },
+    {
+      "name": "control / four taps without later input",
+      "ok": true,
+      "result": {
+        "log": [
+          {
+            "tick": 14,
+            "action": "slash1",
+            "damage": 19,
+            "grounded": true
+          },
+          {
+            "tick": 34,
+            "action": "slash2",
+            "damage": 24,
+            "grounded": true
+          },
+          {
+            "tick": 59,
+            "action": "slash3",
+            "damage": 29,
+            "grounded": true
+          },
+          {
+            "tick": 95,
+            "action": "slash4",
+            "damage": 34,
+            "grounded": true
+          }
+        ],
+        "lost": 106,
+        "playerMoved": 0,
+        "lift": 0
+      }
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 24,
+  "total": 25
+}
