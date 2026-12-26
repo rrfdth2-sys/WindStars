@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 14:33 P0-59 区域绘制批次实现及40%重点模式（北京时间）
+
+- [a696c134](https://github.com/rrfdth2-sys/WindStars/commit/a696c13482f9069cfb4bbad714652dc2635f2aa7)，[README](https://github.com/rrfdth2-sys/WindStars/blob/a696c13482f9069cfb4bbad714652dc2635f2aa7/checks/p0-local-20261224/59-r8-terrain/README.zh-CN.md) blob `2eff4e0dc9e2fa3d9e33a0a03957fed26c5c5a77`，[WARM](https://github.com/rrfdth2-sys/WindStars/blob/a696c13482f9069cfb4bbad714652dc2635f2aa7/checks/p0-local-20261224/59-r8-terrain/WARM.zh-CN.md) blob `0a4b0496f16d7468ce8c5e2b02b36942b809d505` 实读，三阶段19文件回读。原57.1同场景SwiftShader WebGL2 Q1同帧7机位：静止5160→4518(-12.44%)、右转14697→4892(-66.71%)、结构3385→2644(-21.89%)、左转1655→1360、岸边3833→3436、开口2126→1991、地下394→264(-32.99%) draw。右转固定回返结构主4857→111、反射4918→111；保原S43活动道岔和阴影163draw/519081三角面。
+- 7主画面720p与7阴影1024²逐像素一致；5份水面反射15像素最大单通道1级差，不能说反射全字节一致。原1,108次省略批次均无深度通过样本，109次有样本全保留。沿用48m/438批次/52211实例；主/反射独立视锥，地表遮挡保64m最小视深、未知与洞口不裁、阴影不变。原56/57.1体积不变；额外内存数组9,841,504B，首次上传+1,743,904B，软件首次提交2144.4→2619.2ms未提速，复转99.4→74.5ms；硬件性能仍HOLD。
+- 可逆主差分19306B SHA256 `ad10450d9d25bf86e4159594b98cff59d9b4ea4ac9729145eedfa306f4af1a83`，VITE_WS_PRIVATE_P0_TERRAIN59=1，独立选配warm 2739B SHA256 `f21a9bffe33ac21d274002768c4acc59f9e2a9e4508c7a065d76e7f0f106bcb0` 默认OFF。预热独立软件实验右转新增程序链接26→2，保全部日志读取/原报错路径，日志等待1876.1→469.7ms，但离线读回有数十秒额外等待、两进程哈希不同，不宣称真正冷转修复。
+- 额度实查40%（61额外credits未动），用户规定转重点，已通知。当前仅P0-60非Forge静态休眠、P0-61综合58.1+59真实生产Web候选构建。暖预热选配不当默认；综合后使用用户 RX7700S同画质单机顺序复测。正式图、资源、存档、G/B25/main/develop/PR1–6/Android签发不改；5.8m NO-GO双挡架保留、新轨0m、未出APK。
+
 ## 2026-12-26 · 14:31 P0-58.1 正常动作区域碰撞预热修复（北京时间）
 
 - [50eec44](https://github.com/rrfdth2-sys/WindStars/commit/50eec4443fdb20dc5e750f44ab891354a488a820) [README](https://github.com/rrfdth2-sys/WindStars/blob/50eec4443fdb20dc5e750f44ab891354a488a820/checks/p0-local-20261224/58-r8/README.zh-CN.md) blob `5f6a2cd78c822d15e9bea80d80e0fdb89699e507` 已实读。私有57.1叠加4文件、可逆8757B player58.1.patch，开关VITE_WS_PRIVATE_P0_FORGE_58=1，源码SHA256 `bc7a57f7d739273a75e8987e0f77e56352bf1e166947f25d6e364172efaad3c8`，无需重复套用两文件版。
