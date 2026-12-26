@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 13:17 M02-49 焦点修复与坡道反例（北京时间）
+
+- [5b7086f](https://github.com/rrfdth2-sys/WindStars/commit/5b7086fc695a6cd5f1036d8f3a252e0368b41948)，[回执](https://github.com/rrfdth2-sys/WindStars/blob/5b7086fc695a6cd5f1036d8f3a252e0368b41948/checks/m02/local-m02-train-ux-20261224/49-input/README.zh-CN.md) blob `f78482ff5907f1999f7e5986f833cce866a6d774`，十文件回读一致。唯一运行增量 [`49-focus.patch`](https://github.com/rrfdth2-sys/WindStars/blob/5b7086fc695a6cd5f1036d8f3a252e0368b41948/checks/m02/local-m02-train-ux-20261224/49-input/49-focus.patch) SHA-256 `17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd`，C03 a6d9b67 导出后应用12行客车焦点逻辑，joint 285 src从46ab1a75至 `2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2`。真实 Chromium 原样 DOM 长按Space误切视角1→0，Tab后Space/Enter各一次，触摸/键盘跳跃和模拟手柄输入通过；单次 Space 原异常未稳定复现，未整图重测，原48真实Web边界保留。两个源候选类型/可逆通过。
+- 完整R8原生坡道真实同点，持续前推`m02.ridge-tide.exchange.exit.6`，第456步触壁（距脚底0.339107m），0.2s意图候选起攀457→468仅延迟，离地均21步，**不合入46**。无阈值、地形、碰撞、站牌或主控修改，坡道 HOLD。已交唯一 P0-57 合流owner，M02小修阶段停止。不改主干、正式图、B25/原G、原档、PR1–6、Android/签发，挡架与0新轨保留，无APK。
+- 用户电脑新注册设备已在线，另启动一条 Windows RX7700S 真机测试；待具体帧数，云计算结果不替代真机。三项运行为 P0-57 综合候选、M03、本机性能验证。
+
 ## 2026-12-26 · 12:59 M02-48 完整 R8 正常大世界入口及原客车往返（北京时间）
 
 - [3e5097f](https://github.com/rrfdth2-sys/WindStars/commit/3e5097fc8f43ddb9e1676ced600eff539823afa1)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3e5097fc8f43ddb9e1676ced600eff539823afa1/checks/m02/local-m02-train-ux-20261224/48-r8/README.zh-CN.md) blob `fb2ede8a3e3e05a9395ef84b8e0dc8aee08e3983`，四提交32文件证据回读。完整R8原生正常草地空档7289步（真实飞行与原坡道14.378m）及站外普通V2 5037步（步行14.283m）分别到站，原两节编组载客18.73929m×2=37.47858m，含空车召回56.21787m，离站返回主世界。真实Web连续乘降采2550步，落座观景、起身40步漂移约8微米、踏板被占正确拒绝，再走开收板及重登同车；实际普通站外重载偏差0.000621m、八合成旧键四次值一致、数据未改原档。原R8正常入口、SW适配、空档出生/V2复制无需47演示localhost或试验场。C03联合960×540及640×360六面板状态18受信按下仅召车紧停2点击；默认角色9控件25,596/25,596可触，22条选择器隔离客车类；联合仅空车紧停，开门/落座未重跑。完整R8载客双向仅原生，Android/Windows/FPS NOT RUN。
