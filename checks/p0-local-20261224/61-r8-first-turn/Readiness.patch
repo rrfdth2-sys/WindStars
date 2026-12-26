@@ -1,7 +1,18 @@
 diff --git a/src/main.ts b/src/main.ts
 --- a/src/main.ts
 +++ b/src/main.ts
-@@ -1170,8 +1170,6 @@
+@@ -145,6 +145,10 @@
+     resizing = true;
+   };
+   resize();
++  // Fetch optional code in parallel. No GPU work until the real game is ready.
++  const prep59=import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1"&&renderer.extensions.has("KHR_parallel_shader_compile")
++    ? import("./world/p0-warm59").catch(e=>{console.error("R8-61 shader module unavailable",e);return null})
++    : null;
+   const manager = new Resources();
+   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+   await loadingPacks;
+@@ -1170,8 +1174,6 @@
      elapsed = 0,
      samples = 0,
      ms = 0;
@@ -10,7 +21,17 @@ diff --git a/src/main.ts b/src/main.ts
    let last = performance.now(),
      frame = 0;
    let starting = true;
-@@ -1457,7 +1455,6 @@
+@@ -1183,6 +1185,9 @@
+     el("loading")?.remove();
+     if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+     document.body.dataset.ready = "1";
++    if(import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1")
++      void prep59?.then(m=>m&&m.queueSurface59(renderer,scene,camera,p))
++        .catch(e=>console.error("R8-61 shader preparation unavailable",e));
+     if (startNotice) toast(startNotice);
+     if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
+       navigator.serviceWorker
+@@ -1457,7 +1462,6 @@
          hypot(camera.position.x, camera.position.z) < 163,
      );
      renderer.render(scene, camera);
@@ -18,20 +39,10 @@ diff --git a/src/main.ts b/src/main.ts
      if (quality >= 2)
        grade.apply(
          renderer,
-@@ -1502,6 +1499,9 @@
-   }
-   if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
-   if(import.meta.env.VITE_WS_PRIVATE_P0_TERRAIN59==="1") (await import("./world/p0-terrain59")).installTerrain59(renderer,scene,camera);
-+  if(import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1"&&renderer.extensions.has("KHR_parallel_shader_compile"))
-+    void import("./world/p0-warm59").then(m=>m.queueSurface59(renderer,scene,camera,p))
-+      .catch(e=>console.error("R8-61 shader preparation unavailable",e));
-   requestAnimationFrame(animate);
-   if (import.meta.env.DEV)
-     Object.assign(window, {
 diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
 --- a/src/world/p0-warm59.ts
 +++ b/src/world/p0-warm59.ts
-@@ -1,41 +1,139 @@
+@@ -1,41 +1,145 @@
 -// Independent P0-59 experiment. Dispatch only the observed surface variants.
 -// r180 compile() returns after link submission. Its normal first use still
 -// performs every diagnostic and the usual uniform/attribute discovery.
@@ -42,7 +53,7 @@ diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
  
 -export function queueSurface59(r:T.WebGLRenderer,scene:T.Scene,main:T.PerspectiveCamera){
 -  const raw=r.render,seen=new Set<T.Material>(),list=new T.Group();
-+type Job={mesh:T.Mesh;mat:T.Material;cost:number;mask:number;score:number};
++type Job={mesh:T.Mesh;mat:T.Material;cost:number;mask:number;score:number;glass:boolean};
 +type Program=NonNullable<T.WebGLRenderer["info"]["programs"]>[number];
 +
 +function surface(scene:T.Scene){
@@ -74,7 +85,7 @@ diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
 -      // Lookup only. Group.add() would detach the source leaf from the world.
 -      seen.add(m);list.children.push(o);
 +      seen.add(m);
-+      jobs.push({mesh:o,mat:m,cost:m.transparent&&m.side===T.DoubleSide&&!m.forceSinglePass?2:1,mask:3,score:0});
++      jobs.push({mesh:o,mat:m,cost:m.transparent&&m.side===T.DoubleSide&&!m.forceSinglePass?2:1,mask:3,score:0,glass:car});
      });
    }
 -  let done=false,reflected=false;
@@ -115,6 +126,9 @@ diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
 +      const radius=(s?.radius??0)*o.matrixWorld.getMaxScaleOnAxis();
 +      const edge=Math.abs(Math.atan2(Math.sin(bearing),Math.cos(bearing)))-Math.atan2(radius,dist);
 +      job.score=Math.max(0,edge-half)+Math.min(dist,450)*.0003;
++      // The moving glass can enter before a static bounding-sphere estimate.
++      // Give it a short lead only near the predicted edge.
++      if(job.glass&&edge<half+.36)job.score-=.36;
 +    }
 +    jobs!.sort((a,b)=>a.score-b.score);
 +  }
@@ -157,25 +171,31 @@ diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
 +      }
 +    }
 +  }
++  function failed(error:unknown){
++    stop("failed");console.error("R8-61 shader preparation failed",error);
++  }
    function wrapper(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
-     raw.call(this,s,c);
--    if(done||s!==scene||r.xr.enabled||!r.debug.checkShaderErrors)return;
-+    if(done||s!==scene)return;
-     const target=r.getRenderTarget(),screen=c===main&&target===null;
--    const reflection=c!==main&&!!target&&!r.shadowMap.autoUpdate&&c.layers.mask===1;
--    if(!screen&&(!reflection||reflected))return;
--    if(reflection)reflected=true;
++    const target=r.getRenderTarget(),screen=c===main&&target===null;
 +    const mirror=c!==main&&!!target&&!r.shadowMap.autoUpdate&&c.layers.mask===1;
-+    if(!screen&&!mirror)return;
++    if(done||s!==scene||(!screen&&!mirror))return raw.call(this,s,c);
 +    if(!r.debug.checkShaderErrors||!r.info.programs||r.xr.enabled||scene.overrideMaterial||
 +       !r.shadowMap.enabled||r.localClippingEnabled||r.clippingPlanes.length||gl.isContextLost()||
 +       main.position.y<=0||Math.hypot(main.position.x,main.position.z)>=163||
-+       Math.hypot(player.x,player.z-115)>48)return stop("outside");
++       Math.hypot(player.x,player.z-115)>48)stop("outside");
++    // Check last frame's links BEFORE the mirror can use them. Never catch
++    // real drawing errors, defer an input or substitute an unfinished object.
++    if(!done&&mirror&&pending.size)try{poll()}catch(error){failed(error)}
+     raw.call(this,s,c);
+-    if(done||s!==scene||r.xr.enabled||!r.debug.checkShaderErrors)return;
+-    const target=r.getRenderTarget(),screen=c===main&&target===null;
+-    const reflection=c!==main&&!!target&&!r.shadowMap.autoUpdate&&c.layers.mask===1;
+-    if(!screen&&(!reflection||reflected))return;
+-    if(reflection)reflected=true;
++    if(done)return;
      try{
 -      if(list.children.length)r.compile(list,c,scene);
 -    }finally{if(screen)restore()}
 +      if(mirror){
-+        poll();if(done)return;
 +        if(!jobs){jobs=surface(scene);stats.materials=jobs.length}
 +        if(jobs.some(j=>j.mask!==0))rank();
 +      }
@@ -185,9 +205,7 @@ diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
 +        if(jobs&&!pending.size&&!jobs.some(j=>j.mask!==0))stop("complete");
 +        else if(frames>=90)stop("expired");
 +      }
-+    }catch(error){
-+      stop("failed");console.error("R8-61 shader preparation failed",error);
-+    }
++    }catch(error){failed(error)}
    }
 +  r.domElement.addEventListener("webglcontextlost",lost);
    r.render=wrapper;
