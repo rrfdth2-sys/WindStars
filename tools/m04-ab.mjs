@@ -8,7 +8,8 @@ import {hash,json,digest} from "./m04-a/pins.mjs";
 
 export function pairedPlugins(env){
   const mode=env.WS_M04_AB_MODE;
-  const d=env.WS_M04_D==="1";
+  const d=env.WS_M04_D==="1",tour=env.WS_M04_TOUR==="1";
+  assert([undefined,"0","1"].includes(env.WS_M04_TOUR)&&(!tour||d),"Tour requires the full A+B+D preview");
   assert([undefined,"0","1"].includes(env.WS_M04_D)&&[undefined,"0","1"].includes(env.WS_M04_D_RIDGE));
   assert(d===(env.WS_M04_D_RIDGE==="1")&&(!d||mode==="ab"),"D requires both flags in the combined preview");
   if(!mode){
@@ -39,7 +40,7 @@ export function pairedPlugins(env){
       assert.equal(b,header+source.replace(hook,()=>hook+line),"Unexpected mine transform");
       assert.equal(a.split(hook).length,2);
       const combined=header+a.replace(hook,()=>hook+line);
-      return d?attachRidge(combined):combined;
+      return d?attachRidge(combined,tour):combined;
     },
     buildEnd(err){mine.buildEnd(err)},
     generateBundle(){surface.generateBundle()}
@@ -47,7 +48,7 @@ export function pairedPlugins(env){
 }
 
 // D@6609965. One mountRidge owns both trails. No standalone builder or measurement hook.
-function attachRidge(source){
+function attachRidge(source,tour){
   assert(!source.includes("m04d.")&&!source.includes("mountRidge("));
   const after=(marker,snippet)=>{
     assert.equal(source.split(marker).length,2,"D hook drift "+marker);
@@ -61,5 +62,24 @@ function attachRidge(source){
     "    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);");
   after("    lod(camera, quality, underground);",
     "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
+  if(tour){
+    source='import {makeTour as makeM04Tour} from "./preview/m04-tour/guide";\n'+source;
+    after('{"visual":true,"discovery":true},canvas.dataset);',
+      '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
+      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast);');
+    after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
+      '    m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
+    // The original clear, walk and tracking controls also dismiss our guide.
+    after('        control("wayClear","清除导航",()=>{','          m04tour.clear();');
+    after('          wayfinding.select(goal);','          m04tour.clear();');
+    after('          follow:item=>{','            m04tour.clear();');
+    assert.equal(source.split('}).disabled=!wayfinding.target;').length,2);
+    source=source.replace('}).disabled=!wayfinding.target;','}).disabled=!wayfinding.target&&!m04tour.active();');
+    after('        },id=>showMap("index",layer,id));',
+      '        if(layer===current&&!rail?.busy())m04tour.menu(el("wayList"),p,()=>{stopTracking();wayfinding.select();dialog.close()});');
+    after('      if(target&&!wet)routeHud.textContent=target;',
+      '      if(!target&&!wet&&!lens&&!wayfinding.target&&m04tour.active()){\n'+
+      '        const hint=m04tour.hint(p,yaw);if(hint)routeHud.textContent=hint;\n      }');
+  }
   return source;
 }

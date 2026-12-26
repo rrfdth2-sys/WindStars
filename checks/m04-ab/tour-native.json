@@ -1,0 +1,727 @@
+{
+  "world": "windstars",
+  "lane": "M04-A+B+D",
+  "base": "68fba3883efae8b87afbae7d980cad8742a45209",
+  "runtime": "R8 Node / Three / Rapier; same assets, rails and six mounts. No browser.",
+  "scope": "Native ascent and same-car walk. Section entered from the 439.55 m approach checkpoint, never a fabricated station start.",
+  "approach": "tide-native.json",
+  "status": {
+    "ascent": "PASS",
+    "dyeLoop": "PASS",
+    "sameVehicle": "PASS",
+    "stopExactlyOnJoint": "HOLD",
+    "southBridge": "NOT RUN",
+    "reverseRail": "NOT RUN",
+    "webPlay": "NOT RUN",
+    "screenshots": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "limits": [
+    "Native controls via the existing M02 test UI adapter, analog input at 60 Hz. Heading prompts on the ridge were enabled at S14. No whole-app persistence handler or WebGL.",
+    "A pilot assertion initially mistook the fallback walk HUD for the active train. Paused at tick 11701. Walked back 64 ticks to the berth. Re-tested from tick 11765 with all three train rows invariant; berth and reboarding also match the actual car XYZ.",
+    "The corrected replay has no pilot detour. A continuous crossing and four half-second stops adjacent to the old joint passed. No support or collider changes. Exact joint pause remains HOLD."
+  ],
+  "guideUnit": {
+    "status": "PASS",
+    "scope": "guide only, synthetic positions",
+    "checks": [
+      "camp entry",
+      "forward arrow follows yaw",
+      "折光大矿厅 layer",
+      "折光大矿厅 grounded",
+      "折光大矿厅 height",
+      "折光大矿厅 heading",
+      "折光大矿厅 hold",
+      "巡矿环线 layer",
+      "巡矿环线 grounded",
+      "巡矿环线 height",
+      "巡矿环线 heading",
+      "巡矿环线 hold",
+      "boarding hint",
+      "clear retains session",
+      "return available",
+      "cold join at berth",
+      "points advice",
+      "lift advice",
+      "yield to original interlock",
+      "malformed status ignored",
+      "relocation cancels",
+      "no remote station join",
+      "reload has no invented stamps"
+    ]
+  },
+  "ride": {
+    "start": "Cold load from the copy saved at the end of tide-native.json. No warp after load.",
+    "headers": [
+      "event",
+      "tick",
+      "sM",
+      "vehicleXYZ",
+      "actorXYZ",
+      "serial",
+      "phase",
+      "visit",
+      "capsule",
+      "hp"
+    ],
+    "lines": [
+      [
+        "platform-m02.tide-ledge.b",
+        19,
+        1.8,
+        [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.09078,
+          -25.57386,
+          -198.24014
+        ],
+        0,
+        "walk",
+        "idle",
+        true,
+        100
+      ],
+      [
+        "board-m02.tide-ledge.b",
+        52,
+        1.8,
+        [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        [
+          -89.84,
+          -24.937,
+          -196.22
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "signal",
+        210,
+        2.55,
+        [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "lock-west",
+        275,
+        2.55,
+        [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "lower-deck",
+        2148,
+        36.08331,
+        [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          -24.937,
+          -169.19347
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "ready-high",
+        2161,
+        36.08331,
+        [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          -24.937,
+          -169.19347
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "motion-high",
+        2210,
+        36.08331,
+        [
+          -95.8717,
+          -25.93591,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          -24.93691,
+          -169.19347
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "dock-high",
+        5291,
+        36.08331,
+        [
+          -95.8717,
+          32.4992,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          33.4982,
+          -169.19347
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "clear-high",
+        5644,
+        42.09194,
+        [
+          -94.82831,
+          32.49919,
+          -163.09886
+        ],
+        [
+          -94.85957,
+          33.49819,
+          -163.27612
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "braked",
+        5677,
+        42.43836,
+        [
+          -94.76815,
+          32.49919,
+          -162.75769
+        ],
+        [
+          -94.79941,
+          33.49819,
+          -162.93496
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "north-stop",
+        11622,
+        153.90034,
+        [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        [
+          -113.42865,
+          29.5558,
+          -207.04471
+        ],
+        1,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "exit-m02.silver-ridge.b",
+        11667,
+        153.90034,
+        [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        [
+          -112.60716,
+          29.0688,
+          -208.89888
+        ],
+        2,
+        "walk",
+        "leaving",
+        true,
+        100
+      ],
+      [
+        "foot-m02.silver-ridge.b",
+        11673,
+        153.90034,
+        [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        [
+          -112.60716,
+          29.06893,
+          -208.89888
+        ],
+        2,
+        "walk",
+        "walking",
+        true,
+        100
+      ],
+      [
+        "platform-m02.silver-ridge.b",
+        13026,
+        153.90034,
+        [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        [
+          -112.66998,
+          29.06889,
+          -208.93372
+        ],
+        2,
+        "walk",
+        "back",
+        true,
+        100
+      ],
+      [
+        "board-m02.silver-ridge.b",
+        13059,
+        153.90034,
+        [
+          -113.5861,
+          28.5568,
+          -207.13194
+        ],
+        [
+          -113.42865,
+          29.5558,
+          -207.04471
+        ],
+        3,
+        "ride",
+        "boarding",
+        false,
+        100
+      ]
+    ],
+    "deck": [
+      "event",
+      "tick",
+      "vehicleXYZ",
+      "cumulativeMovingSteps",
+      "movingWithPins"
+    ],
+    "levels": [
+      [
+        "dock-high",
+        5291,
+        [
+          -95.8717,
+          32.4992,
+          -169.0162
+        ],
+        3019,
+        0
+      ]
+    ],
+    "timing": {
+      "definition": "No renderer or browser. Wall time of fixed 60 Hz logic steps on a shared, reduced-priority Node process. Medians of complete 120-step blocks. Excludes initial warmup, test-only probes after each step and operator pauses. Not a frame interval.",
+      "up": {
+        "stepRange": [
+          121,
+          11640
+        ],
+        "blocks": 96,
+        "steps": 11520,
+        "medianBlockP50Ms": 66.998,
+        "medianBlockP95Ms": 130.7,
+        "worstBlockP95Ms": 1385.047,
+        "peakCumulativeStepM": 0.103762,
+        "forgeStates": [
+          2
+        ]
+      },
+      "foot": {
+        "stepRange": [
+          11881,
+          12960
+        ],
+        "blocks": 9,
+        "steps": 1080,
+        "medianBlockP50Ms": 33.967,
+        "medianBlockP95Ms": 57.261,
+        "worstBlockP95Ms": 249.097,
+        "peakCumulativeStepM": 0.103762,
+        "forgeStates": [
+          2
+        ]
+      }
+    },
+    "walk": {
+      "status": "PASS",
+      "steps": 1260,
+      "distance": 62.19883400675353,
+      "minHead": 2.4000000000000004,
+      "maxFoot": 0.050855879783629376,
+      "stepMax": 0.08029466631065135,
+      "invalid": 0,
+      "contacts": [],
+      "points": [
+        {
+          "n": 0,
+          "tick": 11765,
+          "p": [
+            -112.63994,
+            29.0689,
+            -208.91708
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 1,
+          "tick": 11830,
+          "p": [
+            -114.07566,
+            29.06892,
+            -209.71233
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 2,
+          "tick": 11916,
+          "p": [
+            -116.56879,
+            28.93814,
+            -211.09383
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 3,
+          "tick": 11985,
+          "p": [
+            -119.6862,
+            28.64058,
+            -212.82091
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 4,
+          "tick": 12082,
+          "p": [
+            -124.27799,
+            28.19374,
+            -215.36482
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 5,
+          "tick": 12123,
+          "p": [
+            -126.03937,
+            28.20079,
+            -216.34123
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 6,
+          "tick": 12177,
+          "p": [
+            -125.33649,
+            28.18989,
+            -219.90649
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 7,
+          "tick": 12217,
+          "p": [
+            -123.22327,
+            27.79091,
+            -221.45241
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 8,
+          "tick": 12297,
+          "p": [
+            -121.7959,
+            27.20067,
+            -224.60269
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 9,
+          "tick": 12331,
+          "p": [
+            -121.84275,
+            27.09918,
+            -226.70564
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 10,
+          "tick": 12373,
+          "p": [
+            -123.44115,
+            27.87096,
+            -228.35567
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 11,
+          "tick": 12427,
+          "p": [
+            -126.38615,
+            29.21649,
+            -228.59656
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 12,
+          "tick": 12471,
+          "p": [
+            -128.34628,
+            29.87482,
+            -226.73296
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 13,
+          "tick": 12520,
+          "p": [
+            -128.645,
+            29.59843,
+            -223.44328
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 14,
+          "tick": 12564,
+          "p": [
+            -127.44871,
+            28.75648,
+            -220.70326
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 15,
+          "tick": 12646,
+          "p": [
+            -126.14926,
+            28.21129,
+            -216.47986
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 16,
+          "tick": 12686,
+          "p": [
+            -124.47348,
+            28.16797,
+            -215.47057
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 17,
+          "tick": 12785,
+          "p": [
+            -119.86284,
+            28.62409,
+            -212.91875
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 18,
+          "tick": 12884,
+          "p": [
+            -116.69742,
+            28.92592,
+            -211.16508
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 19,
+          "tick": 12970,
+          "p": [
+            -114.20795,
+            29.0689,
+            -209.78563
+          ],
+          "phase": "walking",
+          "ground": true
+        },
+        {
+          "n": 20,
+          "tick": 13025,
+          "p": [
+            -112.66998,
+            29.06889,
+            -208.93372
+          ],
+          "phase": "back",
+          "ground": true
+        }
+      ],
+      "edgePauses": [
+        {
+          "n": 1,
+          "ticks": 30,
+          "groundedAndClear": 30
+        },
+        {
+          "n": 2,
+          "ticks": 30,
+          "groundedAndClear": 30
+        },
+        {
+          "n": 18,
+          "ticks": 30,
+          "groundedAndClear": 30
+        },
+        {
+          "n": 19,
+          "ticks": 30,
+          "groundedAndClear": 30
+        }
+      ],
+      "parked": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          153.90034313905667,
+          0,
+          0
+        ]
+      ],
+      "stationErrorM": 0.03434095871576567,
+      "sameCar": true,
+      "phase": "back",
+      "canBoard": true,
+      "traceSHA256": "ea4aa1b2c30f44c3bf73b38b1f0f753f5ff98a5b03825a7d51064bc35b60d23b"
+    },
+    "returned": {
+      "tick": 13062,
+      "xyz": [
+        -113.42865,
+        29.5558,
+        -207.04471
+      ],
+      "cue": "按住后退",
+      "leg": "down",
+      "index": 0,
+      "visited": [
+        "岩台晒染坡"
+      ]
+    }
+  }
+}
