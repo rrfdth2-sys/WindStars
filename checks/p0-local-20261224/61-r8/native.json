@@ -1,0 +1,173 @@
+{
+  "source": "7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21",
+  "web": "8f3adf48df6422f40712a63c67a6c534116b2094d343194d0ff261708391c78e",
+  "syntheticOnly": true,
+  "mode": "Node real R8 physics, simulated DOM, no rendering",
+  "lanes": {
+    "fault": {
+      "state": "PASS_FAULT",
+      "driver": "3627049819bb13de5f9cdb5f2b7d253f273c0bac07a02179b41911b5986e293f",
+      "test": "bdaa9c6273b929354a029c4849dbc8a49ad245ac47f8802ec28c6c483f03584a",
+      "ticks": 27,
+      "trace": "4a824332272a039b6df14b66ec3097bb91dce5f026e0ed3c93baa29fe42f2d5c",
+      "sameTrajectoryAndEventsExceptP0": true,
+      "settlement": true,
+      "empty": true,
+      "activeInitially": 106,
+      "buffersAlwaysSolid": true,
+      "noRescueWarp": true,
+      "peak": 7784,
+      "last": {
+        "tick": 27,
+        "active": 7784,
+        "masked": 0,
+        "bypass": 3,
+        "buffers": [
+          true,
+          true
+        ],
+        "full": 9
+      },
+      "firstFallback": {
+        "tick": 25,
+        "active": 7784,
+        "why": "shape-change:setRadius",
+        "speed": 0,
+        "air": false,
+        "fly": false,
+        "action": "idle",
+        "ground": true,
+        "phase": null
+      },
+      "atEdit": {
+        "active": 7784,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "shape-change:setRadius",
+        "reason": ""
+      },
+      "restoredShape": true
+    },
+    "dash": {
+      "state": "PASS_DASH",
+      "driver": "c35ac34ae78afc4d7f8baca68d7112dfec85be52e2fe4ee302eae92589a7d64f",
+      "test": "75c7fa7200f4526e011ba5fa7d9505a7cb19b197288e4129e7fbbc3a0625e9b4",
+      "ticks": 99,
+      "trace": "d86e682bbf7a882734314f4db04ee48c78102a42c3d09cff491fd361144c2e5a",
+      "sameTrajectoryAndEventsExceptP0": true,
+      "settlement": true,
+      "empty": true,
+      "activeInitially": 106,
+      "buffersAlwaysSolid": true,
+      "noRescueWarp": true,
+      "peak": 2119,
+      "last": {
+        "tick": 99,
+        "active": 2119,
+        "masked": 4670,
+        "bypass": 0,
+        "buffers": [
+          true,
+          true
+        ],
+        "full": 12
+      },
+      "firstFallback": null,
+      "distanceM": 2.831909,
+      "peakStepM": 0.653549,
+      "positions": "12129e098b8bf83cc9871cacf49ff9f7961c43752485807d29cd8c4a68839fa6",
+      "actions": [
+        "lunge"
+      ],
+      "tick36": {
+        "tick": 36,
+        "active": 1181,
+        "masked": 6189,
+        "bypass": 0,
+        "buffers": [
+          true,
+          true
+        ],
+        "full": 7
+      },
+      "tick40": {
+        "tick": 40,
+        "active": 2119,
+        "masked": 4670,
+        "bypass": 0,
+        "buffers": [
+          true,
+          true
+        ],
+        "full": 11
+      },
+      "referenceFallback": {
+        "tick": 36,
+        "active": 7784,
+        "why": "out-of-domain-or-motion",
+        "speed": 26.725044,
+        "air": false,
+        "fly": false,
+        "action": "lunge",
+        "ground": true,
+        "phase": null
+      }
+    },
+    "brake": {
+      "state": "PASS_BRAKE",
+      "driver": "882cda189ebf973210025247455079c0daba0eb9a4b00a603a5b65c0509b8cdc",
+      "test": "fbbe06abcaec079af3f05066ffafe154d250ea20bc244798a259bf68a010dac9",
+      "ticks": 766,
+      "trace": "54cb20556189077680e66cc0f7dcf4e4cf20621ed92ff5070c920edad72276e9",
+      "sameTrajectoryAndEventsExceptP0": true,
+      "settlement": true,
+      "empty": false,
+      "activeInitially": 106,
+      "buffersAlwaysSolid": true,
+      "noRescueWarp": true,
+      "peak": 106,
+      "last": {
+        "tick": 766,
+        "active": 106,
+        "masked": 6193,
+        "bypass": 0,
+        "buffers": [
+          true,
+          true
+        ],
+        "full": 85
+      },
+      "firstFallback": null,
+      "restored": true,
+      "approachM": 14.282928,
+      "emergency": {
+        "s": "emergency",
+        "tick": 766,
+        "position": [
+          -61.756313,
+          31.243939,
+          -202.82872
+        ],
+        "grounded": true,
+        "at": 734,
+        "speed": 0.454294467544242,
+        "after": 0,
+        "atNext": 735,
+        "grantRefused": "unlocked",
+        "advanceM": 0,
+        "held": "user-stop",
+        "door": false,
+        "rest": 0,
+        "still": 30,
+        "unchanged": 8,
+        "p0": {
+          "active": 106,
+          "steps": 766,
+          "controllers": 766,
+          "fallback": "",
+          "reason": ""
+        }
+      }
+    }
+  }
+}
