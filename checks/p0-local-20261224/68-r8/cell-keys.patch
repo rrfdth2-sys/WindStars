@@ -1,0 +1,51 @@
+diff --git a/studio/forge/p0-playable-guarded.ts b/studio/forge/p0-playable-guarded.ts
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -68,7 +68,7 @@
+   }
+   return keys;
+  }
+- function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
++ function collect(a:ForgeBounds,s:Set<number>,cover?:readonly string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
+  const haloHandles=pinHalos.map(a=>{const s=new Set<number>();if(!collect(a,s))throw Error("Guarded Forge pin halo");return [...s]});
+  const fallback=(reason:string):Result=>({handles:[...owned],fallback:true,reason,halos:[true,true],policy:active?"guarded":"legacy"});
+  function evaluate(frame:ForgeGuardFrame):Result{
+@@ -85,13 +85,22 @@
+   if(active&&(!knownEpoch||frame.geometryEpoch!==epoch))return fallback("geometry-epoch");
+   if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
+   let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;
++  // Local to this evaluation. A long itinerary may exceed the retention
++  // budget, in which case collect still builds its original cell sequence.
++  const covers:{bounds:ForgeBounds;keys:readonly string[]}[]=[];
++  let retained=0;
+   const add=(m:ForgeMotion,player=false)=>{
+    if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
+    const b=box(m);if(!validBox(b)||(active&&domain&&!contains(domain,b)))return false;
+    if(player&&bins&&policy.playerPath58?.()){
+     const keys=playerKeys(b);if(!keys)return false;
+     playerCover={motion:m,keys};
+-   }else if(!cellKeys(b,cellM))return false;
++   }else{
++    const keys=cellKeys(b,cellM);if(!keys)return false;
++    if(active&&retained+keys.length<=4*maxCells){
++     covers[motions.length]={bounds:b,keys};retained+=keys.length;
++    }
++   }
+    motions.push(m);return true;
+   };
+   for(const a of actorRows){
+@@ -114,8 +123,12 @@
+   if(seen.size!==expected.size)return fallback("missing-actor");
+   if(!active){const p=registry.plan(motions);return {handles:p.handles,fallback:p.fallback,reason:p.fallback?"legacy-fallback":"",halos:[true,true],policy:"legacy"}}
+   const selected=new Set<number>(pins),halos=[false,false];
+-  for(const m of motions){
+-   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;
++  for(let j=0;j<motions.length;j++){
++   const m=motions[j],b=box(m),c=covers[j];
++   // A later callback could have modified a submitted point. Reuse only
++   // when all six bounds are still identical. Keep the sparse player path.
++   const keys=m===playerCover?.motion?playerCover.keys:
++    c&&b.min.every((v,i)=>v===c.bounds.min[i]&&b.max[i]===c.bounds.max[i])?c.keys:undefined;
+    if(!collect(b,selected,keys))return fallback("cell-cover");
+    for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
+   }

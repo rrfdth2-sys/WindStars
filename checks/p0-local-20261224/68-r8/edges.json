@@ -1,0 +1,201 @@
+{
+ "tests": 32,
+ "source": [
+  "e1ec48e3ac1f2f34811368d5a5fc350fedc4fb02d0e678f1328e93a57ddf1a1e",
+  "b973addc4602890fd3e5fc2840ac8f58b8374e38e30b4541f94bd981950d491c"
+ ],
+ "results": [
+  {
+   "name": "ordered-sparse-and-halos",
+   "reason": "",
+   "lookups": 3,
+   "digest": "77e0e5f8afa52b387271ad0b3b1d18cdf9dc68f0734289b1eaa1e409ca965487"
+  },
+  {
+   "name": "fresh-next-evaluation",
+   "reason": "",
+   "lookups": 6,
+   "digest": "1fdcb2c4c841b826043466729535d07cd1cfe5798efada0152fc48c88e02916a"
+  },
+  {
+   "name": "native-wake-order",
+   "reason": "",
+   "lookups": 3,
+   "digest": "1ed7bb89eeeab8fd50620f6e5884b083a0246c558f670db3d97d2ff0307bf642"
+  },
+  {
+   "name": "legacy-all-motions",
+   "reason": "",
+   "lookups": 0,
+   "digest": "3bd4ec3cef2f6aef12fb6bcaa94514d5b550bafdd1f895512a2b191160fb0a0c"
+  },
+  {
+   "name": "player-swept",
+   "reason": "",
+   "lookups": 8,
+   "digest": "3b17db38e558021d0fb3d99521ba32ffb7e075111c0cd6cf14beb33edbfd9746"
+  },
+  {
+   "name": "no-sparse",
+   "reason": "",
+   "lookups": 3,
+   "digest": "77e0e5f8afa52b387271ad0b3b1d18cdf9dc68f0734289b1eaa1e409ca965487"
+  },
+  {
+   "name": "negative-grid-and-gap",
+   "reason": "",
+   "lookups": 14,
+   "digest": "a74ea0a86eb89eb4754748493c7f16f6895e81a35dbe7a6df56744965185d9ee"
+  },
+  {
+   "name": "complete-missing",
+   "reason": "incomplete-roster",
+   "lookups": 0,
+   "digest": "cc99baac8a5cad96c48633dd2f84f5f0dc83c6c2103569efeeb9629fb2ef445e"
+  },
+  {
+   "name": "missing-observation",
+   "reason": "incomplete-roster",
+   "lookups": 0,
+   "digest": "cc99baac8a5cad96c48633dd2f84f5f0dc83c6c2103569efeeb9629fb2ef445e"
+  },
+  {
+   "name": "duplicate-roster",
+   "reason": "invalid-expected",
+   "lookups": 0,
+   "digest": "3b6bfc1665eccce6d6a69031bdbf3f02295524ea60577bf643bfeda3ca3fa5a6"
+  },
+  {
+   "name": "unknown-role",
+   "reason": "invalid-actor",
+   "lookups": 0,
+   "digest": "c00b439831a62b9e535dfae3438227c695e23c28f04ff78e850c4751a2abac03"
+  },
+  {
+   "name": "player-missing",
+   "reason": "player-roster",
+   "lookups": 0,
+   "digest": "1f47c56c28cc047501ebd025dc97415bc98fc7b3ecc81dcbc83bc618561f3772"
+  },
+  {
+   "name": "bad-epoch",
+   "reason": "geometry-epoch",
+   "lookups": 0,
+   "digest": "0baef09f44bf02bc3a06ebd90831b21b2c330553a817f9dbabc8c7576f35dd57"
+  },
+  {
+   "name": "no-domain",
+   "reason": "unknown-domain",
+   "lookups": 0,
+   "digest": "a10f8955d116b9d8685b4934b3885ad42a94bc610d6cc3227025274203c9b26b"
+  },
+  {
+   "name": "bad-domain",
+   "reason": "unknown-domain",
+   "lookups": 0,
+   "digest": "a10f8955d116b9d8685b4934b3885ad42a94bc610d6cc3227025274203c9b26b"
+  },
+  {
+   "name": "outside-domain",
+   "reason": "out-of-domain-or-motion",
+   "lookups": 0,
+   "digest": "c099a173fa5cd8a5f9c547f5fdfbf35ede2033699741dcc6f7fa4ad9bb2b3ffc"
+  },
+  {
+   "name": "bad-radius",
+   "reason": "invalid-actor",
+   "lookups": 0,
+   "digest": "c00b439831a62b9e535dfae3438227c695e23c28f04ff78e850c4751a2abac03"
+  },
+  {
+   "name": "nonfinite",
+   "reason": "invalid-actor",
+   "lookups": 0,
+   "digest": "c00b439831a62b9e535dfae3438227c695e23c28f04ff78e850c4751a2abac03"
+  },
+  {
+   "name": "invalid-lookahead",
+   "reason": "invalid-itinerary",
+   "lookups": 0,
+   "digest": "f11ea2a4a5c8e7df218e4203cae021ca9c3ce7429c7e8dd4523ab4b4f060a2d7"
+  },
+  {
+   "name": "unbridgeable-lookahead",
+   "reason": "itinerary-gap",
+   "lookups": 0,
+   "digest": "8ac1f4889226d5b6bd9eb07f0b2eac6690ed3b1cc9f6dd61423a432093862164"
+  },
+  {
+   "name": "lookahead-excess",
+   "reason": "itinerary",
+   "lookups": 0,
+   "digest": "53b8cf75f42d5d75fb6fe273c4e9243e7c83d59047c3759c79f9a63c9116eb63"
+  },
+  {
+   "name": "max-cells",
+   "reason": "",
+   "lookups": 8194,
+   "digest": "ddd5c8ef09146c2c65f772784add87ba671074a296f5eda73c2cfb7254bc9b2e"
+  },
+  {
+   "name": "max-cells-plus-one",
+   "reason": "out-of-domain-or-motion",
+   "lookups": 0,
+   "digest": "c099a173fa5cd8a5f9c547f5fdfbf35ede2033699741dcc6f7fa4ad9bb2b3ffc"
+  },
+  {
+   "name": "retention-limit-rebuild",
+   "reason": "",
+   "lookups": 49155,
+   "digest": "79028015357c6111cefb14a1d06380170bbeded7c2f3863f98bf76c6cc67403e"
+  },
+  {
+   "name": "actors-256",
+   "reason": "",
+   "lookups": 257,
+   "digest": "d6296ae13f51ae03893dce3c99ce76013a102efb102db6febeabd6352eee636e"
+  },
+  {
+   "name": "actors-257",
+   "reason": "incomplete-roster",
+   "lookups": 0,
+   "digest": "cc99baac8a5cad96c48633dd2f84f5f0dc83c6c2103569efeeb9629fb2ef445e"
+  },
+  {
+   "name": "motions-2048",
+   "reason": "",
+   "lookups": 2049,
+   "digest": "3f2b7ced9511096db5523d9da63532f59f12d5eaa9020789a1c1abe9a0d79834"
+  },
+  {
+   "name": "motions-2049",
+   "reason": "out-of-domain-or-motion",
+   "lookups": 0,
+   "digest": "c099a173fa5cd8a5f9c547f5fdfbf35ede2033699741dcc6f7fa4ad9bb2b3ffc"
+  },
+  {
+   "name": "edited-after-validation",
+   "reason": "",
+   "lookups": 3,
+   "digest": "d8859e19596d5f0c47d7c92a3e7467de69408ed7cefc9389c42a7ed2cb1cf407"
+  },
+  {
+   "name": "invalid-after-validation",
+   "reason": "cell-cover",
+   "lookups": 0,
+   "digest": "1338eaddb9f6a8f083aff9d0e32a655020b55d5569e2dad325e5d013819f783f"
+  },
+  {
+   "name": "oversized-after-validation",
+   "reason": "cell-cover",
+   "lookups": 0,
+   "digest": "1338eaddb9f6a8f083aff9d0e32a655020b55d5569e2dad325e5d013819f783f"
+  },
+  {
+   "name": "stale-handle",
+   "reason": "throws",
+   "lookups": 1,
+   "digest": "f497a5e76d14bb7ab05fc00afaf0a2ccffc6b4f0608973e79d81c1eefc5ac9b5"
+  }
+ ]
+}
