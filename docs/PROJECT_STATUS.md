@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 15:10 R8-61 真机同画质 GPU 测试（北京时间）
+
+- [e31aa010](https://github.com/rrfdth2-sys/WindStars/commit/e31aa010d58233e21ed461803ca4614e9080f89e) [原始实测](https://github.com/rrfdth2-sys/WindStars/blob/e31aa010d58233e21ed461803ca4614e9080f89e/checks/p0-local-20261224/61-r8-rx7700s-20261226/README.zh-CN.md) blob `3c465f3c0da71fa72775348f69634816df3604d8` 实读，三次提交10文件回读。Windows Ryzen7 7735H/RX7700S、Edge159无头WebGL2 ANGLE D3D11、1280×720 DPR1 1×同天气时钟、关闭自适应/晃动/模糊；14窗口684 rAF、4103固定步、264独立GPU区间，各一轮非屏幕呈现/Android/EXE。
+- Q1 57.1→61 FPS：草原静止5.48→5.38、首转3.30→1.40（完整时间1.31）、预热转4.67→4.71、短走4.99→4.90；地下静止7.76→7.69、首转4.74→4.63、预热转6.31→6.00、短走6.75→7.45；Q突进3.38→4.66、飞行3.44→4.00，两者全量帧31/33及23/34→0/46及0/40，飞行水平距离不同25.08/30.28m，非严格动作轨迹等长。Q2地表静5.19、地下静7.37、首转1.91、预热3.71。地表静draw中位减640但平均提交仅约1ms改善；两处静止仍每帧6步、模拟109.0/106.6ms、Rapier43.3/43.1ms。
+- 同12角独立探针第三角 57.1→61 首圈CPU提交4796.9→4253.6ms、下一rAF 5021.8→4854.8、draw12837→5009、首传buffer12316→983、仍18新程序，getProgramInfoLog4048.6ms；61二圈97.5ms。临时关闭检查仍4219.1ms，ACTIVE_UNIFORMS 18次累计4000.8ms，明确为首次同步程序就绪等待、不能分解为单独编译/链接/驱动。首圈28新程序，共6306ms日志等待；原检查恢复且生产包98文件原SHA不变。GPU计时含CPU供给等待不能相加。
+- 真实客车开门停稳106→7784/总21793→21808，原dock55-owner回退保持、Rapier59.0→137.9ms，后续9快照全量；HOLD。旧八合成键同。未更改B25/G/正式地图、签发/Android、NO-GO双挡架、main/develop/PR，新轨0m，无APK。R8-61非流畅候选，高收益后续针对远区物理重复操作及真正异步程序准备。
+
 ## 2026-12-26 · 15:00 P0-60 非 Forge 静态区休眠（北京时间）
 
 - [a056521](https://github.com/rrfdth2-sys/WindStars/commit/a056521da7190a31ea7d1eedea8d78b7b620e685) [验收](https://github.com/rrfdth2-sys/WindStars/blob/a056521da7190a31ea7d1eedea8d78b7b620e685/checks/p0-local-20261224/60-r8/README.zh-CN.md) blob `4aa1501cb07d0994557f9a48906921d2eaa10a73` 已实读。四提交19文件；独立分支 feature/p0-60-r8-static-20261226，8,346B四文件可逆补丁、开关 VITE_WS_PRIVATE_P0_STATIC_60=1，58.1叠加源码摘要 `261c1f459503b6d0f2c6de0b2bc728ffd596be69e01448fff96cbdc0b46b7f8d`。
