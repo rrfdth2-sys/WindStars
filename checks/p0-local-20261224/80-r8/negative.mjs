@@ -58,9 +58,20 @@ export function instrument(edit,block,kind){
          world.removeRigidBody(intrusion);world.updateSceneQueries();log.afterCount=world.colliders.len();
        }`]);
  }
+ if(shadow){
+   const near='       if(!(Math.abs(d)<width/2-.032))return false;';
+   const hit='       // The nominal tread lies inside this measured cuboid.';
+   changes.push([near,'       if(!(Math.abs(d)<width/2-.032)){const a=globalThis.audit80;a.seam=(a.seam??0)+1;return false;}']);
+   changes.push([hit,'       globalThis.expected80=r.c;'+hit]);
+   changes[1][1]=changes[1][1].replace('log.verified++;','log.verified++;if(!globalThis.expected80||globalThis.expected80!==globalThis.observed80)log.errors++;else log.sameCollider=(log.sameCollider??0)+1;globalThis.expected80=null;');
+ }
  const plugin="      name: 'pinned-r8-world',";
  edit(plugin,plugin+`
       transform(source,id){
+        ${shadow?`if(id.endsWith('/cartography/m02-transfer-native-fixture.ts')){
+          const key='    const hit=ray(p);';assert.equal(source.split(key).length,2);
+          return source.replace(key,key+'globalThis.observed80=hit?.collider;');
+        }`:''}
         if(!id.endsWith('/cartography/m02-transfer-travel.ts'))return;
         for(const [a,b] of ${JSON.stringify(changes)}){assert.equal(source.split(a).length,2);source=source.replace(a,()=>b)}
         return source;
@@ -91,7 +102,7 @@ export function instrument(edit,block,kind){
  }
  edit('  assert(report.end72);',`  assert(report.end72);assert.equal(audit80.errors,0);
   console.error('audit80',audit80);
-  ${shadow?'assert(audit80.verified===14704&&audit80.after===5460&&audit80.misses===0);':
+  ${shadow?'assert(audit80.verified===14704&&audit80.sameCollider===14704&&audit80.seam>0&&audit80.after===5460&&audit80.misses===0);':
   'assert(audit80.changed===1045&&audit80.prior===audit80.verified);'+
   (collision?'assert(audit80.realContact&&audit80.afterCount===audit80.beforeCount);':
   'assert(audit80.legacy>0&&audit80.revoked);'+
