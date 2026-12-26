@@ -1,0 +1,143 @@
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -54,5 +54,5 @@
+  return {at,start,endM,lengthM,id:direct};
+ }
+-type MotionEvidence={continuousSteps:number;headChecks:number;shapeChecks:number;maxStepM:number;maxRemapM:number;lastFault:string|null;totalM:number};
++type MotionEvidence={analytical80?:number;continuousSteps:number;headChecks:number;shapeChecks:number;maxStepM:number;maxRemapM:number;lastFault:string|null;totalM:number};
+ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native,role:ExchangeRole,berth:BerthPose){
+  const v=physical.travel[role];
+@@ -89,5 +89,122 @@
+    return {...f,center:f.p.clone().addScaledVector(f.u,railHeadTopM+part.lo+part.H*.5)};
+  };
++ // A proof belongs to one mounted fixed lane and one itinerary. This host
++ // has no track editor. Retire the entire proof on the first steel edit.
++ function straight80(){
++   const lane=site.lanes.common,run=lane.run,edges=base.edges,edge=edges.slice(),atBase=base.at;
++   const topology=site.contract.topology,set=world.colliders,raw=set.raw,tags=physical.physical;
++   const east=physical.points.east,west=physical.points.west,sourceHead=physical.head;
++   if(role!=="passenger"||!physical.occupiedPassengerEastRoundTripTrial||physical.points.donor||
++      R.version()!=="0.17.3"||topology!=="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"||
++      run.id!=="m02.ridge-tide.exchange.platform"||run.gaugeM!==1.06||model.halfLongM!==4.52||
++      site.deck.lengthM!==10||edge.length!==2||Math.abs(base.lengthM-16)>1e-7||
++      edge.some((e,i)=>e.id!==run.id+".e"+i||e.grade!==0||e.bankDeg!==0||e.radius!==null||
++        Math.abs(e.s0-i*8)>1e-7||Math.abs(e.s1-i*8-8)>1e-7))return;
++   const start=railFrame(atBase(0)),width=8/22,sideM=run.gaugeM/2;
++   const edgeFns=edge.map(e=>e.at);
++   type Solid={c:R.Collider;tag:{id:string;group:string};h:R.Vector;p:R.Vector;q:R.Rotation;
++     key:number;owner?:NonNullable<typeof mapped>};
++   const rows=new Map<number,Solid>();
++   for(const [handle,tag] of tags){
++     if(tag.group!=="steel"||!edge.some(e=>e.id===tag.id))continue;
++     const c=world.getCollider(handle);
++     if(!c?.isValid()||c.parent()||c.shapeType()!==R.ShapeType.Cuboid)return;
++     const h=c.halfExtents();
++     if(h.y!==Math.fround(.016)||h.z!==Math.fround(.0385))continue;
++     const p=c.translation(),q=c.rotation();
++     const local=new V(p.x,p.y,p.z).sub(start.p),s=local.dot(start.f),z=local.dot(start.right);
++     const i=Math.floor(s/width),hand=z>0?1:-1,key=2*i+Number(hand>0);
++     const axis=new T.Quaternion(q.x,q.y,q.z,q.w);
++     // The actual beam must match its nominal cell to 0.2 mm. The 6 mm
++     // end overlap is never used as support, even at a continuous join.
++     if(!(i>=0&&i<44&&!rows.has(key)&&edge[i<22?0:1].id===tag.id&&
++       Math.abs(s-(i+.5)*width)<.0002&&Math.abs(z-hand*sideM)<.0002&&
++       Math.abs(local.y-.19)<.0002&&Math.abs(h.x-(width+.006)/2)<.00001&&
++       Math.abs(axis.lengthSq()-1)<.000001&&axis.normalize().angleTo(start.q)<.00001&&
++       c.isEnabled()&&!c.isSensor()))return;
++     rows.set(key,{c,tag,h,p,q,key});
++   }
++   if(rows.size!==88)return;
++   // Install after the regular world has installed its ownership adapters.
++   // Forward every write, even a no-op. Ignore unrelated moving actors.
++   let live=true,armed=false;
++   const checks:(()=>boolean)[]=[];
++   function arm(){
++     armed=true;
++     type Adapter=Record<string,any>;
++     const slots:[Adapter,string[]][]=[[raw,["remove","coSetShape","coSetTranslation","coSetRotation",
++       "coSetEnabled","coSetSensor","coSetHalfExtents","coSetCollisionGroups","coSetContactSkin"]],
++       [tags,["set","delete","clear"]]];
++     for(const [o,names] of slots)for(const name of names){
++       const prior=o[name],d=Object.getOwnPropertyDescriptor(o,name);
++       if(typeof prior!=="function"||(d?!d.writable:!Object.isExtensible(o)))return live=false;
++       const wrap=function(this:Adapter,...a:any[]){
++         if(live&&(name==="clear"||tags.get(a[0])?.group==="steel"||name==="set"&&a[1]?.group==="steel"))live=false;
++         return prior.apply(this,a);
++       };
++       o[name]=wrap;checks.push(()=>o[name]===wrap);
++     }
++     return live;
++   }
++   const unchanged=(r:Solid)=>{
++     const {c,h,p,q,tag}=r;
++     if(set.get(c.handle)!==c||!c.isValid()||!c.isEnabled()||c.isSensor()||c.parent()||
++        c.shapeType()!==R.ShapeType.Cuboid||tags.get(c.handle)!==tag||tag.group!=="steel"||
++        tag.id!==edge[r.key<44?0:1].id)return false;
++     const a=c.translation(),b=c.rotation(),d=c.halfExtents();
++     return a.x===p.x&&a.y===p.y&&a.z===p.z&&b.x===q.x&&b.y===q.y&&b.z===q.z&&b.w===q.w&&
++       d.x===h.x&&d.y===h.y&&d.z===h.z;
++   };
++   return (a:number,b:number)=>{
++     const route=mapped;
++     // Only braking lookahead in this powered leg. The final movement
++     // sweep and the launch proof retain every original world ray.
++     if(!live||!route||!activeTo||b-a<.30||cart.view().arm!=="power"||
++       physical.travel.passenger!==v||site.contract.topology!==topology||site.lanes.common!==lane||
++       lane.lane!==base||lane.run!==run||base.edges!==edges||base.at!==atBase||
++       physical.head!==sourceHead||physical.physical!==tags||world.colliders!==set||set.raw!==raw||
++       physical.points.east!==east||physical.points.west!==west||east.stage!=="dock"||east.goal!==0||
++       run.gaugeM!==1.06||site.deck.lengthM!==10||base.lengthM!==edges[1].s1||
++       edge.some((e,i)=>edges[i]!==e||e.at!==edgeFns[i]||e.id!==run.id+".e"+i||
++         Math.abs(e.s0-i*8)>1e-7||Math.abs(e.s1-i*8-8)>1e-7||e.grade!==0||e.bankDeg!==0))return;
++     const forward=route.id==="platform/surface"&&current.zone==="platform"&&activeTo.zone==="surface"&&
++       coachRoute?.state==="moving"&&!coachRoute.tripped&&orientation===-1;
++     const empty=route.id==="surface/platform"&&current.zone==="surface"&&activeTo.zone==="platform"&&
++       !coachRoute&&orientation===1;
++     if(!forward&&!empty)return;
++     const sign=forward?1:-1;
++     const pivot=offsetS+(forward?route.start:route.endM),x0=8+sign*(a-pivot);
++     if(!(x0>8.10&&x0<10.90))return;
++     if((!armed&&!arm())||!checks.every(test=>test()))return;
++     const tick=physical.tick;
++     return (s:number,wheel:number,f:Pose,hand:number)=>{
++       const centre=8+sign*(s-pivot),x=8+sign*(wheel-pivot);
++       if(!live||tick!==physical.tick||route!==mapped||!(centre>8.10&&centre<10.90&&x>3.18&&x<12.82)||
++          f.bankRad!==0||Math.abs(f.tangent[1])>1e-10)return false;
++       const i=Math.floor(x/width),d=x-(i+.5)*width;
++       // Keep at least 32 mm to either cell boundary, more than the
++       // half tread plus placement uncertainty and overlap combined.
++       if(!(Math.abs(d)<width/2-.032))return false;
++       const r=rows.get(i*2+Number(sign*hand>0));
++       if(!r||f.edgeId!==r.tag.id||!unchanged(r)){live=false;return false;}
++       const projected=new V(...f.position).sub(start.p).addScaledVector(start.f,-x);
++       if(!(projected.lengthSq()<1e-10&&new V(...f.tangent).dot(start.f)*sign>.99999999))return false;
++       if(r.owner!==route){
++         // Commission every face against its original live world result.
++         // Always consume that result, including a rejection or a seam.
++         const hit=sourceHead(f,hand);
++         if(live&&hit&&!hit.bridged&&hit.name===r.tag.id&&hit.normalY>.99999&&hit.errorM<.0004)r.owner=route;
++         return {hit};
++       }
++       // The nominal tread lies inside this measured cuboid. Its top
++       // differs from .206 by <0.3 mm and the face tilt is <0.00001 rad.
++       return true;
++     };
++   };
++ }
++ const prove80=import.meta.env.VITE_WS_PRIVATE_P0_HEAD_80==="1"?straight80():undefined;
++
+  const probe:RailProbe=(a,b)=>{
++   const fixed=prove80?.(a,b);
+    const good=(s:number)=>{
+      if(!grant?.(s))return "unlocked";
+@@ -112,6 +229,8 @@
+        for(const axle of p.axles)for(const side of [-1,1]){
+           const wheelAt=s+(p.offset+axle)*orientation;
+-          const r=physical.head(at(wheelAt),side);
++          const pose=at(wheelAt),result=fixed?.(s,wheelAt,pose,side);
+           evidence.headChecks++;
++          if(result===true){evidence.analytical80=(evidence.analytical80??0)+1;continue;}
++          const r=result?result.hit:physical.head(pose,side);
+           if(!r||r.normalY<.92||r.errorM>.024)return "unsupported-wheel";
+        }
