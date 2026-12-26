@@ -1,0 +1,146 @@
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -82,3 +82,9 @@
+   const membership=new Set(owned),cellCount=registry.cells.size;
+-  const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53});
++  // Only the original 60 Hz position controller can use sparse player coverage.
++  const use58=useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"&&
++    import.meta.env.VITE_WS_PRIVATE_P0_FORGE_58==="1";
++  const capsule=use58&&player.numColliders()===1?player.collider(0):undefined;
++  let bounded=false,priorBounded=false,prior:{x:number;y:number;z:number;distance:number}|undefined;
++  const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53,
++    playerPath58:use58?()=>bounded:undefined});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+@@ -111,3 +117,3 @@
+   function begin(){
+-    tick++;stats.checks++;fault="";
++    tick++;stats.checks++;fault="";bounded=false;
+     for(const z of zones.values()){z.seen=0;z.min.fill(Infinity);z.max.fill(-Infinity)}
+@@ -118,2 +124,15 @@
+     m.visit=tick;const z=m.zone;z.seen++;
++    if(use58&&b===player){
++      // The host rejects a single player step >= 0.8 m. Check both the actual
++      // prior velocity and the full next segment, including snap and carry.
++      const d=Math.hypot(n.x-p.x,n.y-p.y,n.z-p.z);
++      if(!(d<.8&&speed<48))fault="out-of-domain-or-motion";
++      bounded=!!prior&&prior.x===p.x&&prior.y===p.y&&prior.z===p.z&&
++        dt===Math.fround(1/60)&&Math.abs(prior.distance-speed*dt)<.0001&&
++        m.type===R.RigidBodyType.KinematicPositionBased&&band.count===1&&band.radius<=1&&
++        !!capsule&&b.isEnabled()&&b.collider(0)===capsule&&capsule.isEnabled()&&!capsule.isSensor()&&
++        capsule.parent()===b&&capsule.shapeType()===R.ShapeType.Capsule&&
++        capsule.radius()===Math.fround(.30)&&capsule.halfHeight()===Math.fround(.56);
++      prior={x:n.x,y:n.y,z:n.z,distance:d};
++    }
+     const r=band.radius+12+speed*(3+dt);
+@@ -122,2 +141,3 @@
+     z.min[2]=Math.min(z.min[2],p.z-r,n.z-r);z.max[2]=Math.max(z.max[2],p.z+r,n.z+r);
++    return use58&&b===player&&bounded&&!fault;
+   }
+@@ -152,3 +172,3 @@
+     // or a prior high-speed approach could stay resident indefinitely.
+-    if(!fault&&last.length===expected.length&&rows.length===last.length&&rows.every((a,i)=>{
++    if(!fault&&bounded===priorBounded&&last.length===expected.length&&rows.length===last.length&&rows.every((a,i)=>{
+       const b=last[i];return a.id===expected[i].id&&a.role===expected[i].role&&
+@@ -164,2 +184,3 @@
+     if(plan.fallback){stats.fallbacks++;stats.reason=fault||plan.reason;return {...plan,reason:stats.reason}}
++    priorBounded=bounded;
+     last=rows.map(a=>({min:a.at.map((v,i)=>Math.min(v,a.next[i])-a.radiusM) as ForgeBounds["min"],
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -44,3 +44,3 @@
+ type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
+-type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number};
++type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
+ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
+@@ -54,3 +54,19 @@
+  const sort=(s:Set<number>)=>[...s].sort((a,b)=>ordinal.get(a)!-ordinal.get(b)!);
+- function collect(a:ForgeBounds,s:Set<number>){const ks=cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
++ // Intersect the *unchanged* swept box with the union of occupied 6 m
++ // cells. Each registered solid occurs in every cell its padded box touches.
++ // An empty key could never contribute a handle. End halos stay independent.
++ const bins=active&&policy.playerPath58&&cellM===6&&cells.size>0&&cells.size<=maxCells
++   ?Array.from(cells.keys(),key=>({key,xyz:key.split(",").map(Number)})):undefined;
++ const usable=bins?.every(({key,xyz})=>xyz.length===3&&xyz.every(Number.isSafeInteger)&&xyz.join(",")===key);
++ function playerKeys(b:ForgeBounds){
++  if(!bins||!usable||cells.size!==bins.length)return null;
++  const lo=b.min.map(v=>Math.floor(v/cellM)),hi=b.max.map(v=>Math.floor(v/cellM));
++  if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger))return null;
++  const keys:string[]=[];
++  for(const {key,xyz:[x,y,z]} of bins){
++   if(x>=lo[0]&&x<=hi[0]&&y>=lo[1]&&y<=hi[1]&&z>=lo[2]&&z<=hi[2])keys.push(key);
++  }
++  return keys;
++ }
++ function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
+  const haloHandles=pinHalos.map(a=>{const s=new Set<number>();if(!collect(a,s))throw Error("Guarded Forge pin halo");return [...s]});
+@@ -70,5 +86,10 @@
+   if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
+-  const add=(m:ForgeMotion)=>{
++  let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;
++  const add=(m:ForgeMotion,player=false)=>{
+    if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
+-   const b=box(m);if(!validBox(b)||(active&&domain&&!contains(domain,b))||!cellKeys(b,cellM))return false;
++   const b=box(m);if(!validBox(b)||(active&&domain&&!contains(domain,b)))return false;
++   if(player&&bins&&policy.playerPath58?.()){
++    const keys=playerKeys(b);if(!keys)return false;
++    playerCover={motion:m,keys};
++   }else if(!cellKeys(b,cellM))return false;
+    motions.push(m);return true;
+@@ -79,3 +100,4 @@
+    seen.add(a.id);
+-   if(!add({from:a.at,to:a.next,radiusM:a.radiusM}))return fallback("out-of-domain-or-motion");
++   const player=a.role==="player"&&a.id==="player"&&a.at===a.next&&!a.itinerary;
++   if(!add({from:a.at,to:a.next,radiusM:a.radiusM},player))return fallback("out-of-domain-or-motion");
+    let prev:RailVec=a.next;const itinerary:readonly ForgeMotion[]=a.itinerary??[];
+@@ -95,3 +117,4 @@
+   for(const m of motions){
+-   const b=box(m);if(!collect(b,selected))return fallback("cell-cover");
++   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;
++   if(!collect(b,selected,keys))return fallback("cell-cover");
+    for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -303,4 +303,4 @@
+       if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
+-      guard?.observe(b,bound,p,n,speed,dt);
+-      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
++      const player58=guard?.observe(b,bound,p,n,speed,dt);
++      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt,player58===true);
+       state.scans++;
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -17,2 +17,17 @@
+     x<=X && y<=Y && z<=Z && (X-x+1)*(Y-y+1)*(Z-z+1)<=4096;
++}
++// Only for a verified player. Recover the signed 12-bit cell coordinates
++// from the existing packed key. A tile absent from the map cannot wake a body.
++function playerTiles58(span:Span,tiles:ReadonlyMap<number,number[]>){
++  const [x,y,z,X,Y,Z]=span;
++  if(tiles.size>4096||!span.every(Number.isSafeInteger)||x>X||y>Y||z>Z||
++      !valid([x,y,z,x,y,z])||!valid([X,Y,Z,X,Y,Z]))return null;
++  const hits:number[]=[];
++  for(const k of tiles.keys()){
++    const xy=Math.floor((k+2048)/4096),c=k-xy*4096;
++    const a=Math.floor((xy+2048)/4096),b=xy-a*4096;
++    if(!Number.isSafeInteger(k)||!valid([a,b,c,a,b,c])||key(a,b,c)!==k)return null;
++    if(a>=x&&a<=X&&b>=y&&b<=Y&&c>=z&&c<=Z)hits.push(k);
++  }
++  return hits.sort((a,b)=>a-b);
+ }
+@@ -84,3 +99,3 @@
+     begin(){prepared=false;safe=true;},
+-    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number){
++    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+@@ -95,4 +110,9 @@
+       const now:Span=[a,b,c,A,B,C];
+-      if(!valid(now)){safe=false;return;}
+-      visit(now,wake);last.set(band,now);
++      if(valid(now)){visit(now,wake);last.set(band,now);}
++      else{
++        const hits=player58?playerTiles58(now,tiles):null;
++        if(!hits){safe=false;return;}
++        for(const k of hits)wake(k);
++        last.delete(band); // A later unverified step cannot reuse this exception.
++      }
+     },

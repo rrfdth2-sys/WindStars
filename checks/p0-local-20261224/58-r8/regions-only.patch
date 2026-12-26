@@ -1,0 +1,52 @@
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -141,2 +141,3 @@
+     z.min[2]=Math.min(z.min[2],p.z-r,n.z-r);z.max[2]=Math.max(z.max[2],p.z+r,n.z+r);
++    return use58&&b===player&&bounded&&!fault;
+   }
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -303,4 +303,4 @@
+       if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
+-      guard?.observe(b,bound,p,n,speed,dt);
+-      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
++      const player58=guard?.observe(b,bound,p,n,speed,dt);
++      regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt,player58===true);
+       state.scans++;
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -17,2 +17,17 @@
+     x<=X && y<=Y && z<=Z && (X-x+1)*(Y-y+1)*(Z-z+1)<=4096;
++}
++// Only for a verified player. Recover the signed 12-bit cell coordinates
++// from the existing packed key. A tile absent from the map cannot wake a body.
++function playerTiles58(span:Span,tiles:ReadonlyMap<number,number[]>){
++  const [x,y,z,X,Y,Z]=span;
++  if(tiles.size>4096||!span.every(Number.isSafeInteger)||x>X||y>Y||z>Z||
++      !valid([x,y,z,x,y,z])||!valid([X,Y,Z,X,Y,Z]))return null;
++  const hits:number[]=[];
++  for(const k of tiles.keys()){
++    const xy=Math.floor((k+2048)/4096),c=k-xy*4096;
++    const a=Math.floor((xy+2048)/4096),b=xy-a*4096;
++    if(!Number.isSafeInteger(k)||!valid([a,b,c,a,b,c])||key(a,b,c)!==k)return null;
++    if(a>=x&&a<=X&&b>=y&&b<=Y&&c>=z&&c<=Z)hits.push(k);
++  }
++  return hits.sort((a,b)=>a-b);
+ }
+@@ -84,3 +99,3 @@
+     begin(){prepared=false;safe=true;},
+-    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number){
++    sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+@@ -95,4 +110,9 @@
+       const now:Span=[a,b,c,A,B,C];
+-      if(!valid(now)){safe=false;return;}
+-      visit(now,wake);last.set(band,now);
++      if(valid(now)){visit(now,wake);last.set(band,now);}
++      else{
++        const hits=player58?playerTiles58(now,tiles):null;
++        if(!hits){safe=false;return;}
++        for(const k of hits)wake(k);
++        last.delete(band); // A later unverified step cannot reuse this exception.
++      }
+     },
