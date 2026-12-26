@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 12:59 M02-48 完整 R8 正常大世界入口及原客车往返（北京时间）
+
+- [3e5097f](https://github.com/rrfdth2-sys/WindStars/commit/3e5097fc8f43ddb9e1676ced600eff539823afa1)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3e5097fc8f43ddb9e1676ced600eff539823afa1/checks/m02/local-m02-train-ux-20261224/48-r8/README.zh-CN.md) blob `fb2ede8a3e3e05a9395ef84b8e0dc8aee08e3983`，四提交32文件证据回读。完整R8原生正常草地空档7289步（真实飞行与原坡道14.378m）及站外普通V2 5037步（步行14.283m）分别到站，原两节编组载客18.73929m×2=37.47858m，含空车召回56.21787m，离站返回主世界。真实Web连续乘降采2550步，落座观景、起身40步漂移约8微米、踏板被占正确拒绝，再走开收板及重登同车；实际普通站外重载偏差0.000621m、八合成旧键四次值一致、数据未改原档。原R8正常入口、SW适配、空档出生/V2复制无需47演示localhost或试验场。C03联合960×540及640×360六面板状态18受信按下仅召车紧停2点击；默认角色9控件25,596/25,596可触，22条选择器隔离客车类；联合仅空车紧停，开门/落座未重跑。完整R8载客双向仅原生，Android/Windows/FPS NOT RUN。
+- 保留 HOLD：合法首次飞行 `out-of-domain-or-motion`、客车开门 `dock55-owner` 分别使活动106→7784，未放宽保护；P0-57已接真实第二节车体/地板/墙/顶/座椅/踏板核验需求，与原矿车闭舱凭证区分。银岭坡道一次误攀（距中心约4.805m、1步、竖速3.28m/s）；S14 0.2s意图候选偏外40步离地→0，中心仍2步离地。浏览器 Space 松开产生无pointer vista点击，需区分真正键盘激活和角色控制。M02-49独立小范围收口这两点，交P0-57唯一合流owner，不重复48已有长流程。原 A/原 G/B25、主干、PR、正式地图、Android/签发、所有挡架、原档不变，新轨0m；封闭 Forge 无公共路权，无APK。
+
 ## 2026-12-26 · 12:57 C03 精简合流源码移交（北京时间）
 
 - [a6d9b67](https://github.com/rrfdth2-sys/WindStars/commit/a6d9b67274b53a4d51b7aee5cf97edc41df17426)，[使用及回退](https://github.com/rrfdth2-sys/WindStars/blob/a6d9b67274b53a4d51b7aee5cf97edc41df17426/checks/cloud-c03-owner-20261226/README.md) blob `60bc63c455dc13041064bf33dd994454c26ec368`，7 文件远端逐字节回读。28,410B `overlay.patch` 及 `control.mjs`/manifest/receipt，M02-48 客车+56 query（或已有触控客车）去重 input-ownership，复用22条客车 CSS class 隔离；不覆盖原大世界 main.ts/轨道/存档/联锁和 Service Worker。六种起点正反、11 份差分顺序重放、10 冲突拒绝及严格 TypeScript 均通过；joint/jointTouch 285 src SHA-256 `46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907`，845全源码 `71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8`。真实源码合流，非生产Web/原生实玩/Android通过。已交唯一 P0-57 综合构建 owner，禁止重叠手动拼装，优先真实同版入口验证。保所有既有 HOLD、冻结范围、双挡架与0新轨。本 C03 精简阶段收工，P0/M02/M03仍运行；云盘空间不足，并非额度已耗完。
