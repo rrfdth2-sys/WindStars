@@ -1,12 +1,12 @@
 {
   "scope": "Fixed-step paired controls with original Silver or Tide service in R20. Rendering and the three-service owner are measured separately.",
-  "source": "de71eca2b118f8ba6c9e8fd63e96b4c56349b8d41d913443d63533ec1c9d2dcd",
-  "host": "45673ca187643688d36c96b6e92beaf0cff5291113a79167bbc352ecd67e7093",
+  "source": "da3c7ef62c6c2e1e32b909a64028cb8ae6a5e7cb5da898b74c67c6204caba735",
+  "host": "558aae0327fa9d52e9b8961572da2545ff416cfe437f8a79e866ee759357fdea",
   "checks": "ON_OFF_EQUAL",
   "pairs": {
     "silver": {
-      "off": "640b4e07caa32ebd794d17ec2fc4fa4d56debfff8e881cd773cc8a1875129197",
-      "on": "81cabab91c523fcfe292b2f86e71a41823adf59de95bd9609d5b9122e8b2f00f",
+      "off": "ef4c08f883770744a96836afda5a2a1cb12a7a144054a26bd71941b5d20af9e7",
+      "on": "96c8a14ccd7146b63c25dc6a1b1dff447d86254b02184a6c384cfe85141daa96",
       "compared": [
         "pin",
         "source",
@@ -22,6 +22,8 @@
         "start",
         "end",
         "reseated",
+        "init",
+        "pavilion",
         "body",
         "post",
         "railSource",
@@ -39,11 +41,11 @@
         "trace",
         "sample"
       ],
-      "trace": "a722b66e25b18c67f77a973f7428f77bfcad94dcab9ce541aea90fe4dbcbd46f",
-      "controls": "b2f980d25aa5e3af2ac5f129fcbff31be6d9bce0597ef8926e0c111767978821",
-      "steps": 4027,
-      "metres": 211.13160270793256,
-      "deltaM": 0.0244351509395605,
+      "trace": "1a7748c78a28d1f6cbe409d02559bed8d7737f6c45a49ea8688dd1d2dbff4853",
+      "controls": "e5aa269db8b0d3a02cf7045a815da1f51bb69899de97ddf370c7226b32f7671b",
+      "steps": 4204,
+      "metres": 219.0810483005102,
+      "deltaM": 0.02644513917707658,
       "station": "m02.silver-foothills.foot",
       "cart": "-37.94703,5.48050,-68.10771",
       "seat": [
@@ -61,16 +63,93 @@
       ],
       "blockers": 1045,
       "atStation": [
-        267,
-        1
+        784,
+        25
       ],
-      "standing": 58,
-      "groundedSteps": 4027,
+      "standing": 62,
+      "groundedSteps": 4204,
       "air": 0,
-      "parkedGap": 1.0241284825198815,
+      "parkedGap": 1.0242568112645833,
       "signPostGap": 0.14348070369459248,
-      "sweepGap": 0.5028529994326065,
+      "sweepGap": 0.5031562672586884,
       "observedMinBelow080": 175,
+      "pavilion": [
+        {
+          "center": [
+            -34,
+            10.964103698730469,
+            -81
+          ],
+          "rotation": [
+            0,
+            0.6889214515686035,
+            0,
+            0.724835991859436
+          ],
+          "half": [
+            2.869999885559082,
+            3.382499933242798,
+            2.869999885559082
+          ],
+          "min": 1.9791600953020048,
+          "index": 3516,
+          "xyz": [
+            -37.448062896728516,
+            11.101562156677247,
+            -86.17195892333984
+          ]
+        },
+        {
+          "center": [
+            -34,
+            14.941102981567383,
+            -81
+          ],
+          "rotation": [
+            0,
+            0.6889214515686035,
+            0,
+            0.724835991859436
+          ],
+          "half": [
+            3.2799999713897705,
+            0.19679999351501465,
+            3.2799999713897705
+          ],
+          "min": 1.448902924260795,
+          "index": 3520,
+          "xyz": [
+            -37.6338996887207,
+            11.171540870666504,
+            -86.11065673828125
+          ]
+        },
+        {
+          "center": [
+            -34,
+            15.662703514099121,
+            -81
+          ],
+          "rotation": [
+            0,
+            0.6889214515686035,
+            0,
+            0.724835991859436
+          ],
+          "half": [
+            1.6399999856948853,
+            0.5329999923706055,
+            1.6399999856948853
+          ],
+          "min": 3.559510988843167,
+          "index": 3452,
+          "xyz": [
+            -35.00801467895508,
+            10.025839462280274,
+            -86.557861328125
+          ]
+        }
+      ],
       "lod": [
         [
           0,
@@ -81,67 +160,67 @@
           "0,-1"
         ],
         [
-          646,
+          718,
           "1,-1"
         ],
         [
-          912,
+          994,
           "-1,-1"
         ],
         [
-          1428,
+          1511,
           "-1,1"
         ],
         [
-          1658,
+          1741,
           "-1,0"
         ],
         [
-          2369,
+          2454,
           "-1,1"
         ],
         [
-          2636,
+          2720,
           "-1,-1"
         ],
         [
-          3168,
+          3253,
           "1,-1"
         ],
         [
-          3430,
+          3561,
           "0,-1"
         ],
         [
-          3949,
+          4126,
           "1,-1"
         ]
       ],
       "nearest": [
         {
-          "tick": 3728,
+          "tick": 333,
           "xyz": [
-            -50.299625396728516,
-            9.809483184814454,
-            -74.12065124511719
+            -50.28196716308594,
+            9.80600799560547,
+            -74.11956024169922
           ],
-          "xzToBoxAfterRadius": 1.98066063743049
+          "xzToBoxAfterRadius": 1.9882534439493296
         },
         {
-          "tick": 1956,
+          "tick": 2150,
           "xyz": [
-            29.958669662475586,
-            4.005289688110351,
-            -80.32041931152344
+            29.94068145751953,
+            4.004883422851562,
+            -80.32274627685547
           ],
-          "xzToBoxAfterRadius": 3.1626352736031538
+          "xzToBoxAfterRadius": 3.1617301236111097
         }
       ],
-      "outboundM": 105.5386012824076
+      "outboundM": 109.53797052682357
     },
     "tide": {
-      "off": "5bc43c34c4afd2990839de3e9cae3d3046d866f4b51b63a7841421323ba6d394",
-      "on": "942afd9dd6e368ac1327604be0e8d80e07464dd02c66fc69f9e8377f59c9e885",
+      "off": "e1f753827e62ea95c87b33a0f16b98f5d2671218f48b55b6d0de50a00501a1e5",
+      "on": "95d47ab067ad641a23c923ebd31b5bdba33de19aca7437f7818c8d263f94875a",
       "compared": [
         "pin",
         "source",
@@ -157,6 +236,8 @@
         "start",
         "end",
         "reseated",
+        "init",
+        "pavilion",
         "body",
         "post",
         "railSource",
@@ -196,8 +277,8 @@
       ],
       "blockers": 1045,
       "atStation": [
-        1028,
-        332
+        1545,
+        356
       ],
       "standing": 7,
       "groundedSteps": 411,

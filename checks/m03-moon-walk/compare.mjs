@@ -32,7 +32,7 @@ for(const name of ['silver','tide']){
   const a=checked(name+'-off'),b=checked(name+'-on'),u=a.r,r=b.r;
   assert.equal(u.mode,'off');assert.equal(r.mode,'on');assert.equal(r.owner,name);
   const compared=['pin','source','which','owner','service','station','fixture','step','roster','blockers',
-    'boot','start','end','reseated','body','post','railSource','walk','stops','regions','air','faults',
+    'boot','start','end','reseated','init','pavilion','body','post','railSource','walk','stops','regions','air','faults',
     'maxAbsFloorGapM','minimumOverheadM','maxSideErrorM','snaps','ticks','controls','trace','sample'];
   for(const k of compared)assert.deepEqual(u[k],r[k],k);
   assert.deepEqual(a.rows,b.rows);assert(!u.births.length&&!u.markers.length&&!u.lod.length);
@@ -42,6 +42,8 @@ for(const name of ['silver','tide']){
     groundedSteps:r.ticks-r.air.length,air:r.air.length,parkedGap:r.walk.parked.value,signPostGap:r.walk.signPost.value,
     sweepGap:r.walk.rail.nearest.gap,observedMinBelow080:r.walk.rail.countBelow080};
   if(name==='silver'){
+    assert.equal(r.pavilion.length,3);assert(r.pavilion.every(b=>b.min>1.2));
+    record.pavilion=r.pavilion;
     assert(r.walk.metres>200&&r.stops.every(q=>q.ground)&&!r.air.length);
     assert.deepEqual(r.markers.map(q=>q.slice(0,2)),[['silver','out'],['moon','out'],['moon','return'],['silver','return']]);
     assert.deepEqual(r.births.map(q=>q.i),[0,1]);
@@ -75,7 +77,7 @@ assert.equal(createHash('sha1').update('blob '+old.length+'\0').update(old).dige
 const prior=JSON.parse(old),crest=prior.ungroundedStops[0];
 assert.equal(crest.tick,1311);assert(!crest.grounded);
 const result={scope:'Fixed-step paired controls with original Silver or Tide service in R20. Rendering and the three-service owner are measured separately.',
-  source:sha(read(new URL('native.mjs',f))),host:sha(read('source/tests/m03-moon-r20.mjs')),checks:'ON_OFF_EQUAL',pairs,
+  source:sha(read(new URL('native.mjs',f))),host:sha(read('source/tests/m03-moon-world.mjs')),checks:'ON_OFF_EQUAL',pairs,
   legacy:{commit:'ed6d0d64f1f836306b3d1416c8b87abd80264b10',source:'checks/m03-rail-vein/walk-gates.json',
     s12SideM:prior.metric.minRailM,crestSample:crest.tick,grounded:crest.grounded,footM:crest.xyz[1]-crest.floorY,decision:'HOLD'},
   gates:{silver080:pairs.silver.sweepGap>=.8?'MEETS':'HOLD',s12_080:pairs.tide.sweepGap>=.8?'MEETS':'HOLD',

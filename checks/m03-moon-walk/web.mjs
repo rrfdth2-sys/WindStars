@@ -6,7 +6,7 @@ import {join,resolve,extname} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {observe} from './observer.mjs';
-import {plan,route,sign,arc,silver,tide} from './route.mjs';
+import {sections,pace,guidePath,sign,arc,silver,tide} from './route.mjs';
 const [mode,folder,out]=process.argv.slice(2),underground=mode==='tide';
 assert(['tide','silver'].includes(mode)&&/^private\/[a-z0-9-]+$/.test(out)&&/^private\/[a-z0-9-]+\/on$/.test(folder));
 const exe=process.env.M03_BROWSER;assert(exe);mkdirSync(out,{recursive:false});
@@ -41,7 +41,8 @@ const original={[SLOT]:JSON.stringify(fixture),[OLD]:JSON.stringify({open:[0,1],
 for(const key of ['windstars.u01-g-copy-v2.','windstars.u01-g-ridge-tide-shaft-copy-v2.','windstars.u01-g-jade-mirror-copy-v2.'])
   original[key+SLOT]=JSON.stringify({...seed,visits:[mode,key]});
 const slot='windstars.u01-g-m02-unified-copy-v2.'+SLOT;
-const report={status:'HOLD',release:'HOLD',observeSettling:process.env.M03_OBSERVE_SETTLE==='1',stopHolds:[],mode,entry:origin+'/index.html',build:web.result,initial:fixture.position,originXYZ:base,platformXYZ:berth.platform.center,quality:0,
+const scripts=Object.fromEntries(['web.mjs','route.mjs','observer.mjs'].map(name=>[name,sha(read(new URL(name,import.meta.url)))]));
+const report={scripts,status:'HOLD',release:'HOLD',observeSettling:process.env.M03_OBSERVE_SETTLE==='1',stopHolds:[],mode,entry:origin+'/index.html',build:web.result,initial:fixture.position,originXYZ:base,platformXYZ:berth.platform.center,quality:0,
   scope:'Local R20 unified Web production bundle, fresh Playwright context, simulated mobile viewport and browser-generated touch. No Android, user saves, driving, P0 or dispatch changes.',
   errors:[],logs:[],screens:{},checkpoints:[],legacy:[],visited:[]};
 const flush=()=>write(join(out,'record.json'),JSON.stringify(report,null,2)+'\n');
@@ -175,30 +176,10 @@ try{
     // Move continuously around the original bend between observations. Only
     // the real on-screen stick is driven. All coordinates are feedback from
     // the live canvas. No time, avatar, gamepad, camera or physics overrides.
-    function guidePath(origin,goals){
-      const pts=[[origin[0],origin[2]],...goals.map(q=>q.slice(1))],segments=[];
-      let sum=0;
-      for(const [i,[x,z]]of pts.slice(1).entries()){
-        const [a,b]=pts[i],u=x-a,v=z-b,len=Math.hypot(u,v);
-        assert(len>0);segments.push({a,b,u,v,len,at:sum});sum+=len;
-      }
-      return p=>{
-        let drift=Infinity,pos=0;
-        for(const {a,b,u,v,len,at}of segments){
-          const t=Math.max(0,Math.min(1,((p[0]-a)*u+(p[2]-b)*v)/(len*len)));
-          const cross=Math.hypot(p[0]-a-u*t,p[2]-b-v*t);
-          if(cross<drift){drift=cross;pos=at+len*t;}
-        }
-        const look=Math.min(sum,pos+(drift>.65?.65:1.95));
-        const segment=segments.find(q=>q.at+q.len>=look)??segments.at(-1);
-        const f=(look-segment.at)/segment.len;
-        return {x:segment.a+segment.u*f,z:segment.b+segment.v*f,drift,pos};
-      };
-    }
     async function walk([label,x,z],tol=.23,attempt=0,guide=[]){
       let s=await state(),pressed=false,lastMove=null,tries=0;
       const t=Date.now(),steer=guide.length>1?guidePath(s.p,guide):null;id++;
-      let best=-1,stalled=0;
+      let best=-1,stalled=0,sinceProgress=0;
       try{for(;;){
         assert(s.capsule&&!s.swim&&s.p&&s.authorized===false&&s.held&&s.grant===false&&s.shaft);
         const remaining=Math.hypot(x-s.p[0],z-s.p[2]);
@@ -206,10 +187,11 @@ try{
         const aim=steer?steer(s.p):{x,z,drift:0,pos:0};
         const dx=aim.x-s.p[0],dz=aim.z-s.p[2],l=Math.hypot(dx,dz);
         if(steer){
-          if(aim.pos>best+.06){best=aim.pos;stalled=0;}else stalled++;
+          if(aim.pos>best+.06){best=aim.pos;stalled=0;sinceProgress=0;}else{stalled++;sinceProgress++;}
+          if(sinceProgress>20)throw Error('no progress toward '+label+' '+JSON.stringify(compact(s)));
         }
         if(!l||Date.now()-t>(steer?3600000:1800000)||++tries>(steer?550:320))throw Error('stuck at '+label+' '+JSON.stringify(compact(s)));
-        const a=yaw(s),speed=Math.max(tol<.05?.013:.03,Math.min(steer?(aim.drift>.65?.51:.85):.975,l*(tol<.05?.55:.68)));
+        const a=yaw(s),speed=pace(tol,steer,aim,l,s.p[0]);
         const radius=(.12+.88*(Math.sqrt(.74**2+4*.26*speed)-.74)/.52)*.355*b.width;
         const pt={x:cx+(dx*Math.cos(a)+dz*Math.sin(a))*radius/l,y:cy+(dz*Math.cos(a)-dx*Math.sin(a))*radius/l,id};
         if(!pressed){await send('touchStart',[pt]);pressed=true;lastMove=pt;}
@@ -250,30 +232,27 @@ try{
       await look(-2.78,.33);await snap('return-side');await contactStrip();
     }else{
       const dist=(x,z)=>Math.hypot(x,z*1.06)+4*Math.sin(x*.08)+3*Math.cos(z*.12);
-      const goals=plan(dist);
-      let back=false,guide=[];
-      for(const goal of route(goals)){
+      for(const {goal,guide,tolerance,back}of sections(dist)){
         const [name]=goal;
-        if(name.startsWith('ring')){
-          guide.push(goal);
-          if(!(back?['ring-40','ring-44']:['ring-32','ring0','ring28']).includes(name))continue;
-        }
-        const tolerance=['foot','ramp','turn','nose'].includes(name)?.105:['moon','silver'].includes(name)?.145:.22;
-        const q=await walk(goal,tolerance,0,guide);guide=[];
+        const q=await walk(goal,tolerance,0,guide);
         if(['silver','moon'].includes(name))assert(!q.owner&&!q.board&&q.phase==='walk');
+        if(name==='turn'&&!back){await look(-.86,.04);await snap('rise');}
         if(name==='silver'&&!back){
-          assert.equal(q.a,'VISUAL_ONLY');await look(.015,-.06);await zoom(205);
+          assert.equal(q.a,'VISUAL_ONLY');await snap('trailhead-arrival');await look(.015,-.06);await zoom(205);
           await snap('silver',name);await ui('silver');await zoom(-205);await look(1.00,.165);
         }
+        if(name==='ring-38'&&!back){await look(2.16,.115);await snap('pavilion');await trace();await look(1.5,.15);}
         if(name==='ring-32'&&!back){await look(1.24,.17);await snap('ridge');}
-        if(name==='ring0'&&!back){await look(1.84,.16);await snap('pines');}
+        if(name==='ring0'&&!back){await look(1.84,.16);await snap('pines');await trace();}
+        if(name==='ring28'&&!back)await snap('lake-arrival');
+        if(name==='ring-32'&&back)await snap('westward');
         if(name==='moon'&&!back){
           assert.equal(q.b,'VISUAL_ONLY');await look(3.02,.19);await zoom(205);
           await snap('moon',name);await ui('moon');
         }
-        if(name==='overlook'){await look(-2.52,.165);await snap('overlook','moon');await zoom(-205);back=true;await look(-1.38,.15);}
+        if(name==='overlook'){await look(-1.87,.155);await snap('overlook','moon');await zoom(-205);await look(-1.38,.15);}
         if(name==='ring-40'&&back){await look(-2.16,.16);await snap('return-approach');}
-        if(name==='silver'&&back){await look(-.06,-.05);await snap('silver-return','silver');await look(2.48,.2);}
+        if(name==='silver'&&back){await look(.215,-.05);await snap('silver-return','silver');await look(2.48,.2);}
       }
     }
     const returned=await walk(['station',left.p[0],left.p[2]],.135);

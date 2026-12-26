@@ -1,10 +1,11 @@
 // Run from an isolated, prepared R20 source tree. See REPRODUCE.md.
-import {m,T,V,R,open,sha,pin} from '../../source/tests/m03-moon-r20.mjs';
+import {m,T,V,R,open,sha,pin} from '../../source/tests/m03-moon-world.mjs';
+import {recover} from './fixed-commands.mjs';
 import {plan,route,silver,tide,sign,arc} from './route.mjs';
 import {corridor,parkedGap,railSource,summarise,horizontal} from './measure.mjs';
 import {readFileSync as read,writeFileSync as write} from 'node:fs';
 import assert from 'node:assert/strict';
-const [which,mode,out]=process.argv.slice(2),owner=process.env.M03_OWNER;
+const [which,mode,out,replayDir]=process.argv.slice(2),owner=process.env.M03_OWNER;
 const under=which==='tide',joint=owner==='joint',enabled=mode==='on';
 assert(['silver','tide'].includes(which)&&['off','on'].includes(mode)&&(joint||which===owner));
 assert(/^\.\.\/private\/[a-z0-9-]+\.json$/.test(out));
@@ -52,7 +53,7 @@ try{
     assert.equal(prev.active,service);assert.equal(prev.station,home.id);
     if(boarding)assert(prev.canBoard);
     click(key);let n=0;
-    while(rail.busy()&&!rail.mounted()){assert(++n<120);assert(rail.tick(step))}
+    while(rail.busy()&&!rail.mounted()){assert(++n<120);assert(rail.tick(step));world.tick(p)}
     const end=snapshot(key+'-end');end.ticks=n;
     assert.equal(end.active,service);assert.equal(end.station,home.id);assert.equal(end.rev,rev);
     assert.equal(rail.mounted(),boarding);assert.equal(end.capsule,!boarding);assert.equal(end.phase,boarding?'ride':'walk');
@@ -74,8 +75,12 @@ try{
     const a=sign.getWorldPosition(new V());
     post=[[a.x-.07,a.y,a.z-.07],[a.x+.07,a.y+1.2,a.z+.07]];
   }
-  game.warp(...fixture,0);game.warp=()=>{throw Error('second spawn')};
-  for(let i=0;i<24;i++){assert(!rail.tick(step));game.tick(zero,false,false,0)}
+  const saved=world.locate(new V(...fixture).add(new V(0,.015,0)),0);
+  const restored=world.restore(saved);
+  assert(restored&&restored.distanceTo(new V(...fixture))<.08,'original platform restore');
+  const init={saved,restored:restored.toArray(),fixedBeforeRail:f.fixed,coreRegions:world.origins.size};
+  game.warp(...restored.toArray(),0);game.warp=()=>{throw Error('second spawn')};
+  for(let i=0;i<24;i++){assert(!rail.tick(step));game.tick(zero,false,false,0);world.tick(p)}
   const at=snapshot('start');assert(at.ground&&at.canBoard);identify(at.cart);
   const first=operate('board',1),left=operate('exit',2),start=census();
   console.log('alight',left.xyz,left.cart,Date.now()-t);
@@ -97,7 +102,7 @@ try{
   }
   function tick(input){
     const old=p.clone(),i=raw.length;inputs.push(input.toArray());
-    assert(!rail.tick(step));game.tick(input,false,false,0);
+    assert(!rail.tick(step));game.tick(input,false,false,0);world.tick(p);
     const xyz=p.toArray(),delta=p.distanceTo(old),floor=ray(down,.35,2),roof=ray(up,.30,12);
     const gap=floor?floor.timeOfImpact-.35:999,head=roof?roof.timeOfImpact+.30+gap:999;
     longestGap=Math.max(longestGap,Math.abs(gap));minHead=Math.min(minHead,head);
@@ -112,13 +117,20 @@ try{
   }
   const pair=under?[['side',-90.70,-198.115],['along',-91.54,-198.115],['nose',-91.74,-198.24],
     ['ramp',-93.75,-198.24],['crest',-91.75,-198.24],['return-side',-90.43,-198.115]]:route(plan(m.dist));
-  for(const [label,x,z]of [...pair,['station',fixture[0],fixture[2]]]){
+  const goals=[...pair,['station',fixture[0],fixture[2]]];
+  if(replayDir)assert(owner==='silver'&&!under);
+  const recorded=replayDir?recover(replayDir,goals,V):null;
+  for(const [label,x,z]of goals){
     let n=0,stopped=false;leg=label;
     const side=under&&['side','along','return-side'].includes(label),tol=side?.003:.055;
     while(Math.hypot(p.x-x,p.z-z)>tol||!stopped){
       if(++n>450)throw Error('stuck '+label+' '+p.toArray());
       const l=Math.hypot(x-p.x,z-p.z);
-      tick(l<tol?zero:dir.set(x-p.x,0,z-p.z).normalize().multiplyScalar(side?Math.max(.025,Math.min(.48,l*3.7)):l<.3?.45:.78));
+      if(recorded){
+        const input=recorded.input[raw.length];
+        assert(input&&input.length===3);
+        tick(dir.fromArray(input));
+      }else tick(l<tol?zero:dir.set(x-p.x,0,z-p.z).normalize().multiplyScalar(side?Math.max(.025,Math.min(.48,l*3.7)):l<.3?.45:.78));
       if(l<tol)stopped=true;
     }
     if(under)for(let i=0;i<16;i++)tick(zero);
@@ -140,19 +152,28 @@ try{
   assert.deepEqual(first.xyz,last.xyz);assert.deepEqual(start,end);assert.deepEqual(start,reseated);assert.equal(ready(),true);
   function ready(){return returned.canBoard&&returned.station===home.id&&last.cart===first.cart&&last.s===first.s}
   const points=[left.xyz,...raw.map(q=>q[0])],walk=summarise(points,radius,sweep,track,body,post);
-  const data={scope:'R20 native host. One synthetic platform spawn, real scenery geometry and streamed colliders, stand-in rig, no rendering, no dispatch.',
+  const pavilion=under?undefined:f.corners.map(c=>{
+    const gaps=points.map(pt=>parkedGap(pt,c,radius)),min=Math.min(...gaps),index=gaps.indexOf(min);
+    return {...c,min,index,xyz:points[index]};
+  });
+  const data={scope:'Original R20 valley with pavilion assets and all three contact boxes, WorldCore with empty add-on list, original streaming scenery, one synthetic platform restoration, stand-in rig, no rendering or dispatch.',
+    init,pavilion,
     owner,which,mode,pin,service,station:home.id,fixture,source:sha(read('src/main.ts')),step,roster:initial,interlocks,
     blockers:m.blockers.length,boot,start,end,reseated,body,post,sameCollider:true,railSource,walk,stops,regions,air,faults,
     maxAbsFloorGapM:longestGap,minimumOverheadM:minHead===999?null:minHead,maxSideErrorM:under?maxSide:null,
     snaps,markers,births,lod,ticks:raw.length,controls:sha(JSON.stringify(inputs)),trace:sha(JSON.stringify(raw)),
     sample:points.filter((p,i)=>i%80===0||i===points.length-1)};
+  if(recorded){
+    assert.equal(raw.length,recorded.input.length);
+    assert.equal(data.controls,recorded.info.digest);data.replay=recorded.info;
+  }
   write(out,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
   write(out.replace(/\.json$/,'.trace'),JSON.stringify(raw)+'\n',{flag:'wx'});
   console.log('complete',JSON.stringify({steps:data.ticks,metres:walk.metres,delta:walk.deltaM,rail:walk.rail.nearest.gap,
     parked:walk.parked.value,signPost:walk.signPost.value,air:air.length,faults:faults.length,trace:data.trace,elapsed:Date.now()-t}));
   assert(!faults.length&&walk.rail.nearest.gap>0&&walk.parked.value>0&&walk.signPost.value>0);
   assert(walk.deltaM<.18&&stops.every(s=>s.stand));
-  if(!under)assert(!air.length&&stops.every(s=>s.ground)&&walk.metres>200);
+  if(!under)assert(!air.length&&stops.every(s=>s.ground)&&walk.metres>200&&pavilion.every(c=>c.min>1.2));
   if(under)assert(maxSide<=.01);
   assert.equal(births.length,enabled&&!under?2:0);
 }finally{phys.world.free()}

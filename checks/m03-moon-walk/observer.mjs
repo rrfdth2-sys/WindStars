@@ -37,9 +37,13 @@ export function observe({origin,original,sign,arc,contactStrip}) {
       const d=r.domElement.dataset;
       if(!d.m02DualTrains)return;
       current={r,s,c};frames++;
+      const asset=name=>JSON.parse(d[name]??'null'),jade=asset('m02JadeMirror'),
+        shaft=asset('m02TideShaft'),yard=asset('m02UnifiedYard'),forge=asset('m02RecoveredForge');
       track.push([frames,performance.now(),d.m02Player,d.m02Feet==='true',d.m02AvatarCollider==='true',
         d.m02DualActive,d.m02RidePhase,d.m02RideRevision,d.m03SilverTrailheadLod,d.m03MirrorNorthLod,
-        d.m02DualTrains,r.info.render.calls,r.info.render.triangles]);
+        d.m02DualTrains,r.info.render.calls,r.info.render.triangles,
+        d.m02CanBoard==='true',[jade?.held,jade?.authorized,shaft?.noPublicRouting,yard?.routeGrant,
+          forge?.regions,forge?.endBuffers,forge?.routable,forge?.owners]]);
       supportFrame(r,c,d);
     };
   });

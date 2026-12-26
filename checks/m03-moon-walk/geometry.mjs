@@ -3,8 +3,8 @@ import {readFileSync as read,writeFileSync as write} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {clearance,other,railSource} from '../m03-rail-vein/clearance.mjs';
-import {sign,arc} from './route.mjs';
-import {horizontal} from './measure.mjs';
+import {sign,arc,paintedPlan,plan} from './route.mjs';
+import {horizontal,parkedGap} from './measure.mjs';
 const [run,output]=process.argv.slice(2);
 assert([run,output].every(n=>/^private\/[a-z0-9-]+\.json$/.test(n)));
 const points=JSON.parse(read(run)),rows=JSON.parse(read(run.replace(/\.json$/,'.trace')));
@@ -13,9 +13,28 @@ assert(points.which==='silver'&&points.mode==='on');
 const path=[points.snaps.find(q=>q.k==='exit-end').xyz,...rows.map(q=>q[0])],radius=points.walk.rail.radius;
 assert(process.env.M03_OWNER==='silver');
 process.chdir('source');
-const {m,T,V,open,sha}=await import('../../source/tests/m03-moon-r20.mjs');
+const {m,T,V,R,open,sha}=await import('../../source/tests/m03-moon-world.mjs');
 const f=await open(),{scene,phys,canvas,d}=f;
 try{
+  // Use real pavilion and terrain contacts to test the path, before any
+  // marker is attached. The old painted centreline is not a walkability map.
+  const groundProbe=([label,x,z])=>{
+    const y=m.height(x,z);
+    phys.stream(new V(x,y,z));
+    const tile=phys.chunks.get(Math.floor(x/32)+','+Math.floor(z/32))?.[0];
+    assert(tile);
+    const hit=phys.world.castRayAndGetNormal(new R.Ray({x,y:y+1,z},{x:0,y:-1,z:0}),2,true,
+      R.QueryFilterFlags.EXCLUDE_SENSORS,undefined,phys.capsule,undefined,c=>c.handle===tile.handle);
+    assert(hit);
+    const p=new V(x,y+1-hit.timeOfImpact+.015,z),xyz=p.toArray();
+    return {label,xyz,stand:phys.canStand(p),horizontal:f.corners.map(c=>parkedGap(xyz,c,radius))};
+  };
+  const original=groundProbe(paintedPlan(m.dist).find(q=>q[0]==='ring-36'));
+  const reroute=plan(m.dist).filter(q=>['ring-40','ring-39','ring-38','ring-36','ring-32'].includes(q[0])).map(groundProbe);
+  assert(!original.stand&&original.horizontal[0]<0);
+  assert(reroute.length===5&&reroute.every(p=>p.stand&&Math.min(...p.horizontal)>1.2));
+  assert.deepEqual(f.corners,points.pavilion.map(({min,index,xyz,...box})=>box));
+  const pavilion={at:[-34,-81],source:sha(read('src/valley.ts')),boxes:f.corners,original,reroute};
   const view=new T.PerspectiveCamera(56,16/9,.07,950);
   const refs=[[sign,'m03SilverTrailhead',new V(-51.5,11.01251,-77)],[arc,'m03MirrorNorth',new V(28.5,3.373629,-76.45)]];
   const unique=n=>scene.getObjectsByProperty('name',n).length;
@@ -94,7 +113,7 @@ try{
   }
   assert.equal(data[0].materials.length,2);assert.equal(data[1].materials.length,1);
   const report={scope:'R20 native structure and local LOD only. Geometry submissions count visible mesh batches before frustum culling.',
-    railSource,protectedSites:other.ref,trace:points.trace,implementation:sha(read('src/cartography/m03-moon-walk.local.ts')),
+    pavilion,railSource,protectedSites:other.ref,trace:points.trace,implementation:sha(read('src/cartography/m03-moon-walk.local.ts')),
     arc:sha(read('src/cartography/m03-mirror-north.local.ts')),before,after:light(),steps:'distance, underground, LOD, visible mesh draws, triangles',data};
   write('../'+output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(data.map(v=>[v.name,v.nearest,v.spatial.nearest,v.probes[0].steps.slice(0,3)])));
