@@ -60,7 +60,10 @@ for(const [name,rows] of Object.entries({recall:between(687,1378),outbound:out,e
 const transitions=r.samples.filter((x,i)=>x.phase&&['phase','seat','door','lock','fixed','cap'].some(k=>x[k]!==r.samples[i-1]?.[k]));
 const events=transitions.map(t=>({tick:t.tick,phase:t.phase,seat:t.seat,lock:t.lock,door:t.door,capsule:t.cap,fixed:t.fixed,ground:t.ground,
  active:t.active,parts:t.parts,metres:fix(t.dist),v:fix(t.v),peakGap:t.gap,gameSeconds:fix(t.clock)}));
-const data={status:'HOLD',firstFallback:r.firstFallback,reason:'Release latch, original full solver resumes at next step. Guard counters are stale after latch.',type:'R8 native private world, simulated input, no GPU',base:a.source,source:r.source,driver:r.test,worldSteps:r.ticks,solves:r.solver.steps,
+const g=r.guards.guard;
+assert(g.owned===7784&&g.vehicles===5&&g.lifts===2&&g.bodies===1414&&!g.fallbacks&&g.plans+g.covered===g.checks);
+assert(locked.every(x=>x.masked===6193&&x.hot===47&&!x.bypass));
+const data={guard:g,solver:r.solver,lockedSolverMask:[...new Set(locked.map(x=>x.masked))],lockedSelected:[...new Set(locked.map(x=>x.hot))],status:'HOLD',firstFallback:r.firstFallback,reason:'Release latch, original full solver resumes at next step. Guard counters are stale after latch.',type:'R8 native private world, simulated input, no GPU',base:a.source,source:r.source,driver:r.test,worldSteps:r.ticks,solves:r.solver.steps,
   actualGateChecks:locked.length,first1902Same:true,first1902SHA256:digest(r.samples.slice(0,1902).map(turn)),allSHA256:digest(r.samples.map(turn)),
   state67:r.state67,route:r.path.coachTrace,originalKeys:q.legacy,noRescueWarp:r.path.noRescueWarp,noFallback:!r.firstFallback,
   rebind:r.dock67,stage:q.stage,doorOpenCollisionAudit:r.audit67,travel:q.travel,sections,events,

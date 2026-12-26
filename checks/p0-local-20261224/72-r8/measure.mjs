@@ -38,7 +38,7 @@ function nativePart(rows){
  const first=rows[0],last=rows.at(-1),n=rows.length;
  const mean=k=>round(sum(rows,k)/n);
  return {ticks:[first.tick,last.tick],steps:n,solves:sum(rows,'solves'),active:unique(rows.map(t=>t.active)),trees:sum(rows,'trees'),
-    simMs:mean('sim'),simP95:round(quantile(rows.map(t=>t.sim),.95)),solveMs:mean('solve'),treeMs:mean('tree'),
+    simMs:mean('sim'),simP95:round(quantile(rows.map(t=>t.sim),.95)),solveMs:mean('solve'),treeMs:mean('tree'),indexWrapperMs:mean('index'),
     queryMs:mean('query'),worldMs:mean('world'),railMs:mean('rail'),reads:sum(rows,'reads'),
     gameSeconds:[round(first.clock),round(last.clock)],peakMps:round(Math.max(...rows.map(t=>t.v)))};
 }
@@ -67,6 +67,7 @@ if(kind==='native'){
      ticks:r.ticks,legacy:r.end72.legacy,gateChecks:a.filter(t=>t.lock).length,seatSame:true,peakGapM:0,through:true,buttons,
      metres:round(rows.at(-1).dist-seat.dist),firstFallback:{tick:first.tick,reason:first.why},
      recall:nativePart(recall),launch:nativePart(rows.slice(0,1)),steady:nativePart(steady),brakeFirst:nativePart(brake.slice(0,1)),brake:nativePart(brake),
+     steadyHeadChecks:steady.at(-1).heads-rows[29].heads,steadyShapeChecks:steady.at(-1).shapes-rows[29].shapes,
      route:r.end72.travel,queryRebuilds:r.guards.local.why,contactChecks:r.audit67.checks,penetrations:r.audit67.penetrations,
      series:a.slice(1644).map(t=>[t.tick,millis(t.sim),millis(t.solve),millis(t.tree),millis(t.query),t.trees,t.active,t.bypass,round(t.dist-seat.dist),round(t.v),+(t.phase==="hold"),t.gap,t.reads,round(t.clock)])});
  }
@@ -146,6 +147,9 @@ if(kind==='web'){
      assert(Math.abs(east[0].dist-anchor.dist-18.73928984933547)<1e-9&&Math.abs(home.dist-east[0].dist-18.73928984933547)<1e-9);
      controls.roundTrip={outM:round(east[0].dist-anchor.dist),backM:round(home.dist-east[0].dist),eastFrames:east.length,
        eastStoppedLocked:true,backFrames:back.length,firstDockedStep:home.t,firstDockedFrame:home.i,
+       totalHeadChecks:exit.heads,totalShapeChecks:exit.shapes,homePartCount:home.parts,seatAtHome:home.seat,
+       fullAfterHome:exit.bypass,exitSeat:exit.seat,exitCapsule:exit.capsule,exitGround:exit.ground,exitDeck:exit.deck,exitDoor:exit.door,
+       firstFullAfterHomeMs:millis(a[a.indexOf(home)+1].sim),firstFullAfterHomeSolveMs:millis(a[a.indexOf(home)+1].solve),
        releaseReason:home.fallback,solverBypassAtHome:home.bypass,releaseGuard:home.r72,actualUnseal:true,
        refusedTwice:true,safeExit:exit.ground&&exit.deck&&exit.capsule&&!exit.door,endParts:exit.parts,
        movement:r.moves.map(({target,steps,residualMm,displacementMm,ground})=>({target,steps,residualMm,displacementMm,ground}))};
@@ -162,6 +166,31 @@ if(kind==='web'){
    outputData.runs.push(data);
  }
 }
-assert(outputData.runs.length&&['native','web','faults'].includes(kind));
+if(kind==='history'){
+ assert.equal(runs.length,8);
+ outputData.scope='Three source attempts, no additional candidate. Earlier screening timings are separate from the final build.';
+ const expected=['2bc5eaac14eeb043e8f2bb5e6c9f4670f6e0bb6f54f23fe1cb5f8860e24eb37e','80403fddeaa9a415b017692d6628af3eda08f7c841adf2048e58cf91226b2878',src72];
+ let signature;
+ for(const [i,root] of runs.slice(0,3).entries()){
+   const r=get(root),f=r.firstFallback;
+   assert.equal(r.state,'PASS_RIDE');assert.equal(r.source,expected[i]);assert.equal(r.ticks,4181);
+   assert.equal(f.tick,i===0?2002:3847);assert.equal(r.end72.legacy,8);
+   signature??=r.path.coachTrace;assert.equal(signature,r.path.coachTrace);
+   outputData.runs.push({id:'R'+(i+1),source:r.source,driver:r.test,ticks:r.ticks,route:signature,
+     firstFallback:{reason:f.why,tick:f.tick,active:f.active,phase:f.phase},activeBefore:r.samples[f.tick-2].active,
+     travelledM:round(r.end72.metres.outbound+r.end72.metres.inbound),lockedChecks:r.end72.lockedTicks,
+     noRescueWarp:r.path.noRescueWarp,penetrations:r.audit67.penetrations,walkOff:r.end72.deck&&!r.end72.door&&!r.end72.lock,
+     keysPreserved:r.end72.legacy});
+ }
+ outputData.screenNative=runs.slice(3,7).map((p,i)=>{
+   const r=get(p),rows=r.samples.slice(1674,1866);
+   assert.equal(r.source,abba[i]==='A'?src69:expected[1]);assert.equal(r.end72.legacy,8);assert.equal(rows.length,192);
+   return {arm:abba[i],source:r.source,driver:r.test,state:r.state67,gate:r.samples[1644].active,firstSolveMs:millis(r.samples[1644].solve),steady:nativePart(rows)};
+ });
+ const r=get(runs[7],'run/station.json'),o=r.trace.frames.filter(x=>x.phase==='outbound'),c=r.trace.clicks.find(x=>x.name==='depart');
+ assert.equal(r.web,'ddc02f1785f700a31cee186c27e6423a6b2737a72addfd1c708df58d721ecc73');assert.equal(r.protectedKeys,8);
+ outputData.webR2={web:r.web,active:c.after,firstSolveMs:millis(o[0].solve),clickToRafMs:millis(c.raf-c.time),steady:webPart(o.slice(5,37),o[4])};
+}
+assert(outputData.runs.length&&['native','web','faults','history'].includes(kind));
 write(output,JSON.stringify(outputData)+'\n',{flag:'wx'});
 console.log('Verified observations (HOLD)',kind,outputData.runs.map(r=>[r.id??r.name,r.metres,r.steady?.simMs,r.steady?.solveMs,r.steady?.fps]));
