@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 10:09 M04 六区探索和真实原车往返（北京时间）
+
+- [0b7123a](https://github.com/rrfdth2-sys/WindStars/commit/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5)，[README](https://github.com/rrfdth2-sys/WindStars/blob/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5/checks/m04-ab/README.md) blob `ad4d5e03317e5409770d307c22cb9dd9467f22b7`，[exploration.json](https://github.com/rrfdth2-sys/WindStars/blob/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5/checks/m04-ab/exploration.json) blob `623c5917cec5bb4198b9bd4c76a42d80ef806a7d` 回读。真实原生 R8 同一试游角色经两次普通 V2 存档接续，从出生处步行矿厅及潮汐廊站、原车升降至岩台晒染坡离车往返并回乘、反向制动原泊位、走回草原，经双岩、花湾、归燕隘和桥往返，共 2,089.66m（含升降及站台诊断等三维距离）、46,774 步、最低生命 100；桥面往返各 428 步未失地，4 线索 1 枚归燕星光。涉及旧 D 和新 D 两版本分段，非最终版本一次启动全程；游记重载按原设计清空。既有 V2 只读兼容、OFF 与干净 R8 字节一致、tour 96 文件 28,080,575B、70 原资源一致，54 文件 460,800B 补丁重复安装通过。独立 M04-D 683f1c6 已实际上载。
+- 原站牌坡口 18 序列 9 异常保留 HOLD；原地表坡面有跑动离地帧，31 点站立检查通过。旧 R8 Forge 在返程 [-106.00518,-23.54629,-150.67496] 至 [-106.0062,-20.13007,-143.12981] 因 character-near-before-controller 活跃 2→52,211；前后原生逻辑 P50 46.319→156.039ms 非受控对照，不外推 FPS。已交 P0-55，避免重复开发。下一短任务只做最终候选实景、实际导航/观察及截图等缺失链路；真实浏览器画面、完整最新单版连续、Windows/Android 均 NOT RUN。未改正式地图/原碰撞、轨道、挡架、存档，冻结基线/PR/主干保留、新轨0m、未签发 APK。
+
 ## 2026-12-26 · 09:40 P0-54 完整 R8 区域退出及 C03-AR 角色精修（北京时间）
 
 - P0-54 [4752f42](https://github.com/rrfdth2-sys/WindStars/commit/4752f42bb8f62f75a718b0fa79178b7c8d5fcd73) + [7d86e346](https://github.com/rrfdth2-sys/WindStars/commit/7d86e346ab0953e0c5cb0c9dd1a5775e5a52a736)（19 文件远端回读）；[原始 review.json](https://github.com/rrfdth2-sys/WindStars/blob/7d86e346ab0953e0c5cb0c9dd1a5775e5a52a736/checks/p0-local-20261224/54-r8/review.json) blob `340cbb2b50879ade3ccea0b9f9a1c387dc58aaf0`。完整私有 R8 而非 P0-49，实际生产 Web 342 步零回退；Forge 52,211→7,784，场景总 66,220→21,793，438 视觉分块、52,211 实例及材质摘要一致。原生两轮正反覆盖后 53 活动 7,622，54 为 203（−97.34%），700 轮轨射线、双挡架及冷复访 203→679→203；不是封闭线路载客或 FPS。已有 C03 ownership 原生对照 1,818 步乘降，踏板首次命中胶囊正确拒绝，再行走 0.5593m 后安全收起，旧键未变。原版输入依旧 HOLD，开舱形状修改永久全量回退 7,784，索引更新 941→1,150，净效益未判；OFF 产物相差 78 字节，以干净 R8 回滚。P0-55 新阶段查已知 owner 变形后恢复区域调度及全图同画质帧时，不改原联锁；Windows 离线，Android NOT RUN。
