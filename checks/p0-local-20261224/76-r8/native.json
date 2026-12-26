@@ -1,0 +1,1256 @@
+{
+  "status": "HOLD",
+  "ranges": {
+    "walk": [
+      25,
+      686
+    ],
+    "recall": [
+      717,
+      1346
+    ],
+    "board": [
+      1379,
+      1644
+    ],
+    "depart": [
+      1645,
+      1645
+    ],
+    "steady": [
+      1675,
+      1866
+    ],
+    "brake": [
+      1903,
+      1932
+    ]
+  },
+  "recap": {
+    "perRun": [
+      {
+        "arm": "A",
+        "steps": 630,
+        "reads": 479945,
+        "trees": 630,
+        "cpuMs": {
+          "mean": 55.70509,
+          "p50": 46.976,
+          "p95": 117.14,
+          "max": 718.246
+        },
+        "wallMs": {
+          "mean": 63.76141,
+          "p50": 49.017,
+          "p95": 133.535,
+          "max": 2304.864
+        }
+      },
+      {
+        "arm": "B",
+        "steps": 630,
+        "reads": 458603,
+        "trees": 630,
+        "cpuMs": {
+          "mean": 48.61144,
+          "p50": 45.779,
+          "p95": 67.949,
+          "max": 435.493
+        },
+        "wallMs": {
+          "mean": 54.13073,
+          "p50": 47.75,
+          "p95": 107.831,
+          "max": 428.714
+        }
+      },
+      {
+        "arm": "B",
+        "steps": 630,
+        "reads": 458603,
+        "trees": 630,
+        "cpuMs": {
+          "mean": 52.51465,
+          "p50": 47.945,
+          "p95": 68.088,
+          "max": 453.938
+        },
+        "wallMs": {
+          "mean": 55.00655,
+          "p50": 50.114,
+          "p95": 84.316,
+          "max": 515.554
+        }
+      },
+      {
+        "arm": "A",
+        "steps": 630,
+        "reads": 479945,
+        "trees": 630,
+        "cpuMs": {
+          "mean": 48.8397,
+          "p50": 45.803,
+          "p95": 65.409,
+          "max": 284.944
+        },
+        "wallMs": {
+          "mean": 53.40388,
+          "p50": 47.422,
+          "p95": 97.242,
+          "max": 288.203
+        }
+      }
+    ],
+    "pooled": [
+      {
+        "arm": "A",
+        "steps": 1260,
+        "reads": 959890,
+        "trees": 1260,
+        "cpuMs": {
+          "mean": 52.2724,
+          "p50": 46.261,
+          "p95": 74.309,
+          "max": 718.246
+        },
+        "wallMs": {
+          "mean": 58.58265,
+          "p50": 48.115,
+          "p95": 101.183,
+          "max": 2304.864
+        }
+      },
+      {
+        "arm": "B",
+        "steps": 1260,
+        "reads": 917206,
+        "trees": 1260,
+        "cpuMs": {
+          "mean": 50.56305,
+          "p50": 46.627,
+          "p95": 67.949,
+          "max": 453.938
+        },
+        "wallMs": {
+          "mean": 54.56864,
+          "p50": 48.365,
+          "p95": 94.498,
+          "max": 515.554
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "A1",
+      "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+      "driver": "d54aadf74f16f9d39eb635888f39c9d9aedb5614715dd0d0875205d19729902d",
+      "state": "4529f8d2103c8f1be0a03e1aebd67abe8be1ffee952c91e68f04bd7147ecb2a1",
+      "route": "30af22b63c0040f021c774e3034fbe61aaec5d4290cf3f3cdd9871d0f3393a70",
+      "ticks": 1932,
+      "legacy": 8,
+      "buffers": [
+        true,
+        true
+      ],
+      "contact": {
+        "walk": 236,
+        "carried": 30,
+        "ungrounded": 0,
+        "plate": 21,
+        "floor": 185,
+        "checks": 3776,
+        "penetrations": 0,
+        "minM": 0.011721968650817871,
+        "maxFloorGapM": 0.02659752033650875,
+        "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+        "removed": 0
+      },
+      "gateChecks": 288,
+      "peakGap": 0,
+      "checks": {
+        "heads": 27732,
+        "body": 4622
+      },
+      "walkM": 17.45909,
+      "travelled": {
+        "calling": 18.73928984933547,
+        "outbound": 4.148079152881287,
+        "inbound": 0
+      },
+      "newGate": 1,
+      "fallback": "new-attachment",
+      "stopBefore": 1.1489308483421319,
+      "stopAfter": 0,
+      "stopM": 0,
+      "hold": "user-stop",
+      "windows": {
+        "walk": {
+          "steps": 662,
+          "solves": 662,
+          "reads": 243011,
+          "trees": 42,
+          "cpuMs": {
+            "mean": 37.56479,
+            "p50": 26.591,
+            "p95": 65.031,
+            "max": 1130.019
+          },
+          "wallMs": {
+            "mean": 184.85054,
+            "p50": 32.963,
+            "p95": 1012.536,
+            "max": 11323.221
+          },
+          "solveMs": {
+            "mean": 41.65887,
+            "p50": 9.365,
+            "p95": 169.899,
+            "max": 2966.32
+          },
+          "queryMs": {
+            "mean": 52.38875,
+            "p50": 8.623,
+            "p95": 181.887,
+            "max": 4578.968
+          },
+          "treeMs": {
+            "mean": 0.7879,
+            "p50": 0,
+            "p95": 7.513,
+            "max": 28.697
+          }
+        },
+        "recall": {
+          "steps": 630,
+          "solves": 630,
+          "reads": 479945,
+          "trees": 630,
+          "cpuMs": {
+            "mean": 55.70509,
+            "p50": 46.976,
+            "p95": 117.14,
+            "max": 718.246
+          },
+          "wallMs": {
+            "mean": 63.76141,
+            "p50": 49.017,
+            "p95": 133.535,
+            "max": 2304.864
+          },
+          "solveMs": {
+            "mean": 10.60206,
+            "p50": 8.638,
+            "p95": 19.848,
+            "max": 161.264
+          },
+          "queryMs": {
+            "mean": 35.19225,
+            "p50": 27.986,
+            "p95": 50.244,
+            "max": 928.659
+          },
+          "treeMs": {
+            "mean": 9.85817,
+            "p50": 8.853,
+            "p95": 18.758,
+            "max": 124.269
+          }
+        },
+        "board": {
+          "steps": 266,
+          "solves": 266,
+          "reads": 17284,
+          "trees": 37,
+          "cpuMs": {
+            "mean": 25.98436,
+            "p50": 16.662,
+            "p95": 33.474,
+            "max": 740.304
+          },
+          "wallMs": {
+            "mean": 25.55974,
+            "p50": 16.142,
+            "p95": 28.521,
+            "max": 760.952
+          },
+          "solveMs": {
+            "mean": 10.85283,
+            "p50": 8.238,
+            "p95": 11.183,
+            "max": 245.134
+          },
+          "queryMs": {
+            "mean": 5.213,
+            "p50": 2.167,
+            "p95": 10.501,
+            "max": 239.974
+          },
+          "treeMs": {
+            "mean": 0.90841,
+            "p50": 0,
+            "p95": 6.671,
+            "max": 25.788
+          }
+        },
+        "depart": {
+          "steps": 1,
+          "solves": 1,
+          "reads": 1034,
+          "trees": 3,
+          "cpuMs": {
+            "mean": 1342.579,
+            "p50": 1342.579,
+            "p95": 1342.579,
+            "max": 1342.579
+          },
+          "wallMs": {
+            "mean": 1405.352,
+            "p50": 1405.352,
+            "p95": 1405.352,
+            "max": 1405.352
+          },
+          "solveMs": {
+            "mean": 1342.144,
+            "p50": 1342.144,
+            "p95": 1342.144,
+            "max": 1342.144
+          },
+          "queryMs": {
+            "mean": 23.833,
+            "p50": 23.833,
+            "p95": 23.833,
+            "max": 23.833
+          },
+          "treeMs": {
+            "mean": 33.805,
+            "p50": 33.805,
+            "p95": 33.805,
+            "max": 33.805
+          }
+        },
+        "steady": {
+          "steps": 192,
+          "solves": 192,
+          "reads": 173678,
+          "trees": 192,
+          "cpuMs": {
+            "mean": 99.99362,
+            "p50": 58.98,
+            "p95": 411.836,
+            "max": 1011.42
+          },
+          "wallMs": {
+            "mean": 99.88598,
+            "p50": 58.445,
+            "p95": 422.802,
+            "max": 1008.661
+          },
+          "solveMs": {
+            "mean": 43.8341,
+            "p50": 27.068,
+            "p95": 89.5,
+            "max": 684.65
+          },
+          "queryMs": {
+            "mean": 31.93552,
+            "p50": 15.815,
+            "p95": 114.144,
+            "max": 335.014
+          },
+          "treeMs": {
+            "mean": 9.5702,
+            "p50": 6.651,
+            "p95": 29.49,
+            "max": 125.618
+          }
+        },
+        "brake": {
+          "steps": 30,
+          "solves": 30,
+          "reads": 4812,
+          "trees": 30,
+          "cpuMs": {
+            "mean": 36.4832,
+            "p50": 36.636,
+            "p95": 49.585,
+            "max": 53.509
+          },
+          "wallMs": {
+            "mean": 50.66477,
+            "p50": 51.488,
+            "p95": 85.751,
+            "max": 89.769
+          },
+          "solveMs": {
+            "mean": 27.2047,
+            "p50": 24.004,
+            "p95": 48.092,
+            "max": 64.118
+          },
+          "queryMs": {
+            "mean": 9.0347,
+            "p50": 7.438,
+            "p95": 18.008,
+            "max": 18.394
+          },
+          "treeMs": {
+            "mean": 12.05197,
+            "p50": 9.994,
+            "p95": 22.67,
+            "max": 27.879
+          }
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "source": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+      "driver": "3432b2813f1eb1242e4852fce8c89e3e12bd5ee6a175dce5f6f308db96fb76fd",
+      "state": "4529f8d2103c8f1be0a03e1aebd67abe8be1ffee952c91e68f04bd7147ecb2a1",
+      "route": "30af22b63c0040f021c774e3034fbe61aaec5d4290cf3f3cdd9871d0f3393a70",
+      "ticks": 1932,
+      "legacy": 8,
+      "buffers": [
+        true,
+        true
+      ],
+      "contact": {
+        "walk": 236,
+        "carried": 30,
+        "ungrounded": 0,
+        "plate": 21,
+        "floor": 185,
+        "checks": 3776,
+        "penetrations": 0,
+        "minM": 0.011721968650817871,
+        "maxFloorGapM": 0.02659752033650875,
+        "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+        "removed": 0
+      },
+      "gateChecks": 288,
+      "peakGap": 0,
+      "checks": {
+        "heads": 27732,
+        "body": 4622
+      },
+      "walkM": 17.45909,
+      "travelled": {
+        "calling": 18.73928984933547,
+        "outbound": 4.148079152881287,
+        "inbound": 0
+      },
+      "newGate": 1,
+      "fallback": "new-attachment",
+      "stopBefore": 1.1489308483421319,
+      "stopAfter": 0,
+      "stopM": 0,
+      "hold": "user-stop",
+      "windows": {
+        "walk": {
+          "steps": 662,
+          "solves": 662,
+          "reads": 243011,
+          "trees": 42,
+          "cpuMs": {
+            "mean": 30.34473,
+            "p50": 23.847,
+            "p95": 50.998,
+            "max": 321.764
+          },
+          "wallMs": {
+            "mean": 29.70887,
+            "p50": 23.479,
+            "p95": 50.453,
+            "max": 291.572
+          },
+          "solveMs": {
+            "mean": 9.03663,
+            "p50": 7.798,
+            "p95": 13.818,
+            "max": 122.112
+          },
+          "queryMs": {
+            "mean": 9.17412,
+            "p50": 6.782,
+            "p95": 18.678,
+            "max": 134.424
+          },
+          "treeMs": {
+            "mean": 0.6337,
+            "p50": 0,
+            "p95": 7.059,
+            "max": 40.865
+          }
+        },
+        "recall": {
+          "steps": 630,
+          "solves": 630,
+          "reads": 458603,
+          "trees": 630,
+          "cpuMs": {
+            "mean": 48.61144,
+            "p50": 45.779,
+            "p95": 67.949,
+            "max": 435.493
+          },
+          "wallMs": {
+            "mean": 54.13073,
+            "p50": 47.75,
+            "p95": 107.831,
+            "max": 428.714
+          },
+          "solveMs": {
+            "mean": 10.05285,
+            "p50": 8.342,
+            "p95": 20.581,
+            "max": 120.24
+          },
+          "queryMs": {
+            "mean": 29.46699,
+            "p50": 26.62,
+            "p95": 57.767,
+            "max": 224.05
+          },
+          "treeMs": {
+            "mean": 10.61021,
+            "p50": 9.57,
+            "p95": 18.027,
+            "max": 172.276
+          }
+        },
+        "board": {
+          "steps": 266,
+          "solves": 266,
+          "reads": 17284,
+          "trees": 37,
+          "cpuMs": {
+            "mean": 25.35478,
+            "p50": 18.11,
+            "p95": 37.498,
+            "max": 312.052
+          },
+          "wallMs": {
+            "mean": 25.28085,
+            "p50": 18.062,
+            "p95": 36.872,
+            "max": 304.294
+          },
+          "solveMs": {
+            "mean": 8.92946,
+            "p50": 7.697,
+            "p95": 10.997,
+            "max": 96.018
+          },
+          "queryMs": {
+            "mean": 5.1689,
+            "p50": 2.951,
+            "p95": 15.286,
+            "max": 77.015
+          },
+          "treeMs": {
+            "mean": 1.27699,
+            "p50": 0,
+            "p95": 9.422,
+            "max": 39.105
+          }
+        },
+        "depart": {
+          "steps": 1,
+          "solves": 1,
+          "reads": 1034,
+          "trees": 3,
+          "cpuMs": {
+            "mean": 701.811,
+            "p50": 701.811,
+            "p95": 701.811,
+            "max": 701.811
+          },
+          "wallMs": {
+            "mean": 702.407,
+            "p50": 702.407,
+            "p95": 702.407,
+            "max": 702.407
+          },
+          "solveMs": {
+            "mean": 651.015,
+            "p50": 651.015,
+            "p95": 651.015,
+            "max": 651.015
+          },
+          "queryMs": {
+            "mean": 31.224,
+            "p50": 31.224,
+            "p95": 31.224,
+            "max": 31.224
+          },
+          "treeMs": {
+            "mean": 27.5,
+            "p50": 27.5,
+            "p95": 27.5,
+            "max": 27.5
+          }
+        },
+        "steady": {
+          "steps": 192,
+          "solves": 192,
+          "reads": 173678,
+          "trees": 192,
+          "cpuMs": {
+            "mean": 80.77082,
+            "p50": 56.547,
+            "p95": 111.203,
+            "max": 1062.863
+          },
+          "wallMs": {
+            "mean": 81.5688,
+            "p50": 56.962,
+            "p95": 132.861,
+            "max": 999.261
+          },
+          "solveMs": {
+            "mean": 22.42372,
+            "p50": 19.6,
+            "p95": 30.106,
+            "max": 247.919
+          },
+          "queryMs": {
+            "mean": 33.70577,
+            "p50": 19.666,
+            "p95": 68.367,
+            "max": 355.977
+          },
+          "treeMs": {
+            "mean": 11.12308,
+            "p50": 9.033,
+            "p95": 15.17,
+            "max": 236.76
+          }
+        },
+        "brake": {
+          "steps": 30,
+          "solves": 30,
+          "reads": 4812,
+          "trees": 30,
+          "cpuMs": {
+            "mean": 42.11263,
+            "p50": 38.695,
+            "p95": 70.993,
+            "max": 100.465
+          },
+          "wallMs": {
+            "mean": 46.24637,
+            "p50": 42.78,
+            "p95": 78.275,
+            "max": 106.746
+          },
+          "solveMs": {
+            "mean": 24.10053,
+            "p50": 21.766,
+            "p95": 38.019,
+            "max": 53.588
+          },
+          "queryMs": {
+            "mean": 8.36297,
+            "p50": 7.299,
+            "p95": 13.721,
+            "max": 14.921
+          },
+          "treeMs": {
+            "mean": 10.9834,
+            "p50": 9.36,
+            "p95": 17.87,
+            "max": 37.482
+          }
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "source": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+      "driver": "3432b2813f1eb1242e4852fce8c89e3e12bd5ee6a175dce5f6f308db96fb76fd",
+      "state": "4529f8d2103c8f1be0a03e1aebd67abe8be1ffee952c91e68f04bd7147ecb2a1",
+      "route": "30af22b63c0040f021c774e3034fbe61aaec5d4290cf3f3cdd9871d0f3393a70",
+      "ticks": 1932,
+      "legacy": 8,
+      "buffers": [
+        true,
+        true
+      ],
+      "contact": {
+        "walk": 236,
+        "carried": 30,
+        "ungrounded": 0,
+        "plate": 21,
+        "floor": 185,
+        "checks": 3776,
+        "penetrations": 0,
+        "minM": 0.011721968650817871,
+        "maxFloorGapM": 0.02659752033650875,
+        "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+        "removed": 0
+      },
+      "gateChecks": 288,
+      "peakGap": 0,
+      "checks": {
+        "heads": 27732,
+        "body": 4622
+      },
+      "walkM": 17.45909,
+      "travelled": {
+        "calling": 18.73928984933547,
+        "outbound": 4.148079152881287,
+        "inbound": 0
+      },
+      "newGate": 1,
+      "fallback": "new-attachment",
+      "stopBefore": 1.1489308483421319,
+      "stopAfter": 0,
+      "stopM": 0,
+      "hold": "user-stop",
+      "windows": {
+        "walk": {
+          "steps": 662,
+          "solves": 662,
+          "reads": 243011,
+          "trees": 42,
+          "cpuMs": {
+            "mean": 27.72321,
+            "p50": 23.179,
+            "p95": 40.085,
+            "max": 426.329
+          },
+          "wallMs": {
+            "mean": 27.63067,
+            "p50": 23.074,
+            "p95": 40.653,
+            "max": 409.294
+          },
+          "solveMs": {
+            "mean": 8.20343,
+            "p50": 7.542,
+            "p95": 10.641,
+            "max": 98.302
+          },
+          "queryMs": {
+            "mean": 8.5564,
+            "p50": 6.456,
+            "p95": 18.272,
+            "max": 246.122
+          },
+          "treeMs": {
+            "mean": 0.66161,
+            "p50": 0,
+            "p95": 7.98,
+            "max": 84.434
+          }
+        },
+        "recall": {
+          "steps": 630,
+          "solves": 630,
+          "reads": 458603,
+          "trees": 630,
+          "cpuMs": {
+            "mean": 52.51465,
+            "p50": 47.945,
+            "p95": 68.088,
+            "max": 453.938
+          },
+          "wallMs": {
+            "mean": 55.00655,
+            "p50": 50.114,
+            "p95": 84.316,
+            "max": 515.554
+          },
+          "solveMs": {
+            "mean": 10.07713,
+            "p50": 8.888,
+            "p95": 16.989,
+            "max": 66.925
+          },
+          "queryMs": {
+            "mean": 29.95582,
+            "p50": 28.136,
+            "p95": 47.627,
+            "max": 211.103
+          },
+          "treeMs": {
+            "mean": 10.20777,
+            "p50": 9.457,
+            "p95": 17.223,
+            "max": 63.733
+          }
+        },
+        "board": {
+          "steps": 266,
+          "solves": 266,
+          "reads": 17284,
+          "trees": 37,
+          "cpuMs": {
+            "mean": 19.76704,
+            "p50": 17.993,
+            "p95": 31.632,
+            "max": 56.36
+          },
+          "wallMs": {
+            "mean": 19.80858,
+            "p50": 17.918,
+            "p95": 32.745,
+            "max": 50.653
+          },
+          "solveMs": {
+            "mean": 7.68609,
+            "p50": 7.291,
+            "p95": 11.242,
+            "max": 18.503
+          },
+          "queryMs": {
+            "mean": 4.20424,
+            "p50": 2.861,
+            "p95": 15.312,
+            "max": 20.579
+          },
+          "treeMs": {
+            "mean": 1.15068,
+            "p50": 0,
+            "p95": 9.446,
+            "max": 27.449
+          }
+        },
+        "depart": {
+          "steps": 1,
+          "solves": 1,
+          "reads": 1034,
+          "trees": 3,
+          "cpuMs": {
+            "mean": 680.376,
+            "p50": 680.376,
+            "p95": 680.376,
+            "max": 680.376
+          },
+          "wallMs": {
+            "mean": 689.547,
+            "p50": 689.547,
+            "p95": 689.547,
+            "max": 689.547
+          },
+          "solveMs": {
+            "mean": 647.774,
+            "p50": 647.774,
+            "p95": 647.774,
+            "max": 647.774
+          },
+          "queryMs": {
+            "mean": 28.037,
+            "p50": 28.037,
+            "p95": 28.037,
+            "max": 28.037
+          },
+          "treeMs": {
+            "mean": 30.356,
+            "p50": 30.356,
+            "p95": 30.356,
+            "max": 30.356
+          }
+        },
+        "steady": {
+          "steps": 192,
+          "solves": 192,
+          "reads": 173678,
+          "trees": 192,
+          "cpuMs": {
+            "mean": 82.62633,
+            "p50": 63.312,
+            "p95": 169.33,
+            "max": 839.704
+          },
+          "wallMs": {
+            "mean": 89.73391,
+            "p50": 68.195,
+            "p95": 201.22,
+            "max": 655.581
+          },
+          "solveMs": {
+            "mean": 25.483,
+            "p50": 21.683,
+            "p95": 56.276,
+            "max": 108.292
+          },
+          "queryMs": {
+            "mean": 37.38576,
+            "p50": 23.309,
+            "p95": 92.906,
+            "max": 426.95
+          },
+          "treeMs": {
+            "mean": 11.48132,
+            "p50": 9.749,
+            "p95": 21.809,
+            "max": 98.489
+          }
+        },
+        "brake": {
+          "steps": 30,
+          "solves": 30,
+          "reads": 4812,
+          "trees": 30,
+          "cpuMs": {
+            "mean": 40.37973,
+            "p50": 40.103,
+            "p95": 43.389,
+            "max": 44.721
+          },
+          "wallMs": {
+            "mean": 53.06287,
+            "p50": 47.851,
+            "p95": 81.353,
+            "max": 84.884
+          },
+          "solveMs": {
+            "mean": 27.91697,
+            "p50": 23.65,
+            "p95": 45.955,
+            "max": 46.229
+          },
+          "queryMs": {
+            "mean": 9.21473,
+            "p50": 7.969,
+            "p95": 14.933,
+            "max": 15.367
+          },
+          "treeMs": {
+            "mean": 13.15417,
+            "p50": 10.229,
+            "p95": 22.006,
+            "max": 22.205
+          }
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+      "driver": "d54aadf74f16f9d39eb635888f39c9d9aedb5614715dd0d0875205d19729902d",
+      "state": "4529f8d2103c8f1be0a03e1aebd67abe8be1ffee952c91e68f04bd7147ecb2a1",
+      "route": "30af22b63c0040f021c774e3034fbe61aaec5d4290cf3f3cdd9871d0f3393a70",
+      "ticks": 1932,
+      "legacy": 8,
+      "buffers": [
+        true,
+        true
+      ],
+      "contact": {
+        "walk": 236,
+        "carried": 30,
+        "ungrounded": 0,
+        "plate": 21,
+        "floor": 185,
+        "checks": 3776,
+        "penetrations": 0,
+        "minM": 0.011721968650817871,
+        "maxFloorGapM": 0.02659752033650875,
+        "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+        "removed": 0
+      },
+      "gateChecks": 288,
+      "peakGap": 0,
+      "checks": {
+        "heads": 27732,
+        "body": 4622
+      },
+      "walkM": 17.45909,
+      "travelled": {
+        "calling": 18.73928984933547,
+        "outbound": 4.148079152881287,
+        "inbound": 0
+      },
+      "newGate": 1,
+      "fallback": "new-attachment",
+      "stopBefore": 1.1489308483421319,
+      "stopAfter": 0,
+      "stopM": 0,
+      "hold": "user-stop",
+      "windows": {
+        "walk": {
+          "steps": 662,
+          "solves": 662,
+          "reads": 243011,
+          "trees": 42,
+          "cpuMs": {
+            "mean": 32.42366,
+            "p50": 25.526,
+            "p95": 50.183,
+            "max": 394.172
+          },
+          "wallMs": {
+            "mean": 37.67821,
+            "p50": 27.224,
+            "p95": 77.505,
+            "max": 594.253
+          },
+          "solveMs": {
+            "mean": 11.56913,
+            "p50": 8.263,
+            "p95": 23.163,
+            "max": 287.078
+          },
+          "queryMs": {
+            "mean": 11.1094,
+            "p50": 7.244,
+            "p95": 26.258,
+            "max": 145.449
+          },
+          "treeMs": {
+            "mean": 0.7603,
+            "p50": 0,
+            "p95": 9.027,
+            "max": 29.353
+          }
+        },
+        "recall": {
+          "steps": 630,
+          "solves": 630,
+          "reads": 479945,
+          "trees": 630,
+          "cpuMs": {
+            "mean": 48.8397,
+            "p50": 45.803,
+            "p95": 65.409,
+            "max": 284.944
+          },
+          "wallMs": {
+            "mean": 53.40388,
+            "p50": 47.422,
+            "p95": 97.242,
+            "max": 288.203
+          },
+          "solveMs": {
+            "mean": 9.50031,
+            "p50": 8.194,
+            "p95": 16.564,
+            "max": 141.106
+          },
+          "queryMs": {
+            "mean": 30.74547,
+            "p50": 26.259,
+            "p95": 56.966,
+            "max": 187.449
+          },
+          "treeMs": {
+            "mean": 9.78914,
+            "p50": 9.141,
+            "p95": 16.699,
+            "max": 140.593
+          }
+        },
+        "board": {
+          "steps": 266,
+          "solves": 266,
+          "reads": 17284,
+          "trees": 37,
+          "cpuMs": {
+            "mean": 26.06201,
+            "p50": 18.838,
+            "p95": 41.661,
+            "max": 307.745
+          },
+          "wallMs": {
+            "mean": 24.44838,
+            "p50": 18.198,
+            "p95": 38.325,
+            "max": 291.323
+          },
+          "solveMs": {
+            "mean": 7.90778,
+            "p50": 7.159,
+            "p95": 10.975,
+            "max": 47.844
+          },
+          "queryMs": {
+            "mean": 6.44716,
+            "p50": 2.858,
+            "p95": 17.807,
+            "max": 161.009
+          },
+          "treeMs": {
+            "mean": 1.53798,
+            "p50": 0,
+            "p95": 10.093,
+            "max": 38.974
+          }
+        },
+        "depart": {
+          "steps": 1,
+          "solves": 1,
+          "reads": 1034,
+          "trees": 3,
+          "cpuMs": {
+            "mean": 644.224,
+            "p50": 644.224,
+            "p95": 644.224,
+            "max": 644.224
+          },
+          "wallMs": {
+            "mean": 632.59,
+            "p50": 632.59,
+            "p95": 632.59,
+            "max": 632.59
+          },
+          "solveMs": {
+            "mean": 599.63,
+            "p50": 599.63,
+            "p95": 599.63,
+            "max": 599.63
+          },
+          "queryMs": {
+            "mean": 24.726,
+            "p50": 24.726,
+            "p95": 24.726,
+            "max": 24.726
+          },
+          "treeMs": {
+            "mean": 20.531,
+            "p50": 20.531,
+            "p95": 20.531,
+            "max": 20.531
+          }
+        },
+        "steady": {
+          "steps": 192,
+          "solves": 192,
+          "reads": 173678,
+          "trees": 192,
+          "cpuMs": {
+            "mean": 76.51818,
+            "p50": 58.311,
+            "p95": 126.175,
+            "max": 482.407
+          },
+          "wallMs": {
+            "mean": 75.89706,
+            "p50": 57.949,
+            "p95": 125.506,
+            "max": 482.014
+          },
+          "solveMs": {
+            "mean": 22.40999,
+            "p50": 19.738,
+            "p95": 30.102,
+            "max": 171.829
+          },
+          "queryMs": {
+            "mean": 31.48531,
+            "p50": 20.242,
+            "p95": 61.987,
+            "max": 240.305
+          },
+          "treeMs": {
+            "mean": 9.25816,
+            "p50": 9.131,
+            "p95": 12.214,
+            "max": 27.722
+          }
+        },
+        "brake": {
+          "steps": 30,
+          "solves": 30,
+          "reads": 4812,
+          "trees": 30,
+          "cpuMs": {
+            "mean": 40.60563,
+            "p50": 37.651,
+            "p95": 53.388,
+            "max": 119.581
+          },
+          "wallMs": {
+            "mean": 40.49333,
+            "p50": 37.55,
+            "p95": 53.315,
+            "max": 119.243
+          },
+          "solveMs": {
+            "mean": 20.73333,
+            "p50": 19.907,
+            "p95": 30.447,
+            "max": 46.142
+          },
+          "queryMs": {
+            "mean": 8.47213,
+            "p50": 6.807,
+            "p95": 15.177,
+            "max": 42.019
+          },
+          "treeMs": {
+            "mean": 9.17273,
+            "p50": 9.498,
+            "p95": 10.067,
+            "max": 15.065
+          }
+        }
+      }
+    }
+  ],
+  "on": {
+    "mode": "on",
+    "baseCommit": "f9ce431b961a466cb44cfa655973a391966fcc55",
+    "commit67": "fd96766c2486beccd369215e2cca68d988a8f69f",
+    "patch": "fb6c9e1dd4db6d0b587b8cf86257dba850dc3c5ab68e2cf5d10941de67aced4a",
+    "bytes": 5409,
+    "strictSHA": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+    "restoredSHA": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "buildSource": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+    "sourceCount": 849,
+    "flags": 35,
+    "on62": true,
+    "on63": true,
+    "on67": true,
+    "on72": false,
+    "on76": true,
+    "forwardAndInverse": true,
+    "sameFixed": 70,
+    "sameWebBytesByName": 86,
+    "completeRollback": false,
+    "unchangedInputs": true,
+    "manifest": {
+      "files": 100,
+      "bytes": 28065004,
+      "sha256": "bd03313d3444898240bb071a0fd72ef58e4dfa7122f3a5d12d5a6a09eda44c5c"
+    }
+  },
+  "off": {
+    "mode": "off",
+    "baseCommit": "f9ce431b961a466cb44cfa655973a391966fcc55",
+    "commit67": "fd96766c2486beccd369215e2cca68d988a8f69f",
+    "patch": "fb6c9e1dd4db6d0b587b8cf86257dba850dc3c5ab68e2cf5d10941de67aced4a",
+    "bytes": 5409,
+    "strictSHA": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+    "restoredSHA": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "buildSource": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "sourceCount": 849,
+    "flags": 34,
+    "on62": true,
+    "on63": true,
+    "on67": true,
+    "on72": false,
+    "on76": false,
+    "forwardAndInverse": true,
+    "sameFixed": 70,
+    "sameWebBytesByName": 100,
+    "completeRollback": true,
+    "unchangedInputs": true,
+    "manifest": {
+      "files": 100,
+      "bytes": 28063063,
+      "sha256": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a"
+    }
+  },
+  "stage": {
+    "build": "bd03313d3444898240bb071a0fd72ef58e4dfa7122f3a5d12d5a6a09eda44c5c",
+    "launcherSHA": "052e709146b9e7e655a22d0766243e9ac0ef93421a289361878d8d6849b0973c",
+    "source": "a286cd7c7817aaa39425ba5ac8a6ff6c1a58e2c11eb5ee54dd2e3187a69f9f8d",
+    "baseLauncher": "146eb26a0792e392f69900dc202acbcd9479891db1453f606d20ef9bfc30bdbf",
+    "release": "HOLD"
+  },
+  "scopeChecks": 30,
+  "invalidEntries": 6
+}

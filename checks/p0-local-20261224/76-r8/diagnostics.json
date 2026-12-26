@@ -1,0 +1,874 @@
+{
+  "status": "HOLD",
+  "topology": {
+    "map": 3406,
+    "total": 21793,
+    "bodies": 1414,
+    "actors": [
+      1,
+      2
+    ]
+  },
+  "roster": [
+    {
+      "id": "car.passenger.body.0",
+      "shape": 1,
+      "type": 2,
+      "parts": 1,
+      "sensor": false,
+      "enabled": true
+    },
+    {
+      "id": "car.passenger.body.1",
+      "shape": 1,
+      "type": 2,
+      "parts": 1,
+      "sensor": false,
+      "enabled": true
+    },
+    {
+      "id": "car.mine.body.0",
+      "shape": 1,
+      "type": 2,
+      "parts": 1,
+      "sensor": false,
+      "enabled": true
+    }
+  ],
+  "calls": [
+    {
+      "arm": "A",
+      "ticks": 691,
+      "logical": 506886,
+      "world": 506886,
+      "hits": 228972,
+      "otherPipelineReads": 2,
+      "worldByKind": {
+        "castRay": {
+          "reads": 35027,
+          "hit": 35027,
+          "world": 35027
+        },
+        "castRayAndGetNormal": {
+          "reads": 153545,
+          "hit": 152267,
+          "world": 153545
+        },
+        "west/broad": {
+          "reads": 1382,
+          "hit": 0,
+          "world": 1382
+        },
+        "east/broad": {
+          "reads": 1382,
+          "hit": 835,
+          "world": 1382
+        },
+        "intersectionWithShape": {
+          "reads": 294454,
+          "hit": 28962,
+          "world": 294454
+        },
+        "castShape": {
+          "reads": 1891,
+          "hit": 1311,
+          "world": 1891
+        },
+        "east/fine": {
+          "reads": 19205,
+          "hit": 10570,
+          "world": 19205
+        }
+      },
+      "signature": "848646c0d175d0899a78e37356ee717f3d41aa52a8d1b266a6d6518677475830",
+      "occupiedOrder": "a18f18a735a53a37d2c5ee7802bc54f14bbbde331ac53a013e2d06a936ccd6e0",
+      "counts": {
+        "prepare/west/dock/": 691,
+        "prepare/east/dock/": 315,
+        "change/player": 688,
+        "change/car.passenger.body.0": 681,
+        "change/car.passenger.body.1": 681,
+        "prepare/east/dock/car.passenger.body.0": 136,
+        "prepare/east/dock/car.passenger.body.0+car.passenger.body.1": 119,
+        "prepare/east/dock/car.passenger.body.1": 121
+      },
+      "direct": {
+        "calls": 0,
+        "broad": 0,
+        "fine": 0,
+        "ties": 0,
+        "broadTests": 0,
+        "fineTests": 0,
+        "broadHit": 0,
+        "fineHit": 0
+      },
+      "contactHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655"
+    },
+    {
+      "arm": "B",
+      "ticks": 691,
+      "logical": 506886,
+      "world": 485348,
+      "hits": 228972,
+      "otherPipelineReads": 2,
+      "worldByKind": {
+        "castRay": {
+          "reads": 35027,
+          "hit": 35027,
+          "world": 35027
+        },
+        "castRayAndGetNormal": {
+          "reads": 153545,
+          "hit": 152267,
+          "world": 153545
+        },
+        "west/broad": {
+          "reads": 1382,
+          "hit": 0,
+          "world": 24
+        },
+        "east/broad": {
+          "reads": 1382,
+          "hit": 835,
+          "world": 24
+        },
+        "intersectionWithShape": {
+          "reads": 294454,
+          "hit": 28962,
+          "world": 294454
+        },
+        "castShape": {
+          "reads": 1891,
+          "hit": 1311,
+          "world": 1891
+        },
+        "east/fine": {
+          "reads": 19205,
+          "hit": 10570,
+          "world": 383
+        }
+      },
+      "signature": "848646c0d175d0899a78e37356ee717f3d41aa52a8d1b266a6d6518677475830",
+      "occupiedOrder": "a18f18a735a53a37d2c5ee7802bc54f14bbbde331ac53a013e2d06a936ccd6e0",
+      "counts": {
+        "prepare/west/dock/": 691,
+        "prepare/east/dock/": 315,
+        "change/player": 688,
+        "change/car.passenger.body.0": 681,
+        "change/car.passenger.body.1": 681,
+        "prepare/east/dock/car.passenger.body.0": 136,
+        "prepare/east/dock/car.passenger.body.0+car.passenger.body.1": 119,
+        "prepare/east/dock/car.passenger.body.1": 121
+      },
+      "direct": {
+        "calls": 1358,
+        "broad": 2716,
+        "fine": 19205,
+        "ties": 383,
+        "broadTests": 8148,
+        "fineTests": 26864,
+        "broadHit": 835,
+        "fineHit": 10570
+      },
+      "contactHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655"
+    }
+  ],
+  "forcing": {
+    "window": [
+      717,
+      1346
+    ],
+    "flow": {
+      "prepare -> carrierOccupancy": 92,
+      "prepare -> carrierRail": 234,
+      "prepare -> prepare": 130,
+      "tail -> tail": 6,
+      "feet -> feet": 30,
+      "prepare -> platform": 37,
+      "prepare -> dispatchOccupancy": 8,
+      "platform -> platform": 93
+    },
+    "counts": [
+      {
+        "prepare": 501,
+        "tail": 6,
+        "feet": 30,
+        "platform": 93
+      },
+      {
+        "carrierOccupancy": 92,
+        "carrierRail": 234,
+        "prepare": 130,
+        "tail": 6,
+        "feet": 30,
+        "platform": 130,
+        "dispatchOccupancy": 8
+      }
+    ],
+    "leaf": [
+      {
+        "car.passenger.body.0": 396,
+        "car.passenger.body.1": 234
+      },
+      {
+        "car.passenger.body.0": 372,
+        "car.passenger.body.1": 258
+      }
+    ],
+    "stacks": [
+      {
+        "car.passenger.body.0 | east | intersectionWithShape | occupied (cartography/m02-transfer-native-fixture.ts:270:27) | Object.prepareFixed (cartography/m02-transfer-native-fixture.ts:326:22) | Object.tick (cartography/m02-coach-service.local.ts:326:9) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 386,
+        "car.passenger.body.0 | later | castShape | Physics.tailSweep (physics.ts:341:23) | TailPose.apply (animation/tail.ts:166:26) | Character.update (character.ts:463:15)": 3,
+        "car.passenger.body.1 | east | intersectionWithShape | occupied (cartography/m02-transfer-native-fixture.ts:270:27) | Object.prepareFixed (cartography/m02-transfer-native-fixture.ts:326:22) | Object.tick (cartography/m02-coach-service.local.ts:326:9) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 115,
+        "car.passenger.body.0 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:327:17)": 5,
+        "car.passenger.body.0 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:331:19)": 2,
+        "car.passenger.body.1 | later | castShape | Physics.tailSweep (physics.ts:341:23) | TailPose.apply (animation/tail.ts:166:26) | Character.update (character.ts:463:15)": 3,
+        "car.passenger.body.1 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:327:17)": 23,
+        "car.passenger.body.1 | later | castRayAndGetNormal | eval (cartography/m02-unified-yard.local.ts:144:52) | recall (cartography/m02-coach-service.local.ts:118:10) | Object.tick (cartography/m02-coach-service.local.ts:328:30) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 93
+      },
+      {
+        "car.passenger.body.0 | later | intersectionWithShape | eval (cartography/m02-s43-carrier.ts:156:48) | occup (cartography/m02-s43-carrier.ts:156:29) | Object.observe (cartography/m02-s43-carrier.ts:177:28) | Object.feedback (cartography/m02-transfer-native-fixture.ts:332:22)": 73,
+        "car.passenger.body.0 | later | castRay | eval (cartography/m02-s43-carrier.ts:168:59) | eval (cartography/m02-s43-carrier.ts:167:77) | Object.observe (cartography/m02-s43-carrier.ts:167:56) | Object.feedback (cartography/m02-transfer-native-fixture.ts:332:22)": 137,
+        "car.passenger.body.0 | east | intersectionWithShape | occupied (cartography/m02-transfer-native-fixture.ts:303:67) | Object.prepareFixed (cartography/m02-transfer-native-fixture.ts:352:22) | Object.tick (cartography/m02-coach-service.local.ts:326:9) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 130,
+        "car.passenger.body.1 | later | castRay | eval (cartography/m02-s43-carrier.ts:168:59) | eval (cartography/m02-s43-carrier.ts:167:77) | Object.observe (cartography/m02-s43-carrier.ts:167:56) | Object.feedback (cartography/m02-transfer-native-fixture.ts:332:22)": 97,
+        "car.passenger.body.0 | later | castShape | Physics.tailSweep (physics.ts:341:23) | TailPose.apply (animation/tail.ts:166:26) | Character.update (character.ts:463:15)": 3,
+        "car.passenger.body.0 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:327:17)": 5,
+        "car.passenger.body.0 | later | castRayAndGetNormal | eval (cartography/m02-unified-yard.local.ts:144:52) | recall (cartography/m02-coach-service.local.ts:118:10) | Object.tick (cartography/m02-coach-service.local.ts:328:30) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 22,
+        "car.passenger.body.0 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:331:19)": 2,
+        "car.passenger.body.1 | later | intersectionWithShape | eval (cartography/m02-s43-carrier.ts:156:48) | occup (cartography/m02-s43-carrier.ts:156:29) | Object.observe (cartography/m02-s43-carrier.ts:177:28) | Object.feedback (cartography/m02-transfer-native-fixture.ts:332:22)": 19,
+        "car.passenger.body.1 | later | castShape | Physics.tailSweep (physics.ts:341:23) | TailPose.apply (animation/tail.ts:166:26) | Character.update (character.ts:463:15)": 3,
+        "car.passenger.body.1 | later | intersectionWithShape | occupied (cartography/m02-transfer-native-fixture.ts:291:54) | Object.feedback (cartography/m02-transfer-native-fixture.ts:340:17) | hardware (cartography/m02-transfer-desk.ts:47:27) | snapshot (cartography/m02-transfer-desk.ts:82:52)": 8,
+        "car.passenger.body.1 | later | castRay | Physics.ray (physics.ts:373:23) | Physics.surface (physics.ts:398:28) | floor (animation/ground.ts:267:54) | eval (animation/ground.ts:327:17)": 23,
+        "car.passenger.body.1 | later | castRayAndGetNormal | eval (cartography/m02-unified-yard.local.ts:144:52) | recall (cartography/m02-coach-service.local.ts:118:10) | Object.tick (cartography/m02-coach-service.local.ts:328:30) | Object.tick (cartography/m02-unified-yard.local.ts:411:33)": 108
+      }
+    ],
+    "postWindowTests": [
+      {
+        "name": "changed-width",
+        "active": 7784,
+        "fallback": "shape-change:setHalfExtents",
+        "buffers": [
+          true,
+          true
+        ],
+        "original": true
+      },
+      {
+        "name": "unknown-shape",
+        "active": 7784,
+        "fallback": "shape-change:setHalfExtents",
+        "buffers": [
+          true,
+          true
+        ],
+        "original": true
+      },
+      {
+        "name": "disabled",
+        "active": 7784,
+        "fallback": "shape-change:setHalfExtents",
+        "buffers": [
+          true,
+          true
+        ],
+        "original": true
+      },
+      {
+        "name": "sensor",
+        "active": 7784,
+        "fallback": "shape-change:setHalfExtents",
+        "buffers": [
+          true,
+          true
+        ],
+        "original": true
+      }
+    ],
+    "order": "99b45c23d08745992977af4574975686534ab9edaa3efe0c3835df211ef44114"
+  },
+  "samples": [
+    {
+      "708": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.1564,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 1.6989,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 1.7002,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:270:27)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      },
+      "800": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 21.8213,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 21.8213,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:270:27)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.0"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "965": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 41.5148,
+            "rotation": true
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 37.3727,
+            "rotation": true
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:270:27)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.0",
+              "car.passenger.body.1"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1090": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0992,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 39.9984,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 42.1668,
+            "rotation": true
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:270:27)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.1"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1200": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.1564,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 39.8368,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 39.8355,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.1",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:270:27)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1352": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 2.6353,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 2.6468,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.1",
+            "name": "castRayAndGetNormal",
+            "stack": [
+              "eval (cartography/m02-unified-yard.local.ts:144:52)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      }
+    },
+    {
+      "708": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.1564,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 1.6989,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 1.7002,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "eval (cartography/m02-s43-carrier.ts:156:48)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      },
+      "800": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 21.8213,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 21.8213,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "castRay",
+            "stack": [
+              "w.castRay (world/local-index.ts:201:21)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.0"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "965": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 41.5148,
+            "rotation": true
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 37.3727,
+            "rotation": true
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.0",
+            "name": "intersectionWithShape",
+            "stack": [
+              "occupied (cartography/m02-transfer-native-fixture.ts:303:67)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.0",
+              "car.passenger.body.1"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1090": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0992,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 39.9984,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 42.1668,
+            "rotation": true
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.1",
+            "name": "castRay",
+            "stack": [
+              "w.castRay (world/local-index.ts:201:21)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [
+              "car.passenger.body.1"
+            ],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1200": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.1564,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 39.8368,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 39.8355,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.1",
+            "name": "intersectionWithShape",
+            "stack": [
+              "eval (cartography/m02-s43-carrier.ts:156:48)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      },
+      "1352": {
+        "changed": [
+          {
+            "id": "player",
+            "mm": 0.0572,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.0",
+            "mm": 2.6353,
+            "rotation": false
+          },
+          {
+            "id": "car.passenger.body.1",
+            "mm": 2.6468,
+            "rotation": false
+          }
+        ],
+        "demand": [
+          {
+            "id": "car.passenger.body.1",
+            "name": "castRayAndGetNormal",
+            "stack": [
+              "eval (cartography/m02-unified-yard.local.ts:144:52)"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "west",
+            "blocks": [],
+            "stage": "dock"
+          },
+          {
+            "id": "east",
+            "blocks": [],
+            "stage": "dock"
+          }
+        ]
+      }
+    }
+  ],
+  "hazard": [
+    {
+      "variant": "A",
+      "state": "00dfc01a70f82d14f114e991c422862aa1851960b6ed715439714646b303099f",
+      "route": "a75649abe08f20c10ca22ee85402318e04088032a5e362b7b8c898557550045d",
+      "legacy": 8,
+      "phase": "hold",
+      "reason": "route-blocked-or-storage-full",
+      "speed": 2.39977801962675,
+      "advance": 0,
+      "at": 965,
+      "emergencyAt": 966,
+      "arm": "emergency",
+      "readback": 2.39977801962675,
+      "haltAt": 967,
+      "v": 0,
+      "bodiesStill": true,
+      "held": 9,
+      "permitDelta": 0,
+      "receiver": true,
+      "door": false,
+      "ground": true,
+      "buffers": [
+        true,
+        true
+      ],
+      "active": 106,
+      "fallback": "",
+      "details": {
+        "checks": {},
+        "occupants": 2,
+        "rejected": true,
+        "goal": 0,
+        "stage": "dock",
+        "hazardSolid": true,
+        "externalHit": true,
+        "parts": 21794,
+        "localRejected": true
+      }
+    },
+    {
+      "variant": "B",
+      "state": "00dfc01a70f82d14f114e991c422862aa1851960b6ed715439714646b303099f",
+      "route": "a75649abe08f20c10ca22ee85402318e04088032a5e362b7b8c898557550045d",
+      "legacy": 8,
+      "phase": "hold",
+      "reason": "route-blocked-or-storage-full",
+      "speed": 2.39977801962675,
+      "advance": 0,
+      "at": 965,
+      "emergencyAt": 966,
+      "arm": "emergency",
+      "readback": 2.39977801962675,
+      "haltAt": 967,
+      "v": 0,
+      "bodiesStill": true,
+      "held": 9,
+      "permitDelta": 0,
+      "receiver": true,
+      "door": false,
+      "ground": true,
+      "buffers": [
+        true,
+        true
+      ],
+      "active": 106,
+      "fallback": "",
+      "details": {
+        "checks": {
+          "fourthVehicle": true,
+          "intrusion": true,
+          "identity": true,
+          "roster": true
+        },
+        "occupants": 2,
+        "rejected": true,
+        "goal": 0,
+        "stage": "dock",
+        "hazardSolid": true,
+        "externalHit": true,
+        "parts": 21794,
+        "localRejected": true
+      }
+    }
+  ]
+}

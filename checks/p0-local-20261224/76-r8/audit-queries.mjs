@@ -15,18 +15,25 @@ export function adapt(code,arm,lane){
         tick(278,6);
         assert.equal(report.ticks,965);
         const at=q();assert(at.v>1&&at.phase==='calling'&&!at.door&&at.deck);
-        const e=tap76.challenge();
+        const bodyPose=()=>at.handles.slice(0,2).map(h=>w.bodies.get(h).translation());
+        const beforePose=bodyPose(),e=tap76.challenge();
         tick(1);const after=q();
         assert.equal(after.hold,'route-blocked-or-storage-full');
-        assert.equal(after.v,0);assert.equal(after.s,at.s);assert.equal(after.permitted,at.permitted);
+        console.error('hazard readback',after.hold,after.v,after.brake,after.travel.lastFault,after.s-at.s);
+        assert.equal(after.v,at.v);assert.equal(after.brake,'emergency');assert.equal(after.travel.lastFault,null);
+        assert.equal(after.s,at.s);assert.equal(after.permitted,at.permitted);assert.deepEqual(bodyPose(),beforePose);
+        tick(1);const halt=q();assert.equal(halt.v,0);assert.equal(halt.travel.lastFault,'unlocked');
+        assert.equal(halt.s,at.s);assert.deepEqual(bodyPose(),beforePose);
         assert(button('deploy').disabled&&button('stand').disabled);
-        tick(8);assert.equal(q().s,at.s);assert.equal(q().v,0);assert(!q().door&&q().deck);
+        tick(7);assert.deepEqual(bodyPose(),beforePose);assert.equal(q().s,at.s);assert.equal(q().v,0);assert(!q().door&&q().deck);
         report.end72={legacy:keysOK(),phase:q().phase,reason:q().hold,speed:at.v,advance:after.s-at.s,
-          at:at.tick,haltAt:after.tick,v:after.v,held:9,permitDelta:after.permitted-at.permitted,
+          at:at.tick,emergencyAt:after.tick,arm:after.brake,readback:after.v,haltAt:halt.tick,v:halt.v,bodiesStill:true,held:9,permitDelta:after.permitted-at.permitted,
           receiver:q().receiver,door:q().door,ground:q().ground,buffers:canvas.__p0SealedRead().buffers,active:p0().active,
           fallback:p0().fallback,details:e};
         assert.equal(report.end72.legacy,8);
 `);
+   edit("assert.equal(q.travel.lastFault,'unlocked');","assert.equal(q.travel.lastFault,q.tick===966?null:'unlocked');");
+   edit("assert.equal(q.v,0);assert.equal(q.s,prior.s);","assert.equal(q.v,q.tick===966?prior.v:0);assert.equal(q.s,prior.s);");
    edit("assert.equal(q.hold,'user-stop')","assert.equal(q.hold,'route-blocked-or-storage-full')");
    edit("assert(!q.door&&q.legs===1&&q.lock&&q.seat.phase==='seated'&&!q.seat.capsule);","assert(!q.door&&!q.legs&&!q.lock&&q.seat.phase==='walk'&&q.seat.capsule);");
    edit("if(q.hold)assert(mode72==='brake'&&q.hold==='user-stop',q.hold);","if(q.hold)assert(q.hold==='route-blocked-or-storage-full',q.hold);");

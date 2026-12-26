@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 process.umask(0o077);
 const [arm,lane,h,k,n,b,src,r,seed,out]=process.argv.slice(2);
-assert(['A','B'].includes(arm)&&['timed','probe','fault','oracle'].includes(lane)&&out);
+assert(['A','B'].includes(arm)&&['timed','probe','fault','oracle','attribution'].includes(lane)&&out);
 const hash=a=>createHash('sha256').update(a).digest('hex');
 let s=read(join(h,'native.mjs'),'utf8');
 assert.equal(hash(s),'004562c49186d194f17acc42dbde6441f4cede6b26ce9a3c7389d719255a7574');
@@ -18,7 +18,7 @@ const inject=`
 edit('      const t62=performance.now();','      const cpu76=process.cpuUsage(),t62=performance.now();');
 edit('meter.end(performance.now()-t62);','meter.end(performance.now()-t62);const spent=process.cpuUsage(cpu76);report.samples.at(-1).cpu76=(spent.user+spent.system)/1000;');
 `;
-const url=new URL(lane==='probe'?'inspect.mjs':'audit-queries.mjs',import.meta.url).href;
+const url=new URL(lane==='probe'?'inspect.mjs':lane==='attribution'?'attribution.mjs':'audit-queries.mjs',import.meta.url).href;
 sub('mkdirSync(out);',inject+(lane==='timed'?'':'code=(await import('+JSON.stringify(url)+')).adapt(code,arm,'+JSON.stringify(lane)+');\n')+'mkdirSync(out);');
 const file=resolve(out+'.driver.mjs');write(file,s,{flag:'wx'});
 const result=spawnSync(process.execPath,[file,arm,'brake',k,n,b,src,r,seed,out],{stdio:'inherit'});
