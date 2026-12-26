@@ -35,4 +35,4 @@ sub('assert.equal(faults.length,0);',`assert(metrics.minBoxM>0&&metrics.minSpurM
  assert.equal(faults.length,0);`);
 const file=resolve('tests/m03-vault-replay.generated.mjs');
 if(existsSync(file))assert.equal(read(file,'utf8'),s);else write(file,s,{flag:'wx'});
-await import(pathToFileURL(file).href);
+if(process.argv[2]!=='--prepare-only')await import(pathToFileURL(file).href);
