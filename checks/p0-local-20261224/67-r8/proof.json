@@ -1,0 +1,101 @@
+{
+  "stage": {
+    "base": "e7e760101cc69290c3f646a91bc1e2a87b6508b70a48a72b2c2396f2835f9e3d",
+    "web": "d310977ee054925ca7608f2a5bbb91c2ad0ceac30c3ae60be991dc331221b406",
+    "patch": "0427274f7e6e000b1c63a1228dc57d8ee30655ecbf831c290fcdb2bf672508f0",
+    "proof": "5b1a4d2bf505107ff4e93700016040f31bd506578f81ff0c9c530c0509ba4da1",
+    "candidate": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "originalFiles": 848,
+    "changed": [
+      {
+        "path": "src/cartography/m02-coach-service.local.ts",
+        "before": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+        "after": "6cd6181364982d6f7ff97e5d3f7d4d243f2e092eff1cfc150375784ddadb1283"
+      },
+      {
+        "path": "src/world/p0-coach67.ts",
+        "before": null,
+        "after": "39298db13c5722faff6cc10893c01c812faa2c041af999da1eeb09fcf991a013"
+      },
+      {
+        "path": "src/world/p0-dock55.ts",
+        "before": "316fcd5b10da851aff0d6a59c77ebb70e3508a454e34d1b0dcb6a6adc7364908",
+        "after": "86c4fa96f3a4327d2a173107bb3bcd8e1b88f0a4835c4a8896f774f364342841"
+      },
+      {
+        "path": "src/world/p0-owner53.ts",
+        "before": "a27d05e7f7177b6a4c92017b1f6ca169ce789023832d345adb8b9ad7e69d30da",
+        "after": "c41c6d110decf130dcf3ebb4bb48e20ca2d292492e0d15e81adb6fb11141ab12"
+      }
+    ],
+    "forwardReverseForward": true,
+    "untouched": 845,
+    "typecheck": true,
+    "saveCases": 30,
+    "node": "v24.24.0"
+  },
+  "runs": {
+    "ride": {
+      "driver": "3ef291f2a92a2eb83672f67918fee8ad903a479545015a4f1e43d0cdced95c16",
+      "ticks": 2444,
+      "state": "20ab1a36324a88694a5363da1c1b056a7ed308466c3e44da81f81bd8755fe632",
+      "contacts": "1847a971d4d653e63bd80c3b41b55ea857636328a48f564f4721f5e8f192ddf3",
+      "legacy": 8,
+      "opened": 106,
+      "last": 106,
+      "bypass": 0,
+      "first": null,
+      "trees": 80,
+      "reads": 61712,
+      "simMeanMs": 16.1086
+    },
+    "broken": {
+      "driver": "95a8298c29e2b10b811f047db3a126b0b98ec77092f34cb9f5a500a8770923c6",
+      "ticks": 1388,
+      "state": "9cb9863300934705f39b2a619a8e187b078b7e28e75937f4f3e8e28f567d3a41",
+      "contacts": "8f0db320c21b4e4bd13f0653cf9e4d33395b2798e62b60731e7e91672e2f49ad",
+      "legacy": 8,
+      "opened": 7784,
+      "last": 7784,
+      "bypass": 10,
+      "first": {
+        "tick": 1379,
+        "active": 7784,
+        "why": "dock55-owner",
+        "speed": 0,
+        "air": false,
+        "fly": false,
+        "action": "start",
+        "ground": true,
+        "phase": "docked"
+      },
+      "trees": 12,
+      "reads": 785,
+      "simMeanMs": 90.7072
+    },
+    "partial": {
+      "driver": "4cabf8be98725ee0ad45e98b11bead4e22c832b71218368f53919e267209f16c",
+      "ticks": 1388,
+      "state": "9cb9863300934705f39b2a619a8e187b078b7e28e75937f4f3e8e28f567d3a41",
+      "contacts": "8f0db320c21b4e4bd13f0653cf9e4d33395b2798e62b60731e7e91672e2f49ad",
+      "legacy": 8,
+      "opened": 7784,
+      "last": 7784,
+      "bypass": 10,
+      "first": {
+        "tick": 1379,
+        "active": 7784,
+        "why": "dock55-owner",
+        "speed": 0,
+        "air": false,
+        "fly": false,
+        "action": "start",
+        "ground": true,
+        "phase": "docked"
+      },
+      "trees": 12,
+      "reads": 785,
+      "simMeanMs": 73.2158
+    }
+  }
+}

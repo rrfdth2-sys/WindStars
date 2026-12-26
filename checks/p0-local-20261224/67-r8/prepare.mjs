@@ -7,7 +7,8 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 process.umask(0o077);
-assert.equal(process.argv.length,5,'node prepare.mjs CHECKS57 WORK65 NEW_DIR_ON_SAME_FILESYSTEM');
+const strict=process.argv.length===6&&process.argv[5]==='--proof';
+assert(process.argv.length===5||strict,'node prepare.mjs CHECKS57 WORK65 NEW_DIR_ON_SAME_FILESYSTEM [--proof]');
 const [c57,work,out]=process.argv.slice(2).map(p=>resolve(p));
 const root=join(work,'coach'),dir=join(out,'candidate'),inputs=join(c57,'inputs.mjs');
 const digest=f=>createHash('sha256').update(read(f)).digest('hex');
@@ -27,20 +28,28 @@ for(const [rel] of Object.entries(base.files)){
 }
 symlinkSync(join(root,'node_modules'),join(dir,'node_modules'),'dir');
 const env=baseEnv(),run=(cmd,args)=>execFileSync(cmd,args,{cwd:dir,env,encoding:'utf8'});
-const apply=(...flags)=>run('git',['apply','--whitespace=error-all',...flags,patch]);
+const extra=fileURLToPath(new URL('proof-on-67.patch',import.meta.url));
+const apply=(...flags)=>{
+  const patches=!strict?[patch]:flags.includes('-R')?[extra,patch]:[patch,extra];
+  for(const p of patches){
+    run('git',['apply','--whitespace=error-all',...flags,'--check',p]);
+    run('git',['apply','--whitespace=error-all',...flags,p]);
+  }
+};
 assert.equal(source(dir).sha256,base.sha256);
-apply('--check');apply();
+apply();
 const next=source(dir);
 assert.equal(next.count,849);
 assert.deepEqual(Object.keys(next.files).filter(k=>next.files[k]!==base.files[k]).sort(),delta);
-apply('-R','--check');apply('-R');assert.deepEqual(source(dir),base);
+apply('-R');assert.deepEqual(source(dir),base);
 apply();assert.deepEqual(source(dir),next);
 run(process.execPath,['node_modules/typescript/bin/tsc','--noEmit','-p','tsconfig.json']);
 const tests=JSON.parse(run(process.execPath,['tests/u01-v2-scope.mjs']));
 assert.equal(tests.status,'PASS');assert.equal(tests.cases.length,30);
 assert.deepEqual(source(dir),next);assert.deepEqual(source(root),base);
-const result={base:base.sha256,web:web.sha256,patch:digest(patch),candidate:next.sha256,originalFiles:base.count,
+const result={base:base.sha256,web:web.sha256,patch:digest(patch),...(strict?{proof:digest(extra)}:{}),candidate:next.sha256,originalFiles:base.count,
   changed:delta.map(path=>({path,before:base.files[path]??null,after:next.files[path]})),
   forwardReverseForward:true,untouched:base.count-3,typecheck:true,saveCases:tests.cases.length,node:process.version};
 save(join(out,'stage.json'),result);
 console.log(result);
+

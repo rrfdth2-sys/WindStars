@@ -1,0 +1,35 @@
+diff --git a/src/world/p0-coach67.ts b/src/world/p0-coach67.ts
+--- a/src/world/p0-coach67.ts
++++ b/src/world/p0-coach67.ts
+@@ -29,15 +29,22 @@
+ // unchanged permissions. A missing, unrecognised or stale witness grants nothing.
+ export function deploy67(w:R.World,rig:Rig,train:Train,site:Site,s:TransferSnapshot,
+     live:()=>boolean,run:()=>Plate){
+-  const p=s.vehicles.passenger,m=s.vehicles.mine,e=s.points.east;
+-  const allowed=!pending.has(w)&&!opened.has(w)&&s.tick===rig.tick&&s.topology===site.contract.topology&&
+-    s.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
+-    p.id===car&&p.planted&&p.stopped&&p.brake&&p.vMps===0&&p.berth==="platform"&&
+-    p.body.length===1&&p.body[0]==="platform"&&s.occupied.platform.length===1&&s.occupied.platform[0]===car&&
+-    m.id===id+".car.mine"&&m.planted&&m.stopped&&m.brake&&m.berth==="mine-store"&&
+-    s.obstacle.platform===false&&s.shaft.authorisedVehicle===null&&e.valid&&!e.moving&&e.runningHeadProved&&
+-    e.pin==="through"&&e.blade==="through"&&e.set==="through";
+-  if(allowed)pending.set(w,{rig,train,site,tick:s.tick,live});
++  // An incomplete witness must not swallow the real handler or grant a permit.
++  // Isolate the optional read only. Production exceptions still propagate.
++  try{
++    const p=s.vehicles.passenger,m=s.vehicles.mine,e=s.points.east,at=s.occupied.platform;
++    const allowed=!pending.has(w)&&!opened.has(w)&&Number.isSafeInteger(s.tick)&&s.tick===rig.tick&&
++      s.topology===site.contract.topology&&s.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
++      p.id===car&&p.planted===true&&p.stopped===true&&p.brake===true&&p.vMps===0&&p.berth==="platform"&&
++      Array.isArray(p.body)&&p.body.length===1&&p.body[0]==="platform"&&
++      Array.isArray(at)&&at.length===1&&at[0]===car&&
++      m.id===id+".car.mine"&&m.planted===true&&m.stopped===true&&m.brake===true&&m.vMps===0&&
++      m.berth==="mine-store"&&Array.isArray(m.body)&&m.body.length===1&&m.body[0]==="mine-store"&&
++      s.obstacle.platform===false&&s.shaft.authorisedVehicle===null&&e.valid===true&&e.moving===false&&
++      e.runningHeadProved===true&&e.pin==="through"&&e.blade==="through"&&e.set==="through";
++    if(allowed)pending.set(w,{rig,train,site,tick:s.tick,live});
++    else pending.delete(w);
++  }catch{pending.delete(w)}
+   try{return run()}finally{pending.delete(w)}
+ }
+ 

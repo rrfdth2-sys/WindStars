@@ -1,6 +1,12 @@
 # P0-67 · 银岭停站开门的局部物理保护
 
-**云端同站乘降通过，发布 HOLD。** 从 [65 的原始提交](https://github.com/rrfdth2-sys/WindStars/tree/3196df181c9a7b7fb4c4e5f3a46300c5d47aafe6/checks/p0-local-20261224/65-r8) 单独分出。[补丁](coach-on-65.patch) 仅用于已校验的 65 私有源码，默认关闭，使用 `VITE_WS_PRIVATE_P0_COACH_67=1` 启用。保留 65 的所有原有开关。没有与 66 合并，没有改统一车场、调度台、地图或渲染。此目录没有游戏包、资源或玩家资料。
+**云端同站乘降通过，发布 HOLD。** 从 [65 的原始提交](https://github.com/rrfdth2-sys/WindStars/tree/3196df181c9a7b7fb4c4e5f3a46300c5d47aafe6/checks/p0-local-20261224/65-r8) 单独分出。本目录增量仅用于已校验的 65 私有源码，默认关闭，使用 `VITE_WS_PRIVATE_P0_COACH_67=1` 启用。保留 65 的所有原有开关。没有与 66 合并。主补丁没有改统一车场、调度台、地图或渲染。此目录没有游戏包、资源或玩家资料。
+
+## 推荐交付
+
+**采用局部物理保护与严格输入校验，默认关闭。** 在此目录执行 `node proof.mjs --patch /path/to/new-coach-67.patch` 即可离线生成一份可逆差异。只需要 Node 和本目录的公开文件，目标文件须不存在。单件 SHA-256 为 `bb78742aa9aa0ce8288de63d4ec8e1f19a8e977f411d57f71f2da787bc70cc8f`。在独立 65 源码根目录先执行 `git apply --check`，再 `git apply` 该单件。回退使用同一文件执行 `git apply -R --check` 和 `git apply -R`。单件已与严格校验版 4 项源文件逐字节比对，逆向后还原 65。不要在单件上重复应用分层差异。
+
+该单件包括 [ABBA 原测差异](coach-on-65.patch) 和 [保护补强](proof-on-67.patch)，不包含显示试验。原生 ABBA 数据对应补强前的 B。补强只影响客车开门时的一次证据传递，拒绝不完整布尔量、非数组占用、矿车占区异常和证据读取异常，保留控制器原回调及其异常行为。下文列出补强后的独立实测，未经重复计入 ABBA。
 
 ## 复现与结果
 
@@ -70,7 +76,7 @@ node summary.mjs "$NATIVE65" "$NEW" "$NEW/summary"
 
 ## 可单独撤销的显示试验
 
-**保持关闭。** [显示差异](view-on-67.patch) 只在已验证 B 上加，单独通过正反应用、源码摘要和类型检查。保持 `VITE_WS_PRIVATE_P0_COACH_67=1`，另设 `VITE_WS_PRIVATE_P0_COACH_VIEW_67=1` 才开启试验。回退时先撤显示差异再撤主补丁。两者均不改画质参数、材质、模型、线路或乘降许可。
+**保持关闭。** [显示差异](view-on-67.patch) 只在已验证 B 上加，单独通过正反应用、源码摘要和类型检查。保持 `VITE_WS_PRIVATE_P0_COACH_67=1`，另设 `VITE_WS_PRIVATE_P0_COACH_VIEW_67=1` 才开启试验。此处 B 指补强前实测层。回退时先撤显示差异再撤主补丁。两者均不改画质参数、材质、模型、线路或乘降许可。
 
 原车轮和门板已经按路径里程及开门状态驱动。核对原生碰撞，闭门两节各一完整车体。开门将车厢改为原八角点地板，另加 14 个内件和 1 块踏板，新增刚体数为零。连同机车的 17 件各有至少一个不被其余 16 件覆盖的内部点，故没有删除任何一件。实测开口中点可通行、对侧墙和两侧墙挡住，收板后 15 件移除且原开口封实。保留座椅完整支撑、净空和点击时重新检查。
 
@@ -103,4 +109,22 @@ do
   node replay.mjs "$arm" view "$CHECKS57" "$NATIVE65" "$WORK65" "$src" "$REC" "$SEED" "$NEW/$name" || exit 1
 done
 node more.mjs "$NEW" "$NEW/summary/more.json"
+```
+
+## 严格校验单件复验
+
+[补强记录](proof.json) · [单件生成及复算](proof.mjs)。保留 65 原接口，只针对新增证明读取拒绝不完整或抛错输入。原开门控制器、原有事务、游戏代码抛出的错误均不吞掉。实测控制器会产生完整占区数组。以下负例只污染传给增量保护的副本。
+
+- 通过正反应用、TypeScript 与原 30 项存档隔离测试。严格版独立回放 2,444 步，开门 106 件，开门至结束原生重建 80 次、接口计数 61,712、模拟均值 16.11 ms。逐步状态、事件、接触、查询计数与 B1 一致。本次单独实测用于验证加强条件，耗时受云机负载影响。
+- 令车体占区读取抛错，或将东道岔运动状态改成缺失值，分别重跑到第 1,388 步。两例第 1,379 步起恢复 `dock55-owner` 全量 7,784 件，原按钮回调正常执行、8 个合成旧键未变。前文 5 例及显示试验均在原测 B 上完成，未声称补强后重跑全部场景。
+- 有私有输入时，在上文已完成的 NEW、B1 及 unknown 记录之外，再准备全新 STRICT 目录。仅复核公开摘要可单独执行第一行。
+
+```sh
+node proof.mjs
+node prepare.mjs "$CHECKS57" "$WORK65" "$STRICT" --proof
+for lane in ride broken partial
+do
+  node replay.mjs B "$lane" "$CHECKS57" "$NATIVE65" "$WORK65" "$STRICT/candidate" "$REC" "$SEED" "$STRICT/$lane" || exit 1
+done
+node proof.mjs "$NEW" "$STRICT" "$NEW/summary/proof.json"
 ```

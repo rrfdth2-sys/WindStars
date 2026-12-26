@@ -7,8 +7,8 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 process.umask(0o077);
 const [arm,lane,...paths]=process.argv.slice(2);
-assert(paths.length===7&&['A','B','off','C'].includes(arm)&&['ride','view','mine','unknown','motion','seal','misalign','cross'].includes(lane),
-  'node replay.mjs A|B|off|C ride|view|mine|unknown|motion|seal|misalign|cross CHECKS57 NATIVE65 WORK65 SOURCE REC SEED NEW_DIR');
+assert(paths.length===7&&['A','B','off','C'].includes(arm)&&['ride','view','mine','unknown','motion','seal','misalign','cross','broken','partial'].includes(lane),
+  'node replay.mjs A|B|off|C ride|view|mine|unknown|motion|seal|misalign|cross|broken|partial CHECKS57 NATIVE65 WORK65 SOURCE REC SEED NEW_DIR');
 const [c57,n65,w65,root,rec,seed,out]=paths.map(p=>resolve(p));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function pin(p,h){const b=read(p);assert.equal(sha(b),h,p);return b.toString()}
@@ -68,14 +68,20 @@ if((arm==='B'&&lane==='ride')||lane==='view'){
 if(!['ride','mine','view'].includes(lane)){
  assert.equal(arm,'B');
  // Faults exist only in this replay. The real handler and all interlocks run.
- if(lane==='unknown'||lane==='cross'){
+ if(['unknown','cross','broken','partial'].includes(lane)){
+   const fault={
+     unknown:'vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,id:"unknown"}}',
+     cross:'vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,body:["platform","east"]}}',
+     broken:'vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,get body(){throw Error("unreadable proof")}}}',
+     partial:'points:{...s.points,east:{...s.points.east,moving:undefined}}'
+   }[lane];
    edit("      name: 'pinned-r8-world',",`      name: 'pinned-r8-world',
       transform(code,id){
         if(!id.endsWith('/cartography/m02-coach-service.local.ts'))return;
         const anchor='deploy67(world,rig,train,site,s,';
         assert.equal(code.split(anchor).length,2);
         // Corrupt only the proof forwarded to the optimisation after the desk check.
-        return code.replace(anchor,'deploy67(world,rig,train,site,{...s,vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,${lane==='cross'?'body:["platform","east"]':'id:"unknown"'}}}},');
+        return code.replace(anchor,'deploy67(world,rig,train,site,{...s,${fault}},');
       },`);
  }
  if(lane==='misalign'){
