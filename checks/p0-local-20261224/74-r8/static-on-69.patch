@@ -1,0 +1,108 @@
+diff --git a/src/cartography/m02-return-shared-mesh.ts b/src/cartography/m02-return-shared-mesh.ts
+--- a/src/cartography/m02-return-shared-mesh.ts
++++ b/src/cartography/m02-return-shared-mesh.ts
+@@ -35,5 +35,5 @@
+ export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+- rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false){
++ rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false,staticRoles?:ReadonlyMap<string,string>){
+   // The upstream Forge contract may name the same integer reference for
+   // different owned steel bodies meeting at a face. Do not move either world
+@@ -49,4 +49,9 @@
+   const colliders=new Map<string,R.Collider>();
+   const mats=new Map<number,T.MeshLambertMaterial>();
++  // Only the authenticated return owner supplies a roster. Never span a
++  // section, batch, structural role or 6 m cell. Keep faces and winding.
++  type Group74={o:number[];ids:string[];v:number[];i:number[];points:Set<string>};
++  const bins=new Map<string,Group74[]>();
++  const names=new Map<number,string>();
+   for(const {id,positions,indices,color} of batch){
+     if(!mats.has(color))mats.set(color,new T.MeshLambertMaterial({color,side:T.DoubleSide}));
+@@ -59,9 +64,37 @@
+     if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+     const local=rebase||prescribed?positions.map((x,n)=>x-o[n%3]):positions;
++    const role=staticRoles?.get(id);
++    if(role&&verifiedSteelFrame&&rebase&&!prescribed&&local.length===24&&indices.length===36){
++      // Reproduce each original native point including Float32 translation.
++      // Keep separate components apart even when FIX_INTERNAL_EDGES welds
++      // identical vertices. A bin is not a solid hull across the void.
++      const origin=o.map(x=>6*Math.floor(x/6)+3);
++      const v=local.map((x,n)=>Math.fround(x+Math.fround(o[n%3]))-origin[n%3]);
++      const points=Array.from({length:8},(_,i)=>v.subarray(i*3,i*3+3).join(","));
++      if(new Set(points).size===8&&v.every((x,n)=>Math.abs(x)<6&&
++         x+origin[n%3]===Math.fround(local[n]+Math.fround(o[n%3])))){
++        const key=role+"/"+origin.join(","),list=bins.get(key)??[];
++        let row=list.find(b=>b.ids.length<32&&!points.some(pt=>b.points.has(pt)));
++        if(!row){
++          row={o:origin,ids:[],v:[],i:[],points:new Set()};
++          list.push(row);bins.set(key,list);
++        }
++        const base=row.v.length/3;
++        row.ids.push(id);row.v.push(...v);points.forEach(pt=>row!.points.add(pt));
++        for(const index of indices)row.i.push(base+index);
++        continue;
++      }
++    }
+     const c=world.createCollider(R.ColliderDesc.trimesh(local,indices,R.TriMeshFlags.FIX_INTERNAL_EDGES).setTranslation(o[0],o[1],o[2]));
+     colliders.set(id,c);
+   }
++  for(const list of bins.values())for(const {v,i,ids,o} of list){
++    const desc=R.ColliderDesc.trimesh(new Float32Array(v),new Uint32Array(i),R.TriMeshFlags.FIX_INTERNAL_EDGES);
++    const c=world.createCollider(desc.setTranslation(o[0],o[1],o[2]));
++    for(const id of ids)colliders.set(id,c);
++    if(ids.length>1)names.set(c.handle,"return.shared74."+ids[0]+"+"+(ids.length-1));
++  }
+   scene.add(root);
+   world.updateSceneQueries();
+-  return {root,colliders};
++  return {root,colliders,names};
+ }
+diff --git a/src/cartography/m02-return-unified-closed.ts b/src/cartography/m02-return-unified-closed.ts
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -67,4 +67,15 @@
+  if(welded?j.pineWeldSHA!=="a7b98b4cf5be5c669e669e410c620f9c66cfe47f2616acf56c937dd97230c82a":!!j.pineWeldSHA)
+    block("incorrect pine steel witness identity");
++ // Private return civil works only. The seat here is the rail base.
++ // Exclude running faces, doors, caps, walls, stairs and working equipment.
++ const roles74=import.meta.env.VITE_WS_PRIVATE_P0_STATIC_74==="1"&&welded&&
++   import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"?
++   new Map<string,string>():undefined;
++ const pool74=new Set(["continuous-supported-stringer","bridge-girder","underdeck-beam","continuous-bearing-stringer",
++   "continuous-underdeck-bearing","continuous-truss-bearing","rail-seat","embedded-side-backing",
++   "continuous-embedded-foundation","continuous-founded-rail-bed","founded-railway-bed","founded-bed","formation",
++   "through-deck","rail-deck","carriage-deck","continuous-deck","shallow-deck","rock-cut-bearing-raft",
++   "long-undisturbed-fern-belt-chord","no-pier-road-overpass-chord","visible-bearing-diagonal",
++   "no-pier-bearing-diagonal","outer-low-chord","outer-high-chord","outer-truss-diagonal","cross-braced-load-path"]);
+  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
+  const compiled=j.sections.map(s=>{
+@@ -73,4 +84,6 @@
+      for(const p of parts){
+        if(physical.has(p.id))block("duplicate physical component "+p.id);
++       if(roles74&&pool74.has(p.role)&&!refs.has(p.id)&&!head.has(p.role)&&!cap.has(p.role)&&
++          !j.physicalCaps.includes(p.id))roles74.set(p.id,p.role);
+        physical.add(p.id);if(cap.has(p.role))foundCaps.add(p.id);if(head.has(p.role)){
+          heads.push(p.id);
+@@ -105,5 +118,5 @@
+  });
+  return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
+-   refs,welded,traffic:false as const};
++   refs,welded,roles74,traffic:false as const};
+ }
+ function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.001;}
+@@ -115,6 +128,6 @@
+  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
+  for(const s of p.compiled)for(const group of s.groups){
+-   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
+-   for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
++   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,p.roles74&&R.version()==="0.17.3"?p.roles74:undefined);
++   for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,m.names.get(pair[1].handle)??pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
+@@ -218,5 +231,5 @@
+      nearCap:capRay?.collider.handle===port.cap.handle,held:capInstalled,authority:false as const};
+  }
+- return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,commissionedSpan,watchReturning,witnessReturningWheels,releaseIsolatedInterior,name:(c:R.Collider)=>byHandle.get(c.handle),
++ return {sha:p.sha,metres:p.metres,physicalObjects:byHandle.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,commissionedSpan,watchReturning,witnessReturningWheels,releaseIsolatedInterior,name:(c:R.Collider)=>byHandle.get(c.handle),
+    terrainApplied:false,installed:false,authorized:false,realWorldDriver:false};
+ }
