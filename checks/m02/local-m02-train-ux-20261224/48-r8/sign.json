@@ -1,0 +1,137 @@
+{
+  "scope": "M04-D S14 only, separate R8 native fixture, legacy cold cohort. No coach, ride or new permissions.",
+  "mode": "46 walk climb, 0.2 s",
+  "station": "m02.silver-ridge.b",
+  "original": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+  "source": "dbce07458764dd6e1f63fedca2d84631b3eacdca593d0e7e2c5dcaad96421baf",
+  "changed": {
+    "src/game.ts": "ddd4b17d4c0b78518e0e938c71f615967133ed6ed0fa38d1da54e6684679ba40"
+  },
+  "rail": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "ssrTimeoutMs": 600000,
+  "reference": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "scripts": {
+    "world.mjs": "25ec6bd5e0b7ee8930c0f9b3edf6b602e9942e77",
+    "fixture.mjs": "2edadb2d367bb53af53b54713732616e76e52cb4",
+    "settlement.mjs": "c15af133b5f2074aa0e92734010f7d112e599b1a",
+    "sign-contact.mjs": "e08081ef0c16b5da5b9c0802a1de1e2dc4f79559"
+  },
+  "runs": [
+    {
+      "enabled": false,
+      "trace": "b98aab169ea28c3c10f5bd00e865c003feceff1ba86928f6a98673b6ec13d9f9",
+      "rows": [
+        {
+          "side": 0,
+          "contacts": 0,
+          "firstWall": null,
+          "firstHit": null,
+          "climbs": [],
+          "air": 2,
+          "blocked": 0,
+          "peak": 0.016853873729704816,
+          "maxY": 0
+        },
+        {
+          "side": -0.14,
+          "contacts": 4,
+          "firstWall": 457,
+          "firstHit": [
+            -114.04487609863281,
+            29.068800582885743,
+            -209.83480834960938
+          ],
+          "climbs": [
+            {
+              "tick": 458,
+              "p": [
+                -114.01777648925781,
+                29.123467102050782,
+                -209.7936248779297
+              ],
+              "beforeWall": true,
+              "vy": 3.28
+            }
+          ],
+          "air": 40,
+          "blocked": 22,
+          "peak": 0.5877484130859365,
+          "maxY": 3.28
+        }
+      ],
+      "aabb": [
+        [
+          -113.77801544219255,
+          29.056799292564392,
+          -210.13896972686052
+        ],
+        [
+          -113.63801544159651,
+          30.256799340248108,
+          -209.99896972626448
+        ]
+      ],
+      "initial": [
+        -112.6071592,
+        29.056801068115238,
+        -208.8988776
+      ],
+      "radius": 0.30000001192092896,
+      "margin": 0.012000000104308128
+    },
+    {
+      "enabled": true,
+      "trace": "a9c4ea89ac393cd7a48f5c2ed58ce572397efeb9eb48fa665cc0ed3bcd08683a",
+      "rows": [
+        {
+          "side": 0,
+          "contacts": 0,
+          "firstWall": null,
+          "firstHit": null,
+          "climbs": [],
+          "air": 2,
+          "blocked": 0,
+          "peak": 0.016853873729704816,
+          "maxY": 0
+        },
+        {
+          "side": -0.14,
+          "contacts": 4,
+          "firstWall": 457,
+          "firstHit": [
+            -114.04487609863281,
+            29.068800582885743,
+            -209.83480834960938
+          ],
+          "climbs": [],
+          "air": 0,
+          "blocked": 0,
+          "peak": 0.017429058551787335,
+          "maxY": 0
+        }
+      ],
+      "aabb": [
+        [
+          -113.77801544219255,
+          29.056799292564392,
+          -210.13896972686052
+        ],
+        [
+          -113.63801544159651,
+          30.256799340248108,
+          -209.99896972626448
+        ]
+      ],
+      "initial": [
+        -112.6071592,
+        29.056801068115238,
+        -208.8988776
+      ],
+      "radius": 0.30000001192092896,
+      "margin": 0.012000000104308128
+    }
+  ],
+  "contact": "PASS_THIS_SIGN_BRUSH",
+  "ground": "HOLD"
+}
