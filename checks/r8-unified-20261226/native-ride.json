@@ -1,0 +1,1184 @@
+{
+  "lane": "ride",
+  "source": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+  "scope": "R8-57 P0-56 + M02-48 + C03 joint, native three services, settlement and original controls; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_RIDE",
+  "main": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7",
+  "test": "57ca3590f29c57788d73b2b1e6e512240178daed857a439a0b564ab7f8d78797",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "4eaa38c48f4e9bf6215eb569a2e03e99ba4fa635cc853e725a2945f385fa1c13"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 21792,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "restored",
+      "tick": 24,
+      "position": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "grounded": true,
+      "yardHidden": true,
+      "deckM": 13.103831,
+      "legacyKeys": 8,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "v2-before-station",
+      "tick": 24,
+      "position": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "grounded": true,
+      "ordinarySave": true,
+      "unchanged": 8,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ramp-foot",
+      "tick": 446,
+      "position": [
+        -57.60598,
+        29.942656,
+        -202.03978
+      ],
+      "grounded": true,
+      "error": 0.085491,
+      "p0": {
+        "active": 106,
+        "steps": 446,
+        "controllers": 446,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "outside-ramp",
+      "tick": 570,
+      "position": [
+        -61.04723,
+        31.243973,
+        -203.43895
+      ],
+      "grounded": true,
+      "error": 0.09889,
+      "p0": {
+        "active": 106,
+        "steps": 570,
+        "controllers": 570,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "at-coach-berth",
+      "tick": 686,
+      "position": [
+        -61.756313,
+        31.243996,
+        -202.82872
+      ],
+      "grounded": true,
+      "error": 0.010509,
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "choose",
+      "tick": 686,
+      "position": [
+        -61.756313,
+        31.243996,
+        -202.82872
+      ],
+      "grounded": true,
+      "via": "original seven-step exterior ramp",
+      "walkedM": 14.282928,
+      "steps": 662,
+      "climbTicks": 1,
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "coach-only",
+      "tick": 687,
+      "position": [
+        -61.756313,
+        31.24384,
+        -202.82872
+      ],
+      "grounded": true,
+      "coach": "m02.ridge-tide.exchange.car.passenger",
+      "handles": 5,
+      "originalMine": "m02.ridge-tide.exchange.car.mine",
+      "p0": {
+        "active": 106,
+        "steps": 687,
+        "controllers": 687,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "called",
+      "tick": 1378,
+      "position": [
+        -61.756313,
+        31.243939,
+        -202.82872
+      ],
+      "grounded": true,
+      "m": 18.73928984933547,
+      "p0": {
+        "active": 106,
+        "steps": 1378,
+        "controllers": 1378,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "opened",
+      "tick": 1382,
+      "position": [
+        -61.756313,
+        31.243996,
+        -202.82872
+      ],
+      "grounded": true,
+      "stepM": 0.52,
+      "enabled": true,
+      "p0": {
+        "active": 7784,
+        "steps": 1382,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "aisle",
+      "tick": 1506,
+      "position": [
+        -64.268532,
+        31.243973,
+        -203.784058
+      ],
+      "grounded": true,
+      "error": 0.017218,
+      "p0": {
+        "active": 7784,
+        "steps": 1506,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "inside-refused",
+      "tick": 1509,
+      "position": [
+        -64.268532,
+        31.243973,
+        -203.784058
+      ],
+      "grounded": true,
+      "offsetM": -1.382779,
+      "deck": false,
+      "cabin": true,
+      "hits": [
+        "clear",
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 7784,
+        "steps": 1509,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "at-window",
+      "tick": 1583,
+      "position": [
+        -64.108742,
+        31.243996,
+        -204.244034
+      ],
+      "grounded": true,
+      "error": 0.043247,
+      "p0": {
+        "active": 7784,
+        "steps": 1583,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "seated",
+      "tick": 1644,
+      "position": [
+        -63.495548,
+        31.283897,
+        -204.617166
+      ],
+      "grounded": true,
+      "commands": [
+        "KeyE",
+        "KeyQ",
+        "KeyZ",
+        "KeyR",
+        "Space",
+        "KeyX"
+      ],
+      "queue": 0,
+      "camera": [
+        "window",
+        "exterior",
+        "window"
+      ],
+      "safeReload": true,
+      "legacy": 8,
+      "p0": {
+        "active": 7784,
+        "steps": 1644,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "east-end",
+      "tick": 2741,
+      "position": [
+        -56.778327,
+        30.973897,
+        -222.101205
+      ],
+      "grounded": true,
+      "m": 37.47857969867094,
+      "locked": true,
+      "noExit": true,
+      "p0": {
+        "active": 7784,
+        "steps": 2741,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "back-same-train",
+      "tick": 3843,
+      "position": [
+        -63.495548,
+        31.283897,
+        -204.617166
+      ],
+      "grounded": true,
+      "m": 56.217869548006405,
+      "queue": 0,
+      "p0": {
+        "active": 7784,
+        "steps": 3843,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "stand-40",
+      "tick": 3909,
+      "position": [
+        -64.094559,
+        31.243996,
+        -204.284897
+      ],
+      "grounded": true,
+      "from": 3869,
+      "driftM": 0.000008,
+      "queue": 0,
+      "actions": [],
+      "p0": {
+        "active": 7784,
+        "steps": 3909,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "door-line",
+      "tick": 3983,
+      "position": [
+        -64.269096,
+        31.243996,
+        -203.830582
+      ],
+      "grounded": true,
+      "error": 0.043321,
+      "p0": {
+        "active": 7784,
+        "steps": 3983,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "edge",
+      "tick": 4109,
+      "position": [
+        -62.822563,
+        31.243088,
+        -203.22879
+      ],
+      "grounded": true,
+      "error": 0.013865,
+      "p0": {
+        "active": 7784,
+        "steps": 4109,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "plate-refused",
+      "tick": 4112,
+      "position": [
+        -62.822563,
+        31.243386,
+        -203.22879
+      ],
+      "grounded": true,
+      "offsetM": 0.166139,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 7784,
+        "steps": 4112,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "safe",
+      "tick": 4194,
+      "position": [
+        -62.161034,
+        31.243931,
+        -202.974258
+      ],
+      "grounded": true,
+      "error": 0.045054,
+      "p0": {
+        "active": 7784,
+        "steps": 4194,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "plate-clear",
+      "tick": 4197,
+      "position": [
+        -62.161034,
+        31.243634,
+        -202.974258
+      ],
+      "grounded": true,
+      "offsetM": 0.874946,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "p0": {
+        "active": 7784,
+        "steps": 4197,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "return-aisle",
+      "tick": 4323,
+      "position": [
+        -64.263298,
+        31.243996,
+        -203.781952
+      ],
+      "grounded": true,
+      "error": 0.022858,
+      "p0": {
+        "active": 7784,
+        "steps": 4323,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "return-window",
+      "tick": 4397,
+      "position": [
+        -64.108391,
+        31.243996,
+        -204.243973
+      ],
+      "grounded": true,
+      "error": 0.043191,
+      "p0": {
+        "active": 7784,
+        "steps": 4397,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "same-car-reentry",
+      "tick": 4397,
+      "position": [
+        -64.108391,
+        31.243996,
+        -204.243973
+      ],
+      "grounded": true,
+      "m": 56.217869548006405,
+      "enabled": true,
+      "p0": {
+        "active": 7784,
+        "steps": 4397,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "exit-aisle",
+      "tick": 4469,
+      "position": [
+        -64.269432,
+        31.243996,
+        -203.829117
+      ],
+      "grounded": true,
+      "error": 0.041834,
+      "p0": {
+        "active": 7784,
+        "steps": 4469,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "dry-deck",
+      "tick": 4589,
+      "position": [
+        -62.136608,
+        31.243996,
+        -202.965363
+      ],
+      "grounded": true,
+      "error": 0.019068,
+      "p0": {
+        "active": 7784,
+        "steps": 4589,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "sealed-again",
+      "tick": 4592,
+      "position": [
+        -62.136608,
+        31.243996,
+        -202.965363
+      ],
+      "grounded": true,
+      "offsetM": 0.900937,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "p0": {
+        "active": 7784,
+        "steps": 4592,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "deck-to-ramp",
+      "tick": 4680,
+      "position": [
+        -61.197933,
+        31.243722,
+        -203.434509
+      ],
+      "grounded": true,
+      "error": 0.060917,
+      "p0": {
+        "active": 7784,
+        "steps": 4680,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ramp-out",
+      "tick": 4795,
+      "position": [
+        -57.724884,
+        29.987521,
+        -202.148026
+      ],
+      "grounded": true,
+      "error": 0.087691,
+      "p0": {
+        "active": 7784,
+        "steps": 4795,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "world-out",
+      "tick": 5037,
+      "position": [
+        -49.62788,
+        24.995577,
+        -199.035675
+      ],
+      "grounded": true,
+      "error": 0.113132,
+      "p0": {
+        "active": 7784,
+        "steps": 5037,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ordinary-reload",
+      "tick": 5037,
+      "position": [
+        -49.62788,
+        24.995577,
+        -199.035675
+      ],
+      "grounded": true,
+      "reopened": true,
+      "saves": 5,
+      "legacy": 8,
+      "p0": {
+        "active": 7784,
+        "steps": 5037,
+        "controllers": 1378,
+        "fallback": "dock55-owner",
+        "reason": ""
+      }
+    }
+  ],
+  "ticks": 5037,
+  "contacts": [],
+  "ssrTimeoutMs": 600000,
+  "settlement": true,
+  "bootstrap": {
+    "forgeCount": 7784,
+    "guarded56": true,
+    "empty": false,
+    "restored": true,
+    "position": [
+      -49.52165039950799,
+      24.89173937307639,
+      -198.99676326404847
+    ],
+    "expected": [
+      -49.52165039950799,
+      6.563969830069144,
+      -313.99676326404847
+    ],
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "authority": "native-services-only",
+    "vehicles": 5,
+    "lifts": 2,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "closedPort": "m02.ridge-link.run.end",
+    "forgeM": 1040.450733282509,
+    "publicRoute": false
+  },
+  "perf": {
+    "restored": {
+      "tick": 24,
+      "localReads": 8122,
+      "builds": 3,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "v2-before-station": {
+      "tick": 24,
+      "localReads": 8124,
+      "builds": 5,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "ramp-foot": {
+      "tick": 446,
+      "localReads": 162177,
+      "builds": 65,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "outside-ramp": {
+      "tick": 570,
+      "localReads": 207492,
+      "builds": 81,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "at-coach-berth": {
+      "tick": 686,
+      "localReads": 250138,
+      "builds": 87,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "choose": {
+      "tick": 686,
+      "localReads": 250138,
+      "builds": 87,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "coach-only": {
+      "tick": 687,
+      "localReads": 250631,
+      "builds": 87,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "called": {
+      "tick": 1378,
+      "localReads": 259145,
+      "builds": 1449,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "opened": {
+      "tick": 1382,
+      "localReads": 259471,
+      "builds": 1455,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "aisle": {
+      "tick": 1506,
+      "localReads": 259471,
+      "builds": 1580,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "inside-refused": {
+      "tick": 1509,
+      "localReads": 259471,
+      "builds": 1583,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "at-window": {
+      "tick": 1583,
+      "localReads": 259471,
+      "builds": 1657,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "seated": {
+      "tick": 1644,
+      "localReads": 259471,
+      "builds": 1721,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "east-end": {
+      "tick": 2741,
+      "localReads": 259471,
+      "builds": 2819,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "back-same-train": {
+      "tick": 3843,
+      "localReads": 259471,
+      "builds": 3922,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "stand-40": {
+      "tick": 3909,
+      "localReads": 259471,
+      "builds": 3992,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "door-line": {
+      "tick": 3983,
+      "localReads": 259471,
+      "builds": 4066,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "edge": {
+      "tick": 4109,
+      "localReads": 259471,
+      "builds": 4193,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "plate-refused": {
+      "tick": 4112,
+      "localReads": 259471,
+      "builds": 4196,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "safe": {
+      "tick": 4194,
+      "localReads": 259471,
+      "builds": 4278,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "plate-clear": {
+      "tick": 4197,
+      "localReads": 259471,
+      "builds": 4282,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "return-aisle": {
+      "tick": 4323,
+      "localReads": 259471,
+      "builds": 4410,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "return-window": {
+      "tick": 4397,
+      "localReads": 259471,
+      "builds": 4484,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "same-car-reentry": {
+      "tick": 4397,
+      "localReads": 259471,
+      "builds": 4484,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "exit-aisle": {
+      "tick": 4469,
+      "localReads": 259471,
+      "builds": 4556,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "dry-deck": {
+      "tick": 4589,
+      "localReads": 259471,
+      "builds": 4677,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "sealed-again": {
+      "tick": 4592,
+      "localReads": 259471,
+      "builds": 4681,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "deck-to-ramp": {
+      "tick": 4680,
+      "localReads": 259471,
+      "builds": 4769,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "ramp-out": {
+      "tick": 4795,
+      "localReads": 259471,
+      "builds": 4884,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "world-out": {
+      "tick": 5037,
+      "localReads": 259471,
+      "builds": 5126,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    },
+    "ordinary-reload": {
+      "tick": 5037,
+      "localReads": 259471,
+      "builds": 5126,
+      "covered": 0,
+      "mineEpoch": 0,
+      "mineOpen": false,
+      "mineParts": 0,
+      "mineFixed": false
+    }
+  },
+  "candidateKeys": [
+    "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+    "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+  ],
+  "route": {
+    "station": "m02.ridge-tide.exchange",
+    "origin": [
+      -62.4743463247186,
+      31.23189663921701,
+      -200.97354556593015
+    ],
+    "gate": [
+      -61.47016986995923,
+      31.23189663921701,
+      -203.58728420009135
+    ],
+    "outer": [
+      0.9334780836290026,
+      0,
+      0.35863444812834805
+    ],
+    "approach": [
+      -49.52165039950799,
+      24.84365240513129,
+      -198.9967632640485
+    ],
+    "anchor": [
+      -61.764250117424474,
+      31.23189663921701,
+      -202.82183217151558
+    ],
+    "yaw": -1.20399170960756,
+    "width": 2.6,
+    "stationId": "m02.silver-ridge.a"
+  },
+  "climbObservations": [
+    {
+      "tick": 457,
+      "position": [
+        -57.809547,
+        30.069592,
+        -202.130127
+      ],
+      "vy": 3.28,
+      "wall": true,
+      "grounded": false,
+      "deckM": 4.806041
+    }
+  ],
+  "firstFallback": {
+    "tick": 1379,
+    "active": 7784,
+    "why": "dock55-owner",
+    "speed": 0,
+    "air": false,
+    "fly": false,
+    "action": "start",
+    "ground": true,
+    "phase": "docked"
+  },
+  "trips": {
+    "metres": {
+      "calling": 18.73928984933547,
+      "outbound": 18.73928984933547,
+      "inbound": 18.739289849335464
+    },
+    "liveSteps": {
+      "calling": 680,
+      "outbound": 1097,
+      "inbound": 1098
+    },
+    "totalM": 56.217869548006405,
+    "occupiedM": 37.478579698670934,
+    "peakBody": 0.04294135462587266,
+    "peakGap": 0,
+    "lockedTicks": 2194,
+    "motions": [
+      "calling",
+      "docked",
+      "outbound",
+      "east",
+      "inbound",
+      "docked"
+    ],
+    "handleCount": 5,
+    "same": true,
+    "unchangedMine": true
+  },
+  "guards": {
+    "proof": {
+      "railChecked": 0,
+      "railNegative": 0,
+      "controllerFar": 0,
+      "mine": 0,
+      "player": 316,
+      "covered": 0,
+      "separate": 215,
+      "shapeMiss": 0,
+      "rayMiss": 0,
+      "inside": 60,
+      "refused": 41,
+      "shapeTests": 0,
+      "shapeChecksOuter": 0,
+      "rayTests": 41,
+      "declined": {
+        "player/castRayAndGetNormal": 41
+      }
+    },
+    "dock": {
+      "epoch": 0,
+      "opens": 0,
+      "closes": 0,
+      "refusals": 0,
+      "validations": 1380,
+      "prewarms": 0,
+      "woken": 0,
+      "rebinds": 0,
+      "open": false,
+      "parts": 0,
+      "fixed": false,
+      "count": 1,
+      "radius": 1.7444815848841742,
+      "transition": false
+    },
+    "local": {
+      "steps": 5037,
+      "deferred": 1378,
+      "stepBuilds": 3659,
+      "explicit": 744,
+      "demand": 723,
+      "reads": 259471,
+      "maxChanges": 3,
+      "maxCells": 8,
+      "maxAge": 54,
+      "interior": 561,
+      "why": {
+        "intersectionsWithShape": 1,
+        "castRayAndGetNormal": 161,
+        "intersectionWithShape": 520,
+        "castShape": 6,
+        "castRay": 35
+      },
+      "age": 0
+    },
+    "guard": {
+      "owned": 7784,
+      "bodies": 1414,
+      "dynamics": 18,
+      "kinematic": 1395,
+      "groups": 37,
+      "vehicles": 5,
+      "lifts": 2,
+      "plans": 68,
+      "checks": 1379,
+      "covered": 1311,
+      "selected": 47,
+      "fallbacks": 0,
+      "reason": "",
+      "halos": [
+        false,
+        false
+      ],
+      "epoch": 1
+    }
+  },
+  "path": {
+    "walkM": 39.134743,
+    "maxStepM": 0.175803,
+    "maxVerticalM": 0.171391,
+    "airTicks": 21,
+    "climbTicks": 1,
+    "noRescueWarp": true,
+    "worldSteps": 5037,
+    "trace": "39e292ed57027530a5039a5f4baaee27c159c1b08eeb7987ef248a78e22c42f6",
+    "coachTrace": "ec8fdb00abdc0ead39c8a2037b7bab14fa1cca093d881d89b0ec06f92d2222d0"
+  }
+}

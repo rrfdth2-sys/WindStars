@@ -1,0 +1,86 @@
+{
+  "lane": "dash",
+  "source": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+  "scope": "Original R8 / empty meadow / intentional Q, native three services, settlement and original controls; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_REFERENCE_DASH",
+  "main": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+  "test": "6b69243efcf5ec2ea5def6ce7cd6f5717d71807905df77a18b33211b8d5ef412",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 66219,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "legal-dash",
+      "tick": 99,
+      "position": [
+        -0.000581,
+        17.339823,
+        112.167656
+      ],
+      "grounded": true,
+      "input": "KeyQ",
+      "from": 24,
+      "actions": [
+        "lunge"
+      ],
+      "distanceM": 2.831909,
+      "peakStepM": 0.653549,
+      "positions": "12129e098b8bf83cc9871cacf49ff9f7961c43752485807d29cd8c4a68839fa6",
+      "queue": 0,
+      "hits": [
+        "lunge"
+      ],
+      "oldKeys": 0
+    }
+  ],
+  "ticks": 99,
+  "contacts": [
+    "lunge"
+  ],
+  "ssrTimeoutMs": 600000,
+  "settlement": true,
+  "reference": {
+    "cold": {
+      "armed": true,
+      "cold": true,
+      "activeForge": 2,
+      "retained": 52211,
+      "hotReason": "cold-no-near-interaction",
+      "checks": 0,
+      "queries": 0,
+      "guard": null,
+      "scope": "SEALED NON-SERVICE COHORT; ONE-WAY WAKE"
+    },
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "closed": true,
+    "empty": true
+  },
+  "path": {
+    "worldSteps": 99
+  }
+}

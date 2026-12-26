@@ -8,7 +8,7 @@ import {here,save,text,json,sha,sub,baseEnv,checkedInput,pin,flags} from './inpu
 process.umask(0o077);
 const [lane,work,inputs,c03,rec,seed,out]=process.argv.slice(2).map((p,i)=>i?resolve(p):p);
 assert.equal(process.argv.length,9,'node native.mjs LANE WORK INPUTS C03 RECOVERY SEED NEW_OUT');
-assert(['survey','ride','brake','mine','spawn','dash','fault'].includes(lane));
+assert(['survey','ride','brake','mine','spawn','dash','fault','raw'].includes(lane));
 const proof=json(join(work,'web-coach.json'));
 assert.equal(proof.id,pin.id);assert.equal(proof.status,'PASS_BUILD');
 assert.equal(proof.source,pin.result.sha256);assert.equal(proof.recipe,sha(text(join(here,'pinned.json'))));
@@ -75,6 +75,19 @@ change("  report.path={walkM:round(walkM)",[
  "  }",
  "  report.path={walkM:round(walkM)"
 ].join('\n'));
+// The public radius setter is guarded before Rapier's raw shape guard.
+// Exercise the public and cached-prototype paths separately, before the next solve.
+if(lane==='fault'){
+  change("assert.equal(at.fallback,'query56-player-edit');","assert.equal(at.fallback,'shape-change:setRadius');");
+}
+if(lane==='raw'){
+  runner=runner.replaceAll("'dash','fault'","'dash','raw'").replaceAll('"dash","fault"','"dash","raw"');
+  change("}else if(lane==='fault'){","}else if(lane==='raw'){");
+  change("try{capsule.setRadius(radius+.003);","try{Object.getPrototypeOf(capsule).setRadius.call(capsule,radius+.003);");
+}
+if(lane==='fault'||lane==='raw'){
+  change("mark('unsupported-edit',{testOnly:true,","assert(capsule.radius()!==radius);mark('unsupported-edit',{testOnly:true,");
+}
 const stage=out+'.driver';
 assert(!existsSync(out));mkdirSync(stage,{mode:0o700});
 for(const f of ['inputs.mjs','pinned.json'])copyFileSync(join(here,f),join(stage,f));
