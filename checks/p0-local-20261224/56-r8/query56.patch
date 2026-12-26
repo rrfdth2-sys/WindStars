@@ -1,0 +1,287 @@
+diff --git a/src/world/p0-query56.ts b/src/world/p0-query56.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-query56.ts
+@@ -0,0 +1,157 @@
++// R8 P0-56. This proves only broad-phase coverage for a dirty leaf.
++// Never choose a winner, invoke an unknown predicate, replace a query, or
++// let a certificate for one moving collider cover another one.
++import R from "@dimforge/rapier3d-compat";
++import type {Physics} from "../physics";
++
++type V=R.Vector;
++type Span={p:V;h:V};
++export type QueryOwner56={hull:R.Collider;valid:()=>boolean;bound:()=>boolean;epoch:()=>number};
++export type QueryScope56={mine:()=>QueryOwner56|undefined;fail:(reason:string)=>void};
++export type Proof56={
++  c:R.Collider;old:Span;now:Span;mine?:QueryOwner56;epoch:number;
++};
++
++// Only the identity of the original, pure rail-head predicate is tagged.
++// It is re-evaluated on the live leaf, with no changes to the native query.
++type Test=(c:R.Collider)=>boolean;
++let steel:WeakMap<R.World,Test>|undefined;
++export function railPredicate56(w:R.World,f:Test){
++  (steel??=new WeakMap()).set(w,f);
++}
++
++// At |xyz| <= 2048 m, a float32 coordinate rounds by at most 0.000123 m.
++// Both boxes have half sizes <= 16 m and near-unit rotations. Shrink BOTH
++// native AABB estimates by 10 mm for inclusion, grow both for rejection.
++// An uncertainty strip makes us do more work, never widens the hit volume.
++const pad=.01;
++const inDomain=(p:V)=>Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<=2048;
++const valid=(q:R.Rotation)=>Math.abs(q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w-1)<.00001;
++function box(p:V,q:R.Rotation,h:V):Span|undefined{
++  if(!inDomain(p)||!valid(q)||!(h.x>0&&h.y>0&&h.z>0&&Math.max(h.x,h.y,h.z)<=16))return;
++  const {x,y,z,w}=q,A=Math.abs;
++  // Absolute rotation matrix times the unrounded half-extents.
++  return {p,h:{
++    x:A(1-2*(y*y+z*z))*h.x+2*A(x*y-z*w)*h.y+2*A(x*z+y*w)*h.z,
++    y:2*A(x*y+z*w)*h.x+A(1-2*(x*x+z*z))*h.y+2*A(y*z-x*w)*h.z,
++    z:2*A(x*z-y*w)*h.x+2*A(y*z+x*w)*h.y+A(1-2*(x*x+y*y))*h.z
++  }};
++}
++function gap(a:Span,b:Span){
++  return Math.max(Math.abs(a.p.x-b.p.x)-a.h.x-b.h.x,Math.abs(a.p.y-b.p.y)-a.h.y-b.h.y,
++    Math.abs(a.p.z-b.p.z)-a.h.z-b.h.z);
++}
++function inside(a:Span,p:V){
++  return Math.abs(a.p.x-p.x)<a.h.x-pad&&Math.abs(a.p.y-p.y)<a.h.y-pad&&Math.abs(a.p.z-p.z)<a.h.z-pad;
++}
++export function proof56(phys:Physics,canvas:HTMLCanvasElement,scope:QueryScope56){
++  const w=phys.world, player=phys.capsule,body=phys.body,cs=w.colliders.raw,bs=w.bodies.raw;
++  const stats={railChecked:0,railNegative:0,controllerFar:0,mine:0,player:0,covered:0,separate:0,shapeMiss:0,rayMiss:0,inside:0,refused:0,
++    shapeTests:0,shapeChecksOuter:0,rayTests:0,declined:{} as Record<string,number>};
++  Object.defineProperty(canvas,"__p0Query56",{value:()=>({...stats,declined:{...stats.declined}})});
++  // Rapier 0.17.3 maps a world predicate to a new handle closure. Preserve
++  // its identity across this one adapter call. Unrecognised wrappers and
++  // raw pipeline callers never receive a predicate certificate.
++  let label:Function|undefined,source:Test|undefined;
++  const set=w.colliders,wrap=set.castClosure;
++  if(wrap===R.ColliderSet.prototype.castClosure&&Object.isExtensible(set)){
++    set.castClosure=function<T>(this:R.ColliderSet,f?:(c:R.Collider)=>T){
++      const fn=wrap.call(this,f) as (h:number)=>T|undefined;
++      if(f&&this===set&&f===steel?.get(w)){label=fn;source=steel.get(w)}
++      return fn;
++    };
++  }
++  // Unknown shape/offset edits through cached player references must
++  // revoke the motion radius as well as the current index. Seating only
++  // changes enabled/pose, already invalidated by the stock index.
++  for(const key of ["coSetTranslationWrtParent","coSetRotationWrtParent",
++    "coSetRadius","coSetHalfHeight","coSetRoundRadius","coSetHalfExtents"]){
++    const raw:Record<string,any>=cs,prior=raw[key];
++    if(typeof prior!=="function")continue;
++    raw[key]=function(...args:any[]){
++      if(args[0]===player.handle)scope.fail("query56-player-edit");
++      return prior.apply(this,args);
++    };
++  }
++  // The caller discards every proof and every dirty cell on each solve,
++  // edit flush and completed refresh. No query result is memoized.
++  function measure(c:R.Collider,j:number,old:Float64Array,p:V,q:R.Rotation):Proof56|undefined{
++    const mine=scope.mine();
++    if(!mine||c!==mine.hull&&c!==player)return;
++    const a={x:old[j],y:old[j+1],z:old[j+2]},b={x:old[j+3],y:old[j+4],z:old[j+5],w:old[j+6]};
++    if(!inDomain(a)||!inDomain(p)||!valid(q)||!valid(b))return;
++    if(c===player){
++      if(c.parent()!==body||!body.isEnabled()||!body.isKinematic()||body.numColliders()!==1||
++          !c.isEnabled()||c.isSensor()||c.shapeType()!==R.ShapeType.Capsule||c.radius()!==Math.fround(.30)||
++          c.halfHeight()!==Math.fround(.56)||q.x||q.z||b.x||b.z)return;
++      const h={x:.30,y:.86,z:.30};
++      return {c,old:{p:a,h},now:{p,h},epoch:mine.epoch()};
++    }
++    if(!mine.valid())return;
++    const h=c.halfExtents(),was=box(a,b,h),now=box(p,q,h);
++    return was&&now?{c,old:was,now,mine,epoch:mine.epoch()}:undefined;
++  }
++  function covers(proof:Proof56,name:string,args:any[],bounds:{min:number[];max:number[]}){
++    const {c,old,now,mine,epoch}=proof;
++    const owner=scope.mine();
++    if(!owner||owner.epoch()!==epoch||w.colliders.raw!==cs||w.bodies.raw!==bs||
++        w.colliders.get(c.handle)!==c||phys.body!==body||phys.capsule!==player||
++        (mine?mine!==owner||!mine.bound():player.parent()!==body)){
++      scope.fail("query56-owner");return false;
++    }
++    if(mine)stats.mine++;else stats.player++;
++    if(mine&&label&&source&&source===steel?.get(w)&&
++        (name==="castRayAndGetNormal"&&args[9]===label||name==="castShape"&&args[13]===label)){
++      stats.railChecked++;
++      // This is the existing filter, never a boolean inferred from a route
++      // or from a cached vehicle type. Only this particular leaf can pass.
++      if(source(c)===false){stats.railNegative++;return true}
++    }
++    if(name==="controller"&&mine){
++      // Retain the complete stock 4 + 2*length controller box. Only a
++      // separating plane valid for BOTH indexed and current hulls permits
++      // reuse. No stair, snap, slide or movement parameter is changed.
++      for(const [i,k] of (["x","y","z"] as const).entries()){
++        if(Math.max(old.p[k]+old.h[k],now.p[k]+now.h[k])+pad<bounds.min[i]||
++            Math.min(old.p[k]-old.h[k],now.p[k]-now.h[k])-pad>bounds.max[i]){
++          stats.controllerFar++;return true;
++        }
++      }
++    }else if(name==="intersectionWithShape"){
++      const [, ,p,q,s]=args;
++      const query=s instanceof R.Cuboid&&s.constructor===R.Cuboid?box(p,q,s.halfExtents):
++        s instanceof R.Capsule&&s.constructor===R.Capsule&&!q.x&&!q.z&&s.radius>0&&s.halfHeight>=0?
++          box(p,q,{x:s.radius,y:s.radius+s.halfHeight,z:s.radius}):undefined;
++      if(query){
++          // Rapier 0.17.3 traverses the old QBVH with the query AABB.
++          // Proven overlap keeps the candidate even when its pose changed.
++          // The narrow phase still reads the native, current collider.
++          if(gap(old,query)<-2*pad){stats.covered++;return true}
++          if(gap(now,query)>2*pad){stats.separate++;return true}
++          // For an uncertain new edge, accept only an actual native miss
++          // against the live leaf AND a miss with an extra outer margin.
++          stats.shapeTests++;
++          if(!c.intersectsShape(s,p,q)){
++            const h=s.halfExtents;
++            const outer=s instanceof R.Cuboid?new R.Cuboid(h.x+pad,h.y+pad,h.z+pad):
++              new R.Capsule(s.halfHeight,s.radius+pad);
++            stats.shapeChecksOuter++;
++            if(!c.intersectsShape(outer,p,q)){stats.shapeMiss++;return true}
++          }
++      }
++    }else if(name==="castRay"||name==="castRayAndGetNormal"){
++      const r=args[2],t=args[3];
++      if(r instanceof R.Ray&&r.constructor===R.Ray&&inDomain(r.origin)&&t>=0&&t<=4&&
++          Math.abs(Math.hypot(r.dir.x,r.dir.y,r.dir.z)-1)<.00001){
++        // No later time-of-impact can prune a leaf entered at t=0.
++        if(inside(old,r.origin)){stats.inside++;return true}
++        stats.rayTests++;
++        if(!c.intersectsRay(r,t)){stats.rayMiss++;return true}
++      }
++    }
++    const key=(mine?"mine/":"player/")+name;
++    stats.declined[key]=(stats.declined[key]??0)+1;stats.refused++;
++    return false;
++  }
++  return {measure,covers};
++}
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -3,8 +3,10 @@
+ // supplies candidates only. Rapier always tests against the live shapes.
+ // A changed leaf can be missed if its *new* bounds meet a request outside
+ // its old bounds. Index the entire displacement in 3D, and synchronously
+-// materialize the full native tree before any such request. Never substitute
++// materialize the full native tree unless P0-56 proves coverage for that leaf.
++// Never substitute
+ // a JS contact, remove a candidate, change a filter or run a second solver.
++import {proof56,type Proof56,type QueryScope56} from "./p0-query56";
+ import type R from "@dimforge/rapier3d-compat";
+ import type {SolverRegions} from "./solver-regions";
+ import type {Physics} from "../physics";
+@@ -12,19 +14,20 @@
+ type V = [number, number, number];
+ type Bounds = {min: V; max: V};
+ type Mover = {c: R.Collider; radius: number};
+-type Leaf = Bounds & {i: number};
++type Leaf = Bounds & {i: number; proof?:Proof56; checked?:number};
+ type Host = Record<string, any>;
+ 
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+     envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions,
+-    still?:ReadonlyMap<number,R.Collider>) {
++    still?:ReadonlyMap<number,R.Collider>,scope?:QueryScope56) {
+   const w = phys.world, qp = w.queryPipeline, pp = w.physicsPipeline;
+   const rebuild = qp.update, solve = pp.step;
+   const cset = w.colliders.raw, bset = w.bodies.raw;
+   if (!Object.isExtensible(cset) || !Object.isExtensible(bset) ||
+       !Object.isExtensible(qp) || !Object.isExtensible(pp) ||
+       moving.some(m => !Number.isFinite(m.radius) || m.radius <= 0)) return;
++  const witness=import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"&&scope?proof56(phys,canvas,scope):undefined;
+   const stats = {steps:0, deferred:0, stepBuilds:0, explicit:0, demand:0, reads:0,
+     maxChanges:0, maxCells:0, maxAge:0, interior:0, why:{} as Record<string,number>};
+   let age = 0, due = false, invalid = false, rebuilding = false;
+@@ -66,6 +69,7 @@
+       const r=radius+.1;
+       const leaf:Leaf={i,min:[Math.min(old[j],p.x)-r,Math.min(old[j+1],p.y)-r,Math.min(old[j+2],p.z)-r],
+         max:[Math.max(old[j],p.x)+r,Math.max(old[j+1],p.y)+r,Math.max(old[j+2],p.z)+r]};
++      if(witness)leaf.proof=witness.measure(c,j,old,p,q);
+       if(!visit(leaf,k=>{const bucket=grid.get(k);if(bucket)bucket.push(leaf);else grid.set(k,[leaf]);return true;}))
+         return false;
+     }
+@@ -138,7 +142,7 @@
+       invalid=this!==qp || args[0]!==w.colliders || !poses(true);
+     }finally{rebuilding=false;}
+   };
+-  function guard(name:string, box:Bounds|null, exclude?:number, ray?:R.Ray){
++  function guard(name:string, box:Bounds|null, exclude?:number, ray?:R.Ray,args?:any[]){
+     if(!enabled() || (!age && !invalid))return;
+     stats.reads++;
+     if(!invalid && box && visit(box,k=>{
+@@ -158,6 +162,9 @@
+             stats.interior++;continue;
+           }
+         }
++        if(args&&leaf.proof&&(leaf.checked===stats.reads||witness?.covers(leaf.proof,name,args,box))){
++          leaf.checked=stats.reads;continue;
++        }
+         return false;
+       }
+       return true;
+@@ -194,7 +201,7 @@
+       const bounded=single && this===qp && a[0]===w.bodies && a[1]===w.colliders &&
+         (!ray || a[3]<=(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
+           name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+-      guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined);
++      guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined,a);
+       return prior.apply(this,a);
+     };
+   }
+@@ -206,7 +213,7 @@
+     const [c,d]=args,p=c.translation(),len=Math.hypot(d.x,d.y,d.z);
+     const r=4+2*len; // capsule, offset, snap, autostep and slide in all axes
+     guard("controller",this===ctrl && c===phys.capsule && len<=.5?
+-      {min:[p.x-r,p.y-r,p.z-r],max:[p.x+r,p.y+r,p.z+r]}:null,c.handle);
++      {min:[p.x-r,p.y-r,p.z-r],max:[p.x+r,p.y+r,p.z+r]}:null,c.handle,undefined,args);
+     return compute.apply(this,args);
+   };
+   Object.defineProperty(canvas,"__p0LocalRead",{value:()=>({...stats,age,why:{...stats.why}})});
+diff --git a/src/world/p0-dock55.ts b/src/world/p0-dock55.ts
+--- a/src/world/p0-dock55.ts
++++ b/src/world/p0-dock55.ts
+@@ -215,6 +215,8 @@
+     finally{change=undefined}
+   };
+   return {
++    queryOwner:import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"?{hull,valid:()=>!plate&&!change&&isClosed(),
++      bound:()=>!owner.duplicate&&!change&&!plate&&owner.same(),epoch:()=>meters.epoch}:undefined,
+     fixed:(b:R.RigidBody)=>!!plate&&b===body,
+     shape:(c:R.Collider,s:R.Shape)=>!!change&&c===hull&&change.shapes===0&&
+       (change.open?s instanceof R.ConvexPolyhedron&&floor(s.vertices,berth[1]+.466-body.translation().y):
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -506,7 +506,8 @@
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && (retirement || state.active<total) && !state.fallback,queryBounds,regions,reuse?.still);
++      installLocalIndex(phys,canvas,moving,()=>armed && (retirement || state.active<total) && !state.fallback,queryBounds,regions,reuse?.still,
++        useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"?{mine:()=>dock?.queryOwner,fail:all}:undefined);
+     if(retirement){
+       wrapQueries();
+       for(const k of ["projectPoint","projectPointAndGetFeature"])wrap(query,k,()=>all(k));
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -1,4 +1,5 @@
+ /** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
++import {railPredicate56} from "../world/p0-query56";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import type {buildTransferSite,TransferSiteRecipe} from "../../studio/forge/m02-transfer-site";
+@@ -259,6 +260,7 @@
+  const head=(f:Pose,hand:number)=>{
+     const I=railFrame(f),p=I.p.clone().addScaledVector(I.right,hand*.53).addScaledVector(I.u,.39),dir=I.u.clone().negate();
+     const filter=(c:R.Collider)=>physical.get(c.handle)?.group==="steel"&&c.isEnabled()&&!c.isSensor();
++    if(import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1")railPredicate56(world,filter);
+     const ray=(x:T.Vector3)=>world.castRayAndGetNormal(new R.Ray(x,dir),.51,true,undefined,undefined,undefined,undefined,filter);
+     const report=(hit:NonNullable<ReturnType<typeof ray>>)=>({errorM:Math.abs(hit.timeOfImpact-.39+railHeadTopM),
+        normalY:I.u.dot(new V(hit.normal.x,hit.normal.y,hit.normal.z)),name:physical.get(hit.collider.handle)!.id});

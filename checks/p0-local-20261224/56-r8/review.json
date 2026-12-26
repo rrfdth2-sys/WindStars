@@ -1,0 +1,1989 @@
+{
+  "scope": "P0-56 standalone R8 numeric evidence. No shipping approval or device inference.",
+  "sourceEvidence": {
+    "source": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+    "parent": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
+    "candidate": "e2c00ceac69c830fd62be677b3d0cf1142607853c5e944b057d6def15d356d53",
+    "delta": [
+      "src/cartography/m02-transfer-native-fixture.ts",
+      "src/world/local-index.ts",
+      "src/world/p0-dock55.ts",
+      "src/world/p0-query56.ts",
+      "src/world/sealed-cells.ts"
+    ],
+    "typesExit": 0,
+    "scopedBuilds": [
+      [
+        55,
+        0,
+        "f6768f5dca954d35f103420cdb117b9b6d53f0cbe2261797242d28201c34fab0"
+      ],
+      [
+        56,
+        1,
+        "5f4711a8bcf5003651a886ddbd3cb9be780e49cb750c3e3eb9f4f46fb0b30e6b"
+      ]
+    ],
+    "baselineProof": 0,
+    "offProof": 0,
+    "offByteIdentical": false
+  },
+  "nativeArrival": [
+    {
+      "mode": "55",
+      "steps": 692,
+      "reads": 334876,
+      "active": 203,
+      "updates": 683,
+      "sim": [
+        39.6143,
+        54.6007
+      ],
+      "solver": [
+        8.0696,
+        14.4173
+      ],
+      "refresh": [
+        8.6637,
+        15.5819
+      ],
+      "queries": {
+        "castRayAndGetNormal": {
+          "calls": 47036,
+          "positive": 46669,
+          "negative": 367,
+          "player": 0,
+          "mine": 0
+        },
+        "intersectionWithShape": {
+          "calls": 256288,
+          "positive": 10539,
+          "negative": 245749,
+          "player": 0,
+          "mine": 10539
+        },
+        "castRay": {
+          "calls": 30610,
+          "positive": 30610,
+          "negative": 0,
+          "player": 0,
+          "mine": 0
+        },
+        "castShape": {
+          "calls": 942,
+          "positive": 367,
+          "negative": 575,
+          "player": 0,
+          "mine": 0
+        }
+      }
+    },
+    {
+      "mode": "56",
+      "steps": 692,
+      "reads": 334876,
+      "active": 203,
+      "updates": 366,
+      "sim": [
+        35.4143,
+        51.3685
+      ],
+      "solver": [
+        8.3167,
+        12.0903
+      ],
+      "refresh": [
+        6.4137,
+        10.1284
+      ],
+      "queries": {
+        "castRayAndGetNormal": {
+          "calls": 47036,
+          "positive": 46669,
+          "negative": 367,
+          "player": 0,
+          "mine": 0
+        },
+        "intersectionWithShape": {
+          "calls": 256288,
+          "positive": 10539,
+          "negative": 245749,
+          "player": 0,
+          "mine": 10539
+        },
+        "castRay": {
+          "calls": 30610,
+          "positive": 30610,
+          "negative": 0,
+          "player": 0,
+          "mine": 0
+        },
+        "castShape": {
+          "calls": 942,
+          "positive": 367,
+          "negative": 575,
+          "player": 0,
+          "mine": 0
+        }
+      }
+    }
+  ],
+  "arrivalProof": {
+    "railChecked": 22000,
+    "railNegative": 22000,
+    "controllerFar": 14,
+    "mine": 70005,
+    "player": 0,
+    "covered": 28550,
+    "separate": 17545,
+    "shapeMiss": 942,
+    "rayMiss": 638,
+    "inside": 0,
+    "refused": 316,
+    "shapeTests": 1018,
+    "shapeChecksOuter": 955,
+    "rayTests": 638
+  },
+  "methods": {
+    "intersectionWithShape": {
+      "calls": 967277,
+      "positive": 31589,
+      "negative": 935688,
+      "player": 1,
+      "mine": 31588
+    },
+    "castRay": {
+      "calls": 157920,
+      "positive": 157754,
+      "negative": 166,
+      "player": 0,
+      "mine": 955
+    },
+    "castRayAndGetNormal": {
+      "calls": 149881,
+      "positive": 147366,
+      "negative": 2515,
+      "player": 0,
+      "mine": 1167
+    },
+    "castShape": {
+      "calls": 6907,
+      "positive": 1186,
+      "negative": 5721,
+      "player": 0,
+      "mine": 0
+    },
+    "intersectionsWithShape": {
+      "calls": 6,
+      "positive": 0,
+      "negative": 0,
+      "player": 0,
+      "mine": 0
+    }
+  },
+  "ordered": {
+    "world-restored": {
+      "steps": 0,
+      "calls": 0,
+      "hashes": 0
+    },
+    "yard-ready": {
+      "steps": 22,
+      "calls": 8424,
+      "hashes": 4
+    },
+    "outbound-rest": {
+      "steps": 144,
+      "calls": 53252,
+      "hashes": 4
+    },
+    "return-rest": {
+      "steps": 144,
+      "calls": 53252,
+      "hashes": 4
+    },
+    "revisit-rest": {
+      "steps": 124,
+      "calls": 45457,
+      "hashes": 4
+    },
+    "arrived": {
+      "steps": 692,
+      "calls": 334876,
+      "hashes": 4
+    },
+    "ramp-open": {
+      "steps": 3,
+      "calls": 250,
+      "hashes": 4
+    },
+    "walked-in": {
+      "steps": 246,
+      "calls": 15616,
+      "hashes": 4
+    },
+    "seated": {
+      "steps": 58,
+      "calls": 3552,
+      "hashes": 4
+    },
+    "stood": {
+      "steps": 71,
+      "calls": 4309,
+      "hashes": 4
+    },
+    "walked-out": {
+      "steps": 250,
+      "calls": 16873,
+      "hashes": 4
+    },
+    "fresh-attack-and-copy": {
+      "steps": 64,
+      "calls": 24768,
+      "hashes": 4
+    },
+    "after-first-close": {
+      "steps": 0,
+      "calls": 0,
+      "hashes": 0
+    },
+    "stored": {
+      "steps": 632,
+      "calls": 313426,
+      "hashes": 4
+    },
+    "recalled": {
+      "steps": 632,
+      "calls": 312693,
+      "hashes": 4
+    },
+    "held-2": {
+      "steps": 115,
+      "calls": 5290,
+      "hashes": 4
+    },
+    "restored-2": {
+      "steps": 115,
+      "calls": 42342,
+      "hashes": 4
+    },
+    "held-3": {
+      "steps": 115,
+      "calls": 5290,
+      "hashes": 4
+    },
+    "restored-3": {
+      "steps": 115,
+      "calls": 42321,
+      "hashes": 4
+    }
+  },
+  "support": {
+    "ordered": 156788,
+    "changed": 47,
+    "directMatches": 94,
+    "raisedMisses": 94,
+    "changedRows": [
+      {
+        "label": "arrived",
+        "calls": 47978,
+        "changed": 22,
+        "keys": {
+          "castRayAndGetNormal": 19,
+          "castShape": 3
+        },
+        "steel": 22,
+        "changedInput": 0,
+        "changedPresence": 0,
+        "changedHandle": 22,
+        "changedImpact": 0,
+        "changedNormal": 3,
+        "eligible": 22,
+        "witnesses": 44,
+        "raisedMisses": 44,
+        "heightLimit": 0.024,
+        "normalLimit": 0.92,
+        "maxImpactDelta": 0,
+        "maxNormalDelta": 8.474097789017052e-7,
+        "maxError": 0.0000012018680572711826,
+        "minNormal": 0.9999999999999999,
+        "accepted": 22,
+        "sameDecision": 22,
+        "reconciled": "b6e27c94d3b797fd6d9e361db40050e8e0fbaf5da462274e6c0940406f5d4dd5"
+      },
+      {
+        "label": "stored",
+        "calls": 47457,
+        "changed": 14,
+        "keys": {
+          "castRayAndGetNormal": 13,
+          "castShape": 1
+        },
+        "steel": 14,
+        "changedInput": 0,
+        "changedPresence": 0,
+        "changedHandle": 14,
+        "changedImpact": 0,
+        "changedNormal": 1,
+        "eligible": 14,
+        "witnesses": 28,
+        "raisedMisses": 28,
+        "heightLimit": 0.024,
+        "normalLimit": 0.92,
+        "maxImpactDelta": 0,
+        "maxNormalDelta": 1.2417216606780348e-7,
+        "maxError": 0.0000011470317840822641,
+        "minNormal": 0.9999999999999999,
+        "accepted": 14,
+        "sameDecision": 14,
+        "reconciled": "22510093404c808cf892646e659d36e6134fe33f1f89627e53f54761fd7c746e"
+      },
+      {
+        "label": "recalled",
+        "calls": 47360,
+        "changed": 11,
+        "keys": {
+          "castShape": 3,
+          "castRayAndGetNormal": 8
+        },
+        "steel": 11,
+        "changedInput": 0,
+        "changedPresence": 0,
+        "changedHandle": 11,
+        "changedImpact": 0,
+        "changedNormal": 3,
+        "eligible": 11,
+        "witnesses": 22,
+        "raisedMisses": 22,
+        "heightLimit": 0.024,
+        "normalLimit": 0.92,
+        "maxImpactDelta": 0,
+        "maxNormalDelta": 4.812707981238763e-7,
+        "maxError": 0.0000011720657348834873,
+        "minNormal": 0.9999999999999999,
+        "accepted": 11,
+        "sameDecision": 11,
+        "reconciled": "6141e8c0a3adbbcb64171f39d16e77e08e2090329cc4f67a2b18a9d57fcd9d4a"
+      }
+    ]
+  },
+  "multi": {
+    "calls": 6,
+    "seen": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ordered": "5987681f8ceefc048fb4870916cb4f3c7a441cbd54a3e947686bc2f30db0ff42"
+  },
+  "guards": {
+    "windows": [
+      {
+        "label": "idle",
+        "steps": 144,
+        "active": 106,
+        "tagged": 4320,
+        "hits": 4320,
+        "misses": 4320,
+        "minImpact": 0.07400014996528625,
+        "maxImpact": 0.07400014996528625,
+        "unique": 6,
+        "ordered": "c3897163518d5d757227411e23a3a7c06572d7b8a09bf7ce070554150f9a6a3e"
+      },
+      {
+        "label": "open",
+        "steps": 144,
+        "active": 106,
+        "tagged": 4320,
+        "hits": 4320,
+        "misses": 4320,
+        "minImpact": 0.07400014996528625,
+        "maxImpact": 0.07400014996528625,
+        "unique": 6,
+        "ordered": "c3897163518d5d757227411e23a3a7c06572d7b8a09bf7ce070554150f9a6a3e"
+      },
+      {
+        "label": "closed",
+        "steps": 144,
+        "active": 106,
+        "tagged": 4320,
+        "hits": 4320,
+        "misses": 4320,
+        "minImpact": 0.07400014996528625,
+        "maxImpact": 0.07400014996528625,
+        "unique": 6,
+        "ordered": "c3897163518d5d757227411e23a3a7c06572d7b8a09bf7ce070554150f9a6a3e"
+      }
+    ],
+    "hits": 12960,
+    "misses": 12960
+  },
+  "rollback": {
+    "state": "PASS_R8_WEB",
+    "owner": "cold-cohort",
+    "movedM": 0.859634
+  },
+  "bridge": {
+    "state": "PASS_READ_ONLY",
+    "pin": "cc86dd39d6e0ac3c615d364d61e8d8b3d30c67b7",
+    "blobs": {
+      "inputs.mjs": "47e9ce26a23cf21dbe51da9488371fd53bc3ddd5",
+      "build.mjs": "ddda2c33f6337838b442735aad5144f09c404856",
+      "native.mjs": "c947281524b5a58555114076a300279078ad8a49",
+      "drive.mjs": "0ac2d79bed6588a126b4d0cb596df33f2c7c0a19",
+      "source.json": "e3455430140dde5d69fb5734ed691853822544fe"
+    },
+    "roles": {
+      "registered": "m02.ridge-tide.exchange.car.mine",
+      "excluded": "m02.ridge-tide.exchange.car.passenger",
+      "mineOnly": true,
+      "passengerPermit": false
+    },
+    "patch": "d2a6769dbcc568bfb8ac82a7d6e9226dd268b5b655693eb59dab277ef7ebe44e",
+    "common": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
+    "coach": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+    "count": 844,
+    "checkedPaths": [
+      "src/world/p0-query56.ts",
+      "src/world/local-index.ts",
+      "src/world/p0-dock55.ts",
+      "src/world/sealed-cells.ts",
+      "src/cartography/m02-transfer-native-fixture.ts"
+    ],
+    "unchangedMain": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+    "disjoint": [
+      "src/cartography/m02-cabin-camera.local.ts",
+      "src/cartography/m02-coach-service.local.ts",
+      "src/cartography/m02-docked-passenger.local.ts",
+      "src/cartography/m02-dual-entry.ts",
+      "src/cartography/m02-unified-yard.local.ts",
+      "src/main.ts",
+      "vite.m02-world.config.ts"
+    ],
+    "build": "NOT RUN",
+    "combinedGameplay": "NOT RUN"
+  },
+  "short": {
+    "steps": 1359,
+    "queries": 543061,
+    "updates": [
+      741,
+      384
+    ],
+    "sameGameplayAndCounts": true,
+    "windows": [
+      {
+        "label": "world-restored",
+        "steps": 0,
+        "active": 106,
+        "reads": 0,
+        "base": 0,
+        "updates": 0,
+        "forced": 0,
+        "reasons": {}
+      },
+      {
+        "label": "yard-ready",
+        "steps": 22,
+        "active": 106,
+        "reads": 8424,
+        "base": 23,
+        "updates": 3,
+        "forced": 3,
+        "reasons": {}
+      },
+      {
+        "label": "outbound-rest",
+        "steps": 144,
+        "active": 203,
+        "reads": 53252,
+        "base": 24,
+        "updates": 4,
+        "forced": 0,
+        "reasons": {
+          "castRay": 2,
+          "periodic": 2
+        }
+      },
+      {
+        "label": "return-rest",
+        "steps": 144,
+        "active": 203,
+        "reads": 53252,
+        "base": 4,
+        "updates": 4,
+        "forced": 0,
+        "reasons": {
+          "castRay": 2,
+          "periodic": 2
+        }
+      },
+      {
+        "label": "revisit-rest",
+        "steps": 124,
+        "active": 203,
+        "reads": 45457,
+        "base": 2,
+        "updates": 2,
+        "forced": 0,
+        "reasons": {
+          "periodic": 2
+        }
+      },
+      {
+        "label": "arrived",
+        "steps": 692,
+        "active": 203,
+        "reads": 334876,
+        "base": 683,
+        "updates": 366,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1,
+          "intersectionWithShape": 77,
+          "wide": 48,
+          "controller": 240
+        }
+      },
+      {
+        "label": "ramp-open",
+        "steps": 3,
+        "active": 203,
+        "reads": 250,
+        "base": 1,
+        "updates": 1,
+        "forced": 1,
+        "reasons": {}
+      },
+      {
+        "label": "opened",
+        "steps": 115,
+        "active": 203,
+        "reads": 5229,
+        "base": 1,
+        "updates": 1,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1
+        }
+      },
+      {
+        "label": "closed",
+        "steps": 115,
+        "active": 203,
+        "reads": 42321,
+        "base": 2,
+        "updates": 2,
+        "forced": 1,
+        "reasons": {
+          "periodic": 1
+        }
+      }
+    ],
+    "proof": {
+      "railChecked": 22000,
+      "railNegative": 22000,
+      "controllerFar": 14,
+      "mine": 70005,
+      "player": 258,
+      "covered": 28550,
+      "separate": 17803,
+      "shapeMiss": 942,
+      "rayMiss": 638,
+      "inside": 0,
+      "refused": 316,
+      "shapeTests": 1018,
+      "shapeChecksOuter": 955,
+      "rayTests": 638,
+      "declined": {
+        "mine/intersectionWithShape": 76,
+        "mine/controller": 240
+      }
+    }
+  },
+  "audit": {
+    "steps": 3542,
+    "queries": 1281991,
+    "updates": [
+      2768,
+      1047
+    ],
+    "sameGameplayAndCounts": true,
+    "windows": [
+      {
+        "label": "world-restored",
+        "steps": 0,
+        "active": 106,
+        "reads": 0,
+        "base": 0,
+        "updates": 0,
+        "forced": 0,
+        "reasons": {}
+      },
+      {
+        "label": "yard-ready",
+        "steps": 22,
+        "active": 106,
+        "reads": 8424,
+        "base": 23,
+        "updates": 3,
+        "forced": 3,
+        "reasons": {}
+      },
+      {
+        "label": "outbound-rest",
+        "steps": 144,
+        "active": 203,
+        "reads": 53252,
+        "base": 24,
+        "updates": 4,
+        "forced": 0,
+        "reasons": {
+          "castRay": 2,
+          "periodic": 2
+        }
+      },
+      {
+        "label": "return-rest",
+        "steps": 144,
+        "active": 203,
+        "reads": 53252,
+        "base": 4,
+        "updates": 4,
+        "forced": 0,
+        "reasons": {
+          "castRay": 2,
+          "periodic": 2
+        }
+      },
+      {
+        "label": "revisit-rest",
+        "steps": 124,
+        "active": 203,
+        "reads": 45457,
+        "base": 2,
+        "updates": 2,
+        "forced": 0,
+        "reasons": {
+          "periodic": 2
+        }
+      },
+      {
+        "label": "arrived",
+        "steps": 692,
+        "active": 203,
+        "reads": 334876,
+        "base": 683,
+        "updates": 366,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1,
+          "intersectionWithShape": 77,
+          "wide": 48,
+          "controller": 240
+        }
+      },
+      {
+        "label": "ramp-open",
+        "steps": 3,
+        "active": 203,
+        "reads": 250,
+        "base": 1,
+        "updates": 1,
+        "forced": 1,
+        "reasons": {}
+      },
+      {
+        "label": "walked-in",
+        "steps": 246,
+        "active": 203,
+        "reads": 15616,
+        "base": 162,
+        "updates": 10,
+        "forced": 1,
+        "reasons": {
+          "intersectionWithShape": 1,
+          "castRayAndGetNormal": 8
+        }
+      },
+      {
+        "label": "seated",
+        "steps": 58,
+        "active": 203,
+        "reads": 3552,
+        "base": 30,
+        "updates": 31,
+        "forced": 3,
+        "reasons": {
+          "castRayAndGetNormal": 26,
+          "castShape": 1,
+          "mutation": 1
+        }
+      },
+      {
+        "label": "stood",
+        "steps": 71,
+        "active": 203,
+        "reads": 4309,
+        "base": 69,
+        "updates": 29,
+        "forced": 4,
+        "reasons": {
+          "castRayAndGetNormal": 25
+        }
+      },
+      {
+        "label": "walked-out",
+        "steps": 250,
+        "active": 203,
+        "reads": 16873,
+        "base": 206,
+        "updates": 8,
+        "forced": 2,
+        "reasons": {
+          "periodic": 1,
+          "castRayAndGetNormal": 5
+        }
+      },
+      {
+        "label": "fresh-attack-and-copy",
+        "steps": 64,
+        "active": 203,
+        "reads": 24768,
+        "base": 65,
+        "updates": 2,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1,
+          "intersectionsWithShape": 1
+        }
+      },
+      {
+        "label": "after-first-close",
+        "steps": 0,
+        "active": 203,
+        "reads": 0,
+        "base": 0,
+        "updates": 0,
+        "forced": 0,
+        "reasons": {}
+      },
+      {
+        "label": "stored",
+        "steps": 632,
+        "active": 203,
+        "reads": 313426,
+        "base": 631,
+        "updates": 259,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1,
+          "intersectionWithShape": 71,
+          "controller": 174,
+          "castShape": 13
+        }
+      },
+      {
+        "label": "recalled",
+        "steps": 632,
+        "active": 203,
+        "reads": 312693,
+        "base": 631,
+        "updates": 319,
+        "forced": 0,
+        "reasons": {
+          "periodic": 1,
+          "intersectionWithShape": 77,
+          "controller": 218,
+          "castShape": 23
+        }
+      },
+      {
+        "label": "held-2",
+        "steps": 115,
+        "active": 203,
+        "reads": 5290,
+        "base": 2,
+        "updates": 2,
+        "forced": 1,
+        "reasons": {
+          "periodic": 1
+        }
+      },
+      {
+        "label": "restored-2",
+        "steps": 115,
+        "active": 203,
+        "reads": 42342,
+        "base": 116,
+        "updates": 2,
+        "forced": 1,
+        "reasons": {
+          "periodic": 1
+        }
+      },
+      {
+        "label": "held-3",
+        "steps": 115,
+        "active": 203,
+        "reads": 5290,
+        "base": 2,
+        "updates": 2,
+        "forced": 1,
+        "reasons": {
+          "periodic": 1
+        }
+      },
+      {
+        "label": "restored-3",
+        "steps": 115,
+        "active": 203,
+        "reads": 42321,
+        "base": 116,
+        "updates": 2,
+        "forced": 1,
+        "reasons": {
+          "periodic": 1
+        }
+      }
+    ],
+    "proof": {
+      "railChecked": 65574,
+      "railNegative": 65574,
+      "controllerFar": 42,
+      "mine": 209639,
+      "player": 11304,
+      "covered": 85073,
+      "separate": 63429,
+      "shapeMiss": 3048,
+      "rayMiss": 2356,
+      "inside": 514,
+      "refused": 907,
+      "shapeTests": 3273,
+      "shapeChecksOuter": 3092,
+      "rayTests": 2369,
+      "declined": {
+        "mine/intersectionWithShape": 224,
+        "mine/controller": 632,
+        "player/castRayAndGetNormal": 13,
+        "player/intersectionWithShape": 1,
+        "player/castShape": 1,
+        "mine/castShape": 36
+      }
+    }
+  },
+  "block": {
+    "steps": 242,
+    "queries": 93122,
+    "updates": [
+      179,
+      60
+    ],
+    "sameGameplayAndCounts": true,
+    "windows": [
+      {
+        "label": "world-restored",
+        "steps": 0,
+        "active": 106,
+        "reads": 0,
+        "base": 0,
+        "updates": 0,
+        "forced": 0,
+        "reasons": {}
+      },
+      {
+        "label": "yard-ready",
+        "steps": 22,
+        "active": 106,
+        "reads": 8424,
+        "base": 23,
+        "updates": 3,
+        "forced": 3,
+        "reasons": {}
+      },
+      {
+        "label": "obstacle-held",
+        "steps": 220,
+        "active": 106,
+        "reads": 84698,
+        "base": 155,
+        "updates": 56,
+        "forced": 1,
+        "reasons": {
+          "intersectionWithShape": 4,
+          "wide": 48,
+          "periodic": 2,
+          "mutation": 1
+        }
+      }
+    ],
+    "proof": {
+      "railChecked": 3597,
+      "railNegative": 3597,
+      "controllerFar": 0,
+      "mine": 7511,
+      "player": 68,
+      "covered": 2186,
+      "separate": 1738,
+      "shapeMiss": 55,
+      "rayMiss": 0,
+      "inside": 0,
+      "refused": 3,
+      "shapeTests": 58,
+      "shapeChecksOuter": 56,
+      "rayTests": 0,
+      "declined": {
+        "mine/intersectionWithShape": 3
+      }
+    },
+    "obstruction": {
+      "proof": [
+        {
+          "normalY": 0.9999999999999999,
+          "errorM": 0.0000011470317840822641,
+          "raisedMiss": true
+        },
+        {
+          "normalY": 0.9999999999999999,
+          "errorM": 0.0000011470317840822641,
+          "raisedMiss": true
+        }
+      ],
+      "realAvatar": true,
+      "realCart": true,
+      "crossMisses": 2,
+      "disabledMiss": true,
+      "firstHit": 180,
+      "when": 180,
+      "hits": 62,
+      "decision": "brake-both",
+      "initialSpeed": 1.8204891964634489,
+      "stopSpeed": 0,
+      "arm": "brake",
+      "travelToBlock": 1.518984557733955,
+      "brakingDistance": 0,
+      "frames": 2,
+      "clearDistance": 14.899935448641148,
+      "held": 60,
+      "oldKeys": 6,
+      "otherTrainUnchanged": true
+    }
+  },
+  "slope": {
+    "state": "PASS_R8_SLOPE",
+    "ticks": 690,
+    "comparison": "P0-55",
+    "equalPath": true,
+    "results": {
+      "reference": "0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5 / 623c5917cec5bb4198b9bd4c76a42d80ef806a7d",
+      "spawn": {
+        "tick": 22,
+        "xyz": [
+          -106,
+          -25.98782,
+          -156.14079
+        ],
+        "layer": "L-2",
+        "enabled": 278,
+        "fallback": "",
+        "indexes": 4,
+        "wakes": 172,
+        "retired": 0
+      },
+      "anchors": [
+        {
+          "at": [
+            -106.00518,
+            -23.54629,
+            -150.67496
+          ],
+          "errorM": 0.016956929675635325,
+          "tick": 113,
+          "xyz": [
+            -106.0056,
+            -23.53924,
+            -150.65955
+          ],
+          "layer": "L-2",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 21,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "at": [
+            -106.0062,
+            -20.13007,
+            -143.12981
+          ],
+          "errorM": 0.01692992909300795,
+          "tick": 233,
+          "xyz": [
+            -106.00678,
+            -20.12309,
+            -143.1144
+          ],
+          "layer": "L-2",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 45,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "at": [
+            -106.0017,
+            -9.71837,
+            -120.13479
+          ],
+          "errorM": 0.03334988860963777,
+          "tick": 598,
+          "xyz": [
+            -106.00647,
+            -9.73202,
+            -120.16484
+          ],
+          "layer": "L-1",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 118,
+          "wakes": 236,
+          "retired": 0
+        }
+      ],
+      "checked": 668,
+      "air": 2,
+      "offGround": [
+        {
+          "tick": 599,
+          "xyz": [
+            -106.00647,
+            -9.70357,
+            -120.10195
+          ],
+          "action": "start",
+          "air": true,
+          "drop": -0.02845478057861328,
+          "recovered": 601
+        },
+        {
+          "tick": 600,
+          "xyz": [
+            -106.00647,
+            -9.68233,
+            -120.03384
+          ],
+          "action": "start",
+          "air": true,
+          "drop": -0.02124309539794922,
+          "recovered": 601
+        }
+      ],
+      "wet": 0,
+      "minHP": 100,
+      "maxStep": 0.07720490364834477,
+      "maxDrop": 0.005573272705078125,
+      "metres": 44.815559342195705,
+      "low": 278,
+      "high": 344,
+      "firstWake": {
+        "tick": 30,
+        "xyz": [
+          -106.00101,
+          -25.879,
+          -155.82695
+        ],
+        "layer": "L-2",
+        "enabled": 297,
+        "fallback": "",
+        "indexes": 4,
+        "wakes": 191,
+        "retired": 0
+      },
+      "firstFallback": null,
+      "checkpoints": [
+        {
+          "tick": 82,
+          "xyz": [
+            -106.00547,
+            -24.42172,
+            -152.60832
+          ],
+          "layer": "L-2",
+          "enabled": 340,
+          "fallback": "",
+          "indexes": 15,
+          "wakes": 234,
+          "retired": 0
+        },
+        {
+          "tick": 142,
+          "xyz": [
+            -106.00624,
+            -22.71367,
+            -148.83615
+          ],
+          "layer": "L-2",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 27,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "tick": 262,
+          "xyz": [
+            -106.00661,
+            -19.29753,
+            -141.29109
+          ],
+          "layer": "L-2",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 51,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "tick": 382,
+          "xyz": [
+            -106.00662,
+            -15.88123,
+            -133.7459
+          ],
+          "layer": "L-1",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 75,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "tick": 502,
+          "xyz": [
+            -106.00663,
+            -12.46499,
+            -126.20084
+          ],
+          "layer": "L-1",
+          "enabled": 342,
+          "fallback": "",
+          "indexes": 99,
+          "wakes": 236,
+          "retired": 0
+        },
+        {
+          "tick": 622,
+          "xyz": [
+            -106.00647,
+            -9.688,
+            -118.33977
+          ],
+          "layer": "L-1",
+          "enabled": 344,
+          "fallback": "",
+          "indexes": 124,
+          "wakes": 238,
+          "retired": 0
+        }
+      ],
+      "finish": {
+        "tick": 690,
+        "xyz": [
+          -106.00647,
+          -9.6879,
+          -114.84398
+        ],
+        "layer": "L-1",
+        "enabled": 344,
+        "fallback": "",
+        "indexes": 135,
+        "wakes": 238,
+        "retired": 0
+      },
+      "path": "e429a844367f95b7d89f394deacf8a1e6d713bbf33e7984ff18aa36795da3292",
+      "rise": 16.2999,
+      "strictGround": "HOLD",
+      "exitRestorable": true,
+      "afterRestoreCheck": {
+        "enabled": 344,
+        "fallback": "",
+        "indexes": 136,
+        "wakes": 238,
+        "retired": 0
+      }
+    }
+  },
+  "raw": {
+    "state": "HOLD",
+    "tick": 1475,
+    "reason": "out-of-domain-or-motion",
+    "active": 7784,
+    "priorDenial": {
+      "role": "player",
+      "player": true,
+      "radiusM": 76.18142249777975,
+      "cellM": 6,
+      "span": [
+        26,
+        26,
+        26
+      ],
+      "cells": 17576,
+      "valid": true,
+      "inside": true,
+      "maxCells": 8192,
+      "maxMotions": 2048,
+      "motions": 0,
+      "rejectedCells": true
+    },
+    "activeLunge": "NOT RUN"
+  },
+  "safety": {
+    "main": {
+      "faults": 0,
+      "runs": [
+        "queries",
+        "motion",
+        "retire",
+        "lift",
+        "coarse",
+        "visit53",
+        "visit54"
+      ]
+    },
+    "faults": {
+      "faults": 27,
+      "runs": []
+    },
+    "dock": {
+      "faults": 25,
+      "runs": [
+        "dock/cycle",
+        "dock/stale",
+        "dock/warm"
+      ]
+    },
+    "proof": {
+      "faults": 5,
+      "runs": [
+        "dock/off56",
+        "dock/check56-edges",
+        "dock/check56-player-edge",
+        "dock/check56-multiple",
+        "dock/check56-rotation"
+      ]
+    }
+  },
+  "distinctOwners": {
+    "scope": "Synthetic negative roles, actual Rapier and unchanged R8 guard",
+    "driver": "6b73bf8214db2f7251cf9a61fad08f88fff99a55e47212ac89eeca38b1a38329",
+    "mine": "m02.ridge-tide.exchange.car.mine",
+    "passenger": "m02.ridge-tide.exchange.car.passenger",
+    "status": "PASS",
+    "version": "0.17.3",
+    "owner": "316fcd5b10da851aff0d6a59c77ebb70e3508a454e34d1b0dcb6a6adc7364908",
+    "query": "b4fcf838b6bd06c2f1d25183814434dfdf57ce692e3c440e99bb1caa55879a68",
+    "faults": [
+      {
+        "mode": "dock/passenger-id",
+        "reason": "dock55-live-roster",
+        "initial": 7784,
+        "after110": 7784,
+        "epoch": 0,
+        "rebinds": 0,
+        "otherHull": false,
+        "unchangedMine": null
+      },
+      {
+        "mode": "dock/passenger-shape",
+        "reason": "shape-change:setShape",
+        "initial": 7784,
+        "after110": 7784,
+        "epoch": 0,
+        "rebinds": 0,
+        "otherHull": true,
+        "unchangedMine": true
+      }
+    ]
+  },
+  "web": {
+    "order": [
+      "55a",
+      "56a",
+      "56b",
+      "55b"
+    ],
+    "engine": [
+      "158.0.8127.0",
+      "1.66.0",
+      "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "9d926221ccf23a60effbdf99960e58624a42b9bd49cf2d4699462e3228f766ba"
+    ],
+    "perWindow": [
+      {
+        "label": "moving",
+        "n": 96,
+        "steps": 576,
+        "active": 106,
+        "updates": 572,
+        "reads": 298681,
+        "frame": [
+          386.8,
+          902.5
+        ],
+        "raf": [
+          900,
+          1483.3
+        ],
+        "sim": [
+          351.5,
+          694.1
+        ],
+        "solver": [
+          80.4,
+          151.3
+        ],
+        "readMs": [
+          65.7,
+          132.2
+        ],
+        "refresh": [
+          88.6,
+          264
+        ],
+        "render": [
+          22.3,
+          95.8
+        ],
+        "draw": [
+          329,
+          331
+        ],
+        "tri": [
+          702473,
+          702545
+        ]
+      },
+      {
+        "label": "moving",
+        "n": 96,
+        "steps": 576,
+        "active": 106,
+        "updates": 255,
+        "reads": 298681,
+        "frame": [
+          353.8,
+          579.7
+        ],
+        "raf": [
+          849.9,
+          2399.9
+        ],
+        "sim": [
+          314.3,
+          540
+        ],
+        "solver": [
+          78.7,
+          155.9
+        ],
+        "readMs": [
+          65.2,
+          146.1
+        ],
+        "refresh": [
+          32,
+          120.2
+        ],
+        "render": [
+          24.8,
+          63.8
+        ],
+        "draw": [
+          329,
+          331
+        ],
+        "tri": [
+          702473,
+          702545
+        ]
+      },
+      {
+        "label": "moving",
+        "n": 96,
+        "steps": 576,
+        "active": 106,
+        "updates": 255,
+        "reads": 298681,
+        "frame": [
+          402,
+          773.8
+        ],
+        "raf": [
+          1316.5,
+          3299.9
+        ],
+        "sim": [
+          351.1,
+          736.4
+        ],
+        "solver": [
+          86.4,
+          214.5
+        ],
+        "readMs": [
+          78.8,
+          220.5
+        ],
+        "refresh": [
+          29.1,
+          135.9
+        ],
+        "render": [
+          25.8,
+          56.8
+        ],
+        "draw": [
+          329,
+          331
+        ],
+        "tri": [
+          702473,
+          702545
+        ]
+      },
+      {
+        "label": "moving",
+        "n": 96,
+        "steps": 576,
+        "active": 106,
+        "updates": 572,
+        "reads": 298681,
+        "frame": [
+          503.1,
+          845.2
+        ],
+        "raf": [
+          1199.9,
+          2533.3
+        ],
+        "sim": [
+          467.1,
+          805.9
+        ],
+        "solver": [
+          104.9,
+          250.2
+        ],
+        "readMs": [
+          83.3,
+          174.3
+        ],
+        "refresh": [
+          110.9,
+          251.1
+        ],
+        "render": [
+          24.2,
+          57.6
+        ],
+        "draw": [
+          329,
+          331
+        ],
+        "tri": [
+          702473,
+          702545
+        ]
+      }
+    ],
+    "aligned": true,
+    "renderDifferences": [
+      {
+        "run": "55a",
+        "differentDrawFrames": 0,
+        "differentTriangleFrames": 0,
+        "maxDrawDifference": 0,
+        "maxTriangleDifference": 0
+      },
+      {
+        "run": "56a",
+        "differentDrawFrames": 0,
+        "differentTriangleFrames": 1,
+        "maxDrawDifference": 0,
+        "maxTriangleDifference": 36
+      },
+      {
+        "run": "56b",
+        "differentDrawFrames": 2,
+        "differentTriangleFrames": 32,
+        "maxDrawDifference": 1,
+        "maxTriangleDifference": 72
+      },
+      {
+        "run": "55b",
+        "differentDrawFrames": 0,
+        "differentTriangleFrames": 7,
+        "maxDrawDifference": 0,
+        "maxTriangleDifference": 36
+      }
+    ],
+    "pooledWeb": [
+      [
+        {
+          "mode": "55",
+          "label": "idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 54408,
+          "builds": 3,
+          "pairs": {
+            "frame": [
+              249.2,
+              485.8
+            ],
+            "raf": [
+              883.2,
+              2366.5
+            ],
+            "sim": [
+              208.2,
+              415.5
+            ],
+            "solver": [
+              82.1,
+              159.8
+            ],
+            "rapier": [
+              93.2,
+              173
+            ],
+            "readMs": [
+              45.6,
+              87.9
+            ],
+            "refresh": [
+              0,
+              20.3
+            ],
+            "render": [
+              26.8,
+              45.6
+            ],
+            "draw": [
+              330,
+              330
+            ],
+            "tri": [
+              705173,
+              705209
+            ]
+          }
+        },
+        {
+          "mode": "56",
+          "label": "idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 54408,
+          "builds": 2,
+          "pairs": {
+            "frame": [
+              305.9,
+              640
+            ],
+            "raf": [
+              716.6,
+              1883.2
+            ],
+            "sim": [
+              266.8,
+              571.2
+            ],
+            "solver": [
+              93.4,
+              192.1
+            ],
+            "rapier": [
+              106.9,
+              201.1
+            ],
+            "readMs": [
+              60.3,
+              149.5
+            ],
+            "refresh": [
+              0,
+              18.4
+            ],
+            "render": [
+              33.3,
+              72.6
+            ],
+            "draw": [
+              330,
+              330
+            ],
+            "tri": [
+              705173,
+              705209
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "mode": "55",
+          "label": "moving",
+          "frames": 192,
+          "steps": 1152,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 597362,
+          "builds": 1144,
+          "pairs": {
+            "frame": [
+              416.7,
+              845.2
+            ],
+            "raf": [
+              1016.6,
+              2333.3
+            ],
+            "sim": [
+              382.5,
+              774.2
+            ],
+            "solver": [
+              86.5,
+              204.2
+            ],
+            "rapier": [
+              97.5,
+              232.1
+            ],
+            "readMs": [
+              75.7,
+              158.5
+            ],
+            "refresh": [
+              95.3,
+              251.1
+            ],
+            "render": [
+              23.7,
+              57.6
+            ],
+            "draw": [
+              329,
+              331
+            ],
+            "tri": [
+              702473,
+              702545
+            ]
+          }
+        },
+        {
+          "mode": "56",
+          "label": "moving",
+          "frames": 192,
+          "steps": 1152,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 597362,
+          "builds": 510,
+          "pairs": {
+            "frame": [
+              369.4,
+              696.1
+            ],
+            "raf": [
+              1033.3,
+              2799.9
+            ],
+            "sim": [
+              332.2,
+              657.8
+            ],
+            "solver": [
+              83.9,
+              179.7
+            ],
+            "rapier": [
+              97.8,
+              214.6
+            ],
+            "readMs": [
+              73.7,
+              172.4
+            ],
+            "refresh": [
+              32,
+              124.7
+            ],
+            "render": [
+              25.3,
+              63.4
+            ],
+            "draw": [
+              329,
+              331
+            ],
+            "tri": [
+              702473,
+              702545
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "mode": "55",
+          "label": "open-idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 8190,
+          "builds": 4,
+          "pairs": {
+            "frame": [
+              230.9,
+              350.4
+            ],
+            "raf": [
+              866.7,
+              1683.3
+            ],
+            "sim": [
+              171.6,
+              306.6
+            ],
+            "solver": [
+              75.5,
+              136.9
+            ],
+            "rapier": [
+              97.3,
+              161.8
+            ],
+            "readMs": [
+              16.6,
+              30.6
+            ],
+            "refresh": [
+              0,
+              16.1
+            ],
+            "render": [
+              26.5,
+              51
+            ],
+            "draw": [
+              340,
+              340
+            ],
+            "tri": [
+              702621,
+              702657
+            ]
+          }
+        },
+        {
+          "mode": "56",
+          "label": "open-idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 8190,
+          "builds": 4,
+          "pairs": {
+            "frame": [
+              258.8,
+              517.1
+            ],
+            "raf": [
+              999.9,
+              2733.2
+            ],
+            "sim": [
+              201.7,
+              352.2
+            ],
+            "solver": [
+              84.8,
+              205.5
+            ],
+            "rapier": [
+              95.3,
+              217.8
+            ],
+            "readMs": [
+              16.4,
+              42.2
+            ],
+            "refresh": [
+              0,
+              13.3
+            ],
+            "render": [
+              22.8,
+              56.4
+            ],
+            "draw": [
+              340,
+              340
+            ],
+            "tri": [
+              702621,
+              702657
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "mode": "55",
+          "label": "closed-idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 54552,
+          "builds": 2,
+          "pairs": {
+            "frame": [
+              265.1,
+              417.6
+            ],
+            "raf": [
+              783.4,
+              1866.6
+            ],
+            "sim": [
+              233.5,
+              377.2
+            ],
+            "solver": [
+              90.9,
+              137.7
+            ],
+            "rapier": [
+              102.4,
+              145.8
+            ],
+            "readMs": [
+              52.1,
+              78.9
+            ],
+            "refresh": [
+              0,
+              18
+            ],
+            "render": [
+              23.9,
+              48.4
+            ],
+            "draw": [
+              331,
+              331
+            ],
+            "tri": [
+              702549,
+              702549
+            ]
+          }
+        },
+        {
+          "mode": "56",
+          "label": "closed-idle",
+          "frames": 24,
+          "steps": 144,
+          "active": [
+            106,
+            106
+          ],
+          "calls": 54552,
+          "builds": 2,
+          "pairs": {
+            "frame": [
+              269.8,
+              470.7
+            ],
+            "raf": [
+              1083.3,
+              1750
+            ],
+            "sim": [
+              232.1,
+              394.3
+            ],
+            "solver": [
+              85.5,
+              135.4
+            ],
+            "rapier": [
+              111.1,
+              170.8
+            ],
+            "readMs": [
+              54.7,
+              87.1
+            ],
+            "refresh": [
+              0,
+              10.7
+            ],
+            "render": [
+              22.7,
+              46.2
+            ],
+            "draw": [
+              331,
+              331
+            ],
+            "tri": [
+              702549,
+              702549
+            ]
+          }
+        }
+      ]
+    ]
+  },
+  "disposition": {
+    "queries": "PASS on measured gameplay",
+    "netPerformance": "HOLD",
+    "stockSeat": "HOLD",
+    "hardware": "NOT RUN",
+    "map": "FROZEN",
+    "newRailM": 0,
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  }
+}
