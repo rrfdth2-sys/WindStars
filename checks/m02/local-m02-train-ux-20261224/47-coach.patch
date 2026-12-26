@@ -1,0 +1,508 @@
+diff --git a/src/cartography/active.ts b/src/cartography/active.ts
+index be127e08efa02a8cdc0dd22c8eb8ee7ca990c25b..106e4cbdaecab23b5f74df7dbce19a1e83cd8417 100644
+--- a/src/cartography/active.ts
++++ b/src/cartography/active.ts
+@@ -1,3 +1,4 @@
++import {isCoachEntry} from "../core/m02-coach-origin.local";
+ import {edgeDistance,insideRing,insideWorld,oldWorld,LEGACY_EDGE,RENDER_EDGE} from "./exterior";
+ import embedded from "./districts.json";
+ import sceneFlora from "./surface-flora-compiled.json";
+@@ -25,31 +26,28 @@ if (fromEditor && (!snapshot || !Array.isArray(snapshot.districts)))
+   throw Error("试走快照失效，请回到星图工坊重新试走");
+ const inputs: District[] =
+   snapshot?.districts ?? (embedded as unknown as District[]);
+-// The unchanged Android WebView loads precisely this app-private URL. Enable
+-// only the reviewed, compiled mine there. This is the official map, so never
+-// set trialSettings or choose a different save store at this entry point.
+-const androidEntry = !!(import.meta.env?.PROD &&
+-  typeof location !== "undefined" &&
+-  location.origin === "https://appassets.androidplatform.net" &&
+-  location.pathname === "/index.html");
+-// The sealed static build can only run on the app's normal offline origin.
++// Keep the existing static field, cave and decoration checks for both sealed builds.
++// The coach build is loopback-only. No other build admits a new Web origin.
++const sealedEntry = !!(import.meta.env?.PROD && typeof location !== "undefined" &&
++  (import.meta.env.WS_PRIVATE_M02_COACH==="1" ? isCoachEntry(location.href) :
++    location.origin === "https://appassets.androidplatform.net" && location.pathname === "/index.html"));
+ // No query, fragment, editor snapshot or missing area can opt a build in.
+-if (__WS_PRIVATE_CREEK__ && (!androidEntry || snapshot ||
++if (__WS_PRIVATE_CREEK__ && (!sealedEntry || snapshot ||
+     inputs.filter(d => d.exterior).length !== 1 ||
+     !inputs.some(d => d.id === "creekwind" && d.exterior?.tributary)))
+   throw Error("溪风村候选入口或地图不匹配，保留现有存档");
+-const androidCave = androidEntry ? "windstars-underground-review" : undefined;
++const androidCave = sealedEntry ? "windstars-underground-review" : undefined;
+ if (androidCave && !inputs.some(d => d.id === androidCave && d.caveStudy))
+   throw Error("正式矿道数据缺失；停止加载，不改动存档");
+ // In a regular Web session the compiled review is still opt-in and isolated.
+ // Hash/search input cannot select geometry or a save store in the Android app.
+ const fragment =
+-  import.meta.env?.PROD && !androidEntry && typeof location !== "undefined"
++  import.meta.env?.PROD && !sealedEntry && typeof location !== "undefined"
+     ? new URLSearchParams(location.hash.slice(1)).get("showcase")
+     : null;
+ export const districts = inputs.filter(
+   d => (!d.caveStudy || d.id === (androidCave ?? snapshot?.id ?? fragment)) &&
+-    (!d.exterior || (__WS_PRIVATE_CREEK__ ? androidEntry : !!snapshot) || (!androidEntry && !!fragment && inputs.some(q=>q.id===fragment))),
++    (!d.exterior || (__WS_PRIVATE_CREEK__ ? sealedEntry : !!snapshot) || (!sealedEntry && !!fragment && inputs.some(q=>q.id===fragment))),
+ );
+ export const studies = districts.filter(d=>d.caveStudy);
+ const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;
+@@ -64,7 +62,7 @@ export const trialStart = trialSettings?.start;
+ // The normal district, lots, water, navigation, reserves and save identities
+ // are byte-for-byte preserved (some hosts pin the whole district list).
+ const flora = sceneFlora as Feature[];
+-if(flora.length&&(!__WS_PRIVATE_CREEK__ || !androidEntry ||
++if(flora.length&&(!__WS_PRIVATE_CREEK__ || !sealedEntry ||
+   import.meta.env.VITE_WS_M02_DUAL!=="1" || flora.some(f=>f.kind!=="model"||f.solid)))
+   throw Error("invalid isolated scenic decoration");
+ export const instanceFeatures = [
+diff --git b/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..2b91d3816145019376ad2d67c431f00aca7321c5
+--- /dev/null
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -0,0 +1,287 @@
++// Silver Ridge · one existing coach, one existing consist owner, one physics step.
++// Empty commissioning and a sealed seated return have different authorities.
++import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
++import type {buildTransferSite} from "../../studio/forge/m02-transfer-site";
++import type {mountIsolatedTransfer} from "./m02-transfer-native-fixture";
++import type {makeNativeTransferTravel} from "./m02-transfer-travel";
++import type {TransferSnapshot} from "./m02-transfer-dispatch";
++import {bindNativeTransferDesk} from "./m02-transfer-desk";
++import {dockedPassenger,type DockAvatarHost} from "./m02-docked-passenger.local";
++import {mountCabinCamera} from "./m02-cabin-camera.local";
++import {SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
++import {railFrame} from "./rail-volume";
++import {waters} from "./water/map";
++
++type Host=DockAvatarHost&{coachLook?:()=>number;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean};
++type Rig=ReturnType<typeof mountIsolatedTransfer>;
++type Drives=Record<"passenger"|"mine",ReturnType<typeof makeNativeTransferTravel>>;
++type Site=ReturnType<typeof buildTransferSite>;
++type Phase="ready"|"calling"|"docked"|"outbound"|"east"|"inbound"|"hold";
++const V=T.Vector3;
++const eastZones=["platform","east","surface"] as const;
++
++export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
++  safeFloor:()=>boolean,absent:TransferSnapshot["shaft"]){
++ const {phys,game,canvas}=host,actor=phys.capsule,world=phys.world;
++ const train=drives.passenger,stock=rig.travel.passenger,body=stock.group[1];
++ const id=site.contract.vehicles.passenger,mineId=site.contract.vehicles.mine;
++ const platform=site.contract.berths.passenger.find(b=>b.zone==="platform")!;
++ const frame=railFrame(site.deck.rail),look=frame.right.clone().multiplyScalar(-site.deck.side);
++ const anchor=new V(...site.deck.center).addScaledVector(frame.f,
++    SURFACE_PASSENGER_PROFILE.cells[1].centerSM*platform.facing);
++ anchor.y+=.015;
++ const dryAnchor=()=>{
++   const hit=world.castRayAndGetNormal(new R.Ray(anchor.clone().add(new V(0,.16,0)),{x:0,y:-1,z:0}),
++     .24,true,undefined,undefined,actor,undefined,c=>c.isEnabled()&&!c.isSensor());
++   if(!hit||rig.physical.get(hit.collider.handle)?.group!=="deck"||hit.normal.y<.96||
++      Math.abs(hit.timeOfImpact-.175)>.02||waters.sample(anchor,game.time)||!phys.canStand(anchor))
++     return null;
++   return anchor.clone();
++ };
++ const yardCoachStart=()=>{
++   const foot=dryAnchor();
++   if(!foot)throw Error("银岭站台落脚点受阻");
++   return {foot,yaw:Math.atan2(look.x,-look.z)};
++ };
++ const ui=document.createElement("section");
++ ui.id="m02-unified-yard-controls";ui.hidden=true;
++ ui.setAttribute("aria-label","银岭换乘站 · 东侧观景车");
++ ui.innerHTML='<header><span>银岭换乘站</span><span>东侧观景车</span></header><output></output><div class="coach-actions"></div>';
++ const style=document.createElement("style");
++ style.textContent=[
++  "#m02-unified-yard-controls{position:fixed;left:calc(50% - 47px);bottom:max(66px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:clamp(160px,calc(100vw - 394px),320px);padding:8px 11px 10px;background:#142d30f2;color:#f5f0da;box-shadow:0 4px 16px #0005;border:1px solid #cfbb8c88;border-radius:12px;font:13px/1.4 system-ui,sans-serif;letter-spacing:.02em}",
++  "#m02-unified-yard-controls header{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#f0d598;white-space:nowrap}",
++  "#m02-unified-yard-controls header span:first-child{font-weight:700}#m02-unified-yard-controls header span:last-child{color:#c6dccd}",
++  "#m02-unified-yard-controls output{display:block;margin:4px 0 7px}",
++  "#m02-unified-yard-controls .coach-actions{display:flex;flex-wrap:wrap;gap:5px}",
++  "#m02-unified-yard-controls button{flex:1;min-height:44px;width:auto;min-width:68px;height:auto;background:#306054;border:1px solid #a7c3aa;border-radius:8px;padding:4px 7px;white-space:nowrap;touch-action:manipulation;font-weight:600}",
++  "#m02-unified-yard-controls button[data-yard=stop]{background:#693c2b;border-color:#cd9570}#m02-unified-yard-controls button[data-yard=vista],#m02-unified-yard-controls button[data-yard=retract]{background:#2b4553;border-color:#8096a0}",
++  "#m02-unified-yard-controls button:disabled{opacity:.5}#m02-unified-yard-controls [hidden]{display:none}#m02-unified-yard-controls button:focus-visible{outline:2px solid #ffe292}",
++  "@media (orientation:landscape) and (max-width:520px){#m02-unified-yard-controls{width:clamp(150px,calc(100vw - 310px),230px);left:calc(50% - 24px)}}",
++  "@media (orientation:portrait){#m02-unified-yard-controls{width:min(300px,calc(100vw - 20px));bottom:auto;left:50%;top:20%;padding:6px}}",
++  "@media (orientation:landscape) and (max-height:520px){#m02-unified-yard-controls{bottom:52px;max-height:calc(100dvh - 116px);overflow:auto;padding:6px 8px;font-size:12px}#m02-unified-yard-controls output{margin:2px 0 4px}}"
++ ].join("\n");
++ ui.append(style);canvas.parentElement!.append(ui);
++ const actions=ui.querySelector<HTMLElement>(".coach-actions")!,status=ui.querySelector("output")!;
++ let exitRevision=-1,phase:Phase="ready",plate:ReturnType<Rig["openBoarding"]>|null=null;
++ let hold="",blocked=0,rev=0,lease=-1,legFrom=0,legs=0,peakGap=0,permitted=0;
++ const actorOnBoard=()=>rig.coachCabinFooting(game.p,actor)&&phys.grounded;
++ const bench=()=>rig.coachBenchReadback(actor);
++ const coachFixed=()=>body.bodyType()===R.RigidBodyType.Fixed;
++ const readySeat=()=>{
++   const q=bench();
++   return phase==="docked"&&!!plate?.c.isEnabled()&&coachFixed()&&train.cart.view().v===0&&
++     !!q?.benchSupported&&q.standSupported&&q.standingClear&&q.torsoClear&&
++     game.p.distanceTo(new V(...q.stand))<=.37&&actorOnBoard()&&!host.busy()&&host.uiAvailable();
++ };
++ const rider=dockedPassenger(host,bench,()=>{
++   const r=body.rotation(),d=new V(1,0,0).applyQuaternion(new T.Quaternion(r.x,r.y,r.z,r.w));
++   return Math.atan2(-d.x,-d.z);
++ },readySeat);
++ const camera=mountCabinCamera(host,rig,rider,()=>plate,actions);
++ const locked=(revision:number)=>rig.sealedCoachRider(actor,revision);
++ const seated=()=>rider.view().phase==="seated"&&!actor.isEnabled();
++ const seal=(on:boolean)=>rig.setCoachDockSeal({...rider.view(),actor,feet:game.p},on);
++ const fence=()=>!!rig.receiverBuffer?.isValid()&&rig.receiverBuffer.isEnabled()&&
++   !rig.receiverBuffer.isSensor()&&!rig.points.donor&&!host.busy();
++ const stopped=()=>train.cart.view().v===0&&train.cart.view().arm==="brake"&&
++   !train.target()&&stock.stationary&&!train.cart.view().blockedBy;
++ const desk=bindNativeTransferDesk(site,rig,world,drives,{
++   emptyPassengerCommissioning:true,observeShaft:()=>absent,
++   observePlayer:()=>({on:seated()&&rider.view().revision===rev&&locked(rev)?id:null,
++      safePlatform:!rider.busy()&&safeFloor()})
++ });
++ const permission=()=>lease===rig.tick&&!hold&&fence();
++ function checkRoute(){
++   lease=-1;
++   if(!seated()||!fence()||!rig.points.east.pin.isEnabled())return false;
++   const s=desk.snapshot(rig.tick),p=s.vehicles.passenger,m=s.vehicles.mine,e=s.points.east;
++   if(s.tick!==rig.tick||s.topology!==site.contract.topology||s.player.on!==id||s.shaft.authorisedVehicle!==null||
++      m.id!==mineId||m.berth!=="mine-store"||!m.planted||!m.stopped||!m.brake||
++      p.id!==id||!p.body.length||p.body.some(zone=>!eastZones.some(z=>z===zone))||
++      eastZones.some(z=>s.obstacle[z]!==false||s.occupied[z].some(k=>k!==id))||
++      !e.valid||e.moving||e.pin!=="through"||e.blade!=="through"||e.set!=="through"||!e.runningHeadProved)return false;
++   lease=rig.tick;return true;
++ }
++ function stop(reason:string){
++   hold||=reason;phase="hold";lease=-1;desk.cancel();train.cart.input("emergency");
++ }
++ function call(){
++   if(phase!=="ready"||!safeFloor()||!fence()||!stopped()||rider.busy()||plate||
++      train.current().zone!=="surface"||desk.state().phase!=="idle"||!desk.startEmptyPassengerArrival())return;
++   phase="calling";legFrom=train.evidence.totalM;
++ }
++ function recall(dt:number){
++   lease=-1;
++   if(!safeFloor()||!fence()||plate||rider.busy()){stop("waiting-area-lost");return;}
++   const cmd=desk.step(rig.tick);
++   if(cmd.kind==="request-point"){
++     if(cmd.throat!=="east"||cmd.side!=="through"||train.target()||!rig.request("east","through"))stop("point");
++     return;
++   }
++   if(cmd.kind==="yard-complete"){
++     if(cmd.direction!=="empty-passenger-arrive"||!stopped()||train.current().zone!=="platform"||
++        !desk.snapshot(rig.tick).vehicles.passenger.planted){stop("arrival");return;}
++     phase="docked";legs++;host.toast("客车已停稳 · 请开门上车");return;
++   }
++   if(cmd.kind==="wait"&&!train.target())return;
++   if(cmd.kind!=="run"||cmd.vehicle!==id||cmd.tick!==rig.tick||cmd.expiresAtTick!==rig.tick||
++      cmd.from.zone!=="surface"||cmd.to.id!==platform.id||cmd.throat!=="east"||cmd.side!=="through"){
++     stop(cmd.kind==="brake-both"?cmd.reason:"empty-grant");return;
++   }
++   lease=rig.tick;
++   if(!train.target())train.begin(cmd.to,permission);
++   permitted++;train.step(dt);
++   if(train.cart.view().blockedBy||train.evidence.lastFault)stop("empty-motion");
++ }
++ function open(){
++   if(phase!=="docked"||plate||!safeFloor()||!stopped()||!fence()||rider.busy()||
++      train.current().id!==platform.id||desk.state().phase!=="idle")return;
++   const s=desk.snapshot(rig.tick),e=s.points.east;
++   if(!s.vehicles.passenger.planted||s.obstacle.platform||s.shaft.authorisedVehicle!==null||
++      !e.valid||e.moving||!e.runningHeadProved||e.pin!=="through")return;
++   plate=rig.openBoarding("passenger",train.point(),train.current().facing);
++   exitRevision=-1;
++ }
++ function close(){
++   if(phase!=="docked"||!plate||!stopped()||rider.busy()||!actor.isEnabled())return;
++   if(!fence()||(!safeFloor()&&!actorOnBoard())||!rig.closeBoarding(new Set([actor.handle]))){
++     blocked++;host.toast("车内或踏板上有人，请先走回站台");return;
++   }
++   plate=null;
++ }
++ function depart(returning:boolean){
++   if(phase!==(returning?"east":"docked")||!plate||!stopped()||!seated()||!fence())return;
++   if(!returning){
++     rev=rider.view().revision;
++     if(!seal(true)){host.toast("车门或踏板受阻，请待净空后再出发");return;}
++   }
++   if(!checkRoute()||!train.beginSeatedCoachEastTrip(actor,rev,permission,returning)){
++     if(returning||!seal(false))stop("seated-grant");
++     else host.toast("发车条件不足，仍在站台");
++     return;
++   }
++   legFrom=train.evidence.totalM;phase=returning?"inbound":"outbound";
++ }
++ function move(dt:number){
++   if(!checkRoute()){stop("lost-east-lease");return;}
++   if(phase==="east")return;
++   permitted++;train.step(dt);
++   if(train.coachEastState()?.tripped||train.cart.view().blockedBy)stop("seated-motion");
++ }
++ // The occupant ticks the existing world. Read its new body transforms
++ // only afterwards. Never integrate the cart twice or predict a seat pose.
++ function follow(){
++   if(!rider.followLockedBench(rev,locked)){stop("lost-seat");return;}
++   const b=locked(rev)!;
++   peakGap=Math.max(peakGap,game.p.distanceTo(new V(...b.surface).add(new V(0,-.448,0))));
++   if(phase==="hold"||phase==="east"||train.target())return;
++   const end=phase==="outbound"?"surface":"platform";
++   if(!stopped()||train.current().zone!==end||!checkRoute()||
++      !desk.snapshot(rig.tick).vehicles.passenger.planted){stop("unproved-berth");return;}
++   legs++;
++   if(phase==="outbound"){
++     phase="east";host.toast("东端停稳 · 此处不开门，乘原车返回");return;
++   }
++   if(!train.finishSeatedCoachEastTrip(actor,rev)||
++      !rider.releaseBenchFollower(rev,r=>rig.sealedCoachRider(actor,r,true))||!seal(false)){
++     stop("return-seal");return;
++   }
++   phase="docked";lease=-1;host.toast("已回银岭 · 请起身，沿原踏板下车");
++ }
++ function add(name:string,label:string,action:()=>void){
++   const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.yard=name;b.hidden=true;
++   b.onclick=()=>{if(!ui.hidden&&!b.disabled&&!b.hidden&&host.uiAvailable()&&!host.busy())action();};
++   actions.append(b);
++   return (show:boolean,ok=true)=>{b.hidden=!show;b.disabled=!show||!ok;};
++ }
++ const summon=add("call","召唤客车",call),deploy=add("deploy","开门放踏板",open),
++  retract=add("retract","收起踏板",close),
++  sit=add("sit","靠窗落座",()=>{if(!rider.sit())host.toast("走到后排窗座旁的过道");}),
++  stand=add("stand","起身",()=>{
++    if(phase!=="docked"||!plate?.c.isEnabled())return;
++    if(rider.stand())exitRevision=rider.view().revision+1;
++    else host.toast("请等过道腾空");
++  }),
++  go=add("depart","驶往东端",()=>depart(false)),back=add("return","返回银岭",()=>depart(true)),
++  brake=add("stop","紧急停车",()=>stop("user-stop")),
++  reset=add("restart","重新进站",()=>{if(phase==="hold"&&train.cart.view().v===0)location.reload();});
++ const protectedStock=[...stock.group,...stock.c,actor];
++ const stockLive=()=>protectedStock.every(c=>c.isValid())&&
++   [...rig.travel.passenger.group,...rig.travel.passenger.c,phys.capsule].every((c,i)=>c===protectedStock[i]);
++ // Aim prompts follow the actual joystick axes as the player rotates the
++ // camera. No steering, attraction to a seat or permission is granted here.
++ const forward=look.clone().setY(0).normalize(),right=new V(-forward.z,0,forward.x);
++ function guide(target:T.Vector3,label:string){
++   const v=target.clone().sub(game.p),yaw=host.coachLook?.()??Math.atan2(look.x,-look.z);
++   const sx=v.x*Math.cos(yaw)+v.z*Math.sin(yaw),sy=v.x*Math.sin(yaw)-v.z*Math.cos(yaw);
++   const sector=(Math.round(Math.atan2(sx,sy)/(Math.PI/4))+8)%8;
++   const arrow=["↑","↗","→","↘","↓","↙","←","↖"][sector];
++   return arrow+" 轻推摇杆 · "+label;
++ }
++ function walkingHint(on:boolean,floor:boolean,canSit:boolean,revision:number){
++   const q=bench();
++   if(!plate||!q)return "请在站台等候";
++   const gap=game.p.clone().sub(anchor),side=gap.dot(right),distance=gap.dot(forward);
++   const stand=new V(...q.stand),aisle=stand.clone().addScaledVector(right,-stand.clone().sub(anchor).dot(right));
++   if(revision===exitRevision){
++     if(floor)return "已回站台 · 可收起踏板";
++     if(Math.abs(side)>.12)return guide(game.p.clone().addScaledVector(right,-side),"对准回站踏板");
++     return guide(anchor,"沿踏板走回站台");
++   }
++   if(canSit)return "窗座就在身旁 · 可落座";
++   if(!on&&Math.abs(side)>.12)return guide(game.p.clone().addScaledVector(right,-side),"对准车门");
++   if(!on||distance<aisle.clone().sub(anchor).dot(forward)-.24)return guide(aisle,"沿踏板走进过道");
++   return guide(stand,"走到后排窗座旁");
++ }
++ function present(){
++   const q=train.cart.view(),r=rider.view(),floor=safeFloor(),fixed=coachFixed(),on=actorOnBoard();
++   const lock=seated()&&!!locked(rev),here=phase==="docked",moving=phase==="outbound"||phase==="inbound";
++   const inside=bench(),canSit=readySeat();
++   ui.hidden=host.busy()||!host.uiAvailable()||(!rider.busy()&&game.p.distanceTo(anchor)>10&&phase!=="hold");
++   summon(phase==="ready",floor&&stopped()&&fence());
++   deploy(here&&!plate,floor&&stopped()&&fence());
++   retract(here&&!!plate&&!rider.busy());sit(here&&!!plate&&!rider.busy(),canSit);
++   stand(here&&seated());go(here&&seated());back(phase==="east",lock&&stopped());
++   brake(phase==="calling"||moving);reset(phase==="hold",q.v===0);
++   const distance=(train.evidence.totalM-legFrom).toFixed(1)+" 米";
++   const text=phase==="hold"?q.v>0?"紧急制动中 · 请等候停车":"联锁停车 · 重新进站会重置本趟车":
++     phase==="ready"?floor?"站台候车 · 召车后请留在原地":"请站到站台中央":
++     phase==="calling"?"空车进站 · 请留在站台 · "+distance:
++     phase==="outbound"?"驶往东端 · "+distance:phase==="inbound"?"返回银岭 · "+distance:
++     phase==="east"?"东端停稳 · 仅可原车返回":!plate?"客车停稳 · 开门后步行上车":
++     r.phase==="sit"?"正在落座":r.phase==="stand"?"正在起身":
++     seated()?"已落座 · 拖动环顾，仅在银岭下车":
++     walkingHint(on,floor,canSit,r.revision);
++   if(status.textContent!==text)status.textContent=text;
++   canvas.dataset.m02Coach=JSON.stringify({
++     tick:rig.tick,phase,hold,legs,blocked,permitted,peakGap,berth:train.current().zone,
++     id,s:q.s,v:q.v,brake:q.arm,body:body.translation(),same:stockLive(),handles:protectedStock.map(c=>c.handle),
++     xyz:train.point().position,travel:{...train.evidence},seat:r,player:game.p.toArray(),ground:phys.grounded,
++     deck:floor,coachFloor:on,door:!!plate?.c.isEnabled(),fixed,lock,foot:anchor.toArray(),
++     edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),stand:inside?.stand,
++     receiver:fence(),shaft:absent.authorisedVehicle,mine:rig.travel.mine.c[0].translation(),
++     point:rig.feedback("east").pin
++   });
++ }
++ function tick(dt:number){
++   rig.prepareFixed(dt);
++   if(!hold&&!stockLive())stop("identity");
++   if(phase==="calling")recall(dt);
++   else if(phase==="outbound"||phase==="inbound"||phase==="east")move(dt);
++   else if(phase==="hold"&&train.target()&&train.cart.view().v!==0)train.step(dt);
++   const busy=rider.tick(dt);
++   if(train.coachEastState()&&seated())follow();
++   present();
++   return busy;
++ }
++ // The only restore target for a transient cabin, trip or plate is the
++ // original dry platform. No position, door or dispatch lease is persisted.
++ function yardTransferSaveTarget(){
++   if(!rider.busy()&&phase!=="hold"&&phase!=="calling"&&game.p.distanceTo(anchor)>6)return undefined;
++   return dryAnchor();
++ }
++ return {yardCoachStart,yardTransferSaveTarget,tick,busy:rider.busy,draw:rider.draw,
++   restoreHero:rider.restoreHero,cabinCamera:camera};
++}
+diff --git a/src/cartography/m02-dual-entry.ts b/src/cartography/m02-dual-entry.ts
+index 40a794f5ffae321139780276efce891804ff866a..4c4f938b25ca549fbe5225b3af2ebfa3d32a0bdc 100644
+--- a/src/cartography/m02-dual-entry.ts
++++ b/src/cartography/m02-dual-entry.ts
+@@ -39,6 +39,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
+       yardSeatBusy=dispatch.busy;
+       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+         ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
++        ...(import.meta.env.WS_PRIVATE_M02_COACH==="1"&&"yardCoachStart" in dispatch?{yardCoachStart:dispatch.yardCoachStart}:{}),
+         yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
+         board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+         draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index 3642d39eaa9cc2bbf3c12ffbe1d0922c55dd1f78..41314297e99ef8b881249c2e455db519c0ac0739 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -17,6 +17,7 @@ import pair from "../../studio/examples/m02/ridge-tide-link.candidate.json";
+ import type {RailRegionSpec} from "./rail-region";
+ import type {CandidateGroundBake} from "./m02-world-entry";
+ import {dressYardPanel} from "./m02-yard-panel.local";
++import {mountCoachService} from "./m02-coach-service.local";
+ import {mountCabinCamera} from "./m02-cabin-camera.local";
+ const key="windstars.m02-unified-yard.park.v1";
+ const topology="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
+@@ -61,7 +62,8 @@ export async function prepareUnifiedYard(){
+  };
+  return {bake,mount(host:DockAvatarHost&{scene:T.Scene;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean}){
+   if(!works||mounted||!scoped())throw Error("Unsafe unified yard mount");
+-  const stored=localStorage.getItem(key);
++  const coach=import.meta.env.WS_PRIVATE_M02_COACH==="1";
++  const stored=coach?null:localStorage.getItem(key);
+   const parking=stored===null?null:readTransferParking(site.contract,JSON.parse(stored));
+   const dockTrial=import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK==="1";
+   const benchTrial=dockTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_BENCH==="1";
+@@ -75,7 +77,9 @@ export async function prepareUnifiedYard(){
+       prior.externalCap?.id!=="m02.ridge-link.saddle.limit"||!(prior.externalCap.hit>0&&prior.externalCap.hit<1))
+      throw Error("Original closed shaft receiver not mounted");
+   }
+-  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,closedReceiver);
++  const rig=coach?
++    mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,closedReceiver,true,true,true,true):
++    mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,closedReceiver);
+   function owner(role:typeof roles[number]){
+    const id=site.contract.vehicles[role],saved=parking?.find(a=>a.vehicleId===id);
+    const berth=saved?site.contract.berths[role].find(a=>a.id===saved.berthId):site.contract.berths[role][0];
+@@ -98,6 +102,11 @@ export async function prepareUnifiedYard(){
+    !!host.phys.world.castRayAndGetNormal(new R.Ray(host.game.p.clone().add(new T.Vector3(0,.18,0)),{x:0,y:-1,z:0}),.26,true,
+     undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled());
+   const absent={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
++  if(coach){
++   if(!guardedCall||!benchTrial||import.meta.env.WS_PRIVATE_R20_CABIN_VIEW!=="1"||
++      import.meta.env.VITE_WS_M02_YARD_SAFE_RELOAD!=="1")throw Error("Missing coach interlocks");
++   return mountCoachService(host,site,rig,drives,safeFloor,absent);
++  }
+   // This staged yard does not mount an avatar owner. Only the existing world
+   // runtime may own a seat. Neither a depot click nor a stored berth grants one.
+   const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{observePlayer:()=>({on:null,safePlatform:safeFloor()}),observeShaft:()=>absent});
+diff --git b/src/core/m02-coach-origin.local.ts b/src/core/m02-coach-origin.local.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e45c5b01cac7139c9615a87e6b2bc16a3ddac669
+--- /dev/null
++++ b/src/core/m02-coach-origin.local.ts
+@@ -0,0 +1,3 @@
++// One loopback origin, no query, fragment, arbitrary path or editor fallback.
++export const isCoachEntry=(href:string)=>
++  href==="http://127.0.0.1:4747/"||href==="http://127.0.0.1:4747/index.html";
+diff --git a/src/core/u01-v2-copy.ts b/src/core/u01-v2-copy.ts
+index 7a422ebb9782cf7d09ced4d813e4c56ce384ab0d..5127821ddec6ff66e7f1e8af2f9350b277a90373 100644
+--- a/src/core/u01-v2-copy.ts
++++ b/src/core/u01-v2-copy.ts
+@@ -1,3 +1,4 @@
++import {isCoachEntry} from "./m02-coach-origin.local";
+ /** Private Web acceptance of a *copy*, not an Android upgrade or a new save format.
+  * Only the explicit joint-world build can opt in. Never write the live v2, its
+  * legacy mirror, or either backup. A target that already exists always wins.
+@@ -44,7 +45,12 @@ function unchanged(a: unknown, b: unknown): boolean {
+ }
+ 
+ export function prepareV2Copy(store: Storage, href: string) {
+-  guard(href === "https://appassets.androidplatform.net/index.html", "仅允许离线候选入口");
++  if (import.meta.env?.WS_PRIVATE_M02_COACH==="1") {
++    guard(isCoachEntry(href), "仅允许本机银岭客车入口");
++    // This short route has its own starting position. Never adopt the live
++    // slot, earlier trial copies or a parked train from another build.
++    store=localRailCandidateStorage(store,"windstars.m02-coach47.");
++  } else guard(href === "https://appassets.androidplatform.net/index.html", "仅允许离线候选入口");
+   const dest = localRailCandidateStorage(store, copyPrefix);
+   const existing = dest.getItem(SLOT);
+   const first = existing === null;
+diff --git a/src/main.ts b/src/main.ts
+index 4a18e9f674e3ce035addabbade576db06e86ba49..5c7462d6980947dcf75c1fd5c26674235c7925a4 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -214,7 +214,7 @@ async function boot() {
+   const game = new Adventure(scene, phys, zone, toast,
+     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
+   game.courtSkills=!androidPreviewScope;
+-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;cabinCamera?:{active:()=>boolean;follow:(camera:T.PerspectiveCamera)=>boolean};yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
++  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;cabinCamera?:{active:()=>boolean;follow:(camera:T.PerspectiveCamera)=>boolean};yardCoachStart?:()=>{foot:T.Vector3;yaw:number};yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
+   game.localUse = () => {
+     if(rail?.busy())return true;
+     if(rail?.board())return true;
+@@ -237,6 +237,7 @@ async function boot() {
+   if(railEntry){
+     rail=await railEntry.openM02WorldRail({
+       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
++      ...(import.meta.env.WS_PRIVATE_M02_COACH==="1"?{coachLook:()=>yaw}:{}),
+       dryRail:()=>railWeatherReady&&[0,1].includes(select("weather").selectedIndex),
+       clearFootInput:()=>{releaseControls();game.resetFootActions();},
+       seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
+@@ -433,6 +434,12 @@ async function boot() {
+     };
+     if(!book.data.position)throw Error("铁路试玩需要独立合成起点");
+   }
++  if (import.meta.env.WS_PRIVATE_M02_COACH==="1" && !book.data.position) {
++    const start=rail?.yardCoachStart?.();
++    if(!copy||!start)throw Error("银岭站台未就绪");
++    book.data.position=world.locate(start.foot,start.yaw);
++    startNotice="银岭换乘站 · 在站台召车，停稳后沿踏板走进车厢";
++  }
+   if (book.data.position) {
+     const pos = world.restore(book.data.position);
+     if(androidPreviewScope&&(!pos||!previewContains(pos)))throw Error("铁路试玩拒绝范围外起点");
+@@ -1163,7 +1170,7 @@ async function boot() {
+     el("loading")?.remove();
+     document.body.dataset.ready = "1";
+     if (startNotice) toast(startNotice);
+-    if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
++    if (import.meta.env.PROD && !android && import.meta.env.WS_PRIVATE_M02_COACH!=="1" && "serviceWorker" in navigator) {
+       navigator.serviceWorker
+         .register("./sw.js")
+         .catch((e) => console.warn("离线缓存注册失败", e));
+diff --git a/vite.m02-world.config.ts b/vite.m02-world.config.ts
+index 77d7993dd392ab45d2c89f0c814a05c2ecff6e96..22a8cd0614c3e37c27ef345e4775eadb7c7c01c0 100644
+--- a/vite.m02-world.config.ts
++++ b/vite.m02-world.config.ts
+@@ -247,9 +247,19 @@ if(sealedForgeRecovery){
+    if(createHash("sha256").update(raw).digest("hex")!==stamp)throw Error("Sealed Forge recipe lost its verified geometry pin");
+  }
+ }
++const coach=process.env.WS_PRIVATE_M02_COACH??"0";
++if(!["0","1"].includes(coach)||coach==="1"&&(
++ !unified||!yardSafeReload||!closedYardShaftReceiver||!unifiedYardSeat||!v2copy||androidRailPreview||
++ process.env.WS_PRIVATE_C03_MODEL===undefined||process.env.VITE_WS_PRIVATE_YARD_PRESENTATION))
++ throw Error("M02 coach requires the private sealed R20 Web yard, dock, seat and safe reload");
+ export default defineConfig({
+   ...main,publicDir:realpathSync(verifiedPublic),
+   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
++    'import.meta.env.WS_PRIVATE_M02_COACH':JSON.stringify(coach),
++    ...(coach==="1"?{
++      'import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING':'"1"',
++      'import.meta.env.WS_PRIVATE_R20_CABIN_VIEW':'"1"'
++    }:{}),
+     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
+     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
+     'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),

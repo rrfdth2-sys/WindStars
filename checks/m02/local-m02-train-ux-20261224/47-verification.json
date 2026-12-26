@@ -1,0 +1,371 @@
+{
+  "status": "PASS_PRIVATE_R20_WEB_ONLY",
+  "files": {
+    "47-coach.patch": "ff24437e1eb865eb1b36ef783d03118748650148173b6688d2833f8ff4f640ea",
+    "47-build.mjs": "8775fa988c23c5ad3bd8b45fc43da81d69f747551fbcd0eadb7e76936ffc4358",
+    "47-serve.mjs": "f334fc68075009b034b5d0918f454557663c45ee2e9cb82220d9da8163fc0c96",
+    "47-web.mjs": "70a954d7ccea31a67c05fdfe9ad83738bfc8562ecca9bbec9ec44c379c47021c",
+    "47-verify.mjs": "eb7f5ad51f52c4964c8b4c64cff72978e57fca5d61e38eae5cf631c520aa53c1",
+    "47-web.json": "b00a293796d1306cbda90e6baa49122fcc6d2d065de31e9b54fd13fbc76c30e7"
+  },
+  "nextStop": {
+    "sourceCommit": "683f1c690c483c527c76e582a3dc45e1e5fa5dec",
+    "source": "docs/m04-d/station-contact.md",
+    "route": "m02.ridge-tide.exchange",
+    "other": "m02.silver-ridge.b",
+    "reportedSignContactFoot": [
+      -114.01778,
+      29.12347,
+      -209.79362
+    ],
+    "fromWaitingSpotM": 52.71657194689532,
+    "nearestSampleXZMetres": 49.965496620783874,
+    "signRetest": "NOT RUN · different station and host"
+  },
+  "build": {
+    "versions": {
+      "typescript": "5.9.3",
+      "three": "0.180.0",
+      "@types/three": "0.180.0",
+      "@dimforge/rapier3d-compat": "0.17.3",
+      "vite": "6.4.6",
+      "esbuild": "0.25.12",
+      "meshoptimizer": "0.22.0"
+    },
+    "node": "v24.24.0",
+    "requiredInputs": {
+      "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "liora.glb": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+      "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+      "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+    },
+    "patches": {
+      "46-walk-climb.patch": "a60613827a6e00c8c375591bb34d5c30e28f82e290ced344ebb580a14177e946",
+      "15.patch": "9b4d6bf31b3ec0ab2ddb7113111fe9cb09ca631119a1769b32c629dcd6df5c86",
+      "22-runtime.patch": "2f3919b75ab77d164c73716dae9ff073cc6a0da57c046047c0f80208c343fbf5",
+      "47-coach.patch": "ff24437e1eb865eb1b36ef783d03118748650148173b6688d2833f8ff4f640ea"
+    },
+    "pristine": {
+      "files": 797,
+      "sha256": "291ae52645cd552cc89ee03d559c88c21a6dfc9d6b96f20a540c0070e2d7f856"
+    },
+    "reversedAndTypechecked": [
+      "base",
+      "off",
+      "coach"
+    ],
+    "originalPlusPriorPatches": "2812ba4198f157b4dcdbc4e0784a490ea6a9e8f195bcd29f3201c0708a931e96",
+    "withCoachPatch": "eefc34cdb1816952eff15867e9ab1693aa0d3cf9e1e268eccf10e7808cf1f598",
+    "delta": [
+      {
+        "name": "src/cartography/active.ts",
+        "bytes": 7065,
+        "sha256": "f3460a75cccf005fbc04104c03583a34c781fca38ee353cb325942667ad25103"
+      },
+      {
+        "name": "src/cartography/m02-coach-service.local.ts",
+        "bytes": 17698,
+        "sha256": "7a6eca6e3a9f3b28236d16ba3c31e98edb819899e184ddb3b73b5e188dcdfb86"
+      },
+      {
+        "name": "src/cartography/m02-dual-entry.ts",
+        "bytes": 11938,
+        "sha256": "632ffeaa4131377b8d43bff2eb2e691218a994588ed62d9f848b549da32d87e9"
+      },
+      {
+        "name": "src/cartography/m02-unified-yard.local.ts",
+        "bytes": 17949,
+        "sha256": "0e80aeffff29b84401e409ad86667180fa8d2df15cbff440537417870a250046"
+      },
+      {
+        "name": "src/core/m02-coach-origin.local.ts",
+        "bytes": 199,
+        "sha256": "f7835de83a4080a437a684c4f08e54bbba2d3f477dc04caf5859e5bd43fb1abd"
+      },
+      {
+        "name": "src/core/u01-v2-copy.ts",
+        "bytes": 6899,
+        "sha256": "ee1ef9084e148363caa9190cbea74e959aaaf12b0e619aef59d0326d2309f082"
+      },
+      {
+        "name": "src/main.ts",
+        "bytes": 61037,
+        "sha256": "9021654836f309e4443619dccede77d65adebfe8fec112144e07b324fae41944"
+      },
+      {
+        "name": "vite.m02-world.config.ts",
+        "bytes": 29583,
+        "sha256": "f8132f4df4f9020ae4c56fa3338534997405cf2f14c37ec2154ccd7c41573b03"
+      }
+    ],
+    "priorGame": {
+      "name": "src/game.ts",
+      "bytes": 44605,
+      "sha256": "ddd4b17d4c0b78518e0e938c71f615967133ed6ed0fa38d1da54e6684679ba40"
+    },
+    "base": {
+      "files": 93,
+      "bytes": 27941502,
+      "sha256": "8600ae2b2f2961d2f755a81b506146146f4f60c4ca2a82c39152d1b2fb6ccccc"
+    },
+    "off": {
+      "files": 93,
+      "bytes": 27941502,
+      "sha256": "8600ae2b2f2961d2f755a81b506146146f4f60c4ca2a82c39152d1b2fb6ccccc"
+    },
+    "on": {
+      "files": 93,
+      "bytes": 27951012,
+      "sha256": "c750cbb1ec8ea66c2e3dc5084ad4da30559a1905384c0581aa45733b6a72dd80"
+    },
+    "webOffSameBytes": true,
+    "verifiedUnchangedStaticFiles": 70,
+    "unchangedStaticDigest": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "unchangedGlbs": 39,
+    "saveRegression": {
+      "scope": "L1 in-memory only",
+      "schema": 1,
+      "status": "PASS",
+      "cases": [
+        "invalidJSON",
+        "unsupportedWorld",
+        "unsupportedVersion",
+        "badLayer",
+        "hugeCoordinate",
+        "nonFinite",
+        "missingProgress",
+        "extraFields",
+        "duplicateIDs",
+        "unsupportedPack",
+        "oversize",
+        "duplicateField",
+        "legacyOnly",
+        "backupOnly",
+        "damagedTarget",
+        "orphanMirror",
+        "freshSourceRace",
+        "freshTargetRace",
+        "notWritable",
+        "mountedForeignPacks",
+        "missingSpawn",
+        "fallbackLocation",
+        "changedLayer",
+        "differentRegion",
+        "quota",
+        "urlCannotEnable",
+        "blankPrivateOnly",
+        "exactCopyAfterRestore",
+        "privateProgressWins",
+        "newerWriterWins"
+      ],
+      "inputs": {
+        "src/core/u01-v2-copy.ts": "ee1ef9084e148363caa9190cbea74e959aaaf12b0e619aef59d0326d2309f082",
+        "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+        "src/core/m02-save-scope.ts": "4a56a093bff470525b0577de36cd799d0e1598c1d78fc8bb05d04d6cb5cfffc9",
+        "src/core/protocol.ts": "a0fa8b871d5b126f9ba74f17e2afb7b1d3e5a5b26b5045c12899f1f9f9663fad",
+        "tests/u01-v2-scope.mjs": "886b4cdf796e7d7108e576195bcad1b326e517ffe86d82235f1422d78de90d00"
+      }
+    },
+    "offGate": {
+      "allow": [
+        "https://appassets.androidplatform.net/index.html"
+      ],
+      "deny": [
+        "http://127.0.0.1:4747/",
+        "http://127.0.0.1:4747/index.html",
+        "http://127.0.0.1:4747/?coach=1",
+        "http://127.0.0.1:4747/index.html#x",
+        "http://127.0.0.1:4747/preview.html",
+        "http://localhost:4747/",
+        "http://127.0.0.1:4748/"
+      ],
+      "blockedBeforeSlotRead": true
+    },
+    "onGate": {
+      "allow": [
+        "http://127.0.0.1:4747/",
+        "http://127.0.0.1:4747/index.html"
+      ],
+      "deny": [
+        "https://appassets.androidplatform.net/index.html",
+        "http://127.0.0.1:4747/?coach=1",
+        "http://127.0.0.1:4747/index.html#x",
+        "http://127.0.0.1:4747/preview.html",
+        "http://localhost:4747/",
+        "http://127.0.0.1:4748/"
+      ],
+      "blockedBeforeSlotRead": true
+    }
+  },
+  "run": {
+    "browser": "158.0.8127.0",
+    "viewport": [
+      880,
+      480,
+      0.35
+    ],
+    "status": "PASS_PRIVATE_R20_COACH_ROUNDTRIP",
+    "id": "m02.ridge-tide.exchange.car.passenger",
+    "legs": [
+      {
+        "leg": "empty",
+        "from": "surface",
+        "to": "platform",
+        "arcM": 18.73928984933547,
+        "bodyDisplacementM": 18.732559322999734,
+        "bodyPathM": 18.739285017691333,
+        "maxBodyStepM": 0.04294135462587266,
+        "movingTicks": 680,
+        "peakMps": 2.4,
+        "terminalMps": 0
+      },
+      {
+        "leg": "outbound",
+        "from": "platform",
+        "to": "surface",
+        "arcM": 18.73928984933547,
+        "bodyDisplacementM": 18.732559322999734,
+        "bodyPathM": 18.73928458596732,
+        "maxBodyStepM": 0.02074204166117726,
+        "movingTicks": 1097,
+        "peakMps": 1.1659322791765856,
+        "terminalMps": 0
+      },
+      {
+        "leg": "inbound",
+        "from": "surface",
+        "to": "platform",
+        "arcM": 18.739289849335464,
+        "bodyDisplacementM": 18.732559322999734,
+        "bodyPathM": 18.739284548647905,
+        "maxBodyStepM": 0.020760080555160834,
+        "movingTicks": 1098,
+        "peakMps": 1.1626731972865534,
+        "terminalMps": 0
+      }
+    ],
+    "continuousSteps": 2875,
+    "fixedTicks": 4536,
+    "traceSha256": "c9715abd81ac1b06172dccb37b81c3482ffa39ac28418258d5b9bce3701f81e6",
+    "walkM": 6.856624211895519,
+    "peakGapM": 0,
+    "mineStationary": true,
+    "closedPort": "m02.ridge-link.run.end",
+    "cap": {
+      "id": "m02.ridge-link.saddle.limit",
+      "contact": [
+        0.20599928319454192,
+        0.2059992980957031
+      ],
+      "hit": 0.5514186024665833
+    },
+    "forge": {
+      "metres": 1040.450733282509,
+      "regions": 10,
+      "parts": 52211,
+      "endBuffers": 2,
+      "routable": false,
+      "owners": 3,
+      "scope": "PHYSICAL INSTALLATION ONLY"
+    },
+    "shaftAuthority": null,
+    "originalEightSyntheticKeysUnchanged": [
+      "isolated-first-boot",
+      "underway",
+      "before-reload",
+      "after-reload",
+      "stopped-safe",
+      "restarted-safe"
+    ],
+    "screens": [
+      "boarding",
+      "east",
+      "cabin"
+    ],
+    "panels": [
+      "boarding",
+      "compact",
+      "portrait",
+      "resumed",
+      "seated",
+      "east",
+      "off"
+    ],
+    "profile": {
+      "graphics": "ANGLE SwiftShader",
+      "input": "CDP touch → native pointer/click",
+      "audio": "Chromium --disable-audio-output, playback NOT RUN",
+      "testMode": "unmodified game Web output"
+    },
+    "warnings": [
+      "using deprecated parameters for the initialization function; pass a single object instead",
+      "using deprecated parameters for the initialization function; pass a single object instead",
+      "using deprecated parameters for the initialization function; pass a single object instead"
+    ],
+    "errors": [],
+    "emergency": {
+      "kind": "emergency-holds",
+      "hold": "user-stop",
+      "speedBefore": 0.7717257231720859,
+      "speedAfter": 0,
+      "legs": 0,
+      "clickTick": 222,
+      "nextTick": 223,
+      "firstHoldSpeed": 0,
+      "firstHoldStepM": 0.012850964921461655,
+      "s": 0.3795861536292042,
+      "door": false,
+      "buttons": [
+        [
+          "restart",
+          false,
+          "重新进站"
+        ]
+      ],
+      "stillTicks": 24,
+      "clicks": [
+        {
+          "kind": "click",
+          "control": "call",
+          "tick": 150,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stop",
+          "tick": 222,
+          "trusted": true
+        }
+      ]
+    },
+    "restarted": {
+      "berth": "surface",
+      "phase": "ready",
+      "s": 0,
+      "deck": true,
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "buttons": [
+        [
+          "call",
+          false,
+          "召唤客车"
+        ]
+      ]
+    }
+  },
+  "boundaries": {
+    "realPlayerSave": "NOT RUN",
+    "R8_P0_49": "NOT RUN",
+    "Windows": "NOT RUN",
+    "Android": "NOT RUN",
+    "signing": "NOT RUN",
+    "FPS": "NOT RUN",
+    "route": "Existing east coach only. No shaft or cross-region grant.",
+    "newRailM": 0
+  }
+}

@@ -1,0 +1,2407 @@
+{
+  "status": "PASS_PRIVATE_R20_COACH_ROUNDTRIP",
+  "events": [
+    {
+      "kind": "ready",
+      "phase": "ready",
+      "tick": 6,
+      "berth": "surface",
+      "s": 0,
+      "v": 0,
+      "legs": 0,
+      "xyz": [
+        -58.277513937072946,
+        30.155896639217012,
+        -219.4259030822479
+      ],
+      "body": {
+        "x": -57.56741714477539,
+        "y": 31.696897506713867,
+        "z": -221.27418518066406
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.764251708984375,
+        31.244141235351563,
+        -202.82183837890625
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "text": "站台候车 · 召车后请留在原地",
+      "buttons": [
+        [
+          "call",
+          false,
+          "召唤客车"
+        ]
+      ],
+      "id": "m02.ridge-tide.exchange.car.passenger",
+      "handles": [
+        6.97e-321,
+        6.976e-321,
+        3.96813245567e-312,
+        3.968132455673e-312,
+        0
+      ],
+      "forge": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "stock": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "mine": {
+        "x": -62.797149658203125,
+        "y": 31.92189598083496,
+        "z": -218.0933837890625
+      },
+      "cap": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "closedPort": "m02.ridge-link.run.end"
+    },
+    {
+      "kind": "isolated-first-boot",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "empty-approach",
+      "phase": "calling",
+      "tick": 156,
+      "berth": "surface",
+      "s": 0.01182523311730383,
+      "v": 0.1291488014811096,
+      "legs": 0,
+      "xyz": [
+        -58.28175487302595,
+        30.155896639217012,
+        -219.41486448629914
+      ],
+      "body": {
+        "x": -57.57088851928711,
+        "y": 31.696897506713867,
+        "z": -221.26516723632812
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.764251708984375,
+        31.243702545166016,
+        -202.82183837890625
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "text": "空车进站 · 请留在站台 · 0.0 米",
+      "buttons": [
+        [
+          "stop",
+          false,
+          "紧急停车"
+        ]
+      ]
+    },
+    {
+      "kind": "docked",
+      "phase": "docked",
+      "tick": 828,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.764251708984375,
+        31.243702545166016,
+        -202.82183837890625
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "text": "客车停稳 · 开门后步行上车",
+      "buttons": [
+        [
+          "deploy",
+          false,
+          "开门放踏板"
+        ]
+      ]
+    },
+    {
+      "kind": "step-down",
+      "phase": "docked",
+      "tick": 858,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -61.764251708984375,
+        31.243702545166016,
+        -202.82183837890625
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "text": "↑ 轻推摇杆 · 沿踏板走进过道",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ],
+      "edge": [
+        -62.977770945145366,
+        31.23189663921701,
+        -203.28805872662716
+      ],
+      "sill": [
+        -63.46317954863245,
+        31.231896639217013,
+        -203.4745486396539
+      ],
+      "stand": [
+        -64.09456112366604,
+        31.24689663921701,
+        -204.28488932807807
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "boarding",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "retract",
+          [
+            242,
+            377,
+            390.5,
+            421
+          ]
+        ],
+        [
+          "sit",
+          [
+            395.5,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "screen",
+      "name": "boarding",
+      "sha256": "cdd1fe699651020d5d18572f6e3e119b0516999c493a39de2cff22318541fba1",
+      "pixels": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "compact",
+      "panel": [
+        150,
+        210.40625,
+        396,
+        308
+      ],
+      "labels": [
+        [
+          159,
+          217.40625,
+          220.203125,
+          234.203125
+        ],
+        [
+          325.796875,
+          217.40625,
+          387,
+          234.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        159,
+        236.203125,
+        387,
+        253
+      ],
+      "actions": [
+        [
+          "retract",
+          [
+            159,
+            257,
+            270.5,
+            301
+          ]
+        ],
+        [
+          "sit",
+          [
+            275.5,
+            257,
+            387,
+            301
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            404,
+            276,
+            450,
+            322
+          ]
+        ],
+        [
+          "dodge",
+          [
+            456,
+            211,
+            502,
+            257
+          ]
+        ],
+        [
+          "R",
+          [
+            464,
+            155,
+            510,
+            201
+          ]
+        ],
+        [
+          "Q",
+          [
+            516,
+            131,
+            562,
+            177
+          ]
+        ],
+        [
+          "E",
+          [
+            570,
+            143,
+            616,
+            189
+          ]
+        ],
+        [
+          "attack",
+          [
+            526,
+            195,
+            587,
+            256
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            218,
+            142,
+            328
+          ]
+        ],
+        [
+          "run",
+          [
+            476,
+            272,
+            532,
+            328
+          ]
+        ],
+        [
+          "jump",
+          [
+            542,
+            256,
+            614,
+            328
+          ]
+        ]
+      ],
+      "viewport": [
+        640,
+        360
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "portrait",
+      "panel": [
+        45,
+        168.796875,
+        345,
+        274.171875
+      ],
+      "labels": [
+        [
+          52,
+          175.796875,
+          118.3125,
+          193.984375
+        ],
+        [
+          271.6875,
+          175.796875,
+          338,
+          193.984375
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        52,
+        197.984375,
+        338,
+        216.171875
+      ],
+      "actions": [
+        [
+          "retract",
+          [
+            52,
+            223.171875,
+            192.5,
+            267.171875
+          ]
+        ],
+        [
+          "sit",
+          [
+            197.5,
+            223.171875,
+            338,
+            267.171875
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            305,
+            554,
+            351,
+            600
+          ]
+        ],
+        [
+          "dodge",
+          [
+            219,
+            683,
+            265,
+            729
+          ]
+        ],
+        [
+          "R",
+          [
+            227,
+            627,
+            273,
+            673
+          ]
+        ],
+        [
+          "Q",
+          [
+            279,
+            603,
+            325,
+            649
+          ]
+        ],
+        [
+          "E",
+          [
+            333,
+            615,
+            379,
+            661
+          ]
+        ],
+        [
+          "attack",
+          [
+            289,
+            667,
+            350,
+            728
+          ]
+        ],
+        [
+          "stick",
+          [
+            14,
+            702,
+            124,
+            812
+          ]
+        ],
+        [
+          "run",
+          [
+            226,
+            756,
+            282,
+            812
+          ]
+        ],
+        [
+          "jump",
+          [
+            292,
+            740,
+            364,
+            812
+          ]
+        ]
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "resumed",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "retract",
+          [
+            242,
+            377,
+            390.5,
+            421
+          ]
+        ],
+        [
+          "sit",
+          [
+            395.5,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "walked-in",
+      "phase": "docked",
+      "tick": 1200,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.40847778320312,
+        31.24399627685547,
+        -203.83811950683594
+      ],
+      "coachFloor": true,
+      "blocked": 0,
+      "text": "→ 轻推摇杆 · 走到后排窗座旁",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "retract-blocked",
+      "phase": "docked",
+      "tick": 1230,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.40847778320312,
+        31.24399627685547,
+        -203.83811950683594
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "text": "→ 轻推摇杆 · 走到后排窗座旁",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "at-window",
+      "phase": "docked",
+      "tick": 1362,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.20447540283203,
+        31.24399627685547,
+        -204.36904907226562
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "text": "窗座就在身旁 · 可落座",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          false,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "seated",
+      "phase": "docked",
+      "tick": 1416,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "seated",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "stand",
+          [
+            242,
+            377,
+            339.328125,
+            421
+          ]
+        ],
+        [
+          "depart",
+          [
+            344.328125,
+            377,
+            441.671875,
+            421
+          ]
+        ],
+        [
+          "vista",
+          [
+            446.671875,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "outside-view",
+      "phase": "docked",
+      "tick": 1458,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "返回车内"
+        ]
+      ]
+    },
+    {
+      "kind": "moving-with-rider",
+      "phase": "outbound",
+      "tick": 1500,
+      "berth": "platform",
+      "s": 18.778492331960816,
+      "v": 0.24689474578826764,
+      "legs": 1,
+      "xyz": [
+        -64.98067778979531,
+        30.46589663921701,
+        -201.9784532342313
+      ],
+      "body": {
+        "x": -64.27058410644531,
+        "y": 32.00689697265625,
+        "z": -203.8267364501953
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": true,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -63.48149420964777,
+        31.28389663921701,
+        -204.65375675194073
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "驶往东端 · 0.0 米",
+      "buttons": [
+        [
+          "stop",
+          false,
+          "紧急停车"
+        ],
+        [
+          "vista",
+          false,
+          "返回车内"
+        ]
+      ]
+    },
+    {
+      "kind": "underway",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "no-exit-at-east",
+      "phase": "east",
+      "tick": 2580,
+      "berth": "surface",
+      "s": 37.47857969867094,
+      "v": 0,
+      "legs": 2,
+      "xyz": [
+        -58.277513937072946,
+        30.155896639217012,
+        -219.4259030822479
+      ],
+      "body": {
+        "x": -57.56741714477539,
+        "y": 31.696897506713867,
+        "z": -221.27418518066406
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": true,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -56.77832724797785,
+        30.973897173274626,
+        -222.10120548240948
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "东端停稳 · 仅可原车返回",
+      "buttons": [
+        [
+          "return",
+          false,
+          "返回银岭"
+        ],
+        [
+          "vista",
+          false,
+          "返回车内"
+        ]
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "east",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "return",
+          [
+            242,
+            377,
+            390.5,
+            421
+          ]
+        ],
+        [
+          "vista",
+          [
+            395.5,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "screen",
+      "name": "east",
+      "sha256": "db2ca3a5480c63e96abef8ecad668bc29374729bcc88bbe697acb38c58b6191b",
+      "pixels": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "back-inside",
+      "phase": "east",
+      "tick": 2742,
+      "berth": "surface",
+      "s": 37.47857969867094,
+      "v": 0,
+      "legs": 2,
+      "xyz": [
+        -58.277513937072946,
+        30.155896639217012,
+        -219.4259030822479
+      ],
+      "body": {
+        "x": -57.56741714477539,
+        "y": 31.696897506713867,
+        "z": -221.27418518066406
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": true,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -56.77832724797785,
+        30.973897173274626,
+        -222.10120548240948
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "东端停稳 · 仅可原车返回",
+      "buttons": [
+        [
+          "return",
+          false,
+          "返回银岭"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "screen",
+      "name": "cabin",
+      "sha256": "d19f5cbcf20edec05ff5b846cbcacbd31f40221d10fed967fd76dfe0e729e05e",
+      "pixels": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "rider-return",
+      "phase": "inbound",
+      "tick": 2940,
+      "berth": "surface",
+      "s": 37.51778218129629,
+      "v": 0.24689474578826764,
+      "legs": 2,
+      "xyz": [
+        -58.29157329779455,
+        30.155896639217012,
+        -219.38930842389334
+      ],
+      "body": {
+        "x": -57.581478118896484,
+        "y": 31.696897506713867,
+        "z": -221.2375946044922
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": true,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -56.79238822209894,
+        30.973897173274626,
+        -222.0646149062376
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "返回银岭 · 0.0 米",
+      "buttons": [
+        [
+          "stop",
+          false,
+          "紧急停车"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "reopened-at-platform",
+      "phase": "docked",
+      "tick": 4020,
+      "berth": "platform",
+      "s": 56.217869548006405,
+      "v": 0,
+      "legs": 3,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "up",
+      "phase": "docked",
+      "tick": 4086,
+      "berth": "platform",
+      "s": 56.217869548006405,
+      "v": 0,
+      "legs": 3,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.09455871582031,
+        31.243984832763672,
+        -204.28489685058594
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "text": "← 轻推摇杆 · 对准回站踏板",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          false,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "lined-up-to-leave",
+      "phase": "docked",
+      "tick": 4242,
+      "berth": "platform",
+      "s": 56.217869548006405,
+      "v": 0,
+      "legs": 3,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.31171417236328,
+        31.24399627685547,
+        -203.7200469970703
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "text": "↓ 轻推摇杆 · 沿踏板走回站台",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "dry-platform",
+      "phase": "docked",
+      "tick": 4536,
+      "berth": "platform",
+      "s": 56.217869548006405,
+      "v": 0,
+      "legs": 3,
+      "xyz": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.88174819946289,
+        31.243790283203126,
+        -202.7865447998047
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "text": "客车停稳 · 开门后步行上车",
+      "buttons": [
+        [
+          "deploy",
+          false,
+          "开门放踏板"
+        ]
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "off",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "deploy",
+          [
+            242,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "continuous-fixed-steps",
+      "from": 1,
+      "to": 4536,
+      "count": 4536,
+      "sha256": "c9715abd81ac1b06172dccb37b81c3482ffa39ac28418258d5b9bce3701f81e6",
+      "bodyStep": 0.04294135462587266,
+      "footStep": 0.0485076904296875,
+      "walkM": 6.856624211895519,
+      "lockedSteps": 2537,
+      "movingSteps": 2872,
+      "marks": {
+        "ready": {
+          "ticks": 132,
+          "peak": 0,
+          "travelM": 0
+        },
+        "calling": {
+          "ticks": 691,
+          "peak": 2.4,
+          "travelM": 18.73928984933547
+        },
+        "docked": {
+          "ticks": 1176,
+          "peak": 0,
+          "travelM": 0
+        },
+        "outbound": {
+          "ticks": 1096,
+          "peak": 1.1659322791765856,
+          "travelM": 18.73928984933547
+        },
+        "east": {
+          "ticks": 344,
+          "peak": 0,
+          "travelM": 0
+        },
+        "inbound": {
+          "ticks": 1097,
+          "peak": 1.1626731972865534,
+          "travelM": 18.739289849335464
+        }
+      },
+      "travel": {
+        "continuousSteps": 2875,
+        "headChecks": 447852,
+        "shapeChecks": 74642,
+        "maxStepM": 0.042941110704429346,
+        "maxRemapM": 0.000004627024390380107,
+        "lastFault": null,
+        "totalM": 56.217869548006405
+      },
+      "peakGap": 0,
+      "handleVectorUnchanged": true,
+      "inputs": [
+        {
+          "kind": "pointerdown",
+          "control": "call",
+          "tick": 114,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "call",
+          "tick": 132,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "deploy",
+          "tick": 834,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "deploy",
+          "tick": 852,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 1020,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 1176,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 1212,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 1224,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 1242,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 1338,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "sit",
+          "tick": 1374,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "sit",
+          "tick": 1386,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "vista",
+          "tick": 1434,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "vista",
+          "tick": 1458,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "depart",
+          "tick": 1464,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "depart",
+          "tick": 1482,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "vista",
+          "tick": 2730,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "vista",
+          "tick": 2742,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "return",
+          "tick": 2904,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "return",
+          "tick": 2922,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stand",
+          "tick": 4038,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stand",
+          "tick": 4056,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 4104,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 4212,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 4338,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 4482,
+          "trusted": true
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 4518,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 4530,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "before-reload",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "after-reload",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "reload-safe-at-deck",
+      "position": [
+        -61.764251708984375,
+        31.244141235351563,
+        -202.82183837890625
+      ],
+      "berth": "surface",
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      }
+    },
+    {
+      "kind": "stopped-safe",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "emergency-holds",
+      "hold": "user-stop",
+      "speedBefore": 0.7717257231720859,
+      "speedAfter": 0,
+      "legs": 0,
+      "clickTick": 222,
+      "nextTick": 223,
+      "firstHoldSpeed": 0,
+      "firstHoldStepM": 0.012850964921461655,
+      "s": 0.3795861536292042,
+      "door": false,
+      "buttons": [
+        [
+          "restart",
+          false,
+          "重新进站"
+        ]
+      ],
+      "stillTicks": 24,
+      "clicks": [
+        {
+          "kind": "click",
+          "control": "call",
+          "tick": 150,
+          "trusted": true
+        },
+        {
+          "kind": "click",
+          "control": "stop",
+          "tick": 222,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "new-station-after-stop",
+      "phase": "ready",
+      "tick": 6,
+      "berth": "surface",
+      "s": 0,
+      "v": 0,
+      "legs": 0,
+      "xyz": [
+        -58.277513937072946,
+        30.155896639217012,
+        -219.4259030822479
+      ],
+      "body": {
+        "x": -57.56741714477539,
+        "y": 31.696897506713867,
+        "z": -221.27418518066406
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.764251708984375,
+        31.244141235351563,
+        -202.82183837890625
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "text": "站台候车 · 召车后请留在原地",
+      "buttons": [
+        [
+          "call",
+          false,
+          "召唤客车"
+        ]
+      ]
+    },
+    {
+      "kind": "restarted-safe",
+      "keys": {
+        "wind-stars-v1": "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "windstars.save.2": "f8977346271ee2524e6bb5e96930898dfa64e9c2057503629a055177939e5a59",
+        "windstars.backup.pre2": "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "windstars.backup.import": "a2448133afcc41663add75227cc9ddaee848c6b0fb92deb0253668da3f97ec77",
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2": "38d95f44fa903e12e4efe5d89b12e5783461d0433deca477eba68c06291d6ab1",
+        "windstars.u01-g-copy-v2.windstars.save.2": "b1dc7e9c31e34e0f80e62f94c0357d2c872b124c7420c9546f4e3f003d1d4f2c",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": "def9d4530df967fb215caa12ddc4900ab6a0f44c3fd6446cf6ca8d4adb419157",
+        "windstars.m02-unified-yard.park.v1": "8d54c167b83f7b166a3a4737781f88dfb6d683223915c41f5a165391bcded20f"
+      },
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "xyz": [
+          -61.764250117424474,
+          12.967214064154863,
+          -317.82183217151555
+        ],
+        "yaw": -1.20399170960756
+      }
+    },
+    {
+      "kind": "verified",
+      "isolatedSlot": "windstars.m02-coach47.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+      "legacyUnchanged": 8,
+      "realUserSave": "NOT RUN"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "using deprecated parameters for the initialization function; pass a single object instead",
+    "using deprecated parameters for the initialization function; pass a single object instead",
+    "using deprecated parameters for the initialization function; pass a single object instead"
+  ],
+  "build": {
+    "files": 93,
+    "bytes": 27951012,
+    "sha256": "c750cbb1ec8ea66c2e3dc5084ad4da30559a1905384c0581aa45733b6a72dd80"
+  },
+  "browser": "158.0.8127.0",
+  "viewport": [
+    880,
+    480,
+    0.35
+  ],
+  "host": {
+    "graphics": "ANGLE SwiftShader",
+    "input": "CDP touch → native pointer/click",
+    "audio": "Chromium --disable-audio-output, playback NOT RUN",
+    "testMode": "unmodified game Web output"
+  },
+  "server": "f334fc68075009b034b5d0918f454557663c45ee2e9cb82220d9da8163fc0c96",
+  "test": "70a954d7ccea31a67c05fdfe9ad83738bfc8562ecca9bbec9ec44c379c47021c"
+}
