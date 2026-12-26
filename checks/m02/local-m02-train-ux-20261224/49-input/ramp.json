@@ -1,0 +1,458 @@
+{
+  "status": "HOLD_CLIMB_REPRODUCED_BOTH",
+  "accepted": false,
+  "windowColumns": [
+    "tick",
+    "deckM",
+    "footY",
+    "vy",
+    "wall",
+    "grounded",
+    "climb",
+    "wallPressSteps",
+    "anim"
+  ],
+  "scope": "R8 P0-55 + M02-48 + C03 a6d9b67 + 49-focus + 46, V2 to service choice only. Native, real fixed steps, simulated controls.",
+  "src": "5fa9c79858cffc0b02abcb9868efe9050013457f46e14a044f796bc479dfdcc6",
+  "studio": "6c52adeab8c404b214322edd5d0182cdde99511c3a96f9e03c815f07cb3186de",
+  "harness": "dd2c19e5851b8579d8c480c14e96d41960bae32453715c402aec6d3ca1ce8377",
+  "hz": 60,
+  "runs": [
+    {
+      "flag": "0",
+      "test": "bc0444b049bae4b272dd766380da20fb4c07d17542ff8b44bfe6fb01873c1bc3",
+      "steps": 686,
+      "worldSteps": 686,
+      "walkM": 14.282928,
+      "matchedByCenter": "m02.ridge-tide.exchange.exit.6",
+      "approach": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "waypoints": [
+        {
+          "s": "ramp-foot",
+          "tick": 446,
+          "error": 0.085491,
+          "grounded": true
+        },
+        {
+          "s": "outside-ramp",
+          "tick": 570,
+          "error": 0.09889,
+          "grounded": true
+        },
+        {
+          "s": "at-coach-berth",
+          "tick": 686,
+          "error": 0.010509,
+          "grounded": true
+        }
+      ],
+      "firstWall": {
+        "tick": 456,
+        "position": [
+          -57.809692,
+          30.014926,
+          -202.129639
+        ],
+        "grounded": true,
+        "computed": true,
+        "support": false,
+        "vy": 0,
+        "hits": [
+          {
+            "witness": [
+              -58.101337,
+              30.345793,
+              -202.24115
+            ],
+            "height": 0.339107,
+            "normalY": -0.00001,
+            "shape": 1,
+            "center": [
+              -58.254337,
+              30.169079,
+              -202.351791
+            ]
+          }
+        ]
+      },
+      "wallSteps": 2,
+      "air": [
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477
+      ],
+      "peakUp": 3.28,
+      "peakYStep": 0.068289,
+      "stepsByAnim": {
+        "start": 45,
+        "walk": 505,
+        "brake": 28,
+        "idle": 58,
+        "climb": 1,
+        "air": 20,
+        "run": 5
+      },
+      "window": [
+        [
+          454,
+          4.849197,
+          29.99681,
+          0,
+          0,
+          1,
+          0,
+          null,
+          "start"
+        ],
+        [
+          455,
+          4.825506,
+          30.006686,
+          0,
+          0,
+          1,
+          0,
+          null,
+          "start"
+        ],
+        [
+          456,
+          4.805783,
+          30.014926,
+          0,
+          1,
+          1,
+          0,
+          null,
+          "walk"
+        ],
+        [
+          457,
+          4.806041,
+          30.069592,
+          3.28,
+          1,
+          0,
+          1,
+          null,
+          "climb"
+        ],
+        [
+          458,
+          4.804013,
+          30.137881,
+          3.1165,
+          0,
+          0,
+          0,
+          null,
+          "air"
+        ],
+        [
+          459,
+          4.7819,
+          30.191985,
+          2.953,
+          0,
+          0,
+          0,
+          null,
+          "air"
+        ],
+        [
+          460,
+          4.751498,
+          30.251137,
+          2.7895,
+          0,
+          0,
+          0,
+          null,
+          "air"
+        ],
+        [
+          461,
+          4.720045,
+          30.294903,
+          2.626,
+          0,
+          0,
+          0,
+          null,
+          "air"
+        ],
+        [
+          462,
+          4.687724,
+          30.335946,
+          2.4625,
+          0,
+          0,
+          0,
+          null,
+          "air"
+        ]
+      ],
+      "prefix": "ca42375e6de5764943631eb3919b83d7e1d81dbe29dea6f5633d274a691f9f36",
+      "trace": "9ae3dba42c81de7f0a6f9e4f74d91faa6d8ecf7aa646dc1291f735aa5f310963",
+      "maxStepM": 0.070127,
+      "maxVerticalM": 0.068289,
+      "climb": [
+        {
+          "tick": 457,
+          "position": [
+            -57.809547,
+            30.069592,
+            -202.130127
+          ],
+          "vy": 3.28,
+          "wall": true,
+          "grounded": false,
+          "deckM": 4.806041
+        }
+      ],
+      "allKeys": 8,
+      "active": 106
+    },
+    {
+      "flag": "1",
+      "test": "4f36dd595a79f07e5c02b372918f0d6a98a43ef6437f513542bfd15faef5218c",
+      "steps": 697,
+      "worldSteps": 697,
+      "walkM": 14.309405,
+      "matchedByCenter": "m02.ridge-tide.exchange.exit.6",
+      "approach": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "waypoints": [
+        {
+          "s": "ramp-foot",
+          "tick": 446,
+          "error": 0.085491,
+          "grounded": true
+        },
+        {
+          "s": "outside-ramp",
+          "tick": 581,
+          "error": 0.087579,
+          "grounded": true
+        },
+        {
+          "s": "at-coach-berth",
+          "tick": 697,
+          "error": 0.011301,
+          "grounded": true
+        }
+      ],
+      "firstWall": {
+        "tick": 456,
+        "position": [
+          -57.809692,
+          30.014926,
+          -202.129639
+        ],
+        "grounded": true,
+        "computed": true,
+        "support": false,
+        "vy": 0,
+        "hits": [
+          {
+            "witness": [
+              -58.101337,
+              30.345793,
+              -202.24115
+            ],
+            "height": 0.339107,
+            "normalY": -0.00001,
+            "shape": 1,
+            "center": [
+              -58.254337,
+              30.169079,
+              -202.351791
+            ]
+          }
+        ]
+      },
+      "wallSteps": 13,
+      "air": [
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488
+      ],
+      "peakUp": 3.28,
+      "peakYStep": 0.071609,
+      "stepsByAnim": {
+        "start": 45,
+        "walk": 516,
+        "brake": 28,
+        "idle": 58,
+        "climb": 1,
+        "air": 20,
+        "run": 5
+      },
+      "window": [
+        [
+          454,
+          4.849197,
+          29.99681,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "start"
+        ],
+        [
+          455,
+          4.825506,
+          30.006686,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "start"
+        ],
+        [
+          456,
+          4.805783,
+          30.014926,
+          0,
+          1,
+          1,
+          0,
+          0,
+          "walk"
+        ],
+        [
+          457,
+          4.806,
+          30.01237,
+          0,
+          1,
+          1,
+          0,
+          1,
+          "walk"
+        ],
+        [
+          458,
+          4.806934,
+          30.020894,
+          0,
+          1,
+          1,
+          0,
+          2,
+          "walk"
+        ],
+        [
+          459,
+          4.807229,
+          30.012168,
+          0,
+          1,
+          1,
+          0,
+          3,
+          "walk"
+        ],
+        [
+          460,
+          4.808134,
+          30.012183,
+          0,
+          1,
+          1,
+          0,
+          4,
+          "walk"
+        ],
+        [
+          461,
+          4.808422,
+          30.011969,
+          0,
+          1,
+          1,
+          0,
+          5,
+          "walk"
+        ],
+        [
+          462,
+          4.809435,
+          30.011984,
+          0,
+          1,
+          1,
+          0,
+          6,
+          "walk"
+        ]
+      ],
+      "prefix": "ca42375e6de5764943631eb3919b83d7e1d81dbe29dea6f5633d274a691f9f36",
+      "trace": "bcb00137ab2899899c95cf59386d18d15eaa9d5958c2a3ee2ab02bb98cd0f82d",
+      "maxStepM": 0.073765,
+      "maxVerticalM": 0.071609,
+      "climb": [
+        {
+          "tick": 468,
+          "position": [
+            -57.805885,
+            30.066102,
+            -202.139847
+          ],
+          "vy": 3.28,
+          "wall": true,
+          "grounded": false,
+          "deckM": 4.811942
+        }
+      ],
+      "allKeys": 8,
+      "active": 106
+    }
+  ]
+}

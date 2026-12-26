@@ -1,0 +1,715 @@
+{
+  "scope": "Offline Chromium DOM. Real coach service, camera, passenger phase and main.ts input handlers. Fixed station/desk and collision answers. Game.press spy. No rendering or world simulation.",
+  "playwright": "1.66.0",
+  "esbuild": "0.25.12",
+  "fixture": "fc2ab9d4c3c909d827366788302289845b2fcef7a420e0bc358db2ffdeda6e02",
+  "test": "209961b1e893be48d6df9e838408c92a70abccd638d0ae1fd62a75cf48dbc085",
+  "main": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7",
+  "input": "87a7e8afaec504dc64f60c904c6d6ede2b16a9d9a71cfb23c14fc4a9091ff13e",
+  "pinned": {
+    "controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+    "cartography/m02-cabin-camera.local.ts": "1de49a1713eca38abba3750f8a4300eeb0130defbfd2d0a4bda06cd35cc587e3",
+    "cartography/m02-docked-passenger.local.ts": "2e9df01ab52d5f8d1c08244d59693b94ffb6ee0d723e012b07647c168e6c8492",
+    "cartography/m02-passenger-preview.ts": "05d513b67e75c41fcc2fb76ccdd8490c66d02ac8a932e4fcac6d2661f16dc522",
+    "cartography/m02-vehicle-profile.ts": "d554a98c6994b3043905e2d5ab495bf5e4de776a1f2f0232ba32116952745841"
+  },
+  "before": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+  "after": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+  "runs": [
+    {
+      "name": "before",
+      "checks": [
+        {
+          "label": "seated",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [
+            "attackCancel"
+          ],
+          "downs": [
+            [
+              "sit",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "sit",
+              1,
+              470,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "touch-out",
+          "trustedEvents": 2,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              2,
+              451,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "touch-in",
+          "trustedEvents": 2,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              1,
+              540,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "after-touch-EQZR-Space-X",
+          "trustedEvents": 12,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 12,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "pointer-then-held-Space",
+          "trustedEvents": 5,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [],
+          "clicks": [
+            [
+              "vista",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 4,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        }
+      ],
+      "vistaBounds": {
+        "x": 446.671875,
+        "y": 377,
+        "width": 97.328125,
+        "height": 44
+      },
+      "singleExtra": 0,
+      "repeatExtra": 1,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "name": "after",
+      "checks": [
+        {
+          "label": "seated",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [
+            "attackCancel"
+          ],
+          "downs": [
+            [
+              "sit",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "sit",
+              1,
+              470,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "touch-out",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              2,
+              451,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "touch-in",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              1,
+              540,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "after-touch-EQZR-Space-X",
+          "trustedEvents": 12,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 12,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "pointer-then-held-Space",
+          "trustedEvents": 4,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 4,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "keyboard-Space-repeat-0",
+          "trustedEvents": 3,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [],
+          "clicks": [
+            [
+              "vista",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "keyboard-Enter-repeat-0",
+          "trustedEvents": 3,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [],
+          "clicks": [
+            [
+              "vista",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 2,
+          "hostSpace": []
+        },
+        {
+          "label": "keyboard-Space-repeat-2",
+          "trustedEvents": 5,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [],
+          "clicks": [
+            [
+              "vista",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 4,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "keyboard-Enter-repeat-2",
+          "trustedEvents": 5,
+          "focus": "vista",
+          "seat": "seated",
+          "view": "cabin",
+          "button": "观景模式",
+          "calls": [],
+          "downs": [],
+          "clicks": [
+            [
+              "vista",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 4,
+          "hostSpace": []
+        },
+        {
+          "label": "UI-Space-touch-release",
+          "trustedEvents": 4,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              1,
+              495,
+              399
+            ]
+          ],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "mouse-out",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [
+            [
+              "vista",
+              "mouse"
+            ]
+          ],
+          "clicks": [
+            [
+              "vista",
+              1,
+              495,
+              399
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "mouse-then-Space",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "seated",
+          "view": "outside",
+          "button": "返回车内",
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "stand-hold",
+          "trustedEvents": 4,
+          "focus": "BODY",
+          "seat": "stand",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "attackCancel"
+          ],
+          "downs": [
+            [
+              "stand",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "stand",
+              1,
+              291,
+              399
+            ]
+          ],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              true
+            ]
+          ]
+        },
+        {
+          "label": "stand-release",
+          "trustedEvents": 2,
+          "focus": "BODY",
+          "seat": "walk",
+          "view": "cabin",
+          "button": null,
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "walk-Space",
+          "trustedEvents": 4,
+          "focus": "BODY",
+          "seat": "walk",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "jump"
+          ],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 4,
+          "hostSpace": [
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keydown",
+              "Space",
+              false
+            ],
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "touch-jump",
+          "trustedEvents": 2,
+          "focus": "jump",
+          "seat": "walk",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "jump"
+          ],
+          "downs": [
+            [
+              "jump",
+              "touch"
+            ]
+          ],
+          "clicks": [
+            [
+              "jump",
+              1,
+              818,
+              412
+            ]
+          ],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "simulated-pad-A",
+          "trustedEvents": 0,
+          "focus": "jump",
+          "seat": "walk",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "jump"
+          ],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 0,
+          "hostSpace": []
+        },
+        {
+          "label": "keyboard-sit",
+          "trustedEvents": 3,
+          "focus": "BODY",
+          "seat": "sit",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "attackCancel"
+          ],
+          "downs": [],
+          "clicks": [
+            [
+              "sit",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 2,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "keyboard-stand",
+          "trustedEvents": 5,
+          "focus": "BODY",
+          "seat": "stand",
+          "view": "cabin",
+          "button": null,
+          "calls": [
+            "attackCancel"
+          ],
+          "downs": [],
+          "clicks": [
+            [
+              "stand",
+              0,
+              0,
+              0
+            ]
+          ],
+          "keyboard": 4,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        },
+        {
+          "label": "jump-release-over-sit",
+          "trustedEvents": 1,
+          "focus": "sit",
+          "seat": "walk",
+          "view": "cabin",
+          "button": null,
+          "calls": [],
+          "downs": [],
+          "clicks": [],
+          "keyboard": 1,
+          "hostSpace": [
+            [
+              "keyup",
+              "Space",
+              false
+            ]
+          ]
+        }
+      ],
+      "vistaBounds": {
+        "x": 446.671875,
+        "y": 377,
+        "width": 97.328125,
+        "height": 44
+      },
+      "programmaticViews": [
+        true,
+        false
+      ],
+      "padWhileSeated": [],
+      "errors": [],
+      "requests": []
+    }
+  ],
+  "style": "33cb9fd4e41307b80e5aa20bb24bceb365b6e71a0f20fab3dfebf79b6cd9a8ef",
+  "viewport": [
+    880,
+    480,
+    0.35
+  ],
+  "chromium": "158.0.8127.0",
+  "status": "PASS"
+}

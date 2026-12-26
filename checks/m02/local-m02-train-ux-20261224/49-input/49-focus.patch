@@ -1,0 +1,23 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+index 51b750b066e0388a59d735eead29d53073e58fa7..32cd54ab5c745bc98d0e21f6d5436f4062142d46 100644
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -59,6 +59,18 @@
+  ].join("\n");
+  ui.append(style);canvas.parentElement!.append(ui);
+  const actions=ui.querySelector<HTMLElement>(".coach-actions")!,status=ui.querySelector("output")!;
++ // A tap returns control to play. Keyboard and assistive clicks keep focus.
++ actions.addEventListener("click",e=>{
++   const b=e.target;
++   if(e.detail>0&&b instanceof HTMLButtonElement&&document.activeElement===b)b.blur();
++ });
++ // Leave native button activation intact. Key-up still clears any held game key.
++ actions.addEventListener("keydown",e=>{
++   if(!(e.target instanceof HTMLButtonElement)||e.target!==document.activeElement||
++      (e.key!==" "&&e.key!=="Enter"))return;
++   e.stopPropagation();
++   if(e.repeat)e.preventDefault();
++ });
+  let exitRevision=-1,phase:Phase="ready",plate:ReturnType<Rig["openBoarding"]>|null=null;
+  let hold="",blocked=0,rev=0,lease=-1,legFrom=0,legs=0,peakGap=0,permitted=0;
+  const actorOnBoard=()=>rig.coachCabinFooting(game.p,actor)&&phys.grounded;
