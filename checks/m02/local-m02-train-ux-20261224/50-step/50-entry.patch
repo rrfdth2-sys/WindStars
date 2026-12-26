@@ -1,0 +1,29 @@
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+index dc28f919b0e02f10127f60d49ebea7b9c812b452..84ce4e5b8d28f0c11a2cd8798009f83c6e140941 100644
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -48,5 +48,23 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
+  if(soil)physical.set(soil.handle,{id:ground.name,group:"soil"});
+  const materials={deck:0x826049,walk:0x9c8d63,stringer:0x654a36,pier:0x747c79,bumper:0xb56c44};
+- for(const b of works.solids)place(b.id,b.kind,materials[b.kind],new V(...b.center),frame(b.forward),b.size);
++ const easeEntry=externalTerrain&&closedOriginalShaftReceiverTrial&&
++   import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&r.id==="m02.ridge-tide.exchange";
++ for(const b of works.solids){
++   const p=new V(...b.center),q=frame(b.forward);
++   let size=b.size;
++   if(easeEntry&&b.kind==="walk"){
++     const {end,stepRiseM:drop}=works.approach;
++     if(b.center[0]===end[0]&&b.center[2]===end[2]&&b.topY===end[1]&&drop>0&&drop<=.15){
++       // Pitch the terminal board down one existing rise along its own outward axis.
++       // Preserve both top edges in plan and keep the upper seam at the original height.
++       const [run,h,width]=size;
++       q.multiply(new Q().setFromAxisAngle(new V(0,0,1),-Math.atan2(drop,run)));
++       p.y=b.topY-drop/2;
++       p.addScaledVector(up.clone().applyQuaternion(q),-h/2);
++       size=[Math.hypot(run,drop),h,width];
++     }
++   }
++   place(b.id,b.kind,materials[b.kind],p,q,size);
++ }
+  const joinView=(a:Lane,b:Lane,revA=false,revB=false):Lane=>{
+     const lengthM=a.lengthM+b.lengthM;

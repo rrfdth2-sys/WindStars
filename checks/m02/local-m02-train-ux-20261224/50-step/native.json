@@ -1,0 +1,367 @@
+{
+  "status": "PASS_NATIVE_PLAYABILITY",
+  "scope": "Fixed 60 Hz, original game controls with simulated DOM. No Web rendering. No performance claim.",
+  "rejected": {
+    "status": "HOLD",
+    "test": "8827e4a81cd5a7beecb3ce2fc2767eee1f6aecef49091064c2eacd3ef9cf5582",
+    "origin": "48 exterior V2",
+    "tick": 731,
+    "error": "approach incomplete",
+    "firstContact": {
+      "tick": 456,
+      "ground": true,
+      "climb": false,
+      "wall": false,
+      "stepLimit": 0.46,
+      "height": 0.339107
+    },
+    "firstOffGround": {
+      "tick": 466,
+      "label": "outside-ramp",
+      "climb": false,
+      "ground": false,
+      "vy": -0.1635
+    },
+    "approach": {
+      "label": "outside-ramp",
+      "ticks": 169,
+      "air": 3,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.053843,
+      "maxUp": 0
+    },
+    "protectedKeys": 8
+  },
+  "preflight": "Stopped at tick 0 before input to correct a quaternion comparison in the diagnostic. Runtime unchanged.",
+  "test": "f3489ac316fe377d2d38460635b2e9d5fcfc2d0be7ebf9f2a4abf59b2e683450",
+  "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+  "changes": {
+    "src/cartography/m02-transfer-native-fixture.ts": "aa7648b68f85be6c4f73900d97a6563f7e3a53c7e2bf969fe81a4c98b4784685"
+  },
+  "main": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
+  "bootstrap": {
+    "empty": true,
+    "restored": false,
+    "vehicles": 5,
+    "lifts": 2,
+    "authority": "native-services-only",
+    "buffers": [
+      true,
+      true
+    ],
+    "publicRoute": false,
+    "distanceM": 322.090112
+  },
+  "protection": {
+    "firstObserved": {
+      "tick": 1,
+      "reason": "forEachCollider",
+      "active": 7784
+    },
+    "cause": "The diagnostic enumerated colliders after sealing. Production code does not perform this scan."
+  },
+  "ticks": 7380,
+  "worldSteps": 7380,
+  "trace": "b1636f986f1a351dbe7c72cf53fc04c100a46e25c4fd6e5564f249c8e0af4000",
+  "coachTrace": "5b16f55a14dbc226a70b75da68e4254dbfd8297d2e18f2f7f46f3c773efb283b",
+  "flights": [
+    {
+      "start": 25,
+      "land": 866,
+      "horizontalM": 213.34979,
+      "grounded": true
+    },
+    {
+      "start": 1736,
+      "land": 2255,
+      "horizontalM": 122.768927,
+      "grounded": true
+    }
+  ],
+  "tread": {
+    "run": 0.365,
+    "width": 1.45,
+    "drop": 0.125,
+    "meshColliderError": 0,
+    "rotationDot": 1,
+    "solids": 1
+  },
+  "firstContact": {
+    "tick": 2774,
+    "ground": true,
+    "climb": false,
+    "wall": false,
+    "stepLimit": 0.32,
+    "height": 0.21667
+  },
+  "walkingSteps": 2005,
+  "walk": [
+    {
+      "label": "original-access",
+      "ticks": 80,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000431,
+      "maxUp": 0
+    },
+    {
+      "label": "ramp-foot",
+      "ticks": 428,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.017803,
+      "maxUp": 0
+    },
+    {
+      "label": "outside-ramp",
+      "ticks": 134,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.054224,
+      "maxUp": 0
+    },
+    {
+      "label": "at-coach-berth",
+      "ticks": 86,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000404,
+      "maxUp": 0
+    },
+    {
+      "label": "aisle",
+      "ticks": 88,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.00103,
+      "maxUp": 0
+    },
+    {
+      "label": "at-window",
+      "ticks": 74,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000523,
+      "maxUp": 0
+    },
+    {
+      "label": "door-line",
+      "ticks": 74,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000469,
+      "maxUp": 0
+    },
+    {
+      "label": "edge",
+      "ticks": 126,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.001003,
+      "maxUp": 0
+    },
+    {
+      "label": "safe",
+      "ticks": 82,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000557,
+      "maxUp": 0
+    },
+    {
+      "label": "return-aisle",
+      "ticks": 122,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.002029,
+      "maxUp": 0
+    },
+    {
+      "label": "return-window",
+      "ticks": 74,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000389,
+      "maxUp": 0
+    },
+    {
+      "label": "exit-aisle",
+      "ticks": 72,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000492,
+      "maxUp": 0
+    },
+    {
+      "label": "dry-deck",
+      "ticks": 120,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.001343,
+      "maxUp": 0
+    },
+    {
+      "label": "deck-to-ramp",
+      "ticks": 88,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.000881,
+      "maxUp": 0
+    },
+    {
+      "label": "ramp-out",
+      "ticks": 115,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.074194,
+      "maxUp": 0
+    },
+    {
+      "label": "world-out",
+      "ticks": 242,
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "maxY": 0.028467,
+      "maxUp": 0
+    }
+  ],
+  "arrival": {
+    "tick": 2983,
+    "distanceM": 14.375101,
+    "steps": 648
+  },
+  "call": 3675,
+  "open": 3679,
+  "seat": 3905,
+  "east": 5002,
+  "noExit": true,
+  "back": 6104,
+  "stand": {
+    "tick": 6170,
+    "driftM": 0.000008,
+    "queue": 0
+  },
+  "reentry": 6658,
+  "reload": 7298,
+  "worldResidualM": 0.113161,
+  "jumpLanded": 7380,
+  "camera": [
+    "window",
+    "exterior",
+    "window"
+  ],
+  "commands": [
+    "KeyE",
+    "KeyQ",
+    "KeyZ",
+    "KeyR",
+    "Space",
+    "KeyX"
+  ],
+  "locks": [
+    {
+      "name": "inside-refused",
+      "tick": 3770,
+      "deck": false,
+      "cabin": true,
+      "hits": [
+        "clear",
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "offsetM": -1.317404
+    },
+    {
+      "name": "plate-refused",
+      "tick": 6373,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "offsetM": 0.166139
+    },
+    {
+      "name": "plate-clear",
+      "tick": 6458,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "offsetM": 0.874946
+    },
+    {
+      "name": "sealed-again",
+      "tick": 6853,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "offsetM": 0.900937
+    }
+  ],
+  "trips": {
+    "metres": {
+      "calling": 18.73928984933547,
+      "outbound": 18.73928984933547,
+      "inbound": 18.739289849335464
+    },
+    "liveSteps": {
+      "calling": 680,
+      "outbound": 1097,
+      "inbound": 1098
+    },
+    "totalM": 56.217869548006405,
+    "occupiedM": 37.478579698670934,
+    "peakBody": 0.04294135462587266,
+    "peakGap": 0,
+    "lockedTicks": 2194,
+    "motions": [
+      "calling",
+      "docked",
+      "outbound",
+      "east",
+      "inbound",
+      "docked"
+    ],
+    "handleCount": 5,
+    "same": true,
+    "unchangedMine": true
+  },
+  "airIncludingFlightAndJump": 1386,
+  "allClimbTicks": 0,
+  "warp": "none",
+  "newTrackM": 0
+}
