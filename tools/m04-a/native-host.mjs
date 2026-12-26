@@ -9,12 +9,18 @@ import * as T from "three";
 import {verify,pins,buildEnv} from "./pins.mjs";
 const require=createRequire(import.meta.url);
 const {createCanvas,loadImage,Path2D}=require("@napi-rs/canvas");
-class UI extends EventTarget {
-  dataset={};style={};hidden=false;childrenByKey=new Map();classList={toggle(){},add(){},remove(){},contains(){return false;}};
-  getContext(){return (this.surface??=createCanvas(this.width||512,this.height||512)).getContext("2d");}
-  setAttribute(){} removeAttribute(){} append(){} prepend(){} add(){} after(){} before(){} insertAdjacentHTML(){} replaceChildren(){} remove(){}
-  querySelector(k){if(!this.childrenByKey.has(k)) this.childrenByKey.set(k,new UI());return this.childrenByKey.get(k);}
-  querySelectorAll(){return [];}
+class UI extends EventTarget{
+ style={setProperty(){},removeProperty(){}}
+ dataset={};classList={add(){},remove(){},toggle(){},contains(){return false}}
+ hidden=false;disabled=false;children=[];byKey=new Map();width=512;height=512
+ querySelector(k){if(!this.byKey.has(k)){const child=new UI();child.parent=this;this.byKey.set(k,child)}return this.byKey.get(k)}
+ querySelectorAll(){return []}
+ insertAdjacentHTML(){} add(){} setAttribute(){} removeAttribute(key){if(key==='id')delete this.id} remove(){} focus(){} blur(){}
+ append(...c){this.children.push(...c)} appendChild(o){this.append(o);return o}
+ before(...c){this.parent?.append(...c)}after(...c){this.parent?.append(...c)} prepend(...c){this.children.unshift(...c)}
+ replaceChildren(...c){this.children=[...c]}
+ click(){if(!this.disabled)this.onclick?.({target:this,preventDefault(){},stopPropagation(){}})}
+ getContext(){this.surface??=createCanvas(this.width,this.height);return this.surface.getContext('2d')}
 }
 class Memory{
   data=new Map();get length(){return this.data.size;}key(i){return [...this.data.keys()][i]??null;}
@@ -32,7 +38,7 @@ function browserAdapter(web){
   globalThis.ProgressEvent??=class extends Event {constructor(type,data){super(type);Object.assign(this,data);}};
   globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
   globalThis.document=Object.assign(new UI(),{body:new UI(),createElement:()=>new UI(),getElementById(k){return this.querySelector(k);}});
-  globalThis.window=new EventTarget();globalThis.self=globalThis;globalThis.Path2D=Path2D;
+  globalThis.matchMedia=()=>({matches:false});globalThis.window=new EventTarget();globalThis.self=globalThis;globalThis.Path2D=Path2D;
   globalThis.localStorage=new Memory();globalThis.sessionStorage=new Memory();
   globalThis.createImageBitmap=async b=>loadImage(Buffer.from(await b.arrayBuffer()));
   globalThis.fetch=async input=>{
@@ -44,7 +50,7 @@ function browserAdapter(web){
     return new Response(buf,{headers:{"content-length":String(buf.length)}});
   };
 }
-export async function withHost(recovery,atlas,run,mode="scene"){
+export async function withHost(recovery,atlas,run,mode="scene",seed){
   const base=verify(recovery,atlas),{web,disk,flora}=base;browserAdapter(web);
   process.env.NODE_ENV="production";
   const rapier=join(dirname(require.resolve("@dimforge/rapier3d-compat")),"rapier.es.js");
@@ -80,7 +86,11 @@ export async function withHost(recovery,atlas,run,mode="scene"){
     (await mod("art")).monuments(scene);
     if(waters.ports.length)(await mod("cartography/water/bank-roots")).shieldBanks(scene,waters);
     const zone=(await mod("valley")).valley(scene,phys,house,far,collection);
-    const {SaveBook}=await mod("core/save"),book=new SaveBook(new Memory());
+    const saveModule=await mod("core/save"),tour=mode==="tour";
+    if(tour&&seed)await seed(localStorage,saveModule);
+    const copy=tour?(await mod("core/u01-v2-copy")).prepareV2Copy(localStorage,location.href):null;
+    const book=copy?.book??new saveModule.SaveBook(new Memory());
+    if(tour&&book.data.visits.includes("windstars.base.moon.open"))zone.unlock();
     // Keep the WorldCore → E09 → artsReady sequence synchronous, exactly as in boot().
     const baseModules={};for(const id of ['exploration/wayfinding', 'world/starCourt', 'world/scenery', 'world/bloom', 'water/falls', 'water/optics', 'water/expedition', 'water/reef'])baseModules[id]=await mod(id);
     const world=new (await mod("world/world")).WorldCore(scene,phys,house,collection,[],book.data,()=>{},()=>{});
@@ -99,15 +109,28 @@ export async function withHost(recovery,atlas,run,mode="scene"){
     const canvas=new UI(),game=new (await mod("game")).Adventure(scene,phys,zone,()=>{});
     game.courtSkills=true;
     const hero=new (await mod("character")).Character(scene,await glb("liora",true),sky.sun);
-    const handle=await rail.openM02WorldRail({scene,phys,canvas,game,hero,save(){},clearFootInput(){},
-      seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p),uiAvailable:()=>false,dryRail:()=>true,toast(){}});
+    const handle=await rail.openM02WorldRail({scene,phys,canvas,game,hero,save(){},clearFootInput(){if(tour)game.resetFootActions()},
+      seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p),uiAvailable:()=>tour,dryRail:()=>true,toast(){}});
     const forge=JSON.parse(canvas.dataset.m02RecoveredForge),shaft=JSON.parse(canvas.dataset.m02TideShaft);
     assert(!handle.busy()&&!handle.mounted()&&forge.routable===false&&forge.regions===10&&forge.endBuffers>=2);
     assert(shaft.noPublicRouting&&shaft.closedPort==="m02.ridge-link.run.end");
     (await studio("rustic-fronts")).registerCottageYardKit(scene,collection);
     await (await studio("settlement-trial")).mountSettlement(scene,phys,world,true,{lod,player:game.p});
+    if(tour){
+      game.localUse=()=>{
+        if(handle.busy()||handle.board())return true;
+        const use=world.interact(game.p); if(!use)return false;
+        use.action();return true;
+      };
+      if(book.data.position){
+        const q=world.restore(book.data.position);
+        assert(q,"Stored position is no longer safe");
+        game.warp(...q.toArray(),-book.data.position.yaw);
+      }
+      copy.confirm(true,[],world.locate(game.p,book.data.position?.yaw??0));
+    }
     phys.stream(game.p);phys.world.updateSceneQueries();scene.updateMatrixWorld(true);
     (await mod("cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
-    return await run({...context,scene,phys,R,world,collection,canvas,game,hero,handle,school,lod,eco,grass,nature,terrain,forge,shaft});
+    return await run({...context,scene,phys,R,world,collection,canvas,game,hero,handle,school,lod,eco,grass,nature,terrain,forge,shaft,zone,book,copy});
   }finally{phys?.world.free();await vite.close();}
 }

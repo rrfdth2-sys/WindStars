@@ -45,3 +45,15 @@ node tools/m04-ab-build.mjs /private/recovery /new/abd abd
 | 折光大矿厅 L−1 | −108.5, −9.7, −94.5 | 0.0000001 m | 3 / 3,072 | 0 |
 
 两点均干燥且原 Rapier 胶囊可站。此处按 CPU 视锥计数，未渲染画面，也没有验证两个脚点之间的连续跨层路线。B 的编辑源与原生独立验收保留在 [c4469dc](https://github.com/rrfdth2-sys/WindStars/tree/c4469dc6124b38c9b4e56e85e301decc37293fa9/checks/m04b)。A 的单线回执保留于 [1a99603](https://github.com/rrfdth2-sys/WindStars/tree/1a99603a95230c0a5245de5c2535644093d779dc/checks/m04-a)。打包工具使用支持 `git archive --mtime` 的 Git。
+
+## 12 月 26 日 · 真起点与存档
+
+[实走坐标与复读回执](tide-native.json) 来自六区同载的 R8 原生宿主。出生处走西洞，先后停在两处矿壁前，沿原干道下到潮汐廊站。全程 439.55 m、5,777 步，生命最低 100，无入水和重置。下坡奔行有未接地帧，两个观察点和车站实际接地。到站时原 Forge 的 52,211 项已全部唤醒。用这次新角色的候选副本重新冷启动，18 步后位置重合，原车可登乘，活跃数为 2。两个状态不混算性能。
+
+在独立副本中使用下列命令复现。最后一项为可选的既有 V2 导出。省略时只检查合成存档。实际核验通过原游戏解码器、只读导出、内存副本持久化、恢复和再次导出，六个受保护键的值不变。只有首个键来自实际导出，其余为兼容或保护用样本。实测没有把玩家角色迁往站点。截图、浏览器和 Android 未运行。
+
+```sh
+node tests/m04-tour/approach.mjs /private/recovery /private/rail-data /new/tide.json /private/prior-v2.json
+```
+
+`/new/tide.json.slot.local.json` 仅供本次新角色接续试乘。原导出不写入该文件。所有本地存档都留在工作区外的私有输出目录，不纳入补丁。
