@@ -1,0 +1,82 @@
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -89,4 +89,58 @@
+    return {...f,center:f.p.clone().addScaledVector(f.u,railHeadTopM+part.lo+part.H*.5)};
+  };
++ // One synchronous read transaction per occupied, powered cart integration.
++ // The carriage does not submit its next transforms until the transaction ends.
++ // Keep the first native east observation in its original order. No grant,
++ // wheel hit, seat, obstacle, braking outcome or motion is cached.
++ type East=ReturnType<Native["feedback"]>;
++ let readEast73:(()=>East)|undefined;
++ function integrate73(h:number){
++   const turn=physical.points.east,feedback=physical.feedback,tick=physical.tick;
++   if(readEast73)throw Error("Reentrant east rail integration");
++   if(turn.stage!=="dock"||!turn.pin.isValid()||!turn.pin.isEnabled()||
++       turn.pin.isSensor()||R.version()!=="0.17.3")return cart.step(h);
++   const cs=world.colliders.raw,bs=world.bodies.raw,qp=world.queryPipeline.raw,pp=world.physicsPipeline.raw;
++   const tags=physical.physical,goal=turn.goal,pin=turn.pin;
++   // Invalidate BEFORE an edit, including writes via cached bodies, geometry,
++   // a reindex, a throw or an unexpected solve. Forward every original setter.
++   // These hooks exist only on this world for the duration of cart.step.
++   type Host=Record<string,any>;
++   const slots:[Host,string[]][]=[
++     [cs,["createCollider","remove","coSetShape","coSetTranslation","coSetRotation",
++       "coSetTranslationWrtParent","coSetRotationWrtParent","coSetEnabled","coSetSensor",
++       "coSetHalfExtents","coSetHalfHeight","coSetRadius","coSetRoundRadius","coSetVoxel",
++       "coPropagateVoxelChange","coCombineVoxelStates","coSetCollisionGroups","coSetSolverGroups","coSetContactSkin","coSetActiveCollisionTypes"]],
++     [bs,["createRigidBody","remove","rbSetBodyType","rbSetEnabled","rbSetTranslation","rbSetRotation",
++       "rbSetNextKinematicTranslation","rbSetNextKinematicRotation","propagateModifiedBodyPositionsToColliders"]],
++     [qp,["update"]],[pp,["step","stepWithEvents"]],[tags,["set","delete","clear"]],[turn,["update","nativeThrow"]]
++   ];
++   const undo:(()=>void)[]=[];
++   let valid=true,sample:East|undefined;
++   try{
++     install:for(const [obj,names] of slots)for(const key of names){
++       const desc=Object.getOwnPropertyDescriptor(obj,key),prior=obj[key];
++       if(typeof prior!=="function"||(desc?!desc.writable:!Object.isExtensible(obj))){
++         valid=false;break install;
++       }
++       const mark=function(this:Host,...args:any[]){valid=false;return prior.apply(this,args)};
++       obj[key]=mark;
++       undo.push(()=>{if(obj[key]===mark){if(desc)obj[key]=prior;else delete obj[key]}});
++     }
++     if(valid)readEast73=()=>{
++       valid=valid&&tick===physical.tick&&physical.feedback===feedback&&physical.physical===tags&&
++         physical.points.east===turn&&turn.stage==="dock"&&turn.goal===goal&&turn.pin===pin&&
++         world.colliders.raw===cs&&world.bodies.raw===bs&&world.queryPipeline.raw===qp&&world.physicsPipeline.raw===pp;
++       if(valid&&sample)return sample;
++       const live=physical.feedback("east");
++       if(valid&&live.valid&&!live.moving&&live.pin==="through"&&live.set==="through"&&
++          live.blade==="through"&&live.runningHeadProved)sample=live;
++       return live;
++     };
++     cart.step(h);
++   }finally{
++     readEast73=undefined;
++     for(let i=undo.length-1;i>=0;i--)undo[i]();
++   }
++ }
+  const probe:RailProbe=(a,b)=>{
+    const good=(s:number)=>{
+@@ -189,5 +243,5 @@
+       (returning?coachRoute?.state!=="surface-held"||coachRoute.tripped||coachRoute.actor!==actor||coachRoute.revision!==revision:!!coachRoute))return false;
+    // Reject lost live locks independently of the caller's bounded grant.
+-   const originalGate=physical.receiverBuffer,point=()=>physical.feedback("east");
++   const originalGate=physical.receiverBuffer,point=()=>readEast73?readEast73():physical.feedback("east");
+    const gate=()=>{
+      const p=point();
+@@ -230,5 +284,11 @@
+    if(coachRoute&&activeTo&&(coachRoute.tripped||!coachRoute.external()||
+       !readSeat(coachRoute.actor,coachRoute.revision)?.torsoClear)){coachRoute.tripped=true;cart.input("emergency");}
+-   const before=cart.view();cart.step(h);const q=cart.view();
++   const before=cart.view();
++   if(import.meta.env.VITE_WS_PRIVATE_P0_EAST_73==="1"&&import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&
++      import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++      role==="passenger"&&physical.occupiedPassengerEastRoundTripTrial&&coachRoute&&!coachRoute.tripped&&
++      coachRoute.state==="moving"&&activeTo&&before.arm==="power"&&!before.blockedBy)integrate73(h);
++   else cart.step(h);
++   const q=cart.view();
+    evidence.totalM+=Math.abs(q.s-before.s);
+    for(const [i,part] of layout.entries()){
