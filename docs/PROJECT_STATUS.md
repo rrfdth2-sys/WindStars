@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 17:13 P0-64 支架逐视锥批绘独立候选（北京时间，晋升 HOLD）
+
+- [9a4745e](https://github.com/rrfdth2-sys/WindStars/commit/9a4745ef343bd4079bf71cbd74f24725e3195b7f) [实际对照](https://github.com/rrfdth2-sys/WindStars/blob/9a4745ef343bd4079bf71cbd74f24725e3195b7f/checks/p0-local-20261224/64-r8/README.zh-CN.md)，报告 blob ad44114e3984b4890228e6c7fa1ed527114f4fe0。62 上仅 7459B 可逆渲染补丁，520 原构件、9 独占材质，主/镜分别视锥选择并读取真实世界矩阵，保留活动平台及原状态、材质和物理。开关 OFF 后原 62 全 99 Web 逐字节匹配。
+- 同机位软件 Q1 draw 4495→3473（−22.74%），Q2 4687→3665（−21.80%）；转离目标差为 0，面数不变。17 机位最终画面及阴影完全一致；反射 30/2457600 像素最大 1 级差，全在目标投影外，原 A/A 38、B/B 25。连续真实软件入口 30 对帧全部 −1022 draw，19 状态字段一致，位置差 0，Q 2.832m、飞 6.122m/升 5.560m。Q1 12 对定帧 CPU 74.756→70.357ms（8 对更快），提交墙钟 80.30→79.55ms；Q2 站定单轮最近秩提交 P50 69.6→103.2ms、新增 2 程序，真实 GPU FPS 尚未测，晋升及合流 HOLD。
+- 私有可逆 Web 候选 122 项/17,792,300B，SHA256 d1c225f2dc20351428c3b88edf98f157bbdd995eb7206a00de788db476841f8f；99 Web 清单 3f8180af1f4f59982200e805f96a50e0cd34f16744e336b864b5b8a9e2a473c6。包与数值已核。62+63 合流 R8-65 不含 64；先用 Windows RX7700S 单机短对照 62/64，确认 Q2 退化与实际 FPS 再决定合流。未改物理、正式地图、原档、G/B25/Android/签发、双挡架，新轨 0m，无 APK。Android NOT RUN。
+
 ## 2026-12-26 · 16:38 P0-63 RX7700S 首次转镜真实 GPU 验证（北京时间）
 
 - [ba15c41](https://github.com/rrfdth2-sys/WindStars/commit/ba15c41a8d888064f1c64823c00de80797bb844a) [实测报告](https://github.com/rrfdth2-sys/WindStars/blob/ba15c41a8d888064f1c64823c00de80797bb844a/checks/p0-local-20261224/63-r8-61r-rx7700s-20261226/README.zh-CN.md) blob `c5a77f155ef22e5649ca3db7f72a1417bb63ec96` 实读，21文件回读。原生Edge159 D3D11 RX7700S KHR_parallel_shader_compile真实可用；无实验强开，Q1 1280×720，独立新会话61→61-R→回退61，均Check-First-Turn.cmd。候选未含62。
