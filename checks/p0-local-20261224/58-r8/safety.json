@@ -1,0 +1,539 @@
+{
+  "candidate": "4547f323d6a61b361c587a40cedd955c6e243688c76ae494fa39384287660ea2",
+  "driver": "7fb3dec87f46b3c87f282b8e482029aae15586b0045b5eb1bc90b6926b96fe7f",
+  "scope": "Rapier 0.17.3, real closed geometry, test actors and mine registration. No public route.",
+  "runs": [
+    {
+      "mode": "motion",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 1918,
+      "active": 2,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "queries",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 3463,
+      "active": 2,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "retire",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 1356,
+      "active": 2,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "lift",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 617,
+      "active": 174,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "coarse",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 318,
+      "active": 2,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "visit53",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 1182,
+      "active": 7784,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "visit54",
+      "registered": 7784,
+      "pins": 2,
+      "steps": 1182,
+      "active": 2,
+      "fallbacks": 0,
+      "visuals": 52211
+    },
+    {
+      "mode": "dock/cycle",
+      "dockEpoch": 8
+    },
+    {
+      "mode": "dock/stale",
+      "builds": 1,
+      "hit": 0.6499999761581421
+    },
+    {
+      "mode": "dock/warm",
+      "dockEpoch": 8
+    },
+    {
+      "mode": "dock/off56",
+      "builds": 1,
+      "hit": true
+    },
+    {
+      "mode": "dock/check56-edges",
+      "active": 2,
+      "checks": 14
+    },
+    {
+      "mode": "dock/check56-player-edge",
+      "active": 2,
+      "checks": 6
+    },
+    {
+      "mode": "dock/check56-multiple",
+      "active": 2,
+      "checks": 1
+    },
+    {
+      "mode": "dock/check56-rotation",
+      "active": 2,
+      "checks": 4
+    }
+  ],
+  "faults": [
+    {
+      "mode": "dock/no-owner",
+      "reason": "dock55-missing-owner",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-owner",
+      "reason": "dock55-live-roster",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/duplicate",
+      "reason": "dock55-live-roster",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-stop",
+      "reason": "dock55-owner",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-body",
+      "reason": "dock55-live-roster",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-shape",
+      "reason": "shape-change:setShape",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-floor",
+      "reason": "shape-change:setShape",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/outside",
+      "reason": "shape-change:setShape",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/raw",
+      "reason": "dock55-unexpected-coSetShape",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/accessory",
+      "reason": "dock55-invalid-open",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/omitted",
+      "reason": "dock55-incomplete-edit",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/index",
+      "reason": "dock55-incomplete-edit",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/nested",
+      "reason": "dock55-reentrant-query",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/extra",
+      "reason": "new-attachment",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/throw",
+      "reason": "dock55-aborted",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/plate",
+      "reason": "dock55-unexpected-coSetTranslation",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/rail",
+      "reason": "dock55-unexpected-coSetHalfExtents",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/lost-rail",
+      "reason": "removed-attachment",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/partial",
+      "reason": "dock55-partial-refusal",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/wrong-closed",
+      "reason": "shape-change:setShape",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/lost-id",
+      "reason": "dock55-live-roster",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/roster",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/epoch",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/dynamic",
+      "reason": "dock55-unexpected-rbSetBodyType",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/oversweep",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/check56-owner",
+      "reason": "query56-owner",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/check56-player",
+      "reason": "query56-owner",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/check56-geometry",
+      "reason": "dock55-unexpected-coSetHalfExtents",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/check56-player-offset",
+      "reason": "query56-player-edit",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "dock/check56-player-dimension",
+      "reason": "query56-player-edit",
+      "initial": 7784,
+      "after110": 7784
+    },
+    {
+      "mode": "missing",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "removeService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "renameService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "replaceService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changeYard",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changeLoad",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "prearm",
+      "reason": "geometry-preflight",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "liftOutside",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "registry",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "changeLift",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "missingLiftLeaf",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changePlayer",
+      "reason": "changed-player",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "lateActor",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "bodyType",
+      "reason": "dock55-unexpected-rbSetBodyType",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "nanActor",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "domain",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "fastPlayer",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "domainPlayer",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changedRate",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "lostPath",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "epoch",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "epochEnabled",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "invalidStep",
+      "reason": "invalid-step",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "eventQueue",
+      "reason": "step-callbacks",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "movingShape",
+      "reason": "shape-change:setRadius",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "newBody",
+      "reason": "createRigidBody",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "attachment",
+      "reason": "new-attachment",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "unbounded",
+      "reason": "projectPoint",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "enumeration",
+      "reason": "forEachCollider",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "snapshot",
+      "reason": "takeSnapshot",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "contact",
+      "reason": "contactPairsWith",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    }
+  ],
+  "oracle": {
+    "cases": 440,
+    "wide": 296,
+    "empty": 52,
+    "hit": 388,
+    "halos": [
+      130,
+      111
+    ],
+    "both": 0,
+    "compared": 3424960,
+    "equal": 144,
+    "maxEffectiveCells": 579,
+    "maxVolume": 157464,
+    "maxSelected": 4562,
+    "negative": 10,
+    "registry": 932,
+    "sha256": "d5fa294885f93b24f6c7e9deb7751d377f7a3d888433fc05226f2bf32868fede"
+  },
+  "gates": {
+    "allEnabled": true,
+    "blocked": [
+      "VITE_WS_M02_UNIFIED",
+      "VITE_WS_RECOVERY_SEALED_FORGE",
+      "VITE_WS_PRIVATE_P0_SEALED_CELLS",
+      "VITE_WS_PRIVATE_P0_FORGE_51",
+      "VITE_WS_PRIVATE_P0_FORGE_52",
+      "VITE_WS_PRIVATE_P0_FORGE_54",
+      "VITE_WS_PRIVATE_P0_FORGE_55",
+      "VITE_WS_ANDROID_RAIL_PREVIEW"
+    ]
+  }
+}
