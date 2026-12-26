@@ -1,0 +1,442 @@
+diff --git a/src/world/p0-dock55.ts b/src/world/p0-dock55.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-dock55.ts
+@@ -0,0 +1,231 @@
++// Private R8. Only the original stationary mine cart at the surveyed transfer
++// berth may change membership. Never change geometry, move a vehicle, bypass
++// an interlock or grant a route here. Rapier remains the source of truth.
++import R from "@dimforge/rapier3d-compat";
++import {Quaternion,Vector3} from "three";
++import type {mountIsolatedTransfer} from "../cartography/m02-transfer-native-fixture";
++import type {RailVec} from "../cartography/rail-line";
++
++type Rig=ReturnType<typeof mountIsolatedTransfer>;
++type Plate=ReturnType<Rig["openBoarding"]>;
++type Band={radius:number;count:number};
++type Run=<T extends Plate|boolean>(opening:boolean,fn:()=>T)=>T;
++type Registration={
++  rig:Rig;body:R.RigidBody;hull:R.Collider;berth:RailVec;
++  same:()=>boolean;stopped:()=>boolean;run:Run;duplicate:boolean;
++};
++const owners=new WeakMap<R.World,Registration>();
++const id="m02.ridge-tide.exchange", mine=id+".car.mine";
++const kin=R.RigidBodyType.KinematicPositionBased, fixed=R.RigidBodyType.Fixed;
++const point=(a:R.Vector)=>new Vector3(a.x,a.y,a.z);
++const rotation=(a:R.Rotation)=>new Quaternion(a.x,a.y,a.z,a.w);
++const near=(x:number,y:number,e=.0001)=>Math.abs(x-y)<=e;
++const radius=3; // Encloses the original body, floor, bench, rails and plate.
++const passthrough:Run=(_,fn)=>fn();
++
++export function registerMine55(w:R.World,rig:Rig,vehicleId:string,berth:RailVec,stopped:()=>boolean){
++  const prior=owners.get(w);
++  if(prior){prior.duplicate=true;return}
++  const car=rig.travel.mine,body=car.group[0],hull=car.c[0];
++  const same=()=>vehicleId===mine&&rig.travel.mine===car&&car.role==="mine"&&
++    car.group.length===1&&car.c.length===1&&car.group[0]===body&&car.c[0]===hull&&
++    rig.physical.get(hull.handle)?.id===mine+".body.0"&&rig.physical.get(hull.handle)?.group==="vehicle";
++  const row:Registration={rig,body,hull,berth:[...berth],same,stopped,run:passthrough,duplicate:false};
++  owners.set(w,row);
++  const open=rig.openBoarding,close=rig.closeBoarding;
++  rig.openBoarding=(...args)=>row.run(true,()=>open(...args));
++  rig.closeBoarding=(...args)=>row.run(false,()=>close(...args));
++}
++
++// The open floor must be the exact eight-corner box in the mine hull,
++// including BOTH y planes. Merely fitting a sphere is insufficient.
++function floor(v:Float32Array,y:number){
++  if(v.length!==24||!near(y,-.99,.002))return false;
++  let mask=0;
++  for(let j=0;j<24;j+=3){
++    const a=v[j],b=v[j+1],c=v[j+2];
++    if(!near(Math.abs(a),1.2)||!near(Math.abs(c),.62)||!(near(b,-1.104)||near(b,y)))return false;
++    mask|=1<<((a>0?4:0)+(near(b,y)?2:0)+(c>0?1:0));
++  }
++  return mask===255;
++}
++function solid(c:R.Collider,parent:R.RigidBody|null){
++  return c.isValid()&&c.isEnabled()&&!c.isSensor()&&c.parent()===parent&&
++    c.contactSkin()===0&&!c.activeHooks()&&!c.activeEvents()&&
++    c.collisionGroups()===0xffffffff&&c.solverGroups()===0xffffffff&&
++    c.activeCollisionTypes()===R.ActiveCollisionTypes.DEFAULT;
++}
++function box(c:R.Collider,x:number,y:number,z:number){
++  if(c.shapeType()!==R.ShapeType.Cuboid)return false;
++  const h=c.halfExtents();
++  return near(h.x*2,x)&&near(h.y*2,y)&&near(h.z*2,z);
++}
++
++type Hooks={
++  all:(why:string)=>void;failed:()=>boolean;
++  prewarm:(p:R.Vector,r:number)=>void;check:()=>void;
++  rebind:(b:R.RigidBody,band:Band,from:R.RigidBodyType,to:R.RigidBodyType)=>boolean;
++  indexed:()=>number;active:()=>number;
++};
++export function armMine55(w:R.World,canvas:HTMLCanvasElement,bands:Map<number,Band>,
++    moving:{c:R.Collider;bound:Band;radius:number}[],hooks:Hooks){
++  const owner=owners.get(w);
++  if(!owner){hooks.all("dock55-missing-owner");return}
++  const {body,hull,rig,berth}=owner,slot=moving.find(m=>m.c===hull),band=bands.get(body.handle);
++  const raw=w.colliders.raw,bodies=w.bodies.raw;
++  if(!slot||!band||slot.bound!==band||band.count!==1||owner.run!==passthrough||
++      !Object.isExtensible(bodies)||!Object.isExtensible(raw)){
++    hooks.all("dock55-registration");return;
++  }
++  const closed=band.radius,closedLeaf=slot.radius;
++  let plate:Plate|undefined,parts:R.Collider[]=[];
++  let parked:Vector3|undefined,qParked:Quaternion|undefined;
++  type Change={open:boolean;shapes:number;types:number;creates:number;drops:Set<R.Collider>};
++  let change:Change|undefined;
++  const meters={epoch:0,opens:0,closes:0,refusals:0,validations:0,prewarms:0,woken:0,rebinds:0};
++  const bad=(why:string)=>{hooks.all("dock55-"+why);return false};
++  const member=(h:number)=>h===hull.handle||h===plate?.c.handle||parts.some(c=>c.handle===h);
++  const same=()=>!owner.duplicate&&owner.same()&&w.bodies.raw===bodies&&w.colliders.raw===raw&&
++    w.bodies.get(body.handle)===body&&w.colliders.get(hull.handle)===hull&&
++    body.isValid()&&body.isEnabled()&&solid(hull,body)&&bands.get(body.handle)===band&&slot.bound===band;
++  const atBerth=()=>owner.stopped()&&rig.travel.mine.stationary&&
++    point(body.translation()).distanceTo(new Vector3(...berth).add(new Vector3(0,1.456,0)))<=.003;
++  const isClosed=()=>same()&&body.bodyType()===kin&&body.numColliders()===1&&body.collider(0)===hull&&
++    box(hull,2.4,2.208,1.24)&&rig.openBoardingRole===null;
++  function isOpen(p:Plate,cs:R.Collider[]){
++    if(!same()||!atBerth()||!parked||!qParked||body.bodyType()!==fixed||
++        body.numColliders()!==9||cs.length!==8||new Set(cs).size!==8||rig.openBoardingRole!=="mine"||
++        !(point(body.translation()).distanceTo(parked)<.0001&&point(hull.translation()).distanceTo(parked)<.0001&&
++        rotation(body.rotation()).normalize().angleTo(qParked)<.0001&&
++        rotation(hull.rotation()).normalize().angleTo(qParked)<.0001))return false;
++    const y=berth[1]+.206+.26-parked.y;
++    if(hull.shapeType()!==R.ShapeType.ConvexPolyhedron||!floor(hull.vertices(),y)||
++        !solid(p.c,null)||rig.physical.get(p.c.handle)?.id!==id+".boarding-plate"||
++        rig.physical.get(p.c.handle)?.group!=="board-plate"||!(p.length>=.4&&p.length<=.88)||
++        !box(p.c,p.length+.046,.056,.75)||!(point(p.c.translation()).distanceTo(p.at)<.001&&
++        point(p.c.translation()).distanceTo(parked)+Math.hypot((p.length+.046)/2,.028,.375)<radius&&
++        rotation(p.c.rotation()).normalize().angleTo(p.rot)<.001))return false;
++    const members=new Set(Array.from({length:9},(_,i)=>body.collider(i)));
++    if(!members.has(hull)||members.size!==9)return false;
++    const side=p.edge.clone().sub(parked).applyQuaternion(qParked.clone().invert()).z>=0?1:-1;
++    const expected:[string,number,number,number,number,number,number][]=[
++      ["rail.0",0,y+.23,-side*.585,2.4,.46,.07],
++      ["rail.1",-.825,y+.23,side*.585,.75,.46,.07],
++      ["rail.2",.825,y+.23,side*.585,.75,.46,.07],
++      ["rail.3",-1.155,y+.23,0,.09,.46,1.24],
++      ["rail.4",1.155,y+.23,0,.09,.46,1.24],
++      ["bench",-.81,y+.394,0,.43,.092,.90],
++      ["bench.left",-.83,y+.174,-.36,.14,.348,.11],
++      ["bench.right",-.83,y+.174,.36,.14,.348,.11]
++    ];
++    for(const [i,[name,x,y,z,a,b,c]] of expected.entries()){
++      const part=cs[i],tag=rig.physical.get(part.handle);
++      if(!members.has(part)||!solid(part,body)||!box(part,a,b,c)||
++        tag?.id!==id+".mine-open-cabin."+name||tag.group!==(i<5?"mine-cabin-railing":"mine-cabin-bench")||
++        !(point(part.translation()).distanceTo(new Vector3(x,y,z).applyQuaternion(qParked).add(parked))<.001&&
++          rotation(part.rotation()).normalize().angleTo(qParked)<.001&&
++          Math.hypot(x,y,z)+Math.hypot(a,b,c)/2<radius))return false;
++    }
++    return true;
++  }
++  function validate(){
++    if(change)return bad("reentrant-step");
++    meters.validations++;
++    try{return (plate?isOpen(plate,parts):isClosed())||bad("live-roster")}
++    catch{return bad("unreadable-roster")}
++  }
++  if(!validate())return;
++  Object.defineProperty(canvas,"__p0Dock55",{value:()=>({...meters,open:!!plate,parts:parts.length,
++    fixed:body.isFixed(),count:band.count,radius:band.radius,transition:!!change})});
++
++  // Only these exact native transitions may consume the permit, once.
++  // Retain the local index's own invalidation and the Forge epoch watcher.
++  function watch(obj:Record<string,any>,name:string,accept:(a:any[])=>boolean){
++    const original=obj[name];
++    if(typeof original!=="function"){bad("adapter");return}
++    obj[name]=function(...args:any[]){
++      if(!hooks.failed()&&(this!==obj||!accept(args)))bad("unexpected-"+name);
++      return original.apply(this,args);
++    };
++  }
++  watch(bodies,"rbSetBodyType",([h,type])=>!!change&&h===body.handle&&
++    type===(change.open?fixed:kin)&&++change.types===1);
++  watch(raw,"coSetShape",([h])=>!!change&&h===hull.handle&&++change.shapes===1&&
++    body.bodyType()===fixed);
++  for(const key of ["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent",
++    "coSetHalfExtents","coSetRadius","coSetHalfHeight","coSetRoundRadius","coSetEnabled","coSetSensor",
++    "coSetCollisionGroups","coSetSolverGroups","coSetActiveHooks","coSetActiveEvents",
++    "coSetActiveCollisionTypes","coSetContactSkin"])watch(raw,key,([h])=>!member(h));
++  watch(raw,"remove",([h])=>!member(h)||!!change&&!change.open&&
++    [...change.drops].some(c=>c.handle===h));
++  for(const key of ["rbSetTranslation","rbSetRotation","rbSetEnabled"])
++    watch(bodies,key,([h])=>h!==body.handle||!plate&&!change);
++
++  owner.run=(opening,fn)=>{
++    if(hooks.failed())return fn();
++    if(change||opening===!!plate||!validate()||!atBerth()){bad("owner");return fn()}
++    // Recheck the *whole* roster, including other services, before and
++    // after the edit. No cached approach box survives a successful rebind.
++    hooks.check();
++    if(hooks.failed())return fn();
++    const p=point(body.translation()),q=rotation(body.rotation()).normalize(),prior=hooks.active();
++    hooks.prewarm(p,radius+12+6);
++    meters.prewarms++;meters.woken+=hooks.active()-prior;
++    const txn:Change={open:opening,shapes:0,types:0,creates:0,drops:new Set()};
++    const before=hooks.indexed(),length=w.colliders.len(),previous=plate,oldParts=parts;
++    change=txn;
++    try{
++      const result=fn();
++      if(hooks.failed())return result;
++      if(!opening&&result===false){
++        if(txn.shapes||txn.types||txn.creates||txn.drops.size||length!==w.colliders.len()||
++            !previous||!isOpen(previous,oldParts))bad("partial-refusal");
++        else meters.refusals++;
++        return result;
++      }
++      if(txn.shapes!==1||txn.types!==1||txn.creates!==(opening?8:0)||txn.drops.size!==(opening?0:9)||
++          w.colliders.len()!==length+(opening?9:-9)||hooks.indexed()<=before){
++        bad("incomplete-edit");return result;
++      }
++      if(opening){
++        parked=p;qParked=q;
++        const cs=Array.from({length:body.numColliders()},(_,i)=>body.collider(i)).filter(c=>c!==hull);
++        if(typeof result==="boolean"||!isOpen(result,cs)){bad("invalid-open");return result}
++        plate=result;parts=cs;
++      }else{
++        if(result!==true||!previous||![previous.c,...oldParts].every(c=>txn.drops.has(c)&&!c.isValid())||
++            !isClosed()||!(point(body.translation()).distanceTo(p)<.0001&&
++              rotation(body.rotation()).normalize().angleTo(q)<.0001)){
++          bad("invalid-close");return result;
++        }
++        plate=undefined;parts=[];parked=qParked=undefined;
++      }
++      // Fixed attachments never become mobile leaves. The closing boundary
++      // requires that they are gone before the next dynamic sweep.
++      band.count=body.numColliders();band.radius=opening?radius:closed;
++      slot.radius=opening?radius:closedLeaf;
++      if(!hooks.rebind(body,band,opening?kin:fixed,opening?fixed:kin)){
++        bad("rebind");return result;
++      }
++      meters.rebinds++;meters.epoch++;
++      if(opening)meters.opens++;else meters.closes++;
++      change=undefined;hooks.check();
++      return result;
++    }catch(error){bad("aborted");throw error}
++    finally{change=undefined}
++  };
++  return {
++    fixed:(b:R.RigidBody)=>!!plate&&b===body,
++    shape:(c:R.Collider,s:R.Shape)=>!!change&&c===hull&&change.shapes===0&&
++      (change.open?s instanceof R.ConvexPolyhedron&&floor(s.vertices,berth[1]+.466-body.translation().y):
++        s instanceof R.Cuboid&&near(s.halfExtents.x,1.2)&&near(s.halfExtents.y,1.104)&&near(s.halfExtents.z,.62)),
++    create:(parent:R.RigidBody)=>!!change&&change.open&&parent===body&&++change.creates<=8,
++    remove:(c:R.Collider)=>{
++      if(!change||change.open||change.drops.has(c)||!(parts.includes(c)||plate?.c===c))return false;
++      change.drops.add(c);return true;
++    },
++    owns:(c:R.Collider)=>member(c.handle),
++    reading:()=>{if(change&&(change.types||change.shapes||change.creates||change.drops.size))bad("reentrant-query")},
++    validate
++  };
++}
+diff --git a/src/world/p0-trace55.ts b/src/world/p0-trace55.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-trace55.ts
+@@ -0,0 +1,34 @@
++// Diagnostic flag only. Passive samples from the existing single-world
++// frame meter. No new requestAnimationFrame, no clock or step overrides.
++import type {World} from "@dimforge/rapier3d-compat";
++export function traceFrames55(world:World,canvas:HTMLCanvasElement,recording:()=>boolean){
++  const qp:Record<string,any>=world.queryPipeline;
++  let reads=0,readMs=0,depth=0,serial=0;
++  const rows:Record<string,unknown>[]=[];
++  for(const k of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape",
++      "intersectionWithShape","intersectionsWithShape","intersectionsWithPoint",
++      "projectPoint","projectPointAndGetFeature","collidersWithAabbIntersectingAabb"]){
++    const native=qp[k];
++    if(typeof native!=="function")throw Error("Unexpected query adapter "+k);
++    qp[k]=function(...a:any[]){
++      if(!recording()||depth)return native.apply(this,a);
++      const start=performance.now();depth++;
++      try{return native.apply(this,a)}
++      finally{depth--;reads++;readMs+=performance.now()-start}
++    };
++  }
++  Object.defineProperty(canvas,"__p0Frames55",{value:(after=0)=>
++    rows.filter(r=>(r.serial as number)>after).map(r=>({...r}))});
++  return {
++    begin(){reads=0;readMs=0},
++    end(sample:object){
++      const c:Record<string,any>=canvas,s=c.__p0SealedRead?.();
++      if(!s||document.body.dataset.ready!=="1")return;
++      rows.push({...sample,serial:++serial,reads,readMs,active:s.active,fullIndexes:s.fullIndexes,
++        wakeRefresh:s.updates,wakeReuse:s.reusedWakeIndexes,ownerSteps:s.steps,fallback:s.fallback,
++        epoch:c.__p0Dock55?.().epoch??null,retired:s.retiredHandles,woken:s.wokenHandles,
++        pins:s.buffers.length===2&&s.buffers.every(Boolean)});
++      if(rows.length>512)rows.shift();
++    }
++  };
++}
+diff --git a/src/world/p0-owner53.ts b/src/world/p0-owner53.ts
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -12,4 +12,5 @@
+ export const useForge52=useForge51 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1";
+ export const useForge54=useForge52 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_54==="1";
++export const useForge55=useForge54 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_55==="1";
+ export type OwnerRegistry53=ReturnType<typeof createForgeOverlapRegistry>;
+ type Position={x:number;y:number;z:number};
+@@ -183,4 +184,12 @@
+     }
+   }
+-  return {begin,observe,close,watch,coverage:():readonly ForgeBounds[]=>last};
++  // A dock transaction may replace a single correctly bound actor type.
++  // Never advance or reset the sealed static geometry epoch for this.
++  function rebind(body:R.RigidBody,band:Band,from:R.RigidBodyType,to:R.RigidBodyType){
++    const m=rosterBodies.get(body.handle);
++    if(!useForge55||!m||m.body!==body||m.band!==band||m.type!==from||body.bodyType()!==to||
++        epochByWorld.get(w)!==epoch||roster.version!==version||!ok||fault)return false;
++    m.type=to;last=[];return true;
++  }
++  return {begin,observe,close,watch,rebind,coverage:():readonly ForgeBounds[]=>last};
+ }
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -1,4 +1,5 @@
+ import {forgeSharedBounds,forgeSolidBounds} from "../../studio/forge/p0-playable-registry";
+-import {guardOwner53,useForge51,useForge52,useForge54,type OwnerRegistry53} from "./p0-owner53";
++import {armMine55} from "./p0-dock55";
++import {guardOwner53,useForge51,useForge52,useForge54,useForge55,type OwnerRegistry53} from "./p0-owner53";
+ // Private unified-world candidate. Only the non-service, closed Forge survey.
+ // Shape radii and finite query envelopes adapted from the audited R4 helper
+@@ -137,7 +138,9 @@
+     steps:0, queries:0, controllers:0, changes:0, updates:0, fallback:"",
+     last:"register", scans:0, nearby:0, predicted:0, fullIndexes:0,
++    dockMode:useForge55, reusedWakeIndexes:0,
+     retirement, retiredCells:0, retiredHandles:0, retireBatches:0, wokenHandles:0
+   };
+   let armed = false, dirty = false;
++  let dock:ReturnType<typeof armMine55>, fullTree=false,localReady=false;
+   const union: Bounds = {min:[Infinity,Infinity,Infinity], max:[-Infinity,-Infinity,-Infinity]};
+   for (const cell of cells) {
+@@ -150,4 +153,10 @@
+   function flush() {
+     if (!dirty) return;
++    // All immutable Forge leaves were in the last completed native tree,
++    // in registration order. Only a pure enabled-bit wake may reuse it.
++    // The local index still checks moving-leaf edits before the actual read.
++    if(useForge55&&localReady&&fullTree&&!state.fallback){
++      state.reusedWakeIndexes++;dirty=false;return;
++    }
+     update();
+     dirty = false;
+@@ -276,11 +285,12 @@
+   }
+   let reuse:ReturnType<typeof dockSweep>;
+-  function beforeStep() {
++  function beforeStep(edit=false) {
+     if (armed && (state.fallback || (!retirement && state.active===total))) return;
++    if(dock&&!dock.validate())return;
+     regions?.begin();guard?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+     w.forEachRigidBody(b => {
+-      if (b.isFixed() || state.fallback) return;
++      if (state.fallback || (b.isFixed()&&!dock?.fixed(b))) return;
+       const bound = radii.get(b.handle);
+       if (!bound || bound.count !== b.numColliders()) { all("unknown-body"); return; }
+@@ -325,5 +335,5 @@
+       if(retirement&&!state.fallback){
+         if(plan)protect(plan.handles,guard.coverage());
+-        if(armed)retire();
++        if(armed&&!edit)retire();
+       }
+     }
+@@ -373,4 +383,5 @@
+         "intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb"]) {
+       wrap(retirement?w.queryPipeline:w,name,a=>{
++        dock?.reading();
+         state.queries++;
+         if(retirement&&name!=="collidersWithAabbIntersectingAabb"){
+@@ -411,7 +422,8 @@
+     }
+   };
+-  wrap(w,"createCollider",a=>{if(a[1])all("new-attachment");});
++  wrap(w,"createCollider",a=>{if(a[1]&&!dock?.create(a[1]))all("new-attachment");});
+   wrap(w,"removeCollider",a=>{
+-    if (!a[0] || a[0].parent() || byHandle.has(a[0].handle)) all("removed-attachment");
++    if (!a[0] || byHandle.has(a[0].handle) ||
++        ((a[0].parent()||dock?.owns(a[0]))&&!dock?.remove(a[0]))) all("removed-attachment");
+   });
+   // The current cable doors translate relative to the parent. Grow their
+@@ -424,5 +436,5 @@
+     });
+     for (const name of ["setShape","setTranslation","setHalfExtents","setRadius","setRoundRadius","setHalfHeight"])
+-      wrap(c,name,()=>all("shape-change:"+name));
++      wrap(c,name,a=>{if(name!=="setShape"||!dock?.shape(c,a[0]))all("shape-change:"+name)});
+   }
+   wrap(phys.controller,"computeColliderMovement",a=>{
+@@ -465,8 +477,9 @@
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+     if (!armed) return originalUpdate.apply(this,args);
++    fullTree=false;
+     if (retirement && (this!==query || args[0]!==w.colliders))all("unknown-index");
+     if (state.active===total) {
+       const result=originalUpdate.apply(this,args);
+-      if (this===query && args[0]===w.colliders) state.fullIndexes++;
++      if (this===query && args[0]===w.colliders){state.fullIndexes++;fullTree=true;}
+       return result;
+     }
+@@ -478,5 +491,5 @@
+       forIndex(true);
+       const result=originalUpdate.apply(this,args);
+-      state.fullIndexes++;
++      state.fullIndexes++;fullTree=true;
+       return result;
+     } finally {
+@@ -501,4 +514,13 @@
+     }
+     guard?.watch(all);
++    if(useForge55){
++      localReady=Object.hasOwn(canvas,"__p0LocalRead");
++      if(!guard||!retirement||!localReady||!fullTree)all("dock55-preflight");
++      else if(!state.fallback)dock=armMine55(w,canvas,radii,moving,{
++        all,failed:()=>!!state.fallback,check:()=>beforeStep(true),rebind:guard.rebind,
++        indexed:()=>state.fullIndexes,active:()=>state.active,
++        prewarm:(point,r)=>reach(swept(vec(point),vec(point),r),"dock-prewarm")
++      });
++    }
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -1,3 +1,4 @@
+-import {expectVehicles53,railActor53,useForge52} from "../world/p0-owner53";
++import {registerMine55} from "../world/p0-dock55";
++import {expectVehicles53,railActor53,useForge52,useForge55} from "../world/p0-owner53";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+@@ -88,4 +89,11 @@
+   if(useForge52){
+     const w=host.phys.world;
++    if(useForge55&&dockTrial&&benchTrial&&closedReceiver){
++      const mine=drives.mine;
++      registerMine55(w,rig,site.contract.vehicles.mine,site.deck.rail.position,()=>{
++        const q=mine.cart.view();
++        return drives.mine===mine&&mine.current().zone==="platform"&&!mine.target()&&q.v===0&&q.arm==="brake";
++      });
++    }
+     const mounted=roles.map(r=>({drive:drives[r],cols:[...rig.travel[r].c]}));
+     expectVehicles53(w,"yard",roles.map(r=>site.contract.vehicles[r]),()=>roles.map((role,i)=>{
+@@ -101,4 +109,13 @@
+       for(const col of rig.travel[role].c){
+         if(!col.isValid())throw Error("Stale transfer body");
++        // A convex floor has no halfExtents(). The verified open assembly
++        // fits inside 3 m, including the separate plate. All others stay boxes.
++        if(useForge55&&col.shapeType()!==R.ShapeType.Cuboid){
++          if(role!=="mine"||rig.openBoardingRole!=="mine"||col.shapeType()!==R.ShapeType.ConvexPolyhedron||
++              col.parent()?.bodyType()!==R.RigidBodyType.Fixed)throw Error("Unregistered hull");
++          const p=col.translation();
++          extent=Math.max(extent,Math.hypot(p.x-point[0],p.y-point[1],p.z-point[2])+3);
++          continue;
++        }
+         const p=col.translation(),h=col.halfExtents();
+         extent=Math.max(extent,Math.hypot(p.x-point[0],p.y-point[1],p.z-point[2])+Math.hypot(h.x,h.y,h.z));

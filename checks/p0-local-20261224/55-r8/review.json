@@ -1,0 +1,1620 @@
+{
+  "status": "PASS isolated R8 owner 55. HOLD stock passenger input, uninterrupted ground at every tick, hardware and net performance.",
+  "source": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
+  "tools": {
+    "prepare.mjs": "2f643016f181bbdf3c4c9b457d120ec3e0d7a899691acbe8d48d0d03ff7a1212",
+    "owner55.patch": "191581bea88e68fc90819a93ac06d12541ed6fc50130f6d61f7b72343f9edc5f",
+    "types.mjs": "d8efae1293a0b04d3e675fc46e012103c069b358799d4cf6d0c2a32a40451eb3",
+    "build.mjs": "db18c2a6b4933f3a8cb903e978eb1786905e1b4b5d42caa7602e73c6bb350d1f",
+    "gates.mjs": "33c5e1c815fa4155af1c4b2e124aadb98bb77219b9d9c10392eb3e57c3bb29f5",
+    "web.mjs": "04721d922bee0a9fdca0cc5a3797a8c5dd4b4d95f17bfbf775ac8f02e8487113",
+    "native.mjs": "b31467a14ca140b94597e7740038e9ed8067385345b05a73000861537e82e972",
+    "cause.mjs": "128cc5b652d30027ba4aec889c55f65e59a57daf9a0043bb22203f26efa1a7ec",
+    "field.mjs": "ffa8b9308b163f13c7ba156a7acf17ccf1e149607ee86e349e29455415f69f68",
+    "slope.mjs": "0e0a9ac978937c8101810621eb3ba9db7417d4899403c0d1237df023ff4895ed",
+    "safety.mjs": "3ea2250d88e6a337230ba455dcd1b8d4ae98c01d8751bf9329ed53438153091c",
+    "index.mjs": "7df627c7b353b9ab7779b0fe5cd8796dc37448ddb777e8f49fb8b22b0bdaad2f",
+    "reads.mjs": "4f9299ad2e8d924cc24bcdf45ef9f66af645415f5424c10ee70012cb24abbbb7",
+    "replay.sh": "b8c6519b48a8be7ba078238d3496c55ceb1548f26a22837d91fa142501d59bb3",
+    "review.mjs": "9108673b1ab8f2901a2c9141de5b07ebab8c66710b3be4695a75a9c98063cda2"
+  },
+  "webOrder": [
+    55,
+    53,
+    54
+  ],
+  "walks": [
+    {
+      "mode": "original",
+      "colliders": 66220,
+      "active": 2,
+      "movedM": 0.859634,
+      "deltaHeightM": 0.002071
+    },
+    {
+      "mode": "off",
+      "colliders": 66220,
+      "active": 2,
+      "movedM": 0.677814,
+      "deltaHeightM": 0.002468
+    },
+    {
+      "mode": "55",
+      "colliders": 21793,
+      "active": 106,
+      "movedM": 0.677814,
+      "deltaHeightM": 0.002567
+    }
+  ],
+  "units": "P50/P95 milliseconds, nearest rank. Timers overlap. Index and step counts are integers.",
+  "web": [
+    {
+      "mode": 53,
+      "chromium": "158.0.8127.0",
+      "steps": 1663,
+      "arrivalMetres": 16.886921,
+      "firstOpen": 7784,
+      "final": 7784,
+      "epochs": null,
+      "finalRefreshes": 1244,
+      "phases": [
+        {
+          "label": "idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 3,
+          "active": 106,
+          "fallback": "",
+          "epoch": null,
+          "raf": [
+            733.3,
+            2100
+          ],
+          "frame": [
+            208.6,
+            290.6
+          ],
+          "sim": [
+            158.8,
+            228
+          ],
+          "rapier": [
+            75.4,
+            106.5
+          ],
+          "solver": [
+            64.1,
+            90.6
+          ],
+          "refresh": [
+            0,
+            12
+          ],
+          "readMs": [
+            34.8,
+            53.8
+          ],
+          "render": [
+            23.8,
+            122
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2159,
+            2159
+          ],
+          "draw": [
+            330,
+            330
+          ],
+          "tri": [
+            705173,
+            705209
+          ]
+        },
+        {
+          "label": "turn",
+          "n": 24,
+          "span": 26,
+          "steps": 144,
+          "nativeUpdates": 2,
+          "active": 106,
+          "fallback": "",
+          "epoch": null,
+          "raf": [
+            1083.2,
+            2416.5
+          ],
+          "frame": [
+            355.6,
+            704.5
+          ],
+          "sim": [
+            277.2,
+            548
+          ],
+          "rapier": [
+            125,
+            267.7
+          ],
+          "solver": [
+            109.1,
+            235.6
+          ],
+          "refresh": [
+            0,
+            12.7
+          ],
+          "readMs": [
+            65.8,
+            124.2
+          ],
+          "render": [
+            35.3,
+            79
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2159,
+            2159
+          ],
+          "draw": [
+            328,
+            351
+          ],
+          "tri": [
+            669148,
+            711737
+          ]
+        },
+        {
+          "label": "open-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 144,
+          "active": 7784,
+          "fallback": "shape-change:setShape",
+          "epoch": null,
+          "raf": [
+            716.6,
+            2099.9
+          ],
+          "frame": [
+            363.2,
+            509.7
+          ],
+          "sim": [
+            337.1,
+            449
+          ],
+          "rapier": [
+            303.3,
+            415.9
+          ],
+          "solver": [
+            208,
+            290.9
+          ],
+          "refresh": [
+            96,
+            139
+          ],
+          "readMs": [
+            12.9,
+            28.3
+          ],
+          "render": [
+            24.5,
+            47.6
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            161,
+            161
+          ],
+          "draw": [
+            340,
+            340
+          ],
+          "tri": [
+            702657,
+            702729
+          ]
+        },
+        {
+          "label": "closed-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 144,
+          "active": 7784,
+          "fallback": "shape-change:setShape",
+          "epoch": null,
+          "raf": [
+            766.6,
+            1866.6
+          ],
+          "frame": [
+            468.9,
+            741.2
+          ],
+          "sim": [
+            438.5,
+            670.5
+          ],
+          "rapier": [
+            356.2,
+            538
+          ],
+          "solver": [
+            221,
+            343.8
+          ],
+          "refresh": [
+            108.9,
+            208.4
+          ],
+          "readMs": [
+            52.5,
+            86
+          ],
+          "render": [
+            23,
+            40.4
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2093,
+            2093
+          ],
+          "draw": [
+            331,
+            331
+          ],
+          "tri": [
+            702441,
+            702513
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 54,
+      "chromium": "158.0.8127.0",
+      "steps": 1686,
+      "arrivalMetres": 16.886921,
+      "firstOpen": 7784,
+      "final": 7784,
+      "epochs": null,
+      "finalRefreshes": 1257,
+      "phases": [
+        {
+          "label": "idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 3,
+          "active": 106,
+          "fallback": "",
+          "epoch": null,
+          "raf": [
+            1099.9,
+            1483.3
+          ],
+          "frame": [
+            252.8,
+            508.7
+          ],
+          "sim": [
+            207.5,
+            463.2
+          ],
+          "rapier": [
+            93.4,
+            153.4
+          ],
+          "solver": [
+            86.5,
+            138
+          ],
+          "refresh": [
+            0,
+            10.7
+          ],
+          "readMs": [
+            42.2,
+            139.7
+          ],
+          "render": [
+            21.6,
+            43.5
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2267,
+            2267
+          ],
+          "draw": [
+            330,
+            330
+          ],
+          "tri": [
+            705173,
+            705209
+          ]
+        },
+        {
+          "label": "turn",
+          "n": 24,
+          "span": 26,
+          "steps": 144,
+          "nativeUpdates": 2,
+          "active": 106,
+          "fallback": "",
+          "epoch": null,
+          "raf": [
+            966.6,
+            1483.2
+          ],
+          "frame": [
+            296.4,
+            569.4
+          ],
+          "sim": [
+            236.9,
+            361.4
+          ],
+          "rapier": [
+            105.5,
+            152.9
+          ],
+          "solver": [
+            92.3,
+            133.5
+          ],
+          "refresh": [
+            0,
+            9.4
+          ],
+          "readMs": [
+            53.2,
+            82.5
+          ],
+          "render": [
+            26.9,
+            65.2
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2267,
+            2267
+          ],
+          "draw": [
+            328,
+            351
+          ],
+          "tri": [
+            669148,
+            711809
+          ]
+        },
+        {
+          "label": "open-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 144,
+          "active": 7784,
+          "fallback": "shape-change:setShape",
+          "epoch": null,
+          "raf": [
+            1016.6,
+            1916.5
+          ],
+          "frame": [
+            358.7,
+            740.2
+          ],
+          "sim": [
+            325.2,
+            658.7
+          ],
+          "rapier": [
+            293.3,
+            601
+          ],
+          "solver": [
+            192.1,
+            452.7
+          ],
+          "refresh": [
+            102,
+            148.5
+          ],
+          "readMs": [
+            15.1,
+            29.6
+          ],
+          "render": [
+            21.3,
+            79.3
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            161,
+            161
+          ],
+          "draw": [
+            340,
+            340
+          ],
+          "tri": [
+            702621,
+            702729
+          ]
+        },
+        {
+          "label": "closed-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 144,
+          "active": 7784,
+          "fallback": "shape-change:setShape",
+          "epoch": null,
+          "raf": [
+            983.3,
+            2166.7
+          ],
+          "frame": [
+            403.7,
+            907
+          ],
+          "sim": [
+            366.1,
+            814.1
+          ],
+          "rapier": [
+            302.5,
+            656.3
+          ],
+          "solver": [
+            213.7,
+            432.4
+          ],
+          "refresh": [
+            88.2,
+            201.1
+          ],
+          "readMs": [
+            44.6,
+            106.5
+          ],
+          "render": [
+            23.8,
+            43.9
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2093,
+            2093
+          ],
+          "draw": [
+            331,
+            331
+          ],
+          "tri": [
+            702441,
+            702477
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 55,
+      "chromium": "158.0.8127.0",
+      "steps": 1674,
+      "arrivalMetres": 16.886921,
+      "firstOpen": 106,
+      "final": 106,
+      "epochs": 4,
+      "finalRefreshes": 746,
+      "phases": [
+        {
+          "label": "idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 3,
+          "active": 106,
+          "fallback": "",
+          "epoch": 0,
+          "raf": [
+            916.6,
+            2083.2
+          ],
+          "frame": [
+            344.2,
+            562.5
+          ],
+          "sim": [
+            279.8,
+            511.5
+          ],
+          "rapier": [
+            109.6,
+            206.2
+          ],
+          "solver": [
+            98.4,
+            178.2
+          ],
+          "refresh": [
+            0,
+            14.6
+          ],
+          "readMs": [
+            63.3,
+            116.5
+          ],
+          "render": [
+            37.6,
+            113.2
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2267,
+            2267
+          ],
+          "draw": [
+            330,
+            330
+          ],
+          "tri": [
+            705173,
+            705209
+          ]
+        },
+        {
+          "label": "turn",
+          "n": 24,
+          "span": 26,
+          "steps": 144,
+          "nativeUpdates": 2,
+          "active": 106,
+          "fallback": "",
+          "epoch": 0,
+          "raf": [
+            1066.6,
+            2216.6
+          ],
+          "frame": [
+            350.7,
+            574.9
+          ],
+          "sim": [
+            284.4,
+            480.9
+          ],
+          "rapier": [
+            119.9,
+            238.6
+          ],
+          "solver": [
+            99.2,
+            213.6
+          ],
+          "refresh": [
+            0,
+            20.3
+          ],
+          "readMs": [
+            56.7,
+            131.9
+          ],
+          "render": [
+            30.5,
+            98.5
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2267,
+            2267
+          ],
+          "draw": [
+            328,
+            351
+          ],
+          "tri": [
+            669148,
+            711809
+          ]
+        },
+        {
+          "label": "open-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 2,
+          "active": 106,
+          "fallback": "",
+          "epoch": 1,
+          "raf": [
+            1233.3,
+            3616.5
+          ],
+          "frame": [
+            358.3,
+            558.5
+          ],
+          "sim": [
+            303.5,
+            471.3
+          ],
+          "rapier": [
+            160.7,
+            245.1
+          ],
+          "solver": [
+            138.9,
+            202.9
+          ],
+          "refresh": [
+            0,
+            26.6
+          ],
+          "readMs": [
+            20.2,
+            52.8
+          ],
+          "render": [
+            40.7,
+            66.2
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            341,
+            341
+          ],
+          "draw": [
+            340,
+            340
+          ],
+          "tri": [
+            702621,
+            702729
+          ]
+        },
+        {
+          "label": "closed-idle",
+          "n": 24,
+          "span": 24,
+          "steps": 144,
+          "nativeUpdates": 3,
+          "active": 106,
+          "fallback": "",
+          "epoch": 2,
+          "raf": [
+            1150,
+            3349.9
+          ],
+          "frame": [
+            262.9,
+            481.6
+          ],
+          "sim": [
+            225.4,
+            416.5
+          ],
+          "rapier": [
+            96.6,
+            187.6
+          ],
+          "solver": [
+            79.6,
+            161.8
+          ],
+          "refresh": [
+            0,
+            10.9
+          ],
+          "readMs": [
+            56.1,
+            94.7
+          ],
+          "render": [
+            24.6,
+            50.8
+          ],
+          "fixed": [
+            6,
+            6
+          ],
+          "reads": [
+            2273,
+            2273
+          ],
+          "draw": [
+            331,
+            331
+          ],
+          "tri": [
+            702441,
+            702477
+          ]
+        }
+      ]
+    }
+  ],
+  "workload": [
+    {
+      "label": "idle",
+      "reads": [
+        51816,
+        54408,
+        54408
+      ],
+      "draw": [
+        [
+          330,
+          330
+        ],
+        [
+          330,
+          330
+        ],
+        [
+          330,
+          330
+        ]
+      ],
+      "delta53to54": {
+        "draw": 1,
+        "tri": 2664,
+        "camera": 0
+      },
+      "delta54to55": {
+        "draw": 0,
+        "tri": 0,
+        "camera": 0
+      }
+    },
+    {
+      "label": "turn",
+      "reads": [
+        51816,
+        54408,
+        54408
+      ],
+      "draw": [
+        [
+          328,
+          351
+        ],
+        [
+          328,
+          351
+        ],
+        [
+          328,
+          351
+        ]
+      ],
+      "delta53to54": {
+        "draw": 0,
+        "tri": 72,
+        "camera": 0
+      },
+      "delta54to55": {
+        "draw": 0,
+        "tri": 36,
+        "camera": 0
+      }
+    },
+    {
+      "label": "open-idle",
+      "reads": [
+        3867,
+        3864,
+        8184
+      ],
+      "draw": [
+        [
+          340,
+          340
+        ],
+        [
+          340,
+          340
+        ],
+        [
+          340,
+          340
+        ]
+      ],
+      "delta53to54": {
+        "draw": 0,
+        "tri": 72,
+        "camera": 0
+      },
+      "delta54to55": {
+        "draw": 0,
+        "tri": 36,
+        "camera": 0
+      }
+    },
+    {
+      "label": "closed-idle",
+      "reads": [
+        50232,
+        50232,
+        54552
+      ],
+      "draw": [
+        [
+          331,
+          331
+        ],
+        [
+          331,
+          331
+        ],
+        [
+          331,
+          331
+        ]
+      ],
+      "delta53to54": {
+        "draw": 0,
+        "tri": 72,
+        "camera": 0
+      },
+      "delta54to55": {
+        "draw": 0,
+        "tri": 72,
+        "camera": 0
+      }
+    }
+  ],
+  "openAndClosedWindows": [
+    {
+      "steps": 288,
+      "updates": 288
+    },
+    {
+      "steps": 288,
+      "updates": 288
+    },
+    {
+      "steps": 288,
+      "updates": 5
+    }
+  ],
+  "native": [
+    {
+      "version": "53",
+      "rows": [
+        [
+          "revisit-rest",
+          434,
+          7622,
+          258,
+          ""
+        ],
+        [
+          "arrived",
+          1126,
+          7622,
+          941,
+          ""
+        ],
+        [
+          "ramp-open",
+          1129,
+          7784,
+          946,
+          "shape-change:setShape"
+        ],
+        [
+          "walked-out",
+          1754,
+          7784,
+          1581,
+          "shape-change:setShape"
+        ],
+        [
+          "fresh-attack-and-copy",
+          1818,
+          7784,
+          1645,
+          "shape-change:setShape"
+        ]
+      ]
+    },
+    {
+      "version": "54",
+      "rows": [
+        [
+          "revisit-rest",
+          434,
+          203,
+          467,
+          ""
+        ],
+        [
+          "arrived",
+          1126,
+          203,
+          1150,
+          ""
+        ],
+        [
+          "ramp-open",
+          1129,
+          7784,
+          1155,
+          "shape-change:setShape"
+        ],
+        [
+          "walked-out",
+          1754,
+          7784,
+          1790,
+          "shape-change:setShape"
+        ],
+        [
+          "fresh-attack-and-copy",
+          1818,
+          7784,
+          1854,
+          "shape-change:setShape"
+        ]
+      ]
+    },
+    {
+      "version": "55",
+      "rows": [
+        [
+          "revisit-rest",
+          434,
+          203,
+          54,
+          ""
+        ],
+        [
+          "arrived",
+          1126,
+          203,
+          737,
+          ""
+        ],
+        [
+          "ramp-open",
+          1129,
+          203,
+          738,
+          ""
+        ],
+        [
+          "walked-out",
+          1754,
+          203,
+          1205,
+          ""
+        ],
+        [
+          "fresh-attack-and-copy",
+          1818,
+          203,
+          1270,
+          ""
+        ]
+      ]
+    }
+  ],
+  "hostMemory": [
+    {
+      "version": "clean",
+      "rssMiB": [
+        [
+          "world-restored",
+          949.5
+        ],
+        [
+          "arrived",
+          973.5
+        ],
+        [
+          "fresh-attack-and-copy",
+          1011
+        ]
+      ]
+    },
+    {
+      "version": "53",
+      "rssMiB": [
+        [
+          "world-restored",
+          736.2
+        ],
+        [
+          "arrived",
+          1181
+        ],
+        [
+          "fresh-attack-and-copy",
+          1182
+        ]
+      ]
+    },
+    {
+      "version": "54",
+      "rssMiB": [
+        [
+          "world-restored",
+          734.8
+        ],
+        [
+          "arrived",
+          1210.7
+        ],
+        [
+          "fresh-attack-and-copy",
+          1214.2
+        ]
+      ]
+    },
+    {
+      "version": "55",
+      "rssMiB": [
+        [
+          "world-restored",
+          749.9
+        ],
+        [
+          "arrived",
+          1199.3
+        ],
+        [
+          "fresh-attack-and-copy",
+          1202.8
+        ]
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "version": "clean",
+      "arrival": {
+        "label": "arrived",
+        "tick": 714,
+        "count": 692,
+        "rss": 1020809216,
+        "heapUsed": 239826984,
+        "external": 460967393,
+        "arrayBuffers": 57941203,
+        "sim": [
+          48.5619,
+          112.138
+        ],
+        "solver": [
+          15.0735,
+          33.7472
+        ],
+        "refresh": [
+          8.6002,
+          21.6195
+        ],
+        "rebuilds": 692
+      }
+    },
+    {
+      "version": "53",
+      "arrival": {
+        "label": "arrived",
+        "tick": 1126,
+        "count": 692,
+        "rss": 1238335488,
+        "heapUsed": 464132872,
+        "external": 208956327,
+        "arrayBuffers": 60171801,
+        "sim": [
+          82.7769,
+          143.2204
+        ],
+        "solver": [
+          27.0769,
+          50.5231
+        ],
+        "refresh": [
+          14.295,
+          29.4076
+        ],
+        "rebuilds": 683
+      }
+    },
+    {
+      "version": "54",
+      "arrival": {
+        "label": "arrived",
+        "tick": 1126,
+        "count": 692,
+        "rss": 1269551104,
+        "heapUsed": 337625712,
+        "external": 208956327,
+        "arrayBuffers": 60171801,
+        "sim": [
+          51.0224,
+          92.7736
+        ],
+        "solver": [
+          9.1,
+          22.5152
+        ],
+        "refresh": [
+          9.9008,
+          22.576
+        ],
+        "rebuilds": 683
+      }
+    },
+    {
+      "version": "55",
+      "arrival": {
+        "label": "arrived",
+        "tick": 1126,
+        "count": 692,
+        "rss": 1257512960,
+        "heapUsed": 663996424,
+        "external": 208956327,
+        "arrayBuffers": 60171801,
+        "sim": [
+          63.838,
+          125.6046
+        ],
+        "solver": [
+          12.2958,
+          25.1019
+        ],
+        "refresh": [
+          13.0771,
+          26.356
+        ],
+        "rebuilds": 683
+      }
+    }
+  ],
+  "round": [
+    {
+      "command": "park",
+      "steps": 632,
+      "movingSteps": 630,
+      "metres": 16.886918,
+      "maxStep": 0.036667,
+      "peak": 2.2,
+      "atRest": true,
+      "unchangedOtherTrain": true
+    },
+    {
+      "command": "call",
+      "steps": 632,
+      "movingSteps": 630,
+      "metres": 16.886918,
+      "maxStep": 0.036667,
+      "peak": 2.2,
+      "atRest": true,
+      "unchangedOtherTrain": true
+    }
+  ],
+  "unpatched": {
+    "trigger": {
+      "tick": 1475,
+      "action": "lunge",
+      "reason": "out-of-domain-or-motion",
+      "role": "player",
+      "player": true,
+      "radiusM": 76.18142249777975,
+      "cellM": 6,
+      "span": [
+        26,
+        26,
+        26
+      ],
+      "cells": 17576,
+      "valid": true,
+      "inside": true,
+      "maxCells": 8192,
+      "maxMotions": 2048,
+      "motions": 0,
+      "rejectedCells": true
+    },
+    "state": "HOLD",
+    "tick": 1504,
+    "contacts": [
+      "lunge"
+    ],
+    "reason": "passenger accepted foot commands"
+  },
+  "slope": {
+    "updates": [
+      670,
+      131
+    ],
+    "steps": 668,
+    "metres": 44.8156,
+    "rise": 16.2999,
+    "trajectory": "e429a844367f95b7d89f394deacf8a1e6d713bbf33e7984ff18aa36795da3292",
+    "maxStep": 0.0772,
+    "maxDrop": 0.005573,
+    "strictGround": "HOLD",
+    "offGround": [
+      {
+        "tick": 599,
+        "xyz": [
+          -106.00647,
+          -9.70357,
+          -120.10195
+        ],
+        "action": "start",
+        "air": true,
+        "drop": -0.02845478057861328,
+        "recovered": 601
+      },
+      {
+        "tick": 600,
+        "xyz": [
+          -106.00647,
+          -9.68233,
+          -120.03384
+        ],
+        "action": "start",
+        "air": true,
+        "drop": -0.02124309539794922,
+        "recovered": 601
+      }
+    ],
+    "air": 2,
+    "wet": 0,
+    "hp": 100,
+    "baseline": {
+      "tick": 130,
+      "xyz": [
+        -106.00624,
+        -23.05518,
+        -149.59067
+      ],
+      "layer": "L-2",
+      "enabled": 52211,
+      "fallback": "character-near-before-controller"
+    },
+    "candidateRange": [
+      278,
+      344
+    ],
+    "candidateFinish": {
+      "tick": 690,
+      "xyz": [
+        -106.00647,
+        -9.6879,
+        -114.84398
+      ],
+      "layer": "L-1",
+      "enabled": 344,
+      "fallback": "",
+      "indexes": 135,
+      "wakes": 238,
+      "retired": 0
+    },
+    "near": [
+      0.01696,
+      0.01693,
+      0.03335
+    ]
+  },
+  "indexDetail": [
+    {
+      "calls": {
+        "yard-occupancy/other": 1,
+        "other/mine": 289,
+        "yard-occupancy/mine": 345
+      },
+      "label": "arrived",
+      "steps": 692,
+      "deferred": 644,
+      "postSolve": 48,
+      "demand": 635,
+      "direct": 0,
+      "total": 683,
+      "reasons": {
+        "intersectionWithShape": 635,
+        "wide": 48
+      }
+    },
+    {
+      "calls": {
+        "other/player": 143,
+        "other/mine": 126,
+        "yard-occupancy/mine": 349
+      },
+      "label": "stored",
+      "steps": 632,
+      "deferred": 632,
+      "postSolve": 0,
+      "demand": 631,
+      "direct": 0,
+      "total": 631,
+      "reasons": {
+        "intersectionWithShape": 618,
+        "castRay": 3,
+        "castShape": 10
+      }
+    },
+    {
+      "calls": {
+        "other/player": 93,
+        "other/mine": 170,
+        "yard-occupancy/mine": 345
+      },
+      "label": "recalled",
+      "steps": 632,
+      "deferred": 632,
+      "postSolve": 0,
+      "demand": 631,
+      "direct": 0,
+      "total": 631,
+      "reasons": {
+        "intersectionWithShape": 608,
+        "castRay": 3,
+        "castShape": 20
+      }
+    },
+    {
+      "calls": {},
+      "label": "held-2",
+      "steps": 115,
+      "deferred": 114,
+      "postSolve": 1,
+      "demand": 0,
+      "direct": 1,
+      "total": 2,
+      "reasons": {
+        "periodic": 1
+      }
+    },
+    {
+      "calls": {
+        "other/player": 114,
+        "yard-fixture/player": 1
+      },
+      "label": "restored-2",
+      "steps": 115,
+      "deferred": 115,
+      "postSolve": 0,
+      "demand": 115,
+      "direct": 1,
+      "total": 116,
+      "reasons": {
+        "intersectionWithShape": 115
+      }
+    },
+    {
+      "calls": {},
+      "label": "held-3",
+      "steps": 115,
+      "deferred": 114,
+      "postSolve": 1,
+      "demand": 0,
+      "direct": 1,
+      "total": 2,
+      "reasons": {
+        "periodic": 1
+      }
+    },
+    {
+      "calls": {
+        "other/player": 114,
+        "yard-fixture/player": 1
+      },
+      "label": "restored-3",
+      "steps": 115,
+      "deferred": 115,
+      "postSolve": 0,
+      "demand": 115,
+      "direct": 1,
+      "total": 116,
+      "reasons": {
+        "intersectionWithShape": 115
+      }
+    }
+  ],
+  "traceCounts": [
+    {
+      "mode": 53,
+      "rows": [
+        {
+          "services": 0,
+          "forecast": 1728,
+          "label": "idle",
+          "steps": 144,
+          "total": 50184,
+          "tagged": 1728,
+          "perStep": 12,
+          "other": 48456,
+          "updates": 24
+        },
+        {
+          "services": 0,
+          "forecast": 0,
+          "label": "open",
+          "steps": 144,
+          "total": 2232,
+          "tagged": 0,
+          "perStep": 0,
+          "other": 2232,
+          "updates": 144
+        },
+        {
+          "services": 0,
+          "forecast": 0,
+          "label": "closed",
+          "steps": 144,
+          "total": 48600,
+          "tagged": 0,
+          "perStep": 0,
+          "other": 48600,
+          "updates": 144
+        }
+      ]
+    },
+    {
+      "mode": 54,
+      "rows": [
+        {
+          "services": 2592,
+          "forecast": 1728,
+          "label": "idle",
+          "steps": 144,
+          "total": 52776,
+          "tagged": 4320,
+          "perStep": 30,
+          "other": 48456,
+          "updates": 24
+        },
+        {
+          "services": 0,
+          "forecast": 0,
+          "label": "open",
+          "steps": 144,
+          "total": 2232,
+          "tagged": 0,
+          "perStep": 0,
+          "other": 2232,
+          "updates": 144
+        },
+        {
+          "services": 0,
+          "forecast": 0,
+          "label": "closed",
+          "steps": 144,
+          "total": 48600,
+          "tagged": 0,
+          "perStep": 0,
+          "other": 48600,
+          "updates": 144
+        }
+      ]
+    },
+    {
+      "mode": 55,
+      "rows": [
+        {
+          "services": 2592,
+          "forecast": 1728,
+          "label": "idle",
+          "steps": 144,
+          "total": 52776,
+          "tagged": 4320,
+          "perStep": 30,
+          "other": 48456,
+          "updates": 24
+        },
+        {
+          "services": 2592,
+          "forecast": 1728,
+          "label": "open",
+          "steps": 144,
+          "total": 6552,
+          "tagged": 4320,
+          "perStep": 30,
+          "other": 2232,
+          "updates": 2
+        },
+        {
+          "services": 2592,
+          "forecast": 1728,
+          "label": "closed",
+          "steps": 144,
+          "total": 52920,
+          "tagged": 4320,
+          "perStep": 30,
+          "other": 48600,
+          "updates": 2
+        }
+      ]
+    }
+  ],
+  "safety": {
+    "latchedFaults": 52,
+    "queries": 34,
+    "walk": {
+      "grounded": 40,
+      "steps": 40,
+      "travel": 1.7115455184735686,
+      "dy": -0.03238760575186461
+    },
+    "routeDrive": [
+      19865,
+      1028.6376506298448,
+      0,
+      "BRAKE",
+      null
+    ],
+    "reverseProbes": {
+      "wheel": 54328,
+      "sweep": 13582,
+      "overlap": 13582,
+      "failures": []
+    },
+    "routeSteps": 34672,
+    "routeQueries": 1391038,
+    "routeBuilds": [
+      996,
+      580
+    ],
+    "strictCoverage": {
+      "sweeps": 340,
+      "examined": 2646560,
+      "required": 99942,
+      "missing": 0
+    },
+    "coldBefore": 170,
+    "preheated": 208,
+    "after": 2,
+    "dirtyRefresh": 1
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "state": "HOLD_YARD_ENTRY_FOR_SLOPE",
+  "scope": "No slope traversal from the station entry. Three isolated setup attempts retained. The field lane is separate.",
+  "review": [
+    {
+      "case": 1,
+      "state": "HOLD",
+      "steps": 0,
+      "main": "f2032c22591f6094dd0841a0ced419dd0d0d1b5ea483b3fe48c0ecd2c4332d74",
+      "test": "c69fc43e2c807f92bc46cd83b47e1cb4564fa4ff416a711d270f8855c4bbe4b0",
+      "synthetic": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+      "reached": [
+        "mounted"
+      ],
+      "firstStop": "unrelated yard position rejected by save confirmation",
+      "error": "存档保护 · 落脚点与旧进度不一致，未改写原进度"
+    },
+    {
+      "case": 2,
+      "state": "HOLD",
+      "steps": 0,
+      "main": "f2032c22591f6094dd0841a0ced419dd0d0d1b5ea483b3fe48c0ecd2c4332d74",
+      "test": "66ceefcb206a73035a73613b9aa0bfa79f7b8cc63023d5c3741d6d0c75f83715",
+      "synthetic": "d5c8c603f0a274cdf1c1ae540eeb5a09bb0371c6a9b6052a2bbba93a1faa6e77",
+      "reached": [
+        "mounted"
+      ],
+      "firstStop": "depth layer id rejected in place of the stable tunnel id",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'windstars.base.network.dry-descent'\n- 'windstars.base.abyss'\n                  ^"
+    },
+    {
+      "case": 3,
+      "state": "HOLD",
+      "steps": 22,
+      "main": "f2032c22591f6094dd0841a0ced419dd0d0d1b5ea483b3fe48c0ecd2c4332d74",
+      "test": "aa68f31f6d46565debea49124d00d9e8c5ecd9f8268be7fa052d798e2dccc8b8",
+      "synthetic": "7fbc2d1f8e0437cf8d3f67b48d4685280386ebdb68c3e41645c1577506d6bcf2",
+      "reached": [
+        "mounted",
+        "world-restored"
+      ],
+      "firstStop": "restored tunnel position cannot authorize yard boarding",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(status().grounded && phys.grounded && !game.air)"
+    }
+  ]
+}
