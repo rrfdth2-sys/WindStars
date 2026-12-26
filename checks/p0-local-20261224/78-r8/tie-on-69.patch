@@ -1,0 +1,48 @@
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -34,4 +34,8 @@
+  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
++ function visual78(id:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec,localVisual?:T.Group){
++   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   return mesh;
++ }
+  function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
+-   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   const mesh=visual78(id,color,p,q,size,localVisual);
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+@@ -107,8 +111,33 @@
+  // track callback only registers its native collider and opaque box mesh.
+- // Keep native placement byte-for-byte; spatial instance batches are a
++ // Keep the original visual ordering. Spatial instance batches are a
+  // private visual-only experiment with a strict original-mesh fallback.
+  const staticTrack=import.meta.env.VITE_WS_PRIVATE_YARD_TRACK_REGIONS==="1"&&externalTerrain&&closedOriginalShaftReceiverTrial?[] as T.Mesh[]:null;
++ // The fixed track writer emits one plate then two small inserts in its frame.
++ // Only consume a pair while its original solid remains present. A missing,
++ // shifted, rotated, resized or unfamiliar member keeps its own collider.
++ const trim78=import.meta.env.VITE_WS_PRIVATE_P0_TIE_78==="1"&&!!staticTrack;
++ let plate78:{p:RailPart;c:R.Collider;left:number}|undefined;
++ function covered78(p:RailPart){
++    const holder=plate78;
++    if(!holder||holder.left<=0||p.kind!=="tie"||p.id!==holder.p.id||
++       p.rotation!==holder.p.rotation||p.size[0]!==.036||p.size[1]!==.026||p.size[2]!==.036)return false;
++    const c=holder.c,q=p.rotation;
++    if(!c.isValid()||world.getCollider(c.handle)!==c||!c.isEnabled()||c.isSensor()||c.parent()||
++       c.shapeType()!==R.ShapeType.Cuboid||physical.get(c.handle)?.group!=="tie"||
++       !(Math.abs(q.lengthSq()-1)<1e-6&&p.position.length()<1024))return false;
++    const t=c.translation(),h=c.halfExtents();
++    const d=p.position.clone().sub(new V(t.x,t.y,t.z)).applyQuaternion(q.clone().invert());
++    // Reserve 0.5 mm on all sides, including float32 placement error.
++    return Math.abs(d.x)+.0185<h.x&&Math.abs(d.y)+.0135<h.y&&Math.abs(d.z)+.0185<h.z;
++ }
+  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
++    if(trim78&&staticTrack&&plate78&&covered78(p)){
++      --plate78.left;
++      staticTrack.push(visual78(p.id,p.color,p.position,p.rotation,p.size));
++      return;
++    }
+     const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
+     staticTrack?.push(placed.mesh);
++    plate78=trim78&&p.kind==="tie"&&p.size[0]===.17&&p.size[1]===.028&&p.size[2]===.22
++      ?{p,c:placed.c,left:2}:undefined;
+  },group);
