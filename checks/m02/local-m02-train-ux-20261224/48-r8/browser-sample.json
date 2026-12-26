@@ -1,0 +1,2373 @@
+{
+  "mode": "sample",
+  "status": "PASS_R8_P55_WEB_SAMPLE",
+  "events": [
+    {
+      "kind": "world-ready",
+      "owners": {
+        "active": 106,
+        "pins": [
+          true,
+          true
+        ],
+        "total": 7784,
+        "fallback": "",
+        "steps": 10,
+        "controllers": 10,
+        "retirement": true,
+        "vehicles": 5,
+        "lifts": 2,
+        "ownerIds": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "authority": "native-services-only",
+        "legacy": false,
+        "bones": 65,
+        "clips": 28,
+        "rendered": true
+      },
+      "station": [
+        -62.4743463247186,
+        31.23189663921701,
+        -200.97354556593015
+      ],
+      "away": 13.103153281094768,
+      "position": [
+        -49.52123260498047,
+        24.92056526184082,
+        -198.99630737304688
+      ],
+      "hidden": true,
+      "sw": {
+        "controlled": false,
+        "registered": 0
+      },
+      "forge": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "cap": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "closedPort": "m02.ridge-link.run.end",
+      "stock": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "mine": "m02.ridge-tide.exchange.car.mine",
+      "coach": "m02.ridge-tide.exchange.car.passenger"
+    },
+    {
+      "kind": "candidate-initial",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "b5f35068ea2ffc5f650365cd4b7623d2ae6ce2407409ec91aa317bedf629e04e"
+    },
+    {
+      "kind": "outside-ramp",
+      "p": [
+        -57.47943115234375,
+        29.906687393188477,
+        -202.14105224609375
+      ],
+      "deck": false,
+      "disabled": true,
+      "steps": 652
+    },
+    {
+      "kind": "original-deck",
+      "p": [
+        -61.72021484375,
+        31.243828430175782,
+        -202.8600311279297
+      ],
+      "stock": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "passenger": {
+        "name": "passenger",
+        "rect": {
+          "x": 333,
+          "y": 368,
+          "width": 120,
+          "height": 46
+        },
+        "points": [
+          [
+            393,
+            391
+          ],
+          [
+            337,
+            391
+          ],
+          [
+            449,
+            391
+          ],
+          [
+            393,
+            372
+          ],
+          [
+            393,
+            410
+          ]
+        ]
+      },
+      "miner": {
+        "name": "call",
+        "rect": {
+          "x": 742.40625,
+          "y": 58,
+          "width": 46,
+          "height": 46
+        },
+        "points": [
+          [
+            765.40625,
+            81
+          ],
+          [
+            746.40625,
+            81
+          ],
+          [
+            784.40625,
+            81
+          ],
+          [
+            765.40625,
+            62
+          ],
+          [
+            765.40625,
+            100
+          ]
+        ]
+      },
+      "offset": [
+        0.051450454702493806,
+        -0.027406501229074964
+      ],
+      "steps": 1114
+    },
+    {
+      "kind": "empty-approach",
+      "s": 0.01182523311730383,
+      "phase": "calling",
+      "id": "m02.ridge-tide.exchange.car.passenger",
+      "steps": 1162,
+      "handles": 5
+    },
+    {
+      "kind": "docked",
+      "phase": "docked",
+      "tick": 1834,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -61.72021484375,
+        31.243992462158204,
+        -202.8600311279297
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "queued": 0,
+      "action": "start",
+      "active": 106,
+      "fallback": "",
+      "steps": 1834,
+      "text": "客车停稳 · 开门后步行上车",
+      "buttons": [
+        [
+          "deploy",
+          false,
+          "开门放踏板"
+        ]
+      ]
+    },
+    {
+      "kind": "step-down",
+      "owners": {
+        "active": 7784,
+        "pins": [
+          true,
+          true
+        ],
+        "total": 7784,
+        "fallback": "dock55-owner",
+        "steps": 1864,
+        "controllers": 1858,
+        "retirement": true,
+        "vehicles": 5,
+        "lifts": 2,
+        "ownerIds": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "authority": "native-services-only",
+        "legacy": false,
+        "bones": 65,
+        "clips": 28,
+        "rendered": true
+      },
+      "phase": "docked",
+      "tick": 1864,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -61.72021484375,
+        31.243828430175782,
+        -202.8600311279297
+      ],
+      "coachFloor": false,
+      "blocked": 0,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 1864,
+      "text": "↑ 轻推摇杆 · 沿踏板走进过道",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ],
+      "edge": [
+        -62.977770945145366,
+        31.23189663921701,
+        -203.28805872662716
+      ],
+      "sill": [
+        -63.46317954863245,
+        31.231896639217013,
+        -203.4745486396539
+      ],
+      "stand": [
+        -64.09456112366604,
+        31.24689663921701,
+        -204.28488932807807
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "boarding",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "retract",
+          [
+            242,
+            377,
+            390.5,
+            421
+          ]
+        ],
+        [
+          "sit",
+          [
+            395.5,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "walked-in",
+      "phase": "docked",
+      "tick": 2158,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.23612976074219,
+        31.24399627685547,
+        -203.82699584960938
+      ],
+      "coachFloor": true,
+      "blocked": 0,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2158,
+      "text": "→ 轻推摇杆 · 走到后排窗座旁",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "retract-blocked",
+      "phase": "docked",
+      "tick": 2194,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.23612976074219,
+        31.24399627685547,
+        -203.82699584960938
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2194,
+      "text": "→ 轻推摇杆 · 走到后排窗座旁",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "at-window",
+      "phase": "docked",
+      "tick": 2320,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 0,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.06173706054688,
+        31.24399627685547,
+        -204.28103637695312
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2320,
+      "text": "窗座就在身旁 · 可落座",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          false,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "seated",
+      "phase": "docked",
+      "tick": 2380,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "queued": 0,
+      "action": "idle",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2380,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "panel-layout",
+      "where": "seated",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "stand",
+          [
+            242,
+            377,
+            339.328125,
+            421
+          ]
+        ],
+        [
+          "depart",
+          [
+            344.328125,
+            377,
+            441.671875,
+            421
+          ]
+        ],
+        [
+          "vista",
+          [
+            446.671875,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "screen",
+      "name": "window",
+      "sha256": "76bab96a8c5e241ffb80b1194491fb52f77540b88e58d0e131a50cac6ae683f4",
+      "pixels": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "command-guard",
+      "phase": "docked",
+      "tick": 2452,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "queued": 0,
+      "action": "idle",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2452,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ],
+      "codes": [
+        "KeyE",
+        "KeyQ",
+        "KeyZ",
+        "KeyR",
+        "Space",
+        "KeyX"
+      ]
+    },
+    {
+      "kind": "seated-copy",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "2508f74cf3d8de8a3426f4e146c9eea648c6188691246f049efcb6345d847382"
+    },
+    {
+      "kind": "outside-view",
+      "phase": "docked",
+      "tick": 2476,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "queued": 0,
+      "action": "idle",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2476,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "返回车内"
+        ]
+      ]
+    },
+    {
+      "kind": "inside-again",
+      "phase": "docked",
+      "tick": 2506,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -63.49554755437433,
+        31.28389663921701,
+        -204.61716617576886
+      ],
+      "coachFloor": false,
+      "blocked": 1,
+      "queued": 0,
+      "action": "idle",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2506,
+      "text": "已落座 · 拖动环顾，仅在银岭下车",
+      "buttons": [
+        [
+          "stand",
+          false,
+          "起身"
+        ],
+        [
+          "depart",
+          false,
+          "驶往东端"
+        ],
+        [
+          "vista",
+          false,
+          "观景模式"
+        ]
+      ]
+    },
+    {
+      "kind": "up",
+      "phase": "docked",
+      "tick": 2560,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.09455871582031,
+        31.243984832763672,
+        -204.28489685058594
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "queued": 0,
+      "action": "idle",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2560,
+      "text": "← 轻推摇杆 · 对准回站踏板",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          false,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "stand-40",
+      "from": 2556,
+      "to": 2596,
+      "movedM": 0.000007898471100562243,
+      "maxM": 0.000007898471100562243,
+      "actions": [
+        "idle"
+      ],
+      "maxQueue": 0,
+      "seatedQueue": 0
+    },
+    {
+      "kind": "lined-up-to-leave",
+      "phase": "docked",
+      "tick": 2728,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.30201721191406,
+        31.24399627685547,
+        -203.73809814453125
+      ],
+      "coachFloor": true,
+      "blocked": 1,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 2728,
+      "text": "↓ 轻推摇杆 · 沿踏板走回站台",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "plate-rejected",
+      "phase": "docked",
+      "tick": 3040,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -62.865692138671875,
+        31.24399627685547,
+        -203.18603515625
+      ],
+      "coachFloor": false,
+      "blocked": 2,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 3040,
+      "text": "已回站台 · 可收起踏板",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ],
+      "offsetM": 0.1412122763405952
+    },
+    {
+      "kind": "dry-platform",
+      "phase": "docked",
+      "tick": 3214,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": false,
+      "door": false,
+      "player": [
+        -62.07609558105469,
+        31.243927612304688,
+        -202.88211059570312
+      ],
+      "coachFloor": false,
+      "blocked": 2,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 3214,
+      "text": "客车停稳 · 开门后步行上车",
+      "buttons": [
+        [
+          "deploy",
+          false,
+          "开门放踏板"
+        ]
+      ],
+      "offsetM": 0.987281174829524
+    },
+    {
+      "kind": "panel-layout",
+      "where": "off",
+      "panel": [
+        233,
+        330.40625,
+        553,
+        428
+      ],
+      "labels": [
+        [
+          242,
+          337.40625,
+          303.203125,
+          354.203125
+        ],
+        [
+          482.796875,
+          337.40625,
+          544,
+          354.203125
+        ]
+      ],
+      "titles": [
+        "银岭换乘站",
+        "东侧观景车"
+      ],
+      "description": [
+        242,
+        356.203125,
+        544,
+        373
+      ],
+      "actions": [
+        [
+          "deploy",
+          [
+            242,
+            377,
+            544,
+            421
+          ]
+        ]
+      ],
+      "clipped": false,
+      "controls": [
+        [
+          "F",
+          [
+            644,
+            396,
+            690,
+            442
+          ]
+        ],
+        [
+          "dodge",
+          [
+            696,
+            331,
+            742,
+            377
+          ]
+        ],
+        [
+          "R",
+          [
+            704,
+            275,
+            750,
+            321
+          ]
+        ],
+        [
+          "Q",
+          [
+            756,
+            251,
+            802,
+            297
+          ]
+        ],
+        [
+          "E",
+          [
+            810,
+            263,
+            856,
+            309
+          ]
+        ],
+        [
+          "attack",
+          [
+            766,
+            315,
+            827,
+            376
+          ]
+        ],
+        [
+          "stick",
+          [
+            32,
+            338,
+            142,
+            448
+          ]
+        ],
+        [
+          "run",
+          [
+            716,
+            392,
+            772,
+            448
+          ]
+        ],
+        [
+          "jump",
+          [
+            782,
+            376,
+            854,
+            448
+          ]
+        ]
+      ],
+      "viewport": [
+        880,
+        480
+      ]
+    },
+    {
+      "kind": "same-coach-reopened",
+      "phase": "docked",
+      "tick": 3244,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": true,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -62.07609558105469,
+        31.243927612304688,
+        -202.88211059570312
+      ],
+      "coachFloor": false,
+      "blocked": 2,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 3244,
+      "text": "↑ 轻推摇杆 · 沿踏板走进过道",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "walked-back-same-car",
+      "phase": "docked",
+      "tick": 3496,
+      "berth": "platform",
+      "s": 18.73928984933547,
+      "v": 0,
+      "legs": 1,
+      "body": {
+        "x": -64.28463745117188,
+        "y": 32.00689697265625,
+        "z": -203.79014587402344
+      },
+      "seat": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "ground": true,
+      "deck": false,
+      "lock": false,
+      "fixed": true,
+      "door": true,
+      "player": [
+        -64.31066131591797,
+        31.24399627685547,
+        -203.74078369140625
+      ],
+      "coachFloor": true,
+      "blocked": 2,
+      "queued": 0,
+      "action": "start",
+      "active": 7784,
+      "fallback": "dock55-owner",
+      "steps": 3496,
+      "text": "→ 轻推摇杆 · 走到后排窗座旁",
+      "buttons": [
+        [
+          "retract",
+          false,
+          "收起踏板"
+        ],
+        [
+          "sit",
+          true,
+          "靠窗落座"
+        ]
+      ]
+    },
+    {
+      "kind": "continuous-fixed-steps",
+      "from": 1139,
+      "to": 3688,
+      "count": 2550,
+      "sha256": "c9757fe17947816e1980968c1ae6e41b8ba13aa5b634fda84cf8761437afc817",
+      "bodyStep": 0.04294135462587266,
+      "footStep": 0.04080924805265182,
+      "walkM": 12.579625849133667,
+      "lockedSteps": 0,
+      "movingSteps": 679,
+      "marks": {
+        "calling": {
+          "ticks": 691,
+          "peak": 2.4,
+          "travelM": 18.73928984933547
+        },
+        "docked": {
+          "ticks": 1859,
+          "peak": 0,
+          "travelM": 0
+        }
+      },
+      "loadedM": 0,
+      "travel": {
+        "continuousSteps": 680,
+        "headChecks": 148848,
+        "shapeChecks": 24808,
+        "maxStepM": 0.042941110704429346,
+        "maxRemapM": 0.000004627024390380107,
+        "lastFault": null,
+        "totalM": 18.73928984933547
+      },
+      "peakGap": 0,
+      "handleVectorUnchanged": true,
+      "inputs": [
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 361.760009765625
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 362
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 402.90985107421875
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 403
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 100.46553802490234,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 100,
+          "y": 393
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 361.760009765625
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 362
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 403.0126953125
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 403
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 74.13642883300781,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 74,
+          "y": 393
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 95.59100341796875,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 96,
+          "y": 393
+        },
+        {
+          "kind": "pointerdown",
+          "control": "passenger",
+          "tick": 0,
+          "trusted": true,
+          "x": 337,
+          "y": 391
+        },
+        {
+          "kind": "click",
+          "control": "passenger",
+          "tick": 0,
+          "trusted": true,
+          "x": 337,
+          "y": 391
+        },
+        {
+          "kind": "pointerdown",
+          "control": "deploy",
+          "tick": 1846,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "click",
+          "control": "deploy",
+          "tick": 1858,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 1906,
+          "trusted": true,
+          "x": 87,
+          "y": 369.2355651855469
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2044,
+          "trusted": true,
+          "x": 87,
+          "y": 369
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 2074,
+          "trusted": true,
+          "x": 87,
+          "y": 401.8996276855469
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2140,
+          "trusted": true,
+          "x": 87,
+          "y": 402
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 2176,
+          "trusted": true,
+          "x": 316.25,
+          "y": 381
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 2188,
+          "trusted": true,
+          "x": 316,
+          "y": 381
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 2206,
+          "trusted": true,
+          "x": 97.26922607421875,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2296,
+          "trusted": true,
+          "x": 97,
+          "y": 393
+        },
+        {
+          "kind": "pointerdown",
+          "control": "sit",
+          "tick": 2332,
+          "trusted": true,
+          "x": 469.75,
+          "y": 417
+        },
+        {
+          "kind": "click",
+          "control": "sit",
+          "tick": 2350,
+          "trusted": true,
+          "x": 470,
+          "y": 417
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyE",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyE",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyQ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyQ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyZ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyZ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyR",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyR",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keydown",
+          "key": "Space",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "Space",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyX",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyX",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2452
+        },
+        {
+          "kind": "pointerdown",
+          "control": "vista",
+          "tick": 2464,
+          "trusted": true,
+          "x": 450.671875,
+          "y": 399
+        },
+        {
+          "kind": "click",
+          "control": "vista",
+          "tick": 2476,
+          "trusted": true,
+          "x": 451,
+          "y": 399
+        },
+        {
+          "kind": "pointerdown",
+          "control": "vista",
+          "tick": 2488,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "click",
+          "control": "vista",
+          "tick": 2506,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyE",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyE",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyQ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyQ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyZ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyZ",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyR",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyR",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keydown",
+          "key": "Space",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "Space",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "click",
+          "control": "vista",
+          "tick": 2506,
+          "trusted": true,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyX",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyX",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "keydown",
+          "key": "KeyW",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2506
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stand",
+          "tick": 2518,
+          "trusted": true,
+          "x": 290.6640625,
+          "y": 381
+        },
+        {
+          "kind": "click",
+          "control": "stand",
+          "tick": 2530,
+          "trusted": true,
+          "x": 291,
+          "y": 381
+        },
+        {
+          "kind": "keyup",
+          "key": "KeyW",
+          "control": "keyboard",
+          "trusted": true,
+          "tick": 2602
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 2614,
+          "trusted": true,
+          "x": 76.41993713378906,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2710,
+          "trusted": true,
+          "x": 76,
+          "y": 393
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 2764,
+          "trusted": true,
+          "x": 87,
+          "y": 409.8053283691406
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2896,
+          "trusted": true,
+          "x": 87,
+          "y": 410
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 2926,
+          "trusted": true,
+          "x": 87,
+          "y": 384.3243103027344
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 2986,
+          "trusted": true,
+          "x": 87,
+          "y": 384
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 3016,
+          "trusted": true,
+          "x": 316.25,
+          "y": 417
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 3034,
+          "trusted": true,
+          "x": 316,
+          "y": 417
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 3052,
+          "trusted": true,
+          "x": 87,
+          "y": 405.0727233886719
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 3160,
+          "trusted": true,
+          "x": 87,
+          "y": 405
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 3190,
+          "trusted": true,
+          "x": 246,
+          "y": 399
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 3208,
+          "trusted": true,
+          "x": 246,
+          "y": 399
+        },
+        {
+          "kind": "pointerdown",
+          "control": "deploy",
+          "tick": 3226,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "click",
+          "control": "deploy",
+          "tick": 3238,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 3256,
+          "trusted": true,
+          "x": 87,
+          "y": 371.2763366699219
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 3388,
+          "trusted": true,
+          "x": 87,
+          "y": 371
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 3418,
+          "trusted": true,
+          "x": 87,
+          "y": 401.7693176269531
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 3478,
+          "trusted": true,
+          "x": 87,
+          "y": 402
+        },
+        {
+          "kind": "pointerdown",
+          "control": "stick",
+          "tick": 3502,
+          "trusted": true,
+          "x": 87,
+          "y": 414.3595275878906
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 3634,
+          "trusted": true,
+          "x": 87,
+          "y": 414
+        },
+        {
+          "kind": "pointerdown",
+          "control": "retract",
+          "tick": 3664,
+          "trusted": true,
+          "x": 316.25,
+          "y": 381
+        },
+        {
+          "kind": "click",
+          "control": "retract",
+          "tick": 3682,
+          "trusted": true,
+          "x": 316,
+          "y": 381
+        }
+      ]
+    },
+    {
+      "kind": "outside-again",
+      "steps": 4552,
+      "p": [
+        -49.56589126586914,
+        24.878079071044922,
+        -198.87425231933594
+      ],
+      "away": 13.078044354624751,
+      "hidden": true
+    },
+    {
+      "kind": "world-save",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "fc9c56ebfc0c88132765547d58d8d5342007c5c488896e66fde49667f6fcd398"
+    },
+    {
+      "kind": "world-reloaded",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "a5445e82c4573318b35b7b848113b82e0ec34fd4c8d149eb6a3f948dc7305dbf"
+    },
+    {
+      "kind": "outside-restored",
+      "p": [
+        -49.55489730834961,
+        24.86633934020996,
+        -198.8622589111328
+      ],
+      "offsetM": 0.0006209877241554148,
+      "yardHidden": true
+    },
+    {
+      "kind": "verified",
+      "existingCandidateSlot": "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+      "legacyUnchanged": 8,
+      "realUserSave": "NOT RUN"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "using deprecated parameters for the initialization function; pass a single object instead",
+    "using deprecated parameters for the initialization function; pass a single object instead"
+  ],
+  "build": {
+    "files": 97,
+    "bytes": 28023565,
+    "sha256": "67caf48aa6a07f92c6d3628ac1b773169acc1e5e340050d7a00a187f29ef151a"
+  },
+  "source": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+  "playwright": "1.66.0",
+  "fixture": "6ab836e1b1041f66968c4847a69d25c2fb04f048a684b34d8f4b5254a92223ab",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    880,
+    480,
+    0.35
+  ],
+  "host": {
+    "graphics": "ANGLE SwiftShader",
+    "input": "CDP touch → native pointer/click",
+    "audio": "Chromium --disable-audio-output, playback NOT RUN",
+    "testMode": "unmodified game Web output"
+  },
+  "entry": {
+    "url": "https://appassets.androidplatform.net/index.html",
+    "namespace": "windstars.u01-g-m02-unified-copy-v2.",
+    "isolatedBrowserContext": true
+  },
+  "test": "dee43e7c5d7f087309f3b3a0818ae319c0d27860eba976ce3092415218076904",
+  "hits": [
+    {
+      "name": "passenger",
+      "rect": {
+        "x": 333,
+        "y": 368,
+        "width": 120,
+        "height": 46
+      },
+      "clear": 5,
+      "point": [
+        337,
+        391
+      ]
+    },
+    {
+      "name": "deploy",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 302,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        540,
+        399
+      ]
+    },
+    {
+      "name": "retract",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 148.5,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        316.25,
+        381
+      ]
+    },
+    {
+      "name": "sit",
+      "rect": {
+        "x": 395.5,
+        "y": 377,
+        "width": 148.5,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        469.75,
+        417
+      ]
+    },
+    {
+      "name": "vista",
+      "rect": {
+        "x": 446.671875,
+        "y": 377,
+        "width": 97.328125,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        450.671875,
+        399
+      ]
+    },
+    {
+      "name": "vista",
+      "rect": {
+        "x": 446.671875,
+        "y": 377,
+        "width": 97.328125,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        540,
+        399
+      ]
+    },
+    {
+      "name": "stand",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 97.328125,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        290.6640625,
+        381
+      ]
+    },
+    {
+      "name": "retract",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 148.5,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        316.25,
+        417
+      ]
+    },
+    {
+      "name": "retract",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 148.5,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        246,
+        399
+      ]
+    },
+    {
+      "name": "deploy",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 302,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        540,
+        399
+      ]
+    },
+    {
+      "name": "retract",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 148.5,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        316.25,
+        381
+      ]
+    }
+  ],
+  "network": {
+    "localFiles": 86,
+    "owner": [
+      "/assets/sealed-cells-CNtJzulx.js"
+    ],
+    "external": 0
+  }
+}

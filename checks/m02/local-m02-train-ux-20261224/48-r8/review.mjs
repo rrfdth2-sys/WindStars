@@ -156,4 +156,81 @@ assert(jstop.s==='emergency'&&jstop.atNext===jstop.at+1&&jstop.speed>.45&&jstop.
 assert(!jstop.door&&!jstop.advanceM&&jstop.still===30&&jstop.unchanged===8&&jstop.held==='user-stop');
 assert(jstop.grantRefused==='unlocked'&&jstop.p0.active===106&&!jstop.p0.fallback);
 results.jointWeb=joint.manifest.sha256;results.jointStop=[jstop.at,jstop.atNext,jstop.speed,jstop.after];
+const sample=browser('sample');
+const continuous=sample.event('continuous-fixed-steps');
+assert(continuous.count===continuous.to-continuous.from+1&&continuous.from>1&&continuous.handleVectorUnchanged);
+assert(!continuous.loadedM&&!continuous.lockedSteps&&continuous.travel.continuousSteps===680&&continuous.movingSteps===679);
+assert(Math.abs(continuous.marks.calling.travelM-v.metres.calling)<.001);
+assert(continuous.inputs.every(e=>e.trusted));
+assert(sample.event('step-down').fallback==='dock55-owner'&&sample.event('step-down').active===7784);
+assert(sample.event('stand-40').maxM<.005&&!sample.event('stand-40').maxQueue&&!sample.event('stand-40').seatedQueue);
+assert(!sample.event('command-guard').queued);
+assert(sample.event('retract-blocked').door&&sample.event('plate-rejected').door);
+assert(!sample.event('dry-platform').door&&sample.event('dry-platform').offsetM>sample.event('plate-rejected').offsetM);
+assert(sample.event('walked-back-same-car').coachFloor&&sample.event('outside-restored').yardHidden);
+results.browserSteps=continuous.count;results.inputs=continuous.inputs.length;results.webLoaded='NOT RUN';
+results.webStandM=sample.event('stand-40').maxM;
+
+const motions=continuous.inputs;
+const touchEvents=motions.filter(e=>e.kind==='pointerdown');
+assert.deepEqual(touchEvents.filter(e=>e.control!=='stick').map(e=>e.control),sample.r.hits.map(h=>h.name));
+assert(touchEvents.filter(e=>e.control==='vista').length===2);
+const extra=motions.findIndex(i=>i.control==='vista'&&i.kind==='click'&&i.x===0&&i.y===0);
+assert(extra>0&&motions[extra-1].kind==='keyup'&&motions[extra-1].key==='Space');
+const seatedUI=sample.r.events.filter(e=>e.kind==='panel-layout');
+assert(seatedUI.length===3&&seatedUI.every(e=>!e.clipped));
+assert(sample.event('plate-rejected').blocked===2&&sample.event('plate-rejected').fixed&&sample.event('plate-rejected').deck);
+assert(sample.event('dry-platform').blocked===2&&!sample.event('dry-platform').fixed&&sample.event('dry-platform').deck);
+assert(sample.event('dry-platform').offsetM-sample.event('plate-rejected').offsetM>.4);
+assert(sample.event('outside-restored').offsetM<.08);
+assert.deepEqual(sample.event('same-coach-reopened').body,sample.event('walked-back-same-car').body);
+results.trustedDown=touchEvents.length;results.keyboard='HOLD Space / vista focus';
+
+const t=get('browser-touch');
+assert.equal(t.source,joint.source);assert.deepEqual(t.build,joint.manifest);assert.equal(t.fixture,jb.fixture);
+assert.equal(t.layoutDriver,sha(read(join(here,'touch-actions.mjs'))));
+assert.equal(t.status,'PASS_R8_P55_WEB_TOUCH');
+assert.deepEqual(t.entry,reset.r.entry);assert(!t.errors.length&&!t.layoutIssues.length&&!t.network.external);
+const many=kind=>t.events.filter(e=>e.kind===kind);
+const replay=many('station-replay')[0];
+assert(replay.offsetM<.08&&!replay.sw.registered&&!replay.sw.controlled&&replay.owners.active===106);
+assert(!replay.forge.routable&&replay.forge.endBuffers===2&&replay.fromTick===rideRun.event('choose').tick);
+const sizes=many('touch-grid'),points=many('touch-point');
+assert.equal(sizes.length,6);
+const targets=['attack','Q','E','R','F','jump','run','stick','dodge'];
+for(const [width,height] of [[960,540],[640,360]]){
+ for(const phase of ['choice','calling','hold']){
+   const row=sizes.find(e=>e.phase===phase&&e.size[0]===width);
+   assert(row&&row.count===1&&!row.errors.length&&!row.clipped&&row.size[1]===height&&row.coarse);
+   assert.equal(row.variant,phase==='choice'?'':'m02-coach-panel');
+   assert.equal(row.grid,phase==='choice');
+   for(const [id,b] of Object.entries(row.items)){
+     assert(b[5]===b[6]&&b[6]>0,id);
+     if(b[4]!==null)assert(b[2]>=44&&b[3]>=44&&b[7]===5,id);
+   }
+   assert(targets.every(id=>row.items[id]));
+   if(phase==='choice')assert(row.items.retract[4]===0&&row.items.deploy[4]===0&&row.items.passenger[4]===1);
+ }
+ const pick=points.filter(p=>p.label==='choice-'+width);
+ assert(pick.some(p=>p.key==='attack'&&p.charge>=1));
+ assert.deepEqual(pick.filter(p=>p.key==='retract'&&!p.enabled).map(p=>p.side),['center','left','right']);
+ assert(pick.some(p=>p.key==='deploy'&&p.action==='disabled'));
+ assert(points.some(p=>p.label==='calling-'+width&&p.key==='stop'));
+}
+for(const p of points){
+ assert(p.receipt.length&&p.receipt.every(e=>e[2]));
+ assert.deepEqual(p.receipt.filter(e=>e[0]==='pointerdown').map(e=>e[1]),[p.key]);
+ assert.deepEqual(p.receipt.filter(e=>e[0]==='click').map(e=>e[1]),p.action==='activate'?[p.key]:[]);
+}
+const actual=many('joint-summary')[0];
+assert(actual.observed===actual.to-actual.from+1&&actual.before>0&&actual.after===0&&actual.stopped==='user-stop');
+assert(actual.sealed&&actual.legs===0&&actual.grantRefused==='unlocked'&&!actual.advanceM&&actual.heldSteps>=24);
+assert.deepEqual(actual.clicks,['passenger','stop']);
+assert(actual.down===points.length&&actual.allTrusted);
+assert(t.events.filter(e=>e.positionSHA).every(e=>e.unchanged===8&&e.stars===2&&e.visitKept&&!e.parked));
+results.jointTouch={sizes:sizes.length,pointerDown:points.length,observed:actual.observed,activated:actual.clicks};
+assert.equal(motions.filter(e=>e.kind==='pointerdown').length,28);
+assert.equal(sample.r.events.filter(e=>e.positionSHA).length,4);
+assert(sample.event('outside-again').away>12&&sample.event('outside-again').hidden);
+results.restoredWorldOffsetM=sample.event('outside-restored').offsetM;
 console.log(JSON.stringify(results,null,2));
