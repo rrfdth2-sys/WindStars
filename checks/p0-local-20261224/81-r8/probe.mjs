@@ -143,7 +143,7 @@ export function add(edit,block,mode){
     }else assert.equal(q.travel.lastFault,null);
 `);
    edit("    if(q.hold)assert(mode72==='brake'&&q.hold==='user-stop',q.hold);","    if(q.hold)assert.equal(q.hold,'"+goal+"');");
-   block("        stepUntil('empty call',","        report.end72=",`        tick(964-report.ticks);
+   block("        stepUntil('empty call',","        report.end72=",`        tick(964-report.ticks,6);
         const before=q(),log=report.test81;assert(before.tick===964&&before.phase==='calling'&&before.v>2&&before.point==='through');
         report.beforeBodies81=before.handles.slice(0,2).map(h=>w.bodies.get(h).translation());
         tick(1);const now=q();tick(1);const then=q();tick(29);
