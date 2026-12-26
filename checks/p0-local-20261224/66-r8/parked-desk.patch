@@ -1,0 +1,83 @@
+diff --git a/src/cartography/m02-transfer-desk.ts b/src/cartography/m02-transfer-desk.ts
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -20,7 +20,7 @@
+ type SeatRelease={kind:"rider-action-authorised";token:number;action:"dismount"|"board";vehicle:string;zone:"platform"};
+ type Pending={token:number;issuedAt:number;cmd:SeatGate;committed:boolean;delivered:boolean};
+ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehicles:Readonly<Record<ExchangeRole,Drive>>,
+- options:{confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
++ options:{parkedStep66?:(tick:number)=>boolean;confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
+  const d=createTransferDispatcher(site.contract,{emptyPassengerCommissioning:options.emptyPassengerCommissioning}),confirmFor=options.confirmationTicks??1200;
+  let prompt:Pending|null=null,last:Snapshot|null=null,nonce=0;
+  const positions:{zone:ExchangeZone;p:RailVec;t:RailVec}[]=[];
+@@ -75,14 +75,30 @@
+    const landed=stopped&&brake&&!target&&body.size===1&&body.has(berth.zone);
+    return {id:registered,vMps:q.v,brake,stopped,planted:landed,body:[...body],berth:landed?berth.zone:null};
+  }
+- function snapshot(tick:number):Snapshot{
++ // Only step() may close every route while there is no consumer of a
++ // clearance scan. All public snapshots, resets and confirmations stay live.
++ function snapshot(tick:number):Snapshot{return read(tick,false)}
++ function read(tick:number,idle:boolean):Snapshot{
+    const points={west:hardware("west"),east:hardware("east")};
+    const owners={passenger:body("passenger",points),mine:body("mine",points)};
+    const occupied=Object.fromEntries(exchangeZones.map(z=>[z,roles.filter(r=>owners[r].body.includes(z))
+      .map(r=>site.contract.vehicles[r])])) as Record<ExchangeZone,string[]>;
+    for(const k of ["west","east"] as const)for(const o of points[k].occupied)if(!roles.some(r=>o.startsWith(site.contract.vehicles[r]+".body.")))
+       occupied[k].push(o);
+-   const obstacle=Object.fromEntries(exchangeZones.map(z=>[z,false])) as Record<ExchangeZone,boolean>;
++   // True means unavailable. Never manufacture a free zone, reuse a hit,
++   // defer occupancy or let a parked observation grant authority.
++   const closed=import.meta.env.VITE_WS_PRIVATE_P0_IDLE66==="1"&&idle&&
++     !prompt&&tick===native.tick&&native.openBoardingRole===null&&
++     !native.points.donor&&native.receiverBuffer?.isValid()===true&&
++     native.receiverBuffer.isEnabled()&&!native.receiverBuffer.isSensor()&&
++     d.state().phase==="idle"&&roles.every(r=>{
++       const v=owners[r],drive=vehicles[r],q=drive.cart.view();
++       return v.planted&&v.stopped&&v.brake&&v.berth===drive.current().zone&&
++         native.travel[r].stationary&&!drive.target()&&q.arm==="brake"&&q.v===0&&!q.blockedBy;
++     })&&[points.west,points.east].every(k=>k.valid&&!k.moving&&k.stage==="dock"&&
++       k.set!==null&&k.set===k.blade&&k.set===k.pin&&k.runningHeadProved&&!k.occupied.length)&&
++     options.parkedStep66?.(tick)===true;
++   const obstacle=Object.fromEntries(exchangeZones.map(z=>[z,closed])) as Record<ExchangeZone,boolean>;
+    const blockers=(c:R.Collider)=>{
+      if(c.isSensor()||!c.isEnabled())return false;
+      const a=native.physical.get(c.handle);
+@@ -90,7 +106,7 @@
+      // the motion owner always does full, actual vehicle sweeps.
+      return a?.group==="intrusion"||!a;
+    };
+-   for(const k of positions){
++   if(!closed)for(const k of positions){
+      if(obstacle[k.zone])continue;
+      const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
+      if(world.intersectionWithShape(p,f.q,new R.Cuboid(.19,.79,1.12),undefined,undefined,undefined,undefined,blockers))
+@@ -101,7 +117,7 @@
+  }
+  function step(tick:number):Command|SafePrompt|SeatRelease{
+    let h:Snapshot;
+-   try{h=snapshot(tick);}catch{
++   try{h=read(tick,true);}catch{
+       d.cancel(false);prompt=null;last=null;
+       return {kind:"brake-both",reason:"native-feedback-exception",manualEligible:null};
+    }
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -148,6 +148,16 @@
+   let coach:ReturnType<typeof mountCoachService>|undefined;
+   const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{
+     emptyPassengerCommissioning:offerCoach,observeShaft:()=>absent,
++    ...(import.meta.env.VITE_WS_PRIVATE_P0_IDLE66==="1"&&guardedCall&&
++      import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1"&&
++      import.meta.env.VITE_WS_PRIVATE_P0_FORGE_58==="1"&&
++      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW?{parkedStep66:(tick:number)=>{
++        if(coach||host.busy())return false;
++        const s=(host.canvas as HTMLCanvasElement&{__p0SealedRead?:()=>{steps:number;
++          fallback:string;retirement:boolean;buffers:boolean[]}}).__p0SealedRead?.();
++        return !!s&&s.steps+1===tick&&s.fallback===""&&s.retirement&&
++          s.buffers.length===2&&s.buffers.every(Boolean);
++      }}:{}),
+     observePlayer:()=>coach?coach.observePlayer():{on:null,safePlatform:safeFloor()}
+   });
+   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
