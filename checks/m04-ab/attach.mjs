@@ -19,7 +19,7 @@ for(const [p,h] of Object.entries(manifest.modules)){
 if(action==="--pack"){
   assert(!existsSync(target));
   const paths=[...files,"checks/m04-ab/attach.mjs","checks/m04-ab/README.md","checks/m04-ab/compare.mjs","checks/m04-ab/web.json","checks/m04-ab/native.json","checks/m04-ab/abd-web.json","checks/m04-ab/abd-native.json",
-    "checks/m04-ab/tide-native.json","checks/m04-ab/tour-web.json","checks/m04-ab/tour-native.json"];
+    "checks/m04-ab/tide-native.json","checks/m04-ab/tour-web.json","checks/m04-ab/tour-native.json","checks/m04-ab/d-compat.json"];
   const pack=spawnSync("git",["archive","--format=tar","--mtime=2026-12-24T00:00:00Z","--output="+resolve(target),"HEAD^{tree}","--",...paths],{cwd:source,stdio:"inherit"});
   assert.equal(pack.status,0);console.log(paths.length,"files",hash(read(target)));
 }else{

@@ -47,7 +47,7 @@ export function pairedPlugins(env){
   }];
 }
 
-// D@6609965. One mountRidge owns both trails. No standalone builder or measurement hook.
+// D@683f1c6. One mountRidge owns both trails. No standalone builder or measurement hook.
 function attachRidge(source,tour){
   assert(!source.includes("m04d.")&&!source.includes("mountRidge("));
   const after=(marker,snippet)=>{
@@ -68,7 +68,7 @@ function attachRidge(source,tour){
       '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
       '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast);');
     after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
-      '    m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
+      '    if(m04tour.active())m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
     // The original clear, walk and tracking controls also dismiss our guide.
     after('        control("wayClear","清除导航",()=>{','          m04tour.clear();');
     after('          wayfinding.select(goal);','          m04tour.clear();');

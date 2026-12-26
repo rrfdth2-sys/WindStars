@@ -1,6 +1,7 @@
 // Synthetic unit tests of the route reader and map widget, NOT traversal evidence.
 import assert from "node:assert/strict"
 import {withHost} from "../../tools/m04-a/native-host.mjs"
+import {digest,json} from "../../tools/m04-a/pins.mjs"
 import {pairedPlugins} from "../../tools/m04-ab.mjs"
 import {choose} from "./journal.mjs"
 const [root,atlas]=process.argv.slice(2)
@@ -8,7 +9,7 @@ assert(root&&atlas,"RECOVERY RAIL_DATA")
 assert.throws(()=>pairedPlugins({WS_M04_TOUR:"1"}),/requires/)
 await withHost(root,atlas,async ({mod,land})=>{
   const {makeTour}=await mod("preview/m04-tour/guide")
-  const {mines,watch,meadow}=await mod("preview/m04-tour/paths")
+  const {mines,watch,meadow,pass}=await mod("preview/m04-tour/paths")
   const {terrainSurface}=await mod("cartography/ravine-habitat")
   for(const [i,v] of Object.entries(watch.meadow))
     assert(Math.abs(terrainSurface(land.height,...meadow[i])-v.y)<.002)
@@ -19,6 +20,9 @@ await withHost(root,atlas,async ({mod,land})=>{
   const step=(yaw=0,ground=true)=>g.step(p,ground,yaw,false)
   assert.equal(g.hint(p,0),"")
   const check=(id,predicate)=>{assert(predicate,id);seen.push(id)}
+  const manifest=json("checks/m04-ab/manifest.json")
+  check("D round trip and return order",digest(pass)===manifest.routeD)
+  check("D source revision",manifest.refs.d==="683f1c690c483c527c76e582a3dc45e1e5fa5dec")
   const pick=label=>choose(g,p,label).leg
   check("camp entry",pick("03")==="mines")
   check("forward arrow follows yaw",g.hint(p,0).startsWith("←")&&g.hint(p,-Math.PI/2).startsWith("↑"))

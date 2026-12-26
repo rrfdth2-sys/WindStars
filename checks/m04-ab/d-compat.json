@@ -1,0 +1,163 @@
+{
+  "world": "windstars",
+  "lane": "M04-A+B+D",
+  "reference": "683f1c690c483c527c76e582a3dc45e1e5fa5dec",
+  "previousD": "6609965fc445cf772a54085342a9f178604eea75",
+  "verifiedAgainst": "1d680c575e246aa4609c57b01b5a1c0737ad6ea6",
+  "upstreamDelta": {
+    "commits": 3,
+    "oldBytesMatched": true,
+    "unchanged": [
+      "src/preview/m04-d/art.ts",
+      "src/preview/m04-d/ground.ts",
+      "src/preview/m04-d/index.ts",
+      "src/preview/m04-d/plan.ts",
+      "src/preview/m04-d/ridge-cloth.ts",
+      "src/preview/m04-d/ridge.ts",
+      "src/preview/m04-d/swallow-pass.generated.json",
+      "src/preview/m04-d/visual.ts"
+    ],
+    "changed": [
+      "src/preview/m04-d/ridge-dye.generated.json",
+      "src/preview/m04-d/ridge-tour.ts",
+      "src/preview/m04-d/session.ts"
+    ],
+    "standaloneBuilderImported": false
+  },
+  "match": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "r8": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+    "entryBase": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "hostAndRuntimeSHA256": {
+      "src/preview/m04-d/session.ts": "b9f2343d4f45f3ab008617435a66ad1be7aab86512147f732e7589b028500220",
+      "src/preview/m04-d/swallow-pass.generated.json": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
+      "src/preview/m04-d/ridge-tour.ts": "3deb8a664f56d7d35bb53ae90b9e2348dc9397e82262959082efa234dbc0ea0b",
+      "src/preview/m04-d/ridge-dye.generated.json": "bace4ca987f6cdcb4761471c76665cc1ead11e51499923e48a3864a10b925f38",
+      "src/main.ts": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+      "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+      "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a"
+    },
+    "commonDonor": true,
+    "worldRevision": true,
+    "routeSequenceSHA256": "47c2f720439266662b8dd9ae50d2e91e11aa702e93bbf11bae2560ef8699bb8c"
+  },
+  "scope": "Source and path checks local. The following D-only measurements are attributed to upstream, not new full-candidate runs.",
+  "upstream": {
+    "spawn": {
+      "receipt": "checks/m04-d/spawn-roundtrip.receipt.json",
+      "metres": 575.087630342,
+      "ticks": 7973,
+      "remainingHpMin": 100,
+      "enemyDistanceM": {
+        "out": 5.511871862,
+        "back": 5.280969073
+      },
+      "trace": {
+        "on": "2881c12e09c3de03278f513d9720ff99eb2c826c3560139dee03ea99df84c5ce",
+        "off": "2881c12e09c3de03278f513d9720ff99eb2c826c3560139dee03ea99df84c5ce"
+      },
+      "reject": {
+        "offscreen": [
+          1,
+          0
+        ],
+        "walking": [
+          1,
+          0
+        ],
+        "creeping": [
+          1,
+          0
+        ],
+        "betweenFrames": [
+          1,
+          0
+        ]
+      }
+    },
+    "return": {
+      "receipt": "checks/m04-d/return-verification.receipt.json",
+      "start": "S12 construction platform",
+      "walkM": 62.191729154,
+      "ticks": 12735,
+      "accept": [
+        "normal",
+        "seamNoise",
+        "publishDelay"
+      ],
+      "reject": [
+        "noRailS",
+        "badVehicle",
+        "rolling",
+        "badSpeed",
+        "badCart",
+        "farAtStop",
+        "replacedOnExit",
+        "incompleteFoot",
+        "capsuleOff",
+        "staleExit",
+        "departed",
+        "duplicate",
+        "missingOwner",
+        "differentService",
+        "wrongLayer",
+        "jump",
+        "airborne",
+        "skipMark",
+        "leftStationAgain",
+        "wrongCar",
+        "wrongSerial",
+        "wrongDriver"
+      ],
+      "unexpected": []
+    },
+    "contact": {
+      "receipt": "checks/m04-d/station-contact.receipt.json",
+      "report": "docs/m04-d/station-contact.md",
+      "status": "HOLD",
+      "segments": 18,
+      "affected": 9,
+      "owner": "M02 S14 station-sign",
+      "characterOwner": "Adventure and original Rapier controller",
+      "jointXYZ": [
+        -115.1876,
+        29.0568,
+        -210.3285
+      ],
+      "post": "m02.silver-ridge.b.station-sign",
+      "meaning": "Serial pressure sequence, not a probability. Off-centre sign contact can trigger climbing. No M02, physics or game changes."
+    }
+  },
+  "localChecks": {
+    "status": "PASS",
+    "scope": "guide only, synthetic positions",
+    "checks": [
+      "D round trip and return order",
+      "D source revision",
+      "camp entry",
+      "forward arrow follows yaw",
+      "折光大矿厅 layer",
+      "折光大矿厅 grounded",
+      "折光大矿厅 height",
+      "折光大矿厅 heading",
+      "折光大矿厅 hold",
+      "巡矿环线 layer",
+      "巡矿环线 grounded",
+      "巡矿环线 height",
+      "巡矿环线 heading",
+      "巡矿环线 hold",
+      "boarding hint",
+      "clear retains session",
+      "return available",
+      "cold join at berth",
+      "points advice",
+      "lift advice",
+      "yield to original interlock",
+      "malformed status ignored",
+      "relocation cancels",
+      "no remote station join",
+      "reload has no invented stamps"
+    ]
+  }
+}

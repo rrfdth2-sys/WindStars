@@ -46,14 +46,24 @@ function railTip(view:Readonly<DOMStringMap>,up:boolean){
   }catch{return ""}
 }
 
+function radius(k:Walk,i:number){
+  if(k==="dye"||k==="pass"&&i>=south&&i<=north)return .66
+  if(k==="pass"){
+    const n=i<south?i:walks.pass.length-1-i
+    if(n>=20&&n<=22)return .36
+  }
+  return 1.04
+}
+
 function segmentNote(k:Walk,i:number){
   if(k==="meadow")return i<=6?"沿草坡往双岩":i<=16?"绕到花湾":"循林缘回草原"
   if(k==="mines")return i<6?"西行 · 寻洞口":i<11?"沿干坡下矿厅":i<17?"沿北壁往东":"干道 · 潮汐廊"
   if(k==="return")return i<12?"原路上坡":i<22?"沿矿道回洞口":"风语草原"
-  if(k==="dye")return i<4||i>16?"直过接缝再停":i<9?"松下的染布":"青穗指向站台"
+  if(k==="dye")return i<4||i>16?"走中线 · 避开站牌":i<9?"松下的染布":"青穗指向站台"
   if(i<south||i>north){
     const n=i<south?i:walks.pass.length-1-i
-    return n>=7&&n<=10?"桥西侧 · 直行勿停":i<south?"向东过桥":"返回风语草原"
+    if(n>=19&&n<=23)return "旧屋东侧 · 缓行穿过高架"
+    return n>=24?"桥西侧 · 直行勿停":i<south?"向东绕过林带":"返回风语草原"
   }
   return i<=south+4?"归燕隘入口":i<=south+9?"沿溪寻羽":i<=south+18?"向双岩上坡":"沿西坡下山"
 }
@@ -96,8 +106,9 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
       }
       return
     }
-    if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")&&d.star())add("归燕隘")
     const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
+    if(leg==="pass"&&i===south+18&&onFoot&&r<=1.25&&Math.abs(p.y-24.40867)<1.2&&
+       !seen.has("归燕隘")&&layer(p)==="L0"&&d.star())add("归燕隘")
     const settled=standing&&onFoot&&dist<.032
     standing=onFoot
     if(v&&!seen.has(v.stamp)){
@@ -108,7 +119,7 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
       held=0
     }else if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")){
       return
-    }else if(r>(leg==="dye"||leg==="pass"&&i>=south&&i<=north ? .66:1.04))return
+    }else if(r>radius(leg,i))return
     if(i+1<path.length){i++;return}
     if(!onFoot)return
     if(leg==="mines"){
@@ -191,7 +202,7 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
       ["pass","02","桥西侧通行，寻齐四处羽印"],
       ["mines","03","穿过西洞，下到潮汐廊站"],
       ["up","04","选载车井，上层手动停靠岩台北站"],
-      ["dye","05","直过接缝，缓坡尽头下到松林"],
+      ["dye","05","沿中线过坡口，避开外侧站牌"],
       ["down","06","乘原车后退，下井后选潮汐廊原线"],
       ["return","↩","沿干道返回草原"]
     ]

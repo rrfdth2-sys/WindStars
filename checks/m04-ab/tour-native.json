@@ -3,18 +3,19 @@
   "lane": "M04-A+B+D",
   "base": "68fba3883efae8b87afbae7d980cad8742a45209",
   "runtime": "R8 Node / Three / Rapier; same assets, rails and six mounts. No browser.",
-  "scope": "Native ascent and same-car walk. Section entered from the 439.55 m approach checkpoint, never a fabricated station start.",
+  "scope": "Native on 1d680c5 (D 6609965). Recorded before D 683f1c6 update. Ascent, ridge loop, original carriage through descent and return to the same berth.",
   "approach": "tide-native.json",
   "status": {
     "ascent": "PASS",
     "dyeLoop": "PASS",
     "sameVehicle": "PASS",
     "stopExactlyOnJoint": "HOLD",
-    "southBridge": "NOT RUN",
-    "reverseRail": "NOT RUN",
+    "southBridge": "NOT RUN on this build",
+    "reverseRail": "PASS",
     "webPlay": "NOT RUN",
     "screenshots": "NOT RUN",
-    "android": "NOT RUN"
+    "android": "NOT RUN",
+    "signApproach": "HOLD: M02 ownership"
   },
   "limits": [
     "Native controls via the existing M02 test UI adapter, analog input at 60 Hz. Heading prompts on the ridge were enabled at S14. No whole-app persistence handler or WebGL.",
@@ -364,6 +365,186 @@
         "boarding",
         false,
         100
+      ],
+      [
+        "upper-deck",
+        19357,
+        36.08331,
+        [
+          -95.8717,
+          32.4992,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          33.4982,
+          -169.19347
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "ready-low",
+        19370,
+        36.08331,
+        [
+          -95.8717,
+          32.4992,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          33.4982,
+          -169.19347
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "motion-low",
+        19419,
+        36.08331,
+        [
+          -95.8717,
+          32.4991,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          33.4981,
+          -169.19347
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "dock-low",
+        22500,
+        36.08331,
+        [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        [
+          -95.90295,
+          -24.937,
+          -169.19347
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "reverse-signal",
+        24485,
+        2.55,
+        [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "lock-main",
+        24550,
+        2.55,
+        [
+          -90.77,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.59,
+          -24.937,
+          -196.22
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "original-stop",
+        24703,
+        1.8,
+        [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        [
+          -89.84,
+          -24.937,
+          -196.22
+        ],
+        3,
+        "ride",
+        "idle",
+        false,
+        100
+      ],
+      [
+        "exit-m02.tide-ledge.b",
+        24748,
+        1.8,
+        [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.02,
+          -25.574,
+          -198.24001
+        ],
+        4,
+        "walk",
+        "idle",
+        true,
+        100
+      ],
+      [
+        "foot-m02.tide-ledge.b",
+        24754,
+        1.8,
+        [
+          -90.02,
+          -25.936,
+          -196.22
+        ],
+        [
+          -90.02,
+          -25.5739,
+          -198.24001
+        ],
+        4,
+        "walk",
+        "idle",
+        true,
+        100
       ]
     ],
     "deck": [
@@ -383,6 +564,17 @@
           -169.0162
         ],
         3019,
+        0
+      ],
+      [
+        "dock-low",
+        22500,
+        [
+          -95.8717,
+          -25.936,
+          -169.0162
+        ],
+        6038,
         0
       ]
     ],
@@ -413,6 +605,21 @@
         "medianBlockP50Ms": 33.967,
         "medianBlockP95Ms": 57.261,
         "worstBlockP95Ms": 249.097,
+        "peakCumulativeStepM": 0.103762,
+        "forgeStates": [
+          2
+        ]
+      },
+      "down": {
+        "stepRange": [
+          13081,
+          24720
+        ],
+        "blocks": 97,
+        "steps": 11640,
+        "medianBlockP50Ms": 80.358,
+        "medianBlockP95Ms": 203.893,
+        "worstBlockP95Ms": 2287.593,
         "peakCumulativeStepM": 0.103762,
         "forgeStates": [
           2
@@ -722,6 +929,16 @@
       "visited": [
         "岩台晒染坡"
       ]
+    },
+    "returnFoot": {
+      "m3d": 494.8,
+      "tick": 24754,
+      "hp": 100,
+      "leg": "return",
+      "stationOwnerConfirmed": true,
+      "reverseBrakeSeen": 1,
+      "originalTurnoutLocked": true
     }
-  }
+  },
+  "asBuilt": "1d680c575e246aa4609c57b01b5a1c0737ad6ea6"
 }

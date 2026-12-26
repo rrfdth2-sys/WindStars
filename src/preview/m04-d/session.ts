@@ -43,6 +43,7 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
   const wings=route.wings.map(w=>new T.Vector3(...w.center))
   const previous=new T.Vector3(),sight=new T.Vector3(...route.sight)
   const direction=new T.Vector3(),one=new T.Vector3(),two=new T.Vector3()
+  const holdAt=new T.Vector3(),clip=new T.Vector3()
   let valid=false,continuity=0,active=-1,entered=false,hold=0,stationary=false
   let last:Location|undefined
   function step(p:T.Vector3,groundedWalk:boolean){
@@ -50,7 +51,10 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
     const good=groundedWalk&&[p.x,p.y,p.z].every(Number.isFinite)
     const continuous=valid&&good&&delta<=.33
     continuity=continuous?Math.min(2,continuity+delta):0
-    stationary=continuous&&delta<.032
+    // The original physics tick is 1/60 s. Allow contact noise but reject
+    // slow analog walking, including motion between two rendered frames.
+    stationary=continuous&&delta<=.006
+    if(!stationary||hold>0&&p.distanceToSquared(holdAt)>.055**2)hold=0
     previous.copy(p)
     valid=good
     if(!good||!continuous){entered=false;hold=0;last=undefined}
@@ -72,7 +76,10 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
       if(ack.value.changed)commit(ack.value.state)
       if(ack.value.changed||active===stops.length-1&&!done()){
         const missing=stops.find(s=>s!==pine&&!state.discovered.includes(s.id))
-        toast(active===stops.length-1&&missing?"石印还缺一道纹路。回望来路，找找「"+missing.name+"」。":route.stops[active].hint)
+        const atPine=active===stops.length-1
+        const hint=route.stops[active].hint
+        toast(atPine&&missing?"石印还缺一道纹路。回望来路，找找「"+missing.name+"」。":
+          atPine&&puzzle?hint+" 铜翼越亮，燕影越近。":hint)
       }
     }
     if(active===stops.length-1&&entered){
@@ -80,14 +87,19 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
       last=world.layer(p)===pine.at.layer&&region===pine.at.region?
         {region,layer:pine.at.layer,xyz:p.toArray()}:undefined
     }else last=undefined
+    if(!last)hold=0
   }
   function sightline(eye:T.Vector3,dir:T.Vector3,target:T.Vector3){
     const len=target.distanceTo(eye)
     return len>1&&clear(eye,dir,len)>=len-.025
   }
+  function inFrame(point:T.Vector3,camera:T.Camera){
+    clip.copy(point).project(camera)
+    return Math.abs(clip.x)<=.98&&Math.abs(clip.y)<=.98&&Math.abs(clip.z)<=1
+  }
   function expose(camera:T.Camera,dt:number,playing:boolean){
     if(!puzzle||done()||!playing||!stationary||!last||state.discovered.length!==stops.length||
-      camera.position.distanceToSquared(sight)>2.25||!Number.isFinite(dt)||dt<=0){
+      camera.position.distanceToSquared(sight)>10.24||!Number.isFinite(dt)||dt<=0){
       hold=0
       return done()?1:0
     }
@@ -95,22 +107,30 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
     camera.getWorldDirection(direction)
     one.copy(wings[0]).sub(eye).normalize()
     two.copy(wings[1]).sub(eye).normalize()
-    // Intersection in perspective, ahead of the player. Actual geometry must
-    // be visible, and the hero has to remain still on the inlay.
-    if(!(one.dot(two)>.99961&&direction.dot(one)>.94&&
+    const alignment=one.dot(two),aim=direction.dot(one)
+    // A wide cone alone includes targets beyond a narrow phone viewport.
+    // The existing enamel uniform is the only feedback for a near miss.
+    if(!(alignment>.9955&&aim>.94&&inFrame(wings[0],camera)&&inFrame(wings[1],camera)&&
       sightline(eye,one,wings[0])&&sightline(eye,two,wings[1]))){
       hold=0
       return 0
     }
+    const gap=eye.distanceToSquared(sight)
+    if(alignment<=.99961||gap>2.25){
+      hold=0
+      return .4*T.MathUtils.smoothstep(alignment,.9955,.99961)*
+        (1-T.MathUtils.smoothstep(gap,2.25,10.24))
+    }
+    if(hold===0)holdAt.copy(previous)
     hold+=Math.min(.08,dt)
     if(hold>=.46){
       const ack=recordSite(catalog,state,star.id,"collect",last)
       if(ack.ok&&ack.value.changed){
         commit(ack.value.state)
-        toast("两翼合拢，归燕衔星。获得「"+route.reward+"」 · 本次试游")
+        toast("两翼合拢，获得「"+route.reward+"」 · 本次试游。沿青羽回到旧石桥。")
       }
     }
-    return Math.min(1,hold/.46)
+    return .4+.6*Math.min(1,hold/.46)
   }
   return {step,expose,key,catalog,snapshot:()=>structuredClone(state)}
 }
