@@ -1,0 +1,115 @@
+{
+  "scope": "R20 production build. Partial attempts retained as limitations. Neither counts as a walk or a successful return.",
+  "fields": [
+    "frame",
+    "station",
+    "xyz",
+    "jadeHeld",
+    "jadeAuthorized",
+    "yardGrant",
+    "shaftPrivate"
+  ],
+  "runs": [
+    {
+      "build": "13d5dedb13d3f9ac52fb0a4d154696918e247c9a07d60c3258e13f9e6293512b",
+      "record": "a48629267ecc6e6104c93e0d3b43e8f070178afe3bc320fe143da6bfe65d6cd8",
+      "steps": [
+        "open",
+        "failure",
+        "last",
+        "capture last"
+      ],
+      "errors": [],
+      "taps": [],
+      "state": [
+        3,
+        "m02.tide-ledge.b",
+        [
+          -90.02,
+          -25.5739,
+          -198.24001
+        ],
+        true,
+        false,
+        false,
+        true
+      ],
+      "png": {
+        "sha256": "81d6d547f45062cbe6abca2fc3ec65a930b4a8bb51a845b1b0a3ced14c1cec7f",
+        "bytes": 523894
+      },
+      "status": "INCOMPLETE",
+      "reason": "Original 780-second startup wait elapsed. The first frame arrived at 920.446 seconds. An error-handling capture confirmed the unmounted station only."
+    },
+    {
+      "build": "13d5dedb13d3f9ac52fb0a4d154696918e247c9a07d60c3258e13f9e6293512b",
+      "record": "4303bd7f9b6ff39f148bd9d51f7f64c468cc7706190c04a9d36f5d7ab8af38bd",
+      "steps": [
+        "open",
+        "dom",
+        "waiting",
+        "waiting",
+        "station",
+        "tap board",
+        "tap exit",
+        "failure"
+      ],
+      "errors": [
+        "browser tab crashed"
+      ],
+      "taps": [
+        {
+          "frame": 26,
+          "p": [
+            -89.84,
+            -24.937,
+            -196.22
+          ],
+          "ground": true,
+          "board": false,
+          "owner": "m02.ridge-tide",
+          "station": "m02.tide-ledge.b",
+          "phase": "ride",
+          "rev": 1,
+          "lod": [
+            null,
+            null
+          ]
+        },
+        {
+          "frame": 38,
+          "p": [
+            -90.02,
+            -25.5739,
+            -198.24001
+          ],
+          "ground": true,
+          "board": true,
+          "owner": "m02.ridge-tide",
+          "station": "m02.tide-ledge.b",
+          "phase": "walk",
+          "rev": 2,
+          "lod": [
+            null,
+            null
+          ]
+        }
+      ],
+      "state": [
+        3,
+        "m02.tide-ledge.b",
+        [
+          -90.02,
+          -25.5739,
+          -198.24001
+        ],
+        true,
+        false,
+        false,
+        true
+      ],
+      "status": "INCOMPLETE",
+      "reason": "The tab crashed at first post-alighting capture. The cause was not confirmed."
+    }
+  ]
+}
