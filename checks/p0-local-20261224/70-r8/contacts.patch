@@ -1,0 +1,144 @@
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -88,4 +88,6 @@
+       if(!rebuilding && enabled()){
+         if(raw===cset && name!=="createCollider")regions?.edit(args[0]);
++        if(name==="coSetActiveCollisionTypes"||name==="coSetSensor"||name==="coSetContactSkin"||
++           name==="coSetActiveHooks"||name==="coSetActiveEvents"||name==="rbSetBodyType")regions?.reject70(name);
+         if(name==="coSetTranslation" && this===raw && cset.coParent(args[0])===undefined){
+           const p=cset.coTranslation(args[0]);
+@@ -95,5 +97,9 @@
+         }else invalid=true;
+       }
+-      return prior.apply(this,args);
++      const result=prior.apply(this,args);
++      // Check the installed native flags, including streamed terrain, before
++      // returning from creation. No trust in a ColliderDesc or shape cache.
++      if(raw===cset&&name==="createCollider")regions?.created70(result);
++      return result;
+     };
+   }
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -231,5 +231,5 @@
+   const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+-    ?createSolverRegions(w,canvas,byHandle):undefined;
++    ?createSolverRegions(w,canvas,byHandle,radii,phys.body):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -62,5 +62,6 @@
+ }
+ 
+-export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>,
++    bands:ReadonlyMap<number,Band>,player:R.RigidBody){
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+@@ -69,6 +70,31 @@
+   const last=new WeakMap<Band,Span>();
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+-    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0};
++    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0,
++    original70:0,extra70:0,reject70:"",paths70:0,eligible70:0};
++  // Rapier 0.17.3 DEFAULT (15) has no kinematic/fixed contact pair.
++  // Only pre-registered position-driven actors may omit that pair. Keep
++  // both the player and all dynamics (including sleepers) fully covered.
++  const paths=new Set<Band>(),seen=new Set<Band>(),bodies=w.bodies.raw;
++  const reject70=(why:string)=>{stats.reject70 ||= why;};
++  let dynamics=0,players=0;
++  w.forEachRigidBody(b=>{
++    if(b.isFixed())return;
++    const band=bands.get(b.handle);
++    if(!band||seen.has(band)){reject70("identity");return;}
++    seen.add(band);
++    if(b===player)players++;
++    else if(b.isDynamic())dynamics++;
++    else if(b.bodyType()===R.RigidBodyType.KinematicPositionBased)paths.add(band);
++    else reject70("body-mode");
++  });
++  stats.paths70=paths.size;
++  if(players!==1||dynamics!==18||paths.size!==1395||seen.size!==bands.size||
++      !player.isKinematic()||R.ActiveCollisionTypes.DEFAULT!==15)reject70("roster");
++  const created70=(h:number|undefined)=>{
++    if(!stats.reject70&&(h===undefined||raw.coActiveCollisionTypes(h)!==15||raw.coIsSensor(h)||
++       raw.coActiveHooks(h)||raw.coActiveEvents(h)||raw.coContactSkin(h)!==0))reject70("pair-policy");
++  };
+   w.forEachCollider(c=>{
++    created70(c.handle);
+     if(sealed.has(c.handle))return;
+     const b=bounds(c);
+@@ -84,5 +110,10 @@
+   stats.tiles=tiles.size;
+   stats.indexed=cold.size;
++  // Maintain 65's all-actor mask in parallel. Both maps lose entries only.
++  // A policy change immediately selects that original mask, with its entire
++  // sweep history intact. The shared per-tile handle arrays are read-only.
++  const contactTiles=new Map(tiles),contactCold=new Map(cold);
+   const handles:number[]=[];
++  let selected:typeof cold|undefined;
+   let prepared=false,safe=false;
+   const wake=(k:number)=>{
+@@ -94,10 +125,18 @@
+     tiles.delete(k);
+   };
++  const contactWake=(k:number)=>{
++    wake(k);
++    const group=contactTiles.get(k);
++    if(!group)return;
++    for(const h of group)contactCold.delete(h);
++    contactTiles.delete(k);
++  };
+   const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+   return {
++    reject70,created70,
+     begin(){prepared=false;safe=true;},
+     sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+-      if(!safe || !cold.size)return;
++      if(!safe || (!cold.size&&(stats.reject70||!contactCold.size)))return;
+       stats.scans++;
+       // Every body, including sleeping props and independent distant traffic.
+@@ -109,22 +148,30 @@
+       if(old && old[0]===a && old[1]===b && old[2]===c && old[3]===A && old[4]===B && old[5]===C)return;
+       const now:Span=[a,b,c,A,B,C];
+-      if(valid(now)){visit(now,wake);last.set(band,now);}
++      const contact=!stats.reject70&&!paths.has(band);
++      const activate=contact?contactWake:wake;
++      if(valid(now)){visit(now,activate);last.set(band,now);}
+       else{
+-        const hits=player58?playerTiles58(now,tiles):null;
++        const hits=player58?playerTiles58(now,contact?contactTiles:tiles):null;
+         if(!hits){safe=false;return;}
+-        for(const k of hits)wake(k);
++        for(const k of hits)activate(k);
+         last.delete(band); // A later unverified step cannot reuse this exception.
+       }
+     },
+     end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    edit(h:number){contactCold.delete(h);if(cold.delete(h))stats.invalidated++;},
+     run(allowed:boolean,solve:()=>void){
+       const apply=prepared && allowed && raw===w.colliders.raw;
+       prepared=false;
+       stats.steps++;
+-      if(!apply){stats.bypass++;stats.masked=0;return solve();}
+-      if(handles.length!==cold.size){
++      if(!apply){stats.bypass++;stats.original70=stats.extra70=stats.masked=0;return solve();}
++      if(bodies!==w.bodies.raw)reject70("body-set");
++      const mask=stats.reject70?cold:contactCold;
++      stats.original70=cold.size;
++      stats.extra70=mask.size-cold.size;
++      if(!stats.reject70)stats.eligible70++;
++      if(selected!==mask||handles.length!==mask.size){
++        selected=mask;
+         handles.length=0;
+-        for(const h of cold.keys())handles.push(h);
++        for(const h of mask.keys())handles.push(h);
+       }
+       stats.masked=handles.length;
