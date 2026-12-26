@@ -1,0 +1,166 @@
+{
+  "scope": "Native fixed-step replay. Simulated DOM, pad and bench. Original R20 character, Rapier, combat and rail callbacks. No browser, GPU or device.",
+  "profile": "R20 + yard adapters",
+  "tests": "3bd617b3788bedd7981b78c19f9fca2efe688e16c3448307efe9b48da1f26523",
+  "game": [
+    "f50fb55b542e759d199c0ceb7bdd3d1963b319f2bc7044c2a95b95909cb95620",
+    "b689ef3dc3b7e488fff4270d8b01c5661242d7edc3ddd01eabea90db88f3eadc"
+  ],
+  "pass": [
+    14,
+    24
+  ],
+  "total": 25,
+  "state": "HOLD",
+  "confirmedReleases": 10,
+  "controlResultsIdentical": 14,
+  "unmodifiedHolds": [
+    {
+      "name": "original terrain / stop and resume after a cancelled touch",
+      "ok": false,
+      "movedM": 0.420296,
+      "restM": 0.001377,
+      "resumedM": 1.499054,
+      "failure": "initial 38-step walk below 0.5 m"
+    }
+  ],
+  "fixed": [
+    {
+      "name": "buffered second strike / pointercancel",
+      "reference": "control / second strike without later input",
+      "damage": [
+        19,
+        43
+      ],
+      "ticks": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "buffered second strike / lostpointercapture",
+      "reference": "control / second strike without later input",
+      "damage": [
+        19,
+        43
+      ],
+      "ticks": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "buffered second strike / mouse drag",
+      "reference": "control / second strike without later input",
+      "damage": [
+        19,
+        43
+      ],
+      "ticks": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "latched heavy / tier 1",
+      "reference": "control / tier 1 without later input",
+      "damage": [
+        0,
+        57
+      ],
+      "ticks": [
+        50
+      ]
+    },
+    {
+      "name": "latched heavy / tier 2",
+      "reference": "control / tier 2 without later input",
+      "damage": [
+        0,
+        82
+      ],
+      "ticks": [
+        81
+      ]
+    },
+    {
+      "name": "latched heavy / tier 3",
+      "reference": "control / tier 3 without later input",
+      "damage": [
+        0,
+        126
+      ],
+      "ticks": [
+        128
+      ]
+    },
+    {
+      "name": "exploration / camera drag after touch release",
+      "reference": "control / second strike without later input",
+      "damage": [
+        19,
+        43
+      ],
+      "ticks": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "pad disconnect after valid touch release",
+      "reference": "control / second strike without later input",
+      "damage": [
+        19,
+        43
+      ],
+      "ticks": [
+        14,
+        34
+      ]
+    },
+    {
+      "name": "four taps / extra cancelled press after tap two / pointercancel",
+      "reference": "control / four taps without later input",
+      "damage": [
+        72,
+        106
+      ],
+      "ticks": [
+        14,
+        34,
+        59,
+        95
+      ]
+    },
+    {
+      "name": "four taps / extra cancelled press after tap two / lostpointercapture",
+      "reference": "control / four taps without later input",
+      "damage": [
+        72,
+        106
+      ],
+      "ticks": [
+        14,
+        34,
+        59,
+        95
+      ]
+    }
+  ],
+  "unchanged": [
+    "cancel a sole hold / no attack",
+    "full blur while a second hold exists",
+    "control / second strike without later input",
+    "control / tier 1 without later input",
+    "control / tier 2 without later input",
+    "control / tier 3 without later input",
+    "early tap is never resurrected",
+    "hard cancel / direct command with no held input",
+    "explicit reset / pending release and newer hold",
+    "dodge still interrupts the link",
+    "enemy interruption cancels pending and held input",
+    "seat entry clears both inputs / free exit and fresh movement",
+    "saves / synthetic v2 copy can persist without replacing original slots",
+    "control / four taps without later input"
+  ]
+}

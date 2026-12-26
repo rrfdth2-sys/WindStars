@@ -342,3 +342,47 @@ node tests/c03-world-motion/yard.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" "$DISTRICTS_
 四个方向都完成原动作顺序并恢复待机。0° 时角色到练习目标的水平距离为 1.309 m，射线畅通，垂直差超过原剑击 2.2 m 限值。−90° 的末击符合范围并扣血，前三次未命中分别为上挑、反挑、回旋，未采集这些时刻的几何，原因未定。这里使用固定归位高度的练习目标，不能据此推断所有真实敌人在坡地的表现。未更改动作、目标高度、地图或判定规则。其余八项通过。受保护的六个键逐字节不变，内存副本可重开。浏览器、实机及签发未运行。
 
 本阶段到此交接。若只处理探索与乘坐输入归属，使用上节的第一份差分即可。七份差分的完整候选保留两项失败，不能作为全量通过依据。
+
+## 2026-12-26　后一次取消不应吞掉前一击
+
+**单独接入 [release-ownership.patch](release-ownership.patch)**，仅改 `src/game.ts`。无需开关，不改 `main.ts`。R20 会把已松手的攻击保存到连击衔接点。此时下一次按下如果被系统取消、丢失捕获，或因鼠标拖动和手柄断开而取消，原逻辑会同时删除前一次已经提交的指令。
+
+有正在按住的输入时，`attackCancel` 仅结束这次按住。未按住时沿用原有清队列语义。`cancelSwordInput()` 仍清除全部剑击输入，失焦、受击、闪避、乘坐交接与完整重置仍可阻止后续攻击。没有重新入队、延长时限、调整伤害、修改模型或增加技能。已核对差分可单独应用、逆向恢复，且可接在旧的 [short-walk.patch](short-walk.patch) 之后。只验证了这两份差分的应用顺序，未把它写成完整世界联测。
+
+|相同输入中的干扰|原版实际扣血|修复后|无干扰对照|
+|---|---:|---:|---:|
+|第一击后，第二击已松手，下一次按住被取消|19|43|43|
+|第 2 击后遭遇取消，继续按原顺序打四击|72|106|106|
+|一、二、三档松手后，同一固定步间隙内的新按住被取消|0、0、0|57、82、126|57、82、126|
+
+[原版 14/25](release-before.json) 到 [候选 24/25](release-after.json)，整体仍为 **HOLD**。[逐案比较](release-comparison.json)中 10 项丢招均修复。原指令对象、档位和到期时间保留。修复后的伤害、命中时步和目标移动与无干扰对照一致。四连按第 0、12、35、59 步的输入，分别在第 14、34、59、95 步命中。
+
+- 其余 14 个已通过对照的记录完全一致。失焦和直接重置会清队列，受击后生命值 89，恢复后可重新出剑。座椅回调释放角色后 30 步位移 0.004 mm，再次前推移动 2.109 m。内存中 6 个旧键逐字节不变，副本可重开，损坏输入被拒绝。
+- 唯一未通过的原地形诊断原封保留。半径 0.54 推动 38 步，前 26 步同时按住攻击，实际移动 0.420296 m，低于诊断设定的 0.5 m。松手待稳后一秒的残余位移为 1.377 mm，重新满推可移动 1.499054 m。两版数值一致。没有修改移动速度和诊断阈值。
+- 本次云端快照没有原 R8 私有整包。使用 [R20 源码](https://github.com/rrfdth2-sys/WindStars/tree/6514f043d7d1e4bf97ab13f4f128903595fb80de)、[原测试包](https://github.com/rrfdth2-sys/WindStars/tree/5cb2fb35fe126d6a44573c311432afbe5d1cd5c7) 中的原角色、[已有车站回调和副本存档模块](https://github.com/rrfdth2-sys/WindStars/tree/5d143860c6f33340f9ab96c7189e4588de9b647f)。核对 94 份源码与声明文件，前后仅 `src/game.ts` 有差异。角色模块定向类型检查通过。载入原 65 骨、28 动作，使用原输入函数、Adventure、Rapier 和实际目标扣血。控件、手柄、座椅支撑及存档介质为模拟对象，纹理未渲染。
+- NOT RUN 包括完整世界 Web、真实列车进出站、浏览器触摸、Windows、Android、签发和帧率。此前两向空连、支撑、视角及旧落击计数的 HOLD 不变。
+
+### 复跑定向对照
+
+在本审计分支根目录运行。准备上面固定的 R20 和车站源码目录，R20 安装匹配锁文件的依赖。三个变量 R20、YARD、MODEL 均为绝对路径。MODEL 指向原 R20 测试包解出的 liora.glb。脚本会校验其原始指纹。临时副本仅含源码和依赖链接。
+
+```sh
+set -eu
+T="$(mktemp -d)"
+cp -R "$R20/src" "$R20/tsconfig.json" "$R20/package.json" "$T/"
+ln -s "$R20/node_modules" "$T/node_modules"
+for file in cartography/m02-docked-passenger.local.ts cartography/m02-dual-entry.ts cartography/m02-jade-mirror-entry.ts cartography/m02-world-ride.ts core/u01-v2-copy.ts core/m02-save-scope.ts
+do
+  cp "$YARD/src/$file" "$T/src/$file"
+done
+P="$PWD/checks/cloud-c03-world-motion-20261224/release-ownership.patch"
+S=tests/c03-world-motion
+node "$S/release-input.mjs" "$T" "$MODEL" > "$T/before.json" || test "$?" -eq 1
+git -C "$T" apply --check "$P"
+git -C "$T" apply "$P"
+git -C "$T" apply -R --check "$P"
+node "$S/release-input.mjs" "$T" "$MODEL" > "$T/after.json" || test "$?" -eq 1
+node "$S/compare-release.mjs" "$T/before.json" "$T/after.json"
+```
+
+两次定向运行保留 HOLD，退出码都是 1。比较工具核对全部 25 条记录及无干扰对照。它的成功只表示记录符合上述复核条件。

@@ -1,0 +1,29 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -208,10 +208,13 @@
+   aim(yaw: number) {
+     this.look.set(sin(yaw), 0, -cos(yaw));
+   }
+-  cancelSwordInput() {
++  private cancelAttackHold() {
+     if(this.chargeProgress>.16)this.hint("已取消");
+     this.hold = -1;
+     this.chargeGround = false;
++  }
++  cancelSwordInput() {
++    this.cancelAttackHold();
+     this.queue = this.queue.filter(r => !slashRequest(r.code));
+   }
+   private swordUnsafe(allowUpdraft = false) {
+@@ -284,7 +287,10 @@
+   }
+   press(code: string) {
+     if (code === "attackCancel") {
+-      this.cancelSwordInput();
++      // An interrupted press owns only its hold. An earlier release may
++      // still be waiting for the next combo link or fixed step.
++      if (this.hold >= 0) this.cancelAttackHold();
++      else this.cancelSwordInput();
+       return;
+     }
+     if ((code === "down" || code === "slash") && (this.fly || this.air && this.glide)) {
