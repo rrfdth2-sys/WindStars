@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 11:28 P0-55 开舱局部登记及实际上坡优化（北京时间）
+
+- [f5d454bc](https://github.com/rrfdth2-sys/WindStars/commit/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d) 45 文件提交后回读；[完整回执](https://github.com/rrfdth2-sys/WindStars/blob/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d/checks/p0-local-20261224/55-r8/README.zh-CN.md) blob `f2a96dbd5825dc48218ec7cf5f13230a35716c91`，[review.json](https://github.com/rrfdth2-sys/WindStars/blob/f5d454bc5481c2fcc1abbd7da3e1cc658c7d148d/checks/p0-local-20261224/55-r8/review.json) blob `693240d12a033075e3e08324c0f685a3b3225f9d` 回读。完整 R8 实际 Web 开舱/收舱活动 7,784→106，两固定步等窗共288步重建288→5；真实原生3542步六次局部重新登记、一次正确拒收，零全量回退；52种异常仍全量保护。原生同段1818步累计重建53/54/55 =1645/1854/1270。保留原车辆流程、双挡架和52,211视觉实例/材质，70静态资源不变。Web 低画质 SwiftShader 收舱帧内 P50/P95 54→55 为403.7/907→262.9/481.6ms，rAF 间隔反而变长；未证明净帧率，硬件 NOT RUN，不能替代设备测试。
+- 原 M04 指定地形返程短段原生真实行走 668 步、44.82m、上升16.30m；旧 R8 活动2→52,211，新278–344，步内索引670→131，XYZ/接地/生命摘要一致，两版坡顶2步暂失地后恢复。原始乘客输入仍 HOLD（起身残留突进0.957942m，引发预测超范围回退），1818/3542步验收使用临时 C03 input-ownership 补丁，未并入生产 Web。默认关闭实际走动通过，字节仍差14，以干净 R8 回滚。
+- 召车692步仍683次重建（635次 intersectionWithShape/634 首先遇移动矿车；345调用来自 occupied），车旁收舱115步115次首先遇角色胶囊；每步剩30条安全射线。P0-56 独立下一阶段聚焦等价移动 owner 局部查询索引/有凭证缓存，保未知全量保护，禁止跳过占用检查。M02-48 已接收同 R8 集成注意：旧客车47临时 localhost/新档站台出生入口不得锁大世界，空档正常出生、非站台V2恢复及自然到站；56.218m 含召回，载客往返37.478m、单向18.739m。冻结范围、正式地图、主干、原 G/B25/Android/签发及 PR 保留，不撤挡架、新轨0m，无 APK。
+
 ## 2026-12-26 · 11:20 M02-47 客运同车召回及窗座观景 Web 往返（北京时间）
 
 - [ca1dc46](https://github.com/rrfdth2-sys/WindStars/commit/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0)，[原报告](https://github.com/rrfdth2-sys/WindStars/blob/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0/checks/m02/local-m02-train-ux-20261224/47-RESULT.zh-CN.md) blob `1af5ec91f5962c422f055298e7ac44234826a9a6`，[独立核验](https://github.com/rrfdth2-sys/WindStars/blob/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0/checks/m02/local-m02-train-ux-20261224/47-verification.json) blob `7a85b1460e38f35af11691d06f980fb6d4cf76eb`。旧 R20 原资产隔离 Web，4536 固定步同一两节编组 `m02.ridge-tide.exchange.car.passenger`：空车召回 18.739m、载客东端及返回各 18.739m，共 56.218m，2875 位移步，原实体及句柄连续。实际步行上车 6.857m，靠窗落座、车外观景、禁止行车起身，车内收板拒绝，东端无站台下车拒绝，回站步行下车/收板，紧停 0.772→0m/s 及重新进站 PASS；28 受信触控，880×480 / 640×360 / 390×844 面板检查，不改 C03 控件。8 个合成旧键六次逐值相同，30 个存档内存回归通过，OFF93文件 27,941,502B 与前序候选字节相同，原 A 不动。
