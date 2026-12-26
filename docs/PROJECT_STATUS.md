@@ -1,5 +1,13 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 13:41 R8-57.1 完整世界独立综合试玩（北京时间）
+
+- [c7732ae](https://github.com/rrfdth2-sys/WindStars/commit/c7732ae0147cc84b1a3a935c0deabf012fc68991)：[验收](https://github.com/rrfdth2-sys/WindStars/blob/c7732ae0147cc84b1a3a935c0deabf012fc68991/checks/r8-unified-20261226/README.zh-CN.md) blob `8191d00b6353634b3c648fc6b1180b1d8c3d7f4a`，[PC交接](https://github.com/rrfdth2-sys/WindStars/blob/c7732ae0147cc84b1a3a935c0deabf012fc68991/checks/r8-unified-20261226/PC-HANDOFF.zh-CN.md) blob `41e87b42d06596043a379ce9e763701f67aa75e6`，实读。合流 P0-56 / M02-48 / C03 joint / M02-49 焦点；原70固定资源及世界来源一致，单一生产97文件，SHA256 `115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a`。空档、站外V2、3服务5车2升降机2挡架、7,784 Forge 碰撞体，初始活动106。
+- 同版原生模拟DOM：正常草地出生自驾至站、乘客车往返7,289步；站外续档/自然到站5,037步，载客37.47858m、空召18.73929m。原车、窗座、观景、东端拒离、车内拒收板、离板0.709m安全收板重登及离站续档 PASS。Q 2.831909m 同落点，矿车1,388步正常开关106活动；真实故障回退 PASS。
+- 解压实际软件 Chromium 离线高画质正常出生/走1.195152m/关闭重载位置误差0.000458m。站台960×540/640×360各三状态，18次受信触控仅预期两点击，98控件、239,497采样点；实测到空车紧急停车，完整乘降与往返为同版原生而非完整Web。软件性能不推断硬件。
+- 17,783,629字节独立私有 Web ZIP SHA256 `b02bca263fcd44fd023191e5b87bcbbf15ad9ff9498bdd2c5c2a056366116dfc`，用户已收到；Windows 双击 Start-WindStars.cmd，独立资料目录。实际 RX7700S 同源55/56与57.1 GPU测试在进行，Android NOT RUN。
+- HOLD：正常飞行、Q和客车开门分别触发 out-of-domain-or-motion / dock55-owner 全量7,784回退，不能借矿车证书授权客车；坡道一误攀步及21离地步。P0-58聚焦合法移动回退，不降画质、不放宽未知/越界保护。B25、G、正式地图、5.8m NO-GO双挡架、封闭权限、main/develop、PR 1–6不改；新增轨道0m、不签发APK。M04与角色美术独立成果尚未合入此版。
+
 ## 2026-12-26 · 13:24 RX 7700S 真实硬件 P0-37/P0-49 对照（北京时间）
 
 - [66a72f7](https://github.com/rrfdth2-sys/WindStars/commit/66a72f7554bc6ae1f01c19da995597f6f3260c33)，[本机报告](https://github.com/rrfdth2-sys/WindStars/blob/66a72f7554bc6ae1f01c19da995597f6f3260c33/checks/p0-local-20261224/49-rx7700s-20261226/README.zh-CN.md) blob `1bc0772f2f1114ddfe8ba7e9faa992c56d6e3876` 实际读回。Windows Ryzen 7 7735H、RX 7700S，Edge 159.0.4402.78 ANGLE D3D11真实GPU，离线游戏 WebGL2 headless 游戏rAF，不是显示器呈现或EXE。Q1中画质1280×720、倍率1、关自适应，合成8键，独立上下文10秒每场景。103个游戏文件、P0-49原SHA及882源码输入核验，1,263间隔、18原始截图。
