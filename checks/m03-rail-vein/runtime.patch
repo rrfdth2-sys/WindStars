@@ -1,26 +1,26 @@
-diff --git a/src/cartography/galleries.ts b/src/cartography/galleries.ts
-index 2d02472608e288edbc534b7b85c0d516cdde42db..d2ad9add57753d79d7094137ba6fd7c5dd27d21b 100644
---- a/src/cartography/galleries.ts
-+++ b/src/cartography/galleries.ts
-@@ -9,6 +9,7 @@ import { cellAt, underground } from "./cells";
- import { layout } from "./layout";
- import { studies } from "./active";
- import {mineLanternBatch,solidLanternProbe} from "./miner-lanterns";
+diff --git a/src/cartography/rock-finish.ts b/src/cartography/rock-finish.ts
+index 81e035293f17549cab43b239d9a33c152c9c5b4d..818fbfa1238f574e8e4bd183231a44c931a2bcee 100644
+--- a/src/cartography/rock-finish.ts
++++ b/src/cartography/rock-finish.ts
+@@ -7,6 +7,7 @@ import { underground } from "./cells";
+ import type { Study } from "./geology";
+ import { applyWestRim } from "./west-rim";
+ import { mountPrismSupports } from "./prism-support";
 +import { mountVaultVein } from "./m03-vault-vein.local";
  
- // Only dress the surveyed rooms. A clean Studio draft does not inherit props
- // or colliders from a room it does not contain.
-@@ -198,6 +199,10 @@ export function galleries(scene: T.Scene, phys: Physics) {
-     }
-   }
-   lamps.mount(scene,solidLanternProbe(phys));
-+  if (import.meta.env.VITE_WS_PRIVATE_M03_VAULT_VEIN === "1" &&
+ type Packet = ReturnType<ReturnType<typeof shapeRock>["finish"]>;
+ // Local finish hooks into paintWorld and the host's humidity, point-light
+@@ -171,6 +172,10 @@ export function mountRock(
+   // use the same array triplets and indices. No invisible box approximation.
+   phys.shell(pos, indices, 0);
+   if(name==="network/geology")mountPrismSupports(scene,surface,phys,plan,stone);
++  if (name === "network/geology" && import.meta.env.VITE_WS_PRIVATE_M03_VAULT_VEIN === "1" &&
 +      import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
 +      import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
 +      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW) mountVaultVein(scene);
- }
- const cues: Record<string, string> = {
-   "prism-atrium": "西 辉晶洞 · 南 蕨林出口 · 东 矿梯",
+   const halo = gems
+     .filter((g) => g.r >= 2.16)
+     .slice(0, 14)
 diff --git a/src/cartography/m03-vault-vein.local.ts b/src/cartography/m03-vault-vein.local.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..166d72475f92c83fbb0362f00cc8c573c1abbfc3

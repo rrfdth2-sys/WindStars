@@ -7,7 +7,8 @@ const scene=new T.Scene(),phys=new m.Physics();let shell;
 try {
  m.atmosphere(scene);
  phys.fitNextMineShell(()=>({...m.patchMineRock(scene.getObjectByName('network/rock')),bound:c=>{m.recordMineRock(c);shell=c}}));
- m.excavation(scene,phys);m.galleries(scene,phys);scene.updateMatrixWorld(true);phys.world.updateSceneQueries();
+ m.excavation(scene,phys);assert(scene.getObjectByName(m.vaultVeinName)?.isLOD,'V2 mount missing before galleries');
+ m.galleries(scene,phys);scene.updateMatrixWorld(true);phys.world.updateSceneQueries();
  const root=scene.getObjectByName(m.vaultVeinName),geoRoot=scene.getObjectByName('network/geology'),rock=scene.getObjectByName('network/rock');
  assert(root?.isLOD&&root.levels.length===2&&root.levels[1].object.children.length===0);
  const mesh=root.levels[0].object,g=mesh.geometry,xyz=g.attributes.position;
@@ -71,7 +72,7 @@ try {
    crystals.push({root:a.toArray(),maxEmbed:Math.max(...depth),tip:b.toArray(),minExposed:Math.min(...exposed)});
  }
  const box=new T.Box3().setFromBufferAttribute(xyz);
- const result={scope:'Native R20 ON attachment, direct rays on fitted Rapier shell. Before/after counts below use isolated removal and remount, not a second load.',source:sha(read('src/cartography/m03-vault-vein.local.ts')),galleries:sha(read('src/cartography/galleries.ts')),
+ const result={scope:'Native R20 ON attachment, direct rays on fitted Rapier shell. Before/after counts below use isolated removal and remount, not a second load.',source:sha(read('src/cartography/m03-vault-vein.local.ts')),rockFinish:sha(read('src/cartography/rock-finish.ts')),galleries:sha(read('src/cartography/galleries.ts')),
    originalShell:host,shape,material:mesh.material.name,reusesMaterial:true,receiveShadow:mesh.receiveShadow,castShadow:mesh.castShadow,before,after:record,lod,remountMs,
    box:[box.min.toArray(),box.max.toArray()],belowM:box.min.y+26,walkingBandM:2.23,marginM:box.min.y+26-2.23,lanternCentreM:Math.min(...separation),
    vertices:xyz.count,triangles:areas.length,minArea:Math.min(...areas),bufferBytes:size,embeddedEdges:[...roots.values()],collar:[...shoeRoots.values(),...shoeFront.values()],crystals};

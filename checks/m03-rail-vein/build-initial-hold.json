@@ -1,0 +1,55 @@
+{
+  "scope": "R20 production Web build only. Same local inputs, same original Build-Preview options, no application or APK launched.",
+  "node": "v24.24.0",
+  "entry": "tools/m02-unified-web.mjs",
+  "flag": "VITE_WS_PRIVATE_M03_VAULT_VEIN",
+  "files": 797,
+  "changed": [
+    "src/cartography/galleries.ts"
+  ],
+  "addition": "src/cartography/m03-vault-vein.local.ts",
+  "tests": [
+    "tests/m03-creekwind-host.local.mjs",
+    "tests/m03-jade-link-host.local.mjs",
+    "tests/m03-vault-host-on.mjs",
+    "tests/m03-vault-replay.generated.mjs"
+  ],
+  "source": "c346ddcda7d616d0ecff3bb5ed3caf78a6e8d990a524d00a48497961dee02646",
+  "galleries": "013e05228349771b02180c2e6649969adac49470d64c5ff2a7e0aac6c5cd94c7",
+  "baseGalleries": "3f419c99c00ae41a5f34015bca75e53aae09450fc782c58bc68377fd2074037c",
+  "clean": {
+    "result": {
+      "files": 93,
+      "bytes": 27946980,
+      "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+    },
+    "marker": [],
+    "retained": 70,
+    "assetInventory": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31"
+  },
+  "off": {
+    "result": {
+      "files": 93,
+      "bytes": 27946980,
+      "sha256": "b715871d47c410aae6ae312cbde15aff7cb533a4cac540d503a066a80af7957e"
+    },
+    "marker": [],
+    "retained": 70,
+    "assetInventory": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31"
+  },
+  "on": {
+    "result": {
+      "files": 93,
+      "bytes": 27952305,
+      "sha256": "e6cfd761061515b12f09a822455cca75087529aa3af0982cb9a8e6d74148b2fc"
+    },
+    "marker": [
+      "assets/index-BGL_kU3m.js"
+    ],
+    "retained": 70,
+    "assetInventory": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31"
+  },
+  "cleanEqualsOff": false,
+  "assetIdentity": true,
+  "deltaBytes": 5325
+}

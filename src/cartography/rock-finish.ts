@@ -7,6 +7,7 @@ import { underground } from "./cells";
 import type { Study } from "./geology";
 import { applyWestRim } from "./west-rim";
 import { mountPrismSupports } from "./prism-support";
+import { mountVaultVein } from "./m03-vault-vein.local";
 
 type Packet = ReturnType<ReturnType<typeof shapeRock>["finish"]>;
 // Local finish hooks into paintWorld and the host's humidity, point-light
@@ -171,6 +172,10 @@ export function mountRock(
   // use the same array triplets and indices. No invisible box approximation.
   phys.shell(pos, indices, 0);
   if(name==="network/geology")mountPrismSupports(scene,surface,phys,plan,stone);
+  if (name === "network/geology" && import.meta.env.VITE_WS_PRIVATE_M03_VAULT_VEIN === "1" &&
+      import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+      import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW) mountVaultVein(scene);
   const halo = gems
     .filter((g) => g.r >= 2.16)
     .slice(0, 14)
