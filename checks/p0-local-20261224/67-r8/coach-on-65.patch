@@ -1,0 +1,386 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -1,6 +1,7 @@
+ // Silver Ridge · one existing coach, one existing consist owner, one physics step.
+ // Empty commissioning and a sealed seated return have different authorities.
+ import * as T from "three";
++import {deploy67} from "../world/p0-coach67";
+ import R from "@dimforge/rapier3d-compat";
+ import type {buildTransferSite} from "../../studio/forge/m02-transfer-site";
+ import type {mountIsolatedTransfer} from "./m02-transfer-native-fixture";
+@@ -145,7 +146,11 @@
+    const s=desk.snapshot(rig.tick),e=s.points.east;
+    if(!s.vehicles.passenger.planted||s.obstacle.platform||s.shaft.authorisedVehicle!==null||
+       !e.valid||e.moving||!e.runningHeadProved||e.pin!=="through")return;
+-   plate=rig.openBoarding("passenger",train.point(),train.current().facing);
++   const deploy=()=>rig.openBoarding("passenger",train.point(),train.current().facing);
++   plate=import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"?
++     deploy67(world,rig,train,site,s,()=>phase==="docked"&&!hold&&drives.passenger===train&&
++       train.current()===platform&&stopped()&&fence()&&desk.state().phase==="idle"&&
++       rig.points.east.pin.isEnabled()&&!rig.points.east.pin.isSensor(),deploy):deploy();
+    exitRevision=-1;
+  }
+  function close(){
+diff --git a/src/world/p0-coach67.ts b/src/world/p0-coach67.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-coach67.ts
+@@ -0,0 +1,155 @@
++// Private R8. Certify only the original two-unit arrival at the level Silver Ridge
++// platform. No interaction, scene query, geometry write or movement authority here.
++import R from "@dimforge/rapier3d-compat";
++import {Quaternion as Q,Vector3 as V} from "three";
++import type {mountIsolatedTransfer} from "../cartography/m02-transfer-native-fixture";
++import type {makeNativeTransferTravel} from "../cartography/m02-transfer-travel";
++import type {TransferSnapshot} from "../cartography/m02-transfer-dispatch";
++import type {buildTransferSite} from "../../studio/forge/m02-transfer-site";
++import type {RailVec} from "../cartography/rail-line";
++import {railFrame} from "../cartography/rail-volume";
++
++type Rig=ReturnType<typeof mountIsolatedTransfer>;
++type Train=ReturnType<typeof makeNativeTransferTravel>;
++type Site=ReturnType<typeof buildTransferSite>;
++type Plate=ReturnType<Rig["openBoarding"]>;
++type Band={radius:number;count:number};
++type Proof={rig:Rig;train:Train;site:Site;tick:number;live:()=>boolean};
++const pending=new WeakMap<R.World,Proof>(),opened=new WeakMap<R.World,Proof>();
++const id="m02.ridge-tide.exchange",car=id+".car.passenger",edge=id+".platform.e0";
++const kin=R.RigidBodyType.KinematicPositionBased,fixed=R.RigidBodyType.Fixed;
++const vec=(p:R.Vector)=>new V(p.x,p.y,p.z);
++const near=(x:number,y:number)=>Math.abs(x-y)<.0001;
++function aligned(q:R.Rotation,expected:Q){
++  const a=new Q(q.x,q.y,q.z,q.w);
++  return near(a.lengthSq(),1)&&a.normalize().angleTo(expected)<.0001;
++}
++
++// Single synchronous handoff from the production "deploy" handler, after its
++// unchanged permissions. A missing, unrecognised or stale witness grants nothing.
++export function deploy67(w:R.World,rig:Rig,train:Train,site:Site,s:TransferSnapshot,
++    live:()=>boolean,run:()=>Plate){
++  const p=s.vehicles.passenger,m=s.vehicles.mine,e=s.points.east;
++  const allowed=!pending.has(w)&&!opened.has(w)&&s.tick===rig.tick&&s.topology===site.contract.topology&&
++    s.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
++    p.id===car&&p.planted&&p.stopped&&p.brake&&p.vMps===0&&p.berth==="platform"&&
++    p.body.length===1&&p.body[0]==="platform"&&s.occupied.platform.length===1&&s.occupied.platform[0]===car&&
++    m.id===id+".car.mine"&&m.planted&&m.stopped&&m.brake&&m.berth==="mine-store"&&
++    s.obstacle.platform===false&&s.shaft.authorisedVehicle===null&&e.valid&&!e.moving&&e.runningHeadProved&&
++    e.pin==="through"&&e.blade==="through"&&e.set==="through";
++  if(allowed)pending.set(w,{rig,train,site,tick:s.tick,live});
++  try{return run()}finally{pending.delete(w)}
++}
++
++// Only the open floor is non-cuboid. All other actors keep their existing reader.
++// Include the entire consist at its actual current and next drive point. The
++// ordinary owner adds braking, 12 m lookahead and its approach margins as usual.
++export function frame67(w:R.World,key:string){
++  if(key!==car)return;
++  const p=opened.get(w);if(!p)return;
++  const {train}=p,{s,v}=train.cart.view();
++  if(v!==0||!p.live()||p.rig.openBoardingRole!=="passenger")throw Error("unproved coach");
++  return {point:train.point().position,next:train.at(s+v*w.timestep).position,v,extent:6};
++}
++
++function floor(v:Float32Array){
++  if(v.length!==24)return false;
++  let mask=0;
++  for(let j=0;j<24;j+=3){
++    const x=v[j],y=v[j+1],z=v[j+2];
++    if(!near(Math.abs(x),2.2)||!near(Math.abs(z),.88)||!(near(y,-1.085)||near(y,-.775)))return false;
++    mask|=1<<((x>0?4:0)+(near(y,-.775)?2:0)+(z>0?1:0));
++  }
++  return mask===255;
++}
++// Local axes of the actual arriving coach. The platform side is local -Z.
++const boxes:[string,number,number,number,number,number,number][]=[
++  ["roof",0,1.035,0,4.4,.10,1.76],["far-wall",0,.105,.845,4.4,1.76,.07]
++];
++for(const sign of [-1,1]){
++  boxes.push(["near-wall."+sign,sign*1.3325,.105,-.845,1.735,1.76,.07],
++    ["end."+sign,sign*2.1475,.105,0,.105,1.76,1.76]);
++}
++for(const x of [-1.12,1.12])for(const z of [-.44,.44]){
++  const name=(x<0?"rear":"front")+(z<0?"-left":"-right");
++  boxes.push([name+".bench",x,-.325,z,.46,.10,.44],[name+".back",x+Math.sign(x)*.20,-.06,z,.08,.47,.44]);
++}
++
++export function armCoach67(w:R.World,canvas:HTMLCanvasElement,rig:Rig,berth:RailVec,
++    bands:Map<number,Band>,moving:{c:R.Collider;bound:Band;radius:number}[],
++    solid:(c:R.Collider,b:R.RigidBody|null)=>boolean,box:(c:R.Collider,x:number,y:number,z:number)=>boolean){
++  const stock=rig.travel.passenger;
++  if(!stock||stock.group.length!==2||stock.c.length!==2||R.version()!=="0.17.3")return;
++  const [loco,body]=stock.group,[front,hull]=stock.c,band=bands.get(body.handle),slot=moving.find(m=>m.c===hull);
++  if(!band||!slot||slot.bound!==band||band.count!==1||loco===body||front===hull)return;
++  const origin=new V(...berth),radius=3,meters={epoch:0,opens:0,closes:0,refusals:0,validations:0,prewarms:0,woken:0,rebinds:0};
++  Object.defineProperty(canvas,"__p0Coach67",{value:()=>({...meters,open:opened.has(w),count:band.count,radius:band.radius})});
++  function tag(c:R.Collider,parent:R.RigidBody|null,name:string,group:string){
++    const t=rig.physical.get(c.handle);
++    return t?.id===name&&t.group===group&&solid(c,parent)&&w.colliders.get(c.handle)===c;
++  }
++  function stopped(open:boolean){
++    const proof=opened.get(w)??pending.get(w);
++    if(!proof||proof.rig!==rig||!proof.live()||(!opened.has(w)&&proof.tick!==rig.tick)||
++        rig.travel.passenger!==stock||!stock.stationary||stock.role!=="passenger"||stock.facing!==-1||
++        stock.group.length!==2||stock.c.length!==2||stock.group[0]!==loco||stock.group[1]!==body||
++        stock.c[0]!==front||stock.c[1]!==hull||bands.get(body.handle)!==band||slot!.bound!==band||
++        w.timestep!==Math.fround(1/60)||rig.openBoardingRole!==(open?"passenger":null))return;
++    const {site,train}=proof,{deck,contract}=site,p=train.point(),b=train.current(),q=train.cart.view();
++    const f=railFrame(p),d=railFrame(deck.rail),side=d.right;
++    if(!(contract.hub===id&&contract.vehicles.passenger===car&&train.role==="passenger"&&
++       train.target()===null&&!train.coachEastState()&&!train.dockRollActive()&&q.v===0&&q.arm==="brake"&&
++       !q.blockedBy&&q.parked&&q.edge===edge&&b.zone==="platform"&&b.id===id+".passenger.platform"&&
++       b.runId===id+".platform"&&near(b.sM,8)&&b.facing===-1&&p.edgeId===edge&&deck.rail.edgeId===edge&&
++       deck.side===1&&near(deck.widthM,2.6)&&near(deck.lengthM,10)&&near(deck.doorLongitudinalM,-1.98)&&
++       near(f.bankRad,0)&&near(d.bankRad,0)&&near(d.f.y,0)&&near(d.f.length(),1)&&
++       f.f.clone().add(d.f).length()<.0001&&d.p.distanceTo(origin)<.0001&&f.p.distanceTo(origin)<.0001&&
++       new V(...stock.position).distanceTo(origin)<.0001&&new V(...train.at(q.s+q.v*w.timestep).position).distanceTo(origin)<.0001&&
++       new V(...deck.center).distanceTo(origin.clone().addScaledVector(side,2.7).addScaledVector(d.u,.766))<.0001))return;
++    // Arrival can leave <=4 mm/s of native kinematic residual for one tick.
++    // Never accept a pending displacement, angular velocity or unbraked train.
++    for(const [i,a] of [loco,body].entries()){
++      const c=i?hull:front,at=origin.clone().addScaledVector(f.f,i?-1.98:2.38).addScaledVector(f.u,i?1.541:1.496);
++      const loc=vec(a.translation()),rot=a.rotation(),next=a.nextRotation();
++      if(!(a.isValid()&&a.isEnabled()&&w.bodies.get(a.handle)===a&&a.bodyType()===(i&&open?fixed:kin)&&
++         a.numColliders()===(i&&open?15:1)&&a.collider(0)===c&&tag(c,a,car+".body."+i,"vehicle")&&
++         loc.distanceTo(at)<.0001&&vec(c.translation()).distanceTo(at)<.0001&&loc.equals(vec(a.nextTranslation()))&&
++         aligned(rot,f.q)&&aligned(c.rotation(),f.q)&&aligned(next,f.q)&&
++         rot.x===next.x&&rot.y===next.y&&rot.z===next.z&&rot.w===next.w&&
++         vec(a.linvel()).length()<=((i&&open)?0:.005)&&vec(a.angvel()).length()===0&&
++         loc.distanceTo(origin)+(i?radius:Math.hypot(1.8,1.09,.81))<6))return;
++    }
++    if(!box(front,3.60,2.18,1.62))return;
++    return {f,side};
++  }
++  function closedOK(){
++    try{return !!stopped(false)&&box(hull,4.4,2.17,1.76)}catch{return false}
++  }
++  function openOK(p:Plate,cs:R.Collider[]){
++    const pose=stopped(true);
++    if(!pose||cs.length!==boxes.length||new Set(cs).size!==boxes.length||
++        hull.shapeType()!==R.ShapeType.ConvexPolyhedron||!floor(hull.vertices()))return false;
++    const {f,side}=pose,center=vec(body.translation());
++    const sill=origin.clone().addScaledVector(f.f,-1.98).addScaledVector(side,.88).addScaledVector(f.u,.766);
++    const edge=sill.clone().addScaledVector(side,.52),at=sill.clone().addScaledVector(side,.26).addScaledVector(f.u,-.028);
++    const rot=new Q().setFromUnitVectors(new V(1,0,0),side.clone().negate());
++    if(!(tag(p.c,null,id+".boarding-plate","board-plate")&&near(p.length,.52)&&box(p.c,.566,.056,.75)&&
++       p.edge.distanceTo(edge)<.0001&&p.sill.distanceTo(sill)<.0001&&p.at.distanceTo(at)<.0001&&
++       vec(p.c.translation()).distanceTo(at)<.0001&&aligned(p.rot,rot)&&aligned(p.c.rotation(),rot)&&
++       at.distanceTo(center)+Math.hypot(.283,.028,.375)<radius&&
++       at.clone().addScaledVector(f.u,.86).distanceTo(center)+Math.hypot(.29,.89,.43)<radius))return false;
++    for(const [i,[name,x,y,z,a,b,c]] of boxes.entries()){
++      const part=cs[i],loc=new V(x,y,z).applyQuaternion(f.q).add(center);
++      if(!(body.collider(i+1)===part&&tag(part,body,id+".coach-cabin."+name,"coach-cabin")&&box(part,a,b,c)&&
++          aligned(part.rotation(),f.q)&&vec(part.translation()).distanceTo(loc)<.0001&&
++          Math.hypot(Math.abs(x)+a/2,Math.abs(y)+b/2,Math.abs(z)+c/2)<radius))return false;
++    }
++    return true;
++  }
++  return {body,hull,front,band,slot,meters,radius,closed:band.radius,closedLeaf:slot.radius,origin,
++    n:boxes.length,openOK,closedOK,
++    publish:(on:boolean)=>{if(on)opened.set(w,pending.get(w)!);else opened.delete(w)},
++    ownsBody:(h:number)=>h===body.handle||h===loco.handle,
++    shape:(s:R.Shape,on:boolean)=>on?s instanceof R.ConvexPolyhedron&&floor(s.vertices):
++      s instanceof R.Cuboid&&near(s.halfExtents.x,2.2)&&near(s.halfExtents.y,1.085)&&near(s.halfExtents.z,.88)};
++}
+diff --git a/src/world/p0-dock55.ts b/src/world/p0-dock55.ts
+--- a/src/world/p0-dock55.ts
++++ b/src/world/p0-dock55.ts
+@@ -1,7 +1,8 @@
+-// Private R8. Only the original stationary mine cart at the surveyed transfer
++// Private R8. Only registered stationary stock at the surveyed transfer
+ // berth may change membership. Never change geometry, move a vehicle, bypass
+ // an interlock or grant a route here. Rapier remains the source of truth.
+ import R from "@dimforge/rapier3d-compat";
++import {armCoach67} from "./p0-coach67";
+ import {Quaternion,Vector3} from "three";
+ import type {mountIsolatedTransfer} from "../cartography/m02-transfer-native-fixture";
+ import type {RailVec} from "../cartography/rail-line";
+@@ -9,7 +10,7 @@
+ type Rig=ReturnType<typeof mountIsolatedTransfer>;
+ type Plate=ReturnType<Rig["openBoarding"]>;
+ type Band={radius:number;count:number};
+-type Run=<T extends Plate|boolean>(opening:boolean,fn:()=>T)=>T;
++type Run=<T extends Plate|boolean>(opening:boolean,fn:()=>T,role:Rig["openBoardingRole"])=>T;
+ type Registration={
+   rig:Rig;body:R.RigidBody;hull:R.Collider;berth:RailVec;
+   same:()=>boolean;stopped:()=>boolean;run:Run;duplicate:boolean;
+@@ -33,8 +34,8 @@
+   const row:Registration={rig,body,hull,berth:[...berth],same,stopped,run:passthrough,duplicate:false};
+   owners.set(w,row);
+   const open=rig.openBoarding,close=rig.closeBoarding;
+-  rig.openBoarding=(...args)=>row.run(true,()=>open(...args));
+-  rig.closeBoarding=(...args)=>row.run(false,()=>close(...args));
++  rig.openBoarding=(...args)=>row.run(true,()=>open(...args),args[0]);
++  rig.closeBoarding=(...args)=>row.run(false,()=>close(...args),rig.openBoardingRole);
+ }
+ 
+ // The open floor must be the exact eight-corner box in the mine hull,
+@@ -80,18 +81,22 @@
+   const closed=band.radius,closedLeaf=slot.radius;
+   let plate:Plate|undefined,parts:R.Collider[]=[];
+   let parked:Vector3|undefined,qParked:Quaternion|undefined;
+-  type Change={open:boolean;shapes:number;types:number;creates:number;drops:Set<R.Collider>};
++  const coach=import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"&&import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?
++    armCoach67(w,canvas,rig,berth,bands,moving,solid,box):undefined;
++  let passenger=false;
++  type Change={body:R.RigidBody;hull:R.Collider;n:number;open:boolean;shapes:number;types:number;creates:number;drops:Set<R.Collider>};
+   let change:Change|undefined;
+   const meters={epoch:0,opens:0,closes:0,refusals:0,validations:0,prewarms:0,woken:0,rebinds:0};
+   const bad=(why:string)=>{hooks.all("dock55-"+why);return false};
+-  const member=(h:number)=>h===hull.handle||h===plate?.c.handle||parts.some(c=>c.handle===h);
++  const mineSlot={body,hull,band,slot,closed,closedLeaf,meters,radius,n:8};
++  const member=(h:number)=>h===hull.handle||h===coach?.hull.handle||h===coach?.front.handle||h===plate?.c.handle||parts.some(c=>c.handle===h);
+   const same=()=>!owner.duplicate&&owner.same()&&w.bodies.raw===bodies&&w.colliders.raw===raw&&
+     w.bodies.get(body.handle)===body&&w.colliders.get(hull.handle)===hull&&
+     body.isValid()&&body.isEnabled()&&solid(hull,body)&&bands.get(body.handle)===band&&slot.bound===band;
+   const atBerth=()=>owner.stopped()&&rig.travel.mine.stationary&&
+     point(body.translation()).distanceTo(new Vector3(...berth).add(new Vector3(0,1.456,0)))<=.003;
+   const isClosed=()=>same()&&body.bodyType()===kin&&body.numColliders()===1&&body.collider(0)===hull&&
+-    box(hull,2.4,2.208,1.24)&&rig.openBoardingRole===null;
++    box(hull,2.4,2.208,1.24)&&(rig.openBoardingRole===null||passenger&&rig.openBoardingRole==="passenger");
+   function isOpen(p:Plate,cs:R.Collider[]){
+     if(!same()||!atBerth()||!parked||!qParked||body.bodyType()!==fixed||
+         body.numColliders()!==9||cs.length!==8||new Set(cs).size!==8||rig.openBoardingRole!=="mine"||
+@@ -131,12 +136,18 @@
+   function validate(){
+     if(change)return bad("reentrant-step");
+     meters.validations++;
+-    try{return (plate?isOpen(plate,parts):isClosed())||bad("live-roster")}
++    try{
++      if(passenger&&coach){
++        coach.meters.validations++;
++        return !!plate&&isClosed()&&coach.openOK(plate,parts)||bad("coach-roster");
++      }
++      return (plate?isOpen(plate,parts):isClosed())||bad("live-roster");
++    }
+     catch{return bad("unreadable-roster")}
+   }
+   if(!validate())return;
+-  Object.defineProperty(canvas,"__p0Dock55",{value:()=>({...meters,open:!!plate,parts:parts.length,
+-    fixed:body.isFixed(),count:band.count,radius:band.radius,transition:!!change})});
++  Object.defineProperty(canvas,"__p0Dock55",{value:()=>({...meters,open:!!plate&&!passenger,parts:passenger?0:parts.length,
++    fixed:body.isFixed(),count:band.count,radius:band.radius,transition:!!change&&!passenger})});
+ 
+   // Only these exact native transitions may consume the permit, once.
+   // Retain the local index's own invalidation and the Forge epoch watcher.
+@@ -148,10 +159,10 @@
+       return original.apply(this,args);
+     };
+   }
+-  watch(bodies,"rbSetBodyType",([h,type])=>!!change&&h===body.handle&&
++  watch(bodies,"rbSetBodyType",([h,type])=>!!change&&h===change.body.handle&&
+     type===(change.open?fixed:kin)&&++change.types===1);
+-  watch(raw,"coSetShape",([h])=>!!change&&h===hull.handle&&++change.shapes===1&&
+-    body.bodyType()===fixed);
++  watch(raw,"coSetShape",([h])=>!!change&&h===change.hull.handle&&++change.shapes===1&&
++    change.body.bodyType()===fixed);
+   for(const key of ["coSetTranslation","coSetRotation","coSetTranslationWrtParent","coSetRotationWrtParent",
+     "coSetHalfExtents","coSetRadius","coSetHalfHeight","coSetRoundRadius","coSetEnabled","coSetSensor",
+     "coSetCollisionGroups","coSetSolverGroups","coSetActiveHooks","coSetActiveEvents",
+@@ -161,17 +172,29 @@
+   for(const key of ["rbSetTranslation","rbSetRotation","rbSetEnabled"])
+     watch(bodies,key,([h])=>h!==body.handle||!plate&&!change);
+ 
+-  owner.run=(opening,fn)=>{
++  if(coach)for(const key of ["rbSetTranslation","rbSetRotation","rbSetEnabled","rbSetLinvel","rbSetAngvel",
++      "rbSetNextKinematicTranslation","rbSetNextKinematicRotation"]){
++    // The stock close sequence restores the same target before removing the walls.
++    watch(bodies,key,([h])=>!coach.ownsBody(h)||(!passenger&&change?.body!==coach.body)||
++      !!change&&!change.open&&change.body===coach.body&&h===coach.body.handle&&key.startsWith("rbSetNextKinematic"));
++  }
++
++  owner.run=(opening,fn,role)=>{
+     if(hooks.failed())return fn();
+-    if(change||opening===!!plate||!validate()||!atBerth()){bad("owner");return fn()}
++    const useCoach=role==="passenger"&&!!coach;
++    if(change||opening===!!plate||!validate()||(!opening&&passenger!==useCoach)||
++        !(useCoach?(!opening||coach.closedOK()):role==="mine"&&atBerth())){bad("owner");return fn()}
++    const {body,hull,band,slot,closed,closedLeaf,meters,radius,n}=useCoach?coach:mineSlot;
++    const verify=useCoach?coach.openOK:isOpen;
+     // Recheck the *whole* roster, including other services, before and
+     // after the edit. No cached approach box survives a successful rebind.
+     hooks.check();
+     if(hooks.failed())return fn();
+     const p=point(body.translation()),q=rotation(body.rotation()).normalize(),prior=hooks.active();
+-    hooks.prewarm(p,radius+12+6);
++    if(useCoach)hooks.prewarm(coach.origin,6+12+6);
++    else hooks.prewarm(p,radius+12+6);
+     meters.prewarms++;meters.woken+=hooks.active()-prior;
+-    const txn:Change={open:opening,shapes:0,types:0,creates:0,drops:new Set()};
++    const txn:Change={body,hull,n,open:opening,shapes:0,types:0,creates:0,drops:new Set()};
+     const before=hooks.indexed(),length=w.colliders.len(),previous=plate,oldParts=parts;
+     change=txn;
+     try{
+@@ -179,22 +202,22 @@
+       if(hooks.failed())return result;
+       if(!opening&&result===false){
+         if(txn.shapes||txn.types||txn.creates||txn.drops.size||length!==w.colliders.len()||
+-            !previous||!isOpen(previous,oldParts))bad("partial-refusal");
++            !previous||!verify(previous,oldParts))bad("partial-refusal");
+         else meters.refusals++;
+         return result;
+       }
+-      if(txn.shapes!==1||txn.types!==1||txn.creates!==(opening?8:0)||txn.drops.size!==(opening?0:9)||
+-          w.colliders.len()!==length+(opening?9:-9)||hooks.indexed()<=before){
++      if(txn.shapes!==1||txn.types!==1||txn.creates!==(opening?n:0)||txn.drops.size!==(opening?0:n+1)||
++          w.colliders.len()!==length+(opening?n+1:-n-1)||hooks.indexed()<=before){
+         bad("incomplete-edit");return result;
+       }
+       if(opening){
+         parked=p;qParked=q;
+         const cs=Array.from({length:body.numColliders()},(_,i)=>body.collider(i)).filter(c=>c!==hull);
+-        if(typeof result==="boolean"||!isOpen(result,cs)){bad("invalid-open");return result}
++        if(typeof result==="boolean"||!verify(result,cs)){bad("invalid-open");return result}
+         plate=result;parts=cs;
+       }else{
+         if(result!==true||!previous||![previous.c,...oldParts].every(c=>txn.drops.has(c)&&!c.isValid())||
+-            !isClosed()||!(point(body.translation()).distanceTo(p)<.0001&&
++            !(useCoach?coach.closedOK():isClosed())||!(point(body.translation()).distanceTo(p)<.0001&&
+               rotation(body.rotation()).normalize().angleTo(q)<.0001)){
+           bad("invalid-close");return result;
+         }
+@@ -207,6 +230,7 @@
+       if(!hooks.rebind(body,band,opening?kin:fixed,opening?fixed:kin)){
+         bad("rebind");return result;
+       }
++      if(useCoach){passenger=opening;coach.publish(opening)}
+       meters.rebinds++;meters.epoch++;
+       if(opening)meters.opens++;else meters.closes++;
+       change=undefined;hooks.check();
+@@ -217,11 +241,11 @@
+   return {
+     queryOwner:import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"?{hull,valid:()=>!plate&&!change&&isClosed(),
+       bound:()=>!owner.duplicate&&!change&&!plate&&owner.same(),epoch:()=>meters.epoch}:undefined,
+-    fixed:(b:R.RigidBody)=>!!plate&&b===body,
+-    shape:(c:R.Collider,s:R.Shape)=>!!change&&c===hull&&change.shapes===0&&
+-      (change.open?s instanceof R.ConvexPolyhedron&&floor(s.vertices,berth[1]+.466-body.translation().y):
++    fixed:(b:R.RigidBody)=>!!plate&&b===(passenger?coach?.body:body),
++    shape:(c:R.Collider,s:R.Shape)=>!!change&&c===change.hull&&change.shapes===0&&
++      (coach&&c===coach.hull?coach.shape(s,change.open):change.open?s instanceof R.ConvexPolyhedron&&floor(s.vertices,berth[1]+.466-body.translation().y):
+         s instanceof R.Cuboid&&near(s.halfExtents.x,1.2)&&near(s.halfExtents.y,1.104)&&near(s.halfExtents.z,.62)),
+-    create:(parent:R.RigidBody)=>!!change&&change.open&&parent===body&&++change.creates<=8,
++    create:(parent:R.RigidBody)=>!!change&&change.open&&parent===change.body&&++change.creates<=change.n,
+     remove:(c:R.Collider)=>{
+       if(!change||change.open||change.drops.has(c)||!(parts.includes(c)||plate?.c===c))return false;
+       change.drops.add(c);return true;
+diff --git a/src/world/p0-owner53.ts b/src/world/p0-owner53.ts
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -4,6 +4,7 @@
+ import type {RailVec} from "../cartography/rail-line";
+ import type {createForgeOverlapRegistry,ForgeBounds} from "../../studio/forge/p0-playable-registry";
+ import {createGuardedForgePlanner,type ForgeActorRole,type ForgeActorFrame} from "../../studio/forge/p0-playable-guarded";
++import {frame67} from "./p0-coach67";
+ import {solverDomain53} from "./solver-regions";
+ 
+ export const useForge51=import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1" &&
+@@ -32,7 +33,8 @@
+ export function railActor53(w:R.World,id:string,read:()=>{point:RailVec;next:RailVec;v:number;extent:number}){
+   const q=book(w);q.version++;
+   q.rows.push({id,role:"vehicle",read(){
+-    const {point:at,next,v,extent}=read(),speed=Math.abs(v);
++    const dock=useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"?frame67(w,id):undefined;
++    const {point:at,next,v,extent}=dock??read(),speed=Math.abs(v);
+     // Both directions, including the full consist, previous step and stopping
+     // distance. Preserve existing rail sweeps and the interlock's own limits.
+     const r=Math.max(2.7,extent)+12+Math.max(speed*(3+w.timestep),speed*.5+speed*speed/2);
