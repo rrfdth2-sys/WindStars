@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 16:14 P0-63 首次转镜异步程序准备（北京时间）
+
+- [28d64a9](https://github.com/rrfdth2-sys/WindStars/commit/28d64a9ec9acc41109662c53c182246453dd0d27) [README](https://github.com/rrfdth2-sys/WindStars/blob/28d64a9ec9acc41109662c53c182246453dd0d27/checks/p0-local-20261224/61-r8-first-turn/README.zh-CN.md) blob `ca1aa9f2bee887e39413e47d4f0967aef812c103` 实读，39文件回读。基于原61独立 Readiness.patch，默认OFF、私有R8-61-R显式开启（未合62）。Q1 Chromium158 ANGLE SwiftShader实验并行路径，四个角度28个程序首次读取前均确认就绪，保留真实编译/链接错误检查。
+- 61→61-R首次可交互28.31→29.21s，第三点提交2322.4→196.2ms，冷圈最大间隔2499.9→600.0ms，页面启动至冷圈结束37.88→34.87s；热圈仍有约10.1s软件渲染停顿。默认后端KHR缺失时提前提交/轮询0且原26程序/52着色器日志保留，未宣布所有设备支持。
+- 十组固定机位/准备期间主RGBA 0/9216000 和阴影0/10485760 差异；反射34/1638400、最大1级（未启用重复对照10/491520、1级）。严格三缓冲字节检查HOLD，非降低画质，未测Q2/Android/GPU。未晋升。
+- 私有同机复测ZIP WindStars-R8-61-R-Web.zip 126项17802781B SHA256 42fd76cc8e526bfb884e56abdaf7fa373b0d6cb810df9df8d2babcbbf0079f29，99 Web build e80cf126f4fd41af935e9f488ead40f6c829f030dd77b74e895079ce259c251c；[package-proof](https://github.com/rrfdth2-sys/WindStars/blob/28d64a9ec9acc41109662c53c182246453dd0d27/checks/p0-local-20261224/61-r8-first-turn/package-proof.json) blobcc96ffa0057fc383ee796784e031161ffb356795。个人Library文件已核；待62同机任务结束后同一机器顺序复测61-R，不与62混比。原G/B25/正式地图存档/Android/签发/保护分支/NO-GO双挡架均不变，新轨0m、无APK。
+
 ## 2026-12-26 · 15:56 R8-62 停靠轨道重复位姿读取优化（北京时间）
 
 - [83700d9](https://github.com/rrfdth2-sys/WindStars/commit/83700d9f3a1af627b199c41f20d4fcd76aae22c1) [README](https://github.com/rrfdth2-sys/WindStars/blob/83700d9f3a1af627b199c41f20d4fcd76aae22c1/checks/p0-local-20261224/62-r8/README.zh-CN.md) blob `61087167fd2da5d58c9593407e597ab6fc516b7b` 实读，31文件已回读；独立 feature/p0-62-r8-s43-20261226，基于61，仅3文件6372B s43-62.patch，预热/60 OFF，新增 VITE_WS_PRIVATE_P0_S43_62=1。3组330/426/426件已证停靠运动学轨道复用，实时速度与3秒保护范围保留，运动首写撤销全部组缓存，未知编辑全量。
