@@ -1,0 +1,900 @@
+{
+  "lane": "spawn",
+  "source": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+  "scope": "R8 P0-55 + M02-48, native three services, settlement and original controls; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_SPAWN",
+  "main": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+  "test": "08a32bc51dc358472ae66c681dc5d5e1810e24a6f7ae6015a5b8bc7c776604af",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "67caf48aa6a07f92c6d3628ac1b773169acc1e5e340050d7a00a187f29ef151a"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 21792,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "restored",
+      "tick": 24,
+      "position": [
+        -0.000084,
+        18.298243,
+        114.999565
+      ],
+      "grounded": true,
+      "yardHidden": true,
+      "deckM": 322.090112,
+      "legacyKeys": 0,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "flight-start-0",
+      "tick": 25,
+      "position": [
+        -0.000088,
+        18.298268,
+        114.999542
+      ],
+      "grounded": true,
+      "target": [
+        -84.76086710451865,
+        9.08,
+        -80.99859906976837
+      ],
+      "wing": 1,
+      "p0": {
+        "active": 106,
+        "steps": 25,
+        "controllers": 25,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "flight-approach-0",
+      "tick": 831,
+      "position": [
+        -84.719131,
+        10.893933,
+        -80.269554
+      ],
+      "grounded": false,
+      "errorM": 0.7302385743583782,
+      "wing": 0.2745999999999904,
+      "p0": {
+        "active": 7784,
+        "steps": 831,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "flight-land-0",
+      "tick": 866,
+      "position": [
+        -84.72216,
+        9.0921,
+        -80.807259
+      ],
+      "grounded": true,
+      "horizontalM": 213.34978968856814,
+      "errorM": 0.1952162563951524,
+      "wing": 0.3025999999999912,
+      "p0": {
+        "active": 7784,
+        "steps": 866,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "flight-start-1",
+      "tick": 1736,
+      "position": [
+        -84.72216,
+        9.0921,
+        -80.807259
+      ],
+      "grounded": true,
+      "target": [
+        -49.52165039950799,
+        24.84365240513129,
+        -198.9967632640485
+      ],
+      "wing": 0.9986000000000111,
+      "p0": {
+        "active": 7784,
+        "steps": 1736,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "flight-approach-1",
+      "tick": 2224,
+      "position": [
+        -49.893856,
+        25.508013,
+        -198.348801
+      ],
+      "grounded": false,
+      "errorM": 0.7472567045617284,
+      "wing": 0.5594000000000053,
+      "p0": {
+        "active": 7784,
+        "steps": 2224,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "flight-land-1",
+      "tick": 2255,
+      "position": [
+        -49.7966,
+        24.800692,
+        -198.50354
+      ],
+      "grounded": true,
+      "horizontalM": 122.76892686801426,
+      "errorM": 0.5646827608757398,
+      "wing": 0.584200000000006,
+      "p0": {
+        "active": 7784,
+        "steps": 2255,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "original-access",
+      "tick": 2335,
+      "position": [
+        -49.42614,
+        24.818673,
+        -198.895355
+      ],
+      "grounded": true,
+      "error": 0.139305,
+      "p0": {
+        "active": 7784,
+        "steps": 2335,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "ramp-foot",
+      "tick": 2763,
+      "position": [
+        -57.608837,
+        29.943612,
+        -202.038681
+      ],
+      "grounded": true,
+      "error": 0.085302,
+      "p0": {
+        "active": 7784,
+        "steps": 2763,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "outside-ramp",
+      "tick": 2888,
+      "position": [
+        -61.039474,
+        31.243996,
+        -203.436661
+      ],
+      "grounded": true,
+      "error": 0.106965,
+      "p0": {
+        "active": 7784,
+        "steps": 2888,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "at-coach-berth",
+      "tick": 2974,
+      "position": [
+        -61.724541,
+        31.243699,
+        -202.85556
+      ],
+      "grounded": true,
+      "error": 0.0521,
+      "p0": {
+        "active": 7784,
+        "steps": 2974,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "choose",
+      "tick": 2974,
+      "position": [
+        -61.724541,
+        31.243699,
+        -202.85556
+      ],
+      "grounded": true,
+      "via": "original seven-step exterior ramp",
+      "walkedM": 14.378424,
+      "steps": 639,
+      "climbTicks": 1,
+      "p0": {
+        "active": 7784,
+        "steps": 2974,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "coach-only",
+      "tick": 2975,
+      "position": [
+        -61.724541,
+        31.243798,
+        -202.85556
+      ],
+      "grounded": true,
+      "coach": "m02.ridge-tide.exchange.car.passenger",
+      "handles": 5,
+      "originalMine": "m02.ridge-tide.exchange.car.mine",
+      "p0": {
+        "active": 7784,
+        "steps": 2975,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "called",
+      "tick": 3666,
+      "position": [
+        -61.724541,
+        31.243699,
+        -202.85556
+      ],
+      "grounded": true,
+      "m": 18.73928984933547,
+      "p0": {
+        "active": 7784,
+        "steps": 3666,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "opened",
+      "tick": 3670,
+      "position": [
+        -61.724541,
+        31.243699,
+        -202.85556
+      ],
+      "grounded": true,
+      "stepM": 0.52,
+      "enabled": true,
+      "p0": {
+        "active": 7784,
+        "steps": 3670,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "aisle",
+      "tick": 3758,
+      "position": [
+        -64.20829,
+        31.243992,
+        -203.762344
+      ],
+      "grounded": true,
+      "error": 0.081252,
+      "p0": {
+        "active": 7784,
+        "steps": 3758,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "inside-refused",
+      "tick": 3761,
+      "position": [
+        -64.20829,
+        31.243992,
+        -203.762344
+      ],
+      "grounded": true,
+      "offsetM": -1.318758,
+      "deck": false,
+      "cabin": true,
+      "hits": [
+        "clear",
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 7784,
+        "steps": 3761,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "at-window",
+      "tick": 3835,
+      "position": [
+        -64.104286,
+        31.243996,
+        -204.240616
+      ],
+      "grounded": true,
+      "error": 0.045329,
+      "p0": {
+        "active": 7784,
+        "steps": 3835,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "seated",
+      "tick": 3896,
+      "position": [
+        -63.495548,
+        31.283897,
+        -204.617166
+      ],
+      "grounded": true,
+      "commands": [
+        "KeyE",
+        "KeyQ",
+        "KeyZ",
+        "KeyR",
+        "Space",
+        "KeyX"
+      ],
+      "queue": 0,
+      "camera": [
+        "window",
+        "exterior",
+        "window"
+      ],
+      "safeReload": true,
+      "legacy": 0,
+      "p0": {
+        "active": 7784,
+        "steps": 3896,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "east-end",
+      "tick": 4993,
+      "position": [
+        -56.778327,
+        30.973897,
+        -222.101205
+      ],
+      "grounded": true,
+      "m": 37.47857969867094,
+      "locked": true,
+      "noExit": true,
+      "p0": {
+        "active": 7784,
+        "steps": 4993,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "back-same-train",
+      "tick": 6095,
+      "position": [
+        -63.495548,
+        31.283897,
+        -204.617166
+      ],
+      "grounded": true,
+      "m": 56.217869548006405,
+      "queue": 0,
+      "p0": {
+        "active": 7784,
+        "steps": 6095,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "stand-40",
+      "tick": 6161,
+      "position": [
+        -64.094559,
+        31.243996,
+        -204.284897
+      ],
+      "grounded": true,
+      "from": 6121,
+      "driftM": 0.000008,
+      "queue": 0,
+      "actions": [],
+      "p0": {
+        "active": 7784,
+        "steps": 6161,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "door-line",
+      "tick": 6235,
+      "position": [
+        -64.269096,
+        31.243996,
+        -203.830582
+      ],
+      "grounded": true,
+      "error": 0.043321,
+      "p0": {
+        "active": 7784,
+        "steps": 6235,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "edge",
+      "tick": 6361,
+      "position": [
+        -62.822563,
+        31.243088,
+        -203.22879
+      ],
+      "grounded": true,
+      "error": 0.013865,
+      "p0": {
+        "active": 7784,
+        "steps": 6361,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "plate-refused",
+      "tick": 6364,
+      "position": [
+        -62.822563,
+        31.243386,
+        -203.22879
+      ],
+      "grounded": true,
+      "offsetM": 0.166139,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 7784,
+        "steps": 6364,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "safe",
+      "tick": 6446,
+      "position": [
+        -62.161034,
+        31.243931,
+        -202.974258
+      ],
+      "grounded": true,
+      "error": 0.045054,
+      "p0": {
+        "active": 7784,
+        "steps": 6446,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "plate-clear",
+      "tick": 6449,
+      "position": [
+        -62.161034,
+        31.243634,
+        -202.974258
+      ],
+      "grounded": true,
+      "offsetM": 0.874946,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "p0": {
+        "active": 7784,
+        "steps": 6449,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "return-aisle",
+      "tick": 6575,
+      "position": [
+        -64.263298,
+        31.243996,
+        -203.781952
+      ],
+      "grounded": true,
+      "error": 0.022858,
+      "p0": {
+        "active": 7784,
+        "steps": 6575,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "return-window",
+      "tick": 6649,
+      "position": [
+        -64.108391,
+        31.243996,
+        -204.243973
+      ],
+      "grounded": true,
+      "error": 0.043191,
+      "p0": {
+        "active": 7784,
+        "steps": 6649,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "same-car-reentry",
+      "tick": 6649,
+      "position": [
+        -64.108391,
+        31.243996,
+        -204.243973
+      ],
+      "grounded": true,
+      "m": 56.217869548006405,
+      "enabled": true,
+      "p0": {
+        "active": 7784,
+        "steps": 6649,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "exit-aisle",
+      "tick": 6721,
+      "position": [
+        -64.269432,
+        31.243996,
+        -203.829117
+      ],
+      "grounded": true,
+      "error": 0.041834,
+      "p0": {
+        "active": 7784,
+        "steps": 6721,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "dry-deck",
+      "tick": 6841,
+      "position": [
+        -62.136608,
+        31.243996,
+        -202.965363
+      ],
+      "grounded": true,
+      "error": 0.019068,
+      "p0": {
+        "active": 7784,
+        "steps": 6841,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "sealed-again",
+      "tick": 6844,
+      "position": [
+        -62.136608,
+        31.243996,
+        -202.965363
+      ],
+      "grounded": true,
+      "offsetM": 0.900937,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "p0": {
+        "active": 7784,
+        "steps": 6844,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "deck-to-ramp",
+      "tick": 6932,
+      "position": [
+        -61.197933,
+        31.243722,
+        -203.434509
+      ],
+      "grounded": true,
+      "error": 0.060917,
+      "p0": {
+        "active": 7784,
+        "steps": 6932,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "ramp-out",
+      "tick": 7047,
+      "position": [
+        -57.724884,
+        29.987521,
+        -202.148026
+      ],
+      "grounded": true,
+      "error": 0.087691,
+      "p0": {
+        "active": 7784,
+        "steps": 7047,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "world-out",
+      "tick": 7289,
+      "position": [
+        -49.62788,
+        24.995577,
+        -199.035675
+      ],
+      "grounded": true,
+      "error": 0.113132,
+      "p0": {
+        "active": 7784,
+        "steps": 7289,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    },
+    {
+      "s": "ordinary-reload",
+      "tick": 7289,
+      "position": [
+        -49.62788,
+        24.995577,
+        -199.035675
+      ],
+      "grounded": true,
+      "reopened": true,
+      "saves": 4,
+      "legacy": 0,
+      "p0": {
+        "active": 7784,
+        "steps": 7289,
+        "controllers": 45,
+        "fallback": "out-of-domain-or-motion",
+        "reason": "out-of-domain-or-motion"
+      }
+    }
+  ],
+  "ticks": 7289,
+  "contacts": [],
+  "ssrTimeoutMs": 600000,
+  "settlement": true,
+  "bootstrap": {
+    "empty": true,
+    "restored": false,
+    "position": [
+      0,
+      18.337682575062146,
+      115
+    ],
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "authority": "native-services-only",
+    "vehicles": 5,
+    "lifts": 2,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "closedPort": "m02.ridge-link.run.end",
+    "forgeM": 1040.450733282509,
+    "publicRoute": false
+  },
+  "candidateKeys": [
+    "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+    "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+  ],
+  "route": {
+    "station": "m02.ridge-tide.exchange",
+    "origin": [
+      -62.4743463247186,
+      31.23189663921701,
+      -200.97354556593015
+    ],
+    "gate": [
+      -61.47016986995923,
+      31.23189663921701,
+      -203.58728420009135
+    ],
+    "outer": [
+      0.9334780836290026,
+      0,
+      0.35863444812834805
+    ],
+    "approach": [
+      -49.52165039950799,
+      24.84365240513129,
+      -198.9967632640485
+    ],
+    "anchor": [
+      -61.764250117424474,
+      31.23189663921701,
+      -202.82183217151558
+    ],
+    "yaw": -1.20399170960756,
+    "width": 2.6,
+    "stationId": "m02.silver-ridge.a"
+  },
+  "climbObservations": [
+    {
+      "tick": 2774,
+      "position": [
+        -57.810307,
+        30.067553,
+        -202.128418
+      ],
+      "vy": 3.28,
+      "wall": true,
+      "grounded": false,
+      "deckM": 4.804893
+    }
+  ],
+  "trips": {
+    "metres": {
+      "calling": 18.73928984933547,
+      "outbound": 18.73928984933547,
+      "inbound": 18.739289849335464
+    },
+    "liveSteps": {
+      "calling": 680,
+      "outbound": 1097,
+      "inbound": 1098
+    },
+    "totalM": 56.217869548006405,
+    "occupiedM": 37.478579698670934,
+    "peakBody": 0.04294135462587266,
+    "peakGap": 0,
+    "lockedTicks": 2194,
+    "motions": [
+      "calling",
+      "docked",
+      "outbound",
+      "east",
+      "inbound",
+      "docked"
+    ],
+    "handleCount": 5,
+    "same": true,
+    "unchangedMine": true
+  },
+  "path": {
+    "walkM": 40.456232,
+    "maxStepM": 0.402988,
+    "maxVerticalM": 0.284393,
+    "airTicks": 1326,
+    "climbTicks": 1,
+    "noRescueWarp": true,
+    "worldSteps": 7289,
+    "trace": "9de19b52f39c4bd2af8291c1f39aac6ba0dbb33b518359daa1bd8bc11b706fde",
+    "coachTrace": "a7fc558de22a739d7d16d22fd79826434651bf7b911565bdcac3052efb7efec0"
+  }
+}

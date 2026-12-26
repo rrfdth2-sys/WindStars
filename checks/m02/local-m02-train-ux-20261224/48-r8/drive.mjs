@@ -76,7 +76,12 @@
     const d=game.p.distanceTo(last);maxStep=Math.max(maxStep,d);maxVertical=Math.max(maxVertical,Math.abs(game.p.y-last.y));
     if(!game.fly&&!rail.busy()&&!(a?.seat.phase==='stand'))walkM+=horizontal(last,game.p);
     if(!phys.grounded&&!rail.busy())airTicks++;
-    if(game.climb)climbTicks++;
+    if(game.climb){
+      climbTicks++;
+      const events=report.climbObservations??=[];
+      if(events.length<8)events.push({tick:report.ticks,position:pos(),vy:round(game.v.y),wall:phys.wall,
+        grounded:phys.grounded,deckM:round(horizontal(game.p,deck))});
+    }
     assert(d<.8,'unexpected jump in position '+d);
     trace.update(JSON.stringify([report.ticks,...game.p.toArray(),game.anim,phys.grounded,game.climb,game.fly])+'\n');
     last.copy(game.p);
@@ -99,7 +104,10 @@
   }
   const keysOK=()=>{
     for(const [k,value] of old)assert.equal(localStorage.getItem(k),value,k);
-    assert(localStorage.writes.every(k=>k===copyPrefix+SLOT));
+    // SaveBook.persist writes the candidate's own v1 compatibility mirror after v2.
+    const permitted=[copyPrefix+SLOT,copyPrefix+OLD];
+    assert(localStorage.writes.every(k=>permitted.includes(k)));
+    report.candidateKeys=[...new Set(localStorage.writes)];
     return old.length;
   };
   
@@ -123,7 +131,9 @@
     mark('default-spawn',{next:'separate synthetic V2 approach',distance:round(horizontal(access,deck))});
   }else{
     if(lane==='spawn'){
-      await approachFromSpawn({io,game,phys,access,walk,stepUntil,push,released,tick,mark,key,tapKey,ground,V,horizontal});
+      const {waters,pool}=await mod('cartography/water/map');
+      const dry=b=>!waters.sample(b,game.time)&&!pool(b,game.time);
+      await approachFromSpawn({io,game,phys,access,walk,stepUntil,push,released,tick,mark,key,tapKey,ground,V,horizontal,dry});
     }else{
       assert(horizontal(game.p,access)<.05,'nonstation V2 restore');
       assert.deepEqual(copy.book.data.stars,fixture.stars);
@@ -230,7 +240,7 @@
         assert(q().seat.phase==='seated'&&!q().lock&&q().fixed&&q().v===0);
         assert(new V().copy(q().body).distanceTo(new V().copy(carAtDock))<.004);
         challenge();
-        mark('back-same-train',{s:q().s,queue:game.queue.length});
+        mark('back-same-train',{m:q().s,queue:game.queue.length});
         click('stand');tick(10);
         key('KeyW',true);tapKey('KeyQ');
         stepUntil('stand',()=>q().seat.phase==='walk'&&!rail.busy(),28,1);
@@ -277,22 +287,26 @@
 
 // From the untouched default spawn. Use only normal R/Space/Shift and the existing stick.
 // The avatar lands and recharges between flights. Terrain and collisions stay authoritative.
-async function approachFromSpawn({io,game,phys,access,walk,stepUntil,push,released,tick,mark,key,tapKey,ground,V,horizontal}){
+async function approachFromSpawn({io,game,phys,access,walk,stepUntil,push,released,tick,mark,key,tapKey,ground,V,horizontal,dry}){
   const p=game.p,origin=p.clone(),line=access.clone().sub(origin).setY(0);
-  const landings=[];
-  for(const t of [1/3,2/3]){
-    const a=origin.clone().addScaledVector(line,t),options=[];
-    for(let x=-6;x<=6;x+=1)for(let z=-6;z<=6;z+=1){
-      const b=a.clone().add(new V(x,0,z));b.y=ground(b.x,b.z);
-      const slope=Math.max(...[[1,0],[0,1],[-1,0],[0,-1]].map(([dx,dz])=>Math.abs(ground(b.x+dx,b.z+dz)-b.y)));
-      options.push({b,score:slope*8+Math.hypot(x,z)*.04+Math.max(0,1-b.y)*20});
-    }
-    landings.push(options.sort((a,b)=>a.score-b.score)[0].b);
+  // Pick a dry, nearly level waypoint on the original terrain. A geometric
+  // midpoint alone can be under the lake, where R cannot cancel flight.
+  const center=origin.clone().addScaledVector(line,.5),options=[];
+  for(let x=-66;x<=66;x+=3)for(let z=-42;z<=42;z+=3){
+    const b=center.clone().add(new V(x,0,z));b.y=ground(b.x,b.z);
+    if(b.y<3||b.y>57||horizontal(b,access)>215||horizontal(b,origin)>215)continue;
+    const rim=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]
+       .map(([dx,dz])=>ground(b.x+dx*3,b.z+dz*3));
+    const slope=Math.max(...rim.map(h=>Math.abs(h-b.y)))/3;
+    if(slope>.30||Math.min(...rim)<2.5)continue;
+    options.push({b,score:slope*20+Math.hypot(x,z)*.035});
   }
-  landings.push(access);
+  const stop=options.sort((a,b)=>a.score-b.score).find(t=>dry(t.b));
+  assert(stop&&dry(access),'dry world waypoints required');
+  const landings=[stop.b,access];
   for(const [index,target] of landings.entries()){
     stepUntil('wing ready',()=>game.wing>.998&&!game.air&&!game.fly&&!game.swim&&phys.grounded,1350,20);
-    const before=p.clone(),height=Math.min(115,Math.max(54,target.y+18,before.y+19));
+    const before=p.clone(),height=Math.min(115,Math.max(62,target.y+19,before.y+22));
     mark('flight-start-'+index,{target:target.toArray(),wing:game.wing});
     tapKey('KeyR');tick(2);
     assert(game.fly,'flight not available');
@@ -301,15 +315,16 @@ async function approachFromSpawn({io,game,phys,access,walk,stepUntil,push,releas
     for(let i=0;i<1080&&game.fly;i+=3){
       const remaining=horizontal(p,target);
       if(climbing&&p.y>=height-2.3){key('Space',false);climbing=false}
-      if(!diving&&!climbing&&remaining<Math.max(8,(p.y-target.y-9)*1.58)){key('ShiftLeft',true);diving=true}
+      if(!diving&&!climbing&&remaining<Math.max(8,(p.y-target.y-6))){key('ShiftLeft',true);diving=true}
       const vel=target.clone().sub(p).setY(0).multiplyScalar(1.32);
       vel.x-=game.v.x*.21;vel.z-=game.v.z*.21;
       const gain=Math.min(1,.13+.87*vel.length()/11);
       vel.normalize();io.stick(vel.x*gain,-vel.z*gain,'pointermove');
-      if(remaining<.65&&p.y<target.y+4.8)break;
+      if(remaining<.78&&p.y<target.y+4.8)break;
       tick(3,15);
     }
     key('Space',false);key('ShiftLeft',false);released();
+    mark('flight-approach-'+index,{errorM:horizontal(p,target),wing:game.wing});
     if(game.fly)tapKey('KeyR');
     stepUntil('natural landing',()=>!game.fly&&!game.swim&&phys.grounded,500,15);
     tick(28,7);

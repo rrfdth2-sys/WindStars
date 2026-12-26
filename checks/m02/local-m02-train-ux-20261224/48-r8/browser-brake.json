@@ -1,0 +1,422 @@
+{
+  "mode": "brake",
+  "status": "PASS_R8_P55_WEB_BRAKE",
+  "events": [
+    {
+      "kind": "world-ready",
+      "owners": {
+        "active": 106,
+        "pins": [
+          true,
+          true
+        ],
+        "total": 7784,
+        "fallback": "",
+        "steps": 6,
+        "controllers": 6,
+        "retirement": true,
+        "vehicles": 5,
+        "lifts": 2,
+        "ownerIds": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage",
+          "m02.ridge-tide"
+        ],
+        "authority": "native-services-only",
+        "legacy": false,
+        "bones": 65,
+        "clips": 28,
+        "rendered": true
+      },
+      "station": [
+        -62.4743463247186,
+        31.23189663921701,
+        -200.97354556593015
+      ],
+      "away": 13.10295972706371,
+      "position": [
+        -49.521400451660156,
+        24.92080177307129,
+        -198.99649047851562
+      ],
+      "hidden": true,
+      "sw": {
+        "controlled": false,
+        "registered": 0
+      },
+      "forge": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "cap": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "closedPort": "m02.ridge-link.run.end",
+      "stock": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "mine": "m02.ridge-tide.exchange.car.mine",
+      "coach": "m02.ridge-tide.exchange.car.passenger"
+    },
+    {
+      "kind": "candidate-initial",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "65873b7679a381e14ee066258e84c2593a3eda4ed57fe1e77bc4401c04ea255e"
+    },
+    {
+      "kind": "outside-ramp",
+      "p": [
+        -57.48039627075195,
+        29.906916275024415,
+        -202.14137268066406
+      ],
+      "deck": false,
+      "disabled": true,
+      "steps": 642
+    },
+    {
+      "kind": "original-deck",
+      "p": [
+        -61.72184371948242,
+        31.24369873046875,
+        -202.8604278564453
+      ],
+      "stock": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "passenger": {
+        "name": "passenger",
+        "rect": {
+          "x": 333,
+          "y": 368,
+          "width": 120,
+          "height": 46
+        },
+        "points": [
+          [
+            393,
+            391
+          ],
+          [
+            337,
+            391
+          ],
+          [
+            449,
+            391
+          ],
+          [
+            393,
+            372
+          ],
+          [
+            393,
+            410
+          ]
+        ]
+      },
+      "miner": {
+        "name": "call",
+        "rect": {
+          "x": 742.40625,
+          "y": 58,
+          "width": 46,
+          "height": 46
+        },
+        "points": [
+          [
+            765.40625,
+            81
+          ],
+          [
+            746.40625,
+            81
+          ],
+          [
+            784.40625,
+            81
+          ],
+          [
+            765.40625,
+            62
+          ],
+          [
+            765.40625,
+            100
+          ]
+        ]
+      },
+      "offset": [
+        0.05123662112761363,
+        -0.025743700919646055
+      ],
+      "steps": 1104
+    },
+    {
+      "kind": "empty-approach",
+      "s": 0.01182523311730383,
+      "phase": "calling",
+      "id": "m02.ridge-tide.exchange.car.passenger",
+      "steps": 1152,
+      "handles": 5
+    },
+    {
+      "kind": "stopped-safe",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "a43c21b8acd879aaa15e559c382db00bf9a71d8e35d34fffa62445dc9b012a02"
+    },
+    {
+      "kind": "emergency-holds",
+      "hold": "user-stop",
+      "speedBefore": 0.7717257231720859,
+      "speedAfter": 0,
+      "legs": 0,
+      "clickTick": 1200,
+      "nextTick": 1201,
+      "firstHoldSpeed": 0,
+      "firstHoldStepM": 0.012850964921461655,
+      "s": 0.3795861536292042,
+      "door": false,
+      "buttons": [
+        [
+          "restart",
+          false,
+          "重置车次"
+        ]
+      ],
+      "stillTicks": 24,
+      "clicks": [
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 362
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 403
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 100,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 362
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 87,
+          "y": 403
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 74,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "stick",
+          "tick": 0,
+          "trusted": true,
+          "x": 96,
+          "y": 393
+        },
+        {
+          "kind": "click",
+          "control": "passenger",
+          "tick": 0,
+          "trusted": true,
+          "x": 337,
+          "y": 391
+        },
+        {
+          "kind": "click",
+          "control": "stop",
+          "tick": 1200,
+          "trusted": true,
+          "x": 540,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "kind": "reset-control",
+      "idle": true,
+      "p": [
+        -61.72184371948242,
+        31.243897094726563,
+        -202.8604278564453
+      ],
+      "service": "m02.ridge-tide.exchange.car.passenger",
+      "sameStock": true,
+      "chooser": true
+    },
+    {
+      "kind": "after-restart",
+      "unchanged": 8,
+      "stars": 2,
+      "visitKept": true,
+      "parked": false,
+      "positionSHA": "2736ef5c967059a2798fece628cb8dd9641c3984866247fe845fd93e127cc481"
+    },
+    {
+      "kind": "verified",
+      "existingCandidateSlot": "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+      "legacyUnchanged": 8,
+      "realUserSave": "NOT RUN"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "using deprecated parameters for the initialization function; pass a single object instead",
+    "using deprecated parameters for the initialization function; pass a single object instead"
+  ],
+  "build": {
+    "files": 97,
+    "bytes": 28023565,
+    "sha256": "67caf48aa6a07f92c6d3628ac1b773169acc1e5e340050d7a00a187f29ef151a"
+  },
+  "source": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+  "playwright": "1.66.0",
+  "fixture": "6ab836e1b1041f66968c4847a69d25c2fb04f048a684b34d8f4b5254a92223ab",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    880,
+    480,
+    0.35
+  ],
+  "host": {
+    "graphics": "ANGLE SwiftShader",
+    "input": "CDP touch → native pointer/click",
+    "audio": "Chromium --disable-audio-output, playback NOT RUN",
+    "testMode": "unmodified game Web output"
+  },
+  "entry": {
+    "url": "https://appassets.androidplatform.net/index.html",
+    "namespace": "windstars.u01-g-m02-unified-copy-v2.",
+    "isolatedBrowserContext": true
+  },
+  "test": "dee43e7c5d7f087309f3b3a0818ae319c0d27860eba976ce3092415218076904",
+  "hits": [
+    {
+      "name": "passenger",
+      "rect": {
+        "x": 333,
+        "y": 368,
+        "width": 120,
+        "height": 46
+      },
+      "clear": 5,
+      "point": [
+        337,
+        391
+      ]
+    },
+    {
+      "name": "stop",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 302,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        540,
+        399
+      ]
+    },
+    {
+      "name": "restart",
+      "rect": {
+        "x": 242,
+        "y": 377,
+        "width": 302,
+        "height": 44
+      },
+      "clear": 5,
+      "point": [
+        393,
+        381
+      ]
+    }
+  ],
+  "network": {
+    "localFiles": 86,
+    "owner": [
+      "/assets/sealed-cells-CNtJzulx.js"
+    ],
+    "external": 0
+  }
+}

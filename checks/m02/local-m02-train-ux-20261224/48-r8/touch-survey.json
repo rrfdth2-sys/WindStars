@@ -1,0 +1,148 @@
+{
+  "lane": "survey",
+  "source": "c7e54a3e4f11f5f715465bee6cb314a510af77d88999670cf7d0c1ccbb280411",
+  "scope": "R8 P0-55 + M02-48, native three services, settlement and original controls; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_SURVEY",
+  "main": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+  "test": "91bf2c29efc991b4e6562c3f4b3e588ece7af2043184b953c39674939b82cfa7",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "9b4382923636c4eb8adcbd160de4fe31c3eff1ce57ac4d117c3033b014a73dc5"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 21792,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "restored",
+      "tick": 24,
+      "position": [
+        -0.000084,
+        18.298243,
+        114.999565
+      ],
+      "grounded": true,
+      "yardHidden": true,
+      "deckM": 322.090112,
+      "legacyKeys": 0,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "default-spawn",
+      "tick": 24,
+      "position": [
+        -0.000084,
+        18.298243,
+        114.999565
+      ],
+      "grounded": true,
+      "next": "separate synthetic V2 approach",
+      "distance": 13.102671,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    }
+  ],
+  "ticks": 24,
+  "contacts": [],
+  "ssrTimeoutMs": 600000,
+  "settlement": true,
+  "bootstrap": {
+    "empty": true,
+    "restored": false,
+    "position": [
+      0,
+      18.337682575062146,
+      115
+    ],
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "authority": "native-services-only",
+    "vehicles": 5,
+    "lifts": 2,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "closedPort": "m02.ridge-link.run.end",
+    "forgeM": 1040.450733282509,
+    "publicRoute": false
+  },
+  "candidateKeys": [
+    "windstars.u01-g-m02-unified-copy-v2.windstars.save.2"
+  ],
+  "route": {
+    "station": "m02.ridge-tide.exchange",
+    "origin": [
+      -62.4743463247186,
+      31.23189663921701,
+      -200.97354556593015
+    ],
+    "gate": [
+      -61.47016986995923,
+      31.23189663921701,
+      -203.58728420009135
+    ],
+    "outer": [
+      0.9334780836290026,
+      0,
+      0.35863444812834805
+    ],
+    "approach": [
+      -49.52165039950799,
+      24.84365240513129,
+      -198.9967632640485
+    ],
+    "anchor": [
+      -61.764250117424474,
+      31.23189663921701,
+      -202.82183217151558
+    ],
+    "yaw": -1.20399170960756,
+    "width": 2.6,
+    "stationId": "m02.silver-ridge.a"
+  },
+  "fixture": "6ab836e1b1041f66968c4847a69d25c2fb04f048a684b34d8f4b5254a92223ab",
+  "path": {
+    "walkM": 0.000443,
+    "maxStepM": 0.042192,
+    "maxVerticalM": 0.042192,
+    "airTicks": 3,
+    "climbTicks": 0,
+    "noRescueWarp": true,
+    "worldSteps": 24,
+    "trace": "b5b79687d697467cdc584329b53aebe1bc7251022131135320934d0b456e8591",
+    "coachTrace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "lane": "brake",
+  "source": "c7e54a3e4f11f5f715465bee6cb314a510af77d88999670cf7d0c1ccbb280411",
+  "scope": "R8 P0-55 + M02-48, native three services, settlement and original controls; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_BRAKE",
+  "main": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+  "test": "1cd9ba7461f8b1b64943098d0ef3055cbc7adb9cba8720dcb750fce7b52e9249",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "9b4382923636c4eb8adcbd160de4fe31c3eff1ce57ac4d117c3033b014a73dc5"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 21792,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "restored",
+      "tick": 24,
+      "position": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "grounded": true,
+      "yardHidden": true,
+      "deckM": 13.103831,
+      "legacyKeys": 8,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "v2-before-station",
+      "tick": 24,
+      "position": [
+        -49.520645,
+        24.919957,
+        -198.995667
+      ],
+      "grounded": true,
+      "ordinarySave": true,
+      "unchanged": 8,
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ramp-foot",
+      "tick": 446,
+      "position": [
+        -57.60598,
+        29.942656,
+        -202.03978
+      ],
+      "grounded": true,
+      "error": 0.085491,
+      "p0": {
+        "active": 106,
+        "steps": 446,
+        "controllers": 446,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "outside-ramp",
+      "tick": 570,
+      "position": [
+        -61.04723,
+        31.243973,
+        -203.43895
+      ],
+      "grounded": true,
+      "error": 0.09889,
+      "p0": {
+        "active": 106,
+        "steps": 570,
+        "controllers": 570,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "at-coach-berth",
+      "tick": 686,
+      "position": [
+        -61.756313,
+        31.243996,
+        -202.82872
+      ],
+      "grounded": true,
+      "error": 0.010509,
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "choose",
+      "tick": 686,
+      "position": [
+        -61.756313,
+        31.243996,
+        -202.82872
+      ],
+      "grounded": true,
+      "via": "original seven-step exterior ramp",
+      "walkedM": 14.282928,
+      "steps": 662,
+      "climbTicks": 1,
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "coach-only",
+      "tick": 687,
+      "position": [
+        -61.756313,
+        31.24384,
+        -202.82872
+      ],
+      "grounded": true,
+      "coach": "m02.ridge-tide.exchange.car.passenger",
+      "handles": 5,
+      "originalMine": "m02.ridge-tide.exchange.car.mine",
+      "p0": {
+        "active": 106,
+        "steps": 687,
+        "controllers": 687,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "emergency",
+      "tick": 766,
+      "position": [
+        -61.756313,
+        31.243939,
+        -202.82872
+      ],
+      "grounded": true,
+      "at": 734,
+      "speed": 0.454294467544242,
+      "after": 0,
+      "atNext": 735,
+      "grantRefused": "unlocked",
+      "advanceM": 0,
+      "held": "user-stop",
+      "door": false,
+      "rest": 0,
+      "still": 30,
+      "unchanged": 8,
+      "p0": {
+        "active": 106,
+        "steps": 766,
+        "controllers": 766,
+        "fallback": "",
+        "reason": ""
+      }
+    }
+  ],
+  "ticks": 766,
+  "contacts": [],
+  "ssrTimeoutMs": 600000,
+  "settlement": true,
+  "bootstrap": {
+    "empty": false,
+    "restored": true,
+    "position": [
+      -49.52165039950799,
+      24.89173937307639,
+      -198.99676326404847
+    ],
+    "expected": [
+      -49.52165039950799,
+      6.563969830069144,
+      -313.99676326404847
+    ],
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "authority": "native-services-only",
+    "vehicles": 5,
+    "lifts": 2,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "closedPort": "m02.ridge-link.run.end",
+    "forgeM": 1040.450733282509,
+    "publicRoute": false
+  },
+  "candidateKeys": [
+    "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+    "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+  ],
+  "route": {
+    "station": "m02.ridge-tide.exchange",
+    "origin": [
+      -62.4743463247186,
+      31.23189663921701,
+      -200.97354556593015
+    ],
+    "gate": [
+      -61.47016986995923,
+      31.23189663921701,
+      -203.58728420009135
+    ],
+    "outer": [
+      0.9334780836290026,
+      0,
+      0.35863444812834805
+    ],
+    "approach": [
+      -49.52165039950799,
+      24.84365240513129,
+      -198.9967632640485
+    ],
+    "anchor": [
+      -61.764250117424474,
+      31.23189663921701,
+      -202.82183217151558
+    ],
+    "yaw": -1.20399170960756,
+    "width": 2.6,
+    "stationId": "m02.silver-ridge.a"
+  },
+  "climbObservations": [
+    {
+      "tick": 457,
+      "position": [
+        -57.809547,
+        30.069592,
+        -202.130127
+      ],
+      "vy": 3.28,
+      "wall": true,
+      "grounded": false,
+      "deckM": 4.806041
+    }
+  ],
+  "fixture": "13062746e398e4bec6e12f01c24413609df137763647fd58ed1639920dc4b91a",
+  "approachSource": "6ab836e1b1041f66968c4847a69d25c2fb04f048a684b34d8f4b5254a92223ab",
+  "path": {
+    "walkM": 14.284416,
+    "maxStepM": 0.070127,
+    "maxVerticalM": 0.068289,
+    "airTicks": 21,
+    "climbTicks": 1,
+    "noRescueWarp": true,
+    "worldSteps": 766,
+    "trace": "2d1b93bff0b7efa615fa7236278963db8e05ffb3b091b0441cc9fd88ea9ecd9d",
+    "coachTrace": "508a7dc9388392b831eb81904d084181f5f6ccabc195634044ce81bb2cdaa97d"
+  }
+}

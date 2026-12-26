@@ -9,8 +9,9 @@ process.umask(0o077);
 const lane=process.argv[2],[work,c03,rec,seed,out]=process.argv.slice(3).map(p=>resolve(p));
 assert(['survey','ride','brake','spawn','mine'].includes(lane)&&out&&process.argv.length===8,
  'node native.mjs survey|ride|brake|spawn|mine WORK C03 RECOVERY C03_SYNTHETIC_SEED NEW_DIR');
-const root=join(work,'coach'),web=join(work,'web-coach'),proof=json(web+'.json');
-const meta=json(join(work,'source.json')).modes.coach;
+const root=join(work,'coach');
+const web=join(work,'web-coach'),proof=json(web+'.json');
+const info=json(join(work,'source.json')),meta=info.modes.coach;
 assert.equal(source(root).sha256,meta.sha256);assert.equal(proof.source,meta.sha256);
 assert.deepEqual(webInventory(web).manifest,proof.manifest);recovery(rec);
 assert.equal(sha(text(seed)),seedSHA);
@@ -23,6 +24,20 @@ const block=(a,b,withText)=>{
   assert(i!==-1&&j>i,a);code=code.slice(0,i)+withText+code.slice(j);
 };
 const survey=lane==='survey'||lane==='spawn';
+// Vite 6.4.6 SSR transport is local to this private test server. The production
+// game, simulation clock, assertions and installed dependencies are untouched.
+if(lane!=='survey'||info.panel){
+  replace("  const mod = (n) => v.ssrLoadModule('/src/' + n + '.ts');",[
+    "  const mod = n=>{",
+    "    const opening=v.ssrLoadModule('/src/'+n+'.ts');",
+    "    const transport=v._ssrCompatModuleRunner?.options?.transport;",
+    "    assert(transport&&typeof transport.send==='function');",
+    "    transport.timeout=600000;report.ssrTimeoutMs=transport.timeout;return opening;",
+    "  };"
+  ].join('\n'));
+  replace("  const scene = new T.Scene(),", "  console.error('world modules ready');\n  const scene = new T.Scene(),");
+  replace("  rail = await openM02WorldRail({","  console.error('opening original R8 rail');\n  rail = await openM02WorldRail({");
+}
 const memory=survey?null:json(join(work,'survey','approach.json'));
 if(memory){
   const report=json(join(work,'survey','receipt.json'));
@@ -108,6 +123,37 @@ replace('      report.ticks++;',[
 ].join('\n'));
 block('  tick(22);','} catch (e) {',text(join(here,'drive.mjs'))+'\n');
 assert(!existsSync(out));mkdirSync(out,{mode:0o700});
+// The short layout replay starts in a separate context at an actual reached point.
+if(lane==='brake'||lane==='mine'){
+  replace('    const mineStart=status().mine;',[
+    '    const mineStart=status().mine;',
+    '    const reached=world.locate(game.p,io.read().yaw);',
+    '    assert(phys.canStand(game.p)&&horizontal(world.restore(reached),game.p)<.01);',
+    '    report.privateFixture={...fixture,position:reached};',
+    '    report.fixture=sha(JSON.stringify(report.privateFixture));',
+    '    report.approachSource=sha(JSON.stringify(JSON.parse(here("input.json"))));'
+  ].join('\n'));
+}
+if(lane==='brake'){
+  // The real emergency path revokes the current movement lease before the
+  // next probe. Distinguish that exact negative probe from a custody error.
+  replace("assert(q.same&&q.receiver&&!q.donor&&q.shaft===null&&!q.travel.lastFault,'custody or receiver');",[
+   "assert(q.same&&q.receiver&&!q.donor&&q.shaft===null,'custody or receiver');",
+   "    if(q.hold){",
+   "      assert.equal(q.hold,'user-stop');assert.equal(q.phase,'hold');",
+   "      assert.equal(q.travel.lastFault,'unlocked');",
+   "      assert.equal(q.v,0);assert.equal(q.s,prior.s);assert(!q.door&&!q.legs);",
+   "    }else assert.equal(q.travel.lastFault,null);"
+  ].join('\n'));
+  replace("mark('emergency',{at:before.tick,speed:before.v,after:after.v,rest:halted.v,still:30,unchanged:keysOK()});",
+    "mark('emergency',{at:before.tick,speed:before.v,after:after.v,atNext:after.tick,grantRefused:after.travel.lastFault,advanceM:after.s-before.s,held:after.hold,door:after.door,rest:halted.v,still:30,unchanged:keysOK()});");
+}
+if(lane==='mine'){
+  replace('mark(\'original-mine-unmodified\',{vehicle:mineStart.id,occupied:true});',
+     "mark('original-mine-unmodified',{vehicle:mineStart.id,berthOccupied:true,passengerDisabled:button('passenger').disabled,seatBusy:rail.busy(),dock:canvas.__p0Dock55()});");
+  replace("mark('original-mine-closed',{vehicle:mineStart.id});",
+     "mark('original-mine-closed',{vehicle:mineStart.id,passengerDisabled:button('passenger').disabled,dock:canvas.__p0Dock55()});");
+}
 if(memory)save(join(out,'input.json'),memory);
 for(const [f,data] of [['host.ts',host],['yard.mjs',code]])writeFileSync(join(out,f),data,{mode:0o600,flag:'wx'});
 const args=[join(out,'yard.mjs'),root,web,join(rec,'field-habitat-v1/districts.json'),join(rec,'flora.json'),seed];
@@ -119,4 +165,3 @@ if(report.privateFixture){save(join(out,'approach.json'),report.privateFixture);
 save(join(out,'receipt.json'),report);
 console.log(lane,report.state,report.ticks,report.error??'');
 assert.equal(result.status,0,report.error);assert.equal(report.state,'PASS_'+lane.toUpperCase());
-
