@@ -37,6 +37,15 @@ await scenario(root,atlas,async s=>{
   const journal=s.guide.snapshot()
   assert.deepEqual(journal.visited,["岩台晒染坡","巡矿环线","折光大矿厅"])
   assert.equal(pos().min,100)
+  // Emit only a private checkpoint made by the fresh-character native walk.
+  assert(phys.grounded&&!game.air&&!r.busy()&&!game.fly&&!game.climb&&!game.swim)
+  assert(phys.canStand(game.p)&&!r.yardTransferSaveTarget?.())
+  const {copyPrefix}=await mod("core/u01-v2-copy"),{SLOT}=await mod("core/save")
+  s.book.data.position=s.world.locate(game.p,0)
+  assert(s.book.persist())
+  const copy=Object.fromEntries([...localStorage.data].filter(([k])=>k.startsWith(copyPrefix)))
+  assert.deepEqual(JSON.parse(copy[copyPrefix+SLOT]),s.book.data)
+  writeFileSync(out+".home.local.json",JSON.stringify(copy),{flag:"wx",mode:0o600})
   const result={ready,events,ramp,railEnd,railTiming,home,journal,cues,timing:s.timing()}
   writeFileSync(out,JSON.stringify(result,null,2)+"\n",{flag:"wx"})
   console.log("PASS",railEnd,home.end,journal)

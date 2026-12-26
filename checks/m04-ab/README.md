@@ -11,19 +11,48 @@ node checks/m04-ab/attach.mjs --pack ../M04-ABD.tar
 node checks/m04-ab/attach.mjs --install /isolated/R8
 cd /isolated/R8
 node tools/m04-ab-build.mjs /private/recovery /new/off
-node tools/m04-ab-build.mjs /private/recovery /new/abd abd
+node tools/m04-ab-build.mjs /private/recovery /new/tour tour
 ```
 
 末参数省略为 `off`。可选 `a`、`b`、`ab`、`abd`、`tour`。`ab` 只启用 A+B，可用作 D 的回退模式。`abd` 才会加入 D。启动器清空继承的 WS 开关，用原 R8 ON 配置和封闭保护进入现有 Web 构建。无 URL、存档或正式构建开关。
 
 [清单](manifest.json) 列出两版提交、源码、配方、布局、原资产、构建输入哈希及实际包围盒。A 使用已审定双区计划及原回执，B 用原 G04 编译器现场复算并校验两矿区计划。复用 R8 已安装依赖，实测 Node 24.24、Vite 6.4.6、Three 0.180.0、Rapier 0.17.3。原生回放另需 @napi-rs/canvas 和已校验铁路数据。包内不含私有模型、完整世界或 Web 产物。
 
-## 12 月 26 日 · 六境游记
+## 12 月 26 日 · 可接续探索
 
-在干净的 R8 独立副本中安装本包后，选 `tour` 构建同一张地图。启动器会清理继承的 WS 开关，只有此模式给 A+B+D 增加 `WS_M04_TOUR=1`。保留 R8 原 Web 来源与 V2 副本限制。没有 URL 参数、开局传送、角色替换或新奖励。
+[综合实走与原始 XYZ](exploration.json) · [当前构建](tour-web.json) · [D 来源核对](d-compat.json) · [原车和坡口记录](tour-native.json) · [首段与旧档](tide-native.json)
+
+原生实走累计约 2,089.66 m、46,774 步。一个试游角色有两次实际存档接续。首次在潮汐廊站，第二次在风语草原，均通过原 V2 副本和原位置恢复。两次之后均未重置位置。距离按每段角色三维位移累计，含升降、乘降、落稳以及站台诊断多走的 2.73 m。全程最低生命 100，无涉水。游记在重载时清空。回执对应两个版本，尚未在最终版本单次启动中连续记满六处。
+
+| 版本和路径 | 距离 | 核验结果 |
+| --- | ---: | --- |
+| 初始六区，出生地经两矿壁至潮汐廊站 | 439.55 m | 到原站台后可以上车，位置复读通过 |
+| `1d680c5`，原车往返、岩台步道和站台诊断 | 494.80 m | 反向制动并切回原线，乘降序号到 4，回到原泊位 |
+| 同一会话，潮汐廊站经两处矿壁回草原 | 438.10 m | 31 点均通过胶囊站立检查，两处观察和终点接地。地表坡面跑动有离地步 |
+| `4b094d5`，重载草原副本、风梳双岩和霞荫花湾 | 142.14 m | 落稳误差 0.00037 m，原生视角输入在两点均通过观察判定 |
+| 同一会话，归燕隘与旧桥往返 | 575.07 m | 4 处发现，双翼取景后领取 1 次试游星光。回到离出生地约 0.068 m 处 |
+
+桥南的无伤走法在此次综合回放通过。去回两段桥面各采样 428 步，未失地。含桥外进出段，与铁卫最近 5.211 m。高架下 631 次检查无拒绝站立，最小头顶净空 2.852 m。原敌人仍会追击，停顿或偏向东侧仍可能受伤。站牌和坡口的 M02 压力测试保留 HOLD。
+
+回草原时，Forge 在第 25,680 至 25,800 步间从活跃 2 项变为 52,211 项，记录原因为 `character-near-before-controller`。两侧分段逻辑步 P50 中位数分别为 46.319 和 156.039 ms。区间地形与机器负载不同，不推断单一原因，留给 P0-53。草原重载后 10,145 步的原生逻辑时间 P50 / P95 为 42.725 / 305.231 ms。保留 52,211 项，结束时活跃 2 项，挡架开启。以上均不含 WebGL 绘制。真实浏览器、同机位截图、镜头摇动、全渲染通道与 Android 未运行。
+
+### 分段复现
+
+安装后的独立副本中顺序执行。最后两个输入报告须来自前一条命令，原游戏存档从不作为它们的替代品。原生输入由测试脚本提供。运行中的分步验证已整理为下列入口，未在最终整合版本上重复完整三段。实测涉及的旧 D 和新 D 版本见上表。
 
 ```sh
-node tools/m04-ab-build.mjs /private/recovery /new/tour tour
+node tests/m04-tour/approach.mjs /private/recovery /private/rail-data /new/tide.json
+node tests/m04-tour/train.mjs /private/recovery /private/rail-data /new/tide.json /new/train.json
+node tests/m04-tour/surface.mjs /private/recovery /private/rail-data /new/field.json /new/train.json
+```
+
+首段可额外传入只读旧导出做兼容核验。三个原生入口只向新的私有输出目录写入回执与试游副本，`*.slot.local.json` 和 `*.home.local.json` 均不得提交。CLI 使用原角色控制器、轨道、世界、第三人称相机与地形。界面和储存介质为 Node 适配层，不代表浏览器实机交互。
+
+## 12 月 26 日 · 六境游记
+
+首段移交命令已包含 `tour` 构建。启动器会清理继承的 WS 开关，只有此模式给 A+B+D 增加 `WS_M04_TOUR=1`。保留 R8 原 Web 来源与 V2 副本限制。没有 URL 参数、开局传送、角色替换或新奖励。
+
+```sh
 node tests/m04-tour/journal-check.mjs /private/recovery /private/rail-data
 ```
 
