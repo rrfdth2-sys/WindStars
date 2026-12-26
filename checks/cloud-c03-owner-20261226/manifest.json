@@ -1,0 +1,145 @@
+{
+  "parent": "4930ce4f4e72a263efb2a665a0da37794b16519c",
+  "anchor": "checks/cloud-c03-timing-20261226/anchor.json",
+  "anchorSHA256": "c5ffd4207a671cb0ebabd7deb9d0e2bba567d4d8acdcb74bac78607fe39aa615",
+  "order": [
+    "input-ownership.patch",
+    "short-walk.patch",
+    "pose-cost.patch",
+    "camera-elapsed.patch",
+    "foot-transfer.patch",
+    "charge-feedback.patch",
+    "blade-trace.patch",
+    "release-ownership.patch",
+    "charge-turn.patch",
+    "touch-layout.patch",
+    "timing.patch"
+  ],
+  "overlaySHA256": "d2ea3387002d1af87d050c25938d07ad9edd20c13f5955bed625ec5b212a58f8",
+  "query56": "d2a6769dbcc568bfb8ac82a7d6e9226dd268b5b655693eb59dab277ef7ebe44e",
+  "queryFiles": [
+    "cartography/m02-transfer-native-fixture.ts",
+    "world/local-index.ts",
+    "world/p0-dock55.ts",
+    "world/p0-query56.ts",
+    "world/sealed-cells.ts"
+  ],
+  "coach": {
+    "layout": "9c547035398570f7ebc8776ab6291bd5d733da5c7f5cb5d10f5d169e43175026",
+    "selectors": 22,
+    "recipe": "274646df412200db4edad761b8a915bd0145add16cadf2a76e51e74a7597b581",
+    "service": "cartography/m02-coach-service.local.ts",
+    "before": "c85ab62fe118add06a2ac6e09c3b54aa58252816b9d6d95324985068132b824d",
+    "after": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+    "css": "33cb9fd4e41307b80e5aa20bb24bceb365b6e71a0f20fab3dfebf79b6cd9a8ef"
+  },
+  "files": [
+    "animation/ground.ts",
+    "animation/motion.ts",
+    "animation/sword.ts",
+    "animation/tail.ts",
+    "cartography/m02-coach-service.local.ts",
+    "effects.ts",
+    "game.ts",
+    "main.ts",
+    "style.css"
+  ],
+  "lanes": {
+    "clean": {
+      "inputPresent": false,
+      "layoutPresent": false,
+      "full": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+      "files": 273,
+      "before": "289775409a9559e0870c404ad9098d01b6cb5f0264090d35fbeb0343c87db3b0",
+      "after": "a8fc8ec213681ccb7744b88583fb909a6eb221a46f2219691141043785835332",
+      "vite": "6e6b3e6a70432bbb6635655047fb2b28e24ef87b342ef5918f4ab12a7fea9539",
+      "mainBefore": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+      "mainAfter": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9"
+    },
+    "p056": {
+      "inputPresent": false,
+      "layoutPresent": false,
+      "full": "e2c00ceac69c830fd62be677b3d0cf1142607853c5e944b057d6def15d356d53",
+      "files": 283,
+      "before": "883a309238f353f81226a71f1f2e8beb08a87f4b597c8a32616eb11612f56559",
+      "after": "f745853c384dfe0449e18e5d56338b6b1dc79af5fcebcba6867055d065b50d31",
+      "vite": "6e6b3e6a70432bbb6635655047fb2b28e24ef87b342ef5918f4ab12a7fea9539",
+      "mainBefore": "f2032c22591f6094dd0841a0ced419dd0d0d1b5ea483b3fe48c0ecd2c4332d74",
+      "mainAfter": "163973a6c997224f43808dfe45b9f755a819ea9f2c454db833fec0b0e2cd377a"
+    },
+    "m0248": {
+      "inputPresent": true,
+      "layoutPresent": false,
+      "full": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+      "files": 284,
+      "before": "dcffcf3616fe0c3c8299860b7ebb928c3f7f8ad9d5c17d254531c0b15f276476",
+      "after": "19a2867ef5a3636593ea9648482a070ca5bcb3f66bc6ca08958d72921ed5f414",
+      "vite": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5",
+      "mainBefore": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+      "mainAfter": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7"
+    },
+    "joint": {
+      "inputPresent": true,
+      "layoutPresent": false,
+      "full": "07324d747114daf6657034c9e53e5aed2ed7162898861fc5f01a7eaba18596c0",
+      "files": 285,
+      "before": "4230b4d559e43a5c1c336fcb35e6f6aacd492e07005f62c9458abf4625e6e125",
+      "after": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907",
+      "vite": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5",
+      "mainBefore": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+      "mainAfter": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7"
+    },
+    "m0248Touch": {
+      "inputPresent": true,
+      "layoutPresent": true,
+      "full": "c7e54a3e4f11f5f715465bee6cb314a510af77d88999670cf7d0c1ccbb280411",
+      "files": 284,
+      "before": "59859a6611f6a52c616337de72879188b602cad15b75781ecc2a8951cdc92b1e",
+      "after": "19a2867ef5a3636593ea9648482a070ca5bcb3f66bc6ca08958d72921ed5f414",
+      "vite": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5",
+      "mainBefore": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+      "mainAfter": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7"
+    },
+    "jointTouch": {
+      "inputPresent": true,
+      "layoutPresent": true,
+      "full": "a8df5c55233884b5644034d63ab6ad2754feacaa4f53bbfe65432a59b2abdbf2",
+      "files": 285,
+      "before": "c1efc7930c6de8fc5d69a4418cd76e3dd72aeb84a3531040c15fb41f9a9a3aa0",
+      "after": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907",
+      "vite": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5",
+      "mainBefore": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+      "mainAfter": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7"
+    }
+  },
+  "shared": {
+    "animation/ground.ts": [
+      "b2038073a58189ede05c7c7c7809cb642cb0457e3690ec284aae57e23cf70bc8",
+      "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71"
+    ],
+    "animation/motion.ts": [
+      "3a16103361afcf4b72e43b4e36fc6e6fb8a2c5b5ecb127bd1cd3b1c82360d138",
+      "66bec64a1a9c4a33de28a62a3632eb5f8ac1e19dd01104c6845f4ab81dc9ebb2"
+    ],
+    "animation/sword.ts": [
+      "d4f3536566339c5cb714ad003fb24c4efbcbdd00d97afa62d2dc46873bf9676b",
+      "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58"
+    ],
+    "animation/tail.ts": [
+      "e0a32d0d0111a32cea4c67515b81c882692ff4ea1215c955ce2959dd99ce404b",
+      "08c7005a4ce7f27b35c731bfa65f309599a6ce9b010014ef5c27e92505a74a78"
+    ],
+    "effects.ts": [
+      "4df60281b7d5009e9e75d3736afa3144131ec56654b0409ba156bf05be6962f3",
+      "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15"
+    ],
+    "game.ts": [
+      "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+      "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c"
+    ],
+    "style.css": [
+      "28fa3782bd5fca047131d6c93de681f6ff24b8181f202c83e5b6a11bb8df6829",
+      "a2566f7449594b80cc3c0d0a2f1bb7cbed73d093cfda20b0c8e6fac3f9bb16f7"
+    ]
+  }
+}

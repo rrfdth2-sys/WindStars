@@ -1,0 +1,611 @@
+diff --git a/src/animation/ground.ts b/src/animation/ground.ts
+--- a/src/animation/ground.ts
++++ b/src/animation/ground.ts
+@@ -12,11 +12,16 @@ export class GroundPose {
+   private counter = new Quaternion();
+   private alignment = new Quaternion();
+   private pins = new Map<number, Vector3>();
++  private departures = new Map<number, Vector3>();
+   private support?: Physics["support"];
+   private sink = 0;
+   private travel = 0;
+   private weight = 0;
+   private offset = new Vector3();
++  private forward = new Vector3();
++  private right = new Vector3();
++  private ankles = [new Vector3(), new Vector3()];
++  private probe = new Vector3();
+   // TailPose consumes these after the same pose update. No separate clock.
+   stride = 0;
+   airborne = 0;
+@@ -91,7 +96,10 @@ export class GroundPose {
+     const base = root.position,
+       yaw = root.rotation.y + pose.spin;
+     const deck = phys.support;
+-    if (deck !== this.support || !active) this.pins.clear();
++    if (deck !== this.support || !active) {
++      this.pins.clear();
++      this.departures.clear();
++    }
+     this.support = deck;
+     // All current vehicles translate without deck rotation. Use the same
+     // interpolation as Carrier.draw, including a vertical elevator journey.
+@@ -103,11 +111,11 @@ export class GroundPose {
+       this.travel = ease(m.speed / 1.2);
+     }
+     this.weight = MathUtils.damp(this.weight, +active, 22, dt);
+-    this.travel = MathUtils.damp(
++    const travelBlend = 1 - Math.exp(-19 * dt);
++    this.travel = MathUtils.lerp(
+       this.travel,
+       active ? ease(m.speed / 1.2) : 0,
+-      19,
+-      dt,
++      travelBlend,
+     );
+     const w = active ? this.weight : 0;
+     const pelvis = rig.get("pelvis"),
+@@ -326,17 +334,27 @@ export class GroundPose {
+       pelvis.position.x -= steps.advance * sin(pose.spin);
+       pelvis.position.z -= steps.advance * cos(pose.spin);
+     }
+-    const forward = new Vector3(-sin(yaw), 0, -cos(yaw));
+-    const right = new Vector3(cos(yaw), 0, -sin(yaw));
++    const forward = this.forward.set(-sin(yaw), 0, -cos(yaw));
++    const right = this.right.set(cos(yaw), 0, -sin(yaw));
+     const floor = (p: Vector3) =>
+       deck ? this.offset.y : phys.surface(p.x, base.y, p.z);
+     let lowest = 0;
++    const short = gait && m.shortStep;
++    const resting = gait && action === "idle";
+     const feet = sides.map((s) => {
+       const u = (m.phase + (s < 0 ? 0.5 : 0)) % 1;
+-      const planted = u < m.contact || move < 0.09;
++      // A boot already planted while braking must not start another
++      // swing as the changing contact window passes the frozen phase.
++      const held = gait && action === "brake" &&
++        this.pins.has(s) && !this.departures.has(s);
++      const planted = resting || held || u < m.contact || (!short && move < 0.09);
+       const swing = clamp((u - m.contact) / (1 - m.contact));
+       const reach = m.span * m.contact * 0.5;
+-      let along = planted ? reach - m.span * u : reach * (2 * ease(swing) - 1);
++      // Idle has no forward reach. Let any residual vertical swing fade
++      // with travel instead of snapping the boot down to the floor.
++      let along = resting ? 0 : planted
++        ? reach - m.span * (held ? Math.min(u, m.contact) : u)
++        : reach * (2 * ease(swing) - 1);
+       // Pivot about the toe before release. In early flight the trailing
+       // leg finishes its push behind the pelvis before the heel recovers.
+       const push =
+@@ -352,13 +370,14 @@ export class GroundPose {
+         toeReach * (1 - cos(rollOff)) + rig.ankleHeight * sin(rollOff);
+       const followThrough = sin(PI * clamp(swing / 0.39));
+       along -= drive * (0.038 + 0.122 * followThrough);
+-      const point = base
+-        .clone()
++      const point = this.ankles[s > 0 ? 1 : 0]
++        .copy(base)
+         .addScaledVector(
+           right,
+           rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake),
+         )
+-        .addScaledVector(forward, along * move);
++        // The distance clock has already shortened a small step.
++        .addScaledVector(forward, short ? along : along * move);
+       if (cutting) {
+         // Bring the support ankle to the spin axis. Sweep the free foot
+         // clear of the ground, then plant it before the strike.
+@@ -370,13 +389,34 @@ export class GroundPose {
+         point.addScaledVector(forward, s * pose.step * 0.155);
+         point.addScaledVector(right, s * 0.055 * pose.weight);
+       }
+-      if (!planted || combat) this.pins.delete(s);
+-      else {
+-        let pin = this.pins.get(s);
+-        const local = point.clone().sub(this.offset);
+-        if (!pin || Math.hypot(pin.x - local.x, pin.z - local.z) > 0.18) {
+-          pin = local;
++      let pin = this.pins.get(s);
++      if (gait && !planted && (short || this.departures.has(s))) {
++        // Finish a swing in the support frame where it began. Crossing
++        // the short-stride boundary must not drop its takeoff anchor.
++        if (pin && !this.departures.has(s)) this.departures.set(s, pin.clone());
++        const from = this.departures.get(s);
++        point.sub(this.offset);
++        if (from) point.lerp(from, 1 - ease(swing));
++        if (pin) pin.copy(point);
++        else this.pins.set(s, point.clone());
++        point.add(this.offset);
++      } else if (!planted || combat) {
++        this.pins.delete(s);
++        this.departures.delete(s);
++      } else {
++        this.departures.delete(s);
++        point.sub(this.offset);
++        if (!pin) {
++          pin = point.clone();
+           this.pins.set(s, pin);
++        } else {
++          const gap = Math.hypot(pin.x - point.x, pin.z - point.z);
++          if (gap > 0.18) {
++            // Correct only the distance beyond reach. Pulling a planted
++            // boot to the new target in one tick made it snap on braking.
++            if (gait) pin.lerp(point, (1 - 0.18 / gap) * travelBlend);
++            else pin.copy(point);
++          }
+         }
+         point.copy(pin).add(this.offset);
+       }
+@@ -387,7 +427,7 @@ export class GroundPose {
+       const valid = Math.abs(h - base.y) < 0.4;
+       const ground = valid ? h : base.y;
+       if (planted && valid) lowest = Math.min(lowest, ground - base.y + 0.014);
+-      const toe = floor(point.clone().addScaledVector(forward, 0.15));
++      const toe = floor(this.probe.copy(point).addScaledVector(forward, 0.15));
+       const slope =
+         valid && Math.abs(toe - ground) < 0.14
+           ? clamp(Math.atan((toe - ground) / 0.15), -0.4, 0.4)
+@@ -395,7 +435,7 @@ export class GroundPose {
+       const arc = cutting ? 0 : sin(PI * swing);
+       const lift =
+         arc *
+-        move *
++        (short ? Math.sqrt(move) : move) *
+         ((gait ? 0.064 + 0.105 * run + 0.112 * speed : 0.115 + speed * 0.26) +
+           0.19 * m.lift +
+           0.1 * clamp(m.depth * 3)) *
+@@ -488,7 +528,7 @@ export class GroundPose {
+           : 0.12 + speed * 0.97 + 0.14 * move * sin(phase) * s + 0.29 * brake,
+       );
+       const thigh = rig.get("thigh" + s);
+-      const v = point.sub(thigh.getWorldPosition(new Vector3()));
++      const v = point.sub(thigh.getWorldPosition(this.probe));
+       let z = v.dot(forward);
+       const lateral = v.dot(right);
+       // Analytical sagittal IK with lateral hip correction. Bind axes include
+diff --git a/src/animation/motion.ts b/src/animation/motion.ts
+--- a/src/animation/motion.ts
++++ b/src/animation/motion.ts
+@@ -11,6 +11,7 @@ export class MotionSample {
+   slope = 0;
+   phase = 0;
+   span = 1.32;
++  shortStep = false;
+   contact = 0.52;
+   vertical = 0;
+   impact = 0;
+@@ -41,6 +42,7 @@ export class MotionSample {
+     grounded: boolean,
+     vy: number,
+     fall: number,
++    gait = action,
+   ) {
+     const distance = Math.hypot(delta.x, delta.z);
+     const speed = distance / dt;
+@@ -114,11 +116,18 @@ export class MotionSample {
+       !grounded && (action === "air" || action === "fall") && this.speed > 0.5
+         ? Math.sin((Math.PI * this.climbRelease) / 0.34)
+         : 0;
++    this.shortStep = grounded && (gait === "walk" || gait === "start") &&
++      speed > 0 && speed < 1.2;
+     if (!grounded) return;
+     // Limit the distance a planted leg must reach. Fast gaits have an
+     // unsupported flight interval instead of stretching the planted leg.
+     this.span = clamp(1.03 + 0.36 * speed, 1.12, 3.96);
+     this.contact = Math.min(0.54, 0.72 / this.span);
+-    if (speed > 0.065) this.phase = (this.phase + distance / this.span) % 1;
++    // Shorten the step itself as the gait fades. The square root of
++    // smoothstep is linear near rest and reaches the ordinary stride with
++    // zero slope. Phase and the planted ankle now use the same distance.
++    if (this.shortStep) this.span *= Math.sqrt(MathUtils.smoothstep(speed, 0, 1.2));
++    if (this.shortStep || speed > 0.065)
++      this.phase = (this.phase + distance / this.span) % 1;
+   }
+ }
+diff --git a/src/animation/sword.ts b/src/animation/sword.ts
+--- a/src/animation/sword.ts
++++ b/src/animation/sword.ts
+@@ -1,4 +1,4 @@
+-import { Quaternion, Vector3 } from "three";
++import { Matrix4, Quaternion, Vector3 } from "three";
+ import type { Physics } from "../physics";
+ import { ease, type Pose } from "./pose";
+ import type { MotionSample } from "./motion";
+@@ -24,6 +24,7 @@ export class SwordMount {
+   private v = new Vector3();
+   private axis = new Vector3();
+   private origin = new Vector3();
++  private inverseHand = new Matrix4();
+   private before = [
+     new Quaternion(),
+     new Quaternion(),
+@@ -44,9 +45,11 @@ export class SwordMount {
+         .getWorldQuaternion(this.b)
+         .invert()
+         .multiply(hip.getWorldQuaternion(this.a));
+-      bone.position.copy(
+-        hand.worldToLocal(hip.localToWorld(this.v.copy(socket))),
+-      );
++      // The two quaternion queries above have just refreshed both world
++      // matrices. Keep the same two point transforms without a second walk.
++      bone.position.copy(socket)
++        .applyMatrix4(hip.matrixWorld)
++        .applyMatrix4(this.inverseHand.copy(hand.matrixWorld).invert());
+       bone.quaternion.copy(turn).multiply(stow);
+       return;
+     }
+@@ -103,7 +106,9 @@ export class SwordMount {
+         .invert()
+         .multiply(hip.getWorldQuaternion(this.a));
+       if (catchGrip === 1) bone.position.copy(palm);
+-      else bone.position.copy(hand.worldToLocal(hip.localToWorld(pos)));
++      else bone.position.copy(pos)
++        .applyMatrix4(hip.matrixWorld)
++        .applyMatrix4(this.inverseHand.copy(hand.matrixWorld).invert());
+       bone.quaternion.copy(turn).multiply(tilt).multiply(stow);
+       if (w < 0.8)
+         power.draw(
+@@ -120,8 +125,8 @@ export class SwordMount {
+       } else return;
+     }
+     if (!m.spiral.planted) {
+-      bone.getWorldPosition(this.origin);
+       this.axis.copy(Y).applyQuaternion(bone.getWorldQuaternion(this.q));
++      this.origin.setFromMatrixPosition(bone.matrixWorld);
+       const max = phys.ray(this.origin, this.axis, 1.105);
+       bone.scale.y = Math.max(0.15, (max - 0.02) / 1.085);
+     }
+diff --git a/src/animation/tail.ts b/src/animation/tail.ts
+--- a/src/animation/tail.ts
++++ b/src/animation/tail.ts
+@@ -112,9 +112,19 @@ export class TailPose {
+     this.previous.copy(this.frame);
+     this.links[0].joint.getWorldPosition(this.origin);
+     for (const leg of this.legs) {
+-      pose.get("thigh" + leg.s).getWorldPosition(leg.a);
+-      pose.get("calf" + leg.s).getWorldPosition(leg.b);
+-      pose.get("foot" + leg.s).getWorldPosition(leg.c);
++      const thigh = pose.get("thigh" + leg.s);
++      const calf = pose.get("calf" + leg.s);
++      const foot = pose.get("foot" + leg.s);
++      // Reading the foot refreshes this entire chain in Three. Only reuse
++      // those matrices for direct parents, and only in this pose pass.
++      foot.getWorldPosition(leg.c);
++      if (foot.parent === calf && calf.parent === thigh) {
++        leg.a.setFromMatrixPosition(thigh.matrixWorld);
++        leg.b.setFromMatrixPosition(calf.matrixWorld);
++      } else {
++        thigh.getWorldPosition(leg.a);
++        calf.getWorldPosition(leg.b);
++      }
+     }
+     const land = (1 - water) * (flying ? 0 : 1);
+     const gait = Math.min(1, m.speed / 2.1) * land;
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -40,7 +40,7 @@ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+    return anchor.clone();
+  };
+  const ui=document.createElement("section");
+- ui.id="m02-unified-yard-controls";ui.hidden=true;
++ ui.id="m02-unified-yard-controls";ui.className="m02-coach-panel";ui.hidden=true;
+  ui.setAttribute("aria-label","银岭换乘站 · 东侧观景车");
+  ui.innerHTML='<header><span>银岭换乘站</span><span>东侧观景车</span></header><output></output><div class="coach-actions"></div>';
+  const style=document.createElement("style");
+diff --git a/src/effects.ts b/src/effects.ts
+--- a/src/effects.ts
++++ b/src/effects.ts
+@@ -41,13 +41,16 @@ export class Effects {
+   private gathering = new T.InstancedMesh(
+     new T.OctahedronGeometry(1),
+     new T.MeshBasicMaterial({transparent:true,depthWrite:false}), 36);
+-  private chargeLight(bone:T.Object3D,name:string,t:number,power:number){
+-    const holding=name==="charge",release=name==="heavy"&&t<.22;
++  private chargeLight(bone:T.Object3D,name:string,t:number,power:number,tier?:number|null){
++    const holding=name==="charge" && tier!==null,release=name==="heavy"&&t<.22;
+     const light=this.gathering;
+     light.visible=(holding&&t>.215)||release;
+     if(!light.visible)return;
+     const phase=holding?t+.12:charges[(power||1)-1].at+t;
+-    const count=phase>=charges[2].at?36:phase>=charges[1].at?24:12;
++    // The HUD and combat controller own charge tiers. Preserve the
++    // animation-time fallback for standalone previews without a controller.
++    const count = holding && tier != null ? 12 * clamp(tier, 1, 3)
++      : phase>=charges[2].at?36:phase>=charges[1].at?24:12;
+     light.material.opacity=holding?clamp((t-.215)*10):1-t/.22;
+     bone.updateWorldMatrix(true,false);
+     light.matrix.copy(bone.matrixWorld);
+@@ -194,9 +197,12 @@ export class Effects {
+     c.needsUpdate=geo.attributes.position.needsUpdate=true;
+     geo.setDrawRange(0,48*6);
+   }
+-  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3,power=1){
+-    if(!dt)return;
+-    this.chargeLight(bone,name,t,power);
++  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3,power=1,tier?:number|null){
++    if(!dt){
++      if(name==="charge" && tier===null)this.gathering.visible=false;
++      return;
++    }
++    this.chargeLight(bone,name,t,power,tier);
+     if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.planted?0:spiral.invert);
+     const aerial = airBeat(name),drive=driveBeat(name);
+     const skill=name==="heavy" || !!aerial;
+@@ -210,15 +216,19 @@ export class Effects {
+     while(this.count&&this.fading[this.count-1]>.15)this.count--;
+     const history=this.history;
+     if(active){
++      // Both endpoints are sampled from the same pose. Refresh the bone
++      // chain once, keeping the transform local to this trace.
++      bone.updateWorldMatrix(true,false);
++      const matrix=bone.matrixWorld;
+       if(drive){
+         // Span across the advancing tip. A root-to-tip strip collapses
+         // when the sword is moving parallel to its edge.
+         const width=.115*Math.sin(Math.PI*clamp((t-drive.delay)/(drive.pulse+.068)));
+-        bone.localToWorld(this.origin.set(width,.89,-width*.61));
+-        bone.localToWorld(this.top.set(-width,1.078,width*.61));
++        this.origin.set(width,.89,-width*.61).applyMatrix4(matrix);
++        this.top.set(-width,1.078,width*.61).applyMatrix4(matrix);
+       }else{
+-        bone.localToWorld(this.origin.set(0,.31,0));
+-        bone.localToWorld(this.top.set(0,1.078,0));
++        this.origin.set(0,.31,0).applyMatrix4(matrix);
++        this.top.set(0,1.078,0).applyMatrix4(matrix);
+       }
+       this.count=Math.min(12,this.count+1);
+       this.fading.copyWithin(1,0,11);
+diff --git a/src/game.ts b/src/game.ts
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -211,10 +211,13 @@ export class Adventure {
+   aim(yaw: number) {
+     this.look.set(sin(yaw), 0, -cos(yaw));
+   }
+-  cancelSwordInput() {
++  private cancelAttackHold() {
+     if(this.chargeProgress>.16)this.hint("已取消");
+     this.hold = -1;
+     this.chargeGround = false;
++  }
++  cancelSwordInput() {
++    this.cancelAttackHold();
+     this.queue = this.queue.filter(r => !slashRequest(r.code));
+   }
+   private swordUnsafe(allowUpdraft = false) {
+@@ -287,7 +290,10 @@ export class Adventure {
+   }
+   press(code: string) {
+     if (code === "attackCancel") {
+-      this.cancelSwordInput();
++      // An interrupted press owns only its hold. An earlier release may
++      // still be waiting for the next combo link or fixed step.
++      if (this.hold >= 0) this.cancelAttackHold();
++      else this.cancelSwordInput();
+       return;
+     }
+     if ((code === "down" || code === "slash") && (this.fly || this.air && this.glide)) {
+@@ -317,7 +323,11 @@ export class Adventure {
+       const b=beat(this.action);
+       // Coalesce repeated early taps without retaining a stale press.
+       if(b && this.left>b.duration-b.link+b.buffer)return;
+-      if(this.queue.length<5)this.queue.push({code,level,until:this.time+(b?.buffer??.24)});
++      // An admitted release must survive until the first fixed step that
++      // can link. Round only that wait, never the input gate or attack beat.
++      const wait=b?Math.ceil((this.left-(b.duration-b.link))/step)*step:0;
++      const ttl=Math.max(b?.buffer??.24,wait+1e-8);
++      if(this.queue.length<5)this.queue.push({code,level,until:this.time+ttl});
+       return;
+     }
+     if(code==="dodge"&&this.energy>.16){
+@@ -1039,23 +1049,37 @@ export class Adventure {
+     if (!androidPreviewScope&&((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y)))
+       this.warp(0, ground(0, 115), 115, 0);
+     const sp = hypot(v.x, v.z);
+-    if (this.left <= 0 && !this.air && !this.swim) {
++    // A grounded charge can still steer at its reduced walking speed.
++    // Keep the charge pose when the stick crosses a gait threshold.
++    const charging = this.chargeProgress >= .28;
++    if (!charging && this.left <= 0 && !this.air && !this.swim) {
+       if(reverse&&old>1.1)this.play("turn",.19);
+       else if(old<.13&&sp>.13)this.play("start",.135);
+       else if(old>1&&stride===0)this.play("brake",.225);
+     }
++    // Slow, deliberate footsteps can cover real ground below the old
++    // idle threshold. Require progress in the intended direction, measured
++    // in the support frame. Neither a moving deck nor a blocked stick turns us.
++    // At a wall Rapier can alternate tiny corrections in both directions.
++    const chargeSteer = charging && !this.phys.wall;
++    const shortWalk = foot && this.phys.grounded && sp < 0.21 &&
++      this.left <= 0 && (this.hold < 0 || chargeSteer) && stride > 0 &&
++      this.phys.relative.x * dir.x + this.phys.relative.z * dir.z > 0;
+     if (
+-      sp > 0.15 &&
+-      stride > 0.07 &&
++      (shortWalk || (sp > 0.15 && stride > 0.07)) &&
+       (!swordAction.test(this.action) || this.left <= 0)
+     ) {
+       let a = Math.atan2(-v.x, -v.z) - this.yaw;
+       this.yaw += Math.atan2(sin(a), cos(a)) * (foot&&this.action==="turn"&&this.left>0?.34:.21);
+     }
++    // A gait already in progress can outlast the charge onset. Keep its
++    // clock and foot phase, but draw the sword as soon as movement slows.
++    const chargingGait = charging && foot && this.phys.grounded && this.left > 0 &&
++      (this.action === "start" || this.action === "turn" || this.action === "brake");
+     this.anim =
+-      this.left > 0
++      this.left > 0 && !chargingGait
+         ? this.action
+-        : this.chargeProgress >= .28
++        : charging
+           ? "charge"
+           : this.fly
+             ? "flight"
+@@ -1069,7 +1093,7 @@ export class Adventure {
+                     ? v.y < -1.3
+                       ? "fall"
+                       : "air"
+-                    : sp < 0.21
++                    : sp < 0.21 && !shortWalk
+                       ? "idle"
+                       : sp < 2.63
+                         ? "walk"
+@@ -1120,7 +1144,8 @@ export class Adventure {
+       splash(.22);
+     }
+     this.motion.chargeTime=this.chargeGround?Math.max(0,this.hold):0;
+-    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
++    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall,
++      chargingGait ? this.action : this.anim);
+     if(this.motion.spiral.active){
+       if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);
+       else if(this.anim==="plunge" && this.air){
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1162,7 +1162,7 @@ async function boot() {
+       camera.fov,
+       game.fly ? 68 : game.burst > 0 ? 64 : 53,
+       6,
+-      0.025,
++      dt, // Match the elapsed-time damping used by the rest of follow().
+     );
+     camera.updateProjectionMatrix();
+   }
+@@ -1285,7 +1285,12 @@ async function boot() {
+     if(label)meter.style.setProperty("--charge",String(game.chargeFill));
+     if (swordButton.classList.contains("sword-ready") !== chargeReady)
+       swordButton.classList.toggle("sword-ready", chargeReady);
+-    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position,game.motion.power);
++    // Between fixed steps a valid release keeps its latched tier. A
++    // cancellation has no queued heavy and must extinguish immediately.
++    const glowTier = game.anim === "charge" && game.hold < 0
++      ? game.queue.find(q => q.code === "heavy")?.level ?? null
++      : stage;
++    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position,game.motion.power,glowTier);
+     rail?.draw(acc/step);
+     rail?.updateUI();
+     game.fx.draw(paused ? 0 : dt, p, game.anim === "frost");
+diff --git a/src/style.css b/src/style.css
+--- a/src/style.css
++++ b/src/style.css
+@@ -884,3 +884,118 @@ body:not(.m02-riding) #m02-rail-controls.m02-transport-panel {
+   content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;
+   transform-origin:left;transform:scaleX(var(--charge));background:#ffda82;
+ }
++/* The default station panel has inline anchors. Keep it between the two
++   touch clusters without changing its controls or the optional custom panel. */
++@media (orientation: landscape) and (pointer: coarse),
++       (orientation: landscape) and (max-width: 940px) {
++  #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel) {
++    left: auto !important;
++    right: max(12px, env(safe-area-inset-right)) !important;
++    top: max(58px, env(safe-area-inset-top)) !important;
++    max-width: none !important;
++    display: grid;
++    grid-template-columns: repeat(6, 20px);
++    align-items: center;
++    gap: 6px;
++    border-radius: 11px;
++    text-align: center;
++    font-size: 14px;
++    line-height: 1.2;
++  }
++  #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > br { display: none; }
++  #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > :is(div,output) { grid-column: 1 / -1; }
++  /* Each action spans 20 + 6 + 20 px. Centre both pairs under the first three. */
++  #m02-unified-yard-controls:where(:not(.m02-coach-panel)) > button { grid-column: span 2; }
++  #m02-unified-yard-controls:where(:not(.m02-coach-panel)) > :is([data-yard="sit"],[data-yard="deploy"]) { grid-column: 2 / span 2; }
++
++  /* Below 516px use two rows. Leave 186px on the right once they reach R. */
++  @media (max-height: 515px), (max-width: 520px) {
++    #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel) {
++      grid-template-columns: minmax(0, 1fr) repeat(4, 46px);
++      grid-template-rows: repeat(2, 46px);
++      width: min(334px, calc(100vw - 306px));
++      padding: 4px !important;
++      gap: 4px;
++      font-size: 12px;
++    }
++    #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > div { grid-column: span 2; }
++    #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > output { grid-area: 2 / 1; }
++    #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > button { grid-column: auto; font-size: 14px; }
++  }
++  @media (max-height: 400px) {
++    #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel) {
++      top: 52px !important;
++      right: 186px !important;
++    }
++  }
++
++  @media (min-width: 601px) and (max-width: 798px) {
++    body:has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) .region {
++      position: absolute; top: 137px; left: 0; white-space: nowrap;
++    }
++  }
++  /* On narrow displays the two labels fit beside the radar, above the buttons. */
++  @media (max-width: 565px) and (max-height: 515px), (max-width: 520px) {
++    #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel) {
++      left: 112px !important;
++      right: auto !important;
++      top: 50px !important;
++      width: 204px;
++      grid-template-columns: repeat(4, 46px);
++    }
++    #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > :is(div,output) {
++      position: absolute;
++      top: -19px;
++      left: 0;
++      grid-area: auto;
++      line-height: 15px;
++      width: clamp(124px, calc(100vw - 356px), 165px);
++      background: inherit;
++      padding: 2px;
++    }
++    #m02-unified-yard-controls:not(.yard-mobile-presentation, .m02-coach-panel) > div { top: -38px; border-radius: 9px 9px 0 0; }
++  }
++  /* Keep F above R, clear of the photo button and charge meter. */
++  @media (max-width: 600px) and (max-height: 400px) {
++    body:has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #skills #F {
++      right: 106px;
++      bottom: 114px;
++    }
++  }
++
++  /* In the instrumented Web entry both extra buttons otherwise occupy the
++     middle of the screen. Keep the report and the copy action in the DOM. */
++  body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf {
++    display: grid;
++    grid-template-columns: repeat(2, 76px);
++    gap: 4px;
++    justify-items: center;
++    left: clamp(204px, 50%, 100vw - 370px) !important;
++    top: 3px !important;
++  }
++  body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf > button {
++    grid-row: 1; width: 76px; font-size: 12px; line-height: 1.2;
++  }
++  body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf > :is(pre, textarea) {
++    grid-column: 1 / -1;
++    width: min(78vw, 420px);
++  }
++  /* Stack beside the stick so the player stays visible. */
++  @media (max-width: 565px) {
++    body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf {
++      grid-template-columns: 50px;
++      left: clamp(153px, 50vw - 87px, 174px) !important;
++      top: 160px !important;
++    }
++    body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf > button {
++      width: 50px; padding: 2px 8px !important; font-size: 11px; line-height: 1.15;
++    }
++    body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf > #ws-full-perf-copy {
++      grid-row: 2;
++    }
++  }
++  body:not(.lens):has(> #m02-unified-yard-controls:not([hidden], .yard-mobile-presentation, .m02-coach-panel)) #ws-full-perf:has(pre:not([hidden])) {
++    left: 50% !important;
++    top: 3px !important;
++  }
++}

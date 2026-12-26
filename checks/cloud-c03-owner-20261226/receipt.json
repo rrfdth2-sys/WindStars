@@ -1,0 +1,102 @@
+{
+  "checksums": {
+    "control.mjs": "7f96608d4037e64c34961d0c6258242aa1055fee3cfa6dcfc9dcaa03bf43061f",
+    "manifest.json": "a661dfd6bddfbeb2674b39f17701ce7da4eb139a4d66574144eb3ac69b59d793",
+    "overlay.patch": "d2ea3387002d1af87d050c25938d07ad9edd20c13f5955bed625ec5b212a58f8",
+    "verify.mjs": "25622af9c60d7c7ce041b25c440593374a022be5d3deab0cce4823fb6dbbb1a2"
+  },
+  "results": [
+    {
+      "mode": "check",
+      "profile": "clean",
+      "changed": 8,
+      "src": "a8fc8ec213681ccb7744b88583fb909a6eb221a46f2219691141043785835332",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "check",
+      "profile": "p056",
+      "changed": 8,
+      "src": "f745853c384dfe0449e18e5d56338b6b1dc79af5fcebcba6867055d065b50d31",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "check",
+      "profile": "m0248",
+      "changed": 9,
+      "src": "19a2867ef5a3636593ea9648482a070ca5bcb3f66bc6ca08958d72921ed5f414",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "check",
+      "profile": "m0248Touch",
+      "changed": 7,
+      "src": "19a2867ef5a3636593ea9648482a070ca5bcb3f66bc6ca08958d72921ed5f414",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "apply",
+      "profile": "joint",
+      "changed": 9,
+      "src": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "rollback",
+      "profile": "joint",
+      "changed": 9,
+      "src": "4230b4d559e43a5c1c336fcb35e6f6aacd492e07005f62c9458abf4625e6e125",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "apply",
+      "profile": "jointTouch",
+      "changed": 7,
+      "src": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907",
+      "roundTrip": true,
+      "orderedReplay": true
+    },
+    {
+      "mode": "rollback",
+      "profile": "jointTouch",
+      "changed": 7,
+      "src": "c1efc7930c6de8fc5d69a4418cd76e3dd72aeb84a3531040c15fb41f9a9a3aa0",
+      "roundTrip": true,
+      "orderedReplay": true
+    }
+  ],
+  "host": {
+    "files": 845,
+    "sha256": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8"
+  },
+  "query56Files": 5,
+  "queryReversed": true,
+  "preservedEntryLines": 10,
+  "guardedSelectors": 22,
+  "cssWarnings": 0,
+  "postcss": "8.5.35",
+  "esbuild": "0.25.12",
+  "typescript": "5.9.3",
+  "strictNoEmit": "PASS",
+  "rejected": [
+    "duplicate input-ownership",
+    "duplicate overlay",
+    "wrong rollback profile",
+    "wrong source profile",
+    "destination exists",
+    "drift main.ts",
+    "drift style.css",
+    "drift cartography/m02-coach-service.local.ts",
+    "drift world/p0-query56.ts",
+    "Vite config drift"
+  ],
+  "combinedWeb": "NOT RUN",
+  "combinedGameplay": "NOT RUN",
+  "android": "NOT RUN"
+}
