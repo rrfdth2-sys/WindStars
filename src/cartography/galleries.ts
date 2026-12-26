@@ -9,6 +9,7 @@ import { cellAt, underground } from "./cells";
 import { layout } from "./layout";
 import { studies } from "./active";
 import {mineLanternBatch,solidLanternProbe} from "./miner-lanterns";
+import { mountVaultVein } from "./m03-vault-vein.local";
 
 // Only dress the surveyed rooms. A clean Studio draft does not inherit props
 // or colliders from a room it does not contain.
@@ -198,6 +199,10 @@ export function galleries(scene: T.Scene, phys: Physics) {
     }
   }
   lamps.mount(scene,solidLanternProbe(phys));
+  if (import.meta.env.VITE_WS_PRIVATE_M03_VAULT_VEIN === "1" &&
+      import.meta.env.VITE_WS_M02_UNIFIED === "1" &&
+      import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+      !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW) mountVaultVein(scene);
 }
 const cues: Record<string, string> = {
   "prism-atrium": "西 辉晶洞 · 南 蕨林出口 · 东 矿梯",
