@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "id": "WindStars-R8-57",
+  "id": "WindStars-R8-57.1",
   "origin": "https://appassets.androidplatform.net/index.html",
   "prefix": "windstars.u01-g-m02-unified-copy-v2.",
   "repo": "rrfdth2-sys/WindStars",
@@ -217,16 +217,40 @@
       "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
       "path": "checks/cloud-c03-timing-20261226/timing.patch",
       "blob": "1ac774005a18e1bbef7ed0b1085cf31cf6adb04f"
+    },
+    "m-49-focus.patch": {
+      "ref": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+      "path": "checks/m02/local-m02-train-ux-20261224/49-input/49-focus.patch",
+      "blob": "d0f027a764b09adc440fdaec272bfbe263e9f64e"
+    },
+    "m-49-focus.json": {
+      "ref": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+      "path": "checks/m02/local-m02-train-ux-20261224/49-input/focus.json",
+      "blob": "80ff1cd162223cd763e4bc439bd5e80fe8853d02"
     }
   },
   "timing": "4930ce4f4e72a263efb2a665a0da37794b16519c",
   "control": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
   "jointProfile": "joint",
   "result": {
+    "sha256": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+    "src": "2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2",
+    "files": 845
+  },
+  "stage48Readme": "fb2ede8a3e3e05a9395ef84b8e0dc8aee08e3983",
+  "prev48": "96c0614be26c1059e3a7dc6fcfdaaeb438644b02",
+  "stage49": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+  "before49": {
     "files": 845,
     "sha256": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
     "src": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907"
   },
-  "stage48Readme": "fb2ede8a3e3e05a9395ef84b8e0dc8aee08e3983",
-  "prev48": "96c0614be26c1059e3a7dc6fcfdaaeb438644b02"
+  "focus": {
+    "parent": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+    "file": "src/cartography/m02-coach-service.local.ts",
+    "before": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+    "after": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+    "sha256": "17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd",
+    "insertions": 12
+  }
 }

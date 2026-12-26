@@ -76,7 +76,9 @@ for(const id of ['__p0Query56','__p0Dock55','__p0Guard53']) {
 const css=w.files.filter(f=>f.name.endsWith('.css')).map(f=>text(join(dest,f.name))).join('\n');
 assert(css.includes('.m02-coach-panel')&&js.includes('m02-coach-panel')&&js.includes('coach-actions'));
 assert(!css.includes('#m02-unified-yard-controls > '));
-if(audit)assert.equal(w.manifest.sha256,'4eaa38c48f4e9bf6215eb569a2e03e99ba4fa635cc853e725a2945f385fa1c13');
+if(audit)assert.deepEqual(w.manifest,json(join(here,'web-coach.json')).manifest);
+assert(proof.focus.roundTrip&&proof.focus.commit===pin.stage49&&proof.focus.after===pin.focus.after);
+assert(js.includes('.stopPropagation()')&&js.includes('.blur()'));
 const result={id:pin.id,verifiedExisting:audit,recipe:proof.manifest,mode,status:'PASS_BUILD',node:process.version,source:digest,manifest:w.manifest,receipt:w.receipt,staticIdentical:w.fixed.length,
   graph:graph.size,owners,entry,typecheck:true,scope:scope.cases.length,allowList:enabled,
   buildToolsUnmodified:true,originalR8:r.manifest,privateBundleOnly:true,canonicalBuilder:'tools/m02-unified-web.mjs',worldSourceIdentical:true,android:'NOT RUN',signing:'NOT RUN'};

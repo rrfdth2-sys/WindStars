@@ -1,6 +1,6 @@
 {
-  "id": "WindStars-R8-57",
-  "manifest": "9e86eebc7f382fa23335e0f2ea4bb67c9f632835d12bf6d8293d871b88578ad5",
+  "id": "WindStars-R8-57.1",
+  "manifest": "c168483b2b0ac7733885117bda3f25fcf459b9ca4cbc7efa6044ce7b0dd69a30",
   "clean": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
   "p55": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
   "p56": "e2c00ceac69c830fd62be677b3d0cf1142607853c5e944b057d6def15d356d53",
@@ -21,6 +21,19 @@
     "roundTrip": true,
     "orderedReplay": true
   },
+  "focus": {
+    "commit": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+    "parent": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+    "patch": "17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd",
+    "file": "src/cartography/m02-coach-service.local.ts",
+    "before": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+    "after": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+    "beforeTree": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+    "afterTree": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+    "src": "2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2",
+    "roundTrip": true,
+    "insertions": 12
+  },
   "versions": {
     "typescript": "5.9.3",
     "three": "0.180.0",
@@ -39,14 +52,14 @@
   "modes": {
     "coach": {
       "count": 845,
-      "sha256": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+      "sha256": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
       "changes": {
         "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71",
         "src/animation/motion.ts": "66bec64a1a9c4a33de28a62a3632eb5f8ac1e19dd01104c6845f4ab81dc9ebb2",
         "src/animation/sword.ts": "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58",
         "src/animation/tail.ts": "08c7005a4ce7f27b35c731bfa65f309599a6ce9b010014ef5c27e92505a74a78",
         "src/cartography/m02-cabin-camera.local.ts": "1de49a1713eca38abba3750f8a4300eeb0130defbfd2d0a4bda06cd35cc587e3",
-        "src/cartography/m02-coach-service.local.ts": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+        "src/cartography/m02-coach-service.local.ts": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
         "src/cartography/m02-docked-passenger.local.ts": "2e9df01ab52d5f8d1c08244d59693b94ffb6ee0d723e012b07647c168e6c8492",
         "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
         "src/cartography/m02-unified-yard.local.ts": "f5547adf50d720ed72d8870e242af345ba41e20408abdf93d4b6f14b38da15dc",

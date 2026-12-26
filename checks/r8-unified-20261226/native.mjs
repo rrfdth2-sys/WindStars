@@ -19,7 +19,7 @@ const change=(a,b)=>{drive=sub(drive,a,b)};
 edit("['survey','ride','brake','spawn','mine']","['survey','ride','brake','spawn','mine','dash','fault']");
 edit("const survey=lane==='survey'||lane==='spawn';","const survey=['survey','spawn','dash','fault'].includes(lane);");
 edit('if(lane!=="survey"&&lane!=="spawn")','if(!["survey","spawn","dash","fault"].includes(lane))');
-edit('R8 P0-55 + M02-48,','R8-57 P0-56 + M02-48 + C03 joint,');
+edit('R8 P0-55 + M02-48,','R8-57.1 P0-56 + M02-48 + C03 joint + M02-49,');
 edit("  report.bootstrap={empty:!initial,", "  report.bootstrap={forgeCount:begin.total,guarded56:!!canvas.__p0Query56,empty:!initial,");
 edit("  let observe=()=>{};","  let observe=()=>{};assert(report.bootstrap.guarded56&&g.owned===7784);");
 change('  const mark=(label,extra={})=>note(label,{position:pos(),grounded:phys.grounded,...extra,p0:p0()});',[

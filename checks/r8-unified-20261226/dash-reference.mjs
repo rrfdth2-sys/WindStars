@@ -17,7 +17,7 @@ assert.equal(target.state,'PASS_DASH');assert.equal(target.source,pin.result.sha
 let code=text(join(test,'yard.mjs'));const host=text(join(test,'host.ts'));
 assert.equal(sha(code+host),target.test);
 assert.equal(sha(host),'ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef');
-assert.equal(sha(code),'36b2793ee47540d08db55e714d3a1d7b8a0d3e2d973ccbb8cd8b5520e92fe11f');
+assert.equal(sha(code),'c35ac34ae78afc4d7f8baca68d7112dfec85be52e2fe4ee302eae92589a7d64f');
 mkdirSync(out);const root=join(out,'reference');mkdirSync(root);
 for(const k of Object.keys(before.files)){
   const f=join(root,k);mkdirSync(dirname(f),{recursive:true});copyFileSync(join(old,k),f);
@@ -34,7 +34,7 @@ const block=(a,b,replacement)=>{
 };
 change(target.inputs.manifest,pin.reference.web);
 change(target.source,before.sha256);
-change("R8-57 P0-56 + M02-48 + C03 joint,","Original R8 / empty meadow / intentional Q,");
+change("R8-57.1 P0-56 + M02-48 + C03 joint + M02-49,","Original R8 / empty meadow / intentional Q,");
 change("  ..."+JSON.stringify(runtime('coach'))+",","  PRIVATE_FORGE_COLD_COHORT: '1',");
 change("    coachLook:()=>io.read().yaw,\n",'');
 block('  (await mod("world/sealed-cells"))','  const w=phys.world,stepWorld=w.step;',[

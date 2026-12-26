@@ -22,7 +22,7 @@ assert.equal(bytes['u-touch-layout.patch'],bytes['o-9.patch']);
 assert.equal(owner.coach.layout,touch.adapted);
 assert.deepEqual(pin.versions,m.versions);assert.deepEqual(pin.recovery,m.assets);
 assert.deepEqual(flags(),{...touch.allowList,VITE_WS_PRIVATE_P0_FORGE_56:'1'});
-assert.equal(receipt.host.sha256,pin.result.sha256);
+assert.equal(receipt.host.sha256,pin.before49.sha256);
 recovery(rec);
 const baseline=source(p0);
 assert.equal(baseline.count,pin.privateSourceCount);assert.equal(baseline.sha256,pin.privateSource);
@@ -108,7 +108,7 @@ assert.deepEqual(delta(coach,joint),delta(common,baseline));
 assert.equal(joint.sha256,owner.lanes.joint.full);
 const ctl=join(control,pin.inputs['o-control.mjs'].path);
 const result=JSON.parse(execFileSync(process.execPath,[ctl,'apply',pin.jointProfile,base,dest],{env,encoding:'utf8'}));
-assert.equal(result.src,pin.result.src);
+assert.equal(result.src,pin.before49.src);
 assert(result.orderedReplay&&result.roundTrip&&result.changed===9);
 for(const k of Object.keys(joint.files)){
   if(k.startsWith('src/')||k==='vite.m02-world.config.ts')continue;
@@ -120,7 +120,37 @@ for(const name of readdirSync(join(p0,'node_modules')).filter(k=>!k.startsWith('
   const dep=realpathSync(join(p0,'node_modules',name));
   if(lstatSync(dep).isDirectory())symlinkSync(dep,join(target,name),'junction');
 }
-const final=source(dest);
+// M02-49 adds event handling to the post-overlay coach panel only. Verify
+// the exact output in both directions before passing it to the builder.
+const before=source(dest),f=pin.focus,check=JSON.parse(bytes['m-49-focus.json']);
+assert.equal(before.sha256,pin.before49.sha256);assert.equal(before.count,pin.before49.files);
+assert.equal(pin.stage48,f.parent);assert.equal(service,f.file);
+assert.equal(before.files[service],touch.modes.coach.changes[service]);
+assert.equal(before.files[service],f.before);assert.equal(f.before,check.before);assert.equal(check.after,f.after);
+assert.equal(before.files[main],check.main);
+for(const [k,v] of Object.entries(check.pinned))assert.equal(before.files['src/'+k],v);
+const srcDigest=tree=>{
+  const rows=Object.entries(tree.files).filter(([k])=>k.startsWith('src/')).map(([k,h])=>[k.slice(4),h]);
+  assert.equal(rows.length,285);return sha(JSON.stringify(rows));
+};
+assert.equal(srcDigest(before),pin.before49.src);
+edits['49-focus.patch']=bytes['m-49-focus.patch'];
+const patch=edits['49-focus.patch'];
+assert.equal(sha(patch),f.sha256);
+assert.equal(patch.split('\n').filter(s=>s.startsWith('+')&&!s.startsWith('+++')).length,f.insertions);
+assert.equal(patch.split('\n').filter(s=>s.startsWith('-')&&!s.startsWith('---')).length,0);
+assert.equal(patch.split('diff --git ').length,2);
+assert(patch.startsWith('diff --git a/'+service+' b/'+service+'\n'));
+apply(dest,'49-focus.patch');
+const post=source(dest);
+assert.deepEqual(delta(before,post),{[service]:f.after});
+assert.equal(srcDigest(post),pin.result.src);
+apply(dest,'49-focus.patch',true);
+assert.deepEqual(source(dest),before);
+apply(dest,'49-focus.patch');
+const final=source(dest);assert.deepEqual(final,post);
+const focus={commit:pin.stage49,parent:f.parent,patch:f.sha256,file:service,before:f.before,after:f.after,
+  beforeTree:before.sha256,afterTree:final.sha256,src:srcDigest(final),roundTrip:true,insertions:f.insertions};
 assert.equal(final.sha256,pin.result.sha256);assert.equal(final.count,pin.result.files);
 assert.deepEqual(source(p0),baseline);
 const changes=delta(baseline,final);
@@ -135,7 +165,7 @@ for(const k of ['src/core/u01-v2-copy.ts','src/core/save.ts','src/physics.ts','s
   assert.equal(final.files[k],baseline.files[k],k);
 }
 assert(coachText.includes('class="coach-actions"')&&coachText.includes('ui.className="m02-coach-panel"'));
-assert.equal(final.files[service],touch.modes.coach.changes[service]);
+assert.equal(final.files[service],f.after);
 const rules=read(dest,'src/style.css').split('\n').filter(s=>s.includes('#m02-unified-yard-controls'));
 assert.equal(rules.length,22);assert(rules.every(s=>s.includes('.m02-coach-panel')));
 for(const k of Object.keys(changes)){
@@ -143,7 +173,7 @@ for(const k of Object.keys(changes)){
   for(const token of ['yardCoachStart','WS_PRIVATE_M02_COACH','127.0.0.1:4747','windstars.m02-coach47.','WS_PRIVATE_R20_'])assert(!data.includes(token),k+' '+token);
 }
 const summary={id:pin.id,manifest:sha(text(join(here,'pinned.json'))),clean:p.source,p55:common.sha256,p56:baseline.sha256,
- coach48:coach.sha256,queryPaths,joint:joint.sha256,control:result,versions:pin.versions,panel:touch.panel,
+ coach48:coach.sha256,queryPaths,joint:joint.sha256,control:result,focus,versions:pin.versions,panel:touch.panel,
  guardedSelectors:rules.length,oneInputOwner:true,unchangedPrivateInput:true,unchangedWorldBootstrap:true,
  modes:{coach:{count:final.count,sha256:final.sha256,changes}}};
 save(join(out,'source.json'),summary);
