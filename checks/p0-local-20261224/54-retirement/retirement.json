@@ -1,0 +1,3376 @@
+{
+  "scope": "P0-54 isolated P0-53 source. Injected host actors, actual Forge installation, Rapier and RailCart. No route grant or full game FPS.",
+  "version": "0.17.3",
+  "sources": {
+    "src/world/p0-owner53.ts": "0224480ad8dfcb4eb5b8218f1f509b93313b42f4f46ed26dcd4fdee31e60942e",
+    "studio/forge/p0-playable-guarded.ts": "137fd7ce41d027ea7200b0f2d6592b1591b7f54252b4e32a4a4cdff3b41421d5",
+    "src/world/solver-regions.ts": "d2b83f645f12246c8def28b962c87adb41dfb512b7497b6eec2357a194296788",
+    "src/cartography/m02-forge-co-install-recovery.local.ts": "42e008a34ab0661e514310e33c4ab48b4734c495a1bd62a43893ac8704bfd4a2",
+    "studio/forge/p0-playable-forge.ts": "fb9a7ac497dd8b62e48dcc29743231fe9385aa01d90443ea8fae79e6a761d339",
+    "studio/forge/m02-underground-batch.ts": "6864c39813fd1b9295ce1601e11d286a920ec8d66859586f46d6fff6ebc6359a",
+    "src/cartography/rail-line.ts": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+    "src/cartography/rail-fixed-track.ts": "869da0038e74900a03f7063fa4ba4fba22f2fc269da37c56e3c233525ac644e9",
+    "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+    "studio/forge/p0-playable-civil.ts": "853036d90effc6756a1d47cc60f0e2dea76f149e90ef663de368f755689f3f7d",
+    "studio/forge/p0-playable-registry.ts": "5eee83179ee492188447ae8b1e36108896645f02a12fdda3f8cdcf320b234df5",
+    "src/world/sealed-cells.ts": "0caa9e4c27ed39f9205cbf9a81a80a7d42c3c40c23f6eecb5789006f2b47f24d",
+    "src/world/p0-bend-window.ts": "57641058edf27e81c33519eecfc63c4ad920be506a23331a2664b0810b19dd8d",
+    "src/world/dock-sweep.ts": "087ba0ea63ff3e3a7950f94b9c81e94c9d2b68d7518d5de0fa997852c1c4ee80",
+    "src/world/local-index.ts": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8"
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 3,
+          "active": 744,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "first stop",
+          "step": 209,
+          "active": 814,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 756.5",
+          "step": 210,
+          "active": 975,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "second stop",
+          "step": 390,
+          "active": 1018,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 391,
+          "active": 1018,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "return with foreign obstacle",
+          "step": 439,
+          "active": 1018,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "both end approaches",
+          "step": 440,
+          "active": 4089,
+          "retired": 0,
+          "halos": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "depart",
+          "step": 560,
+          "active": 4089,
+          "retired": 0,
+          "halos": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "grace",
+          "step": 648,
+          "active": 4089,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "away",
+          "step": 763,
+          "active": 4089,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "controller",
+          "step": 803,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "walk departure",
+          "step": 918,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "revisit B",
+          "step": 919,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "leave B",
+          "step": 1034,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 1035,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "revisit A",
+          "step": 1241,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "leave A",
+          "step": 1356,
+          "active": 4296,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        },
+        {
+          "s": 756.5,
+          "mark": 759,
+          "order": "emergency",
+          "obstacle": false,
+          "peak": 2.0004310786362476,
+          "passed": false,
+          "stats": {
+            "wheel": 1404,
+            "sweep": 1620,
+            "overlap": 1620,
+            "failures": []
+          },
+          "final": [
+            180,
+            759.3790746240135,
+            0,
+            "EMERGENCY",
+            null
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 51,
+          "order": "brake",
+          "obstacle": true,
+          "peak": 0.5132993733011055,
+          "passed": false,
+          "stats": {
+            "wheel": 348,
+            "sweep": 279,
+            "overlap": 278,
+            "failures": [
+              [
+                47.22579174377938,
+                48.47579174377938,
+                "sweep"
+              ]
+            ]
+          },
+          "final": [
+            48,
+            47.22579174377938,
+            0,
+            "OBSTACLE",
+            "sweep"
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        }
+      ],
+      "activationReads": 1356,
+      "fullFallbackReads": 0,
+      "bufferRays": [
+        3.4000000953674316,
+        3.3979129791259766
+      ],
+      "endCoverage": [
+        898,
+        893
+      ],
+      "walk": {
+        "grounded": 40,
+        "steps": 40,
+        "travel": 1.7115455184735686,
+        "dy": -0.03238760575186461
+      },
+      "dock": {
+        "initial": 280,
+        "reused": 379680,
+        "revoked": 0,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 280
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 38,
+        "checks": 1357,
+        "covered": 1319,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 4296,
+        "pinned": 2,
+        "live": 123,
+        "steps": 1356,
+        "queries": 16260,
+        "controllers": 40,
+        "changes": 121,
+        "updates": 15,
+        "fallback": "",
+        "last": "guarded-approach",
+        "scans": 2994,
+        "nearby": 0,
+        "predicted": 2,
+        "fullIndexes": 36,
+        "retirement": false,
+        "retiredCells": 0,
+        "retiredHandles": 0,
+        "retireBatches": 0,
+        "wokenHandles": 4294,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 1356,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 1356,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 1356,
+        "deferred": 1341,
+        "stepBuilds": 15,
+        "explicit": 20,
+        "demand": 1,
+        "reads": 16147,
+        "maxChanges": 1,
+        "maxCells": 1,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 15,
+          "castRay": 1
+        },
+        "age": 13
+      }
+    },
+    {
+      "mode": "retire",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 3,
+          "active": 744,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "first stop",
+          "step": 209,
+          "active": 814,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 756.5",
+          "step": 210,
+          "active": 975,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "second stop",
+          "step": 390,
+          "active": 206,
+          "retired": 812,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 391,
+          "active": 948,
+          "retired": 812,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "return with foreign obstacle",
+          "step": 439,
+          "active": 971,
+          "retired": 812,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "both end approaches",
+          "step": 440,
+          "active": 4042,
+          "retired": 812,
+          "halos": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "depart",
+          "step": 560,
+          "active": 3838,
+          "retired": 1016,
+          "halos": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "grace",
+          "step": 648,
+          "active": 3838,
+          "retired": 1016,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "away",
+          "step": 763,
+          "active": 2,
+          "retired": 4852,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "controller",
+          "step": 803,
+          "active": 209,
+          "retired": 4852,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "walk departure",
+          "step": 918,
+          "active": 2,
+          "retired": 5059,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "revisit B",
+          "step": 919,
+          "active": 163,
+          "retired": 5059,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "leave B",
+          "step": 1034,
+          "active": 2,
+          "retired": 5220,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 1035,
+          "active": 744,
+          "retired": 5220,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "revisit A",
+          "step": 1241,
+          "active": 814,
+          "retired": 5220,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "leave A",
+          "step": 1356,
+          "active": 2,
+          "retired": 6032,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        },
+        {
+          "s": 756.5,
+          "mark": 759,
+          "order": "emergency",
+          "obstacle": false,
+          "peak": 2.0004310786362476,
+          "passed": false,
+          "stats": {
+            "wheel": 1404,
+            "sweep": 1620,
+            "overlap": 1620,
+            "failures": []
+          },
+          "final": [
+            180,
+            759.3790746240135,
+            0,
+            "EMERGENCY",
+            null
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 51,
+          "order": "brake",
+          "obstacle": true,
+          "peak": 0.5132993733011055,
+          "passed": false,
+          "stats": {
+            "wheel": 348,
+            "sweep": 279,
+            "overlap": 278,
+            "failures": [
+              [
+                47.22579174377938,
+                48.47579174377938,
+                "sweep"
+              ]
+            ]
+          },
+          "final": [
+            48,
+            47.22579174377938,
+            0,
+            "OBSTACLE",
+            "sweep"
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        }
+      ],
+      "activationReads": 1356,
+      "fullFallbackReads": 0,
+      "bufferRays": [
+        3.4000000953674316,
+        3.3979129791259766
+      ],
+      "endCoverage": [
+        898,
+        893
+      ],
+      "walk": {
+        "grounded": 40,
+        "steps": 40,
+        "travel": 1.7115455184735686,
+        "dy": -0.03238760575186461
+      },
+      "dock": {
+        "initial": 280,
+        "reused": 379680,
+        "revoked": 0,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 280
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 44,
+        "checks": 1357,
+        "covered": 1313,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 1356,
+        "queries": 16260,
+        "controllers": 40,
+        "changes": 394,
+        "updates": 23,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 2994,
+        "nearby": 0,
+        "predicted": 2,
+        "fullIndexes": 40,
+        "retirement": true,
+        "retiredCells": 197,
+        "retiredHandles": 6032,
+        "retireBatches": 6,
+        "wokenHandles": 6032,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 1356,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 1356,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 1356,
+        "deferred": 1345,
+        "stepBuilds": 11,
+        "explicit": 28,
+        "demand": 1,
+        "reads": 16207,
+        "maxChanges": 1,
+        "maxCells": 1,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 11,
+          "castRay": 1
+        },
+        "age": 42
+      }
+    },
+    {
+      "mode": "queries",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query castRay",
+          "step": 2,
+          "active": 35,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed castRay",
+          "step": 137,
+          "active": 35,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold castRay",
+          "step": 187,
+          "active": 2,
+          "retired": 33,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query castRayAndGetNormal",
+          "step": 187,
+          "active": 35,
+          "retired": 33,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed castRayAndGetNormal",
+          "step": 322,
+          "active": 35,
+          "retired": 33,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold castRayAndGetNormal",
+          "step": 372,
+          "active": 2,
+          "retired": 66,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query cached world cast",
+          "step": 372,
+          "active": 35,
+          "retired": 66,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed cached world cast",
+          "step": 507,
+          "active": 35,
+          "retired": 66,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold cached world cast",
+          "step": 557,
+          "active": 2,
+          "retired": 99,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query direct pipeline",
+          "step": 557,
+          "active": 35,
+          "retired": 99,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed direct pipeline",
+          "step": 692,
+          "active": 35,
+          "retired": 99,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold direct pipeline",
+          "step": 742,
+          "active": 2,
+          "retired": 132,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query intersectionsWithRay",
+          "step": 742,
+          "active": 35,
+          "retired": 132,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed intersectionsWithRay",
+          "step": 877,
+          "active": 35,
+          "retired": 132,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold intersectionsWithRay",
+          "step": 927,
+          "active": 2,
+          "retired": 165,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query castShape",
+          "step": 927,
+          "active": 35,
+          "retired": 165,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed castShape",
+          "step": 1062,
+          "active": 35,
+          "retired": 165,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold castShape",
+          "step": 1112,
+          "active": 2,
+          "retired": 198,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query intersectionWithShape",
+          "step": 1112,
+          "active": 50,
+          "retired": 198,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed intersectionWithShape",
+          "step": 1247,
+          "active": 50,
+          "retired": 198,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold intersectionWithShape",
+          "step": 1297,
+          "active": 2,
+          "retired": 246,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query intersectionsWithShape",
+          "step": 1297,
+          "active": 50,
+          "retired": 246,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed intersectionsWithShape",
+          "step": 1432,
+          "active": 50,
+          "retired": 246,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold intersectionsWithShape",
+          "step": 1482,
+          "active": 2,
+          "retired": 294,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query intersectionsWithPoint",
+          "step": 1482,
+          "active": 50,
+          "retired": 294,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed intersectionsWithPoint",
+          "step": 1617,
+          "active": 50,
+          "retired": 294,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold intersectionsWithPoint",
+          "step": 1667,
+          "active": 2,
+          "retired": 342,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query collidersWithAabbIntersectingAabb",
+          "step": 1667,
+          "active": 101,
+          "retired": 342,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed collidersWithAabbIntersectingAabb",
+          "step": 1802,
+          "active": 101,
+          "retired": 342,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold collidersWithAabbIntersectingAabb",
+          "step": 1852,
+          "active": 2,
+          "retired": 441,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query early out",
+          "step": 1852,
+          "active": 101,
+          "retired": 441,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed early out",
+          "step": 1987,
+          "active": 101,
+          "retired": 441,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold early out",
+          "step": 2037,
+          "active": 2,
+          "retired": 540,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query equal TOI",
+          "step": 2037,
+          "active": 58,
+          "retired": 540,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed equal TOI",
+          "step": 2172,
+          "active": 58,
+          "retired": 540,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold equal TOI",
+          "step": 2222,
+          "active": 2,
+          "retired": 596,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query exclude first twin",
+          "step": 2222,
+          "active": 58,
+          "retired": 596,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed exclude first twin",
+          "step": 2357,
+          "active": 58,
+          "retired": 596,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold exclude first twin",
+          "step": 2407,
+          "active": 2,
+          "retired": 652,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query exclude second twin",
+          "step": 2407,
+          "active": 58,
+          "retired": 652,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed exclude second twin",
+          "step": 2542,
+          "active": 58,
+          "retired": 652,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold exclude second twin",
+          "step": 2592,
+          "active": 2,
+          "retired": 708,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query predicate excludes twins",
+          "step": 2592,
+          "active": 58,
+          "retired": 708,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed predicate excludes twins",
+          "step": 2727,
+          "active": 58,
+          "retired": 708,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold predicate excludes twins",
+          "step": 2777,
+          "active": 2,
+          "retired": 764,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query empty filtered ray",
+          "step": 2777,
+          "active": 35,
+          "retired": 764,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed empty filtered ray",
+          "step": 2912,
+          "active": 35,
+          "retired": 764,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold empty filtered ray",
+          "step": 2962,
+          "active": 2,
+          "retired": 797,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "query world.getCollider",
+          "step": 2962,
+          "active": 26,
+          "retired": 797,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "renewed world.getCollider",
+          "step": 3097,
+          "active": 26,
+          "retired": 797,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "cold world.getCollider",
+          "step": 3147,
+          "active": 2,
+          "retired": 821,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite whole area",
+          "step": 3147,
+          "active": 7784,
+          "retired": 821,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite release",
+          "step": 3347,
+          "active": 2,
+          "retired": 8603,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local again",
+          "step": 3348,
+          "active": 744,
+          "retired": 8603,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local release",
+          "step": 3463,
+          "active": 2,
+          "retired": 9345,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 3463,
+      "fullFallbackReads": 0,
+      "parity": {
+        "passes": 34,
+        "summary": [
+          [
+            "castRay",
+            35,
+            "25813c0c27462ff1"
+          ],
+          [
+            "castRayAndGetNormal",
+            35,
+            "4936bbcd32b8ff27"
+          ],
+          [
+            "cached world cast",
+            35,
+            "4936bbcd32b8ff27"
+          ],
+          [
+            "direct pipeline",
+            35,
+            "4936bbcd32b8ff27"
+          ],
+          [
+            "intersectionsWithRay",
+            35,
+            "c27eeaaab71246d6"
+          ],
+          [
+            "castShape",
+            35,
+            "900d151e75f6c5dc"
+          ],
+          [
+            "intersectionWithShape",
+            50,
+            "1dde21d9dfbe48a3"
+          ],
+          [
+            "intersectionsWithShape",
+            50,
+            "88635d874a2353de"
+          ],
+          [
+            "intersectionsWithPoint",
+            50,
+            "4bc0a4afe8b9309d"
+          ],
+          [
+            "collidersWithAabbIntersectingAabb",
+            101,
+            "142224b7f18dd402"
+          ],
+          [
+            "early out",
+            101,
+            "971bbaef65158fa8"
+          ],
+          [
+            "equal TOI",
+            58,
+            "a129ae6bc108ee64"
+          ],
+          [
+            "exclude first twin",
+            58,
+            "c69ac28239aae8bc"
+          ],
+          [
+            "exclude second twin",
+            58,
+            "a129ae6bc108ee64"
+          ],
+          [
+            "predicate excludes twins",
+            58,
+            "268a3f92158b9c54"
+          ],
+          [
+            "empty filtered ray",
+            35,
+            "74234e98afe7498f"
+          ],
+          [
+            "world.getCollider",
+            26,
+            "a61b2b1a2ff6e5dd"
+          ]
+        ],
+        "tie": [
+          7784,
+          0.800000011920929,
+          [
+            0,
+            1,
+            0
+          ],
+          2,
+          4
+        ],
+        "rail": [
+          1414,
+          1.0440077781677246,
+          [
+            -0.011532463133335114,
+            0.9999335408210754,
+            -0.00004213412103126757
+          ],
+          2,
+          70
+        ]
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 3,
+        "checks": 3464,
+        "covered": 3461,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 3463,
+        "queries": 33,
+        "controllers": 0,
+        "changes": 1216,
+        "updates": 19,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 6930,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 75,
+        "retirement": true,
+        "retiredCells": 608,
+        "retiredHandles": 9345,
+        "retireBatches": 19,
+        "wokenHandles": 9345,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 3463,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 3463,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 3463,
+        "deferred": 3413,
+        "stepBuilds": 50,
+        "explicit": 24,
+        "demand": 5,
+        "reads": 16,
+        "maxChanges": 0,
+        "maxCells": 0,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 50,
+          "intersectionsWithRay": 1,
+          "intersectionsWithShape": 1,
+          "intersectionsWithPoint": 1,
+          "collidersWithAabbIntersectingAabb": 2
+        },
+        "age": 56
+      }
+    },
+    {
+      "mode": "motion",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "equal-count exchange",
+          "step": 106,
+          "active": 3,
+          "retired": 1,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "singles released",
+          "step": 221,
+          "active": 2,
+          "retired": 2,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "future next position",
+          "step": 222,
+          "active": 160,
+          "retired": 2,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "future released",
+          "step": 337,
+          "active": 2,
+          "retired": 160,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "braking envelope",
+          "step": 338,
+          "active": 285,
+          "retired": 160,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "speed shrank",
+          "step": 453,
+          "active": 2,
+          "retired": 443,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "vertical hysteresis 160",
+          "step": 614,
+          "active": 19,
+          "retired": 443,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "outside exit margin",
+          "step": 818,
+          "active": 2,
+          "retired": 460,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "yard passenger",
+          "step": 938,
+          "active": 303,
+          "retired": 460,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "passenger departed",
+          "step": 1053,
+          "active": 2,
+          "retired": 761,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "yard mine",
+          "step": 1173,
+          "active": 303,
+          "retired": 761,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "mine departed",
+          "step": 1288,
+          "active": 2,
+          "retired": 1062,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "support query aged out",
+          "step": 1403,
+          "active": 2,
+          "retired": 1095,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "independent load settled",
+          "step": 1583,
+          "active": 207,
+          "retired": 1097,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "load departed",
+          "step": 1698,
+          "active": 2,
+          "retired": 1302,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "120 Hz expiry",
+          "step": 1918,
+          "active": 2,
+          "retired": 1303,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 1918,
+      "fullFallbackReads": 0,
+      "holdSteps": 104,
+      "support": {
+        "steps": 180,
+        "ground": -15.294208273525033,
+        "aboveGround": 0.3358542772481776,
+        "verticalSpeed": -0.008719155564904213
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 25,
+        "checks": 1919,
+        "covered": 1894,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 1918,
+        "queries": 1,
+        "controllers": 0,
+        "changes": 304,
+        "updates": 16,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 3840,
+        "nearby": 13,
+        "predicted": 0,
+        "fullIndexes": 43,
+        "retirement": true,
+        "retiredCells": 152,
+        "retiredHandles": 1303,
+        "retireBatches": 11,
+        "wokenHandles": 1303,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 1918,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 1918,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 1918,
+        "deferred": 1892,
+        "stepBuilds": 26,
+        "explicit": 16,
+        "demand": 0,
+        "reads": 0,
+        "maxChanges": 1,
+        "maxCells": 1,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 23,
+          "edit": 3
+        },
+        "age": 40
+      }
+    },
+    {
+      "mode": "lift",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 174,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "lift 0",
+          "step": 127,
+          "active": 174,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "lift 60",
+          "step": 252,
+          "active": 174,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "lift 0",
+          "step": 377,
+          "active": 174,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "second actor",
+          "step": 497,
+          "active": 335,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "only shaft",
+          "step": 617,
+          "active": 174,
+          "retired": 161,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 617,
+      "fullFallbackReads": 0,
+      "shaft": {
+        "stroke": 60,
+        "protectedRailPieces": 3
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 3,
+        "checks": 618,
+        "covered": 615,
+        "selected": 157,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 174,
+        "pinned": 2,
+        "live": 18,
+        "steps": 617,
+        "queries": 0,
+        "controllers": 0,
+        "changes": 56,
+        "updates": 1,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 1238,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 14,
+        "retirement": true,
+        "retiredCells": 28,
+        "retiredHandles": 161,
+        "retireBatches": 1,
+        "wokenHandles": 161,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 6,
+        "activated": 1,
+        "invalidated": 1,
+        "steps": 617,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 1,
+        "restored": 617,
+        "scans": 12,
+        "visits": 56,
+        "remaining": 0,
+        "unvisited": 4
+      },
+      "index": {
+        "steps": 617,
+        "deferred": 605,
+        "stepBuilds": 12,
+        "explicit": 1,
+        "demand": 0,
+        "reads": 0,
+        "maxChanges": 0,
+        "maxCells": 0,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 10,
+          "edit": 2
+        },
+        "age": 0
+      }
+    },
+    {
+      "mode": "visit53",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "far departure",
+          "step": 292,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            true
+          ]
+        },
+        {
+          "label": "home departure",
+          "step": 582,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            true
+          ]
+        },
+        {
+          "label": "quiet start",
+          "step": 582,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            true
+          ]
+        },
+        {
+          "label": "quiet end",
+          "step": 1182,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            true
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 1182,
+      "fullFallbackReads": 0,
+      "audit": {
+        "sweeps": 340,
+        "examined": 2646560,
+        "required": 99942,
+        "missing": 0
+      },
+      "quiet": {
+        "steps": 600,
+        "active": 7784,
+        "builds": 600,
+        "deferred": 0,
+        "solverBypass": 600
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 168,
+        "checks": 170,
+        "covered": 2,
+        "selected": 2164,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          true
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 7784,
+        "pinned": 2,
+        "live": 527,
+        "steps": 1182,
+        "queries": 0,
+        "controllers": 0,
+        "changes": 525,
+        "updates": 166,
+        "fallback": "",
+        "last": "guarded-approach",
+        "scans": 620,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 1181,
+        "retirement": false,
+        "retiredCells": 0,
+        "retiredHandles": 0,
+        "retireBatches": 0,
+        "wokenHandles": 7782,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 1182,
+        "bypass": 1014,
+        "masked": 0,
+        "peak": 0,
+        "restored": 168,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 1182,
+        "deferred": 168,
+        "stepBuilds": 1014,
+        "explicit": 166,
+        "demand": 0,
+        "reads": 0,
+        "maxChanges": 0,
+        "maxCells": 0,
+        "maxAge": 2,
+        "interior": 0,
+        "why": {},
+        "age": 0
+      }
+    },
+    {
+      "mode": "visit54",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "far departure",
+          "step": 292,
+          "active": 2,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "home departure",
+          "step": 582,
+          "active": 2,
+          "retired": 15564,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "quiet start",
+          "step": 582,
+          "active": 2,
+          "retired": 15564,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "quiet end",
+          "step": 1182,
+          "active": 2,
+          "retired": 15564,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 1182,
+      "fullFallbackReads": 0,
+      "audit": {
+        "sweeps": 340,
+        "examined": 2646560,
+        "required": 99942,
+        "missing": 0
+      },
+      "quiet": {
+        "steps": 600,
+        "active": 2,
+        "builds": 10,
+        "deferred": 590,
+        "solverBypass": 0
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 343,
+        "checks": 1183,
+        "covered": 840,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 1182,
+        "queries": 0,
+        "controllers": 0,
+        "changes": 2100,
+        "updates": 329,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 2646,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 344,
+        "retirement": true,
+        "retiredCells": 1050,
+        "retiredHandles": 15564,
+        "retireBatches": 24,
+        "wokenHandles": 15564,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 1182,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 1182,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 1182,
+        "deferred": 1168,
+        "stepBuilds": 14,
+        "explicit": 329,
+        "demand": 0,
+        "reads": 0,
+        "maxChanges": 0,
+        "maxCells": 0,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 14
+        },
+        "age": 5
+      }
+    },
+    {
+      "mode": "native",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite whole area",
+          "step": 2,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite release",
+          "step": 202,
+          "active": 2,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local again",
+          "step": 203,
+          "active": 744,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local release",
+          "step": 318,
+          "active": 2,
+          "retired": 8524,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 318,
+      "fullFallbackReads": 0,
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 3,
+        "checks": 319,
+        "covered": 316,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 318,
+        "queries": 1,
+        "controllers": 0,
+        "changes": 1092,
+        "updates": 2,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 1276,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 321,
+        "retirement": true,
+        "retiredCells": 546,
+        "retiredHandles": 8524,
+        "retireBatches": 2,
+        "wokenHandles": 8524,
+        "buffers": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "mode": "coarse",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite whole area",
+          "step": 2,
+          "active": 7784,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "finite release",
+          "step": 202,
+          "active": 2,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local again",
+          "step": 203,
+          "active": 1427,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "local release",
+          "step": 318,
+          "active": 2,
+          "retired": 9207,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [],
+      "activationReads": 318,
+      "fullFallbackReads": 0,
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 3,
+        "checks": 319,
+        "covered": 316,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 249,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 318,
+        "queries": 1,
+        "controllers": 0,
+        "changes": 518,
+        "updates": 2,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 640,
+        "nearby": 0,
+        "predicted": 0,
+        "fullIndexes": 7,
+        "retirement": true,
+        "retiredCells": 259,
+        "retiredHandles": 9207,
+        "retireBatches": 2,
+        "wokenHandles": 9207,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 318,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 318,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 318,
+        "deferred": 314,
+        "stepBuilds": 4,
+        "explicit": 2,
+        "demand": 0,
+        "reads": 0,
+        "maxChanges": 0,
+        "maxCells": 0,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 4
+        },
+        "age": 56
+      }
+    },
+    {
+      "mode": "route",
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "step": 0,
+          "active": 2,
+          "retired": 0,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 10",
+          "step": 3,
+          "active": 1297,
+          "retired": 0,
+          "halos": [
+            true,
+            false
+          ]
+        },
+        {
+          "label": "out east-ridge-underpass",
+          "step": 1316,
+          "active": 705,
+          "retired": 1295,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out range-south",
+          "step": 2786,
+          "active": 240,
+          "retired": 1975,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out range-north",
+          "step": 4576,
+          "active": 313,
+          "retired": 2250,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out north-bend-east",
+          "step": 6498,
+          "active": 256,
+          "retired": 2616,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out north-bend-west",
+          "step": 8697,
+          "active": 260,
+          "retired": 2985,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out west-trunk-south",
+          "step": 10590,
+          "active": 255,
+          "retired": 3302,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out west-trunk-north",
+          "step": 12640,
+          "active": 266,
+          "retired": 3616,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out northwest-arc-south",
+          "step": 14600,
+          "active": 301,
+          "retired": 3955,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "out northwest-arc-north",
+          "step": 17053,
+          "active": 238,
+          "retired": 4417,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "far brake",
+          "step": 19868,
+          "active": 2256,
+          "retired": 5528,
+          "halos": [
+            false,
+            true
+          ]
+        },
+        {
+          "label": "far departure",
+          "step": 19983,
+          "active": 2,
+          "retired": 7782,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back northwest-arc-north",
+          "step": 21894,
+          "active": 295,
+          "retired": 10830,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back northwest-arc-south",
+          "step": 23582,
+          "active": 336,
+          "retired": 11237,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back west-trunk-north",
+          "step": 24931,
+          "active": 302,
+          "retired": 11595,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back west-trunk-south",
+          "step": 26342,
+          "active": 290,
+          "retired": 11954,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back north-bend-west",
+          "step": 27646,
+          "active": 303,
+          "retired": 12250,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back north-bend-east",
+          "step": 29159,
+          "active": 325,
+          "retired": 12606,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back range-north",
+          "step": 30481,
+          "active": 353,
+          "retired": 12948,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back range-south",
+          "step": 31714,
+          "active": 246,
+          "retired": 13299,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "back east-ridge-underpass",
+          "step": 32725,
+          "active": 491,
+          "retired": 13496,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "near return",
+          "step": 33565,
+          "active": 1777,
+          "retired": 13789,
+          "halos": [
+            true,
+            false
+          ]
+        },
+        {
+          "label": "near departure",
+          "step": 33680,
+          "active": 2,
+          "retired": 15564,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "both end approaches",
+          "step": 33681,
+          "active": 3736,
+          "retired": 15564,
+          "halos": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "both ends released",
+          "step": 33916,
+          "active": 2,
+          "retired": 19298,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 33917,
+          "active": 744,
+          "retired": 19298,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "rewarmed stop",
+          "step": 34238,
+          "active": 2,
+          "retired": 20110,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approach 47.064978",
+          "step": 34239,
+          "active": 744,
+          "retired": 20110,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "obstacle after return",
+          "step": 34402,
+          "active": 2,
+          "retired": 20875,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "age out the character placement ray",
+          "step": 34517,
+          "active": 2,
+          "retired": 20908,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "direct controller cold start",
+          "step": 34517,
+          "active": 166,
+          "retired": 20908,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "controller",
+          "step": 34557,
+          "active": 209,
+          "retired": 20908,
+          "halos": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "walk departure",
+          "step": 34672,
+          "active": 2,
+          "retired": 21115,
+          "halos": [
+            false,
+            false
+          ]
+        }
+      ],
+      "drive": [
+        {
+          "s": 10,
+          "mark": 1026.450733282509,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 3.1,
+          "passed": true,
+          "stats": {
+            "wheel": 158892,
+            "sweep": 572196,
+            "overlap": 572196,
+            "failures": []
+          },
+          "final": [
+            19865,
+            1028.6376506298448,
+            0,
+            "BRAKE",
+            null
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 51,
+          "order": "brake",
+          "obstacle": true,
+          "peak": 0.5132993733011055,
+          "passed": false,
+          "stats": {
+            "wheel": 348,
+            "sweep": 279,
+            "overlap": 278,
+            "failures": [
+              [
+                47.22579174377938,
+                48.47579174377938,
+                "sweep"
+              ]
+            ]
+          },
+          "final": [
+            48,
+            47.22579174377938,
+            0,
+            "OBSTACLE",
+            "sweep"
+          ]
+        }
+      ],
+      "activationReads": 34672,
+      "fullFallbackReads": 0,
+      "path": {
+        "out": {
+          "steps": 19865,
+          "sum": 10262128,
+          "min": 198,
+          "max": 3058,
+          "seams": [
+            [
+              73.02432850740851,
+              705
+            ],
+            [
+              148.83190742515765,
+              240
+            ],
+            [
+              241.30182094316743,
+              313
+            ],
+            [
+              340.48113845426576,
+              256
+            ],
+            [
+              453.96607744181534,
+              260
+            ],
+            [
+              551.7254954420929,
+              255
+            ],
+            [
+              657.5672844013361,
+              266
+            ],
+            [
+              758.741946964589,
+              301
+            ],
+            [
+              885.3442036910682,
+              238
+            ]
+          ]
+        },
+        "back": {
+          "steps": 13582,
+          "sum": 7989300,
+          "min": 239,
+          "max": 3081,
+          "seams": [
+            [
+              885.3442036910682,
+              295
+            ],
+            [
+              758.741946964589,
+              336
+            ],
+            [
+              657.5672844013361,
+              302
+            ],
+            [
+              551.7254954420929,
+              290
+            ],
+            [
+              453.96607744181534,
+              303
+            ],
+            [
+              340.48113845426576,
+              325
+            ],
+            [
+              241.30182094316743,
+              353
+            ],
+            [
+              148.83190742515765,
+              246
+            ],
+            [
+              73.02432850740851,
+              491
+            ]
+          ],
+          "probes": {
+            "wheel": 54328,
+            "sweep": 13582,
+            "overlap": 13582,
+            "failures": []
+          }
+        },
+        "distanceEachM": 1018.6376506298448
+      },
+      "bufferRays": [
+        3.4000000953674316,
+        3.3979129791259766
+      ],
+      "endCoverage": [
+        898,
+        893
+      ],
+      "walk": {
+        "grounded": 40,
+        "steps": 40,
+        "travel": 1.7115455184735686,
+        "dy": -0.03238760575186461
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 1771,
+        "checks": 34673,
+        "covered": 32902,
+        "selected": 2,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      },
+      "sealed": {
+        "total": 7784,
+        "cells": 527,
+        "active": 2,
+        "pinned": 2,
+        "live": 2,
+        "steps": 34672,
+        "queries": 1391038,
+        "controllers": 40,
+        "changes": 2350,
+        "updates": 772,
+        "fallback": "",
+        "last": "far-exit",
+        "scans": 69626,
+        "nearby": 0,
+        "predicted": 2,
+        "fullIndexes": 996,
+        "retirement": true,
+        "retiredCells": 1175,
+        "retiredHandles": 21115,
+        "retireBatches": 739,
+        "wokenHandles": 21115,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 34672,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 34672,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 34672,
+        "deferred": 34454,
+        "stepBuilds": 218,
+        "explicit": 777,
+        "demand": 1,
+        "reads": 1381129,
+        "maxChanges": 1,
+        "maxCells": 1,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 218,
+          "castRay": 1
+        },
+        "age": 55
+      }
+    }
+  ],
+  "faults": [
+    {
+      "mode": "missing",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "removeService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "renameService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "replaceService",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changeYard",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changeLoad",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "prearm",
+      "reason": "geometry-preflight",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "liftOutside",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "registry",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "changeLift",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "missingLiftLeaf",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "changePlayer",
+      "reason": "changed-player",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "lateActor",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "bodyType",
+      "reason": "incomplete-roster",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "nanActor",
+      "reason": "invalid-actor",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "domain",
+      "reason": "out-of-domain-or-motion",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "epoch",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "epochEnabled",
+      "reason": "geometry-epoch",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 2
+    },
+    {
+      "mode": "invalidStep",
+      "reason": "invalid-step",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "eventQueue",
+      "reason": "step-callbacks",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "movingShape",
+      "reason": "shape-change:setRadius",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "newBody",
+      "reason": "createRigidBody",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "attachment",
+      "reason": "new-attachment",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "unbounded",
+      "reason": "projectPoint",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "enumeration",
+      "reason": "forEachCollider",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "snapshot",
+      "reason": "takeSnapshot",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    },
+    {
+      "mode": "contact",
+      "reason": "contactPairsWith",
+      "initial": 7784,
+      "after110": 7784,
+      "epoch": 1
+    }
+  ],
+  "hooks": {
+    "src/cartography/m02-jade-mirror-entry.ts": "d943b07683c44c237615939745af1baeb10af20dc727cee0fe121ebff2f7ce74",
+    "src/cartography/m02-world-ride.ts": "c300828e8e88378d9bf7a37e2b9f9ee734406cc2fb5b6acaaec269a618384c46",
+    "src/cartography/m02-unified-yard.local.ts": "ca3915f3006b75b3ddae630a9b5999a11415adfe08b9a137e3fd76bf05ebb056",
+    "src/cartography/m02-loaded-lift-device.ts": "0031cbb8b7befa379ed6e69ec826bbba9f7e4fa39ecadbd72d1da6a58b17dbc3"
+  },
+  "gates": {
+    "allEnabled": true,
+    "blocked": [
+      "VITE_WS_M02_UNIFIED",
+      "VITE_WS_RECOVERY_SEALED_FORGE",
+      "VITE_WS_PRIVATE_P0_SEALED_CELLS",
+      "VITE_WS_PRIVATE_P0_FORGE_51",
+      "VITE_WS_PRIVATE_P0_FORGE_52",
+      "VITE_WS_PRIVATE_P0_FORGE_54",
+      "VITE_WS_ANDROID_RAIL_PREVIEW"
+    ]
+  },
+  "status": "PASS"
+}

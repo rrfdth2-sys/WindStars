@@ -1,0 +1,44 @@
+diff --git a/tests/dock.mjs b/tests/dock.mjs
+index 531dca914b41b76aca52f49cb4cc215a05c48d9c..96efa42a0cb49d248cfd951b2e935f580b7d6d99 100644
+--- a/tests/dock.mjs
++++ b/tests/dock.mjs
+@@ -212,7 +212,10 @@ function run(mode) {
+     roles.forEach((role, i) => {
+       const a = actors[i + 3];
+       site.contract.vehicles[role] = a.id;
+-      const c = w.createCollider(R.ColliderDesc.cuboid(0.5, 0.3, 0.4).setTranslation(...a.point));
++      const c = role === "mine" && mode === "dock"
++        ? w.createCollider(R.ColliderDesc.cuboid(0.5, 0.3, 0.4),
++            w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...a.point)))
++        : w.createCollider(R.ColliderDesc.cuboid(0.5, 0.3, 0.4).setTranslation(...a.point));
+       travel[role] = { c: [c] };
+       drives[role] = {
+         point: () => ({ position: a.point }),
+@@ -704,6 +707,19 @@ function run(mode) {
+           }
+         },
+         movingShape: () => dynamic.setRadius(0.36),
++        dock: () => {
++          // Same two structural setters as openMineCabin. This is only a
++          // mutation probe, with substitute hull dimensions and no boarding.
++          const hull = fleet.travel.mine.c[0], points = [];
++          for (const x of [-0.5, 0.5]) for (const y of [-0.3, -0.2]) for (const z of [-0.4, 0.4])
++            points.push(x, y, z);
++          assert(hull.halfExtents());
++          hull.parent().setBodyType(R.RigidBodyType.Fixed, true);
++          hull.setShape(new R.ConvexPolyhedron(new Float32Array(points)));
++          assert.equal(hull.halfExtents(), null);
++          assert.equal(hull.shapeType(), R.ShapeType.ConvexPolyhedron);
++          assert.equal(read().active, 7784);
++        },
+         newBody: () => w.createRigidBody(R.RigidBodyDesc.dynamic()),
+         attachment: () => w.createCollider(R.ColliderDesc.ball(0.1), prop),
+         unbounded: () => w.projectPoint(new V(), true),
+@@ -1155,6 +1171,7 @@ const faults = {
+   invalidStep: "invalid-step",
+   eventQueue: "step-callbacks",
+   movingShape: "shape-change:setRadius",
++  dock: "shape-change:setShape",
+   newBody: "createRigidBody",
+   attachment: "new-attachment",
+   unbounded: "projectPoint",

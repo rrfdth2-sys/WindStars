@@ -1,0 +1,577 @@
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index feaa47caef02587d2c6675d66e600b1424f555aa..35f6bb833270c10ed0477d70d8b1e85bc4eb5d23 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -1,8 +1,10 @@
+-import {guardOwner53,useForge51,useForge52,type OwnerRegistry53} from "./p0-owner53";
++import {forgeSharedBounds,forgeSolidBounds} from "../../studio/forge/p0-playable-registry";
++import {guardOwner53,useForge51,useForge52,useForge54,type OwnerRegistry53} from "./p0-owner53";
+ // Private unified-world candidate. Only the non-service, closed Forge survey.
+ // Shape radii and finite query envelopes adapted from the audited R4 helper
+ // (1ac8029, original SHA-256 803ec77785bc602f28bfe9b94b81d7a731179b344f3712893aa5c74b15837505).
+-// Use a physical grid independently of rendering, with irreversible wakes.
++// Physical membership is independent of rendering. Only the verified
++// P0-54 owner can retire a cell after every protected sweep has left it.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
+ import {forgeBend,forgeBendStock} from "./p0-bend-window";
+@@ -45,7 +47,8 @@ export const useSealedCells = import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS ==
+   import.meta.env.VITE_WS_M02_UNIFIED === "1" && import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE === "1" &&
+   !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+ 
+-type Cell = Bounds & {live: boolean; handles: number[]};
++type Cell = Bounds & {live: boolean; handles: number[]; releaseAt?:number};
++const exitMarginM=6, graceSeconds=1.5, retireInterval=.25;
+ type Shared=ReadonlyMap<number,Bounds & {key:string}>;
+ type Sector = {registry?:OwnerRegistry53; shared?: Shared; cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
+ let pending: WeakMap<R.World, Sector> | undefined;
+@@ -62,7 +65,7 @@ export function registerSealedCells(world: R.World, owned: number[], pins: numbe
+   if (pending.has(world) || owned.length !== (registry?7784:shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+-  // sweeps, permanent wakes and native all-solid query tree unchanged.
++  // sweeps and the native all-solid query tree.
+   const grid = new Map<string, Cell>(), byHandle = new Map<number, Cell>();
+   for (const h of owned) {
+     const c = world.getCollider(h);
+@@ -116,13 +119,24 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   if (!group || w.updateSceneQueries !== R.World.prototype.updateSceneQueries ||
+       typeof w.queryPipeline?.update !== "function") return;
+   pending.delete(w);
+-  const {cells, pins, byHandle} = group;
++  const {cells, pins, byHandle, registry, shared} = group;
+   const get = w.getCollider.bind(w), update = w.updateSceneQueries.bind(w);
+   const total = byHandle.size;
++  const retirement=useForge54 && !!registry;
++  const raw=w.colliders.raw;
++  // Owner writes are not edits. A public mutation still invalidates the epoch.
++  // Keep the original setter, also used by the synchronous full-index pass.
++  if(retirement&&(!Object.isExtensible(raw)||Object.hasOwn(raw,"coSetEnabled")))return;
++  const setOwned=retirement?raw.coSetEnabled.bind(raw):undefined;
++  const write=(c:R.Collider,on:boolean)=>setOwned?setOwned(c.handle,on):c.setEnabled(on);
++  let elapsed=0,nextRetire=0;
++  const pinned=new Set(pins.map(h=>byHandle.get(h)!));
++  let held=new Set<Cell>();
+   const state = {
+     total, cells:cells.length, active:total, pinned:0, live:cells.length,
+     steps:0, queries:0, controllers:0, changes:0, updates:0, fallback:"",
+-    last:"register", scans:0, nearby:0, predicted:0, fullIndexes:0
++    last:"register", scans:0, nearby:0, predicted:0, fullIndexes:0,
++    retirement, retiredCells:0, retiredHandles:0, retireBatches:0, wokenHandles:0
+   };
+   let armed = false, dirty = false;
+   const union: Bounds = {min:[Infinity,Infinity,Infinity], max:[-Infinity,-Infinity,-Infinity]};
+@@ -140,17 +154,19 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     state.updates++;
+   }
+   function activate(cell: Cell, reason: string) {
++    if (retirement) cell.releaseAt=elapsed+graceSeconds;
+     if (cell.live) return;
+     cell.live = true;
+     if (!armed) return;
+     for (const h of cell.handles) {
+       const c = get(h);
+       if (!c?.isValid()) throw Error("Sealed cell lost an original handle");
+-      c.setEnabled(true);
++      write(c,true);
+     }
+     dirty = true;
+     state.live++;
+     state.active += cell.handles.length;
++    state.wokenHandles += cell.handles.length;
+     state.changes++;
+     state.last = reason;
+   }
+@@ -162,10 +178,26 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   }
+   // A query reaching a boundary activates all overlapping complete cells
+   // before the original Rapier call. No query filter or return is replaced.
++  let queryWindow:Bounds|undefined,candidates=cells;
+   function reach(box: Bounds | null, why: string) {
+     if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
+-    if (overlaps(union,box)) for (const cell of cells) {
+-      if (!cell.live && overlaps(cell,box)) activate(cell,why);
++    if (!overlaps(union,box)){flush();return}
++    // Queries renew live cells too. Cache only the immutable broad phase,
++    // never the hit, filter, enabled bit or lifetime. Use the original box
++    // for the final overlap on every call, even on a cache hit.
++    if(retirement&&(!queryWindow||box.min.some((x,i)=>x<queryWindow!.min[i]||box.max[i]>queryWindow!.max[i]))){
++      // A one-off wide read must not leave all future local probes scanning
++      // the entire chain. The threshold affects this cache only.
++      if(box.max.some((x,i)=>x-box.min[i]>64)){
++        queryWindow=undefined;candidates=cells;
++      }else{
++        const area={min:box.min.map(x=>x-12) as V,max:box.max.map(x=>x+12) as V};
++        queryWindow=area;
++        candidates=cells.filter(cell=>overlaps(cell,area));
++      }
++    }
++    for (const cell of candidates) {
++      if ((retirement || !cell.live) && overlaps(cell,box)) activate(cell,why);
+     }
+     flush();
+   }
+@@ -192,13 +224,59 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     ?createSolverRegions(w,canvas,byHandle):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+-  // Camera, LOD and visibility never participate. No resident cell sleeps
+-  // again, so reversals and repeated queries cannot invalidate prior hits.
+-  const guard=useForge52&&group.registry?
+-    guardOwner53(w,group.registry,[...byHandle.keys()],phys.body,radii,canvas):undefined;
++  // Camera, LOD and visibility never participate. Retire only from this
++  // owner, after the same step has validated all actors and activated needs.
++  const originalPlayer=phys.body;
++  const guard=useForge52&&registry?
++    guardOwner53(w,registry,[...byHandle.keys()],phys.body,radii,canvas):undefined;
++  // The guarded plan protects the current swept volumes AND both required
++  // end halos. Keep the enlarged exit band through every covered-plan reuse.
++  // Give a departing cell a fresh grace period, even after a long stationary
++  // interval. Repeated queries/direct reads independently renew the timer.
++  function protect(handles:readonly number[],sweeps:readonly Bounds[]){
++    const next=new Set(pinned);
++    for(const h of handles)next.add(byHandle.get(h)!);
++    for(const b of sweeps){
++      const exit={min:b.min.map(v=>v-exitMarginM) as V,max:b.max.map(v=>v+exitMarginM) as V};
++      if(overlaps(exit,union))for(const cell of cells)if(overlaps(exit,cell))next.add(cell);
++    }
++    for(const cell of held)if(cell.live&&!next.has(cell))cell.releaseAt=elapsed+graceSeconds;
++    held=next;
++  }
++  function retire(){
++    if(elapsed<nextRetire)return;
++    nextRetire=elapsed+retireInterval;
++    const batch:Cell[]=[];
++    for(const cell of cells){
++      if(!cell.live||held.has(cell)||pinned.has(cell)||!(elapsed>=(cell.releaseAt??Infinity)))continue;
++      // Validate the complete batch before touching a bit. No other solver
++      // member, body attachment, foreign static or application-owned switch
++      // may enter this list. Geometry writes revoke the entire epoch.
++      for(const h of cell.handles){
++        const c=get(h);
++        if(!c?.isValid()||byHandle.get(h)!==cell||registry?.byHandle.get(h)?.handle!==h||
++          c.parent()||c.isSensor()||!c.isEnabled()||c.activeHooks()||c.activeEvents()||
++          c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT||c.contactSkin()!==0||
++          c.shapeType()!==(shared?.has(h)?R.ShapeType.TriMesh:R.ShapeType.Cuboid)){
++          all("unknown-retirement-owner");return;
++        }
++      }
++      batch.push(cell);
++    }
++    if(!batch.length)return;
++    for(const cell of batch){
++      for(const h of cell.handles)write(get(h),false);
++      cell.live=false;
++      state.live--;state.active-=cell.handles.length;state.changes++;
++      state.retiredCells++;state.retiredHandles+=cell.handles.length;
++    }
++    // No bounds changed. Every native QBVH was built with ALL these static
++    // shapes in registration order. Sleeping alone needs no tree rebuild.
++    state.retireBatches++;state.last="far-exit";
++  }
+   let reuse:ReturnType<typeof dockSweep>;
+   function beforeStep() {
+-    if (armed && state.active===total) return;
++    if (armed && (state.fallback || (!retirement && state.active===total))) return;
+     regions?.begin();guard?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+@@ -235,6 +313,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       }
+       if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
+     });
++    if(retirement&&phys.body!==originalPlayer)all("changed-player");
+     if(guard&&!state.fallback){
+       const plan=guard.close();
+       if(plan?.fallback)all(plan.reason);
+@@ -243,12 +322,33 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+         if(!cell){all("unknown-plan-owner");break}
+         activate(cell,"guarded-approach");
+       }
++      if(retirement&&!state.fallback){
++        if(plan)protect(plan.handles,guard.coverage());
++        if(armed)retire();
++      }
+     }
+     flush();
+     regions?.end();
+   }
+-  beforeStep();
+-  if (state.fallback || cells.every(c=>c.live)){
++  // Registration and arm need not be adjacent in the host. Do not trust
++  // cached geometry after an intervening pose, event or ownership change.
++  function unchanged(){
++    if(!registry||registry.byHandle.size!==total)return false;
++    for(const [h] of byHandle){
++      const c=get(h),b=registry.byHandle.get(h);
++      if(!c?.isValid()||c.parent()||!c.isEnabled()||c.isSensor()||c.activeHooks()||c.activeEvents()||
++        c.contactSkin()!==0||c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT||b?.handle!==h)return false;
++      const actual=shared?.has(h)?forgeSharedBounds(c):forgeSolidBounds(c);
++      if(actual.min.some((x,i)=>x!==b.min[i]||actual.max[i]!==b.max[i]))return false;
++    }
++    return true;
++  }
++  if(retirement){
++    try{if(!unchanged())all("geometry-preflight")}
++    catch{all("geometry-preflight")}
++  }
++  if(!state.fallback)beforeStep();
++  if (state.fallback || (!retirement && cells.every(c=>c.live))){
+     if(guard)Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+@@ -262,29 +362,54 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     const prior=obj[name];
+     if (typeof prior !== "function") return;
+     obj[name]=function(...args:any[]) {
+-      if (armed && (state.active<total || observeFull)) check(args);
++      if (armed && (observeFull || (!state.fallback && (retirement || state.active<total)))) check(args);
+       return prior.apply(this,args);
+     };
+   }
+-  for (const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape",
+-      "intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb"]) {
+-    wrap(w,name,a=>{
+-      state.queries++;
+-      reach(queryBounds(name,a),"query:"+name);
+-    });
++  function wrapQueries(){
++    // On 0.17.3 World forwards to this same adapter. Cover direct pipeline
++    // queries and pre-bound World methods once, before the native query.
++    for (const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape",
++        "intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb"]) {
++      wrap(retirement?w.queryPipeline:w,name,a=>{
++        state.queries++;
++        if(retirement&&name!=="collidersWithAabbIntersectingAabb"){
++          if(a[0]!==w.bodies||a[1]!==w.colliders){all("unknown-query");return}
++          a=a.slice(2);
++        }
++        reach(queryBounds(name,a),"query:"+name);
++      });
++    }
+   }
++  if(!retirement)wrapQueries();
+   for (const name of ["projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith",
+       "intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot","debugRender",
+       "createCharacterController","createVehicleController","createPidController","createRigidBody",
+       "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name),true);
+   wrap(w,"getCollider",a=>{
+     const cell=byHandle.get(a[0]);
+-    if (cell && !cell.live) { activate(cell,"direct-handle"); flush(); }
++    if (cell && (retirement || !cell.live)) { activate(cell,"direct-handle"); flush(); }
+   });
+-  // A sweep can wake the final cell before the solver runs. Keep counting
+-  // subsequent steps and explicit full-world requests after ownership passes
+-  // to Rapier, without repeating wake work or changing any collision bits.
+-  wrap(w,"step",()=>{ state.steps++; beforeStep(); },true);
++  // A normal sweep can wake the final cell. Keep checking the roster even
++  // then. Only an explicit fallback permanently hands the whole set back.
++  const step=w.step;
++  w.step=function(...args){
++    if(!armed)return step.apply(this,args);
++    state.steps++;
++    const delta=retirement?w.timestep:0;
++    if(retirement&&(this!==w||args[0]||args[1]))all("step-callbacks");
++    try{
++      beforeStep();
++      const result=step.apply(this,args);
++      // Only a completed simulation step ages a lease. No render time,
++      // wall clock or aborted physics callback can expire a resident cell.
++      if(retirement&&!state.fallback)elapsed+=delta;
++      return result;
++    }catch(error){
++      if(retirement&&!state.fallback)all("failed-step");
++      throw error;
++    }
++  };
+   wrap(w,"createCollider",a=>{if(a[1])all("new-attachment");});
+   wrap(w,"removeCollider",a=>{
+     if (!a[0] || a[0].parent() || byHandle.has(a[0].handle)) all("removed-attachment");
+@@ -309,7 +434,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   for (const h of byHandle.keys()) {
+     const c=get(h);
+     if (!c?.isValid() || c.parent() || !c.isEnabled() || c.isSensor() ||
+-        c.shapeType()!==(group.shared?.has(h)?R.ShapeType.TriMesh:R.ShapeType.Cuboid)) return;
++        c.shapeType()!==(shared?.has(h)?R.ShapeType.TriMesh:R.ShapeType.Cuboid)) return;
+   }
+   // Rapier 0.17.3 builds a fresh spatial tree from enabled colliders.
+   // Omitting even a distant solid can change a local equal-TOI winner and
+@@ -317,18 +442,20 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // refresh. Only the solver runs with distant closed cells suspended.
+   // This private, synchronous call runs no gameplay or rendering callbacks.
+   // Avoid walking hundreds of tiny lists twice per native index rebuild.
+-  // Wakes are monotone, so count changes invalidate this list exactly.
+-  // Iterate original handles in registration order, independent of grid size.
+-  const ordered:R.Collider[]|undefined=import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
++  // A wake and a retirement can exchange equally many handles. Compare
++  // membership revision, not list length. Coarse cells can also go cold.
++  let indexedChanges=-1;
++  const ordered:R.Collider[]|undefined=retirement||import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
+   const cold=ordered?[]:cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
+   const query=w.queryPipeline, originalUpdate=query.update;
+   function forIndex(on:boolean) {
+     if(ordered){
+-      if(ordered.length!==total-state.active){
++      if(indexedChanges!==state.changes||ordered.length!==total-state.active){
++        indexedChanges=state.changes;
+         ordered.length=0;
+         for(const [h,cell] of byHandle)if(!cell.live)ordered.push(get(h));
+       }
+-      for(let i=0;i<ordered.length;i++)ordered[i].setEnabled(on);
++      for(let i=0;i<ordered.length;i++)write(ordered[i],on);
+       return;
+     }
+     for (const {cell,solids} of cold) if (!cell.live) {
+@@ -337,6 +464,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   }
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+     if (!armed) return originalUpdate.apply(this,args);
++    if (retirement && (this!==query || args[0]!==w.colliders))all("unknown-index");
+     if (state.active===total) {
+       const result=originalUpdate.apply(this,args);
+       if (this===query && args[0]===w.colliders) state.fullIndexes++;
+@@ -357,7 +485,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   };
+   try {
+     for (const cell of cells) if (!cell.live) {
+-      for (const h of cell.handles) get(h).setEnabled(false);
++      for (const h of cell.handles) write(get(h),false);
+       state.active-=cell.handles.length;
+       state.live--;
+     }
+@@ -365,14 +493,19 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+     update();
+     state.last="armed";
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+-      installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions,reuse?.still);
++      installLocalIndex(phys,canvas,moving,()=>armed && (retirement || state.active<total) && !state.fallback,queryBounds,regions,reuse?.still);
++    if(retirement){
++      wrapQueries();
++      for(const k of ["projectPoint","projectPointAndGetFeature"])wrap(query,k,()=>all(k));
++      for(const k of ["getAll","forEach"])wrap(w.colliders,k,()=>all("colliders."+k));
++    }
+     guard?.watch(all);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+   } catch (error) {
+     armed=false;
+-    for (const h of byHandle.keys()) get(h).setEnabled(true);
++    for (const h of byHandle.keys()) write(get(h),true);
+     update();
+     throw error;
+   }
+diff --git a/src/world/p0-owner53.ts b/src/world/p0-owner53.ts
+index 47138d8819091c46b4f101aa76f081912f8590a2..75dd066ed374cc9581537df846a0032b50d5e89b 100644
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -1,6 +1,6 @@
+ // Optional unified-host inputs for P0-52. No authority, camera or collider writes.
+ // The sealed-cell owner is the only caller allowed to change membership.
+-import type R from "@dimforge/rapier3d-compat";
++import R from "@dimforge/rapier3d-compat";
+ import type {RailVec} from "../cartography/rail-line";
+ import type {createForgeOverlapRegistry,ForgeBounds} from "../../studio/forge/p0-playable-registry";
+ import {createGuardedForgePlanner,type ForgeActorRole,type ForgeActorFrame} from "../../studio/forge/p0-playable-guarded";
+@@ -10,18 +10,21 @@ export const useForge51=import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1" &&
+   import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1" && import.meta.env.VITE_WS_M02_UNIFIED==="1" &&
+   import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+ export const useForge52=useForge51 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1";
++export const useForge54=useForge52 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_54==="1";
+ export type OwnerRegistry53=ReturnType<typeof createForgeOverlapRegistry>;
+ type Position={x:number;y:number;z:number};
+ type Actor={id:string;role:"vehicle"|"lift";read:()=>{at:RailVec;next:RailVec;r:number}};
+-type Book={rows:Actor[];services:string[];yard:string[];version:number};
++type Group="services"|"yard";
++type Book={rows:Actor[];services:string[];yard:string[];version:number;proof:Partial<Record<Group,()=>readonly string[]>>};
+ const owners=new WeakMap<R.World,Book>();
+ function book(w:R.World){
+   let q=owners.get(w);
+-  if(!q){q={rows:[],services:[],yard:[],version:0};owners.set(w,q)}
++  if(!q){q={rows:[],services:[],yard:[],version:0,proof:{}};owners.set(w,q)}
+   return q;
+ }
+-export function expectVehicles53(w:R.World,group:"services"|"yard",ids:readonly string[]){
++export function expectVehicles53(w:R.World,group:Group,ids:readonly string[],current?:()=>readonly string[]){
+   const q=book(w);q[group].push(...ids);q.version++;
++  if(useForge54)q.proof[group]=current;
+ }
+ // These are the real controllers, including unselected services. Avatar
+ // physics alone cannot represent the three free-standing train proxies.
+@@ -36,7 +39,7 @@ export function railActor53(w:R.World,id:string,read:()=>{point:RailVec;next:Rai
+   }});
+ }
+ export function liftActor53(w:R.World,id:string,center:RailVec,rise:number,length:number,width:number,
+-    datum:()=>RailVec,moving:readonly {col:R.Collider;size:RailVec;direction:1|-1}[]){
++    datum:()=>RailVec,moving:readonly {col:R.Collider;size:RailVec;direction:1|-1}[],currentId?:()=>string){
+   // The entire vertical travel, counterweights, landing gates and loaded
+   // platform are covered even when no player rides. No route is requested.
+   const q=book(w);q.version++;
+@@ -47,8 +50,17 @@ export function liftActor53(w:R.World,id:string,center:RailVec,rise:number,lengt
+       center[1]-p.y-direction*rise,p.y+direction*rise-center[1]-rise);
+     radius=Math.max(radius,Math.hypot(p.x-center[0],over,p.z-center[2])+Math.hypot(...size)/2);
+   }
++  const mounted=moving.map(m=>m.col);
++  function outsideShaft(col:R.Collider,i:number){
++    if(col!==moving[i].col||!col.isValid()||col.parent()||col.isSensor()||col.shapeType()!==R.ShapeType.Cuboid)return true;
++    const p=col.translation(),h=col.halfExtents();
++    const over=Math.max(0,center[1]-p.y,p.y-center[1]-rise);
++    return !(Math.hypot(p.x-center[0],over,p.z-center[2])+Math.hypot(h.x,h.y,h.z)<=radius+12);
++  }
+   const top:RailVec=[center[0],center[1]+rise,center[2]];
+   q.rows.push({id,role:"lift",read(){
++    if(useForge54 && (currentId?.()!==id||mounted.length!==moving.length||
++        mounted.some(outsideShaft)))throw Error("lift roster");
+     const p=datum();
+     if(!moving.length||!Number.isFinite(rise)||rise<=0||!p.every(Number.isFinite)||
+         p[1]<center[1]-.1||p[1]>top[1]+.1||Math.hypot(p[0]-center[0],p[2]-center[2])>.1)throw Error("lift");
+@@ -58,7 +70,7 @@ export function liftActor53(w:R.World,id:string,center:RailVec,rise:number,lengt
+ 
+ type Band={radius:number;count:number};
+ type Zone={id:string;role:ForgeActorRole;min:number[];max:number[];seen:number;members:number};
+-type BodyRow={body:R.RigidBody;band:Band;zone:Zone;visit:number};
++type BodyRow={body:R.RigidBody;band:Band;zone:Zone;visit:number;type:R.RigidBodyType};
+ const finite=(a:RailVec)=>a.length===3&&a.every(Number.isFinite);
+ const vector=(p:Position):[number,number,number]=>[p.x,p.y,p.z];
+ const epochByWorld=new WeakMap<R.World,number>();
+@@ -66,6 +78,7 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+   radii:ReadonlyMap<number,Band>,canvas:HTMLCanvasElement){
+   const roster=book(w),version=roster.version,raw=w.colliders.raw,rb=w.bodies.raw;
+   const epoch=(epochByWorld.get(w)??0)+1;epochByWorld.set(w,epoch);
++  const membership=new Set(owned),cellCount=registry.cells.size;
+   const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+   const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
+@@ -84,7 +97,7 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+     const id=self?"player":dyn?"body/"+b.handle:"kin/"+p.map(v=>Math.floor(v/12)).join(",");
+     if(!self){if(dyn)dynamics++;else kinematic++}
+     const zone=zones.get(id)??{id,role:self?"player":"dynamic",min:[0,0,0],max:[0,0,0],seen:0,members:0};
+-    zone.members++;zones.set(id,zone);rosterBodies.set(b.handle,{body:b,band,zone,visit:0});
++    zone.members++;zones.set(id,zone);rosterBodies.set(b.handle,{body:b,band,zone,visit:0,type:b.bodyType()});
+   });
+   ok=ok&&zones.has("player")&&rosterBodies.size===radii.size;
+   const expected=[...zones.values(),...roster.rows].map(({id,role})=>({id,role}));
+@@ -100,7 +113,7 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+   }
+   function observe(b:R.RigidBody,band:Band,p:Position,n:Position,speed:number,dt:number){
+     const m=rosterBodies.get(b.handle);
+-    if(!m||m.visit===tick||m.body!==b||m.band!==band){fault="incomplete-roster";return}
++    if(!m||m.visit===tick||m.body!==b||m.band!==band||(useForge54&&b.bodyType()!==m.type)){fault="incomplete-roster";return}
+     m.visit=tick;const z=m.zone;z.seen++;
+     const r=band.radius+12+speed*(3+dt);
+     z.min[0]=Math.min(z.min[0],p.x-r,n.x-r);z.max[0]=Math.max(z.max[0],p.x+r,n.x+r);
+@@ -109,6 +122,8 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+   }
+   function close(){
+     if(!ok||roster.version!==version||w.bodies.raw!==rb||w.colliders.raw!==raw)fault="incomplete-roster";
++    if(useForge54 && epochByWorld.get(w)===epoch &&
++        (registry.byHandle.size!==membership.size||registry.cells.size!==cellCount))epochByWorld.set(w,epoch+1);
+     if(epochByWorld.get(w)!==epoch)fault="geometry-epoch";
+     rows.length=0;
+     for(const z of zones.values()){
+@@ -117,6 +132,13 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+       const p:RailVec=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+       rows.push({id:z.id,role:z.role,at:p,next:p,radiusM:Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2])/2});
+     }
++    if(!fault&&useForge54)try{
++      // Check live service and yard ownership even on a covered frame.
++      for(const group of ["services","yard"] as const){
++        const ids=roster.proof[group]?.(),base=roster[group];
++        if(!ids||ids.length!==base.length||base.some((id,i)=>ids[i]!==id))fault="incomplete-roster";
++      }
++    }catch{fault="incomplete-roster"}
+     if(!fault)try{
+       for(const a of roster.rows){
+         const {at,next,r}=a.read();
+@@ -124,11 +146,15 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+         rows.push({id:a.id,role:a.role,at,next,radiusM:r});
+       }
+     }catch{fault="invalid-actor"}
+-    // Permanent wakes only. A cached result can be reused if the COMPLETE
+-    // roster is still verified and its sweeps remain inside prior coverage.
++    // Reuse only while all current sweeps are contained. With retirement,
++    // shrink oversized braking/lookahead boxes once their slack exceeds 4 m,
++    // or a prior high-speed approach could stay resident indefinitely.
+     if(!fault&&last.length===expected.length&&rows.length===last.length&&rows.every((a,i)=>{
+       const b=last[i];return a.id===expected[i].id&&a.role===expected[i].role&&
+-        a.at.every((v,j)=>b.min[j]<=Math.min(v,a.next[j])-a.radiusM&&b.max[j]>=Math.max(v,a.next[j])+a.radiusM)
++        a.at.every((v,j)=>{
++          const lo=Math.min(v,a.next[j])-a.radiusM,hi=Math.max(v,a.next[j])+a.radiusM;
++          return b.min[j]<=lo&&b.max[j]>=hi&&(!useForge54||(lo-b.min[j]<=4&&b.max[j]-hi<=4));
++        })
+     })){stats.covered++;return}
+     for(const a of rows)a.radiusM+=1;
+     stats.plans++;
+@@ -144,15 +170,17 @@ export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],p
+   function watch(restore:(reason:string)=>void){
+     const r:Record<string,any>=raw;
+     for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetHalfExtents","coSetRadius","coSetHalfHeight",
+-      "coSetRoundRadius","coSetSensor","coSetCollisionGroups","coSetSolverGroups","coSetContactSkin","remove"]){
++      "coSetRoundRadius","coSetSensor","coSetCollisionGroups","coSetSolverGroups","coSetContactSkin","remove",
++      ...(useForge54?["coSetEnabled","coSetActiveHooks","coSetActiveEvents","coSetActiveCollisionTypes",
++        "coSetTranslationWrtParent","coSetRotationWrtParent"]:[])]){
+       const prior=r[name];if(typeof prior!=="function")continue;
+       r[name]=function(...args:any[]){
+-        if(registry.byHandle.has(args[0])&&epochByWorld.get(w)===epoch){
++        if(membership.has(args[0])&&epochByWorld.get(w)===epoch){
+           epochByWorld.set(w,epoch+1);stats.fallbacks++;stats.reason="geometry-epoch";restore(stats.reason);
+         }
+         return prior.apply(this,args);
+       };
+     }
+   }
+-  return {begin,observe,close,watch};
++  return {begin,observe,close,watch,coverage:():readonly ForgeBounds[]=>last};
+ }
+diff --git a/src/cartography/m02-jade-mirror-entry.ts b/src/cartography/m02-jade-mirror-entry.ts
+index 2fe237ebb2d81fd030dd673fd6c969af55d71386..a511e509df38ff67ec33f9672878726454f8d4b1 100644
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -221,7 +221,14 @@ export async function openJadeMirrorWorld(host:Host,unified=false){
+    const mine:Train=await openTideShaft({...host,combined:true,claimBlocked:()=>services.some(s=>s!==mine&&s.busy())});
+    services.push(mine);
+    data.m02Unified=JSON.stringify((await import("./m02-unified-contract")).validateUnifiedRail(services.map(s=>s.map())));
+-   if(useForge52)expectVehicles53(world,"services",services.map(s=>s.map().dynamic.vehicles[0].id));
++   if(useForge52){
++     const mounted=services.slice();
++     expectVehicles53(world,"services",services.map(s=>s.map().dynamic.vehicles[0]?.id??""),()=>services.map((s,i)=>{
++       const live=s.map().dynamic.vehicles;
++       if(s!==mounted[i]||live.length!==1)throw Error("Changed rail service");
++       return live[0].id;
++     }));
++   }
+  }else{
+  const {openM02WorldRail:ridge}=await import("./m02-silver-ridge-entry"),{openM02WorldRail:tide}=await import("./m02-tide-ledge-entry");
+  for(const boot of [ridge,tide]){
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+index 588802bc0eb777a3155364e3075cd6deea7265b8..f8408e28cbb845790c04e33cb007f4b758165b12 100644
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -86,7 +86,13 @@ export async function prepareUnifiedYard(){
+   const drives={passenger:owner("passenger"),mine:owner("mine")};
+   if(useForge52){
+     const w=host.phys.world;
+-    expectVehicles53(w,"yard",roles.map(r=>site.contract.vehicles[r]));
++    const mounted=roles.map(r=>({drive:drives[r],cols:[...rig.travel[r].c]}));
++    expectVehicles53(w,"yard",roles.map(r=>site.contract.vehicles[r]),()=>roles.map((role,i)=>{
++      const {drive,cols}=mounted[i],live=rig.travel[role].c;
++      if(drives[role]!==drive||live.length!==cols.length||cols.some((c,j)=>c!==live[j]))
++        throw Error("Changed transfer rig");
++      return site.contract.vehicles[role];
++    }));
+     for(const role of roles)railActor53(w,site.contract.vehicles[role],()=>{
+       const drive=drives[role],{s,v}=drive.cart.view(),point=drive.point().position;
+       let extent=3;
+diff --git a/src/cartography/m02-loaded-lift-device.ts b/src/cartography/m02-loaded-lift-device.ts
+index 3dfe72c6335acd0510b1a5a53c7c6db648efb0fc..373b9e177797b3515225b97caff9d05e2ddcdd4f 100644
+--- a/src/cartography/m02-loaded-lift-device.ts
++++ b/src/cartography/m02-loaded-lift-device.ts
+@@ -55,7 +55,7 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
+    if(!floor.c)throw Error("M02 elevator has no mounted floor collider");
+    const p=floor.c.translation();return [p.x,p.y+.085,p.z];
+  };
+- if(useForge52)liftActor53(world,c.id,g.center,c.measuredRiseM,c.deckLengthM,c.deckWidthM,datum,moving);
++ if(useForge52)liftActor53(world,c.id,g.center,c.measuredRiseM,c.deckLengthM,c.deckWidthM,datum,moving,()=>c.id);
+  const mechanics=mountM02LoadedLiftMechanics(scene,world,{center:g.center,forward:g.forward,riseM:c.measuredRiseM,
+    deckLengthM:c.deckLengthM,deckWidthM:c.deckWidthM,gaugeM:1.06},datum,"low",lab);
+  // Owned fixture handles are exclusions from the loaded external-volume
