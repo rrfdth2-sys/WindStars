@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 08:21–08:24 P0-53 宿主接入及 C03 操控修复（北京时间）
+
+- **P0-53** [89cf9467](https://github.com/rrfdth2-sys/WindStars/tree/89cf9467bb9e598e2a50f3d14b88fb2b853339e3/checks/p0-local-20261224/53-host)，7 个文件；原单一调度器、真实两份封闭施工包 1,040.450733 m、7,784 登记碰撞、52,211 渲染实例。隔离 480 60Hz 步正常全量回退 0/480，481 检查中 24 次规划、457 次覆盖复用；缺一辆车、越界、geometry epoch 更新均恢复 7,784。原控制器越过49.095m，制动50.413m、急停759.379m、实体障碍扫掠停47.226m，双挡架、40/40接地通过。局部宿主 PASS，真实玩家/车辆/升降输入为隔离注入；Windows 离线、准确私有 P0-49 主机/ZIP 未取得、真实乘降/升降/旧档、完整游戏同画质 FPS/P95/Android NOT RUN。新增开关默认 OFF。不改正式图/NO-GO/里程。原调度器仍单调唤醒，活动744→975→1018→4089→4296，已派 P0-54 独立新短上下文，针对远区退出与防反复激活的高收益热点；旧任务停止。
+- **C03** [3b0f873](https://github.com/rrfdth2-sys/WindStars/commit/3b0f873dae953b5b2ff712698177d01ba66d476f)，[release-ownership.patch](https://github.com/rrfdth2-sys/WindStars/blob/3b0f873dae953b5b2ff712698177d01ba66d476f/checks/cloud-c03-world-motion-20261224/release-ownership.patch)只改 src/game.ts，修复后续取消误清已有有效攻击队列。原生对照 [release-comparison.json](https://github.com/rrfdth2-sys/WindStars/blob/3b0f873dae953b5b2ff712698177d01ba66d476f/checks/cloud-c03-world-motion-20261224/release-comparison.json)：10种丢招修复，定向 14/25→24/25，四连实际伤害72→106，三档57/82/126；14控制项一致，唯一旧版短移0.420296m HOLD。座椅状态交接、受击、旧档合成键保护、类型/补丁回退 PASS。真实R20角色与控制器原生，模拟DOM/pad，完整Web/真实进出站/Android NOT RUN。冻结角色分支和原骨架模型保留。新短上下文续办空连/移动手感，C03-AR独立资产与动作精修不重叠。
+- 用户08:06恢复多线开发、08:08要求后续短上下文阶段接续、08:11追加角色建模技能表现；共6条并行，阶段实证/隔离/保同画质。余额按真实读数，不买额外credits；08:21实查96%。主干、PR、B25、正式地图及签发继续冻结。
+
 ## 2026-12-25 · 23:55 P0-52 端部常驻碰撞守卫与按需预热（北京时间）
 
 - [55eb5fc](https://github.com/rrfdth2-sys/WindStars/commit/55eb5fc29bc2b92adea7ba9b65175c873420a90b) 隔离分支新增 [supplement.patch](https://github.com/rrfdth2-sys/WindStars/blob/55eb5fc29bc2b92adea7ba9b65175c873420a90b/checks/p0-local-20261224/52-guarded/supplement.patch)，blob aad4f216e412e103945d6e2c6339392d024223eb，37,661 字符回读；新增可移植 guarded planner、原生测试与原始 JSON。默认 legacy，P0-51 原注册器不改；新模块只返回预热计划/附加唤醒，不主动禁用其他实体。
