@@ -1,0 +1,980 @@
+{
+  "scope": "R20 native structure and local LOD only. Geometry submissions count visible mesh batches before frustum culling.",
+  "railSource": {
+    "commit": "3016d7acefe36c0010bb9dc8c5729e240f1d48e5",
+    "files": {
+      "surface.json": "fb36699acd660d2b88583b2a67b9e09a61bdbf2c",
+      "below.json": "a1642e7bdfb9c564fe293420d612f6eeabb8eb33"
+    }
+  },
+  "protectedSites": "68fba3883efae8b87afbae7d980cad8742a45209",
+  "trace": "a722b66e25b18c67f77a973f7428f77bfcad94dcab9ce541aea90fe4dbcbd46f",
+  "implementation": "3fafd78ed8b1477de46ec61903844cfdefe87e57ade7a5bec3e1db46ffe4ee2e",
+  "arc": "bb015f31a99158d4ae44a28d107b12bf4ca56b32474406460c795c9c4eae92e7",
+  "before": {
+    "all": 7,
+    "point": 5
+  },
+  "after": {
+    "all": 7,
+    "point": 5
+  },
+  "steps": "distance, underground, LOD, visible mesh draws, triangles",
+  "data": [
+    {
+      "name": "m03-silver-west-ring.private",
+      "xyz": [
+        -51.5,
+        11.012510452781942,
+        -77
+      ],
+      "yaw": 0,
+      "bounds": [
+        [
+          -53.25499999523163,
+          10.809792045866278,
+          -77.20749999582767
+        ],
+        [
+          -51.142106145620346,
+          12.108510408912924,
+          -76.24000000953674
+        ]
+      ],
+      "materials": [
+        {
+          "type": "MeshLambertMaterial",
+          "vertexColors": true,
+          "opaque": true,
+          "map": null
+        },
+        {
+          "type": "MeshBasicMaterial",
+          "vertexColors": false,
+          "opaque": true,
+          "map": [
+            1009,
+            384,
+            114,
+            "srgb"
+          ]
+        }
+      ],
+      "geometries": [
+        {
+          "name": "timber",
+          "vertices": 720,
+          "instances": 1,
+          "bytes": 25920,
+          "instanceMatrixBytes": 0,
+          "receiveShadow": true
+        },
+        {
+          "name": "direction",
+          "vertices": 4,
+          "instances": 1,
+          "bytes": 140,
+          "instanceMatrixBytes": 0,
+          "receiveShadow": false
+        }
+      ],
+      "pre": [
+        267,
+        1
+      ],
+      "post": [
+        267,
+        1
+      ],
+      "negative": {
+        "water": {
+          "status": "HOLD",
+          "reason": "wet"
+        },
+        "support": {
+          "status": "HOLD",
+          "reason": "unsupported"
+        },
+        "occupied": {
+          "status": "HOLD",
+          "reason": "blocked"
+        },
+        "tileAbsent": null
+      },
+      "probes": [
+        {
+          "quality": 0,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              10.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              11.1,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              10.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              23,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              24.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              23,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              21.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              9.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ]
+          ]
+        },
+        {
+          "quality": 1,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              15.1,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ]
+          ]
+        },
+        {
+          "quality": 2,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              15.1,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ]
+          ]
+        },
+        {
+          "quality": 3,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              15.1,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              1,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              242
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              242
+            ]
+          ]
+        }
+      ],
+      "spatial": {
+        "box": [
+          [
+            -53.25499999523163,
+            10.809792045866278,
+            -77.20749999582767
+          ],
+          [
+            -51.142106145620346,
+            12.108510408912924,
+            -76.24000000953674
+          ]
+        ],
+        "sites": [
+          {
+            "id": "windcomb",
+            "gap": 194.75329744719082
+          },
+          {
+            "id": "petalshade",
+            "gap": 190.95404000953675
+          },
+          {
+            "id": "mica-brow",
+            "gap": 58.51584589831652
+          },
+          {
+            "id": "copper-slit",
+            "gap": 44.470440421995875
+          },
+          {
+            "id": "swallow-pass",
+            "gap": 171.95920562130354
+          },
+          {
+            "id": "ridge-dye",
+            "gap": 157.5809378013569
+          }
+        ],
+        "axes": 104,
+        "count": 7466,
+        "nearest": {
+          "id": "N01",
+          "s": 0,
+          "xyz": [
+            -41,
+            5.4805,
+            -66.2
+          ],
+          "margin": 0.22704285147500383,
+          "lowerSampleM": 15.006645834154007
+        },
+        "after1_28m": 13.726645834154008,
+        "buffer3d": 104.18181329787551
+      },
+      "nearest": {
+        "tick": 3728,
+        "xyz": [
+          -50.299625396728516,
+          9.809483184814454,
+          -74.12065124511719
+        ],
+        "xzToBoxAfterRadius": 1.98066063743049
+      }
+    },
+    {
+      "name": "m03.mirror-north.moon-arc",
+      "xyz": [
+        28.5,
+        3.3225346773185733,
+        -76.45
+      ],
+      "yaw": -0.3568340782287925,
+      "bounds": [
+        [
+          27.665285145680663,
+          3.3225346765437127,
+          -76.91446518412607
+        ],
+        [
+          29.334714854319337,
+          4.676534649662019,
+          -75.98553481587393
+        ]
+      ],
+      "materials": [
+        {
+          "type": "MeshLambertMaterial",
+          "vertexColors": true,
+          "opaque": true,
+          "map": null
+        }
+      ],
+      "geometries": [
+        {
+          "name": "piers",
+          "vertices": 312,
+          "instances": 2,
+          "bytes": 11232,
+          "instanceMatrixBytes": 128,
+          "receiveShadow": true
+        },
+        {
+          "name": "sight",
+          "vertices": 1080,
+          "instances": 1,
+          "bytes": 38880,
+          "instanceMatrixBytes": 0,
+          "receiveShadow": true
+        },
+        {
+          "name": "piers",
+          "vertices": 168,
+          "instances": 2,
+          "bytes": 6048,
+          "instanceMatrixBytes": 128,
+          "receiveShadow": true
+        },
+        {
+          "name": "sight",
+          "vertices": 384,
+          "instances": 1,
+          "bytes": 13824,
+          "instanceMatrixBytes": 0,
+          "receiveShadow": true
+        }
+      ],
+      "pre": [
+        256,
+        1
+      ],
+      "post": [
+        256,
+        1
+      ],
+      "negative": {
+        "water": {
+          "status": "HOLD",
+          "reason": "wet"
+        },
+        "support": {
+          "status": "HOLD",
+          "reason": "unsupported"
+        },
+        "occupied": {
+          "status": "HOLD",
+          "reason": "blocked"
+        },
+        "tileAbsent": null
+      },
+      "probes": [
+        {
+          "quality": 0,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              10.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              11.1,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              10.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              23,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              24.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              23,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              21.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              9.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ]
+          ]
+        },
+        {
+          "quality": 1,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              15.1,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ]
+          ]
+        },
+        {
+          "quality": 2,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              15.1,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ]
+          ]
+        },
+        {
+          "quality": 3,
+          "steps": [
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              14.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              15.1,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              14.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              28,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              29.1,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              28,
+              false,
+              -1,
+              0,
+              0
+            ],
+            [
+              26.5,
+              false,
+              1,
+              2,
+              240
+            ],
+            [
+              13.5,
+              false,
+              0,
+              2,
+              568
+            ],
+            [
+              3,
+              true,
+              -1,
+              0,
+              0
+            ],
+            [
+              3,
+              false,
+              0,
+              2,
+              568
+            ]
+          ]
+        }
+      ],
+      "spatial": {
+        "box": [
+          [
+            27.665285145680663,
+            3.3225346765437127,
+            -76.91446518412607
+          ],
+          [
+            29.334714854319337,
+            4.676534649662019,
+            -75.98553481587393
+          ]
+        ],
+        "sites": [
+          {
+            "id": "windcomb",
+            "gap": 200.12520046883492
+          },
+          {
+            "id": "petalshade",
+            "gap": 203.4387795224314
+          },
+          {
+            "id": "mica-brow",
+            "gap": 135.40484218582554
+          },
+          {
+            "id": "copper-slit",
+            "gap": 118.70337119271589
+          },
+          {
+            "id": "swallow-pass",
+            "gap": 93.58233164199932
+          },
+          {
+            "id": "ridge-dye",
+            "gap": 206.4018595792519
+          }
+        ],
+        "axes": 104,
+        "count": 7466,
+        "nearest": {
+          "id": "N04",
+          "s": 68.8573,
+          "xyz": [
+            24.8064,
+            3.1914,
+            -71.6913
+          ],
+          "margin": 0.377,
+          "lowerSampleM": 4.783510946936322
+        },
+        "after1_28m": 3.5035109469363217,
+        "buffer3d": 144.44183006976755
+      },
+      "nearest": {
+        "tick": 1956,
+        "xyz": [
+          29.958669662475586,
+          4.005289688110351,
+          -80.32041931152344
+        ],
+        "xzToBoxAfterRadius": 3.1626352736031538
+      }
+    }
+  ]
+}

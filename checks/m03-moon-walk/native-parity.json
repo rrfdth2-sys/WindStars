@@ -1,0 +1,303 @@
+{
+  "scope": "Fixed-step paired controls with original Silver or Tide service in R20. Rendering and the three-service owner are measured separately.",
+  "source": "de71eca2b118f8ba6c9e8fd63e96b4c56349b8d41d913443d63533ec1c9d2dcd",
+  "host": "45673ca187643688d36c96b6e92beaf0cff5291113a79167bbc352ecd67e7093",
+  "checks": "ON_OFF_EQUAL",
+  "pairs": {
+    "silver": {
+      "off": "640b4e07caa32ebd794d17ec2fc4fa4d56debfff8e881cd773cc8a1875129197",
+      "on": "81cabab91c523fcfe292b2f86e71a41823adf59de95bd9609d5b9122e8b2f00f",
+      "compared": [
+        "pin",
+        "source",
+        "which",
+        "owner",
+        "service",
+        "station",
+        "fixture",
+        "step",
+        "roster",
+        "blockers",
+        "boot",
+        "start",
+        "end",
+        "reseated",
+        "body",
+        "post",
+        "railSource",
+        "walk",
+        "stops",
+        "regions",
+        "air",
+        "faults",
+        "maxAbsFloorGapM",
+        "minimumOverheadM",
+        "maxSideErrorM",
+        "snaps",
+        "ticks",
+        "controls",
+        "trace",
+        "sample"
+      ],
+      "trace": "a722b66e25b18c67f77a973f7428f77bfcad94dcab9ce541aea90fe4dbcbd46f",
+      "controls": "b2f980d25aa5e3af2ac5f129fcbff31be6d9bce0597ef8926e0c111767978821",
+      "steps": 4027,
+      "metres": 211.13160270793256,
+      "deltaM": 0.0244351509395605,
+      "station": "m02.silver-foothills.foot",
+      "cart": "-37.94703,5.48050,-68.10771",
+      "seat": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "roster": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "blockers": 1045,
+      "atStation": [
+        267,
+        1
+      ],
+      "standing": 58,
+      "groundedSteps": 4027,
+      "air": 0,
+      "parkedGap": 1.0241284825198815,
+      "signPostGap": 0.14348070369459248,
+      "sweepGap": 0.5028529994326065,
+      "observedMinBelow080": 175,
+      "lod": [
+        [
+          0,
+          "1,-1"
+        ],
+        [
+          132,
+          "0,-1"
+        ],
+        [
+          646,
+          "1,-1"
+        ],
+        [
+          912,
+          "-1,-1"
+        ],
+        [
+          1428,
+          "-1,1"
+        ],
+        [
+          1658,
+          "-1,0"
+        ],
+        [
+          2369,
+          "-1,1"
+        ],
+        [
+          2636,
+          "-1,-1"
+        ],
+        [
+          3168,
+          "1,-1"
+        ],
+        [
+          3430,
+          "0,-1"
+        ],
+        [
+          3949,
+          "1,-1"
+        ]
+      ],
+      "nearest": [
+        {
+          "tick": 3728,
+          "xyz": [
+            -50.299625396728516,
+            9.809483184814454,
+            -74.12065124511719
+          ],
+          "xzToBoxAfterRadius": 1.98066063743049
+        },
+        {
+          "tick": 1956,
+          "xyz": [
+            29.958669662475586,
+            4.005289688110351,
+            -80.32041931152344
+          ],
+          "xzToBoxAfterRadius": 3.1626352736031538
+        }
+      ],
+      "outboundM": 105.5386012824076
+    },
+    "tide": {
+      "off": "5bc43c34c4afd2990839de3e9cae3d3046d866f4b51b63a7841421323ba6d394",
+      "on": "942afd9dd6e368ac1327604be0e8d80e07464dd02c66fc69f9e8377f59c9e885",
+      "compared": [
+        "pin",
+        "source",
+        "which",
+        "owner",
+        "service",
+        "station",
+        "fixture",
+        "step",
+        "roster",
+        "blockers",
+        "boot",
+        "start",
+        "end",
+        "reseated",
+        "body",
+        "post",
+        "railSource",
+        "walk",
+        "stops",
+        "regions",
+        "air",
+        "faults",
+        "maxAbsFloorGapM",
+        "minimumOverheadM",
+        "maxSideErrorM",
+        "snaps",
+        "ticks",
+        "controls",
+        "trace",
+        "sample"
+      ],
+      "trace": "d7b89ac640601ca0b869737d056dc07d7338cf816bf193e670a409b1f0900bbd",
+      "controls": "3d4ddfddb80f0bd82c511108ed58deaaccf964e20ef4b3816c20fdee931971e1",
+      "steps": 416,
+      "metres": 7.743459995360086,
+      "deltaM": 0.04591972948400514,
+      "station": "m02.tide-ledge.b",
+      "cart": "-90.02000,-25.93600,-196.22000",
+      "seat": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "roster": [
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ],
+      "blockers": 1045,
+      "atStation": [
+        1028,
+        332
+      ],
+      "standing": 7,
+      "groundedSteps": 411,
+      "air": 5,
+      "parkedGap": 0.942486584186554,
+      "signPostGap": 1.2179069911936884,
+      "sweepGap": 0.44748778104782216,
+      "observedMinBelow080": 417,
+      "side": {
+        "start": [
+          -90.70208740234375,
+          -25.57388053894043,
+          -198.1146240234375
+        ],
+        "finish": [
+          -91.54085540771484,
+          -25.57390151977539,
+          -198.11497497558594
+        ],
+        "steps": 76,
+        "straightM": 0.8387680790551159,
+        "min": 0.44962401151657216,
+        "max": 0.44997496366500966,
+        "bodyGapM": 0.944622814655304,
+        "grounded": true
+      },
+      "events": [
+        {
+          "i": 173,
+          "leg": "ramp",
+          "way": "out",
+          "xyz": [
+            -91.75867462158203,
+            -25.573598251342773,
+            -198.22874450683594
+          ],
+          "gap": 0.014800274372100852
+        },
+        {
+          "i": 272,
+          "leg": "crest",
+          "way": "return",
+          "xyz": [
+            -91.77243041992188,
+            -25.575288162231445,
+            -198.24002075195312
+          ],
+          "gap": 0.014876806735992454
+        },
+        {
+          "i": 273,
+          "leg": "crest",
+          "way": "return",
+          "xyz": [
+            -91.76304626464844,
+            -25.57457862854004,
+            -198.24002075195312
+          ],
+          "gap": 0.014381313323974632
+        },
+        {
+          "i": 274,
+          "leg": "crest",
+          "way": "return",
+          "xyz": [
+            -91.75465393066406,
+            -25.574149475097656,
+            -198.24002075195312
+          ],
+          "gap": 0.013732725381851218
+        },
+        {
+          "i": 275,
+          "leg": "crest",
+          "way": "return",
+          "xyz": [
+            -91.74697875976562,
+            -25.57384620666504,
+            -198.24002075195312
+          ],
+          "gap": 0.013050431013107322
+        }
+      ],
+      "oldTraceRepeated": false
+    }
+  },
+  "legacy": {
+    "commit": "ed6d0d64f1f836306b3d1416c8b87abd80264b10",
+    "source": "checks/m03-rail-vein/walk-gates.json",
+    "s12SideM": 0.44957823514938466,
+    "crestSample": 1311,
+    "grounded": false,
+    "footM": 0.01478292942046977,
+    "decision": "HOLD"
+  },
+  "gates": {
+    "silver080": "HOLD",
+    "s12_080": "HOLD",
+    "s12Ground": "HOLD",
+    "review": "M02",
+    "release": "HOLD"
+  }
+}
