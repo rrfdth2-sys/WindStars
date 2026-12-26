@@ -1,0 +1,55 @@
+diff --git a/src/game.ts b/src/game.ts
+index fb57c60028749fc15c985fee9de358d2f6769220..b35e0d505e7d4d35a45aeca490c0606a3f387ee6 100644
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -20,6 +20,9 @@ import { walker } from "./nature";
+ import type { HapticCue } from "./core/files";
+ import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
+ import { traversalInput } from "./traversal/host";
++const deliberateWallClimb =
++  import.meta.env.VITE_WS_PRIVATE_M02_WALK_CLIMB === "1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED === "1" && !androidPreviewScope;
+ const down=new V(0,-1,0);
+ const chargeAt = charges[0].at;
+ const swordAction = /^(?:slash[1-4]|lunge|thrust|riser|chase|returnCut|wheelCut|heavy|plunge(?:Prep|Land)?)$/;
+@@ -65,6 +68,7 @@ export class Adventure {
+   glide = false;
+   swim = false;
+   climb = false;
++  declare private wallPressSteps: number;
+   action = "idle";
+   left = 0;
+   anim = "idle";
+@@ -81,6 +85,7 @@ export class Adventure {
+     this.hintTime=.48;
+   }
+   resetFootActions(){
++    if (deliberateWallClimb) this.wallPressSteps = 0;
+     this.cancelSword();
+     this.left=this.strike=this.burst=0;
+     this.feedback="";
+@@ -180,6 +185,7 @@ export class Adventure {
+     this.followUntil=0;
+     this.airIndex=0;
+     this.motion = new MotionSample(yaw);
++    if (deliberateWallClimb) this.wallPressSteps = 0;
+     this.wake.reset();
+     this.p.set(x, y + standingSpawnClearanceM, z);
+     this.prev.copy(this.p);
+@@ -843,6 +849,16 @@ export class Adventure {
+       !this.fly && !this.swim && !this.glide &&
+       this.energy > 0.03 &&
+       v.y < 2;
++    if (deliberateWallClimb) {
++      // A brush against a wall at the end of a walk is not a climb request.
++      // Wait only for initial grounded contact. Leave jumps, air and carriers alone.
++      if (!this.climb || this.air || !this.phys.grounded || this.phys.support) {
++        this.wallPressSteps = 0;
++      } else {
++        this.wallPressSteps = dir.dot(v) > 0 ? this.wallPressSteps + 1 : 0;
++        this.climb = this.wallPressSteps * h >= 0.2;
++      }
++    }
+     const lift =
+       (!water && p.y > .1 && hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
+       (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
