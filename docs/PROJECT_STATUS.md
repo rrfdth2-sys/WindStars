@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 15:56 R8-62 停靠轨道重复位姿读取优化（北京时间）
+
+- [83700d9](https://github.com/rrfdth2-sys/WindStars/commit/83700d9f3a1af627b199c41f20d4fcd76aae22c1) [README](https://github.com/rrfdth2-sys/WindStars/blob/83700d9f3a1af627b199c41f20d4fcd76aae22c1/checks/p0-local-20261224/62-r8/README.zh-CN.md) blob `61087167fd2da5d58c9593407e597ab6fc516b7b` 实读，31文件已回读；独立 feature/p0-62-r8-s43-20261226，基于61，仅3文件6372B s43-62.patch，预热/60 OFF，新增 VITE_WS_PRIVATE_P0_S43_62=1。3组330/426/426件已证停靠运动学轨道复用，实时速度与3秒保护范围保留，运动首写撤销全部组缓存，未知编辑全量。
+- 每步完整位姿读取1414→232。原6193远件同步屏蔽/恢复中位0.116/0.119ms单次筛查，不屏蔽 solver9.268→14.156ms，故不盲删旧休眠。原生ABBA4260步，草原及坡道每步模拟P50下降17.14%/21.52%，外层8.51→4.48及9.96→5.72ms；逐步轨迹/健康/动作/查询与全索引次数一致。首对P95草原35.07→40.60ms保留HOLD。
+- 真实高档软件离线Web 4轮216帧1296步，模拟均值260.17→214.22ms、原生查询40.59→36.57ms，逐帧draw/tri/程序/碰撞/查询次数一致；Q2.834m、飞15.982m水平/12.073m升高且无全量；首对Q查询P95 49.4→61.8，不能代替设备FPS。东端双向各50步，426件同一步撤销复用，三次101m射线同；异常叶片编辑恢复7784、Q实墙前余0.723m不穿、制动第735步归零及8合成键同。客车开门、坡道两步离地仍HOLD。
+- 847源SHA a65aaf3c1a03b7e15e2e14ac7092f2194235ae903b382141e3f19d849bbed931；99生产Web 28050861B SHA6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707；OFF原61 98文件逐个字节同。私有完整独立ZIP 122项17790863B SHA b837bc82998d3ac4a5c96cd6e734cd5f7e5908ec993e3af5926d6105c7a0de16，已检查文件登记并交付用户，同机RX7700S复测进行。原G/B25/正式地图/Android/签发/main/develop/PR、0–5.8m双挡架均不动，新轨0m、无APK、Android未测。未晋升为流畅版。
+
 ## 2026-12-26 · 15:10 R8-61 真机同画质 GPU 测试（北京时间）
 
 - [e31aa010](https://github.com/rrfdth2-sys/WindStars/commit/e31aa010d58233e21ed461803ca4614e9080f89e) [原始实测](https://github.com/rrfdth2-sys/WindStars/blob/e31aa010d58233e21ed461803ca4614e9080f89e/checks/p0-local-20261224/61-r8-rx7700s-20261226/README.zh-CN.md) blob `3c465f3c0da71fa72775348f69634816df3604d8` 实读，三次提交10文件回读。Windows Ryzen7 7735H/RX7700S、Edge159无头WebGL2 ANGLE D3D11、1280×720 DPR1 1×同天气时钟、关闭自适应/晃动/模糊；14窗口684 rAF、4103固定步、264独立GPU区间，各一轮非屏幕呈现/Android/EXE。
