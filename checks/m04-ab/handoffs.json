@@ -1,0 +1,799 @@
+{
+  "scope": "Isolated native controller and physics only. Each lane starts from a validated test V2 handoff. No renderer. No continuous full-route or hardware claim.",
+  "installed": {
+    "stage": "22cbf96-v1",
+    "files": 58,
+    "bytes": 491520,
+    "sha256": "2516a0a29b6f378ec305f73ba8d74a86bf36de5fe20123fc26fb1d8e58c7de65",
+    "modules": 29,
+    "hostHashes": 38,
+    "changedOriginal": [
+      "vite.m02-world.config.ts"
+    ],
+    "installed": 44,
+    "reinstallWrites": 0,
+    "oldConflictRefusedWithoutWrites": true,
+    "keepCleanCopy": true,
+    "noOriginalAssetsOrSlots": true
+  },
+  "lanes": {
+    "meadow": {
+      "revision": "0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5",
+      "restore": {
+        "kind": "restore",
+        "tick": 18,
+        "m": 0.09,
+        "p": [
+          0.23737,
+          18.31726,
+          115.04092
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.jade-west-return.bank",
+        "ride": "walk",
+        "error": 0.00030610455729610073
+      },
+      "waypoints": 15,
+      "finish": {
+        "kind": "finish",
+        "tick": 891,
+        "m": 55.16,
+        "p": [
+          -48.32114,
+          13.8133,
+          124.51374
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.jade-west-return.bank",
+        "ride": "walk",
+        "timing": {
+          "steps": 891,
+          "p50Ms": 54.30825699993875,
+          "p95Ms": 126.75305199995637,
+          "scope": "Node logic, no renderer",
+          "maxDelta": 0.08477349550005647,
+          "wet": 0,
+          "air": 3
+        }
+      },
+      "points": [
+        {
+          "kind": "foot",
+          "id": "rock",
+          "tick": 389,
+          "m": 24.21,
+          "p": [
+            -18.90772,
+            20.01758,
+            123.49319
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "rock-view",
+          "tick": 470,
+          "m": 27.98,
+          "p": [
+            -22.51575,
+            20.47006,
+            124.45847
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -1.604171575329164,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "petal",
+          "tick": 814,
+          "m": 51.53,
+          "p": [
+            -44.85286,
+            14.67458,
+            125.13326
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "petal-view",
+          "tick": 891,
+          "m": 55.16,
+          "p": [
+            -48.32114,
+            13.8133,
+            124.51374
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -0.6637633577663576,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        }
+      ]
+    },
+    "return": {
+      "revision": "0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5",
+      "restore": {
+        "kind": "restore",
+        "tick": 18,
+        "m": 0.1,
+        "p": [
+          -90.09078,
+          -25.57385,
+          -198.24014
+        ],
+        "layer": "L-2",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.tide-ledge.b",
+        "ride": "walk",
+        "error": 0
+      },
+      "waypoints": 20,
+      "finish": {
+        "kind": "finish",
+        "tick": 2357,
+        "m": 161.18,
+        "p": [
+          -109.32051,
+          -9.68783,
+          -93.27666
+        ],
+        "layer": "L-1",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.jade-west-return.bank",
+        "ride": "walk",
+        "timing": {
+          "steps": 2357,
+          "p50Ms": 153.28497900022194,
+          "p95Ms": 1323.6361330000218,
+          "scope": "Node logic, no renderer",
+          "maxDelta": 0.07731743154000034,
+          "wet": 0,
+          "air": 7
+        }
+      },
+      "points": [
+        {
+          "kind": "foot",
+          "id": "copper",
+          "tick": 1847,
+          "m": 129.78,
+          "p": [
+            -91.99937,
+            -9.6879,
+            -104.88817
+          ],
+          "layer": "L-1",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 52211,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "copper-view",
+          "tick": 1938,
+          "m": 134.38,
+          "p": [
+            -91.99988,
+            -9.6879,
+            -100.28488
+          ],
+          "layer": "L-1",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 1.3557901459679431,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 52211,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "mica",
+          "tick": 2266,
+          "m": 156.58,
+          "p": [
+            -104.90698,
+            -9.6879,
+            -91.98117
+          ],
+          "layer": "L-1",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 52211,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "mica-view",
+          "tick": 2357,
+          "m": 161.18,
+          "p": [
+            -109.32051,
+            -9.68783,
+            -93.27666
+          ],
+          "layer": "L-1",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -0.359844139078154,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 52211,
+          "session": 0
+        }
+      ]
+    },
+    "pass": {
+      "revision": "0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5",
+      "restore": {
+        "kind": "restore",
+        "tick": 18,
+        "m": 0.09,
+        "p": [
+          0.23737,
+          18.31726,
+          115.04092
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.jade-west-return.bank",
+        "ride": "walk",
+        "error": 0.00030610455729610073
+      },
+      "waypoints": 50,
+      "finish": {
+        "kind": "finish",
+        "tick": 4174,
+        "m": 290.95,
+        "p": [
+          147.97118,
+          24.40526,
+          -40.89235
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.jade-west-return.bank",
+        "ride": "walk",
+        "timing": {
+          "steps": 4174,
+          "p50Ms": 66.80117799993604,
+          "p95Ms": 629.7832539998926,
+          "scope": "Node logic, no renderer",
+          "maxDelta": 0.10785567243969338,
+          "wet": 0,
+          "air": 3
+        }
+      },
+      "points": [
+        {
+          "kind": "foot",
+          "id": "pass",
+          "tick": 2939,
+          "m": 214.4,
+          "p": [
+            120.90789,
+            7.52421,
+            -11.04121
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "mouth",
+          "tick": 3051,
+          "m": 221.19,
+          "p": [
+            126.91337,
+            7.92454,
+            -13.98443
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 1.4055566774653678,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 1
+        },
+        {
+          "kind": "foot",
+          "id": "brook",
+          "tick": 3467,
+          "m": 248.28,
+          "p": [
+            150.9373,
+            12.90143,
+            -11.02486
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -0.6834132398743341,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 2
+        },
+        {
+          "kind": "foot",
+          "id": "wings",
+          "tick": 3928,
+          "m": 277.15,
+          "p": [
+            142.49129,
+            19.69044,
+            -30.87612
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 1.6809083629347086,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 3
+        },
+        {
+          "kind": "foot",
+          "id": "summit",
+          "tick": 4174,
+          "m": 290.95,
+          "p": [
+            147.97118,
+            24.40526,
+            -40.89235
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -2.837437628709306,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 4
+        }
+      ]
+    },
+    "train": {
+      "revision": "22cbf96c426c4f2bdd6bcc6b58a480d30ede9a07",
+      "restore": {
+        "kind": "restore",
+        "tick": 18,
+        "m": 0.1,
+        "p": [
+          -90.09078,
+          -25.57385,
+          -198.24014
+        ],
+        "layer": "L-2",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.tide-ledge.b",
+        "ride": "walk",
+        "error": 0
+      },
+      "waypoints": 21,
+      "finish": {
+        "kind": "finish",
+        "tick": 12974,
+        "m": 279.37,
+        "p": [
+          -113.42865,
+          29.5558,
+          -207.04471
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.silver-ridge.b",
+        "ride": "ride",
+        "timing": {
+          "steps": 12974,
+          "p50Ms": 81.3323790000286,
+          "p95Ms": 327.8517770000035,
+          "scope": "Node logic, no renderer",
+          "maxDelta": 0.10376213976925772,
+          "wet": 0,
+          "air": 3
+        }
+      },
+      "points": [
+        {
+          "kind": "foot",
+          "id": "platform",
+          "tick": 11673,
+          "m": 214.99,
+          "p": [
+            -112.60716,
+            29.06893,
+            -208.89888
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.silver-ridge.b",
+          "ride": "walk",
+          "yaw": -1.0648617331454808,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "cloth",
+          "tick": 12126,
+          "m": 236.7,
+          "p": [
+            -123.22327,
+            27.79088,
+            -221.45242
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": 0,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        },
+        {
+          "kind": "foot",
+          "id": "dye",
+          "tick": 12206,
+          "m": 240.21,
+          "p": [
+            -121.79588,
+            27.20066,
+            -224.60269
+          ],
+          "layer": "L0",
+          "ground": true,
+          "hp": 100,
+          "min": 100,
+          "station": "m02.jade-west-return.bank",
+          "ride": "walk",
+          "yaw": -1.5585222099465668,
+          "stand": true,
+          "enabledBuffers": true,
+          "active": 2,
+          "session": 0
+        }
+      ],
+      "lift": {
+        "ticks": 3081,
+        "pinnedSM": 36.08331,
+        "riseM": 58.43511
+      },
+      "path": {
+        "footMetres": 62.24,
+        "minHealth": 100,
+        "creditedBeforeReboard": 0,
+        "revisionAfter": 3
+      },
+      "reboard": {
+        "kind": "reboard",
+        "tick": 12974,
+        "m": 279.37,
+        "p": [
+          -113.42865,
+          29.5558,
+          -207.04471
+        ],
+        "layer": "L0",
+        "ground": true,
+        "hp": 100,
+        "min": 100,
+        "station": "m02.silver-ridge.b",
+        "ride": "ride",
+        "journal": {
+          "leg": "down",
+          "index": 0,
+          "visited": [
+            "岩台晒染坡"
+          ]
+        },
+        "phase": "returned",
+        "error": 0.06538881619548399,
+        "sameCar": true
+      },
+      "milestones": [
+        {
+          "id": "platform-m02.tide-ledge.b",
+          "tick": 19,
+          "p": [
+            -90.09078,
+            -25.57386,
+            -198.24014
+          ],
+          "phase": "walk",
+          "sM": 1.8,
+          "speed": 0,
+          "revision": 0
+        },
+        {
+          "id": "board-m02.tide-ledge.b",
+          "tick": 52,
+          "p": [
+            -89.84,
+            -24.937,
+            -196.22
+          ],
+          "phase": "ride",
+          "sM": 1.8,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "signal",
+          "tick": 210,
+          "p": [
+            -90.59,
+            -24.937,
+            -196.22
+          ],
+          "phase": "ride",
+          "sM": 2.55,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "lock-west",
+          "tick": 275,
+          "p": [
+            -90.59,
+            -24.937,
+            -196.22
+          ],
+          "phase": "ride",
+          "sM": 2.55,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "lower-deck",
+          "tick": 2148,
+          "p": [
+            -95.90295,
+            -24.937,
+            -169.19347
+          ],
+          "phase": "ride",
+          "sM": 36.08331,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "ready-high",
+          "tick": 2161,
+          "p": [
+            -95.90295,
+            -24.937,
+            -169.19347
+          ],
+          "phase": "ride",
+          "sM": 36.08331,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "motion-high",
+          "tick": 2210,
+          "p": [
+            -95.90295,
+            -24.93691,
+            -169.19347
+          ],
+          "phase": "ride",
+          "sM": 36.08331,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "dock-high",
+          "tick": 5291,
+          "p": [
+            -95.90295,
+            33.4982,
+            -169.19347
+          ],
+          "phase": "ride",
+          "sM": 36.08331,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "clear-high",
+          "tick": 5644,
+          "p": [
+            -94.85957,
+            33.49819,
+            -163.27612
+          ],
+          "phase": "ride",
+          "sM": 42.09194,
+          "speed": 1.14545,
+          "revision": 1
+        },
+        {
+          "id": "braked",
+          "tick": 5677,
+          "p": [
+            -94.79941,
+            33.49819,
+            -162.93496
+          ],
+          "phase": "ride",
+          "sM": 42.43836,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "north-stop",
+          "tick": 11622,
+          "p": [
+            -113.42865,
+            29.5558,
+            -207.04471
+          ],
+          "phase": "ride",
+          "sM": 153.90034,
+          "speed": 0,
+          "revision": 1
+        },
+        {
+          "id": "exit-m02.silver-ridge.b",
+          "tick": 11667,
+          "p": [
+            -112.60716,
+            29.0688,
+            -208.89888
+          ],
+          "phase": "walk",
+          "sM": 153.90034,
+          "speed": 0,
+          "revision": 2
+        },
+        {
+          "id": "foot-m02.silver-ridge.b",
+          "tick": 11673,
+          "p": [
+            -112.60716,
+            29.06893,
+            -208.89888
+          ],
+          "phase": "walk",
+          "sM": 153.90034,
+          "speed": 0,
+          "revision": 2
+        },
+        {
+          "id": "platform-m02.silver-ridge.b",
+          "tick": 12936,
+          "p": [
+            -112.66438,
+            29.06879,
+            -208.93053
+          ],
+          "phase": "walk",
+          "sM": 153.90034,
+          "speed": 0,
+          "revision": 2
+        },
+        {
+          "id": "board-m02.silver-ridge.b",
+          "tick": 12969,
+          "p": [
+            -113.42865,
+            29.5558,
+            -207.04471
+          ],
+          "phase": "ride",
+          "sM": 153.90034,
+          "speed": 0,
+          "revision": 3
+        }
+      ]
+    }
+  }
+}
