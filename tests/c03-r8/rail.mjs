@@ -2,13 +2,37 @@
 // runs the real empty vehicle. No in-motion rider, schedule or route grant.
 import assert from 'node:assert/strict'
 export async function play(mode, io) {
-  const { record, page, advance, step, hud, gate, stick, tap, end, zoom, drag } = io
+  const { record, page, advance, step, hud, gate, stick, tap, end, zoom, drag, point } = io
   const state = async () =>
     page.evaluate(() => JSON.parse(document.querySelector('#world').dataset.m02UnifiedYard))
   const control = (name) => '#m02-unified-yard-controls [data-yard="' + name + '"]'
   const press = async (name) => {
     assert.equal(await page.locator(control(name)).isDisabled(), false, 'disabled ' + name)
-    await tap(control(name))
+    // This panel consumes native trusted clicks. Deliver one browser tap
+    // without inserting a CDP round trip between down and up under CPU load.
+    // Listen passively so an undelivered tap cannot count as a game failure.
+    const key = control(name),
+      p = await point(key, 7)
+    const prior = await state()
+    const bench = prior.dock.bench
+    const support = bench
+      ? [bench.benchSupported, bench.standSupported, bench.standingClear, bench.torsoClear]
+      : null
+    await page.locator(key).evaluate((button) => {
+      window.wsYardClick = []
+      button.addEventListener('click', (event) => window.wsYardClick.push(event.isTrusted), {
+        once: true,
+        passive: true,
+        capture: true,
+      })
+    })
+    await page.touchscreen.tap(p.x, p.y)
+    await page.waitForFunction(() => window.wsYardClick.length > 0, null, { polling: 80, timeout: 120000 })
+    const result = await page.evaluate(() => window.wsYardClick)
+    assert.deepEqual(result, [true])
+    record.panelClicks ??= []
+    record.panelClicks.push({ name, tick: record.frames.at(-1).tick, trusted: result[0], support })
+    console.error('panel-click', name, result[0], support)
   }
   if (mode === 'realtime') {
     // A second check without stepping, seeding Math.random, intercepting skin
@@ -190,8 +214,7 @@ export async function play(mode, io) {
   const side = await mark('seat-side', 12)
   assert.deepEqual(side.mine, arrival.mine)
   assert(side.occupiedAvatar && side.dock.seat.phase === 'seated')
-  // Inspect both sides of the seated rider. Some fixed camera directions
-  // deliberately hide the actor in the narrow cabin. Keep these observations.
+  // Keep both camera directions even if the game culls the rider in either view.
   for (const [x, y, name] of [
     [320, 40, 'seat-front'],
     [-575, -8, null],
@@ -207,6 +230,14 @@ export async function play(mode, io) {
   await drag(255, 0)
   await zoom(520)
   await advance(12)
+  // Compare the same occupied interval without retrying the blocked
+  // original stand control. The explicit cut must remain visible in reports.
+  if (process.env.C03_STOP_AT_SEAT === '1') {
+    record.stopAtSeat = true
+    const end = await read()
+    assert(end.occupiedAvatar && end.dock.seat.phase === 'seated' && !end.dock.seat.capsule)
+    return
+  }
   await press('stand')
   assert.equal((await mark('standing', 13)).dock.seat.phase, 'stand')
   const released = await mark('released', 25)

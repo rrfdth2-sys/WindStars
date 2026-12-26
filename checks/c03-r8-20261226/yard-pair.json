@@ -1,0 +1,379 @@
+{
+  "scope": "Local production index, SwiftShader. No HP inference, hardware or frame-time claim.",
+  "seat": {
+    "comparedThrough": "occupied before stand",
+    "matchedInputs": 12,
+    "trustedControls": [
+      "call",
+      "deploy",
+      "sit"
+    ],
+    "seatedRevision": 1,
+    "lastTick": 1083,
+    "baseline": "HOLD_NO_STAND_CLICK",
+    "candidate": "CUT_AT_SEAT",
+    "disembark": "NOT VERIFIED",
+    "retraction": "NOT VERIFIED",
+    "occupiedMotion": "NOT RUN"
+  },
+  "attempts": {
+    "baselineRounds": 3,
+    "first": "renderer crash before controls",
+    "second": "seated 13 nominal intervals after gesture",
+    "third": "no trusted stand click observed within 120s",
+    "samePrefixRenderSamples": 186,
+    "samePrefixSkinSamples": 10,
+    "differentImages": [
+      "station-hud"
+    ]
+  },
+  "pairedInput": true,
+  "standardTelemetryEqual": true,
+  "visibleCharacterCostEqual": true,
+  "scenePeakDrawDelta": 0,
+  "scenePeakTriangleDelta": 0,
+  "before": {
+    "mode": "yard",
+    "version": "c8c6189",
+    "browser": "158.0.8127.0",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "controlledRAF": true,
+    "viewport": {
+      "width": 1280,
+      "height": 840
+    },
+    "dpr": 0.62,
+    "buffer": [
+      793,
+      520
+    ],
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "702ffd66be297602fcedd1a36360d513b10940f0d348a2144ede69025f69803b",
+    "loaded": 84,
+    "layer": "L+1",
+    "initialColliders": 66220,
+    "owners": 3,
+    "closed": true,
+    "protectedSlots": null,
+    "bones": 65,
+    "clips": 28,
+    "clipNamesHash": "ee7c8b951377d45fb08b1dde583a02240b5105cf551b688823ffc6302432a467",
+    "pngCount": 12,
+    "pngDigest": "b2e7533b50b0287be8312b1bc8945db779674f86df88665d84fc975e0bc2f953",
+    "filmCount": 0,
+    "displayed": 186,
+    "simSteps": 1083,
+    "packedPoses": 10,
+    "poseHash": "3bb8725774c285ebb4d6fdefe461838102f8587c4f5ad0b5c04e0c04aff7eda0",
+    "standardReadbacks": 186,
+    "standardStateHash": "e2a32508a153b62a1a3be2fedc08e6e0d890907ddb02d087903aa1033031590d",
+    "peakSceneDraws": 8522,
+    "peakSceneTriangles": 2481223,
+    "peakStandardDraws": 8522,
+    "peakStandardTriangles": 2481223,
+    "ownerChecks": 10,
+    "hidden": [],
+    "visibleChecks": 10,
+    "visibleActorPasses": 2,
+    "visibleActorTriangles": 338404,
+    "observations": [
+      [
+        36,
+        "station",
+        "idle",
+        0
+      ],
+      [
+        738,
+        "arrival",
+        "idle",
+        0
+      ],
+      [
+        744,
+        "open",
+        "idle",
+        0
+      ],
+      [
+        853,
+        "boarding",
+        "walk",
+        0
+      ],
+      [
+        995,
+        "in-cabin",
+        "idle",
+        0
+      ],
+      [
+        1008,
+        "sitting",
+        "idle",
+        0
+      ],
+      [
+        1029,
+        "seated",
+        "idle",
+        0
+      ],
+      [
+        1041,
+        "seat-side",
+        "idle",
+        0
+      ],
+      [
+        1053,
+        "seat-front",
+        "idle",
+        0
+      ],
+      [
+        1071,
+        "seat-other",
+        "idle",
+        0
+      ]
+    ],
+    "rail": [
+      [
+        "arrival",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "open",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "boarding",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "in-cabin",
+        "walk",
+        true,
+        true,
+        true
+      ],
+      [
+        "sitting",
+        "sit",
+        false,
+        false,
+        true
+      ],
+      [
+        "seated",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-side",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-front",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-other",
+        "seated",
+        false,
+        false,
+        true
+      ]
+    ]
+  },
+  "candidate": {
+    "mode": "yard",
+    "version": "D",
+    "browser": "158.0.8127.0",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "controlledRAF": true,
+    "viewport": {
+      "width": 1280,
+      "height": 840
+    },
+    "dpr": 0.62,
+    "buffer": [
+      793,
+      520
+    ],
+    "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+    "manifest": "07a62d95fbf8e6d917a9a6c4d8b4eeb396cca607c829372e89b24070096f2808",
+    "loaded": 84,
+    "layer": "L+1",
+    "initialColliders": 66220,
+    "owners": 3,
+    "closed": true,
+    "protectedSlots": 6,
+    "bones": 65,
+    "clips": 28,
+    "clipNamesHash": "ee7c8b951377d45fb08b1dde583a02240b5105cf551b688823ffc6302432a467",
+    "pngCount": 12,
+    "pngDigest": "49c885b029f0a8a51d63f9e1326a0ef147474fe72ec9fa22e113d4447ff89b6d",
+    "filmCount": 0,
+    "displayed": 186,
+    "simSteps": 1083,
+    "packedPoses": 10,
+    "poseHash": "c50ce03b922e0b4688eef4d24be4d54db4969b3692bee16b9179130905f9a05b",
+    "standardReadbacks": 186,
+    "standardStateHash": "e2a32508a153b62a1a3be2fedc08e6e0d890907ddb02d087903aa1033031590d",
+    "peakSceneDraws": 8522,
+    "peakSceneTriangles": 2481223,
+    "peakStandardDraws": 8522,
+    "peakStandardTriangles": 2481223,
+    "ownerChecks": 10,
+    "hidden": [],
+    "visibleChecks": 10,
+    "visibleActorPasses": 2,
+    "visibleActorTriangles": 338404,
+    "observations": [
+      [
+        36,
+        "station",
+        "idle",
+        0
+      ],
+      [
+        738,
+        "arrival",
+        "idle",
+        0
+      ],
+      [
+        744,
+        "open",
+        "idle",
+        0
+      ],
+      [
+        853,
+        "boarding",
+        "walk",
+        0
+      ],
+      [
+        995,
+        "in-cabin",
+        "idle",
+        0
+      ],
+      [
+        1008,
+        "sitting",
+        "idle",
+        0
+      ],
+      [
+        1029,
+        "seated",
+        "idle",
+        0
+      ],
+      [
+        1041,
+        "seat-side",
+        "idle",
+        0
+      ],
+      [
+        1053,
+        "seat-front",
+        "idle",
+        0
+      ],
+      [
+        1071,
+        "seat-other",
+        "idle",
+        0
+      ]
+    ],
+    "rail": [
+      [
+        "arrival",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "open",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "boarding",
+        "walk",
+        true,
+        false,
+        true
+      ],
+      [
+        "in-cabin",
+        "walk",
+        true,
+        true,
+        true
+      ],
+      [
+        "sitting",
+        "sit",
+        false,
+        false,
+        true
+      ],
+      [
+        "seated",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-side",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-front",
+        "seated",
+        false,
+        false,
+        true
+      ],
+      [
+        "seat-other",
+        "seated",
+        false,
+        false,
+        true
+      ]
+    ]
+  }
+}

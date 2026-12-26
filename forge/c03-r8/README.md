@@ -173,3 +173,56 @@ blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T20/deformation.py" 
 node "$T20/compare.mjs" "$PRIOR/base" "$OUT/court-D" "$OUT/skin-D.json" motion > "$OUT/court-D-summary.json"
 node "$T/verify-court.mjs" "$PRIOR/crest" "$OUT/court-D" "$PRIOR/crest-court.json" "$OUT/court-D-summary.json" D
 ```
+
+## 第六阶段 · 银岭换乘站
+
+车站有两条独立的观察路径。保留原生剧本严格的失败断言，再从生产入口操作原有车站按钮。两条路径的离车走距不同，不能拿其中一条替代另一条的结果。
+
+### 固定步与原生判据
+
+原生路径加载 c8c6189 的原脚本和既有 `yard-final.json`。沿用第二阶段的版本适配，在每一步加只读观察，不改走距、乘降规则或物理断言。原剧本在越过踏板外沿 0.34 m 后松开摇杆，21 步后发出收板指令，再过 3 步断言踏板已收起。原版在第 1,272 步触发失败。仅当失败位置、事件内容与原记录吻合时，外部比较器才正常结束。原始状态和内部退出码始终保留。
+
+```sh
+node "$T/native.mjs" "$CTRL" "$H0" "$BASE" "$REC" "$SEED" "$OUT/board-base" yard
+for j in B D
+do
+  node "$T/native.mjs" "$CTRL" "$OUT/$j/source" "$OUT/$j/web" "$REC" "$SEED" "$OUT/board-$j" yard
+done
+node "$T/verify-board.mjs" "$OUT/board-base" "$OUT/board-B" "$OUT/board-D" "$OUT/seat"
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
+  "$PRIOR/base" "$PRIOR/crest" "$OUT/raw-seat.json" \
+  "$OUT/seat/original" "$OUT/seat/B" "$OUT/seat/D"
+node "$T/verify-overlap.mjs" "$OUT/raw-seat.json" "$OUT/seat/original" "$OUT/seat/B" "$OUT/seat/D"
+```
+
+`seat` 只含原生测试中第 964 至 1,092 步的连续矩阵和最少必要标签，覆盖蓄力、坐下、坐稳、起身与恢复。分类依据旧脚本读取的界面状态，同时检查物理胶囊的真实开关。第 1,051 步的界面读数落后物理状态一步。不能用该界面值修正物理读数。
+
+### 游戏画面与原面板
+
+沿用 1280 × 840 视口，单独将此场景的设备缩放设为 0.62。原生面板依赖可信点击事件。浏览器发出一次触摸，记录被动监听到的点击与座板支撑，未直接调用事件处理函数。摇杆沿踏板前进和退出。站台实景只检查到坐稳后的转镜。原版第三轮点击“起身”超时，D 版到该按钮之前就停止。没有用脚本代为调用起身。
+
+```sh
+for j in base D
+do
+  scene="$BASE"
+  if [ "$j" = D ]
+  then
+    scene="$OUT/D/web"
+  fi
+  C03_DPR=0.62 C03_STOP_AT_SEAT=1 node "$T/play.mjs" yard "$scene" "$SEED" "$OUT/view-yard-$j"
+done
+node "$T/verify-play.mjs" "$OUT/view-yard-base" "$OUT/view-yard-D" --seat
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
+  "$PRIOR/base" "$PRIOR/crest" "$OUT/raw-yard.json" "$OUT/view-yard-base" "$OUT/view-yard-D"
+node "$T/verify-overlap.mjs" "$OUT/raw-yard.json" "$OUT/view-yard-base" "$OUT/view-yard-D"
+```
+
+这里的复现命令将两版都停在相同区间。保有原始三轮记录的私有工作区可直接把第三轮目录作为原版输入，并在 `--seat` 后另附第一、二轮目录，用于核实超时、失败位置与前缀一致性。不会把失败记录改写为全程通过。原版第三轮未到达旧键读取，摘要保留空值。
+
+### 单独核对角色起身
+
+```sh
+node "$T/seat-view.mjs" "$OUT/D/source" "$BASE/liora.glb" "$OUT/D/liora.glb" "$OUT/seat" "$OUT/seat-view"
+```
+
+只读取原生记录第 995 至 1,058 步，重放 64 个实际关节矩阵组。两版各使用对应 GLB、同一份原角色着色器与独立固定正交相机。镜头涵盖两版全部姿态，保留每步的世界位置。逐份比较上传到 WebGL 的 65 个骨骼矩阵是否与原生记录逐字节相同。角色以外没有加载车体、植被、地面或碰撞。未更新表情与眨眼。不能用该视图证明站台按钮可用、脚底支撑、与车体的间隙或正式渲染效果。

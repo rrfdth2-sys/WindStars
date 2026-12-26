@@ -132,6 +132,27 @@ for (const [i, r] of data.runs.entries()) {
         ]
       }),
   )
+  if (subset.mode === 'native-seat') {
+    assert.equal(info.state, 'HOLD')
+    assert.equal(frames, 129)
+    assert.equal(sample[0].tick, 964)
+    assert.equal(sample.at(-1).tick, 1092)
+    for (const [j, row] of sample.entries()) assert.equal(row.tick, j + 964)
+    subset.parentPoseHash = info.parentPoseHash
+    subset.byObservedPhase = Object.fromEntries(
+      ['before', 'sit', 'seated', 'stand', 'after'].map((phase) => {
+        const a = aggregate(r.frames.filter((_, j) => sample[j].phase === phase))
+        const contacts = Object.fromEntries(
+          groups.filter((k) => a.overlaps[k].frames).map((k) => [k, a.overlaps[k]]),
+        )
+        return [phase, { frames: a.frames, contacts }]
+      }),
+    )
+    assert.deepEqual(
+      Object.values(subset.byObservedPhase).map((v) => v.frames),
+      [31, 26, 5, 26, 41],
+    )
+  }
   if (subset.mode === 'field') {
     const actions = [...new Set(r.frames.map((row) => row.anim))]
     assert(actions.every((name) => /^[a-zA-Z0-9]+$/.test(name)))

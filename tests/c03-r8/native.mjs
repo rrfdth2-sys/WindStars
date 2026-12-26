@@ -1,6 +1,6 @@
-// Replay c8c6189's original R8 field cases in a fresh, private directory.
+// Replay c8c6189's original R8 field or stationary boarding cases in a fresh, private directory.
 // Adapt only the two input version fingerprints, capture after the unchanged
-// game tick, retain the original assertions and report known air misses as HOLD.
+// game tick, retain the original assertions and retain known air and ramp failures as HOLD.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
@@ -8,8 +8,9 @@ import { mkdirSync, readFileSync as read, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { entries, summary, fresh, save } from '../../forge/c03-r8/prepare.mjs'
 import { sha } from '../../forge/c03-character-art-motion/glb.mjs'
-const [h, s, w, r, fixture, output] = process.argv.slice(2)
-assert(output, 'node native.mjs C03_c8c6189 SOURCE WEB RECOVERY SEED NEW_WORK')
+const [h, s, w, r, fixture, output, lane = 'field'] = process.argv.slice(2)
+assert(['field', 'yard'].includes(lane))
+assert(output, 'node native.mjs C03_c8c6189 SOURCE WEB RECOVERY SEED NEW_WORK [field|yard]')
 const [control, source, web, rec, seed] = [h, s, w, r, fixture].map((p) => realpathSync(p))
 const work = fresh(output, control, source, web, rec)
 const sourceHash = summary(entries(source, true)).sha256
@@ -31,7 +32,10 @@ if (model === original) {
   assert.equal(model, 'cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826')
   assert.equal(receipt.c03.profile, 'R8-c8c6189')
   assert.equal(receipt.c03.sourceHash, sourceHash)
-  assert.equal(receipt.c03.baseline.sha256, '702ffd66be297602fcedd1a36360d513b10940f0d348a2144ede69025f69803b')
+  assert.equal(
+    receipt.c03.baseline.sha256,
+    '702ffd66be297602fcedd1a36360d513b10940f0d348a2144ede69025f69803b',
+  )
 }
 const take = (name, key) => {
   const b = read(join(control, 'tests/c03-world-motion', name))
@@ -88,6 +92,30 @@ function logPose(hero,g,phys,tick){
     ends:point('tips',0,-.24,.06).toArray()}
   samples.push(pose)
 }
+// For the original stationary boarding suite, take the same post-pose
+// samples and independently hash all fixed ticks, including the empty summon.
+if (lane === 'yard') {
+  exact('const poses=[], samples=[];', 'const poses=[], samples=[], travel=[];')
+  exact(
+    '      const a = status();',
+    [
+      '      const a = status();',
+      '      const seat = a.dock.seat;',
+      '      travel.push([report.ticks,game.p.toArray(),game.v.toArray(),game.yaw,game.anim,game.motion.age,',
+      '        phys.grounded,phys.capsule.isEnabled(),a.s,a.v,a.mine.moving,a.occupiedAvatar,seat,',
+      '        a.dock.physicalPlate,a.dock.cabinFooting,a.dock.bodyFixed]);',
+      '      if (samples.at(-1)?.tick === report.ticks) samples.at(-1).seat = seat;',
+    ].join('\n'),
+  )
+  exact(
+    '  report.poseHash=sha(binary);report.frames=samples.length;',
+    [
+      '  report.poseHash=sha(binary);report.frames=samples.length;',
+      '  report.travelHash=sha(JSON.stringify(travel));',
+      '  writeFileSync(new URL("travel.json",import.meta.url),JSON.stringify(travel),{flag:"wx",mode:0o600});',
+    ].join('\n'),
+  )
+}
 mkdirSync(work, { mode: 0o700 })
 for (const [name, txt] of Object.entries({ 'yard.mjs': driver, 'host.ts': host, 'field.mjs': field }))
   save(join(work, name), txt)
@@ -100,7 +128,7 @@ const run = spawnSync(
     join(rec, 'field-habitat-v1/districts.json'),
     join(rec, 'flora.json'),
     seed,
-    'field',
+    lane,
   ],
   { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8', maxBuffer: 4e6 },
 )
@@ -111,37 +139,56 @@ save(
   join(work, 'capture.json'),
   JSON.stringify({ model, sourceHash, exit: run.status, ...raw }, null, 2) + '\n',
 )
-console.log('Observed', run.status, raw.frames, raw.pass, raw.total, raw.trajectory)
-assert.equal(raw.frames, 2700)
-assert.equal(raw.ticks, 2700)
-assert.equal(raw.events[0].owners, 3)
-assert.equal(raw.events[0].colliders, 66100)
-assert.equal(raw.events.at(-1).protectedKeys, 6)
-assert.equal(raw.events.at(-1).copyReopened, true)
-assert.deepEqual(
-  raw.cases[3].hits.map((c) => [c.step, c.lost]),
-  [
-    [14, 19],
-    [37, 24],
-    [64, 29],
-    [101, 34],
-  ],
-)
-assert.equal(raw.cases[3].lost, 106)
-assert.equal(raw.cases[4].lost, 126)
-assert.equal(raw.cases[5].lost, 45)
-assert.deepEqual(
-  raw.cases[6].hits.map((c) => c.lost),
-  [32, 46],
-)
-assert.deepEqual(
-  raw.cases.map((c, i) => (c.ok ? null : i)).filter((i) => i !== null),
-  [7, 10],
-)
-assert.deepEqual(
-  raw.cases.slice(7, 11).map((c) => c.lost),
-  [196, 241, 241, 99],
-)
-assert.equal(raw.state, 'HOLD')
-assert.equal(run.status, 1)
-console.log('Expected original two air-geometry holds preserved. No gameplay assertions removed.')
+if (lane === 'yard') {
+  console.log('Boarding', run.status, raw.state, raw.ticks, raw.frames)
+  // The c8c6189 reference itself does not clear the plate with its old
+  // 0.34 m exit. This is a comparison against the original failed assertion.
+  const priorFile = read(join(control, 'checks/cloud-c03-control-20261226/yard-final.json'))
+  assert.equal(sha(priorFile), 'a238b63ddc621754c47643dd448464d9390ef5607cb6aebe431be28417b4aa1e')
+  const prior = JSON.parse(priorFile)
+  assert.equal(run.status, 1)
+  assert.equal(raw.state, 'HOLD')
+  assert.equal(raw.ticks, 1272)
+  assert.equal(raw.frames, 696)
+  assert.match(raw.error, /assert\(!status\(\)\.dock\.open\)/)
+  for (const key of ['state', 'main', 'events', 'ticks', 'contacts', 'error'])
+    assert.deepEqual(raw[key], prior[key], key)
+  for (const key of ['world', 'flora', 'seed', 'cold', 'shaft'])
+    assert.equal(raw.inputs[key], prior.inputs[key], key)
+  console.log('Expected stationary suite HOLD retained. No checks after the old retraction assertion ran.')
+} else {
+  console.log('Observed', run.status, raw.frames, raw.pass, raw.total, raw.trajectory)
+  assert.equal(raw.frames, 2700)
+  assert.equal(raw.ticks, 2700)
+  assert.equal(raw.events[0].owners, 3)
+  assert.equal(raw.events[0].colliders, 66100)
+  assert.equal(raw.events.at(-1).protectedKeys, 6)
+  assert.equal(raw.events.at(-1).copyReopened, true)
+  assert.deepEqual(
+    raw.cases[3].hits.map((c) => [c.step, c.lost]),
+    [
+      [14, 19],
+      [37, 24],
+      [64, 29],
+      [101, 34],
+    ],
+  )
+  assert.equal(raw.cases[3].lost, 106)
+  assert.equal(raw.cases[4].lost, 126)
+  assert.equal(raw.cases[5].lost, 45)
+  assert.deepEqual(
+    raw.cases[6].hits.map((c) => c.lost),
+    [32, 46],
+  )
+  assert.deepEqual(
+    raw.cases.map((c, i) => (c.ok ? null : i)).filter((i) => i !== null),
+    [7, 10],
+  )
+  assert.deepEqual(
+    raw.cases.slice(7, 11).map((c) => c.lost),
+    [196, 241, 241, 99],
+  )
+  assert.equal(raw.state, 'HOLD')
+  assert.equal(run.status, 1)
+  console.log('Expected original two air-geometry holds preserved. No gameplay assertions removed.')
+}

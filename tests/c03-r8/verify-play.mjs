@@ -4,7 +4,11 @@ import assert from 'node:assert/strict'
 import { readFileSync as read } from 'node:fs'
 import { join } from 'node:path'
 import { sha } from '../../forge/c03-character-art-motion/glb.mjs'
-const [before, after] = process.argv.slice(2)
+import { compareSeat, pastAttempts } from './check-seat.mjs'
+const [before, after, flag, first, second] = process.argv.slice(2)
+const bounded = flag === '--seat'
+assert(!flag || bounded)
+if (bounded) assert(after && !!first === !!second)
 assert(before, 'node verify-play.mjs ORIGINAL [CANDIDATE] or node verify-play.mjs SMOKE')
 const hash = (obj) => sha(JSON.stringify(obj))
 const original = 'c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588'
@@ -20,9 +24,13 @@ const web = {
 function inspect(folder) {
   const r = JSON.parse(read(join(folder, 'capture.json')))
   const { start: s, frames, mode } = r
-  assert.equal(r.state, 'PASS')
+  if (bounded) assert.equal(r.mode, 'yard')
+  else {
+    assert(!r.stopAtSeat)
+    assert.equal(r.state, 'PASS')
+    assert.equal(r.legacyProtected, 6)
+  }
   assert.deepEqual(r.faults, [])
-  assert.equal(r.legacyProtected, 6)
   assert([original, art].includes(r.model))
   const version = Object.keys(web).find((k) => web[k] === r.manifest.sha256)
   assert(version, 'unreviewed web manifest')
@@ -66,7 +74,7 @@ function inspect(folder) {
     initialColliders: s.colliders,
     owners: s.owners,
     closed: true,
-    protectedSlots: r.legacyProtected,
+    protectedSlots: r.legacyProtected ?? null,
     bones: s.bones,
     clips: s.clips.length,
     clipNamesHash: hash(s.clips),
@@ -175,7 +183,16 @@ function inspect(folder) {
         anim,
       )
   }
-  if (mode === 'yard') {
+  if (mode === 'yard' && !bounded) {
+    const panel = r.panelClicks
+    assert.deepEqual(
+      panel.map((q) => q.name),
+      ['call', 'deploy', 'sit', 'stand', 'retract'],
+    )
+    assert(panel.every((q) => q.trusted && Number.isInteger(q.tick)))
+    assert(panel.every((q, k) => k === 0 || q.tick > panel[k - 1].tick))
+    assert.deepEqual(panel[2].support, [true, true, true, true])
+    assert.deepEqual(panel[3].support, [true, true, true, true])
     const terminal = r.marks.at(-1)
     assert(
       terminal.deployedAndStowed &&
@@ -185,6 +202,7 @@ function inspect(folder) {
     )
     assert(r.marks.slice(0, -1).every((t) => t.stopped))
     const by = (name) => r.marks.find((x) => x.sequence === name)
+    assert(by('sitting').phase === 'sit' && by('standing').phase === 'stand')
     assert(by('seated').occupied && !by('seated').capsule && by('seated').revision === 1)
     assert(
       !by('released').occupied &&
@@ -193,6 +211,12 @@ function inspect(folder) {
         by('released').revision === 2,
     )
     assert(!by('closed').plate && !by('closed').fixed && by('closed').grounded)
+    assert(by('back').grounded && !by('back').footing)
+    assert.deepEqual([by('seated').phase, by('released').phase], ['seated', 'walk'])
+    for (const m of r.marks.slice(0, -1)) {
+      assert.equal(m.visible, !hidden.includes(m.sequence))
+      assert(!m.occupied || (m.stopped && m.plate && m.fixed && !m.capsule))
+    }
   }
   const state = standard.map(({ n, tick, anim, action, age, p, busy, grounded, charge, meter }) => [
     n,
@@ -229,6 +253,22 @@ function inspect(folder) {
       mode === 'yard'
         ? r.marks.map((m) => [m.sequence, m.phase, m.capsule, m.footing, m.visible])
         : undefined,
+    boarding:
+      mode === 'yard' && !bounded
+        ? {
+            trustedClicks: r.panelClicks.map((q) => [q.name, q.tick]),
+            supportedAtSeatAndStand: true,
+            sameVehicle: r.marks.at(-1).sameVehicle,
+            rampM: r.marks.at(-1).rampM,
+            exitThresholdM: 0.83,
+            passengerLineUnchanged: r.marks.at(-1).passengerLineUnchanged,
+            stoppedThroughoutOccupancy: true,
+            revision: r.marks
+              .filter((q) => ['seated', 'released'].includes(q.sequence))
+              .map((q) => q.revision),
+            closed: r.marks.at(-1).deployedAndStowed,
+          }
+        : undefined,
     early: early && {
       taps: early.touches,
       observe: early.watch.map((n) => [n, labeled('early-' + n).anim]),
@@ -250,10 +290,18 @@ if (after) {
     assert.equal(a.safe.version, 'c8c6189')
     assert.equal(b.safe.version, 'D')
   }
-  for (const k of ['mode', 'viewport', 'deviceScaleFactor', 'browser', 'touches', 'manual'])
+  if (bounded) {
+    out.seat = compareSeat(a.r, b.r)
+    if (first) out.attempts = pastAttempts(first, second, before, a.r)
+  } else assert.deepEqual(a.r.touches, b.r.touches)
+  for (const k of ['mode', 'viewport', 'deviceScaleFactor', 'browser', 'manual'])
     assert.deepEqual(a.r[k], b.r[k], k)
   assert.deepEqual(a.r.start, b.r.start, 'same start and host readback')
   assert.deepEqual(a.state, b.state, 'movement and standard actions')
+  if (a.r.mode === 'yard') {
+    assert.deepEqual(a.r.marks, b.r.marks)
+    assert.deepEqual(a.r.panelClicks, b.r.panelClicks)
+  }
   assert.deepEqual(a.safe.hidden, b.safe.hidden, 'same visibility')
   assert.equal(a.safe.ownerChecks, b.safe.ownerChecks)
   assert.equal(a.safe.visibleChecks, b.safe.visibleChecks)

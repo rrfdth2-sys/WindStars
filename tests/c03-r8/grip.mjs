@@ -6,6 +6,7 @@ import { readFileSync as read } from 'node:fs'
 import { join } from 'node:path'
 import { Matrix4, Vector3 } from 'three'
 import { readGLB, sha } from '../../forge/c03-character-art-motion/glb.mjs'
+import { compareSeat } from './check-seat.mjs'
 const [model, ref, ...pairs] = process.argv.slice(2)
 assert(ref && pairs.length % 2 === 0, 'node grip.mjs D_GLB NATIVE_D [BASE_WEB_CAPTURE D_WEB_CAPTURE] ...')
 const expected = 'cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826'
@@ -95,7 +96,8 @@ function contacts(run) {
 for (let i = 0; i < pairs.length; i += 2) {
   const a = load(pairs[i]),
     b = load(pairs[i + 1])
-  for (const x of [a, b]) assert.equal(x.report.state, 'PASS')
+  if (b.report.stopAtSeat) compareSeat(a.report, b.report)
+  else for (const x of [a, b]) assert.equal(x.report.state, 'PASS')
   assert.equal(a.report.model, 'c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588')
   assert.equal(b.report.model, expected)
   assert.equal(a.report.mode, b.report.mode)

@@ -208,7 +208,9 @@ function auditPair(name, scene = name, variant = 'D') {
   assert.equal(a.standardStateHash, b.standardStateHash)
   for (const q of [a, b]) {
     assert(q.controlledRAF && q.closed && q.gpu.includes('SwiftShader'))
-    assert.deepEqual([q.bones, q.clips, q.owners, q.protectedSlots], [65, 28, 3, 6])
+    assert.deepEqual([q.bones, q.clips, q.owners], [65, 28, 3])
+    if (scene === 'yard' && q === a) assert.equal(q.protectedSlots, null)
+    else assert.equal(q.protectedSlots, 6)
     assert.deepEqual([q.visibleActorPasses, q.visibleActorTriangles], [2, 338404])
     assert(q.visibleChecks > 0 && q.visibleChecks + q.hidden.length === q.ownerChecks)
   }
@@ -229,6 +231,7 @@ function auditPair(name, scene = name, variant = 'D') {
   return paired
 }
 for (const scene of ['surface', 'crystal']) auditPair(scene)
+const yard = auditPair('yard')
 const surface = pictures.surface,
   crystal = pictures.crystal
 assert.deepEqual([surface.b.displayed, surface.b.packedPoses, surface.b.filmCount], [287, 177, 155])
@@ -257,7 +260,7 @@ assert.deepEqual(crystal.skin[1].intersectedTrianglesPerView, { run: { armsCuffs
 const palms = take('grip')
 assert.deepEqual(
   palms.observations.map((o) => o.mode),
-  ['surface', 'crystal'],
+  ['surface', 'crystal', 'yard'],
 )
 assert.equal(palms.nativeFrames, active.allTicks)
 assert.equal(palms.nativeReconstructionChecks, 6 * active.allTicks)
@@ -277,6 +280,93 @@ for (const entry of palms.observations) {
     assert(q.impact.slice(2).every((i) => i.supportMm < 0.5))
   }
 }
+
+assert.equal(yard.seat.baseline, 'HOLD_NO_STAND_CLICK')
+assert.equal(yard.seat.candidate, 'CUT_AT_SEAT')
+assert.equal(yard.seat.disembark, 'NOT VERIFIED')
+assert.equal(yard.seat.retraction, 'NOT VERIFIED')
+assert.deepEqual(yard.seat.trustedControls, ['call', 'deploy', 'sit'])
+assert.equal(yard.attempts.baselineRounds, 3)
+assert.equal(yard.attempts.samePrefixRenderSamples, 186)
+assert.equal(yard.attempts.samePrefixSkinSamples, 10)
+assert.equal(yard.seat.matchedInputs, 12)
+assert.deepEqual(yard.before.rail, yard.candidate.rail)
+assert.deepEqual(
+  [yard.candidate.displayed, yard.candidate.packedPoses, yard.candidate.simSteps],
+  [186, 10, 1083],
+)
+assert.equal(yard.candidate.dpr, 0.62)
+assert.equal(yard.candidate.visibleChecks, 10)
+assert.equal(yard.candidate.rail.filter((x) => x[1] === 'seated').length, 4)
+assert.equal(yard.scenePeakDrawDelta, 0)
+assert.equal(yard.scenePeakTriangleDelta, 0)
+const board = take('board'),
+  bench = take('seat-overlap'),
+  isolated = take('seat-view')
+assert.equal(board.state, 'HOLD')
+assert.equal(board.parity, 'PASS')
+assert.equal(board.failure, 'assert(!status().dock.open)')
+assert.equal(board.main, src.B.preserved['src/main.ts'])
+assert.deepEqual(
+  [board.ticks, board.frames, board.owners, board.colliders, board.exitPerHost],
+  [1272, 696, 3, 66100, 1],
+)
+assert.equal(board.travelHash, 'a81d01c26356229ea31afaee618a9887ec4d520bdd2be0c6d75839c2c89c2aee')
+assert(board.sameEvents && board.sameTravel && board.sameDrawAndLengths)
+assert.deepEqual(board.seatPoseTicks, [964, 1092])
+assert.equal(board.emptyMovingTicks, 639)
+assert.equal(board.occupiedUiTicks, 57)
+assert.equal(board.occupiedMovingTicks, 0)
+assert.equal(board.disabledTicks, 56)
+assert.deepEqual(board.uiCapsuleLag, [[1051, 'stand', true, false]])
+assert.deepEqual(board.changedBtoD, [4, 5])
+assert.deepEqual(board.changedBtoDOccupied, [])
+assert(
+  board.chargeCleared && board.emptyQueue && board.receiverClosed && !board.publicRoute && !board.plateClosed,
+)
+assert.equal(board.stationaryDriftMm, 0)
+assert.equal(board.copyReopened, 'NOT REACHED')
+assert.equal(board.freshAttack, 'NOT REACHED')
+assert.deepEqual(board.contactsThroughHold, [])
+assert.equal(bench.script, field.script)
+for (const [i, key] of ['original', 'B', 'D'].entries()) {
+  const q = bench.runs[i],
+    entry = board.profiles[key]
+  const isBase = i === 0
+  assert.deepEqual([q.mode, q.frames, q.reversals], ['native-seat', 129, 0])
+  assert.equal(q.poseHash, entry.seatPoseHash)
+  assert.equal(q.parentPoseHash, entry.poseHash)
+  assert.equal(q.model, entry.model)
+  assert.equal(entry.model, isBase ? shape.original : shape.candidate)
+  assert.equal(entry.manifest, isBase ? built.B.baseline.sha256 : built[key].result.sha256)
+  assert.equal(entry.sourceHash, isBase ? src.B.source.sha256 : src[key].candidate.sha256)
+  assert.deepEqual(
+    Object.values(q.byObservedPhase).map((o) => o.frames),
+    [31, 26, 5, 26, 41],
+  )
+  if (key !== 'B') {
+    const replay = isolated.observations[key]
+    assert(replay.gpu.includes('SwiftShader'))
+    assert.equal(q.poseHash, replay.seatPoseHash)
+    assert.equal(q.model, replay.model)
+    assert.equal(replay.pngCount, 10)
+  }
+}
+assert.deepEqual(
+  bench.runs.map((r) => r.overlaps.armsCuffsHands.frames),
+  [2, 2, 0],
+)
+assert.deepEqual(
+  bench.runs.map((r) => r.overlaps.bowTies.frames),
+  [129, 0, 0],
+)
+clear(bench.runs[2].overlaps)
+assert.equal(isolated.character, src.B.preserved['src/character.ts'])
+assert.deepEqual(
+  [isolated.first, isolated.last, isolated.framesPerActor, isolated.verifiedUploads],
+  [995, 1058, 64, 128],
+)
+assert.deepEqual([isolated.draws, isolated.triangles, isolated.cameraShared], [2, 338404, true])
 
 console.log(
   JSON.stringify(
