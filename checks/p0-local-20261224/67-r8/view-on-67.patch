@@ -1,0 +1,64 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -78,10 +78,12 @@
+  const bench=()=>rig.coachBenchReadback(actor);
+  const coachFixed=()=>body.bodyType()===R.RigidBodyType.Fixed;
+- const readySeat=()=>{
+-   const q=bench();
++ // Buttons and walking hints share only the current presentation read.
++ // The actual sit action still calls readySeat() with new native probes.
++ const seatAvailable=(q:ReturnType<typeof bench>,on?:boolean)=>{
+    return phase==="docked"&&!!plate?.c.isEnabled()&&coachFixed()&&train.cart.view().v===0&&
+      !!q?.benchSupported&&q.standSupported&&q.standingClear&&q.torsoClear&&
+-     game.p.distanceTo(new V(...q.stand))<=.37&&actorOnBoard()&&!host.busy()&&host.uiAvailable();
++     game.p.distanceTo(new V(...q.stand))<=.37&&(on??actorOnBoard())&&!host.busy()&&host.uiAvailable();
+  };
++ const readySeat=()=>seatAvailable(bench());
+  const rider=dockedPassenger(host,bench,()=>{
+    const r=body.rotation(),d=new V(1,0,0).applyQuaternion(new T.Quaternion(r.x,r.y,r.z,r.w));
+@@ -230,6 +232,5 @@
+    return arrow+" 轻推摇杆 · "+label;
+  }
+- function walkingHint(on:boolean,floor:boolean,canSit:boolean,revision:number){
+-   const q=bench();
++ function walkingHint(on:boolean,floor:boolean,canSit:boolean,revision:number,q=bench()){
+    if(!plate||!q)return "请在站台等候";
+    const gap=game.p.clone().sub(anchor),side=gap.dot(right),distance=gap.dot(forward);
+@@ -248,5 +249,7 @@
+    const q=train.cart.view(),r=rider.view(),floor=safeFloor(),fixed=coachFixed(),on=actorOnBoard();
+    const lock=seated()&&!!locked(rev),here=phase==="docked",moving=phase==="outbound"||phase==="inbound";
+-   const inside=bench(),canSit=readySeat();
++   const oneRead=import.meta.env.VITE_WS_PRIVATE_P0_COACH_VIEW_67==="1"&&here&&fixed&&
++     q.v===0&&!!plate?.c.isEnabled()&&r.phase==="walk";
++   const inside=bench(),canSit=oneRead?seatAvailable(inside,on):readySeat();
+    ui.hidden=host.busy()||!host.uiAvailable()||(!rider.busy()&&game.p.distanceTo(anchor)>10);
+    summon(phase==="ready",floor&&stopped()&&fence());
+@@ -263,5 +266,5 @@
+      r.phase==="sit"?"正在落座":r.phase==="stand"?"正在起身":
+      seated()?"已落座 · 拖动环顾，仅在银岭下车":
+-     walkingHint(on,floor,canSit,r.revision);
++     walkingHint(on,floor,canSit,r.revision,oneRead?inside:undefined);
+    if(status.textContent!==text)status.textContent=text;
+    canvas.dataset.m02Coach=JSON.stringify({
+diff --git a/src/cartography/m02-passenger-preview.ts b/src/cartography/m02-passenger-preview.ts
+--- a/src/cartography/m02-passenger-preview.ts
++++ b/src/cartography/m02-passenger-preview.ts
+@@ -112,5 +112,6 @@
+  }
+  const coupling=new T.Mesh(geom,brass);coupling.name="articulated.coupler";root.add(coupling);
+- const setDoor=(open:1|-1|0)=>{for(const [side,node] of doors)node.position.x=side===open?.78:0;root.updateMatrixWorld(true);};
++ const slide=(open:1|-1|0)=>{for(const [side,node] of doors)node.position.x=side===open?.78:0;};
++ const setDoor=(open:1|-1|0)=>{slide(open);root.updateMatrixWorld(true);};
+  const poses=(sM:number,travelM:number,sample:(sM:number)=>FrameSample,door:1|-1|0=0)=>{
+   const ends:T.Vector3[]=[];
+@@ -125,5 +126,8 @@
+   }
+   for(const wheel of wheels)wheel.rotation.z=-travelM/Number(wheel.userData.radiusM);
+-  setDoor(door);
++  // The coupler uses the two sampled ends, never an intermediate world matrix.
++  // Standalone door changes still publish immediately through setDoor().
++  if(import.meta.env.VITE_WS_PRIVATE_P0_COACH_VIEW_67==="1"&&stationaryWalkTrial)slide(door);
++  else setDoor(door);
+   const delta=new T.Vector3().subVectors(ends[1],ends[0]);
+   coupling.position.copy(ends[0]).lerp(ends[1],.5);coupling.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),delta.clone().normalize());

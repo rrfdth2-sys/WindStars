@@ -7,8 +7,8 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 process.umask(0o077);
 const [arm,lane,...paths]=process.argv.slice(2);
-assert(paths.length===7&&['A','B','off'].includes(arm)&&['ride','mine','unknown','motion','seal','misalign'].includes(lane),
-  'node replay.mjs A|B|off ride|mine|unknown|motion|seal|misalign CHECKS57 NATIVE65 WORK65 SOURCE REC SEED NEW_DIR');
+assert(paths.length===7&&['A','B','off','C'].includes(arm)&&['ride','view','mine','unknown','motion','seal','misalign','cross'].includes(lane),
+  'node replay.mjs A|B|off|C ride|view|mine|unknown|motion|seal|misalign|cross CHECKS57 NATIVE65 WORK65 SOURCE REC SEED NEW_DIR');
 const [c57,n65,w65,root,rec,seed,out]=paths.map(p=>resolve(p));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function pin(p,h){const b=read(p);assert.equal(sha(b),h,p);return b.toString()}
@@ -20,6 +20,7 @@ const orig=source(join(w65,'coach')),live=source(root),web=join(w65,'web-coach')
 assert.equal(orig.sha256,base);
 assert.equal(webInventory(web).manifest.sha256,'d310977ee054925ca7608f2a5bbb91c2ad0ceac30c3ae60be991dc331221b406');
 const edits=['src/world/p0-coach67.ts','src/world/p0-dock55.ts','src/world/p0-owner53.ts','src/cartography/m02-coach-service.local.ts'];
+if(arm==='C')edits.push('src/cartography/m02-passenger-preview.ts');
 const files=[...new Set([...Object.keys(orig.files),...Object.keys(live.files)])];
 assert.deepEqual(files.filter(k=>orig.files[k]!==live.files[k]).sort(),arm==='A'?[]:edits.sort());
 assert.equal(live.count,arm==='A'?848:849);
@@ -31,6 +32,10 @@ const edit=(a,b)=>{code=sub(code,a,b)};
 const part=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
 edit(base,live.sha256);
 edit('const flags = {','const flags = {\n  PRIVATE_P0_COACH_67: "'+(arm==='B'?1:0)+'",');
+if(lane==='view'){
+  assert(['B','C'].includes(arm));
+  edit('  PRIVATE_P0_COACH_67: "'+(arm==='B'?1:0)+'",','  PRIVATE_P0_COACH_67: "1", PRIVATE_P0_COACH_VIEW_67: "'+(arm==='C'?1:0)+'",');
+}
 if(lane==='mine')edit('const lane="ride";','const lane="mine";');
 edit('  let firstFallback;report.samples=[];',`  let firstFallback;report.samples=[];
   const audit=(`+audit.toString()+`)(phys,report,createHash('sha256'));
@@ -46,23 +51,31 @@ edit("        click('deploy');tick(4);",`        const start67=performance.now()
 edit('  report.dock62=canvas.',`  report.state67=state67.digest('hex');report.audit67=audit.finish();
   report.dock67=canvas.__p0Coach67?.();report.final67=p0();
   report.dock62=canvas.`);
-if(arm==='B'&&lane==='ride'){
+if(lane==='view'){
+ edit("  const audit=(","  const view=("+viewChecks.toString()+")(scene,elements,w,report,createHash,T,assert);\n  const audit=(");
+ edit("    if(a?.door)audit.measure(a);","    if(a?.door)audit.measure(a);view.step(a);");
+ edit("        const start67=", "        view.before(arrived);\n        const start67=");
+ edit('   assert.equal(created.length,15);','   view.open(created);assert.equal(created.length,15);');
+ edit("        assert(ok.offsetM>blocked.offsetM+.4);","        assert(ok.offsetM>blocked.offsetM+.4);view.close();");
+ edit("  report.state67=state67.","  view.finish();report.state67=state67.");
+}
+if((arm==='B'&&lane==='ride')||lane==='view'){
  edit(part("    assert.equal(firstFallback?.why,'dock55-owner');","  }\n  report.path="),`    assert(!firstFallback,JSON.stringify(firstFallback));
     assert.equal(report.guards.dock.epoch,0);
     assert(report.dock67.epoch===2&&report.dock67.refusals===2&&!report.dock67.open);
 `);
 }
-if(!['ride','mine'].includes(lane)){
+if(!['ride','mine','view'].includes(lane)){
  assert.equal(arm,'B');
  // Faults exist only in this replay. The real handler and all interlocks run.
- if(lane==='unknown'){
+ if(lane==='unknown'||lane==='cross'){
    edit("      name: 'pinned-r8-world',",`      name: 'pinned-r8-world',
       transform(code,id){
         if(!id.endsWith('/cartography/m02-coach-service.local.ts'))return;
         const anchor='deploy67(world,rig,train,site,s,';
         assert.equal(code.split(anchor).length,2);
         // Corrupt only the proof forwarded to the optimisation after the desk check.
-        return code.replace(anchor,'deploy67(world,rig,train,site,{...s,vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,id:"unknown"}}},');
+        return code.replace(anchor,'deploy67(world,rig,train,site,{...s,vehicles:{...s.vehicles,passenger:{...s.vehicles.passenger,${lane==='cross'?'body:["platform","east"]':'id:"unknown"'}}}},');
       },`);
  }
  if(lane==='misalign'){
@@ -151,3 +164,72 @@ function audit(phys,report,hash){
   finish(){return {...counts,pairHash:hash.digest('hex'),removed:created.filter(c=>!c.isValid()).length}}
  };
 }
+
+// Same source replay with optional passenger presentation probes.
+// Hash all actual visible assembly transforms without recomputing or overriding them.
+function viewChecks(scene,elements,w,report,createHash,T,assert){
+ const root=scene.getObjectByName('m02.ridge-tide.exchange.physical-lab')?.getObjectByName('m02.vehicle.surface-passenger.01');
+ assert(root,'missing physical passenger view');
+ const nodes=[];root.traverse(o=>nodes.push(o));
+ const wheels=nodes.filter(o=>o.name==='wheel'),doors=nodes.filter(o=>/^coach\.(left|right)-door$/.test(o.name));
+ assert.equal(wheels.length,12);assert.equal(doors.length,2);
+ const matrices=createHash('sha256'),controls=createHash('sha256'),contact=createHash('sha256');
+ const data=new Float64Array(nodes.length*27),bytes=Buffer.from(data.buffer);
+ const stat=report.presentation={wheels:wheels.length,panels:doors.length,nodes:nodes.length,updates:0,openFrames:0,poses:0};
+ const refresh=root.updateMatrixWorld;
+ root.updateMatrixWorld=function(...args){stat.updates++;return refresh.apply(this,args)};
+ const asVec=p=>new T.Vector3(p.x,p.y,p.z);
+ const local=(h,x,y,z)=>new T.Vector3(x,y,z).applyQuaternion(h.rotation()).add(asVec(h.translation()));
+ let hull,front,count,solids,bodyCount;
+ return {
+   step(a){
+     let offset=0;
+     for(const o of nodes){
+       data.set(o.matrixWorld.elements,offset);offset+=16;
+       o.position.toArray(data,offset);offset+=3;o.quaternion.toArray(data,offset);offset+=4;
+       o.scale.toArray(data,offset);offset+=3;data[offset++]=+o.visible;
+     }
+     assert.equal(offset,data.length);matrices.update(bytes);stat.poses++;
+     if(!a)return;
+     const panel=elements.get('m02-unified-yard-controls'),actions=panel.querySelector('.coach-actions');
+     const labels=[...actions.children.values()].map(b=>[b.dataset.yard,b.hidden,b.disabled,b.textContent]);
+     controls.update(JSON.stringify([a.tick,panel.hidden,panel.querySelector('output').textContent,labels])+'\n');
+     if(a.door){stat.openFrames++;assert.deepEqual(doors.map(o=>o.position.x).sort(),[0,.78])}
+     else assert(doors.every(o=>o.position.x===0));
+   },
+   before(a){
+     [front,hull]=a.handles.slice(2,4).map(h=>w.colliders.get(h));
+     count=w.colliders.len();bodyCount=w.bodies.len();
+     assert(front.parent().numColliders()===1&&hull.parent().numColliders()===1);
+     assert(hull.containsPoint(local(hull,0,0,-.845)));
+     stat.closedUnits=2;
+   },
+   open(added){
+     assert.equal(w.colliders.len()-count,15);assert.equal(w.bodies.len(),bodyCount);
+     assert(hull.parent().isFixed()&&hull.parent().numColliders()===15);
+     solids=[front,hull,...added];
+     assert.equal(new Set(solids).size,17);
+     // Each solid has at least one interior point that no other solid owns.
+     for(const c of solids){
+       const p=c===hull?local(hull,0,-.93,0):c.translation();
+       const hits=solids.filter(k=>k.containsPoint(p));assert.equal(hits.length,1);assert.equal(hits[0],c);
+       contact.update(JSON.stringify([c.shapeType(),c.translation(),c.rotation(),c===hull?[...c.vertices()]:c.halfExtents()]));
+     }
+     assert(!solids.some(c=>c.containsPoint(local(hull,0,0,-.845))));
+     for(const [x,z] of [[0,.845],[-1.33,-.845],[1.33,-.845]])
+       assert(solids.some(c=>c.containsPoint(local(hull,x,0,z))));
+     stat.openUnique=solids.length;stat.addedBodies=w.bodies.len()-bodyCount;
+     stat.openAperture=true;stat.oppositeAndSidesSolid=true;
+   },
+   close(){
+     assert.equal(w.colliders.len(),count);assert.equal(w.bodies.len(),bodyCount);
+     assert(hull.parent().numColliders()===1&&front.parent().numColliders()===1&&hull.containsPoint(local(hull,0,0,-.845)));
+     assert(solids.slice(2).every(c=>!c.isValid()));
+     stat.closedSolid=true;
+   },
+   finish(){
+     Object.assign(stat,{visual:matrices.digest('hex'),controls:controls.digest('hex'),geometry:contact.digest('hex')});
+   }
+ };
+}
+
