@@ -1,5 +1,22 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 13:24 RX 7700S 真实硬件 P0-37/P0-49 对照（北京时间）
+
+- [66a72f7](https://github.com/rrfdth2-sys/WindStars/commit/66a72f7554bc6ae1f01c19da995597f6f3260c33)，[本机报告](https://github.com/rrfdth2-sys/WindStars/blob/66a72f7554bc6ae1f01c19da995597f6f3260c33/checks/p0-local-20261224/49-rx7700s-20261226/README.zh-CN.md) blob `1bc0772f2f1114ddfe8ba7e9faa992c56d6e3876` 实际读回。Windows Ryzen 7 7735H、RX 7700S，Edge 159.0.4402.78 ANGLE D3D11真实GPU，离线游戏 WebGL2 headless 游戏rAF，不是显示器呈现或EXE。Q1中画质1280×720、倍率1、关自适应，合成8键，独立上下文10秒每场景。103个游戏文件、P0-49原SHA及882源码输入核验，1,263间隔、18原始截图。
+
+| 场景 | 37 FPS | 49 FPS | 49 P50/P95 ms |
+|---|---:|---:|---:|
+| 地下静止 |9.77|9.72|100.1/133.5|
+| 地下首次转镜 |5.75|5.82|116.8/517.1|
+| 地下短步行 |10.01|10.11|100.0/133.5|
+| 乘车停车 |4.41|6.19|150.2/200.3|
+| 地表静止 |6.45|6.39|150.2/183.5|
+| 地表预热转镜 |4.65|5.81|166.8/233.6|
+| 地表短步行 |5.59|6.18|150.3/183.7|
+
+- 旧停车每百步重建100→1.61，停车平均FPS约+40%。P0-49地下转镜最大1.15秒；地表首次转镜最大5.62秒（仅14间隔，只作卡顿诊断），地表静止4,268 draw/约514.9万三角面，帧内154.6ms，模拟81.9ms、Rapier50.6ms、CPU渲染提交67.8ms（非GPU完成）。地表步行接地样本缺失仍HOLD；不同背景负载及首次/预热视角不强归因。明显不足30FPS，实际用户机器仍卡。未关闭程序或修改真实存档。独立EXE、Android未测。
+- P0-56/57是不同私有R8基线，52处本地工程未有确切原源，仍未实机。现安排从已验证P0-55/56生产 Web 私有产物做精确可核验传输，供同机同条件A/B，P0-57仍由唯一合流owner完成后再测。不可把P0-49结果视为最新。用户已收实机图文说明，不修改原地图/冻结/旧档/挡架、新轨0m、无APK、无私有资产GitHub上传。
+
 ## 2026-12-26 · 13:17 M02-49 焦点修复与坡道反例（北京时间）
 
 - [5b7086f](https://github.com/rrfdth2-sys/WindStars/commit/5b7086fc695a6cd5f1036d8f3a252e0368b41948)，[回执](https://github.com/rrfdth2-sys/WindStars/blob/5b7086fc695a6cd5f1036d8f3a252e0368b41948/checks/m02/local-m02-train-ux-20261224/49-input/README.zh-CN.md) blob `f78482ff5907f1999f7e5986f833cce866a6d774`，十文件回读一致。唯一运行增量 [`49-focus.patch`](https://github.com/rrfdth2-sys/WindStars/blob/5b7086fc695a6cd5f1036d8f3a252e0368b41948/checks/m02/local-m02-train-ux-20261224/49-input/49-focus.patch) SHA-256 `17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd`，C03 a6d9b67 导出后应用12行客车焦点逻辑，joint 285 src从46ab1a75至 `2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2`。真实 Chromium 原样 DOM 长按Space误切视角1→0，Tab后Space/Enter各一次，触摸/键盘跳跃和模拟手柄输入通过；单次 Space 原异常未稳定复现，未整图重测，原48真实Web边界保留。两个源候选类型/可逆通过。
