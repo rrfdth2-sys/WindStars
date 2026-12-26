@@ -1,0 +1,687 @@
+{
+  "scope": "Triangle surface intersections per pose, lower 27 clumps. Counts distinct hair triangles within each group. Other locks include authored overlap.",
+  "blender": "4.3.2",
+  "script": "969db8642ab10afaceca262fb43794efa2e67277b4ceb1a8daca12de97602390",
+  "lowerHairTriangles": 5680,
+  "clumps": 27,
+  "runs": [
+    {
+      "mode": "surface",
+      "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+      "poseHash": "e5315c41ee22c6971772e88e6d758a59b3470fa85ac634ae8d47ded67e207bae",
+      "frames": 177,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 13,
+          "sum": 810,
+          "max": 573
+        },
+        "armsCuffsHands": {
+          "frames": 71,
+          "sum": 7849,
+          "max": 364
+        },
+        "ribbons": {
+          "frames": 4,
+          "sum": 247,
+          "max": 191
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 1,
+          "sum": 17,
+          "max": 17
+        },
+        "bowTies": {
+          "frames": 170,
+          "sum": 6420,
+          "max": 64
+        },
+        "otherLocks": {
+          "frames": 177,
+          "sum": 318970,
+          "max": 1832
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 11,
+            "sum": 158,
+            "max": 25
+          },
+          "armsCuffsHands": {
+            "frames": 62,
+            "sum": 7081,
+            "max": 364
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 1,
+            "sum": 17,
+            "max": 17
+          },
+          "bowTies": {
+            "frames": 156,
+            "sum": 5837,
+            "max": 63
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 281425,
+            "max": 1829
+          }
+        },
+        "armContactSteps": [
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          106,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123
+        ]
+      },
+      "outsideChain": {
+        "frames": 21,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 2,
+            "sum": 652,
+            "max": 573
+          },
+          "armsCuffsHands": {
+            "frames": 9,
+            "sum": 768,
+            "max": 267
+          },
+          "ribbons": {
+            "frames": 4,
+            "sum": 247,
+            "max": 191
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 14,
+            "sum": 583,
+            "max": 64
+          },
+          "otherLocks": {
+            "frames": 21,
+            "sum": 37545,
+            "max": 1832
+          }
+        }
+      },
+      "bySection": {
+        "otherViews": {
+          "frames": 21,
+          "contacts": {
+            "armsCuffsHands": 9,
+            "bowTies": 14,
+            "torsoHemLegs": 2,
+            "ribbons": 4
+          }
+        }
+      },
+      "viewContacts": [
+        [
+          "spawn",
+          "bowTies"
+        ],
+        [
+          "near",
+          "bowTies"
+        ],
+        [
+          "shoulder",
+          "bowTies"
+        ],
+        [
+          "chain-008",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-010",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-014",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-023",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-032",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-034",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-037",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-049",
+          "bowTies"
+        ],
+        [
+          "chain-056",
+          "bowTies"
+        ],
+        [
+          "chain-064",
+          "bowTies",
+          "torsoHemLegs"
+        ],
+        [
+          "chain-076",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-079",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-089",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-092",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-097",
+          "bowTies"
+        ],
+        [
+          "chain-101",
+          "bowTies"
+        ],
+        [
+          "chain-115",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "chain-125",
+          "bowTies"
+        ],
+        [
+          "chain-155",
+          "bowTies"
+        ],
+        [
+          "charge-1",
+          "bowTies"
+        ],
+        [
+          "charge-2",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "charge-3",
+          "bowTies"
+        ],
+        [
+          "heavy",
+          "bowTies"
+        ],
+        [
+          "run",
+          "armsCuffsHands",
+          "bowTies",
+          "ribbons"
+        ],
+        [
+          "pivot-start",
+          "armsCuffsHands",
+          "bowTies"
+        ],
+        [
+          "pivot",
+          "armsCuffsHands",
+          "bowTies",
+          "ribbons"
+        ],
+        [
+          "return-run",
+          "armsCuffsHands",
+          "bowTies",
+          "torsoHemLegs",
+          "ribbons"
+        ],
+        [
+          "recovered",
+          "bowTies"
+        ],
+        [
+          "drive",
+          "armsCuffsHands"
+        ],
+        [
+          "riser",
+          "armsCuffsHands"
+        ],
+        [
+          "aerial-2",
+          "armsCuffsHands"
+        ],
+        [
+          "aerial-3",
+          "armsCuffsHands"
+        ],
+        [
+          "descend",
+          "bowTies",
+          "torsoHemLegs",
+          "ribbons"
+        ],
+        [
+          "land",
+          "bowTies"
+        ],
+        [
+          "rest",
+          "bowTies"
+        ]
+      ],
+      "intersectedTrianglesPerView": {
+        "spawn": {
+          "bowTies": 51
+        },
+        "near": {
+          "bowTies": 51
+        },
+        "shoulder": {
+          "bowTies": 50
+        },
+        "chain-008": {
+          "armsCuffsHands": 121,
+          "bowTies": 48
+        },
+        "chain-010": {
+          "armsCuffsHands": 64,
+          "bowTies": 48
+        },
+        "chain-014": {
+          "armsCuffsHands": 140,
+          "bowTies": 43
+        },
+        "chain-023": {
+          "armsCuffsHands": 24,
+          "bowTies": 32
+        },
+        "chain-032": {
+          "armsCuffsHands": 364,
+          "bowTies": 23
+        },
+        "chain-034": {
+          "armsCuffsHands": 246,
+          "bowTies": 21
+        },
+        "chain-037": {
+          "armsCuffsHands": 7,
+          "bowTies": 21
+        },
+        "chain-049": {
+          "bowTies": 20
+        },
+        "chain-056": {
+          "bowTies": 16
+        },
+        "chain-064": {
+          "bowTies": 16,
+          "torsoHemLegs": 2
+        },
+        "chain-076": {
+          "armsCuffsHands": 203,
+          "bowTies": 26
+        },
+        "chain-079": {
+          "armsCuffsHands": 299,
+          "bowTies": 26
+        },
+        "chain-089": {
+          "armsCuffsHands": 9,
+          "bowTies": 31
+        },
+        "chain-092": {
+          "armsCuffsHands": 34,
+          "bowTies": 32
+        },
+        "chain-097": {
+          "bowTies": 37
+        },
+        "chain-101": {
+          "bowTies": 37
+        },
+        "chain-115": {
+          "armsCuffsHands": 207,
+          "bowTies": 57
+        },
+        "chain-125": {
+          "bowTies": 62
+        },
+        "chain-155": {
+          "bowTies": 51
+        },
+        "charge-1": {
+          "bowTies": 21
+        },
+        "charge-2": {
+          "armsCuffsHands": 58,
+          "bowTies": 21
+        },
+        "charge-3": {
+          "bowTies": 62
+        },
+        "heavy": {
+          "bowTies": 64
+        },
+        "run": {
+          "armsCuffsHands": 165,
+          "bowTies": 21,
+          "ribbons": 21
+        },
+        "pivot-start": {
+          "armsCuffsHands": 14,
+          "bowTies": 21
+        },
+        "pivot": {
+          "armsCuffsHands": 34,
+          "bowTies": 37,
+          "ribbons": 18
+        },
+        "return-run": {
+          "armsCuffsHands": 38,
+          "bowTies": 31,
+          "torsoHemLegs": 79,
+          "ribbons": 17
+        },
+        "recovered": {
+          "bowTies": 16
+        },
+        "drive": {
+          "armsCuffsHands": 4
+        },
+        "riser": {
+          "armsCuffsHands": 83
+        },
+        "aerial-2": {
+          "armsCuffsHands": 267
+        },
+        "aerial-3": {
+          "armsCuffsHands": 105
+        },
+        "descend": {
+          "bowTies": 63,
+          "torsoHemLegs": 573,
+          "ribbons": 191
+        },
+        "land": {
+          "bowTies": 64
+        },
+        "rest": {
+          "bowTies": 60
+        }
+      }
+    },
+    {
+      "mode": "surface",
+      "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+      "poseHash": "9608e1058cda41564cfe31a4eb15ec0add204b55d36f53395578aa819b62ac76",
+      "frames": 177,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 1,
+          "sum": 127,
+          "max": 127
+        },
+        "armsCuffsHands": {
+          "frames": 2,
+          "sum": 68,
+          "max": 58
+        },
+        "ribbons": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bowTies": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "otherLocks": {
+          "frames": 177,
+          "sum": 298674,
+          "max": 1721
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "armsCuffsHands": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 263368,
+            "max": 1716
+          }
+        },
+        "armContactSteps": []
+      },
+      "outsideChain": {
+        "frames": 21,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 1,
+            "sum": 127,
+            "max": 127
+          },
+          "armsCuffsHands": {
+            "frames": 2,
+            "sum": 68,
+            "max": 58
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "otherLocks": {
+            "frames": 21,
+            "sum": 35306,
+            "max": 1721
+          }
+        }
+      },
+      "bySection": {
+        "otherViews": {
+          "frames": 21,
+          "contacts": {
+            "armsCuffsHands": 2,
+            "torsoHemLegs": 1
+          }
+        }
+      },
+      "viewContacts": [
+        [
+          "run",
+          "armsCuffsHands"
+        ],
+        [
+          "aerial-3",
+          "armsCuffsHands"
+        ],
+        [
+          "descend",
+          "torsoHemLegs"
+        ]
+      ],
+      "intersectedTrianglesPerView": {
+        "run": {
+          "armsCuffsHands": 10
+        },
+        "aerial-3": {
+          "armsCuffsHands": 58
+        },
+        "descend": {
+          "torsoHemLegs": 127
+        }
+      }
+    }
+  ]
+}

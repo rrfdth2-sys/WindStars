@@ -30,7 +30,6 @@ const aggregate = (rows) => {
   }
   return combined
 }
-const group = (r, key) => r.metrics[key]?.overlaps
 const report = {
   scope:
     'Triangle surface intersections per pose, lower 27 clumps. Counts distinct hair triangles within each group. Other locks include authored overlap.',
@@ -87,12 +86,29 @@ for (const [i, r] of data.runs.entries()) {
     overlaps,
   }
   if (r.metrics.fourCuts) {
-    const cuts = sample.findIndex((row) => row.anim === 'slash1') - 1
+    // A display timestamp need not advance exactly one fixed simulation
+    // step. In a production recording the input marker defines the interval.
+    // Native fixed-step recordings still use the original slash1 boundary.
+    const mark = info.marks?.find((m) => m.sequence === 'four-cuts' && m.renderEveryStep)
+    const cuts =
+      subset.mode === 'field'
+        ? sample.findIndex((row) => row.anim === 'slash1') - 1
+        : sample.findIndex((row) => row.tick === mark.start)
     assert(cuts >= 0)
+    if (subset.mode !== 'field') {
+      assert.equal(mark.renderEveryStep, true)
+      assert.deepEqual(
+        sample.slice(cuts, cuts + 156).map((row) => row.tick),
+        Array.from({ length: 156 }, (_, i) => mark.start + i),
+      )
+    }
     const chain = r.frames.slice(cuts, cuts + 156)
     const test = aggregate(chain)
     assert.equal(test.frames, 156)
-    assert.deepEqual(test.overlaps, group(r, 'fourCuts'))
+    assert.deepEqual(
+      { count: test.frames, reversals: test.reversals, overlaps: test.overlaps },
+      r.metrics.fourCuts,
+    )
     subset.fourCuts = {
       frames: 156,
       overlaps: test.overlaps,
@@ -133,6 +149,18 @@ for (const [i, r] of data.runs.entries()) {
       const names = groups.filter((k) => row.overlaps[k])
       return names.length ? [[row.label, ...names]] : []
     })
+  if (['surface', 'aligned', 'crystal', 'yard'].includes(subset.mode)) {
+    subset.intersectedTrianglesPerView = Object.fromEntries(
+      r.frames
+        .filter((q) => q.label && groups.some((name) => q.overlaps[name] > 0))
+        .map((q) => [
+          q.label,
+          Object.fromEntries(
+            groups.filter((name) => q.overlaps[name] > 0).map((name) => [name, q.overlaps[name]]),
+          ),
+        ]),
+    )
+  }
   report.runs.push(subset)
 }
 if (report.runs.length >= 3 && report.runs[0].mode === 'field') {

@@ -189,6 +189,95 @@ function court(label) {
 }
 const prior = court('C')
 
+const replay = court('D')
+for (const key of ['base', 'B', 'hits', 'inputFrames']) assert.deepEqual(replay[key], prior[key])
+assert(replay.measurementsUnchangedFromB)
+const pictures = {}
+function auditPair(name, scene = name, variant = 'D') {
+  const paired = take(name + '-pair')
+  const { before: a, candidate: b } = paired
+  assert(paired.pairedInput && paired.standardTelemetryEqual && paired.visibleCharacterCostEqual)
+  assert.deepEqual([a.mode, b.mode], [scene, scene])
+  const store = built[variant.startsWith('P54') ? variant.slice(1) : variant]
+  assert.equal(a.model, shape.original)
+  assert.equal(b.model, shape.candidate)
+  assert.equal(a.manifest, store.baseline.sha256)
+  assert.equal(b.manifest, store.result.sha256)
+  assert.deepEqual(a.hidden, b.hidden)
+  assert.equal(a.visibleChecks, b.visibleChecks)
+  assert.equal(a.standardStateHash, b.standardStateHash)
+  for (const q of [a, b]) {
+    assert(q.controlledRAF && q.closed && q.gpu.includes('SwiftShader'))
+    assert.deepEqual([q.bones, q.clips, q.owners, q.protectedSlots], [65, 28, 3, 6])
+    assert.deepEqual([q.visibleActorPasses, q.visibleActorTriangles], [2, 338404])
+    assert(q.visibleChecks > 0 && q.visibleChecks + q.hidden.length === q.ownerChecks)
+  }
+  assert.equal(b.peakSceneDraws - a.peakSceneDraws, paired.scenePeakDrawDelta)
+  assert.equal(b.peakSceneTriangles - a.peakSceneTriangles, paired.scenePeakTriangleDelta)
+  if (scene !== 'smoke') {
+    const intersections = take(name + '-overlap')
+    assert.equal(intersections.script, field.script)
+    for (const [i, q] of [a, b].entries()) {
+      const skin = intersections.runs[i]
+      assert.equal(skin.poseHash, q.poseHash)
+      assert.equal(skin.frames, q.packedPoses)
+      assert.equal(skin.model, q.model)
+      assert.equal(skin.reversals, 0)
+    }
+    pictures[name] = { a, b, skin: intersections.runs }
+  }
+  return paired
+}
+for (const scene of ['surface', 'crystal']) auditPair(scene)
+const surface = pictures.surface,
+  crystal = pictures.crystal
+assert.deepEqual([surface.b.displayed, surface.b.packedPoses, surface.b.filmCount], [287, 177, 155])
+assert.deepEqual(surface.a.clock, surface.b.clock)
+assert.deepEqual(
+  surface.skin.map((s) => s.fourCuts.overlaps.armsCuffsHands.frames),
+  [62, 0],
+)
+clear(surface.skin[1].fourCuts.overlaps)
+assert.deepEqual(surface.skin[1].intersectedTrianglesPerView, {
+  run: { armsCuffsHands: 10 },
+  'aerial-3': { armsCuffsHands: 58 },
+  descend: { torsoHemLegs: 127 },
+})
+assert.deepEqual(crystal.a.early.taps, [0, 6, 28, 54])
+assert.deepEqual(crystal.b.early.taps, crystal.a.early.taps)
+assert.deepEqual(crystal.a.early.slashes, ['slash1', 'slash2', 'slash3'])
+assert.deepEqual(crystal.b.early.slashes, [...crystal.a.early.slashes, 'slash4'])
+assert.deepEqual(crystal.a.early.observe.at(-1), [95, 'idle'])
+assert.deepEqual(crystal.b.early.observe.at(-1), [95, 'slash4'])
+assert.deepEqual(
+  crystal.skin.map((s) => s.overlaps.armsCuffsHands.frames),
+  [8, 1],
+)
+assert.deepEqual(crystal.skin[1].intersectedTrianglesPerView, { run: { armsCuffsHands: 22 } })
+const palms = take('grip')
+assert.deepEqual(
+  palms.observations.map((o) => o.mode),
+  ['surface', 'crystal'],
+)
+assert.equal(palms.nativeFrames, active.allTicks)
+assert.equal(palms.nativeReconstructionChecks, 6 * active.allTicks)
+assert(palms.nativeMaxResidualMm < 0.05)
+for (const entry of palms.observations) {
+  if (!entry.base) continue
+  const source = pictures[entry.mode]
+  assert(source)
+  assert.equal(entry.base.matrices, source.a.poseHash)
+  assert.equal(entry.candidate.matrices, source.b.poseHash)
+  for (const q of [entry.base, entry.candidate]) {
+    assert.deepEqual(
+      q.impact.map((h) => h.step),
+      rate.contactSteps,
+    )
+    assert(q.impact.every((i) => i.rightPalmMm < 0.05))
+    assert(q.impact.slice(2).every((i) => i.supportMm < 0.5))
+  }
+}
+
 console.log(
   JSON.stringify(
     {

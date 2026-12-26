@@ -136,3 +136,40 @@ node "$T/follow-guard.mjs" "$P54" "$MODEL" "$OUT/P54B" "$OUT/P54D" D
 ```
 
 没有私有原件时，可在仓库根目录执行 `node tests/c03-r8/reports.mjs`。只需 Node，无需安装依赖。这会校验仓库中各份摘要和配方之间的对应关系。重跑游戏、重新测量蒙皮仍需要私有输入。
+
+## 第五阶段 · 从生产 index.html 进入游戏
+
+需要安装与原控制候选兼容的 Playwright 和 Chromium。将 `CHROMIUM_BIN` 指向可用的浏览器。自动回放运行在 Chromium 的临时移动触屏上下文，使用 SwiftShader。复用原测试的模拟应用来源，逐文件验证并从对应 Web 目录满足请求，外网请求失败。使用合成旧键，每次新建上下文。没有读取个人存档或使用设备相册。
+
+`surface` 在风语草原从原点位进入。控件按下与松开、摇杆、转镜和缩放都经原界面，读取角色只读观察值。四击连续输出 155 张画面，连同起手前一帧有 156 份真实骨骼上传记录。其他片段按 1 至 6 个模拟步的时长提交显示时间戳。时间戳并不保证动作年龄恰好增长相同步数。`crystal` 使用合成样本中的 L-1 标识启动原位置恢复流程，并在常规操作之后追加同样的提前点按。
+
+```sh
+export C03_DPR=0.82
+for area in surface crystal
+do
+  node "$T/play.mjs" "$area" "$BASE" "$SEED" "$OUT/view-$area-base"
+  C03_FILM=1 node "$T/play.mjs" "$area" "$OUT/D/web" "$SEED" "$OUT/view-$area-D"
+  node "$T/verify-play.mjs" "$OUT/view-$area-base" "$OUT/view-$area-D"
+  blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
+    "$PRIOR/base" "$PRIOR/crest" "$OUT/raw-$area.json" "$OUT/view-$area-base" "$OUT/view-$area-D"
+  node "$T/verify-overlap.mjs" "$OUT/raw-$area.json" "$OUT/view-$area-base" "$OUT/view-$area-D"
+done
+node "$T/grip.mjs" "$OUT/D/liora.glb" "$OUT/native-D" \
+  "$OUT/view-surface-base" "$OUT/view-surface-D" \
+  "$OUT/view-crystal-base" "$OUT/view-crystal-D"
+```
+
+从每次送入 WebGL 的 20 × 20 浮点纹理中复制前 65 个骨骼矩阵，保持原 GPU 调用。握剑检查用原 GLB 的逆绑定矩阵恢复手掌与剑柄位置。先与同版原生回放的关节测点交叉核验。右手按四个标准步计，左手只看第三、四击两手共同握剑的时段。所有阈值均为同模型的数值比对，未测物理设备精度。
+
+### 演武场与原证据
+
+D 可复用第三阶段的私有演武场拷贝和旧 B 记录。软件绘制繁忙时，`court.mjs` 对已锁定的原脚本只改动截图等待上限，从 360 秒延至 900 秒。不改变采样步数、相机或判据。
+
+```sh
+node "$T/court.mjs" "$OUT/yard-D" "$OUT/court-D"
+node "$T20/skin.mjs" "$OUT/D/liora.glb" "$OUT/court-D"
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T20/deformation.py" -- \
+  "$PRIOR/base" "$OUT/court-D" "$OUT/skin-D.json" --full
+node "$T20/compare.mjs" "$PRIOR/base" "$OUT/court-D" "$OUT/skin-D.json" motion > "$OUT/court-D-summary.json"
+node "$T/verify-court.mjs" "$PRIOR/crest" "$OUT/court-D" "$PRIOR/crest-court.json" "$OUT/court-D-summary.json" D
+```
