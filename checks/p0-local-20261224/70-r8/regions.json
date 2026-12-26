@@ -1,0 +1,468 @@
+{
+ "scope": "Synthetic fixtures, real Rapier flags and production region adapters. No performance measurements.",
+ "source": [
+  "9ce5fc0ae30b6f565b2e2e32fcc190301419c47f73e2b0d8b185627d0653b376",
+  "3509ae1ca87eb0e616fc3cd38d1326ff09362a7422af23df6741e54001507a5f"
+ ],
+ "pairs": [
+  {
+   "name": "approach",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "approach",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "approach",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "sparse",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "sparse",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "sparse",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "fast",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "fast",
+      0,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 1
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "fast",
+      0,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 1
+   }
+  },
+  {
+   "name": "invalid",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "invalid",
+      0,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 1
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "invalid",
+      0,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 1
+   }
+  },
+  {
+   "name": "callback",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "callback",
+      0,
+      0,
+      "",
+      true
+     ],
+     [
+      "callback-return",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 1
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "callback",
+      0,
+      0,
+      "",
+      true
+     ],
+     [
+      "callback-return",
+      2,
+      1,
+      "",
+      false
+     ]
+    ],
+    "restored": 2,
+    "bypass": 1
+   }
+  },
+  {
+   "name": "throw",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "throw",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "throw",
+      2,
+      1,
+      "",
+      false
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "edited",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "edited",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "edited",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 2,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "revoked",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "revoked",
+      1,
+      0,
+      "",
+      true
+     ],
+     [
+      "revoked",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 3,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      2,
+      1,
+      "",
+      false
+     ],
+     [
+      "revoked",
+      1,
+      0,
+      "rbSetBodyType",
+      true
+     ],
+     [
+      "revoked",
+      1,
+      0,
+      "rbSetBodyType",
+      true
+     ]
+    ],
+    "restored": 3,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "nondefault",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "pair-policy",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "sensor",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "pair-policy",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   }
+  },
+  {
+   "name": "identity",
+   "A": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   },
+   "B": {
+    "seen": [
+     [
+      "normal",
+      1,
+      0,
+      "identity",
+      true
+     ]
+    ],
+    "restored": 1,
+    "bypass": 0
+   }
+  }
+ ]
+}
