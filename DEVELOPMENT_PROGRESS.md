@@ -20,3 +20,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ### 70 · 原生三轮 HOLD
 
 接续 [b01bc8b](https://github.com/rrfdth2-sys/WindStars/commit/b01bc8b1a98e8af0014e4fe9dc6c9b80437f99b0)。[5,904 步及复算](checks/p0-local-20261224/70-r8/README.zh-CN.md)逐步状态一致，草原、地下求解中位数分别减少 24.14%、33.95%，完整步线程 CPU 均值分别减少 6.86%、6.71%。Q 的 P95 三轮均变差，地表与地下连续六步和 P95 均升，停止调参，维持 65。反向构建精确复原。真实入口与关键边界独立收口，云端数字不换算硬件 FPS。
+
+### 70 · 实际入口与边界收口
+
+接续 [2d33a3e](https://github.com/rrfdth2-sys/WindStars/commit/2d33a3e4eb91d1bbda9d883b56f7967476521a9f)。[真实入口与边界](checks/p0-local-20261224/70-r8/README.zh-CN.md)完成软件渲染 80 帧、480 步，原生边界 7,658 步与独立升降 6,780 步。原 65 的 0.1 秒时间封顶在两臂所有软件帧都触发，无法证明正常墙钟速度。Q 扩围时出现长尾，三轮结束，HOLD，不交付实机替换包。离线复查运行该目录的 node audit.mjs。生产恢复点仍为 65，冻结项和正式线路不变。

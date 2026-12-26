@@ -1,0 +1,55 @@
+{
+ "scope": "Native loaded lift fixture only. Synthetic cart, seat observation and empty bodies. No route access, timing or player-trip claim.",
+ "pins": {
+  "tests/perf-query-refresh-native.local.mjs": "5175dd0e40e095aefe9f3380cf0ec464e0e9c79963b96da807d6a0edb8dc890c",
+  "src/cartography/m02-loaded-lift-device.ts": "e4be37782afa67e0c2fe979c7ec7aee7eddf20598c6f31593ca72eadcff714b7",
+  "src/cartography/m02-lift-through.ts": "f248aa001aff2f1bda5515ffe7bdc28194c861fbdcdf6d37b9bcd890ac7a6bb6",
+  "src/cartography/rail-lift.ts": "ca4ed84caec41080af64e3b5c49fea1b79d6c78ec3b9c86e8dcec1b18b0914ed"
+ },
+ "driver": "4307b074cc6d5628709eab9d68e7e16c5f6ddd41b899fda0e1140c6cf112a38d",
+ "checks": [
+  {
+   "firstUpperDock": null,
+   "noMotionWithPin": true,
+   "scenario": "obstacle",
+   "steps": 90,
+   "fixture": "0efe5b011e3254f9304240a916e4be2cc07bd5b8970146b143db6bb000a28884",
+   "includesSnapshotAndPredicateOrder": true,
+   "firstMovingStep": null,
+   "moved": false,
+   "lastPhase": "dock",
+   "obstructionSteps": [
+    34,
+    41
+   ],
+   "queries": 630,
+   "stepsRestored": 90,
+   "remotePlateEnabledDuringSolve": [
+    true,
+    false
+   ],
+   "extraAtEnd": 29,
+   "geomEdits": 4
+  },
+  {
+   "firstUpperDock": 3179,
+   "noMotionWithPin": true,
+   "scenario": "motion",
+   "steps": 3300,
+   "fixture": "b67c8820bc6bc77bb68b18a41b0c1d6a00e6f11dc693799fb576c4804976dd42",
+   "includesSnapshotAndPredicateOrder": true,
+   "firstMovingStep": 99,
+   "moved": true,
+   "lastPhase": "dock",
+   "obstructionSteps": null,
+   "queries": 26119,
+   "stepsRestored": 3300,
+   "remotePlateEnabledDuringSolve": [
+    true,
+    false
+   ],
+   "extraAtEnd": 107,
+   "geomEdits": 4
+  }
+ ]
+}
