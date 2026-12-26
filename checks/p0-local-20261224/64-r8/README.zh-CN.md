@@ -60,3 +60,23 @@ node compare.mjs "$WORK64/coach" "$WORK64/web-coach" "$CHECKS57" 1 q1.json
 node compare.mjs "$WORK64/coach" "$WORK64/web-coach" "$CHECKS57" 2 q2.json '["meadow","tower-mirror","shaft-low","yard","right","turn-back"]'
 python3 pixels.py q1.json q2.json new-pixels.json
 ```
+
+## 草原 Q1 主线程
+
+[采集](submit.mjs) · [相邻配对](submit-check.py) · [全部 36 条记录](submit.json)。仍用上述同场景 A/B。CDP Performance 在 Chromium 渲染主线程两次读取 ThreadTime，中间执行一次完整的反射和主画面提交，包含一次 evaluate 调用开销。墙钟只包围游戏内的 reflect 和 render，含可能发生的驱动等待。每次都在计时结束后读一个阴影贴图像素，排空先前的命令。未用 GPU 计时器，没有从软件渲染换算真机帧率。
+
+先交错预热 4 帧。随后以 ABBA、BAAB 交替，6 轮站定共 24 帧，再各做一轮 ±0.008 弧度的小角度偏转。站定时两边均为 5,593,853 面，程序数 107，提交数固定为 4,495 和 3,473。相邻异版两帧配成一对。
+
+| 站定指标，毫秒 | A 中位数 | B 中位数 | A 均值 | B 均值 | 12 对中 B 更快 |
+|---|---:|---:|---:|---:|---:|
+| 主线程 CPU | 74.756 | 70.357 | 77.911 | 72.103 | 8 |
+| 绘制提交墙钟 | 80.30 | 79.55 | 84.775 | 80.442 | 7 |
+
+主线程中位数下降 5.88%。逐对 A 减 B 的中位数为 4.627 ms，按 A 先、B 先拆开分别为 6.325 和 2.617 ms。墙钟中位数只下降 0.93%，按先后顺序拆开的配对差分别为 +15.35 和 −6.70 ms，明显受顺序和负载影响。反射提交墙钟均值 42.51 → 37.91 ms，主画面含阴影 42.27 → 42.53 ms。小角度样本只有 4 对，不外推到连续转镜或首次编译。单一进程、共享 CPU，证据不足以承诺最坏帧或特定显卡收益。
+
+表中偶数样本的中位数取中间两数均值，对应 JSON 的 paired。summary 另保留原始最近秩 P50、P95 和均值，12 个样本的最近秩 P95 即最大值。
+
+```sh
+node submit.mjs "$WORK64/coach" "$WORK64/web-coach" "$CHECKS57" 1 timing-raw.json
+python3 submit-check.py timing-raw.json new-submit.json
+```

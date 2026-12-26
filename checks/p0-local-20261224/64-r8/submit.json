@@ -1,0 +1,760 @@
+{
+ "source": "5f616e9d12c6d5a2fe46bd106fe94762756bbed652a7f3cde575927d0a381ad8",
+ "web": "21ca3067338376477ff5ee986e548487e6e620011e3cdf1595ff860c894b91a2",
+ "version": "158.0.8127.0",
+ "state": {
+  "q": 1,
+  "view": [
+   1280,
+   720
+  ],
+  "steps": 24,
+  "guards": [
+   true,
+   true
+  ],
+  "active": 106,
+  "programs": 107,
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "hour": "10:21",
+  "adaptive": false,
+  "objects": 14681,
+  "original": false
+ },
+ "initial": {
+  "step": 24,
+  "materials": 9,
+  "programs": 107
+ },
+ "errors": [],
+ "method": "Single mounted scene. A group guard fallback vs B enabled. r180 simulation stopped at matched frame only for isolated submit timing. ThreadTime from CDP around one evaluation, includes evaluation overhead. GPU readback outside timing. No FPS estimate.",
+ "units": "ms [p50,p95,mean]",
+ "summary": {
+  "idleA": {
+   "frames": 12,
+   "cpu": [
+    72.214,
+    108.726,
+    77.911
+   ],
+   "submit": [
+    73.4,
+    114.4,
+    84.775
+   ],
+   "mirror": [
+    37.4,
+    61,
+    42.5083
+   ],
+   "mainShadow": [
+    40.6,
+    61.8,
+    42.2667
+   ],
+   "task": [
+    72.106,
+    108.656,
+    77.8189
+   ],
+   "script": [
+    0,
+    0,
+    0
+   ]
+  },
+  "idleB": {
+   "frames": 12,
+   "cpu": [
+    67.733,
+    87.275,
+    72.1026
+   ],
+   "submit": [
+    74.6,
+    112.1,
+    80.4417
+   ],
+   "mirror": [
+    34.7,
+    59.9,
+    37.9083
+   ],
+   "mainShadow": [
+    39.7,
+    62.6,
+    42.5333
+   ],
+   "task": [
+    67.639,
+    87.191,
+    72.0178
+   ],
+   "script": [
+    0,
+    0,
+    0
+   ]
+  },
+  "turnA": {
+   "frames": 4,
+   "cpu": [
+    84.3,
+    112.077,
+    91.9303
+   ],
+   "submit": [
+    99.1,
+    189,
+    117.875
+   ],
+   "mirror": [
+    48.3,
+    91.1,
+    55.2
+   ],
+   "mainShadow": [
+    50.8,
+    97.9,
+    62.675
+   ],
+   "task": [
+    84.241,
+    111.953,
+    91.8023
+   ],
+   "script": [
+    0,
+    0,
+    0
+   ]
+  },
+  "turnB": {
+   "frames": 4,
+   "cpu": [
+    78.423,
+    91.336,
+    78.6855
+   ],
+   "submit": [
+    85.6,
+    126.2,
+    89.6
+   ],
+   "mirror": [
+    42.4,
+    62.9,
+    44.8
+   ],
+   "mainShadow": [
+    39.8,
+    63.3,
+    44.8
+   ],
+   "task": [
+    78.318,
+    91.229,
+    78.5855
+   ],
+   "script": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "samples": [
+  {
+   "k": -1,
+   "phase": "warmup",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 96.4,
+   "mainShadow": 44.4,
+   "submit": 140.8,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 128.192,
+   "task": 128.083,
+   "script": 0
+  },
+  {
+   "k": -1,
+   "phase": "warmup",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 121.5,
+   "mainShadow": 50.5,
+   "submit": 172,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 136.553,
+   "task": 136.417,
+   "script": 0
+  },
+  {
+   "k": -1,
+   "phase": "warmup",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 35.4,
+   "mainShadow": 41.6,
+   "submit": 77,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 82.651,
+   "task": 82.559,
+   "script": 0
+  },
+  {
+   "k": -1,
+   "phase": "warmup",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 46.4,
+   "mainShadow": 53.4,
+   "submit": 99.8,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 85.736,
+   "task": 85.667,
+   "script": 0
+  },
+  {
+   "k": 0,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 60.5,
+   "mainShadow": 44.9,
+   "submit": 105.4,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 84.531,
+   "task": 84.462,
+   "script": 0
+  },
+  {
+   "k": 0,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 42,
+   "mainShadow": 44.6,
+   "submit": 86.6,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 79.496,
+   "task": 79.401,
+   "script": 0
+  },
+  {
+   "k": 0,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 34.7,
+   "mainShadow": 39.9,
+   "submit": 74.6,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 72.981,
+   "task": 72.906,
+   "script": 0
+  },
+  {
+   "k": 0,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 29.2,
+   "mainShadow": 27.6,
+   "submit": 56.8,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 54.338,
+   "task": 54.283,
+   "script": 0
+  },
+  {
+   "k": 1,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 34.1,
+   "mainShadow": 29.8,
+   "submit": 63.9,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 66.096,
+   "task": 66.043,
+   "script": 0
+  },
+  {
+   "k": 1,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 32.7,
+   "mainShadow": 35.6,
+   "submit": 68.3,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 70.315,
+   "task": 70.199,
+   "script": 0
+  },
+  {
+   "k": 1,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 44.3,
+   "mainShadow": 45,
+   "submit": 89.3,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 89.457,
+   "task": 89.386,
+   "script": 0
+  },
+  {
+   "k": 1,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 33.6,
+   "mainShadow": 30.8,
+   "submit": 64.4,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 61.485,
+   "task": 61.417,
+   "script": 0
+  },
+  {
+   "k": 2,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 30,
+   "mainShadow": 40.5,
+   "submit": 70.5,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 67.054,
+   "task": 66.874,
+   "script": 0
+  },
+  {
+   "k": 2,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 26.6,
+   "mainShadow": 32,
+   "submit": 58.6,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 59.44,
+   "task": 59.364,
+   "script": 0
+  },
+  {
+   "k": 2,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 36,
+   "mainShadow": 62,
+   "submit": 98,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 67.733,
+   "task": 67.639,
+   "script": 0
+  },
+  {
+   "k": 2,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 31.9,
+   "mainShadow": 41.5,
+   "submit": 73.4,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 68.748,
+   "task": 68.707,
+   "script": 0
+  },
+  {
+   "k": 3,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 26.2,
+   "mainShadow": 32.7,
+   "submit": 58.9,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 56.819,
+   "task": 56.742,
+   "script": 0
+  },
+  {
+   "k": 3,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 37.4,
+   "mainShadow": 33.4,
+   "submit": 70.8,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 72.214,
+   "task": 72.106,
+   "script": 0
+  },
+  {
+   "k": 3,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 43.7,
+   "mainShadow": 43.5,
+   "submit": 87.2,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 86.221,
+   "task": 86.106,
+   "script": 0
+  },
+  {
+   "k": 3,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 38.2,
+   "mainShadow": 52.1,
+   "submit": 90.3,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 86.821,
+   "task": 86.727,
+   "script": 0
+  },
+  {
+   "k": 4,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 61,
+   "mainShadow": 40.6,
+   "submit": 101.6,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 77.298,
+   "task": 77.228,
+   "script": 0
+  },
+  {
+   "k": 4,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 49.5,
+   "mainShadow": 62.6,
+   "submit": 112.1,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 87.275,
+   "task": 87.191,
+   "script": 0
+  },
+  {
+   "k": 4,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 44.8,
+   "mainShadow": 39.7,
+   "submit": 84.5,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 79.132,
+   "task": 79.005,
+   "script": 0
+  },
+  {
+   "k": 4,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 50.5,
+   "mainShadow": 61.8,
+   "submit": 112.3,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 108.726,
+   "task": 108.656,
+   "script": 0
+  },
+  {
+   "k": 5,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 59.9,
+   "mainShadow": 44.5,
+   "submit": 104.4,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 81.542,
+   "task": 81.465,
+   "script": 0
+  },
+  {
+   "k": 5,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 35.1,
+   "mainShadow": 32.2,
+   "submit": 67.3,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 67.603,
+   "task": 67.479,
+   "script": 0
+  },
+  {
+   "k": 5,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "A",
+   "mirror": 53.8,
+   "mainShadow": 60.6,
+   "submit": 114.4,
+   "calls": 4495,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 88.427,
+   "task": 88.341,
+   "script": 0
+  },
+  {
+   "k": 5,
+   "phase": "idle",
+   "turn": 0,
+   "flag": "B",
+   "mirror": 29.3,
+   "mainShadow": 39.7,
+   "submit": 69,
+   "calls": 3473,
+   "tri": 5593853,
+   "programs": 107,
+   "cpu": 66.411,
+   "task": 66.314,
+   "script": 0
+  },
+  {
+   "k": 6,
+   "phase": "turn",
+   "turn": 0.008,
+   "flag": "A",
+   "mirror": 91.1,
+   "mainShadow": 97.9,
+   "submit": 189,
+   "calls": 4500,
+   "tri": 5594472,
+   "programs": 107,
+   "cpu": 84.3,
+   "task": 84.241,
+   "script": 0
+  },
+  {
+   "k": 6,
+   "phase": "turn",
+   "turn": 0.008,
+   "flag": "B",
+   "mirror": 62.9,
+   "mainShadow": 63.3,
+   "submit": 126.2,
+   "calls": 3478,
+   "tri": 5594472,
+   "programs": 107,
+   "cpu": 91.336,
+   "task": 91.229,
+   "script": 0
+  },
+  {
+   "k": 6,
+   "phase": "turn",
+   "turn": 0.008,
+   "flag": "B",
+   "mirror": 42.4,
+   "mainShadow": 45.4,
+   "submit": 87.8,
+   "calls": 3478,
+   "tri": 5594472,
+   "programs": 107,
+   "cpu": 78.423,
+   "task": 78.318,
+   "script": 0
+  },
+  {
+   "k": 6,
+   "phase": "turn",
+   "turn": 0.008,
+   "flag": "A",
+   "mirror": 53.7,
+   "mainShadow": 63.3,
+   "submit": 117,
+   "calls": 4500,
+   "tri": 5594472,
+   "programs": 107,
+   "cpu": 112.077,
+   "task": 111.953,
+   "script": 0
+  },
+  {
+   "k": 7,
+   "phase": "turn",
+   "turn": -0.008,
+   "flag": "B",
+   "mirror": 45.8,
+   "mainShadow": 39.8,
+   "submit": 85.6,
+   "calls": 3470,
+   "tri": 5573410,
+   "programs": 107,
+   "cpu": 84.055,
+   "task": 83.92,
+   "script": 0
+  },
+  {
+   "k": 7,
+   "phase": "turn",
+   "turn": -0.008,
+   "flag": "A",
+   "mirror": 48.3,
+   "mainShadow": 50.8,
+   "submit": 99.1,
+   "calls": 4492,
+   "tri": 5573410,
+   "programs": 107,
+   "cpu": 103.863,
+   "task": 103.632,
+   "script": 0
+  },
+  {
+   "k": 7,
+   "phase": "turn",
+   "turn": -0.008,
+   "flag": "A",
+   "mirror": 27.7,
+   "mainShadow": 38.7,
+   "submit": 66.4,
+   "calls": 4492,
+   "tri": 5573410,
+   "programs": 107,
+   "cpu": 67.481,
+   "task": 67.383,
+   "script": 0
+  },
+  {
+   "k": 7,
+   "phase": "turn",
+   "turn": -0.008,
+   "flag": "B",
+   "mirror": 28.1,
+   "mainShadow": 30.7,
+   "submit": 58.8,
+   "calls": 3470,
+   "tri": 5573410,
+   "programs": 107,
+   "cpu": 60.928,
+   "task": 60.875,
+   "script": 0
+  }
+ ],
+ "paired": {
+  "idle": {
+   "pairs": 12,
+   "cpu": {
+    "medianA": 74.756,
+    "medianB": 70.357,
+    "medianSaved": 4.627,
+    "positive": 8,
+    "p50DifferencePct": 5.88,
+    "byOrder": {
+     "A": 6.3245,
+     "B": 2.617
+    }
+   },
+   "submit": {
+    "medianA": 80.3,
+    "medianB": 79.55,
+    "medianSaved": 8.15,
+    "positive": 7,
+    "p50DifferencePct": 0.93,
+    "byOrder": {
+     "A": 15.35,
+     "B": -6.7
+    }
+   }
+  },
+  "turn": {
+   "pairs": 4,
+   "cpu": {
+    "medianA": 94.0815,
+    "medianB": 81.239,
+    "medianSaved": 13.1805,
+    "positive": 3,
+    "p50DifferencePct": 13.65,
+    "byOrder": {
+     "A": -0.2415,
+     "B": 26.731
+    }
+   },
+   "submit": {
+    "medianA": 108.05,
+    "medianB": 86.7,
+    "medianSaved": 21.35,
+    "positive": 4,
+    "p50DifferencePct": 19.76,
+    "byOrder": {
+     "A": 35.2,
+     "B": 21.35
+    }
+   }
+  }
+ }
+}
