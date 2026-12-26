@@ -1,0 +1,662 @@
+{
+  "A1": {
+    "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "path": {
+      "walkM": 17.45909,
+      "maxStepM": 0.070127,
+      "maxVerticalM": 0.068289,
+      "airTicks": 21,
+      "climbTicks": 1,
+      "noRescueWarp": true,
+      "worldSteps": 1932,
+      "trace": "543f920770760c1feee218d2b9cb2a0aa7aa764b236477fd5f3fa84d740753b0",
+      "coachTrace": "91f975a13befcbab0d253e770971b245ed56b7da8015ad31655e22649ac7c3e1"
+    },
+    "contact": {
+      "walk": 236,
+      "carried": 30,
+      "ungrounded": 0,
+      "plate": 21,
+      "floor": 185,
+      "checks": 3776,
+      "penetrations": 0,
+      "minM": 0.011721968650817871,
+      "maxFloorGapM": 0.02659752033650875,
+      "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+      "removed": 0
+    },
+    "entrySteps": 1932,
+    "legacy": 8,
+    "sealStep": 1645,
+    "sealReason": "new-attachment",
+    "layer": null,
+    "travel": {
+      "continuousSteps": 938,
+      "headChecks": 185100,
+      "shapeChecks": 30850,
+      "maxStepM": 0.042941110704429346,
+      "maxRemapM": 4.627024390380107e-06,
+      "lastFault": "unlocked",
+      "totalM": 22.887369002216758
+    },
+    "reasons": {
+      "intersectionsWithShape": 2,
+      "castRayAndGetNormal": 189,
+      "intersectionWithShape": 520,
+      "castShape": 6,
+      "castRay": 35,
+      "periodic": 3,
+      "mutation": 1
+    },
+    "buttons": [
+      {
+        "name": "depart",
+        "at": 1644,
+        "ms": 31.346,
+        "trees": 2,
+        "delta": 1
+      },
+      {
+        "name": "stop",
+        "at": 1902,
+        "ms": 0.202,
+        "trees": 0,
+        "delta": 0
+      }
+    ],
+    "windows": {
+      "short": {
+        "N": 144,
+        "queries": 95171,
+        "trees": 144,
+        "solves": 144,
+        "metres": 2.767979,
+        "sim": {
+          "mean": 36.792,
+          "p95": 49.762,
+          "peak": 62.308
+        },
+        "cpu": {
+          "mean": 36.779,
+          "p95": 48.001,
+          "peak": 59.995
+        },
+        "solve": {
+          "mean": 7.011,
+          "p95": 9.049,
+          "peak": 24.128
+        },
+        "tree": {
+          "mean": 7.231,
+          "p95": 8.691,
+          "peak": 21.787
+        },
+        "query": {
+          "mean": 20.829,
+          "p95": 27.013,
+          "peak": 43.046
+        },
+        "index": {
+          "mean": 10.851,
+          "p95": 13.438,
+          "peak": 26.58
+        },
+        "rail": {
+          "mean": 23.651,
+          "p95": 30.855,
+          "peak": 47.388
+        }
+      },
+      "empty": {
+        "N": 630,
+        "queries": 479945,
+        "trees": 630,
+        "solves": 630,
+        "metres": 18.632578,
+        "sim": {
+          "mean": 36.345,
+          "p95": 50.829,
+          "peak": 350.618
+        },
+        "cpu": {
+          "mean": 36.227,
+          "p95": 51.894,
+          "peak": 347.918
+        },
+        "solve": {
+          "mean": 7.172,
+          "p95": 10.116,
+          "peak": 65.503
+        },
+        "tree": {
+          "mean": 7.181,
+          "p95": 9.704,
+          "peak": 30.802
+        },
+        "query": {
+          "mean": 21.184,
+          "p95": 29.692,
+          "peak": 185.786
+        },
+        "index": {
+          "mean": 10.477,
+          "p95": 14.13,
+          "peak": 34.72
+        },
+        "rail": {
+          "mean": 23.748,
+          "p95": 33.473,
+          "peak": 262.21
+        }
+      },
+      "seated": {
+        "N": 192,
+        "queries": 173678,
+        "trees": 192,
+        "solves": 192,
+        "metres": 3.349012,
+        "sim": {
+          "mean": 47.512,
+          "p95": 70.295,
+          "peak": 92.47
+        },
+        "cpu": {
+          "mean": 47.382,
+          "p95": 71.989,
+          "peak": 91.994
+        },
+        "solve": {
+          "mean": 16.596,
+          "p95": 19.939,
+          "peak": 32.65
+        },
+        "tree": {
+          "mean": 7.092,
+          "p95": 8.694,
+          "peak": 13.577
+        },
+        "query": {
+          "mean": 18.491,
+          "p95": 39.447,
+          "peak": 62.087
+        },
+        "index": {
+          "mean": 7.135,
+          "p95": 8.729,
+          "peak": 14.03
+        },
+        "rail": {
+          "mean": 47.416,
+          "p95": 70.213,
+          "peak": 92.3
+        }
+      },
+      "recallAll": {
+        "N": 691,
+        "queries": 506888,
+        "trees": 681,
+        "solves": 691,
+        "metres": 18.73929,
+        "sim": {
+          "mean": 35.958,
+          "p95": 50.829,
+          "peak": 350.618
+        },
+        "cpu": {
+          "mean": 35.831,
+          "p95": 51.894,
+          "peak": 347.918
+        },
+        "solve": {
+          "mean": 7.207,
+          "p95": 10.495,
+          "peak": 65.503
+        },
+        "tree": {
+          "mean": 7.172,
+          "p95": 9.766,
+          "peak": 57.996
+        },
+        "query": {
+          "mean": 20.861,
+          "p95": 29.609,
+          "peak": 185.786
+        },
+        "index": {
+          "mean": 10.499,
+          "p95": 14.13,
+          "peak": 110.41
+        },
+        "rail": {
+          "mean": 23.307,
+          "p95": 33.463,
+          "peak": 262.21
+        }
+      },
+      "launchAll": {
+        "N": 258,
+        "queries": 259552,
+        "trees": 260,
+        "solves": 258,
+        "metres": 4.148079,
+        "sim": {
+          "mean": 52.798,
+          "p95": 84.479,
+          "peak": 539.92
+        },
+        "cpu": {
+          "mean": 52.728,
+          "p95": 83.996,
+          "peak": 539.831
+        },
+        "solve": {
+          "mean": 18.603,
+          "p95": 22.247,
+          "peak": 511.889
+        },
+        "tree": {
+          "mean": 7.244,
+          "p95": 9.702,
+          "peak": 22.115
+        },
+        "query": {
+          "mean": 21.24,
+          "p95": 46.78,
+          "peak": 75.097
+        },
+        "index": {
+          "mean": 7.289,
+          "p95": 9.738,
+          "peak": 22.71
+        },
+        "rail": {
+          "mean": 52.702,
+          "p95": 84.393,
+          "peak": 539.824
+        }
+      },
+      "stop": {
+        "N": 30,
+        "queries": 4812,
+        "trees": 30,
+        "solves": 30,
+        "metres": 0.0,
+        "sim": {
+          "mean": 28.927,
+          "p95": 35.84,
+          "peak": 36.08
+        },
+        "cpu": {
+          "mean": 28.664,
+          "p95": 36.0,
+          "peak": 36.001
+        },
+        "solve": {
+          "mean": 15.89,
+          "p95": 19.612,
+          "peak": 19.889
+        },
+        "tree": {
+          "mean": 6.753,
+          "p95": 8.252,
+          "peak": 8.475
+        },
+        "query": {
+          "mean": 4.989,
+          "p95": 6.945,
+          "peak": 7.391
+        },
+        "index": {
+          "mean": 6.861,
+          "p95": 8.507,
+          "peak": 8.567
+        },
+        "rail": {
+          "mean": 28.767,
+          "p95": 34.334,
+          "peak": 35.998
+        }
+      }
+    }
+  },
+  "B1": {
+    "source": "a092992d5b9c3990bc1e6694d3e6f83b32e9f1278a7b530b8dcdfa7ef9f1c8a8",
+    "path": {
+      "walkM": 17.45909,
+      "maxStepM": 0.070127,
+      "maxVerticalM": 0.068289,
+      "airTicks": 21,
+      "climbTicks": 1,
+      "noRescueWarp": true,
+      "worldSteps": 1932,
+      "trace": "543f920770760c1feee218d2b9cb2a0aa7aa764b236477fd5f3fa84d740753b0",
+      "coachTrace": "91f975a13befcbab0d253e770971b245ed56b7da8015ad31655e22649ac7c3e1"
+    },
+    "contact": {
+      "walk": 236,
+      "carried": 30,
+      "ungrounded": 0,
+      "plate": 21,
+      "floor": 185,
+      "checks": 3776,
+      "penetrations": 0,
+      "minM": 0.011721968650817871,
+      "maxFloorGapM": 0.02659752033650875,
+      "pairHash": "c9c6bc898e5a8fc9dfe07a1784f977fb00c4dcad7c914b4a0b1f19c609f84655",
+      "removed": 0
+    },
+    "entrySteps": 1932,
+    "legacy": 8,
+    "sealStep": 1645,
+    "sealReason": "new-attachment",
+    "layer": {
+      "starts": 2,
+      "ends": 1,
+      "revokes": 0,
+      "refused": 0,
+      "direct": 236294,
+      "demand": 0,
+      "rayPairs": 1557,
+      "walkerClear": 626,
+      "reason": "",
+      "run": true,
+      "revoked": false,
+      "leaves": 17
+    },
+    "travel": {
+      "continuousSteps": 938,
+      "headChecks": 34272,
+      "shapeChecks": 5712,
+      "maxStepM": 0.042941110704429346,
+      "maxRemapM": 4.627024390380107e-06,
+      "lastFault": "unlocked",
+      "totalM": 22.887369002216758,
+      "motion83": {
+        "surveys": 2,
+        "samples": 2084,
+        "surveyMiss": 0,
+        "groups": 780,
+        "refined": 64,
+        "saved": 12569,
+        "liveSteps": 950,
+        "unavailable": 0
+      }
+    },
+    "reasons": {
+      "intersectionsWithShape": 2,
+      "castRayAndGetNormal": 70,
+      "periodic": 18,
+      "mutation": 1
+    },
+    "buttons": [
+      {
+        "name": "depart",
+        "at": 1644,
+        "ms": 65.053,
+        "trees": 3,
+        "delta": 1
+      },
+      {
+        "name": "stop",
+        "at": 1902,
+        "ms": 0.217,
+        "trees": 0,
+        "delta": 0
+      }
+    ],
+    "windows": {
+      "short": {
+        "N": 144,
+        "queries": 21528,
+        "trees": 2,
+        "solves": 144,
+        "metres": 2.767979,
+        "sim": {
+          "mean": 18.901,
+          "p95": 25.55,
+          "peak": 34.734
+        },
+        "cpu": {
+          "mean": 18.854,
+          "p95": 24.003,
+          "peak": 35.991
+        },
+        "solve": {
+          "mean": 6.816,
+          "p95": 8.848,
+          "peak": 10.886
+        },
+        "tree": {
+          "mean": 0.119,
+          "p95": 0.0,
+          "peak": 9.289
+        },
+        "query": {
+          "mean": 2.586,
+          "p95": 3.193,
+          "peak": 6.395
+        },
+        "index": {
+          "mean": 0.786,
+          "p95": 0.845,
+          "peak": 13.29
+        },
+        "rail": {
+          "mean": 5.29,
+          "p95": 7.557,
+          "peak": 12.297
+        }
+      },
+      "empty": {
+        "N": 630,
+        "queries": 122802,
+        "trees": 11,
+        "solves": 630,
+        "metres": 18.632578,
+        "sim": {
+          "mean": 22.634,
+          "p95": 32.63,
+          "peak": 191.45
+        },
+        "cpu": {
+          "mean": 22.448,
+          "p95": 32.001,
+          "peak": 173.053
+        },
+        "solve": {
+          "mean": 8.359,
+          "p95": 10.857,
+          "peak": 159.144
+        },
+        "tree": {
+          "mean": 0.157,
+          "p95": 0.0,
+          "peak": 10.167
+        },
+        "query": {
+          "mean": 3.655,
+          "p95": 9.48,
+          "peak": 18.483
+        },
+        "index": {
+          "mean": 0.95,
+          "p95": 1.086,
+          "peak": 16.684
+        },
+        "rail": {
+          "mean": 6.841,
+          "p95": 14.979,
+          "peak": 25.938
+        }
+      },
+      "seated": {
+        "N": 192,
+        "queries": 33024,
+        "trees": 3,
+        "solves": 192,
+        "metres": 3.349012,
+        "sim": {
+          "mean": 37.492,
+          "p95": 54.517,
+          "peak": 236.756
+        },
+        "cpu": {
+          "mean": 35.435,
+          "p95": 51.732,
+          "peak": 196.489
+        },
+        "solve": {
+          "mean": 24.388,
+          "p95": 36.725,
+          "peak": 143.713
+        },
+        "tree": {
+          "mean": 0.179,
+          "p95": 0.0,
+          "peak": 12.965
+        },
+        "query": {
+          "mean": 4.252,
+          "p95": 6.688,
+          "peak": 16.223
+        },
+        "index": {
+          "mean": 1.095,
+          "p95": 0.922,
+          "peak": 42.531
+        },
+        "rail": {
+          "mean": 37.351,
+          "p95": 54.43,
+          "peak": 236.24
+        }
+      },
+      "recallAll": {
+        "N": 691,
+        "queries": 133465,
+        "trees": 14,
+        "solves": 691,
+        "metres": 18.73929,
+        "sim": {
+          "mean": 22.384,
+          "p95": 32.534,
+          "peak": 191.45
+        },
+        "cpu": {
+          "mean": 22.226,
+          "p95": 32.0,
+          "peak": 173.053
+        },
+        "solve": {
+          "mean": 8.279,
+          "p95": 10.757,
+          "peak": 159.144
+        },
+        "tree": {
+          "mean": 0.186,
+          "p95": 0.0,
+          "peak": 18.647
+        },
+        "query": {
+          "mean": 3.608,
+          "p95": 9.326,
+          "peak": 33.743
+        },
+        "index": {
+          "mean": 0.974,
+          "p95": 1.086,
+          "peak": 26.338
+        },
+        "rail": {
+          "mean": 6.783,
+          "p95": 14.966,
+          "peak": 48.743
+        }
+      },
+      "launchAll": {
+        "N": 258,
+        "queries": 45846,
+        "trees": 7,
+        "solves": 258,
+        "metres": 4.148079,
+        "sim": {
+          "mean": 39.05,
+          "p95": 59.104,
+          "peak": 635.365
+        },
+        "cpu": {
+          "mean": 37.277,
+          "p95": 54.713,
+          "peak": 614.768
+        },
+        "solve": {
+          "mean": 26.251,
+          "p95": 38.287,
+          "peak": 617.608
+        },
+        "tree": {
+          "mean": 0.286,
+          "p95": 0.0,
+          "peak": 29.102
+        },
+        "query": {
+          "mean": 4.336,
+          "p95": 7.341,
+          "peak": 21.876
+        },
+        "index": {
+          "mean": 1.147,
+          "p95": 0.998,
+          "peak": 42.531
+        },
+        "rail": {
+          "mean": 38.917,
+          "p95": 58.517,
+          "peak": 635.127
+        }
+      },
+      "stop": {
+        "N": 30,
+        "queries": 4696,
+        "trees": 31,
+        "solves": 30,
+        "metres": 0.0,
+        "sim": {
+          "mean": 46.575,
+          "p95": 85.42,
+          "peak": 93.881
+        },
+        "cpu": {
+          "mean": 43.09,
+          "p95": 69.175,
+          "peak": 87.662
+        },
+        "solve": {
+          "mean": 25.053,
+          "p95": 40.324,
+          "peak": 70.038
+        },
+        "tree": {
+          "mean": 11.203,
+          "p95": 24.574,
+          "peak": 24.601
+        },
+        "query": {
+          "mean": 7.983,
+          "p95": 15.141,
+          "peak": 17.811
+        },
+        "index": {
+          "mean": 11.248,
+          "p95": 24.613,
+          "peak": 24.701
+        },
+        "rail": {
+          "mean": 46.476,
+          "p95": 85.325,
+          "peak": 93.783
+        }
+      }
+    }
+  }
+}

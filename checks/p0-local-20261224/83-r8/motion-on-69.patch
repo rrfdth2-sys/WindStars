@@ -1,0 +1,545 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -1,6 +1,7 @@
+ /** Shared native S43 mechanism. No clock, cart integration, route grants,
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
++import {moving83,pure83} from "../world/p0-motion83";
+ import R from "@dimforge/rapier3d-compat";
+ import {markSteel} from "../world/dock-sweep";
+ import type {RailLine} from "./rail-line";
+@@ -139,6 +140,16 @@
+    return list;
+  })();
+  const occup=(body:R.Collider)=>{
++   // These queries select exactly one known live collider. Test that
++   // collider directly in Rapier, including over the moving switch.
++   if(broad&&o.bothArms&&moving83(world)&&body.isValid()&&body.isEnabled()&&body.parent()?.isEnabled()&&world.colliders.get(body.handle)===body){
++     if(!broad.some(q=>body.intersectsShape(q.shape,q.p,q.rot)))return false;
++     for(let k=0;k<2;k++)for(let j=0;j<17;j++){
++       const s=Math.min(windowM,.16+j*.30),p=at(k,s,.68,0),basis=railFrame(paths[k].at(starts[k]+s));
++       if(body.intersectsShape(new R.Cuboid(.18,.80,1.2),p,basis.q))return true;
++     }
++     return false;
++   }
+    if(broad&&!broad.some(q=>world.intersectionWithShape(q.p,q.rot,q.shape,undefined,undefined,undefined,undefined,c=>c.handle===body.handle)))return false;
+    return fineOccup(body);
+  };
+@@ -167,7 +178,7 @@
+    // Independent surface rays use liveness of actual colliders, not an
+    // authority flag from the previously requested route.
+    const railProved=settled&&[.20,2.5,4.75].every(s=>[-1,1].every(side=>{
+-     const p=at(index!,s,.28,side),hit=world.castRay(new R.Ray(p,down),.113,true,undefined,undefined,undefined,undefined,c=>railPart.has(c.handle));
++     const p=at(index!,s,.28,side),hit=world.castRay(new R.Ray(p,down),.113,true,undefined,undefined,undefined,undefined,pure83(c=>railPart.has(c.handle)));
+      return !!hit&&Math.abs(hit.timeOfImpact-.074)<.009;
+    }));
+    return {tick,vehicleId:o.vehicleId,cartM:q?.s??0,speedMps:q?.v??0,brakeHeld:q?.arm==="brake",
+diff --git a/src/cartography/m02-transfer-desk.ts b/src/cartography/m02-transfer-desk.ts
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -1,5 +1,6 @@
+ /** Isolated native-to-dispatch adapter. Guards the existing dispatcher using
+  * assembled stock, native pin liveness and a separate explicit rider action. */
++import {motion83,moving83,pure83,cover83,type Box83} from "../world/p0-motion83";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import {railFrame,railHeadTopM} from "./rail-volume";
+@@ -37,6 +38,18 @@
+  tile(L.mineStore.lane,0,L.mineStore.lane.lengthM,s=>s<4.97?"east":"mine-store");
+  tile(L.store.lane,0,L.store.lane.lengthM,s=>s<4.97?"west":"passenger-store");
+  tile(site.old,site.donorToeM-10.45,site.donorToeM,()=>"shaft");
++ // Spatially group neighbouring dispatch tiles. Re-test a positive group
++ // against its original per-zone oriented boxes, including foreign actors.
++ const sections83:{zone:ExchangeZone;list:Box83[];broad:Box83|null}[]=[];
++ if(motion83)for(const k of positions){
++   const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
++   let a=sections83.at(-1);
++   if(!a||a.zone!==k.zone||a.list.length===12){
++     a={zone:k.zone,list:[],broad:null};sections83.push(a);
++   }
++   a.list.push({p,rot:f.q,shape:new R.Cuboid(.19,.79,1.12)});
++ }
++ for(const a of sections83)a.broad=cover83(a.list);
+  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+  function hardware(k:Throat){
+    const lost={valid:false,moving:false,set:null,blade:null,pin:null,runningHeadProved:false,
+@@ -90,7 +103,11 @@
+      // the motion owner always does full, actual vehicle sweeps.
+      return a?.group==="intrusion"||!a;
+    };
+-   for(const k of positions){
++   if(moving83(world)){
++     const f=pure83(blockers);
++     const hit=(x:Box83)=>!!world.intersectionWithShape(x.p,x.rot,x.shape,undefined,undefined,undefined,undefined,f);
++     for(const a of sections83)if(!obstacle[a.zone]&&(!a.broad||hit(a.broad))&&a.list.some(hit))obstacle[a.zone]=true;
++   }else for(const k of positions){
+      if(obstacle[k.zone])continue;
+      const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
+      if(world.intersectionWithShape(p,f.q,new R.Cuboid(.19,.79,1.12),undefined,undefined,undefined,undefined,blockers))
+diff --git a/src/cartography/m02-transfer-native-fixture.ts b/src/cartography/m02-transfer-native-fixture.ts
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -1,4 +1,5 @@
+ /** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
++import {motion83,moving83,pure83} from "../world/p0-motion83";
+ import {railPredicate56} from "../world/p0-query56";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+@@ -207,9 +208,43 @@
+    }
+    armBounds.set(id,bounds);
+  }
++ // A local vehicle layer for both arms, using today's native transforms.
++ // All intersecting vehicles are reported, even when two share one tile.
++ const islands83=new Map<Key,{bound:ArmBound;tiles:ArmBound[]}[]>();
++ if(motion83&&occupMode==="1")for(const id of keys){
++   const q=modes[id],entries:{bound:ArmBound;tiles:ArmBound[]}[]=[];
++   for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const){
++     const bound=armBounds.get(id)?.[entries.length];if(!bound)break;
++     const tiles:ArmBound[]=[];
++     for(let s=0;s<5.01;s+=.22){
++       const f=railFrame(l.at(o+s));
++       tiles.push({p:f.p.clone().addScaledVector(f.u,.70),rot:f.q,shape:new R.Cuboid(.23,.9,1.38)});
++     }
++     entries.push({bound,tiles});
++   }
++   if(entries.length===2)islands83.set(id,entries);
++ }
+  const occupied=(id:Key)=>{
+    const q=modes[id],found=new Set<R.Collider>();let arm=0;
+    if(occupScoped)occupStats.calls++;
++   const areas=islands83.get(id);
++   if(areas&&moving83(world)){
++     const cars:R.Collider[]=[];
++     let ok=true;
++     for(const [h,t] of physical)if(t.group==="vehicle"){
++       const c=world.colliders.get(h);
++       if(!c?.isValid()||!c.isEnabled()||!c.parent()?.isEnabled()||c.isSensor()){ok=false;break}
++       cars.push(c);
++     }
++     if(ok&&cars.length===3){
++       for(const a of areas)for(const c of cars){
++         if(found.has(c))continue;
++         const hit=(r:ArmBound)=>c.intersectsShape(r.shape,r.p,r.rot);
++         if(hit(a.bound)&&a.tiles.some(hit))found.add(c);
++       }
++       return [...found];
++     }
++   }
+    for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const){
+      const bound=armBounds.get(id)?.[arm++];
+      let rejected=false;
+@@ -260,6 +295,7 @@
+  const head=(f:Pose,hand:number)=>{
+     const I=railFrame(f),p=I.p.clone().addScaledVector(I.right,hand*.53).addScaledVector(I.u,.39),dir=I.u.clone().negate();
+     const filter=(c:R.Collider)=>physical.get(c.handle)?.group==="steel"&&c.isEnabled()&&!c.isSensor();
++    if(motion83)pure83(filter);
+     if(import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1")railPredicate56(world,filter);
+     const ray=(x:T.Vector3)=>world.castRayAndGetNormal(new R.Ray(x,dir),.51,true,undefined,undefined,undefined,undefined,filter);
+     const report=(hit:NonNullable<ReturnType<typeof ray>>)=>({errorM:Math.abs(hit.timeOfImpact-.39+railHeadTopM),
+@@ -452,9 +488,13 @@
+    const stand=b.stand.clone().applyQuaternion(visual.quaternion).add(visual.position);
+    const rotation=visual.quaternion;
+    const down=new V(0,-1,0);
+-   const top=world.castRayAndGetNormal(new R.Ray(surface.clone().addScaledVector(up,.12),down),.17,true,
++   const direct83=role==="passenger"&&moving83(world)&&b.collider.isValid()&&hull.isValid()&&hull.isEnabled()&&
++     b.collider.parent()===cab.body&&hull.parent()===cab.body&&cab.body.isEnabled();
++   const top=direct83?b.collider.castRayAndGetNormal(new R.Ray(surface.clone().addScaledVector(up,.12),down),.17,true):
++     world.castRayAndGetNormal(new R.Ray(surface.clone().addScaledVector(up,.12),down),.17,true,
+      undefined,undefined,undefined,undefined,c=>c.handle===b.collider.handle);
+-   const floor=world.castRayAndGetNormal(new R.Ray(stand.clone().addScaledVector(up,.10),down),.16,true,
++   const floor=direct83?hull.castRayAndGetNormal(new R.Ray(stand.clone().addScaledVector(up,.10),down),.16,true):
++     world.castRayAndGetNormal(new R.Ray(stand.clone().addScaledVector(up,.10),down),.16,true,
+      undefined,undefined,undefined,undefined,c=>c.handle===hull.handle);
+    const solid=(c:R.Collider)=>c.handle!==actor.handle&&c.isEnabled()&&!c.isSensor();
+    const standingClear=!world.intersectionWithShape(stand.clone().addScaledVector(up,.86),rotation,new R.Capsule(.56,.30),
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -1,3 +1,4 @@
++import {motion83,moving83,pure83,cover83,type Box83,start83,end83} from "../world/p0-motion83";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import {createRailCart,type RailProbe} from "./rail-cart";
+@@ -88,6 +89,64 @@
+    const raw=at(s+part.offset*orientation),f=railFrame(orientation===1?raw:mirror(raw));
+    return {...f,center:f.p.clone().addScaledVector(f.u,railHeadTopM+part.lo+part.H*.5)};
+  };
++ // Test the installed running surface once per new itinerary (both
++ // rails at <= 5 cm spacing, including the whole axle overhang). Only
++ // authorise grouped braking forecasts. Actual movement always re-tests
++ // every wheel on real steel and both vehicle/rider envelopes.
++ const metrics83={surveys:0,samples:0,surveyMiss:0,groups:0,refined:0,saved:0,liveSteps:0,unavailable:0};
++ if(motion83&&role==='passenger')Object.assign(evidence,{motion83:metrics83});
++ let proved83=false;
++ function load83(){
++   proved83=false;
++   if(!motion83||role!=="passenger"||!mapped||!["surface/platform","platform/surface"].includes(mapped.id)||
++     !physical.occupiedPassengerEastRoundTripTrial||site.contract.topology!=="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090")return;
++   if(!start83(world,v.group)){metrics83.unavailable++;return}
++   const over=Math.max(...layout.flatMap(x=>x.axles.map(a=>Math.abs(x.offset+a))))+.02;
++   const lo=mapped.start-over,hi=mapped.endM+over,n=Math.ceil((hi-lo)/.05);
++   metrics83.surveys++;
++   if(!(lo>0&&hi<mapped.lengthM&&n>0&&n<1000)){metrics83.surveyMiss++;return}
++   for(let i=0;i<=n;i++)for(const side of [-1,1]){
++     const h=physical.head(mapped.at(lo+(hi-lo)*i/n),side);metrics83.samples++;
++     if(!h||!(h.normalY>=.92&&h.errorM<=.024)){metrics83.surveyMiss++;return}
++   }
++   proved83=true;
++ }
++ function forecast83(a:number,b:number,n:number){
++   if(!proved83||!moving83(world)||n<4||n>36||b<=a||dockRoll||!activeTo||!mapped||a<offsetS+mapped.start-1e-6||
++      b>offsetS+mapped.endM+1e-6||!physical.receiverBuffer?.isEnabled()||!physical.points.east.pin.isEnabled())return false;
++   // The service already sampled the live lock, throat and zone obstacles
++   // this tick. Check the lease again at the two ends of this forecast.
++   if(!grant?.(a))return false;
++   const token=activeSeat(),seat=token?readSeat(token.actor,token.revision):null;
++   if(token&&!seat?.torsoClear)return false;
++   const body=v.group[riderIndex],bp=body.translation(),bq=body.rotation();
++   const local=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bp.x,bp.y,bp.z))
++     .applyQuaternion(new T.Quaternion(bq.x,bq.y,bq.z,bq.w).invert()):null;
++   const foreign=pure83((c:R.Collider)=>!vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&
++     (!token||c.parent()?.handle!==body.handle)&&physical.physical.get(c.handle)?.group!=="steel");
++   for(const [i,p] of layout.entries()){
++     const shape=new R.Cuboid(p.L/2+.017,p.H/2+.012,p.W/2+.022),boxes:Box83[]=[];
++     // One conservative oriented volume includes all original body samples
++     // and the rider capsule. A possible obstruction refines with 69.
++     for(let j=0;j<=n;j++){
++       const f=bodyAt(p,a+(b-a)*j/n);
++       boxes.push({p:f.center,rot:f.q,shape});
++       if(local&&i===riderIndex)boxes.push({p:local.clone().applyQuaternion(f.q).add(f.center),rot:f.q,shape:new R.Cuboid(.225,.525,.225)});
++     }
++     const box=cover83(boxes);
++     const occupied=(b:Box83|null)=>!b||!!world.intersectionWithShape(b.p,b.rot,b.shape,undefined,undefined,undefined,undefined,foreign);
++     if(occupied(box)){
++       // A long chord on a bend can touch a healthy platform or mechanism.
++       // Retain a full overlap sample at the joins of each shorter section.
++       const stride=local&&i===riderIndex?2:1;
++       for(let j=0;j<n;j+=4)if(occupied(cover83(boxes.slice(j*stride,(j+5)*stride)))){
++         metrics83.refined++;return false;
++       }
++     }
++   }
++   if(!moving83(world)||!grant?.(b))return false;
++   metrics83.groups++;metrics83.saved+=n;return true;
++ }
+  const probe:RailProbe=(a,b)=>{
+    const good=(s:number)=>{
+      if(!grant?.(s))return "unlocked";
+@@ -98,6 +157,7 @@
+      if(token&&!seat?.torsoClear)return "seat-lease-lost";
+      const external=(c:R.Collider)=>!vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&
+        (!token||c.parent()?.handle!==v.group[riderIndex].handle)&&physical.physical.get(c.handle)?.group!=="steel";
++     if(motion83)pure83(external);
+      const body=v.group[riderIndex],bodyP=body.translation(),bodyQ=body.rotation();
+      const riderLocal=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bodyP.x,bodyP.y,bodyP.z))
+        .applyQuaternion(new T.Quaternion(bodyQ.x,bodyQ.y,bodyQ.z,bodyQ.w).invert()):null;
+@@ -119,6 +179,7 @@
+      return null;
+    };
+    const dist=b-a,n=Math.max(1,Math.ceil(Math.abs(dist)/.18));
++   if(motion83&&forecast83(a,b,n))return {freeM:Math.abs(dist),blockerId:null};
+    for(let i=1;i<=n;i++){const why=good(a+dist*i/n);if(why){
+      evidence.lastFault=why;
+      return {freeM:Math.abs(dist)*(i-1)/n,blockerId:why};
+@@ -139,7 +200,7 @@
+      evidence.maxRemapM=Math.max(evidence.maxRemapM,d);
+      demand(d<=.002,"remap would teleport vehicle unit "+d);
+    }
+-   activeTo=to;grant=authorise;cart.input("power");
++   activeTo=to;grant=authorise;load83();cart.input("power");
+  }
+  // Isolated seated commissioning movement, never a storage move or
+  // a route request. Physically remains within the existing common track
+@@ -216,7 +277,7 @@
+       (returning&&v.group[riderIndex].bodyType()!==R.RigidBodyType.KinematicPositionBased)){
+      ({offsetS,orientation,mapped,grant,coachRoute}=previous);return false;
+    }
+-   activeTo=destination;cart.input("power");return true;
++   activeTo=destination;load83();cart.input("power");return true;
+  }
+  function finishSeatedCoachEastTrip(actor:R.Collider,revision:number){
+    if(!coachRoute||coachRoute.tripped||coachRoute.state!=="platform-held"||coachRoute.actor!==actor||
+@@ -230,6 +291,10 @@
+    if(coachRoute&&activeTo&&(coachRoute.tripped||!coachRoute.external()||
+       !readSeat(coachRoute.actor,coachRoute.revision)?.torsoClear)){coachRoute.tripped=true;cart.input("emergency");}
+    const before=cart.view();cart.step(h);const q=cart.view();
++   if(motion83&&role==="passenger"){
++     if(moving83(world))metrics83.liveSteps++;
++     if(q.blockedBy||q.reason==="QUERY_FAULT"||q.arm==="emergency")end83(world);
++   }
+    evidence.totalM+=Math.abs(q.s-before.s);
+    for(const [i,part] of layout.entries()){
+      const f=bodyAt(part,q.s),old=v.c[i].translation(),d=f.center.distanceTo(new V(old.x,old.y,old.z));
+@@ -254,6 +319,7 @@
+    }
+    if(coachRoute&&activeTo&&q.blockedBy){coachRoute.tripped=true;if(q.v===0)cart.input("brake");}
+    if(activeTo&&(!coachRoute||!coachRoute.tripped)&&Math.abs(q.s-(offsetS+mapped!.endM))<.0001&&q.v===0){
++     if(motion83&&role==="passenger")end83(world);
+      current=activeTo;activeTo=null;grant=null;compass=orientation===1?cursor.tangent:mirror(cursor).tangent;
+      if(coachRoute)coachRoute.state=current.zone==="surface"?"surface-held":"platform-held";
+      cart.input("brake");return true;
+@@ -265,6 +331,6 @@
+    if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
+    dockM=null;return true;
+  }
+- return {cart,begin,step,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
++ return {metrics83,cart,begin,step,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
+    role,current:()=>current,target:()=>activeTo,poseOrientation:()=>orientation};
+ }
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -6,6 +6,7 @@
+ // materialize the full native tree unless P0-56 proves coverage for that leaf.
+ // Never substitute
+ // a JS contact, remove a candidate, change a filter or run a second solver.
++import {motion83,bind83,filters83,misses83,ray83,clearWalker83} from "./p0-motion83";
+ import {proof56,type Proof56,type QueryScope56} from "./p0-query56";
+ import type R from "@dimforge/rapier3d-compat";
+ import type {SolverRegions} from "./solver-regions";
+@@ -31,7 +32,55 @@
+   const stats = {steps:0, deferred:0, stepBuilds:0, explicit:0, demand:0, reads:0,
+     maxChanges:0, maxCells:0, maxAge:0, interior:0, why:{} as Record<string,number>};
+   let age = 0, due = false, invalid = false, rebuilding = false;
+-  const old = new Float64Array(moving.length * 7);
++  let old = new Float64Array(moving.length * 7);
++  const original83=moving,personal83=new Set<R.Collider|null>(),filters=motion83?filters83(w):null;
++  let run83=false,revoked83=false,seat83=false;
++  const counters83={starts:0,ends:0,revokes:0,refused:0,direct:0,demand:0,rayPairs:0,walkerClear:0,reason:""};
++  const additions83=new WeakMap<any[],R.RayColliderHit>();
++  const useIndex=()=>enabled()||run83&&!revoked83;
++  if(motion83){
++    Object.defineProperty(canvas,"__p0Motion83",{value:()=>({...counters83,run:run83,revoked:revoked83,leaves:personal83.size})});
++    const close=()=>{
++      if(!run83)return;
++      run83=false;personal83.clear();moving=original83;old=new Float64Array(moving.length*7);
++      counters83.ends++;qp.update(w.colliders);
++    };
++    bind83(w,{close,live:()=>run83&&!revoked83,open(b){
++      close();
++      const fail=()=>{counters83.refused++;return false};
++      const known=new Set(original83.map(x=>x.c)),extra:Mover[]=[],owned=new Set<R.Collider>();
++      if(b.length!==2||b[0]===b[1]||b[0].numColliders()!==1||![1,16].includes(b[1].numColliders())||
++        w.bodies.raw!==bset||w.colliders.raw!==cset||w.timestep!==Math.fround(1/60))return fail();
++      seat83=b[1].numColliders()===16;
++      // A sealed departure in 69 intentionally restores every Forge cell.
++      // Keep that full solver and validate the post-attachment roster anew.
++      if(!enabled()&&(!seat83||(canvas as any).__p0SealedRead?.().fallback!=="new-attachment"))return fail();
++      for(const body of b){
++        if(!body.isKinematic()||!body.isEnabled()||w.bodies.get(body.handle)!==body||!known.has(body.collider(0)))return fail();
++        for(let i=0;i<body.numColliders();i++){
++          const c=body.collider(i);
++          if(!c.isEnabled()||!c.isValid()||c.isSensor()||c.parent()!==body)return fail();
++          owned.add(c);
++          if(!known.has(c)){
++            const h=c.halfExtents();
++            if(!h||!(Math.hypot(h.x,h.y,h.z)<3))return fail();
++            extra.push({c,radius:3});
++          }
++        }
++      }
++      let valid=true;
++      w.forEachRigidBody(u=>{
++        if(!u.isFixed())for(let i=0;i<u.numColliders();i++){
++          const c=u.collider(i);if(!known.has(c)&&!owned.has(c))valid=false;
++        }
++      });
++      if(!valid||original83.some(x=>!x.c.isValid()||w.colliders.get(x.c.handle)!==x.c))return fail();
++      moving=original83.concat(extra);old=new Float64Array(moving.length*7);
++      for(const c of owned)personal83.add(c);
++      run83=true;revoked83=false;counters83.starts++;
++      qp.update(w.colliders);return true;
++    }});
++  }
+   const grid = new Map<number, Leaf[]>();
+   const causes = (key:string) => stats.why[key]=(stats.why[key]??0)+1;
+   const key = (x:number,y:number,z:number) => (x*4096+y)*4096+z;
+@@ -85,7 +134,7 @@
+     const prior=raw[name];
+     if (typeof prior!=="function")return;
+     raw[name]=function(...args:any[]) {
+-      if(!rebuilding && enabled()){
++      if(!rebuilding && useIndex()){
+         if(raw===cset && name!=="createCollider")regions?.edit(args[0]);
+         if(name==="coSetTranslation" && this===raw && cset.coParent(args[0])===undefined){
+           const p=cset.coTranslation(args[0]);
+@@ -93,6 +142,9 @@
+             if(p.x!==Math.fround(args[1]) || p.y!==Math.fround(args[2]) || p.z!==Math.fround(args[3])) invalid=true;
+           }finally{p.free();}
+         }else invalid=true;
++        if(invalid&&run83&&!revoked83){
++          counters83.revokes++;counters83.reason=name;revoked83=true;
++        }
+       }
+       return prior.apply(this,args);
+     };
+@@ -103,6 +155,21 @@
+   if(regions)for(const name of ["coSetActiveHooks","coSetActiveEvents","coSetActiveCollisionTypes",
+     "coSetSensor","coSetContactSkin","coSetCollisionGroups","coSetSolverGroups"])watch(cset,name);
+   for(const name of ["rbSetEnabled","rbSetBodyType","rbSetTranslation","rbSetRotation"])watch(bset,name);
++  if(motion83){
++    // Cable door offsets are submitted on every frame, even at rest.
++    // Other movers remain covered by poses(false), including their offsets.
++    // Only an edit to a registered train member invalidates this leg here.
++    for(const name of ["coSetTranslationWrtParent","coSetRotationWrtParent"]){
++      const raw:Host=cset,prior=raw[name];
++      raw[name]=function(...a:any[]){
++        if(run83&&!revoked83&&personal83.has(w.colliders.get(a[0]))){
++          revoked83=invalid=true;counters83.revokes++;counters83.reason=name;
++        }
++        return prior.apply(this,a);
++      };
++    }
++    for(const name of ["remove","createRigidBody"])watch(bset,name);
++  }
+   pp.step=function(...args){
+     due=false;
+     if(regions)regions.run(enabled() && this===pp && args[5]===w.bodies && args[6]===w.colliders &&
+@@ -115,7 +182,7 @@
+   qp.update=function(...args){
+     const step=due;
+     due=false;
+-    if(!enabled()){
++    if(!useIndex()){
+       const result=rebuild.apply(this,args);
+       if(this===qp && args[0]===w.colliders){
+         // Account only for completed pass-through builds. The full wake's
+@@ -143,7 +210,7 @@
+     }finally{rebuilding=false;}
+   };
+   function guard(name:string, box:Bounds|null, exclude?:number, ray?:R.Ray,args?:any[]){
+-    if(!enabled() || (!age && !invalid))return;
++    if((!useIndex()&&!(run83&&invalid))||(!age&&!invalid))return;
+     stats.reads++;
+     if(!invalid && box && visit(box,k=>{
+       const list=grid.get(k);
+@@ -152,6 +219,27 @@
+         if(leaf.min.some((n,i)=>n>box.max[i] || leaf.max[i]<box.min[i]))continue;
+         const c=moving[leaf.i].c;
+         if(c.handle===exclude)continue;
++        if(run83&&!revoked83&&filters){
++          if(c===phys.capsule&&seat83&&!c.isEnabled())continue;
++          if(personal83.has(c)){
++            if(leaf.checked===stats.reads)continue;
++            if(args&&name!=="controller"&&misses83(c,name,args,filters)){
++              counters83.direct++;leaf.checked=stats.reads;continue;
++            }
++            if(args&&name==="castRay"){
++              const hit=ray83(c,args,filters);
++              if(hit){
++                const prior=additions83.get(args);
++                if(!prior||prior.timeOfImpact>hit.timeOfImpact)additions83.set(args,hit);
++                counters83.rayPairs++;leaf.checked=stats.reads;continue;
++              }
++            }
++            if(args&&name==="controller"&&!seat83&&phys.grounded&&clearWalker83(c,args,phys.capsule)){
++              counters83.walkerClear++;leaf.checked=stats.reads;continue;
++            }
++            counters83.demand++;
++          }
++        }
+         // A ray starting strictly inside the old upright player capsule
+         // already enters that leaf's original AABB at time zero. Its current
+         // narrow-phase pose and the caller's predicate remain authoritative.
+@@ -202,7 +290,12 @@
+         (!ray || a[3]<=(import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS==="1" &&
+           name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+       guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined,a);
+-      return prior.apply(this,a);
++      const result=prior.apply(this,a);
++      if(run83&&!revoked83&&name==="castRay"){
++        const addition=additions83.get(a);
++        if(addition&&(!result||addition.timeOfImpact<result.timeOfImpact))return addition;
++      }
++      return result;
+     };
+   }
+   // The original 12 m plus velocity wake in sealed-cells still applies to
+diff --git a/src/world/p0-motion83.ts b/src/world/p0-motion83.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-motion83.ts
+@@ -0,0 +1,81 @@
++// Private R8. The two real train bodies remain in the one Rapier simulation.
++// New activity is opt-in, per world and restricted to a verified passenger leg.
++import R from "@dimforge/rapier3d-compat";
++import {Vector3 as V,Quaternion as Q} from "three";
++export const motion83=import.meta.env.VITE_WS_PRIVATE_P0_MOTION_83==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1";
++type Test=(c:R.Collider)=>boolean;
++type Host={open:(b:readonly R.RigidBody[])=>boolean;close:()=>void;live:()=>boolean};
++const owners=new WeakMap<R.World,Host>();
++export function bind83(w:R.World,h:Host){if(motion83)owners.set(w,h)}
++export const moving83=(w:R.World)=>motion83&&!!owners.get(w)?.live();
++export const start83=(w:R.World,b:readonly R.RigidBody[])=>motion83&&!!owners.get(w)?.open(b);
++export const end83=(w:R.World)=>owners.get(w)?.close();
++// Only predicates declared here by their call sites are pure. Do not call
++// arbitrary world filters twice or infer a decision from their text.
++const pure=new WeakSet<Test>();
++export function pure83<T extends Test>(f:T):T{if(motion83)pure.add(f);return f}
++export const plain83:Test=()=>true;
++export function filters83(w:R.World){
++ const set=w.colliders,prev=set.castClosure,map=new WeakMap<Function,Test>();
++ set.castClosure=function<T>(this:R.ColliderSet,f?:(c:R.Collider)=>T){
++   const out=prev.call(this,f) as (h:number)=>T|undefined;
++   if(this===set){
++     if(!f)map.set(out,plain83);
++     else if(pure.has(f as Test))map.set(out,f as Test);
++   }
++   return out;
++ };
++ return map;
++}
++// A stale broad-phase has no authority over moving stock. For nearby queries,
++// exclude only live predicate rejections and exact native narrow-phase misses.
++// A potential hit or unsupported request synchronously rebuilds the real tree.
++export function misses83(c:R.Collider,name:string,a:any[],filters:WeakMap<Function,Test>){
++ if(!c.isValid())return false;
++ const f=filters.get(a[name==="castShape"?13:9]);
++ if(f&&!f(c))return true;
++ if(name==="intersectionWithShape")return !c.intersectsShape(a[4],a[2],a[3]);
++ if(name==="castRay"||name==="castRayAndGetNormal")return !c.intersectsRay(a[2],a[3]);
++ if(name==="castShape")return !c.castShape({x:0,y:0,z:0},a[5],a[2],a[3],a[4],a[6],a[7],a[8]);
++ return false;
++}
++// Merge queries with a plain world ray only. No masked group, custom filter,
++// arbitrary callback or unrecognised exclusion can take this path.
++export function ray83(c:R.Collider,a:any[],filters:WeakMap<Function,Test>){
++ if(filters.get(a[9])!==plain83||a[6]!=null||a[8]!=null||a[4]!==true||
++    !(a[5]==null||a[5]===0||a[5]===R.QueryFilterFlags.EXCLUDE_SENSORS)||
++    !c.isValid()||!c.isEnabled()||c.isSensor()||!c.parent()?.isEnabled())return;
++ const t=c.castRay(a[2],a[3],true);
++ if(t>=0&&t<=a[3])return new R.RayColliderHit(c,t);
++}
++// Only for a grounded, unfiltered short player step. Enclose the 0.30 x 0.86
++// capsule, 0.32 autostep, 0.31 snap, offset and much more than the requested
++// XY motion. At the platform edge and on larger moves use the original guard.
++export function clearWalker83(c:R.Collider,a:any[],capsule:R.Collider){
++ const [self,d,flags,groups,predicate]=a;
++ return self===capsule&&self.isEnabled()&&self.radius()===Math.fround(.30)&&self.halfHeight()===Math.fround(.56)&&
++    flags==null&&groups==null&&!predicate&&Math.hypot(d.x,d.y,d.z)<.08&&
++    !c.intersectsShape(new R.Cuboid(1.15,1.85,1.15),self.translation(),{x:0,y:0,z:0,w:1});
++}
++export type Box83={p:V;rot:Q;shape:R.Cuboid};
++// Bound the original oriented samples in the middle sample's frame. The
++// enclosing margin also covers float32 rounding in this surveyed district.
++export function cover83(rows:Box83[]):Box83|null{
++ const mid=rows[rows.length>>1],rot=mid.rot,inv=rot.clone().invert();
++ const lo=new V(Infinity,Infinity,Infinity),hi=new V(-Infinity,-Infinity,-Infinity);
++ const x=new V(),y=new V(),z=new V(),r=new V(),p=new V(),q=new Q();
++ for(const row of rows){
++   if(!(Math.abs(row.rot.lengthSq()-1)<1e-5&&Math.max(Math.abs(row.p.x),Math.abs(row.p.y),Math.abs(row.p.z))<2048))return null;
++   const h=row.shape.halfExtents;
++   q.multiplyQuaternions(inv,row.rot);
++   x.set(h.x,0,0).applyQuaternion(q);y.set(0,h.y,0).applyQuaternion(q);z.set(0,0,h.z).applyQuaternion(q);
++   r.set(Math.abs(x.x)+Math.abs(y.x)+Math.abs(z.x),Math.abs(x.y)+Math.abs(y.y)+Math.abs(z.y),Math.abs(x.z)+Math.abs(y.z)+Math.abs(z.z));
++   p.copy(row.p).sub(mid.p).applyQuaternion(inv);
++   lo.min(p.clone().sub(r));hi.max(p.add(r));
++ }
++ const h=hi.clone().sub(lo).multiplyScalar(.5).addScalar(.008);
++ if(!(h.x>0&&h.y>0&&h.z>0&&Math.max(h.x,h.y,h.z)<15))return null;
++ return {p:lo.lerp(hi,.5).applyQuaternion(rot).add(mid.p),rot,shape:new R.Cuboid(h.x,h.y,h.z)};
++}
