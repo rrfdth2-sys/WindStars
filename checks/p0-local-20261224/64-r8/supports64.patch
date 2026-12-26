@@ -1,0 +1,148 @@
+diff --git a/src/world/p0-supports64.ts b/src/world/p0-supports64.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-supports64.ts
+@@ -0,0 +1,129 @@
++// R8-62, Three r180. Only the two surveyed groups' opaque, shadowless boxes.
++// Retain each mesh for the original host. Reuse r180's per-object cull, order
++// and Float32 uniforms, including any moving member of a shared material.
++import * as T from "three";
++
++type Box=T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
++type Item={box:Box,z:number,parents:T.Object3D[]};
++const shaft="m02.ridge-tide",yard=shaft+".exchange.physical-lab";
++const towerColors=[0x4a514b,0x58686a,0x688087,0x48565c,0x789092];
++const yardColors=[0x654a36,0x747c79,0x826049,0x9c8d63,0xb56c44];
++
++// Multiplying a rounded model matrix by the view on GPU loses precision.
++// Bind the *original* modelView and inverse-transpose in the instanced path.
++// The base material, lights, fog, shadows and fragment source stay intact.
++const bind:T.Material["onBeforeCompile"]=(shader)=>{
++  shader.vertexShader=`
++#ifdef USE_INSTANCING
++#undef USE_INSTANCING
++attribute mat4 wsView64;
++attribute mat3 wsNormal64;
++#define modelMatrix instanceMatrix
++#define modelViewMatrix wsView64
++#define normalMatrix wsNormal64
++#endif
++`+shader.vertexShader;
++};
++
++function collect(scene:T.Scene){
++  const bins=new Map<T.MeshLambertMaterial,Item[]>(),blocked=new Set<T.Material>();
++  scene.traverse(o=>{
++    if(!(o instanceof T.Mesh))return;
++    const mat=o.material;
++    if(Array.isArray(mat)){for(const m of mat)blocked.add(m);return;}
++    if(!(mat instanceof T.MeshLambertMaterial))return;
++    const parents:T.Object3D[]=[];
++    for(let x=o.parent;x&&x!==scene;x=x.parent)parents.push(x);
++    const root=parents.at(-1),color=mat.color.getHex();
++    const lift=root?.name===shaft&&parents.length>=2&&parents.at(-2)!.children.length>250&&towerColors.includes(color);
++    const fixed=root?.name===yard&&parents.length===1&&o.name.startsWith(shaft+".exchange.")&&yardColors.includes(color);
++    if(!(lift||fixed)||Object.getPrototypeOf(o)!==T.Mesh.prototype||!(o.geometry instanceof T.BoxGeometry)||o.children.length||
++       Object.keys(o.geometry.morphAttributes).length||!o.geometry.index||!parents.every(p=>p.type==="Group"&&!p.renderOrder)||mat.onBeforeCompile!==T.Material.prototype.onBeforeCompile||
++       mat.customProgramCacheKey!==T.Material.prototype.customProgramCacheKey){blocked.add(mat);return;}
++    const bin=bins.get(mat)??[];
++    bin.push({box:o as Box,z:0,parents});bins.set(mat,bin);
++  });
++  return [...bins].filter(([mat,items])=>!blocked.has(mat)&&items.length>=6&&
++    items.every(r=>r.box.geometry===items[0].box.geometry));
++}
++
++function batch(scene:T.Scene,m:T.MeshLambertMaterial,rows:Item[]){
++  const g=rows[0].box.geometry;
++  if(!g.boundingSphere)g.computeBoundingSphere();
++  const center=g.boundingSphere!.center;
++  const original=m.onBeforeCompile;
++  m.onBeforeCompile=bind;m.needsUpdate=true;
++  const attrs=[g.index!,g.attributes.position,g.attributes.normal,g.attributes.uv] as T.BufferAttribute[];
++  const versions=attrs.map(a=>a.version);
++  const sorted:Item[]=[],point=new T.Vector4();
++  function lane(){
++    const n=rows.length,geo=g.clone();
++    const mv=new T.InstancedBufferAttribute(new Float32Array(16*n),16).setUsage(T.DynamicDrawUsage);
++    const normal=new T.InstancedBufferAttribute(new Float32Array(9*n),9).setUsage(T.DynamicDrawUsage);
++    geo.setAttribute("wsView64",mv);geo.setAttribute("wsNormal64",normal);
++    const pool=new T.InstancedMesh(geo,m,n);
++    pool.name="p0-64/support/"+rows[0].box.id;pool.visible=false;pool.frustumCulled=false;
++    pool.instanceMatrix.setUsage(T.DynamicDrawUsage);
++    scene.add(pool);
++    const lastView=new T.Matrix4(),worlds=rows.map(()=>new T.Matrix4());
++    const view=new T.Matrix4(),norm=new T.Matrix3();
++    let count=0;
++    function write(camera:T.Camera){
++      const inv=camera.matrixWorldInverse;
++      let changed=count!==sorted.length;
++      for(let j=0;j<sorted.length;j++){
++        const world=sorted[j].box.matrixWorld;
++        if(!changed&&worlds[j].equals(world))continue;
++        worlds[j].copy(world);pool.setMatrixAt(j,world);changed=true;
++      }
++      if(changed)pool.instanceMatrix.needsUpdate=true;
++      if(changed||!lastView.equals(inv)){
++        for(let j=0;j<sorted.length;j++){
++          view.multiplyMatrices(inv,worlds[j]).toArray(mv.array,16*j);
++          norm.getNormalMatrix(view).toArray(normal.array,9*j);
++        }
++        lastView.copy(inv);mv.needsUpdate=normal.needsUpdate=true;
++      }
++      pool.count=count=sorted.length;pool.visible=true;
++    }
++    return {write,pool};
++  }
++  const lanes=[lane(),lane()];
++  function select(f:T.Frustum,p:T.Matrix4,c:T.Camera,i:number,masked:T.Mesh[]){
++    if(m.onBeforeCompile!==bind||m.transparent||m.side!==T.FrontSide||!m.visible||m.opacity!==1||
++       !m.depthWrite||!m.depthTest||m.wireframe||m.displacementMap||m.vertexColors||m.stencilWrite||
++       g.index!==attrs[0]||g.attributes.position!==attrs[1]||g.attributes.normal!==attrs[2]||
++       g.attributes.uv!==attrs[3]||attrs.some((a,j)=>a.version!==versions[j])||
++       g.drawRange.start!==0||g.drawRange.count<attrs[0].count)return;
++    sorted.length=0;
++    for(const row of rows){
++      const b=row.box;
++      if(b.geometry!==g||b.material!==m||b.children.length||b.castShadow||b.receiveShadow||b.morphTargetInfluences||
++         b.renderOrder||b.layers.mask!==1||!b.frustumCulled||b.onBeforeRender!==T.Mesh.prototype.onBeforeRender||
++         b.onAfterRender!==T.Mesh.prototype.onAfterRender||!(b.matrixWorld.determinant()>0))return;
++      let node:T.Object3D=b;
++      for(const a of row.parents){
++        if(node.parent!==a||!a.visible||a.renderOrder)return;
++        node=a;
++      }
++      if(node.parent!==scene)return;
++      if(!b.visible||!f.intersectsObject(b))continue;
++      row.z=point.set(center.x,center.y,center.z,1).applyMatrix4(b.matrixWorld).applyMatrix4(p).z;
++      sorted.push(row);
++    }
++    if(sorted.length<2)return;
++    sorted.sort((a,b)=>a.z-b.z||a.box.id-b.box.id);
++    lanes[i].write(c);
++    for(const {box} of sorted){masked.push(box);box.visible=false;}
++  }
++  function dispose(){
++    if(m.onBeforeCompile===bind){m.onBeforeCompile=original;m.needsUpdate=true;}
++    for(const {pool} of lanes){pool.removeFromParent();pool.geometry.dispose();pool.dispose();}
++  }
++  return {select,lanes,dispose};
++}
++
++export function supports64(scene:T.Scene,renderer:T.WebGLRenderer){
++  if(T.REVISION!=="180"||renderer.capabilities.maxAttributes<14)return [];
++  return collect(scene).map(([m,items])=>batch(scene,m,items));
++}
+diff --git a/src/world/p0-terrain59.ts b/src/world/p0-terrain59.ts
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -5,0 +6 @@
++import {supports64} from "./p0-supports64";
+@@ -201,0 +203 @@
++  const supports=import.meta.env.VITE_WS_PRIVATE_P0_SUPPORTS64==="1"?supports64(scene,renderer):[];
+@@ -222,0 +225,2 @@
++      if(import.meta.env.VITE_WS_PRIVATE_P0_SUPPORTS64==="1"&&renderer.shadowMap.type!==T.VSMShadowMap)
++        for(const group of supports)group.select(f,p,c,isMain?0:1,masked);
+@@ -231,0 +236 @@
++      if(import.meta.env.VITE_WS_PRIVATE_P0_SUPPORTS64==="1")for(const group of supports)group.lanes[isMain?0:1].pool.visible=false;
+@@ -237,0 +243 @@
++    if(import.meta.env.VITE_WS_PRIVATE_P0_SUPPORTS64==="1")for(const group of supports)group.dispose();

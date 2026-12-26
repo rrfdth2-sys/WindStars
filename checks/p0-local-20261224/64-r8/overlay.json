@@ -1,0 +1,73 @@
+{
+  "base": "83700d9f3a1af627b199c41f20d4fcd76aae22c1",
+  "patch": {
+    "id": "64",
+    "bytes": 7459,
+    "sha256": "b2f25491399dad5a40450cc1ff9439b486f86e4c4c4c75176bf47fe0a22f98d1",
+    "paths": [
+      "src/world/p0-supports64.ts",
+      "src/world/p0-terrain59.ts"
+    ]
+  },
+  "flag": "VITE_WS_PRIVATE_P0_SUPPORTS64",
+  "source": {
+    "id": "WindStars-R8-64",
+    "original": "a65aaf3c1a03b7e15e2e14ac7092f2194235ae903b382141e3f19d849bbed931",
+    "manifest": "c31cb9ffc8150c96925b4069c85dc45b618b203bd2de8be180daa5836ab471d4",
+    "changed": 1,
+    "added": 1,
+    "untouched": 846,
+    "paths": [
+      {
+        "path": "src/world/p0-supports64.ts",
+        "before": null,
+        "after": "80b4534096ed9c72dbb2a30ed3ea022192ed8e24ddb9ea412768ee10a650aedc"
+      },
+      {
+        "path": "src/world/p0-terrain59.ts",
+        "before": "8b8e7aefc05ee2e77f5eab2d01e2d22530afce4ab5bc273298ed5e547a789a63",
+        "after": "ffc532b077cc279a6f24de37b44e0126f00ec2c8d29ac989ab088f828465da24"
+      }
+    ],
+    "modes": {
+      "coach": {
+        "count": 848,
+        "sha256": "5f616e9d12c6d5a2fe46bd106fe94762756bbed652a7f3cde575927d0a381ad8"
+      }
+    },
+    "originalRechecked": true,
+    "roundTrip": true,
+    "focus": {
+      "commit": "5b7086fc695a6cd5f1036d8f3a252e0368b41948",
+      "parent": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "patch": "17d8af58e15cf7badb1bbc7ebd64ca57caddebea5b19f576ae90f8546bf857fd",
+      "file": "src/cartography/m02-coach-service.local.ts",
+      "before": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+      "after": "e76e5a47f1820e57bffa489ca16f619de611fb7113a0349187d174810bb590c1",
+      "beforeTree": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+      "afterTree": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+      "src": "2916a025c5c7cb53cfabf2b1576ca0615b0232fece746523391bb5353248b5f2",
+      "roundTrip": true,
+      "insertions": 12
+    }
+  },
+  "control": {
+    "files": 99,
+    "bytes": 28050861,
+    "sha256": "6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707"
+  },
+  "candidate": {
+    "files": 99,
+    "bytes": 28054875,
+    "sha256": "21ca3067338376477ff5ee986e548487e6e620011e3cdf1595ff860c894b91a2"
+  },
+  "identicalNonScript": 70,
+  "identicalFixed": 70,
+  "identicalWorld": true,
+  "originalRecheckedAfterBuild": true,
+  "disabled": [
+    "P0-60",
+    "WARM59",
+    "P0-63"
+  ]
+}
