@@ -1,0 +1,170 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -146,4 +146,8 @@
+   };
+   resize();
++  // Fetch optional code in parallel. No GPU work until the real game is ready.
++  const prep59=import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1"&&renderer.extensions.has("KHR_parallel_shader_compile")
++    ? import("./world/p0-warm59").catch(e=>{console.error("R8-61 shader module unavailable",e);return null})
++    : null;
+   const manager = new Resources();
+   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+@@ -1182,4 +1186,7 @@
+     if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+     document.body.dataset.ready = "1";
++    if(import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1")
++      void prep59?.then(m=>m&&m.queueSurface59(renderer,scene,camera,p))
++        .catch(e=>console.error("R8-61 shader preparation unavailable",e));
+     if (startNotice) toast(startNotice);
+     if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
+diff --git a/src/world/p0-warm59.ts b/src/world/p0-warm59.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-warm59.ts
+@@ -0,0 +1,145 @@
++// Private R8-61, Three r180. Extend the 59 list, never detach a live object.
++// compileAsync() polls material.currentProgram: a mirror, the screen and
++// transparent back/front passes can overwrite it. Track each real link instead.
++import * as T from "three";
++
++type Job={mesh:T.Mesh;mat:T.Material;cost:number;mask:number;score:number;glass:boolean};
++type Program=NonNullable<T.WebGLRenderer["info"]["programs"]>[number];
++
++function surface(scene:T.Scene){
++  const seen=new Set<T.Material>(),jobs:Job[]=[];
++  for(const root of scene.children){
++    const k=root.name,car=k===""&&root.type==="Group";
++    if(!car&&!/^(cc0\/(Prop_Vine1|Prop_WoodenFence_Single|TwistedTree_1)\/|dev\.lot\.cw-loft$|creekwind\/cw-crop-plant-north-|cw-store\/dry-spur$|cw-ring-shared-court$|windstars\.base\.hearth$)/.test(k))continue;
++    root.traverseVisible(o=>{
++      if(!(o instanceof T.Mesh)||o.type!=="Mesh"||o.children.length||Array.isArray(o.material)||jobs.length>=16)return;
++      const m=o.material as T.Material;
++      if(seen.has(m)||!m.visible||!o.layers.isEnabled(0))return;
++      if(car){
++        if(!(m instanceof T.MeshStandardMaterial)||o.geometry.type!=="BoxGeometry"||
++           !m.transparent||m.depthWrite||m.opacity!==.22||m.roughness!==.25||m.metalness!==.25)return;
++      }else if(k==="windstars.base.hearth"){
++        if(m.type!=="MeshBasicMaterial"||!m.transparent||o.geometry.type!=="BoxGeometry"||m.opacity!==.26)return;
++      }else{
++        if(m.type!=="MeshStandardMaterial")return;
++        if(k.startsWith("cw-")?!m.transparent:
++          !/^(MI_Vine|MI_WoodTrim|Bark_TwistedTree|mat_glass_window|mat_plaster_wall|mat_crop_leaf_young)$/.test(m.name))return;
++      }
++      seen.add(m);
++      jobs.push({mesh:o,mat:m,cost:m.transparent&&m.side===T.DoubleSide&&!m.forceSinglePass?2:1,mask:3,score:0,glass:car});
++    });
++  }
++  return jobs;
++}
++
++export function queueSurface59(r:T.WebGLRenderer,scene:T.Scene,main:T.PerspectiveCamera,player:T.Vector3){
++  const gl=r.getContext(),ext=gl.getExtension("KHR_parallel_shader_compile");
++  if(T.REVISION!=="180"||!ext||ext.COMPLETION_STATUS_KHR!==0x91b1||
++    !r.info.programs||!r.debug.checkShaderErrors||r.xr.enabled||r.getRenderTarget())return;
++  const token=ext.COMPLETION_STATUS_KHR,raw=r.render,group=new T.Group();
++  const pending=new Map<string,Program>(),pos=new T.Vector3(),prev=player.clone();
++  let jobs:Job[]|undefined,heading=main.rotation.y,frames=0,done=false;
++  const stats={state:"active",links:0,ready:0,peak:0,batches:0,materials:0};
++  const read=()=>({...stats,pending:pending.size,frames});
++  Object.defineProperty(r.domElement,"__p0Warm59",{value:read,configurable:true});
++  function stop(reason:string){
++    if(done)return;
++    if(r.render===wrapper)r.render=raw;
++    r.domElement.removeEventListener("webglcontextlost",lost);
++    done=true;stats.state=reason;group.children.length=0;jobs=undefined;pending.clear();
++  }
++  function lost(){stop("context-lost")}
++  function rank(){
++    // Measured surface families only. Prioritize the nearest edge of the
++    // predicted horizontal view, looking a few player steps ahead.
++    const dx=player.x-prev.x,dz=player.z-prev.z;
++    const turn=T.MathUtils.clamp(main.rotation.y-heading,-.36,.36);
++    const view=-main.rotation.y-turn;
++    const half=Math.atan(Math.tan(main.fov*Math.PI/360)*main.aspect/main.zoom);
++    prev.copy(player);heading=main.rotation.y;
++    for(const job of jobs!){
++      const o=job.mesh,s=o.geometry.boundingSphere;
++      if(s)pos.copy(s.center).applyMatrix4(o.matrixWorld);else pos.setFromMatrixPosition(o.matrixWorld);
++      const x=pos.x-main.position.x-4*dx,z=pos.z-main.position.z-4*dz;
++      const dist=Math.hypot(x,z),bearing=Math.atan2(x,-z)-view;
++      const radius=(s?.radius??0)*o.matrixWorld.getMaxScaleOnAxis();
++      const edge=Math.abs(Math.atan2(Math.sin(bearing),Math.cos(bearing)))-Math.atan2(radius,dist);
++      job.score=Math.max(0,edge-half)+Math.min(dist,450)*.0003;
++      // The moving glass can enter before a static bounding-sphere estimate.
++      // Give it a short lead only near the predicted edge.
++      if(job.glass&&edge<half+.36)job.score-=.36;
++    }
++    jobs!.sort((a,b)=>a.score-b.score);
++  }
++  function submit(c:T.Camera,bit:number){
++    // No change of target, camera, world lighting, visibility or shadow state.
++    // r180 collects active lights from the real scene, then compiles just
++    // these leaf references. Group.add() would reparent them.
++    const programs=r.info.programs!;
++    let budget=Math.min(4,16-pending.size);
++    const picked:Job[]=[];
++    for(const j of jobs!){
++      if(!(j.mask&bit)||j.cost>budget)continue;
++      j.mask&=~bit;
++      if(j.mesh.material!==j.mat||!j.mat.visible||j.mesh.children.length||!j.mesh.layers.test(c.layers))continue;
++      picked.push(j);group.children.push(j.mesh);budget-=j.cost;
++      if(picked.length===3||budget===0)break;
++    }
++    if(!picked.length)return;
++    const n=programs.length;
++    try{r.compile(group,c,scene)}
++    finally{
++      group.children.length=0;
++      // Also restore double-sided materials if a user hook throws.
++      for(const j of picked)if(j.cost===2&&j.mat.side!==T.DoubleSide)j.mat.side=T.DoubleSide;
++    }
++    stats.batches++;
++    for(let i=n;i<programs.length;i++){
++      const p=programs[i];pending.set(p.cacheKey,p);stats.links++;
++    }
++    stats.peak=Math.max(stats.peak,pending.size);
++  }
++  function poll(){
++    for(const [key,p] of pending){
++      if(!p.program||!r.info.programs!.includes(p)){stop("disposed");return}
++      // This is the sole speculative GL query. Completion isn't success:
++      // the original renderer still checks BOTH shaders, LINK_STATUS, logs
++      // and uniforms on normal use. Never infer readiness from a timeout.
++      if(gl.getProgramParameter(p.program,token)===true){
++        pending.delete(key);stats.ready++;
++      }
++    }
++  }
++  function failed(error:unknown){
++    stop("failed");console.error("R8-61 shader preparation failed",error);
++  }
++  function wrapper(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
++    const target=r.getRenderTarget(),screen=c===main&&target===null;
++    const mirror=c!==main&&!!target&&!r.shadowMap.autoUpdate&&c.layers.mask===1;
++    if(done||s!==scene||(!screen&&!mirror))return raw.call(this,s,c);
++    if(!r.debug.checkShaderErrors||!r.info.programs||r.xr.enabled||scene.overrideMaterial||
++       !r.shadowMap.enabled||r.localClippingEnabled||r.clippingPlanes.length||gl.isContextLost()||
++       main.position.y<=0||Math.hypot(main.position.x,main.position.z)>=163||
++       Math.hypot(player.x,player.z-115)>48)stop("outside");
++    // Check last frame's links BEFORE the mirror can use them. Never catch
++    // real drawing errors, defer an input or substitute an unfinished object.
++    if(!done&&mirror&&pending.size)try{poll()}catch(error){failed(error)}
++    raw.call(this,s,c);
++    if(done)return;
++    try{
++      if(mirror){
++        if(!jobs){jobs=surface(scene);stats.materials=jobs.length}
++        if(jobs.some(j=>j.mask!==0))rank();
++      }
++      if(jobs)submit(c,mirror?1:2);
++      if(screen){
++        frames++;
++        if(jobs&&!pending.size&&!jobs.some(j=>j.mask!==0))stop("complete");
++        else if(frames>=90)stop("expired");
++      }
++    }catch(error){failed(error)}
++  }
++  r.domElement.addEventListener("webglcontextlost",lost);
++  r.render=wrapper;
++  return ()=>stop("cancelled");
++}
