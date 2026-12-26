@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 13:45 M03 双景步行往返（旧 R20 独立候选）
+
+- [a96eea1](https://github.com/rrfdth2-sys/WindStars/commit/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44)，[阶段报告](https://github.com/rrfdth2-sys/WindStars/blob/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44/checks/m03-moon-walk/RESULT.md) blob `b1f2b29a2ee7c2f476429209d4efd6a38285639a`，[M02交接](https://github.com/rrfdth2-sys/WindStars/blob/a96eea173bd7b4f1c1b8c0aa82c1ddb835e68b44/checks/m03-moon-walk/M02.md) blob `86b2f55edea40372ffe0656fbb25ce2393a82cea` 实读，54文件回读一致。原银月南麓车站→银月林径牌→绕旧楼阁→镜月北岸月弦架→返回同车。三车原生219.081m / 4204步全程接地，景观ON/OFF轨迹字节同；R20统一网页真实触控累计283.172m（含触控反复修正，非路线长度），1580步行采样帧均接地，459触摸指针，回同车同座，原有星光013/014收集，七旧键同。
+- 林径牌2draw/242面、月弦架2draw/568面，0物理/0点光新增。原211.132m遗漏旧楼阁撤回，北绕修正版保留。旧 R20 最低画质SwiftShader，非硬件帧率或R8-57.1整合验收。原严格跨宿主最大3.261mm、林径牌观察余量两帧0.927347/0.990681m、楼阁遮镜、车侧扫掠约0.45m与S12原坡接地五步异常继续HOLD，保留原生与Web中断证据；S12 Web 只到原坡头未完成。综合R8暂未合入。
+- 云共享盘紧张，停止本阶段重复渲染、不新派M03，保留小型迁移补丁18,215字节（R20原图OFF 93文件逐字节一致）。正式图/原G/B25/Android/main/develop/PR1–6不改，挡架保留、新轨0m、不发APK。待P0性能、可玩综合版优先验证后再推进。
+
 ## 2026-12-26 · 13:41 R8-57.1 完整世界独立综合试玩（北京时间）
 
 - [c7732ae](https://github.com/rrfdth2-sys/WindStars/commit/c7732ae0147cc84b1a3a935c0deabf012fc68991)：[验收](https://github.com/rrfdth2-sys/WindStars/blob/c7732ae0147cc84b1a3a935c0deabf012fc68991/checks/r8-unified-20261226/README.zh-CN.md) blob `8191d00b6353634b3c648fc6b1180b1d8c3d7f4a`，[PC交接](https://github.com/rrfdth2-sys/WindStars/blob/c7732ae0147cc84b1a3a935c0deabf012fc68991/checks/r8-unified-20261226/PC-HANDOFF.zh-CN.md) blob `41e87b42d06596043a379ce9e763701f67aa75e6`，实读。合流 P0-56 / M02-48 / C03 joint / M02-49 焦点；原70固定资源及世界来源一致，单一生产97文件，SHA256 `115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a`。空档、站外V2、3服务5车2升降机2挡架、7,784 Forge 碰撞体，初始活动106。
