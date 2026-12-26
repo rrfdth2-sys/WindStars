@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 08:49 M03 密殿东廊矿脉候选（北京时间）
+
+- [ed6d0d6](https://github.com/rrfdth2-sys/WindStars/commit/ed6d0d64f1f836306b3d1416c8b87abd80264b10) 既有矿廊北壁、原暖灯和柱视觉叠加；[RESULT.md](https://github.com/rrfdth2-sys/WindStars/blob/ed6d0d64f1f836306b3d1416c8b87abd80264b10/checks/m03-rail-vein/RESULT.md) 回读。原R20和真实旧乘降处理器/Rapier原生，S12下车沿S11干地至密殿东廊再登原车，72.5972m、1,357步轨迹匹配、新几何距胶囊≥1.7736m。最终单线宿主，三服务合装尚未最终重跑；角色/初始位置/DOM为夹具。
+- 794三角面、912顶点、近景增加1 draw、背向0增量，0新增碰撞/点光/材质；原局部真实场景同机位SwiftShader截图和像素差，默认OFF 93构建文件逐字一致。开关 VITE_WS_PRIVATE_M03_VAULT_VEIN=1，原岩壳/旧灯/统一封存前置，非Android轨道预览。
+- HOLD 原S12坡头离地1帧，站台侧余量0.4496m低于既有标准；不把隔离往返当作正式乘降门放行。完整大世界Web/最终三服务合装/Windows帧率/触控/Android NOT RUN。新短上下文继续串联已验M03景观的独立可达路线，不改其他M04区域/P0核心/正式图、挡架、里程、冻结或APK。
+- 用户08:47修正剩余额度阈值：从并行开发转重点开发为40%（取代50%），至阈值非重点工作线有界收尾/阶段提交，优先性能和完整可玩接入；不购买或自动使用额外 credits。
+
 ## 2026-12-26 · 08:23 M02 第46阶段误攀修复（北京时间）
 
 - [4ed7aeb](https://github.com/rrfdth2-sys/WindStars/commit/4ed7aebecd5618dddd93edc4b10d0e943c699d12) 四文件远端回读；[46-native.json](https://github.com/rrfdth2-sys/WindStars/blob/4ed7aebecd5618dddd93edc4b10d0e943c699d12/checks/m02/local-m02-train-ux-20261224/46-native.json) 原生 Adventure.tick+Physics.move 真实旧场景，92 历史位置/接地样本匹配。D19触墙误攀离地40→0步，E21 30→0；持续顶墙0.2s才起攀、主动跳落稳、反向走3.006m、跨块支撑、输入重置、默认OFF逐步一致和回退通过。仅 src/game.ts 最小补丁，开关 VITE_WS_PRIVATE_M02_WALK_CLIMB=1。隔离 PASS，原 A 保留，完整联合 HOLD；物理源和后续 P0 不同，Windows/完整Web/同车实乘回乘/联锁/真实旧档/Android NOT RUN。下一独立短上下文 M02-47 续办既有正常召车、乘降或车厢体验，不重做46，不涉及C03/P0重叠核心。未改主干/地图/挡架/冻结/APK。
