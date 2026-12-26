@@ -8,9 +8,9 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 process.umask(0o077);
 const [check,work,rec,out]=process.argv.slice(2,6).map(p=>resolve(p));
-const mode=process.argv[6]??'on';
-assert([6,7].includes(process.argv.length)&&['on','off','reverse'].includes(mode),
- 'node build.mjs CHECKS57 WORK65 REC NEW_SIBLING [on|off|reverse]');
+const mode=process.argv[6];
+assert(process.argv.length===7&&['on','off','reverse'].includes(mode),
+ 'node build.mjs CHECKS57 WORK65 REC NEW_SIBLING on|off|reverse');
 const here=dirname(fileURLToPath(import.meta.url)),host=join(work,'coach'),src=join(out,'coach');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 function pin(f,h){const b=read(f);assert.equal(hash(b),h,f);return b}

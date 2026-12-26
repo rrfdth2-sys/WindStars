@@ -8,8 +8,8 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 process.umask(0o077);
 const [arm,lane,...args]=process.argv.slice(2);
-assert(['A','B','off'].includes(arm)&&['grass','lower','brake','fault','profile','guard','residual'].includes(lane)&&args.length===6,
- 'node replay.mjs A|B|off grass|lower|brake|fault|profile|guard|residual CHECKS57 NATIVE65 WORK REC SEED NEW_DIR');
+assert(['A','B','off'].includes(arm)&&['grass','lower','brake','fault','profile','guard','residual','planner'].includes(lane)&&args.length===6,
+ 'node replay.mjs A|B|off grass|lower|brake|fault|profile|guard|residual|planner CHECKS57 NATIVE65 WORK REC SEED NEW_DIR');
 const [c57,n65,work,rec,seed,out]=args.map(p=>resolve(p)),root=join(work,'coach'),web=join(work,'web-coach');
 const H=x=>createHash('sha256').update(x).digest('hex');
 function pin(f,h){const b=read(f);assert.equal(H(b),h,f);return b.toString()}
@@ -79,7 +79,7 @@ if(lane==='lower'){
     legacy:keysOK(),restorable:world.restore(world.locate(game.p,0)).distanceTo(game.p)<.10};
   assert(report.motion.restorable);
 `);
-}else if(lane==='grass'||lane==='profile'||lane==='residual'){
+}else if(lane==='grass'||lane==='profile'||lane==='residual'||lane==='planner'){
  edit(section('  tick(24,4);','  report.dock62='),`  tick(30,6);mark('restored',verifyInitial());const spawn=game.p.clone();
   tick(78,6);assert(phys.grounded&&horizontal(spawn,game.p)<.05&&p0().active===106);
   tapKey('KeyQ');assert.equal(game.queue[0]?.code,'drive');tick(48,6);
@@ -189,6 +189,41 @@ if(lane==='guard'){
   assert(!p0().fallback&&keysOK()===0);
 `);
 }
+if(lane==='planner'){
+ assert.equal(arm,'A');
+ // One diagnostic pass only. Time both key generation phases, compare each
+ // full sequence in memory after timing and export counts only.
+ edit("      name: 'pinned-r8-world',",`      name: 'pinned-r8-world',
+      transform(code,id){
+        const add=(a,b)=>{assert.equal(code.split(a).length,2,a);code=code.replace(a,()=>b)};
+        if(id.endsWith('/world/p0-owner53.ts')){
+          add('  function close(){','  function close(){const p66=globalThis.__plan66,t66=performance.now();');
+          add('    if(!fault&&useForge54)try{','    const u66=performance.now();if(!fault&&useForge54)try{');
+          add('    if(!fault)try{','    const v66=performance.now();if(!fault)try{');
+          add('    if(!fault&&bounded===priorBounded', '    const w66=performance.now();if(p66){p66.zones=u66-t66;p66.roster=v66-u66;p66.actor=w66-v66;p66.reason=bounded===priorBounded?2:1}if(!fault&&bounded===priorBounded');
+          add('          return b.min[j]<=lo&&b.max[j]>=hi&&(!useForge54||(lo-b.min[j]<=4&&b.max[j]-hi<=4));',
+            '          const ok=b.min[j]<=lo&&b.max[j]>=hi&&(!useForge54||(lo-b.min[j]<=4&&b.max[j]-hi<=4));if(!ok&&p66){p66.reason=a.role==="player"?3:a.role==="vehicle"?4:a.role==="lift"?5:a.id.startsWith("kin/")?6:7;p66.tight=+(b.min[j]<=lo&&b.max[j]>=hi)}return ok;');
+          add('    })){stats.covered++;return}', '    })){if(p66)p66.reason=0;stats.covered++;return}');
+          add('    const plan=planner.planFrame(', '    const a66=performance.now();const plan=planner.planFrame(');
+          add('    stats.halos=plan.halos;', '    if(p66)p66.planner=performance.now()-a66;stats.halos=plan.halos;');
+          return code;
+        }
+        if(id.endsWith('/studio/forge/p0-playable-guarded.ts')){
+          add('function cellKeys(b:ForgeBounds,d:number){','function cellKeys(b:ForgeBounds,d:number){const p66=globalThis.__plan66,t66=performance.now();');
+          add(' return keys;\\n}', ' if(p66){const stage=p66.phase;p66[stage]+=performance.now()-t66;p66[stage+"Count"]+=keys.length;p66[stage+"Sets"].push(keys)}return keys;\\n}');
+          add('  const selected=new Set<number>(pins),halos=[false,false];',
+            '  if(globalThis.__plan66)globalThis.__plan66.phase="collect";const selected=new Set<number>(pins),halos=[false,false];');
+          return code;
+        }
+      },`);
+ edit('      meter.begin();',`      globalThis.__plan66={reason:0,tight:0,zones:0,roster:0,actor:0,planner:0,phase:"validate",
+        validate:0,collect:0,validateCount:0,collectCount:0,validateSets:[],collectSets:[]};meter.begin();`);
+ edit("      const row=report.samples.at(-1),state=status();",`      const row=report.samples.at(-1),state=status();
+      const {validateSets,collectSets,phase,...diag66}=globalThis.__plan66;globalThis.__plan66=null;
+      assert.deepEqual(validateSets,collectSets);
+      assert.equal(diag66.reason!==0,validateSets.length>0);
+      Object.assign(row,diag66,{sameSets:validateSets.length});`);
+}
 if(lane==='residual'){
  assert.equal(arm,'A');
  edit("      name: 'pinned-r8-world',",`      name: 'pinned-r8-world',
@@ -241,4 +276,3 @@ save(join(out,'result.json'),result);
 assert.equal(source(root).sha256,r.source);
 const median=k=>s.slice(30,90).map(x=>x[k]).sort((a,b)=>a-b)[30];
 console.log(arm,lane,r.ticks,trace.slice(0,12),...['sim','cpu','rail','reads','scan','n','blocked'].map(k=>[k,median(k)]),r.motion);
-
