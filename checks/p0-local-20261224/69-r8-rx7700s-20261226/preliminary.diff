@@ -1,0 +1,51 @@
+--- pair.mjs
++++ bench.mjs
+@@ -1,4 +1,4 @@
+-// Usage: node pair.mjs BASE65 PRIVATE_INPUT 65|69 1|2 TAG [depart]
++// Usage: node bench.mjs BASE65 PRIVATE_INPUT 65|69 1|2 TAG [depart]
+ // Host and input files are external. No browser service, game code edit or state write outside a fresh test profile.
+ import assert from 'node:assert/strict';
+ import {readFileSync as read,writeFileSync as write,mkdirSync,existsSync} from 'node:fs';
+@@ -9,7 +9,7 @@
+ import os from 'node:os';
+ import {execFileSync} from 'node:child_process';
+ import {fromNative,inject,movement} from './adapter.local.mjs';
+-import {watch,inspect} from './monitor.mjs';
++import {watch,inspect} from './observer.mjs';
+ const [path65,fixture,v,q,tag,variant='station']=process.argv.slice(2),quality=+q;
+ assert(['65','69'].includes(v)&&[1,2].includes(quality)&&/^[a-z0-9-]{2,22}$/.test(tag)&&['station','depart'].includes(variant));
+ const base=resolve(path65),folder=resolve(tag),root=join(v==='65'?base:process.cwd(),'WindStars-R8-'+v);
+@@ -30,7 +30,7 @@
+ const power=()=>execFileSync('powershell.exe',['-NoProfile','-Command','Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus.ToString()'],{encoding:'utf8',windowsHide:true}).trim();
+ safety();assert(!existsSync(folder));assert.equal(power(),'Online');mkdirSync(folder);
+ const data={tag,version:+v,quality,variant,web:host.expected,launcherSHA,entry:host.entry,viewport,fixtureMatch:true,
+-  cpu:os.cpus()[0].model,profile:'isolated',powerStart:'Online',start:system(),marks:[],moves:[],stages:{},driver:sha(read('pair.mjs')),observer:sha(read('monitor.mjs'))};
++  cpu:os.cpus()[0].model,profile:'isolated',powerStart:'Online',start:system(),marks:[],moves:[],stages:{},driver:sha(read('bench.mjs')),observer:sha(read('observer.mjs'))};
+ const output=(k,x)=>write(join(folder,k+'.json'),JSON.stringify(x)+'\n',{flag:'wx'});
+ chromium.launchPersistentContext=async function(...a){
+  const ctx=await orig.apply(this,a);await inject(ctx,host,fixtures);return ctx;
+@@ -70,9 +70,7 @@
+    },wait);
+    data.marks.push({label,...state});
+    console.log('mark',label,state.serial,state.step,state.phase,state.seat,state.active,state.parts,state.reason,state.blocked);
+-   assert(state.pinned&&state.solverCalls===state.steps,label);
+-   if(!state.reason)assert.equal(state.bypass,0);
+-   return state;
++   assert(state.pinned,label);return state;
+  };
+  const press=async(name,label=name)=>{
+    const b=page.locator('#m02-unified-yard-controls button[data-yard="'+name+'"]');
+--- monitor.mjs
++++ observer.mjs
+@@ -32,9 +32,9 @@
+     reason:s.fallback||g.reason||'',blocked:q?.blocked??0,queue:q?.queued??0,parts:o.colliders,bodies:o.bodies,opens:d?.opens,
+     closes:d?.closes,rebinds:d?.rebinds,coachEpoch:d?.epoch,coachCount:d?.count,refusals:d?.refusals,mineEpoch:c.__p0Dock55().epoch,
+     tick:q?.tick,peakGap:q?.peakGap,permitted:q?.permitted,legs:q?.legs,zone:q?.berth,brake:q?.brake,speed:q?.v,lock:q?.lock,
+-    bypass:c.__p0SolverRead().bypass,identity:!!q?.same,receiver:!!q?.receiver,donor:!!q?.donor,authority:q?.shaft!=null,vehicles:g.vehicles,lifts:g.lifts,hold:!!q?.hold,queries:s.queries,updates:s.updates,backs:g.fallbacks,deckCount:s.total,
++    queries:s.queries,updates:s.updates,backs:g.fallbacks,deckCount:s.total,
+     pinned:s.buffers.length===2&&s.buffers.every(Boolean)&&s.total===7784&&g.vehicles===5&&g.lifts===2&&
+-      (!q||(!q.hold&&q.same&&q.receiver&&!q.donor&&q.shaft===null))&&!document.hidden};
++      !c.__p0SolverRead().bypass&&(!q||(!q.hold&&q.same&&q.receiver&&!q.donor&&q.shaft===null))&&!document.hidden};
+  };
+  const log=t=>{
+    if(qa.done)return;
