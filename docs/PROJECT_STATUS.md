@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 15:00 P0-60 非 Forge 静态区休眠（北京时间）
+
+- [a056521](https://github.com/rrfdth2-sys/WindStars/commit/a056521da7190a31ea7d1eedea8d78b7b620e685) [验收](https://github.com/rrfdth2-sys/WindStars/blob/a056521da7190a31ea7d1eedea8d78b7b620e685/checks/p0-local-20261224/60-r8/README.zh-CN.md) blob `4aa1501cb07d0994557f9a48906921d2eaa10a73` 已实读。四提交19文件；独立分支 feature/p0-60-r8-static-20261226，8,346B四文件可逆补丁、开关 VITE_WS_PRIVATE_P0_STATIC_60=1，58.1叠加源码摘要 `261c1f459503b6d0f2c6de0b2bc728ffd596be69e01448fff96cbdc0b46b7f8d`。
+- 出生世界21792：Forge7784、原求解区9580、区外独立2999、刚体附件1429。新增显式登记1133件395格，6m格、5cm外包、6m退出及1.5秒宽限；第24步求解启用7922→7110（-10.25%），Q40步11458→10855；远件同步求解后恢复原查询，未删除原几何。
+- 原生6006步空档/Q/地下坡道/同车往返和重载最大位置差0m，407000次保护盒比较无相交；额外27步未知变形恢复全量，最终修正峰值并短程复验。原坡道599/600短离地、客车1379步dock55-owner全量不变。Q P95 37.677→42.309ms、坡道22.264→25.062ms，站定P50 20.585→19.503ms；整体性能 HOLD，非实际GPU，未默认推广至61。保留61为独立已交付候选，60仅对照可逆分支。B25、原G、正式地图/存档及0–5.8m NO-GO双挡架不改，新轨0m，无APK/Android实测。
+
 ## 2026-12-26 · 14:49 R8-61 区域渲染/物理联合完整试玩（北京时间）
 
 - [0c3ab0e](https://github.com/rrfdth2-sys/WindStars/commit/0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78) [README](https://github.com/rrfdth2-sys/WindStars/blob/0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78/checks/p0-local-20261224/61-r8/README.zh-CN.md) blob `9ebbc7d8044ac1217a55f516b7ff11045a3bfa20` 实读，两提交20文件回读。完整 R8-57.1 + 58.1 + 59 主补丁，两个应用顺序、单独逆向同，847源SHA256 `7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21`，31开关含VITE_WS_PRIVATE_P0_FORGE_58和VITE_WS_PRIVATE_P0_TERRAIN59，暖预热OFF、不含60。生产Web 98项28,047,213B，70固定资源同，清单 `8f3adf48df6422f40712a63c67a6c534116b2094d343194d0ff261708391c78e`。
