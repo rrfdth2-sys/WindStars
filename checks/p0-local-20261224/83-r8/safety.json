@@ -427,5 +427,96 @@
       "revoked": true,
       "leaves": 0
     }
+  },
+  "trip": {
+    "ticks": 4181,
+    "legacy": 8,
+    "result": null,
+    "end": {
+      "legacy": 8,
+      "lockedTicks": 2202,
+      "liveSteps": {
+        "calling": 680,
+        "outbound": 1097,
+        "inbound": 1098
+      },
+      "metres": {
+        "calling": 18.73928984933547,
+        "outbound": 18.73928984933547,
+        "inbound": 18.739289849335464
+      },
+      "peakBody": 0.04294135462587266,
+      "motions": [
+        "calling",
+        "docked",
+        "outbound",
+        "east",
+        "inbound",
+        "docked"
+      ],
+      "phase": "docked",
+      "door": false,
+      "brake": "brake",
+      "lock": false,
+      "deck": true,
+      "hold": "",
+      "travel": {
+        "continuousSteps": 2875,
+        "headChecks": 79224,
+        "shapeChecks": 13204,
+        "maxStepM": 0.042941110704429346,
+        "maxRemapM": 4.627024390380107e-06,
+        "lastFault": null,
+        "totalM": 56.217869548006405,
+        "motion83": {
+          "surveys": 3,
+          "samples": 3126,
+          "surveyMiss": 0,
+          "groups": 2383,
+          "refined": 187,
+          "saved": 30719,
+          "liveSteps": 2886,
+          "unavailable": 0
+        }
+      }
+    },
+    "contact": {
+      "walk": 534,
+      "carried": 64,
+      "ungrounded": 0,
+      "plate": 91,
+      "floor": 323,
+      "checks": 8544,
+      "penetrations": 0,
+      "minM": 0.011500775814056396,
+      "maxFloorGapM": 0.035069096833467484,
+      "pairHash": "f16c985feba6bf4a921b2602cb6ef572fddb6891fe5630405ebbccfec51d8e3a",
+      "removed": 15
+    },
+    "path": {
+      "walkM": 20.221444,
+      "maxStepM": 0.070127,
+      "maxVerticalM": 0.068289,
+      "airTicks": 21,
+      "climbTicks": 1,
+      "noRescueWarp": true,
+      "worldSteps": 4181,
+      "trace": "07058bf87bcf27153f94e4bae6f0f820d6f5ba2309744d6305d7509694414832",
+      "coachTrace": "73c56d758fd9b2561bf73b70ecd8eaa9dbabe809722192a679e0cf62faf8227f"
+    },
+    "layer": {
+      "starts": 3,
+      "ends": 3,
+      "revokes": 0,
+      "refused": 0,
+      "direct": 2338353,
+      "demand": 0,
+      "rayPairs": 2904,
+      "walkerClear": 626,
+      "reason": "",
+      "run": false,
+      "revoked": false,
+      "leaves": 0
+    }
   }
 }
