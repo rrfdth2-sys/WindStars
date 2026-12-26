@@ -1,0 +1,326 @@
+{
+  "scope": "R20 cadence harness, fixed simulation at 60 Hz. No GPU timing. The 120 Hz check samples both poses in each simulation step.",
+  "order": [
+    "B",
+    "C",
+    "D"
+  ],
+  "perRun": 656,
+  "benchmark": "c55c71a4eb0a8e236b7ec2d7f3686167e318673f38672afeac04d52291bdabf5",
+  "onlyDifferingJoints": [
+    4,
+    5
+  ],
+  "windows": [
+    {
+      "from": 1,
+      "firstQueuedAgeTick": 5,
+      "firstLinkedAgeTick": 5,
+      "lastTestedAgeTick": 18,
+      "accepted": 14,
+      "linkAt": 0.333,
+      "buffer": 0.259
+    },
+    {
+      "from": 2,
+      "firstQueuedAgeTick": 7,
+      "firstLinkedAgeTick": 7,
+      "lastTestedAgeTick": 18,
+      "accepted": 12,
+      "linkAt": 0.367,
+      "buffer": 0.2668
+    },
+    {
+      "from": 3,
+      "firstQueuedAgeTick": 10,
+      "firstLinkedAgeTick": 10,
+      "lastTestedAgeTick": 18,
+      "accepted": 9,
+      "linkAt": 0.417,
+      "buffer": 0.2668
+    }
+  ],
+  "boneProbe": {
+    "checks": 4732,
+    "maxLocalDeltaMm": 0
+  },
+  "commands": [
+    0,
+    23,
+    48,
+    75
+  ],
+  "contactSteps": [
+    14,
+    37,
+    64,
+    101
+  ],
+  "rates": [
+    {
+      "hz": 60,
+      "count": 155,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.26917,
+      "arms": [
+        {
+          "frames": 20,
+          "max": 97,
+          "sum": 667
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "hz": 30,
+      "count": 77,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.26917,
+      "arms": [
+        {
+          "frames": 16,
+          "max": 149,
+          "sum": 707
+        },
+        {
+          "frames": 9,
+          "max": 14,
+          "sum": 66
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "hz": 20,
+      "count": 51,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.24725,
+      "arms": [
+        {
+          "frames": 10,
+          "max": 153,
+          "sum": 354
+        },
+        {
+          "frames": 1,
+          "max": 8,
+          "sum": 8
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "hz": 15,
+      "count": 38,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.18335,
+      "arms": [
+        {
+          "frames": 7,
+          "max": 221,
+          "sum": 446
+        },
+        {
+          "frames": 2,
+          "max": 18,
+          "sum": 19
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "hz": 10,
+      "count": 25,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.18335,
+      "arms": [
+        {
+          "frames": 3,
+          "max": 241,
+          "sum": 345
+        },
+        {
+          "frames": 4,
+          "max": 85,
+          "sum": 103
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    },
+    {
+      "hz": 120,
+      "count": 310,
+      "maxGripMm": 0,
+      "maxSupportMm": 0.26917,
+      "arms": [
+        {
+          "frames": 54,
+          "max": 111,
+          "sum": 1860
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        },
+        {
+          "frames": 0,
+          "max": 0,
+          "sum": 0
+        }
+      ]
+    }
+  ],
+  "blender": "4.3.2",
+  "script": "969db8642ab10afaceca262fb43794efa2e67277b4ceb1a8daca12de97602390",
+  "totals": [
+    {
+      "poseHash": "bd3b16df573f518e9e95521e85fb119245a19705389f2b5967f3daedb5c0dca1",
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 2,
+          "sum": 11,
+          "max": 10
+        },
+        "armsCuffsHands": {
+          "frames": 110,
+          "sum": 4379,
+          "max": 241
+        },
+        "ribbons": {
+          "frames": 2,
+          "sum": 20,
+          "max": 10
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bowTies": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "otherLocks": {
+          "frames": 656,
+          "sum": 1104606,
+          "max": 1716
+        }
+      },
+      "reversals": 0
+    },
+    {
+      "poseHash": "4f0e042e123ceee664bbfa78a5b4e4445b956b4a386e853c3dea6d101c64c347",
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "armsCuffsHands": {
+          "frames": 16,
+          "sum": 196,
+          "max": 85
+        },
+        "ribbons": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bowTies": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "otherLocks": {
+          "frames": 656,
+          "sum": 1104609,
+          "max": 1716
+        }
+      },
+      "reversals": 0
+    },
+    {
+      "poseHash": "3261e21cb1fcfb6f7bf0926b8f202f431ffa2a9415e6db7b4373a3c93c82e3b9",
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "armsCuffsHands": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "ribbons": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bowTies": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "otherLocks": {
+          "frames": 656,
+          "sum": 1104602,
+          "max": 1716
+        }
+      },
+      "reversals": 0
+    }
+  ]
+}

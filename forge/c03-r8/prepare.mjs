@@ -151,7 +151,7 @@ function hashes(files) {
   return Object.fromEntries(Object.entries(files).map(([k, data]) => [k, sha(data)]))
 }
 export function plan(host, donor, mode = 'B') {
-  assert(['B', 'follow'].includes(mode), 'unknown pose selection')
+  assert(['B', 'follow', 'D'].includes(mode), 'unknown pose selection')
   const before = entries(host, true),
     source = summary(before)
   const profile = Object.keys(profiles).find((key) => profiles[key] === source.sha256)
@@ -173,7 +173,13 @@ export function plan(host, donor, mode = 'B') {
   assert.equal(skills(compatibleFx, true), bFx)
   if (keepSkills) overlay[fx] = compatibleFx
   const motionKey = anim + 'actions.ts'
-  if (mode === 'follow') overlay[motionKey] = follow(overlay[motionKey])
+  const curve =
+    mode === 'B' ? null : read(new URL(mode === 'D' ? './follow-D.json' : './follow.json', import.meta.url))
+  if (curve) {
+    const recipe = JSON.parse(curve)
+    assert.equal(recipe.version, mode === 'D' ? 2 : 1)
+    overlay[motionKey] = follow(overlay[motionKey], recipe)
+  }
   const glb = read(donor)
   assert.equal(sha(glb), sourceHash)
   const model = bake(glb)
@@ -208,11 +214,11 @@ export function plan(host, donor, mode = 'B') {
       exactReversibleHunks: 3,
       appliedToMain: false,
     },
-    ...(mode === 'follow'
+    ...(curve
       ? {
           follow: {
             base: canonicalB[motionKey],
-            curve: sha(read(new URL('./follow.json', import.meta.url))),
+            curve: sha(curve),
             joint: 'mane',
           },
         }
@@ -255,7 +261,7 @@ export function prepare(root, modelPath, output, mode = 'B') {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   assert(
     [5, 6].includes(process.argv.length),
-    'node prepare.mjs HOST VERIFIED_R20_GLB NEW_PRIVATE_DIR [B|follow]',
+    'node prepare.mjs HOST VERIFIED_R20_GLB NEW_PRIVATE_DIR [B|follow|D]',
   )
   console.log(JSON.stringify(prepare(...process.argv.slice(2)), null, 2))
 }

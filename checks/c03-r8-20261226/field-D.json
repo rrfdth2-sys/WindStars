@@ -1,0 +1,1312 @@
+{
+  "scope": "Triangle surface intersections per pose, lower 27 clumps. Counts distinct hair triangles within each group. Other locks include authored overlap.",
+  "blender": "4.3.2",
+  "script": "969db8642ab10afaceca262fb43794efa2e67277b4ceb1a8daca12de97602390",
+  "lowerHairTriangles": 5680,
+  "clumps": 27,
+  "runs": [
+    {
+      "mode": "field",
+      "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+      "poseHash": "2ce3aa95c916937554f5cba1d67c7258f05775d38accbfd11cdb77803546304d",
+      "frames": 2700,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 213,
+          "sum": 50537,
+          "max": 610
+        },
+        "armsCuffsHands": {
+          "frames": 764,
+          "sum": 72290,
+          "max": 425
+        },
+        "ribbons": {
+          "frames": 220,
+          "sum": 11446,
+          "max": 219
+        },
+        "tail": {
+          "frames": 26,
+          "sum": 261,
+          "max": 20
+        },
+        "bladeAndScabbard": {
+          "frames": 39,
+          "sum": 1648,
+          "max": 97
+        },
+        "bowTies": {
+          "frames": 2493,
+          "sum": 89793,
+          "max": 71
+        },
+        "otherLocks": {
+          "frames": 2700,
+          "sum": 4852831,
+          "max": 1833
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 5,
+            "sum": 53,
+            "max": 20
+          },
+          "armsCuffsHands": {
+            "frames": 61,
+            "sum": 6828,
+            "max": 425
+          },
+          "ribbons": {
+            "frames": 9,
+            "sum": 140,
+            "max": 28
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 156,
+            "sum": 6175,
+            "max": 71
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 281576,
+            "max": 1828
+          }
+        },
+        "armContactSteps": [
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123
+        ]
+      },
+      "outsideChain": {
+        "frames": 2544,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 208,
+            "sum": 50484,
+            "max": 610
+          },
+          "armsCuffsHands": {
+            "frames": 703,
+            "sum": 65462,
+            "max": 394
+          },
+          "ribbons": {
+            "frames": 211,
+            "sum": 11306,
+            "max": 219
+          },
+          "tail": {
+            "frames": 26,
+            "sum": 261,
+            "max": 20
+          },
+          "bladeAndScabbard": {
+            "frames": 39,
+            "sum": 1648,
+            "max": 97
+          },
+          "bowTies": {
+            "frames": 2337,
+            "sum": 83618,
+            "max": 71
+          },
+          "otherLocks": {
+            "frames": 2544,
+            "sum": 4571255,
+            "max": 1833
+          }
+        }
+      },
+      "bySection": {
+        "movement": {
+          "frames": 598,
+          "contacts": {
+            "armsCuffsHands": 201,
+            "bowTies": 598,
+            "torsoHemLegs": 40,
+            "tail": 2,
+            "ribbons": 45
+          }
+        },
+        "chargeAndRelease": {
+          "frames": 372,
+          "contacts": {
+            "armsCuffsHands": 123,
+            "bowTies": 372,
+            "ribbons": 12,
+            "bladeAndScabbard": 1
+          }
+        },
+        "plunge": {
+          "frames": 196,
+          "contacts": {
+            "armsCuffsHands": 78,
+            "bowTies": 196,
+            "torsoHemLegs": 27,
+            "tail": 9,
+            "ribbons": 21
+          }
+        },
+        "driveAndThrust": {
+          "frames": 160,
+          "contacts": {
+            "armsCuffsHands": 23,
+            "bowTies": 142,
+            "torsoHemLegs": 8,
+            "ribbons": 3
+          }
+        },
+        "airAndReset": {
+          "frames": 1096,
+          "contacts": {
+            "armsCuffsHands": 270,
+            "bowTies": 907,
+            "torsoHemLegs": 133,
+            "tail": 15,
+            "ribbons": 130,
+            "bladeAndScabbard": 38
+          }
+        },
+        "camera": {
+          "frames": 58,
+          "contacts": {
+            "armsCuffsHands": 4,
+            "bowTies": 58
+          }
+        }
+      },
+      "armByAction": {
+        "air": {
+          "sampled": 99,
+          "contacts": 99,
+          "sum": 3740
+        },
+        "idle": {
+          "sampled": 1357,
+          "contacts": 26,
+          "sum": 773
+        },
+        "walk": {
+          "sampled": 71,
+          "contacts": 6,
+          "sum": 78
+        },
+        "start": {
+          "sampled": 18,
+          "contacts": 11,
+          "sum": 404
+        },
+        "run": {
+          "sampled": 67,
+          "contacts": 64,
+          "sum": 8442
+        },
+        "turn": {
+          "sampled": 12,
+          "contacts": 6,
+          "sum": 899
+        },
+        "brake": {
+          "sampled": 14,
+          "contacts": 13,
+          "sum": 435
+        },
+        "jump": {
+          "sampled": 38,
+          "contacts": 38,
+          "sum": 4772
+        },
+        "fall": {
+          "sampled": 35,
+          "contacts": 23,
+          "sum": 271
+        },
+        "land": {
+          "sampled": 21,
+          "contacts": 16,
+          "sum": 1749
+        },
+        "slash1": {
+          "sampled": 23,
+          "contacts": 16,
+          "sum": 843
+        },
+        "slash2": {
+          "sampled": 25,
+          "contacts": 13,
+          "sum": 1616
+        },
+        "slash3": {
+          "sampled": 27,
+          "contacts": 3,
+          "sum": 357
+        },
+        "slash4": {
+          "sampled": 43,
+          "contacts": 24,
+          "sum": 3651
+        },
+        "charge": {
+          "sampled": 151,
+          "contacts": 81,
+          "sum": 4616
+        },
+        "heavy": {
+          "sampled": 68,
+          "contacts": 30,
+          "sum": 2079
+        },
+        "plungePrep": {
+          "sampled": 55,
+          "contacts": 5,
+          "sum": 92
+        },
+        "plunge": {
+          "sampled": 41,
+          "contacts": 15,
+          "sum": 2013
+        },
+        "plungeLand": {
+          "sampled": 190,
+          "contacts": 86,
+          "sum": 11274
+        },
+        "lunge": {
+          "sampled": 26,
+          "contacts": 9,
+          "sum": 1096
+        },
+        "thrust": {
+          "sampled": 35,
+          "contacts": 10,
+          "sum": 423
+        },
+        "riser": {
+          "sampled": 72,
+          "contacts": 48,
+          "sum": 6465
+        },
+        "chase": {
+          "sampled": 64,
+          "contacts": 24,
+          "sum": 3485
+        },
+        "returnCut": {
+          "sampled": 64,
+          "contacts": 52,
+          "sum": 6263
+        },
+        "wheelCut": {
+          "sampled": 84,
+          "contacts": 46,
+          "sum": 6454
+        }
+      }
+    },
+    {
+      "mode": "field",
+      "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+      "poseHash": "18c7d03a94a0dd2f53461389f40841c98167ab114c6e353085bd87192eba0515",
+      "frames": 2700,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 148,
+          "sum": 27536,
+          "max": 418
+        },
+        "armsCuffsHands": {
+          "frames": 644,
+          "sum": 51982,
+          "max": 385
+        },
+        "ribbons": {
+          "frames": 114,
+          "sum": 3148,
+          "max": 89
+        },
+        "tail": {
+          "frames": 3,
+          "sum": 30,
+          "max": 10
+        },
+        "bladeAndScabbard": {
+          "frames": 41,
+          "sum": 1855,
+          "max": 97
+        },
+        "bowTies": {
+          "frames": 34,
+          "sum": 122,
+          "max": 7
+        },
+        "otherLocks": {
+          "frames": 2700,
+          "sum": 4549090,
+          "max": 1733
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "armsCuffsHands": {
+            "frames": 28,
+            "sum": 603,
+            "max": 86
+          },
+          "ribbons": {
+            "frames": 2,
+            "sum": 20,
+            "max": 10
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 263104,
+            "max": 1710
+          }
+        },
+        "armContactSteps": [
+          7,
+          8,
+          9,
+          10,
+          33,
+          34,
+          35,
+          36,
+          76,
+          77,
+          78,
+          79,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ]
+      },
+      "outsideChain": {
+        "frames": 2544,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 148,
+            "sum": 27536,
+            "max": 418
+          },
+          "armsCuffsHands": {
+            "frames": 616,
+            "sum": 51379,
+            "max": 385
+          },
+          "ribbons": {
+            "frames": 112,
+            "sum": 3128,
+            "max": 89
+          },
+          "tail": {
+            "frames": 3,
+            "sum": 30,
+            "max": 10
+          },
+          "bladeAndScabbard": {
+            "frames": 41,
+            "sum": 1855,
+            "max": 97
+          },
+          "bowTies": {
+            "frames": 34,
+            "sum": 122,
+            "max": 7
+          },
+          "otherLocks": {
+            "frames": 2544,
+            "sum": 4285986,
+            "max": 1733
+          }
+        }
+      },
+      "bySection": {
+        "movement": {
+          "frames": 598,
+          "contacts": {
+            "armsCuffsHands": 176,
+            "torsoHemLegs": 9,
+            "ribbons": 32
+          }
+        },
+        "chargeAndRelease": {
+          "frames": 372,
+          "contacts": {
+            "armsCuffsHands": 97,
+            "bladeAndScabbard": 1
+          }
+        },
+        "plunge": {
+          "frames": 196,
+          "contacts": {
+            "armsCuffsHands": 73,
+            "torsoHemLegs": 24,
+            "ribbons": 16
+          }
+        },
+        "driveAndThrust": {
+          "frames": 160,
+          "contacts": {
+            "armsCuffsHands": 15,
+            "torsoHemLegs": 4
+          }
+        },
+        "airAndReset": {
+          "frames": 1096,
+          "contacts": {
+            "armsCuffsHands": 248,
+            "bowTies": 34,
+            "torsoHemLegs": 111,
+            "tail": 3,
+            "ribbons": 64,
+            "bladeAndScabbard": 40
+          }
+        },
+        "camera": {
+          "frames": 58,
+          "contacts": {
+            "armsCuffsHands": 4
+          }
+        }
+      },
+      "armByAction": {
+        "air": {
+          "sampled": 99,
+          "contacts": 99,
+          "sum": 3159
+        },
+        "idle": {
+          "sampled": 1357,
+          "contacts": 10,
+          "sum": 182
+        },
+        "walk": {
+          "sampled": 71,
+          "contacts": 0,
+          "sum": 0
+        },
+        "start": {
+          "sampled": 18,
+          "contacts": 8,
+          "sum": 151
+        },
+        "run": {
+          "sampled": 67,
+          "contacts": 62,
+          "sum": 5992
+        },
+        "turn": {
+          "sampled": 12,
+          "contacts": 5,
+          "sum": 521
+        },
+        "brake": {
+          "sampled": 14,
+          "contacts": 9,
+          "sum": 209
+        },
+        "jump": {
+          "sampled": 38,
+          "contacts": 38,
+          "sum": 3553
+        },
+        "fall": {
+          "sampled": 35,
+          "contacts": 19,
+          "sum": 264
+        },
+        "land": {
+          "sampled": 21,
+          "contacts": 14,
+          "sum": 1290
+        },
+        "slash1": {
+          "sampled": 23,
+          "contacts": 4,
+          "sum": 170
+        },
+        "slash2": {
+          "sampled": 25,
+          "contacts": 4,
+          "sum": 35
+        },
+        "slash3": {
+          "sampled": 27,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash4": {
+          "sampled": 43,
+          "contacts": 19,
+          "sum": 392
+        },
+        "charge": {
+          "sampled": 151,
+          "contacts": 66,
+          "sum": 2636
+        },
+        "heavy": {
+          "sampled": 68,
+          "contacts": 23,
+          "sum": 1081
+        },
+        "plungePrep": {
+          "sampled": 55,
+          "contacts": 4,
+          "sum": 49
+        },
+        "plunge": {
+          "sampled": 41,
+          "contacts": 15,
+          "sum": 2137
+        },
+        "plungeLand": {
+          "sampled": 190,
+          "contacts": 78,
+          "sum": 11033
+        },
+        "lunge": {
+          "sampled": 26,
+          "contacts": 8,
+          "sum": 765
+        },
+        "thrust": {
+          "sampled": 35,
+          "contacts": 4,
+          "sum": 204
+        },
+        "riser": {
+          "sampled": 72,
+          "contacts": 41,
+          "sum": 5010
+        },
+        "chase": {
+          "sampled": 64,
+          "contacts": 24,
+          "sum": 2796
+        },
+        "returnCut": {
+          "sampled": 64,
+          "contacts": 47,
+          "sum": 4835
+        },
+        "wheelCut": {
+          "sampled": 84,
+          "contacts": 43,
+          "sum": 5518
+        }
+      }
+    },
+    {
+      "mode": "field",
+      "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+      "poseHash": "9fb3847e38721688f1d97dc663625338bef4e8d38103ff00467bd156dac294dd",
+      "frames": 2700,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 148,
+          "sum": 27536,
+          "max": 418
+        },
+        "armsCuffsHands": {
+          "frames": 617,
+          "sum": 51382,
+          "max": 385
+        },
+        "ribbons": {
+          "frames": 112,
+          "sum": 3128,
+          "max": 89
+        },
+        "tail": {
+          "frames": 3,
+          "sum": 30,
+          "max": 10
+        },
+        "bladeAndScabbard": {
+          "frames": 41,
+          "sum": 1855,
+          "max": 97
+        },
+        "bowTies": {
+          "frames": 34,
+          "sum": 122,
+          "max": 7
+        },
+        "otherLocks": {
+          "frames": 2700,
+          "sum": 4549091,
+          "max": 1733
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "armsCuffsHands": {
+            "frames": 1,
+            "sum": 3,
+            "max": 3
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 263105,
+            "max": 1710
+          }
+        },
+        "armContactSteps": [
+          33
+        ]
+      },
+      "outsideChain": {
+        "frames": 2544,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 148,
+            "sum": 27536,
+            "max": 418
+          },
+          "armsCuffsHands": {
+            "frames": 616,
+            "sum": 51379,
+            "max": 385
+          },
+          "ribbons": {
+            "frames": 112,
+            "sum": 3128,
+            "max": 89
+          },
+          "tail": {
+            "frames": 3,
+            "sum": 30,
+            "max": 10
+          },
+          "bladeAndScabbard": {
+            "frames": 41,
+            "sum": 1855,
+            "max": 97
+          },
+          "bowTies": {
+            "frames": 34,
+            "sum": 122,
+            "max": 7
+          },
+          "otherLocks": {
+            "frames": 2544,
+            "sum": 4285986,
+            "max": 1733
+          }
+        }
+      },
+      "bySection": {
+        "movement": {
+          "frames": 598,
+          "contacts": {
+            "armsCuffsHands": 176,
+            "torsoHemLegs": 9,
+            "ribbons": 32
+          }
+        },
+        "chargeAndRelease": {
+          "frames": 372,
+          "contacts": {
+            "armsCuffsHands": 97,
+            "bladeAndScabbard": 1
+          }
+        },
+        "plunge": {
+          "frames": 196,
+          "contacts": {
+            "armsCuffsHands": 73,
+            "torsoHemLegs": 24,
+            "ribbons": 16
+          }
+        },
+        "driveAndThrust": {
+          "frames": 160,
+          "contacts": {
+            "armsCuffsHands": 15,
+            "torsoHemLegs": 4
+          }
+        },
+        "airAndReset": {
+          "frames": 1096,
+          "contacts": {
+            "armsCuffsHands": 248,
+            "bowTies": 34,
+            "torsoHemLegs": 111,
+            "tail": 3,
+            "ribbons": 64,
+            "bladeAndScabbard": 40
+          }
+        },
+        "camera": {
+          "frames": 58,
+          "contacts": {
+            "armsCuffsHands": 4
+          }
+        }
+      },
+      "armByAction": {
+        "air": {
+          "sampled": 99,
+          "contacts": 99,
+          "sum": 3159
+        },
+        "idle": {
+          "sampled": 1357,
+          "contacts": 9,
+          "sum": 176
+        },
+        "walk": {
+          "sampled": 71,
+          "contacts": 0,
+          "sum": 0
+        },
+        "start": {
+          "sampled": 18,
+          "contacts": 8,
+          "sum": 151
+        },
+        "run": {
+          "sampled": 67,
+          "contacts": 62,
+          "sum": 5992
+        },
+        "turn": {
+          "sampled": 12,
+          "contacts": 5,
+          "sum": 521
+        },
+        "brake": {
+          "sampled": 14,
+          "contacts": 9,
+          "sum": 209
+        },
+        "jump": {
+          "sampled": 38,
+          "contacts": 38,
+          "sum": 3553
+        },
+        "fall": {
+          "sampled": 35,
+          "contacts": 19,
+          "sum": 264
+        },
+        "land": {
+          "sampled": 21,
+          "contacts": 14,
+          "sum": 1290
+        },
+        "slash1": {
+          "sampled": 23,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash2": {
+          "sampled": 25,
+          "contacts": 1,
+          "sum": 3
+        },
+        "slash3": {
+          "sampled": 27,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash4": {
+          "sampled": 43,
+          "contacts": 0,
+          "sum": 0
+        },
+        "charge": {
+          "sampled": 151,
+          "contacts": 66,
+          "sum": 2636
+        },
+        "heavy": {
+          "sampled": 68,
+          "contacts": 23,
+          "sum": 1081
+        },
+        "plungePrep": {
+          "sampled": 55,
+          "contacts": 4,
+          "sum": 49
+        },
+        "plunge": {
+          "sampled": 41,
+          "contacts": 15,
+          "sum": 2137
+        },
+        "plungeLand": {
+          "sampled": 190,
+          "contacts": 78,
+          "sum": 11033
+        },
+        "lunge": {
+          "sampled": 26,
+          "contacts": 8,
+          "sum": 765
+        },
+        "thrust": {
+          "sampled": 35,
+          "contacts": 4,
+          "sum": 204
+        },
+        "riser": {
+          "sampled": 72,
+          "contacts": 41,
+          "sum": 5010
+        },
+        "chase": {
+          "sampled": 64,
+          "contacts": 24,
+          "sum": 2796
+        },
+        "returnCut": {
+          "sampled": 64,
+          "contacts": 47,
+          "sum": 4835
+        },
+        "wheelCut": {
+          "sampled": 84,
+          "contacts": 43,
+          "sum": 5518
+        }
+      }
+    },
+    {
+      "mode": "field",
+      "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+      "poseHash": "165244bad145137a81a402386469a415bf6212f08c6cf293ddb789c1f1d78198",
+      "frames": 2700,
+      "reversals": 0,
+      "overlaps": {
+        "torsoHemLegs": {
+          "frames": 86,
+          "sum": 2245,
+          "max": 85
+        },
+        "armsCuffsHands": {
+          "frames": 221,
+          "sum": 8078,
+          "max": 201
+        },
+        "ribbons": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "tail": {
+          "frames": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bladeAndScabbard": {
+          "frames": 11,
+          "sum": 381,
+          "max": 65
+        },
+        "bowTies": {
+          "frames": 34,
+          "sum": 122,
+          "max": 7
+        },
+        "otherLocks": {
+          "frames": 2700,
+          "sum": 4549101,
+          "max": 1733
+        }
+      },
+      "fourCuts": {
+        "frames": 156,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "armsCuffsHands": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bowTies": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "otherLocks": {
+            "frames": 156,
+            "sum": 263105,
+            "max": 1710
+          }
+        },
+        "armContactSteps": []
+      },
+      "outsideChain": {
+        "frames": 2544,
+        "reversals": 0,
+        "overlaps": {
+          "torsoHemLegs": {
+            "frames": 86,
+            "sum": 2245,
+            "max": 85
+          },
+          "armsCuffsHands": {
+            "frames": 221,
+            "sum": 8078,
+            "max": 201
+          },
+          "ribbons": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "tail": {
+            "frames": 0,
+            "sum": 0,
+            "max": 0
+          },
+          "bladeAndScabbard": {
+            "frames": 11,
+            "sum": 381,
+            "max": 65
+          },
+          "bowTies": {
+            "frames": 34,
+            "sum": 122,
+            "max": 7
+          },
+          "otherLocks": {
+            "frames": 2544,
+            "sum": 4285996,
+            "max": 1733
+          }
+        }
+      },
+      "bySection": {
+        "movement": {
+          "frames": 598,
+          "contacts": {
+            "armsCuffsHands": 48
+          }
+        },
+        "chargeAndRelease": {
+          "frames": 372,
+          "contacts": {
+            "armsCuffsHands": 6
+          }
+        },
+        "plunge": {
+          "frames": 196,
+          "contacts": {
+            "armsCuffsHands": 29,
+            "torsoHemLegs": 15
+          }
+        },
+        "driveAndThrust": {
+          "frames": 160,
+          "contacts": {
+            "armsCuffsHands": 2
+          }
+        },
+        "airAndReset": {
+          "frames": 1096,
+          "contacts": {
+            "armsCuffsHands": 132,
+            "bowTies": 34,
+            "torsoHemLegs": 71,
+            "bladeAndScabbard": 11
+          }
+        },
+        "camera": {
+          "frames": 58,
+          "contacts": {
+            "armsCuffsHands": 2
+          }
+        }
+      },
+      "armByAction": {
+        "air": {
+          "sampled": 99,
+          "contacts": 25,
+          "sum": 285
+        },
+        "idle": {
+          "sampled": 1357,
+          "contacts": 4,
+          "sum": 71
+        },
+        "walk": {
+          "sampled": 71,
+          "contacts": 0,
+          "sum": 0
+        },
+        "start": {
+          "sampled": 18,
+          "contacts": 0,
+          "sum": 0
+        },
+        "run": {
+          "sampled": 67,
+          "contacts": 32,
+          "sum": 590
+        },
+        "turn": {
+          "sampled": 12,
+          "contacts": 0,
+          "sum": 0
+        },
+        "brake": {
+          "sampled": 14,
+          "contacts": 0,
+          "sum": 0
+        },
+        "jump": {
+          "sampled": 38,
+          "contacts": 14,
+          "sum": 329
+        },
+        "fall": {
+          "sampled": 35,
+          "contacts": 0,
+          "sum": 0
+        },
+        "land": {
+          "sampled": 21,
+          "contacts": 1,
+          "sum": 2
+        },
+        "slash1": {
+          "sampled": 23,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash2": {
+          "sampled": 25,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash3": {
+          "sampled": 27,
+          "contacts": 0,
+          "sum": 0
+        },
+        "slash4": {
+          "sampled": 43,
+          "contacts": 0,
+          "sum": 0
+        },
+        "charge": {
+          "sampled": 151,
+          "contacts": 0,
+          "sum": 0
+        },
+        "heavy": {
+          "sampled": 68,
+          "contacts": 0,
+          "sum": 0
+        },
+        "plungePrep": {
+          "sampled": 55,
+          "contacts": 0,
+          "sum": 0
+        },
+        "plunge": {
+          "sampled": 41,
+          "contacts": 21,
+          "sum": 819
+        },
+        "plungeLand": {
+          "sampled": 190,
+          "contacts": 75,
+          "sum": 4742
+        },
+        "lunge": {
+          "sampled": 26,
+          "contacts": 0,
+          "sum": 0
+        },
+        "thrust": {
+          "sampled": 35,
+          "contacts": 0,
+          "sum": 0
+        },
+        "riser": {
+          "sampled": 72,
+          "contacts": 14,
+          "sum": 142
+        },
+        "chase": {
+          "sampled": 64,
+          "contacts": 6,
+          "sum": 70
+        },
+        "returnCut": {
+          "sampled": 64,
+          "contacts": 10,
+          "sum": 85
+        },
+        "wheelCut": {
+          "sampled": 84,
+          "contacts": 19,
+          "sum": 943
+        }
+      }
+    }
+  ]
+}

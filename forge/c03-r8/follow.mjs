@@ -11,7 +11,8 @@ export function follow(text, recipe = JSON.parse(readFileSync(config))) {
     'requires the exact B action overlay',
   )
   const { rate, curves } = recipe
-  assert.equal(recipe.version, 1)
+  assert([1, 2].includes(recipe.version))
+  assert.equal(Object.hasOwn(recipe, 'movement'), recipe.version === 2)
   assert(Number.isFinite(rate) && rate >= 14 && rate <= 32)
   assert(Array.isArray(curves) && curves.length === 4)
   const tracks = {}
@@ -62,6 +63,51 @@ export function follow(text, recipe = JSON.parse(readFileSync(config))) {
       ' }',
   )
   one('  this.weight=ease(m.draw);', '  this.weight=ease(m.draw);\n  this.followLocks(action,t,dt);')
+  if (recipe.version === 2) {
+    const names =
+      'start run turn brake jump air fall land charge heavy lunge thrust riser chase returnCut wheelCut plungePrep plunge plungeLand'.split(
+        ' ',
+      )
+    const movement = recipe.movement
+    assert(movement && typeof movement === 'object')
+    assert.deepEqual(Object.keys(movement).sort(), names.sort())
+    for (const pair of Object.values(movement)) {
+      assert(Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite))
+      const [lift, lag] = pair
+      assert(lift >= 0 && lift <= 0.25 && Math.abs(lag) <= 0.18 && Math.hypot(lift, lag) <= 0.29)
+    }
+    // The two envelopes share a damping rate and their targets are mutually
+    // exclusive. During transitions their combined amplitude stays bounded.
+    one(
+      'export class ActionPose{',
+      [
+        'const hairMotion:Record<string,[number,number]>=' + JSON.stringify(movement) + ';',
+        'export class ActionPose{',
+        ' private motionLift=0;',
+        ' private motionLag=0;',
+        ' private followMotion(action:string,dt:number){',
+        '  const target=hairMotion[action];',
+        '  const active=Array.isArray(target);',
+        '  if(!active&&!this.motionLift&&!this.motionLag)return;',
+        '  const u=1-Math.exp(-' + rate + '*dt);',
+        '  this.motionLift=MathUtils.lerp(this.motionLift,active?target[0]:0,u);',
+        '  this.motionLag=MathUtils.lerp(this.motionLag,active?target[1]:0,u);',
+        '  if(!active&&Math.abs(this.motionLift)+Math.abs(this.motionLag)<1e-6)this.motionLift=this.motionLag=0;',
+        ' }',
+      ].join('\n'),
+    )
+    one('  const t=m.age;', '  const t=m.age;\n  this.followMotion(action,dt);')
+    one(
+      '  if(!w)return;',
+      [
+        '  // Character has written a fresh inertia pose. Offset the existing joint once.',
+        '  const lift=this.motionLift+w*this.lockLift,lag=this.motionLag+w*this.lockLag;',
+        '  if(lift||lag)r.get("mane").rotateX(-lift).rotateZ(lag);',
+        '  if(!w)return;',
+      ].join('\n'),
+    )
+    return text
+  }
   const start = '  r.rotate("chest",w,lean,twist,-.096*twist);'
   one(
     start,

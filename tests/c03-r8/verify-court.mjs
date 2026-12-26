@@ -4,8 +4,9 @@ import assert from 'node:assert/strict'
 import { readFileSync as read } from 'node:fs'
 import { join } from 'node:path'
 import { sha } from '../../forge/c03-character-art-motion/glb.mjs'
-const [B, C, rB, rC] = process.argv.slice(2)
-assert(rC, 'node verify-court.mjs B_CAPTURE C_CAPTURE B_COMPARISON C_COMPARISON')
+const [B, C, rB, rC, label = 'C'] = process.argv.slice(2)
+assert(['C', 'D'].includes(label))
+assert(rC, 'node verify-court.mjs B_CAPTURE C_CAPTURE B_COMPARISON C_COMPARISON [C|D]')
 const load = (p) => JSON.parse(read(p))
 const b = load(rB),
   c = load(rC)
@@ -31,7 +32,7 @@ const runs = [B, C].map((dir, j) => {
   return { info, bin }
 })
 const { poses: actionSamples, ...web } = c.web
-assert.equal(actionSamples,155)
+assert.equal(actionSamples, 155)
 const [u, v] = runs
 for (const k of Object.keys(v.info)) {
   if (k !== 'files' && k !== 'poseHash') assert.deepEqual(u.info[k], v.info[k], k)
@@ -83,7 +84,7 @@ console.log(
       })),
       base: shape(c.base, c.skin.before),
       B: shape(b.candidate, b.skin.after),
-      C: shape(c.candidate, c.skin.after),
+      [label]: shape(c.candidate, c.skin.after),
     },
     null,
     2,

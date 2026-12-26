@@ -6,18 +6,23 @@ import { createServer } from 'vite'
 import { follow } from '../../forge/c03-r8/follow.mjs'
 import { entries, summary, plan } from '../../forge/c03-r8/prepare.mjs'
 import { sha } from '../../forge/c03-character-art-motion/glb.mjs'
-const [host, model, B, C] = process.argv.slice(2).map((p) => realpathSync(p))
-assert(C, 'node follow-guard.mjs HOST MODEL B C')
+const [host, model, B, C] = process.argv.slice(2, 6).map((p) => realpathSync(p))
+assert(C, 'node follow-guard.mjs HOST MODEL B JOB [follow|D]')
 const path = 'src/animation/actions.ts',
   root = join(C, 'source')
 const text = read(join(B, 'source', path), 'utf8')
 const original = entries(join(B, 'source'), true),
   job = entries(root, true)
 const record = JSON.parse(read(join(C, 'source.json')))
-const { overlay, report, model: baked } = plan(host, model, 'follow')
+const mode = process.argv[6] || 'follow'
+assert(['follow', 'D'].includes(mode))
+const approved = JSON.parse(
+  read(new URL('../../forge/c03-r8/' + (mode === 'D' ? 'follow-D.json' : 'follow.json'), import.meta.url)),
+)
+const { overlay, report, model: baked } = plan(host, model, mode)
 assert.deepEqual({ ...report, candidate: summary(job) }, record)
 const action = read(join(root, path), 'utf8')
-assert.equal(follow(text), action)
+assert.equal(follow(text, approved), action)
 assert.equal(overlay[path], action)
 assert.deepEqual(
   original.filter((f) => f.name !== path),
@@ -28,7 +33,6 @@ assert.deepEqual(read(join(C, 'web', 'liora.glb')), baked)
 const receipt = JSON.parse(read(join(C, 'web.receipt.json')))
 assert.equal(receipt.c03.sourceHash, record.candidate.sha256)
 assert.deepEqual(receipt.result, summary(entries(join(C, 'web'))))
-const approved = JSON.parse(read(new URL('../../forge/c03-r8/follow.json', import.meta.url)))
 const rejected = []
 const fail = (name, fn) => {
   assert.throws(fn, assert.AssertionError, name)
@@ -53,6 +57,20 @@ for (const [label, alter] of [
   const x = structuredClone(approved)
   alter(x)
   fail(label, () => follow(text, x))
+}
+if (mode === 'D') {
+  for (const [label, alter] of [
+    ['unknown action', (x) => (x.movement.swim = [0.1, 0.1])],
+    ['missing run', (x) => delete x.movement.run],
+    ['negative lift', (x) => (x.movement.jump[0] = -0.1)],
+    ['unbounded swing', (x) => (x.movement.charge = [0.24, 0.18])],
+    ['invalid phase profile', (x) => (x.movement.fall = [0, 0.1, 0.1])],
+    ['collision with slash', (x) => (x.movement.slash1 = [0.1, 0])],
+  ]) {
+    const bad = structuredClone(approved)
+    alter(bad)
+    fail(label, () => follow(text, bad))
+  }
 }
 // Exercise the actual generated TS method in isolation, not a second equation.
 // Module loading uses a separate Vite cache inside the disposable copy.
@@ -105,7 +123,43 @@ try {
     a.weight = 0
     tick('idle', 0)
     assert.deepEqual(readback(), [0, 0], 'sheathed')
-    results.push({ hz, count, maxRad: +maxRad.toFixed(6), maxChangeRad: +maxDelta.toFixed(6) })
+    let combined
+    if (mode === 'D') {
+      const q = new ActionPose()
+      let peak = 0,
+        transitions = 0
+      const inspect = () => [q.motionLift + q.weight * q.lockLift, q.motionLag + q.weight * q.lockLag]
+      for (const name of [
+        ...Object.keys(approved.movement),
+        'slash1',
+        'run',
+        'slash3',
+        'charge',
+        'slash4',
+        'riser',
+        'idle',
+      ]) {
+        for (let i = 0; i < hz * 0.7; i++) {
+          q.weight = name === 'idle' || name === 'run' ? 0 : 1
+          q.followMotion(name, dt)
+          q.followLocks(name, i * dt, dt)
+          const value = inspect()
+          peak = Math.max(peak, Math.hypot(...value))
+          assert(value[0] >= 0 && peak <= 0.29)
+          q.followMotion(name, 0)
+          q.followLocks(name, i * dt, 0)
+          assert.deepEqual(inspect(), value, 'pause changed movement')
+          transitions++
+        }
+        if (name === 'idle') assert.deepEqual(inspect(), [0, 0])
+        if (approved.movement[name]) {
+          const target = approved.movement[name]
+          assert(Math.hypot(...inspect().map((x, i) => x - target[i])) < 0.00001, 'target ' + name)
+        }
+      }
+      combined = { movementSamples: transitions, combinedPeakRad: +peak.toFixed(6), idleReset: true }
+    }
+    results.push({ hz, count, ...combined, maxRad: +maxRad.toFixed(6), maxChangeRad: +maxDelta.toFixed(6) })
   }
 } finally {
   await server.close()

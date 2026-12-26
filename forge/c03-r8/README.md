@@ -72,3 +72,51 @@ blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T20/deformation.py" 
 node "$T20/compare.mjs" "$PRIOR/base" "$OUT/court-C" "$OUT/skin-C.json" motion > "$OUT/court-C-summary.json"
 node "$T/verify-court.mjs" "$PRIOR/crest" "$OUT/court-C" "$PRIOR/crest-court.json" "$OUT/court-C-summary.json"
 ```
+
+## 第三阶段 · D 的四击和其他动作
+
+D 是从 B 单独生成的可选版，使用[第二版配方](follow-D.json)。在同一 mane 关节上把四式的曲线与跑动、转身、起跳、蓄力等 19 个动作的目标角度接续起来。两类目标按当前动作互斥，共用响应速率。每次更新从原始惯性姿态开始。动作方向、按键、伤害与所有身体骨骼仍由原逻辑驱动。恢复 B 可完全移除附加摆动。
+
+```sh
+node "$F/prepare.mjs" "$HOST" "$MODEL" "$OUT/D" D
+(cd "$OUT/D/source" && node node_modules/typescript/bin/tsc --noEmit)
+node "$DRIVER" build "$OUT/D/source" "$REC" "$OUT/D/original-web"
+node "$F/assemble.mjs" "$OUT/D" "$BASE"
+node "$T/follow-guard.mjs" "$HOST" "$MODEL" "$OUT/B" "$OUT/D" D
+node "$T/native.mjs" "$CTRL" "$OUT/D/source" "$OUT/D/web" "$REC" "$SEED" "$OUT/native-D"
+node "$T/verify-native.mjs" "$OUT/native-base" "$OUT/native-B" "$OUT/native-D" D
+OPENBLAS_NUM_THREADS=1 python3 "$T/joints.py" "$OUT/native-B" "$OUT/native-C" "$OUT/native-D"
+```
+
+### 表面相交和动作采样
+
+用 Blender 4.3.2 检查顶点和面，Python 3 加 NumPy 复核角度。以下执行顺序依赖已准备的原版、B、C 和 D。每次先用原文件清单校验两套几何，再减掉每帧各关节共有的世界平移，以免远离原点时损失精度。可选的 `--reuse` 加旧报告只接受脚本、Blender 版本、模型和当帧矩阵哈希匹配的记录。报告、合成输入和二进制数据均留在私有目录，仓库只保留校验器汇总后的计数与哈希。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
+  "$PRIOR/base" "$PRIOR/crest" "$OUT/raw-field.json" \
+  "$OUT/native-base" "$OUT/native-B" "$OUT/native-C" "$OUT/native-D"
+node "$T/verify-overlap.mjs" "$OUT/raw-field.json" \
+  "$OUT/native-base" "$OUT/native-B" "$OUT/native-C" "$OUT/native-D"
+```
+
+为每一版建立独立的 `$OUT/yard-$j` 演武场 B 源码拷贝，使用前文相同的原件和锁定依赖。保留 e74cadf7 的命令、角色、物理和断言。按每一次实际角色更新读取矩阵，120 Hz 时每步读两次。不能用这些频率推测设备帧率。
+
+```sh
+for j in B C D
+do
+  dir="$OUT/yard-$j"
+  cmp "$dir/public/liora.glb" "$OUT/$j/liora.glb"
+  cmp "$dir/src/animation/actions.ts" "$OUT/B/source/src/animation/actions.ts"
+  if test "$j" != B
+  then
+    cp "$OUT/$j/source/src/animation/actions.ts" "$dir/src/animation/actions.ts"
+  fi
+  node "$T/rates.mjs" "$dir" "$PRIOR/crest-cadence.json" "$OUT/rate-$j"
+done
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T/overlap.py" -- \
+  "$PRIOR/base" "$PRIOR/crest" "$OUT/raw-rates.json" \
+  "$OUT/rate-B" "$OUT/rate-C" "$OUT/rate-D"
+node "$T/verify-rates.mjs" "$OUT/raw-rates.json" "$OUT/rate-B" "$OUT/rate-C" "$OUT/rate-D"
+```

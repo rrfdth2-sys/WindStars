@@ -4,8 +4,9 @@ import assert from 'node:assert/strict'
 import { readFileSync as read } from 'node:fs'
 import { join } from 'node:path'
 import { sha } from '../../forge/c03-character-art-motion/glb.mjs'
-const [base, B, C] = process.argv.slice(2)
-assert(C, 'node verify-native.mjs BASE B C')
+const [base, B, C, label = 'C'] = process.argv.slice(2)
+assert(['C', 'D'].includes(label))
+assert(C, 'node verify-native.mjs BASE B JOB [C|D]')
 const hash = (v) => sha(JSON.stringify(v))
 const mm = (m) => +(m * 1000).toFixed(3)
 const take = (dir, name) => JSON.parse(read(join(dir, name)))
@@ -91,6 +92,9 @@ for (const run of [b, c]) {
 assert.deepEqual(b.report.characterSources, c.report.characterSources)
 const changed = new Set(),
   ticks = []
+const motion = JSON.parse(read(new URL('../../forge/c03-r8/follow-D.json', import.meta.url))).movement
+const resets = new Set(b.report.cases.map((v) => v.at))
+let active = -Infinity
 let maxOffset = 0,
   maxStep = 0,
   prior = [0, 0, 0]
@@ -102,10 +106,13 @@ for (let i = 0; i < b.frames.length; i++) {
   maxOffset = Math.max(maxOffset, Math.hypot(...lag))
   maxStep = Math.max(maxStep, Math.hypot(...lag.map((u, j) => u - prior[j])))
   prior = lag
+  if (resets.has(i)) active = -Infinity
+  if (/^slash[1-4]$/.test(rest.anim) || Object.hasOwn(motion, rest.anim)) active = i
   const at = i * 65 * 64
   if (b.skin.subarray(at, at + 65 * 64).equals(c.skin.subarray(at, at + 65 * 64))) continue
   ticks.push(i + 1)
-  assert(i >= b.report.cases[3].at + 36 && i < b.report.cases[4].at)
+  if (label === 'C') assert(i >= b.report.cases[3].at + 36 && i < b.report.cases[4].at)
+  else assert(i - active <= 34, 'unexpected extra motion at ' + (i + 1))
   for (let j = 0; j < 65; j++) {
     const start = at + j * 64
     if (!b.skin.subarray(start, start + 64).equals(c.skin.subarray(start, start + 64))) changed.add(j)
@@ -154,8 +161,8 @@ const metric = {
   ],
   base: a.safe,
   B: b.safe,
-  C: c.safe,
-  CvsB: {
+  [label]: c.safe,
+  [label + 'vsB']: {
     sameHandsAndBlade: true,
     differingJoints: [...changed].sort((x, y) => x - y),
     names: ['mane', 'tips'],
