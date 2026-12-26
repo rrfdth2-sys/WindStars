@@ -1,0 +1,1926 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "92edd6cbd43dd2aef6cb3e29d4be1064f8f3fcd923e17c990594fc1c3d552f7a",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "entry",
+  "tests": "68625393ad371929fafade36361d1ddfe5c7ebaee0645f4fbc890d66adc5db05",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "neutral / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "948f4c7da2aa6a2ef96adc1cf420720610a9199e5b6c7ebb7b642f352266eece",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "together / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d147aa1c2240e76a6a0af60f4a5dbfec13849af7553fb889531b8b31e10d0bf0",
+      "gait": "075d1495a942ba0266dfbe726883b7bd690b11f09907209ca139be6a1bee2f28",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "late start / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          7,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "70da7a57a6a2685c8600f79a1c1ac7c552c747521ddf5dd0ce8d775d6ffbcd8a",
+      "gait": "898526aa93bb45221d6334ddb92b83f01ba49569473192755a9b57f5327930ab",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "reverse / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "turn"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "6bd7e1382f475a12efc71bf08971b693a4cd93f9f476c87bc55792fd920e16ef",
+      "gait": "7e6e25927540a1dd80f040c25cb2036e43c38ea0d5fad9cac8df68105a4069fe",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "brake / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "brake"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d9981f11dda12624bc571309d88aea7017570990a7e0f62c4d74a8a7e142ce92",
+      "gait": "805d8dff18b4251a3a1e5dc666c33f13cc5bd9113561d51ed67ab9a1212e5e6b",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "strike lock / 60 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "slash1"
+        ],
+        [
+          28,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "slash1",
+          "slash1",
+          0.433333,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          27,
+          "slash1",
+          "slash1",
+          0.45,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.016667,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.033333,
+          1,
+          1,
+          0,
+          36
+        ]
+      ],
+      "masked": 20,
+      "firstCharge": 28,
+      "path": "1cca9f6d9a1561be7ea8e00729e37463bcc635f6a8d3618d159b673371d6bf34",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [
+        "slash1"
+      ],
+      "missingLight": 5
+    },
+    {
+      "name": "neutral / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "948f4c7da2aa6a2ef96adc1cf420720610a9199e5b6c7ebb7b642f352266eece",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "together / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d147aa1c2240e76a6a0af60f4a5dbfec13849af7553fb889531b8b31e10d0bf0",
+      "gait": "075d1495a942ba0266dfbe726883b7bd690b11f09907209ca139be6a1bee2f28",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "late start / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          7,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "70da7a57a6a2685c8600f79a1c1ac7c552c747521ddf5dd0ce8d775d6ffbcd8a",
+      "gait": "898526aa93bb45221d6334ddb92b83f01ba49569473192755a9b57f5327930ab",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "reverse / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "turn"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "6bd7e1382f475a12efc71bf08971b693a4cd93f9f476c87bc55792fd920e16ef",
+      "gait": "7e6e25927540a1dd80f040c25cb2036e43c38ea0d5fad9cac8df68105a4069fe",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "brake / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "brake"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d9981f11dda12624bc571309d88aea7017570990a7e0f62c4d74a8a7e142ce92",
+      "gait": "805d8dff18b4251a3a1e5dc666c33f13cc5bd9113561d51ed67ab9a1212e5e6b",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "strike lock / 30 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "slash1"
+        ],
+        [
+          28,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "slash1",
+          "slash1",
+          0.433333,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.033333,
+          1,
+          1,
+          0,
+          36
+        ]
+      ],
+      "masked": 20,
+      "firstCharge": 28,
+      "path": "1cca9f6d9a1561be7ea8e00729e37463bcc635f6a8d3618d159b673371d6bf34",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [
+        "slash1"
+      ],
+      "missingLight": 3
+    },
+    {
+      "name": "neutral / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "948f4c7da2aa6a2ef96adc1cf420720610a9199e5b6c7ebb7b642f352266eece",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "together / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d147aa1c2240e76a6a0af60f4a5dbfec13849af7553fb889531b8b31e10d0bf0",
+      "gait": "075d1495a942ba0266dfbe726883b7bd690b11f09907209ca139be6a1bee2f28",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "late start / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          7,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "70da7a57a6a2685c8600f79a1c1ac7c552c747521ddf5dd0ce8d775d6ffbcd8a",
+      "gait": "898526aa93bb45221d6334ddb92b83f01ba49569473192755a9b57f5327930ab",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "reverse / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "turn"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "6bd7e1382f475a12efc71bf08971b693a4cd93f9f476c87bc55792fd920e16ef",
+      "gait": "7e6e25927540a1dd80f040c25cb2036e43c38ea0d5fad9cac8df68105a4069fe",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "brake / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "brake"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          26,
+          "charge",
+          "charge",
+          0.3,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          27,
+          "charge",
+          "charge",
+          0.316667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0.333333,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.35,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d9981f11dda12624bc571309d88aea7017570990a7e0f62c4d74a8a7e142ce92",
+      "gait": "805d8dff18b4251a3a1e5dc666c33f13cc5bd9113561d51ed67ab9a1212e5e6b",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "strike lock / 120 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "slash1"
+        ],
+        [
+          28,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          26,
+          "slash1",
+          "slash1",
+          0.433333,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          26,
+          "slash1",
+          "slash1",
+          0.433333,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          27,
+          "slash1",
+          "slash1",
+          0.45,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          27,
+          "slash1",
+          "slash1",
+          0.45,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          28,
+          "charge",
+          "charge",
+          0,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.016667,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          29,
+          "charge",
+          "charge",
+          0.016667,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.033333,
+          1,
+          1,
+          0,
+          36
+        ],
+        [
+          30,
+          "charge",
+          "charge",
+          0.033333,
+          1,
+          1,
+          0,
+          36
+        ]
+      ],
+      "masked": 20,
+      "firstCharge": 28,
+      "path": "1cca9f6d9a1561be7ea8e00729e37463bcc635f6a8d3618d159b673371d6bf34",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [
+        "slash1"
+      ],
+      "missingLight": 10
+    },
+    {
+      "name": "neutral / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "948f4c7da2aa6a2ef96adc1cf420720610a9199e5b6c7ebb7b642f352266eece",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "together / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d147aa1c2240e76a6a0af60f4a5dbfec13849af7553fb889531b8b31e10d0bf0",
+      "gait": "075d1495a942ba0266dfbe726883b7bd690b11f09907209ca139be6a1bee2f28",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "late start / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "idle"
+        ],
+        [
+          7,
+          "start"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "70da7a57a6a2685c8600f79a1c1ac7c552c747521ddf5dd0ce8d775d6ffbcd8a",
+      "gait": "898526aa93bb45221d6334ddb92b83f01ba49569473192755a9b57f5327930ab",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "reverse / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "turn"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "walk"
+        ],
+        [
+          43,
+          "brake"
+        ],
+        [
+          57,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "6bd7e1382f475a12efc71bf08971b693a4cd93f9f476c87bc55792fd920e16ef",
+      "gait": "7e6e25927540a1dd80f040c25cb2036e43c38ea0d5fad9cac8df68105a4069fe",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "brake / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "walk"
+        ],
+        [
+          7,
+          "brake"
+        ],
+        [
+          8,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.366667,
+          1,
+          1,
+          1,
+          12
+        ]
+      ],
+      "firstCharge": 8,
+      "path": "d9981f11dda12624bc571309d88aea7017570990a7e0f62c4d74a8a7e142ce92",
+      "gait": "805d8dff18b4251a3a1e5dc666c33f13cc5bd9113561d51ed67ab9a1212e5e6b",
+      "hits": [],
+      "missingLight": 0
+    },
+    {
+      "name": "strike lock / 10 Hz",
+      "ok": true,
+      "edges": [
+        [
+          1,
+          "slash1"
+        ],
+        [
+          28,
+          "charge"
+        ],
+        [
+          31,
+          "idle"
+        ]
+      ],
+      "framesAtTier": [
+        [
+          30,
+          "charge",
+          "charge",
+          0.033333,
+          1,
+          1,
+          0,
+          36
+        ]
+      ],
+      "masked": 20,
+      "firstCharge": 28,
+      "path": "1cca9f6d9a1561be7ea8e00729e37463bcc635f6a8d3618d159b673371d6bf34",
+      "gait": "063c70a2eabd78b7ad13f1e4d66e3c18480d2b6c337c1fe9398a63e07f02a2e0",
+      "hits": [
+        "slash1"
+      ],
+      "missingLight": 1
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 24,
+  "total": 24
+}

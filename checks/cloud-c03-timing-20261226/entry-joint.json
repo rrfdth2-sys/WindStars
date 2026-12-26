@@ -1,0 +1,2484 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "a90ad820a590325d15fb53d31aef21cc117233dd15146401ebfc77cfc91a3f70",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "entry",
+  "tests": "110aef364e7558705a63e9bd01f6f1df1887d8db2f4efabdfcc446ed7e1bbb56",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "slash / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 32,
+        "matrixProducts": 96,
+        "worldRefresh": 108
+      },
+      "result": {
+        "name": "slash",
+        "hz": 10,
+        "ticks": 192,
+        "frames": 32,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 2,
+          "slash2": 2,
+          "slash3": 2,
+          "slash4": 2
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 32,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "5dd1882bea025190e0fae15f446ec28109af433ecf8b927f8912866649f69a4c"
+      }
+    },
+    {
+      "name": "charge / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 40,
+        "matrixProducts": 160,
+        "worldRefresh": 180
+      },
+      "result": {
+        "name": "charge",
+        "hz": 10,
+        "ticks": 240,
+        "frames": 40,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 2
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 40,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "3c82f22b61dc1a9fb2c1800a7a17b8bc61371a1d05fc86a069f230d01b59d48b"
+      }
+    },
+    {
+      "name": "cancel / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 35,
+        "matrixProducts": 96,
+        "worldRefresh": 108
+      },
+      "result": {
+        "name": "cancel",
+        "hz": 10,
+        "ticks": 210,
+        "frames": 35,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 2
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 35,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "0efabae97e653afc913ba18d4d586e7e9809d4ff518b99e0ebfa10268e8a8ab3"
+      }
+    },
+    {
+      "name": "aerial / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 43,
+        "matrixProducts": 96,
+        "worldRefresh": 108
+      },
+      "result": {
+        "name": "aerial",
+        "hz": 10,
+        "ticks": 258,
+        "frames": 43,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 2,
+          "chase": 1,
+          "returnCut": 2,
+          "wheelCut": 1,
+          "plunge": 1
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 31,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "60f3232402df906e29714bca08f0ef5b08fdd550764471b506080f14d89575a3"
+      }
+    },
+    {
+      "name": "dive / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 28,
+        "matrixProducts": 16,
+        "worldRefresh": 18
+      },
+      "result": {
+        "name": "dive",
+        "hz": 10,
+        "ticks": 168,
+        "frames": 28,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "jump",
+          "air",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plunge": 1
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 17,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "7a5c1052fdc629c733845db400165395f11737927962d73b13186c430043d093"
+      }
+    },
+    {
+      "name": "drive / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 27,
+        "matrixProducts": 40,
+        "worldRefresh": 45
+      },
+      "result": {
+        "name": "drive",
+        "hz": 10,
+        "ticks": 162,
+        "frames": 27,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 2,
+          "thrust": 1
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 27,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "04e65e9ed7d3c5a5b2948a5759edf5f44866e04acf71aea999bfbf53479419ae"
+      }
+    },
+    {
+      "name": "ground / 10 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 50,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": 10,
+        "ticks": 300,
+        "frames": 50,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 50,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "slash / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 64,
+        "matrixProducts": 192,
+        "worldRefresh": 216
+      },
+      "result": {
+        "name": "slash",
+        "hz": 20,
+        "ticks": 192,
+        "frames": 64,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 5,
+          "slash2": 6,
+          "slash3": 6,
+          "slash4": 6
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 64,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "aee2b10ea838c1395313c967037725bce304b4692700095035eecde9684c9512"
+      }
+    },
+    {
+      "name": "charge / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 79,
+        "matrixProducts": 328,
+        "worldRefresh": 369
+      },
+      "result": {
+        "name": "charge",
+        "hz": 20,
+        "ticks": 237,
+        "frames": 79,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 7
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 79,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "6b7241a54a00697b699da24142d6b65fbce85cd9f3970ff0a4ecbd5603bdabde"
+      }
+    },
+    {
+      "name": "cancel / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 69,
+        "matrixProducts": 192,
+        "worldRefresh": 216
+      },
+      "result": {
+        "name": "cancel",
+        "hz": 20,
+        "ticks": 207,
+        "frames": 69,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 6
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 69,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "b11d09d63819bdd4dc5f3692e2666d2bdd7cf54d7c3457affa45174428a913b8"
+      }
+    },
+    {
+      "name": "aerial / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 86,
+        "matrixProducts": 184,
+        "worldRefresh": 207
+      },
+      "result": {
+        "name": "aerial",
+        "hz": 20,
+        "ticks": 258,
+        "frames": 86,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 4,
+          "chase": 4,
+          "returnCut": 4,
+          "wheelCut": 3,
+          "plungePrep": 1,
+          "plunge": 2
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 61,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "d90822365c2b454d770b765a8e6289001c171f04d3b86805e96ab329576ac308"
+      }
+    },
+    {
+      "name": "dive / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 56,
+        "matrixProducts": 24,
+        "worldRefresh": 27
+      },
+      "result": {
+        "name": "dive",
+        "hz": 20,
+        "ticks": 168,
+        "frames": 56,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plungePrep": 1,
+          "plunge": 1
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 34,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "47b834d6fe4fa4fe72fa3254fadfe465821647327df6e84e82da7a90a1b915c9"
+      }
+    },
+    {
+      "name": "drive / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 53,
+        "matrixProducts": 72,
+        "worldRefresh": 81
+      },
+      "result": {
+        "name": "drive",
+        "hz": 20,
+        "ticks": 159,
+        "frames": 53,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 4,
+          "thrust": 4
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 53,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "714df329ff011c3cd7774a70ff39828f947cd6244c1fa6a3624298ef0a703ac5"
+      }
+    },
+    {
+      "name": "ground / 20 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 100,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": 20,
+        "ticks": 300,
+        "frames": 100,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          0
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 100,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "slash / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 96,
+        "matrixProducts": 304,
+        "worldRefresh": 342
+      },
+      "result": {
+        "name": "slash",
+        "hz": 30,
+        "ticks": 192,
+        "frames": 96,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 9,
+          "slash2": 9,
+          "slash3": 10,
+          "slash4": 11
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 96,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "2d0c37a4c9ae92a8baae3036968c7d29859ff8716dace86f8aa778c694af165e"
+      }
+    },
+    {
+      "name": "charge / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 118,
+        "matrixProducts": 480,
+        "worldRefresh": 540
+      },
+      "result": {
+        "name": "charge",
+        "hz": 30,
+        "ticks": 236,
+        "frames": 118,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 11
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 118,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "0c16edb96d6d54717ad80576845b2a111ee5a7988099aef34c302c148bda2640"
+      }
+    },
+    {
+      "name": "cancel / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 103,
+        "matrixProducts": 288,
+        "worldRefresh": 324
+      },
+      "result": {
+        "name": "cancel",
+        "hz": 30,
+        "ticks": 206,
+        "frames": 103,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 11
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 103,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "d0b6aa3f2e60a18a544aedd3d1201b9b735bf9ca9fab1609925325f2854ba294"
+      }
+    },
+    {
+      "name": "aerial / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 129,
+        "matrixProducts": 280,
+        "worldRefresh": 315
+      },
+      "result": {
+        "name": "aerial",
+        "hz": 30,
+        "ticks": 258,
+        "frames": 129,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 7,
+          "chase": 6,
+          "returnCut": 7,
+          "wheelCut": 6,
+          "plungePrep": 1,
+          "plunge": 3
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 92,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "c12680690eeb27c9727be7ac2e78a015b7e3105dc183e21881c783d301b0534f"
+      }
+    },
+    {
+      "name": "dive / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 84,
+        "matrixProducts": 32,
+        "worldRefresh": 36
+      },
+      "result": {
+        "name": "dive",
+        "hz": 30,
+        "ticks": 168,
+        "frames": 84,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plungePrep": 1,
+          "plunge": 2
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 52,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "f3f8b98b01ad1cf403abac37503b77345483166d7082c74da6e7fc29d9b83ce8"
+      }
+    },
+    {
+      "name": "drive / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 79,
+        "matrixProducts": 104,
+        "worldRefresh": 117
+      },
+      "result": {
+        "name": "drive",
+        "hz": 30,
+        "ticks": 158,
+        "frames": 79,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 7,
+          "thrust": 7
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 79,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "a8d24edaf5b06719e531f2d0e734696515bf57965b3c786d748a0d5605240727"
+      }
+    },
+    {
+      "name": "ground / 30 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 151,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": 30,
+        "ticks": 301,
+        "frames": 151,
+        "paused": false,
+        "noFixedStep": 0,
+        "maxFixed": 3,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 151,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "slash / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 193,
+        "matrixProducts": 616,
+        "worldRefresh": 693
+      },
+      "result": {
+        "name": "slash",
+        "hz": 60,
+        "ticks": 192,
+        "frames": 193,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 18,
+          "slash2": 21,
+          "slash3": 20,
+          "slash4": 25
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 193,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "821685e2bd89212a0db4ca4b5e8c640a89cf55939a3ee9160f70013ad1c02694"
+      }
+    },
+    {
+      "name": "charge / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 236,
+        "matrixProducts": 984,
+        "worldRefresh": 1107
+      },
+      "result": {
+        "name": "charge",
+        "hz": 60,
+        "ticks": 235,
+        "frames": 236,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 27
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 236,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "d19cf7714c9c4b2b6bafadce6d7ef5235fafddbd53564397e40ab611eeff8d16"
+      }
+    },
+    {
+      "name": "cancel / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 207,
+        "matrixProducts": 592,
+        "worldRefresh": 666
+      },
+      "result": {
+        "name": "cancel",
+        "hz": 60,
+        "ticks": 206,
+        "frames": 207,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 23
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 207,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "e37921d245404b738a686907b6093bc93023a11711b1ff8c04c9de0ee602bfc1"
+      }
+    },
+    {
+      "name": "aerial / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 259,
+        "matrixProducts": 568,
+        "worldRefresh": 639
+      },
+      "result": {
+        "name": "aerial",
+        "hz": 60,
+        "ticks": 258,
+        "frames": 259,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 15,
+          "chase": 14,
+          "returnCut": 14,
+          "wheelCut": 13,
+          "plungePrep": 4,
+          "plunge": 6
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 187,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "ce48da82265335acd826a1696c080d944fa2a6266798fae416cbbf7afab779b8"
+      }
+    },
+    {
+      "name": "dive / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 169,
+        "matrixProducts": 72,
+        "worldRefresh": 81
+      },
+      "result": {
+        "name": "dive",
+        "hz": 60,
+        "ticks": 168,
+        "frames": 169,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plungePrep": 4,
+          "plunge": 4
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 105,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "caf1cde4c8c1edbf6eda7acf689b503e87fda9f65ed93e72f8101d315a6b1ed9"
+      }
+    },
+    {
+      "name": "drive / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 159,
+        "matrixProducts": 208,
+        "worldRefresh": 234
+      },
+      "result": {
+        "name": "drive",
+        "hz": 60,
+        "ticks": 158,
+        "frames": 159,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 14,
+          "thrust": 18
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 159,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "daad679e5d5881219b8354cd9a3d307810acf9574a6a5010a8265bb0ffbf5642"
+      }
+    },
+    {
+      "name": "ground / 60 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 300,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": 60,
+        "ticks": 300,
+        "frames": 300,
+        "paused": false,
+        "noFixedStep": 4,
+        "maxFixed": 2,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 300,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "slash / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 384,
+        "matrixProducts": 1216,
+        "worldRefresh": 1368
+      },
+      "result": {
+        "name": "slash",
+        "hz": 120,
+        "ticks": 192,
+        "frames": 384,
+        "paused": false,
+        "noFixedStep": 192,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 37,
+          "slash2": 40,
+          "slash3": 42,
+          "slash4": 53
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 384,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "cc1f06e6f307762d677762f1a8a9cd06b8e46b784effa1c36f6f505bdd5e910f"
+      }
+    },
+    {
+      "name": "charge / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 470,
+        "matrixProducts": 1944,
+        "worldRefresh": 2187
+      },
+      "result": {
+        "name": "charge",
+        "hz": 120,
+        "ticks": 235,
+        "frames": 470,
+        "paused": false,
+        "noFixedStep": 235,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 54
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 470,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "100da0a2b3baaa6e97b4359a9e48975747451d13517812c1cb194cb453f70efb"
+      }
+    },
+    {
+      "name": "cancel / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 412,
+        "matrixProducts": 1168,
+        "worldRefresh": 1314
+      },
+      "result": {
+        "name": "cancel",
+        "hz": 120,
+        "ticks": 206,
+        "frames": 412,
+        "paused": false,
+        "noFixedStep": 206,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 47
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 412,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "6136cf1ed692990f0213dabfa3c431a13acea5f87c48be94190dfa50e9d14d18"
+      }
+    },
+    {
+      "name": "aerial / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 516,
+        "matrixProducts": 1120,
+        "worldRefresh": 1260
+      },
+      "result": {
+        "name": "aerial",
+        "hz": 120,
+        "ticks": 258,
+        "frames": 516,
+        "paused": false,
+        "noFixedStep": 258,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 30,
+          "chase": 29,
+          "returnCut": 28,
+          "wheelCut": 27,
+          "plungePrep": 9,
+          "plunge": 12
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 369,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "afd1c4260ba2d1788b0c60bd13ff437abfd556bc8d8e9076b465061d6d053cb8"
+      }
+    },
+    {
+      "name": "dive / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 336,
+        "matrixProducts": 144,
+        "worldRefresh": 162
+      },
+      "result": {
+        "name": "dive",
+        "hz": 120,
+        "ticks": 168,
+        "frames": 336,
+        "paused": false,
+        "noFixedStep": 168,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plungePrep": 9,
+          "plunge": 8
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 208,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "d3ca285845917c4ac5b2c604d4f2674624a0fb0dc5d4592596680ac3226eff80"
+      }
+    },
+    {
+      "name": "drive / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 316,
+        "matrixProducts": 416,
+        "worldRefresh": 468
+      },
+      "result": {
+        "name": "drive",
+        "hz": 120,
+        "ticks": 158,
+        "frames": 316,
+        "paused": false,
+        "noFixedStep": 158,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 32,
+          "thrust": 36
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 316,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "29425075b2fb71e6b9eaf8acd242bf405f67c5d5caaa56d044083b042357fe31"
+      }
+    },
+    {
+      "name": "ground / 120 Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 601,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": 120,
+        "ticks": 300,
+        "frames": 601,
+        "paused": false,
+        "noFixedStep": 301,
+        "maxFixed": 1,
+        "alpha": [
+          0,
+          1
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 601,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "slash / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 106,
+        "matrixProducts": 328,
+        "worldRefresh": 369
+      },
+      "result": {
+        "name": "slash",
+        "hz": "mixed",
+        "ticks": 194,
+        "frames": 106,
+        "paused": false,
+        "noFixedStep": 14,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 10,
+          "slash2": 10,
+          "slash3": 10,
+          "slash4": 10
+        },
+        "impacts": [
+          "slash1",
+          "slash2",
+          "slash3",
+          "slash4"
+        ],
+        "supports": 106,
+        "path": "4f475518d76f434e0d4ebb420548c85cbd5f320737fd3b68b465a2b1ea6053f5",
+        "ribbonDigest": "5f0a32373c06ed1cdcb6ee6e0a8a19317761a2414d97ef25c99cf89b2bfad162"
+      }
+    },
+    {
+      "name": "charge / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 130,
+        "matrixProducts": 544,
+        "worldRefresh": 612
+      },
+      "result": {
+        "name": "charge",
+        "hz": "mixed",
+        "ticks": 235,
+        "frames": 130,
+        "paused": false,
+        "noFixedStep": 19,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "heavy",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "light": [
+          12,
+          24,
+          36
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "heavy": 17
+        },
+        "impacts": [
+          "heavy"
+        ],
+        "supports": 130,
+        "path": "5ce2822cf0fa0f1b1b6ed8d9d1de7e0dd74f8defd11219339a4b720e363a01f1",
+        "ribbonDigest": "fe7b084bbba37bcfd928e061d86e4fe3ac944d407d1295b38b35157702796d9e"
+      }
+    },
+    {
+      "name": "cancel / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 115,
+        "matrixProducts": 320,
+        "worldRefresh": 360
+      },
+      "result": {
+        "name": "cancel",
+        "hz": "mixed",
+        "ticks": 211,
+        "frames": 115,
+        "paused": false,
+        "noFixedStep": 16,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "charge",
+          "idle",
+          "slash1",
+          "idle"
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "light": [
+          12,
+          24
+        ],
+        "lightMismatch": [],
+        "ribbons": {
+          "slash1": 10
+        },
+        "impacts": [
+          "slash1"
+        ],
+        "supports": 115,
+        "path": "63b9368d250544e8788d99b169e1acc90a9eecb60166b0c6ba008664a0005061",
+        "ribbonDigest": "83bbe6c486e6eb0244fafc0a71b502b0e10c4650319487fbacc13d38d35cc51a"
+      }
+    },
+    {
+      "name": "aerial / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 142,
+        "matrixProducts": 304,
+        "worldRefresh": 342
+      },
+      "result": {
+        "name": "aerial",
+        "hz": "mixed",
+        "ticks": 260,
+        "frames": 142,
+        "paused": false,
+        "noFixedStep": 19,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "riser": 8,
+          "chase": 7,
+          "returnCut": 6,
+          "wheelCut": 6,
+          "plungePrep": 3,
+          "plunge": 3
+        },
+        "impacts": [
+          "riser",
+          "chase",
+          "returnCut",
+          "wheelCut",
+          "plungeLand"
+        ],
+        "supports": 100,
+        "path": "d652b2c21b74c4fffe86c1b6ff31ffb23d2d767cbf8c8c59da31bd372a2467c6",
+        "ribbonDigest": "c0a19269cdcc18366ead10f65cd99ce64e655b43d1359ec66cfaa2e392abd6e7"
+      }
+    },
+    {
+      "name": "dive / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 94,
+        "matrixProducts": 40,
+        "worldRefresh": 45
+      },
+      "result": {
+        "name": "dive",
+        "hz": "mixed",
+        "ticks": 169,
+        "frames": 94,
+        "paused": false,
+        "noFixedStep": 13,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "jump",
+          "air",
+          "fall",
+          "plungePrep",
+          "plunge",
+          "plungeLand",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "plunge": 4
+        },
+        "impacts": [
+          "plungeLand"
+        ],
+        "supports": 60,
+        "path": "33e0ff1f7b66440e663d37f31d436b927311f47119eadf2e005e821a0d63493d",
+        "ribbonDigest": "e9d50914de791661b56154889338a506fd1378908cd13480e80bd6018c18191f"
+      }
+    },
+    {
+      "name": "drive / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 88,
+        "matrixProducts": 120,
+        "worldRefresh": 135
+      },
+      "result": {
+        "name": "drive",
+        "hz": "mixed",
+        "ticks": 162,
+        "frames": 88,
+        "paused": false,
+        "noFixedStep": 12,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "lunge",
+          "thrust",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {
+          "lunge": 8,
+          "thrust": 7
+        },
+        "impacts": [
+          "lunge",
+          "thrust"
+        ],
+        "supports": 88,
+        "path": "a5380e87dcc30b58328b51fa6d4c01fb4a9cc7a6138ef067e3c28a7874971752",
+        "ribbonDigest": "4ef8c096a2065d4e7f6debeb4a9fb2a73546997a3267e8a9b2ec52f4acb92019"
+      }
+    },
+    {
+      "name": "ground / mixed Hz entry",
+      "ok": true,
+      "trailWork": {
+        "calls": 166,
+        "matrixProducts": 0,
+        "worldRefresh": 0
+      },
+      "result": {
+        "name": "ground",
+        "hz": "mixed",
+        "ticks": 301,
+        "frames": 166,
+        "paused": false,
+        "noFixedStep": 21,
+        "maxFixed": 6,
+        "alpha": [
+          0,
+          0.98
+        ],
+        "states": [
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "poses": [
+          "idle",
+          "walk",
+          "start",
+          "walk",
+          "run",
+          "turn",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "stages": [
+          0
+        ],
+        "light": [],
+        "lightMismatch": [],
+        "ribbons": {},
+        "impacts": [],
+        "supports": 166,
+        "path": "86c08f9a862a8aa92a2b57f54509abf67d75d6fdcba65b064a940f1c49163912",
+        "ribbonDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "charge tier / physics tick 25",
+      "ok": true,
+      "result": {
+        "steps": 25,
+        "expected": 0,
+        "actual": 0,
+        "meter": 0,
+        "ready": false,
+        "particles": 12
+      }
+    },
+    {
+      "name": "charge tier / physics tick 26",
+      "ok": true,
+      "result": {
+        "steps": 26,
+        "expected": 1,
+        "actual": 1,
+        "meter": 1,
+        "ready": true,
+        "particles": 12
+      }
+    },
+    {
+      "name": "charge tier / physics tick 59",
+      "ok": true,
+      "result": {
+        "steps": 59,
+        "expected": 1,
+        "actual": 1,
+        "meter": 1,
+        "ready": true,
+        "particles": 12
+      }
+    },
+    {
+      "name": "charge tier / physics tick 60",
+      "ok": true,
+      "result": {
+        "steps": 60,
+        "expected": 2,
+        "actual": 2,
+        "meter": 2,
+        "ready": true,
+        "particles": 24
+      }
+    },
+    {
+      "name": "charge tier / physics tick 98",
+      "ok": true,
+      "result": {
+        "steps": 98,
+        "expected": 2,
+        "actual": 2,
+        "meter": 2,
+        "ready": true,
+        "particles": 24
+      }
+    },
+    {
+      "name": "charge tier / physics tick 99",
+      "ok": true,
+      "result": {
+        "steps": 99,
+        "expected": 3,
+        "actual": 3,
+        "meter": 3,
+        "ready": true,
+        "particles": 36
+      }
+    },
+    {
+      "name": "cancel between two fixed steps",
+      "ok": true,
+      "result": {
+        "steps": 0,
+        "ready": false,
+        "stage": 0,
+        "glowing": false,
+        "hold": -1,
+        "queued": 0
+      }
+    },
+    {
+      "name": "valid queued release between steps / 1",
+      "ok": true,
+      "result": {
+        "queuedTier": 1,
+        "resolvedOnce": true
+      }
+    },
+    {
+      "name": "valid queued release between steps / 2",
+      "ok": true,
+      "result": {
+        "queuedTier": 2,
+        "resolvedOnce": true
+      }
+    },
+    {
+      "name": "valid queued release between steps / 3",
+      "ok": true,
+      "result": {
+        "queuedTier": 3,
+        "resolvedOnce": true
+      }
+    },
+    {
+      "name": "paused after control release / no stale light",
+      "ok": true
+    },
+    {
+      "name": "pause and resume / no accumulated burst",
+      "ok": true,
+      "result": {
+        "frozen": true,
+        "stepsAfterResume": 1
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 54,
+  "total": 54
+}

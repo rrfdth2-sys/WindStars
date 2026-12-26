@@ -1,0 +1,38 @@
+--- a/tests/c03-timing/world.mjs
++++ b/tests/c03-timing/world.mjs
+@@ -82,8 +82,15 @@
+       r.final={anim:g.anim,hp:g.health,empty:!g.queue.length && g.hold<0,grounded:phys.grounded};
+       assert(r.final.empty && r.final.grounded && !g.air && g.anim==='idle' && !g.motion.spiral.active);
+       if (r.hits) {
+-        assert.deepEqual(r.hits.map(v=>v.action),attacks);
+-        assert.deepEqual(r.hits.slice(0,4).map(v=>v.step),[13,29,45,67]);
++        if (r.practice) {
++          assert.deepEqual(r.hits.map(v=>v.action),attacks);
++          assert.deepEqual(r.hits.slice(0,4).map(v=>v.step),[13,29,45,67]);
++        } else {
++          assert.deepEqual(r.hits.map(v=>v.action),['riser','chase','plungeLand']);
++          assert.deepEqual(r.hits.slice(0,2).map(v=>v.step),[13,29]);
++          assert.deepEqual(r.hits.map(v=>v.lost),[34,54,45]);
++          assert(r.final.hp===100 && r.startHp===95 && r.endHp<=0);
++        }
+         assert(r.hits.every(v=>v.lost===(v.blockers.length?0:v.damage)));
+         if (r.practice) assert.deepEqual(r.hits.map(v=>v.lost),gaps,'original five-hit expectation');
+         else assert(r.lost>0 && !r.practice);
+@@ -117,11 +124,16 @@
+     };
+     try {
+       io.tap('E'); advance(16,r);
+-      for(let i=0;i<3;i++){io.tap('Q');advance(17,r);}
++      if (enemy) {
++        // At step 33 release attack instead of the second and third Q.
++        io.tap('Q');advance(17,r);
++        io.tap('attack');advance(34,r);
++      } else for(let i=0;i<3;i++){io.tap('Q');advance(17,r);}
+       advance(85,r);
+     } finally {
+       g.impact=original;
+       if(!enemy)assert.equal(g.foes.pop(),foe);
++      if (enemy) r.endHp=foe.hp;
+       r.lost=r.startHp-foe.hp;
+       assert.equal(r.lost,hits.reduce((n,v)=>n+v.lost,0));
+     }

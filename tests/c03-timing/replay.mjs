@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 const [mode, root, rec, seed] = process.argv.slice(2);
-assert(['walk', 'windows', 'world', 'onset'].includes(mode) && root && rec, 'usage: replay.mjs walk|windows|world|onset SOURCE REC [SEED]');
+assert(['walk', 'windows', 'world', 'onset', 'tails'].includes(mode) && root && rec, 'usage: replay.mjs walk|windows|world|onset|tails SOURCE REC [SEED]');
 const web = resolve(rec, 'c03-composite-r8-on');
 const dir = mkdtempSync(join(tmpdir(), 'c03-timing-'));
 const previous = path => readFileSync(new URL('../c03-world-motion/' + path, import.meta.url));

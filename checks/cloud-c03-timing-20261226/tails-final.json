@@ -1,0 +1,798 @@
+{
+  "scope": "Native fixed-step replay. Simulated DOM, pad and bench. Original R20 character, Rapier, combat and rail callbacks. No browser, GPU or device.",
+  "profile": "integrated source",
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "controls": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+  "linkedFiles": 78,
+  "otherSources": "8b5419196ee22de104a5a44f3c6606ff64b45473df22d356adf70dbdb2ca5a80",
+  "tests": "5eac11b135888e0d552a4d5df15f178d171df7ccc4b7a4b74f3c01a5f2b27609",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "node": "24.24.0",
+  "cases": [
+    {
+      "name": "fourth exit / 0 warm-up / age 20",
+      "ok": true,
+      "accepted": false,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 0 warm-up / age 21",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 0 warm-up / age 22",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 90 warm-up / age 20",
+      "ok": true,
+      "accepted": false,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 90 warm-up / age 21",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 90 warm-up / age 22",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 180 warm-up / age 20",
+      "ok": true,
+      "accepted": false,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 180 warm-up / age 21",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "fourth exit / 180 warm-up / age 22",
+      "ok": true,
+      "accepted": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ],
+        [
+          119,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / clean",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          93,
+          "heavy",
+          57
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / switch",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / seat",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "latched heavy on third cut / blur",
+      "ok": true,
+      "edge": {
+        "age": 13,
+        "level": 1,
+        "code": "heavy"
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 15,
+  "total": 15
+}

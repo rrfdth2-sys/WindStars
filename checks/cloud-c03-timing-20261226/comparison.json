@@ -1,0 +1,471 @@
+{
+  "state": "HOLD",
+  "scope": "C03 fixed-step input and charge presentation. No map, AI, Android, signing or AR2.",
+  "base": "3ad40a218a1bf1841aa4b461dd1887a3fc82de2e",
+  "testsAt": "c95f4db57a33a660eac8f6a5e1847458aaa199aa",
+  "anchor": "a8fc8ec213681ccb7744b88583fb909a6eb221a46f2219691141043785835332",
+  "changes": [
+    "src/animation/motion.ts",
+    "src/game.ts"
+  ],
+  "air": {
+    "baselineSteps": 2700,
+    "baseline": [
+      10,
+      12
+    ],
+    "pairedWorldSteps": 1880,
+    "spawn": [
+      196,
+      241,
+      241,
+      99
+    ],
+    "starCourt": [
+      241,
+      241,
+      241,
+      241
+    ],
+    "matchedAllEight": true,
+    "missed": [
+      [
+        0,
+        "plungeLand",
+        [
+          "height"
+        ]
+      ],
+      [
+        -90,
+        "riser",
+        [
+          "occlusion"
+        ]
+      ],
+      [
+        -90,
+        "returnCut",
+        [
+          "height"
+        ]
+      ],
+      [
+        -90,
+        "wheelCut",
+        [
+          "facing",
+          "height"
+        ]
+      ]
+    ],
+    "obstruction": {
+      "length": 1.436895,
+      "room": 0.316148,
+      "shape": "Cuboid",
+      "inTerrainChunks": false,
+      "fixed": true,
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    "plungeDy": 4.77916,
+    "targetFloor": 5.741419
+  },
+  "live": {
+    "start": 95,
+    "firstTwoIdentical": true,
+    "long": {
+      "hits": [
+        [
+          13,
+          34
+        ],
+        [
+          29,
+          54
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          67,
+          0
+        ]
+      ],
+      "heroHP": 82,
+      "enemyHP": 7
+    },
+    "early": {
+      "hits": [
+        [
+          13,
+          34
+        ],
+        [
+          29,
+          54
+        ],
+        [
+          51,
+          45
+        ]
+      ],
+      "heroHP": 100,
+      "enemyHP": -38
+    }
+  },
+  "shortWalk": {
+    "at38M": 0.3918,
+    "afterBrakeM": 0.420296,
+    "referenceM": 0.446114,
+    "resumeM": 1.499054,
+    "restM": 0.001377,
+    "worldAfterBrakeM": 0.420327,
+    "thresholdM": 0.5,
+    "unchanged": true
+  },
+  "charge": {
+    "passes": [
+      8,
+      24
+    ],
+    "total": 24,
+    "motionAndPhaseEqual": 24,
+    "at60Hz": [
+      [
+        "neutral / 60 Hz",
+        8,
+        8
+      ],
+      [
+        "together / 60 Hz",
+        10,
+        8
+      ],
+      [
+        "late start / 60 Hz",
+        16,
+        8
+      ],
+      [
+        "reverse / 60 Hz",
+        19,
+        8
+      ],
+      [
+        "brake / 60 Hz",
+        21,
+        8
+      ],
+      [
+        "strike lock / 60 Hz",
+        28,
+        28
+      ]
+    ]
+  },
+  "windows": {
+    "passes": [
+      42,
+      53
+    ],
+    "total": 53,
+    "expiring": [
+      {
+        "name": "slash2 / age 9 / clean",
+        "wait": 14,
+        "link": 44,
+        "marginMs": [
+          -0.333333,
+          0.00001
+        ]
+      },
+      {
+        "name": "slash3 / age 11 / clean",
+        "wait": 15,
+        "link": 70,
+        "marginMs": [
+          -5,
+          0.00001
+        ]
+      }
+    ],
+    "four": [
+      [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    ],
+    "allAdmittedEdgesUnchanged": true
+  },
+  "arBuffersOnly": {
+    "jointSource": "f894348eebe1b1672d20e7aa8ffc0866b983db4082a7aed62bc779d8c8c59be2",
+    "opens": [
+      5,
+      7,
+      10
+    ],
+    "windows": 53,
+    "tails": 15,
+    "admittedHeavy": [
+      93,
+      "heavy",
+      57
+    ],
+    "artOnlyAndJointEdgesEqual": true
+  },
+  "footwork": {
+    "gait": {
+      "passed": 19,
+      "total": 20,
+      "allCasesEqual": true,
+      "lossAt": [
+        65,
+        151,
+        152,
+        153
+      ]
+    },
+    "sole": {
+      "passed": 11,
+      "total": 11,
+      "allCasesEqual": true
+    },
+    "transfer": {
+      "passed": 32,
+      "total": 32,
+      "allCasesEqual": true
+    },
+    "transitions": {
+      "passed": 48,
+      "total": 48,
+      "allCasesEqual": true
+    }
+  },
+  "regression": {
+    "entry": 54,
+    "turn": 19,
+    "core": 42,
+    "contact": 25,
+    "math": 23,
+    "originalCancellation": [
+      24,
+      25
+    ]
+  },
+  "holds": [
+    "Original spawn slope still misses four hits across two headings",
+    "Original 38-step distance threshold",
+    "Full pursuit against the active metal opponent is interrupted on step 87",
+    "Existing sprint support loss at steps 65, 151, 152, 153"
+  ],
+  "web": {
+    "manifest": "468032c69c4021496b09acd2a20e00abee64a0d1eaf1de28a3220ab58cd1fe99",
+    "files": 95,
+    "staticIdentical": 70,
+    "chromium": "158.0.8127.0",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      960,
+      540,
+      0.5
+    ],
+    "schedule": "Controlled display timestamps after production entry idle",
+    "trustedEvents": 36,
+    "owners": {
+      "attack": {
+        "up": 4,
+        "cancel": 3
+      },
+      "stick": {
+        "up": 0,
+        "cancel": 1
+      }
+    },
+    "changes": [
+      "idle",
+      "slash1",
+      "slash2",
+      "slash3",
+      "slash4",
+      "idle",
+      "start",
+      "charge",
+      "idle"
+    ],
+    "verifiedAgeSteps": [
+      [
+        8,
+        "slash1",
+        7
+      ],
+      [
+        21,
+        "slash2",
+        0
+      ],
+      [
+        30,
+        "slash2",
+        9
+      ],
+      [
+        43,
+        "slash2",
+        22
+      ],
+      [
+        44,
+        "slash3",
+        0
+      ],
+      [
+        55,
+        "slash3",
+        11
+      ],
+      [
+        69,
+        "slash3",
+        25
+      ],
+      [
+        70,
+        "slash4",
+        0
+      ],
+      [
+        121,
+        "start",
+        0
+      ],
+      [
+        122,
+        "charge",
+        0
+      ],
+      [
+        140,
+        "charge",
+        18
+      ]
+    ],
+    "centres": 20,
+    "characterArea": 25596,
+    "rightM": 0.076893,
+    "residualM": 0,
+    "observedHP": false,
+    "android": false,
+    "signing": false
+  },
+  "drivers": {
+    "anchor.mjs": "416f6991de9c6e0c09fb07cc49ac838ee42161a0b10b8583ecfae8d4aa6ead56",
+    "replay.mjs": "6f9829263648c7baa8004e4f29398ee85c039b81deb521ded09aab0ffd644b32",
+    "walk.ts": "364878c7d7d4b122dc5d7b578c2e37707c3d1ca911b02263d8084847b5f3ceff",
+    "onset.ts": "3b237628035769cf0c5ecfde0c4b3999c4b41a3c457f5c5341ca0113daf6f0ec",
+    "world.mjs": "869c4574d1d5942c64bd829763c08a96e46208510b2e6870d60954fce4f69efa",
+    "windows.ts": "3a79523c3e441560f3b44eeb198216c03ae443f1589d9c5764c970c615531081",
+    "tails.ts": "2a5b7a41de4b627d42fc97aac9bda0b45f64cc5b619551f3cb70a58f0ccb58a8",
+    "early-finish.patch": "e725fa84cbfdbd34e523e853873ff09d192d130739361ac9176a8675b7349033",
+    "web-gesture.mjs": "fa5a65f4b2d11caf6136fcff3df192ac88b10b0b105301dec1a632bbcc69ee5e",
+    "compare.mjs": "40224858a628a6515ab3dd6c75feed07a0f009a08eab29bf21dd34943187c1d6"
+  },
+  "raw": {
+    "air-before": "91133d0371daeb46619f80b04fc9bb0902441bc08f8116c506782a2c73e00c8d",
+    "world-before": "fb215b55ec3cc7d27ff29212493a24a902957c6014995a44bcff4a7fbcc139bc",
+    "world-final": "1e5a7017b0bd9f15c74547ca3b9f8bb596899753bf3ad586b10f172a65b996b0",
+    "world-early": "163c13193d0aea885c2aedced127d6daafa7a7738d346c3a7320e479fb98a38c",
+    "walk-before": "9429281877dac92e9deec4605728a59e00a9b8217a1c51d8ac08460298884776",
+    "walk-final": "88f700a25a26ff08440c52efd4ba174f965fd093a57ae1095d27b4e351f25489",
+    "onset-before": "fdb1e03378e13ee243c0cf293d4164220b4f3ed4c41ddd627689544a2a319018",
+    "onset-final": "70fab96f295c200ded4d1cb793132b2df28f1886b66d27a5ee6370411430c528",
+    "onset-joint": "a12b857b46c29ac56a1afb962f650fd12c8a74c2a8819ac91c350731e893562e",
+    "windows-before": "be6185088f72683b3c3a4b6cc88acf000d81a898788acf8c898de5f432e7f746",
+    "windows-final": "9554da07bca9a13d0164eb8c810097cca2b84ec3dc12083f2c871bbd9ccd355f",
+    "windows-ar": "14f64023222e260e3c5f09c862f645de9e97ec94c981b7dbdf5361b2f9e55692",
+    "windows-joint": "5f0492bafa44abbf4c0f94c5ccdac8404b939561767045593db6c6cd5a4dc581",
+    "tails-before": "426ac24b8844aa7d1140a3eadd47b178b5ad25e3f0d4c725d59b214fce6daa63",
+    "tails-final": "af2cb612e0628f28a0a5474d2cadb57814f0fccaac5126879bdc41a4666a6dca",
+    "tails-joint": "bb304fb4527565a38a6ac023dbca0d77774f7ff6f1c49eaf520242249ef6745b",
+    "release-before": "249de3d887abee1e1818644fba1b0f26610ebceec96240b70ca611f7f55576f3",
+    "release-final": "e22e46a6cf1582b642c84a40097a17f97748611701a22882d386cc9c68be4964",
+    "release-joint": "1e092cfbbd35ce5e61091e79bb7fe8709c972aeb5da9672f3d8bbdbc013dcc0c",
+    "entry-final": "1712bca85bc162ba08eb38e0b792379b75d1f33c1d85c6157ddd65b4a6c5c20b",
+    "entry-joint": "28316c884fcf8c6fa0b4bf7a7b3172376f45c0ac0a458a69b315339d1e0725a3",
+    "turn-final": "2b34c49eab65e0cf61eea636f84c3a14ea27241e95c6eb9f2f6b1e75998c7352",
+    "turn-joint": "9982d1549e8fbbef40871b3091ddb45730db45386a2d07045878a43142bead5f",
+    "core-final": "3e6c39898729412de4ba39f901e8654d4a539d1062607a5d3f360436d1c76f56",
+    "core-joint": "6dd9f28bd307a39be31f6b7a2ec011f5d787960877d00b66452a86394d16bc4c",
+    "contact-final": "0a18b1381276e7f9b3dfb7c2890eb48279f48325d622c41c469e5ace2fd955c0",
+    "contact-joint": "b91629b5a4a402dfa02ce29add5e00dc7777274978b20db4e43d9ba8f2a505f4",
+    "math-final": "8db9746a953aceedfcc6a12e881c455dfc027a6b4e3390479c465237bed2dd8d",
+    "math-joint": "3f45241c6b9d6a25247f8f35c9a0ce20ebb4d6e27d22fd04d8e0d308fa07e0dd",
+    "gait-before": "1e0371cc22b5485e0e8754c612a4411a49031d079a5cd9ac2e6eea947198bb8a",
+    "gait-final": "4dbdc197ba88e4e48f0a45b2a97c9d7a5d1d6fc2f241b17311019bbb66d08f8a",
+    "sole-before": "18803f6d7811f2ff56ab095f756ba5de63c893a63b892b68bd2665d0236a031c",
+    "sole-final": "4c60f4872e6988773d7a395b6c5b77c04923e08d92b1b73e5a95190e5bab34ca",
+    "transfer-before": "6d10e5761cce03bf3330f37316307359ef27c237e6d191d06fec24bcacd314c3",
+    "transfer-final": "f15f6f1b5bda132c031d07465d13508baa46b0a1737df2b2e368d8a48d6db6d2",
+    "transitions-before": "53c4eb43758a8c286661bb5436e0db463c8aef27cb4149571f5b355f3d679a26",
+    "transitions-final": "345bca33341b5b32e7fc74f50decb41b943b2e7b95ddf5bd0f5a6431d3c6bb82",
+    "web": "644f95699d58d30aaaf5842dfbca4fe198bc9aaeef383c3729c35c672444d599",
+    "build": "67696c7eb1b97d7e0a543277e927f21c45400bd8d9af3abdec6419c05c9228ac",
+    "anchor": "c5ffd4207a671cb0ebabd7deb9d0e2bba567d4d8acdcb74bac78607fe39aa615"
+  }
+}

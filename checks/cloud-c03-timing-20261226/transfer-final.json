@@ -1,0 +1,778 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "92edd6cbd43dd2aef6cb3e29d4be1064f8f3fcd923e17c990594fc1c3d552f7a",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "transfer",
+  "tests": "ff079ec8d2ff6729be0f397627517e92f9e778de028bbbbd23c3702abab24afc",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "idle after warp / 0",
+      "ok": true,
+      "result": {
+        "lateral": [
+          -0.077981,
+          0.077981
+        ],
+        "fore": [
+          -0.000002,
+          -0.000002
+        ]
+      }
+    },
+    {
+      "name": "idle after warp / 90",
+      "ok": true,
+      "result": {
+        "lateral": [
+          -0.077981,
+          0.077981
+        ],
+        "fore": [
+          -0.000002,
+          -0.000002
+        ]
+      }
+    },
+    {
+      "name": "idle after warp / 180",
+      "ok": true,
+      "result": {
+        "lateral": [
+          -0.077981,
+          0.077981
+        ],
+        "fore": [
+          -0.000002,
+          -0.000002
+        ]
+      }
+    },
+    {
+      "name": "idle after warp / -90",
+      "ok": true,
+      "result": {
+        "lateral": [
+          -0.077981,
+          0.077981
+        ],
+        "fore": [
+          -0.000002,
+          -0.000002
+        ]
+      }
+    },
+    {
+      "name": "transfer / walk 0.18 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.004341,
+        "stopM": 0.000095,
+        "contactM": 0.000007,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.335392,
+          0.040343
+        ],
+        "path": "5196832b5683a34a2103d17d400a08a442a1c8620d179f1730b0004d33791210"
+      }
+    },
+    {
+      "name": "transfer / walk 0.18 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.004341,
+        "stopM": 0.000156,
+        "contactM": 0.000028,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.335392,
+          0.040343
+        ],
+        "path": "a933cbf4e4afed9e6e00be29fb252e956cf9efb67a8193bd26de853c11c6ed6a"
+      }
+    },
+    {
+      "name": "transfer / walk 0.18 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.004341,
+        "stopM": 0.000097,
+        "contactM": 0.000027,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.335392,
+          0.040343
+        ],
+        "path": "85ee5dbb7f9b011971b3aa98e6a0534bbff477b90268bac155ff4e2037481a8c"
+      }
+    },
+    {
+      "name": "transfer / walk 0.18 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.004341,
+        "stopM": 0.000026,
+        "contactM": 0.000026,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 2,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "walk",
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.335392,
+          0.040343
+        ],
+        "path": "2d34ae395c2fd6eee4e425e15ace20ee152172f39868b89184e5c9850173fb17"
+      }
+    },
+    {
+      "name": "transfer / walk 0.36 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.021219,
+        "stopM": 0.029864,
+        "contactM": 0.016283,
+        "afterStopM": 0.000001,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.653422,
+          0.040343
+        ],
+        "path": "c3cd413c98acc47a5832163fafc744ed5f80bb182fff94fe95d3f8f62b3b4ca7"
+      }
+    },
+    {
+      "name": "transfer / walk 0.36 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.021219,
+        "stopM": 0.009974,
+        "contactM": 0.000145,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 9,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.653422,
+          0.040343
+        ],
+        "path": "b438298e269f54a0cb815092485b9ce0c8597b5af2d512840f8327362876dedb"
+      }
+    },
+    {
+      "name": "transfer / walk 0.36 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.021219,
+        "stopM": 0.079205,
+        "contactM": 0.005492,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 3,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.653422,
+          0.040343
+        ],
+        "path": "d23a735004f293a912edf4d59c34c64ba831e9f8cc8d046adb910887956c0a56"
+      }
+    },
+    {
+      "name": "transfer / walk 0.36 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.021219,
+        "stopM": 0.033967,
+        "contactM": 0.02216,
+        "afterStopM": 0.000001,
+        "startTick": 24,
+        "stopTick": 3,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.653422,
+          0.040343
+        ],
+        "path": "fe57340745769ef4aa150d1164cd1ad8e5e07b40db57f1c349b7873dc67f1ad1"
+      }
+    },
+    {
+      "name": "transfer / walk 0.45 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.033158,
+        "stopM": 0.01803,
+        "contactM": 0.002839,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 2,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.770186,
+          0.040343
+        ],
+        "path": "9bbb78c0f46b3aafac1764f9baeeddfb2f46864eb270fecd2d74908fb143da18"
+      }
+    },
+    {
+      "name": "transfer / walk 0.45 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.033158,
+        "stopM": 0.054173,
+        "contactM": 0.006494,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 1,
+        "contactTick": 3,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.770186,
+          0.040343
+        ],
+        "path": "7c8ef0687ce026f998ab94c9ce27b9a86e124b334794377467048520ce813a58"
+      }
+    },
+    {
+      "name": "transfer / walk 0.45 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.033158,
+        "stopM": 0.054786,
+        "contactM": 0.040205,
+        "afterStopM": 0.000002,
+        "startTick": 24,
+        "stopTick": 3,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.770186,
+          0.040343
+        ],
+        "path": "f6f0e3173c24397b547726b6252c790b000aaf3616b12ad276d326950b698e2a"
+      }
+    },
+    {
+      "name": "transfer / walk 0.45 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.033158,
+        "stopM": 0.047539,
+        "contactM": 0.032472,
+        "afterStopM": 0.000001,
+        "startTick": 24,
+        "stopTick": 3,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "idle"
+        ],
+        "knees": [
+          -0.770186,
+          0.040343
+        ],
+        "path": "742acd9d7d7571460926545c87cb17ce9b92f8e476cf8b92a1c50cc48928d44b"
+      }
+    },
+    {
+      "name": "transfer / walk 0.56 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.053612,
+        "stopM": 0.086905,
+        "contactM": 0.006667,
+        "afterStopM": 0.000004,
+        "startTick": 24,
+        "stopTick": 2,
+        "contactTick": 8,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.958544,
+          0.040343
+        ],
+        "path": "ebc2d20dda56d884707364177858659ae8d481d8b24f1b0ce102be1fa7645f05"
+      }
+    },
+    {
+      "name": "transfer / walk 0.56 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.053612,
+        "stopM": 0.051125,
+        "contactM": 0.000386,
+        "afterStopM": 0,
+        "startTick": 24,
+        "stopTick": 2,
+        "contactTick": 5,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.971566,
+          0.040343
+        ],
+        "path": "28bdd0272a9af0ecb30a9941b1da9b04027c27ff77f5365cf7552c846fa5d05a"
+      }
+    },
+    {
+      "name": "transfer / walk 0.56 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.053612,
+        "stopM": 0.091548,
+        "contactM": 0.006254,
+        "afterStopM": 0.000024,
+        "startTick": 24,
+        "stopTick": 9,
+        "contactTick": 8,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.975642,
+          0.040343
+        ],
+        "path": "e1ea97fc07844e86eb11b1281ad294b82485398cf02e4b93aeb9d21f0b008c17"
+      }
+    },
+    {
+      "name": "transfer / walk 0.56 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.053612,
+        "stopM": 0.087542,
+        "contactM": 0.008333,
+        "afterStopM": 0.000004,
+        "startTick": 24,
+        "stopTick": 2,
+        "contactTick": 8,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.966424,
+          0.040343
+        ],
+        "path": "a6293e6e8c2901d2b5d705a1356757c254611acd1e8c19ef5d7361c334226dcc"
+      }
+    },
+    {
+      "name": "transfer / walk 0.7 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.033744,
+        "stopM": 0.071457,
+        "contactM": 0.001028,
+        "afterStopM": 0,
+        "startTick": 3,
+        "stopTick": 3,
+        "contactTick": 15,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.985968,
+          0.040343
+        ],
+        "path": "21d3eb8276e52a5aa1cc562becb786bff42d25d6f40771d5c566a4a5ed86856e"
+      }
+    },
+    {
+      "name": "transfer / walk 0.7 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.033744,
+        "stopM": 0.052525,
+        "contactM": 0.000611,
+        "afterStopM": 0,
+        "startTick": 3,
+        "stopTick": 10,
+        "contactTick": 15,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.972232,
+          0.040343
+        ],
+        "path": "ad5a87f691e97bac5433c05b45c0fc7cba89564c678307ce9d3b9a050acaaa56"
+      }
+    },
+    {
+      "name": "transfer / walk 0.7 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.033744,
+        "stopM": 0.090499,
+        "contactM": 0.014214,
+        "afterStopM": 0.000008,
+        "startTick": 3,
+        "stopTick": 2,
+        "contactTick": 7,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.906067,
+          0.040343
+        ],
+        "path": "eb8b9ec44096e90b778039cad8e9b7aba8d455cbd432de6681f7446136c158d3"
+      }
+    },
+    {
+      "name": "transfer / walk 0.7 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.033744,
+        "stopM": 0.043371,
+        "contactM": 0.000463,
+        "afterStopM": 0,
+        "startTick": 3,
+        "stopTick": 1,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "start",
+          "walk",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -0.976547,
+          0.040343
+        ],
+        "path": "cf2f3a173ebcf91b151831cbf22d403f9bcdd67adc46d0e5dc4519c77a27e3ec"
+      }
+    },
+    {
+      "name": "transfer / walk 1 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0.047473,
+        "stopM": 0.056705,
+        "contactM": 0.060148,
+        "afterStopM": 0.000004,
+        "startTick": 1,
+        "stopTick": 12,
+        "contactTick": 1,
+        "loss": [],
+        "poses": [
+          "start",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.635064,
+          0.040343
+        ],
+        "path": "3336fa63fa0499a129d4825098d8c3a4292e01506c277c949c57823c3b206b65"
+      }
+    },
+    {
+      "name": "transfer / walk 1 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0.047473,
+        "stopM": 0.080132,
+        "contactM": 0.002903,
+        "afterStopM": 0.000022,
+        "startTick": 1,
+        "stopTick": 4,
+        "contactTick": 15,
+        "loss": [],
+        "poses": [
+          "start",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.635064,
+          0.040343
+        ],
+        "path": "f0ea43720eebcb199ff14af81f114d1833994cc50d64d0d0ec75b2cfb6f798ff"
+      }
+    },
+    {
+      "name": "transfer / walk 1 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0.047473,
+        "stopM": 0.113559,
+        "contactM": 0.01183,
+        "afterStopM": 0.000009,
+        "startTick": 1,
+        "stopTick": 3,
+        "contactTick": 10,
+        "loss": [],
+        "poses": [
+          "start",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.635064,
+          0.040343
+        ],
+        "path": "f722a1ee653eaae4f962796cbe1528a3ed36339b7e664a979f70d4c7ab8d7b9c"
+      }
+    },
+    {
+      "name": "transfer / walk 1 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0.047473,
+        "stopM": 0.056731,
+        "contactM": 0.059637,
+        "afterStopM": 0.000004,
+        "startTick": 1,
+        "stopTick": 12,
+        "contactTick": 1,
+        "loss": [],
+        "poses": [
+          "start",
+          "run",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.635064,
+          0.040343
+        ],
+        "path": "6689ca8e29eea2c2b559edc0aeaa54ef81d31fd4f600ce1cfceeaa3a093f984a"
+      }
+    },
+    {
+      "name": "transfer / boost 1 release 151",
+      "ok": true,
+      "result": {
+        "startM": 0,
+        "stopM": 0.09702,
+        "contactM": 0.015654,
+        "afterStopM": 0.000015,
+        "startTick": 0,
+        "stopTick": 13,
+        "contactTick": 10,
+        "loss": [],
+        "poses": [
+          "start",
+          "sprint",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.774514,
+          0.040343
+        ],
+        "path": "ab81604dbda612bfac5778c3699754a15a40c6aa6d5ec5703de472d8fbc480e9"
+      }
+    },
+    {
+      "name": "transfer / boost 1 release 160",
+      "ok": true,
+      "result": {
+        "startM": 0,
+        "stopM": 0.058057,
+        "contactM": 0.064419,
+        "afterStopM": 0.000048,
+        "startTick": 0,
+        "stopTick": 13,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "start",
+          "sprint",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.786531,
+          0.040343
+        ],
+        "path": "837a8bd4065e082304b8ccb85a1d681941d59a5437a9d0ddb884e1bc5b3b435f"
+      }
+    },
+    {
+      "name": "transfer / boost 1 release 174",
+      "ok": true,
+      "result": {
+        "startM": 0,
+        "stopM": 0.06031,
+        "contactM": 0.065992,
+        "afterStopM": 0.000221,
+        "startTick": 0,
+        "stopTick": 13,
+        "contactTick": 2,
+        "loss": [],
+        "poses": [
+          "start",
+          "sprint",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.786531,
+          0.040343
+        ],
+        "path": "077af98d9556347a5f3483563a5b0046f7e644683ac9dd718b77886815391656"
+      }
+    },
+    {
+      "name": "transfer / boost 1 release 186",
+      "ok": true,
+      "result": {
+        "startM": 0,
+        "stopM": 0.053481,
+        "contactM": 0.053481,
+        "afterStopM": 0.000066,
+        "startTick": 0,
+        "stopTick": 4,
+        "contactTick": 4,
+        "loss": [],
+        "poses": [
+          "start",
+          "sprint",
+          "brake",
+          "idle"
+        ],
+        "knees": [
+          -1.786531,
+          0.040343
+        ],
+        "path": "bb84736fa7e01dc22fb7532e5891aba3063dec89852c5593b8e0347ce88fddee"
+      }
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "pass": 32,
+  "total": 32
+}

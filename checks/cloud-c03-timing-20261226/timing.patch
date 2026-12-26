@@ -1,0 +1,58 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -323,7 +323,11 @@
+       const b=beat(this.action);
+       // Coalesce repeated early taps without retaining a stale press.
+       if(b && this.left>b.duration-b.link+b.buffer)return;
+-      if(this.queue.length<5)this.queue.push({code,level,until:this.time+(b?.buffer??.24)});
++      // An admitted release must survive until the first fixed step that
++      // can link. Round only that wait, never the input gate or attack beat.
++      const wait=b?Math.ceil((this.left-(b.duration-b.link))/step)*step:0;
++      const ttl=Math.max(b?.buffer??.24,wait+1e-8);
++      if(this.queue.length<5)this.queue.push({code,level,until:this.time+ttl});
+       return;
+     }
+     if(code==="dodge"&&this.energy>.16){
+@@ -1068,8 +1072,12 @@
+       let a = Math.atan2(-v.x, -v.z) - this.yaw;
+       this.yaw += Math.atan2(sin(a), cos(a)) * (foot&&this.action==="turn"&&this.left>0?.34:.21);
+     }
++    // A gait already in progress can outlast the charge onset. Keep its
++    // clock and foot phase, but draw the sword as soon as movement slows.
++    const chargingGait = charging && foot && this.phys.grounded && this.left > 0 &&
++      (this.action === "start" || this.action === "turn" || this.action === "brake");
+     this.anim =
+-      this.left > 0
++      this.left > 0 && !chargingGait
+         ? this.action
+         : charging
+           ? "charge"
+@@ -1136,7 +1144,8 @@
+       splash(.22);
+     }
+     this.motion.chargeTime=this.chargeGround?Math.max(0,this.hold):0;
+-    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
++    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall,
++      chargingGait ? this.action : this.anim);
+     if(this.motion.spiral.active){
+       if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);
+       else if(this.anim==="plunge" && this.air){
+--- a/src/animation/motion.ts
++++ b/src/animation/motion.ts
+@@ -42,6 +42,7 @@
+     grounded: boolean,
+     vy: number,
+     fall: number,
++    gait = action,
+   ) {
+     const distance = Math.hypot(delta.x, delta.z);
+     const speed = distance / dt;
+@@ -115,7 +116,7 @@
+       !grounded && (action === "air" || action === "fall") && this.speed > 0.5
+         ? Math.sin((Math.PI * this.climbRelease) / 0.34)
+         : 0;
+-    this.shortStep = grounded && (action === "walk" || action === "start") &&
++    this.shortStep = grounded && (gait === "walk" || gait === "start") &&
+       speed > 0 && speed < 1.2;
+     if (!grounded) return;
+     // Limit the distance a planted leg must reach. Fast gaits have an

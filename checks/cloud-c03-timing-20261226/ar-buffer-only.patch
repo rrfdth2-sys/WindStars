@@ -1,0 +1,15 @@
+--- a/src/animation/beats.ts
++++ b/src/animation/beats.ts
+@@ -7,9 +7,9 @@
+   { at: 1.65, duration: 1.12, contact: .48, damage: 126, radius: 6.6, impulse: 96, title: "星潮回天" },
+ ] as const;
+ export const beats = [
+-  { duration: 0.46, contact: 0.217, dodge: 0.283, link: 0.333, buffer: 0.225 },
+-  { duration: 0.5, contact: 0.217, dodge: 0.3, link: 0.367, buffer: 0.233 },
+-  { duration: 0.54, contact: 0.25, dodge: 0.333, link: 0.417, buffer: 0.245 },
++  { duration: 0.46, contact: 0.217, dodge: 0.283, link: 0.333, buffer: 0.259 },
++  { duration: 0.5, contact: 0.217, dodge: 0.3, link: 0.367, buffer: 0.2668 },
++  { duration: 0.54, contact: 0.25, dodge: 0.333, link: 0.417, buffer: 0.2668 },
+   { duration: 0.71, contact: 0.417, dodge: 0.5, link: 0.6, buffer: 0.25 },
+ ] as const;
+ export const beat = (action: string) =>

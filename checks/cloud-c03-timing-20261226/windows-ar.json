@@ -1,0 +1,2682 @@
+{
+  "scope": "Native fixed-step replay. Simulated DOM, pad and bench. Original R20 character, Rapier, combat and rail callbacks. No browser, GPU or device.",
+  "profile": "integrated source",
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "entry": "22b1f52fc0c9b88c3d55ea838739c784e2181e1c592b64fdb77a028b5af450d9",
+  "game": "554b9eca2917843b64c2c9ede47df728299c7ffb6bedab37d2ff404e5828aea7",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "controls": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+  "linkedFiles": 78,
+  "otherSources": "c6e998d9225147808421c669bb9f5fb41950080ac82e3f336093a114d1cd2d74",
+  "tests": "27dd976cc85eeca7ebe16b8b10cdfd941be03f2390c9b9a13c2370b7dfcc464f",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "node": "24.24.0",
+  "cases": [
+    {
+      "name": "slash1 / age 4 / clean",
+      "ok": true,
+      "edge": {
+        "age": 4,
+        "at": 5,
+        "queued": false,
+        "wait": 16,
+        "ttl": null
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": false,
+        "remainingMs": null,
+        "marginMs": null,
+        "after": "slash1",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / clean",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 25.666667,
+        "marginMs": 9,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 7,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 25.666667,
+        "marginMs": 9,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 7,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 25.666667,
+        "marginMs": 9,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 21,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / seat",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [],
+      "expected": [],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / switch",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [],
+      "expected": [],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 5 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 5,
+        "at": 6,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 25.666667,
+        "marginMs": 9,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 6 / clean",
+      "ok": true,
+      "edge": {
+        "age": 6,
+        "at": 7,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 42.333333,
+        "marginMs": 25.666667,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 6 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 6,
+        "at": 7,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 8,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 42.333333,
+        "marginMs": 25.666667,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / clean",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 59,
+        "marginMs": 42.333333,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 9,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 59,
+        "marginMs": 42.333333,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 9,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 59,
+        "marginMs": 42.333333,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "cancel": {
+        "age": 21,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / seat",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [],
+      "expected": [],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / switch",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [],
+      "expected": [],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 7 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 8,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 59,
+        "marginMs": 42.333333,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash1 / age 8 / clean",
+      "ok": true,
+      "edge": {
+        "age": 8,
+        "at": 9,
+        "queued": true,
+        "wait": 12,
+        "ttl": 0.259
+      },
+      "link": {
+        "step": 21,
+        "before": "slash1",
+        "queued": true,
+        "remainingMs": 75.666667,
+        "marginMs": 59,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 6 / clean",
+      "ok": true,
+      "edge": {
+        "age": 6,
+        "at": 27,
+        "queued": false,
+        "wait": 17,
+        "ttl": null
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": false,
+        "remainingMs": null,
+        "marginMs": null,
+        "after": "slash2",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / clean",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 9,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 9,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 24,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / seat",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / switch",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 7 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 7,
+        "at": 28,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 8 / clean",
+      "ok": true,
+      "edge": {
+        "age": 8,
+        "at": 29,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 8 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 8,
+        "at": 29,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 10,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / clean",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 50.133333,
+        "marginMs": 33.466667,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 11,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 50.133333,
+        "marginMs": 33.466667,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 11,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 50.133333,
+        "marginMs": 33.466667,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 24,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / seat",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / switch",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 9 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 30,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 50.133333,
+        "marginMs": 33.466667,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash2 / age 10 / clean",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 31,
+        "queued": true,
+        "wait": 13,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 44,
+        "before": "slash2",
+        "queued": true,
+        "remainingMs": 66.8,
+        "marginMs": 50.133333,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 9 / clean",
+      "ok": true,
+      "edge": {
+        "age": 9,
+        "at": 53,
+        "queued": false,
+        "wait": 17,
+        "ttl": null
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": false,
+        "remainingMs": null,
+        "marginMs": null,
+        "after": "slash3",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / clean",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 12,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 12,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 27,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / seat",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / switch",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 10 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 10,
+        "at": 54,
+        "queued": true,
+        "wait": 16,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 16.8,
+        "marginMs": 0.133333,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / clean",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / pointercancel",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 13,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / lostpointercapture",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 13,
+        "queued": 1,
+        "free": true
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / cancel after link",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "cancel": {
+        "age": 27,
+        "queued": 0,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / seat",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / switch",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "reset": {
+        "queued": 0,
+        "hold": -1,
+        "free": true
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ]
+      ],
+      "fresh": [
+        [
+          "slash1",
+          19
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 11 / repeat",
+      "ok": true,
+      "edge": {
+        "age": 11,
+        "at": 55,
+        "queued": true,
+        "wait": 15,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 33.466667,
+        "marginMs": 16.8,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "slash3 / age 12 / clean",
+      "ok": true,
+      "edge": {
+        "age": 12,
+        "at": 56,
+        "queued": true,
+        "wait": 14,
+        "ttl": 0.2668
+      },
+      "link": {
+        "step": 70,
+        "before": "slash3",
+        "queued": true,
+        "remainingMs": 50.133333,
+        "marginMs": 33.466667,
+        "after": "slash4",
+        "queueAfter": 0
+      },
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    },
+    {
+      "name": "first accepted release on every link / cancel only the later holds",
+      "ok": true,
+      "actual": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          "slash1",
+          19
+        ],
+        [
+          34,
+          "slash2",
+          24
+        ],
+        [
+          59,
+          "slash3",
+          29
+        ],
+        [
+          95,
+          "slash4",
+          34
+        ]
+      ]
+    }
+  ],
+  "state": "PASS_NATIVE",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "windows": {
+    "source": "e74cadf7 / buffer only",
+    "values": [
+      0.259,
+      0.2668,
+      0.2668,
+      0.25
+    ],
+    "openings": [
+      5,
+      7,
+      10
+    ],
+    "links": [
+      20,
+      23,
+      26
+    ],
+    "contacts": [
+      14,
+      34,
+      59,
+      95
+    ]
+  },
+  "pass": 53,
+  "total": 53
+}
