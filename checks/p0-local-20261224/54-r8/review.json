@@ -1,0 +1,146 @@
+{
+  "status": "PASS_R8_OWNER_DIAGNOSTIC",
+  "rawSeatInput": "HOLD, identical to clean R8",
+  "control": "C03 input-ownership, observed retraction and stick clearance",
+  "tiles": 438,
+  "instances": 52211,
+  "webTicks": 342,
+  "webMoveM": 0.768723,
+  "nativeTicks": 1818,
+  "testedWheelRays": 700,
+  "rawInputDelta": 412,
+  "rawSeat": {
+    "s": "stood",
+    "tick": 1504,
+    "seatQueue": [
+      "E",
+      "Q",
+      "slash",
+      "R",
+      "jump"
+    ],
+    "movedM": 0.957942,
+    "contacts": [
+      "lunge"
+    ],
+    "grounded": true,
+    "actorOffsetM": 0.941759
+  },
+  "pairedControlSeat": {
+    "s": "stood",
+    "tick": 1504,
+    "seatQueue": [],
+    "movedM": 0,
+    "contacts": [],
+    "grounded": true,
+    "actorOffsetM": 0.146269
+  },
+  "retraction": [
+    {
+      "tick": 1681,
+      "edgeOffset": -0.357856,
+      "hits": [
+        "avatar"
+      ],
+      "closed": false,
+      "refused": 1,
+      "solid": true,
+      "parkDisabled": true
+    },
+    {
+      "tick": 1751,
+      "edgeOffset": -0.917156,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "closed": true,
+      "refused": 0,
+      "solid": false,
+      "parkDisabled": false
+    }
+  ],
+  "afterRest53": [
+    7622,
+    7622
+  ],
+  "afterRest54": [
+    203,
+    203
+  ],
+  "revisit": {
+    "s": 25.35,
+    "before": 203,
+    "after": 679,
+    "rested": 203,
+    "was": [
+      false,
+      false
+    ],
+    "now": [
+      true,
+      true
+    ],
+    "rest": [
+      false,
+      false
+    ]
+  },
+  "atArrival53": {
+    "label": "arrived",
+    "tick": 1126,
+    "steps": 1126,
+    "actual": 7622,
+    "retired": 0,
+    "woken": 7516,
+    "queries": 474993,
+    "controllers": 1126,
+    "fullIndexes": 941,
+    "deferred": 1072,
+    "fallback": "",
+    "guardReason": "",
+    "checks": 1127,
+    "epoch": 1
+  },
+  "atArrival54": {
+    "label": "arrived",
+    "tick": 1126,
+    "steps": 1126,
+    "actual": 203,
+    "retired": 15314,
+    "woken": 15411,
+    "queries": 495261,
+    "controllers": 1126,
+    "fullIndexes": 1150,
+    "deferred": 1072,
+    "fallback": "",
+    "guardReason": "",
+    "checks": 1127,
+    "epoch": 1
+  },
+  "offByteIdentical": false,
+  "firstFallback": {
+    "label": "first-fallback",
+    "tick": 1127,
+    "steps": 1127,
+    "actual": 7784,
+    "retired": 15314,
+    "woken": 22992,
+    "queries": 495262,
+    "controllers": 1126,
+    "fullIndexes": 1153,
+    "deferred": 1072,
+    "fallback": "shape-change:setShape",
+    "guardReason": "",
+    "checks": 1127,
+    "epoch": 1
+  },
+  "streaming": {
+    "mounted": 21673,
+    "loaded": 21658,
+    "oldChunks": 58,
+    "newChunks": 43,
+    "unchangedOther": 21615
+  },
+  "scope": "Private R8. No performance, device or public route acceptance."
+}

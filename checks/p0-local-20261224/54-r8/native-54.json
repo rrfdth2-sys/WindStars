@@ -1,0 +1,410 @@
+{
+  "version": "54",
+  "control": "C03 input-ownership, observed retraction and stick clearance",
+  "scope": "L1 R8 native, original rail owners and stationary yard; simulated DOM. No browser, GPU, audio, screen, device or real saves.",
+  "state": "PASS_NATIVE_YARD",
+  "main": "ca4cff4b9d5a2381f76ddd58ed1ee4d70828f89bf53521e8ce7b4e2ac0fa9883",
+  "test": "facb7e906e44e42467d249fa4243026620e3ae3be1344d82199132858390ccdf",
+  "inputs": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+    "cold": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "manifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "events": [
+    {
+      "s": "mounted",
+      "tick": 0,
+      "owners": 3,
+      "bones": 65,
+      "clips": 28,
+      "colliders": 21673,
+      "closedShaft": true,
+      "closedForge": true
+    },
+    {
+      "s": "world-restored",
+      "tick": 0,
+      "valid": true
+    },
+    {
+      "s": "arrived",
+      "tick": 1126,
+      "metres": 16.886921
+    },
+    {
+      "s": "ramp-open",
+      "tick": 1129,
+      "bench": true,
+      "physical": true
+    },
+    {
+      "s": "walked-in",
+      "tick": 1375,
+      "rampM": 0.78,
+      "standOffsetM": 0.146268
+    },
+    {
+      "s": "seated",
+      "tick": 1433,
+      "chargeCleared": true,
+      "capsuleDisabled": true,
+      "safeAnchor": true
+    },
+    {
+      "s": "stood",
+      "tick": 1504,
+      "seatQueue": [],
+      "movedM": 0,
+      "contacts": [],
+      "grounded": true,
+      "actorOffsetM": 0.146269
+    },
+    {
+      "s": "walked-out",
+      "tick": 1754,
+      "physicalPlateClosed": true
+    },
+    {
+      "s": "fresh-attack-and-copy",
+      "tick": 1818,
+      "saves": 2,
+      "protectedKeys": 6,
+      "unchanged": true,
+      "copyReopened": true,
+      "publicRoute": false
+    }
+  ],
+  "ticks": 1818,
+  "contacts": [
+    "slash1"
+  ],
+  "streaming": {
+    "mounted": 21673,
+    "loaded": 21658,
+    "oldChunks": 58,
+    "newChunks": 43,
+    "unchangedOther": 21615
+  },
+  "ownership": [
+    {
+      "label": "world-restored",
+      "tick": 0,
+      "steps": 0,
+      "actual": 106,
+      "retired": 0,
+      "woken": 0,
+      "queries": 0,
+      "controllers": 0,
+      "fullIndexes": 1,
+      "deferred": 0,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 1,
+      "epoch": 1
+    },
+    {
+      "label": "yard-ready",
+      "tick": 22,
+      "steps": 22,
+      "actual": 106,
+      "retired": 0,
+      "woken": 0,
+      "queries": 8424,
+      "controllers": 22,
+      "fullIndexes": 24,
+      "deferred": 22,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 23,
+      "epoch": 1
+    },
+    {
+      "label": "outbound-rest",
+      "tick": 166,
+      "steps": 166,
+      "actual": 203,
+      "retired": 7419,
+      "woken": 7516,
+      "queries": 61676,
+      "controllers": 166,
+      "fullIndexes": 252,
+      "deferred": 164,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 167,
+      "epoch": 1
+    },
+    {
+      "label": "return-rest",
+      "tick": 310,
+      "steps": 310,
+      "actual": 203,
+      "retired": 14838,
+      "woken": 14935,
+      "queries": 114928,
+      "controllers": 310,
+      "fullIndexes": 464,
+      "deferred": 306,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 311,
+      "epoch": 1
+    },
+    {
+      "label": "revisit-rest",
+      "tick": 434,
+      "steps": 434,
+      "actual": 203,
+      "retired": 15314,
+      "woken": 15411,
+      "queries": 160385,
+      "controllers": 434,
+      "fullIndexes": 467,
+      "deferred": 428,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 435,
+      "epoch": 1
+    },
+    {
+      "label": "arrived",
+      "tick": 1126,
+      "steps": 1126,
+      "actual": 203,
+      "retired": 15314,
+      "woken": 15411,
+      "queries": 495261,
+      "controllers": 1126,
+      "fullIndexes": 1150,
+      "deferred": 1072,
+      "fallback": "",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "first-fallback",
+      "tick": 1127,
+      "steps": 1127,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1153,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "ramp-open",
+      "tick": 1129,
+      "steps": 1129,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1155,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "walked-in",
+      "tick": 1375,
+      "steps": 1375,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1402,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "seated",
+      "tick": 1433,
+      "steps": 1433,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1463,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "stood",
+      "tick": 1504,
+      "steps": 1504,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1538,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "walked-out",
+      "tick": 1754,
+      "steps": 1754,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1790,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    },
+    {
+      "label": "fresh-attack-and-copy",
+      "tick": 1818,
+      "steps": 1818,
+      "actual": 7784,
+      "retired": 15314,
+      "woken": 22992,
+      "queries": 495262,
+      "controllers": 1126,
+      "fullIndexes": 1854,
+      "deferred": 1072,
+      "fallback": "shape-change:setShape",
+      "guardReason": "",
+      "checks": 1127,
+      "epoch": 1
+    }
+  ],
+  "roster": {
+    "owned": 7784,
+    "bodies": 1414,
+    "dynamics": 18,
+    "kinematic": 1395,
+    "groups": 37,
+    "vehicles": 5,
+    "lifts": 2,
+    "plans": 1,
+    "checks": 1,
+    "covered": 0,
+    "selected": 47,
+    "fallbacks": 0,
+    "reason": "",
+    "halos": [
+      false,
+      false
+    ],
+    "epoch": 1
+  },
+  "traversal": {
+    "metres": 1040.450733282509,
+    "rayPairs": 350,
+    "pinHits": 4,
+    "maxError": 0.006214683294296253,
+    "minNormalY": 0.9707162380218506,
+    "checks": 28,
+    "legs": [
+      {
+        "direction": 1,
+        "awake": 7622,
+        "protectedWindow": 7622,
+        "rested": 203
+      },
+      {
+        "direction": -1,
+        "awake": 7622,
+        "protectedWindow": 7622,
+        "rested": 203
+      }
+    ],
+    "scope": "Remote wheel and pin probes. Avatar stays on deck.",
+    "start": 106,
+    "liveRevisit": {
+      "s": 480.35,
+      "before": 203,
+      "after": 203
+    },
+    "revisit": {
+      "s": 25.35,
+      "before": 203,
+      "after": 679,
+      "rested": 203,
+      "was": [
+        false,
+        false
+      ],
+      "now": [
+        true,
+        true
+      ],
+      "rest": [
+        false,
+        false
+      ]
+    }
+  },
+  "firstFallback": {
+    "label": "first-fallback",
+    "tick": 1127,
+    "steps": 1127,
+    "actual": 7784,
+    "retired": 15314,
+    "woken": 22992,
+    "queries": 495262,
+    "controllers": 1126,
+    "fullIndexes": 1153,
+    "deferred": 1072,
+    "fallback": "shape-change:setShape",
+    "guardReason": "",
+    "checks": 1127,
+    "epoch": 1
+  },
+  "retraction": [
+    {
+      "tick": 1681,
+      "edgeOffset": -0.357856,
+      "hits": [
+        "avatar"
+      ],
+      "closed": false,
+      "refused": 1,
+      "solid": true,
+      "parkDisabled": true
+    },
+    {
+      "tick": 1751,
+      "edgeOffset": -0.917156,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "closed": true,
+      "refused": 0,
+      "solid": false,
+      "parkDisabled": false
+    }
+  ]
+}
