@@ -1,0 +1,132 @@
+{
+  "id": "WindStars-R8-61-R",
+  "baseCommit": "c7732ae0147cc84b1a3a935c0deabf012fc68991",
+  "baseRecipe": "c168483b2b0ac7733885117bda3f25fcf459b9ca4cbc7efa6044ce7b0dd69a30",
+  "hostScripts": {
+    "inputs.mjs": "a2430837ec2f331132e46f5c5d8099816e08228e881c7d255349cad56bbb3262",
+    "pinned.json": "c168483b2b0ac7733885117bda3f25fcf459b9ca4cbc7efa6044ce7b0dd69a30",
+    "build.mjs": "d987d7b2d100d6f554705d8f38793f2c6a750e9d3e36208273c73655d66d5b91",
+    "source.json": "6cdd94b3751b05acd9b89eeeee4d77bb7184479d46d0fb836fceac5af9dfb141",
+    "web-coach.json": "79c5de845902ce355d674e2a62caa7b594d4c0a3246811df7e522c13a1b43d00"
+  },
+  "baseSource": "83ab8ce0e2baeba8e9354da1c91fc58e047a38ee39cafa93eb9aee9488ba7061",
+  "baseWeb": {
+    "files": 97,
+    "bytes": 28034021,
+    "sha256": "115666963551236a7ffcf549cc7da03f54802e892ca47fbf45fcd213817fca9a"
+  },
+  "patches": [
+    {
+      "id": "58.1",
+      "commit": "50eec4443fdb20dc5e750f44ab891354a488a820",
+      "bytes": 8757,
+      "sha256": "0d94e9dee6f09b383b88cec31c847a8987c669ac977469241797a9bcfc30a7ff",
+      "paths": [
+        "src/world/p0-owner53.ts",
+        "studio/forge/p0-playable-guarded.ts",
+        "src/world/sealed-cells.ts",
+        "src/world/solver-regions.ts"
+      ]
+    },
+    {
+      "id": "59",
+      "commit": "a696c13482f9069cfb4bbad714652dc2635f2aa7",
+      "bytes": 19306,
+      "sha256": "ad10450d9d25bf86e4159594b98cff59d9b4ea4ac9729145eedfa306f4af1a83",
+      "paths": [
+        "src/main.ts",
+        "src/world/p0-return59.ts",
+        "src/world/p0-terrain59.ts"
+      ]
+    },
+    {
+      "id": "59-warm",
+      "commit": "a696c13482f9069cfb4bbad714652dc2635f2aa7",
+      "bytes": 2739,
+      "sha256": "f21a9bffe33ac21d274002768c4acc59f9e2a9e4508c7a065d76e7f0f106bcb0",
+      "paths": [
+        "src/main.ts",
+        "src/world/p0-warm59.ts"
+      ]
+    },
+    {
+      "id": "61-readiness",
+      "bytes": 10308,
+      "sha256": "e28a82eb9fd9ab29ea1596ed28a2d7f2747215a9ebd279bbf0859431d81316d8",
+      "paths": [
+        "src/main.ts",
+        "src/world/p0-warm59.ts"
+      ]
+    }
+  ],
+  "flags": {
+    "WS_RECOVERY_SEALED_FORGE": "1",
+    "WS_M02_UNIFIED_YARD_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
+    "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
+    "VITE_WS_PRIVATE_FULL_PERF": "1",
+    "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
+    "VITE_WS_PRIVATE_C03_OBSERVER": "1",
+    "VITE_WS_PRIVATE_RENDER_OWNER_AUDIT": "1",
+    "VITE_WS_PRIVATE_YARD_TRACK_REGIONS": "1",
+    "VITE_WS_PRIVATE_FORGE_GUARD_PROFILE": "1",
+    "VITE_WS_PRIVATE_TURNOUT_INSTANCES": "1",
+    "VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD": "1",
+    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_SWEEP": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_LEAVES": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_51": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_52": "1",
+    "VITE_WS_PRIVATE_P0_BENCH55": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_54": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_55": "1",
+    "VITE_WS_PRIVATE_M02_R8_COACH": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_56": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_58": "1",
+    "VITE_WS_PRIVATE_P0_TERRAIN59": "1",
+    "VITE_WS_PRIVATE_P0_WARM59": "1"
+  },
+  "privateBindings": {
+    "WS_PRIVATE_C03_MODEL": "c03-donor/model/liora.glb"
+  },
+  "excluded": [
+    "P0-60",
+    "P0-62"
+  ],
+  "versions": {
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "origin": "https://appassets.androidplatform.net/index.html",
+  "prefix": "windstars.u01-g-m02-unified-copy-v2.",
+  "result": {
+    "files": 848,
+    "sha256": "38fb3c06d0efa0016ce161b5f6414da1efc5714549cf540b62337851c22cdfb1"
+  },
+  "expectedWebFiles": 99,
+  "previous": {
+    "ref": "0c3ab0e67c68deacfb36aff0034b7f17ab7cdd78",
+    "source": "7c966296ece92e10d10aa9848f03febe1f2df0dbaa57f54c7e8a9d9c3c777d21",
+    "web": "8f3adf48df6422f40712a63c67a6c534116b2094d343194d0ff261708391c78e",
+    "build": "500f81ec08b846b2f16b41b7e867b91a8bd3cd8d9388709085a2844df6809e4c"
+  },
+  "pinnedThree": {
+    "build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "src/renderers/WebGLRenderer.js": "35cea4871231c3fddc3517dcd03fc876bdb8f9e73f1a77042b35e3de0498c4cd",
+    "src/renderers/webgl/WebGLProgram.js": "d1ce381d6bfd7a632e708b1cd49b3332c16c5d0165a9532ab20788f6fafcc7fa",
+    "src/renderers/webgl/WebGLPrograms.js": "18ecc3548865997851ee8fc1c7758aae078c572da38609205d1b6ac139c7b453"
+  }
+}
