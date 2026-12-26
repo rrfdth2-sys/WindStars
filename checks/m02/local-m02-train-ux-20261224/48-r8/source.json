@@ -1,0 +1,164 @@
+{
+  "host": "private full R8 / P0-55 / M02-48",
+  "clean": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+  "inputs": 829,
+  "assets": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "c03-donor/model/liora.glb": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588"
+  },
+  "p54": "4c2ac86149312fe31afb72d10bbd83eaec6e2ca683685f6e3557b2a1fef0d325",
+  "p55": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
+  "priorChanges": 20,
+  "patchGit": {
+    "48-port.patch": "c0a98604c8b861df74ef0354ddcb2ea254e5e122",
+    "15.patch": "b6ed4e5af27e2635fa3437853d8c90f2182a0b37",
+    "22-runtime.patch": "b5d9e20b5f02356d82b72b0f7a861448ffba4255",
+    "47-coach.patch": "c4e7449057d13bd3dd4fcc0859c3db664710bed8",
+    "46-walk-climb.patch": "7e2b133fd4a451125d20f955a6710715abf6a15f",
+    "input-ownership.patch": "7bee0a53616a2d83f978a025304ed5a3ad279fa5"
+  },
+  "reviewed47": [
+    "src/cartography/active.ts",
+    "src/cartography/m02-coach-service.local.ts",
+    "src/cartography/m02-dual-entry.ts",
+    "src/cartography/m02-unified-yard.local.ts",
+    "src/core/m02-coach-origin.local.ts",
+    "src/core/u01-v2-copy.ts",
+    "src/main.ts",
+    "vite.m02-world.config.ts"
+  ],
+  "from47": [
+    "src/cartography/m02-coach-service.local.ts"
+  ],
+  "context": {
+    "yardRoster": "a3cd1f98a8d160dcab101c646af5d8b9fc8d47a6fb164fd3da15963e9b648296",
+    "startupArm": "54623d33cbd7f2f979553450017c63ef7c9f490d7248c22f0fa3cc0202fc4738"
+  },
+  "modes": {
+    "coach": {
+      "steps": [
+        {
+          "patch": "15.patch",
+          "appliedSHA256": "75ce42f71d98fa4973479ae81b5c6c3e4740888ff51bd0cbe4e0bc470a3f44c1",
+          "files": [
+            "src/cartography/m02-unified-yard.local.ts"
+          ]
+        },
+        {
+          "patch": "22-runtime.patch",
+          "appliedSHA256": "2f3919b75ab77d164c73716dae9ff073cc6a0da57c046047c0f80208c343fbf5",
+          "files": [
+            "src/cartography/m02-cabin-camera.local.ts",
+            "src/cartography/m02-docked-passenger.local.ts",
+            "src/cartography/m02-dual-entry.ts",
+            "src/cartography/m02-unified-yard.local.ts",
+            "src/main.ts"
+          ]
+        },
+        {
+          "patch": "47-coach.patch",
+          "appliedSHA256": "ff24437e1eb865eb1b36ef783d03118748650148173b6688d2833f8ff4f640ea",
+          "files": [
+            "src/cartography/m02-coach-service.local.ts"
+          ]
+        },
+        {
+          "patch": "input-ownership.patch",
+          "appliedSHA256": "41e64da709b2ce79be10354b98a6232369b3fc04022f5a99bfca516c10b0c93b",
+          "files": [
+            "src/main.ts"
+          ]
+        },
+        {
+          "patch": "48-port.patch",
+          "appliedSHA256": "cdbc684864d9da25018b6c5b76dae66d1220221fc7e7b6cd89de5677bc9584b4",
+          "files": [
+            "src/cartography/m02-cabin-camera.local.ts",
+            "src/cartography/m02-coach-service.local.ts",
+            "src/cartography/m02-docked-passenger.local.ts",
+            "src/cartography/m02-dual-entry.ts",
+            "src/cartography/m02-unified-yard.local.ts",
+            "src/main.ts",
+            "vite.m02-world.config.ts"
+          ]
+        }
+      ],
+      "count": 844,
+      "sha256": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+      "changes": {
+        "src/cartography/m02-cabin-camera.local.ts": "1de49a1713eca38abba3750f8a4300eeb0130defbfd2d0a4bda06cd35cc587e3",
+        "src/cartography/m02-coach-service.local.ts": "c85ab62fe118add06a2ac6e09c3b54aa58252816b9d6d95324985068132b824d",
+        "src/cartography/m02-docked-passenger.local.ts": "2e9df01ab52d5f8d1c08244d59693b94ffb6ee0d723e012b07647c168e6c8492",
+        "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
+        "src/cartography/m02-unified-yard.local.ts": "f5547adf50d720ed72d8870e242af345ba41e20408abdf93d4b6f14b38da15dc",
+        "src/main.ts": "b23eea1ce2667592a022fdf50b122b0628c618c3b2786138ba8fa1d04a77f306",
+        "vite.m02-world.config.ts": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5"
+      },
+      "reversed": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149"
+    },
+    "sign": {
+      "steps": [
+        {
+          "patch": "46-walk-climb.patch",
+          "appliedSHA256": "a60613827a6e00c8c375591bb34d5c30e28f82e290ced344ebb580a14177e946",
+          "files": [
+            "src/game.ts"
+          ]
+        }
+      ],
+      "count": 842,
+      "sha256": "e95b0872c503b90e4420dcb9e405f79dead038b59803d7d8b4f0ea43b34d995d",
+      "changes": {
+        "src/game.ts": "ddd4b17d4c0b78518e0e938c71f615967133ed6ed0fa38d1da54e6684679ba40"
+      },
+      "reversed": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149"
+    }
+  },
+  "versions": {
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "allowList": {
+    "coach": {
+      "WS_RECOVERY_SEALED_FORGE": "1",
+      "WS_M02_UNIFIED_YARD_OPTIN": "1",
+      "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
+      "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
+      "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
+      "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
+      "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
+      "VITE_WS_PRIVATE_FULL_PERF": "1",
+      "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
+      "VITE_WS_PRIVATE_C03_OBSERVER": "1",
+      "VITE_WS_PRIVATE_RENDER_OWNER_AUDIT": "1",
+      "VITE_WS_PRIVATE_YARD_TRACK_REGIONS": "1",
+      "VITE_WS_PRIVATE_FORGE_GUARD_PROFILE": "1",
+      "VITE_WS_PRIVATE_TURNOUT_INSTANCES": "1",
+      "VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD": "1",
+      "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+      "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+      "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
+      "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+      "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1",
+      "VITE_WS_PRIVATE_P0_DOCK_SWEEP": "1",
+      "VITE_WS_PRIVATE_P0_DOCK_LEAVES": "1",
+      "VITE_WS_PRIVATE_P0_FORGE_51": "1",
+      "VITE_WS_PRIVATE_P0_FORGE_52": "1",
+      "VITE_WS_PRIVATE_P0_BENCH55": "1",
+      "VITE_WS_PRIVATE_P0_FORGE_54": "1",
+      "VITE_WS_PRIVATE_P0_FORGE_55": "1",
+      "VITE_WS_PRIVATE_M02_R8_COACH": "1"
+    },
+    "model": "private pinned input",
+    "signOnOnly": "VITE_WS_PRIVATE_M02_WALK_CLIMB"
+  }
+}

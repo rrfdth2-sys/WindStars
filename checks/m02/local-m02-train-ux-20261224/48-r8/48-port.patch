@@ -1,0 +1,272 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -238,6 +238,7 @@
+   if(railEntry){
+     rail=await railEntry.openM02WorldRail({
+       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
++      ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{coachLook:()=>yaw}:{}),
+       dryRail:()=>railWeatherReady&&[0,1].includes(select("weather").selectedIndex),
+       clearFootInput:()=>{releaseControls();game.resetFootActions();},
+       seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
+@@ -759,7 +760,7 @@
+   input("sun").oninput = () => (hour = +input("sun").value);
+   function photo() {
+     if(androidPreviewScope){previewDenied();return;}
+-    if(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"&&!lens&&rail?.cabinCamera?.active()){
++    if(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&!lens&&rail?.cabinCamera?.active()){
+       toast("车内可拖动转头，离车后可用自由镜头");return;
+     }
+     releaseControls();
+@@ -1077,7 +1078,7 @@
+   const shaftLayer=()=>import.meta.env.VITE_WS_M02_SHAFT_PIN?rail?.liveLayer?.()??null:null;
+   function follow(dt: number) {
+     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
+-    if(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"&&rail?.cabinCamera?.follow(camera))return;
++    if(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&rail?.cabinCamera?.follow(camera))return;
+     if (lens) {
+       camera.layers.enable(1);
+       camera.position.copy(free);
+diff --git a/src/cartography/m02-dual-entry.ts b/src/cartography/m02-dual-entry.ts
+--- a/src/cartography/m02-dual-entry.ts
++++ b/src/cartography/m02-dual-entry.ts
+@@ -38,7 +38,7 @@
+     if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
+       yardSeatBusy=dispatch.busy;
+       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+-        ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
++        ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
+         yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
+         board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+         draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
+diff --git a/src/cartography/m02-docked-passenger.local.ts b/src/cartography/m02-docked-passenger.local.ts
+--- a/src/cartography/m02-docked-passenger.local.ts
++++ b/src/cartography/m02-docked-passenger.local.ts
+@@ -97,7 +97,7 @@
+   hero.root.position.addScaledVector(pelvis.clone().sub(p),frac);
+  }
+  return {sit,stand,tick,draw,restoreHero,busy,followLockedBench,releaseBenchFollower,
+-   ...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinBlend:()=>{
++   ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{cabinBlend:()=>{
+      const f=T.MathUtils.smoothstep(elapsed,0,duration);
+      return phase==="seated"?1:phase==="walk"?0:phase==="sit"?f:1-f;
+    }}:{}),view:()=>({phase,revision,capsule:phys.capsule.isEnabled()})};
+diff --git a/src/cartography/m02-cabin-camera.local.ts b/src/cartography/m02-cabin-camera.local.ts
+--- a/src/cartography/m02-cabin-camera.local.ts
++++ b/src/cartography/m02-cabin-camera.local.ts
+@@ -1,4 +1,4 @@
+-// R20 closed yard only. Read the existing rider and body, write only the view.
++// Closed yard only. Read the existing rider and body, write only the view.
+ // Walking and seating retain their own input, movement and interlock owners.
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+diff --git a/vite.m02-world.config.ts b/vite.m02-world.config.ts
+--- a/vite.m02-world.config.ts
++++ b/vite.m02-world.config.ts
+@@ -248,6 +248,12 @@
+    if(createHash("sha256").update(raw).digest("hex")!==stamp)throw Error("Sealed Forge recipe lost its verified geometry pin");
+  }
+ }
++const r8Coach=process.env.VITE_WS_PRIVATE_M02_R8_COACH??"0";
++if(!["0","1"].includes(r8Coach)||r8Coach==="1"&&(
++ [unified,unifiedYard,unifiedYardDock,unifiedYardBench,unifiedYardSeat,
++  yardSafeReload,closedYardShaftReceiver,sealedForgeRecovery].some(v=>v!=="1")||
++ !v2copy||androidRailPreview||!process.env.WS_PRIVATE_C03_MODEL||process.env.VITE_WS_PRIVATE_YARD_PRESENTATION))
++ throw Error("R8 coach requires the complete private yard, copy, seat and sealed receiver");
+ export default defineConfig({
+   ...main,publicDir:realpathSync(verifiedPublic),
+   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -19,6 +19,7 @@
+ import type {RailRegionSpec} from "./rail-region";
+ import type {CandidateGroundBake} from "./m02-world-entry";
+ import {dressYardPanel} from "./m02-yard-panel.local";
++import {mountCoachService} from "./m02-coach-service.local";
+ import {mountCabinCamera} from "./m02-cabin-camera.local";
+ const key="windstars.m02-unified-yard.park.v1";
+ const topology="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
+@@ -77,7 +78,11 @@
+       prior.externalCap?.id!=="m02.ridge-link.saddle.limit"||!(prior.externalCap.hit>0&&prior.externalCap.hit<1))
+      throw Error("Original closed shaft receiver not mounted");
+   }
+-  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,closedReceiver);
++  const offerCoach=import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1";
++  if(offerCoach&&(!closedReceiver||!benchTrial||import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT!=="1"||
++     import.meta.env.VITE_WS_M02_YARD_SAFE_RELOAD!=="1"))throw Error("Missing coach interlocks");
++  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,
++    closedReceiver,offerCoach,offerCoach,offerCoach,offerCoach);
+   function owner(role:typeof roles[number]){
+    const id=site.contract.vehicles[role],saved=parking?.find(a=>a.vehicleId===id);
+    const berth=saved?site.contract.berths[role].find(a=>a.id===saved.berthId):site.contract.berths[role][0];
+@@ -125,7 +130,7 @@
+     });
+   }
+   host.phys.world.updateSceneQueries();mounted=true;
+-  const guardedCall=import.meta.env.WS_PRIVATE_R20_SAFE_BOARDING==="1"&&closedReceiver;
++  const guardedCall=import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&closedReceiver;
+   const safeFloor=guardedCall?()=>{
+    if(host.busy()||!host.phys.grounded||!host.phys.capsule.isEnabled())return false;
+    const p=host.game.p,hit=host.phys.world.castRayAndGetNormal(
+@@ -139,7 +144,12 @@
+   const absent={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+   // This staged yard does not mount an avatar owner. Only the existing world
+   // runtime may own a seat. Neither a depot click nor a stored berth grants one.
+-  const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{observePlayer:()=>({on:null,safePlatform:safeFloor()}),observeShaft:()=>absent});
++  // Share a single dispatcher. A choice at a clear berth changes who ticks it.
++  let coach:ReturnType<typeof mountCoachService>|undefined;
++  const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{
++    emptyPassengerCommissioning:offerCoach,observeShaft:()=>absent,
++    observePlayer:()=>coach?coach.observePlayer():{on:null,safePlatform:safeFloor()}
++  });
+   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
+   ui.style.cssText="position:fixed;left:12px;top:14%;z-index:5;max-width:190px;background:#182938;color:#fff;padding:8px";
+   ui.innerHTML='<div>银岭换乘站 · 测试</div><output></output><br><button data-yard="call" style="min-height:44px">召车</button> <button data-yard="park" style="min-height:44px">退储</button> <button data-yard="stop" style="min-height:44px">停止</button>';
+@@ -208,7 +218,28 @@
+     rig.travel.mine.stationary&&q.v===0&&q.arm==="brake"&&
+     (state.phase==="idle"||state.hold==="cancelled");
+   }
++  const availableForCoach=()=>!coach&&!pending&&!authorized&&!plate&&!passenger.busy()&&
++    !host.busy()&&host.uiAvailable()&&safeFloor()&&desk.state().phase==="idle"&&
++    drives.passenger.current().zone==="surface"&&!drives.passenger.target()&&rig.travel.passenger.stationary&&
++    drives.mine.current().zone==="mine-store"&&!drives.mine.target()&&rig.travel.mine.stationary&&
++    roles.every(r=>drives[r].cart.view().v===0&&drives[r].cart.view().arm==="brake");
++  if(offerCoach){
++   button("call").textContent="召唤矿车";
++   const choose=document.createElement("button");
++   choose.type="button";choose.dataset.yard="passenger";choose.textContent="召唤客车";choose.disabled=true;
++   choose.style.cssText="position:fixed;left:calc(50% - 47px);transform:translateX(-50%);bottom:max(66px,env(safe-area-inset-bottom));width:120px;min-height:46px;padding:6px;border:1px solid #cfbb8c;border-radius:10px;font:600 14px system-ui;color:#fff;background:#23594e;touch-action:manipulation";
++   ui.append(choose);
++   choose.onclick=()=>{
++     if(ui.hidden||choose.disabled||!availableForCoach())return;
++     // Start at the real surface berth. Do not bring back parked stock by moving it.
++     ui.inert=true;ui.remove();
++     delete host.canvas.dataset.m02UnifiedYard;
++     coach=mountCoachService(host,site,rig,drives,safeFloor,absent,desk);
++     coach.call();
++   };
++  }
+   const queue=(action:NonNullable<typeof pending>)=>{
++   if(coach)return;
+    if(!safeFloor()||!host.uiAvailable()){host.toast("请站到换乘站台的安全位置");return;}
+    if(drives.mine.target()||pending||plate||passenger.busy())return;
+    if(guardedCall&&(action==="mine-to-platform"?!recallFromStore():drives.mine.current().zone!=="platform"))return;
+@@ -255,6 +286,7 @@
+    const text=plate?"踏板已放下 · 矿车锁定":cmd.kind==="rider-confirmation"?"矿车到站 · 登乘未开放":cmd.kind==="brake-both"?(guardedCall&&recallFromStore()?"已取消 · 站稳后可重新召车":"联锁停车"):mine.target()?"矿车运行中":"已停稳";
+    if(lastVisible!==text){lastVisible=text;status.textContent=text;}
+    ui.hidden=host.busy()||!host.uiAvailable()||host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10;
++   if(offerCoach)button("passenger").disabled=ui.hidden||!availableForCoach();
+    button("call").disabled=guardedCall?!recallFromStore()||!safeFloor():!safeFloor()||!!mine.target()||mine.current().zone!=="mine-store";
+    button("park").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="platform"||!!plate;
+    if(seatTrial){
+@@ -285,7 +317,13 @@
+       bench:readBench(),...(seatTrial?{seat:passenger.view()}:{}),
+       cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
+   }
+-  return {...(import.meta.env.WS_PRIVATE_R20_CABIN_VIEW==="1"?{cabinCamera:mountCabinCamera(host,rig,passenger,()=>plate,ui)}:{}),
+-    yardTransferSaveTarget,tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
++  const mineView=offerCoach?mountCabinCamera(host,rig,passenger,()=>plate,ui):undefined;
++  return {...(mineView?{cabinCamera:{
++    active:()=> (coach?.cabinCamera??mineView).active(),
++    follow:(camera:T.PerspectiveCamera)=>(coach?.cabinCamera??mineView).follow(camera)
++   }}:{}),
++   yardTransferSaveTarget:()=>coach?coach.yardTransferSaveTarget():yardTransferSaveTarget(),
++   tick:(dt:number)=>{if(coach)return coach.tick(dt);tick(dt);return passenger.tick(dt);},
++   busy:()=> (coach??passenger).busy(),draw:()=> (coach??passenger).draw(),restoreHero:()=> (coach??passenger).restoreHero()};
+  }};
+ }
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -6,7 +6,7 @@
+ import type {mountIsolatedTransfer} from "./m02-transfer-native-fixture";
+ import type {makeNativeTransferTravel} from "./m02-transfer-travel";
+ import type {TransferSnapshot} from "./m02-transfer-dispatch";
+-import {bindNativeTransferDesk} from "./m02-transfer-desk";
++import type {bindNativeTransferDesk} from "./m02-transfer-desk";
+ import {dockedPassenger,type DockAvatarHost} from "./m02-docked-passenger.local";
+ import {mountCabinCamera} from "./m02-cabin-camera.local";
+ import {SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
+@@ -22,7 +22,7 @@
+ const eastZones=["platform","east","surface"] as const;
+ 
+ export function mountCoachService(host:Host,site:Site,rig:Rig,drives:Drives,
+-  safeFloor:()=>boolean,absent:TransferSnapshot["shaft"]){
++  safeFloor:()=>boolean,absent:TransferSnapshot["shaft"],desk:ReturnType<typeof bindNativeTransferDesk>){
+  const {phys,game,canvas}=host,actor=phys.capsule,world=phys.world;
+  const train=drives.passenger,stock=rig.travel.passenger,body=stock.group[1];
+  const id=site.contract.vehicles.passenger,mineId=site.contract.vehicles.mine;
+@@ -39,11 +39,6 @@
+      return null;
+    return anchor.clone();
+  };
+- const yardCoachStart=()=>{
+-   const foot=dryAnchor();
+-   if(!foot)throw Error("银岭站台落脚点受阻");
+-   return {foot,yaw:Math.atan2(look.x,-look.z)};
+- };
+  const ui=document.createElement("section");
+  ui.id="m02-unified-yard-controls";ui.hidden=true;
+  ui.setAttribute("aria-label","银岭换乘站 · 东侧观景车");
+@@ -87,11 +82,8 @@
+    !rig.receiverBuffer.isSensor()&&!rig.points.donor&&!host.busy();
+  const stopped=()=>train.cart.view().v===0&&train.cart.view().arm==="brake"&&
+    !train.target()&&stock.stationary&&!train.cart.view().blockedBy;
+- const desk=bindNativeTransferDesk(site,rig,world,drives,{
+-   emptyPassengerCommissioning:true,observeShaft:()=>absent,
+-   observePlayer:()=>({on:seated()&&rider.view().revision===rev&&locked(rev)?id:null,
+-      safePlatform:!rider.busy()&&safeFloor()})
+- });
++ const observePlayer=()=>({on:seated()&&rider.view().revision===rev&&locked(rev)?id:null,
++      safePlatform:!rider.busy()&&safeFloor()});
+  const permission=()=>lease===rig.tick&&!hold&&fence();
+  function checkRoute(){
+    lease=-1;
+@@ -206,7 +198,7 @@
+   }),
+   go=add("depart","驶往东端",()=>depart(false)),back=add("return","返回银岭",()=>depart(true)),
+   brake=add("stop","紧急停车",()=>stop("user-stop")),
+-  reset=add("restart","重新进站",()=>{if(phase==="hold"&&train.cart.view().v===0)location.reload();});
++  reset=add("restart","重置车次",()=>{if(phase==="hold"&&train.cart.view().v===0)location.reload();});
+  const protectedStock=[...stock.group,...stock.c,actor];
+  const stockLive=()=>protectedStock.every(c=>c.isValid())&&
+    [...rig.travel.passenger.group,...rig.travel.passenger.c,phys.capsule].every((c,i)=>c===protectedStock[i]);
+@@ -239,14 +231,14 @@
+    const q=train.cart.view(),r=rider.view(),floor=safeFloor(),fixed=coachFixed(),on=actorOnBoard();
+    const lock=seated()&&!!locked(rev),here=phase==="docked",moving=phase==="outbound"||phase==="inbound";
+    const inside=bench(),canSit=readySeat();
+-   ui.hidden=host.busy()||!host.uiAvailable()||(!rider.busy()&&game.p.distanceTo(anchor)>10&&phase!=="hold");
++   ui.hidden=host.busy()||!host.uiAvailable()||(!rider.busy()&&game.p.distanceTo(anchor)>10);
+    summon(phase==="ready",floor&&stopped()&&fence());
+    deploy(here&&!plate,floor&&stopped()&&fence());
+    retract(here&&!!plate&&!rider.busy());sit(here&&!!plate&&!rider.busy(),canSit);
+    stand(here&&seated());go(here&&seated());back(phase==="east",lock&&stopped());
+    brake(phase==="calling"||moving);reset(phase==="hold",q.v===0);
+    const distance=(train.evidence.totalM-legFrom).toFixed(1)+" 米";
+-   const text=phase==="hold"?q.v>0?"紧急制动中 · 请等候停车":"联锁停车 · 重新进站会重置本趟车":
++   const text=phase==="hold"?q.v>0?"紧急制动中 · 请等候停车":"联锁停车 · 重载世界并重置本趟车":
+      phase==="ready"?floor?"站台候车 · 召车后请留在原地":"请站到站台中央":
+      phase==="calling"?"空车进站 · 请留在站台 · "+distance:
+      phase==="outbound"?"驶往东端 · "+distance:phase==="inbound"?"返回银岭 · "+distance:
+@@ -261,6 +253,7 @@
+      xyz:train.point().position,travel:{...train.evidence},seat:r,player:game.p.toArray(),ground:phys.grounded,
+      deck:floor,coachFloor:on,door:!!plate?.c.isEnabled(),fixed,lock,foot:anchor.toArray(),
+      edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),stand:inside?.stand,
++     queued:game.queue.length,action:game.action,charge:game.chargeStage,donor:!!rig.points.donor,
+      receiver:fence(),shaft:absent.authorisedVehicle,mine:rig.travel.mine.c[0].translation(),
+      point:rig.feedback("east").pin
+    });
+@@ -279,9 +272,10 @@
+  // The only restore target for a transient cabin, trip or plate is the
+  // original dry platform. No position, door or dispatch lease is persisted.
+  function yardTransferSaveTarget(){
+-   if(!rider.busy()&&phase!=="hold"&&phase!=="calling"&&game.p.distanceTo(anchor)>6)return undefined;
++   // The normal world owns every walking save outside the active boarding area.
++   if(!rider.busy()&&(!plate||game.p.distanceTo(plate.sill)>2.5||Math.abs(game.p.y-plate.sill.y)>1.05))return undefined;
+    return dryAnchor();
+  }
+- return {yardCoachStart,yardTransferSaveTarget,tick,busy:rider.busy,draw:rider.draw,
++ return {call,observePlayer,yardTransferSaveTarget,tick,busy:rider.busy,draw:rider.draw,
+    restoreHero:rider.restoreHero,cabinCamera:camera};
+ }
