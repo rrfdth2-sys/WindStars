@@ -1,0 +1,477 @@
+{
+  "lane": "M04-D",
+  "layer": "L0",
+  "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "build": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "status": "HOLD",
+  "sources": {
+    "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "tests/m04-d/ridge-pause.mjs": "5800fac6835b3a6d34de196c5f4cfca64642d48bd86ce93e3b5fe75eed4e7046",
+    "tests/m04-d/sign-contact.mjs": "52418c37488f2440512d929f8098046e27626fbaeba60513273dcb110dab546b"
+  },
+  "collisionOwner": "M02 S14 station-sign",
+  "characterOwner": "Adventure and original Rapier controller",
+  "changes": {
+    "geometry": 0,
+    "lights": 0,
+    "collision": 0,
+    "drawCalls": "NOT RUN",
+    "screens": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "pressure": {
+    "scope": "Screen only. One R8 S14 platform fixture, original M02 and village, no active ride or candidate.",
+    "trace": "244dd32d4e9a01f7b9376690c8ea89c4bef3c25c4240183697ab65a271815c79",
+    "ticks": 2183,
+    "total": 18,
+    "holds": 9,
+    "status": "HOLD",
+    "seam": [
+      -115.1876,
+      29.0568,
+      -210.3285
+    ],
+    "axis": [
+      -0.87472595,
+      0,
+      -0.484617904
+    ],
+    "reference": "along positive downhill, side positive towards track, metres",
+    "rows": [
+      {
+        "direction": 1,
+        "stop": null,
+        "side": 0,
+        "stride": 1,
+        "status": "PASS",
+        "ticks": 84,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.016446536,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": null,
+        "side": 0,
+        "stride": 1,
+        "status": "HOLD",
+        "ticks": 70,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.017736559,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 0,
+        "side": 0,
+        "stride": 1,
+        "status": "PASS",
+        "ticks": 108,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.016371553,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 0,
+        "side": 0,
+        "stride": 1,
+        "status": "HOLD",
+        "ticks": 109,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.016198759,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 0,
+        "side": 0,
+        "stride": 0.56,
+        "status": "HOLD",
+        "ticks": 198,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.013654535,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 0,
+        "side": 0,
+        "stride": 0.56,
+        "status": "HOLD",
+        "ticks": 198,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.014513736,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": -0.85,
+        "side": 0,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 119,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.01561058,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": -0.85,
+        "side": 0,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 119,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.01716507,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 1.1,
+        "side": 0,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 119,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.016643589,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 1.1,
+        "side": 0,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 120,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.016435688,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 0,
+        "side": 0.14,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 119,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.015280728,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 0,
+        "side": 0.14,
+        "stride": 0.82,
+        "status": "PASS",
+        "ticks": 120,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.01659668,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 0,
+        "side": -0.14,
+        "stride": 0.82,
+        "status": "HOLD",
+        "ticks": 120,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.015702193,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 0,
+        "side": -0.14,
+        "stride": 0.82,
+        "status": "HOLD",
+        "ticks": 119,
+        "notOnFoot": 27,
+        "maxBurst": 27,
+        "standRefusals": 18,
+        "maxFoot": 0.587748413,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": -0.85,
+        "side": 0,
+        "stride": 1,
+        "status": "HOLD",
+        "ticks": 117,
+        "notOnFoot": 14,
+        "maxBurst": 13,
+        "standRefusals": 4,
+        "maxFoot": 0.512616043,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": -0.85,
+        "side": 0,
+        "stride": 1,
+        "status": "HOLD",
+        "ticks": 109,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.016063933,
+        "headMin": 2.4
+      },
+      {
+        "direction": 1,
+        "stop": 1.1,
+        "side": 0,
+        "stride": 1,
+        "status": "HOLD",
+        "ticks": 108,
+        "notOnFoot": 1,
+        "maxBurst": 1,
+        "standRefusals": 0,
+        "maxFoot": 0.01470459,
+        "headMin": 2.4
+      },
+      {
+        "direction": -1,
+        "stop": 1.1,
+        "side": 0,
+        "stride": 1,
+        "status": "PASS",
+        "ticks": 109,
+        "notOnFoot": 0,
+        "maxBurst": 0,
+        "standRefusals": 0,
+        "maxFoot": 0.018311386,
+        "headMin": 2.4
+      }
+    ],
+    "fields": [
+      "tick",
+      "alongM",
+      "sideM",
+      "footDeltaM",
+      "verticalVelocity",
+      "grounded",
+      "canStand",
+      "headM",
+      "state",
+      "previousWall",
+      "xyz"
+    ],
+    "firstClimb": [
+      1714,
+      -1.281874873,
+      -0.099425428,
+      0.066666489,
+      3.28,
+      0,
+      1,
+      2.4,
+      "climb",
+      1,
+      [
+        -114.018127441,
+        29.123467102,
+        -209.794250488
+      ]
+    ],
+    "contact": {
+      "scope": "Physical point probe only, one S14 load, original unmodified rail and settlement",
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "build": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+      "layer": "L0",
+      "initial": [
+        -112.6071592,
+        29.056801068,
+        -208.8988776
+      ],
+      "owner": "m02.silver-ridge.b.station-sign",
+      "base": [
+        -113.708015676,
+        29.0568,
+        -210.068969449
+      ],
+      "aabb": [
+        [
+          -113.778015442,
+          29.056799293,
+          -210.138969727
+        ],
+        [
+          -113.638015442,
+          30.25679934,
+          -209.998969726
+        ]
+      ],
+      "postAxis": -1.420004025,
+      "postSide": -0.490015302,
+      "radius": 0.300000012,
+      "margin": 0.012,
+      "clearance": [
+        {
+          "side": -0.18,
+          "signedPlanarGap": -0.09713856
+        },
+        {
+          "side": -0.14,
+          "signedPlanarGap": -0.057138594
+        },
+        {
+          "side": -0.1,
+          "signedPlanarGap": -0.01713862
+        },
+        {
+          "side": 0,
+          "signedPlanarGap": 0.08286134
+        },
+        {
+          "side": 0.1,
+          "signedPlanarGap": 0.182861316
+        },
+        {
+          "side": 0.14,
+          "signedPlanarGap": 0.222861309
+        }
+      ],
+      "rows": [
+        {
+          "side": 0,
+          "hits": [],
+          "climbs": [],
+          "air": 2,
+          "blocked": 0,
+          "peak": 0.016853874,
+          "maxY": 0
+        },
+        {
+          "side": -0.14,
+          "hits": [
+            {
+              "tick": 457,
+              "p": [
+                -114.044876099,
+                29.068800583,
+                -209.83480835
+              ],
+              "wall": true,
+              "normal": [
+                -0.894482493,
+                0,
+                0.447103024
+              ],
+              "witness": [
+                -113.778038025,
+                29.79747963,
+                -209.999023438
+              ]
+            },
+            {
+              "tick": 458,
+              "p": [
+                -114.017776489,
+                29.123467102,
+                -209.793624878
+              ],
+              "wall": true,
+              "normal": [
+                -0.848540306,
+                0,
+                0.529130757
+              ],
+              "witness": [
+                -113.778007507,
+                29.798736572,
+                -209.998962402
+              ]
+            },
+            {
+              "tick": 459,
+              "p": [
+                -113.979125977,
+                29.17540802,
+                -209.755966187
+              ],
+              "wall": true,
+              "normal": [
+                -0.742413223,
+                0,
+                0.669942141
+              ],
+              "witness": [
+                -113.77796936,
+                29.83070755,
+                -209.998916626
+              ]
+            },
+            {
+              "tick": 460,
+              "p": [
+                -113.931388855,
+                29.224625244,
+                -209.724517822
+              ],
+              "wall": true,
+              "normal": [
+                -0.589726448,
+                0,
+                0.807603061
+              ],
+              "witness": [
+                -113.777999878,
+                29.861326218,
+                -209.998962402
+              ]
+            }
+          ],
+          "climbs": [
+            {
+              "tick": 458,
+              "p": [
+                -114.017776489,
+                29.123467102,
+                -209.793624878
+              ],
+              "beforeWall": true,
+              "vy": 3.28
+            }
+          ],
+          "air": 40,
+          "blocked": 22,
+          "peak": 0.587748413,
+          "maxY": 3.28
+        }
+      ],
+      "trace": "b98aab169ea28c3c10f5bd00e865c003feceff1ba86928f6a98673b6ec13d9f9"
+    }
+  }
+}
