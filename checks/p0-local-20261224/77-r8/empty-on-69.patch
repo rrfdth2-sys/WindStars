@@ -1,0 +1,234 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -111,4 +111,5 @@
+  }
+  function stop(reason:string){
++   train.resume77();
+    hold||=reason;phase="hold";lease=-1;desk.cancel();train.cart.input("emergency");
+  }
+@@ -245,5 +246,5 @@
+    return guide(stand,"走到后排窗座旁");
+  }
+- function present(){
++ function present(previous?:R.Vector){
+    const q=train.cart.view(),r=rider.view(),floor=safeFloor(),fixed=coachFixed(),on=actorOnBoard();
+    const lock=seated()&&!!locked(rev),here=phase==="docked",moving=phase==="outbound"||phase==="inbound";
+@@ -267,5 +268,5 @@
+    canvas.dataset.m02Coach=JSON.stringify({
+      tick:rig.tick,phase,hold,legs,blocked,permitted,peakGap,berth:train.current().zone,
+-     id,s:q.s,v:q.v,brake:q.arm,body:body.translation(),same:stockLive(),handles:protectedStock.map(c=>c.handle),
++     id,s:q.s,v:q.v,brake:q.arm,body:previous??body.translation(),...(train.path77(1)?{path77:true}:{}),same:stockLive(),handles:protectedStock.map(c=>c.handle),
+      xyz:train.point().position,travel:{...train.evidence},seat:r,player:game.p.toArray(),ground:phys.grounded,
+      deck:floor,coachFloor:on,door:!!plate?.c.isEnabled(),fixed,lock,foot:anchor.toArray(),
+@@ -277,4 +278,11 @@
+  }
+  function tick(dt:number){
++   if(import.meta.env.VITE_WS_PRIVATE_P0_EMPTY_77==="1"&&phase==="calling"){
++     const mine=drives.mine,info=(canvas as HTMLCanvasElement&{__p0SealedRead?:()=>{fallback:string;total:number}}).__p0SealedRead?.();
++     train.empty77(actor,info?.total===7784&&!info.fallback&&!hold&&!plate&&!rider.busy()&&rider.view().phase==="walk"&&stockLive()&&
++       actor===phys.capsule&&actor.parent()===phys.body&&phys.grounded&&fence()&&dt===1/60&&
++       !mine.target()&&mine.current().zone==="mine-store"&&mine.cart.view().v===0&&mine.cart.view().arm==="brake");
++   }
++   const previous=train.path77(1)?.p;
+    rig.prepareFixed(dt);
+    if(!hold&&!stockLive())stop("identity");
+@@ -284,5 +292,5 @@
+    const busy=rider.tick(dt);
+    if(train.coachEastState()&&seated())follow();
+-   present();
++   present(previous);
+    return busy;
+  }
+diff --git a/src/cartography/m02-transfer-desk.ts b/src/cartography/m02-transfer-desk.ts
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -55,7 +55,8 @@
+    for(const [i,c] of v.c.entries()){
+      const unit=transferVehicleProfiles[role].cells[i],tag=native.physical.get(c.handle);
+-     if(!world.getCollider(c.handle)||!c.isEnabled()||c.isSensor()||tag?.id!==registered+".body."+i)
++     const path=drive.path77(i);
++     if(!world.getCollider(c.handle)||(!path&&!c.isEnabled())||c.isSensor()||tag?.id!==registered+".body."+i)
+        return {id:registered,vMps:q.v,brake:false,stopped:false,planted:false,body:[],berth:null};
+-     const p=c.translation(),rot=c.rotation(),q0=new T.Quaternion(rot.x,rot.y,rot.z,rot.w);
++     const p=path?.p??c.translation(),rot=path?.q??c.rotation(),q0=new T.Quaternion(rot.x,rot.y,rot.z,rot.w);
+      const base=new V(p.x,p.y,p.z).addScaledVector(new V(0,1,0).applyQuaternion(q0),-
+        (railHeadTopM+(unit.bottomAboveRailM+unit.topAboveRailM)*.5));
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -1,4 +1,5 @@
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
++import {switchHull77} from "../world/p0-dock55";
+ import {createRailCart,type RailProbe} from "./rail-cart";
+ import type {RailLine,RailVec} from "./rail-line";
+@@ -129,4 +130,115 @@
+    requestedSpeedMps:(_s,_d,max)=>dockRoll?Math.min(max,.42):coachRoute?Math.min(max,1.15):max,
+    scopedStop:()=>mapped?offsetS+mapped.endM:0,endContinuous:true});
++ // Only the initial, surveyed surface departure of the empty east recall.
++ // Pose ownership never leaves RailCart. Rejoin at the last completed fixed
++ // pose before any turnout, docking, failed grant or occupied movement.
++ const pair=v.group.slice(),hulls=v.c.slice();
++ let remote=false,finished=false,parkS=0;
++ const pose77=(i:number,s:number)=>bodyAt(layout[i],s);
++ function path77(i:number){
++   if(!remote)return;
++   const f=pose77(i,cart.view().s);
++   return {p:{x:Math.fround(f.center.x),y:Math.fround(f.center.y),z:Math.fround(f.center.z)},q:f.q};
++ }
++ function resume77(s=cart.view().s){
++   if(!remote)return;
++   remote=false;finished=true;
++   for(const [i,b] of pair.entries()){
++     const f=pose77(i,s);
++     b.setTranslation(f.center,true);b.setRotation(f.q,true);
++     b.setEnabled(true);switchHull77(world,hulls[i],true);
++   }
++   world.propagateModifiedBodyPositionsToColliders();
++   world.updateSceneQueries();
++ }
++ // The four 5 m throats. Test both original sets of detector volumes,
++ // including the separate S43 carrier samples. Only their geometry is fixed.
++ const throats:{p:T.Vector3;q:T.Quaternion;shape:R.Cuboid}[]=[];
++ function away77(f:ReturnType<typeof bodyAt>,half:R.Vector){
++   if(!throats.length){
++     const {lead,store,surface,mineStore}=site.lanes;
++     for(const lane of [lead.lane,store.lane,surface.lane,mineStore.lane]){
++       const add=(u:number,y:number,shape:R.Cuboid)=>{
++         const frame=railFrame(lane.at(lane===lead.lane?lane.lengthM-u:u));
++         throats.push({p:frame.p.addScaledVector(frame.u,y),q:frame.q,shape});
++       };
++       for(let j=0;j<23;j++)add(j*.22,.70,new R.Cuboid(.23,.9,1.38));
++       for(let j=0;j<17;j++)add(.16+j*.30,.68,new R.Cuboid(.18,.8,1.2));
++     }
++   }
++   const swept=new R.Cuboid(half.x+.30,half.y+.30,half.z+.30);
++   return throats.every(a=>f.center.distanceToSquared(a.p)>36||
++     !swept.intersectsShape(f.center,f.q,a.shape,a.p,a.q));
++ }
++ function clear77(s:number,actor:R.Collider){
++   const c=physical.travel.mine.c[0],mine=c.parent(),p=actor.parent();
++   if(!mine||!p||physical.physical.get(c.handle)?.id!==site.contract.vehicles.mine+".body.0"||!actor.isEnabled()||actor.isSensor()||!p.isEnabled()||!c.isEnabled()||c.isSensor()||
++      !physical.travel.mine.stationary||!mine.isEnabled()||!mine.isKinematic()||mine.numColliders()!==1||
++      !physical.receiverBuffer?.isEnabled()||physical.points.east.stage!=="dock"||physical.points.west.stage!=="dock"||
++      !physical.points.east.pin.isEnabled()||!physical.points.west.pin.isEnabled()||
++      world.colliders.len()!==21793||world.bodies.len()!==1414||physical.physical.size!==3406||
++      world.timestep!==Math.fround(1/60)||physical.openBoardingRole!==null)return false;
++   const point=(a:R.Vector)=>new V(a.x,a.y,a.z);
++   if(!(point(mine.translation()).distanceTo(mine.nextTranslation())<.0001&&point(mine.linvel()).length()<.05))return false;
++   // Check pending long motion too, before a distant body can cross the
++   // outer 8 m gate. The stock controller advances only after this tick.
++   let bounded=true;
++   world.forEachRigidBody(b=>{
++     if(!bounded||b.isFixed()||pair.includes(b))return;
++     const x=b.translation(),n=b.nextTranslation(),u=b.linvel();
++     if(!(Math.hypot(x.x-n.x,x.y-n.y,x.z-n.z)<2&&Math.hypot(u.x,u.y,u.z)<120))bounded=false;
++   });
++   if(!bounded)return false;
++   for(const [i,b] of pair.entries()){
++     const h=hulls[i],part=layout[i],f=pose77(i,s),old=pose77(i,remote?parkS:s);
++     const tag=physical.physical.get(h.handle);
++     if(v.group[i]!==b||v.c[i]!==h||world.bodies.get(b.handle)!==b||world.colliders.get(h.handle)!==h||
++        b.bodyType()!==R.RigidBodyType.KinematicPositionBased||b.numColliders()!==1||b.collider(0)!==h||
++        b.isEnabled()===remote||h.isEnabled()===remote||h.parent()!==b||h.isSensor()||h.activeHooks()||h.activeEvents()||
++        h.shapeType()!==R.ShapeType.Cuboid||h.contactSkin()!==0||tag?.group!=="vehicle"||
++        tag.id!==site.contract.vehicles.passenger+".body."+i)return false;
++     const half=h.halfExtents();
++     if(!(Math.hypot(half.x-part.L/2,half.y-part.H/2,half.z-part.W/2)<.00001&&
++        [b.translation(),b.nextTranslation(),h.translation()].every(t=>old.center.distanceTo(t)<.0001)&&
++        [b.rotation(),b.nextRotation(),h.rotation()].every(t=>Math.abs(old.q.dot(new T.Quaternion(t.x,t.y,t.z,t.w)))>.999999&&
++          Math.abs(t.x*t.x+t.y*t.y+t.z*t.z+t.w*t.w-1)<.00001)&&
++        [actor.translation(),p.nextTranslation()].every(t=>f.center.distanceTo(t)>12)))return false;
++     // Padded hull covers the next command and the neighbouring parked mine.
++     // Query all solids other than the two original hulls and original steel.
++     if(!away77(f,half))return false;
++     // No dynamic or unrecognised moving actor in the outer approach zone.
++     if(world.intersectionWithShape(f.center,f.q,new R.Ball(8),undefined,undefined,undefined,undefined,x=>{
++       const body=x.parent(),tag=physical.physical.get(x.handle);
++       return !!body&&!hulls.includes(x)&&x!==c&&(body.isDynamic()||tag?.group!=="steel"&&tag?.group!=="point-pin");
++     }))return false;
++     const mineGap=new R.Cuboid(half.x+.65,half.y+.10,half.z+.65);
++     const margin=new R.Cuboid(half.x+.22,half.y+.06,half.z+.22);
++     if(c.intersectsShape(mineGap,f.center,f.q)||world.intersectionWithShape(f.center,f.q,margin,
++       undefined,undefined,undefined,undefined,x=>!hulls.includes(x)&&physical.physical.get(x.handle)?.group!=="steel"))return false;
++   }
++   return true;
++ }
++ function empty77(actor:R.Collider,allowed:boolean){
++   if(finished||role!=="passenger")return;
++   if(!activeTo){resume77();return}
++   const q=cart.view();
++   if(!remote&&q.s===0)return;
++   let safe=false;
++   try{
++     safe=allowed&&!activeSeat()&&mapped?.id==="surface/platform"&&current.zone==="surface"&&activeTo.zone==="platform"&&
++       site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
++       orientation===1&&v.facing===-1&&v.c.length===2&&v.group.length===2&&
++       physical.travel.passenger===v&&physical.occupiedPassengerEastRoundTripTrial&&
++       q.direction===1&&q.arm==="power"&&q.reason==="RUN"&&!q.blockedBy&&!evidence.lastFault&&
++       q.s>0&&q.s<.42&&q.v>0&&q.v<.84&&R.version()==="0.17.3"&&clear77(q.s,actor);
++   }catch{safe=false}
++   if(!safe){finished=true;resume77();return}
++   if(!remote){
++     parkS=q.s;
++     for(const [i,b] of pair.entries()){switchHull77(world,hulls[i],false);b.setEnabled(false)}
++     remote=true;
++     world.updateSceneQueries();
++   }
++ }
+  function begin(to:BerthPose,authorise:(s:number)=>boolean){
+    const q=cart.view();demand(!activeTo&&!dockRoll&&!coachRoute&&dockM===null&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
+@@ -231,10 +343,11 @@
+       !readSeat(coachRoute.actor,coachRoute.revision)?.torsoClear)){coachRoute.tripped=true;cart.input("emergency");}
+    const before=cart.view();cart.step(h);const q=cart.view();
++   if(remote&&(q.blockedBy||evidence.lastFault||q.reason!=="RUN"||q.v<=0))resume77(before.s);
+    evidence.totalM+=Math.abs(q.s-before.s);
+    for(const [i,part] of layout.entries()){
+-     const f=bodyAt(part,q.s),old=v.c[i].translation(),d=f.center.distanceTo(new V(old.x,old.y,old.z));
++     const f=bodyAt(part,q.s),old=remote?pose77(i,before.s).center:v.c[i].translation(),d=f.center.distanceTo(new V(old.x,old.y,old.z));
+      evidence.maxStepM=Math.max(evidence.maxStepM,d);
+      demand(d<=.07,"car body moved by more than a real frame "+d);
+-     v.group[i].setNextKinematicTranslation(f.center);v.group[i].setNextKinematicRotation(f.q);
++     if(!remote){v.group[i].setNextKinematicTranslation(f.center);v.group[i].setNextKinematicRotation(f.q);}
+      v.shell[i].position.copy(f.center);v.shell[i].quaternion.copy(f.q);
+    }
+@@ -266,5 +379,5 @@
+    dockM=null;return true;
+  }
+- return {cart,begin,step,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
++ return {cart,begin,step,empty77,resume77,path77,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
+    role,current:()=>current,target:()=>activeTo,poseOrientation:()=>orientation};
+ }
+diff --git a/src/world/p0-dock55.ts b/src/world/p0-dock55.ts
+--- a/src/world/p0-dock55.ts
++++ b/src/world/p0-dock55.ts
+@@ -16,4 +16,12 @@
+   same:()=>boolean;stopped:()=>boolean;run:Run;duplicate:boolean;
+ };
++// Exactly one closed-stock collider enable transition per synchronous call.
++// Keep the existing index invalidation and every other dock restriction.
++let edit77:{world:R.World;hull:R.Collider;on:boolean}|undefined;
++export function switchHull77(world:R.World,hull:R.Collider,on:boolean){
++  if(edit77)throw Error("nested empty hull change");
++  edit77={world,hull,on};
++  try{hull.setEnabled(on)}finally{edit77=undefined}
++}
+ const owners=new WeakMap<R.World,Registration>();
+ const id="m02.ridge-tide.exchange", mine=id+".car.mine";
+@@ -167,5 +175,14 @@
+     "coSetHalfExtents","coSetRadius","coSetHalfHeight","coSetRoundRadius","coSetEnabled","coSetSensor",
+     "coSetCollisionGroups","coSetSolverGroups","coSetActiveHooks","coSetActiveEvents",
+-    "coSetActiveCollisionTypes","coSetContactSkin"])watch(raw,key,([h])=>!member(h));
++    "coSetActiveCollisionTypes","coSetContactSkin"])watch(raw,key,([h,on])=>{
++      if(!member(h))return true;
++      const e=edit77;
++      if(import.meta.env.VITE_WS_PRIVATE_P0_EMPTY_77==="1"&&key==="coSetEnabled"&&e&&e.world===w&&
++          !plate&&!passenger&&!change&&coach&&rig.openBoardingRole===null&&e.on===on&&
++          (e.hull===coach.front||e.hull===coach.hull)&&e.hull.handle===h){
++        edit77=undefined;return true;
++      }
++      return false;
++    });
+   watch(raw,"remove",([h])=>!member(h)||!!change&&!change.open&&
+     [...change.drops].some(c=>c.handle===h));
