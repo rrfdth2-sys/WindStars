@@ -16,6 +16,7 @@ assert.deepEqual(meta.build,b.enabled)
 assert.deepEqual(b.flagAbsent,b.explicitOff)
 assert(b.unmodifiedAssets===70&&forge.world===b.world)
 const js=read(join(dir,'ridge-entry',b.chunks[0].name),'utf8')
+assert(js.includes(model.stops.at(-1).hint))
 assert(js.includes('岩台晒染坡')&&js.includes('松岚初照')&&js.includes('m02DualTrains'))
 assert.equal(forge.source,hash('studio/examples/m04-d/ridge-dye.json'))
 assert.equal(forge.derived,hash('src/preview/m04-d/ridge-dye.generated.json'))
@@ -55,7 +56,15 @@ if(scope==='--screen'){
  result.screen={walk,ride,scope:'Separate rail and S14 foot screenings. They do not establish an uninterrupted visit.'}
  result.continuous={status:'HOLD',reason:'Paired canonical sessions still in progress'}
 }else{
- const on=get('ridge-full-on'),off=get('ridge-full-off')
+ const on=get('ridge-full-on'),off=get('ridge-full-off'),gate=get('guard-final')
+ assert.equal(gate.source,hash('src/preview/m04-d/ridge-tour.ts'))
+ assert.deepEqual(gate.unexpected,[])
+ assert.equal(gate.accept.length,3)
+ assert.equal(gate.reject.length,22)
+ assert.equal(on.initialSource,off.initialSource)
+ assert.deepEqual(on.first,off.first)
+ result.observerGuard={source:gate.source,scope:gate.scope,accept:gate.accept,reject:gate.reject}
+ result.limits.platformPressure='HOLD per station-contact.receipt.json. This replay covers the centre path only.'
  assert.equal(off.mode,'off');assert.equal(on.mode,'on')
  assert.deepEqual(off.nodes,on.nodes);assert.deepEqual(off.walk,on.walk)
  assert.deepEqual(off.end,on.end);assert.equal(off.trace,on.trace)
@@ -76,8 +85,9 @@ if(scope==='--screen'){
  assert.equal(on.observer.phase,'returned')
  assert.equal(on.observer.index,6)
  assert.equal(on.notes.length,5)
+ assert.deepEqual(on.notes.slice(1,4),model.stops.map(s=>s.hint))
  result.continuous={status:'PASS',start:'One synthetic S12 station load. No relocation after load.',
-   donor:on.donor,ticks:on.fixedTicks,offTrace:off.trace,onTrace:on.trace,maxTravel:on.maxTravel,
+   initialSource:on.initialSource,first:on.first,donor:on.donor,ticks:on.fixedTicks,offTrace:off.trace,onTrace:on.trace,maxTravel:on.maxTravel,
    nodes:on.nodes,owner:on.owner,vehicle:on.vehicle,exit:on.actualExit,sameVehicle:on.sameVehicle,
    parked:on.end,lift:on.lift,walk:on.walk,observer:on.observer,sequence:on.sequence}
 }

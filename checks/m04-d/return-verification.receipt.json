@@ -1,0 +1,370 @@
+{
+  "lane": "M04-D",
+  "id": "ridge-dye",
+  "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "layer": "L0",
+  "donor": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "build": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "inputs": "c9585ba6d107ee216b7a8a2f0f74ffe4d9fc6cbd9b249661140d2450395b048d",
+    "flagAbsent": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "explicitOff": {
+      "files": 92,
+      "bytes": 27874341,
+      "sha256": "8d269d661a9690f3e2f53f341af46e9a4c12f593bdd01b61eca927dad818cadf"
+    },
+    "enabled": {
+      "files": 93,
+      "bytes": 27902831,
+      "sha256": "a571d38b835fe1f5d8e68353e5995ea7cfe51692917fd1282c6fe1c1e034d98e"
+    },
+    "unmodifiedAssets": 70,
+    "assetBytes": 22781157,
+    "assetsHash": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "entryBefore": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "entryAfter": "3f4ade2b6008591c5d46051151e5edaac60fde06a516ddba25c742dc547855f2",
+    "chunks": [
+      {
+        "name": "assets/ridge-DkW1PsEO.js",
+        "bytes": 27418,
+        "sha256": "20f1f79ea454b481ae3f9e17678eadb0c03ea83a2894586a5f88bd420c8dcd9a"
+      }
+    ],
+    "deltaBytes": 28490,
+    "diagnostics": false,
+    "android": "NOT RUN",
+    "browser": "NOT RUN"
+  },
+  "sources": {
+    "src/preview/m04-d/ridge-tour.ts": "3deb8a664f56d7d35bb53ae90b9e2348dc9397e82262959082efa234dbc0ea0b",
+    "studio/examples/m04-d/ridge-dye.json": "1077f2b26f9dbe981127187cb07ca8feb669804ab20a25b042b5dfc060b22c78",
+    "src/preview/m04-d/ridge-dye.generated.json": "bace4ca987f6cdcb4761471c76665cc1ead11e51499923e48a3864a10b925f38",
+    "tests/m04-d/ride.mjs": "59dc39aac326846c894f075f1a9b4c4f272d594c22b21be2e499e81eb59cfab1",
+    "tests/m04-d/ridge.mjs": "216ef41a663ec91ea033062ea957edb0516ffe6904d7f82eeedd24c6018c3c33",
+    "tests/m04-d/return-guards.mjs": "64c1898beb0dce513c6f9fc8f60f2fae4404ed7a47f883343f360c7174a14610",
+    "tests/m04-d/return-receipt.mjs": "bd8a87b1cd125117f756781261f0b5fa94ffb0d4151c6dde296eb05fd0732471",
+    "tests/m04-d/ridge-walk.mjs": "e30810d53f2e52427900768faec390ced9451cee7351248b9884105f023fb583",
+    "src/main.ts": "173f581c41e59ff63540a9fa376f3b7df232fb09056382a9ff31cb9a9f8fc835",
+    "src/cartography/m02-world-ride.ts": "0b6808a666444eaa1836702f412977ee68aaa735101139608157eb8c8ec39ca6",
+    "src/game.ts": "9015aef736a75e971b55c2b477b8404bd5f31dc62b82aea86f8d4d897406ba81",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a"
+  },
+  "labels": {
+    "duringNative": "沿青色绣纹回到站台，登上来时的车。",
+    "final": "沿青穗回站。走中线避开站牌，再登上来时的车。",
+    "priorBuild": {
+      "files": 93,
+      "bytes": 27902816,
+      "sha256": "551c8172b9a1d816741fa934c9ae3272f6a787c82ddf4948402ce1c231819348"
+    },
+    "check": "Native replay loaded before the return hint changed. Only that string changed in both recipe and derived file. Final cue tested in the guarded HUD cases and entry build.",
+    "chunkComparison": {
+      "files": 21,
+      "renamed": 13,
+      "wordingChanges": 1
+    }
+  },
+  "status": {
+    "canonical": "PASS",
+    "observer": "PASS",
+    "platformPressure": "HOLD",
+    "webgl": "NOT RUN",
+    "mobile": "NOT RUN"
+  },
+  "gate": {
+    "scope": "Synthetic state transitions only",
+    "source": "3deb8a664f56d7d35bb53ae90b9e2348dc9397e82262959082efa234dbc0ea0b",
+    "accept": [
+      "normal",
+      "seamNoise",
+      "publishDelay"
+    ],
+    "reject": [
+      "noRailS",
+      "badVehicle",
+      "rolling",
+      "badSpeed",
+      "badCart",
+      "farAtStop",
+      "replacedOnExit",
+      "incompleteFoot",
+      "capsuleOff",
+      "staleExit",
+      "departed",
+      "duplicate",
+      "missingOwner",
+      "differentService",
+      "wrongLayer",
+      "jump",
+      "airborne",
+      "skipMark",
+      "leftStationAgain",
+      "wrongCar",
+      "wrongSerial",
+      "wrongDriver"
+    ],
+    "previousUnexpected": [
+      "noRailS",
+      "badSpeed",
+      "badCart",
+      "farAtStop",
+      "replacedOnExit",
+      "incompleteFoot",
+      "capsuleOff",
+      "staleExit",
+      "differentService",
+      "airborne",
+      "leftStationAgain"
+    ],
+    "unexpected": []
+  },
+  "journey": {
+    "start": "S12 construction platform",
+    "first": [
+      -90.02,
+      -25.586000839,
+      -198.24
+    ],
+    "restores": 1,
+    "relocations": 0,
+    "ticks": 12735,
+    "owner": "m02.ridge-tide",
+    "vehicle": "m02.ridge-tide.loaded",
+    "car": "-113.58610,28.55680,-207.13194",
+    "dismount": {
+      "id": "m02.silver-ridge.b",
+      "xyz": [
+        -112.607159197,
+        29.114801526,
+        -208.898877567
+      ],
+      "capsuleEnabled": true,
+      "stanceM": 0.058
+    },
+    "sequence": [
+      {
+        "tick": 1,
+        "phase": "idle",
+        "index": 0
+      },
+      {
+        "tick": 11616,
+        "phase": "stopped",
+        "index": 0
+      },
+      {
+        "tick": 11629,
+        "phase": "leaving",
+        "index": 0
+      },
+      {
+        "tick": 11661,
+        "phase": "walking",
+        "index": 0
+      },
+      {
+        "tick": 12678,
+        "phase": "back",
+        "index": 6
+      },
+      {
+        "tick": 12696,
+        "phase": "boarding",
+        "index": 6
+      },
+      {
+        "tick": 12728,
+        "phase": "returned",
+        "index": 6
+      }
+    ],
+    "events": [
+      [
+        "Tide Hall",
+        17,
+        "m02.ridge-tide",
+        "walk",
+        0,
+        "m02.tide-ledge.b"
+      ],
+      [
+        "board",
+        50,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        "m02.tide-ledge.b"
+      ],
+      [
+        "stop signal",
+        203,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "west locked",
+        268,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "carrier",
+        2141,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "dock secured",
+        2154,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "in transfer",
+        2203,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "high dock",
+        5284,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "clear carrier",
+        5637,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "off-station brake",
+        5670,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        ""
+      ],
+      [
+        "ridge stop",
+        11615,
+        "m02.ridge-tide",
+        "ride",
+        1,
+        "m02.silver-ridge.b"
+      ],
+      [
+        "foot",
+        11660,
+        "m02.ridge-tide",
+        "walk",
+        2,
+        "m02.silver-ridge.b"
+      ],
+      [
+        "same cart",
+        12727,
+        "m02.ridge-tide",
+        "ride",
+        3,
+        "m02.silver-ridge.b"
+      ]
+    ],
+    "notes": [
+      "岩台北站 · 沿站台中央走过坡口，再停下看松林里的染布。",
+      "沿朱色花簇下坡，去松前看看。",
+      "回望西坡。染布上，一轮朝日刚越过银岭。",
+      "沿青色绣纹回到站台，登上来时的车。",
+      "岩台晒染坡 · 已回到来时的车。"
+    ],
+    "otherCars": [
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-mirror.intertie.passage",
+        372.63728089,
+        0,
+        0
+      ]
+    ],
+    "lift": {
+      "side": "high",
+      "rise": 58.435194823,
+      "actualMotionTicks": 3019,
+      "movingWithPin": 0,
+      "pins": [
+        false,
+        true
+      ],
+      "gate": [
+        false,
+        true
+      ],
+      "align": [
+        false,
+        true
+      ]
+    },
+    "walk": {
+      "metres": 62.191729154,
+      "ticks": 1034,
+      "gap": 0.111209752,
+      "health": 100,
+      "denied": 0,
+      "air": 0,
+      "headMCap2_4": 2.4,
+      "largestFootErrorM": 0.050936644,
+      "trace": "88047ea045b0220be62bd90bdc7cc205e16c74fad1488e4b8760601207bdbf21"
+    },
+    "originalActiveForge": 2,
+    "retained": 52211,
+    "mounted": {
+      "colliders": 62812,
+      "bodies": 557
+    },
+    "trace": "0b5ca0cf22029567e195d2b750eb4e9b5c06112166bd42562d2f74efae3e766d",
+    "previousOff": "0b5ca0cf22029567e195d2b750eb4e9b5c06112166bd42562d2f74efae3e766d",
+    "previousOn": "0b5ca0cf22029567e195d2b750eb4e9b5c06112166bd42562d2f74efae3e766d",
+    "freshOff": "NOT RUN",
+    "comparison": "6609965 paired native run used as reference for this new opt-in trip."
+  },
+  "pressure": {
+    "file": "station-contact.receipt.json",
+    "status": "HOLD",
+    "legs": 18,
+    "holds": 9
+  },
+  "geometry": {
+    "placement": "ridge-dye.receipt.json",
+    "role": "M02 owns the station and sign. M04-D reads published state only.",
+    "newMeshes": 0,
+    "newTriangles": 0,
+    "newMaterials": 0,
+    "newInstances": 0,
+    "newLights": 0,
+    "newColliders": 0,
+    "drawCalls": "NOT RUN"
+  }
+}

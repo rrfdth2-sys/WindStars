@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
+import {Vector3} from 'three'
 import {json,recovery} from './world.mjs'
 import {engine,fixture} from './fixture.mjs'
 
@@ -8,7 +10,17 @@ export async function ride(h,{quick=false,onStep}={}){
  const {rail,game,phys,canvas}=h
  const d=canvas.dataset
  const j=k=>JSON.parse(d['m02'+k]||'null')
- const first=await fixture(h,json(recovery+'/review/harness/shaft-seed.synthetic.json').position,quick)
+ // The optional original synthetic file is not bundled in the recovery archive.
+ // A fresh test position can be derived from the same M02 construction record.
+ const seedFile=recovery+'/review/harness/shaft-seed.synthetic.json'
+ const platform=json('studio/examples/m02/tide-ledge.route.json').construction.stops.find(s=>s.id===home)
+ assert(platform)
+ const origin=new Vector3(...platform.platform.center)
+ const source=existsSync(seedFile)?'S12 synthetic file':'S12 construction platform'
+ const location=existsSync(seedFile)?json(seedFile).position:h.world.locate(origin,0)
+ const first=await fixture(h,location,quick)
+ assert(new Vector3(...first).distanceTo(origin)<.12)
+ console.log('test origin',source,home,first)
  const clock=engine(h,onStep)
  const site=j('TideShaft')
  const controls=()=>document.body.children.find(c=>c.id==='m02-rail-controls'&&!c.hidden)
@@ -121,5 +133,5 @@ export async function ride(h,{quick=false,onStep}={}){
    assert(!phys.capsule.isEnabled())
    checkParked()
  }
- return {first,foot,clock,site,owner,others,car,nodes,checkParked,reboard,lift}
+ return {source,first,foot,clock,site,owner,others,car,nodes,checkParked,reboard,lift}
 }

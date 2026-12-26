@@ -17,6 +17,7 @@ export BLENDER_USER_CONFIG="$out/blender-config"
 export GOMAXPROCS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 UV_THREADPOOL_SIZE=1 RAYON_NUM_THREADS=1
 unset WS_M04_D WS_M04_D_RIDGE WS_M04_D_DISCOVERY WS_M04_D_VISUAL WS_M04_D_QA
 M04D_AUDIT="$out/ridge-compile.json" node tests/m04-d/compile-ridge.mjs
+M04D_AUDIT="$out/guard-final.json" node tests/m04-d/return-guards.mjs
 M04D_AUDIT="$out/ridge-geometry.json" node tests/m04-d/geometry.mjs --ridge
 node tools/m04-d/export-ridge.mjs "$out/ridge-loom.json" > "$out/ridge-art.log"
 blender --background --factory-startup -t 1 --python-exit-code 3 --python tools/m04-d/editable.py \

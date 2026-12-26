@@ -67,7 +67,7 @@ try{
  const end=read('m02DualTrains')
  assert.deepEqual(stamps,end)
  const output={lane:'M04-D',world:h.receipt.source.world,donor:h.receipt.result.sha256,mode,quick,before,mounted,
-   first:run.first,restores:1,relocationsAfterLoad:0,vehicle:run.site.id,owner:run.owner,otherOwners:run.others,
+   initialSource:run.source,first:run.first,restores:1,relocationsAfterLoad:0,vehicle:run.site.id,owner:run.owner,otherOwners:run.others,
    fixedTicks:run.clock.ticks,maxTravel,nodes:run.nodes,sameVehicle:run.car,actualExit,stamps,end,
    lift:{side:run.lift.side,rise:run.lift.y,actualMotionTicks:run.lift.movingSteps,movingWithPin:run.lift.movingWithPin,
     pins:run.lift.pins,gate:run.lift.gate,align:run.lift.align},
