@@ -1,0 +1,1439 @@
+{
+  "status": "HOLD",
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "driver": "2df3e627ded1e58726e1bbe2d7b55a2f2393e29c07017d756497540f9fb1844f",
+  "web": {
+    "A": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a",
+    "B": "80ab2cd8adcdf589d87e90eb47d1b5bea1ad46400072d5609b9a347330fd4922"
+  },
+  "browser": "159.0.4402.78",
+  "engine": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+    1280,
+    720,
+    1280,
+    720,
+    1
+  ],
+  "settings": [
+    1,
+    false,
+    false,
+    false,
+    false,
+    10.35,
+    0
+  ],
+  "assets": 89,
+  "fixedSet": "e4c40ee72145491cbad9e733893d4c5970b2abeafdd2faed4db10ff0b5de65f1",
+  "columns": [
+    "frames",
+    "steps",
+    "fps",
+    "rafP95ms",
+    "cpuP95ms",
+    "over100ms",
+    "trees",
+    "queries",
+    "drawCalls",
+    "triangles"
+  ],
+  "checks": [
+    {
+      "id": "A1",
+      "frames": 356,
+      "ticks": 1507,
+      "acceptedClicks": 6,
+      "legacyBeforeAfter": [
+        8,
+        8
+      ],
+      "guardedFrames": 356,
+      "arrivalPermitted": 691,
+      "doorRejected": true,
+      "seatGuard": true,
+      "maxWalkResidualMm": 69,
+      "active": [
+        106,
+        7784
+      ],
+      "departColliders": [
+        21808,
+        21809
+      ],
+      "stoppedSteps": 66,
+      "stopAt": {
+        "step": 315,
+        "metres": 5.245051,
+        "speed": 1.15295
+      },
+      "stopQueueMs": 311.6,
+      "stopToRafMs": 455.1,
+      "errors": 0
+    },
+    {
+      "id": "B1",
+      "frames": 334,
+      "ticks": 1452,
+      "acceptedClicks": 6,
+      "legacyBeforeAfter": [
+        8,
+        8
+      ],
+      "guardedFrames": 334,
+      "arrivalPermitted": 691,
+      "doorRejected": true,
+      "seatGuard": true,
+      "maxWalkResidualMm": 69,
+      "active": [
+        106,
+        7784
+      ],
+      "departColliders": [
+        21808,
+        21809
+      ],
+      "stoppedSteps": 66,
+      "stopAt": {
+        "step": 314,
+        "metres": 5.225835,
+        "speed": 1.156606
+      },
+      "stopQueueMs": 211.1,
+      "stopToRafMs": 357.6,
+      "errors": 0
+    },
+    {
+      "id": "B2",
+      "frames": 361,
+      "ticks": 1481,
+      "acceptedClicks": 6,
+      "legacyBeforeAfter": [
+        8,
+        8
+      ],
+      "guardedFrames": 361,
+      "arrivalPermitted": 691,
+      "doorRejected": true,
+      "seatGuard": true,
+      "maxWalkResidualMm": 57,
+      "active": [
+        106,
+        7784
+      ],
+      "departColliders": [
+        21808,
+        21809
+      ],
+      "stoppedSteps": 66,
+      "stopAt": {
+        "step": 314,
+        "metres": 5.225835,
+        "speed": 1.156606
+      },
+      "stopQueueMs": 301.6,
+      "stopToRafMs": 507.6,
+      "errors": 0
+    },
+    {
+      "id": "A2",
+      "frames": 344,
+      "ticks": 1468,
+      "acceptedClicks": 6,
+      "legacyBeforeAfter": [
+        8,
+        8
+      ],
+      "guardedFrames": 344,
+      "arrivalPermitted": 691,
+      "doorRejected": true,
+      "seatGuard": true,
+      "maxWalkResidualMm": 50,
+      "active": [
+        106,
+        7784
+      ],
+      "departColliders": [
+        21808,
+        21809
+      ],
+      "stoppedSteps": 66,
+      "stopAt": {
+        "step": 313,
+        "metres": 5.206559,
+        "speed": 1.160267
+      },
+      "stopQueueMs": 458,
+      "stopToRafMs": 635.3,
+      "errors": 0
+    }
+  ],
+  "comparisons": {
+    "empty": {
+      "sameRoute": true,
+      "strictFps": false,
+      "pairs": null,
+      "renderChecks": [
+        {
+          "A": "A1",
+          "B": "B1",
+          "commonStepEnds": 0,
+          "equalDrawAndTri": 0
+        },
+        {
+          "A": "A2",
+          "B": "B2",
+          "commonStepEnds": 0,
+          "equalDrawAndTri": 0
+        }
+      ]
+    },
+    "walk": {
+      "sameRoute": false,
+      "strictFps": false,
+      "pairs": null,
+      "renderChecks": null
+    },
+    "ride": {
+      "sameRoute": true,
+      "strictFps": false,
+      "pairs": null,
+      "renderChecks": [
+        {
+          "A": "A1",
+          "B": "B1",
+          "commonStepEnds": 0,
+          "equalDrawAndTri": 0
+        },
+        {
+          "A": "A2",
+          "B": "B2",
+          "commonStepEnds": 0,
+          "equalDrawAndTri": 0
+        }
+      ]
+    },
+    "stop": {
+      "sameRoute": false,
+      "strictFps": false,
+      "pairs": null,
+      "renderChecks": null
+    }
+  },
+  "windows": {
+    "A1": {
+      "empty": {
+        "relative": [
+          31,
+          660
+        ],
+        "absolute": [
+          255,
+          884
+        ],
+        "metres": 18.632578,
+        "headChecks": 145356,
+        "shapeChecks": 24226,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          5.963747,
+          5.991781
+        ],
+        "inside": [
+          104,
+          624,
+          5.963747,
+          220.1,
+          218.4,
+          104,
+          625,
+          484350,
+          44254,
+          177132000
+        ],
+        "insideRange": [
+          34,
+          657
+        ],
+        "covering": [
+          106,
+          636,
+          5.991781,
+          220.1,
+          218.4,
+          106,
+          637,
+          489820,
+          45099,
+          180538342
+        ],
+        "coveringRange": [
+          28,
+          663
+        ],
+        "tickWeightedP95Ms": [
+          220.1,
+          218.4
+        ],
+        "perStep": {
+          "reads": [
+            768.809524,
+            777.492063
+          ],
+          "trees": [
+            0.992063,
+            1.011111
+          ],
+          "readMs": [
+            7.397619,
+            7.469524
+          ],
+          "treeMs": [
+            5.827619,
+            5.930317
+          ],
+          "sim": [
+            24.680794,
+            25.026032
+          ],
+          "rapier": [
+            6.350635,
+            6.454444
+          ]
+        }
+      },
+      "walk": {
+        "relative": [
+          7,
+          90
+        ],
+        "absolute": [
+          1044,
+          1127
+        ],
+        "metres": 2.165901,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": false,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          34,
+          82,
+          24.93217,
+          68.8,
+          62.6,
+          0,
+          2,
+          7699,
+          14574,
+          55454844
+        ],
+        "insideRange": [
+          8,
+          89
+        ],
+        "covering": [
+          36,
+          88,
+          24.499796,
+          68.8,
+          62.6,
+          0,
+          2,
+          8221,
+          15341,
+          58299647
+        ],
+        "coveringRange": [
+          5,
+          92
+        ],
+        "tickWeightedP95Ms": [
+          92.8,
+          62.6
+        ],
+        "perStep": {
+          "reads": [
+            91.654762,
+            97.869048
+          ],
+          "trees": [
+            0.02381,
+            0.02381
+          ],
+          "readMs": [
+            1.739286,
+            1.859524
+          ],
+          "treeMs": [
+            0.133333,
+            0.133333
+          ],
+          "sim": [
+            9.79881,
+            10.60119
+          ],
+          "rapier": [
+            5.557143,
+            5.979762
+          ]
+        }
+      },
+      "ride": {
+        "relative": [
+          31,
+          222
+        ],
+        "absolute": [
+          1381,
+          1572
+        ],
+        "metres": 3.349012,
+        "headChecks": 27732,
+        "shapeChecks": 4622,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          4.063028,
+          4.142663
+        ],
+        "inside": [
+          31,
+          186,
+          4.117631,
+          341.3,
+          343,
+          31,
+          186,
+          166372,
+          9581,
+          35305648
+        ],
+        "insideRange": [
+          34,
+          219
+        ],
+        "covering": [
+          33,
+          198,
+          4.088307,
+          344,
+          343,
+          33,
+          198,
+          179384,
+          10199,
+          37579131
+        ],
+        "coveringRange": [
+          28,
+          225
+        ],
+        "tickWeightedP95Ms": [
+          341.3,
+          343
+        ],
+        "perStep": {
+          "reads": [
+            866.520833,
+            934.291667
+          ],
+          "trees": [
+            0.96875,
+            1.03125
+          ],
+          "readMs": [
+            14.517187,
+            15.61875
+          ],
+          "treeMs": [
+            5.777083,
+            6.123958
+          ],
+          "sim": [
+            37.5875,
+            40.042708
+          ],
+          "rapier": [
+            19.458854,
+            20.598958
+          ]
+        }
+      },
+      "stop": {
+        "relative": [
+          1,
+          30
+        ],
+        "absolute": [
+          1666,
+          1695
+        ],
+        "metres": 0,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": true,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          5,
+          30,
+          5.403069,
+          311,
+          167.8,
+          5,
+          30,
+          4687,
+          1490,
+          5665330
+        ],
+        "insideRange": [
+          1,
+          30
+        ],
+        "covering": null,
+        "coveringRange": [
+          1,
+          30
+        ],
+        "tickWeightedP95Ms": [
+          311,
+          167.8
+        ],
+        "perStep": {
+          "reads": [
+            156.233333,
+            156.233333
+          ],
+          "trees": [
+            1,
+            1
+          ],
+          "readMs": [
+            3.59,
+            3.59
+          ],
+          "treeMs": [
+            5.626667,
+            5.626667
+          ],
+          "sim": [
+            22.573333,
+            22.573333
+          ],
+          "rapier": [
+            18.38,
+            18.38
+          ]
+        }
+      }
+    },
+    "B1": {
+      "empty": {
+        "relative": [
+          31,
+          660
+        ],
+        "absolute": [
+          262,
+          891
+        ],
+        "metres": 18.632578,
+        "headChecks": 145356,
+        "shapeChecks": 24226,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          6.101671,
+          6.114641
+        ],
+        "inside": [
+          104,
+          624,
+          6.102319,
+          201.8,
+          201.6,
+          104,
+          625,
+          484182,
+          44281,
+          177133360
+        ],
+        "insideRange": [
+          36,
+          659
+        ],
+        "covering": [
+          106,
+          636,
+          6.11388,
+          201.8,
+          201.6,
+          106,
+          637,
+          489652,
+          45126,
+          180539630
+        ],
+        "coveringRange": [
+          30,
+          665
+        ],
+        "tickWeightedP95Ms": [
+          201.8,
+          201.6
+        ],
+        "perStep": {
+          "reads": [
+            768.542857,
+            777.225397
+          ],
+          "trees": [
+            0.992063,
+            1.011111
+          ],
+          "readMs": [
+            7.222381,
+            7.312222
+          ],
+          "treeMs": [
+            5.743175,
+            5.859841
+          ],
+          "sim": [
+            23.998413,
+            24.416032
+          ],
+          "rapier": [
+            6.195238,
+            6.32
+          ]
+        }
+      },
+      "walk": {
+        "relative": [
+          7,
+          90
+        ],
+        "absolute": [
+          1037,
+          1120
+        ],
+        "metres": 2.166046,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": false,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          23,
+          83,
+          16.486273,
+          92.7,
+          87.3,
+          1,
+          2,
+          6777,
+          9550,
+          36241708
+        ],
+        "insideRange": [
+          8,
+          90
+        ],
+        "covering": [
+          24,
+          87,
+          16.465423,
+          92.7,
+          87.3,
+          1,
+          2,
+          7094,
+          10006,
+          37946064
+        ],
+        "coveringRange": [
+          4,
+          90
+        ],
+        "tickWeightedP95Ms": [
+          111,
+          110.5
+        ],
+        "perStep": {
+          "reads": [
+            80.678571,
+            84.452381
+          ],
+          "trees": [
+            0.02381,
+            0.02381
+          ],
+          "readMs": [
+            1.841667,
+            1.940476
+          ],
+          "treeMs": [
+            0.140476,
+            0.140476
+          ],
+          "sim": [
+            11.245238,
+            11.95119
+          ],
+          "rapier": [
+            6.392857,
+            6.720238
+          ]
+        }
+      },
+      "ride": {
+        "relative": [
+          31,
+          222
+        ],
+        "absolute": [
+          1334,
+          1525
+        ],
+        "metres": 3.349012,
+        "headChecks": 27732,
+        "shapeChecks": 4622,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          4.872626,
+          4.943688
+        ],
+        "inside": [
+          31,
+          186,
+          4.917045,
+          306.5,
+          309,
+          31,
+          186,
+          125000,
+          9581,
+          35304916
+        ],
+        "insideRange": [
+          33,
+          218
+        ],
+        "covering": [
+          33,
+          198,
+          4.899341,
+          306.5,
+          309,
+          33,
+          198,
+          133560,
+          10199,
+          37578435
+        ],
+        "coveringRange": [
+          27,
+          224
+        ],
+        "tickWeightedP95Ms": [
+          306.5,
+          309
+        ],
+        "perStep": {
+          "reads": [
+            651.041667,
+            695.625
+          ],
+          "trees": [
+            0.96875,
+            1.03125
+          ],
+          "readMs": [
+            7.944271,
+            8.540104
+          ],
+          "treeMs": [
+            5.896875,
+            6.279688
+          ],
+          "sim": [
+            30.760417,
+            32.798958
+          ],
+          "rapier": [
+            20.443229,
+            21.73125
+          ]
+        }
+      },
+      "stop": {
+        "relative": [
+          1,
+          30
+        ],
+        "absolute": [
+          1618,
+          1647
+        ],
+        "metres": 0,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": true,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          5,
+          30,
+          6.367804,
+          208.1,
+          145.7,
+          5,
+          30,
+          4687,
+          1486,
+          5664998
+        ],
+        "insideRange": [
+          1,
+          30
+        ],
+        "covering": null,
+        "coveringRange": [
+          1,
+          30
+        ],
+        "tickWeightedP95Ms": [
+          208.1,
+          145.7
+        ],
+        "perStep": {
+          "reads": [
+            156.233333,
+            156.233333
+          ],
+          "trees": [
+            1,
+            1
+          ],
+          "readMs": [
+            3.383333,
+            3.383333
+          ],
+          "treeMs": [
+            5.473333,
+            5.473333
+          ],
+          "sim": [
+            21.5,
+            21.5
+          ],
+          "rapier": [
+            17.526667,
+            17.526667
+          ]
+        }
+      }
+    },
+    "B2": {
+      "empty": {
+        "relative": [
+          31,
+          660
+        ],
+        "absolute": [
+          280,
+          909
+        ],
+        "metres": 18.632578,
+        "headChecks": 145356,
+        "shapeChecks": 24226,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          6.044754,
+          6.075299
+        ],
+        "inside": [
+          104,
+          624,
+          6.044754,
+          214,
+          212.8,
+          104,
+          625,
+          484350,
+          44242,
+          177131976
+        ],
+        "insideRange": [
+          34,
+          657
+        ],
+        "covering": [
+          106,
+          636,
+          6.075299,
+          214,
+          212.8,
+          106,
+          637,
+          489820,
+          45087,
+          180538246
+        ],
+        "coveringRange": [
+          28,
+          663
+        ],
+        "tickWeightedP95Ms": [
+          214,
+          212.8
+        ],
+        "perStep": {
+          "reads": [
+            768.809524,
+            777.492063
+          ],
+          "trees": [
+            0.992063,
+            1.011111
+          ],
+          "readMs": [
+            7.333651,
+            7.422222
+          ],
+          "treeMs": [
+            5.774444,
+            5.887937
+          ],
+          "sim": [
+            24.279206,
+            24.694603
+          ],
+          "rapier": [
+            6.123968,
+            6.25127
+          ]
+        }
+      },
+      "walk": {
+        "relative": [
+          7,
+          90
+        ],
+        "absolute": [
+          1060,
+          1143
+        ],
+        "metres": 2.165935,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": true,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          39,
+          84,
+          27.932961,
+          53.1,
+          49.5,
+          0,
+          3,
+          8257,
+          16542,
+          62833748
+        ],
+        "insideRange": [
+          7,
+          90
+        ],
+        "covering": null,
+        "coveringRange": [
+          7,
+          90
+        ],
+        "tickWeightedP95Ms": [
+          53.1,
+          49.5
+        ],
+        "perStep": {
+          "reads": [
+            98.297619,
+            98.297619
+          ],
+          "trees": [
+            0.035714,
+            0.035714
+          ],
+          "readMs": [
+            1.7,
+            1.7
+          ],
+          "treeMs": [
+            0.194048,
+            0.194048
+          ],
+          "sim": [
+            9.42619,
+            9.42619
+          ],
+          "rapier": [
+            5.184524,
+            5.184524
+          ]
+        }
+      },
+      "ride": {
+        "relative": [
+          31,
+          222
+        ],
+        "absolute": [
+          1381,
+          1572
+        ],
+        "metres": 3.349012,
+        "headChecks": 27732,
+        "shapeChecks": 4622,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          5.618964,
+          5.652312
+        ],
+        "inside": [
+          31,
+          186,
+          5.637184,
+          220,
+          215.2,
+          31,
+          186,
+          125000,
+          9581,
+          35304268
+        ],
+        "insideRange": [
+          33,
+          218
+        ],
+        "covering": [
+          33,
+          198,
+          5.634091,
+          220,
+          225.7,
+          33,
+          198,
+          133560,
+          10199,
+          37577751
+        ],
+        "coveringRange": [
+          27,
+          224
+        ],
+        "tickWeightedP95Ms": [
+          220,
+          225.7
+        ],
+        "perStep": {
+          "reads": [
+            651.041667,
+            695.625
+          ],
+          "trees": [
+            0.96875,
+            1.03125
+          ],
+          "readMs": [
+            6.704687,
+            7.292187
+          ],
+          "treeMs": [
+            5.484375,
+            5.857292
+          ],
+          "sim": [
+            26.513021,
+            28.469271
+          ],
+          "rapier": [
+            17.8375,
+            19.053646
+          ]
+        }
+      },
+      "stop": {
+        "relative": [
+          1,
+          30
+        ],
+        "absolute": [
+          1665,
+          1694
+        ],
+        "metres": 0,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": true,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          5,
+          30,
+          4.471472,
+          298.6,
+          209.6,
+          5,
+          30,
+          4687,
+          1490,
+          5665366
+        ],
+        "insideRange": [
+          1,
+          30
+        ],
+        "covering": null,
+        "coveringRange": [
+          1,
+          30
+        ],
+        "tickWeightedP95Ms": [
+          298.6,
+          209.6
+        ],
+        "perStep": {
+          "reads": [
+            156.233333,
+            156.233333
+          ],
+          "trees": [
+            1,
+            1
+          ],
+          "readMs": [
+            4.87,
+            4.87
+          ],
+          "treeMs": [
+            6.943333,
+            6.943333
+          ],
+          "sim": [
+            30.396667,
+            30.396667
+          ],
+          "rapier": [
+            24.54,
+            24.54
+          ]
+        }
+      }
+    },
+    "A2": {
+      "empty": {
+        "relative": [
+          31,
+          660
+        ],
+        "absolute": [
+          254,
+          883
+        ],
+        "metres": 18.632578,
+        "headChecks": 145356,
+        "shapeChecks": 24226,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          6.153486,
+          6.163165
+        ],
+        "inside": [
+          104,
+          624,
+          6.155522,
+          198.5,
+          195.7,
+          104,
+          625,
+          484434,
+          44242,
+          177131962
+        ],
+        "insideRange": [
+          33,
+          656
+        ],
+        "covering": [
+          106,
+          636,
+          6.161071,
+          198.5,
+          195.7,
+          106,
+          637,
+          489904,
+          45087,
+          180538304
+        ],
+        "coveringRange": [
+          27,
+          662
+        ],
+        "tickWeightedP95Ms": [
+          198.5,
+          195.7
+        ],
+        "perStep": {
+          "reads": [
+            768.942857,
+            777.625397
+          ],
+          "trees": [
+            0.992063,
+            1.011111
+          ],
+          "readMs": [
+            7.011111,
+            7.094603
+          ],
+          "treeMs": [
+            5.727778,
+            5.841746
+          ],
+          "sim": [
+            23.769048,
+            24.160476
+          ],
+          "rapier": [
+            6.204286,
+            6.320317
+          ]
+        }
+      },
+      "walk": {
+        "relative": [
+          7,
+          90
+        ],
+        "absolute": [
+          1031,
+          1114
+        ],
+        "metres": 2.166046,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": false,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          30,
+          79,
+          22.629554,
+          86.7,
+          86.2,
+          0,
+          2,
+          7171,
+          12926,
+          49223863
+        ],
+        "insideRange": [
+          9,
+          87
+        ],
+        "covering": [
+          32,
+          87,
+          22.017339,
+          86.7,
+          86.2,
+          0,
+          2,
+          7809,
+          13693,
+          52068548
+        ],
+        "coveringRange": [
+          6,
+          92
+        ],
+        "tickWeightedP95Ms": [
+          92.7,
+          86.2
+        ],
+        "perStep": {
+          "reads": [
+            85.369048,
+            92.964286
+          ],
+          "trees": [
+            0.02381,
+            0.02381
+          ],
+          "readMs": [
+            1.708333,
+            1.841667
+          ],
+          "treeMs": [
+            0.142857,
+            0.142857
+          ],
+          "sim": [
+            9.959524,
+            10.907143
+          ],
+          "rapier": [
+            5.547619,
+            6.069048
+          ]
+        }
+      },
+      "ride": {
+        "relative": [
+          31,
+          222
+        ],
+        "absolute": [
+          1343,
+          1534
+        ],
+        "metres": 3.349012,
+        "headChecks": 27732,
+        "shapeChecks": 4622,
+        "exact": false,
+        "wholeFrameFpsRange": [
+          4.015611,
+          4.07135
+        ],
+        "inside": [
+          31,
+          186,
+          4.067387,
+          323.1,
+          327,
+          31,
+          186,
+          164512,
+          9580,
+          35303515
+        ],
+        "insideRange": [
+          32,
+          217
+        ],
+        "covering": [
+          33,
+          198,
+          4.020909,
+          325.8,
+          327,
+          33,
+          198,
+          177527,
+          10198,
+          37577106
+        ],
+        "coveringRange": [
+          26,
+          223
+        ],
+        "tickWeightedP95Ms": [
+          325.8,
+          327
+        ],
+        "perStep": {
+          "reads": [
+            856.833333,
+            924.619792
+          ],
+          "trees": [
+            0.96875,
+            1.03125
+          ],
+          "readMs": [
+            14.007813,
+            15.151563
+          ],
+          "treeMs": [
+            5.886458,
+            6.255208
+          ],
+          "sim": [
+            37.710417,
+            40.430729
+          ],
+          "rapier": [
+            20.036979,
+            21.383854
+          ]
+        }
+      },
+      "stop": {
+        "relative": [
+          1,
+          30
+        ],
+        "absolute": [
+          1626,
+          1655
+        ],
+        "metres": 0,
+        "headChecks": 0,
+        "shapeChecks": 0,
+        "exact": true,
+        "wholeFrameFpsRange": null,
+        "inside": [
+          5,
+          30,
+          4.187605,
+          462.4,
+          192,
+          5,
+          30,
+          4687,
+          1487,
+          5664964
+        ],
+        "insideRange": [
+          1,
+          30
+        ],
+        "covering": null,
+        "coveringRange": [
+          1,
+          30
+        ],
+        "tickWeightedP95Ms": [
+          462.4,
+          192
+        ],
+        "perStep": {
+          "reads": [
+            156.233333,
+            156.233333
+          ],
+          "trees": [
+            1,
+            1
+          ],
+          "readMs": [
+            4.01,
+            4.01
+          ],
+          "treeMs": [
+            6.233333,
+            6.233333
+          ],
+          "sim": [
+            27.453333,
+            27.453333
+          ],
+          "rapier": [
+            22.62,
+            22.62
+          ]
+        }
+      }
+    }
+  }
+}
