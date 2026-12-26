@@ -1,0 +1,100 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -39,7 +39,5 @@
+    names.set(c.handle,o.prefix+label);return {mesh,c};
+  }
+- // Private visual-only instance groups scoped to the three measured mechanisms.
+- // Every original native body and local visual transform is retained. No
+- // physics criteria, routes, or kinematic updates are changed.
++ // The visual instance groups still include all three steels per slice.
+  const instanceEnabled=import.meta.env.VITE_WS_PRIVATE_TURNOUT_INSTANCES==="1"&&o.bothArms&&(
+    o.id==="m02.ridge-tide.switch"&&o.vehicleId==="m02.ridge-tide.loaded"||
+@@ -47,4 +45,15 @@
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  );
++ // One centred native box per measured slice. Retain both running faces,
++ // the original longitudinal cuts, all pin bodies and the six live rays.
++ // Match the 77 mm head down to the 109 mm sole. Below the running head
++ // this trades 14 mm per foot edge for 19.5 mm of web infill per side.
++ const profile75=instanceEnabled&&import.meta.env.VITE_WS_PRIVATE_P0_S43_75==="1"&&
++   import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
++   import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++   n===(o.id==="m02.ridge-tide.switch"?55:71)&&railSteels.length===3&&
++   railSteels.every(({y,width,height},i)=>y===[.121,.154,.19][i]&&width===[.105,.038,.077][i]&&
++     height===[.024,.062,.032][i])&&R.version()==="0.17.3";
++ const offset75=.0325;
+  let seated=false,live=false;
+  function carriers(){
+@@ -52,17 +61,33 @@
+   seated=true;
+  const rows:{body:R.RigidBody;active:(t:number)=>Steel;mesh:T.Mesh;c:R.Collider}[]=[];
++ type Visual={mesh:T.Mesh;path?:(t:number)=>Steel};
++ const visuals:Visual[]=[];
+  for(const hand of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
+    const a=.004+j*(windowM-.008)/n,b=.004+(j+1)*(windowM-.008)/n;
+    const active=(t:number)=>beam(at(0,a,p.y,hand).lerp(at(1,a,p.y,hand),t),at(0,b,p.y,hand).lerp(at(1,b,p.y,hand),t));
+-   const z=active(0),body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
+-   const assembly=put(z,p.height,p.width,p.color,body,Math.min(z.span,active(1).span),"carrier."+hand+"."+p.y+"."+j);
+-   rows.push({body,active,...assembly});
++   const head=active(0),span=Math.min(head.span,active(1).span);
++   if(profile75&&p.y!==.19){
++     const mesh=new T.Mesh(box,mat(p.color));
++     mesh.position.copy(head.p);mesh.quaternion.copy(head.q);mesh.scale.set(span,p.height,p.width);
++     sleeve.add(mesh);visuals.push({mesh,path:active});continue;
++   }
++   const target=profile75?(t:number)=>{
++     const z=active(t);
++     z.p.addScaledVector(new V(0,1,0).applyQuaternion(z.q),-offset75);
++     return z;
++   }:active;
++   const z=profile75?target(0):head;
++   const body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
++   const assembly=put(z,profile75 ? .097 : p.height,p.width,p.color,body,span,"carrier."+hand+"."+p.y+"."+j);
++   if(profile75){assembly.mesh.scale.y=p.height;assembly.mesh.position.copy(head.p);}
++   visuals.push({mesh:assembly.mesh});
++   rows.push({body,active:target,...assembly});
+  }
+  // Batch only the row meshes, never the independently moving lock pin.
+- const visualBatches:{batch:T.InstancedMesh;members:typeof rows}[]=[];
++ const visualBatches:{batch:T.InstancedMesh;members:Visual[]}[]=[];
+  if(instanceEnabled){
+-   const bins=new Map<T.Material,typeof rows>();
++   const bins=new Map<T.Material,Visual[]>();
+    let valid=true;
+-   for(const row of rows){const m=row.mesh;
++   for(const row of visuals){const m=row.mesh;
+      if(m.parent!==sleeve||m.geometry!==box||m.children.length||Array.isArray(m.material)||
+        !(m.material instanceof T.MeshLambertMaterial)||m.material.transparent||!m.visible||!m.frustumCulled||
+@@ -145,5 +170,5 @@
+  const railPart=new Set(rows.map(i=>i.c.handle));
+  // Only the proven immutable Tide shaft and Yard west/east endpoint geometry.
+- // Keep every original live native row, pin, ray and occupancy observation.
++ // Check every installed native row, the pin, rays and occupancy live.
+  const staticEndpointTargets=o.bothArms&&(
+    o.id==="m02.ridge-tide.switch"&&o.vehicleId==="m02.ridge-tide.loaded"||
+@@ -159,5 +184,5 @@
+     import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1"&&
+     import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&
+-    staticEndpointTargets&&n===(o.id==="m02.ridge-tide.switch"?55:71)&&rows.length===6*n)
++    staticEndpointTargets&&n===(o.id==="m02.ridge-tide.switch"?55:71)&&rows.length===(profile75?2:6)*n)
+    markSteel(rows);
+  function observe():S43Observation{
+@@ -177,4 +202,7 @@
+    q=next;tick++;
+    if(o.bothArms&&stage==="dock")return; // No idle writes; physical feedback stays live.
++   // As in the native readback, display the completed step, never the
++   // requested next pose. A blocked throw holds this same path parameter.
++   const displayed=t;
+    if(stage==="unlock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t).addScaledVector(up,.09))<.002)stage="move";
+    if(stage==="move"&&!occup(q.body)){
+@@ -185,4 +213,9 @@
+      row.body.setNextKinematicTranslation(z.p);row.body.setNextKinematicRotation(z.q);
+      row.mesh.position.copy(row.c.translation());row.mesh.quaternion.copy(row.c.rotation());
++     if(profile75)row.mesh.position.addScaledVector(new V(0,1,0).applyQuaternion(row.mesh.quaternion),offset75);
++   }
++   if(profile75)for(const v of visuals)if(v.path){
++     const z=v.path(displayed);
++     v.mesh.position.copy(z.p);v.mesh.quaternion.copy(z.q);
+    }
+    updateVisualBatches();
