@@ -1,0 +1,28 @@
+// Offline check of the public receipts, never reads a model, Web package or save.
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {json,here,text,sha,pin,flags} from './inputs.mjs';
+const read=k=>json(join(here,k+'.json'));
+const s=read('source'),b=read('web-coach'),a=read('native-survey');
+assert.equal(s.manifest,sha(text(join(here,'pinned.json'))));
+assert.equal(b.recipe,s.manifest);
+assert.deepEqual(b.allowList,flags());
+assert.equal(b.source,pin.result.sha256);assert.equal(s.modes.coach.sha256,b.source);
+assert.equal(s.control.src,pin.result.src);assert.equal(s.control.profile,'joint');
+assert(s.oneInputOwner&&s.guardedSelectors===22&&s.control.roundTrip&&s.control.orderedReplay);
+assert(s.modes.coach.count===845&&s.queryPaths.length===5&&s.control.changed===9);
+assert.equal(b.status,'PASS_BUILD');assert.equal(b.staticIdentical,70);assert.equal(b.manifest.files,97);
+assert.equal(b.manifest.sha256,'4eaa38c48f4e9bf6215eb569a2e03e99ba4fa635cc853e725a2945f385fa1c13');
+assert(b.worldSourceIdentical&&b.buildToolsUnmodified&&b.typecheck&&b.scope===30);
+assert.equal(b.entry.origin,pin.origin);assert.equal(b.entry.namespace,pin.prefix);assert.equal(b.entry.refusedBeforeRead,6);
+for(const name of ['__p0Query56','__p0Guard53','__p0Dock55','frameObservers','m02-unified-yard.local','m02-dual-entry'])assert.equal(b.owners[name],1);
+assert.equal(a.source,b.source);assert.equal(a.inputs.manifest,b.manifest.sha256);
+assert.equal(a.state,'PASS_SURVEY');assert(a.bootstrap.empty&&!a.bootstrap.restored&&a.settlement);
+assert.equal(a.path.worldSteps,a.ticks);assert(a.ticks>=24);
+assert(a.bootstrap.guarded56&&a.bootstrap.forgeCount===7784&&a.bootstrap.active===106);
+assert.equal(a.bootstrap.authority,'native-services-only');assert.equal(a.bootstrap.vehicles,5);
+assert(a.bootstrap.owners.length===3&&a.bootstrap.lifts===2&&a.bootstrap.publicRoute===false);
+assert.deepEqual(a.bootstrap.buffers,[true,true]);
+const spawn=a.events.find(e=>e.s==='restored');
+assert(spawn.deckM>320&&spawn.legacyKeys===0&&spawn.grounded&&spawn.yardHidden);
+console.log('PASS — build and native empty save',b.manifest.sha256);

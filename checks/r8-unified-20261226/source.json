@@ -1,0 +1,61 @@
+{
+  "id": "WindStars-R8-57",
+  "manifest": "9e86eebc7f382fa23335e0f2ea4bb67c9f632835d12bf6d8293d871b88578ad5",
+  "clean": "5fcf8b23357958b9d89dd1c897358a4b7b6500cf6c1c034c9e6e21048f075381",
+  "p55": "b8f49a3954f40d2b6a103e8e7d50f17963777da05a991007cca99c1ae03ad149",
+  "p56": "e2c00ceac69c830fd62be677b3d0cf1142607853c5e944b057d6def15d356d53",
+  "coach48": "02212c45830a701d04b14f91fe687ff3c17fef7a50afb5f34ec97ecef1093c29",
+  "queryPaths": [
+    "src/cartography/m02-transfer-native-fixture.ts",
+    "src/world/local-index.ts",
+    "src/world/p0-dock55.ts",
+    "src/world/p0-query56.ts",
+    "src/world/sealed-cells.ts"
+  ],
+  "joint": "07324d747114daf6657034c9e53e5aed2ed7162898861fc5f01a7eaba18596c0",
+  "control": {
+    "mode": "apply",
+    "profile": "joint",
+    "changed": 9,
+    "src": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907",
+    "roundTrip": true,
+    "orderedReplay": true
+  },
+  "versions": {
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "panel": "m02-coach-panel",
+  "guardedSelectors": 22,
+  "oneInputOwner": true,
+  "unchangedPrivateInput": true,
+  "unchangedWorldBootstrap": true,
+  "modes": {
+    "coach": {
+      "count": 845,
+      "sha256": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+      "changes": {
+        "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71",
+        "src/animation/motion.ts": "66bec64a1a9c4a33de28a62a3632eb5f8ac1e19dd01104c6845f4ab81dc9ebb2",
+        "src/animation/sword.ts": "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58",
+        "src/animation/tail.ts": "08c7005a4ce7f27b35c731bfa65f309599a6ce9b010014ef5c27e92505a74a78",
+        "src/cartography/m02-cabin-camera.local.ts": "1de49a1713eca38abba3750f8a4300eeb0130defbfd2d0a4bda06cd35cc587e3",
+        "src/cartography/m02-coach-service.local.ts": "5cb01ca87327c31e87a219699e26e18f1c101618283fb7f3f99d68b74fb9b9ca",
+        "src/cartography/m02-docked-passenger.local.ts": "2e9df01ab52d5f8d1c08244d59693b94ffb6ee0d723e012b07647c168e6c8492",
+        "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
+        "src/cartography/m02-unified-yard.local.ts": "f5547adf50d720ed72d8870e242af345ba41e20408abdf93d4b6f14b38da15dc",
+        "src/effects.ts": "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15",
+        "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+        "src/main.ts": "50b3562e9223358257691873bc781b1cdf47454336d475c750f7d5ac579c55a7",
+        "src/style.css": "33cb9fd4e41307b80e5aa20bb24bceb365b6e71a0f20fab3dfebf79b6cd9a8ef",
+        "vite.m02-world.config.ts": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5"
+      }
+    }
+  }
+}

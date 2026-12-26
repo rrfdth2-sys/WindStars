@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "id": "WindStars-R8-57",
+  "origin": "https://appassets.androidplatform.net/index.html",
+  "prefix": "windstars.u01-g-m02-unified-copy-v2.",
+  "repo": "rrfdth2-sys/WindStars",
+  "stage56": "c6e61934069dfb3be57b28180effd37d9bfe5fb6",
+  "stage48": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+  "stage48Base": "cc86dd39d6e0ac3c615d364d61e8d8b3d30c67b7",
+  "stage48Distance": 3,
+  "ownership": "c8c61898c7af9cd48c63b5fa64318d73b519f88a",
+  "layout": "3ad40a218a1bf1841aa4b461dd1887a3fc82de2e",
+  "privateSource": "e2c00ceac69c830fd62be677b3d0cf1142607853c5e944b057d6def15d356d53",
+  "privateSourceCount": 843,
+  "c03": {
+    "yard.mjs": "48436f42aa5ddc78ac0a0c7528b9b9da9d1e726a",
+    "host.ts": "d2fb3e3d8ff2d493700f4fd387ae0efb9ffa16d9"
+  },
+  "reference": {
+    "web": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+    "receipt": "a8c1cb7be2638c58e3bb702caac384c4a49987b14025580dc7ff7218e7de7c8a",
+    "syntheticSeed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0"
+  },
+  "flags": {
+    "WS_RECOVERY_SEALED_FORGE": "1",
+    "WS_M02_UNIFIED_YARD_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
+    "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
+    "VITE_WS_PRIVATE_FULL_PERF": "1",
+    "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
+    "VITE_WS_PRIVATE_C03_OBSERVER": "1",
+    "VITE_WS_PRIVATE_RENDER_OWNER_AUDIT": "1",
+    "VITE_WS_PRIVATE_YARD_TRACK_REGIONS": "1",
+    "VITE_WS_PRIVATE_FORGE_GUARD_PROFILE": "1",
+    "VITE_WS_PRIVATE_TURNOUT_INSTANCES": "1",
+    "VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD": "1",
+    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_SWEEP": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_LEAVES": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_51": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_52": "1",
+    "VITE_WS_PRIVATE_P0_BENCH55": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_54": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_55": "1",
+    "VITE_WS_PRIVATE_M02_R8_COACH": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_56": "1"
+  },
+  "privateBindings": {
+    "WS_PRIVATE_C03_MODEL": "c03-donor/model/liora.glb"
+  },
+  "recovery": {
+    "field-habitat-v1/districts.json": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "return.json": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "shaft.json": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "flora.json": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "c03-donor/model/liora.glb": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588"
+  },
+  "versions": {
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "inputs": {
+    "m-15.patch": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/15.patch",
+      "blob": "b6ed4e5af27e2635fa3437853d8c90f2182a0b37"
+    },
+    "m-22-runtime.patch": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/22-runtime.patch",
+      "blob": "b5d9e20b5f02356d82b72b0f7a861448ffba4255"
+    },
+    "m-47-coach.patch": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/47-coach.patch",
+      "blob": "c4e7449057d13bd3dd4fcc0859c3db664710bed8"
+    },
+    "c-input-ownership.patch": {
+      "ref": "c8c61898c7af9cd48c63b5fa64318d73b519f88a",
+      "path": "checks/cloud-c03-world-motion-20261224/input-ownership.patch",
+      "blob": "7bee0a53616a2d83f978a025304ed5a3ad279fa5"
+    },
+    "m-48-port.patch": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/48-port.patch",
+      "blob": "c0a98604c8b861df74ef0354ddcb2ea254e5e122"
+    },
+    "u-touch-layout.patch": {
+      "ref": "3ad40a218a1bf1841aa4b461dd1887a3fc82de2e",
+      "path": "checks/cloud-c03-touch-20261226/touch-layout.patch",
+      "blob": "738cc314c9f3a6cbe5b4c267119c87a6a33f134d"
+    },
+    "m-source.json": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/source.json",
+      "blob": "e3455430140dde5d69fb5734ed691853822544fe"
+    },
+    "m-touch-source.json": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/touch-source.json",
+      "blob": "4b4c05b124b0e815a9257bcc90f86eae7e7de419"
+    },
+    "p-source.json": {
+      "ref": "c6e61934069dfb3be57b28180effd37d9bfe5fb6",
+      "path": "checks/p0-local-20261224/56-r8/source.json",
+      "blob": "6362d89cb8c0b6929b2a6653c1b48666e67a6129"
+    },
+    "p-query56.patch": {
+      "ref": "c6e61934069dfb3be57b28180effd37d9bfe5fb6",
+      "path": "checks/p0-local-20261224/56-r8/query56.patch",
+      "blob": "65a59038ac10043aef1c1f4fb9c3ca2a396aa69f"
+    },
+    "m-native.mjs": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/native.mjs",
+      "blob": "a842d1cd6d4677384e5d3deb0a36790338ca0f0b"
+    },
+    "m-drive.mjs": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/drive.mjs",
+      "blob": "f5f326a71555f906251175011f272bcd4bf04441"
+    },
+    "m-web.mjs": {
+      "ref": "3e5097fc8f43ddb9e1676ced600eff539823afa1",
+      "path": "checks/m02/local-m02-train-ux-20261224/48-r8/web.mjs",
+      "blob": "1600508206301b56e3ec91b6b7e324cbc68057a2"
+    },
+    "o-control.mjs": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-owner-20261226/control.mjs",
+      "blob": "173b20a5facf97ed9621c49151f2f1ce451eaf4c"
+    },
+    "o-receipt.json": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-owner-20261226/receipt.json",
+      "blob": "8d723c5f95dde94ad6b1e985640f8e1acf27ad66"
+    },
+    "o-overlay.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-owner-20261226/overlay.patch",
+      "blob": "ebc732674f1706118d3b7bd141fd1dacc23b11f4"
+    },
+    "o-manifest.json": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-owner-20261226/manifest.json",
+      "blob": "b8c1e807a1dc6852e00e3af571772d58ab445980"
+    },
+    "o-anchor.json": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-timing-20261226/anchor.json",
+      "blob": "73fb8a68a622a1e7dcadc8cfc8796adb097adb09"
+    },
+    "o-0.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/input-ownership.patch",
+      "blob": "7bee0a53616a2d83f978a025304ed5a3ad279fa5"
+    },
+    "o-1.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/short-walk.patch",
+      "blob": "bca9539f9dfaacaa1809f3d5b2c07e8e4bd45657"
+    },
+    "o-2.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/pose-cost.patch",
+      "blob": "9edcc1654de2489732e6f99590086e230a63b1ab"
+    },
+    "o-3.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/camera-elapsed.patch",
+      "blob": "f2338f6e83305ec89b482d91e648c32b595e2a60"
+    },
+    "o-4.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/foot-transfer.patch",
+      "blob": "c51fbfc23cb8cb12fee721013bf6fb09dd7c83ff"
+    },
+    "o-5.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/charge-feedback.patch",
+      "blob": "a74921934a602d42df316eb22b59220c0de1c72a"
+    },
+    "o-6.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/blade-trace.patch",
+      "blob": "3cf3de7fa85732cac9a0f6238b8dbc8a6712e923"
+    },
+    "o-7.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-world-motion-20261224/release-ownership.patch",
+      "blob": "66a583f9ca0ac79d03fba3038ce41cff4de5d81b"
+    },
+    "o-8.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-control-20261226/charge-turn.patch",
+      "blob": "901d38f3a3c42074d08dd0362d8cf3bef8ed18be"
+    },
+    "o-9.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-touch-20261226/touch-layout.patch",
+      "blob": "738cc314c9f3a6cbe5b4c267119c87a6a33f134d"
+    },
+    "o-10.patch": {
+      "ref": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+      "path": "checks/cloud-c03-timing-20261226/timing.patch",
+      "blob": "1ac774005a18e1bbef7ed0b1085cf31cf6adb04f"
+    }
+  },
+  "timing": "4930ce4f4e72a263efb2a665a0da37794b16519c",
+  "control": "a6d9b67274b53a4d51b7aee5cf97edc41df17426",
+  "jointProfile": "joint",
+  "result": {
+    "files": 845,
+    "sha256": "71dcc47395b65427456f9c203408846aba61cf77e35541b11c61294cb4a783d8",
+    "src": "46ab1a752fe39cc9586989b32becaa3acfaeeca94dd2f64ed07d2edc0c0bb907"
+  },
+  "stage48Readme": "fb2ede8a3e3e05a9395ef84b8e0dc8aee08e3983",
+  "prev48": "96c0614be26c1059e3a7dc6fcfdaaeb438644b02"
+}
