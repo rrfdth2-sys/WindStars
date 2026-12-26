@@ -1,0 +1,210 @@
+{
+  "scope": "Original R20 e74 regression. One idle and 155 action/recovery samples. Not the R8 world.",
+  "web": {
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1060,
+      540
+    ],
+    "buffer": [
+      911,
+      464
+    ],
+    "hz": 60,
+    "cameraHash": "b41879983f2fef42de3c9f3ea0249acc9d069ef4f37c438657ec0ce2ee2afcc4",
+    "gameplayHash": "2a4f32bf009324660425353fa9531515aac0291bdb92438edc69b8ba9833aaa9",
+    "equalCamera": true,
+    "equalImpactTimes": true,
+    "equalPlayerTrajectory": true,
+    "rendering": "Deterministic test. Intermediate GPU submissions skipped. Not a throughput test.",
+    "actionSamples": 155
+  },
+  "blender": "4.3.2",
+  "lowerHairTriangles": 5680,
+  "sampling": "Unique lower hair triangles with surface overlaps per selected frame, grouped by dominant joints. Not penetration depth.",
+  "frames": 156,
+  "reversals": 0,
+  "measurementsUnchangedFromB": true,
+  "differingJoints": [
+    4,
+    5
+  ],
+  "differingSamples": 144,
+  "inputFrames": [
+    0,
+    23,
+    48,
+    75
+  ],
+  "hits": [
+    {
+      "frame": 14,
+      "damage": 19,
+      "visibleTrail": 10,
+      "drawAtTrail": 1
+    },
+    {
+      "frame": 37,
+      "damage": 24,
+      "visibleTrail": 32,
+      "drawAtTrail": 1
+    },
+    {
+      "frame": 64,
+      "damage": 29,
+      "visibleTrail": 60,
+      "drawAtTrail": 1
+    },
+    {
+      "frame": 101,
+      "damage": 34,
+      "visibleTrail": 94,
+      "drawAtTrail": 1
+    }
+  ],
+  "base": {
+    "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+    "poseHash": "e1cd8fb9ffdad5c38e0a345c4ce34ccf7368eb476cfac97b41245876d51d3a6c",
+    "visualDigest": "f2e40fc91bc684befd0c936ddfe2c9dd80876270a3c7b039af9689361e521822",
+    "peakCalls": 974,
+    "peakTriangles": 1129416,
+    "study": {
+      "calls": 2,
+      "triangles": 338404
+    },
+    "overlaps": {
+      "torsoHemLegs": {
+        "frames": 12,
+        "max": 31,
+        "sum": 199
+      },
+      "armsCuffsHands": {
+        "frames": 66,
+        "max": 346,
+        "sum": 7140
+      },
+      "ribbons": {
+        "frames": 1,
+        "max": 10,
+        "sum": 10
+      },
+      "tail": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "bladeAndScabbard": {
+        "frames": 1,
+        "max": 21,
+        "sum": 21
+      },
+      "bowTies": {
+        "frames": 156,
+        "max": 63,
+        "sum": 5771
+      },
+      "otherLocks": {
+        "frames": 156,
+        "max": 1829,
+        "sum": 281303
+      }
+    }
+  },
+  "B": {
+    "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+    "poseHash": "57226f9a617f569405036e797e0ed82c9ca103af68550eb499b9f2eccbda3350",
+    "visualDigest": "601954be871d39e7f6f368d660dcc539262a9cae5a99dfc43ff70c112d9fff1e",
+    "peakCalls": 974,
+    "peakTriangles": 1129416,
+    "study": {
+      "calls": 2,
+      "triangles": 338404
+    },
+    "overlaps": {
+      "torsoHemLegs": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "armsCuffsHands": {
+        "frames": 20,
+        "max": 99,
+        "sum": 645
+      },
+      "ribbons": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "tail": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "bladeAndScabbard": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "bowTies": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "otherLocks": {
+        "frames": 156,
+        "max": 1716,
+        "sum": 262711
+      }
+    }
+  },
+  "C": {
+    "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+    "poseHash": "6207df01f520c26586ab93947bae8b710661ed46a1a60c0cbe2f07c29fe22fbb",
+    "visualDigest": "0ef833859702162143e91558e94afd08839dce619e9e3d18e3df4a5d2563ba5f",
+    "peakCalls": 974,
+    "peakTriangles": 1129416,
+    "study": {
+      "calls": 2,
+      "triangles": 338404
+    },
+    "overlaps": {
+      "torsoHemLegs": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "armsCuffsHands": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "ribbons": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "tail": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "bladeAndScabbard": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "bowTies": {
+        "frames": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "otherLocks": {
+        "frames": 156,
+        "max": 1716,
+        "sum": 262711
+      }
+    }
+  }
+}

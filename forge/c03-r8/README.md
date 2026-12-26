@@ -32,3 +32,43 @@ node "$T/guard.mjs" "$R8" "$HOST" "$P54" "$MODEL" "$OUT/B" "$OUT/P54B" "$OUT/neg
 原工具只接收经验证的 R20 角色。保留它生成的 original-web 原样，复验其全部文件和输入回执。另建 web 目录，从上一步复制各文件，角色文件改用从同一原件生成并校验的 B 版，重新生成独立内容清单。原工具没有调用离线缓存后处理，候选保留相同入口条件。回退只需切回同一宿主的原 Web 和源码。original-web 含动作变化，不能作为完整回退版本。禁止用候选整文件覆盖正式树。
 
 [检查点与限制](../../checks/c03-r8-20261226/README.md)
+
+## 第二阶段 · 发束随剑势摆动
+
+保持上文默认为 B。C 只在 `src/animation/actions.ts` 上叠一段次级动作，输入一定要是上一步核对过的 B。可编辑的 [四段曲线](follow.json) 每个点依次为该段招式中的秒数、后扬角和横摆角，角度用弧度。用原有动作时钟采样，每帧先写入原角色的惯性，再绕 mane 的局部 X 和 Z 轴转动。发尾沿用子关节的原摆动。整段响应以每秒 26 的系数衰减，收剑归零，不新增事件、计时器、骨骼或原片段。切回本次输出 B 即可单独撤回这层变化。
+
+```sh
+node "$F/prepare.mjs" "$HOST" "$MODEL" "$OUT/C" follow
+(cd "$OUT/C/source" && node node_modules/typescript/bin/tsc --noEmit)
+node "$DRIVER" build "$OUT/C/source" "$REC" "$OUT/C/original-web"
+node "$F/assemble.mjs" "$OUT/C" "$BASE"
+node "$T/follow-guard.mjs" "$HOST" "$MODEL" "$OUT/B" "$OUT/C"
+```
+
+### R8 原物理回放
+
+`H0` 是 `HOST` 的一次性完整私有拷贝，包含已锁定的依赖。请为每个测试保留自己的 Vite 缓存。`SEED` 是控制候选的原合成换乘站样本。回放沿用 c8c6189 的 yard、host、field 三个文件。驱动只改两处版本校验值，在角色更新后读取既有骨骼矩阵。原回放对两组空连仍会断言失败。外层只在逐项命中与缺口和已知基线一致时通过，原始退出码和 HOLD 写入记录。
+
+```sh
+node "$T/native.mjs" "$CTRL" "$H0" "$BASE" "$REC" "$SEED" "$OUT/native-base"
+for j in B C
+do
+  node "$T/native.mjs" "$CTRL" "$OUT/$j/source" "$OUT/$j/web" "$REC" "$SEED" "$OUT/native-$j"
+done
+node "$T/verify-native.mjs" "$OUT/native-base" "$OUT/native-B" "$OUT/native-C"
+```
+
+### 与 R20 原记录交叉检验
+
+`T20` 指向本检出的 tests/c03-character-art-motion。`PRIOR` 是 e74cadf7 的原 R20 诊断目录，含 base、crest、crest-court.json 和两份 geometry.bin。`COURT` 是按原说明准备的 B 演武场源码完整副本，仅供本次测试，须与旧演武场分开。复用已有角色和依赖。只将其 B 版 actions.ts 换为刚生成的 C 版文件，保留所有原入口。原件和 C 版的 GLB 须相同。这里的帧计数包含起手前一帧。
+
+```sh
+cmp "$COURT/public/liora.glb" "$OUT/C/liora.glb"
+cmp "$COURT/src/animation/actions.ts" "$OUT/B/source/src/animation/actions.ts"
+cp "$OUT/C/source/src/animation/actions.ts" "$COURT/src/animation/actions.ts"
+node "$T20/web.mjs" "$COURT" "$OUT/court-C"
+node "$T20/skin.mjs" "$OUT/C/liora.glb" "$OUT/court-C"
+blender -b -t 1 --factory-startup --python-exit-code 3 -P "$T20/deformation.py" -- "$PRIOR/base" "$OUT/court-C" "$OUT/skin-C.json" --full
+node "$T20/compare.mjs" "$PRIOR/base" "$OUT/court-C" "$OUT/skin-C.json" motion > "$OUT/court-C-summary.json"
+node "$T/verify-court.mjs" "$PRIOR/crest" "$OUT/court-C" "$PRIOR/crest-court.json" "$OUT/court-C-summary.json"
+```

@@ -13,6 +13,7 @@ import {
 import { resolve, join, dirname, basename, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { bake, sourceHash } from '../c03-character-art-motion/bake.mjs'
+import { follow } from './follow.mjs'
 import { compose } from '../c03-character-art-motion/motion.mjs'
 import { sha, readGLB } from '../c03-character-art-motion/glb.mjs'
 
@@ -149,7 +150,8 @@ function existingSkills() {
 function hashes(files) {
   return Object.fromEntries(Object.entries(files).map(([k, data]) => [k, sha(data)]))
 }
-export function plan(host, donor) {
+export function plan(host, donor, mode = 'B') {
+  assert(['B', 'follow'].includes(mode), 'unknown pose selection')
   const before = entries(host, true),
     source = summary(before)
   const profile = Object.keys(profiles).find((key) => profiles[key] === source.sha256)
@@ -170,6 +172,8 @@ export function plan(host, donor) {
     compatibleFx = skills(bFx)
   assert.equal(skills(compatibleFx, true), bFx)
   if (keepSkills) overlay[fx] = compatibleFx
+  const motionKey = anim + 'actions.ts'
+  if (mode === 'follow') overlay[motionKey] = follow(overlay[motionKey])
   const glb = read(donor)
   assert.equal(sha(glb), sourceHash)
   const model = bake(glb)
@@ -204,15 +208,24 @@ export function plan(host, donor) {
       exactReversibleHunks: 3,
       appliedToMain: false,
     },
+    ...(mode === 'follow'
+      ? {
+          follow: {
+            base: canonicalB[motionKey],
+            curve: sha(read(new URL('./follow.json', import.meta.url))),
+            joint: 'mane',
+          },
+        }
+      : {}),
     files: hashes(overlay),
   }
   return { before, model, overlay, report }
 }
-export function prepare(root, modelPath, output) {
+export function prepare(root, modelPath, output, mode = 'B') {
   const host = realpathSync(root),
     donor = realpathSync(modelPath),
     out = fresh(output, host, dirname(donor))
-  const { before, model, overlay, report } = plan(host, donor)
+  const { before, model, overlay, report } = plan(host, donor, mode)
   const dst = join(out, 'source')
   mkdirSync(out, { mode: 0o700 })
   for (const file of before) {
@@ -225,8 +238,7 @@ export function prepare(root, modelPath, output) {
   const deps = join(dst, 'node_modules')
   mkdirSync(deps, { mode: 0o700 })
   for (const lib of readdirSync(join(host, 'node_modules'))) {
-    if (!lib.startsWith('.'))
-      symlinkSync(realpathSync(join(host, 'node_modules', lib)), join(deps, lib), 'dir')
+    if (!lib.startsWith('.')) symlinkSync(realpathSync(join(host, 'node_modules', lib)), join(deps, lib), 'dir')
   }
   save(join(out, 'liora.glb'), model)
   const after = entries(dst, true)
@@ -241,6 +253,9 @@ export function prepare(root, modelPath, output) {
   return report
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  assert.equal(process.argv.length, 5, 'node prepare.mjs HOST VERIFIED_R20_GLB NEW_PRIVATE_DIR')
+  assert(
+    [5, 6].includes(process.argv.length),
+    'node prepare.mjs HOST VERIFIED_R20_GLB NEW_PRIVATE_DIR [B|follow]',
+  )
   console.log(JSON.stringify(prepare(...process.argv.slice(2)), null, 2))
 }
