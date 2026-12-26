@@ -1,0 +1,550 @@
+{
+  "scope": "P0-53 owner + actual construction chain, injected actor inputs. Not a complete game or FPS result.",
+  "version": "0.17.3",
+  "sources": {
+    "src/cartography/m02-forge-co-install-recovery.local.ts": "42e008a34ab0661e514310e33c4ab48b4734c495a1bd62a43893ac8704bfd4a2",
+    "studio/forge/p0-playable-forge.ts": "fb9a7ac497dd8b62e48dcc29743231fe9385aa01d90443ea8fae79e6a761d339",
+    "studio/forge/m02-underground-batch.ts": "6864c39813fd1b9295ce1601e11d286a920ec8d66859586f46d6fff6ebc6359a",
+    "src/cartography/rail-line.ts": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+    "src/cartography/rail-fixed-track.ts": "869da0038e74900a03f7063fa4ba4fba22f2fc269da37c56e3c233525ac644e9",
+    "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+    "studio/forge/p0-playable-civil.ts": "853036d90effc6756a1d47cc60f0e2dea76f149e90ef663de368f755689f3f7d",
+    "studio/forge/p0-playable-registry.ts": "5eee83179ee492188447ae8b1e36108896645f02a12fdda3f8cdcf320b234df5",
+    "src/world/p0-owner53.ts": "2d05fa0f38b6e11458a5f41cd2920e32933a1374d7540ec0764967b39c9de5ff",
+    "studio/forge/p0-playable-guarded.ts": "137fd7ce41d027ea7200b0f2d6592b1591b7f54252b4e32a4a4cdff3b41421d5",
+    "src/world/solver-regions.ts": "d2b83f645f12246c8def28b962c87adb41dfb512b7497b6eec2357a194296788",
+    "src/world/sealed-cells.ts": "c746ba718cbee2b0d00e23943bb5707d79ebb8ec30e1798e3aef8e251f730f34",
+    "src/world/p0-bend-window.ts": "57641058edf27e81c33519eecfc63c4ad920be506a23331a2664b0810b19dd8d",
+    "src/world/dock-sweep.ts": "087ba0ea63ff3e3a7950f94b9c81e94c9d2b68d7518d5de0fa997852c1c4ee80",
+    "src/world/local-index.ts": "628b0f8eb7a7eb4df12f877c6b5ee796cc58d2df80f76151c3c5b522a1774517",
+    "studio/examples/m02/bluedepth-west-trunk.candidate.json": "e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4",
+    "studio/examples/m02/bluedepth-northwest-arc.candidate.json": "0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8"
+  },
+  "runs": [
+    {
+      "mode": "51",
+      "hooks": {},
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "active": 2135,
+          "steps": 0,
+          "reason": ""
+        },
+        {
+          "label": "ready",
+          "active": 2135,
+          "steps": 2,
+          "reason": ""
+        }
+      ],
+      "drive": [],
+      "activationReads": 2,
+      "fullFallbackReads": 0
+    },
+    {
+      "mode": "missing",
+      "hooks": {
+        "src/cartography/m02-jade-mirror-entry.ts": "bb25dfc15e0e51c2738cdfc91879ee1dcf27f56f5d62bafadd7d6b3007067c3e",
+        "src/cartography/m02-world-ride.ts": "c300828e8e88378d9bf7a37e2b9f9ee734406cc2fb5b6acaaec269a618384c46",
+        "src/cartography/m02-unified-yard.local.ts": "2013def0f6a0c7af009c9330c4ee4cfaa2d02516d4beb2f203f7dd1a655d9ebc",
+        "src/cartography/m02-loaded-lift-device.ts": "d4ab0b2d9d31bc443ac8767000b39f903619c923ed8dec15a1a50a925defc030"
+      },
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "active": 7784,
+          "steps": 0,
+          "reason": "incomplete-roster",
+          "planned": 7784,
+          "halos": [
+            true,
+            true
+          ],
+          "guardChecks": 1,
+          "guardPlans": 1,
+          "guardFallbacks": 1
+        },
+        {
+          "label": "missing owner stepped",
+          "active": 7784,
+          "steps": 0,
+          "reason": "incomplete-roster",
+          "planned": 7784,
+          "halos": [
+            true,
+            true
+          ],
+          "guardChecks": 1,
+          "guardPlans": 1,
+          "guardFallbacks": 1
+        }
+      ],
+      "drive": [],
+      "activationReads": 1,
+      "fullFallbackReads": 1,
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 1,
+        "checks": 1,
+        "covered": 0,
+        "selected": 7784,
+        "fallbacks": 1,
+        "reason": "incomplete-roster",
+        "halos": [
+          true,
+          true
+        ],
+        "epoch": 1
+      }
+    },
+    {
+      "mode": "domain",
+      "hooks": {
+        "src/cartography/m02-jade-mirror-entry.ts": "bb25dfc15e0e51c2738cdfc91879ee1dcf27f56f5d62bafadd7d6b3007067c3e",
+        "src/cartography/m02-world-ride.ts": "c300828e8e88378d9bf7a37e2b9f9ee734406cc2fb5b6acaaec269a618384c46",
+        "src/cartography/m02-unified-yard.local.ts": "2013def0f6a0c7af009c9330c4ee4cfaa2d02516d4beb2f203f7dd1a655d9ebc",
+        "src/cartography/m02-loaded-lift-device.ts": "d4ab0b2d9d31bc443ac8767000b39f903619c923ed8dec15a1a50a925defc030"
+      },
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "active": 2,
+          "steps": 0,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 1,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "ready",
+          "active": 2,
+          "steps": 2,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 3,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "domain escape",
+          "active": 7784,
+          "steps": 3,
+          "reason": "out-of-domain-or-motion",
+          "planned": 7784,
+          "halos": [
+            true,
+            true
+          ],
+          "guardChecks": 4,
+          "guardPlans": 2,
+          "guardFallbacks": 1
+        }
+      ],
+      "drive": [],
+      "activationReads": 2,
+      "fullFallbackReads": 0,
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 2,
+        "checks": 4,
+        "covered": 2,
+        "selected": 7784,
+        "fallbacks": 1,
+        "reason": "out-of-domain-or-motion",
+        "halos": [
+          true,
+          true
+        ],
+        "epoch": 1
+      }
+    },
+    {
+      "mode": "epoch",
+      "hooks": {
+        "src/cartography/m02-jade-mirror-entry.ts": "bb25dfc15e0e51c2738cdfc91879ee1dcf27f56f5d62bafadd7d6b3007067c3e",
+        "src/cartography/m02-world-ride.ts": "c300828e8e88378d9bf7a37e2b9f9ee734406cc2fb5b6acaaec269a618384c46",
+        "src/cartography/m02-unified-yard.local.ts": "2013def0f6a0c7af009c9330c4ee4cfaa2d02516d4beb2f203f7dd1a655d9ebc",
+        "src/cartography/m02-loaded-lift-device.ts": "d4ab0b2d9d31bc443ac8767000b39f903619c923ed8dec15a1a50a925defc030"
+      },
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 2,
+      "samples": [
+        {
+          "label": "initial",
+          "active": 2,
+          "steps": 0,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 1,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "ready",
+          "active": 2,
+          "steps": 2,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 3,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "owned geometry edit",
+          "active": 7784,
+          "steps": 2,
+          "reason": "geometry-epoch",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 3,
+          "guardPlans": 1,
+          "guardFallbacks": 1
+        }
+      ],
+      "drive": [],
+      "activationReads": 2,
+      "fullFallbackReads": 0,
+      "guard": {
+        "owned": 7784,
+        "bodies": 4,
+        "dynamics": 1,
+        "kinematic": 2,
+        "groups": 3,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 1,
+        "checks": 3,
+        "covered": 2,
+        "selected": 2,
+        "fallbacks": 1,
+        "reason": "geometry-epoch",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 2
+      }
+    },
+    {
+      "mode": "guarded",
+      "hooks": {
+        "src/cartography/m02-jade-mirror-entry.ts": "bb25dfc15e0e51c2738cdfc91879ee1dcf27f56f5d62bafadd7d6b3007067c3e",
+        "src/cartography/m02-world-ride.ts": "c300828e8e88378d9bf7a37e2b9f9ee734406cc2fb5b6acaaec269a618384c46",
+        "src/cartography/m02-unified-yard.local.ts": "2013def0f6a0c7af009c9330c4ee4cfaa2d02516d4beb2f203f7dd1a655d9ebc",
+        "src/cartography/m02-loaded-lift-device.ts": "d4ab0b2d9d31bc443ac8767000b39f903619c923ed8dec15a1a50a925defc030"
+      },
+      "visuals": 52211,
+      "registered": 7784,
+      "pins": 2,
+      "panels": 280,
+      "samples": [
+        {
+          "label": "initial",
+          "active": 2,
+          "steps": 0,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 1,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "ready",
+          "active": 2,
+          "steps": 2,
+          "reason": "",
+          "planned": 2,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 3,
+          "guardPlans": 1,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "approach 47.064978",
+          "active": 744,
+          "steps": 3,
+          "reason": "",
+          "planned": 520,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 4,
+          "guardPlans": 2,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "approach 756.5",
+          "active": 975,
+          "steps": 210,
+          "reason": "",
+          "planned": 151,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 211,
+          "guardPlans": 11,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "approach 47.064978",
+          "active": 1018,
+          "steps": 391,
+          "reason": "",
+          "planned": 520,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 392,
+          "guardPlans": 19,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "cart",
+          "active": 1018,
+          "steps": 439,
+          "reason": "",
+          "planned": 568,
+          "halos": [
+            false,
+            false
+          ],
+          "guardChecks": 440,
+          "guardPlans": 20,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "both end approaches",
+          "active": 4089,
+          "steps": 440,
+          "reason": "",
+          "planned": 3652,
+          "halos": [
+            true,
+            true
+          ],
+          "guardChecks": 441,
+          "guardPlans": 21,
+          "guardFallbacks": 0
+        },
+        {
+          "label": "controller",
+          "active": 4296,
+          "steps": 480,
+          "reason": "",
+          "planned": 3851,
+          "halos": [
+            true,
+            true
+          ],
+          "guardChecks": 481,
+          "guardPlans": 24,
+          "guardFallbacks": 0
+        }
+      ],
+      "drive": [
+        {
+          "s": 47.064978,
+          "mark": 49.6,
+          "order": "brake",
+          "obstacle": false,
+          "peak": 1.9634899181289904,
+          "passed": true,
+          "stats": {
+            "wheel": 1612,
+            "sweep": 1871,
+            "overlap": 1871,
+            "failures": []
+          },
+          "final": [
+            206,
+            50.41319058904051,
+            0,
+            "BRAKE",
+            null
+          ]
+        },
+        {
+          "s": 756.5,
+          "mark": 759,
+          "order": "emergency",
+          "obstacle": false,
+          "peak": 2.0004310786362476,
+          "passed": false,
+          "stats": {
+            "wheel": 1404,
+            "sweep": 1620,
+            "overlap": 1620,
+            "failures": []
+          },
+          "final": [
+            180,
+            759.3790746240135,
+            0,
+            "EMERGENCY",
+            null
+          ]
+        },
+        {
+          "s": 47.064978,
+          "mark": 51,
+          "order": "brake",
+          "obstacle": true,
+          "peak": 0.5132993733011055,
+          "passed": false,
+          "stats": {
+            "wheel": 348,
+            "sweep": 279,
+            "overlap": 278,
+            "failures": [
+              [
+                47.22579174377938,
+                48.47579174377938,
+                "sweep"
+              ]
+            ]
+          },
+          "final": [
+            48,
+            47.22579174377938,
+            0,
+            "OBSTACLE",
+            "sweep"
+          ]
+        }
+      ],
+      "activationReads": 480,
+      "fullFallbackReads": 0,
+      "bufferRays": [
+        3.4000000953674316,
+        3.3979129791259766
+      ],
+      "walk": {
+        "grounded": 40,
+        "steps": 40,
+        "travel": 1.7115455184735686,
+        "dy": -0.03238760575186461
+      },
+      "dock": {
+        "initial": 280,
+        "reused": 134400,
+        "revoked": 0,
+        "expanded": 0,
+        "confirmed": 0,
+        "remaining": 280
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 282,
+        "dynamics": 1,
+        "kinematic": 280,
+        "groups": 4,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 24,
+        "checks": 481,
+        "covered": 457,
+        "selected": 3851,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          true,
+          true
+        ],
+        "epoch": 1
+      },
+      "solver": {
+        "indexed": 2,
+        "mesh": 0,
+        "shallow": 2,
+        "tiles": 4,
+        "activated": 2,
+        "invalidated": 0,
+        "steps": 480,
+        "bypass": 0,
+        "masked": 0,
+        "peak": 0,
+        "restored": 480,
+        "scans": 1,
+        "visits": 8,
+        "remaining": 0,
+        "unvisited": 2
+      },
+      "index": {
+        "steps": 480,
+        "deferred": 479,
+        "stepBuilds": 1,
+        "explicit": 19,
+        "demand": 1,
+        "reads": 10891,
+        "maxChanges": 1,
+        "maxCells": 1,
+        "maxAge": 59,
+        "interior": 0,
+        "why": {
+          "periodic": 1,
+          "castRay": 1
+        },
+        "age": 19
+      }
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,412 @@
+diff --git a/src/world/p0-owner53.ts b/src/world/p0-owner53.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-owner53.ts
+@@ -0,0 +1,158 @@
++// Optional unified-host inputs for P0-52. No authority, camera or collider writes.
++// The sealed-cell owner is the only caller allowed to change membership.
++import type R from "@dimforge/rapier3d-compat";
++import type {RailVec} from "../cartography/rail-line";
++import type {createForgeOverlapRegistry,ForgeBounds} from "../../studio/forge/p0-playable-registry";
++import {createGuardedForgePlanner,type ForgeActorRole,type ForgeActorFrame} from "../../studio/forge/p0-playable-guarded";
++import {solverDomain53} from "./solver-regions";
++
++export const useForge51=import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1" &&
++  import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1" && import.meta.env.VITE_WS_M02_UNIFIED==="1" &&
++  import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++export const useForge52=useForge51 && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1";
++export type OwnerRegistry53=ReturnType<typeof createForgeOverlapRegistry>;
++type Position={x:number;y:number;z:number};
++type Actor={id:string;role:"vehicle"|"lift";read:()=>{at:RailVec;next:RailVec;r:number}};
++type Book={rows:Actor[];services:string[];yard:string[];version:number};
++const owners=new WeakMap<R.World,Book>();
++function book(w:R.World){
++  let q=owners.get(w);
++  if(!q){q={rows:[],services:[],yard:[],version:0};owners.set(w,q)}
++  return q;
++}
++export function expectVehicles53(w:R.World,group:"services"|"yard",ids:readonly string[]){
++  const q=book(w);q[group].push(...ids);q.version++;
++}
++// These are the real controllers, including unselected services. Avatar
++// physics alone cannot represent the three free-standing train proxies.
++export function railActor53(w:R.World,id:string,read:()=>{point:RailVec;next:RailVec;v:number;extent:number}){
++  const q=book(w);q.version++;
++  q.rows.push({id,role:"vehicle",read(){
++    const {point:at,next,v,extent}=read(),speed=Math.abs(v);
++    // Both directions, including the full consist, previous step and stopping
++    // distance. Preserve existing rail sweeps and the interlock's own limits.
++    const r=Math.max(2.7,extent)+12+Math.max(speed*(3+w.timestep),speed*.5+speed*speed/2);
++    return {at,next,r};
++  }});
++}
++export function liftActor53(w:R.World,id:string,center:RailVec,rise:number,length:number,width:number,
++    datum:()=>RailVec,moving:readonly {col:R.Collider;size:RailVec;direction:1|-1}[]){
++  // The entire vertical travel, counterweights, landing gates and loaded
++  // platform are covered even when no player rides. No route is requested.
++  const q=book(w);q.version++;
++  let radius=Math.hypot(length/2,width/2,3);
++  for(const {col,size,direction} of moving){
++    const p=col.translation();
++    const over=Math.max(0,center[1]-p.y,p.y-center[1]-rise,
++      center[1]-p.y-direction*rise,p.y+direction*rise-center[1]-rise);
++    radius=Math.max(radius,Math.hypot(p.x-center[0],over,p.z-center[2])+Math.hypot(...size)/2);
++  }
++  const top:RailVec=[center[0],center[1]+rise,center[2]];
++  q.rows.push({id,role:"lift",read(){
++    const p=datum();
++    if(!moving.length||!Number.isFinite(rise)||rise<=0||!p.every(Number.isFinite)||
++        p[1]<center[1]-.1||p[1]>top[1]+.1||Math.hypot(p[0]-center[0],p[2]-center[2])>.1)throw Error("lift");
++    return {at:center,next:top,r:radius+12};
++  }});
++}
++
++type Band={radius:number;count:number};
++type Zone={id:string;role:ForgeActorRole;min:number[];max:number[];seen:number;members:number};
++type BodyRow={body:R.RigidBody;band:Band;zone:Zone;visit:number};
++const finite=(a:RailVec)=>a.length===3&&a.every(Number.isFinite);
++const vector=(p:Position):[number,number,number]=>[p.x,p.y,p.z];
++const epochByWorld=new WeakMap<R.World,number>();
++export function guardOwner53(w:R.World,registry:OwnerRegistry53,owned:number[],player:R.RigidBody,
++  radii:ReadonlyMap<number,Band>,canvas:HTMLCanvasElement){
++  const roster=book(w),version=roster.version,raw=w.colliders.raw,rb=w.bodies.raw;
++  const epoch=(epochByWorld.get(w)??0)+1;epochByWorld.set(w,epoch);
++  const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53});
++  const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
++  const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
++  let ok=roster.services.length===3&&roster.yard.length===2&&new Set(fleet).size===5&&
++    roster.rows.length===7&&new Set(deviceIds).size===7&&roster.rows.filter(a=>a.role==="lift").length===2&&
++    fleet.every(id=>!!id&&roster.rows.some(a=>a.role==="vehicle"&&a.id===id));
++  // Preserve the planner's 256-actor guard without deleting any of the
++  // numerous turnout leaves. Each registered kinematic assembly bucket has
++  // fixed membership. Its measured swept box CONTAINS every member's sweep.
++  // Dynamic props, the player, all trains and both lifts stay independent.
++  let dynamics=0,kinematic=0;
++  w.forEachRigidBody(b=>{
++    if(b.isFixed())return;
++    const band=radii.get(b.handle);if(!band){ok=false;return}
++    const p=vector(b.translation()),self=b===player,dyn=b.isDynamic();
++    const id=self?"player":dyn?"body/"+b.handle:"kin/"+p.map(v=>Math.floor(v/12)).join(",");
++    if(!self){if(dyn)dynamics++;else kinematic++}
++    const zone=zones.get(id)??{id,role:self?"player":"dynamic",min:[0,0,0],max:[0,0,0],seen:0,members:0};
++    zone.members++;zones.set(id,zone);rosterBodies.set(b.handle,{body:b,band,zone,visit:0});
++  });
++  ok=ok&&zones.has("player")&&rosterBodies.size===radii.size;
++  const expected=[...zones.values(),...roster.rows].map(({id,role})=>({id,role}));
++  const stats={owned:owned.length,bodies:rosterBodies.size,dynamics,kinematic,groups:zones.size,vehicles:fleet.length,
++    lifts:roster.rows.filter(a=>a.role==="lift").length,plans:0,checks:0,covered:0,selected:0,
++    fallbacks:0,reason:"",halos:[false,false],epoch};
++  Object.defineProperty(canvas,"__p0Guard53",{value:()=>({...stats,halos:[...stats.halos],epoch:epochByWorld.get(w)})});
++  let tick=0,fault="",last:ForgeBounds[]=[];
++  const rows:ForgeActorFrame[]=[];
++  function begin(){
++    tick++;stats.checks++;fault="";
++    for(const z of zones.values()){z.seen=0;z.min.fill(Infinity);z.max.fill(-Infinity)}
++  }
++  function observe(b:R.RigidBody,band:Band,p:Position,n:Position,speed:number,dt:number){
++    const m=rosterBodies.get(b.handle);
++    if(!m||m.visit===tick||m.body!==b||m.band!==band){fault="incomplete-roster";return}
++    m.visit=tick;const z=m.zone;z.seen++;
++    const r=band.radius+12+speed*(3+dt);
++    z.min[0]=Math.min(z.min[0],p.x-r,n.x-r);z.max[0]=Math.max(z.max[0],p.x+r,n.x+r);
++    z.min[1]=Math.min(z.min[1],p.y-r,n.y-r);z.max[1]=Math.max(z.max[1],p.y+r,n.y+r);
++    z.min[2]=Math.min(z.min[2],p.z-r,n.z-r);z.max[2]=Math.max(z.max[2],p.z+r,n.z+r);
++  }
++  function close(){
++    if(!ok||roster.version!==version||w.bodies.raw!==rb||w.colliders.raw!==raw)fault="incomplete-roster";
++    if(epochByWorld.get(w)!==epoch)fault="geometry-epoch";
++    rows.length=0;
++    for(const z of zones.values()){
++      if(z.seen!==z.members){fault="incomplete-roster";break}
++      const a=z.min,b=z.max;
++      const p:RailVec=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
++      rows.push({id:z.id,role:z.role,at:p,next:p,radiusM:Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2])/2});
++    }
++    if(!fault)try{
++      for(const a of roster.rows){
++        const {at,next,r}=a.read();
++        if(!finite(at)||!finite(next)||!Number.isFinite(r)||r<3){fault="invalid-actor";break}
++        rows.push({id:a.id,role:a.role,at,next,radiusM:r});
++      }
++    }catch{fault="invalid-actor"}
++    // Permanent wakes only. A cached result can be reused if the COMPLETE
++    // roster is still verified and its sweeps remain inside prior coverage.
++    if(!fault&&last.length===expected.length&&rows.length===last.length&&rows.every((a,i)=>{
++      const b=last[i];return a.id===expected[i].id&&a.role===expected[i].role&&
++        a.at.every((v,j)=>b.min[j]<=Math.min(v,a.next[j])-a.radiusM&&b.max[j]>=Math.max(v,a.next[j])+a.radiusM)
++    })){stats.covered++;return}
++    for(const a of rows)a.radiusM+=1;
++    stats.plans++;
++    const plan=planner.planFrame({complete:!fault,expected,actors:rows,geometryEpoch:epochByWorld.get(w)});
++    stats.halos=plan.halos;stats.selected=plan.handles.length;
++    if(plan.fallback){stats.fallbacks++;stats.reason=fault||plan.reason;return {...plan,reason:stats.reason}}
++    last=rows.map(a=>({min:a.at.map((v,i)=>Math.min(v,a.next[i])-a.radiusM) as ForgeBounds["min"],
++      max:a.at.map((v,i)=>Math.max(v,a.next[i])+a.radiusM) as ForgeBounds["max"]}));
++    return plan;
++  }
++  // Register after the stock index/dock adapters. Sealed geometry edits
++  // invalidate the entire epoch permanently, before a stale cell can be used.
++  function watch(restore:(reason:string)=>void){
++    const r:Record<string,any>=raw;
++    for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetHalfExtents","coSetRadius","coSetHalfHeight",
++      "coSetRoundRadius","coSetSensor","coSetCollisionGroups","coSetSolverGroups","coSetContactSkin","remove"]){
++      const prior=r[name];if(typeof prior!=="function")continue;
++      r[name]=function(...args:any[]){
++        if(registry.byHandle.has(args[0])&&epochByWorld.get(w)===epoch){
++          epochByWorld.set(w,epoch+1);stats.fallbacks++;stats.reason="geometry-epoch";restore(stats.reason);
++        }
++        return prior.apply(this,args);
++      };
++    }
++  }
++  return {begin,observe,close,watch};
++}
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -8,4 +8,9 @@
+ const key=(x:number,y:number,z:number)=>(x*4096+y)*4096+z;
+ const cell=(n:number)=>Math.floor(n/16);
++ // Same signed 12-bit cell domain as valid() and the full query index.
++ // Physics addressing only. This never authorizes movement or changes a map.
++ const edge53=2048*16,inside53=edge53-Number.EPSILON*edge53;
++ export const solverDomain53={min:[-edge53,-edge53,-edge53],max:[inside53,inside53,inside53]} as
++   {min:[number,number,number];max:[number,number,number]};
+ function valid([x,y,z,X,Y,Z]:Span) {
+   return x>=-2048 && y>=-2048 && z>=-2048 && X<2048 && Y<2048 && Z<2048 &&
+diff --git a/src/cartography/m02-forge-co-install-recovery.local.ts b/src/cartography/m02-forge-co-install-recovery.local.ts
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -1,2 +1,6 @@
++import type {ForgeSharedSpan} from "../../studio/forge/p0-playable-registry";
++import type {OwnerRegistry53} from "../world/p0-owner53";
++import {installUndergroundChainOptIn} from "../../studio/forge/p0-playable-forge";
++import {useForge51} from "../world/p0-owner53";
+ import type * as T from "three";
+ import type {Physics} from "../physics";
+@@ -19,5 +23,6 @@
+  const before=useSealedCells?new Set<number>():undefined;
+  if(before)phys.world.forEachCollider(c=>before.add(c.handle));
+- const s=installUndergroundChain("m02.forge.recovered.closed-survey", [west as unknown as Batch,northwest as unknown as Batch],phys,scene);
++ const id="m02.forge.recovered.closed-survey",batches=[west as unknown as Batch,northwest as unknown as Batch];
++ const s=useForge51?installUndergroundChainOptIn(id,batches,phys,scene,true):installUndergroundChain(id,batches,phys,scene);
+  if(Math.abs(s.line.routes.main.lengthM-1040.450733282509)>1e-7||s.regions.length!==10||
+    !s.buffers.every(h=>{const c=phys.world.getCollider(h);return c.isValid()&&c.isEnabled()&&!c.isSensor();})||
+@@ -27,5 +32,13 @@
+    const owned:number[]=[];
+    phys.world.forEachCollider(c=>{if(!before.has(c.handle))owned.push(c.handle);});
+-   registerSealedCells(phys.world,owned,[...s.buffers],s.meshBounds);
++   if(useForge51){
++     const verified=(v:object):v is {owned:number[];meshBounds:ReadonlyMap<number,ForgeSharedSpan>;registry:OwnerRegistry53}=>
++       "owned" in v&&Array.isArray(v.owned)&&"meshBounds" in v&&v.meshBounds instanceof Map&&
++       "registry" in v&&typeof v.registry==="object"&&v.registry!==null&&
++       "byHandle" in v.registry&&v.registry.byHandle instanceof Map;
++     if(!verified(s)||s.owned.length!==owned.length||owned.some(h=>!s.registry.byHandle.has(h)))
++       throw Error("Unexpected foreign Forge handle");
++     registerSealedCells(phys.world,owned,[...s.buffers],s.meshBounds,s.registry);
++   }else registerSealedCells(phys.world,owned,[...s.buffers],"meshBounds" in s&&s.meshBounds instanceof Map?s.meshBounds:undefined);
+  }
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+diff --git a/src/cartography/m02-jade-mirror-entry.ts b/src/cartography/m02-jade-mirror-entry.ts
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -1,2 +1,3 @@
++import {expectVehicles53,useForge52} from "../world/p0-owner53";
+ // Third, opt-in G geography. The shaft and S43 are mounted, pinned and
+ // closed. One borrower uses the two actual donor platforms, never a transfer.
+@@ -221,4 +222,5 @@
+    services.push(mine);
+    data.m02Unified=JSON.stringify((await import("./m02-unified-contract")).validateUnifiedRail(services.map(s=>s.map())));
++   if(useForge52)expectVehicles53(world,"services",services.map(s=>s.map().dynamic.vehicles[0].id));
+  }else{
+  const {openM02WorldRail:ridge}=await import("./m02-silver-ridge-entry"),{openM02WorldRail:tide}=await import("./m02-tide-ledge-entry");
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,2 +1,3 @@
++import {railActor53,useForge52} from "../world/p0-owner53";
+ import {cruiseMinMps,railSpeedEnvelope,speedChoice} from "./m02-speed-choice";
+ import {composeM02ConstructionPockets} from "./m02-combine-pockets";
+@@ -491,4 +492,9 @@
+     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
+     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
++  if(useForge52)railActor53(world,lift?.line.id??o.vehicleId??spec.id+".cart",()=>{
++    if(!obstacle.isValid())throw Error("Missing mounted rail vehicle");
++    const v=vehicle.view().v;
++    return {point:vehicle.at(1).position,next:vehicle.at(1,v*world.timestep).position,v,extent:3};
++  });
+   const driver=createHoldDriver(vehicle,shaftRuntime?(v,sign)=>shaftRuntime.probe(v.s,v.s+sign*.12,"main").blockerId===null:sample?(v,sign)=>{
+     const lower=sample.west?.endM,armed=sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -1,2 +1,3 @@
++import {expectVehicles53,railActor53,useForge52} from "../world/p0-owner53";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+@@ -84,4 +85,19 @@
+   }
+   const drives={passenger:owner("passenger"),mine:owner("mine")};
++  if(useForge52){
++    const w=host.phys.world;
++    expectVehicles53(w,"yard",roles.map(r=>site.contract.vehicles[r]));
++    for(const role of roles)railActor53(w,site.contract.vehicles[role],()=>{
++      const drive=drives[role],{s,v}=drive.cart.view(),point=drive.point().position;
++      let extent=3;
++      if(!rig.travel[role].c.length)throw Error("Missing transfer body");
++      for(const col of rig.travel[role].c){
++        if(!col.isValid())throw Error("Stale transfer body");
++        const p=col.translation(),h=col.halfExtents();
++        extent=Math.max(extent,Math.hypot(p.x-point[0],p.y-point[1],p.z-point[2])+Math.hypot(h.x,h.y,h.z));
++      }
++      return {point,next:drive.at(s+v*w.timestep).position,v,extent};
++    });
++  }
+   host.phys.world.updateSceneQueries();mounted=true;
+   const safeFloor=()=>!host.busy()&&host.phys.grounded&&host.phys.capsule.isEnabled()&&
+diff --git a/src/cartography/m02-loaded-lift-device.ts b/src/cartography/m02-loaded-lift-device.ts
+--- a/src/cartography/m02-loaded-lift-device.ts
++++ b/src/cartography/m02-loaded-lift-device.ts
+@@ -1,2 +1,3 @@
++import {liftActor53,useForge52} from "../world/p0-owner53";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+@@ -55,4 +56,5 @@
+    const p=floor.c.translation();return [p.x,p.y+.085,p.z];
+  };
++ if(useForge52)liftActor53(world,c.id,g.center,c.measuredRiseM,c.deckLengthM,c.deckWidthM,datum,moving);
+  const mechanics=mountM02LoadedLiftMechanics(scene,world,{center:g.center,forward:g.forward,riseM:c.measuredRiseM,
+    deckLengthM:c.deckLengthM,deckWidthM:c.deckWidthM,gaugeM:1.06},datum,"low",lab);
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -1,2 +1,3 @@
++import {guardOwner53,useForge51,useForge52,type OwnerRegistry53} from "./p0-owner53";
+ // Private unified-world candidate. Only the non-service, closed Forge survey.
+ // Shape radii and finite query envelopes adapted from the audited R4 helper
+@@ -47,13 +48,17 @@
+ type Cell = Bounds & {live: boolean; handles: number[]};
+ type Shared=ReadonlyMap<number,Bounds & {key:string}>;
+-type Sector = {shared?: Shared; cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
+-let pending: WeakMap<R.World, Sector> | undefined;
+-
+-export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared) {
+-  if (!useSealedCells || R.version() !== "0.17.3") return;
+-  pending ??= new WeakMap();
+-  if (shared && ((!forgeBend.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
+-    throw Error("Mismatch in private Forge bend roster");
+-  if (pending.has(world) || owned.length !== (shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
++type Sector = {registry?:OwnerRegistry53; shared?: Shared; cells: Cell[]; pins: number[]; byHandle: Map<number, Cell>};
++let pending: WeakMap<R.World, Sector> | undefined;
++
++export function registerSealedCells(world: R.World, owned: number[], pins: number[], shared?:Shared, registry?:OwnerRegistry53) {
++  if (!useSealedCells || R.version() !== "0.17.3") return;
++  pending ??= new WeakMap();
++  if (registry) {
++    if(!useForge51||owned.length!==7784||shared?.size!==319||registry.byHandle.size!==owned.length||
++       registry.pins.length!==2||pins.some(h=>!registry.pins.includes(h))||owned.some(h=>!registry.byHandle.has(h)))
++      throw Error("Unknown P0-51 registration");
++  } else if (shared && ((!forgeBend.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
++    throw Error("Mismatch in private Forge bend roster");
++  if (pending.has(world) || owned.length !== (registry?7784:shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+@@ -80,4 +85,5 @@
+       key = p.map(n => Math.floor(n / (import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED === "1" ? 6 : 24))).join(",");
+     }
++    if(registry&&useForge52&&pins.includes(h))key="stop/"+pins.indexOf(h);
+     let cell = grid.get(key);
+     if (!cell) {
+@@ -94,12 +100,13 @@
+   if (!pins.every(h => byHandle.has(h))) return;
+   const cells = [...grid.values()];
+-  // Both original solid end stops and every cell touching a 16 m halo stay
+-  // resident. Never create route authority, connect a port or move a stop.
+-  for (const h of pins) {
++  // The two buffers are always live. Only the verified roster may defer
++  // their neighbouring cells until a swept motion reaches the end halo.
++  for (const h of pins) {
++    if(registry&&useForge52){byHandle.get(h)!.live=true;continue}
+     const p = vec(world.getCollider(h).translation()), keep = swept(p,p,16)!;
+     for (const cell of cells) if (overlaps(keep, cell)) cell.live = true;
+   }
+   if(shared && [...shared.keys()].some(h=>!byHandle.has(h)||pins.includes(h)))throw Error("Unowned pilot mesh");
+-  pending.set(world, {cells, pins:[...pins], byHandle, shared});
++  pending.set(world, {cells, pins:[...pins], byHandle, shared,registry});
+ }
+ 
+@@ -188,8 +195,10 @@
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
++  const guard=useForge52&&group.registry?
++    guardOwner53(w,group.registry,[...byHandle.keys()],phys.body,radii,canvas):undefined;
+   let reuse:ReturnType<typeof dockSweep>;
+   function beforeStep() {
+     if (armed && state.active===total) return;
+-    regions?.begin();
++    regions?.begin();guard?.begin();
+     const dt = w.timestep;
+     if (!Number.isFinite(dt) || dt <= 0 || dt > .1) { all("invalid-step"); return; }
+@@ -198,5 +207,5 @@
+       const bound = radii.get(b.handle);
+       if (!bound || bound.count !== b.numColliders()) { all("unknown-body"); return; }
+-      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" && reuse?.(b,bound,dt,regions))return;
++      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" && reuse?.(b,bound,dt,regions,guard?.observe))return;
+       const p=b.translation(), n=b.nextTranslation(), v=b.linvel();
+       const speed = Math.hypot(v.x,v.y,v.z);
+@@ -205,4 +214,5 @@
+       const X=Math.max(p.x,n.x), Y=Math.max(p.y,n.y), Z=Math.max(p.z,n.z);
+       if (!Number.isFinite(x+y+z+X+Y+Z+r)) { all("invalid-motion"); return; }
++      guard?.observe(b,bound,p,n,speed,dt);
+       regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
+       state.scans++;
+@@ -226,9 +236,23 @@
+       if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
+     });
++    if(guard&&!state.fallback){
++      const plan=guard.close();
++      if(plan?.fallback)all(plan.reason);
++      else if(plan)for(const h of plan.handles){
++        const cell=byHandle.get(h);
++        if(!cell){all("unknown-plan-owner");break}
++        activate(cell,"guarded-approach");
++      }
++    }
+     flush();
+     regions?.end();
+   }
+   beforeStep();
+-  if (state.fallback || cells.every(c=>c.live)) return;
++  if (state.fallback || cells.every(c=>c.live)){
++    if(guard)Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
++      buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
++    })});
++    return;
++  }
+ 
+   if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse=dockSweep(w,canvas,radii);
+@@ -343,4 +367,5 @@
+     if (import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1")
+       installLocalIndex(phys,canvas,moving,()=>armed && state.active<total && !state.fallback,queryBounds,regions,reuse?.still);
++    guard?.watch(all);
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+--- a/src/world/dock-sweep.ts
++++ b/src/world/dock-sweep.ts
+@@ -73,5 +73,6 @@
+   }
+   Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
+-  const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
++  const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions,
++    observe?:(body:R.RigidBody,band:Band,p:Point,n:Point,speed:number,dt:number)=>void)=>{
+     const row=parked.get(b.handle);
+     if(!row||row.body!==b||row.bound!==bound||row.radius!==bound.radius||w.bodies.raw!==raw)return false;
+@@ -80,4 +81,7 @@
+     if(!(bound.radius+12+speed*(dt+.5)<=row.reach)){stats.expanded++;return false;}
+     regions?.sweep(bound,x,y,z,x,y,z,speed,dt);
++    // Send the same validated, unchanged position and live velocity to the
++    // single Forge owner without repeating the native transform reads.
++    observe?.(b,bound,row,row,speed,dt);
+     stats.reused++;
+     return true;
