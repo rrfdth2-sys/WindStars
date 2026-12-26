@@ -1,0 +1,211 @@
+{
+ "web": "6f2223615d19f01edcb743856b0f5e839c0a575d4c82ff1b991b9e7346570707",
+ "backend": "SwiftShader",
+ "quality": 1,
+ "resolution": [
+  1280,
+  720
+ ],
+ "hour": "09:06",
+ "steps": 24,
+ "draw": {
+  "calls": 4504,
+  "triangles": 5656391
+ },
+ "groups": {
+  "mirror": {
+   "calls": 2091,
+   "triangles": 2380627,
+   "leadingRoots": [
+    [
+     "Group",
+     542,
+     201689
+    ],
+    [
+     "m02.ridge-tide",
+     407,
+     122268
+    ],
+    [
+     "m02.ridge-tide.exchange.physical-lab",
+     401,
+     43264
+    ],
+    [
+     "mine-lanterns",
+     96,
+     20700
+    ],
+    [
+     "cable-terminal-\u542c\u4e91\u7d22\u9053",
+     91,
+     4562
+    ],
+    [
+     "Sprite",
+     87,
+     174
+    ],
+    [
+     "Mesh",
+     85,
+     302516
+    ],
+    [
+     "cc0",
+     81,
+     496067
+    ],
+    [
+     "LOD",
+     69,
+     158262
+    ],
+    [
+     "m02.workshop.surveyed-earthwork",
+     62,
+     20734
+    ],
+    [
+     "m02.silver-foothills",
+     40,
+     51040
+    ],
+    [
+     "m02.tide-ledge",
+     34,
+     810
+    ]
+   ]
+  },
+  "shadow": {
+   "calls": 172,
+   "triangles": 581619,
+   "leadingRoots": [
+    [
+     "Group",
+     106,
+     179722
+    ],
+    [
+     "cc0",
+     58,
+     320735
+    ],
+    [
+     "Mesh",
+     5,
+     62988
+    ],
+    [
+     "Bush_Common_Flowers",
+     2,
+     1368
+    ],
+    [
+     "network",
+     1,
+     16806
+    ]
+   ]
+  },
+  "main": {
+   "calls": 2241,
+   "triangles": 2694145,
+   "leadingRoots": [
+    [
+     "Group",
+     657,
+     549923
+    ],
+    [
+     "m02.ridge-tide",
+     407,
+     122268
+    ],
+    [
+     "m02.ridge-tide.exchange.physical-lab",
+     401,
+     43264
+    ],
+    [
+     "cc0",
+     100,
+     640303
+    ],
+    [
+     "Mesh",
+     97,
+     358214
+    ],
+    [
+     "mine-lanterns",
+     96,
+     20700
+    ],
+    [
+     "cable-terminal-\u542c\u4e91\u7d22\u9053",
+     91,
+     4562
+    ],
+    [
+     "Sprite",
+     87,
+     174
+    ],
+    [
+     "LOD",
+     69,
+     157674
+    ],
+    [
+     "m02.workshop.surveyed-earthwork",
+     62,
+     20734
+    ],
+    [
+     "m02.silver-foothills",
+     40,
+     51040
+    ],
+    [
+     "m02.tide-ledge",
+     34,
+     810
+    ]
+   ]
+  }
+ },
+ "depth": {
+  "mirror/shaft": {
+   "inputDraws": 407,
+   "triangles": 122268,
+   "passed": 0,
+   "groundCertificate": 10,
+   "passedWhileCertified": 0
+  },
+  "mirror/yard": {
+   "inputDraws": 401,
+   "triangles": 43264,
+   "passed": 3,
+   "groundCertificate": 0,
+   "passedWhileCertified": 0
+  },
+  "main/shaft": {
+   "inputDraws": 407,
+   "triangles": 122268,
+   "passed": 14,
+   "groundCertificate": 27,
+   "passedWhileCertified": 0
+  },
+  "main/yard": {
+   "inputDraws": 401,
+   "triangles": 43264,
+   "passed": 160,
+   "groundCertificate": 0,
+   "passedWhileCertified": 0
+  }
+ },
+ "note": "Original production drawBuffer census. Leading labels aggregate by first root name segment or Three type. Separate WebGL2 ANY_SAMPLES_PASSED on the same camera and clock; a pass means at least one sample then passed, not final screen coverage. Ground probe is sphere enclosing box padded by 0.25 m, diagnostic only."
+}
