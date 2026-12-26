@@ -86,3 +86,9 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 
 - 在 85fbba0 后收录七份差分的 2,700 步原生复核。[10/12 HOLD](checks/cloud-c03-world-motion-20261224/field-2.json)。四个方向均按序出招并回待机，两向实扣 241。0° 末击超出垂直范围，−90° 有三次未命中，原因未定。六个受保护键均未变。
 - [最小补丁与复跑](checks/cloud-c03-world-motion-20261224/README.md)。本分支仅提交差分、测试和脱敏证据，保留原 R20 模型与 28 动作。无新技能、正式合并或 APK。
+
+### 2026-12-26 · C03 独立角色精修 A
+
+- 基于 dfe7baa6 的独立配方，仅在本地真实 R20 GLB 上改 27 束背发和两条背饰结带。保留全部 65 关节、28 动作、原始贴图、握持数据与 169,202 三角面。资源增量 1,616 字节，运行时提交次数不变。
+- [工坊配方与回退](forge/c03-character-art-motion/README.md) · [检查与限制](checks/c03-character-art-motion-20261226/README.md)。glTF、Blender、Web 演武场、TypeScript、生产构建已复核。28 个姿态中下半发束与背饰结带交叉降为 0，手臂与袖口仍有 11 个姿态相交。Windows / Android 实机与 R8 完整世界 NOT RUN。
+- 原始模型及完整工程留在私有工作区。独立分支不改本体、物理与输入控制器，不签发 APK。
