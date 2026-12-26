@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-26 · 11:20 M02-47 客运同车召回及窗座观景 Web 往返（北京时间）
+
+- [ca1dc46](https://github.com/rrfdth2-sys/WindStars/commit/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0)，[原报告](https://github.com/rrfdth2-sys/WindStars/blob/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0/checks/m02/local-m02-train-ux-20261224/47-RESULT.zh-CN.md) blob `1af5ec91f5962c422f055298e7ac44234826a9a6`，[独立核验](https://github.com/rrfdth2-sys/WindStars/blob/ca1dc46122dccbbcc4221a5fa1ed4d6d6e7266b0/checks/m02/local-m02-train-ux-20261224/47-verification.json) blob `7a85b1460e38f35af11691d06f980fb6d4cf76eb`。旧 R20 原资产隔离 Web，4536 固定步同一两节编组 `m02.ridge-tide.exchange.car.passenger`：空车召回 18.739m、载客东端及返回各 18.739m，共 56.218m，2875 位移步，原实体及句柄连续。实际步行上车 6.857m，靠窗落座、车外观景、禁止行车起身，车内收板拒绝，东端无站台下车拒绝，回站步行下车/收板，紧停 0.772→0m/s 及重新进站 PASS；28 受信触控，880×480 / 640×360 / 390×844 面板检查，不改 C03 控件。8 个合成旧键六次逐值相同，30 个存档内存回归通过，OFF93文件 27,941,502B 与前序候选字节相同，原 A 不动。
+- 实测低 DPR0.35、SwiftShader 软件 WebGL、关闭 Chromium 音频输出，早期 DPR1 音频错误和截图超时保留，未测音频播放/硬件FPS。完整 R8/P0-49 联合仍 HOLD，旧 R20 不替代实际当前全图；岩台北站 `m02.silver-ridge.b` 距本次最近约50m，误攀/坡口未重测。封闭 Forge 1040.450733m 仍仅实体安装无公共路权，挡架保留、新轨0m，无原档/主干/正式地图/B25/Android/签发更改。下一 M02-48 短任务优先实质适配恢复的完整 R8，复用已验证 input-ownership 乘客联锁、同一真实候选乘降、收板负例；不重复旧 R20 开发。Windows / Android NOT RUN。
+
 ## 2026-12-26 · 10:09 M04 六区探索和真实原车往返（北京时间）
 
 - [0b7123a](https://github.com/rrfdth2-sys/WindStars/commit/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5)，[README](https://github.com/rrfdth2-sys/WindStars/blob/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5/checks/m04-ab/README.md) blob `ad4d5e03317e5409770d307c22cb9dd9467f22b7`，[exploration.json](https://github.com/rrfdth2-sys/WindStars/blob/0b7123adf7fb54cbd0ef9dca9902ecaaae5c0ac5/checks/m04-ab/exploration.json) blob `623c5917cec5bb4198b9bd4c76a42d80ef806a7d` 回读。真实原生 R8 同一试游角色经两次普通 V2 存档接续，从出生处步行矿厅及潮汐廊站、原车升降至岩台晒染坡离车往返并回乘、反向制动原泊位、走回草原，经双岩、花湾、归燕隘和桥往返，共 2,089.66m（含升降及站台诊断等三维距离）、46,774 步、最低生命 100；桥面往返各 428 步未失地，4 线索 1 枚归燕星光。涉及旧 D 和新 D 两版本分段，非最终版本一次启动全程；游记重载按原设计清空。既有 V2 只读兼容、OFF 与干净 R8 字节一致、tour 96 文件 28,080,575B、70 原资源一致，54 文件 460,800B 补丁重复安装通过。独立 M04-D 683f1c6 已实际上载。
