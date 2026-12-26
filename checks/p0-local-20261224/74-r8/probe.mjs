@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 process.umask(0o077);
 const args=process.argv.slice(2),mode=args[1],out=resolve(args.at(-1));
-assert(['deck','wall'].includes(mode));
+assert(['deck','wall','recover'].includes(mode));
 const adapter=readFileSync(new URL('replay.mjs',import.meta.url),'utf8');
 assert.equal(createHash('sha256').update(adapter).digest('hex'),'2371f4131b303d7117e4a913eb5efe213978bd7dccbd1dc6dc36ff3269a80a5a');
 mkdirSync(out);
@@ -73,7 +73,7 @@ async function survey(){
    sample.push(hits);
  }
  report.probe={faces,seams,sample};
- const target=probeMode==='wall'?'north-first-batch-2':'deep-hollow';
+ const target=probeMode!=='deck'?'north-first-batch-2':'deep-hollow';
  const section=p.compiled.findIndex(k=>k.owner===target);
  assert(section>0);
  const start=p.fits.slice(0,section).reduce((u,r)=>u+r.before.lengthM,0),len=p.fits[section].before.lengthM;
@@ -101,11 +101,17 @@ function motion(){
      game.p.clone().sub(base).dot(f.f),ids?roles.get(ids[0]):null,ids?.length??0,phys.wall]);
  };
  tick(30,6);record();assert(phys.grounded);
- if(probeMode==='wall'){
+ if(probeMode!=='deck'){
    const hit=w.castRay(new R.Ray(base.clone().add(new V(0,1,0)),f.right),4,true,undefined,undefined,phys.capsule);
    assert(hit);report.probe.wall={distance:hit.timeOfImpact,role:roles.get(byC.get(hit.collider)?.[0])};
    console.error('wall',report.probe.wall);
    push(f.right,.7);for(let i=0;i<90;i++){tick(1,6);record()}released();tick(12,6);record();
+   if(probeMode==='recover'){
+     for(let i=0;i<60;i++){tick(1,6);record()}
+     push(f.right.clone().negate(),.75);
+     for(let i=0;i<36;i++){tick(1,6);record()}
+     released();for(let i=0;i<60;i++){tick(1,6);record()}
+   }
  }else{
    for(let i=0;i<90;i++){
      const target=at(s+Math.min(5.5,.7+i*.059)).p;
