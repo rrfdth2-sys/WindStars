@@ -34,6 +34,10 @@ def evidence(root):
  # This is sampled before armSealedCells. Both enabled probes are checked below on each actual step.
  assert meta['stepSeconds']==1/60 and meta['probe']=={'quality':2,'rig':65,'clips':28,'motion':False,'cabin':False}
  assert boot['position']==[-49.52165039950799,24.89173937307639,-198.99676326404847]
+ assert meta['main']=='95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89'
+ assert boot['expected']==[-49.52165039950799,6.563969830069144,-313.99676326404847]
+ assert meta['route']['station']=='m02.ridge-tide.exchange'
+ assert [meta['station'][k]['id'] for k in ('high','low')]==['m02.silver-ridge.a','m02.tide-ledge.b']
  assert meta['session']['crossbar']['id']==803158906021 and meta['session']['tideFrom']['n']==5
  ledger=json.loads(gzip.decompress((root/'ledger.json.gz').read_bytes()))
  assert sum(v[1]for v in ledger)==meta['captured'] and all(i==e[0]and 1<=e[1]<=60 and len(e[3])==64 for i,e in enumerate(ledger,1))
@@ -240,6 +244,13 @@ def analyse(rows,m,events):
  for k,x in coach.items():near(x['metres'],m['trips']['metres'][k]);near(x['metres'],18.73928984933547)
  coach['occupied']=coach['outbound']['metres']+coach['inbound']['metres'];coach['lock']=locks
  tide={k:totals(tides,k)for k in ('emptyRail','up','riderRail','down')}
+ if N>=12331:
+  assert tide['up']['ranges']==[[9249,12267]]and tide['up']['moving']==3019
+  assert tide['emptyRail']['ranges'][:2]==[[7142,7285],[7338,9199]]and tide['emptyRail']['ranges'][2][0]==12331
+  near(tide['up']['metres'],rise)
+  for idx,key,value in [(12267,'phase','landing'),(12284,'pins',[False,True]),(12313,'gate',[False,True]),(12329,'permit',True)]:
+   assert at(idx)['t']['l'][key]==value and at(idx-1)['t']['l'][key]!=value
+  assert all(r['t']['train'][0]==deck and r['t']['train'][1]==0 for r in rows[9199:12330])
  calls=span(q['n']for q in rows[7134:] if q['t']['calling']);assert len(calls)==1 and calls[0][0]==7135
  mounted=span(q['n']for q in rows[7134:]if q['t']['mounted']);assert len(mounted)<=1
  if calls[-1][-1]<N and not m.get('error'):
