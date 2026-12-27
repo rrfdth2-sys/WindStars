@@ -1,0 +1,776 @@
+{
+  "scope": "Existing P0-83 traces only, no Windows frames",
+  "sourceCommit": "4e1ccc2c80742bd9a582978e7049c14f903dfaa2",
+  "timingColumns": [
+    "mean",
+    "p95-nearest-rank",
+    "max"
+  ],
+  "references": {
+    "native.csv": "dbaf2bbe331ff9911db90d4cb772c9b1f59bbb68",
+    "native.json": "9c153b915e8f93510e6b05dd0cda938b13735f8b",
+    "trip.csv": "58fc5140b4a67ccec960dff08660f27317d37b64",
+    "safety.json": "509d91dc5caa9249fe137565e0b13b097c740688",
+    "web.json": "170a3cfe8045b3634dc9fffee28b94396c7ee658",
+    "web-summary.json": "d249ef722a49be7d22e1f585e3418ef926bc2388"
+  },
+  "windows": {
+    "empty": [
+      717,
+      1346
+    ],
+    "seated": [
+      1675,
+      1866
+    ],
+    "stop": [
+      1903,
+      1932
+    ],
+    "stopFirst": [
+      1903,
+      1903
+    ],
+    "stopTailOnly": [
+      1904,
+      1932
+    ]
+  },
+  "native": {
+    "A1": {
+      "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+      "preTypeAnnotation": false,
+      "departMs": 31.346,
+      "empty": {
+        "steps": 630,
+        "distanceUm": 18632578,
+        "queries": 479945,
+        "trees": 630,
+        "solves": 630,
+        "simUs": [
+          36345.273,
+          50829,
+          350618
+        ],
+        "cpuUs": [
+          36227.29,
+          51894,
+          347918
+        ],
+        "treeUs": [
+          7180.721,
+          9704,
+          30802
+        ],
+        "solveUs": [
+          7171.873,
+          10116,
+          65503
+        ],
+        "queryUs": [
+          21184.068,
+          29692,
+          185786
+        ]
+      },
+      "seated": {
+        "steps": 192,
+        "distanceUm": 3349012,
+        "queries": 173678,
+        "trees": 192,
+        "solves": 192,
+        "simUs": [
+          47512.479,
+          70295,
+          92470
+        ],
+        "cpuUs": [
+          47381.792,
+          71989,
+          91994
+        ],
+        "treeUs": [
+          7092.411,
+          8694,
+          13577
+        ],
+        "solveUs": [
+          16596.172,
+          19939,
+          32650
+        ],
+        "queryUs": [
+          18491.333,
+          39447,
+          62087
+        ]
+      },
+      "stop": {
+        "steps": 30,
+        "distanceUm": 0,
+        "queries": 4812,
+        "trees": 30,
+        "solves": 30,
+        "simUs": [
+          28927.267,
+          35840,
+          36080
+        ],
+        "cpuUs": [
+          28664.233,
+          36000,
+          36001
+        ],
+        "treeUs": [
+          6752.967,
+          8252,
+          8475
+        ],
+        "solveUs": [
+          15890,
+          19612,
+          19889
+        ],
+        "queryUs": [
+          4989.5,
+          6945,
+          7391
+        ]
+      },
+      "stopFirst": {
+        "steps": 1,
+        "distanceUm": 0,
+        "queries": 230,
+        "trees": 1,
+        "solves": 1,
+        "simUs": [
+          32531,
+          32531,
+          32531
+        ],
+        "cpuUs": [
+          31992,
+          31992,
+          31992
+        ],
+        "treeUs": [
+          6749,
+          6749,
+          6749
+        ],
+        "solveUs": [
+          16658,
+          16658,
+          16658
+        ],
+        "queryUs": [
+          7391,
+          7391,
+          7391
+        ]
+      },
+      "stopTailOnly": {
+        "steps": 29,
+        "distanceUm": 0,
+        "queries": 4582,
+        "trees": 29,
+        "solves": 29,
+        "simUs": [
+          28803,
+          35840,
+          36080
+        ],
+        "cpuUs": [
+          28549.483,
+          36000,
+          36001
+        ],
+        "treeUs": [
+          6753.103,
+          8252,
+          8475
+        ],
+        "solveUs": [
+          15863.517,
+          19612,
+          19889
+        ],
+        "queryUs": [
+          4906.69,
+          5904,
+          6945
+        ]
+      }
+    },
+    "B1": {
+      "source": "a092992d5b9c3990bc1e6694d3e6f83b32e9f1278a7b530b8dcdfa7ef9f1c8a8",
+      "preTypeAnnotation": true,
+      "departMs": 65.053,
+      "empty": {
+        "steps": 630,
+        "distanceUm": 18632578,
+        "queries": 122802,
+        "trees": 11,
+        "solves": 630,
+        "simUs": [
+          22633.819,
+          32630,
+          191450
+        ],
+        "cpuUs": [
+          22448.479,
+          32001,
+          173053
+        ],
+        "treeUs": [
+          157.248,
+          0,
+          10167
+        ],
+        "solveUs": [
+          8358.621,
+          10857,
+          159144
+        ],
+        "queryUs": [
+          3655.003,
+          9480,
+          18483
+        ]
+      },
+      "seated": {
+        "steps": 192,
+        "distanceUm": 3349012,
+        "queries": 33024,
+        "trees": 3,
+        "solves": 192,
+        "simUs": [
+          37491.766,
+          54517,
+          236756
+        ],
+        "cpuUs": [
+          35434.615,
+          51732,
+          196489
+        ],
+        "treeUs": [
+          178.526,
+          0,
+          12965
+        ],
+        "solveUs": [
+          24388.313,
+          36725,
+          143713
+        ],
+        "queryUs": [
+          4251.901,
+          6688,
+          16223
+        ]
+      },
+      "stop": {
+        "steps": 30,
+        "distanceUm": 0,
+        "queries": 4696,
+        "trees": 31,
+        "solves": 30,
+        "simUs": [
+          46575.333,
+          85420,
+          93881
+        ],
+        "cpuUs": [
+          43090.067,
+          69175,
+          87662
+        ],
+        "treeUs": [
+          11202.8,
+          24574,
+          24601
+        ],
+        "solveUs": [
+          25053.1,
+          40324,
+          70038
+        ],
+        "queryUs": [
+          7983.033,
+          15141,
+          17811
+        ]
+      },
+      "stopFirst": {
+        "steps": 1,
+        "distanceUm": 0,
+        "queries": 114,
+        "trees": 2,
+        "solves": 1,
+        "simUs": [
+          85420,
+          85420,
+          85420
+        ],
+        "cpuUs": [
+          87662,
+          87662,
+          87662
+        ],
+        "treeUs": [
+          24601,
+          24601,
+          24601
+        ],
+        "solveUs": [
+          40324,
+          40324,
+          40324
+        ],
+        "queryUs": [
+          4392,
+          4392,
+          4392
+        ]
+      },
+      "stopTailOnly": {
+        "steps": 29,
+        "distanceUm": 0,
+        "queries": 4582,
+        "trees": 29,
+        "solves": 29,
+        "simUs": [
+          45235.862,
+          70893,
+          93881
+        ],
+        "cpuUs": [
+          41553.103,
+          52569,
+          69175
+        ],
+        "treeUs": [
+          10740.793,
+          17971,
+          24574
+        ],
+        "solveUs": [
+          24526.517,
+          36680,
+          70038
+        ],
+        "queryUs": [
+          8106.862,
+          15141,
+          17811
+        ]
+      }
+    },
+    "B2": {
+      "source": "8e778eaaf8fd7584e9e202a3eb21ce3e5d0cb812aa0a0df8ccd4735f12fcf433",
+      "preTypeAnnotation": false,
+      "departMs": 85.6,
+      "empty": {
+        "steps": 630,
+        "distanceUm": 18632578,
+        "queries": 122802,
+        "trees": 11,
+        "solves": 630,
+        "simUs": [
+          26908.789,
+          40921,
+          83632
+        ],
+        "cpuUs": [
+          25697.324,
+          39166,
+          84207
+        ],
+        "treeUs": [
+          169.97,
+          0,
+          11693
+        ],
+        "solveUs": [
+          8723.035,
+          13307,
+          38336
+        ],
+        "queryUs": [
+          4279.717,
+          10915,
+          27770
+        ]
+      },
+      "seated": {
+        "steps": 192,
+        "distanceUm": 3349012,
+        "queries": 33024,
+        "trees": 3,
+        "solves": 192,
+        "simUs": [
+          32365.297,
+          40971,
+          66065
+        ],
+        "cpuUs": [
+          30978.089,
+          39960,
+          51799
+        ],
+        "treeUs": [
+          150.646,
+          0,
+          9876
+        ],
+        "solveUs": [
+          21489.552,
+          29171,
+          37507
+        ],
+        "queryUs": [
+          4111.995,
+          5825,
+          23230
+        ]
+      },
+      "stop": {
+        "steps": 30,
+        "distanceUm": 0,
+        "queries": 4696,
+        "trees": 31,
+        "solves": 30,
+        "simUs": [
+          43154.733,
+          58125,
+          59833
+        ],
+        "cpuUs": [
+          41663.4,
+          52601,
+          55874
+        ],
+        "treeUs": [
+          10228.933,
+          10435,
+          28798
+        ],
+        "solveUs": [
+          23009.233,
+          34018,
+          40304
+        ],
+        "queryUs": [
+          8090.333,
+          14307,
+          18255
+        ]
+      },
+      "stopFirst": {
+        "steps": 1,
+        "distanceUm": 0,
+        "queries": 114,
+        "trees": 2,
+        "solves": 1,
+        "simUs": [
+          58125,
+          58125,
+          58125
+        ],
+        "cpuUs": [
+          51828,
+          51828,
+          51828
+        ],
+        "treeUs": [
+          28798,
+          28798,
+          28798
+        ],
+        "solveUs": [
+          21005,
+          21005,
+          21005
+        ],
+        "queryUs": [
+          4398,
+          4398,
+          4398
+        ]
+      },
+      "stopTailOnly": {
+        "steps": 29,
+        "distanceUm": 0,
+        "queries": 4582,
+        "trees": 29,
+        "solves": 29,
+        "simUs": [
+          42638.517,
+          54688,
+          59833
+        ],
+        "cpuUs": [
+          41312.897,
+          52601,
+          55874
+        ],
+        "treeUs": [
+          9588.621,
+          10422,
+          10435
+        ],
+        "solveUs": [
+          23078.345,
+          34018,
+          40304
+        ],
+        "queryUs": [
+          8217.655,
+          14307,
+          18255
+        ]
+      }
+    },
+    "A2": {
+      "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+      "preTypeAnnotation": false,
+      "departMs": 46.029,
+      "empty": {
+        "steps": 630,
+        "distanceUm": 18632578,
+        "queries": 479945,
+        "trees": 630,
+        "solves": 630,
+        "simUs": [
+          52479.876,
+          69263,
+          178947
+        ],
+        "cpuUs": [
+          50072.49,
+          63831,
+          178710
+        ],
+        "treeUs": [
+          10300.237,
+          14718,
+          108789
+        ],
+        "solveUs": [
+          9766.257,
+          13880,
+          87936
+        ],
+        "queryUs": [
+          30436.006,
+          41902,
+          154837
+        ]
+      },
+      "seated": {
+        "steps": 192,
+        "distanceUm": 3349012,
+        "queries": 173678,
+        "trees": 192,
+        "solves": 192,
+        "simUs": [
+          69475.219,
+          113488,
+          244476
+        ],
+        "cpuUs": [
+          64720.589,
+          103740,
+          237393
+        ],
+        "treeUs": [
+          10391.219,
+          16341,
+          58365
+        ],
+        "solveUs": [
+          21926.708,
+          31771,
+          92672
+        ],
+        "queryUs": [
+          27499.75,
+          62736,
+          135081
+        ]
+      },
+      "stop": {
+        "steps": 30,
+        "distanceUm": 0,
+        "queries": 4812,
+        "trees": 30,
+        "solves": 30,
+        "simUs": [
+          40195.7,
+          50529,
+          127887
+        ],
+        "cpuUs": [
+          37191.133,
+          50040,
+          125666
+        ],
+        "treeUs": [
+          9484.133,
+          17791,
+          18652
+        ],
+        "solveUs": [
+          22121,
+          31372,
+          105861
+        ],
+        "queryUs": [
+          7008.367,
+          12496,
+          21657
+        ]
+      },
+      "stopFirst": {
+        "steps": 1,
+        "distanceUm": 0,
+        "queries": 230,
+        "trees": 1,
+        "solves": 1,
+        "simUs": [
+          33299,
+          33299,
+          33299
+        ],
+        "cpuUs": [
+          36768,
+          36768,
+          36768
+        ],
+        "treeUs": [
+          6500,
+          6500,
+          6500
+        ],
+        "solveUs": [
+          15083,
+          15083,
+          15083
+        ],
+        "queryUs": [
+          8397,
+          8397,
+          8397
+        ]
+      },
+      "stopTailOnly": {
+        "steps": 29,
+        "distanceUm": 0,
+        "queries": 4582,
+        "trees": 29,
+        "solves": 29,
+        "simUs": [
+          40433.517,
+          50529,
+          127887
+        ],
+        "cpuUs": [
+          37205.724,
+          50040,
+          125666
+        ],
+        "treeUs": [
+          9587.034,
+          17791,
+          18652
+        ],
+        "solveUs": [
+          22363.69,
+          31372,
+          105861
+        ],
+        "queryUs": [
+          6960.483,
+          12496,
+          21657
+        ]
+      }
+    }
+  },
+  "priorSoftwareWeb": {
+    "A1": {
+      "steps": 72,
+      "queries": 38727,
+      "trees": 72,
+      "gapAfterMs": [
+        1601.325,
+        5983,
+        5983
+      ],
+      "frameMs": [
+        275.583,
+        368.7,
+        368.7
+      ]
+    },
+    "B1": {
+      "steps": 72,
+      "queries": 11580,
+      "trees": 1,
+      "gapAfterMs": [
+        3019.317,
+        6566.3,
+        6566.3
+      ],
+      "frameMs": [
+        180.75,
+        318.7,
+        318.7
+      ]
+    },
+    "B2": {
+      "steps": 72,
+      "queries": 11580,
+      "trees": 1,
+      "gapAfterMs": [
+        1988.808,
+        6666.3,
+        6666.3
+      ],
+      "frameMs": [
+        155.408,
+        233.1,
+        233.1
+      ]
+    },
+    "A2": {
+      "steps": 72,
+      "queries": 38727,
+      "trees": 72,
+      "gapAfterMs": [
+        3045.717,
+        6216.5,
+        6216.5
+      ],
+      "frameMs": [
+        354.433,
+        493.4,
+        493.4
+      ]
+    }
+  },
+  "priorNativeTrip": {
+    "steps": 4181,
+    "totalDistanceUm": 56217870,
+    "sealedSteps": 2202,
+    "stoppedEastSteps": 9,
+    "fullActiveSteps": 2537,
+    "returnStationSteps": 335,
+    "returnStationTrees": 343,
+    "returnStationQueries": 11817,
+    "finalColliders": 21793,
+    "contacts": 8544,
+    "penetrations": 0
+  }
+}

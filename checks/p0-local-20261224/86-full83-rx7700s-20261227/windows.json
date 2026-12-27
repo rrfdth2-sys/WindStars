@@ -1,0 +1,157 @@
+{
+  "stage": "P0-86",
+  "decision": "HOLD",
+  "reason": "Concurrent foreground workload and recent user interaction. No browser launched.",
+  "inputAuditCommit": "6d652b20ef327f39f98a2005f8b2c4f30374d5ae",
+  "baseline": "f9ce431b961a466cb44cfa655973a391966fcc55",
+  "candidate": "4e1ccc2c80742bd9a582978e7049c14f903dfaa2",
+  "previousProtocol": "0f2ea205f5cb7757b32fb57db070d96b593920b3",
+  "hardware": "Windows / Radeon RX 7700S",
+  "powerAtGate": "AC",
+  "availableBrowser": "Edge 159.0.4402.78",
+  "node": "24.14.0",
+  "preflight": [
+    {
+      "phase": "before transfer",
+      "cpuPct": 3.44,
+      "peakEnginePct": 0,
+      "freeGiB": 5.76,
+      "recentInput": false
+    },
+    {
+      "phase": "launch gate",
+      "cpuPct": 13.62,
+      "peakEnginePct": 28,
+      "freeGiB": 3.7,
+      "browserLaunch": false
+    },
+    {
+      "phase": "contention confirmed",
+      "peakEnginePct": 26,
+      "competingEnginePct": 26,
+      "freeGiB": 3.66
+    },
+    {
+      "phase": "activity confirmed",
+      "recentInputUnderOneSecond": true,
+      "freeGiB": 0.97
+    },
+    {
+      "phase": "activity reconfirmed",
+      "recentInputUnderOneSecond": true,
+      "freeGiB": 2.51
+    }
+  ],
+  "runs": {
+    "proposedOrder": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "gateStops": 1,
+    "browserStarts": 0,
+    "finishedArms": 0,
+    "measuredFrames": 0,
+    "measuredSteps": 0,
+    "renderBackend": "NOT RUN",
+    "fps": "NOT RUN",
+    "matchedWindows": "NOT RUN",
+    "events": "NOT RUN"
+  },
+  "planned": {
+    "quality": 1,
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "backend": "ANGLE D3D11",
+    "offlineEntry": "play.mjs / openWorld",
+    "freshProfilePerArm": true,
+    "syntheticLegacyKeys": 8,
+    "syntheticSeedSHA256": "13062746e398e4bec6e12f01c24413609df137763647fd58ed1639920dc4b91a",
+    "adapterSHA256": "61927f40ff6de0e4d013aba00b76104370b7a3e0ce87b46e662d8fb7bdbaa43f",
+    "driverSHA256": "96dc06a65c52c7f0651e558e8ff251c8b674a0b1ad313327ab5911f26fe4d217",
+    "respectUserActivity": true
+  },
+  "offlineChecks": {
+    "inputValidation": "PASS",
+    "windowArithmetic": "PASS",
+    "boundaryOffsetsChecked": 5,
+    "negativeTestsPassed": 8,
+    "launcherFileCountPerArm": 100,
+    "fixedMatches": 70,
+    "runtimeMatches": 17
+  },
+  "phaseWindows": {
+    "empty": {
+      "plannedRelativeFirst": 31,
+      "plannedRelativeLast": 660,
+      "plannedSteps": 630,
+      "status": "NOT RUN",
+      "measurements": [],
+      "metres": null,
+      "frames": null,
+      "worldSteps": null,
+      "queries": null,
+      "trees": null,
+      "draws": null,
+      "triangles": null,
+      "fps": null,
+      "rafP95Ms": null
+    },
+    "walk": {
+      "plannedRelativeFirst": 7,
+      "plannedRelativeLast": 90,
+      "plannedSteps": 84,
+      "status": "NOT RUN",
+      "measurements": [],
+      "metres": null,
+      "frames": null,
+      "worldSteps": null,
+      "queries": null,
+      "trees": null,
+      "draws": null,
+      "triangles": null,
+      "fps": null,
+      "rafP95Ms": null
+    },
+    "ride": {
+      "plannedRelativeFirst": 31,
+      "plannedRelativeLast": 222,
+      "plannedSteps": 192,
+      "status": "NOT RUN",
+      "measurements": [],
+      "metres": null,
+      "frames": null,
+      "worldSteps": null,
+      "queries": null,
+      "trees": null,
+      "draws": null,
+      "triangles": null,
+      "fps": null,
+      "rafP95Ms": null
+    },
+    "stop": {
+      "plannedRelativeFirst": 1,
+      "plannedRelativeLast": 30,
+      "plannedSteps": 30,
+      "status": "NOT RUN",
+      "measurements": [],
+      "metres": null,
+      "frames": null,
+      "worldSteps": null,
+      "queries": null,
+      "trees": null,
+      "draws": null,
+      "triangles": null,
+      "fps": null,
+      "rafP95Ms": null
+    }
+  },
+  "emergencyInterlock": "NOT RUN",
+  "returnToPlatformAndExit": "NOT RUN",
+  "visualParity": "NOT RUN",
+  "android": "NOT RUN",
+  "windowsBuild": "NOT RUN",
+  "release": "HOLD"
+}
