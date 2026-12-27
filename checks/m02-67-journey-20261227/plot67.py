@@ -82,11 +82,12 @@ def svg(rows,a,m):
  if any(q['post']for q in vehicle):trace([g(body(q))for q in vehicle if q['post']],gold,3.4,True)
  badge(g(body(vehicle[0])),'A',blue)
  if a['tide']['up']['moving']:badge(g(body(rows[a['tide']['up']['ranges'][0][0]-1])),'B',dark)
+ if n>=17405:badge(g(body(rows[17404])),'C',green)
  last=g(body(rows[-1]))
- overlap=any(math.dist(last,g(body(rows[i])))<21 for i in ([7133,9248]if len(rows)>9248 else [7133]))
+ overlap=any(math.dist(last,g(body(rows[i])))<21 for i in [7133,9248,17404] if i<n)
  if overlap:emit(f'<circle cx="{last[0]:.2f}" cy="{last[1]:.2f}" r="15.2" fill="none" stroke="{red}" stroke-width="3"/>')
  else:dot(*last,red,6.6)
- txt(755,674,'A 潮汐廊原泊位　'+('B 升降井　' if a['tide']['up']['moving']else '')+('红圈为实测末位' if overlap else '红点为实测末位'),16,grey)
+ txt(755,674,'A 潮汐廊原泊位　'+('B 升降井　' if a['tide']['up']['moving']else '')+('C 松岭南　'if n>=17405 else '')+('红圈为实测末位' if overlap else '红点为实测末位'),16,grey)
  txt(755,697,'车体末位 XYZ　'+' / '.join(f'{q:.3f}'for q in body(rows[-1])),16,grey)
  box(32,729,1376,350)
  txt(58,769,'03   同一时间轴上的沿轨坐标与高程',22,dark,'start',700)
@@ -99,8 +100,12 @@ def svg(rows,a,m):
  for v in [-25,0,30]:
   line(139,H(v),1349,H(v));txt(122,H(v)+5,v,14,grey,'end')
  txt(59,813,'s',16,blue,'start',700);txt(59,944,'Y',16,grey,'start',700)
- for k in [1,1588,3783,7134]+([9249]if n>9900 else [])+([a['tide']['up']['ranges'][0][1]]if a['tide']['up']['moving'] and n-a['tide']['up']['ranges'][0][1]>900 else [])+[n]:
-  if k==7134 and n-k<1000:continue
+ ticks=[1,1588,3783,7134,9249,12267,15837,17449]
+ for pair in a['tide']['down']['ranges']:ticks+=pair
+ selected=[1]
+ for k in sorted(set(ticks)):
+  if 1<k<n and X(k)-X(selected[-1])>=62 and X(n)-X(k)>=62:selected.append(k)
+ for k in selected+[n]:
   line(X(k),804,X(k),1037,'#bdd1d7',1,'4 5');txt(X(k),1059,f'{k:,}',15,grey,'middle')
  trace([(X(q['n']),Y(q['t']['train'][0]))for q in rows],blue,3.7)
  trace([(X(q['n']),H(q['p'][1]))for q in rows],green,3.4)

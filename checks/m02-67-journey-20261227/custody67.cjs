@@ -48,6 +48,29 @@ if(dir){
   for(const p of run.pauses)if(p.n===steps)assert.equal(roll(nd),p.rawSHA);
  }
  assert.equal(matched,previous.length);assert.equal(steps,run.captured);assert.equal(roll(nd),run.rawSha256);
+ for(const [i,p] of run.pauses.entries()){
+  const rawPause=load(dir,'pause-'+(i+1)+'.local.json'),entry=current.session67.pauses[i];
+  assert.equal(hash(JSON.stringify(rawPause.state)),p.snapshotSHA);
+  assert.equal(rawPause.n,p.n);assert.equal(rawPause.rawSHA,p.rawSHA);
+  assert.deepEqual(entry.state,rawPause.state);
+  if(p.resume){
+   assert.equal(entry.resume,p.resume);assert.equal(p.resumedSHA,p.snapshotSHA);
+   assert.equal(entry.resumedSHA,p.snapshotSHA);
+   assert.equal(rawPause.state.part,ledger.findIndex(x=>x[0]===rawPause.state.part)+1);
+   const first=JSON.parse(file(dir,'steps-'+String(rawPause.state.part+1).padStart(3,'0')+'.local.jsonl').toString('utf8').split('\n')[0]);
+   assert.equal(first.n,p.n+1);assert.equal(first.solves,first.n);assert.deepEqual(first.input[0],rawPause.state.input);
+   assert.deepEqual(first.input[1],rawPause.state.pending);assert(first.link.live);
+   console.log('Original state immediately before release and first next input verified',p.n,first.n,p.snapshotSHA);
+  }
+ }
+ if(run.postSteps){
+  let k=0,ph=sha();
+  for(const text of file(dir,'post.local.jsonl').toString('utf8').split('\n')){
+   if(!text||k===run.postSteps)break;
+   const o=JSON.parse(text);assert(o.n<=run.captured&&o.live);ph.update(text+'\n');k++;
+  }
+  assert.equal(k,run.postSteps);assert.equal(roll(ph),run.rawPostSha256);
+ }
  if(run.kind==='suspended'){
   assert(!fs.existsSync(path.join(dir,'complete.local.json')));
   assert.equal(current.ticks,steps);assert.equal(current.session67.pauses.length,run.pauses.length);

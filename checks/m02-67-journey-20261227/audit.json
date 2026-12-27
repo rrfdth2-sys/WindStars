@@ -1,11 +1,118 @@
 {
+  "rider": {
+    "paired": {
+      "upper": {
+        "count": 2705,
+        "maxM": 0.009723709161709525,
+        "meanM": 0.005799975102400892,
+        "loadedTick": 18497,
+        "emptyTick": 16332,
+        "railDifferenceM": 0.00956974785124487,
+        "shaftDifferenceM": 0.0,
+        "emptyXYZ": [
+          -82.97406005859375,
+          31.068700790405273,
+          -179.63284301757812
+        ],
+        "loadedXYZ": [
+          -82.96487426757812,
+          31.06924057006836,
+          -179.62969970703125
+        ]
+      },
+      "all": {
+        "count": 2705,
+        "maxM": 0.009723709161709525,
+        "meanM": 0.005799975102400892,
+        "loadedTick": 18497,
+        "emptyTick": 16332,
+        "railDifferenceM": 0.00956974785124487,
+        "shaftDifferenceM": 0.0,
+        "emptyXYZ": [
+          -82.97406005859375,
+          31.068700790405273,
+          -179.63284301757812
+        ],
+        "loadedXYZ": [
+          -82.96487426757812,
+          31.06924057006836,
+          -179.62969970703125
+        ]
+      }
+    },
+    "emptyStop": 17405,
+    "board": 17417,
+    "mounted": 17449,
+    "riderFlag": 17450,
+    "seated": 17455,
+    "postCount": 2705,
+    "keys": [
+      [
+        17455,
+        true
+      ]
+    ],
+    "buttons": [],
+    "segments": [
+      [
+        "reverse-to-high-deck",
+        17456,
+        20160
+      ]
+    ],
+    "maxSeat": [
+      8.562629809365037e-06,
+      19976
+    ],
+    "maxHardware": [
+      6.905882808770757e-06,
+      20160
+    ],
+    "maxDeck": [
+      1.1910734158959713e-06,
+      20160
+    ],
+    "descent": [
+      [
+        17455,
+        "high-seat-confirmed"
+      ]
+    ],
+    "complete": false
+  },
+  "handover": {
+    "priorCommit": "ee57662588ae41dde25fc3002077b9f92c831b07",
+    "pausedStep": 15837,
+    "firstResumed": 15838,
+    "priorRaw": "d8d6259057975d29d5fdfe6a6e175f607eae253bde7bb14559063ecda1d92211",
+    "snapshotBefore": "3077edcf562b2fc35c51bcb4d5d58189bdcf78456f12b00ef3dc9b237a516040",
+    "snapshotAtRelease": "3077edcf562b2fc35c51bcb4d5d58189bdcf78456f12b00ef3dc9b237a516040",
+    "at": "2026-12-27T11:16:55.020Z",
+    "resume": "2026-12-27T11:19:41.069Z",
+    "fromTrain": [
+      102.63222385436265,
+      1.1452097378990953,
+      0
+    ],
+    "toTrain": [
+      102.65139052102931,
+      1.15,
+      0
+    ],
+    "clockStep": 0.01666666666667993,
+    "metres": 0.019166666666663446,
+    "inputUnchanged": true,
+    "previousParts": 297,
+    "body": 803158892473,
+    "standingAtPlatform": true
+  },
   "session": "f6901f78-5b01-48ce-87fe-f6baa69bb4fd",
-  "ticks": 16560,
-  "seconds": 276.0,
+  "ticks": 20160,
+  "seconds": 336.0,
   "kind": "prefix",
   "fullJourney": false,
-  "raw": "a379983c7fefac65651984cbef51ebbdab2865895427b87e54ed2d3797a9c802",
-  "project": "34d00691bc2552c73f8981bb4048e88e0be4fdbf91198b537415290d43686451",
+  "raw": "f0f5d325de7cfc3cda95b6794f66b457bb29d5940b922d3175e4bb3cd42409bf",
+  "project": "6ad69de8764d325442d8ae47c30569451327eb9a6212e0d4ed1d5f2f7ee4001f",
   "walk": {
     "approach": {
       "start": 24,
@@ -231,12 +338,16 @@
     [
       7134,
       "call"
+    ],
+    [
+      17417,
+      "board"
     ]
   ],
   "tide": {
     "emptyRail": {
-      "metres": 114.67125550784863,
-      "moving": 6236,
+      "metres": 129.3003458008442,
+      "moving": 7080,
       "ranges": [
         [
           7142,
@@ -248,7 +359,7 @@
         ],
         [
           12331,
-          16560
+          17404
         ]
       ]
     },
@@ -263,9 +374,14 @@
       ]
     },
     "riderRail": {
-      "metres": 0.0,
-      "moving": 0,
-      "ranges": []
+      "metres": 50.78517331118323,
+      "moving": 2691,
+      "ranges": [
+        [
+          17470,
+          20160
+        ]
+      ]
     },
     "down": {
       "metres": 0.0,
@@ -559,17 +675,110 @@
       ],
       false,
       null
+    ],
+    [
+      17405,
+      "upper",
+      false,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "high",
+      "dock",
+      true,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      true,
+      null
+    ],
+    [
+      17418,
+      "upper",
+      false,
+      "board",
+      false,
+      "dock",
+      "west",
+      "high",
+      "dock",
+      true,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false,
+      null
+    ],
+    [
+      17449,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "west",
+      "high",
+      "dock",
+      true,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false,
+      null
+    ],
+    [
+      17456,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "west",
+      "high",
+      "dock",
+      true,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false,
+      "reverse-to-high-deck"
     ]
   ],
   "calls": [
     [
       7135,
-      16560
+      17404
     ]
   ],
-  "mounted": [],
-  "maxStep": 0.08791027197192453,
-  "maxSeatError": 0,
+  "mounted": [
+    [
+      17449,
+      20160
+    ]
+  ],
+  "maxStep": 0.1007285266596731,
+  "maxSeatError": 8.562629809365037e-06,
   "guard83": {
     "starts": 3,
     "ends": 3,
@@ -599,35 +808,35 @@
     "epoch": 4
   },
   "final": {
-    "n": 16560,
-    "stage": "tide-empty",
+    "n": 20160,
+    "stage": "tide-rider",
     "p": [
-      -94.4972152709961,
-      29.068890228271485,
-      -194.05433654785156
+      -67.51602770593308,
+      33.066610201644494,
+      -157.4496361471087
     ],
     "body": [
-      -86.72789001464844,
-      30.561697006225586,
-      -181.8300323486328
+      -67.46174621582031,
+      32.67584991455078,
+      -157.56329345703125
     ],
     "station": "",
     "train": [
-      116.47125550784862,
-      1.15,
+      80.315172489661,
+      -1.1386122736017432,
       0
     ],
     "liftY": 58.43519482333088,
     "liftV": 0,
     "liftPhase": "dock",
-    "calling": true,
-    "mounted": false,
-    "segment": null,
-    "held": null,
+    "calling": false,
+    "mounted": true,
+    "segment": "reverse-to-high-deck",
+    "held": true,
     "arm": "power",
     "reason": "RUN",
     "block": "upper",
-    "gameTime": 238.41666666674854
+    "gameTime": 298.4166666667239
   },
   "rejected": [
     [
@@ -869,6 +1078,22 @@
     [
       9249,
       "t.l.dy"
+    ],
+    [
+      17478,
+      "post.live"
+    ],
+    [
+      17478,
+      "post.held"
+    ],
+    [
+      17478,
+      "post.seatError"
+    ],
+    [
+      17478,
+      "post.rot.3"
     ]
   ]
 }

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,math,gzip,hashlib,sys,copy,collections
 from export67 import enc,sha,read,safe
+from ride67 import rider
 assert __debug__
 here=Path(__file__).resolve().parent
 def xyz(o):return [o[k]for k in 'xyz']
@@ -183,6 +184,33 @@ def mutations(rows,m):
    for path,v in tests:reject(u['n'],path,v)
  return errors
 
+def handover(rows,m):
+ first=m['pauses'][0];s=first['state']
+ k=first['n'];assert k==15837 and s['n']==s['solves']==k and s['part']==297
+ old=read(here/'prefix-15837.json');control=read(here/'paused-readback.json')
+ assert old['session']==m['session']['id'] and old['originalParts']==297 and control['head']=='ee57662588ae41dde25fc3002077b9f92c831b07'
+ assert control['sameRef']=='identical' and not control['errors'] and control['checked']==109
+ assert first['rawSHA']==old['rawSha256']=='d8d6259057975d29d5fdfe6a6e175f607eae253bde7bb14559063ecda1d92211'
+ assert first['resumedSHA']==first['snapshotSHA']=='3077edcf562b2fc35c51bcb4d5d58189bdcf78456f12b00ef3dc9b237a516040'
+ assert old['projectionsSha256']=='495ec76af4d61b298045de47beb50be5cae28448d96e832dc3276252410199e2'
+ assert old['kind']=='suspended' and old['sameSession']
+ assert first['at']=='2026-12-27T11:16:55.020Z' and first['resume']=='2026-12-27T11:19:41.069Z'
+ u,r=rows[k-1],rows[k];a=u['t'];t=r['t'];c=u['coach'];j=u['link']['coach']
+ assert s['live'] and s['step']==1/60 and s['active']==106 and s['legacy']==8 and s['capsule']==0
+ assert s['input']==r['input'][0] and s['pending']==r['input'][1]==[] and s['p']==u['p']
+ assert s['tide']['train']==a['train']==[102.63222385436265,1.1452097378990953,0] and u['ground'] and r['ground']
+ for field in ('call','l','z','calling','busy','mounted','phase','role','station'):
+  assert s['tide'][field]==(u['busy'] if field=='busy' else a[field])
+ assert s['coach']['body']==j['body']==r['link']['coach']['body'] and s['coach']['v']==c['v']==0
+ assert a['calling'] and t['calling']and not(a['mounted'] or t['mounted'] or a['canBoard'] or t['canBoard'])
+ assert r['n']==r['solves']==15838 and t['call']['body']==a['call']['body']==803158892473 and t['call']['age']==a['call']['age']+1
+ assert s['time']==u['link']['time'] and s['stage']==r['link']['stage']=='tide-empty'
+ dt=r['link']['time']-s['time'];ds=t['train'][0]-a['train'][0];near(dt,1/60);near(ds,1.15/60)
+ assert r['p'][0::2]==u['p'][0::2] and r['enabled']and r['delta']<.0001
+ return dict(priorCommit=control['head'],pausedStep=k,firstResumed=r['n'],priorRaw=first['rawSHA'],snapshotBefore=first['snapshotSHA'],
+  snapshotAtRelease=first['resumedSHA'],at=first['at'],resume=first['resume'],fromTrain=a['train'],toTrain=t['train'],clockStep=dt,metres=ds,
+  inputUnchanged=True,previousParts=s['part'],body=a['call']['body'],standingAtPlatform=True)
+
 def analyse(rows,m,events):
  N=len(rows);assert N>=7200
  for i,r in enumerate(rows):
@@ -278,7 +306,7 @@ def analyse(rows,m,events):
   if p['n']<N:assert p['resumedSHA']==p['snapshotSHA'] and p['resume']
  assert last['perf']['motion']['starts']==last['perf']['motion']['ends']==3
  assert last['perf']['cabin']['sealed']==last['perf']['cabin']['released']==1
- return dict(session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
+ return dict(rider=rider(rows,m,events,full),handover=handover(rows,m) if N>15837 else None,session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
     walk=steps,corner=corner,strictGround=False,walkPlayable=True,coach=coach,clicks=clicks,tide=tide,changes=changes,calls=calls,mounted=mounted,
     maxStep=max(r['delta']for r in rows),maxSeatError=maxSeat,guard83=last['perf']['motion'],guard85=last['perf']['cabin'],
     final=dict(n=N,stage=last['link']['stage'],p=last['p'],body=(last['post']or{}).get('body',last['link']['shellXYZ']),
