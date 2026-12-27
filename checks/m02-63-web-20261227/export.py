@@ -55,7 +55,7 @@ state=None
 witness=[]
 for q,b in zip(rows,raw):
     l=q['lift'] or {}; z=q['switch']; c=q['tide']
-    t=[q[x] for x in ('phase','call','board','exit','foot','capsule','busy','canBoard','station','text')]+[c[x] for x in ('block','calling','fault')]+[z['selected'],z['stage'],z['real']]
+    t=[q[x] for x in ('phase','call','board','exit','foot','capsule','busy','canBoard','station')]+[q['text'].split('，剩 ')[0]]+[c[x] for x in ('block','calling','fault')]+[z['selected'],z['stage'],z['real']]
     t+=[l.get(x)for x in ('phase','side','gate','pins','closed','clamped','free','custody','rider','permit','emptyGrant','boltsClear','deckFit')]
     if t!=state or q is rows[-1]: witness.append(b);state=t
 save('changes.jsonl',b''.join(witness))
