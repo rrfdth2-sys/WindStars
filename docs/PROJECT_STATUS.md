@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-27 · 13:09 M02-58 北环冷读档→步行返站原生PASS
+
+- [a59ec1dc 报告](https://github.com/rrfdth2-sys/WindStars/blob/a59ec1dcb0eecff7eb9a709d6aa270501b7c2c21/checks/m02-58-return/README.md)，blob d8992c6ddee06df6e17f94da0d741b8659fb5ff2 回读，18文件/70反例。[实走路线图](https://github.com/rrfdth2-sys/WindStars/blob/a59ec1dcb0eecff7eb9a709d6aa270501b7c2c21/checks/m02-58-return/route.svg) 依据逐步XYZ绘制。旧55/57两份实际合成离车档冷启动第6步误差0.044305/0.029317mm，初始各2/3步沉降。原车按原规则在银月南麓3.60m，不挪车。
+- 实际步行89.355220m/87.864050m，1737/1737与1711/1711承托，四地形块，西北方向绕北环望湖站引道，再向西至银月南麓站台外侧，方位距离5→3→5m折东南上西端引道，东北走至可上车。两份原按钮入座并F下车各32步，可重新乘车，1837/1811完整固定步同求解，6旧键、五车二井7784、双挡架、0回退，八次仅隔离档写入。
+- 最近镜月北岸站距5.47/6.93m但无可上车/召车入口；近站一次直切102/202步离地，四种引道接缝首次离地，侧切南麓捷径8步离地排除。只确认上述安全原生线路，未实测触控/Android/真实FPS，保持正式HOLD、无代码变化、无持久化车、无APK、新轨0m。
+
 ## 2026-12-27 · 13:00 P0-104 地表固定步呈现开销复核（HOLD）
 
 - [bccdebad 报告](https://github.com/rrfdth2-sys/WindStars/blob/bccdebad36ed314b561183d7af50cb5aa4c36788/checks/p0-local-20261224/104-grass-20261227/README.zh-CN.md)，blob 05ea9b5cd4f458eb28d168872ba516e9cfb12d62 回读，34文件一致。唯一96基线，三趟480×300高档/关自适应SwiftShader真实入口。原216步5063.9ms，其中物理2198.1、步前保护1306.9、车场联锁978.8（88.54%），纯草/天空/鱼等视觉已逐帧执行，固定步鱼1.7、世界6.9ms，隐藏诊断197.7ms。
