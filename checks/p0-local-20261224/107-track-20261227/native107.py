@@ -15,7 +15,7 @@ def one(s,a,b):
  assert s.count(a)==1,(a,s.count(a))
  return s.replace(a,b)
 def run(which,scene,name):
- assert which in ('A','B','off') and scene in ('far','near','ride','walk')
+ assert which in ('A','B','off') and scene in ('far','near','ride','walk','brake')
  out=L/name
  out.mkdir()
  fs=source(S)
@@ -31,7 +31,7 @@ def run(which,scene,name):
  if which!='A':
   receipt=json.loads((root.parent/'candidate.json').read_bytes())
   assert actual==receipt['candidate']
-  if which=='B':assert actual=='d8481dc1611b3690727460ae519fb69078c470136d4d4379079284aac6e140d4'
+  if which=='B':assert actual=='ed8c46cebb962f9b6a558c7f51a79f16c3a4c411f4107daa4fb7c477cdce67dc'
   a=s.index(',changes:')+len(',changes:'); b=s.index(',\n  scope: field',a);changes=json.loads(s[a:b])
   for k,(u,v) in receipt['changed'].items():changes[k]=v
   s=s[:a]+json.dumps(changes,separators=(',',':'))+s[b:]
@@ -84,9 +84,12 @@ def run(which,scene,name):
     }
     const a=status();''')
   routed=s[t:s.rindex('} catch (e) {')].replace("report.state='PASS_'+lane.toUpperCase();","report.evidence=scope.vehicles.passenger.evidence;finish105();")
- elif scene in ('near','walk'):
+ elif scene in ('near','walk','brake'):
   prefix=s[t:s.index('  const mineStart=status().mine;')]
   route=(P/'native-near.js').read_text() if scene=='near' else (H/'walk.js').read_text()
+  if scene=='brake':
+   route=(P/'native-near.js').read_text().replace('status().v>0,250','status().v>.65,300')
+   route=one(route,"    label105='braking';tick(8,4);","    label105='braking';stepUntil('emergency stop',()=>status().v===0,90,4);tick(8,4);")
   routed=prefix+"    census107('platform');\n"+route+'\n  }\n}\n'
  else:
   routed=(P/'native-far.js').read_text()
@@ -98,6 +101,13 @@ def run(which,scene,name):
   const hits=w.intersectionWithShape;""")
   s=one(s,'      const cpu0=process.threadCpuUsage()', '      meter107.begin();const cpu0=process.threadCpuUsage()')
   s=one(s,'      capture();observe();','      capture();log105.at(-1).qp=meter107.totals();observe();')
+ if scene in ('far','walk','brake'):
+  s=one(s,'  const hits=w.intersectionWithShape;',"""  const pipeline107=w.physicsPipeline,solve107=pipeline107.step;
+  pipeline107.step=function(...a){const start=performance.now();try{return solve107.apply(this,a)}
+    finally{perf.solver=performance.now()-start;perf.calls++}};
+  const hits=w.intersectionWithShape;""")
+  s=one(s,'      meter107.begin();','      perf.calls=0;meter107.begin();')
+  s=one(s,'log105.at(-1).qp=meter107.totals();','log105.at(-1).qp=meter107.totals();assert.equal(perf.calls,1);log105.at(-1).ms.solver=perf.solver;')
  put(out/'yard.mjs',s.encode())
  for f in ('input.json','host.ts'):put(out/f,(N/f).read_bytes())
  env={'HOME':str(out),'PATH':os.environ['PATH'],'LANG':'C.UTF-8','GOMAXPROCS':'2','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'}

@@ -25,12 +25,12 @@
 - // Keep native placement byte-for-byte; spatial instance batches are a
 - // private visual-only experiment with a strict original-mesh fallback.
 + // Only plain, level fixed track outside the existing five metre point slots.
-+ // Keep the closed receiver lead, supports, bends, grades and mechanisms intact.
++ // Keep mine storage clear of the lower passenger sweep. Preserve the receiver lead.
 + const strips=new Set<string>();
 + if(import.meta.env.VITE_WS_PRIVATE_P0_TRACK_107==="1"&&easeEntry&&
 +    site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"){
 +   for(const lane of outer)for(const e of lane.edges){
-+     if(!["platform","surface","passenger-store","mine-store"].some(k=>e.id.startsWith(r.id+"."+k+"."))||
++     if(!["platform","surface","passenger-store"].some(k=>e.id.startsWith(r.id+"."+k+"."))||
 +        !(e.lengthM>=5&&e.lengthM<=8.01&&e.radius===null&&e.grade<1e-6&&e.bankDeg===0)||strips.has(e.id))continue;
 +     const f=railFrame(e.at(0)),end=new V(...e.at(e.lengthM).position);
 +     if(!(f.p.clone().addScaledVector(f.f,e.lengthM).distanceTo(end)<.001))continue;

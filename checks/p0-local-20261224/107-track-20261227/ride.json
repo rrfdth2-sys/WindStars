@@ -1,0 +1,462 @@
+{
+  "A": {
+    "run": {
+      "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "driver": "d639d2f890bf7cc3cff83888c1b780835877656cb914a55089e178741d2b19a9",
+      "observations": "ef2d640263b3a80b4bd0f5e94ec004050410df9a6c4fb769b283f2ef055daa25",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "A",
+      "scene": "ride",
+      "seconds": 111.1,
+      "status": "MEASURED",
+      "ticks": 5063,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "763b5b294fcbf7f61e3217d54f7dca61c794d29f02db04283f2fc12462a27aa5"
+    },
+    "high": 2,
+    "active": [
+      106
+    ],
+    "minMaxTotal": [
+      21793,
+      21817
+    ],
+    "guardFallback": 0,
+    "drive": {
+      "continuousSteps": 2875,
+      "headChecks": 79224,
+      "shapeChecks": 13204,
+      "maxStepM": 0.042941110704429346,
+      "maxRemapM": 4.627024390380107e-06,
+      "lastFault": null,
+      "totalM": 56.217869548006405,
+      "motion83": {
+        "surveys": 3,
+        "samples": 3126,
+        "surveyMiss": 0,
+        "groups": 2383,
+        "refined": 187,
+        "saved": 30719,
+        "liveSteps": 2886,
+        "unavailable": 0
+      }
+    },
+    "route": {
+      "metres": {
+        "calling": 18.73928984933547,
+        "outbound": 18.73928984933547,
+        "inbound": 18.739289849335464
+      },
+      "liveSteps": {
+        "calling": 680,
+        "outbound": 1097,
+        "inbound": 1098
+      },
+      "totalM": 56.217869548006405,
+      "occupiedM": 37.478579698670934,
+      "peakBody": 0.04294135462587266,
+      "peakGap": 0,
+      "lockedTicks": 2194,
+      "motions": [
+        "calling",
+        "docked",
+        "outbound",
+        "east",
+        "inbound",
+        "docked"
+      ],
+      "handleCount": 5,
+      "same": true,
+      "unchangedMine": true
+    },
+    "path": {
+      "walkM": 39.051283,
+      "maxStepM": 0.110941,
+      "maxVerticalM": 0.110941,
+      "airTicks": 81,
+      "climbTicks": 0,
+      "noRescueWarp": true,
+      "worldSteps": 5063,
+      "trace": "92b604e7e3165fa277f5a4445a3baded6d8b05cefead142f88b0bbb2932627cf",
+      "coachTrace": "75e18d5f534b083266a45360a773338e22e93dcb54ea01338914c5d24610764f"
+    },
+    "feet": {
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "assist": 0
+    },
+    "milestones": {
+      "choose": 666,
+      "called": 1358,
+      "opened": 1362,
+      "inside-refused": 1453,
+      "seated": 1588,
+      "east-end": 2685,
+      "back-same-train": 3787,
+      "stand-40": 3853,
+      "plate-refused": 4056,
+      "plate-clear": 4141,
+      "same-car-reentry": 4341,
+      "world-out": 4981,
+      "ordinary-reload": 4981,
+      "jump-landed": 5063
+    },
+    "metrics": {
+      "all": {
+        "step": {
+          "n": 5063,
+          "total": 86169.334,
+          "p50": 15.765,
+          "p95": 25.905
+        },
+        "cpu": {
+          "n": 5063,
+          "total": 85856.408,
+          "p50": 15.999,
+          "p95": 24.796
+        },
+        "safety": {
+          "n": 5063,
+          "total": 19354.859,
+          "p50": 3.245,
+          "p95": 6.968
+        },
+        "native": {
+          "n": 5063,
+          "total": 35873.137,
+          "p50": 6.484,
+          "p95": 10.011
+        },
+        "obstacle": {
+          "n": 5063,
+          "total": 6068.59,
+          "p50": 1.322,
+          "p95": 2.542
+        },
+        "query": {
+          "n": 5063,
+          "total": 17140.135,
+          "p50": 2.804,
+          "p95": 6.888
+        },
+        "readCount": 904124,
+        "obstacleCount": 432507
+      },
+      "occupied": {
+        "step": {
+          "n": 2194,
+          "total": 40376.812,
+          "p50": 16.751,
+          "p95": 26.76
+        },
+        "cpu": {
+          "n": 2194,
+          "total": 40219.779,
+          "p50": 16.002,
+          "p95": 27.903
+        },
+        "safety": {
+          "n": 2194,
+          "total": 7916.936,
+          "p50": 3.132,
+          "p95": 6.322
+        },
+        "native": {
+          "n": 2194,
+          "total": 15596.679,
+          "p50": 6.52,
+          "p95": 9.85
+        },
+        "obstacle": {
+          "n": 2194,
+          "total": 3352.136,
+          "p50": 1.376,
+          "p95": 2.075
+        },
+        "query": {
+          "n": 2194,
+          "total": 7591.531,
+          "p50": 3.004,
+          "p95": 6.538
+        },
+        "readCount": 449172,
+        "obstacleCount": 173934
+      },
+      "calling": {
+        "step": {
+          "n": 691,
+          "total": 10778.514,
+          "p50": 13.7,
+          "p95": 24.375
+        },
+        "cpu": {
+          "n": 691,
+          "total": 10639.167,
+          "p50": 12.016,
+          "p95": 23.998
+        },
+        "safety": {
+          "n": 691,
+          "total": 2396.281,
+          "p50": 3.068,
+          "p95": 6.33
+        },
+        "native": {
+          "n": 691,
+          "total": 4514.154,
+          "p50": 6.062,
+          "p95": 10.071
+        },
+        "obstacle": {
+          "n": 691,
+          "total": 1054.421,
+          "p50": 1.327,
+          "p95": 2.051
+        },
+        "query": {
+          "n": 691,
+          "total": 1930.532,
+          "p50": 2.039,
+          "p95": 6.242
+        },
+        "readCount": 131022,
+        "obstacleCount": 54814
+      }
+    }
+  },
+  "same": {
+    "trace": true,
+    "coachTrace": true,
+    "worldSteps": true,
+    "tripValues": true,
+    "evidence": true,
+    "commands": true
+  },
+  "B": {
+    "run": {
+      "source": "ed8c46cebb962f9b6a558c7f51a79f16c3a4c411f4107daa4fb7c477cdce67dc",
+      "driver": "b35d2fc0a556c5b10ab6e765ec17373a3ef781ed36be15b31ba847a2ae539b40",
+      "observations": "d9098a37c35007123298e132c000f5919903098aaabda4ea5b06921488fb4f8a",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "B",
+      "scene": "ride",
+      "seconds": 114.85,
+      "status": "MEASURED",
+      "ticks": 5063,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "7b6e3156f564c49a22d38233debb3f511db281ba2dceaacba3e40bfc41f5c8ba"
+    },
+    "high": 2,
+    "active": [
+      106
+    ],
+    "minMaxTotal": [
+      20419,
+      20443
+    ],
+    "guardFallback": 0,
+    "drive": {
+      "continuousSteps": 2875,
+      "headChecks": 79224,
+      "shapeChecks": 13204,
+      "maxStepM": 0.042941110704429346,
+      "maxRemapM": 4.627024390380107e-06,
+      "lastFault": null,
+      "totalM": 56.217869548006405,
+      "motion83": {
+        "surveys": 3,
+        "samples": 3126,
+        "surveyMiss": 0,
+        "groups": 2383,
+        "refined": 187,
+        "saved": 30719,
+        "liveSteps": 2886,
+        "unavailable": 0
+      }
+    },
+    "route": {
+      "metres": {
+        "calling": 18.73928984933547,
+        "outbound": 18.73928984933547,
+        "inbound": 18.739289849335464
+      },
+      "liveSteps": {
+        "calling": 680,
+        "outbound": 1097,
+        "inbound": 1098
+      },
+      "totalM": 56.217869548006405,
+      "occupiedM": 37.478579698670934,
+      "peakBody": 0.04294135462587266,
+      "peakGap": 0,
+      "lockedTicks": 2194,
+      "motions": [
+        "calling",
+        "docked",
+        "outbound",
+        "east",
+        "inbound",
+        "docked"
+      ],
+      "handleCount": 5,
+      "same": true,
+      "unchangedMine": true
+    },
+    "path": {
+      "walkM": 39.051283,
+      "maxStepM": 0.110941,
+      "maxVerticalM": 0.110941,
+      "airTicks": 81,
+      "climbTicks": 0,
+      "noRescueWarp": true,
+      "worldSteps": 5063,
+      "trace": "92b604e7e3165fa277f5a4445a3baded6d8b05cefead142f88b0bbb2932627cf",
+      "coachTrace": "75e18d5f534b083266a45360a773338e22e93dcb54ea01338914c5d24610764f"
+    },
+    "feet": {
+      "air": 0,
+      "climb": 0,
+      "wall": 0,
+      "assist": 0
+    },
+    "milestones": {
+      "choose": 666,
+      "called": 1358,
+      "opened": 1362,
+      "inside-refused": 1453,
+      "seated": 1588,
+      "east-end": 2685,
+      "back-same-train": 3787,
+      "stand-40": 3853,
+      "plate-refused": 4056,
+      "plate-clear": 4141,
+      "same-car-reentry": 4341,
+      "world-out": 4981,
+      "ordinary-reload": 4981,
+      "jump-landed": 5063
+    },
+    "metrics": {
+      "all": {
+        "step": {
+          "n": 5063,
+          "total": 88528.799,
+          "p50": 16.443,
+          "p95": 26.656
+        },
+        "cpu": {
+          "n": 5063,
+          "total": 88259.853,
+          "p50": 16.001,
+          "p95": 27.957
+        },
+        "safety": {
+          "n": 5063,
+          "total": 21676.161,
+          "p50": 3.931,
+          "p95": 7.537
+        },
+        "native": {
+          "n": 5063,
+          "total": 34998.468,
+          "p50": 6.682,
+          "p95": 9.147
+        },
+        "obstacle": {
+          "n": 5063,
+          "total": 6226.364,
+          "p50": 1.278,
+          "p95": 2.934
+        },
+        "query": {
+          "n": 5063,
+          "total": 17627.405,
+          "p50": 2.79,
+          "p95": 7.075
+        },
+        "readCount": 904124,
+        "obstacleCount": 432507
+      },
+      "occupied": {
+        "step": {
+          "n": 2194,
+          "total": 40113.445,
+          "p50": 17.558,
+          "p95": 26.757
+        },
+        "cpu": {
+          "n": 2194,
+          "total": 39961.626,
+          "p50": 16.004,
+          "p95": 27.891
+        },
+        "safety": {
+          "n": 2194,
+          "total": 8473.024,
+          "p50": 3.348,
+          "p95": 6.366
+        },
+        "native": {
+          "n": 2194,
+          "total": 14867.626,
+          "p50": 6.47,
+          "p95": 9.4
+        },
+        "obstacle": {
+          "n": 2194,
+          "total": 3200.878,
+          "p50": 1.348,
+          "p95": 1.879
+        },
+        "query": {
+          "n": 2194,
+          "total": 7651.414,
+          "p50": 3.117,
+          "p95": 6.321
+        },
+        "readCount": 449172,
+        "obstacleCount": 173934
+      },
+      "calling": {
+        "step": {
+          "n": 691,
+          "total": 12978.245,
+          "p50": 18.062,
+          "p95": 28.679
+        },
+        "cpu": {
+          "n": 691,
+          "total": 12958.488,
+          "p50": 18.374,
+          "p95": 27.999
+        },
+        "safety": {
+          "n": 691,
+          "total": 3403.914,
+          "p50": 4.588,
+          "p95": 7.836
+        },
+        "native": {
+          "n": 691,
+          "total": 5053.334,
+          "p50": 7.204,
+          "p95": 9.219
+        },
+        "obstacle": {
+          "n": 691,
+          "total": 1123.633,
+          "p50": 1.591,
+          "p95": 1.982
+        },
+        "query": {
+          "n": 691,
+          "total": 2194.0,
+          "p50": 2.509,
+          "p95": 8.616
+        },
+        "readCount": 131022,
+        "obstacleCount": 54814
+      }
+    }
+  }
+}

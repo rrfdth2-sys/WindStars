@@ -16,7 +16,7 @@ def once(text,a,b):
  return text.replace(a,b)
 def changes(src,on):
  patch=H/'candidate.patch'
- assert file(patch)=='d118d0b0a94ccfcbf492bb684598da1575375e181f3c99ba81bcebf6b47b81ad'
+ assert file(patch)=='9f8e38a204e6995788c4ec5279255cf9865ec283b2a1140aeaa3d806ea1996e8'
  assert len(src)==853 and identity(src)==SOURCE
  with tempfile.TemporaryDirectory(dir=Path(sys.argv[6]).resolve()) as tmp:
   p=Path(tmp)
