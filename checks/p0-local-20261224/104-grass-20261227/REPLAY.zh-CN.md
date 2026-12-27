@@ -21,7 +21,7 @@ prepare.py 对 101 项 Web 和 17 项运行时逐字复核。计时副本只按 
 
 ## 只改变遥远、空闲、不可见的车场诊断发布
 
-以 `BUILT/public` 的 70 项固定文件和同一份已核实的 `INPUTS` 场景输入编译，`OBSERVER` 为上游同一分支 checks/unified-69-8385-20261227/observe.mjs。先用第一阶段的 entry.mjs 运行前两趟。第二阶段保留原入口，在第三趟额外记录车场读数、做只读分层检查及慢走。
+以 `BUILT/public` 的 70 项固定文件和同一份已核实的 `INPUTS` 场景输入编译，`OBSERVER` 为上游同一分支 checks/unified-69-8385-20261227/observe.mjs。先用第一阶段提交 `554edfad965c59d3bc7d4af816a69113ec9b8bbf` 的 entry.mjs 运行前两趟。第二阶段保留原入口，在第三趟额外记录车场读数、做只读分层检查及慢走。
 
 ```sh
 node idle.mjs "$SOURCE/coach"
@@ -36,6 +36,22 @@ python -B summary.py "$LOCAL/candidate1"
 
 主入口仅提供读取原累积器的回调。车场 tick 只在当前步之后必然还有下一步、远离站台、面板隐藏、上一次诊断已存在、调度处于 idle、无待办、无占用、无移动且两车均在原泊位时，省掉末尾一次 dataset.m02UnifiedYard 序列化与其专用读数。保留事件、按钮状态、站台判定、载具控制、乘降、物理及保存流程。此分支的同名数据只有诊断工具读取。回读的玩家位置是每步处理角色运动之前的位置。不得拿该字段与角色本步结束位置直接对比。
 
-`candidate.patch` 只适用 [identity.json](identity.json) 指定的 853 项源。为保留原构建的白名单校验，同步增加一个私有构建开关并精确更新入口哈希。脚本先逆向撤销、核对 853 项源，再重新应用并构建。完整恢复请用原包，或在原始候选源上执行 `git apply -R --unidiff-zero candidate.patch` 后核对总摘要与原 36 个开关。单独移除选项时需要匹配关版白名单，可用独立目录以 `off` 构建。不要在本机正式目录或其他在研工作树操作。
+`candidate.patch` 只适用 [identity.json](identity.json) 指定的 853 项源。为保留原构建的白名单校验，同步增加一个私有构建开关并精确更新入口哈希。脚本先逆向撤销、核对 853 项源，再重新应用并构建。完整恢复请用原包，或在已应用本次试验补丁的隔离源副本上执行 `git apply -R --unidiff-zero candidate.patch` 后核对总摘要与原 36 个开关。单独移除选项时需要匹配关版白名单，可用独立目录以 `off` 构建。不要在本机正式目录或其他在研工作树操作。
 
-本轮首个分析器错误地要求全程碰撞体数固定。原版横跨 x=0 的 32 米驻留块边界，从 21,798 切换为 21,792。修正后按原路线检查两个挡架、驻留数量和切换帧，保留原始记录。等待候选复核。
+本轮首个分析器错误地要求全程碰撞体数固定。原版横跨 x=0 的 32 米驻留块边界，从 21,798 切换为 21,792。修正后按原路线检查两个挡架、驻留数量和切换帧，保留原始记录。两趟计时在第 27 帧同步切换。未加探针的原包对照从第 72 步开始，在第 26 帧切换。
+
+## 第三阶段复核
+
+每趟数据仅在本地按原始 SHA-256 核对。第二阶段提交 `07c7bb0472aec6da1a29aad4e1d5ae67fe1919d5` 的入口用于候选。原游戏 W 默认进入跑动，候选额外按 Ctrl+W 8 帧验证步行。键盘和指针移动由脚本向原输入监听器发事件，右键按下由浏览器完成。候选额外读取车场的状态和位置，等原时钟自然达到 84 个固定步后开始比较。结果只对这组样本有效。
+
+```sh
+python -B build.py "$SOURCE" "$BUILT" "$INPUTS" "$OBSERVER" "$LOCAL" off
+python -B build.py "$SOURCE" "$BUILT" "$INPUTS" "$OBSERVER" "$LOCAL" rollback
+python -B compare.py "$LOCAL"
+python -B negative.py "$LOCAL"
+python -B sanity.py "$SOURCE" "$LOCAL"
+```
+
+`compare.py` 使用 Pillow 和 NumPy 只读比较 PNG 数据。`negative.py` 仅在内存中更改记录，并故意将原版静止与转镜画面错配。它不向游戏写数据。`sanity.py` 用本轮回执验证原始测量和恢复结果，新的独立采样不应冒用旧回执。重测时应在报告副本中保存本次的 summary.py、compare.py 和 negative.py 输出，分别对应 profile.json、control.json、after.json、comparison.json、negative.json。不要覆盖本轮归档。原入口的就绪帧数可能浮动，如起始步不同须单列，不能直接比较矩阵。
+
+公开差分可仅通过 Python 标准库执行 `python -B verify.py`，也可在此目录执行 `sha256sum -c SHA256SUMS`。这是对档案内部一致性的核验。完整重放仍依赖原授权源、资源和本轮的测试环境。

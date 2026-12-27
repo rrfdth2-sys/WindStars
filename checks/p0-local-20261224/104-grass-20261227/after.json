@@ -1,0 +1,642 @@
+{
+ "browser": "158.0.8127.0",
+ "software": "SwiftShader",
+ "variant": "after",
+ "web": "1ef3f1290e648135e692e63350d39c8f7245777856ed163bc55c76349ec1370c",
+ "oldHash": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+ "frames": 36,
+ "fixed": 216,
+ "solves": 216,
+ "distance": 5.840988,
+ "entry": {
+  "world": "风语草原",
+  "ground": true,
+  "bodies": 1414,
+  "colliders": 21798,
+  "size": [
+   480,
+   300
+  ],
+  "quality": 2,
+  "adaptive": false,
+  "bones": 65,
+  "clips": 28,
+  "old": 8,
+  "active": 106,
+  "total": 7784,
+  "buffers": [
+   true,
+   true
+  ],
+  "vehicles": 5,
+  "lifts": 2,
+  "prevented": true,
+  "cap": "m02.ridge-link.run.end",
+  "routable": false,
+  "switches": 2
+ },
+ "collisionHistory": [
+  [
+   1,
+   21798
+  ],
+  [
+   27,
+   21792
+  ]
+ ],
+ "active": [
+  106
+ ],
+ "anims": [
+  "brake",
+  "idle",
+  "run",
+  "start"
+ ],
+ "observedFrames": {
+  "whole": {
+   "sim": 135.85,
+   "frame": 216.1,
+   "raf": 225.05,
+   "solver": 57.45,
+   "rapier": 61.2,
+   "queryStep": 0.0,
+   "readMs": 25.2,
+   "reads": 2257.0,
+   "draw": 4572.0,
+   "tri": 6069794.0,
+   "render": 68.8
+  },
+  "idle": {
+   "sim": 163.3,
+   "frame": 268.95,
+   "raf": 525.0,
+   "solver": 66.75,
+   "rapier": 73.85,
+   "queryStep": 0.0,
+   "readMs": 25.45,
+   "reads": 2257.0,
+   "draw": 4578.0,
+   "tri": 6091181.0,
+   "render": 80.6
+  },
+  "walk": {
+   "sim": 132.4,
+   "frame": 207.75,
+   "raf": 216.65,
+   "solver": 49.4,
+   "rapier": 55.8,
+   "queryStep": 0.0,
+   "readMs": 22.65,
+   "reads": 2257.0,
+   "draw": 4542.0,
+   "tri": 6084043.0,
+   "render": 56.75
+  },
+  "turn": {
+   "sim": 148.2,
+   "frame": 255.1,
+   "raf": 250.0,
+   "solver": 58.3,
+   "rapier": 62.95,
+   "queryStep": 0.0,
+   "readMs": 27.35,
+   "reads": 2257.0,
+   "draw": 3209.0,
+   "tri": 4628626.0,
+   "render": 74.95
+  },
+  "stop": {
+   "sim": 127.45,
+   "frame": 199.0,
+   "raf": 208.35,
+   "solver": 57.85,
+   "rapier": 61.5,
+   "queryStep": 0.0,
+   "readMs": 25.15,
+   "reads": 2257.0,
+   "draw": 4885.5,
+   "tri": 4636525.0,
+   "render": 66.7
+  }
+ },
+ "framePath": "9d11292ad58c629cf0fd28b52616930eb3d3e8fedd0786ca80a7d3b9f4ad446d",
+ "images": {
+  "idle": "9c831bb70715a0edd085ce74eab422c89d0b28e48cc0a40a0a21c877cf9922d9",
+  "walk": "01a8435be425c45c39278e08692a5d8d6ae208783343e0002c6a73465852cbf3",
+  "turn": "ef8d0c28eb61764187e85877e5d13305b19ad01ed62356d9186dd2bb64551b6f",
+  "stop": "54646dfbccaab92b5840b34cc7675d38afac82b1eae899a072dd1efcafd10b69"
+ },
+ "rowCountOK": true,
+ "guardFailures": 0,
+ "legacyChanges": 0,
+ "pageErrors": 0,
+ "input": "2d31bd52d3643e91db3ff43b70994479135375a64e49d50c6d6e645a98f7ddad",
+ "trajectory": "a48ccd9416fe63f847eaee551617569e67868bef7113923b5e11f91544818dfb",
+ "stepPositions": "0d2f942ccd9e83c809d7ec88817e5ef841444fb03e4ed1bdae8d4116cc1ae61a",
+ "stepTimes": [
+  1.4166666666666665,
+  4.999999999999988
+ ],
+ "frameCounters": [
+  84,
+  300
+ ],
+ "matrices": {
+  "hero": "7b3b65f7f3291070609e370e35bb785bd28789580bb047da943f5382559f0e37",
+  "camera": "85370d8ef5f14dee93e6144b641bf8f76508e17834da81d91676fef10c4e5e5b",
+  "prop": "9b377abc351c3f1694b298193cc1d5ee269a458d30c27f94a5de0da362450d3b",
+  "jewel": "94efeb734855c19fed5eef5c3fac2ac31bd421a1a470cafcea5e18e04aa93f95"
+ },
+ "population": [
+  36,
+  3,
+  18,
+  6,
+  6
+ ],
+ "fishActive": [
+  0
+ ],
+ "fixedTiming": {
+  "whole": {
+   "total": {
+    "n": 216,
+    "sum": 5157.8,
+    "median": 21.05,
+    "mean": 23.8787,
+    "p95": 40.2
+   },
+   "segments": {
+    "input": {
+     "n": 216,
+     "sum": 9.8,
+     "median": 0.0,
+     "mean": 0.04537,
+     "p95": 0.2,
+     "percent": 0.19
+    },
+    "dispatch": {
+     "n": 216,
+     "sum": 0.8,
+     "median": 0.0,
+     "mean": 0.0037,
+     "p95": 0,
+     "percent": 0.0155
+    },
+    "yardMechanism": {
+     "n": 216,
+     "sum": 280.5,
+     "median": 1.0,
+     "mean": 1.29861,
+     "p95": 2,
+     "percent": 5.4384
+    },
+    "interlock": {
+     "n": 216,
+     "sum": 965.3,
+     "median": 3.9,
+     "mean": 4.46898,
+     "p95": 9.7,
+     "percent": 18.7153
+    },
+    "yardUI": {
+     "n": 216,
+     "sum": 19.1,
+     "median": 0.1,
+     "mean": 0.08843,
+     "p95": 0.2,
+     "percent": 0.3703
+    },
+    "yardReadback": {
+     "n": 36,
+     "sum": 111.8,
+     "median": 0.1,
+     "mean": 3.10556,
+     "p95": 11.9,
+     "percent": 2.1676
+    },
+    "railTail": {
+     "n": 216,
+     "sum": 0.5,
+     "median": 0.0,
+     "mean": 0.00231,
+     "p95": 0,
+     "percent": 0.0097
+    },
+    "gameBegin": {
+     "n": 216,
+     "sum": 0.7,
+     "median": 0.0,
+     "mean": 0.00324,
+     "p95": 0,
+     "percent": 0.0136
+    },
+    "enemy": {
+     "n": 216,
+     "sum": 12.3,
+     "median": 0.0,
+     "mean": 0.05694,
+     "p95": 0.1,
+     "percent": 0.2385
+    },
+    "control": {
+     "n": 216,
+     "sum": 8.2,
+     "median": 0.0,
+     "mean": 0.03796,
+     "p95": 0.1,
+     "percent": 0.159
+    },
+    "stream": {
+     "n": 216,
+     "sum": 19.6,
+     "median": 0.0,
+     "mean": 0.09074,
+     "p95": 0.1,
+     "percent": 0.38
+    },
+    "props": {
+     "n": 216,
+     "sum": 11.1,
+     "median": 0.0,
+     "mean": 0.05139,
+     "p95": 0.1,
+     "percent": 0.2152
+    },
+    "support": {
+     "n": 216,
+     "sum": 1.4,
+     "median": 0.0,
+     "mean": 0.00648,
+     "p95": 0.1,
+     "percent": 0.0271
+    },
+    "controller": {
+     "n": 216,
+     "sum": 45.0,
+     "median": 0.1,
+     "mean": 0.20833,
+     "p95": 0.3,
+     "percent": 0.8725
+    },
+    "contacts": {
+     "n": 216,
+     "sum": 4.1,
+     "median": 0.0,
+     "mean": 0.01898,
+     "p95": 0.1,
+     "percent": 0.0795
+    },
+    "carriers": {
+     "n": 216,
+     "sum": 11.6,
+     "median": 0.0,
+     "mean": 0.0537,
+     "p95": 0.1,
+     "percent": 0.2249
+    },
+    "kinematic": {
+     "n": 216,
+     "sum": 0.6,
+     "median": 0.0,
+     "mean": 0.00278,
+     "p95": 0,
+     "percent": 0.0116
+    },
+    "stepEntry": {
+     "n": 216,
+     "sum": 0.6,
+     "median": 0.0,
+     "mean": 0.00278,
+     "p95": 0,
+     "percent": 0.0116
+    },
+    "safety": {
+     "n": 216,
+     "sum": 1272.5,
+     "median": 3.2,
+     "mean": 5.8912,
+     "p95": 16.1,
+     "percent": 24.6714
+    },
+    "native": {
+     "n": 216,
+     "sum": 2332.7,
+     "median": 10.2,
+     "mean": 10.79954,
+     "p95": 17,
+     "percent": 45.2266
+    },
+    "movementAfter": {
+     "n": 216,
+     "sum": 19.1,
+     "median": 0.0,
+     "mean": 0.08843,
+     "p95": 0.1,
+     "percent": 0.3703
+    },
+    "wakeAndEffects": {
+     "n": 216,
+     "sum": 1.0,
+     "median": 0.0,
+     "mean": 0.00463,
+     "p95": 0,
+     "percent": 0.0194
+    },
+    "motion": {
+     "n": 216,
+     "sum": 4.3,
+     "median": 0.0,
+     "mean": 0.01991,
+     "p95": 0.1,
+     "percent": 0.0834
+    },
+    "world": {
+     "n": 216,
+     "sum": 7.7,
+     "median": 0.0,
+     "mean": 0.03565,
+     "p95": 0.1,
+     "percent": 0.1493
+    },
+    "tour": {
+     "n": 216,
+     "sum": 5.7,
+     "median": 0.0,
+     "mean": 0.02639,
+     "p95": 0.1,
+     "percent": 0.1105
+    },
+    "school": {
+     "n": 216,
+     "sum": 1.5,
+     "median": 0.0,
+     "mean": 0.00694,
+     "p95": 0.1,
+     "percent": 0.0291
+    },
+    "visits": {
+     "n": 216,
+     "sum": 5.4,
+     "median": 0.0,
+     "mean": 0.025,
+     "p95": 0.1,
+     "percent": 0.1047
+    },
+    "skipped": {
+     "n": 180,
+     "sum": 4.9,
+     "median": 0.0,
+     "mean": 0.02722,
+     "p95": 0.1,
+     "percent": 0.095
+    }
+   },
+   "readbackOver5": 11
+  },
+  "idle": {
+   "total": {
+    "n": 48,
+    "sum": 1305.5,
+    "median": 24.1,
+    "mean": 27.19792,
+    "p95": 54.7
+   },
+   "segments": {
+    "interlock": {
+     "n": 48,
+     "sum": 206.6,
+     "median": 3.95,
+     "mean": 4.30417,
+     "p95": 8.1,
+     "percent": 15.8254
+    },
+    "yardUI": {
+     "n": 48,
+     "sum": 4.9,
+     "median": 0.1,
+     "mean": 0.10208,
+     "p95": 0.2,
+     "percent": 0.3753
+    },
+    "yardReadback": {
+     "n": 8,
+     "sum": 0.6,
+     "median": 0.1,
+     "mean": 0.075,
+     "p95": 0.2,
+     "percent": 0.046
+    },
+    "safety": {
+     "n": 48,
+     "sum": 378.5,
+     "median": 3.5,
+     "mean": 7.88542,
+     "p95": 25.2,
+     "percent": 28.9927
+    },
+    "native": {
+     "n": 48,
+     "sum": 597.0,
+     "median": 11.0,
+     "mean": 12.4375,
+     "p95": 19.5,
+     "percent": 45.7296
+    },
+    "skipped": {
+     "n": 40,
+     "sum": 1.1,
+     "median": 0.0,
+     "mean": 0.0275,
+     "p95": 0.1,
+     "percent": 0.0843
+    }
+   },
+   "readbackOver5": 0
+  },
+  "walk": {
+   "total": {
+    "n": 72,
+    "sum": 1623.8,
+    "median": 20.15,
+    "mean": 22.55278,
+    "p95": 35
+   },
+   "segments": {
+    "interlock": {
+     "n": 72,
+     "sum": 309.6,
+     "median": 3.45,
+     "mean": 4.3,
+     "p95": 8.1,
+     "percent": 19.0664
+    },
+    "yardUI": {
+     "n": 72,
+     "sum": 7.1,
+     "median": 0.1,
+     "mean": 0.09861,
+     "p95": 0.2,
+     "percent": 0.4372
+    },
+    "yardReadback": {
+     "n": 12,
+     "sum": 109.7,
+     "median": 8.4,
+     "mean": 9.14167,
+     "p95": 14.7,
+     "percent": 6.7558
+    },
+    "safety": {
+     "n": 72,
+     "sum": 390.4,
+     "median": 3.2,
+     "mean": 5.42222,
+     "p95": 14.8,
+     "percent": 24.0424
+    },
+    "native": {
+     "n": 72,
+     "sum": 673.1,
+     "median": 8.7,
+     "mean": 9.34861,
+     "p95": 12.6,
+     "percent": 41.4521
+    },
+    "skipped": {
+     "n": 60,
+     "sum": 1.5,
+     "median": 0.0,
+     "mean": 0.025,
+     "p95": 0.1,
+     "percent": 0.0924
+    }
+   },
+   "readbackOver5": 11
+  },
+  "turn": {
+   "total": {
+    "n": 48,
+    "sum": 1200.7,
+    "median": 21.8,
+    "mean": 25.01458,
+    "p95": 40.2
+   },
+   "segments": {
+    "interlock": {
+     "n": 48,
+     "sum": 242.6,
+     "median": 4.5,
+     "mean": 5.05417,
+     "p95": 10.3,
+     "percent": 20.2049
+    },
+    "yardUI": {
+     "n": 48,
+     "sum": 4.0,
+     "median": 0.1,
+     "mean": 0.08333,
+     "p95": 0.2,
+     "percent": 0.3331
+    },
+    "yardReadback": {
+     "n": 8,
+     "sum": 0.8,
+     "median": 0.1,
+     "mean": 0.1,
+     "p95": 0.3,
+     "percent": 0.0666
+    },
+    "safety": {
+     "n": 48,
+     "sum": 293.1,
+     "median": 3.35,
+     "mean": 6.10625,
+     "p95": 15.7,
+     "percent": 24.4108
+    },
+    "native": {
+     "n": 48,
+     "sum": 541.1,
+     "median": 10.65,
+     "mean": 11.27292,
+     "p95": 14.1,
+     "percent": 45.0654
+    },
+    "skipped": {
+     "n": 40,
+     "sum": 0.8,
+     "median": 0.0,
+     "mean": 0.02,
+     "p95": 0.1,
+     "percent": 0.0666
+    }
+   },
+   "readbackOver5": 0
+  },
+  "stop": {
+   "total": {
+    "n": 48,
+    "sum": 1027.8,
+    "median": 19.75,
+    "mean": 21.4125,
+    "p95": 36
+   },
+   "segments": {
+    "interlock": {
+     "n": 48,
+     "sum": 206.5,
+     "median": 3.65,
+     "mean": 4.30208,
+     "p95": 8.9,
+     "percent": 20.0915
+    },
+    "yardUI": {
+     "n": 48,
+     "sum": 3.1,
+     "median": 0.1,
+     "mean": 0.06458,
+     "p95": 0.2,
+     "percent": 0.3016
+    },
+    "yardReadback": {
+     "n": 8,
+     "sum": 0.7,
+     "median": 0.1,
+     "mean": 0.0875,
+     "p95": 0.2,
+     "percent": 0.0681
+    },
+    "safety": {
+     "n": 48,
+     "sum": 210.5,
+     "median": 2.85,
+     "mean": 4.38542,
+     "p95": 14.8,
+     "percent": 20.4806
+    },
+    "native": {
+     "n": 48,
+     "sum": 521.5,
+     "median": 10.25,
+     "mean": 10.86458,
+     "p95": 17.7,
+     "percent": 50.7394
+    },
+    "skipped": {
+     "n": 40,
+     "sum": 1.5,
+     "median": 0.0,
+     "mean": 0.0375,
+     "p95": 0.1,
+     "percent": 0.1459
+    }
+   },
+   "readbackOver5": 0
+  }
+ },
+ "rawHash": "4c0b692fa1ff77320de78297925572bffbe35c2848b440b87d9e59142b397861",
+ "startSteps": 84
+}

@@ -1,0 +1,206 @@
+{
+ "verdict": "HOLD",
+ "failed": [
+  "pixelExact",
+  "lowerFixedTotal",
+  "lowerSimulationTotal",
+  "moreFasterFrames"
+ ],
+ "checks": {
+  "alignedState": true,
+  "pixelExact": false,
+  "lowerFixedTotal": false,
+  "lowerSimulationTotal": false,
+  "moreFasterFrames": false,
+  "extraWalkAndLayers": true
+ },
+ "framesEach": 36,
+ "stepsEach": 216,
+ "totalPixelsCompared": 576000,
+ "differingPixels": 1,
+ "matricesCompared": 144,
+ "centersAt53Degrees": {
+  "hero": {
+   "inFrustum": 36,
+   "atFourSamples": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "jewel": {
+   "inFrustum": 11,
+   "atFourSamples": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  "prop": {
+   "inFrustum": 32,
+   "atFourSamples": [
+    true,
+    false,
+    true,
+    true
+   ]
+  }
+ },
+ "namedSourceChecks": {
+  "originalNamedReferences": 2,
+  "changedSourceFiles": 3,
+  "unchangedSourceFiles": 850,
+  "simulationAndRenderLoopUnchanged": true,
+  "priorDispatchUnchanged": true,
+  "offOmitsHookProvider": true,
+  "identicalRestoredSource": true,
+  "identicalRestoredWeb": true,
+  "identicalRestoredLauncher": true,
+  "identicalRestoredRuntime": true
+ },
+ "pairedDeltaCandidateMinusOriginal": {
+  "yard": {
+   "pairCount": 36,
+   "lower": 29,
+   "higher": 5,
+   "same": 2,
+   "medianDelta": -0.25,
+   "totalDelta": -81.0,
+   "totalPercent": -40.9712,
+   "leaveOnePairOutTotalRange": [
+    -85.2,
+    -63.0
+   ],
+   "originalMax": 26.2,
+   "candidateMax": 14.9
+  },
+  "fixed": {
+   "pairCount": 36,
+   "lower": 16,
+   "higher": 20,
+   "same": 0,
+   "medianDelta": 4.85,
+   "totalDelta": 93.9,
+   "totalPercent": 1.8543,
+   "leaveOnePairOutTotalRange": [
+    18.8,
+    232.1
+   ],
+   "originalMax": 274.9,
+   "candidateMax": 245.2
+  },
+  "sim": {
+   "pairCount": 36,
+   "lower": 16,
+   "higher": 20,
+   "same": 0,
+   "medianDelta": 4.85,
+   "totalDelta": 95.3,
+   "totalPercent": 1.8796,
+   "leaveOnePairOutTotalRange": [
+    20.6,
+    233.3
+   ],
+   "originalMax": 275,
+   "candidateMax": 245.5
+  },
+  "frame": {
+   "pairCount": 36,
+   "lower": 18,
+   "higher": 18,
+   "same": 0,
+   "medianDelta": 4.85,
+   "totalDelta": -772.9,
+   "totalPercent": -8.1225,
+   "leaveOnePairOutTotalRange": [
+    -1135.6,
+    517.0
+   ],
+   "originalMax": 1549.3,
+   "candidateMax": 632.6
+  },
+  "render": {
+   "pairCount": 36,
+   "lower": 19,
+   "higher": 17,
+   "same": 0,
+   "medianDelta": -3.55,
+   "totalDelta": -829.9,
+   "totalPercent": -20.1056,
+   "leaveOnePairOutTotalRange": [
+    -1214.1,
+    508.1
+   ],
+   "originalMax": 1407.3,
+   "candidateMax": 472.1
+  },
+  "solver": {
+   "pairCount": 36,
+   "lower": 17,
+   "higher": 19,
+   "same": 0,
+   "medianDelta": 3.5,
+   "totalDelta": 124.3,
+   "totalPercent": 6.0605,
+   "leaveOnePairOutTotalRange": [
+    79.2,
+    144.5
+   ],
+   "originalMax": 84.2,
+   "candidateMax": 109.9
+  },
+  "readMs": {
+   "pairCount": 36,
+   "lower": 20,
+   "higher": 16,
+   "same": 0,
+   "medianDelta": -1.05,
+   "totalDelta": -30.0,
+   "totalPercent": -3.1247,
+   "leaveOnePairOutTotalRange": [
+    -51.6,
+    10.0
+   ],
+   "originalMax": 68.4,
+   "candidateMax": 49.3
+  },
+  "raf": {
+   "pairCount": 36,
+   "lower": 19,
+   "higher": 17,
+   "same": 0,
+   "medianDelta": -16.6,
+   "totalDelta": 7333.0,
+   "totalPercent": 5.0949,
+   "leaveOnePairOutTotalRange": [
+    833.3,
+    10416.1
+   ],
+   "originalMax": 59897.5,
+   "candidateMax": 65064.1
+  }
+ },
+ "coincidenceOnly": [
+  {
+   "indexCountFirstToLast": 19,
+   "readbackOver5": 17,
+   "matchedWithinSameFrame": 17
+  },
+  {
+   "indexCountFirstToLast": 13,
+   "readbackOver5": 11,
+   "matchedWithinSameFrame": 11
+  }
+ ],
+ "limitations": [
+  "single instrumented pair",
+  "unpaired original control",
+  "no hardware FPS",
+  "diagnostic read timing changes",
+  "origin inside frustum is not a visibility query",
+  "layer classification and locate only",
+  "no live boarding or reload in this run"
+ ]
+}

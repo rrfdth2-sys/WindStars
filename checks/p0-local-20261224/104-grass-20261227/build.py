@@ -44,7 +44,7 @@ def changes(src,on):
  assert len(out)==853 and set(k for k in out if out[k]!=src[k])=={yard,main,adapter}
  return out
 def build(base,rebuilt,input_dir,observer,local,mode):
- assert mode in ('on','off')
+ assert mode in ('on','off','rollback')
  on=mode=='on'
  sourcefiles=source(base)
  assert file(rebuilt/'build.json')==BUILD and file(observer)=='ec261255cd8d724178e87f848675fe942e2f41f8bc2385918b13e09862ec041a'
@@ -54,7 +54,7 @@ def build(base,rebuilt,input_dir,observer,local,mode):
  out=local/mode
  out.mkdir()
  root=out/'coach'
- fs=changes(sourcefiles,on)
+ fs=changes(sourcefiles,on or mode=="rollback")
  for k,b in fs.items():put(root/k,b)
  deps=root/'node_modules'
  deps.mkdir()
@@ -67,7 +67,11 @@ def build(base,rebuilt,input_dir,observer,local,mode):
  def apply(sign):
   run(['git','apply','--whitespace=error-all','--unidiff-zero',*sign,'-'],input=patch.encode())
  apply(['-R']);assert inventory(root)==sourcefiles
- apply([]);assert inventory(root)==fs
+ if mode=='rollback':
+  assert (out/'candidate.patch').read_bytes()==(local/'on/candidate.patch').read_bytes()
+  fs=sourcefiles
+ else:apply([])
+ assert inventory(root)==fs
  flags=json.loads((base/'flags.json').read_bytes())
  expected=json.loads((rebuilt/'observed.json').read_bytes())['effective']
  if on:flags[flag]='1'; expected[flag]='1'
@@ -97,7 +101,12 @@ def build(base,rebuilt,input_dir,observer,local,mode):
  assert inventory(rebuilt/'public')==fixed
  unchanged=sum(v==inventory_0 for k,v in inventory(out/'web').items() if (inventory_0:=(stock/'web'/k).read_bytes() if (stock/'web'/k).exists() else None) is not None)
  info=dict(mode=mode,base=SOURCE,files=len(fs),candidate=identity(fs),reverseVerified=True,tsc=True,
-  patch=file(out/'candidate.patch'),changed={k:[sha(sourcefiles[k]),sha(fs[k])] for k in [main,yard,adapter]},flags=len(flags),effective=len(expected),fixed=70,storage=30,rejected=6,reachable=obs['reachable'],launcher=file(out/'play.mjs'),web=web,webFiles=len(inventory(out/'web')),sameAsStock=unchanged)
+  patch=file(out/'candidate.patch'),changed={k:[sha(sourcefiles[k]),sha(fs[k])] for k in [main,yard,adapter] if sourcefiles[k]!=fs[k]},flags=len(flags),effective=len(expected),fixed=70,storage=30,rejected=6,reachable=obs['reachable'],launcher=file(out/'play.mjs'),web=web,webFiles=len(inventory(out/'web')),sameAsStock=unchanged)
+ if mode=='rollback':
+  assert web==WEB and inventory(out/'web')==inventory(stock/'web') and info['sameAsStock']==101
+  assert (stock/'play.mjs').read_bytes()==(out/'play.mjs').read_bytes() and info['candidate']==SOURCE
+  assert info['changed']=={} and len(flags)==36 and len(expected)==53
+  info['identicalOfflineEntry']=True
  save(out/'candidate.json',info)
  print(json.dumps(info),flush=True)
 if __name__=='__main__':build(*(Path(p).resolve() for p in sys.argv[1:6]),sys.argv[6])

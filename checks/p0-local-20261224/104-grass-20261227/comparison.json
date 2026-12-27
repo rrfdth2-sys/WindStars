@@ -1,0 +1,708 @@
+{
+ "order": [
+  "original + probes",
+  "candidate + probes"
+ ],
+ "software": "SwiftShader",
+ "shots": {
+  "idle": {
+   "total": 144000,
+   "changed": 0,
+   "maxAbs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "meanAbs": 0.0,
+   "fileIdentical": true
+  },
+  "walk": {
+   "total": 144000,
+   "changed": 0,
+   "maxAbs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "meanAbs": 0.0,
+   "fileIdentical": true
+  },
+  "turn": {
+   "total": 144000,
+   "changed": 1,
+   "maxAbs": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "meanAbs": 1.74e-06,
+   "fileIdentical": false
+  },
+  "stop": {
+   "total": 144000,
+   "changed": 0,
+   "maxAbs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "meanAbs": 0.0,
+   "fileIdentical": true
+  }
+ },
+ "pairs": {
+  "whole": [
+   {
+    "n": 36,
+    "steps": 216,
+    "fixed": {
+     "n": 216,
+     "sum": 5063.9,
+     "median": 21.1,
+     "mean": 23.44398,
+     "p95": 38.9
+    },
+    "publications": 216,
+    "skips": 0,
+    "yardInclusive": 197.7,
+    "postYardThroughNative": 3603.9,
+    "interlockSafetyNative": 4483.8,
+    "reads": 81615,
+    "indexAtEnd": 25,
+    "timing": {
+     "frame": {
+      "n": 36,
+      "sum": 9515.6,
+      "median": 222.45,
+      "mean": 264.32222,
+      "p95": 373.5
+     },
+     "sim": {
+      "n": 36,
+      "sum": 5070.3,
+      "median": 136.55,
+      "mean": 140.84167,
+      "p95": 193.1
+     },
+     "render": {
+      "n": 36,
+      "sum": 4127.7,
+      "median": 74.15,
+      "mean": 114.65833,
+      "p95": 238.5
+     },
+     "readMs": {
+      "n": 36,
+      "sum": 960.1,
+      "median": 25.35,
+      "mean": 26.66944,
+      "p95": 43.6
+     },
+     "solver": {
+      "n": 36,
+      "sum": 2051.0,
+      "median": 56.05,
+      "mean": 56.97222,
+      "p95": 69.6
+     }
+    }
+   },
+   {
+    "n": 36,
+    "steps": 216,
+    "fixed": {
+     "n": 216,
+     "sum": 5157.8,
+     "median": 21.05,
+     "mean": 23.8787,
+     "p95": 40.2
+    },
+    "publications": 36,
+    "skips": 180,
+    "yardInclusive": 116.7,
+    "postYardThroughNative": 3720.9,
+    "interlockSafetyNative": 4570.5,
+    "reads": 81255,
+    "indexAtEnd": 19,
+    "timing": {
+     "frame": {
+      "n": 36,
+      "sum": 8742.7,
+      "median": 216.1,
+      "mean": 242.85278,
+      "p95": 377.1
+     },
+     "sim": {
+      "n": 36,
+      "sum": 5165.6,
+      "median": 135.85,
+      "mean": 143.48889,
+      "p95": 238
+     },
+     "render": {
+      "n": 36,
+      "sum": 3297.8,
+      "median": 68.8,
+      "mean": 91.60556,
+      "p95": 230.6
+     },
+     "readMs": {
+      "n": 36,
+      "sum": 930.1,
+      "median": 25.2,
+      "mean": 25.83611,
+      "p95": 40.7
+     },
+     "solver": {
+      "n": 36,
+      "sum": 2175.3,
+      "median": 57.45,
+      "mean": 60.425,
+      "p95": 90.2
+     }
+    }
+   }
+  ],
+  "idle": [
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1108.8,
+     "median": 21.5,
+     "mean": 23.1,
+     "p95": 33.9
+    },
+    "publications": 48,
+    "skips": 0,
+    "yardInclusive": 4.0,
+    "postYardThroughNative": 845.5,
+    "interlockSafetyNative": 1021.9,
+    "reads": 18136,
+    "indexAtEnd": 7,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 3257.0,
+      "median": 239.9,
+      "mean": 407.125,
+      "p95": 1549.3
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1110.9,
+      "median": 139.15,
+      "mean": 138.8625,
+      "p95": 174.2
+     },
+     "render": {
+      "n": 8,
+      "sum": 2093.3,
+      "median": 82.5,
+      "mean": 261.6625,
+      "p95": 1407.3
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 194.1,
+      "median": 25.35,
+      "mean": 24.2625,
+      "p95": 28.8
+     },
+     "solver": {
+      "n": 8,
+      "sum": 494.0,
+      "median": 62.35,
+      "mean": 61.75,
+      "p95": 84.2
+     }
+    }
+   },
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1305.5,
+     "median": 24.1,
+     "mean": 27.19792,
+     "p95": 54.7
+    },
+    "publications": 8,
+    "skips": 40,
+    "yardInclusive": 1.7,
+    "postYardThroughNative": 1000.5,
+    "interlockSafetyNative": 1182.1,
+    "reads": 18056,
+    "indexAtEnd": 7,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 2475.2,
+      "median": 268.95,
+      "mean": 309.4,
+      "p95": 632.6
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1306.8,
+      "median": 163.3,
+      "mean": 163.35,
+      "p95": 238
+     },
+     "render": {
+      "n": 8,
+      "sum": 1115.5,
+      "median": 80.6,
+      "mean": 139.4375,
+      "p95": 472.1
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 219.6,
+      "median": 25.45,
+      "mean": 27.45,
+      "p95": 49.3
+     },
+     "solver": {
+      "n": 8,
+      "sum": 549.5,
+      "median": 66.75,
+      "mean": 68.6875,
+      "p95": 109.9
+     }
+    }
+   }
+  ],
+  "walk": [
+   {
+    "n": 12,
+    "steps": 72,
+    "fixed": {
+     "n": 72,
+     "sum": 1856.9,
+     "median": 20.9,
+     "mean": 25.79028,
+     "p95": 46.4
+    },
+    "publications": 72,
+    "skips": 0,
+    "yardInclusive": 176.4,
+    "postYardThroughNative": 1238.7,
+    "interlockSafetyNative": 1557.0,
+    "reads": 27204,
+    "indexAtEnd": 23,
+    "timing": {
+     "frame": {
+      "n": 12,
+      "sum": 2774.3,
+      "median": 232.5,
+      "mean": 231.19167,
+      "p95": 332.6
+     },
+     "sim": {
+      "n": 12,
+      "sum": 1858.8,
+      "median": 151.55,
+      "mean": 154.9,
+      "p95": 275
+     },
+     "render": {
+      "n": 12,
+      "sum": 749.2,
+      "median": 53.8,
+      "mean": 62.43333,
+      "p95": 96.6
+     },
+     "readMs": {
+      "n": 12,
+      "sum": 337.8,
+      "median": 23.85,
+      "mean": 28.15,
+      "p95": 68.4
+     },
+     "solver": {
+      "n": 12,
+      "sum": 678.4,
+      "median": 56.15,
+      "mean": 56.53333,
+      "p95": 69.6
+     }
+    }
+   },
+   {
+    "n": 12,
+    "steps": 72,
+    "fixed": {
+     "n": 72,
+     "sum": 1623.8,
+     "median": 20.15,
+     "mean": 22.55278,
+     "p95": 35
+    },
+    "publications": 12,
+    "skips": 60,
+    "yardInclusive": 111.2,
+    "postYardThroughNative": 1090.8,
+    "interlockSafetyNative": 1373.1,
+    "reads": 27084,
+    "indexAtEnd": 18,
+    "timing": {
+     "frame": {
+      "n": 12,
+      "sum": 2623.2,
+      "median": 207.75,
+      "mean": 218.6,
+      "p95": 377.1
+     },
+     "sim": {
+      "n": 12,
+      "sum": 1626.3,
+      "median": 132.4,
+      "mean": 135.525,
+      "p95": 245.5
+     },
+     "render": {
+      "n": 12,
+      "sum": 883.8,
+      "median": 56.75,
+      "mean": 73.65,
+      "p95": 230.6
+     },
+     "readMs": {
+      "n": 12,
+      "sum": 284.9,
+      "median": 22.65,
+      "mean": 23.74167,
+      "p95": 40.7
+     },
+     "solver": {
+      "n": 12,
+      "sum": 627.3,
+      "median": 49.4,
+      "mean": 52.275,
+      "p95": 86.0
+     }
+    }
+   }
+  ],
+  "turn": [
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1037.9,
+     "median": 20.4,
+     "mean": 21.62292,
+     "p95": 33.7
+    },
+    "publications": 48,
+    "skips": 0,
+    "yardInclusive": 14.1,
+    "postYardThroughNative": 764.0,
+    "interlockSafetyNative": 931.4,
+    "reads": 18139,
+    "indexAtEnd": 25,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 1756.0,
+      "median": 219.1,
+      "mean": 219.5,
+      "p95": 280.1
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1039.1,
+      "median": 130.4,
+      "mean": 129.8875,
+      "p95": 145.2
+     },
+     "render": {
+      "n": 8,
+      "sum": 667.8,
+      "median": 74.55,
+      "mean": 83.475,
+      "p95": 130.9
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 200.6,
+      "median": 26.0,
+      "mean": 25.075,
+      "p95": 31.0
+     },
+     "solver": {
+      "n": 8,
+      "sum": 426.4,
+      "median": 53.25,
+      "mean": 53.3,
+      "p95": 60.4
+     }
+    }
+   },
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1200.7,
+     "median": 21.8,
+     "mean": 25.01458,
+     "p95": 40.2
+    },
+    "publications": 8,
+    "skips": 40,
+    "yardInclusive": 1.6,
+    "postYardThroughNative": 879.6,
+    "interlockSafetyNative": 1076.8,
+    "reads": 18059,
+    "indexAtEnd": 19,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 1985.5,
+      "median": 255.1,
+      "mean": 248.1875,
+      "p95": 292.4
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1203.8,
+      "median": 148.2,
+      "mean": 150.475,
+      "p95": 191.4
+     },
+     "render": {
+      "n": 8,
+      "sum": 727.0,
+      "median": 74.95,
+      "mean": 90.875,
+      "p95": 162.3
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 224.8,
+      "median": 27.35,
+      "mean": 28.1,
+      "p95": 35.9
+     },
+     "solver": {
+      "n": 8,
+      "sum": 507.1,
+      "median": 58.3,
+      "mean": 63.3875,
+      "p95": 90.2
+     }
+    }
+   }
+  ],
+  "stop": [
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1060.3,
+     "median": 21.3,
+     "mean": 22.08958,
+     "p95": 33.4
+    },
+    "publications": 48,
+    "skips": 0,
+    "yardInclusive": 3.2,
+    "postYardThroughNative": 755.7,
+    "interlockSafetyNative": 973.5,
+    "reads": 18136,
+    "indexAtEnd": 25,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 1728.3,
+      "median": 222.45,
+      "mean": 216.0375,
+      "p95": 267.4
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1061.5,
+      "median": 131.55,
+      "mean": 132.6875,
+      "p95": 178.8
+     },
+     "render": {
+      "n": 8,
+      "sum": 617.4,
+      "median": 82.1,
+      "mean": 77.175,
+      "p95": 87.5
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 227.6,
+      "median": 27.25,
+      "mean": 28.45,
+      "p95": 43.6
+     },
+     "solver": {
+      "n": 8,
+      "sum": 452.2,
+      "median": 57.2,
+      "mean": 56.525,
+      "p95": 68.4
+     }
+    }
+   },
+   {
+    "n": 8,
+    "steps": 48,
+    "fixed": {
+     "n": 48,
+     "sum": 1027.8,
+     "median": 19.75,
+     "mean": 21.4125,
+     "p95": 36
+    },
+    "publications": 8,
+    "skips": 40,
+    "yardInclusive": 2.2,
+    "postYardThroughNative": 750.0,
+    "interlockSafetyNative": 938.5,
+    "reads": 18056,
+    "indexAtEnd": 19,
+    "timing": {
+     "frame": {
+      "n": 8,
+      "sum": 1658.8,
+      "median": 199.0,
+      "mean": 207.35,
+      "p95": 282.5
+     },
+     "sim": {
+      "n": 8,
+      "sum": 1028.7,
+      "median": 127.45,
+      "mean": 128.5875,
+      "p95": 163.3
+     },
+     "render": {
+      "n": 8,
+      "sum": 571.5,
+      "median": 66.7,
+      "mean": 71.4375,
+      "p95": 102.7
+     },
+     "readMs": {
+      "n": 8,
+      "sum": 200.8,
+      "median": 25.15,
+      "mean": 25.1,
+      "p95": 31.4
+     },
+     "solver": {
+      "n": 8,
+      "sum": 491.4,
+      "median": 57.85,
+      "mean": 61.425,
+      "p95": 80.9
+     }
+    }
+   }
+  ]
+ },
+ "checks": {
+  "frames": true,
+  "in": true,
+  "out": true,
+  "label": true,
+  "camera": true,
+  "hero": true,
+  "jewel": true,
+  "prop": true,
+  "elapsed": true,
+  "n": true,
+  "flag": true,
+  "fish": true,
+  "counts": true,
+  "lights": true,
+  "serial": true,
+  "ownerSteps": true,
+  "pins": true,
+  "active": true,
+  "fixed": true,
+  "steps": true,
+  "solverCalls": true,
+  "epoch": true,
+  "retired": true,
+  "woken": true,
+  "fallback": true,
+  "wakeRefresh": true,
+  "wakeReuse": true,
+  "draw": true,
+  "tri": true,
+  "programs": true,
+  "colliders": true,
+  "cameraHeld": true,
+  "cameraMoves": true,
+  "pose": true,
+  "anim": true,
+  "guard": true,
+  "old": true,
+  "scale": true,
+  "receiver": true,
+  "quality": true,
+  "ground": true,
+  "yardHidden": true,
+  "lastPublished": true,
+  "intermediateOmitted": true,
+  "latestStatus": true,
+  "latestPose": true
+ },
+ "failed": [],
+ "additionalCandidateOnly": {
+  "placements": 6,
+  "layers": [
+   "L0",
+   "L-1",
+   "L0",
+   "L+1",
+   "L+2",
+   "L-2"
+  ],
+  "layerMatch": 6,
+  "slowInputFrames": 8,
+  "animations": [
+   "start",
+   "walk",
+   "walk",
+   "walk",
+   "walk",
+   "walk",
+   "walk",
+   "walk"
+  ],
+  "slowDistance": 1.2843306,
+  "steps": 48,
+  "solves": 48,
+  "legacyIntact": 8,
+  "safe": true
+ },
+ "stepInputs": [
+  "2d31bd52d3643e91db3ff43b70994479135375a64e49d50c6d6e645a98f7ddad",
+  "2d31bd52d3643e91db3ff43b70994479135375a64e49d50c6d6e645a98f7ddad"
+ ],
+ "outcomes": [
+  "a48ccd9416fe63f847eaee551617569e67868bef7113923b5e11f91544818dfb",
+  "a48ccd9416fe63f847eaee551617569e67868bef7113923b5e11f91544818dfb"
+ ],
+ "unpairedOriginalStart": 72,
+ "pairedStart": 84,
+ "newLayerTraversalTested": false,
+ "realDeviceFpsTested": false
+}
