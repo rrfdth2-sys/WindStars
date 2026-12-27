@@ -1,0 +1,167 @@
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -23,3 +23,3 @@
+ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehicles:Readonly<Record<ExchangeRole,Drive>>,
+- options:{confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
++ options:{remote105?:(tick:number,p:T.Vector3,r:number)=>boolean;confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
+  const d=createTransferDispatcher(site.contract,{emptyPassengerCommissioning:options.emptyPassengerCommissioning}),confirmFor=options.confirmationTicks??1200;
+@@ -52,2 +52,82 @@
+  for(const a of sections83)a.broad=cover83(a.list);
++ // Entire surveyed district, not a zone result. This box is only used to
++ // discover new candidates on the live, guarded world query each fixed tick.
++ const idle105=import.meta.env.VITE_WS_PRIVATE_P0_IDLE_105==="1"&&motion83&&
++   !!options.remote105&&site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
++ const district105=idle105?(()=>{
++   const rows=sections83.flatMap(a=>a.list);
++   if(rows.length!==304||rows.length!==positions.length)return;
++   const mid=rows[rows.length>>1],rot=mid.rot.clone(),inv=rot.clone().invert();
++   const lo=new V(Infinity,Infinity,Infinity),hi=lo.clone().negate();
++   for(const row of rows){
++     if(!(Math.abs(row.rot.lengthSq()-1)<1e-8&&row.p.toArray().every(x=>Math.abs(x)<2048)))return;
++     const h=row.shape.halfExtents;
++     for(const x of [-h.x,h.x])for(const y of [-h.y,h.y])for(const z of [-h.z,h.z]){
++       const a=new V(x,y,z).applyQuaternion(row.rot).add(row.p).sub(mid.p).applyQuaternion(inv);
++       lo.min(a);hi.max(a);
++     }
++   }
++   // At |xyz| < 2048 and radius < 34 m, 30 mm exceeds f32 pose
++   // and vertex rounding. Reject any change to the surveyed footprint.
++   const p=lo.clone().lerp(hi,.5).applyQuaternion(rot).add(mid.p);
++   const h=hi.sub(lo).multiplyScalar(.5).addScalar(.03);
++   if(!(h.x>31&&h.x<32&&h.y>1&&h.y<1.4&&h.z>10&&h.z<11&&h.length()<34))return;
++   const cs=world.colliders,bs=world.bodies,raw=cs.raw,rb=bs.raw,pipeline=world.queryPipeline;
++   const shape=new R.Cuboid(h.x,h.y,h.z);
++   const stock=roles.flatMap(r=>native.travel[r].c.map(c=>({c,body:c.parent(),p:c.translation(),q:c.rotation()})));
++   const pins=[native.points.west.pin,native.points.east.pin];
++   const v3=(a:R.Vector,b:R.Vector)=>a.x===b.x&&a.y===b.y&&a.z===b.z;
++   const rot4=(a:R.Rotation,b:R.Rotation)=>v3(a,b)&&a.w===b.w;
++   type Mesh={c:R.Collider;s:R.Shape;flags:number;vertices:Float32Array;indices:Uint32Array;mask:number;solver:number};
++   type Proof={tick:number;count:number;bodies:number;meshes:Mesh[]};
++   let last:Proof|undefined;
++   const same=(a:Float32Array|Uint32Array,b:Float32Array|Uint32Array)=>{
++     if(a.length!==b.length)return false;
++     for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
++     return true;
++   };
++   function inspect(tick:number,old:Proof|undefined){
++     const candidates=new Set<R.Collider>();
++     // Unknown, newly enabled and replacement handles are checked in the
++     // current native tree. Never infer emptiness from object count alone.
++     const suspect=(c:R.Collider)=>{
++       const tag=native.physical.get(c.handle);
++       if(tag&&tag.group!=="intrusion")return false;
++       candidates.add(c);
++       return !!old&&!old.meshes.some(m=>m.c===c);
++     };
++     const hit=world.intersectionWithShape(p,rot,shape,undefined,undefined,undefined,undefined,suspect);
++     if(hit&&old||candidates.size!==6)return;
++     const meshes:Mesh[]=[];
++     for(const c of candidates){
++       if(!c.isValid()||cs.get(c.handle)!==c||c.parent()||c.shapeType()!==R.ShapeType.TriMesh||
++          !c.isEnabled()||c.isSensor()||c.activeHooks()||c.activeEvents()||c.contactSkin()!==0||
++          c.activeCollisionTypes()!==R.ActiveCollisionTypes.DEFAULT)return;
++       const a=c.translation(),b=c.rotation(),s=c.shape;
++       if(a.x!==0||a.y!==0||a.z!==0||b.x!==0||b.y!==0||b.z!==0||b.w!==1||!(s instanceof R.TriMesh))return;
++       const vertices=c.vertices(),indices=c.indices(),mask=c.collisionGroups(),solver=c.solverGroups();
++       if(!indices?.length||indices.length>8192||!vertices.length||vertices.length>8192)return;
++       const prev=old?.meshes.find(m=>m.c===c);
++       if(old&&(!prev||s!==prev.s||s.flags!==prev.flags||mask!==prev.mask||solver!==prev.solver||
++          !same(vertices,prev.vertices)||!same(indices,prev.indices)))return;
++       if(!old&&(!vertices.every(x=>Number.isFinite(x)&&Math.abs(x)<2048)||!indices.every(i=>i<vertices.length/3)))return;
++       meshes.push(prev??{c,s,flags:s.flags,vertices,indices,mask,solver});
++     }
++     return {meshes,tick,count:cs.len(),bodies:bs.len()};
++   }
++   return (tick:number,eligible:boolean)=>{
++     const prior=last;last=undefined;
++     if(!eligible||world.colliders!==cs||world.bodies!==bs||cs.raw!==raw||bs.raw!==rb||
++        world.queryPipeline!==pipeline||!options.remote105?.(tick,p,h.length())||stock.length!==3||
++        pins[0]!==native.points.west.pin||pins[1]!==native.points.east.pin||
++        pins.some(c=>cs.get(c.handle)!==c||!c.isValid())||
++        stock.some(({c,body,p,q})=>!body||cs.get(c.handle)!==c||c.parent()!==body||!body.isEnabled()||
++          !body.isKinematic()||!v3(c.translation(),p)||!rot4(c.rotation(),q)||
++          !v3(body.nextTranslation(),body.translation())||!rot4(body.nextRotation(),body.rotation())))return;
++     const old=prior&&prior.tick+1===tick&&prior.count===cs.len()&&prior.bodies===bs.len()?prior:undefined;
++     const live=inspect(tick,old);
++     if(!live)return;
++     return {reuse:!!old,commit:()=>{last=live}};
++   };
++ })():undefined;
+  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+@@ -90,3 +170,3 @@
+  }
+- function snapshot(tick:number):Snapshot{
++ function snapshot(tick:number,fromStep105=false):Snapshot{
+    const points={west:hardware("west"),east:hardware("east")};
+@@ -105,3 +185,15 @@
+    };
+-   if(moving83(world)){
++   const state105=d.state();
++   const proof105=district105?.(tick,fromStep105&&Number.isSafeInteger(tick)&&tick===native.tick&&
++     tick>1&&state105.phase==="idle"&&!state105.hold&&!state105.active&&!prompt&&native.openBoardingRole===null&&
++     !moving83(world)&&roles.every(r=>owners[r].planted&&owners[r].stopped&&owners[r].brake&&
++       owners[r].berth===(r==="mine"?"mine-store":"surface")&&vehicles[r].cart.view().arm==="brake"&&
++       !vehicles[r].target()&&native.travel[r].stationary)&&
++     [points.west,points.east].every(t=>t.valid&&!t.moving&&t.stage==="dock"&&t.set==="through"&&
++       t.pin===t.set&&t.blade===t.set&&t.runningHeadProved&&!t.occupied.length));
++   if(proof105?.reuse){
++     // Same six native meshes, fully checked clear on a preceding step.
++     // All seven zone values remain explicit false. The original dispatcher,
++     // points, occupants, shaft, player and every motion sweep still run.
++   }else if(moving83(world)){
+      const f=pure83(blockers);
+@@ -115,2 +207,3 @@
+    }
++   if(proof105&&!exchangeZones.some(z=>obstacle[z]))proof105.commit();
+    let shaft:Snapshot["shaft"];try{shaft=options.observeShaft()||shaftNone;}catch{shaft=shaftNone;}
+@@ -120,3 +213,3 @@
+    let h:Snapshot;
+-   try{h=snapshot(tick);}catch{
++   try{h=snapshot(tick,true);}catch{
+       d.cancel(false);prompt=null;last=null;
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -149,2 +149,12 @@
+   const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{
++    ...(import.meta.env.VITE_WS_PRIVATE_P0_IDLE_105==="1"&&guardedCall?{
++      remote105:(tick:number,p:T.Vector3,r:number)=>{
++        const x=host.game.p,b=host.phys.capsule;
++        const allowed=(host.canvas as HTMLCanvasElement&{__yard105Clear?:(tick:number,p:T.Vector3,r:number)=>boolean}).__yard105Clear;
++        return !!allowed&&!coach&&!pending&&!authorized&&!plate&&!passenger.busy()&&!host.busy()&&
++          ui.hidden&&host.uiAvailable()&&b.isValid()&&b.isEnabled()&&!b.isSensor()&&
++          Math.hypot(x.x-p.x,x.z-p.z)>r+64&&Math.hypot(b.translation().x-p.x,b.translation().z-p.z)>r+64&&
++          allowed(tick,p,r);
++      }
++    }:{}),
+     emptyPassengerCommissioning:offerCoach,observeShaft:()=>absent,
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -525,2 +525,15 @@
+     }
++    // Read-only guard. A wider query must never wake or renew extra
++    // suspended geometry. Membership/owner faults disarm the proof.
++    if(import.meta.env.VITE_WS_PRIVATE_P0_IDLE_105==="1"&&retirement&&localReady&&guard){
++      const original=query.intersectionWithShape;
++      Object.defineProperty(canvas,"__yard105Clear",{value:(tick:number,p:Vector,r:number)=>{
++        const bounds=swept(vec(p),vec(p),r+.05);
++        return !!bounds&&armed&&fullTree&&!dirty&&!state.fallback&&state.steps===tick-1&&
++          query===w.queryPipeline&&original===query.intersectionWithShape&&raw===w.colliders.raw&&
++          pins.every(h=>{const c=w.colliders.get(h);return c?.isValid()&&c.isEnabled()&&!c.isSensor()})&&
++          (!overlaps(union,bounds)||!cells.some(cell=>!pinned.has(cell)&&overlaps(cell,bounds)));
++      }});
++    }
++
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -83,3 +83,4 @@
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_IDLE_105": "1"
+   },
+@@ -151,3 +152,3 @@
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "2bb91df2c2004225b0d36a16939480b2cb4a560da6eec6d4ee43c544d07503c4",
+     "src/world/p0-owner53.ts": "c41c6d110decf130dcf3ebb4bb48e20ca2d292492e0d15e81adb6fb11141ab12",

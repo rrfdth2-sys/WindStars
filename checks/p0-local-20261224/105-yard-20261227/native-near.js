@@ -1,0 +1,12 @@
+    label105='call';click('call');tick(1);
+    label105='dispatch';stepUntil('first movement',()=>status().v>0,250,6);
+    label105='intrusion-in-motion';const block=intrude105();tick(1);
+    assert(log105.at(-1).h.obstacle.platform);
+    assert.equal(log105.at(-1).cmd.kind,'brake-both');
+    assert.equal(log105.at(-1).cmd.reason,'route-blocked-or-storage-full');
+    label105='braking';tick(8,4);
+    label105='clear';w.removeCollider(block,true);tick(5);
+    assert(!log105.at(-1).h.obstacle.platform);
+    label105='user-stop';click('stop');tick(5);
+    assert(log105.at(-1).cmd.kind==='brake-both');
+    finish105();
