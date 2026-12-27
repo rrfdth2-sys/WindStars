@@ -7,13 +7,20 @@
       ]
     ],
     "clockFrozenCount": 2255,
-    "clockAdvanced": 23665,
+    "clockAdvanced": 25728,
     "walkingOffGround": [
       6581
     ],
-    "peakActorStep": 0.1007285266596731,
-    "peakActorAt": 17432,
-    "fullActivations": 0
+    "peakActorStep": 0.10266925145653062,
+    "peakActorAt": 27921,
+    "fullActivations": 0,
+    "saveObservations": [
+      1559,
+      1597,
+      3813,
+      17418,
+      27935
+    ]
   },
   "interlocks": {
     "changes": [
@@ -632,6 +639,182 @@
         -1,
         "ride",
         false
+      ],
+      [
+        27132,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "west",
+        "dock",
+        true,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27535,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "west",
+        "dock",
+        false,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27690,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "west",
+        "unlock",
+        false,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27691,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "west",
+        "move",
+        false,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27738,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "west",
+        "lock",
+        false,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27739,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "main",
+        "dock",
+        false,
+        -1,
+        "ride",
+        false
+      ],
+      [
+        27904,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "main",
+        "dock",
+        false,
+        -1,
+        "exit",
+        false
+      ],
+      [
+        27935,
+        "dock",
+        "low",
+        "rail",
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        true,
+        true,
+        "main",
+        "dock",
+        false,
+        -1,
+        "walk",
+        false
       ]
     ],
     "milestones": {
@@ -664,7 +847,14 @@
       "lowerPin": 25639,
       "lowerGate": 25668,
       "lowerPermit": 25684,
-      "lowerMove": 25700
+      "lowerMove": 25700,
+      "reverseBrake": 26955,
+      "signalStop": 27677,
+      "mainLocked": 27739,
+      "lowTarget": 27741,
+      "lowPark": 27891,
+      "exit": 27904,
+      "walkAgain": 27935
     },
     "ports": {
       "empty-lowPort": {
@@ -794,14 +984,19 @@
         "reverse": 463
       }
     },
-    "reverseBrake": null,
+    "reverseBrake": {
+      "s": 14.25,
+      "brake": "brake",
+      "v": 0,
+      "observations": 1
+    },
     "lastProof": {
       "ports": [
         true,
         true
       ],
-      "portRays": 242668,
-      "headRays": 94586,
+      "portRays": 259156,
+      "headRays": 110002,
       "maxEndGap": 0.01450562165463935,
       "fixed": {
         "samples": 7728,
@@ -854,28 +1049,28 @@
         ]
       },
       "lower": {
-        "count": 221,
-        "maxM": 0.008243418687463254,
-        "meanM": 0.005249224742829154,
-        "loadedTick": 25771,
-        "emptyTick": 9080,
-        "railDifferenceM": 0.008237098729303227,
+        "count": 2204,
+        "maxM": 0.009445042524273594,
+        "meanM": 0.004079025350472355,
+        "loadedTick": 26885,
+        "emptyTick": 7989,
+        "railDifferenceM": 0.009450157941122583,
         "shaftDifferenceM": 0,
         "emptyXYZ": [
-          -96.00286102294922,
+          -99.45991516113281,
           -25.305999755859375,
-          -169.7600860595703
+          -190.3249053955078
         ],
         "loadedXYZ": [
-          -96.0042953491211,
+          -99.46044921875,
           -25.305999755859375,
-          -169.76820373535156
+          -190.3154754638672
         ]
       },
       "all": {
-        "count": 8465,
+        "count": 10448,
         "maxM": 0.009723709161709525,
-        "meanM": 0.00651766070411391,
+        "meanM": 0.006030062314758813,
         "loadedTick": 18497,
         "emptyTick": 16332,
         "railDifferenceM": 0.00956974785124487,
@@ -897,7 +1092,7 @@
     "mounted": 17449,
     "riderFlag": 17450,
     "seated": 17455,
-    "postCount": 8465,
+    "postCount": 10528,
     "keys": [
       [
         17455,
@@ -910,12 +1105,40 @@
       [
         25694,
         true
+      ],
+      [
+        27677,
+        false
+      ],
+      [
+        27741,
+        true
+      ],
+      [
+        27891,
+        false
       ]
     ],
     "buttons": [
       [
         22555,
         "lift"
+      ],
+      [
+        27689,
+        "main"
+      ],
+      [
+        27739,
+        "auto"
+      ],
+      [
+        27740,
+        "low"
+      ],
+      [
+        27903,
+        "exit"
       ]
     ],
     "segments": [
@@ -942,7 +1165,47 @@
       [
         "reverse-to-switch",
         25695,
-        25920
+        27677
+      ],
+      [
+        "signal-braked",
+        27678,
+        27689
+      ],
+      [
+        "main-locked",
+        27690,
+        27739
+      ],
+      [
+        "picker",
+        27740,
+        27740
+      ],
+      [
+        "target-low",
+        27741,
+        27741
+      ],
+      [
+        "reverse-to-low",
+        27742,
+        27891
+      ],
+      [
+        "low-parked",
+        27892,
+        27903
+      ],
+      [
+        "exit-low",
+        27904,
+        27935
+      ],
+      [
+        "on-platform",
+        27936,
+        27983
       ]
     ],
     "maxSeat": [
@@ -977,9 +1240,45 @@
       [
         25694,
         "low-ready"
+      ],
+      [
+        27677,
+        "reverse-to-switch"
+      ],
+      [
+        27689,
+        "signal-braked"
+      ],
+      [
+        27739,
+        "main-locked"
+      ],
+      [
+        27740,
+        "picker"
+      ],
+      [
+        27741,
+        "target-low"
+      ],
+      [
+        27891,
+        "reverse-to-low"
+      ],
+      [
+        27903,
+        "low-parked"
+      ],
+      [
+        27935,
+        "exit-low"
+      ],
+      [
+        27983,
+        "on-platform"
       ]
     ],
-    "complete": false
+    "complete": true
   },
   "handover": {
     "priorCommit": "ee57662588ae41dde25fc3002077b9f92c831b07",
@@ -1008,12 +1307,12 @@
     "standingAtPlatform": true
   },
   "session": "f6901f78-5b01-48ce-87fe-f6baa69bb4fd",
-  "ticks": 25920,
-  "seconds": 432.0,
-  "kind": "prefix",
-  "fullJourney": false,
-  "raw": "378f4ac19452ac9eb69404216a22427f6c265d37b20ed528603714bf66aa0f8f",
-  "project": "bb50c0bc98588e264a23c8aaeb535e1b2c7db340aaccb6ed00992ec125eb1091",
+  "ticks": 27983,
+  "seconds": 466.3833333333333,
+  "kind": "finished",
+  "fullJourney": true,
+  "raw": "393672e73040e119f43fcbe4bc1ed9d7dfe4321ce1fbd436d7966f9407730d92",
+  "project": "62f855321d3639617abd5724b7b081a5f8491a5953a29ce7ea90f87c9743a421",
   "walk": {
     "approach": {
       "start": 24,
@@ -1247,6 +1546,22 @@
     [
       22555,
       "lift"
+    ],
+    [
+      27689,
+      "main"
+    ],
+    [
+      27739,
+      "auto"
+    ],
+    [
+      27740,
+      "low"
+    ],
+    [
+      27903,
+      "exit"
     ]
   ],
   "tide": {
@@ -1279,8 +1594,8 @@
       ]
     },
     "riderRail": {
-      "metres": 98.63078590285639,
-      "moving": 5305,
+      "metres": 129.3003458008442,
+      "moving": 7203,
       "ranges": [
         [
           17470,
@@ -1288,7 +1603,15 @@
         ],
         [
           25700,
-          25920
+          26953
+        ],
+        [
+          26957,
+          27677
+        ],
+        [
+          27748,
+          27891
         ]
       ]
     },
@@ -1919,6 +2242,270 @@
       ],
       false,
       "reverse-to-switch"
+    ],
+    [
+      27678,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "west",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "signal-braked"
+    ],
+    [
+      27690,
+      "upper",
+      false,
+      "ride",
+      true,
+      "unlock",
+      "west",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "main-locked"
+    ],
+    [
+      27691,
+      "upper",
+      false,
+      "ride",
+      true,
+      "move",
+      "west",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "main-locked"
+    ],
+    [
+      27738,
+      "upper",
+      false,
+      "ride",
+      true,
+      "lock",
+      "west",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "main-locked"
+    ],
+    [
+      27739,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "main-locked"
+    ],
+    [
+      27740,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "picker"
+    ],
+    [
+      27741,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "target-low"
+    ],
+    [
+      27742,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "reverse-to-low"
+    ],
+    [
+      27892,
+      "upper",
+      false,
+      "ride",
+      true,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "low-parked"
+    ],
+    [
+      27904,
+      "upper",
+      false,
+      "exit",
+      false,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      "exit-low"
+    ],
+    [
+      27935,
+      "upper",
+      false,
+      "walk",
+      false,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      true,
+      "exit-low"
+    ],
+    [
+      27936,
+      "upper",
+      false,
+      "walk",
+      false,
+      "dock",
+      "main",
+      "low",
+      "dock",
+      true,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      true,
+      "on-platform"
     ]
   ],
   "calls": [
@@ -1930,10 +2517,10 @@
   "mounted": [
     [
       17449,
-      25920
+      27903
     ]
   ],
-  "maxStep": 0.1007285266596731,
+  "maxStep": 0.10266925145653062,
   "maxSeatError": 8.562629809365037e-06,
   "guard83": {
     "starts": 3,
@@ -1964,35 +2551,35 @@
     "epoch": 4
   },
   "final": {
-    "n": 25920,
+    "n": 27983,
     "stage": "tide-rider",
     "p": [
-      -96.53047384442029,
-      -24.937,
-      -172.7523146085007
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
     ],
     "body": [
-      -96.49921417236328,
+      -90.0199966430664,
       -25.305999755859375,
-      -172.57504272460938
+      -196.22000122070312
     ],
-    "station": "",
+    "station": "m02.tide-ledge.b",
     "train": [
-      32.46955989798783,
-      -1.1454533333333332,
+      1.8000000000000007,
+      0,
       0
     ],
     "liftY": 0,
     "liftV": 0,
     "liftPhase": "dock",
     "calling": false,
-    "mounted": true,
-    "segment": "reverse-to-switch",
-    "held": true,
-    "arm": "power",
-    "reason": "RUN",
+    "mounted": false,
+    "segment": "on-platform",
+    "held": false,
+    "arm": "brake",
+    "reason": "BERTH",
     "block": "upper",
-    "gameTime": 394.4166666666366
+    "gameTime": 428.7999999999387
   },
   "rejected": [
     [
@@ -2362,6 +2949,30 @@
     [
       25684,
       "t.l.align.0"
+    ],
+    [
+      26995,
+      "x.reverse"
+    ],
+    [
+      26995,
+      "post.held"
+    ],
+    [
+      27936,
+      "post.exit.id"
+    ],
+    [
+      27936,
+      "post.exit.capsuleEnabled"
+    ],
+    [
+      27936,
+      "ground"
+    ],
+    [
+      27936,
+      "t.canBoard"
     ]
   ]
 }

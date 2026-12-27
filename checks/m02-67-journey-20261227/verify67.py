@@ -334,7 +334,12 @@ def analyse(rows,m,events):
   assert term['tide']['train']==t['train']and summary['p']==last['p'] and summary['time']==tm[-1]
   assert term['tide']['ground'] and term['tide']['capsule'] and not term['tide']['busy'] and not term['tide']['mounted']
   assert term['tide']['canBoard']and term['tide']['station']==m['station']['low']['id']
-  assert term['compatibilitySlots']==2 and end['writes']==2*end['saves']
+  changesInSaves=[q['n']for q in rows if q['t']['saves']!=(rows[q['n']-2]['t']['saves'] if q['n']>1 else 0)]
+  assert changesInSaves==[1559,1597,3813,17418,27935]
+  assert [at(n)['t']['saves']for n in changesInSaves]==[1,2,3,4,5] and end['saves']==len(changesInSaves)
+  # The original SaveBook writes a slot only when its serialized value changes.
+  assert term['compatibilitySlots']==2 and end['writes']==5
+  running['saveObservations']=changesInSaves
   near(tide['riderRail']['metres'],high-home);near(tide['down']['metres'],rise)
   f=marks['low-stable']['feet'];assert f['dry'] and f['canStand']and not f['capObstruction']
   assert len(clicks)==18 and all(q['enabled']and q['ground']and q['t']['canBoard']and not q['busy']and q['post']['segment']=='on-platform'for q in rows[-48:])

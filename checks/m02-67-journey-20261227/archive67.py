@@ -28,13 +28,14 @@ def install(dest):
  if key not in progress.read_text():
   t=a['tide'];f=a['final'];typ={'prefix':'同进程实测范围','suspended':'原进程在步间暂停','finished':'会话已结束','error':'异常留档'}[m['kind']]
   status='联运已完成。'if a['fullJourney']else '全程 HOLD。'
+  note='同一会话的末步已封存，不再追加实测。'if a['fullJourney']else '仅接受同一内存进程续接，暂停不等于停车。'
   with progress.open('a')as w:
    w.write(f"""
 {key}　{typ}
 
 * 已复核原连续会话前 {n} 次固定步的同数求解、身份、原车、物理保护和 8 个旧键。离线负例 {len(a['rejected'])} 项逐一检出。走路判定仍为可玩通过、严格全接地 FAIL。
 * 潮汐空轨 {t['emptyRail']['metres']:.9f} 米，空升 {t['up']['metres']:.9f} 米，载人反向沿轨 {t['riderRail']['metres']:.9f} 米，载人下降 {t['down']['metres']:.9f} 米。末步沿轨速度 {f['train'][1]:.6f} 米/秒，井台垂速 {f['liftV']:.6f} 米/秒。{status}
-* 原始步表 SHA-256 为 `{a['raw']}`。仅接受同一内存进程续接，暂停不等于停车。详细状态、实测图和回放边界见[联运报告](README.zh-CN.md)。此前前缀分块及投影已逐字节核对。
+* 原始步表 SHA-256 为 `{a['raw']}`。{note}详细状态、实测图和回放边界见[联运报告](README.zh-CN.md)。此前前缀分块及投影已逐字节核对。
 """)
  sums(here)
 if __name__=='__main__':
