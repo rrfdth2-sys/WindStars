@@ -16,7 +16,11 @@ def exportXYZ(d,rows,m,e,a):
  for k,key in [('emptyRail','empty'),('up','lift-up'),('riderRail','reverse'),('down','lift-down')]:
   for start,end in a['tide'][k]['ranges']:
    tags[start].append(key+'-first');tags[end].append(key+'-last')
- for p in m['pauses']:tags[p['n']].append('suspended')
+ for p in m['pauses']:
+  tags[p['n']].append('suspended')
+  if p.get('resume')and p['n']<len(rows):tags[p['n']+1].append('resumed-first-step')
+ for u in m['downControls']:
+  if 'key' in u:tags[u['n']].append(u['key']+('-down'if u['down']else '-up'))
  tags[1].append('first-step');tags[len(rows)].append('last-step')
  cols='tick tag actorX actorY actorZ ground enabled busy layer coachBodyX coachBodyY coachBodyZ coachS tideBodyX tideBodyY tideBodyZ tideS tideSpeed liftY liftSpeed mounted calling'.split()
  def make(numbers):
@@ -54,12 +58,33 @@ def measure(d,rows,m,src):
   dest=info['groups'][name]={}
   for key,line in ref.items():
    dest[key]={fit:witness(samples,line,fit)for fit in ['XYZ','XZ']}
-   if name!='Tide':assert dest[key]['XYZ']['bound']>2.5
+   if name=='avatar' and key in ('closedLead','crossbar') and rows[dest[key]['XYZ']['n']-1]['t']['mounted']:
+    # Evaluate the seated actor with the actual car's proved alignment below.
+    assert dest[key]['XYZ']['bound']>0
+   elif name!='Tide':assert dest[key]['XYZ']['bound']>2.5
    else:assert dest[key]['XYZ']['bound']>0
   if name=='transfer':
    dest['rails']={k:witness(samples,v['v'],'XZ')for k,v in g['paths'].items()if k not in ('closed','lead')}
    assert all(q['bound']>.83 for q in dest['rails'].values())
    assert dest['closedLead']['XZ']['bound']>10
+ # The closed spur branches from the in-service lane at a common tangent.
+ # Separate pedestrian clearance from the train's measured position on that lane.
+ # Compare the car at rail datum against the unmodified lane over both approaches.
+ line=g['paths']['high']['v'];origin=cKDTree(line);toe=int(origin.query(g['tide'])[1])
+ assert toe==2921 and g['tide']==closed['v'][0]
+ proof=info['activeLine']={'boundsM':[85,110],'toeIndex':toe,'datumM':.63,'parts':{}}
+ for title,direction in [('empty',1),('loaded',-1)]:
+  group=[r for r in rows if 85<=r['t']['train'][0]<=110 and r['t']['train'][1]*direction>0]
+  if not group:continue
+  n0,n1=group[0]['n'],group[-1]['n']
+  assert n1-n0+1==len(group)
+  assert all(r['t']['z']['real']['locked']=='west' and r['t']['z']['authorized'] and r['link']['crossbar'] and not r['coach']['donor'] and r['coach']['shaft'] is None and r['t']['mounted']==(direction<0) for r in group)
+  points=np.array([body(r)for r in group])-[0,.63,0];ds,indices=origin.query(points)
+  i=int(np.argmax(ds));ix=int(indices[i]);src=group[i]
+  assert ds[i]<.015
+  if len(group)>1:
+   delta=direction*np.diff(indices);assert delta.min()>=0 and delta.max()<=2
+  proof['parts'][title]=dict(first=n0,last=n1,count=len(group),direction=direction,fromIndex=int(indices[0]),toIndex=int(indices[-1]),worstM=float(ds[i]),n=src['n'],s=src['t']['train'][0],body=body(src),sampleIndex=ix,reference=line[ix])
  (d/'clearance.json').write_text(json.dumps(info,indent=2,allow_nan=False)+'\n')
  return info
 if __name__=='__main__':

@@ -27,7 +27,7 @@ def promote(src,target):
   assert f.is_file()
   dst=old/f.name
   if dst.exists()and dst.read_bytes()==f.read_bytes():continue
-  if dst.exists()and dst.name.startswith('steps-'):assert prior['kind']=='suspended'
+  if dst.exists()and dst.name.startswith('steps-'):raise AssertionError('immutable step block changed: '+dst.name)
   shutil.copyfile(f,dst)
  assert {p.name for p in new.iterdir()}=={p.name for p in old.iterdir()}
  shutil.copyfile(src/'audit.json',target/'audit.json')

@@ -27,9 +27,10 @@ def derived(d):
   i=q['n'];pos=measure(rows[i-1]);assert pos==q['point']
   ref=q['reference'];dist=math.dist if method=='XYZ'else xz
   near(dist(pos,ref),q['min']);near(q['min']-q['halfStep']-relative,q['bound'])
-  if method=='XZ' and measure==body and q['n']==15559:
-   # The active Tide running rail and the origin of the closed lead share an XZ-plan tangent.
-   assert q['min']<.001 and q['bound']<0 and q['index']==3
+  if method=='XZ' and feature=='closedLead' and name in ('Tide','avatar') and q['bound']<=0:
+   # A shared tangent gives no positive horizontal separation proof.
+   assert name=='Tide' or rows[i-1]['t']['mounted']
+   assert 85<=rows[i-1]['t']['train'][0]<=110 and rows[i-1]['link']['crossbar']
   else:assert q['bound']>0
   count+=1
  for name,table in g['groups'].items():
@@ -38,5 +39,12 @@ def derived(d):
    for k,v in results.items():
     if name=='transfer':assert 4138<=v['n']<=7086
     verify(v,measure,.011 if feature in ('rails','closedLead')else 0,'XZ' if feature=='rails'else k)
- print('Matched chart, report and',count,'distance witnesses')
+ for key,ev in g['activeLine']['parts'].items():
+  r=rows[ev['n']-1];b=body(r)
+  assert b==ev['body'] and r['t']['train'][0]==ev['s'] and ev['worstM']<.015
+  near(math.dist([b[0],b[1]-.63,b[2]],ev['reference']),ev['worstM'])
+  assert ev['count']==ev['last']-ev['first']+1
+  for row in rows[ev['first']-1:ev['last']]:
+   assert 85<=row['t']['train'][0]<=110 and row['t']['mounted']==(key=='loaded') and row['link']['crossbar']
+ print('Matched chart, report and',count,'distance witnesses, active line:',list(g['activeLine']['parts']))
 if __name__=='__main__':derived(here)

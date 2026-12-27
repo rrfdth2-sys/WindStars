@@ -65,7 +65,7 @@ def export(src,out,take=None):
    for k in 'solves n p keys capsule busy ground air active'.split():a.pop(k)
    x['t']=a;x['x']=b;x['post']=extra.get(count)
    value=enc(x);compressed.update(value);rows.append(value)
-   if len(rows)==360 or count in breakpoints:pack(begin,rows);rows=[];begin=count+1
+   if count%360==0 or count in breakpoints:pack(begin,rows);rows=[];begin=count+1
  if rows:pack(begin,rows)
  assert count and (count==N or done and m.get('error'))
  typ='prefix'
