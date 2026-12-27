@@ -21,5 +21,8 @@ def unpack(p):
 if __name__=='__main__':
  local=Path(sys.argv[1])
  pack(local/'survey/survey.json','survey.raw')
- if (local/'pair').is_dir():
-  for side in 'AB':pack(local/'pair'/(side+'.jsonl'),side+'.raw')
+ pack(local/'pair/A.jsonl','partial-A.raw')
+ if (local/'paired').is_dir():
+  for side in 'AB':
+   f=local/'paired'/(side+'.jsonl')
+   if f.exists():pack(f,side+'.raw')

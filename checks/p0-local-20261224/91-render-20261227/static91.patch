@@ -1,0 +1,194 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -34,0 +35,1 @@
++import {installStatic91} from "./world/p0-static91";
+@@ -1508,0 +1510,1 @@
++  if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC91==="1")installStatic91(renderer,scene,camera);
+diff --git a/src/cartography/miner-lanterns.ts b/src/cartography/miner-lanterns.ts
+--- a/src/cartography/miner-lanterns.ts
++++ b/src/cartography/miner-lanterns.ts
+@@ -1,0 +2,1 @@
++import {markStatic91} from "../world/p0-static91";
+@@ -37,0 +39,1 @@
++    const visualOwner={};
+@@ -71,0 +74,1 @@
++     if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC91==="1")markStatic91(root,visualOwner);
+diff --git a/src/world/p0-static91.ts b/src/world/p0-static91.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-static91.ts
+@@ -0,0 +1,173 @@
++// P0-91, Three r180. Only fixed decorations registered by the original lamp builder.
++// The 28 m rows retain their own frusta. An 84 m bucket only limits sharing.
++import * as T from "three";
++
++type Mesh=T.InstancedMesh<T.BufferGeometry,T.MeshLambertMaterial|T.MeshBasicMaterial>;
++type Part={mesh:Mesh;valid:()=>boolean;z:number;slot:number};
++type Row={root:T.Group;cell:number[];pieces:Part[];metal:Part[]};
++const owners=/* @__PURE__ */ new WeakMap<T.Group,object>();
++export function markStatic91(root:T.Group,owner:object){owners.set(root,owner)}
++
++function streams(scene:T.Scene,rows:Row[],slot:number,capacity:number,pass:number){
++  const a=rows[0].pieces[slot].mesh;
++  const mesh=new T.InstancedMesh(a.geometry,a.material,capacity);
++  mesh.name="p0-91/"+pass+"/"+slot;mesh.visible=false;mesh.frustumCulled=false;
++  // The centre is the sort anchor, not a culling shortcut. Include every source sphere.
++  mesh.boundingSphere=a.boundingSphere!.clone();
++  if(a.instanceColor)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
++  for(const buf of [mesh.instanceMatrix,mesh.instanceColor])if(buf){
++    buf.setUsage(T.DynamicDrawUsage);buf.onUpload(()=>buf.clearUpdateRanges());
++  }
++  scene.add(mesh);
++  const prior:Row[]=[];
++  function submit(list:Row[],masked:Mesh[]){
++    const anchor=list[0].pieces[slot].mesh.boundingSphere!;
++    const sphere=mesh.boundingSphere!;
++    sphere.center.copy(anchor.center);sphere.radius=anchor.radius;
++    let count=0,dirty=-1;
++    for(let i=0;i<list.length;i++){
++      const row=list[i],src=row.pieces[slot].mesh,b=src.boundingSphere!;
++      sphere.radius=Math.max(sphere.radius,sphere.center.distanceTo(b.center)+b.radius);
++      if(row!==prior[i]&&dirty<0)dirty=count;
++      if(dirty>=0){
++        mesh.instanceMatrix.array.set(src.instanceMatrix.array,count*16);
++        if(mesh.instanceColor)mesh.instanceColor.array.set(src.instanceColor!.array,count*3);
++      }
++      prior[i]=row;count+=src.count;
++    }
++    prior.length=list.length;
++    if(dirty>=0)for(const buf of [mesh.instanceMatrix,mesh.instanceColor])if(buf){
++      buf.addUpdateRange(dirty*buf.itemSize,(count-dirty)*buf.itemSize);buf.needsUpdate=true;
++    }
++    mesh.count=count;mesh.visible=true;
++    for(const row of list){const o=row.pieces[slot].mesh;masked.push(o);o.visible=false}
++  }
++  return {mesh,submit};
++}
++
++function block(scene:T.Scene,rows:Row[],pass:number){
++  const make=(slot:number,n:number)=>streams(scene,rows,slot,
++    rows.map(r=>r.pieces[slot].mesh.count).sort((a,b)=>b-a).slice(0,n).reduce((a,b)=>a+b,0),pass);
++  const lenses=make(2,rows.length);
++  // At most six distinct permutations. Bucket i can have at most floor(N/(i+1)) rows.
++  const cases=Array.from({length:Math.min(6,Math.floor(rows.length/2))},(_,i)=>
++    [0,1,3].map(slot=>make(slot,Math.floor(rows.length/(i+1)))));
++  const pools=[lenses,...cases.flat()];
++  const groups:Row[][]=Array.from({length:16},()=>[]),glass:Row[]=[],used:Row[][]=[];
++  const vector=new T.Vector4();
++  function select(f:T.Frustum,p:T.Matrix4,masked:Mesh[]){
++    glass.length=used.length=0;
++    for(const g of groups)g.length=0;
++    for(const row of rows){
++      if(!row.root.visible)continue;
++      const test=(v:Part)=>{
++        const obj=v.mesh;
++        if(!obj.visible||!f.intersectsObject(obj))return false;
++        const center=obj.boundingSphere!.center;
++        v.z=vector.set(center.x,center.y,center.z,1).applyMatrix4(obj.matrixWorld).applyMatrix4(p).z;
++        return true;
++      };
++      if(test(row.pieces[2]))glass.push(row);
++      // A partially selected cage stays entirely on the original path.
++      if(!row.metal.every(test))continue;
++      row.metal.sort((a,b)=>a.z-b.z||a.mesh.id-b.mesh.id);
++      const key=4*row.metal[0].slot+row.metal[1].slot;
++      const bin=groups[key];if(!bin.length)used.push(bin);bin.push(row);
++    }
++    if(glass.length>=2){
++      glass.sort((a,b)=>a.pieces[2].z-b.pieces[2].z||a.pieces[2].mesh.id-b.pieces[2].mesh.id);
++      lenses.submit(glass,masked);
++    }
++    used.sort((a,b)=>b.length-a.length);
++    for(let i=0;i<used.length&&used[i].length>=2;i++){
++      const list=used[i];
++      list.sort((a,b)=>a.metal[0].z-b.metal[0].z||a.root.id-b.root.id);
++      for(const lane of cases[i])lane.submit(list,masked);
++    }
++  }
++  return {pools,select};
++}
++
++export function installStatic91(r:T.WebGLRenderer,scene:T.Scene,main:T.PerspectiveCamera){
++  if(T.REVISION!=="180"||r.getRenderTarget())return;
++  const byOwner=new Map<object,Row[]>(),unit=new T.Matrix4();
++  for(const root of scene.children){
++    if(!(root instanceof T.Group))continue;
++    const owner=owners.get(root);if(!owner)continue;
++    if(!/^mine-lanterns\/(-?\d+\/){2}-?\d+$/.test(root.name)||root.children.length!==4)return;
++    const cell=root.name.split("/").slice(1).map(Number),pieces:Part[]=[];
++    for(const [slot,o] of root.children.entries()){
++      if(!(o instanceof T.InstancedMesh))return;
++      const mesh=o as Mesh,g=mesh.geometry,m=mesh.material,im=mesh.instanceMatrix,ic=mesh.instanceColor;
++      const n=mesh.count,iv=im.version,cv=ic?.version,arr=im.array,colors=ic?.array;
++      if(slot===2?!(m instanceof T.MeshBasicMaterial):!(m instanceof T.MeshLambertMaterial))return;
++      if(!mesh.boundingSphere||n<=0||arr.length!==16*n||!(arr instanceof Float32Array)||
++         !!ic!==(slot===2)||(ic&&(!(colors instanceof Float32Array)||colors.length!==3*n))||
++         g.type!==(slot===0?"BoxGeometry":"CylinderGeometry"))return;
++      const valid=()=>mesh.parent===root&&root.children[slot]===mesh&&!mesh.children.length&&
++        mesh.matrixWorld.equals(unit)&&mesh.layers.mask===1&&mesh.frustumCulled&&!mesh.renderOrder&&
++        !mesh.userData.dynamic&&!mesh.castShadow&&!mesh.receiveShadow&&!mesh.morphTexture&&!!mesh.boundingSphere&&
++        mesh.geometry===g&&mesh.material===m&&mesh.count===n&&mesh.instanceMatrix===im&&im.version===iv&&im.array===arr&&
++        mesh.instanceColor===ic&&ic?.version===cv&&ic?.array===colors&&
++        mesh.onBeforeRender===T.Mesh.prototype.onBeforeRender&&mesh.onAfterRender===T.Mesh.prototype.onAfterRender&&
++        m.visible&&!m.transparent&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.colorWrite&&!m.map&&!m.alphaMap&&
++        m.side===T.FrontSide&&m.depthFunc===T.LessEqualDepth&&!m.wireframe&&!m.polygonOffset&&!m.alphaTest&&
++        !m.alphaHash&&!m.stencilWrite&&m.blending===T.NormalBlending&&m.onBeforeRender===T.Material.prototype.onBeforeRender;
++      pieces.push({mesh,slot,valid,z:0});
++    }
++    const a=byOwner.get(owner)??[];byOwner.set(owner,a);
++    a.push({root,cell,pieces,metal:[pieces[0],pieces[1],pieces[3]]});
++  }
++  const all:Row[]=[],groups:Row[][]=[],blocks:ReturnType<typeof block>[][]=[];
++  for(const rows of byOwner.values()){
++    const origin=[0,1,2].map(i=>Math.min(...rows.map(row=>row.cell[i])));
++    const bins=new Map<string,Row[]>();
++    for(const row of rows){
++      const key=row.cell.map((v,i)=>Math.floor((v-origin[i])/3)).join("/");
++      const a=bins.get(key)??[];a.push(row);bins.set(key,a);
++    }
++    for(const group of bins.values()){
++      if(group.length<2)continue;
++      if(group.some(row=>row.pieces.some(({mesh},i)=>{
++        const ref=group[0].pieces[i].mesh;
++        return mesh.geometry!==ref.geometry||mesh.material!==ref.material;
++      })))return;
++      all.push(...group);groups.push(group);
++    }
++  }
++  if(!all.length)return;
++  // Only after validating every owner may we allocate scene objects.
++  for(const group of groups)blocks.push([block(scene,group,0),block(scene,group,1)]);
++  const pools=blocks.flatMap(b=>b.flatMap(t=>t.pools.map(x=>x.mesh)));
++  const f=new T.Frustum(),p=new T.Matrix4(),masked:Mesh[]=[];
++  const render=r.render;
++  let busy=false;
++  function run(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
++    const target=r.getRenderTarget(),screen=c===main&&!target;
++    if(busy||s!==scene||!r.sortObjects||r.xr.enabled||scene.overrideMaterial||r.shadowMap.type===T.VSMShadowMap||
++       !(c instanceof T.PerspectiveCamera)||c.parent||"isArrayCamera" in c||c.reversedDepth||!c.layers.isEnabled(0)||
++       (!screen&&(!target||c===main||r.shadowMap.autoUpdate||c.layers.mask!==1)))return render.call(this,s,c);
++    const before=scene.onBeforeRender;busy=true;
++    scene.onBeforeRender=function(...args){
++      before.apply(this,args);
++      if(!scene.matrixWorld.equals(unit)||!all.every(({root,pieces})=>
++        root.parent===scene&&!root.userData.dynamic&&root.children.length===4&&!root.renderOrder&&root.layers.mask===1&&
++        root.matrixWorld.equals(unit)&&pieces.every(v=>v.valid()))||
++        pools.some(o=>o.visible||o.parent!==scene||!o.matrixWorld.equals(unit)||o.layers.mask!==1||o.renderOrder||o.castShadow||o.receiveShadow))return;
++      f.setFromProjectionMatrix(p.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
++      for(const pair of blocks)pair[screen?0:1].select(f,p,masked);
++    };
++    try{return render.call(this,s,c)}
++    finally{
++      scene.onBeforeRender=before;
++      for(const o of masked)o.visible=true;masked.length=0;
++      for(const o of pools)o.visible=false;
++      busy=false;
++    }
++  }
++  r.render=run;
++  return ()=>{
++    if(r.render===run)r.render=render;
++    for(const o of pools){o.removeFromParent();o.dispose()}
++  };
++}
