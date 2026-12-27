@@ -52,3 +52,22 @@ python3 -B audit_web.py "$ROOT/wide" "$G" "$C53" "$ROOT/summary"
 
 浏览器序号、触摸时间、滑行距离、内部渲染分辨率与自动回站时长会受负载影响。测试以实际读数和约束判定。原始记录复算应导出相同摘要。实跑新会话不能提前指定摘要，也不与前次的帧耗混算。
 
+
+## 银岭原生对照
+
+使用原 96 的 B1 驱动目录 `B1` 及全部 112 个步骤文件，上游 `F/seed.json` 对应的固定站外合成档 `SEED` 与 [原核验器](../unified-69-native-20261227/extract.mjs) 的绝对路径 `EXTRACT`。已实际核对该核验器在 96 提交中的 Git 对象为 `f515e476c373f37b8e8b40c2163bcca4c79bce54`。运行时不用任何浏览器窗口。
+
+```sh
+chrt --idle 0 ionice -c 3 nice -n 19 python3 -B native.py run "$B1" "$R" "$M52" "$SEED" "$ROOT/native"
+python3 -B native.py verify "$B1" "$R" "$ROOT/native" "$EXTRACT" > "$ROOT/summary/native.json"
+python3 -B recheck_native.py
+```
+
+最后一行使用本目录的脱敏摘要与同一分支上游的 `../unified-69-8385-20261227/comparison.json`，也可把原比较文件的绝对路径作为参数传入。复测只更换源码和 Web 清单身份、来源记录、调速开关及其许可值。原生驱动的场景装配、路线、交互、输入采样、固定步和物理求解逻辑均保持原样。先核验源树和完整候选 Web 清单，再由 Node 和 Vite SSR 使用源码与资源。没有执行浏览器中的生产脚本。
+
+[运行后的交叉核验](postflight.py)对**本次已封存的三轮原始资料**逐项复算。另一次新运行会产生独立的计时和帧序号。使用下面的命令时，`ROOT` 指本次原资料目录，含 merge、drivers、narrow、wide、native。对比过的摘要已在当前核验目录中。
+
+```sh
+python3 -B postflight.py "$SRC96" "$ZIP96" "$M52" "$M53" "$C53" "$B1" "$EXTRACT" "$ROOT" > "$ROOT/recomputed.json"
+cmp postflight.json "$ROOT/recomputed.json"
+```
