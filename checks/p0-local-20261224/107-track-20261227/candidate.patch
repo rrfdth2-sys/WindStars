@@ -1,0 +1,71 @@
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -34,6 +34,15 @@
+  const norm=(p:RailVec)=>new V(...p).normalize();
+  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
++ function paintBox(id:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec,localVisual?:T.Group){
++   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   return mesh;
++ }
++ function trackSolid(id:string,tag:string,p:T.Vector3,q:T.Quaternion,size:RailVec){
++   const coll=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
++     .setTranslation(...p.toArray()).setRotation(q));
++   physical.set(coll.handle,{id,group:tag});
++ }
+  function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
+-   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   const mesh=paintBox(id,color,p,q,size,localVisual);
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+    if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
+@@ -123,12 +132,35 @@
+  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:r.id,gaugeM:1.06,maxGrade:.16,
+     switchM:0,homeM:0,routes:{main:base,siding:base}};
+- // These meshes have no later visual or kinematic owner: the fixed
+- // track callback only registers its native collider and opaque box mesh.
+- // Keep native placement byte-for-byte; spatial instance batches are a
+- // private visual-only experiment with a strict original-mesh fallback.
++ // Only plain, level fixed track outside the existing five metre point slots.
++ // Keep the closed receiver lead, supports, bends, grades and mechanisms intact.
++ const strips=new Set<string>();
++ if(import.meta.env.VITE_WS_PRIVATE_P0_TRACK_107==="1"&&easeEntry&&
++    site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"){
++   for(const lane of outer)for(const e of lane.edges){
++     if(!["platform","surface","passenger-store","mine-store"].some(k=>e.id.startsWith(r.id+"."+k+"."))||
++        !(e.lengthM>=5&&e.lengthM<=8.01&&e.radius===null&&e.grade<1e-6&&e.bankDeg===0)||strips.has(e.id))continue;
++     const f=railFrame(e.at(0)),end=new V(...e.at(e.lengthM).position);
++     if(!(f.p.clone().addScaledVector(f.f,e.lengthM).distanceTo(end)<.001))continue;
++     const center=f.p.clone().lerp(end,.5);
++     const band=(tag:"steel"|"bed",z:number,bottom:number,top:number,width:number)=>{
++       const p=center.clone().addScaledVector(f.right,z).addScaledVector(f.u,(bottom+top)/2);
++       trackSolid(e.id,tag,p,f.q,[e.lengthM+.006,top-bottom,width]);
++     };
++     // Same running height, gauge, seam overlap and stepped shoulders. The
++     // continuous sleeper surface bridges the gaps between visible timbers.
++     for(const side of [-1,1])band("steel",side*line.gaugeM/2,.100,railHeadTopM,.077);
++     band("bed",0,-.005,.106,1.72);
++     band("bed",0,-.315,-.005,1.83);
++     band("bed",0,-.370,-.190,2.10);
++     strips.add(e.id);
++   }
++ }
++ // The original visual generator and spatial batches still receive every part.
+  const staticTrack=import.meta.env.VITE_WS_PRIVATE_YARD_TRACK_REGIONS==="1"&&externalTerrain&&closedOriginalShaftReceiverTrial?[] as T.Mesh[]:null;
+  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
+-    const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
+-    staticTrack?.push(placed.mesh);
++    const mesh=strips.has(p.id)&&p.kind!=="support"
++      ?paintBox(p.id,p.color,p.position,p.rotation,p.size)
++      :place(p.id,p.kind,p.color,p.position,p.rotation,p.size).mesh;
++    staticTrack?.push(mesh);
+  },group);
+  if(staticTrack){
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_TRACK_107": "1"
+   },
+   "files": {
