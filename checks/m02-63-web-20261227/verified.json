@@ -1,23 +1,25 @@
 [
   {
     "lane": "positive",
-    "status": "PREFIX",
-    "frames": 900,
+    "status": "CAPTURED",
+    "frames": 1807,
     "firstFrame": 6,
-    "lastFrame": 905,
+    "lastFrame": 1812,
     "observedSteps": [
       48,
-      5442
+      10884
     ],
-    "fixed": 5400,
-    "solves": 5400,
-    "intervalSteps": 5394,
+    "fixed": 10842,
+    "solves": 10842,
+    "intervalSteps": 10836,
     "clicks": {
-      "call": 150
+      "call": 150,
+      "board": 10530,
+      "exit": 10704
     },
     "requested": 156,
     "firstMotion": 162,
-    "lastCalling": 5442,
+    "lastCalling": 10416,
     "body": 803158892473,
     "turnout": [
       306,
@@ -31,15 +33,15 @@
       67
     ],
     "peakTrackMps": 1.15,
-    "travelM": 35.56008927683972,
+    "travelM": 129.30034580084362,
     "endStock": [
       "m02.ridge-tide",
-      37.36008927683961,
-      1.1454533333333332,
+      131.10034580084422,
+      0,
       0
     ],
     "maxBodyPerFrameM": 0.12000083923339844,
-    "maxModelOffsetErrorM": 4.5959188413879914e-06,
+    "maxModelOffsetErrorM": 6.978948989821987e-06,
     "maxStationOffsetDuringGrantM": 0.08721490105868607,
     "onFootAirFrames": 0,
     "protected": 106,
@@ -52,9 +54,45 @@
     ],
     "fullIndexes": [
       4,
-      15727
+      31100
     ],
-    "images": 6,
+    "images": 11,
+    "emptyTripFrames": 1711,
+    "calledBySection": {
+      "signal": {
+        "start": 156,
+        "end": 300,
+        "frames": 25,
+        "distanceAtLastSampleM": 0.7494354780992176
+      },
+      "points": {
+        "start": 306,
+        "end": 348,
+        "frames": 8,
+        "distanceAtLastSampleM": 0.7500000000000018
+      },
+      "lower": {
+        "start": 354,
+        "end": 2214,
+        "frames": 311,
+        "distanceAtLastSampleM": 34.28202841987027
+      },
+      "lift": {
+        "start": 2220,
+        "end": 5340,
+        "frames": 521,
+        "distanceAtLastSampleM": 34.283307585811094
+      },
+      "upper": {
+        "start": 5346,
+        "end": 10416,
+        "frames": 846,
+        "distanceAtLastSampleM": 129.2913343698803
+      }
+    },
+    "counterHorizontalSteps": 7080,
+    "peakRecordedTrackStepM": 0.01916667,
+    "peakStepMPrecision": 1e-08,
     "deck": 2220,
     "clamped": 2232,
     "closed": 2250,
@@ -73,7 +111,68 @@
     "highGate": 5334,
     "released": 5346,
     "railRestored": 5346,
-    "rawSHA256": "5ba24b246772f4d1829176d6253fd9d7055a1eecc9490aa3627c017e0ff1c5ed",
+    "deckHeightErrorM": 2.353461361792597e-06,
+    "observedLiftFramesWithBoltsClear": 503,
+    "trackChecksAtEnd": {
+      "ports": [
+        true,
+        true
+      ],
+      "portRays": 136144,
+      "headRays": 55942,
+      "maxEndGap": 0.01450562165463935,
+      "fixed": {
+        "samples": 4024,
+        "witnesses": 503,
+        "forward": 500,
+        "reverse": 0,
+        "maxHeadM": 0.0003044953346252599,
+        "maxBedM": 0.00016172051429749063
+      }
+    },
+    "lastFixedSeamFirstBeyond": 10152,
+    "firstBoarding": 10536,
+    "firstExit": 10710,
+    "initialLiftSeatSnapshot": 10566,
+    "finalUI": "松岭南站 · 矿车已停稳",
+    "finalPhase": "walk",
+    "finalCapsule": true,
+    "finalGrounded": true,
+    "finalBusy": false,
+    "framesInMotion": [
+      162,
+      10416,
+      1180
+    ],
+    "frameIntervalSec": 1128.691,
+    "arrival": 10422,
+    "seated": 10566,
+    "walk": 10740,
+    "restSteps": 144,
+    "staleFinalLiftRider": true,
+    "finalMounted": false,
+    "finalFoot": [
+      -94.55596160888672,
+      29.06889976501465,
+      -194.12353515625
+    ],
+    "finalPosition": [
+      -96.0946273803711,
+      29.186800003051758,
+      -192.814697265625
+    ],
+    "dismount": {
+      "id": "m02.silver-ridge.a",
+      "xyz": [
+        -94.55598900613522,
+        29.11480155568123,
+        -194.12351106938866
+      ],
+      "capsuleEnabled": true,
+      "stanceM": 0.058
+    },
+    "endBoard": true,
+    "rawSHA256": "ee2aa20da418e7ee097fe7a2791146b346f99c864c87fce3ac16932345241d86",
     "rejectedEvidenceChanges": [
       "step gap",
       "dropped solve",
@@ -106,7 +205,9 @@
       "grant withdrawn",
       "custody lost",
       "wrong deck height",
-      "door not closed"
+      "door not closed",
+      "final capsule inactive",
+      "false seat at return"
     ]
   }
 ]

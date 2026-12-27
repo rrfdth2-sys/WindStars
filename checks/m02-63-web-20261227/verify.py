@@ -118,6 +118,12 @@ def check_frame(q,p,ref,lane):
         assert q['frame']==p['frame']+1 and q['n']==p['n']+q['fixed']
         assert q['observed']>p['observed'] and q['wall']>=p['wall']
     assert q['owner']==ROUTE
+    motionCount,peak=q['railMotion'].split(',')
+    assert 0<=float(peak)<=1.15/60+.000000005
+    if p:
+        count0,peak0=p['railMotion'].split(',')
+        assert 0<=int(motionCount)-int(count0)<=q['fixed'] and float(peak)>=float(peak0)
+        assert q['fullIndexes']>=p['fullIndexes']
     assert c['id']==ID and c['body']==ref['tide']['body'] and c['live'] and c['direction']==1
     assert q['motion'][1:4]==[c['travel'],c['arm'],c['reason']] and q['motion'][4]==0
     assert c['reason']!='QUERY_FAULT'
@@ -225,6 +231,16 @@ def check(rows,r):
         assert move and occupied and move[1]<lock<occupied[0]
         assert distinct(q['tide']['block']for q in called)==['signal','points','lower','lift','upper'][:len(distinct(q['tide']['block']for q in called))]
         assert all(q['foot'] and q['capsule'] and q['phase']=='walk' and not q['busy'] for q in called)
+        out['emptyTripFrames']=len(called)
+        out['calledBySection']={}
+        for phase,batch in groupby(called,lambda q:q['tide']['block']):
+            samples=list(batch)
+            out['calledBySection'][phase]={'start':samples[0]['n'],'end':samples[-1]['n'],'frames':len(samples),
+                'distanceAtLastSampleM':samples[-1]['tide']['travel']}
+        assert all(not q['mounted'] and not q['lift']['rider'] and not q['exit'] for q in called)
+        out['counterHorizontalSteps']=int(end['railMotion'].split(',')[0])
+        out['peakRecordedTrackStepM']=float(end['railMotion'].split(',')[1])
+        out['peakStepMPrecision']=1e-8
         deck=[q for q in rows if q['tide']['block']=='lift']
         if deck:
             mark=lambda pred:first(deck,lambda q:pred(q['lift']))
@@ -234,6 +250,8 @@ def check(rows,r):
                 movingWithPin=end['lift']['movingWithPin'],highPinned=mark(lambda l:l['pins']==UP),
                 highGate=mark(lambda l:l['gate']==UP),released=first(rows,lambda q:q['lift'] and q['lift']['gate']==UP and q['lift'].get('free')),
                 railRestored=first(rows,lambda q:q['tide']['block']=='upper'))
+            out['deckHeightErrorM']=max(abs(pos(q)[1]+25.306-q['lift']['y'])for q in deck)
+            out['observedLiftFramesWithBoltsClear']=sum(q['lift']['dy']>1e-9 and q['lift']['boltsClear'] for q in deck)
             if rise: assert out['deck']<=out['clamped']<=out['closed']<=out['boltsClear']<=rise[0]
             if out['railRestored']:
                 assert rise[1]<out['highPinned']<=out['highGate']<=out['released']<=out['railRestored']
@@ -241,6 +259,21 @@ def check(rows,r):
                 assert out['nonzeroLiftSteps']==3019
         if r['status']=='CAPTURED':
             assert out['railRestored'] and out['movingWithPin']==0
+            assert end['proof']['fixed']['forward']>0 and not end['proof']['fixed']['reverse']
+            assert end['proof']['fixed']['maxHeadM']<.001 and end['proof']['fixed']['maxBedM']<.001
+            out['trackChecksAtEnd']=end['proof']
+            out['lastFixedSeamFirstBeyond']=first(rows,lambda q:q['stock'][1]>=127.500345801)
+            out['firstBoarding']=first(rows,lambda q:q['phase']=='board')
+            out['firstExit']=first(rows,lambda q:q['phase']=='exit')
+            out['initialLiftSeatSnapshot']=first(rows,lambda q:q['lift'] and q['lift']['rider'])
+            out['finalUI']=end['text']
+            out['finalPhase']=end['phase']
+            out['finalCapsule']=end['capsule']
+            out['finalGrounded']=end['foot']
+            out['finalBusy']=end['busy']
+            out['framesInMotion']=span(rows,lambda q:q['stock'][2]>0)
+            out['frameIntervalSec']=(end['wall']-a['wall'])/1000
+            assert out['lastFixedSeamFirstBeyond'] and out['initialLiftSeatSnapshot']
             arrival=first(rows,lambda q:q['canBoard'])
             seated=first(rows,lambda q:q['mounted'])
             walk=first(rows,lambda q:q['n']>clicks['exit'] and q['phase']=='walk' and not q['busy'] and q['foot'] and q['capsule'] and q['canBoard'])
@@ -282,7 +315,7 @@ def reject_modified(rows,r):
     try: inputs(rows,old)
     except AssertionError: cases.append('untrusted pointer')
     else: raise AssertionError('untrusted input accepted')
-    if r['lane']=='positive':
+    if r['lane'] in ('positive','estop'):
         moving=next(i for i,q in enumerate(rows) if q['switch']['real']['moving'])
         edit('points occupied',moving,['switch','real','occupied'],True)
         edit('points authorized',moving,['switch','authorized'],True)
@@ -296,7 +329,7 @@ def reject_modified(rows,r):
                 ('grant withdrawn',['emptyGrant'],False),('custody lost',['custody'],'rail'),
                 ('wrong deck height',['y'],0),('door not closed',['closed',1],False)]:
                 edit(label,rising,['lift']+path,x)
-        if r['status']=='CAPTURED':
+        if r['lane']=='positive' and r['status']=='CAPTURED':
             edit('final capsule inactive',-1,['capsule'],False)
             edit('false seat at return',-1,['mounted'],True)
     return cases
