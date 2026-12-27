@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "scope": "Only the atrium private V2 handoff. Touch input in production Web, offline. Full trip tested separately by the native runner.",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "browser": "158.0.8127.0",
+  "playwright": "1.66.0",
+  "scriptSHA256": "d67560b2667a9858e081bae10fdcce7c33ef0a665e5245518e618336182e1be7",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "tour": {
+    "files": 96,
+    "bytes": 28081714,
+    "sha256": "c58983ba0915b9d0fb7466f7a99fb2696b29d108af28a0929f9e4a95d5ca5263"
+  },
+  "defaultOff": {
+    "files": 95,
+    "bytes": 27962788,
+    "sha256": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"
+  },
+  "sites": [
+    {
+      "id": "mica",
+      "name": "折光大矿厅",
+      "badge": "↩",
+      "layer": "L-1",
+      "region": "windstars.base.network.prism-atrium",
+      "tile": "mica-brow",
+      "shots": [
+        {
+          "name": "mica-approach",
+          "sha256": "cc41363195f4b83496cb65ef68cc46ee35b498d5c56701a3da71ba1efd1d4b07",
+          "bytes": 806166
+        },
+        {
+          "name": "mica-zero",
+          "sha256": "fb4e0462415d742e8221cc3dca3e13d330a1b5fdb9c196a1dc6c67370b18198a",
+          "bytes": 342748
+        },
+        {
+          "name": "mica-look",
+          "sha256": "d3d733fa882df87dbeedd40b7ed8771062691dbc0325780fbacbe8e4f8d1b702",
+          "bytes": 816248
+        },
+        {
+          "name": "mica-seen",
+          "sha256": "d49a2ddc0ba40999ade2af742d45878c22d947beaa9762a314ba80ee3141a96c",
+          "bytes": 334314
+        },
+        {
+          "name": "mica-exit",
+          "sha256": "9773c873e3f00c172b57aeccee2b8c41a5254a95cbe887dcca44dbb6f0c00de2",
+          "bytes": 333362
+        }
+      ],
+      "stick": {
+        "start": [
+          -104.906982421875,
+          -9.687899932861328,
+          -91.98117065429688
+        ],
+        "arrived": [
+          -109.71843719482422,
+          -9.687900886535644,
+          -93.39338684082031
+        ],
+        "movedM": 5.014424,
+        "samples": 14,
+        "grounded": true,
+        "endOffsetM": 0.331848,
+        "facingAwayHint": "← 转身看向折光大矿厅"
+      },
+      "maps": [
+        {
+          "title": "六境游记 · 已访 0/6",
+          "stamps": "只列附近入口。按箭头步行，转身观察。游记不写入存档。",
+          "buttons": [
+            "03",
+            "↩"
+          ]
+        },
+        {
+          "title": "六境游记 · 已访 0/6 · 矿道 · 返回风语草原",
+          "stamps": "只列附近入口。按箭头步行，转身观察。游记不写入存档。",
+          "buttons": [
+            "×",
+            "03"
+          ]
+        },
+        {
+          "title": "六境游记 · 已访 1/6 · 矿道 · 返回风语草原",
+          "stamps": "折光大矿厅",
+          "buttons": [
+            "×",
+            "03"
+          ]
+        },
+        {
+          "title": "六境游记 · 已访 1/6",
+          "stamps": "折光大矿厅",
+          "buttons": [
+            "03",
+            "↩"
+          ]
+        }
+      ],
+      "cleared": true,
+      "off": {
+        "image": {
+          "name": "mica-off",
+          "sha256": "d884c7801ff73a9cd7612a8f25ed3672df5d72775596f59c40684c50fa6c0989",
+          "bytes": 1487421
+        },
+        "boot": {
+          "loaded": 84,
+          "restoreErrorM": 0.000001,
+          "retained": 52211,
+          "buffers": true,
+          "endBuffers": 2,
+          "routable": false,
+          "debug": false,
+          "faults": 0,
+          "foreignKeys": 0,
+          "parkingOnly": true
+        },
+        "p": [
+          -109.71843719482422,
+          -9.687900886535644,
+          -93.39338684082031
+        ],
+        "yaw": -0.31209655761718746,
+        "pitch": 0.115,
+        "time": "09:06",
+        "quality": 2,
+        "size": [
+          1280,
+          720
+        ],
+        "weather": 0,
+        "adaptive": false,
+        "flow": false,
+        "calls": 1126,
+        "triangles": 2659402,
+        "mainDraws": 1125,
+        "mainTriangles": 2659400,
+        "localDraws": 0,
+        "localTriangles": 0,
+        "owners": [],
+        "colliders": 66258,
+        "bodies": 1414,
+        "timing": {
+          "n": 4,
+          "p50": 2649.9,
+          "p95": 3233.2
+        }
+      },
+      "on": {
+        "image": {
+          "name": "mica-on",
+          "sha256": "cca30bbd2dd66781d908bd1b0c245589e19e20c8fe5fe1569e99b1d3c6603be3",
+          "bytes": 1473962
+        },
+        "boot": {
+          "loaded": 85,
+          "restoreErrorM": 0.000003,
+          "retained": 52211,
+          "buffers": true,
+          "endBuffers": 2,
+          "routable": false,
+          "debug": false,
+          "faults": 0,
+          "foreignKeys": 1,
+          "parkingOnly": false
+        },
+        "p": [
+          -109.71843719482422,
+          -9.68790184020996,
+          -93.39338684082031
+        ],
+        "yaw": -0.31209655761718746,
+        "pitch": 0.115,
+        "time": "09:06",
+        "quality": 2,
+        "size": [
+          1280,
+          720
+        ],
+        "weather": 0,
+        "adaptive": false,
+        "flow": false,
+        "calls": 1126,
+        "triangles": 2662468,
+        "mainDraws": 1125,
+        "mainTriangles": 2662466,
+        "localDraws": 3,
+        "localTriangles": 3072,
+        "owners": [
+          {
+            "name": "windstars/m04b/dry-wall/m04b/mica-brow/near",
+            "draws": 3,
+            "triangles": 3072,
+            "uniqueObjects": 3
+          }
+        ],
+        "colliders": 66258,
+        "bodies": 1414,
+        "timing": {
+          "n": 4,
+          "p50": 2216.6,
+          "p95": 2383.2
+        }
+      },
+      "footGapM": 0.000001,
+      "yawGapRad": 0,
+      "pitchGapRad": 0,
+      "frameDelta": {
+        "calls": 0,
+        "triangles": 3066,
+        "colliders": 0,
+        "bodies": 0
+      }
+    }
+  ],
+  "limits": [
+    "Petal browser HOLD, native PASS",
+    "Non-parking preference key outside the V2 prefix counted, exact key not captured. The runner rejects production save and backup keys.",
+    "Shared SwiftShader intervals, not device FPS",
+    "Android NOT RUN",
+    "full unified acceptance NOT RUN"
+  ]
+}

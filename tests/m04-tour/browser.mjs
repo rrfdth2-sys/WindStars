@@ -522,7 +522,160 @@ async function profile(name,level=2){
   record("save",{name,p:snapshot.p,actualYaw:at.yaw,pitch,discrepancy:at.yaw-yaw,settings:level})
   yaw=at.yaw
 }
-const ops={profile,capture,focus:focusTarget,verify:verifyVisit,zoom,train:trainStage,drive,rideWait,preflight,open,quit,configure,menu,choose,close:closeMenu,layer:layerSwitch,shot,state,drag,look,aim,move,save,census,intervals,perf:performanceRun,rail,controls,frames,
+// Real touch events through the browser's input channel. The game still owns
+// the camera, stick shaping, speed, floor contacts, save and journal.
+async function finger(x,y,moves,whilePressed){
+  assert(tablet,"M04_TOUCH=1 required")
+  const client=await context.newCDPSession(page)
+  const send=(type,a,b)=>client.send("Input.dispatchTouchEvent",{type,touchPoints:type==="touchEnd"?[]:[{id:1,x:a,y:b,radiusX:4,radiusY:4,force:.9}]})
+  try{
+    await send("touchStart",x,y)
+    try{
+      for(const [xx,yy] of moves)await send("touchMove",xx,yy)
+      if(whilePressed)return await whilePressed()
+    }finally{await send("touchEnd")}
+  }finally{await client.detach()}
+}
+async function turnTouch(angle,tilt=.115,n=2){
+  await closed()
+  const dx=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))/.005,dy=(tilt-pitch)/.004
+  const parts=Math.ceil(Math.max(Math.abs(dx)/440,Math.abs(dy)/280))||1
+  const [x,y]=[viewport.width/2,viewport.height/2]
+  assert(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id==="world",[x,y]))
+  if(Math.hypot(dx,dy)>.001)for(let k=0;k<parts;k++){
+    const mx=dx/parts,my=dy/parts
+    await finger(x,y,[[x+.45*mx,y+.45*my],[x+mx,y+my]])
+    yaw+=mx*.005;pitch=Math.min(1.39,Math.max(-1.32,pitch+my*.004))
+  }
+  await frames(n)
+  return state("touch-look")
+}
+async function stick(x,z,radius=.72){
+  await closed()
+  const rec=await page.locator("#stick").boundingBox()
+  assert(rec&&rec.width>40&&rec.height>40,"missing touch controls")
+  const cx=rec.x+rec.width/2,cy=rec.y+rec.height/2
+  const gap=p=>Math.hypot(x-p[0],z-p[2])
+  const start=await read()
+  assert(start.ground&&start.health===100&&!start.busy&&gap(start.p)<8)
+  let a=start
+  for(let pass=0;pass<4&&gap(a.p)>radius;pass++){
+    const dx=x-a.p[0],dz=z-a.p[2],len=gap(a.p),force=len<1.45?.495:.81
+    const mx=(dx*Math.cos(yaw)+dz*Math.sin(yaw))/len*rec.width*.355*force
+    const my=(dz*Math.cos(yaw)-dx*Math.sin(yaw))/len*rec.height*.355*force
+    const rows=await finger(cx,cy,[[cx+mx,cy+my]],()=>page.evaluate(async({x,z,len,cut})=>{
+      const c=document.querySelector("#world"),rows=[]
+      let best=len,stale=0
+      for(let i=0;i<110;i++){
+        await new Promise(requestAnimationFrame)
+        const o=c.c03ReadOnly,p=o.p,r=Math.hypot(x-p[0],z-p[2])
+        const hp=parseFloat(document.querySelector("#hp").style.width)
+        rows.push({p,ground:o.grounded,anim:o.anim,hp,r,hint:document.querySelector("#route").textContent})
+        if(r<cut||hp<100||o.busy)break
+        if(best-r>.01){best=r;stale=0}
+        if(++stale>9)break
+      }
+      return rows
+    },{x,z,len,cut:len<1.45?.29:.53}))
+    await frames(4)
+    const now=await read()
+    record("stick",{from:a.p,to:now.p,goal:[x,z],gap:gap(now.p),yaw,force,hint:now.hint,ground:now.ground,rows})
+    assert(rows.every(q=>q.hp===100)&&now.health===100&&!now.busy&&now.ground)
+    if(gap(now.p)>len-.015&&pass>=1)throw Error("stick stopped making progress")
+    a=now
+  }
+  assert(gap(a.p)<=radius,"missed approach "+gap(a.p))
+  return a
+}
+async function touchMenu(expected,layer,stamp=""){
+  assert(tablet)
+  if(!await page.evaluate(()=>document.querySelector("dialog").open))await page.locator("#map").tap()
+  if(await page.locator("#wayNavigate").getAttribute("aria-pressed")!=="true")await page.locator("#wayNavigate").tap()
+  const panel=page.locator("#wayList [data-m04-tour]")
+  await panel.waitFor({state:"visible",timeout:45000})
+  if(!await panel.evaluate(d=>d.open))await panel.locator("summary").tap()
+  const v=await menu(false)
+  assert.equal(v.layer,layer)
+  assert(v.title?.includes("已访 "+expected+"/6")&&(!stamp||v.stamps===stamp),v.title+" "+v.stamps)
+  return v
+}
+async function touchChoice(badge){
+  const panel=page.locator("#wayList [data-m04-tour]")
+  await panel.locator("button").filter({has:page.locator(".way-code",{hasText:new RegExp("^"+badge+"$")})}).tap()
+  await frames(2);await closed()
+  return state("touch-select-"+badge)
+}
+async function touchBack(){
+  await page.locator("#close").tap()
+  await frames(2);await closed()
+}
+async function walkView(id,phase="walk"){
+  assert(["walk","turn","exit","save","compare","off"].includes(phase))
+  const data={petal:["meadow/petal","01","L0","霞荫花湾","windstars.base.site.meadow",[-48.4,124.5],[-51.57,120.36]],
+    mica:["return/mica","↩","L-1","折光大矿厅","windstars.base.network.prism-atrium",[-109.4,-93.3],[-111.85,-100]]}
+  assert(Object.hasOwn(data,id)&&tablet)
+  const [hand,badge,layer,stamp,region,to,focus]=data[id]
+  if(phase!=="walk"&&phase!=="off")assert(mode==="tour"&&seedName===hand&&page)
+  if(phase==="walk"){
+    await open("tour",hand)
+    await frames(4)
+    const first=await touchMenu(0,layer)
+    assert(first.buttons.includes(badge))
+    await touchChoice(badge)
+    await turnTouch(1.35)
+    await stick(...to)
+    await frames(8)
+    const q=await state("arrived-facing-away")
+    assert(q.hint.includes(stamp)&&q.hint.includes("转身"))
+    await shot(id+"-approach")
+    await touchMenu(0,layer)
+    await shot(id+"-zero")
+    await touchBack()
+    phase="turn"
+  }
+  if(phase==="turn"){
+    await turnTouch(azimuth((await read()).p,...focus),.115,10)
+    await shot(id+"-look")
+    await touchMenu(1,layer,stamp)
+    await shot(id+"-seen")
+    phase="exit"
+  }
+  if(phase==="exit"){
+    await touchChoice("×")
+    const clear=await touchMenu(1,layer,stamp)
+    assert(!clear.clear&&!clear.buttons.includes("×"))
+    await shot(id+"-exit")
+    await touchBack()
+    phase="save"
+  }
+  if(phase==="save"){
+    // Retain the real game write on dialog close, before enabling high quality.
+    // Both passes therefore start with the stock device profile.
+    const values=await page.evaluate(prefix=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith(prefix))),scope)
+    const at=JSON.parse(values[slot]).position,now=await read()
+    assert.equal(at.region,region);assert.equal(at.layer,layer)
+    const yawError=Math.abs(Math.atan2(Math.sin(yaw-at.yaw),Math.cos(yaw-at.yaw)))
+    assert(yawError<.025&&now.ground&&!now.busy&&now.health===100,"unexpected save")
+    write(id+".slot.local.json",JSON.stringify(values))
+    write(id+".pose.json",JSON.stringify({p:now.p,yaw:at.yaw,pitch,session}))
+    record("persistence",{id,p:now.p,region,layer,savedYaw:at.yaw,yawError,cleared:true})
+    yaw=at.yaw
+    phase="compare"
+  }
+  if(phase==="compare"){
+    await configure(2)
+    await capture(id+"-on",4)
+    await quit()
+    phase="off"
+  }
+  if(phase==="off"){
+    await open("off","saved/"+id)
+    await configure(2)
+    await capture(id+"-off",4)
+    await quit()
+  }
+}
+const ops={walkView,turnTouch,stick,touchMenu,touchChoice,touchBack,profile,capture,focus:focusTarget,verify:verifyVisit,zoom,train:trainStage,drive,rideWait,preflight,open,quit,configure,menu,choose,close:closeMenu,layer:layerSwitch,shot,state,drag,look,aim,move,save,census,intervals,perf:performanceRun,rail,controls,frames,
   key:k=>page.keyboard.press(k),click:s=>page.locator(s).click(),pause:async()=>{await closed();await page.keyboard.press("m")}}
 async function run(commands){
   for(const [name,...args] of commands){

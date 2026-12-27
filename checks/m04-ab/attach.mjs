@@ -13,7 +13,7 @@ const files=[...Object.keys(manifest.modules),meta,"tests/m04-ab-native.mjs","te
   "tests/m04-tour/scenario.mjs","tests/m04-tour/legacy.mjs","tests/m04-tour/approach.mjs",
   "tests/m04-tour/handoffs.mjs","tests/m04-tour/view-cases.mjs",
   "studio/examples/m04-tour/walk-back.json","tests/m04-tour/walk-back.mjs",
-  "tests/m04-tour/clearance.mjs","tests/m04-tour/walk-proof.mjs",
+  "tests/m04-tour/clearance.mjs","tests/m04-tour/walk-proof.mjs","tests/m04-tour/touch-proof.mjs",
   "tests/m04-tour/visit.mjs","tests/m04-tour/browser.mjs",
   "tests/m04-tour/back.mjs","tests/m04-tour/journal-check.mjs","tests/m04-tour/journal.mjs","tests/m04-tour/landing.mjs","tests/m04-tour/operator.mjs","tests/m04-tour/train.mjs","tests/m04-tour/surface.mjs"];
 for(const [p,h] of Object.entries(manifest.modules)){
@@ -23,7 +23,7 @@ for(const [p,h] of Object.entries(manifest.modules)){
 if(action==="--pack"){
   assert(!existsSync(target));
   const paths=[...files,"checks/m04-ab/attach.mjs","checks/m04-ab/README.md","checks/m04-ab/compare.mjs","checks/m04-ab/web.json","checks/m04-ab/native.json","checks/m04-ab/abd-web.json","checks/m04-ab/abd-native.json",
-    "checks/m04-ab/walk-back.json","checks/m04-ab/observation.json","checks/m04-ab/observe-web.json",
+    "checks/m04-ab/walk-back.json","checks/m04-ab/touch.json","checks/m04-ab/observation.json","checks/m04-ab/observe-web.json",
     "checks/m04-ab/entry.json","checks/m04-ab/handoffs.json",
     "checks/m04-ab/tide-native.json","checks/m04-ab/tour-web.json","checks/m04-ab/tour-native.json","checks/m04-ab/d-compat.json","checks/m04-ab/exploration.json"];
   const pack=spawnSync("git",["archive","--format=tar","--mtime=2026-12-24T00:00:00Z","--output="+resolve(target),"HEAD^{tree}","--",...paths],{cwd:source,stdio:"inherit"});
