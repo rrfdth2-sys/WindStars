@@ -126,3 +126,110 @@ for(const data of limits){
 }
 assert.deepEqual(limits.map(r=>r.clearance),[.01,.0065])
 console.log('Native HOLD',{positions:live.length,standing:standing.length,rimFree:rimFree.length,minimumAtClosest:minimum,missing:.01-minimum})
+
+const web=json('web.json')
+assert.equal(web.web,native.manifest)
+assert.equal(web.status,'PASS')
+assert.equal(web.android,'NOT RUN')
+assert.equal(web.deviceFPS,'NOT RUN')
+assert.equal(web.errors.length,0)
+assert(web.fresh&&web.environment.offline&&web.environment.coarse&&web.anchorStable)
+assert.deepEqual(web.cold,{quality:0,adaptive:true,flow:true})
+assert.deepEqual(web.finalSettings,web.cold)
+assert.deepEqual(web.constant.viewport,[844,390])
+assert(web.constant.pins&&!web.constant.full&&!web.constant.fallback&&!web.constant.lost)
+assert.deepEqual(web.constant.buffers,[true,true])
+assert(web.constant.other.length===2&&web.constant.other.every(a=>a[2]===0&&a[3]===0))
+assert.equal(web.constant.trip,'off')
+const [columns,...lines]=read(new URL('frames.tsv',import.meta.url),'utf8').trimEnd().split('\n')
+const keys=columns.split('\t')
+const frames=lines.map(line=>{
+ const row=line.split('\t')
+ assert.equal(row.length,keys.length)
+ return Object.fromEntries(row.map((val,i)=>[keys[i],['phase','arm'].includes(keys[i])?val:Number(val)]))
+})
+assert.equal(web.frames,246)
+assert.equal(frames.length,web.frames)
+for(const [i,q] of frames.entries()){
+ assert.equal(q.serial,7+i)
+ assert.equal(q.step,54+i*6)
+ assert(q.fixed===6&&q.solves===q.fixed&&q.steps===q.fixed)
+ assert.equal(q.phase,i<12?'walk':i<17?'board':'ride')
+ assert.equal(q.revision,Number(i>=12))
+ assert(q.busy===q.revision&&q.collider===1-q.revision)
+ assert(q.controlsExit===Number(q.phase==='ride'))
+ assert(q.denied===Number((414<=q.step&&q.step<=516)||(1272<=q.step&&q.step<=1374)))
+ if(i)assert(q.s>=frames[i-1].s)
+}
+const byStep=k=>frames.find(q=>q.step===k)
+for(const row of web.events){
+ const frame=byStep(row.step)
+ for(const k of ['serial','s','v','phase','revision','arm','collider','busy'])assert.equal(frame[k],typeof row[k]==='boolean'?Number(row[k]):row[k]??'-')
+ assert.equal(frame.denied,Number(row.text.includes('停稳再下车')))
+}
+assert.equal(web.inputs.length,27)
+const actions=['board','forward','exit','exit','forward','brake','exit','forward','brake']
+for(const [i,action] of actions.entries()){
+ const input=web.inputs.slice(i*3,i*3+3)
+ assert.deepEqual(input.map(a=>a[1]),['pointerdown','pointerup','click'])
+ assert(input[0][0]<input[1][0]&&input[1][0]<=input[2][0])
+ for(const [n,,control,trusted,pointer,x,y] of input){
+  assert(byStep(n)&&trusted&&pointer==='touch'&&control===action)
+  assert(x>=0&&x<844&&y>=0&&y<390)
+ }
+}
+const exits=web.inputs.filter(a=>a[1]==='click'&&a[2]==='exit').map(a=>a[0])
+assert.deepEqual(exits,[408,504,1266])
+for(const n of exits){
+ const q=byStep(n),next=byStep(n+6)
+ assert(q.controlsExit&&next.phase==='ride'&&next.denied&&next.arm==='brake')
+ if(n===408)assert(q.v>0&&next.v>0&&!q.denied)
+ else assert(q.v===0&&next.v===0&&q.s===next.s&&q.arm==='brake')
+}
+assert(byStep(504).denied&&!byStep(1266).denied)
+assert(byStep(1434).v>0&&byStep(1434).s>byStep(1272).s)
+assert(frames.at(-1).v===0&&frames.at(-1).arm==='brake')
+const old=web.legacy
+assert(old.status==='PASS'&&old.originals===6&&old.crc32cChecked===4)
+assert(old.candidateWrites===2&&old.legacyOverwrites===0&&old.deletions===0)
+console.log('Web refusals verified, station-free exit HOLD',{frames:frames.length,...sums(frames,['fixed','solves']),exits,legacy:old.originals})
+
+// Independently minimize line-to-box distance on all eight sweeps.
+// Split each segment at the slab crossings, then minimize a quadratic.
+function minimumByParts({L,along,h}){
+ assert(Math.abs(along)<1.18&&L>0)
+ const height=t=>.999*(1-t)+(h+.015)*t+.897-.545+.20*Math.sin(t*Math.PI)
+ let best=Infinity
+ for(let i=0;i<8;i++){
+  const start=i/8,stop=(i+1)/8,low=height(start),high=height(stop)
+  const dy=(high-low)*8,cy=low-dy*start
+  const cut=[start,stop,...[.53/L,.63/L,(.978-cy)/dy,(1.042-cy)/dy].filter(t=>start<t&&t<stop)].sort((a,b)=>a-b)
+  for(let j=1;j<cut.length;j++){
+   const a=cut[j-1],b=cut[j],m=(a+b)/2
+   const point=(t,d,c,l,r)=>d*t+c<l?[d,c-l]:d*t+c>r?[d,c-r]:[0,0]
+   const [sy,iy]=point(m,dy,cy,.978,1.042),[sz,iz]=point(m,L,0,.53,.63)
+   const t=Math.min(b,Math.max(a,-(sy*iy+sz*iz)/(sy*sy+sz*sz||1)))
+   best=Math.min(best,Math.hypot(sy*t+iy,sz*t+iz)-.287)
+  }
+ }
+ return best
+}
+assert(Math.abs(minimumByParts({L:closest.lat,along:closest.along,h:closest.datum})-exact)<1e-11)
+const {samples,summary:[tight]}=json('tight.json')
+assert.equal(tight.clearance,.00632)
+assert.deepEqual(tight.cases.map(r=>[r.lo,r.hi,r.bounds]),limits[0].cases.map(r=>[r.lo,r.hi,r.bounds]))
+assert(tight.cases.every(r=>!r.leaves&&!r.first.length))
+assert.equal(tight.cases.reduce((s,r)=>s+r.checks,0),2030083)
+assert.equal(samples[0].s,closest.s)
+assert(Math.abs(samples.at(-1).s-native.route[1].s-native.route[1].nearestSeamM+1.70)<1e-9)
+for(const r of samples){
+ assert(Math.abs(Math.hypot(r.L-2.02,r.h-.5,r.along)-r.reach)<1e-9&&r.reach<=1.36)
+ assert(Math.abs(r.y-r.rail[1]-r.h)<1e-9)
+ assert(Math.abs(Math.hypot(r.x-r.rail[0],r.z-r.rail[2])-Math.hypot(r.L,r.along))<1e-9)
+ assert(r.footprint.normalY>=.84&&Math.max(r.y-r.footprint.min,r.footprint.max-r.y)<=.09)
+ assert(Math.abs(minimumByParts(r)-r.gap)<1e-11)
+ assert(r.gap<tight.clearance&&Math.abs(.01-r.gap-r.short)<1e-10)
+}
+const witness=Math.max(...samples.map(r=>r.gap))
+assert(witness>.006305)
+console.log('Static geometry only, missing clearance (mm)',{moreThan:1000*(.01-tight.clearance),atMost:1000*(.01-witness)})

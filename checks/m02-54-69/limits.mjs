@@ -1,10 +1,14 @@
+import {disk} from './disk.mjs'
 // Fast necessary conditions on the exact loaded 1 m terrain. Does not issue a permit.
 import {readFileSync as read,writeFileSync as write} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-const [old,game,screen,out]=process.argv.slice(2).map(x=>resolve(x))
+const [old,game,screen,out]=process.argv.slice(2,6).map(x=>resolve(x))
+const refine=process.argv[6]==='--refine'
+assert(process.argv.length===(refine?7:6))
+const smallCell=refine?1/262144:1/8192, smallSpan=refine ? .0000038 : .000125
 const hostFile=join(screen,'host.mjs')
 const sha=p=>createHash('sha256').update(read(p)).digest('hex')
 assert.equal(sha(join(game,'manifest.json')),'70b745f2b2eba2585522f627b307183d5fc98a9eb9adb89a76a8b76af300f5d4')
@@ -30,15 +34,52 @@ await withHost(join(old,'base'),join(game,'runner/web'),async({mod,land,T})=>{
     (a+b-1)*vertex(i+1,j+1)+(1-b)*vertex(i+1,j)+(1-a)*vertex(i,j+1)
  }
 
+ const samples=[]
+ if(refine){
+ const e=lane.edges[10]
+ const edgeLimit=service.order[1].s1-1.70
+ console.log('Limit',edgeLimit)
+ for(const s of [81.00395234690369,edgeLimit-.010,edgeLimit-.001,edgeLimit-.00001,edgeLimit]){
+  const {f,p,right}=railFrame(e.at(s-e.s0))
+  assert(Math.abs(f.y)<1e-8)
+  const trial=(along,dist=1.35999)=>{
+   let lo=3.20,hi=3.38,result
+   for(let k=0;k<26;k++){
+    const L=(lo+hi)/2,x=p.x+along*f.x-L*right.x,z=p.z+along*f.z-L*right.z,h=y(x,z)-p.y
+    const reach=Math.hypot(L-2.02,h-.5,along)
+    if(reach>dist)hi=L
+    else{
+     lo=L
+     const A=.999+.897-.545-1.042+.2*(2*Math.sin(Math.PI/8)-Math.sin(Math.PI/4))
+     const B=h+.015-.999+1.6*(Math.sin(Math.PI/4)-Math.sin(Math.PI/8))
+     const t=(.63*L-A*B)/(L*L+B*B)
+     const gap=Math.hypot(A+B*t,L*t-.63)-.287
+     result={s,along,L,x,y:h+p.y,z,rail:p.toArray(),h,reach,t,gap,short:.01-gap}
+    }
+   }
+   return result
+  }
+  let best={gap:-1}
+  for(let j=-2500;j<=2500;j++){
+   const r=trial(j/10000)
+   if(r&&r.gap>best.gap)best=r
+  }
+  const {x,y:h,z}=best
+  const footprint=disk(x,z,vertex)
+  assert(Math.max(Math.abs(footprint.max-h),Math.abs(footprint.min-h))<=.09)
+  samples.push({...best,footprint})
+  console.log(best.s,best.gap,best.short)
+ }
+ }
  // Conservative interval exclusion on the unmodified triangular terrain.
  const raw=specs.slice().reverse().flatMap(r=>r.runs[0].edges)
  const edges=lane.edges
  assert.equal(raw.length,edges.length)
  const dirs=Array.from({length:16},(_,i)=>[.30*Math.cos(i*Math.PI/8),.30*Math.sin(i*Math.PI/8)])
  const errors={witness:2e-5,position:1e-5}
- const testPlane=.643, required=.010, diagnosticUpper=.0065
+ const testPlane=.643, required=.010, diagnosticUpper=.00632
  const summary=[]
- for(const clearance of [required,diagnosticUpper]){
+ for(const clearance of refine?[diagnosticUpper]:[required,.0065]){
  const vertical=1.042+Math.sqrt((.287+clearance)**2-(testPlane-.63)**2)
  const datumNeeded=L=>{
   const t=testPlane/L,k=Math.floor(t*8),a=t*8-k
@@ -103,7 +144,7 @@ await withHost(join(old,'base'),join(game,'runner/web'),async({mod,land,T})=>{
    }
    // Domain in s by ground (x,z). Bounds get tighter under subdivision.
    function search(m,g,depth){
-     row.checks++
+     if(++row.checks>12000000)throw Error("subdivision budget")
      row.maxDepth=Math.max(row.maxDepth,depth)
      if(g.denied){row.excluded.rise++;return}
      const x=g.x-m.p.x,z=g.z-m.p.z,h=g.h-m.p.y
@@ -115,12 +156,12 @@ await withHost(join(old,'base'),join(game,'runner/web'),async({mod,land,T})=>{
      const side=lat<0?-2.02:2.02
      const dist=Math.hypot(x-side*m.right.x-.5*m.u.x,h-.5*m.u.y,z-side*m.right.z-.5*m.u.z)
      if(dist>1.36+g.e+m.span+errors.position){row.excluded.reach++;return}
-     if(g.d<=1/8192&&m.ds<.000125){
+     if(g.d<=smallCell&&m.ds<smallSpan){
        row.leaves++
        if(row.first.length<2)row.first.push([m.s,g.x,g.h,g.z,m.ds,g.d,u,dist,upper])
        return
      }
-     if(m.vert>g.e&&m.ds>=.000125||g.d<=1/8192){
+     if(m.vert>g.e&&m.ds>=smallSpan||g.d<=smallCell){
        const hd=m.ds/2
        m.minush??=pose(m.s-hd,hd)
        m.plush??=pose(m.s+hd,hd)
@@ -146,5 +187,5 @@ await withHost(join(old,'base'),join(game,'runner/web'),async({mod,land,T})=>{
  console.log('Done',cacheCell.size,cases.reduce((n,r)=>n+r.leaves,0))
  summary.push(all)
  }
- write(out+'.json',JSON.stringify(summary,null,2)+'\n',{flag:'wx'})
+ write(out+'.json',JSON.stringify(refine?{samples,summary}:summary,null,2)+'\n',{flag:'wx'})
 },'field')
