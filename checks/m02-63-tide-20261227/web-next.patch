@@ -1,0 +1,11 @@
+--- a/web63.mjs
++++ b/web63.mjs
+@@ -109,7 +109,7 @@
+     }
+   }
+   const a=await wait('ready',q=>q.call&&q.tide?.live&&q.foot&&q.capsule&&!q.busy&&!q.board,150)
+-  assert(Math.hypot(...a.xyz.map((x,i)=>x-[-94.5,29.068896,-194.057755][i]))<.12&&a.stock[1]===1.8&&a.stock[2]===0)
++  assert(Math.hypot(...a.xyz.map((x,i)=>x-[-94.5,29.068896,-194.057755][i]))<.12&&Math.abs(a.stock[1]-1.8)<1e-9&&a.stock[2]===0)
+   await take('ready')
+   await tap('call')
+   const b=await wait('depart',q=>q.tide?.calling&&q.stop&&q.stock[2]>.16&&!q.board,120)

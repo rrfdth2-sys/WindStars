@@ -46,6 +46,19 @@ assert w['web']==b['web'] and w['source']==b['source'] and w['environment']['off
 assert not w['touches'] and w['status']=='HOLD' and not w['errorCount'] and pre['webObserverSha256']==sha(here/'web63.mjs')
 wf=w['events'][0];assert wf['good'] and wf['call'] and not wf['board'] and wf['stock'][1]==home and wf['active']==106 and wf['fleet']==[5,2,both,7784,0]
 assert pre['actualS']==home and pre['trustedTouches']==0 and pre['webMovement']=='UNTESTED'
+pins=get(here/'pins.json')
+assert pins['unchanged']==845 and pins['changed']==9 and pins['runtimeFiles']==120
+assert pins['css']==b['uiCSS'] and pins['noRailAssetChanges'] and pins['loader']==w['launcher']
+assert len(pins['selected'])==36 and not set(pins['selected']).intersection(b['sourceDiff'])
+assert pins['reversedRuntime']==u['current120']
+rev=get(here/'revoke.json')
+assert rev['source']==b['sourceDiff']['src/cartography/m02-world-ride.ts'][1]
+expected={'leave':'platform','weather-or-stock':'stock-or-weather','other-service':'stock-or-weather','stop-control':'stock-or-weather',
+          'occupied':'interlock','pin-proof':'interlock','pending':'interlock','wrong-direction':'stock-or-weather','user-stop':'user-stop'}
+assert len(rev['checks'])==27 and {(n,k) for n,stage,k,*_ in rev['checks']}=={(n,k)for n in (960,2880,5280)for k in expected}
+for n,stage,k,cause,command,holds in rev['checks']:
+ assert stage=={960:'lower',2880:'lift',5280:'upper'}[n] and expected[k]==cause and holds
+ assert command==('park' if stage=='lift' else 'emergency')
 fault=get(here/'controller.json')
 assert fault['source']==b['sourceDiff']['src/cartography/rail-lift.ts'][1]
 assert [len(set(fault[k])) for k in ('rejected','retained','arrest')]==[20,5,13]
@@ -102,6 +115,10 @@ def validate(t,q,p):
   assert q['role']=='m02.ridge-tide' and q['phase']=='walk' and q['layer']=='L0' and math.dist(player(t),center)<=1.36
   assert l['emptyGrant'] and not l['rider'] and l['ports']==both
  assert l['id']==wagon and not l['movingWithPin'] and not z['denied']
+ assert not all(l['pins']) and not all(l['gate'])
+ for idx in range(2):
+  if l['gate'][idx]:assert l['align'][idx] and l['pins'][idx] and not l['gate'][1-idx]
+ if l['permit']:assert l['phase']=='dock' and l['pins']==l['gate']==l['align'] and any(l['pins'])
  ds=s-p['s'];dy=t['liftDy'];y=t['liftY'];py=p['liftY'] or 0
  assert 0<=ds<=1.15/60+1e-8 and 0<=dy<=1.2/60+1e-9 and not (ds and dy)
  near(t['travel'],s-home);near(y-py,dy);assert 0<=y<=rise
@@ -133,6 +150,14 @@ active=[t for t in records if state(t)['calling']]
 moving=[t for t in records if t['liftDy']]
 occ=[t['n']for t in active if state(t)['switch']['real']['occupied']]
 assert active and moving and occ and active[0]['n']==49
+if run['samples']>=5243:
+ assert moving[-1]['n']==5181 and len(moving)==3019
+ assert first(lambda t,q:q['lift'].get('pins')==highPin)==5198
+ assert first(lambda t,q:q['lift'].get('gate')==highPin)==5227
+ assert first(lambda t,q:t['n']>5181 and q['lift'].get('free'))==5242
+ assert first(lambda t,q:q['lift'].get('side')=='high' and q['lift'].get('permit'))==5243
+ assert all(state(t)['lift']['custody']=='deck' and not state(t)['lift']['permit'] for t in records[2114:5242])
+ assert all(state(t)['call']['arm']=='brake' and t['speed']==0 and t['s']==seam for t in records[2114:5243])
 assert [first(lambda t,q:q['switch'] and q['switch']['stage']==stage)for stage in ('unlock','move','lock')]==[201,203,250]
 assert first(lambda t,q:q['switch'] and q['switch']['authorized'] and q['switch']['selected']=='west')==251
 assert occ==list(range(344,747))
