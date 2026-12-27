@@ -1,0 +1,470 @@
+{
+  "status": "PASS_CONTINUOUS_WEB_SPATIAL",
+  "scope": "Continuous production passenger journey",
+  "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "web": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+  "launcher": "6ab68075b7295872b8308ea85ae0ff44cc37a79e4945477aec0e874a9557052a",
+  "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+  "monitor": "2585fce150eaa03ecb90e7ca627ddebdb74039d94c35b53b19e1e9044dc12c39",
+  "driver": "e12bab545123e1230bca33406eaa0944f557ad6f831908787fb2e4af8330b2d0",
+  "raw": {
+    "web.json": "4e2eb9ef280954a3ed30719fe0f9e72caa7284e262f2e8906588c523976bf3f1",
+    "registry.json": "66e9b52020f8054e6edcef64ab688de3779a6304e5f20ab21a7ebfdd64e4eb94",
+    "segments.jsonl": "b514aff703e0bd07ecf40662f77a1bbe3180eb5f989cf8f09e0688b183f214d7"
+  },
+  "syntheticLegacySHA": "07dcc64e264fdb35126eb840c3df696edf4ed2ccd4fa71e0dc7cca0a7e5bfc01",
+  "priorStrict106": {
+    "state": "HOLD",
+    "tick": 4295,
+    "bad": 6,
+    "active": 1164,
+    "exit": 2,
+    "raw": "41074cbcb1730c0c59bc4384bdbb0cd40e1e750525e1d83181b07aa19a8e8217"
+  },
+  "strict106": {
+    "passed": false,
+    "bad": 18,
+    "strictNon106": 18
+  },
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 480,
+    "height": 300
+  },
+  "render": "SwiftShader",
+  "hardwareFPS": "UNMEASURED",
+  "android": "UNMEASURED",
+  "quality": 2,
+  "frames": {
+    "strictNon106": 18,
+    "phases": {
+      "yard": 80,
+      "calling": 115,
+      "docked": 210,
+      "outbound": 182,
+      "east": 3,
+      "inbound": 182
+    },
+    "activeMin": 106,
+    "activeMax": 1164,
+    "lockedFrames": 367,
+    "legacyFrames": 772,
+    "frames": 772,
+    "steps": 4632,
+    "solves": 4632,
+    "walkFrames": 180,
+    "airFrames": 0,
+    "climbFrames": 0,
+    "bad": 18,
+    "fallbacks": 0,
+    "peak": 2.4,
+    "clicks": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "depart",
+        true
+      ],
+      [
+        "return",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "presses": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "depart",
+        true
+      ],
+      [
+        "return",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "minQuality": 2,
+    "legacy": 8
+  },
+  "wholeSteps": [
+    4105,
+    4656
+  ],
+  "observedSteps": 552,
+  "observedFrames": 92,
+  "sampledPlans": 63,
+  "snapshots": 65,
+  "perStepLedgerSHA": "fd9c32245693fe1fed7c90907f7cd61580ea4981225f28c66ad79fdb37b39f98",
+  "inputSHA": "f80d6c82b13e25364b2f98d9f5dad6e1b0aebdf6befa6b24e960007840884b0a",
+  "plansSHA": "147e1cb3bebb14bd17083eb035e60942e0666a965f24e54141cc058d793d2b0c",
+  "aggregate": {
+    "total": 7784,
+    "boxes": 7465,
+    "meshes": 319,
+    "bins": 932,
+    "totalGroups": 527,
+    "cellM": 6,
+    "actors": 44,
+    "directActors": [
+      "kin/4,0,-5"
+    ],
+    "baseGroups": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      333,
+      343,
+      344,
+      352,
+      353,
+      360,
+      361,
+      525,
+      526
+    ],
+    "base": 106,
+    "baseSHA": "bbbdb1a28327f7b585dc350d602233689c30226b25ad98b451cfea77155309a3",
+    "max": 1164,
+    "extraSHA": "578cc27e584124577aed9b910dfc9280ca68435f25c0740215cf60f30dfff401",
+    "expandedSteps": 103,
+    "groups": [
+      {
+        "id": 0,
+        "cell": "-6,-5,-30",
+        "boxes": 129,
+        "halo": 129
+      },
+      {
+        "id": 1,
+        "cell": "-5,-5,-30",
+        "boxes": 296,
+        "halo": 296
+      },
+      {
+        "id": 2,
+        "cell": "-5,-5,-31",
+        "boxes": 23,
+        "halo": 23
+      },
+      {
+        "id": 3,
+        "cell": "-4,-5,-30",
+        "boxes": 61,
+        "halo": 61
+      },
+      {
+        "id": 4,
+        "cell": "-4,-5,-31",
+        "boxes": 255,
+        "halo": 255
+      },
+      {
+        "id": 5,
+        "cell": "-3,-5,-31",
+        "boxes": 222,
+        "halo": 78
+      },
+      {
+        "id": 6,
+        "cell": "-3,-5,-32",
+        "boxes": 17,
+        "halo": 1
+      },
+      {
+        "id": 194,
+        "cell": "-6,-5,-29",
+        "boxes": 5,
+        "halo": 5
+      },
+      {
+        "id": 195,
+        "cell": "-5,-5,-29",
+        "boxes": 1,
+        "halo": 1
+      },
+      {
+        "id": 201,
+        "cell": "-6,-4,-30",
+        "boxes": 8,
+        "halo": 8
+      },
+      {
+        "id": 202,
+        "cell": "-5,-4,-30",
+        "boxes": 19,
+        "halo": 19
+      },
+      {
+        "id": 203,
+        "cell": "-4,-4,-30",
+        "boxes": 4,
+        "halo": 4
+      },
+      {
+        "id": 204,
+        "cell": "-4,-4,-31",
+        "boxes": 15,
+        "halo": 15
+      },
+      {
+        "id": 205,
+        "cell": "-3,-4,-31",
+        "boxes": 3,
+        "halo": 2
+      }
+    ],
+    "closestBoxM": 62.758929,
+    "trigger": [
+      {
+        "tick": 4248,
+        "label": "down",
+        "playerSpeed": 9.536049131,
+        "verticalSpeed": -8.342169762,
+        "horizontalSpeed": 4.620003971,
+        "previousDrop": 0.139036179,
+        "radius": 42.663019816,
+        "overlapY": 3.389746347,
+        "approachPlan": 47,
+        "haloHandles": 898,
+        "haloOnly": 897,
+        "touchesDirectly": 0
+      }
+    ],
+    "transitions": [
+      {
+        "tick": 4248,
+        "event": "wake",
+        "why": "guarded-approach",
+        "groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          194,
+          195,
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "count": 1058,
+        "elapsed": 70.78333702497184
+      },
+      {
+        "tick": 4351,
+        "event": "retire",
+        "why": "far-exit",
+        "groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          194,
+          195,
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "count": 1058,
+        "elapsed": 72.50000378116965
+      }
+    ],
+    "graceSec": 1.5,
+    "retirementCheckSec": 0.25,
+    "afterRetirement": 305
+  },
+  "controls": {
+    "deck": 4188,
+    "down": 4266,
+    "downM": -4.422,
+    "downSteps": 78,
+    "downBad": 4,
+    "outside": 4422,
+    "quiet": 4578,
+    "panelStep": 4337,
+    "panelFrameStep": 4338,
+    "panelM": 10.185463,
+    "endM": 14.336546,
+    "hidden": true,
+    "visibleControls": 0,
+    "occupiedM": 37.478579698670934,
+    "phase": "docked"
+  },
+  "support": {
+    "grounded": 552,
+    "computedGrounded": 552,
+    "capsule": 552,
+    "maxStepM": 0.15893417,
+    "maxSpeedMps": 9.53604913,
+    "boardChecks": {
+      "board": 113,
+      "exit.0": 6,
+      "exit.1": 6,
+      "exit.2": 5,
+      "exit.3": 6,
+      "exit.4": 6,
+      "exit.5": 6,
+      "exit.6": 5
+    },
+    "terminalContacts": [
+      [
+        4244,
+        0.012000605463981628,
+        0.9460594654083252
+      ],
+      [
+        4245,
+        0.012143880128860474,
+        0.9460594654083252
+      ],
+      [
+        4246,
+        0.01200792659074068,
+        0.8808487057685852
+      ],
+      [
+        4247,
+        0.012009827420115471,
+        0.6869711875915527
+      ],
+      [
+        4248,
+        0.012388667091727257,
+        0.23987889289855957
+      ]
+    ],
+    "contactTicks": 392,
+    "terrainCastTicks": 552,
+    "terrainCells": {
+      "-2,-7": 552
+    },
+    "terrainGapM": [
+      0.024142339229583754,
+      0.7558480644226074
+    ],
+    "enabledMismatches": 0,
+    "unexplained": 0,
+    "missingRequired": 0,
+    "oldKeysEachStep": 8,
+    "vehicles": 5,
+    "lifts": 2,
+    "buffers": 2,
+    "allActiveSteps": 0,
+    "solverBypass": 0
+  },
+  "reload": {
+    "ground": true,
+    "anim": "idle",
+    "quality": 2,
+    "old": 8,
+    "delta": 0.0033377532941893987,
+    "hidden": true,
+    "rects": 0,
+    "vehicles": 5,
+    "lifts": 2,
+    "buffers": [
+      true,
+      true
+    ],
+    "fallback": "",
+    "active": 106,
+    "epoch": 1,
+    "tick": 42
+  },
+  "savedSHA": "ee0c90e888782532bac7ee0ba3d6b0a186e80ffebc4d7b11472d149fc616eeb9",
+  "screens": [
+    {
+      "name": "open",
+      "bytes": 196999,
+      "sha256": "8ee35b9e01d1c01b6f3cdba1b8c6897db14469a2fcb52524406aeafc5661d6d8"
+    },
+    {
+      "name": "seat",
+      "bytes": 134035,
+      "sha256": "6c520790f117d163c1812fa564ac78b195d659590626a163c0a7a432b3256e91"
+    },
+    {
+      "name": "outside",
+      "bytes": 225286,
+      "sha256": "3fe97b0098f919c124db6471f685841c7e770e1026d4c31c2b637e1ab5acb538"
+    }
+  ]
+}

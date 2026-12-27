@@ -1,0 +1,626 @@
+{
+  "scope": "Actual controls up to exterior, plus observed support samples. No synthetic continuation. See separate spatial audit for membership.",
+  "status": "OBSERVED_THROUGH_RELOAD",
+  "completionPending": [],
+  "raw": "4e2eb9ef280954a3ed30719fe0f9e72caa7284e262f2e8906588c523976bf3f1",
+  "ledger": "b514aff703e0bd07ecf40662f77a1bbe3180eb5f989cf8f09e0688b183f214d7",
+  "registry": "66e9b52020f8054e6edcef64ab688de3779a6304e5f20ab21a7ebfdd64e4eb94",
+  "limit": false,
+  "error": null,
+  "stats": {
+    "strictNon106": 18,
+    "phases": {
+      "yard": 80,
+      "calling": 115,
+      "docked": 210,
+      "outbound": 182,
+      "east": 3,
+      "inbound": 182
+    },
+    "activeMin": 106,
+    "activeMax": 1164,
+    "lockedFrames": 367,
+    "legacyFrames": 772,
+    "frames": 772,
+    "steps": 4632,
+    "solves": 4632,
+    "walkFrames": 180,
+    "airFrames": 0,
+    "climbFrames": 0,
+    "bad": 18,
+    "fallbacks": 0,
+    "peak": 2.4,
+    "clicks": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "depart",
+        true
+      ],
+      [
+        "return",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "presses": [
+      [
+        "passenger",
+        true
+      ],
+      [
+        "deploy",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "sit",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "vista",
+        true
+      ],
+      [
+        "depart",
+        true
+      ],
+      [
+        "return",
+        true
+      ],
+      [
+        "stand",
+        true
+      ],
+      [
+        "retract",
+        true
+      ],
+      [
+        "retract",
+        true
+      ]
+    ],
+    "minQuality": 2,
+    "legacy": 8
+  },
+  "strict106": {
+    "passed": false,
+    "bad": 18,
+    "strictNon106": 18
+  },
+  "occupiedM": 37.478579698670934,
+  "assets": 90,
+  "pageErrors": [],
+  "timeline": [
+    {
+      "name": "start",
+      "tick": 24,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 0,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": true
+    },
+    {
+      "name": "foot",
+      "steps": 210,
+      "tick": 240,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 36,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "align",
+      "steps": 54,
+      "tick": 294,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 45,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "up",
+      "steps": 102,
+      "tick": 396,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 62,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "berth",
+      "steps": 54,
+      "tick": 450,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 71,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "platform",
+      "steps": 30,
+      "tick": 480,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 76,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "choose",
+      "tick": 492,
+      "ground": true,
+      "oldKeys": 8,
+      "frames": 78,
+      "bad": 0,
+      "quality": 2,
+      "phase": "yard",
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "arrived",
+      "tick": 1200,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 196,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 0,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "open",
+      "tick": 1218,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 199,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 0,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "aisle",
+      "steps": 126,
+      "tick": 1416,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 232,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 0,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "inside-refused",
+      "tick": 1434,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 235,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "window",
+      "steps": 42,
+      "tick": 1476,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 242,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "ready",
+      "tick": 1482,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 243,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "seated",
+      "tick": 1524,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 250,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "space-clear",
+      "tick": 1632,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 268,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "outbound",
+      "tick": 1650,
+      "ground": true,
+      "lock": true,
+      "oldKeys": 8,
+      "frames": 271,
+      "bad": 0,
+      "quality": 2,
+      "phase": "outbound",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "east",
+      "tick": 2742,
+      "ground": true,
+      "lock": true,
+      "oldKeys": 8,
+      "frames": 453,
+      "bad": 0,
+      "quality": 2,
+      "phase": "east",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "inbound",
+      "tick": 2760,
+      "ground": true,
+      "lock": true,
+      "oldKeys": 8,
+      "frames": 456,
+      "bad": 0,
+      "quality": 2,
+      "phase": "inbound",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "back",
+      "tick": 3852,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 638,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "standing",
+      "tick": 3894,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 645,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "doorway",
+      "steps": 42,
+      "tick": 3936,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 652,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "plate",
+      "steps": 84,
+      "tick": 4020,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 666,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 1,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "plate-refused",
+      "tick": 4038,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 669,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "deck",
+      "steps": 48,
+      "tick": 4086,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 677,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "closed",
+      "tick": 4104,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 680,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "return-gate",
+      "steps": 54,
+      "tick": 4188,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 694,
+      "bad": 0,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": false
+    },
+    {
+      "name": "down",
+      "steps": 78,
+      "tick": 4266,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 707,
+      "bad": 4,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 1164,
+      "hidden": false
+    },
+    {
+      "name": "world",
+      "steps": 156,
+      "tick": 4422,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 733,
+      "bad": 18,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": true
+    },
+    {
+      "name": "exterior",
+      "tick": 4422,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 733,
+      "bad": 18,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": true
+    },
+    {
+      "name": "quiet",
+      "tick": 4578,
+      "ground": true,
+      "lock": false,
+      "oldKeys": 8,
+      "frames": 759,
+      "bad": 18,
+      "quality": 2,
+      "phase": "docked",
+      "blocked": 2,
+      "active": 106,
+      "hidden": true,
+      "waited": 156
+    },
+    {
+      "name": "reload",
+      "ground": true,
+      "quality": 2,
+      "hidden": true,
+      "active": 106,
+      "tick": 42
+    },
+    {
+      "name": "end",
+      "frames": 772,
+      "steps": 4632
+    }
+  ],
+  "measured": {
+    "first": 4105,
+    "last": 4656,
+    "steps": 552,
+    "frames": 92,
+    "firstHidden": 4337,
+    "firstInvisibleFrame": 4338,
+    "enabledMismatch": 0,
+    "controllerUngrounded": 0,
+    "legacyKeyChanges": 0,
+    "activeSteps": {
+      "106": 449,
+      "1164": 103
+    },
+    "postWorldSteps": 235,
+    "terrainCastHits": 552,
+    "terrainGroups": {
+      "-2,-7": 552
+    },
+    "terrainShapes": {
+      "7": 552
+    },
+    "outsideHits": 235,
+    "outsideGapM": [
+      0.08727331399917604,
+      0.08754618406295778
+    ],
+    "outsideNormalY": [
+      0.8055992126464844,
+      0.8081391453742981
+    ],
+    "lastControllerNormals": [
+      0.8056
+    ],
+    "lastControllerKinds": [
+      7
+    ]
+  },
+  "images": [
+    {
+      "name": "open",
+      "bytes": 196999,
+      "sha256": "8ee35b9e01d1c01b6f3cdba1b8c6897db14469a2fcb52524406aeafc5661d6d8"
+    },
+    {
+      "name": "seat",
+      "bytes": 134035,
+      "sha256": "6c520790f117d163c1812fa564ac78b195d659590626a163c0a7a432b3256e91"
+    },
+    {
+      "name": "outside",
+      "bytes": 225286,
+      "sha256": "3fe97b0098f919c124db6471f685841c7e770e1026d4c31c2b637e1ab5acb538"
+    }
+  ]
+}
