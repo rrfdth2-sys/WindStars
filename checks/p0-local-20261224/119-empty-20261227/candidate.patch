@@ -1,0 +1,181 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1471,4 +1471,5 @@
+     if (starting) {
+       starting = false;
++      if(import.meta.env.VITE_WS_PRIVATE_P0_EMPTY119==="1")sky.seal119(renderer,camera,grade.scene);
+       void finish().catch(fail);
+     }
+diff --git a/src/sky.ts b/src/sky.ts
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -1,2 +1,3 @@
++import {certify119} from "./world/empty119";
+ import {surfaceGeometry} from "./water/tributary";
+ import { underground } from "./cartography/cells";
+@@ -203,4 +204,8 @@
+     sun,
+     ambient,
++    unused119: undefined as ReturnType<typeof certify119>,
++    seal119(r:T.WebGLRenderer,c:T.PerspectiveCamera,post:T.Scene) {
++      if(isExtended)this.unused119=certify119(r,c,scene,post,water,target,matrix);
++    },
+     quality(q: number) {
+       quality = q;
+@@ -228,4 +233,5 @@
+         mirror.matrixWorldInverse,
+       );
++      if(this.unused119?.(r,cam))return;
+       water.visible = false;
+       sky.position.copy(mirror.position);
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_EMPTY119": "1"
+   },
+   "files": {
+@@ -96,5 +97,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
++    "src/main.ts": "15344cde39138bb2d2e7a69552790c3f049aa4a8269a44b1ea7494a3f379e180",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+diff --git a/src/world/empty119.ts b/src/world/empty119.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/empty119.ts
+@@ -0,0 +1,127 @@
++// Pinned Three r180 / R8-96 only. No renderer, camera, or target mutation.
++import * as T from "three";
++type Lake=T.Mesh<T.BufferGeometry,T.ShaderMaterial>;
++const id=new T.Matrix4(),zero=new T.Vector3(),one=new T.Vector3(1,1,1),unit=new T.Quaternion();
++const fixed=(o:T.Object3D)=>o.position.equals(zero)&&o.quaternion.equals(unit)&&o.scale.equals(one)&&
++  o.matrix.equals(id)&&o.matrixWorld.equals(id)&&o.matrixAutoUpdate&&o.matrixWorldAutoUpdate;
++
++// Support of each complete box, including all corners behind the eye.
++// Keep 118's strict bottom-plane test for the lake and a common side for the reach.
++function outside(box:T.Box3,pv:T.Matrix4,flat:boolean){
++  const e=pv.elements;
++  for(const side of flat?[-2]:[-2,2,-1,1]){
++    const a=Math.abs(side)-1,s=Math.sign(side);
++    let gap=s*e[12+a]-e[15];
++    for(let j=0;j<3;j++){
++      const v=s*e[4*j+a]-e[4*j+3];
++      gap+=Math.min(v*box.min.getComponent(j),v*box.max.getComponent(j));
++    }
++    if(gap>.5)return true;
++  }
++  return false;
++}
++export function certify119(r:T.WebGLRenderer,cam:T.PerspectiveCamera,scene:T.Scene,post:T.Scene,
++  lake:Lake,target:T.WebGLRenderTarget,vp:T.Matrix4){
++  const gl=r.getContext(),g=lake.geometry,p=g.attributes.position as T.BufferAttribute,i=g.index,
++    m=lake.material,u=m.uniforms,tex=target.texture,vs=m.vertexShader,fs=m.fragmentShader;
++  if(T.REVISION!=="180"||r.capabilities.precision!=="highp"||
++    (gl.getShaderPrecisionFormat(gl.VERTEX_SHADER,gl.HIGH_FLOAT)?.precision??0)<23||
++    !p?.isBufferAttribute||p.itemSize!==3||p.normalized||!(p.array instanceof Float32Array)||p.count!==1889||
++    !i||i.count!==9150||i.itemSize!==1||i.normalized||g.userData.s4?.baseTriangles!==10||
++    g.userData.s4?.channelTriangles!==3040||!vs.endsWith("gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}"))return;
++  const base=new T.Box3(),reach=new T.Box3(),v=new T.Vector3();
++  for(let j=0;j<i.count;j++){
++    const k=i.getX(j);if(k<0||k>=p.count)return;
++    v.fromBufferAttribute(p,k);if(!v.toArray().every(Number.isFinite))return;
++    (j<30?base:reach).expandByPoint(v);
++  }
++  if(!base.min.equals(new T.Vector3(-260,0,-260))||!base.max.equals(new T.Vector3(260,0,260))||
++     reach.min.x<256||reach.max.x>363||reach.min.y<0||reach.max.y>16||reach.min.z<8||reach.max.z>81)return;
++  const xyz=p.array.slice(),idx=i.array.slice(),pv=p.version,iv=i.version,view=new T.Matrix4(),clip=new T.Matrix4();
++  const draw=lake.onBeforeRender,world=scene.onBeforeRender,grade=post.onBeforeRender;
++  const hooks=new WeakMap<T.Material,()=>boolean>();
++  for(const root of [scene,post])root.traverse(o=>{
++    const slot=(o as T.Mesh).material;
++    for(const a of Array.isArray(slot)?slot:slot?[slot]:[])if(!hooks.has(a)){
++      const compile=a.onBeforeCompile,before=a.onBeforeRender;
++      hooks.set(a,()=>a.onBeforeCompile===compile&&a.onBeforeRender===before);
++    }
++  });
++  let lost=false;
++  r.domElement.addEventListener("webglcontextlost",()=>{lost=true},{once:true});
++  // Inspect actual slots, compiled uniforms (including onBeforeCompile), and
++  // postprocessing. Never trust last frame's list or just a uniform's name.
++  function exclusive(){
++    const seen=new Set<T.Material>(),values=new Set<object>();
++    function reads(x:any):boolean{
++      if(!x||typeof x!=="object")return false;
++      if(x===tex||x===target||x.source===tex.source||x.renderTarget===target)return true;
++      if(x.isTexture||ArrayBuffer.isView(x)||values.has(x))return false;
++      values.add(x);
++      for(const k in x)if(reads(x[k]))return true;
++      return false;
++    }
++    function uniforms(table:any){
++      if(!table)return false;
++      for(const name in table)if(reads(table[name]?.value))return true;
++      return false;
++    }
++    let owners=0,ok=true;
++    function check(o:T.Object3D){
++      if(!ok)return;
++      const obj=o as any;
++      if(o===lake){owners++;if(obj.customDepthMaterial||obj.customDistanceMaterial)ok=false;return}
++      if(o.name===lake.name||obj.customDepthMaterial||obj.customDistanceMaterial||
++        reads(obj.map)||reads(obj.morphTexture)||reads(obj.skeleton?.boneTexture)||obj.shadow?.map===target||
++        (o!==scene&&o!==post&&(o.onBeforeRender!==T.Object3D.prototype.onBeforeRender||
++          o.onAfterRender!==T.Object3D.prototype.onAfterRender))){ok=false;return}
++      const slot=obj.material;
++      if(!slot)return;
++      for(const a of Array.isArray(slot)?slot:[slot]){
++        if(a===m||!a?.isMaterial){ok=false;return}
++        if(seen.has(a))continue;
++        if(!hooks.get(a)?.()){ok=false;return}
++        seen.add(a);
++        for(const k in a)if((k==="map"||k.endsWith("Map")||a[k]?.isTexture)&&reads(a[k])){ok=false;return}
++        const linked=r.properties.has(a)?(r.properties.get(a) as any).uniforms:null;
++        if(a.uniforms?.reflection||uniforms(a.uniforms)||uniforms(linked)||reads(a.uniformsGroups)){ok=false;return}
++      }
++    }
++    for(const root of [scene,post]){
++      if(root.overrideMaterial||reads(root.background)||reads(root.environment))return false;
++      root.traverse(check);
++    }
++    return ok&&owners===1;
++  }
++  return (renderer:T.WebGLRenderer,eye:T.PerspectiveCamera)=>{
++    try{
++      if(eye!==cam||renderer!==r||lost||cam.parent||cam.reversedDepth||!cam.matrixAutoUpdate||
++        !cam.matrixWorldAutoUpdate||!cam.scale.equals(one)||cam.rotation.order!=="YXZ"||
++        !(Math.abs(cam.rotation.z)<1e-10&&Math.abs(cam.rotation.x)<.9&&cam.position.y>=8&&cam.position.y<=165&&
++          Math.hypot(cam.position.x,cam.position.z)<163&&cam.near>=.06&&cam.near<=.2&&cam.far<=1000))return false;
++      const a=cam.projectionMatrix.elements;
++      if(!(a[0]>.5&&a[0]<4&&a[5]>=1.5&&a[5]<4)||a[11]!==-1||[1,2,3,4,6,7,8,9,12,13,15].some(j=>a[j]!==0))return false;
++      clip.multiplyMatrices(cam.projectionMatrix,view.compose(cam.position,cam.quaternion,cam.scale).invert());
++      if(!outside(base,clip,true)||!outside(reach,clip,false)||!clip.elements.every(x=>Number.isFinite(x)&&Math.abs(x)<1024))return false;
++      const warm=(r.domElement as any).__p0Warm59?.(),t=target.viewport;
++      if((warm&&warm.state!=="complete")||r.xr.enabled||!r.shadowMap.autoUpdate||r.shadowMap.needsUpdate||
++        r.getRenderTarget()||!r.autoClear||!r.autoClearColor||!r.autoClearDepth||r.localClippingEnabled||r.clippingPlanes.length||
++        target.width!==768||target.height!==480||target.samples||target.scissorTest||t.x||t.y||t.z!==768||t.w!==480||
++        target.texture!==tex||tex.generateMipmaps||tex.anisotropy!==1||tex.wrapS!==T.ClampToEdgeWrapping||
++        tex.wrapT!==T.ClampToEdgeWrapping||tex.minFilter!==T.LinearFilter||tex.magFilter!==T.LinearFilter||u.reflection.value!==tex||u.vp.value!==vp||u.enabled.value!==1||
++        !Number.isFinite(u.time.value)||![0,1].includes(u.rain.value)||!Number.isFinite(u.day.value)||
++        scene.parent||!fixed(scene)||scene.onBeforeRender!==world||post.onBeforeRender!==grade||
++        lake.parent!==scene||!fixed(lake)||!lake.visible||lake.children.length||lake.castShadow||
++        lake.onBeforeRender!==draw||lake.onAfterRender!==T.Mesh.prototype.onAfterRender||
++        lake.material!==m||m.uniforms!==u||m.vertexShader!==vs||m.fragmentShader!==fs||
++        !hooks.get(m)?.()||m.onBeforeCompile!==T.Material.prototype.onBeforeCompile||
++        m.onBeforeRender!==T.Material.prototype.onBeforeRender||Object.keys(m.defines).length||m.precision!==null||m.wireframe||
++        lake.geometry!==g||Object.keys(g.morphAttributes).length||g.index!==i||g.attributes.position!==p||
++        p.version!==pv||i.version!==iv||p.normalized||i.normalized||p.itemSize!==3||i.itemSize!==1||
++        p.array.length!==xyz.length||i.array.length!==idx.length)return false;
++      for(let j=0;j<xyz.length;j++)if(xyz[j]!==p.array[j])return false;
++      for(let j=0;j<idx.length;j++)if(idx[j]!==i.array[j])return false;
++      return exclusive();
++    }catch{return false}
++  };
++}

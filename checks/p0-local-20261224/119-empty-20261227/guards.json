@@ -1,0 +1,132 @@
+{
+  "scope": "CPU guard tests with original shaders and nine measured camera poses. Mock endpoint only.",
+  "rows": [
+    [
+      "grass",
+      1
+    ],
+    [
+      "water",
+      1
+    ],
+    [
+      "lift",
+      1
+    ],
+    [
+      "edge",
+      1
+    ],
+    [
+      "away",
+      0
+    ],
+    [
+      "sky",
+      0
+    ],
+    [
+      "east",
+      1
+    ],
+    [
+      "south",
+      1
+    ],
+    [
+      "back",
+      1
+    ]
+  ],
+  "guards": [
+    "second material",
+    "new shader",
+    "second reference",
+    "nested sampler",
+    "alias",
+    "other map",
+    "grade",
+    "custom depth",
+    "custom distance",
+    "scene map",
+    "post env",
+    "override",
+    "material hook",
+    "new callback",
+    "compiled uniforms",
+    "rain NaN",
+    "time NaN",
+    "day NaN",
+    "height",
+    "scale",
+    "world transform",
+    "moving position",
+    "index",
+    "version",
+    "vertex shader",
+    "fragment shader",
+    "compile hook",
+    "water hook",
+    "scene hook",
+    "grade hook",
+    "scissor",
+    "msaa",
+    "viewport",
+    "shadow refresh",
+    "clear",
+    "parent",
+    "xr",
+    "clip",
+    "low camera",
+    "asymmetry",
+    "roll",
+    "environment",
+    "warmup",
+    "water shadow",
+    "mirror tex"
+  ],
+  "weather": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      5000.5,
+      0
+    ],
+    [
+      5000.5,
+      1
+    ],
+    [
+      999999,
+      0
+    ],
+    [
+      999999,
+      1
+    ]
+  ],
+  "sweep": {
+    "tested": 641,
+    "skip": 474,
+    "full": 167,
+    "smallestLake": 0.58062744140625,
+    "smallestReach": 9.881942749023438,
+    "nearEdgeFull": 1
+  },
+  "disabled": true,
+  "contextLost": true
+}

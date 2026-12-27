@@ -78,9 +78,16 @@ try{
      row.trace={renderCPU:a&&b&&b.tts>=a.tts?(b.tts-a.tts)/1000:null,callbackCPU:f?.tdur>0?f.tdur/1000:null,callbackWall:f?.dur>0?f.dur/1000:null};
    }
  }
- await page.mouse.up({button:'right'});
+
  out('record',{browser:ctx.browser().version(),init,errors,digest:host.expected,oldHash:hash(JSON.stringify(legacy)),...result});
  assert.equal(errors.length,0);assert(result.alive&&!result.error);
+ if(id.startsWith('complete')){
+   console.log('119 timing retained',result.timing.length);
+   const qa=await page.evaluate((await import('./pixels.mjs')).pixels,{legacy,id});
+   out('pixels',{browser:ctx.browser().version(),init,errors,digest:host.expected,oldHash:hash(JSON.stringify(legacy)),...qa});
+   assert.equal(errors.length,0);assert(qa.alive&&!qa.error);
+ }
+ await page.mouse.up({button:'right'});
  console.log('119 complete',variant);
 }finally{await ctx.close()}
 import {prime,census} from './survey.mjs';

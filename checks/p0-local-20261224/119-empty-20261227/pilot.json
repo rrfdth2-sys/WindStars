@@ -1,0 +1,12 @@
+{
+  "status": "discarded before timing",
+  "initialWeb": "7dda794593fba656c200a557fbba2844c8f7e94aae45587da2eff769e3780e79",
+  "initialPatch": "234f8b8159995b99b177cfc32f5f212f279d2d7263d3040b07405aae0808f0dd",
+  "preflightOrder": "ABBA",
+  "mirrorDraws": [651,651,651,651],
+  "passWall": [2289,58.20000000298023,78.60000000149012,20.5],
+  "frameWall": [3219.8000000044703,285.29999999701977,347.20000000298023,340.80000000447035],
+  "diagnosis": "After 1326 non-owner materials, an unnamed Mesh with ShaderMaterial failed the identity/hook guard. No hit on a second texture.",
+  "fix": "Seal at end of original first frame, after eco() and grass() install tiles. Keep unrecognized material fallback.",
+  "interruption": "The first launch of the corrected build yielded to another browser before collecting any samples."
+}

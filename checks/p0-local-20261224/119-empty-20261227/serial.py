@@ -25,7 +25,7 @@ while p.poll() is None:
  try:p.wait(timeout=2);break
  except subprocess.TimeoutExpired:pass
  low=min(low,mem())
- if occupied()>1 or mem()<3200 or free()<768 or time.monotonic()>until+(115 if quick else 300):
+ if occupied()>1 or mem()<3200 or free()<768 or time.monotonic()>until+(115 if quick else 480 if sys.argv[4].startswith('complete') else 300):
   emit('stop own browser',occupied(),mem(),free())
   os.killpg(p.pid,signal.SIGTERM)
   try:p.wait(timeout=8)
