@@ -52,3 +52,38 @@
 第 354 至 355 帧的诊断启动阶段，步号 2136 到 2148 与该帧记录的 6 步不符，保留缺口，不补算。首次离线复算遇到末尾打开设置时线路所有者清空。四帧界面显示首个静止服务的里程，均处于下车后第 2346 步，物理和求解均为零。复算脚本对这些帧逐项核对真实设置点击、着地、零步和该服务里程，单独列出序号 389 至 392，未作为列车位移。原版重新导出与 before.json 字节相同。
 
 独立候选仅验证银月南麓短程。旧完整现场恢复、全网或跨井巡航、Android、APK、硬件帧率和发布均未验证。保留原 69 和 52 回退，不动 B25、G、正式图、额外 61、新轨和双挡架。
+
+## 默认设置的 844 × 390 独立复核
+
+[独立宽屏采集](wide.json) · [三个会话的逐帧数据](frames.tsv) · [字段提取与原始摘要核对](frames.py)
+
+第三次也是最后一次运行使用全新离线用户目录。默认触屏画质索引 0，自适应和时间流动从启动至结束均为开启。没有脚本点击设置，所有记录的操作均为可信输入。软件渲染下，游戏自动把内部画布从 667 × 308 调节到 457 × 211，外部视口保持 844 × 390。该结果不表示真机帧率。
+
+第 155 步上车，滑杆设为 1.80，实速 1.78330 米/秒。站外 7.03787 米停稳后拒绝下车。改设 0.50，准备返站。第 653 步点 (341, 249) 选站，第 959 步停在 3.62309 米，第 1025 步恢复步行并落在同一站台。独立采集 175 帧，含 48 帧自动返站，最低 −1.24533 米/秒。1049 步及同数求解，无采样缺口，六个旧合成键无覆盖或删除。这个会话没有再次编辑或暂停巡航。
+
+逐帧表按原顺序保留 93、390、175 帧，布尔值为 1 和 0，空白表示字段缺失、空值或空串。原版未逐帧记录视口，固定视口见 before.json。s 为显示线路里程，v 为米/秒。末四帧设置冻结的情况见上一节。三次浏览器均已退出。完成后重新通过三个启动器各 100 项清单检查。
+
+## 回放与复核
+
+完整原始记录只保留在私有测试目录的 `WindStars-M02-53-69-Touch-Evidence.zip`。共 3,080,164 字节，27 项，含 11 张未修改的截图及各会话原始 web.json、samples.local.json。逐项解压比对通过。SHA-256 为 `50c39bbf68bc5d4ad8aa786eb5bd3f6a69605808c1f005c39a4940faa0488acf`。不含浏览器用户目录、存档正文或程序资源。解压后可在新目录运行下列命令。
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -B verify.py baseline baseline-recheck.json
+python3 -B verify.py narrow narrow-recheck.json
+python3 -B verify.py wide wide-recheck.json
+cmp before.json baseline-recheck.json
+cmp after.json narrow-recheck.json
+cmp wide.json wide-recheck.json
+```
+
+重新构建需要原 52 私有工作区 W52，内含 base、original、release 和 walk，另需同一文件系统内的全新输出路径。P 指本检查目录。原版和候选保留各自启动器。CHROMIUM_BIN 应导出为已验证的原浏览器路径。运行均应串行，使用空白测试目录。关页后的 legacy.py 只检查本轮新建的单日志合成测试目录。
+
+```sh
+python3 -B "$P/build.py" "$W52" "$CANDIDATE"
+node "$CANDIDATE/runner/play.mjs" --verify
+node "$P/reproduce.mjs" "$W52/release/on" "$W52/walk" "$BEFORE"
+WS_VIEW=576 node "$P/web.mjs" "$CANDIDATE" "$W52/walk" "$NARROW"
+WS_VIEW=844 node "$P/web.mjs" "$CANDIDATE" "$W52/walk" "$WIDE"
+python3 -B "$P/legacy.py" "$NARROW"
+```
