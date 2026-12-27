@@ -1,0 +1,630 @@
+{
+  "sourceCommit": "54946666744e73fb7a04f08e4ecc4f8946621537",
+  "webCommit": "b25f2767f50e8663a9e01b09d70d26a47baa1f9c",
+  "pin": {
+    "files": [
+      854,
+      101,
+      120
+    ],
+    "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+    "web": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+    "runtime": "056657a817c8d2ccd6a0942f0b09e3c93abc599b943dadbb40014b19e499a91c",
+    "deps": {
+      "typescript": "5.9.3",
+      "three": "0.180.0",
+      "@types/three": "0.180.0",
+      "@dimforge/rapier3d-compat": "0.17.3",
+      "vite": "6.4.6",
+      "esbuild": "0.25.12",
+      "playwright": "1.66.0",
+      "@napi-rs/canvas": "0.1.100"
+    },
+    "focus": {
+      "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+      "src/world/local-index.ts": "7b8f2f63b32c0f846f14e6a001a390c2e292717993facc1aefc9d9b6f4088ba4",
+      "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+      "src/cartography/m02-shaft-host.ts": "bcbce91183067103d2cc26ccf4c51fa656d78950c0b7a4e3613b69a100554e5d",
+      "src/cartography/m02-loaded-lift-device.ts": "1f1f1e69e39ddac66ba109da950887c404af7d535cf0979dc52be3f3c0066b57",
+      "src/cartography/m02-s43-carrier.ts": "cf8760769479f8b8b0ea06d4ac2e6f13c91ab40212e095738400d394f37606fe",
+      "src/cartography/rail-lift-view.ts": "5ed031e188f07499fe62cb00804bdf2022168a84efc059db36bf1ef15dae839c",
+      "src/cartography/m02-lift-through.ts": "e977c6e5241b733ef2bb6e69232e6f9f691c7dddd082dc8b7a9ede68dba9f1f5",
+      "src/cartography/m02-world-ride.ts": "e67ba398e01ba2501b9308de7f39c30cddd06912f631e44984f3d2e31b08391f",
+      "src/cartography/m02-loaded-lift-mechanics.ts": "6b15f96490126e361a68c5bd8dd64b47749b4653575c893d8545b9a622f8f15a",
+      "src/cartography/rail-lift.ts": "0e1a6c1f28f89c8279f7670f4fd76931dd07e83e03cc82f81424ea30c46b1502"
+    }
+  },
+  "positive": {
+    "first": [
+      48,
+      4
+    ],
+    "last": [
+      10884,
+      31100
+    ],
+    "samples": 1807,
+    "steps": 10836,
+    "trees": 31096,
+    "segments": [
+      {
+        "phase": "ready",
+        "after": 48,
+        "through": 150,
+        "samples": 17,
+        "steps": 102,
+        "trees": 2,
+        "perSimSec": 1.1765,
+        "deltaHist": {
+          "0": 15,
+          "1": 2
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "signal",
+        "after": 150,
+        "through": 300,
+        "samples": 25,
+        "steps": 150,
+        "trees": 446,
+        "perSimSec": 178.4,
+        "deltaHist": {
+          "15": 1,
+          "17": 1,
+          "18": 23
+        },
+        "railQueries": 421
+      },
+      {
+        "phase": "points",
+        "after": 300,
+        "through": 348,
+        "samples": 8,
+        "steps": 48,
+        "trees": 98,
+        "perSimSec": 122.5,
+        "deltaHist": {
+          "12": 7,
+          "14": 1
+        },
+        "railQueries": 2
+      },
+      {
+        "phase": "lower",
+        "after": 348,
+        "through": 2214,
+        "samples": 311,
+        "steps": 1866,
+        "trees": 5600,
+        "perSimSec": 180.0643,
+        "deltaHist": {
+          "17": 1,
+          "18": 307,
+          "19": 3
+        },
+        "railQueries": 15852
+      },
+      {
+        "phase": "lift/securing",
+        "after": 2214,
+        "through": 2262,
+        "samples": 8,
+        "steps": 48,
+        "trees": 97,
+        "perSimSec": 121.25,
+        "deltaHist": {
+          "12": 7,
+          "13": 1
+        },
+        "railQueries": 2
+      },
+      {
+        "phase": "lift/transfer",
+        "after": 2262,
+        "through": 5280,
+        "samples": 503,
+        "steps": 3018,
+        "trees": 9052,
+        "perSimSec": 179.9602,
+        "deltaHist": {
+          "16": 1,
+          "18": 502
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "lift/landing",
+        "after": 5280,
+        "through": 5340,
+        "samples": 10,
+        "steps": 60,
+        "trees": 123,
+        "perSimSec": 123.0,
+        "deltaHist": {
+          "12": 9,
+          "15": 1
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "upper",
+        "after": 5340,
+        "through": 10416,
+        "samples": 846,
+        "steps": 5076,
+        "trees": 15231,
+        "perSimSec": 180.0355,
+        "deltaHist": {
+          "17": 1,
+          "18": 841,
+          "19": 4
+        },
+        "railQueries": 44996
+      },
+      {
+        "phase": "wait",
+        "after": 10416,
+        "through": 10530,
+        "samples": 19,
+        "steps": 114,
+        "trees": 16,
+        "perSimSec": 8.4211,
+        "deltaHist": {
+          "0": 17,
+          "1": 1,
+          "15": 1
+        },
+        "railQueries": 8
+      },
+      {
+        "phase": "board",
+        "after": 10530,
+        "through": 10560,
+        "samples": 5,
+        "steps": 30,
+        "trees": 1,
+        "perSimSec": 2.0,
+        "deltaHist": {
+          "0": 4,
+          "1": 1
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "ride",
+        "after": 10560,
+        "through": 10704,
+        "samples": 24,
+        "steps": 144,
+        "trees": 426,
+        "perSimSec": 177.5,
+        "deltaHist": {
+          "12": 1,
+          "18": 23
+        },
+        "railQueries": 710
+      },
+      {
+        "phase": "exit",
+        "after": 10704,
+        "through": 10734,
+        "samples": 5,
+        "steps": 30,
+        "trees": 0,
+        "perSimSec": 0.0,
+        "deltaHist": {
+          "0": 5
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "wait",
+        "after": 10734,
+        "through": 10884,
+        "samples": 25,
+        "steps": 150,
+        "trees": 4,
+        "perSimSec": 1.6,
+        "deltaHist": {
+          "0": 22,
+          "1": 2,
+          "2": 1
+        },
+        "railQueries": 0
+      }
+    ],
+    "chunks": 11,
+    "raw": "ee2aa20da418e7ee097fe7a2791146b346f99c864c87fce3ac16932345241d86",
+    "includesFirst": 10842
+  },
+  "estop": {
+    "first": [
+      18,
+      4
+    ],
+    "last": [
+      2616,
+      6994
+    ],
+    "samples": 434,
+    "steps": 2598,
+    "trees": 6990,
+    "segments": [
+      {
+        "phase": "ready",
+        "after": 18,
+        "through": 108,
+        "samples": 15,
+        "steps": 90,
+        "trees": 1,
+        "perSimSec": 0.6667,
+        "deltaHist": {
+          "0": 14,
+          "1": 1
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "signal",
+        "after": 108,
+        "through": 258,
+        "samples": 25,
+        "steps": 150,
+        "trees": 446,
+        "perSimSec": 178.4,
+        "deltaHist": {
+          "15": 1,
+          "17": 1,
+          "18": 23
+        },
+        "railQueries": 421
+      },
+      {
+        "phase": "points",
+        "after": 258,
+        "through": 306,
+        "samples": 8,
+        "steps": 48,
+        "trees": 98,
+        "perSimSec": 122.5,
+        "deltaHist": {
+          "12": 7,
+          "14": 1
+        },
+        "railQueries": 2
+      },
+      {
+        "phase": "lower",
+        "after": 306,
+        "through": 2172,
+        "samples": 311,
+        "steps": 1866,
+        "trees": 5600,
+        "perSimSec": 180.0643,
+        "deltaHist": {
+          "17": 1,
+          "18": 307,
+          "19": 3
+        },
+        "railQueries": 15852
+      },
+      {
+        "phase": "lift/securing",
+        "after": 2172,
+        "through": 2220,
+        "samples": 8,
+        "steps": 48,
+        "trees": 97,
+        "perSimSec": 121.25,
+        "deltaHist": {
+          "12": 7,
+          "13": 1
+        },
+        "railQueries": 2
+      },
+      {
+        "phase": "lift/transfer",
+        "after": 2220,
+        "through": 2400,
+        "samples": 30,
+        "steps": 180,
+        "trees": 538,
+        "perSimSec": 179.3333,
+        "deltaHist": {
+          "16": 1,
+          "18": 29
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "lift/emergencyBrake",
+        "after": 2400,
+        "through": 2466,
+        "samples": 11,
+        "steps": 66,
+        "trees": 198,
+        "perSimSec": 180.0,
+        "deltaHist": {
+          "18": 11
+        },
+        "railQueries": 0
+      },
+      {
+        "phase": "fault",
+        "after": 2466,
+        "through": 2616,
+        "samples": 25,
+        "steps": 150,
+        "trees": 12,
+        "perSimSec": 4.8,
+        "deltaHist": {
+          "0": 22,
+          "1": 2,
+          "10": 1
+        },
+        "railQueries": 0
+      }
+    ],
+    "chunks": 3,
+    "raw": "0e12d711e32edfa497b1f2bfecb894f36812701613b803e3eab90d41010e4273",
+    "includesFirst": 2604
+  },
+  "native": {
+    "first": [
+      1,
+      1
+    ],
+    "last": [
+      10449,
+      30867
+    ],
+    "samples": 10449,
+    "steps": 10448,
+    "trees": 30866,
+    "segments": [
+      {
+        "phase": "start",
+        "after": 1,
+        "through": 4,
+        "samples": 3,
+        "steps": 3,
+        "trees": 3,
+        "perSimSec": 60.0,
+        "deltaHist": {
+          "1": 3
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 2317.26,
+        "wallStepP95": 43.457
+      },
+      {
+        "phase": "ready",
+        "after": 4,
+        "through": 48,
+        "samples": 44,
+        "steps": 44,
+        "trees": 47,
+        "perSimSec": 64.0909,
+        "deltaHist": {
+          "1": 43,
+          "4": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 1798.25,
+        "wallStepP95": 44.186
+      },
+      {
+        "phase": "signal",
+        "after": 48,
+        "through": 200,
+        "samples": 152,
+        "steps": 152,
+        "trees": 455,
+        "perSimSec": 179.6053,
+        "deltaHist": {
+          "2": 7,
+          "3": 144,
+          "9": 1
+        },
+        "railQueries": 425,
+        "threadMsPerSimSec": 5197.676,
+        "wallStepP95": 116.672
+      },
+      {
+        "phase": "points",
+        "after": 200,
+        "through": 250,
+        "samples": 50,
+        "steps": 50,
+        "trees": 101,
+        "perSimSec": 121.2,
+        "deltaHist": {
+          "2": 49,
+          "3": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 4472.576,
+        "wallStepP95": 114.063
+      },
+      {
+        "phase": "lower",
+        "after": 250,
+        "through": 2114,
+        "samples": 1864,
+        "steps": 1864,
+        "trees": 5597,
+        "perSimSec": 180.1609,
+        "deltaHist": {
+          "2": 1,
+          "3": 1859,
+          "4": 3,
+          "6": 1
+        },
+        "railQueries": 15854,
+        "threadMsPerSimSec": 5702.51,
+        "wallStepP95": 149.021
+      },
+      {
+        "phase": "lift/dock",
+        "after": 2114,
+        "through": 2115,
+        "samples": 1,
+        "steps": 1,
+        "trees": 2,
+        "perSimSec": 120.0,
+        "deltaHist": {
+          "2": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 3840.12,
+        "wallStepP95": 65.028
+      },
+      {
+        "phase": "lift/securing",
+        "after": 2115,
+        "through": 2161,
+        "samples": 46,
+        "steps": 46,
+        "trees": 92,
+        "perSimSec": 120.0,
+        "deltaHist": {
+          "2": 46
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 3118.03,
+        "wallStepP95": 60.984
+      },
+      {
+        "phase": "lift/transfer",
+        "after": 2161,
+        "through": 5180,
+        "samples": 3019,
+        "steps": 3019,
+        "trees": 9056,
+        "perSimSec": 179.9801,
+        "deltaHist": {
+          "2": 1,
+          "3": 3018
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 4543.993,
+        "wallStepP95": 106.045
+      },
+      {
+        "phase": "lift/landing",
+        "after": 5180,
+        "through": 5242,
+        "samples": 62,
+        "steps": 62,
+        "trees": 125,
+        "perSimSec": 120.9677,
+        "deltaHist": {
+          "2": 61,
+          "3": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 4098.594,
+        "wallStepP95": 95.878
+      },
+      {
+        "phase": "upper",
+        "after": 5242,
+        "through": 10318,
+        "samples": 5076,
+        "steps": 5076,
+        "trees": 15235,
+        "perSimSec": 180.0827,
+        "deltaHist": {
+          "3": 5071,
+          "4": 4,
+          "6": 1
+        },
+        "railQueries": 45004,
+        "threadMsPerSimSec": 4751.38,
+        "wallStepP95": 114.235
+      },
+      {
+        "phase": "wait",
+        "after": 10318,
+        "through": 10331,
+        "samples": 13,
+        "steps": 13,
+        "trees": 15,
+        "perSimSec": 69.2308,
+        "deltaHist": {
+          "1": 12,
+          "3": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 2206.735,
+        "wallStepP95": 60.242
+      },
+      {
+        "phase": "board",
+        "after": 10331,
+        "through": 10362,
+        "samples": 31,
+        "steps": 31,
+        "trees": 32,
+        "perSimSec": 61.9355,
+        "deltaHist": {
+          "1": 30,
+          "2": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 2135.373,
+        "wallStepP95": 53.539
+      },
+      {
+        "phase": "ride",
+        "after": 10362,
+        "through": 10369,
+        "samples": 7,
+        "steps": 7,
+        "trees": 25,
+        "perSimSec": 214.2857,
+        "deltaHist": {
+          "1": 1,
+          "4": 6
+        },
+        "railQueries": 30,
+        "threadMsPerSimSec": 5385.249,
+        "wallStepP95": 105.494
+      },
+      {
+        "phase": "exit",
+        "after": 10369,
+        "through": 10400,
+        "samples": 31,
+        "steps": 31,
+        "trees": 31,
+        "perSimSec": 60.0,
+        "deltaHist": {
+          "1": 31
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 1948.827,
+        "wallStepP95": 63.123
+      },
+      {
+        "phase": "wait",
+        "after": 10400,
+        "through": 10449,
+        "samples": 49,
+        "steps": 49,
+        "trees": 50,
+        "perSimSec": 61.2245,
+        "deltaHist": {
+          "1": 48,
+          "2": 1
+        },
+        "railQueries": 0,
+        "threadMsPerSimSec": 2428.151,
+        "wallStepP95": 60.546
+      }
+    ],
+    "chunks": 179,
+    "raw": "16d263e4d784e48d35e7be65374320449200db82f633084b972ed1992cb94c4f"
+  }
+}
