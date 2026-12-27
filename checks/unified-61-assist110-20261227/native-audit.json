@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "walk": {
+    "from": 2042,
+    "rail": 80.01445991339463,
+    "leave": 2054,
+    "landed": 2116,
+    "layer": "L0",
+    "region": "windstars.base.site.mirror",
+    "horizontal": 2.996296220777907,
+    "space": 3.057000851257976,
+    "far": 2260,
+    "miss": 0.02567915274340921,
+    "back": 2408,
+    "seated": 2470,
+    "end": 2476,
+    "walking": 293,
+    "observations": 434,
+    "noAutoExit": 12,
+    "farDenied": true,
+    "stationary": true
+  },
+  "steps": 12193,
+  "solves": 12193,
+  "runs": [
+    {
+      "case": "fast",
+      "step": 1659,
+      "chosen": 3.1,
+      "speed": 3.0293905634160434,
+      "clickM": 72.48505319960437,
+      "leadM": 7.545128800395631,
+      "brakeCommandAfter": 2009,
+      "brakeSpeed": 0.48519062473856345,
+      "brakeM": 79.93153790448025,
+      "rest": 2027,
+      "actualM": 80.01445991339463,
+      "differenceM": -0.015722086605364893,
+      "maxReplayResidual": 4.996592029016256e-10,
+      "observed": 373
+    },
+    {
+      "case": "reverse",
+      "step": 2856,
+      "chosen": 1.2,
+      "speed": -1.1943451072135898,
+      "clickM": 82.06558461989437,
+      "leadM": 2.03540261989437,
+      "brakeCommandAfter": 3005,
+      "brakeSpeed": -0.4961365674498856,
+      "brakeM": 80.13451022846861,
+      "rest": 3023,
+      "actualM": 80.04852015030006,
+      "differenceM": 0.01833815030006747,
+      "maxReplayResidual": 4.987157353752991e-10,
+      "observed": 172
+    },
+    {
+      "case": "middle",
+      "step": 3781,
+      "chosen": 1.7,
+      "speed": 1.6646238665913173,
+      "clickM": 76.10646242039104,
+      "leadM": 3.9237195796089566,
+      "brakeCommandAfter": 4002,
+      "brakeSpeed": 0.4832849213341409,
+      "brakeM": 79.93175878876417,
+      "rest": 4020,
+      "actualM": 80.01414664267915,
+      "differenceM": -0.016035357320845378,
+      "maxReplayResidual": 4.996678626412177e-10,
+      "observed": 244
+    },
+    {
+      "case": "slow",
+      "step": 4685,
+      "chosen": 0.5,
+      "speed": 0.49700112460858126,
+      "clickM": 78.68402159032176,
+      "leadM": 1.3461604096782338,
+      "brakeCommandAfter": 4838,
+      "brakeSpeed": 0.49781023662423524,
+      "brakeM": 79.9297418530823,
+      "rest": 4856,
+      "actualM": 80.01620104871931,
+      "differenceM": -0.013980951280686327,
+      "maxReplayResidual": 4.990718394104476e-10,
+      "observed": 176
+    }
+  ],
+  "aborts": [
+    {
+      "kind": "cancel",
+      "request": 5518,
+      "next": 5519,
+      "stoppedBy": 5562,
+      "s": 73.8956651429431,
+      "nextBlock": null
+    },
+    {
+      "kind": "brake",
+      "request": 5956,
+      "next": 5957,
+      "stoppedBy": 6001,
+      "s": 73.92369744129627,
+      "nextBlock": null
+    },
+    {
+      "kind": "blur",
+      "request": 6395,
+      "next": 6396,
+      "stoppedBy": 6439,
+      "s": 73.88330832795441,
+      "nextBlock": null
+    },
+    {
+      "kind": "weather",
+      "request": 6831,
+      "next": 6832,
+      "stoppedBy": 6875,
+      "s": 73.89206246592869,
+      "nextBlock": null
+    },
+    {
+      "kind": "obstacle",
+      "request": 7267,
+      "next": 7268,
+      "stoppedBy": 7306,
+      "s": 73.76718341209347,
+      "nextBlock": "m02.visible.obstruction"
+    }
+  ],
+  "lateGuards": [
+    "blocked-landing",
+    "late-weather"
+  ],
+  "reverseWait": 16,
+  "manualPast": 84.85531796703398,
+  "autoHome": 3.623810274259088,
+  "autoError": 0.023810274259087993,
+  "atPlatformOnFoot": true,
+  "legacyChecks": 73158,
+  "peaks": [
+    106,
+    350
+  ]
+}

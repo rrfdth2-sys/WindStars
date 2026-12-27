@@ -1,0 +1,803 @@
+{
+  "drivers": {
+    "before.json": "c021fe75251b03f8d97a6098705a2d8a1ec341260c4bce076b4adfd0c481af00",
+    "before.tsv": "adc164dee9f62cd44e4112bfe19a70c38025541725ec971fa355afbc83942bd8",
+    "build.json": "e36bd6dc86102e45b3c6e249bb5a8660492b67268c521f4c5b2bbae24088fe7d",
+    "cold.mjs": "efae0e533e081a53ce9f9d9a61ef033b068a333999e10c78330a851ab67f2b31",
+    "deny.mjs": "a868f5da591345b9f7e4bff10ceb23cb13f17e72a400280a64fb69be9c968876",
+    "leave.mjs": "ebd6bcfdcdd7db1feb49894425099828205b1f54d97104370707f6bb656f8aaa",
+    "station.mjs": "245b80309fbba4523c4aa1c73ed58930fa194a80564061f142a348172dfb5624",
+    "station.patch": "0c76c33e1ff7bc6e8652f50e0827d06cf0b9ade9f97c05fc60beb809ad6c4ccf"
+  },
+  "full": {
+    "guard": {
+      "ticks": 2219,
+      "solves": 2219,
+      "legacy": 6,
+      "saves": 2,
+      "guard": {
+        "active": 273,
+        "bufferCount": 2,
+        "vehicles": 5,
+        "lifts": 2,
+        "fallbacks": 0
+      },
+      "indexes": [
+        4,
+        3721
+      ],
+      "streamCalls": 7791,
+      "remote": 3719,
+      "release": 5,
+      "windows": {
+        "9": 1338,
+        "12": 262,
+        "14": 2712,
+        "16": 2566,
+        "18": 913
+      },
+      "finalCount": 9,
+      "minActive": 106,
+      "peakActive": 339,
+      "revoked83": 0,
+      "failed85": "",
+      "rawResult": "14f5e08fa1e53a5de669c9e39265294d9996d6218d01f2c7d692eab100a54238",
+      "rawGuard": "df89f5a32b83bedefbc41c8ccddb7205113d88b317e9cccdb9674005536bcf2e",
+      "changes": "87601d1bb89c82068e73da8e78e79108e67ffdd1e9225aa0687453b527a7e7e9",
+      "streams": "acb25b0e597bdeac3283477b78ca51e5ad7ef35c2b36df89b19ab5759a26a87b"
+    },
+    "clicks": [
+      {
+        "n": 286,
+        "stand": 2,
+        "shape": 2,
+        "scan": 336,
+        "remote": 21,
+        "release": 1,
+        "index": 6,
+        "lockRays": 72
+      }
+    ],
+    "firstOffer": 230,
+    "walk": 10.047699850535022,
+    "trace": "c86f7d7bb6fdac9d4e3c072ad530c6b4755646de8d2ac0b92add4573a7cae381",
+    "events": [
+      {
+        "name": "cold",
+        "n": 6,
+        "canCall": false,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "ready",
+        "n": 286,
+        "canCall": true,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "at-rest",
+        "n": 2119,
+        "canCall": false,
+        "calling": false,
+        "canBoard": true,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "seated",
+        "n": 2163,
+        "canCall": false,
+        "calling": false,
+        "canBoard": false,
+        "mounted": true,
+        "grounded": true,
+        "collider": false
+      },
+      {
+        "name": "alighted",
+        "n": 2203,
+        "canCall": false,
+        "calling": false,
+        "canBoard": true,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "settled",
+        "n": 2219,
+        "canCall": false,
+        "calling": false,
+        "canBoard": true,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      }
+    ],
+    "snapshots": [
+      {
+        "step": "287",
+        "s": "3.6",
+        "v": "0",
+        "travel": "0",
+        "legs": "3",
+        "casts": "970",
+        "calling": "1",
+        "board": "0",
+        "arm": "brake",
+        "reason": "BRAKE"
+      },
+      {
+        "step": "294",
+        "s": "3.600008897",
+        "v": "0.000533816",
+        "travel": "0.000008897",
+        "legs": "3",
+        "casts": "1006",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "470",
+        "s": "8.261051502",
+        "v": "3.1",
+        "travel": "4.661051502",
+        "legs": "3",
+        "casts": "3478",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "478",
+        "s": "8.674011157",
+        "v": "3.1",
+        "travel": "5.074011157",
+        "legs": "3",
+        "casts": "3710",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "1106",
+        "s": "41.111311874",
+        "v": "3.1",
+        "travel": "37.511311874",
+        "legs": "2",
+        "casts": "21922",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "1914",
+        "s": "82.782991752",
+        "v": "2.894270959",
+        "travel": "79.182991752",
+        "legs": "1",
+        "casts": "44884",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "2118",
+        "s": "86.363877896",
+        "v": "0",
+        "travel": "82.763877896",
+        "legs": "0",
+        "casts": "45945",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "BERTH"
+      },
+      {
+        "step": "2119",
+        "s": "86.363877896",
+        "v": "0",
+        "travel": "82.763877896",
+        "legs": "0",
+        "casts": "45945",
+        "calling": "0",
+        "board": "1",
+        "arm": "brake",
+        "reason": "BERTH"
+      }
+    ],
+    "counts": [
+      {
+        "event": "ready",
+        "n": 286,
+        "ui": 280,
+        "stand": 0,
+        "insideUI": 0,
+        "remote": 0,
+        "rideTicks": 0,
+        "rideStand": 0,
+        "index": 31
+      },
+      {
+        "event": "first-motion",
+        "n": 294,
+        "ui": 292,
+        "stand": 15,
+        "insideUI": 0,
+        "remote": 71,
+        "rideTicks": 8,
+        "rideStand": 8,
+        "index": 63
+      },
+      {
+        "event": "acceleration",
+        "n": 478,
+        "ui": 476,
+        "stand": 199,
+        "insideUI": 0,
+        "remote": 439,
+        "rideTicks": 192,
+        "rideStand": 192,
+        "index": 431
+      },
+      {
+        "event": "end-run",
+        "n": 2119,
+        "ui": 2117,
+        "stand": 1840,
+        "insideUI": 0,
+        "remote": 3719,
+        "rideTicks": 1833,
+        "rideStand": 1833,
+        "index": 3717
+      }
+    ],
+    "startStep": 286,
+    "firstMotion": 294,
+    "origin": 3.6,
+    "end": 86.36387789554766,
+    "steps": 1833,
+    "refused": [
+      "off-platform",
+      "wet-before-click",
+      "occupied-destination",
+      "obstacle-beyond-lookahead",
+      "missing-boundary-support",
+      "duplicate-before-first-step",
+      "already-here",
+      "boarding",
+      "occupied"
+    ],
+    "duplicates": 25,
+    "topSpeed": 3.1,
+    "checkpoint": "4ba5b1188f3b2ef0d5e13b6ca620c286f044c9719fb5a9f95e9e9c90baf78a30",
+    "poses": "eea49d45ba0835eeddf9879521558f9fc5efd9cd9c37804f8658adf2b7d1fc2c",
+    "topAt": 470,
+    "crossings": [
+      [
+        1106,
+        "m02.silver-foothills.join",
+        41.083345953707585,
+        41.05964520721725,
+        41.11131187388392,
+        3.1
+      ],
+      [
+        1914,
+        "m02.north-ring.join",
+        82.76387789554767,
+        82.73475390253006,
+        82.78299175184472,
+        2.8942709588795927
+      ]
+    ],
+    "maxGap": 0.012097692489624001,
+    "maxModel": 0,
+    "maxShell": 4.117918629083504e-06,
+    "maxStep": 0.051666666666669414
+  },
+  "brake": {
+    "guard": {
+      "ticks": 621,
+      "solves": 621,
+      "legacy": 6,
+      "saves": 1,
+      "guard": {
+        "active": 191,
+        "bufferCount": 2,
+        "vehicles": 5,
+        "lifts": 2,
+        "fallbacks": 0
+      },
+      "indexes": [
+        4,
+        723
+      ],
+      "streamCalls": 1714,
+      "remote": 742,
+      "release": 7,
+      "windows": {
+        "9": 309,
+        "12": 3,
+        "14": 24,
+        "16": 42,
+        "18": 1336
+      },
+      "finalCount": 9,
+      "minActive": 106,
+      "peakActive": 234,
+      "revoked83": 0,
+      "failed85": "",
+      "rawResult": "871cfa6f221528a8f4b9f6441e7bdb493fdb6b305a67478c905280f72d7fdae2",
+      "rawGuard": "b8003efb15e6568f4c65f48488e08a50a834855f5dbeddda14994698778ab162",
+      "changes": "5385d4a3d35d3316e8bb2a937557e6fc3513b47b955e6b312f25268518e822d9",
+      "streams": "a818941a498b6678c6299aaef353c516b37152df4f56a40ce185609994258530"
+    },
+    "clicks": [
+      {
+        "n": 286,
+        "stand": 2,
+        "shape": 2,
+        "scan": 336,
+        "remote": 21,
+        "release": 1,
+        "index": 6,
+        "lockRays": 72
+      },
+      {
+        "n": 448,
+        "stand": 2,
+        "shape": 2,
+        "scan": 320,
+        "remote": 20,
+        "release": 1,
+        "index": 7,
+        "lockRays": 72
+      }
+    ],
+    "firstOffer": 230,
+    "walk": 10.047699850535022,
+    "trace": "1a0414d90dac492f1393c7c1688b6caac30d4c5ff899e88b853b64428e029dc4",
+    "events": [
+      {
+        "name": "cold",
+        "n": 6,
+        "canCall": false,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "ready",
+        "n": 286,
+        "canCall": true,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "dry-lost",
+        "n": 420,
+        "canCall": false,
+        "calling": true,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "dry-stop",
+        "n": 448,
+        "canCall": false,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "obstacle-added",
+        "n": 587,
+        "canCall": false,
+        "calling": true,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      },
+      {
+        "name": "obstacle-stop",
+        "n": 621,
+        "canCall": true,
+        "calling": false,
+        "canBoard": false,
+        "mounted": false,
+        "grounded": true,
+        "collider": true
+      }
+    ],
+    "snapshots": [
+      {
+        "step": "420",
+        "s": "6.010083317",
+        "v": "2.272539213",
+        "travel": "2.410083317",
+        "legs": "3",
+        "casts": "2284",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "421",
+        "s": "6.046555186",
+        "v": "2.188312165",
+        "travel": "2.446555186",
+        "legs": "0",
+        "casts": "2303",
+        "calling": "1",
+        "board": "0",
+        "arm": "emergency",
+        "reason": "EMERGENCY"
+      },
+      {
+        "step": "448",
+        "s": "6.50757297",
+        "v": "0",
+        "travel": "2.90757297",
+        "legs": "0",
+        "casts": "2568",
+        "calling": "0",
+        "board": "0",
+        "arm": "brake",
+        "reason": "EMERGENCY"
+      },
+      {
+        "step": "449",
+        "s": "6.50757297",
+        "v": "0",
+        "travel": "2.90757297",
+        "legs": "3",
+        "casts": "2893",
+        "calling": "1",
+        "board": "0",
+        "arm": "brake",
+        "reason": "BRAKE"
+      },
+      {
+        "step": "587",
+        "s": "9.536702244",
+        "v": "2.597545738",
+        "travel": "5.936702244",
+        "legs": "3",
+        "casts": "4470",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "RUN"
+      },
+      {
+        "step": "588",
+        "s": "9.580316616",
+        "v": "2.616862303",
+        "travel": "5.980316616",
+        "legs": "3",
+        "casts": "4485",
+        "calling": "1",
+        "board": "0",
+        "arm": "power",
+        "reason": "OBSTACLE"
+      },
+      {
+        "step": "589",
+        "s": "9.622564474",
+        "v": "2.534871518",
+        "travel": "6.022564474",
+        "legs": "0",
+        "casts": "4500",
+        "calling": "1",
+        "board": "0",
+        "arm": "emergency",
+        "reason": "EMERGENCY"
+      },
+      {
+        "step": "621",
+        "s": "10.266522885",
+        "v": "0",
+        "travel": "6.666522885",
+        "legs": "0",
+        "casts": "4825",
+        "calling": "0",
+        "board": "0",
+        "arm": "brake",
+        "reason": "EMERGENCY"
+      }
+    ],
+    "counts": [
+      {
+        "event": "ready",
+        "n": 286,
+        "ui": 280,
+        "stand": 0,
+        "insideUI": 0,
+        "remote": 0,
+        "rideTicks": 0,
+        "rideStand": 0,
+        "index": 31
+      },
+      {
+        "event": "first-motion",
+        "n": 294,
+        "ui": 292,
+        "stand": 15,
+        "insideUI": 0,
+        "remote": 71,
+        "rideTicks": 8,
+        "rideStand": 8,
+        "index": 63
+      },
+      {
+        "event": "acceleration",
+        "n": 478,
+        "ui": 477,
+        "stand": 201,
+        "insideUI": 0,
+        "remote": 457,
+        "rideTicks": 192,
+        "rideStand": 192,
+        "index": 437
+      },
+      {
+        "event": "end-run",
+        "n": 621,
+        "ui": 620,
+        "stand": 344,
+        "insideUI": 0,
+        "remote": 742,
+        "rideTicks": 335,
+        "rideStand": 335,
+        "index": 724
+      }
+    ],
+    "startStep": 286,
+    "firstMotion": 294,
+    "origin": 3.6,
+    "end": 86.36387789554766,
+    "steps": 335,
+    "refused": [
+      "off-platform",
+      "wet-before-click",
+      "occupied-destination",
+      "obstacle-beyond-lookahead",
+      "missing-boundary-support",
+      "duplicate-before-first-step"
+    ],
+    "duplicates": 5,
+    "topSpeed": 2.6168623025897326,
+    "checkpoint": "4ba5b1188f3b2ef0d5e13b6ca620c286f044c9719fb5a9f95e9e9c90baf78a30",
+    "restartAt": 6.507572969962585,
+    "stop": 10.266522884792849,
+    "obstacleAt": 15.536702243886298
+  },
+  "leave": {
+    "guard": {
+      "ticks": 871,
+      "solves": 871,
+      "legacy": 6,
+      "saves": 0,
+      "guard": {
+        "active": 191,
+        "bufferCount": 2,
+        "vehicles": 5,
+        "lifts": 2,
+        "fallbacks": 0
+      },
+      "indexes": [
+        4,
+        543
+      ],
+      "streamCalls": 1682,
+      "remote": 569,
+      "release": 2,
+      "windows": {
+        "9": 600,
+        "12": 1,
+        "14": 8,
+        "15": 10,
+        "16": 156,
+        "18": 907
+      },
+      "finalCount": 9,
+      "minActive": 106,
+      "peakActive": 219,
+      "revoked83": 0,
+      "failed85": "",
+      "rawResult": "789bc5077f3e9ecfaf6bbc0b3ef75a1d93a70bc5a5bdf4b796c0b22d7744e6d9",
+      "rawGuard": "89ba1532f047072c4bb02fa8101a65f0dbc611eeed41e42330d42a39732b18f9",
+      "changes": "012445c798b4a2de5731d825aa3f23b3fd65ecd871ee1108cf9bf2b24e4522ee",
+      "streams": "54010b95aa8ffd5e7b807c9e69ce362ae7729528975330fc25bf05e296af6a74"
+    },
+    "withoutIndex": "97411bd30b94b25f901f11524a3567eff285b123e39000054f0044f8dcb0c52b",
+    "outside72": [
+      1,
+      1,
+      1
+    ],
+    "returned240": [
+      4,
+      240,
+      4
+    ],
+    "press": 6,
+    "braking": 245,
+    "halt": 284,
+    "haltAt": 12.032841589130339,
+    "walk": 8.895957625006222,
+    "grounded": 865,
+    "poses": "2e37fd5fa796937db5936b830e8509d65e80d5bb04efc7afc82bd27803b1c11c",
+    "confirmed": {
+      "n": 415,
+      "vehicleTick": 278,
+      "arm": "brake",
+      "v": 0,
+      "s": 12.032841589130339
+    }
+  },
+  "denials": {
+    "guard": {
+      "ticks": 233,
+      "solves": 233,
+      "legacy": 6,
+      "saves": 0,
+      "guard": {
+        "active": 219,
+        "bufferCount": 2,
+        "vehicles": 5,
+        "lifts": 2,
+        "fallbacks": 0
+      },
+      "indexes": [
+        4,
+        28
+      ],
+      "streamCalls": 259,
+      "remote": 21,
+      "release": 1,
+      "windows": {
+        "9": 239,
+        "12": 1,
+        "14": 8,
+        "16": 9,
+        "18": 2
+      },
+      "finalCount": 9,
+      "minActive": 106,
+      "peakActive": 219,
+      "revoked83": 0,
+      "failed85": "",
+      "rawResult": "ea1f4d8475a72616431b6a57bb038c433ae598dad901d4691162c966e06f4afc",
+      "rawGuard": "fcd9288e319db58c0c7a53d6a1fded85c0c60bc98016b223d11ac1b69ebf123b",
+      "changes": "29ecaa725dfd920ec3ebd8aadca7d18a48ab74568d0f399bbb58b07d4593ae3c",
+      "streams": "bc7519f2fc3a765021816d92e30c45b51bbb28ab2d301461d7fa821d739f3c49"
+    },
+    "events": [
+      {
+        "name": "capsule-only",
+        "step": 30,
+        "display": "prompt",
+        "stand": 1,
+        "shape": 1,
+        "remote": 0,
+        "release": 0,
+        "blocked": 1,
+        "calling": false
+      },
+      {
+        "name": "overlapping-floor",
+        "step": 30,
+        "display": "hidden",
+        "stand": 0,
+        "shape": 0,
+        "remote": 0,
+        "release": 0,
+        "blocked": 0,
+        "calling": false
+      },
+      {
+        "name": "missing-contact",
+        "step": 30,
+        "display": "hidden",
+        "stand": 0,
+        "shape": 0,
+        "remote": 0,
+        "release": 0,
+        "blocked": 0,
+        "calling": false
+      },
+      {
+        "name": "water-signal",
+        "step": 30,
+        "display": "hidden",
+        "stand": 0,
+        "shape": 0,
+        "remote": 0,
+        "release": 0,
+        "blocked": 0,
+        "calling": false
+      },
+      {
+        "name": "air-state",
+        "step": 30,
+        "display": "hidden",
+        "stand": 0,
+        "shape": 0,
+        "remote": 0,
+        "release": 0,
+        "blocked": 0,
+        "calling": false
+      },
+      {
+        "name": "weather-before-scan",
+        "step": 30,
+        "display": "disabled",
+        "stand": 1,
+        "shape": 1,
+        "remote": 0,
+        "release": 0,
+        "blocked": 0,
+        "calling": false
+      },
+      {
+        "name": "weather-after-scan",
+        "step": 30,
+        "display": "disabled",
+        "stand": 2,
+        "shape": 2,
+        "remote": 21,
+        "release": 1,
+        "blocked": 0,
+        "calling": false
+      }
+    ],
+    "edgeClick": {
+      "step": 76,
+      "distance": 1.3662352726460711,
+      "stand": 0,
+      "shape": 0,
+      "remote": 0,
+      "release": 0,
+      "blocked": 0
+    },
+    "counts": {
+      "stand": 4,
+      "shape": 4,
+      "remote": 21,
+      "release": 1,
+      "blocked": 1
+    },
+    "restored": true,
+    "noAutoRestart": true,
+    "trainsUnchanged": true
+  },
+  "distanceM": 82.76387789554767
+}
