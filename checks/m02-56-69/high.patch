@@ -1,0 +1,80 @@
+--- again.mjs
++++ high.mjs
+@@ -57,7 +57,7 @@
+ const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding',
+  '--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ mkdirSync(out)
+-const {page,ctx,errors,seen,fresh}=await game.openWorld({high:false,test:{directory:out,browser:process.env.CHROMIUM_BIN,viewport,args}})
++const {page,ctx,errors,seen,fresh}=await game.openWorld({high:true,test:{directory:out,browser:process.env.CHROMIUM_BIN,viewport,args}})
+ chromium.launchPersistentContext=launch
+ const info={layouts:{},status:'HOLD',entry:game.entry,web:build.web,launcher:build.launcher,fresh,viewport,
+  assets:seen.size,walk:clean.trace,version:ctx.browser().version(),errors,events:[],images:{},inputs:[],android:'NOT RUN',deviceFPS:'NOT RUN'}
+@@ -72,6 +72,12 @@
+  page.setDefaultTimeout(120000)
+  const settings=()=>page.evaluate(()=>({quality:document.getElementById("quality").selectedIndex,qualityName:document.getElementById("quality").selectedOptions[0].text,weather:document.getElementById("weather").selectedIndex,adaptive:document.getElementById("adaptive").checked,flow:document.getElementById("flow").checked}))
+  info.cold=await settings()
++ info.bootInputs=await page.evaluate(()=>window.observed52)
++ info.scope='Original high-mode launcher, station and departure only. Launcher settings clicks kept separate.'
++ save()
++ assert(info.cold.quality===2&&info.cold.qualityName==='高')
++ assert(info.bootInputs.every(x=>['settings','close'].includes(x[2])&&x[1]==='click'&&!x[3]))
++ assert.deepEqual(info.bootInputs.map(x=>x[2]),['settings','close'])
+  const environment=await page.evaluate(()=>{
+    const q=s=>document.querySelector(s),c=q('#world'),d=c.dataset,gl=c.getContext('webgl2')
+    const ext=gl.getExtension('WEBGL_debug_renderer_info')
+@@ -128,7 +134,8 @@
+  const frames=[]
+  async function collect(){
+    const r=await page.evaluate(n=>({samples:window.rows52.slice(n),inputs:window.observed52}),frames.length)
+-   info.inputs=r.inputs;frames.push(...r.samples)
++   assert.deepEqual(info.bootInputs,r.inputs.slice(0,info.bootInputs.length))
++   info.inputs=r.inputs.slice(info.bootInputs.length);frames.push(...r.samples)
+    if(r.samples.length)appendFileSync(join(out,'frames.local.jsonl'),r.samples.map(x=>JSON.stringify(x)+'\n').join(''))
+    const q=frames.at(-1)
+    if(q)info.progress=[q.serial,q.step,q.s,q.v,q.phase,q.revision,q.actor,q.board,q.train,q.text]
+@@ -202,32 +209,36 @@
+ 
+  const anchor=async()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).position,prefix+slot)
+  const before=await anchor()
++ await shot('high-platform')
+  await tap('board')
+  const seat=await wait('seated',q=>q.phase==='ride'&&q.revision===1&&q.enabled&&q.controls.includes('制动'),160)
+  assert(seat.s===initial.s&&seat.v===0&&seat.value===3.1)
+  const saved=await anchor()
+  assert(saved.layer==='L0'&&saved.region===before.region)
+ 
+- const api={page,cdp,info,save,collect,mark,wait,current,frame,bounds,hold,up,tap,slide,touch,shot,anchor,
+-   settings,checkStorage,errors,frames,initial,seat,before,saved,out}
++
+  await hold('forward')
+  let near
+  try {
+-   near=await wait('north-approach',q=>q.s>=75.43&&q.command==='DRIVE'&&q.v>1,2400,true)
++   near=await wait('leaving',q=>q.s>=7.5&&q.command==='DRIVE'&&q.v>1.35,520,true)
+  }finally{await up()}
++ await tap('exit')
++ await mark('leaving',near)
++ const denied=await wait('moving-refused',q=>q.phase==='ride'&&q.text.includes('停稳再下车')&&q.revision===1&&!q.station,80)
++ assert(denied.v>0&&denied.s>near.s&&!denied.collider&&!denied.board)
+  await tap('brake')
+- await mark('north-approach',near)
+- const stage=await wait('staged',q=>q.s>near.s&&q.v===0&&q.arm==='brake'&&q.command==='PARK',250)
+- assert(!stage.station)
+- await slide('creep',0,value=>value===.5)
+- await (await import('./land-again.mjs')).run(api)
++ const park=await wait('braked',q=>q.command==='PARK'&&q.arm==='brake'&&q.v===0&&q.reason==='BRAKE',170)
++ assert(park.phase==='ride'&&park.revision===1&&park.s>denied.s)
++ assert.deepEqual(await anchor(),saved)
++ await shot('high-braked')
+  info.after=await checkStorage();assert.deepEqual(info.after,info.before)
+  info.finalSettings=await settings();assert.deepEqual(info.finalSettings,info.cold)
+  await collect()
+- assert(info.inputs.every(x=>x[3])&&info.inputs.filter(x=>x[1]==='pointerdown'&&x[2]==='exit'&&x[4]==='touch').length>=2)
++ assert(info.inputs.every(x=>x[3])&&info.inputs.filter(x=>x[1]==='pointerdown'&&x[2]==='exit'&&x[4]==='touch').length===1)
+  assert(!info.inputs.some(x=>x[2]?.startsWith('ws-full-perf')||x[2]==='auto'))
+  assert(frames.every(q=>!q.block&&!q.full&&!q.fallback&&!q.lost&&q.buffers.every(Boolean)&&q.owned===7784))
+  assert(frames.every(q=>q.phase!=='ride'||[1,3].includes(q.revision)&&q.busy&&!q.collider&&q.seatError<.00004))
++ assert.deepEqual(info.inputs.filter(x=>x[1]==='pointerdown'&&x[4]==='touch').map(x=>x[2]),['board','forward','exit','brake'])
+  info.status='PASS';info.frames=frames.length;save()
+  console.log('PASS',info.frames,frames.at(-1).step,info.after.preserved)
+ } catch(e) {

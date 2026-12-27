@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
 const raw=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const json=file=>JSON.parse(raw(file))
 const digest=file=>createHash('sha256').update(raw(file)).digest('hex')
@@ -91,8 +92,8 @@ function trajectory(rows,events,action,start,serial){
   return {action,click:start,lastTransitionSample:interval.at(-1).step,firstCompletedSample:after.step,
     samples:interval.length,maxResidualM:err,profileMinRimGapMM:1000*minimum,foot}
 }
-function verify(file){
- const w=json(file)
+export function audit(load=raw,log=console.log){
+ const file='touch.json',w=JSON.parse(load(file))
  common(w)
  assert.equal(w.status,'PASS')
  assert.deepEqual(w.before,c.before)
@@ -102,8 +103,9 @@ function verify(file){
  assert.equal(w.groundSave.region,'windstars.base.site.mirror')
  const rows=[]
  for(const [name,pin] of Object.entries(w.frames)){
-    assert.equal(digest(name),pin)
-    const [header,...data]=raw(name).trim().split('\n').map(s=>s.split('\t'))
+    const table=load(name)
+    assert.equal(createHash('sha256').update(table).digest('hex'),pin)
+    const [header,...data]=table.trim().split('\n').map(s=>s.split('\t'))
     for(const fields of data){
       assert.equal(fields.length,header.length)
       rows.push(Object.fromEntries(header.map((k,i)=>[k,['command','arm','phase'].includes(k)?fields[i]:Number(fields[i])])))
@@ -172,12 +174,29 @@ function verify(file){
  const controls=w.inputs.filter(x=>x[1]==='pointerdown').map(x=>[x[0],x[2]])
  assert(controls.filter(([n,k])=>k==='stick'&&n>ground.step&&n<back.step).length>=2)
  assert(controls.some(([n,k])=>k==='back'&&n>=again.step&&n<drive.step))
+ // Check the full reservation interval and gear reversal independently of event labels.
+ const grant=w.inputs.find(x=>x[1]==='click'&&x[2]==='exit'&&x[0]>=stable.step&&x[0]<=ground.step)
+ const backPress=w.inputs.find(x=>x[1]==='pointerdown'&&x[2]==='back'&&x[0]>again.step)
+ assert(grant&&backPress)
+ const atRest=rows.filter(q=>q.step>=e.stopped0.step&&q.step<=backPress[0])
+ assert(atRest.every(q=>q.v===0&&Math.abs(q.s-station)<1e-8))
+ assert(atRest.filter(q=>q.step<=grant[0]).every(q=>q.command==='PARK'&&q.arm==='brake'&&q.revision===1))
+ assert(atRest.filter(q=>q.phase==='walk').every(q=>Boolean(q.board)===Boolean(q.carActive)))
+ assert(atRest.filter(q=>!q.carActive).every(q=>q.phase==='walk'&&!q.board&&q.capsule))
+ const pause=rows.find(q=>q.step>backPress[0]&&q.command==='DWELL')
+ const reverse=rows.find(q=>q.step>backPress[0]&&q.command==='DRIVE')
+ assert(pause&&reverse&&pause.v===0&&pause.gear===1&&pause.step<reverse.step&&reverse.gear===-1)
+ assert(reverse.step-backPress[0]>=9)
+ assert(rows.filter(q=>q.step>=e.creep.step).every(q=>Math.abs(q.v)<=.500001))
+ assert(rows.filter(q=>q.step>=refused.step).every(q=>q.phase==='ride'&&q.revision===3&&q.arm==='brake'&&q.v===0))
+ assert.equal(w.hashes.runner,digest('again.mjs'))
+ assert.equal(digest('land-again.mjs'),'ce4df0b6fb2844ffc97d6037616c00df4b778c2e468402d2e438295154e63d58')
+ assert.equal(digest('walk.mjs'),'89974bbb809b5a5fbadf8421e2f61ff09eaca0cbc83dd7534006d98bef94acbc')
  const out=trajectory(rows,e,'exit',exit[0][0],2)
  const ret=trajectory(rows,e,'board',board[0][0],3)
  const reboardDistance=distance(out.foot,ret.foot)
  assert(reboardDistance<.18)
- console.log(JSON.stringify({file,frames:rows.length,fixed,solves,touchDown:controls.length,station,out,ret,
+ log(JSON.stringify({file,frames:rows.length,fixed,solves,touchDown:controls.length,station,out,ret,
   reboardDistance,walkM:w.distance,restartMps:drive.train[2],refusalAt:refused.train[1],oldKeys:w.after.preserved},null,2))
 }
-verify('touch.json')
-
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)audit()
