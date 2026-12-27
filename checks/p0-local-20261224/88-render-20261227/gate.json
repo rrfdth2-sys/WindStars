@@ -1,0 +1,80 @@
+{
+  "mode": "gate",
+  "baseCommit": "f9ce431b961a466cb44cfa655973a391966fcc55",
+  "patch": {
+    "id": "88",
+    "sha256": "97c73a1a007ccddf7987184e2374e2f90d39dd3c4a8d3d2dff781f78f7fdfcab",
+    "bytes": 4208,
+    "paths": [
+      "src/main.ts",
+      "src/sky.ts",
+      "src/world/p0-pair88.ts"
+    ]
+  },
+  "source": "9f1dd033eebefffa95e079b431bb5d68ea9978607bf446fbc5a8c46dd94f343d",
+  "count": 850,
+  "changed": {
+    "src/main.ts": "5a8a17655512ac7b681270f7dd5dd0c1a112c23d61efa9dde8346428ccccf0f5",
+    "src/sky.ts": "b1974b8a3199dad37dcb3e26dafcb7ba205639a5c604f3f4371b299f99f4e414",
+    "src/world/p0-pair88.ts": "88e8304eeca498f98dcac8ea6e0854610c6a04b32e1eeda072771d665c14e221"
+  },
+  "original": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+  "reverted": 849,
+  "recipe": "ddb196216162d709f2f1c582aaf5440b42f73c7e8ad45ac09856a6d355d5d519",
+  "flags": 34,
+  "extra": null,
+  "owners": {
+    "frameObservers": 1,
+    "m02-dual-entry": 1,
+    "m02-unified-yard.local": 1,
+    "m02-forge-p054.local": 1,
+    "p0-owner53": 1,
+    "sealed-cells": 1,
+    "p0-query56": 1,
+    "p0-terrain59": 1,
+    "p0-warm59": 1,
+    "m02-forge-cold-cohort.local": 0,
+    "m02-forge-co-install-recovery.local": 0,
+    "__p0Query56": 1,
+    "__p0Dock55": 1,
+    "__p0Guard53": 1
+  },
+  "graph": 28,
+  "typecheck": true,
+  "scope": 30,
+  "rejected": 6,
+  "dependencies": {
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "three": {
+    "build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "src/renderers/WebGLRenderer.js": "35cea4871231c3fddc3517dcd03fc876bdb8f9e73f1a77042b35e3de0498c4cd",
+    "src/renderers/webgl/WebGLProgram.js": "d1ce381d6bfd7a632e708b1cd49b3332c16c5d0165a9532ab20788f6fafcc7fa",
+    "src/renderers/webgl/WebGLPrograms.js": "18ecc3548865997851ee8fc1c7758aae078c572da38609205d1b6ac139c7b453",
+    "build/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+    "src/core/Object3D.js": "cfed8e6018386737493550ffc71df046538d687843c0ff5a3206eaa5994b07f1",
+    "src/math/Matrix4.js": "b6d429302c12005a69c88e0885e3b1fb0398eac274c3cabe78f0f6234bf19a31"
+  },
+  "recovery": true,
+  "originalWeb": {
+    "files": 100,
+    "bytes": 28063063,
+    "sha256": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a"
+  },
+  "manifest": {
+    "files": 100,
+    "bytes": 28063063,
+    "sha256": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a"
+  },
+  "receipt": "94acd225d06d23a871c99884d828db7fa91662f851e679a984e7465ad5c19404",
+  "fixed": 70,
+  "sameByName": 100,
+  "unmodifiedInputs": true
+}

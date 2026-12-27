@@ -1,0 +1,93 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -34,2 +34,3 @@
+ import * as T from "three";
++import { screen88 } from "./world/p0-pair88";
+ import {
+@@ -1456,3 +1457,3 @@
+     if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.renderBegin();
+-    sky.reflect(
++    const reflected = sky.reflect(
+       renderer,
+@@ -1463,3 +1464,6 @@
+     );
+-    renderer.render(scene, camera);
++    if (import.meta.env.VITE_WS_PRIVATE_P0_PAIR88==="1" &&
++        import.meta.env.VITE_WS_PRIVATE_P0_TERRAIN59==="1" && quality===1 && reflected===true)
++      screen88(renderer, scene, camera);
++    else renderer.render(scene, camera);
+     if (quality >= 2)
+diff --git a/src/sky.ts b/src/sky.ts
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -238,2 +238,3 @@
+       sky.position.copy(cam.position);
++      if (import.meta.env.VITE_WS_PRIVATE_P0_PAIR88==="1") return quality===1;
+     },
+diff --git a/src/world/p0-pair88.ts b/src/world/p0-pair88.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-pair88.ts
+@@ -0,0 +1,61 @@
++// R8-69 / Three r180, the screen call immediately after a reflection.
++// Use live TRS, not a static list. No masks or state survive a pass.
++import { Object3D, Matrix4, REVISION, type Scene, type WebGLRenderer, type PerspectiveCamera } from "three";
++
++const update = Object3D.prototype.updateMatrixWorld, local = Object3D.prototype.updateMatrix;
++const compose = Matrix4.prototype.compose, multiply = Matrix4.prototype.multiplyMatrices;
++const zero = (x:number) => Object.is(x,0);
++
++function unit(e:number[]) {
++  return e[0]===1 && e[5]===1 && e[10]===1 && e[15]===1 &&
++    zero(e[1]) && zero(e[2]) && zero(e[3]) && zero(e[4]) && zero(e[6]) && zero(e[7]) &&
++    zero(e[8]) && zero(e[9]) && zero(e[11]) && zero(e[12]) && zero(e[13]) && zero(e[14]);
++}
++
++function writeUnit(e:number[]) {
++  e[0]=e[5]=e[10]=e[15]=1;
++  e[1]=e[2]=e[3]=e[4]=e[6]=e[7]=e[8]=e[9]=e[11]=e[12]=e[13]=e[14]=0;
++}
++
++// Automatic root composition forces every descendant. A custom update or
++// changed parent can affect later siblings, so recheck after either call.
++function children(parent:Object3D) {
++  const a=parent.children;
++  let plain=unit(parent.matrixWorld.elements);
++  for(let i=0,n=a.length;i<n;i++){
++    const o=a[i],p=o.position,q=o.quaternion,k=o.scale;
++    if(!plain || o.parent!==parent || o.updateMatrixWorld!==update || o.updateMatrix!==local ||
++       o.matrixAutoUpdate!==true || o.matrixWorldAutoUpdate!==true || o.matrixWorldNeedsUpdate!==false ||
++       !zero(p.x) || !zero(p.y) || !zero(p.z) || !zero(q.x) || !zero(q.y) || !zero(q.z) || q.w!==1 ||
++       k.x!==1 || k.y!==1 || k.z!==1 || o.matrix.compose!==compose || o.matrixWorld.multiplyMatrices!==multiply) {
++      o.updateMatrixWorld(true);
++    } else {
++      // compose(0, identity, 1) and I * I are exactly I, including +0.
++      // Write both arrays in place even when a hook has edited their contents.
++      writeUnit(o.matrix.elements);
++      writeUnit(o.matrixWorld.elements);
++      if(!o.children.length) continue;
++      children(o);
++    }
++    plain=unit(parent.matrixWorld.elements);
++  }
++}
++
++export function screen88(r:WebGLRenderer,s:Scene,c:PerspectiveCamera) {
++  if(REVISION!=="180" || s.parent || c.parent || r.getRenderTarget() || r.xr.enabled ||
++     s.overrideMaterial || !r.shadowMap.enabled || !r.shadowMap.autoUpdate || s.matrixWorldAutoUpdate!==true ||
++     s.updateMatrixWorld!==update || Object.prototype.hasOwnProperty.call(s,"updateMatrixWorld") ||
++     !Object.isExtensible(s)) return r.render(s,c);
++  const restore=()=>{if(s.updateMatrixWorld===once)Reflect.deleteProperty(s,"updateMatrixWorld")};
++  function once(this:Scene,force?:boolean) {
++    restore(); // Before walking children, including any nested render.
++    if(this!==s || force!==undefined || s.parent || s.matrixAutoUpdate!==true ||
++       s.matrixWorldAutoUpdate!==true || s.updateMatrix!==local) return update.call(this,force);
++    s.updateMatrix();
++    s.matrixWorld.copy(s.matrix);
++    s.matrixWorldNeedsUpdate=false;
++    children(s);
++  }
++  s.updateMatrixWorld=once;
++  try { r.render(s,c); } finally { restore(); }
++}
