@@ -1,0 +1,722 @@
+{
+  "status": "HOLD",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "web": "524d03a924de13e7fc23d9f4be3167319c7e2f29c285ad1b2abfcfdc810c25b5",
+  "launcher": "00dfcb59eceaa240d5374ceda38137c76fb88959af7ed84b731a7d3fc746a2be",
+  "fresh": true,
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "assets": 88,
+  "version": "158.0.8127.0",
+  "errors": [],
+  "images": {},
+  "android": "NOT RUN",
+  "deviceFPS": "NOT RUN",
+  "cold": {
+    "quality": 0,
+    "adaptive": true,
+    "flow": true
+  },
+  "environment": {
+    "offline": true,
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "quality": 0,
+    "adaptive": true,
+    "size": [
+      725,
+      335
+    ],
+    "authority": "native-services-only",
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "closed": "m02.ridge-link.run.end",
+    "noPublic": true,
+    "routable": false,
+    "controls": [
+      [
+        "m02-rail-controls",
+        1
+      ],
+      [
+        "",
+        0
+      ],
+      [
+        "",
+        0
+      ]
+    ],
+    "sliderCount": 1,
+    "oldKeys": 8,
+    "viewport": [
+      844,
+      390
+    ],
+    "dpr": 1,
+    "coarse": true,
+    "rig": 65,
+    "clips": 28,
+    "query": true
+  },
+  "before": {
+    "preserved": 6,
+    "hashes": [
+      "d20bbbee8271fba6d41e6dafb28feef4007eb7e6b93d6727bcde90872c95929a",
+      "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+      "17a50ee1f2a4fd9ae9b51f8249f46bafd111e55b7859389dd9c6d8e6e28182e2",
+      "26642ae89809946772f4c28c0ce27c209c104fdbec5b05fc856d645684119eea",
+      "bdb732c395718831393eb710e10f876f796f5bf46aaafc7d3ff062689c235179",
+      "af34422cdbb7bd61a45fe7453f7efefe5fc72b288c38491cef8802d2156028cb"
+    ],
+    "candidateKeys": 2
+  },
+  "restoreError": 3.1948089599609375e-05,
+  "failure": "Error: cdpSession.send: Target page, context or browser has been closed",
+  "scope": "Isolated offline software Chromium. Only events and frames persisted by the observer. No APK or device run.",
+  "summary": {
+    "first": 6,
+    "last": 349,
+    "samples": 344,
+    "fixed": 2064,
+    "solves": 2064,
+    "stepStart": 48,
+    "stepEnd": 2106,
+    "states": {
+      "walk": 12,
+      "board": 5,
+      "ride": 327
+    },
+    "trusted": true,
+    "touchDown": [
+      "board",
+      "forward",
+      "exit",
+      "exit",
+      "forward",
+      "brake",
+      "speed"
+    ],
+    "singleSolve": true,
+    "contiguous": true,
+    "seatMax": 5.9113901160756654e-06,
+    "otherStopped": true,
+    "allPins": true,
+    "safe": true,
+    "bodies": [
+      1414
+    ],
+    "lastSavedEvent": "creep",
+    "closed": true
+  },
+  "events": [
+    {
+      "name": "platform",
+      "serial": 7,
+      "step": 54,
+      "train": [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "walk",
+      "station": "m02.silver-foothills.foot",
+      "revision": 0,
+      "s": 3.6,
+      "v": 0,
+      "arm": null,
+      "command": null,
+      "gear": null,
+      "value": 3.1,
+      "foot": true,
+      "busy": false,
+      "collider": true,
+      "hp": 100,
+      "seatError": 1.0718468492817443,
+      "board": true,
+      "text": "银月南麓站 · 矿车已停稳",
+      "actor": [
+        -39.11106491088867,
+        5.992600574493408,
+        -69.76242065429688
+      ],
+      "enabled": false
+    },
+    {
+      "name": "seated",
+      "serial": 23,
+      "step": 150,
+      "train": [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "m02.silver-foothills.foot",
+      "revision": 1,
+      "s": 3.6,
+      "v": 0,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 4.121521697264541e-07,
+      "board": false,
+      "text": "0.00 m/s · 前进",
+      "actor": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "enabled": true
+    },
+    {
+      "name": "leaving",
+      "serial": 61,
+      "step": 378,
+      "train": [
+        "m02.silver-foothills",
+        9.285117168364303,
+        2.5797110831612757,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 9.28512,
+      "v": 2.57971,
+      "arm": "power",
+      "command": "DRIVE",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 3.875029245703487e-06,
+      "board": false,
+      "text": "2.58 m/s · 前进",
+      "actor": [
+        -33.206047937662284,
+        6.440934525874323,
+        -70.99553479102887
+      ],
+      "enabled": true
+    },
+    {
+      "name": "moving-exit-denied",
+      "serial": 68,
+      "step": 420,
+      "train": [
+        "m02.silver-foothills",
+        11.068737988470264,
+        2.442252559573414,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 11.06874,
+      "v": 2.44225,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 1.6587118345512408e-07,
+      "board": false,
+      "text": "2.44 m/s · 请先在任一站台停稳再下车",
+      "actor": [
+        -31.56987118437904,
+        6.323818793336008,
+        -71.79055524669235
+      ],
+      "enabled": true
+    },
+    {
+      "name": "near-parked",
+      "serial": 79,
+      "step": 486,
+      "train": [
+        "m02.silver-foothills",
+        12.38284865657738,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 12.38285,
+      "v": 0,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 3.871144040434871e-06,
+      "board": false,
+      "text": "0.00 m/s · 请先在任一站台停稳再下车",
+      "actor": [
+        -30.33979303245208,
+        6.193721094887556,
+        -72.30501742985486
+      ],
+      "enabled": true
+    },
+    {
+      "name": "near-refused",
+      "serial": 83,
+      "step": 510,
+      "train": [
+        "m02.silver-foothills",
+        12.38284865657738,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 12.38285,
+      "v": 0,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 3.871144040434871e-06,
+      "board": false,
+      "text": "0.00 m/s · 请先在任一站台停稳再下车",
+      "actor": [
+        -30.33979303245208,
+        6.193721094887556,
+        -72.30501742985486
+      ],
+      "enabled": true
+    },
+    {
+      "name": "north-approach",
+      "serial": 321,
+      "step": 1938,
+      "train": [
+        "m02.silver-foothills",
+        73.69746579811797,
+        3.099045906030577,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 73.69747,
+      "v": 3.09905,
+      "arm": "power",
+      "command": "DRIVE",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 1.7967118468575904e-06,
+      "board": false,
+      "text": "3.10 m/s · 前进",
+      "actor": [
+        28.4979342253332,
+        4.227772823873081,
+        -68.84909494306112
+      ],
+      "enabled": true
+    },
+    {
+      "name": "staged",
+      "serial": 339,
+      "step": 2046,
+      "train": [
+        "m02.silver-foothills",
+        77.3445418525243,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 77.34454,
+      "v": 0,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 3.1,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 2.0879423567876643e-06,
+      "board": false,
+      "text": "0.00 m/s · 制动停车",
+      "actor": [
+        31.361694512175703,
+        4.227772823873081,
+        -66.59076795917947
+      ],
+      "enabled": true
+    },
+    {
+      "name": "creep",
+      "serial": 349,
+      "step": 2106,
+      "train": [
+        "m02.silver-foothills",
+        77.3445418525243,
+        0,
+        0
+      ],
+      "owner": "m02.silver-foothills",
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "s": 77.34454,
+      "v": 0,
+      "arm": "brake",
+      "command": "PARK",
+      "gear": 1,
+      "value": 0.5,
+      "foot": true,
+      "busy": true,
+      "collider": false,
+      "hp": 100,
+      "seatError": 2.0879423567876643e-06,
+      "board": false,
+      "text": "0.00 m/s · 制动停车",
+      "actor": [
+        31.361694512175703,
+        4.227772823873081,
+        -66.59076795917947
+      ],
+      "enabled": true
+    }
+  ],
+  "inputs": [
+    [
+      96,
+      "pointerdown",
+      "board",
+      true,
+      "touch",
+      null,
+      422,
+      275
+    ],
+    [
+      108,
+      "pointerup",
+      "board",
+      true,
+      "touch",
+      null,
+      422,
+      275
+    ],
+    [
+      114,
+      "click",
+      "board",
+      true,
+      "touch",
+      null,
+      422,
+      275
+    ],
+    [
+      168,
+      "pointerdown",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      390,
+      "pointerup",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      390,
+      "click",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      402,
+      "pointerdown",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      414,
+      "pointerup",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      414,
+      "click",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      498,
+      "pointerdown",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      510,
+      "pointerup",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      510,
+      "click",
+      "exit",
+      true,
+      "touch",
+      null,
+      545,
+      349
+    ],
+    [
+      522,
+      "pointerdown",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      1950,
+      "pointerup",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      1950,
+      "click",
+      "forward",
+      true,
+      "touch",
+      null,
+      299,
+      349
+    ],
+    [
+      1962,
+      "pointerdown",
+      "brake",
+      true,
+      "touch",
+      null,
+      407,
+      349
+    ],
+    [
+      1974,
+      "pointerup",
+      "brake",
+      true,
+      "touch",
+      null,
+      407,
+      349
+    ],
+    [
+      1974,
+      "click",
+      "brake",
+      true,
+      "touch",
+      null,
+      407,
+      349
+    ],
+    [
+      2058,
+      "pointerdown",
+      "speed",
+      true,
+      "touch",
+      3.1,
+      491,
+      291
+    ],
+    [
+      2070,
+      "pointermove",
+      "speed",
+      true,
+      "touch",
+      3.1,
+      404,
+      291
+    ],
+    [
+      2070,
+      "input",
+      "speed",
+      true,
+      null,
+      1.9,
+      0,
+      0
+    ],
+    [
+      2088,
+      "pointermove",
+      "speed",
+      true,
+      "touch",
+      1.9,
+      299,
+      291
+    ],
+    [
+      2088,
+      "input",
+      "speed",
+      true,
+      null,
+      0.5,
+      0,
+      0
+    ],
+    [
+      2106,
+      "pointerup",
+      "speed",
+      true,
+      "touch",
+      0.5,
+      299,
+      291
+    ],
+    [
+      2106,
+      "change",
+      "speed",
+      true,
+      null,
+      0.5,
+      0,
+      0
+    ]
+  ],
+  "frames": [
+    "web-frames-1.tsv",
+    "web-frames-2.tsv"
+  ],
+  "closedLog": {
+    "status": "PASS",
+    "scope": "partial test, closed browser process, six originals in persisted writes only, no final in-page readback",
+    "crc32cChecked": 5,
+    "originals": 6,
+    "unchanged": [
+      "d20bbbee8271fba6d41e6dafb28feef4007eb7e6b93d6727bcde90872c95929a",
+      "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+      "17a50ee1f2a4fd9ae9b51f8249f46bafd111e55b7859389dd9c6d8e6e28182e2",
+      "26642ae89809946772f4c28c0ce27c209c104fdbec5b05fc856d645684119eea",
+      "bdb732c395718831393eb710e10f876f796f5bf46aaafc7d3ff062689c235179",
+      "af34422cdbb7bd61a45fe7453f7efefe5fc72b288c38491cef8802d2156028cb"
+    ],
+    "candidateKeys": 2,
+    "legacyOverwrites": 0,
+    "candidateWrites": 3,
+    "deletions": 0
+  },
+  "records": {
+    "framesSHA256": "350deab90cca78697ed57d51cbc6efdb6e8159480ea3aae5e8d6ac11cb26bc0a",
+    "observerSHA256": "e78ad1283c0d276e2753a0e878e53a012add794e448c2dbd3023e75f2d94f796",
+    "eventsSHA256": "4cdb2d0eba8416bcf99adaab4a6263874c3909dccef703c62a1947f06eaee10c",
+    "frameFiles": {
+      "web-frames-1.tsv": "ceefeac07b5205f28466eb87e7ba7708a3d2ec1b1d2818f156f9449964436818",
+      "web-frames-2.tsv": "02a34b4f079459bca9c51a2a635a07d6e4fbb191a675a23c388c49cc88cfb15d"
+    }
+  },
+  "guard": [
+    {
+      "phase": "idle-start",
+      "utc": "2026-12-27T03:33:38+00:00"
+    },
+    {
+      "phase": "HOLD",
+      "utc": "2026-12-27T03:45:41+00:00"
+    },
+    {
+      "phase": "finish",
+      "utc": "2026-12-27T03:45:41+00:00",
+      "result": 1
+    }
+  ]
+}
