@@ -47,6 +47,7 @@ for name in sys.argv[2:]:
  if 'disabled' in q:outcome['disabled']=q['disabled']
  if 'lowerRead' in q:outcome['lowerRead']=q['lowerRead']
  if 'extra' in q:outcome['added']=q['extra']
+ if mode=='cold':outcome['warmup']=s['evidence']['motion83']
  cases.setdefault(mode,{})[v]=outcome
  print(name,idx+1,first['hold'],first['fault'],first['heads'],first['v'],last['v'])
 for k,t in cases.items():

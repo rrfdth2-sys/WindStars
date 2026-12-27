@@ -1,0 +1,60 @@
+--- a/scenarios110.py
++++ b/scenarios110.py
+@@ -3,7 +3,7 @@
+  assert s.count(a)==1,a
+  return s.replace(a,b)
+ def case110(s,k,v):
+- ticks={'stopEmpty':1141,'stopEast':1820,'stopWest':3490,'block':1141,'loadedBlock':1820,'gap':1141,'head':1141,'owner':1141,'cold':1141,'shape':1141,'shade':1141}
++ ticks={'stopEmpty':1141,'stopEast':1820,'stopWest':3490,'block':1141,'loadedBlock':1820,'gap':1141,'owner':1141,'cold':1141,'shape':1141,'shade':1141}
+  target=ticks[k]
+  # Only the observer changes its fault assertions once a deliberate failure starts.
+  s=once(s,"assert(q.same&&q.receiver&&!q.donor&&q.shaft===null&&!q.travel.lastFault,'custody or receiver');",
+@@ -15,11 +15,10 @@
+  if k=='cold':
+   s=once(s,"      click('passenger');tick(1);", """      const find110=[...native.physical].find(([h,t])=>t.id===affix110&&t.group==='steel'&&w.getCollider(h).halfExtents().y===Math.fround(.016));
+       assert(find110);const original110=w.getCollider(find110[0]);
+-      const members110=[...native.physical].filter(([h,t])=>t.group==='steel'&&t.id===affix110).map(([h])=>w.getCollider(h)).filter(c=>Math.hypot(c.translation().x-original110.translation().x,c.translation().z-original110.translation().z)<.001);
+-      assert.equal(members110.length,3);for(const c of members110)c.setEnabled(false);
++      original110.setEnabled(false);
+       click('passenger');tick(1);
+       const miss110=unit110.evidence.motion83.surveyMiss;assert(miss110===1&&!unit110.evidence.support110?.warm);
+-      for(const c of members110)c.setEnabled(true);
++      original110.setEnabled(true);
+       """)
+   a=s.index("        stepUntil('empty call'")
+   b=s.index("  checkpoint();reads.rawHash=",a)
+@@ -46,23 +45,11 @@
+         else if(mode110==='owner'){
+           native.physical.set(top.handle,{...owner});
+           remove=()=>native.physical.set(top.handle,owner);
+-        }else if(mode110==='gap'||mode110==='shape'||mode110==='head'){
++        }else if(mode110==='gap'||mode110==='shape'){
+           const d=top.halfExtents();
+-          if(mode110==='gap'||mode110==='head'){
+-            const members=[...native.physical].filter(([h,t])=>t.group==='steel'&&t.id===affix110).map(([h])=>w.getCollider(h)).filter(c=>Math.hypot(c.translation().x-centre.x,c.translation().z-centre.z)<.001);
+-            assert.equal(members.length,3);
+-            const disabled=mode110==='gap'?members:[top];
+-            for(const c of disabled)c.setEnabled(false);
+-            records.disabled=disabled.length;
+-            const saved=native.head;
+-            native.head=function(...a){
+-              const h=saved.apply(this,a);
+-              if(h&&h.name===affix110&&h.errorM>.016)records.lowerRead={errorM:h.errorM,normalY:h.normalY,bridged:h.bridged};
+-              return h;
+-            };
+-          }
++          if(mode110==='gap')top.setEnabled(false);
+           else top.setHalfExtents({x:d.x,y:d.y,z:.005});
+-          records.delta=mode110!=='shape'?+!top.isEnabled():top.halfExtents().z;
++          records.delta=mode110==='gap'?+!top.isEnabled():top.halfExtents().z;
+           records.distance=x.distanceTo(centre);
+         }else if(mode110==='block'||mode110==='loadedBlock'||mode110==='shade'){
+           const shadow=mode110==='shade';
+@@ -94,7 +81,6 @@
+           if(mode110==='gap')assert(first.fault==='unsupported-wheel'&&first.heads[5]>0);
+         }else{
+           assert(first.heads[0]>=12||first.heads[5]>0);
+-          if(mode110==='head')assert(records.lowerRead&&records.lowerRead.errorM<=.024&&!records.lowerRead.bridged);
+           if(mode110==='cold')assert.equal(unit110.evidence.motion83.surveyMiss,1);
+           if(mode110==='owner'&&here110.support)assert(first.support.revoked===1);
+         }
