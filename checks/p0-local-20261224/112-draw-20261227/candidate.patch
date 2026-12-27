@@ -1,0 +1,271 @@
+diff --git a/src/cartography/traffic.ts b/src/cartography/traffic.ts
+--- a/src/cartography/traffic.ts
++++ b/src/cartography/traffic.ts
+@@ -1,2 +1,3 @@
++import {rememberTransit112} from "./transit112";
+ import { height } from "../land";
+ import { CableGuide, motorPosition } from "./cable-guide";
+@@ -456,4 +457,5 @@
+         ).rotation.x = Math.PI / 2;
+     }
++    if(import.meta.env.VITE_WS_PRIVATE_P0_TRANSIT112==="1")rememberTransit112(scene,ship,"deck");
+     const stations = stopsOf(f);
+     const stops = f.points.map(([x, y, z], i) => {
+@@ -480,4 +482,5 @@
+       for (const a of [-1.3, 0, 1.3])
+         block(stopBar, a, 0.65, 0, 0.08, 0.61, 0.08, teal);
++      if(import.meta.env.VITE_WS_PRIVATE_P0_TRANSIT112==="1")rememberTransit112(scene,stopBar,"stop");
+       const barrier = phys.box(x, y + 0.54, z + dz * 2.24, 5.36, 1.08, 0.12);
+       const gate = (closed: boolean) => {
+diff --git a/src/cartography/cable-cabin.ts b/src/cartography/cable-cabin.ts
+--- a/src/cartography/cable-cabin.ts
++++ b/src/cartography/cable-cabin.ts
+@@ -1,2 +1,3 @@
++import {rememberTransit112} from "./transit112";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+@@ -248,4 +249,8 @@
+     small.userData.dynamic = true;
+     gear(small, 0.36, 0.21, 12);
++    if(import.meta.env.VITE_WS_PRIVATE_P0_TRANSIT112==="1"){
++      rememberTransit112(scene,root,"wheel");
++      rememberTransit112(scene,small,"wheel");
++    }
+     terminal.userData[s > 0 ? "motor" : "return"] = [root, small];
+     glow(terminal, x, 4.58, side * 0.38, 2.52, 0xffbe72, 0.58);
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,2 +1,3 @@
++import {installTransit112} from "./cartography/transit112";
+ import { gain, followHeading, StandardPad } from "./controls";
+ import { shieldBanks } from "./cartography/water/bank-roots";
+@@ -1507,4 +1508,5 @@
+   if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+   if(import.meta.env.VITE_WS_PRIVATE_P0_TERRAIN59==="1") (await import("./world/p0-terrain59")).installTerrain59(renderer,scene,camera);
++  if(import.meta.env.VITE_WS_PRIVATE_P0_TRANSIT112==="1")installTransit112(renderer,scene,camera);
+   requestAnimationFrame(animate);
+   if (import.meta.env.DEV)
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_TRANSIT112": "1"
+   },
+   "files": {
+@@ -96,5 +97,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
++    "src/main.ts": "e6d17d3e2419bb73b74ba6904dc02e220ea06b6b0052c704c70541829dd5be4c",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+diff --git a/src/cartography/transit112.ts b/src/cartography/transit112.ts
+new file mode 100644
+--- /dev/null
++++ b/src/cartography/transit112.ts
+@@ -0,0 +1,200 @@
++// R8-96, Three r180. Only connections() registers these parts, at creation.
++// Keep the scene, visibility decisions and independent shadow pass untouched.
++import * as T from "three";
++
++type Part = T.Mesh<T.BoxGeometry | T.CylinderGeometry,T.MeshStandardMaterial>;
++type Family = "deck" | "stop" | "wheel";
++const sources = /* @__PURE__ */ new WeakMap<T.Scene,Map<Part,{root:T.Group;family:Family}>>();
++const cap = 16;
++
++export function rememberTransit112(scene:T.Scene,root:T.Group,family:Family){
++  let rows=sources.get(scene);
++  if(!rows)sources.set(scene,rows=new Map());
++  for(const o of root.children){
++    if(!(o instanceof T.Mesh)||o.constructor!==T.Mesh||!(o.material instanceof T.MeshStandardMaterial))continue;
++    const g=o.geometry;
++    if(g instanceof T.BoxGeometry ||
++       (family==="deck"&&g instanceof T.CylinderGeometry&&g.parameters.radialSegments===8))
++      rows.set(o as Part,{root,family});
++  }
++}
++
++function same(a:T.BufferAttribute,b:T.BufferAttribute){
++  if(a===b)return true;
++  if(a.itemSize!==b.itemSize||a.normalized!==b.normalized||a.count!==b.count||
++     a.array.constructor!==b.array.constructor)return false;
++  const u=new Uint8Array(a.array.buffer,a.array.byteOffset,a.array.byteLength);
++  const v=new Uint8Array(b.array.buffer,b.array.byteOffset,b.array.byteLength);
++  for(let i=0;i<u.length;i++)if(u[i]!==v[i])return false;
++  return true;
++}
++
++function signature(g:T.BufferGeometry){
++  const {position,normal,uv}=g.attributes;
++  const attrs=[g.index,position,normal,uv];
++  if(!g.index||!position||!normal||!uv||attrs.some(a=>!(a instanceof T.BufferAttribute)||
++     a.normalized||a.usage!==T.StaticDrawUsage)||!(g.index.array instanceof Uint16Array))return;
++  if(position.itemSize!==3||normal.itemSize!==3||uv.itemSize!==2||
++    normal.count!==position.count||uv.count!==position.count||g.index.itemSize!==1)return;
++  const saved=attrs as T.BufferAttribute[],versions=saved.map(a=>a.version),index=g.index;
++  const valid=()=>g.index===index&&g.attributes.position===position&&g.attributes.normal===normal&&
++    g.attributes.uv===uv&&Object.keys(g.attributes).length===3&&!Object.keys(g.morphAttributes).length&&
++    g.drawRange.start===0&&g.drawRange.count>=index.count&&saved.every((a,i)=>a.version===versions[i]);
++  if(!valid())return;
++  // The first actual render item has already gone through WebGLObjects.update.
++  // Borrow its buffer identities, VAO key and lifetime. Do not dispose shared buffers.
++  const view=Object.create(g,{isInstancedBufferGeometry:{value:true},instanceCount:{value:0,writable:true}}) as T.InstancedBufferGeometry;
++  return {saved,valid,view};
++}
++
++function variant(m:T.MeshStandardMaterial){
++  const clone=m.clone(),data={
++    ws112World:{value:new Float32Array(16*cap)},
++    ws112MV:{value:new Float32Array(16*cap)},
++    ws112N:{value:new Float32Array(9*cap)}
++  };
++  const key=m.customProgramCacheKey(),hook=m.onBeforeCompile;
++  clone.customProgramCacheKey=()=>key+"/transit112/16";
++  clone.onBeforeCompile=(shader,renderer)=>{
++    // Retain paintWorld, including its world-space pigment, mist and shadow coordinates.
++    hook.call(m,shader,renderer);
++    Object.assign(shader.uniforms,data);
++    shader.vertexShader=shader.vertexShader.replace("void main() {",`
++uniform mat4 ws112World[16], ws112MV[16];
++uniform mat3 ws112N[16];
++#define modelMatrix ws112World[gl_InstanceID]
++#define modelViewMatrix ws112MV[gl_InstanceID]
++#define normalMatrix ws112N[gl_InstanceID]
++void main() {`);
++  };
++  return {clone,data};
++}
++
++function bank(m:T.MeshStandardMaterial){
++  const hook=m.onBeforeCompile,key=m.customProgramCacheKey,version=m.version;
++  if(m.constructor!==T.MeshStandardMaterial||!key.call(m).endsWith("-pigment"))return;
++  const variants=[variant(m),variant(m)],ref=variants[0].clone;
++  const valid=()=>m.version===version&&m.onBeforeCompile===hook&&m.customProgramCacheKey===key&&
++    m.onBeforeRender===T.Material.prototype.onBeforeRender&&m.visible&&!m.transparent&&m.opacity===1&&
++    m.depthWrite&&m.depthTest&&m.colorWrite&&m.depthFunc===T.LessEqualDepth&&!m.stencilWrite&&
++    m.side===T.DoubleSide&&!m.polygonOffset&&!m.alphaTest&&!m.alphaHash&&!m.alphaToCoverage&&
++    !m.wireframe&&m.blending===T.NormalBlending&&!m.flatShading&&!m.vertexColors&&!m.clippingPlanes&&
++    !m.map&&!m.normalMap&&!m.bumpMap&&!m.alphaMap&&!m.aoMap&&!m.emissiveMap&&!m.envMap&&
++    !m.metalnessMap&&!m.roughnessMap&&!m.displacementMap&&!m.lightMap&&m.color.equals(ref.color)&&
++    m.emissive.equals(ref.emissive)&&m.emissiveIntensity===ref.emissiveIntensity&&
++    m.roughness===ref.roughness&&m.metalness===ref.metalness&&m.envMapIntensity===ref.envMapIntensity&&
++    m.fog===ref.fog&&m.toneMapped===ref.toneMapped&&m.dithering===ref.dithering&&
++    m.precision===ref.precision&&m.premultipliedAlpha===ref.premultipliedAlpha;
++  return {valid,variants};
++}
++
++export function installTransit112(r:T.WebGLRenderer,s:T.Scene,main:T.PerspectiveCamera){
++  const tagged=sources.get(s);
++  if(!tagged?.size||T.REVISION!=="180"||!r.capabilities.isWebGL2||r.capabilities.maxVertexUniforms<256||
++    !T.ShaderLib.standard.vertexShader.includes("void main() {"))return;
++  type Shape=NonNullable<ReturnType<typeof signature>>;
++  type Bank=NonNullable<ReturnType<typeof bank>>;
++  type Leaf={valid:()=>boolean;shape:Shape;key:Shape;bank:Bank;family:Family};
++  const parts=new Map<T.Object3D,Leaf>(),banks=new Map<T.MeshStandardMaterial,Bank>();
++  const shapes=new Map<T.BufferGeometry,Shape>(),canonical=new Map<string,Shape>();
++  for(const [part,{root,family}] of tagged){
++    const g=part.geometry,m=part.material;
++    const b=banks.get(m)??bank(m),shape=shapes.get(g)??signature(g);
++    if(!b||!shape||!b.valid())continue;
++    const name=g.type+JSON.stringify(g.parameters);
++    const key=canonical.get(name)??shape;
++    if(!shape.saved.every((a,i)=>same(a,key.saved[i])))continue;
++    banks.set(m,b);canonical.set(name,key);shapes.set(g,shape);
++    const valid=()=>part.parent===root&&part.geometry===g&&part.material===m&&!part.children.length&&
++      part.castShadow&&part.receiveShadow&&part.frustumCulled&&part.visible&&part.layers.mask===1&&
++      part.renderOrder===0&&!part.morphTargetInfluences&&part.matrixWorld.determinant()>0&&
++      part.matrixWorld.elements.every(Number.isFinite)&&part.onBeforeRender===T.Object3D.prototype.onBeforeRender&&
++      part.onAfterRender===T.Object3D.prototype.onAfterRender;
++    parts.set(part,{valid,shape,key,bank:b,family});
++  }
++  if(!parts.size)return;
++  const mv=new T.Matrix4(),nm=new T.Matrix3();
++  function slot(first:Part,v:ReturnType<typeof variant>){
++    const proxy=new T.Mesh(first.geometry as T.BufferGeometry,v.clone);
++    const info={rows:[] as Part[],data:v.data,source:first.material};
++    Object.defineProperty(proxy,"__transit112",{value:info});
++    proxy.receiveShadow=true;
++    proxy.onBeforeRender=(_r,_s,c,g)=>{
++      (g as T.InstancedBufferGeometry).instanceCount=info.rows.length;
++      const d=info.data;
++      for(let i=0;i<info.rows.length;i++){
++        const world=info.rows[i].matrixWorld;
++        mv.multiplyMatrices(c.matrixWorldInverse,world);
++        nm.getNormalMatrix(mv);
++        world.toArray(d.ws112World.value,16*i);
++        mv.toArray(d.ws112MV.value,16*i);
++        nm.toArray(d.ws112N.value,9*i);
++      }
++    };
++    return {proxy,info};
++  }
++  const pool:ReturnType<typeof slot>[]=[],out:T.RenderItem[]=[],saved:T.RenderItem[]=[];
++  function pack(items:T.RenderItem[]){
++    for(const b of banks.values())if(!b.valid())return;
++    for(const g of shapes.values())if(!g.valid())return;
++    let used=0;
++    out.length=0;
++    for(let i=0;i<items.length;){
++      const item=items[i],leaf=parts.get(item.object);
++      if(!leaf){out.push(item);i++;continue}
++      const first=item.object as Part;
++      if(!leaf.valid()||item.group!==null||item.geometry!==first.geometry||item.material!==first.material)return;
++      let end=i+1;
++      while(end<items.length&&end-i<cap){
++        const next=items[end],x=parts.get(next.object);
++        if(!x||x.key!==leaf.key||x.family!==leaf.family||next.material!==item.material||
++           next.groupOrder!==item.groupOrder||next.renderOrder!==item.renderOrder||next.group!==null)break;
++        if(!x.valid()||next.geometry!==(next.object as Part).geometry||next.material!==(next.object as Part).material)return;
++        end++;
++      }
++      if(end===i+1){out.push(item);i++;continue}
++      // Alternating material ids force a full uniform refresh for adjacent runs.
++      const v=leaf.bank.variants[used%2];
++      const {proxy,info}=pool[used]??(pool[used]=slot(first,v));used++;
++      info.rows.length=0;info.data=v.data;info.source=first.material;
++      while(i<end)info.rows.push(items[i++].object as Part);
++      proxy.material=v.clone;proxy.geometry=leaf.shape.view;
++      out.push({...item,object:proxy,geometry:proxy.geometry,material:v.clone});
++    }
++    if(!used)return;
++    for(let i=0;i<items.length;i++)saved[i]=items[i];
++    for(let i=0;i<out.length;i++)items[i]=out[i];
++    items.length=out.length;
++  }
++  const original=r.render;
++  let busy=false;
++  function route(this:T.WebGLRenderer,sc:T.Object3D,c:T.Camera){
++    const target=r.getRenderTarget();
++    if(busy||sc!==s||!r.sortObjects||r.xr.enabled||s.overrideMaterial||r.localClippingEnabled||
++      r.clippingPlanes.length||!(c instanceof T.PerspectiveCamera)||"isArrayCamera" in c||c.parent||
++      c.reversedDepth||!c.layers.isEnabled(0)||r.shadowMap.type===T.VSMShadowMap||
++      (c===main?target!==null:(!target||r.shadowMap.autoUpdate||c.layers.mask!==1)))return original.call(this,sc,c);
++    const list=r.renderLists.get(s,0),sort=list.sort;
++    busy=true;
++    list.sort=function(...args){
++      sort.apply(this,args);
++      if(!args[0]&&!this.transmissive.length&&!s.overrideMaterial)pack(this.opaque);
++    };
++    try{return original.call(this,sc,c)}
++    finally{
++      list.sort=sort;
++      if(saved.length){
++        for(let i=0;i<saved.length;i++)list.opaque[i]=saved[i];
++        list.opaque.length=saved.length;saved.length=0;
++      }
++      out.length=0;busy=false;
++    }
++  }
++  r.render=route;
++  return ()=>{
++    if(busy||r.render!==route)return false;
++    r.render=original;
++    for(const b of banks.values())for(const v of b.variants)v.clone.dispose();
++    pool.length=0;return true;
++  };
++}
