@@ -1,0 +1,137 @@
+{
+  "index-s-doAdq0.js": {
+    "sha256": "3716feb44d7bd19db623f510c036d15b1c7755a91bb7adacf8fa65ef53dfeedb",
+    "insertions": [
+      [
+        1143817,
+        "const __g104=globalThis.__p104={\n on:false,steps:[],frames:[],row:null,flag:\"\",\n begin(){if(this.on){this.row={label:this.flag,ms:{}};this.start=this.last=performance.now()}},\n cut(name){if(!this.row)return;const now=performance.now();this.row.ms[name]=now-this.last;this.last=now},\n end(){if(!this.row)return;this.cut(\"visits\");const r=this.row;this.row=null;r.total=this.last-this.start;\n r.in=[...J8.toArray(),b8,zl,Ol,Number(_1.has(\"KeyW\")),Number(_1.has(\"Space\")),f1];\n r.out=[...j.toArray(),...I.v.toArray(),I.yaw,I.anim,I.time,v.grounded,v.wall,I.health,I.energy,I.wing];\n this.steps.push(r)},\n frame(){if(!this.on)return;\n const gem=A.structures.find(x=>x.gem.visible)?.gem;\n this.frames.push({n:this.steps.length,flag:this.flag,elapsed:l1,camera:a.matrixWorld.elements.slice(),hero:V.root.matrixWorld.elements.slice(),\n  jewel:gem?.matrixWorld.elements.slice(),prop:v.props.find(x=>x.mesh.visible)?.mesh.matrixWorld.elements.slice(),\n  fish:{...N.stats},counts:[A.markers.length,A.structures.length,v.props.length,I.foes.length,v.carriers.length],lights:s.shadowMap.enabled})}};"
+      ],
+      [
+        1148269,
+        "__g104.begin(),"
+      ],
+      [
+        1148276,
+        "__g104.end(),"
+      ],
+      [
+        1153615,
+        "__g104.frame(),"
+      ],
+      [
+        1144463,
+        "globalThis.__p104.cut(\"input\");"
+      ],
+      [
+        1144513,
+        "globalThis.__p104.cut(\"railTail\"),"
+      ],
+      [
+        1021887,
+        "globalThis.__p104.cut(\"gameBegin\"),"
+      ],
+      [
+        1021902,
+        "globalThis.__p104.cut(\"enemy\");"
+      ],
+      [
+        1027153,
+        "globalThis.__p104.cut(\"control\");"
+      ],
+      [
+        893523,
+        "globalThis.__p104.cut(\"stream\");"
+      ],
+      [
+        894573,
+        "globalThis.__p104.cut(\"props\");"
+      ],
+      [
+        894833,
+        "globalThis.__p104.cut(\"support\");"
+      ],
+      [
+        894963,
+        "globalThis.__p104.cut(\"controller\");"
+      ],
+      [
+        895703,
+        "globalThis.__p104.cut(\"contacts\");"
+      ],
+      [
+        895889,
+        "globalThis.__p104.cut(\"carriers\");"
+      ],
+      [
+        896014,
+        "globalThis.__p104.cut(\"kinematic\"),"
+      ],
+      [
+        896032,
+        "globalThis.__p104.cut(\"native\"),"
+      ],
+      [
+        1029839,
+        "globalThis.__p104.cut(\"movementAfter\"),"
+      ],
+      [
+        1030147,
+        "globalThis.__p104.cut(\"wakeAndEffects\"),"
+      ],
+      [
+        1144559,
+        "globalThis.__p104.cut(\"motion\"),"
+      ],
+      [
+        1144569,
+        "globalThis.__p104.cut(\"world\"),"
+      ],
+      [
+        1144762,
+        "globalThis.__p104.cut(\"tour\"),"
+      ],
+      [
+        1144776,
+        "globalThis.__p104.cut(\"school\"),"
+      ]
+    ]
+  },
+  "m02-unified-yard.local-D8pwS6Ft.js": {
+    "sha256": "73baf1bcd3da30a22adc9660934d96900cbe5ab7c626297f1282738905ebc9ab",
+    "insertions": [
+      [
+        98965,
+        "globalThis.__p104.cut(\"dispatch\"),"
+      ],
+      [
+        98983,
+        "globalThis.__p104.cut(\"yardMechanism\"),"
+      ],
+      [
+        99650,
+        "globalThis.__p104.cut(\"interlock\");"
+      ],
+      [
+        100206,
+        "globalThis.__p104.cut(\"yardUI\");"
+      ],
+      [
+        101132,
+        ";globalThis.__p104.cut(\"yardReadback\")"
+      ]
+    ]
+  },
+  "sealed-cells-D7unyCtD.js": {
+    "sha256": "c2248015646a12021e1a070e3b36cfde5b7e608d8797263931403501d29c5176",
+    "insertions": [
+      [
+        21773,
+        "globalThis.__p104.cut(\"stepEntry\");"
+      ],
+      [
+        21778,
+        "globalThis.__p104.cut(\"safety\");"
+      ]
+    ]
+  }
+}
