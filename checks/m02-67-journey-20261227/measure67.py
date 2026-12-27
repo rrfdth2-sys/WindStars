@@ -12,6 +12,11 @@ def exportXYZ(d,rows,m,e,a):
  for t in e['tape']+e['descent']:tags[t['n']].append(t.get('k')or t['label'])
  for n,k in a['clicks']:tags[n].append('click-'+k)
  for n,*_ in a['changes']:tags[n].append('Tide-change')
+ for key,i in a['interlocks']['milestones'].items():tags[i].append('proof-'+key)
+ for key,item in a['interlocks']['ports'].items():tags[item['n']].append('port-'+key)
+ for start,end in a['runtime']['clockFrozen']:
+  tags[start].append('clock-same-start');tags[end].append('clock-same-end')
+ tags[a['runtime']['peakActorAt']].append('max-actor-step')
  for i in [6580,6581,6582]:tags[i].append('seam')
  for k,key in [('emptyRail','empty'),('up','lift-up'),('riderRail','reverse'),('down','lift-down')]:
   for start,end in a['tide'][k]['ranges']:

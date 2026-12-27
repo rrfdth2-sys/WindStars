@@ -84,7 +84,16 @@ def export(src,out,take=None):
      rawSha256=raw.hexdigest(),rawPostSha256=post.hexdigest(),projectionsSha256=compressed.hexdigest(),
      postSteps=len(extra),chunks=chunks,condition=m['state'] if typ=='finished'else 'HOLD'))
  if typ=='error':meta.update(error=m['error'].splitlines()[0][:180],reported=m['ticks'])
- if typ=='finished':meta['end']=m['end']
+ if typ=='finished':
+  meta['end']=m['end'];last=sid['end'];q=m['reads']
+  assert last['live'] and last['n']==last['solves']==count and last['legacy']==8
+  assert last['part']==len(ledger) and last['active']==106 and q['low']==q['high']==106 and q['fullTicks']==0 and not q['guardReasons']
+  assert last['tide']['call']['body']==sid['tideFrom']['body'] and last['coach']['id']=='m02.ridge-tide.exchange.car.passenger'
+  assert last['coach']['legs']==3 and not last['coach']['donor']and last['coach']['shaft']is None
+  meta['terminal']=dict(finished=sid['finished'],checked=q['checked'],originalParts=len(ledger),activeRange=[q['low'],q['high']],fullTicks=q['fullTicks'],compatibilitySlots=len(m['candidateKeys']),
+    final=select(last,'n stage time live input pending capsule legacy solves active p part segment'),
+    coach=select(last['coach'],'legs id v s body door donor shaft'),tide=select(last['tide'],'train busy mounted station canBoard ground capsule'),body=last['tide']['call']['body'])
+
  if 'trips'in m and count>=4344:meta['trips']=m['trips']
  if 'goals'in m and count>=4344:meta['goals']=m['goals']
  if 'fixtures'in m and extra:meta['fixtures']=m['fixtures']

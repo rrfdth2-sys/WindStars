@@ -118,6 +118,8 @@ def validate(u,r,m):
  assert abs(ds)<=1.15/60+1e-8 and abs(dy)<=1.2/60+1e-8 and not(ds and dy)
  assert l['movingSteps']==last.get('movingSteps',0)+int(abs(dy)>1e-9)
  assert math.dist(k['shellXYZ'],u['link']['shellXYZ'])<.035
+ assert not x['receiver'][3] and not x['receiver'][4]
+ if i>=17456:assert post and x['hardware']and k['tideBody']==803158892473
  if t['calling']:
   assert not c['receiver'] and r['enabled']and r['ground'] and not r['air'] and not t['mounted']and not t['canBoard']and not l['rider']
   assert t['phase']=='walk'and not post and l['emptyGrant']and a['direction']==1 and ds>=0 and v>=0
@@ -142,6 +144,12 @@ def validate(u,r,m):
   near(pos[0],center[0],.00002);near(pos[2],center[2],.00002);near(pos[1],center[1]+l['y']+.63,.00002)
   if dy>0:assert t['calling']and l['empty'] and l['emptyGrant']and l['clamped']and l['boltsClear']and not l['free']and all(l['closed'])
   else:assert t['mounted'] and l['rider']and post and not post['held'] and post['layer']=='L-1'and a['direction']==-1
+ if i==17405:assert t['canBoard']and t['station']==m['station']['high']['id'] and s==high and v==0 and a['arm']=='brake'
+ if 17418<=i<=17448:assert t['phase']=='board'and not t['mounted']and s==high and not r['enabled']and v==0
+ if i==17418:assert r['input'][1]==[['rail','board']]
+ if i==17456:assert r['input'][1]==[['keyboard','KeyS',True]]
+ if i==22556:
+  assert r['input'][1]==[['rail','lift']] and not l['permit'] and l['custody']=='deck'and t['mounted'] and v==0
  if post:
   assert post['n']==i and post['live']and not t['calling']
   if u['post']:assert k['shellXYZ']==u['post']['body']
@@ -151,6 +159,9 @@ def validate(u,r,m):
    qx,qy,qz,qw=q;A,B=-.18,.369;U,V,K=-2*qz*B,2*qz*A,2*(qx*B-qy*A)
    seat=[b[0]+A+qw*U+qy*K-qz*V,b[1]+B+qw*V+qz*U-qx*K,b[2]+qw*K+qx*V-qy*U]
    assert math.dist(seat,r['p'])<.001
+  if post['segment']=='on-platform':
+   assert t['station']==m['station']['low']['id'] and t['canBoard']and not t['mounted']and r['ground']and r['enabled']and not r['busy']and s==home and v==0
+   assert post['exit'] and post['exit']['id']==t['station'] and post['exit']['capsuleEnabled']
   hw=x['hardware'];assert hw['solid']and hw['error']<.00005;near(hw['deckM'],l['y'],.00005)
   closed=[]
   for idx in (0,1):
@@ -181,6 +192,21 @@ def mutations(rows,m):
   (lambda r:r['post']and r['t']['train'][1]<-.1,[(['post','live'],False),(['post','held'],False),(['post','seatError'],1),(['post','rot',3],2)]),
   (lambda r:r['t']['l']['dy']<0,[(['t','l','pins',1],True),(['t','l','rider'],False),(['x','hardware','bolt',0],.2),(['x','hardware','bars',0],1)])]:
   u=next((r for r in rows[7134:] if pred(r)),None)
+  if u:
+   for path,v in tests:reject(u['n'],path,v)
+ if len(rows)>=17456:
+  reject(17405,['t','canBoard'],False);reject(17418,['input',1],[]);reject(17418,['t','phase'],'ride');reject(17456,['input',1],[])
+  for path,v in [(['post','live'],False),(['x','hardware','solid'],False),(['x','receiver',3],True),(['x','receiver',4],True),(['x','hardware','deckM'],10),(['t','l','rider'],False)]:
+   reject(17456,path,v)
+ if len(rows)>=22604:
+  reject(22556,['input',1],[]);reject(22556,['t','l','custody'],'rail')
+  for path,v in [(['t','l','brake'],'power'),(['t','l','permit'],True),(['t','l','owner'],None),(['post','held'],True),(['post','layer'],'L0'),(['x','hardware','chock',3],-.06),(['t','l','deckFit'],False),(['t','l','gate',1],True),(['t','call','direction'],1),(['t','z','authorized'],False)]:
+   reject(22604,path,v)
+ for pred,tests in [
+  (lambda r:r['t']['l']['side']=='low' and r['t']['l']['permit'],[(['x','hardware','chock'],[.31]*4),(['t','l','align',0],False)]),
+  (lambda r:r['t']['train'][0]<14 and r['t']['train'][1]<0,[(['x','reverse'],None),(['post','held'],False)]),
+  (lambda r:r['post']['segment']=='on-platform',[(['post','exit','id'],'wrong'),(['post','exit','capsuleEnabled'],False),(['ground'],False),(['t','canBoard'],False)])]:
+  u=next((r for r in rows[22603:] if pred(r)),None)
   if u:
    for path,v in tests:reject(u['n'],path,v)
  return errors
@@ -292,7 +318,23 @@ def analyse(rows,m,events):
   assert all(not q['t']['calling']for q in rows[board:])
  full=m['kind']=='finished' and m['condition']=='EMPTY_UP_LOADED_DOWN_EXIT'
  last=rows[-1];t=last['t'];l=t['l'];a=t['call']
+ tm=[0]+[q['link']['time']for q in rows]
+ frozen=span(i for i in range(1,N+1) if abs(tm[i]-tm[i-1])<1e-8)
+ numFrozen=sum(b-a+1 for a,b in frozen);near(tm[-1],(N-numFrozen)/60,1e-7)
+ gaps=[q['n'] for q in rows if not q['busy']and not q['ground']]
+ running=dict(clockFrozen=frozen,clockFrozenCount=numFrozen,clockAdvanced=N-numFrozen,walkingOffGround=gaps,peakActorStep=max(r['delta']for r in rows),
+    peakActorAt=max(rows,key=lambda q:q['delta'])['n'],fullActivations=sum(q['active']==7784 for q in rows))
+ assert gaps==[6581]
  if full:
+  end=m['end'];term=m['terminal'];summary=term['final']
+  assert end['steps']==term['checked']==summary['n']==summary['solves']==N and summary['live'] and summary['legacy']==8
+  assert end['airTicks']==len(gaps) and end['climbTicks']==0 and term['fullTicks']==0 and term['activeRange']==[106,106]
+  near(end['maxStep'],running['peakActorStep'])
+  assert term['body']==last['link']['tideBody']==803158892473 and term['coach']['body']==last['link']['coach']['body']
+  assert term['tide']['train']==t['train']and summary['p']==last['p'] and summary['time']==tm[-1]
+  assert term['tide']['ground'] and term['tide']['capsule'] and not term['tide']['busy'] and not term['tide']['mounted']
+  assert term['tide']['canBoard']and term['tide']['station']==m['station']['low']['id']
+  assert term['compatibilitySlots']==2 and end['writes']==2*end['saves']
   near(tide['riderRail']['metres'],high-home);near(tide['down']['metres'],rise)
   f=marks['low-stable']['feet'];assert f['dry'] and f['canStand']and not f['capObstruction']
   assert len(clicks)==18 and all(q['enabled']and q['ground']and q['t']['canBoard']and not q['busy']and q['post']['segment']=='on-platform'for q in rows[-48:])
@@ -307,7 +349,7 @@ def analyse(rows,m,events):
   if p['n']<N:assert p['resumedSHA']==p['snapshotSHA'] and p['resume']
  assert last['perf']['motion']['starts']==last['perf']['motion']['ends']==3
  assert last['perf']['cabin']['sealed']==last['perf']['cabin']['released']==1
- return dict(interlocks=interlocks(rows,m,full),rider=rider(rows,m,events,full),handover=handover(rows,m) if N>15837 else None,session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
+ return dict(runtime=running,interlocks=interlocks(rows,m,full),rider=rider(rows,m,events,full),handover=handover(rows,m) if N>15837 else None,session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
     walk=steps,corner=corner,strictGround=False,walkPlayable=True,coach=coach,clicks=clicks,tide=tide,changes=changes,calls=calls,mounted=mounted,
     maxStep=max(r['delta']for r in rows),maxSeatError=maxSeat,guard83=last['perf']['motion'],guard85=last['perf']['cabin'],
     final=dict(n=N,stage=last['link']['stage'],p=last['p'],body=(last['post']or{}).get('body',last['link']['shellXYZ']),

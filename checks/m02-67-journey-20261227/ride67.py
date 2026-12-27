@@ -58,7 +58,18 @@ def rider(rows,m,e,full=False):
   if 'click'in u:
    assert not u['hidden'] and not u['disabled']
    assert t(u['n'])['mounted']and not t(u['n'])['calling']and t(u['n'])['train'][1]==0
-   if u['click']=='low':assert u['target']==low
+   n=u['n'];name=u['click'];before=t(n);after=t(n+1)
+   assert u['text']=={'lift':'启动升降机','main':'← 潮汐廊原线','auto':'手动停靠','low':'潮汐廊站','exit':None}[name]
+   if name=='low':
+    assert u['target']==low and r(n+1)['x']['target']==low and r(n+1)['x']['mode']=='MANUAL'
+   if name=='lift':
+    l=before['l'];assert l['ready'] and l['deckFit']and l['rider']and l['side']=='high'
+    assert l['pins']==l['align']==l['gate']==[False,True] and before['call']['arm']=='brake' and before['train'][:2]==[st['deck'],0]
+   if name=='exit':
+    assert u['station']==before['station']==after['station']==low and before['call']['arm']=='brake'
+    assert before['train'][:2]==after['train'][:2]==[st['home'],0]and not after['mounted'] and after['phase']=='exit'
+    assert r(n+1)['busy'] and not r(n+1)['enabled'] and r(n+1)['input'][1]==[['rail','exit']]
+    assert r(n+1)['x']['revision']==r(n)['x']['revision']+1
  # Compare the logged command edges with the exact input queue consumed by physics.
  keys=[(u['n'],u['down'])for u in controls if u.get('key')=='KeyS']
  edges=[];rail=[];held=False;state=[];errors=[];farthest=[];deckErrors=[]

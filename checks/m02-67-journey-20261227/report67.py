@@ -119,9 +119,17 @@ def report(rows,m,e,a,g):
  if n>=12331:
   extra+="第 12,267 步空车升井到顶，12284 步上层锁销就位，12313 步上层闸门开启，12329 步恢复上轨通行，12331 步才重新产生沿轨位移。"
 
+ runtime=a['runtime']
+ top=(f"潮汐原车空召 **{ms('emptyRail'):.6f} 米**，升井 **{ms('up'):.6f} 米**。同车载人反向 **{ms('riderRail'):.6f} 米**，下降 **{ms('down'):.6f} 米**，已在潮汐廊安全下车并站稳 48 步。" if a['fullJourney'] else '')
+ top+='步行可玩通过。第 6,581 步离地，下一步恢复，严格逐步接地仍为 FAIL。'
+ integrity=f"按每步时钟差计，{runtime['clockAdvanced']:,} 步各增加 1/60 秒，另有 {runtime['clockFrozenCount']:,} 步时钟保持原值。每步的 Rapier 求解计数都增加一次。角色相邻两次脚点最大位移为 {runtime['peakActorStep']:.6f} 米，出现在第 {runtime['peakActorAt']:,} 步。"
+ if a['fullJourney']:
+  integrity+=f"第 {n:,} 步结束时，原宿主已核对 {m['terminal']['originalParts']} 个原始分块，合成副本保存 {m['end']['saves']} 次、写入 {m['end']['writes']} 次，仅涉及两个兼容存储槽。8 个原键逐值未变。"
  return f"""# M02-67　银岭客车至潮汐廊联运
 
-**{state}** {stateText} 截至第 **{n:,}** 步，全部记录来自同一角色、同一世界、同一原生进程，累计 {n:,} 次 Rapier 求解。角色已完成银岭原客车载人往返 **{c['occupied']:.6f} 米**，安全离车后沿既有路面步行 **{w['transfer']['metres']:.6f} 米**，在松岭南停稳 48 步并点击原召车键。
+**{state}** {stateText}截至第 **{n:,}** 步，全部记录来自同一角色、同一世界、同一原生进程，累计 {n:,} 次 Rapier 求解。角色已完成银岭原客车载人往返 **{c['occupied']:.6f} 米**，安全离车后沿既有路面步行 **{w['transfer']['metres']:.6f} 米**，在松岭南停稳 48 步并点击原召车键。
+
+{top}
 
 [实测图](route.svg) · [实际动作和 XYZ](actions-xyz.csv) · [可复用 XYZ 采样](route-xyz.csv.gz) · [逐步索引](raw/run.json) · [复算](audit.json) · [复核说明](REPLAY.zh-CN.md)
 
@@ -148,6 +156,7 @@ def report(rows,m,e,a,g):
 ## 一条连续的输入与物理记录
 
 * 实际使用 [M02-63](https://github.com/rrfdth2-sys/WindStars/commit/54946666744e73fb7a04f08e4ecc4f8946621537) 云原生候选。唯一计入的第二轮标识为 `{p['id']}`，启动于 {p['started']}。采用真实游戏逻辑、角色、Rapier 碰撞和原控件回调。测试宿主模拟 DOM 输入，未启动浏览器或实机。固定步长 1/60 秒，一共覆盖 {a["seconds"]:.3f} 秒物理解算，游戏内时钟末值 {f["gameTime"]:.6f} 秒。
+* {integrity}
 * 仅在启动时按原读档流程恢复一次。档内坐标相对所属区域，原 `world.restore` 返回的世界坐标为 {triplet(m["bootstrap"]["position"])} 米，确认可站后使用。此后调用角色或物理胶囊的 `warp` 均会使验收失败。
 * 进站步行从第 24 步至 666 步，三维 {w['approach']['metres']:.6f} 米、水平 {w['approach']['xz']:.6f} 米。走入车内 {w['enter']['metres']:.6f} 米。返站后起身，观察 40 步，再走出车门至安全位 {w['leave']['metres']:.6f} 米。各项按脚点逐步积分，乘降过渡另列。
 * 银岭车场 `m02.ridge-tide.exchange` 的独立客车 `m02.ridge-tide.exchange.car.passenger` 始终保有同一组 5 个身份句柄，车场矿车 `m02.ridge-tide.exchange.car.mine` 保持原位。第 1589–3782 步行车闭锁，东端车速归零仍未开门。第 3783 步终点对齐 0.4983 毫米后停稳开门。两次占用收板均被拒，离开后才收回。原操作保护阻止座位中按键进入行动队列。
@@ -165,7 +174,7 @@ def report(rows,m,e,a,g):
 
 ## 实际点击顺序
 
-步号为操作前已完成的固定步。摇杆每步方向、按键边沿和点击可在压缩逐步表的 `input` 中核对。第 1584、3783 步检查座位输入隔离。第 3797 步按住前进并点按 Q，起身后静置至 3853 步再松开。步行不使用跳跃或飞行。
+步号为操作前已完成的固定步。原生宿主对静态按钮没有解析文字时，表中以「上车」「下车」说明动作，按实际 board、exit 控件与下一步输入复核。摇杆每步方向、按键边沿和点击可在压缩逐步表的 `input` 中核对。第 1584、3783 步检查座位输入隔离。第 3797 步按住前进并点按 Q，起身后静置至 3853 步再松开。步行不使用跳跃或飞行。
 
 | 步 | 原控件或操作 | 输入标识 |
 | ---: | --- | --- |
