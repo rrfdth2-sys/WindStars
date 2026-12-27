@@ -1,0 +1,40 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -244,2 +244,4 @@
+       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
++      // Read the existing accumulator only. The same subtraction follows simulate().
++      ...(import.meta.env.VITE_WS_PRIVATE_P0_YARD_104==="1"?{moreYardSteps:()=>acc-step>=step}:{}),
+       ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{coachLook:()=>yaw}:{}),
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -64,3 +64,3 @@
+  };
+- return {bake,mount(host:DockAvatarHost&{scene:T.Scene;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean}){
++ return {bake,mount(host:DockAvatarHost&{scene:T.Scene;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean;moreYardSteps?:()=>boolean}){
+   if(!works||mounted||!scoped())throw Error("Unsafe unified yard mount");
+@@ -308,2 +308,12 @@
+    }
++   // The diagnostic snapshot below has no game reader. Leave controls, input,
++   // dispatch, safety checks and the recovery save path live on every tick.
++   // Always publish first observation, the last tick and any active/near state.
++   if(host.moreYardSteps?.()===true && ui.hidden && host.canvas.dataset.m02UnifiedYard &&
++      cmd.kind==="wait" && cmd.reason==="idle" && !plate && !pending && !authorized &&
++      !passenger.busy() && !host.busy() && host.uiAvailable() && host.phys.grounded &&
++      !mine.target() && !drives.passenger.target() && mine.current().zone==="mine-store" &&
++      drives.passenger.current().zone==="surface" && rig.travel.mine.stationary &&
++      rig.travel.passenger.stationary && host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10)
++     return;
+    host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -83,3 +83,4 @@
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_YARD_104": "1"
+   },
+@@ -97,3 +98,3 @@
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
++    "src/main.ts": "bc0ababff22c7aaa2d29b04fb404bf8880d921493913e9fb1fa07bd27fd8bed1",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",

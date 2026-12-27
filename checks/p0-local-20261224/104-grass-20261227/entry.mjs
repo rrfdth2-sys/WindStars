@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 process.umask(0o077);
 const [root,variant,id]=process.argv.slice(2),dir=resolve(root,id),pkg=resolve(root,variant);
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const identity=JSON.parse(read(resolve(root,'identity.json')));
+const identity=JSON.parse(read(resolve(root,variant==='after'?'after-identity.json':'identity.json')));
 const boot=join(pkg,'play.mjs'),host=await import(pathToFileURL(boot));
 assert.equal(host.expected,variant==='stock'?identity.web:identity[variant]);
 assert.equal(hash(read(boot)),identity[variant+'Launcher']);
@@ -38,8 +38,8 @@ chromium.launchPersistentContext=launch;
 try{
  assert(fresh&&host.entry===page.url()&&seen.has('scenery.glb')&&seen.has('liora.glb'));
  page.on('console',m=>{if(m.text().startsWith('104 '))console.log(m.text())});
- const init=await page.evaluate(async legacy=>{
-  for(let n=0;n<4;n++)await new Promise(requestAnimationFrame);
+ const init=await page.evaluate(async ({legacy,variant})=>{
+  for(let n=0;n<(variant==="after"?1:4);n++)await new Promise(requestAnimationFrame);
   const c=document.querySelector('#world'),gl=c.getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');
   const p=c.c03ReadOnly,s=c.__p0SealedRead(),g=c.__p0Guard53(),t=JSON.parse(c.dataset.m02TideShaft),f=JSON.parse(c.dataset.m02RecoveredForge);
   return {offline:!navigator.onLine,world:document.querySelector('#name').textContent,avatar:p.p,ground:p.grounded,bodies:p.bodies,
@@ -47,7 +47,7 @@ try{
    adaptive:document.querySelector('#adaptive').checked,bones:p.bones,clips:p.clips.length,old:legacy.filter(([k,v])=>localStorage.getItem(k)===v).length,
    counter:s.steps,active:s.active,total:s.total,buffers:s.buffers,vehicles:g.vehicles,lifts:g.lifts,prevented:t.noPublicRouting,cap:t.closedPort,
    routable:f.routable,switches:f.endBuffers,layer:document.querySelector('#en').textContent,probe:!!window.__p104,debug:!!window.debug};
- },legacy);
+ },{legacy,variant});
  console.log('104 spawn',JSON.stringify(init));out('spawn',init);
  assert(init.offline&&!init.debug&&init.ground&&init.old===8&&init.quality===2&&!init.adaptive&&init.probe===(variant!=='stock'));
  assert(init.clips===28&&init.bones===65&&init.total===7784&&init.buffers.every(Boolean)&&init.buffers.length===2);
@@ -61,6 +61,8 @@ try{
   if(!Number.isInteger(pid)||!c.hasPointerCapture(pid))throw Error('Missing canvas pointer capture');
   const pointer=(x,y)=>c.dispatchEvent(new PointerEvent('pointermove',{pointerId:pid,pointerType:'mouse',buttons:2,bubbles:true,clientX:x,clientY:y}));
   await next();
+  // Reach the same unmodified fixed-step count as profile1 by waiting on real frames.
+  if(variant==='after')while(c.__p0SealedRead().steps<84)await next();
   const start=c.__p0Frames55().at(-1),p0=c.c03ReadOnly.p;
   if(p)p.on=true;
   for(const [label,n] of plan){
@@ -72,7 +74,7 @@ try{
     await next();
     const f=c.__p0Frames55().at(-1),s=c.__p0SealedRead(),g=c.__p0Guard53(),r=c.c03ReadOnly;
     const y=JSON.parse(c.dataset.m02UnifiedYard);
-    rows.push({label,frame:f,pose:r.p,anim:r.anim,ground:r.grounded,old:legacy.filter(([k,v])=>localStorage.getItem(k)===v).length,
+    rows.push({label,frame:f,readbackPose:y.dock.player,readbackStatus:y.status,pose:r.p,anim:r.anim,ground:r.grounded,old:legacy.filter(([k,v])=>localStorage.getItem(k)===v).length,
       yardHidden:document.querySelector('#m02-unified-yard-controls').hidden,receiver:y.receiver.closed&&!y.receiver.authority&&y.receiver.bufferSolid&&y.receiver.bufferEnabled,
       guard:s.buffers.length===2&&s.buffers.every(Boolean)&&s.total===7784&&g.vehicles===5&&g.lifts===2&&!s.fallback&&!g.fallbacks,
       quality:document.querySelector('#quality').selectedIndex,scale:[c.width,c.height],alive:!c.getContext('webgl2').isContextLost()});
@@ -83,7 +85,19 @@ try{
    }
   }
   if(p)p.on=false;
-  return {startSerial:start.serial,startSteps:start.ownerSteps,p0,rows,shots,steps:p?.steps,frames:p?.frames,plan,variant};
+  let extras;
+  if(variant==='after'){
+   const layers=p.reportLayers(),origin=c.c03ReadOnly.p,poses=[];
+   key("ControlLeft",true);key('KeyW',true);
+   for(let j=0;j<8;j++){
+    await next();const r=c.c03ReadOnly,f=c.__p0Frames55().at(-1),s=c.__p0SealedRead();
+    poses.push({anim:r.anim,p:r.p,ground:r.grounded,steps:f.steps,solves:f.solverCalls,
+       pins:f.pins,active:s.active,fallback:s.fallback,quality:document.querySelector('#quality').selectedIndex});
+   }
+   key("KeyW",false);key("ControlLeft",false);
+   extras={layers,origin,poses,old:legacy.filter(([k,v])=>localStorage.getItem(k)===v).length};
+  }
+  return {extras,startSerial:start.serial,startSteps:start.ownerSteps,p0,rows,shots,steps:p?.steps,frames:p?.frames,plan,variant};
  },{legacy,variant});
  await page.mouse.up({button:'right'});
  const images=data.shots.map(([pose,png])=>{const b=Buffer.from(png,'base64');write(join(dir,pose+'.png'),b);return [pose,hash(b)]});
