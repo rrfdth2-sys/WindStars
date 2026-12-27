@@ -1,0 +1,65 @@
+Q1 early window { calling: true }
+station69 recall 1 174 calling 1.3092156949590577 106
+station69 recall 25 318 calling 2.4 106
+station69 recall 49 462 calling 2.4 106
+station69 recall 73 606 calling 1.7877831087023768 106
+station69 recall 97 750 calling 0.1114971653745363 106
+arrival {
+  first: 'calling',
+  frames: 98,
+  steps: 588,
+  tick: 756,
+  peak: 2.4,
+  permitted: 691,
+  legs: 1,
+  zone: 'platform',
+  brake: 'brake',
+  speed: 0,
+  active: 106,
+  ready: true
+}
+milestone arrived {"step":768,"phase":"docked","seat":"walk","capsule":true,"deck":true,"cabin":false,"door":false,"fixed":false,"ground":true,"active":106,"fallback":"","blocked":0,"queue":0,"parts":21793,"bodies":1414,"opens":0,"closes":0,"rebinds":0,"epoch":0,"coachCount":1,"refusals":0,"mineEpoch":0,"tree":18,"steps":6,"solves":6,"frame":126,"draw":459,"tri":1704306,"pinned":true}
+milestone opened {"step":786,"phase":"docked","seat":"walk","capsule":true,"deck":true,"cabin":false,"door":true,"fixed":true,"ground":true,"active":106,"fallback":"","blocked":0,"queue":0,"parts":21808,"bodies":1414,"opens":1,"closes":0,"rebinds":1,"epoch":1,"coachCount":15,"refusals":0,"mineEpoch":0,"tree":19,"steps":6,"solves":6,"frame":129,"draw":460,"tri":1704390,"pinned":true}
+open timing {
+  trusted: true,
+  dispatch: 1.5,
+  initialStep: 780,
+  clickTrusted: true,
+  clickEvent: 0.1,
+  clickStart: 2.5,
+  clickEnd: 52.6,
+  nextRAF: 2559,
+  nextActive: 106,
+  nextSteps: 6,
+  nextSim: 118.70000000298023,
+  nextRapier: 62.50000001490116,
+  nextCPU: 148.40000000596046,
+  nextRender: 22.100000008940697,
+  nextReady: true,
+  nextStep: 786,
+  enabledAt: 2562.3,
+  followingRAF: 7571.5
+}
+walk {
+  target: 'aisle',
+  steps: 126,
+  pushes: [ [ 'KeyW', 18 ] ],
+  displacementMm: 2766,
+  residualMm: 61,
+  ground: true,
+  cabin: true,
+  deck: false
+}
+milestone aisle {"step":924,"phase":"docked","seat":"walk","capsule":true,"deck":false,"cabin":true,"door":true,"fixed":true,"ground":true,"active":106,"fallback":"","blocked":0,"queue":0,"parts":21817,"bodies":1414,"opens":1,"closes":0,"rebinds":1,"epoch":1,"coachCount":15,"refusals":0,"mineEpoch":0,"tree":24,"steps":6,"solves":6,"frame":152,"draw":288,"tri":1140129,"pinned":true}
+milestone inside-refused {"step":942,"phase":"docked","seat":"walk","capsule":true,"deck":false,"cabin":true,"door":true,"fixed":true,"ground":true,"active":106,"fallback":"","blocked":1,"queue":0,"parts":21817,"bodies":1414,"opens":1,"closes":0,"rebinds":1,"epoch":1,"coachCount":15,"refusals":1,"mineEpoch":0,"tree":24,"steps":6,"solves":6,"frame":155,"draw":288,"tri":1140093,"pinned":true}
+walk {
+  target: 'window',
+  steps: 42,
+  pushes: [ [ 'KeyD', 4 ] ],
+  displacementMm: 571,
+  residualMm: 79,
+  ground: true,
+  cabin: true,
+  deck: false
+}
+External time budget reached
