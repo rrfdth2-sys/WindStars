@@ -1,0 +1,453 @@
+{
+  "status": "PASS",
+  "scope": "Native, synthetic approach only, 69 strict controls + M04 mounted. No GPU, moving passenger or departure.",
+  "state": "PASS_RIDE",
+  "ticks": 2444,
+  "source": "872ac9a6f674ede6d4a0dbf9df14c9da617b7f4415439b639f444b77087e7a83",
+  "web": "c31c63591750b8ad8c40ad9c1b1fa4aa50005fad67406600d59c72d14632e55b",
+  "originalStateAndContactMatch": true,
+  "beforeM": [
+    743,
+    25
+  ],
+  "m04": {
+    "entryCounts": [
+      21792,
+      1414
+    ],
+    "tilesA": 2,
+    "tilesB": 2,
+    "ridge": true,
+    "guide": {
+      "index": 0,
+      "visited": []
+    }
+  },
+  "audit67": {
+    "walk": 562,
+    "carried": 55,
+    "ungrounded": 0,
+    "plate": 91,
+    "floor": 351,
+    "checks": 8992,
+    "penetrations": 0,
+    "minM": 0.011500775814056396,
+    "maxFloorGapM": 0.035069096833467484,
+    "pairHash": "1847a971d4d653e63bd80c3b41b55ea857636328a48f564f4721f5e8f192ddf3",
+    "removed": 15
+  },
+  "dock67": {
+    "epoch": 2,
+    "opens": 1,
+    "closes": 1,
+    "refusals": 2,
+    "validations": 624,
+    "prewarms": 4,
+    "woken": 0,
+    "rebinds": 2,
+    "open": false,
+    "count": 1,
+    "radius": 2.6060746343878947
+  },
+  "state67": "20ab1a36324a88694a5363da1c1b056a7ed308466c3e44da81f81bd8755fe632",
+  "final67": {
+    "active": 106,
+    "steps": 2444,
+    "controllers": 2388,
+    "fallback": "",
+    "reason": ""
+  },
+  "path": {
+    "walkM": 33.702588,
+    "maxStepM": 0.182928,
+    "maxVerticalM": 0.178692,
+    "airTicks": 21,
+    "climbTicks": 1,
+    "noRescueWarp": true,
+    "worldSteps": 2444,
+    "trace": "504c25047bf3a5175d1a1195855d8441013008f48fdd3a167c2343dfdbf479f0",
+    "coachTrace": "504c887451206737cff25f2125aaa4d5678ac2df13dcf6389db8f317a6d2cebb"
+  },
+  "milestones": [
+    {
+      "s": "mounted",
+      "tick": 0
+    },
+    {
+      "s": "world-restored",
+      "tick": 0
+    },
+    {
+      "s": "restored",
+      "tick": 24,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "v2-before-station",
+      "tick": 24,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 24,
+        "controllers": 24,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ramp-foot",
+      "tick": 446,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 446,
+        "controllers": 446,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "outside-ramp",
+      "tick": 570,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 570,
+        "controllers": 570,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "at-coach-berth",
+      "tick": 686,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "choose",
+      "tick": 686,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 686,
+        "controllers": 686,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "coach-only",
+      "tick": 687,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 687,
+        "controllers": 687,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "called",
+      "tick": 1378,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1378,
+        "controllers": 1378,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "opened",
+      "tick": 1382,
+      "grounded": true,
+      "worldCount": [
+        21808,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1382,
+        "controllers": 1382,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "aisle",
+      "tick": 1506,
+      "grounded": true,
+      "worldCount": [
+        21817,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1506,
+        "controllers": 1506,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "inside-refused",
+      "tick": 1509,
+      "grounded": true,
+      "worldCount": [
+        21817,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1509,
+        "controllers": 1509,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "at-window",
+      "tick": 1583,
+      "grounded": true,
+      "worldCount": [
+        21817,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1583,
+        "controllers": 1583,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "seated",
+      "tick": 1644,
+      "grounded": true,
+      "worldCount": [
+        21808,
+        1414
+      ],
+      "legacy": 8,
+      "queue": 0,
+      "p0": {
+        "active": 106,
+        "steps": 1644,
+        "controllers": 1614,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "stand-40",
+      "tick": 1710,
+      "grounded": true,
+      "worldCount": [
+        21817,
+        1414
+      ],
+      "queue": 0,
+      "p0": {
+        "active": 106,
+        "steps": 1710,
+        "controllers": 1654,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "door-line",
+      "tick": 1784,
+      "grounded": true,
+      "worldCount": [
+        21817,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1784,
+        "controllers": 1728,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "edge",
+      "tick": 1910,
+      "grounded": true,
+      "worldCount": [
+        21808,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1910,
+        "controllers": 1854,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "plate-refused",
+      "tick": 1913,
+      "grounded": true,
+      "worldCount": [
+        21808,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1913,
+        "controllers": 1857,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "safe",
+      "tick": 1995,
+      "grounded": true,
+      "worldCount": [
+        21808,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1995,
+        "controllers": 1939,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "plate-clear",
+      "tick": 1998,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 1998,
+        "controllers": 1942,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "deck-to-ramp",
+      "tick": 2086,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 2086,
+        "controllers": 2030,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ramp-out",
+      "tick": 2201,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 1164,
+        "steps": 2201,
+        "controllers": 2145,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "world-out",
+      "tick": 2444,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "p0": {
+        "active": 106,
+        "steps": 2444,
+        "controllers": 2388,
+        "fallback": "",
+        "reason": ""
+      }
+    },
+    {
+      "s": "ordinary-reload",
+      "tick": 2444,
+      "grounded": true,
+      "worldCount": [
+        21793,
+        1414
+      ],
+      "legacy": 8,
+      "p0": {
+        "active": 106,
+        "steps": 2444,
+        "controllers": 2388,
+        "fallback": "",
+        "reason": ""
+      }
+    }
+  ]
+}
