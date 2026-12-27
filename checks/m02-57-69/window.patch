@@ -1,0 +1,171 @@
+--- a/src/cartography/m02-dry-step.ts
++++ b/src/cartography/m02-dry-step.ts
+@@ -4,6 +4,7 @@
+ import type {WorldCore} from "../world/world";
+ import type {Physics} from "../physics";
+ import type {railFrame} from "./rail-volume";
++import {railCartPreset} from "./rail-cart";
+ import {height} from "../land";
+ import {waters} from "./water/map";
+ 
+@@ -16,8 +17,29 @@
+ export const prep=16, flight=36, settle=10, total=prep+flight+settle;
+ const region="windstars.base.site.mirror";
+ const measured=new V(36.34271389116726,3.495489304128208,-66.67440593043933);
++// The 55 witness moves only along the surveyed flat, straight edge. It bounds
++// an observation, never supplies a landing height or a player position.
++const tangent=new V(.7852208849285017,0,.6192157635849567);
++const witness=(s:number)=>measured.clone().addScaledVector(tangent,s-81.00395234690369);
++const loM=78.32,hiM=81.04;
+ export function inPatch(s:number){
+- return Number.isFinite(s)&&s>=80.76&&s<=81.04;
++ return Number.isFinite(s)&&s>=loM&&s<=hiM;
++}
++// Manual cue on the level edge. Estimate a fresh brake application at 60 Hz.
++// No control commands, reservation, speed change or permission is issued here.
++export function parkingCue(s:number,v:number){
++ if(!Number.isFinite(s)||!Number.isFinite(v)||v===0||s<loM-9||s>hiM+9)return "";
++ const c=railCartPreset,dir=Math.sign(v);
++ let speed=Math.abs(v),stop=s;
++ for(let i=1;i<=150&&speed>0;i++){
++   const drag=c.dragBaseMps2+c.dragSpeedFactor*speed;
++   speed=Math.max(0,speed-(drag+c.brakeMps2*Math.min(1,i/60/c.brakeRampS))/60);
++   stop+=dir*speed/60;
++ }
++ if(speed>0)return "";
++ const into=dir>0?stop-loM:hiM-stop;
++ if(into>=.30&&into<=hiM-loM-.35)return "建议制动 · 停稳再查";
++ return into>=-5&&into<.30?"前方试停 · 请减速":"";
+ }
+ // Same triangle/disk extremum as M02-54, evaluated on the current Rapier height buffer.
+ // Extrema of every 1 m triangle over a closed disk. Include tangent intersections.
+@@ -90,8 +112,10 @@
+    return core.layer(p)==="L0"&&core.identify(p)===region&&!core.inside(p)&&
+      !waters.sample(p,game.time)&&!waters.surface(p.x,p.z,game.time);
+  }
+- function ground(where:Vec,rail:Frame,actual=false){
+-   if(!stream()||!where.toArray().every(Number.isFinite)||Math.abs(where.x-measured.x)>.50||Math.abs(where.z-measured.z)>.50)return null;
++ function standing(where:Vec,actual=false){
++   // The whole 30 cm footprint must stay in the same live heightfield.
++   if(!stream()||!where.toArray().every(Number.isFinite)||
++     where.x<=32.30||where.x>=63.70||where.z<=-95.70||where.z>=-64.30)return null;
+    const owner=phys.chunks.get("1,-3")![0];
+    const origin=owner.translation(),rot=owner.rotation();
+    if(owner.parent()||owner.shapeType()!==R.ShapeType.HeightField||origin.x!==48||origin.z!==-80||origin.y!==0||
+@@ -117,21 +141,44 @@
+         !dry(p.addScaledVector(up,.30-q.timeOfImpact)))return null;
+    }
+    const foot=actual?where.clone():center.clone().addScaledVector(up,.015);
++   if(w.intersectionWithShape(foot.clone().addScaledVector(up,.86),upright,stand,undefined,undefined,undefined,undefined,solid))return null;
++   return {center,foot};
++ }
++ function ground(where:Vec,rail:Frame,s:number,actual=false){
++   const mark=witness(s);
++   if(Math.abs(where.x-mark.x)>.50||Math.abs(where.z-mark.z)>.50)return null;
++   const hit=standing(where,actual);
++   if(!hit)return null;
++   const {center,foot}=hit;
+    const approach=rail.p.clone().addScaledVector(rail.right,-2.02).addScaledVector(rail.u,.50);
+-   if(!(approach.distanceTo(center)<=1.36&&approach.distanceTo(foot)<=1.36)||
+-     w.intersectionWithShape(foot.clone().addScaledVector(up,.86),upright,stand,undefined,undefined,undefined,undefined,solid))return null;
++   if(!(approach.distanceTo(center)<=1.36&&approach.distanceTo(foot)<=1.36))return null;
+    const location=core.locate(foot,0);
+    if(location.region!==region||location.layer!=="L0")return null;
+    const restored=core.restore(location);
+    if(!restored||restored.distanceTo(foot)>.045||!stream())return null;
+    return foot;
+  }
++ // M02-54 walking clearance in both directions on the surveyed outward diagonal.
++ // Run on the request and immediately before release. Returning passengers only
++ // need their own valid stance and the full transfer, even if a distant trail closes.
++ function walkOut(foot:Vec,rail:Frame){
++   const delta=rail.f.clone().sub(rail.right).setY(0).normalize().multiplyScalar(.20);
++   const blocked=(a:Vec,b:Vec)=>w.castShape(a.clone().addScaledVector(up,.86+.058-.015),upright,b.clone().sub(a),
++     stand,.012,1,true,undefined,undefined,undefined,undefined,solid);
++   let a=foot;
++   for(let i=1;i<=16;i++){
++     const hit=standing(a.clone().add(delta));
++     if(!hit||blocked(a,hit.foot)||blocked(hit.foot,a))return false;
++     a=hit.foot;
++   }
++   return stream();
++ }
+  function geometry(s:number){
+    if(!inPatch(s)||!ready(s)||!stream()||!body.isValid()||!solid(body)||body.parent()||
+       body.shapeType()!==R.ShapeType.Cuboid||rims.length!==2||!model.visible)return null;
+    const f=frame(s),p=f.p.clone().addScaledVector(f.u,.63);
+    const half=body.halfExtents();
+-   if(f.u.distanceTo(up)>.00001||p.distanceTo(body.translation())>.00005||
++   if(f.f.distanceTo(tangent)>.00001||f.u.distanceTo(up)>.00001||p.distanceTo(body.translation())>.00005||
+       new V(half.x,half.y,half.z).distanceTo(new V(1.2,.36,.65))>.00001||
+       Math.abs(f.q.dot(new T.Quaternion().copy(body.rotation())))<.99999)return null;
+    const center=f.p.clone().addScaledVector(f.u,1.456);
+@@ -198,13 +245,14 @@
+  }
+  function plan(s:number,seat:Vec,board:boolean):Step55|null{
+    if(!weather()||phys.support||!inPatch(s)||game.air||game.swim||game.fly||game.climb||game.health<=0)return null;
+-   if(board&&(!phys.grounded||!phys.capsule.isEnabled()||game.p.distanceTo(measured)>.50))return null;
++   if(board&&(!phys.grounded||!phys.capsule.isEnabled()||game.p.distanceTo(witness(s))>.50))return null;
+    const g=geometry(s);
+    if(!g)return null;
+    const target=g.f.p.clone().addScaledVector(g.f.right,-3.15).addScaledVector(g.f.f,.02);
+-   const anchor=ground(target,g.f);
+-   if(!anchor||anchor.distanceTo(measured)>.30||board&&game.p.distanceTo(anchor)>.18)return null;
+-   const foot=board?ground(game.p,g.f,true):anchor;
++   const anchor=ground(target,g.f,s);
++   if(!anchor||anchor.distanceTo(witness(s))>.30||board&&game.p.distanceTo(anchor)>.18)return null;
++   if(!board&&!walkOut(anchor,g.f))return null;
++   const foot=board?ground(game.p,g.f,s,true):anchor;
+    if(!foot)return null;
+    const index=board?total:0;
+    const q={s,seat,foot,index,previous:index,board,returning:false,waiting:false};
+@@ -217,8 +265,9 @@
+    const safeTo=(end:number)=>{
+      if(!g)return false;
+      if(end===total){
+-       const foot=ground(q.foot,g.f,true);
++       const foot=ground(q.foot,g.f,q.s,true);
+        if(!foot||foot.distanceTo(q.foot)>.045)return false;
++       if(!q.returning&&!q.board&&q.index===total-1&&!walkOut(q.foot,g.f))return false;
+      }
+      return sweep(q,g,q.index,end);
+    };
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,4 +1,4 @@
+-import {dryStep,prep,flight,total,type Step55,type GroundWorld} from "./m02-dry-step";
++import {dryStep,prep,flight,total,inPatch,parkingCue,type Step55,type GroundWorld} from "./m02-dry-step";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+ import {cruiseMinMps,railSpeedEnvelope,riderChoice,riderDemand} from "./m02-speed-choice";
+ import {composeM02ConstructionPockets} from "./m02-combine-pockets";
+@@ -751,6 +751,9 @@
+       const q=ground.plan(vehicle.view().s,seat(),false);
+       if(q){beginStep(q);return;}
+     }
++    if(ground&&inPatch(vehicle.view().s)&&vehicle.view().v===0&&!stationAt()&&trip==="off"&&!stopControl.view()&&!chooseOpen){
++      note="此处暂不可下车";intent.clear();driver.park();return;
++    }
+     halt(false);
+     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
+     const p=stationAt();
+@@ -1076,6 +1079,20 @@
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+           "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+       berth?(berth.crossing?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
++    // These hints never call plan(), change control input or grant a transfer.
++    // Keep faults, trip choices, station notices and changing weather authoritative.
++    if(ground&&visible&&!suppress&&mounted()&&!v.blockedBy&&!v.occupied&&!v.switchContext&&
++      v.branch==="main"&&v.edge==="m02.north-ring.feeder.4"&&!receivingHold&&!o.claimBlocked?.()&&
++      trip==="off"&&!request&&!chooseOpen&&!intent.conflict()&&o.dryRail?.()===true&&
++      mapGate().regionReady("m02.north-ring")){
++      if(v.v!==0&&v.arm!=="brake"){
++        const cue=parkingCue(v.s,v.v);
++        if(cue)output.textContent=Math.abs(v.v).toFixed(2)+" m/s · "+cue;
++      }else if(inPatch(v.s)&&v.s===v.prev&&v.v===0&&v.arm==="brake"&&v.reason==="BRAKE"&&
++        driver.view().label==="PARK"&&!intent.sign()&&(!note||note==="制动停车")){
++        output.textContent="已停稳 · 点下车检查左侧干地";
++      }
++    }
+     if(ground&&crossing)output.textContent=crossing.waiting?"通道受阻 · 已制动":crossing.returning?"通道变化 · 正在退回":crossing.board?"跨栏上车":"跨栏下车";
+     bankState();
+     const currentFrame=vehicle.at(1),d=canvas.dataset;
