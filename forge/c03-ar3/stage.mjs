@@ -7,7 +7,7 @@ import { sha, readGLB } from '../c03-character-art-motion/glb.mjs'
 import { entries, summary, fresh, save } from '../c03-r8/prepare.mjs'
 
 const [work, ar2, output, variant = 'D'] = process.argv.slice(2)
-assert(output && variant === 'D', 'stage.mjs WORK69 AR2_PRIVATE_D NEW_DIR D')
+assert(output && ['D', 'F'].includes(variant), 'stage.mjs WORK69 AR2_PRIVATE_D NEW_DIR D|F')
 const host = realpathSync(work),
   art = realpathSync(ar2)
 const out = fresh(output, host, art),
@@ -85,6 +85,10 @@ for (const name of [action, grip]) {
   const data = read(join(art, 'source', name))
   assert.equal(sha(data), proof.files[name])
   overlay.set(name, data)
+}
+if (variant === 'F') {
+  const { pose } = await import('./pose.mjs')
+  overlay.set(action, Buffer.from(pose(overlay.get(action).toString())))
 }
 const restore = new Map()
 for (const { name, sha256 } of before) {

@@ -1,0 +1,36 @@
+--- a/src/animation/actions.ts
++++ b/src/animation/actions.ts
+@@ -154,17 +154,21 @@
+ 
+ // Time on the existing action, lift and lateral lag, in seconds and radians.
+ const lockMotion:Record<string,[number,number,number][]>={"slash1":[[0,0.217,-0.174],[0.125,0.217,-0.174],[0.285,0.064,0.064],[0.46,0.02,0.026]],"slash2":[[0,0.066,0.056],[0.133,0.135,0.103],[0.205,0.13,0.088],[0.38,0.055,0.012],[0.5,0,0]],"slash3":[[0,0.045,0],[0.2,0.06,0],[0.38,0.208,-0.056],[0.45,0.219,-0.083],[0.54,0.187,-0.065]],"slash4":[[0,0.229,-0.157],[0.054,0.23,-0.145],[0.136,0.212,-0.012],[0.235,0.173,0.027],[0.34,0.155,0.014],[0.52,0.139,-0.009],[0.641,0.17,-0.021],[0.71,0.067,-0.004]]};
+-const hairMotion:Record<string,[number,number]>={"start":[0.14,0],"run":[0.242,0],"turn":[0.22,-0.04],"brake":[0.14,0],"jump":[0.23,0.07],"air":[0.185,0],"fall":[0.14,0.02],"land":[0.218,-0.075],"charge":[0.18,0.06],"heavy":[0.21,0],"lunge":[0.22,0.09],"thrust":[0.19,-0.05],"riser":[0.23,0.1],"chase":[0.225,-0.105],"returnCut":[0.225,-0.105],"wheelCut":[0.235,-0.12],"plungePrep":[0.145,0.075],"plunge":[0.095,0.17],"plungeLand":[0.09,0.17]};
++const hairMotion:Record<string,[number,number]>={"start":[0.14,0],"run":[0.227,0.18],"turn":[0.22,-0.04],"brake":[0.14,0],"jump":[0.227,-0.18],"air":[0.185,0],"fall":[0.14,0.02],"land":[0.247,-0.025],"charge":[0.18,0.06],"heavy":[0.21,0],"lunge":[0.22,0.09],"thrust":[0.19,-0.05],"riser":[0.23,0.1],"chase":[0.225,-0.105],"returnCut":[0.225,-0.105],"wheelCut":[0.235,-0.12],"plungePrep":[0.145,0.075],"plunge":[0.095,0.17],"plungeLand":[0.09,0.17]};
+ export class ActionPose{
+  private motionLift=0;
+  private motionLag=0;
+- private followMotion(action:string,dt:number){
++ private followMotion(action:string,dt:number,m:MotionSample){
+   const target=hairMotion[action];
+   const active=Array.isArray(target);
+   if(!active&&!this.motionLift&&!this.motionLag)return;
+   const u=1-Math.exp(-26*dt);
+   this.motionLift=MathUtils.lerp(this.motionLift,active?target[0]:0,u);
+-  this.motionLag=MathUtils.lerp(this.motionLag,active?target[1]:0,u);
++  // Counter the returning sleeve on the existing stride. Follow the planted side at launch.
++  let lag=active?target[1]:0;
++  if(action==="run")lag*=-clamp(Math.sin((2*m.phase-m.contact)*PI+(0.035))*1.34,-1,1);
++  else if(action==="jump")lag*=m.jumpLead;
++  this.motionLag=MathUtils.lerp(this.motionLag,lag,u);
+   if(!active&&Math.abs(this.motionLift)+Math.abs(this.motionLag)<1e-6)this.motionLift=this.motionLag=0;
+  }
+  private lockLift=0;
+@@ -260,7 +264,7 @@
+  weight=0; spin=0; hip=0; sink=0; shift=0; step=0; pivot=0;
+  update(m:MotionSample,action:string,dt:number,root:import("three").Group,phys:Physics){
+   const t=m.age;
+-  this.followMotion(action,dt);
++  this.followMotion(action,dt,m);
+   if(!m.draw&&!this.weight){this.close=0;return;}
+   // At a wall, tuck the arm before the palm can cross the surface.
+   this.centre.copy(root.position);this.centre.y+=1.12;
