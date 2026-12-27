@@ -1,0 +1,400 @@
+{
+  "stopEmpty": {
+    "B": {
+      "tick": 1142,
+      "speed": 2.3951,
+      "phase": "calling",
+      "priorOmitted": 84,
+      "seat": "walk",
+      "door": false,
+      "readback": {
+        "steps": 1148,
+        "source": "328595958088f906cd3dac72c4fb193a3ab80b7168d44f53d8556633cdfc9852",
+        "driver": "2a7266b792fe722048e2937a1bbfab1c922808e5982209cfc85ce3701039c7f8",
+        "readings": "e9e89abcafbc0cb988124f36860e23f39df5cf045821781bb5e5c45d58153434",
+        "ledger": "6a38cf4e5396cf7e36b0cd678782fb721efaf0176648d9bbad160e7ac8b9515f",
+        "parts": 25,
+        "complete": "33bedb78c49f594b38f79de397538b5536b45a67e2a4ea197941ca28b4207824",
+        "test": "37426cca7448224f368da515e95353d309c6c33ef04d3e18a417c1c953e029c6",
+        "synthetic": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+        "variant": "B"
+      },
+      "sameStart": true,
+      "trials": 7,
+      "first": {
+        "n": 1142,
+        "phase": "hold",
+        "v": 0,
+        "hold": "user-stop",
+        "arm": "emergency",
+        "fault": "unlocked",
+        "active": 106,
+        "fallback": "",
+        "locked": false,
+        "seat": "walk",
+        "door": false,
+        "heads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "support": {
+          "epoch": 1,
+          "warm": 1,
+          "reject": 0,
+          "proxies": 44,
+          "inside": 7,
+          "blocked": 0,
+          "revoked": 0,
+          "groups": 7,
+          "omitted": 84
+        },
+        "reason": [
+          "EMERGENCY",
+          "emergency",
+          "unlocked",
+          0
+        ],
+        "live83": false,
+        "revoked83": false,
+        "command": null,
+        "platform": null
+      },
+      "lastSpeed": 0,
+      "lastPhase": "hold",
+      "framesToZero": 1,
+      "maxMove": 0.0,
+      "doorsClosed": true,
+      "firstFallback": null,
+      "actuators": "eafbaa0fa762352cd6d7eb081ef829ac96264673f622f9f22ad4b2db9a718b78",
+      "sameFlagsAndPins": true,
+      "inputAndWheels": {
+        "axles": 6,
+        "wheels": "7a7dfdb3997145b850292d8c5ef297267209891ce56d227a79433da4d7b1d663",
+        "inputs": "711a78f243c938deeece74ee99556973dcfdf2efcddaf9db9eef9a74c392adeb"
+      }
+    }
+  },
+  "gap": {
+    "B": {
+      "tick": 1142,
+      "speed": 2.3951,
+      "phase": "calling",
+      "priorOmitted": 84,
+      "seat": "walk",
+      "door": false,
+      "readback": {
+        "steps": 1148,
+        "source": "328595958088f906cd3dac72c4fb193a3ab80b7168d44f53d8556633cdfc9852",
+        "driver": "2a780a8158d448b01e93679e8a800abebd868e65d41c85c6208142ab1d10eae0",
+        "readings": "0552a2808282257a6bdc70c8199773e54d89e62756afc2551fafe3dace0c5b42",
+        "ledger": "56f1de3ee1976ac71356ab1e511457171f2a27cca6b1144dd1a5c46856c8e95b",
+        "parts": 25,
+        "complete": "022d29ccf4de2c88454d2784e24bee701a0481db65b59059967603c3489d2d0d",
+        "test": "69c1ca04d551c3b19227570ceae8894af2fbb35dd896f6a79f0fa5580511799f",
+        "synthetic": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+        "variant": "B"
+      },
+      "sameStart": true,
+      "trials": 7,
+      "first": {
+        "n": 1142,
+        "phase": "hold",
+        "v": 0,
+        "hold": "empty-motion",
+        "arm": "emergency",
+        "fault": "unsupported-wheel",
+        "active": 106,
+        "fallback": "",
+        "locked": false,
+        "seat": "walk",
+        "door": false,
+        "heads": [
+          3,
+          1,
+          0,
+          3,
+          0,
+          1
+        ],
+        "support": {
+          "epoch": 1,
+          "warm": 1,
+          "reject": 0,
+          "proxies": 44,
+          "inside": 7,
+          "blocked": 0,
+          "revoked": 0,
+          "groups": 7,
+          "omitted": 84
+        },
+        "reason": [
+          "OBSTACLE",
+          "emergency",
+          "unsupported-wheel",
+          0
+        ],
+        "live83": false,
+        "revoked83": true,
+        "command": "run",
+        "platform": false
+      },
+      "lastSpeed": 0,
+      "lastPhase": "hold",
+      "framesToZero": 1,
+      "maxMove": 0.0,
+      "doorsClosed": true,
+      "firstFallback": null,
+      "actuators": "c08a9283779bdfd76aa7de291f8a7265ce495436bc6364fb23c583503d077c04",
+      "sameFlagsAndPins": true,
+      "inputAndWheels": {
+        "axles": 6,
+        "wheels": "7a7dfdb3997145b850292d8c5ef297267209891ce56d227a79433da4d7b1d663",
+        "inputs": "f31ff4c3cf3525e37c046cf66638d6c1d2c0063b5a51f88027ed90bcfc81a2d6"
+      },
+      "delta": 1,
+      "disabled": 3
+    }
+  },
+  "block": {
+    "B": {
+      "tick": 1142,
+      "speed": 2.3951,
+      "phase": "calling",
+      "priorOmitted": 84,
+      "seat": "walk",
+      "door": false,
+      "readback": {
+        "steps": 1148,
+        "source": "328595958088f906cd3dac72c4fb193a3ab80b7168d44f53d8556633cdfc9852",
+        "driver": "8debda79b54d3ae38e46868a8ceaf8919dd76a848d75f942da2ff76cd19f5a8c",
+        "readings": "982fe32dc9f7ba76561a948caaf551cac353388abac272bf15502582a368e812",
+        "ledger": "0b56cd5cd714a7dbcb45943efc5434eafbff17ca835e8bdaa7540a573fe9e263",
+        "parts": 25,
+        "complete": "c36039aa05c7e67ddc35e3d3580eb443bf9437b10f8810a1461a794d135b1b74",
+        "test": "16f7a72e30df6daa301ca8a71038fe72a1ea02f702f20e91448b963d86b7ee23",
+        "synthetic": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+        "variant": "B"
+      },
+      "sameStart": true,
+      "trials": 7,
+      "first": {
+        "n": 1142,
+        "phase": "hold",
+        "v": 2.3951,
+        "hold": "route-blocked-or-storage-full",
+        "arm": "emergency",
+        "fault": null,
+        "active": 106,
+        "fallback": "",
+        "locked": false,
+        "seat": "walk",
+        "door": false,
+        "heads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "support": {
+          "epoch": 1,
+          "warm": 1,
+          "reject": 0,
+          "proxies": 44,
+          "inside": 7,
+          "blocked": 0,
+          "revoked": 0,
+          "groups": 7,
+          "omitted": 84
+        },
+        "reason": [
+          "RUN",
+          "emergency",
+          null,
+          0
+        ],
+        "live83": true,
+        "revoked83": true,
+        "command": "brake-both",
+        "platform": true
+      },
+      "lastSpeed": 0,
+      "lastPhase": "hold",
+      "framesToZero": 2,
+      "maxMove": 0.0,
+      "doorsClosed": true,
+      "firstFallback": null,
+      "actuators": "9c1b83a283fd4067da2d0a7c8f660d81e5b7b0393fa36fc8f7fee4548c9b867e",
+      "sameFlagsAndPins": true,
+      "inputAndWheels": {
+        "axles": 6,
+        "wheels": "7a7dfdb3997145b850292d8c5ef297267209891ce56d227a79433da4d7b1d663",
+        "inputs": "f31ff4c3cf3525e37c046cf66638d6c1d2c0063b5a51f88027ed90bcfc81a2d6"
+      },
+      "added": 1
+    }
+  },
+  "owner": {
+    "B": {
+      "tick": 1142,
+      "speed": 2.3951,
+      "phase": "calling",
+      "priorOmitted": 84,
+      "seat": "walk",
+      "door": false,
+      "readback": {
+        "steps": 1148,
+        "source": "328595958088f906cd3dac72c4fb193a3ab80b7168d44f53d8556633cdfc9852",
+        "driver": "77440f8c3e83b0e8aea8b1257ab052d80a8c2d33f6e6e33db41821fafe446406",
+        "readings": "02bd6f20fb6fab5ba50457a3da56f8305c9ce454d971e302e9aeedff19da2327",
+        "ledger": "18645d8706f21befe7da345b664a339c940e966f657fbb0f182cbb45c45293d8",
+        "parts": 25,
+        "complete": "c91dee5d94c0db56f888fd3931ddba2e067e3fa4090f71cbb0ce67ba1c6b6c03",
+        "test": "5892a5d4c824e166bb92cd2e1e0a4984a622a282e049eed1bdb41f63d3c6ffc8",
+        "synthetic": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+        "variant": "B"
+      },
+      "sameStart": true,
+      "trials": 7,
+      "first": {
+        "n": 1142,
+        "phase": "calling",
+        "v": 2.4,
+        "hold": "",
+        "arm": "power",
+        "fault": null,
+        "active": 106,
+        "fallback": "",
+        "locked": false,
+        "seat": "walk",
+        "door": false,
+        "heads": [
+          12,
+          2,
+          0,
+          12,
+          0,
+          0
+        ],
+        "support": {
+          "epoch": 1,
+          "warm": 1,
+          "reject": 0,
+          "proxies": 44,
+          "inside": 8,
+          "blocked": 0,
+          "revoked": 1,
+          "groups": 7,
+          "omitted": 84
+        },
+        "reason": [
+          "RUN",
+          "power",
+          null,
+          0
+        ],
+        "live83": true,
+        "revoked83": false,
+        "command": "run",
+        "platform": false
+      },
+      "lastSpeed": 2.4,
+      "lastPhase": "calling",
+      "framesToZero": null,
+      "maxMove": 0.2797549999999944,
+      "doorsClosed": true,
+      "firstFallback": null,
+      "actuators": "026a1fb14b338d1e1455fa31054fafe7afdf2369f07d5a2387f65b8327c4abff",
+      "sameFlagsAndPins": true,
+      "inputAndWheels": {
+        "axles": 6,
+        "wheels": "391f35d7641cdda740439ffd26746585fbdf65bf848cc9e2040a471808fa3bb2",
+        "inputs": "f31ff4c3cf3525e37c046cf66638d6c1d2c0063b5a51f88027ed90bcfc81a2d6"
+      }
+    }
+  },
+  "stopEast": {
+    "B": {
+      "tick": 1821,
+      "speed": 1.1622921345540775,
+      "phase": "outbound",
+      "priorOmitted": 348,
+      "seat": "seated",
+      "door": false,
+      "readback": {
+        "steps": 1827,
+        "source": "328595958088f906cd3dac72c4fb193a3ab80b7168d44f53d8556633cdfc9852",
+        "driver": "5f74216d2c38a49a9277de3314401832d554481ee1d6bedb699c22740cb2f2d4",
+        "readings": "f6f3e11099016319bf4942e49c4d3c231b4460dad357d6a436ab358e657f4fa0",
+        "ledger": "ca5199cf85ac30c64320535f309a7e6437a7257c25c051765dfba682cf9ea3b3",
+        "parts": 42,
+        "complete": "5b4da34f73338588c8d022cdac09132dcca6e6bcfa2727b52dee3d67cb066e8d",
+        "test": "e8a725a632544218c2175f07a292b78f78a6fe6befba2969d52f736c8e83c0ff",
+        "synthetic": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+        "variant": "B"
+      },
+      "sameStart": true,
+      "trials": 7,
+      "first": {
+        "n": 1821,
+        "phase": "hold",
+        "v": 0,
+        "hold": "user-stop",
+        "arm": "brake",
+        "fault": "unlocked",
+        "active": 106,
+        "fallback": "",
+        "locked": true,
+        "seat": "seated",
+        "door": false,
+        "heads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "support": {
+          "epoch": 2,
+          "warm": 2,
+          "reject": 0,
+          "proxies": 44,
+          "inside": 29,
+          "blocked": 0,
+          "revoked": 0,
+          "groups": 29,
+          "omitted": 348
+        },
+        "reason": [
+          "EMERGENCY",
+          "brake",
+          "unlocked",
+          0
+        ],
+        "live83": false,
+        "revoked83": false,
+        "command": null,
+        "platform": null
+      },
+      "lastSpeed": 0,
+      "lastPhase": "hold",
+      "framesToZero": 1,
+      "maxMove": 0.0,
+      "doorsClosed": true,
+      "firstFallback": null,
+      "actuators": "e0c1820e17cb1b4eff02b1a07ac7a22e3bbb40e35d3d38417b042ee24319d431",
+      "sameFlagsAndPins": true,
+      "inputAndWheels": {
+        "axles": 6,
+        "wheels": "0e8085aea56c21144adc62c4f881cea1bc15c658714df7a5b59d12b5d6c29f75",
+        "inputs": "09ea9027dcd287a4858f39d4c28fcdb114e4d701d915cdc24a71c93d21d1194a"
+      }
+    }
+  }
+}
