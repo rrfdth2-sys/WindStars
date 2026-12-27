@@ -1,11 +1,11 @@
 {
   "session": "f6901f78-5b01-48ce-87fe-f6baa69bb4fd",
-  "ticks": 8280,
-  "seconds": 138.0,
+  "ticks": 12960,
+  "seconds": 216.0,
   "kind": "prefix",
   "fullJourney": false,
-  "raw": "499f4f57faae2cd0d71aa5828e88a84a11a183efd76c1f0eb94faa026bb0ccca",
-  "project": "2e37cf11e2a9fbd7a858b66c3265446fbd5afbe74c23353a851293f873b28c3f",
+  "raw": "db309c44c9efdf8942d15de4f3622fb5669438094ad70e8e079a75e37e2298ef",
+  "project": "54f1f388673bf9dd24ba031b2ce0dc23ad8c51623e6f1ae8a9f881c00e04d318",
   "walk": {
     "approach": {
       "start": 24,
@@ -235,8 +235,8 @@
   ],
   "tide": {
     "emptyRail": {
-      "metres": 18.228894357695417,
-      "moving": 1087,
+      "metres": 45.77095469820152,
+      "moving": 2636,
       "ranges": [
         [
           7142,
@@ -244,14 +244,23 @@
         ],
         [
           7338,
-          8280
+          9199
+        ],
+        [
+          12331,
+          12960
         ]
       ]
     },
     "up": {
-      "metres": 0.0,
-      "moving": 0,
-      "ranges": []
+      "metres": 58.435194823327514,
+      "moving": 3019,
+      "ranges": [
+        [
+          9249,
+          12267
+        ]
+      ]
     },
     "riderRail": {
       "metres": 0.0,
@@ -374,12 +383,188 @@
       ],
       false,
       null
+    ],
+    [
+      9201,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "dock",
+      false,
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      9202,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "securing",
+      false,
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      9231,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "securing",
+      false,
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      9248,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "transfer",
+      false,
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      12267,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "landing",
+      false,
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      12284,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "landing",
+      false,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        false
+      ],
+      false,
+      null
+    ],
+    [
+      12313,
+      "lift",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "low",
+      "landing",
+      false,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false,
+      null
+    ],
+    [
+      12329,
+      "upper",
+      true,
+      "walk",
+      false,
+      "dock",
+      "west",
+      "high",
+      "dock",
+      true,
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false,
+      null
     ]
   ],
   "calls": [
     [
       7135,
-      8280
+      12960
     ]
   ],
   "mounted": [],
@@ -414,7 +599,7 @@
     "epoch": 4
   },
   "final": {
-    "n": 8280,
+    "n": 12960,
     "stage": "tide-empty",
     "p": [
       -94.4972152709961,
@@ -422,17 +607,17 @@
       -194.05433654785156
     ],
     "body": [
-      -98.65951538085938,
-      -25.305999755859375,
-      -184.8267059326172
+      -93.48712921142578,
+      33.311405181884766,
+      -157.87245178222656
     ],
     "station": "",
     "train": [
-      20.028894357695417,
-      1.15,
+      47.57095469820152,
+      1.1408923599024077,
       0
     ],
-    "liftY": 0,
+    "liftY": 58.43519482333088,
     "liftV": 0,
     "liftPhase": "dock",
     "calling": true,
@@ -441,8 +626,8 @@
     "held": null,
     "arm": "power",
     "reason": "RUN",
-    "block": "lower",
-    "gameTime": 100.41666666666225
+    "block": "upper",
+    "gameTime": 178.4166666667008
   },
   "rejected": [
     [
@@ -668,6 +853,22 @@
     [
       7158,
       "t.l.permit"
+    ],
+    [
+      9249,
+      "t.l.pins.0"
+    ],
+    [
+      9249,
+      "t.l.clamped"
+    ],
+    [
+      9249,
+      "t.l.rider"
+    ],
+    [
+      9249,
+      "t.l.dy"
     ]
   ]
 }

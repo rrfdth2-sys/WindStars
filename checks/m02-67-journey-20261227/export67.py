@@ -48,7 +48,7 @@ def export(src,out,take=None):
    pos=len(rows)//2;pack(first,rows[:pos]);pack(first+pos,rows[pos:]);return
   name=f'steps-{first:05}.jsonl.gz';put(name,data)
   chunks.append([name,len(rows),len(data),sha(data),sha(flat)])
- count=0;rows=[];begin=1
+ count=0;rows=[];begin=1;breakpoints={u['n']for u in sid['pauses']}
  for part,f in enumerate(sorted(src.glob('steps-*.local.jsonl')),1):
   if count>=N:break
   assert f.name==f'steps-{part:03}.local.jsonl',f.name
@@ -65,7 +65,7 @@ def export(src,out,take=None):
    for k in 'solves n p keys capsule busy ground air active'.split():a.pop(k)
    x['t']=a;x['x']=b;x['post']=extra.get(count)
    value=enc(x);compressed.update(value);rows.append(value)
-   if len(rows)==360:pack(begin,rows);rows=[];begin=count+1
+   if len(rows)==360 or count in breakpoints:pack(begin,rows);rows=[];begin=count+1
  if rows:pack(begin,rows)
  assert count and (count==N or done and m.get('error'))
  typ='prefix'
