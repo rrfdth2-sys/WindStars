@@ -1,0 +1,279 @@
+{
+  "status": "PASS_INTERLOCK_ONLY",
+  "test": "315e497fd2bddb211dd828928dc3fd2b6b54afa9e45f6432ab11dfca7f0c7db9",
+  "source": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+  "scope": "Native. Checkpoint through the first safe retraction, before reentry and station exit.",
+  "ticks": 1942,
+  "marks": [
+    {
+      "s": "called",
+      "tick": 1358,
+      "grounded": true,
+      "m": 18.73928984933547,
+      "p0": {
+        "active": 106,
+        "steps": 1358,
+        "controllers": 1358,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": true,
+        "blocked": 0,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "opened",
+      "tick": 1362,
+      "grounded": true,
+      "stepM": 0.52,
+      "enabled": true,
+      "p0": {
+        "active": 106,
+        "steps": 1362,
+        "controllers": 1362,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": true,
+        "blocked": 0,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "inside-refused",
+      "tick": 1453,
+      "grounded": true,
+      "offsetM": -1.318395,
+      "deck": false,
+      "cabin": true,
+      "hits": [
+        "clear",
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 106,
+        "steps": 1453,
+        "controllers": 1453,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": true,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "seated",
+      "tick": 1588,
+      "grounded": true,
+      "commands": [
+        "KeyE",
+        "KeyQ",
+        "KeyZ",
+        "KeyR",
+        "Space",
+        "KeyX"
+      ],
+      "queue": 0,
+      "camera": [
+        "window",
+        "exterior",
+        "window"
+      ],
+      "safeReload": true,
+      "legacy": 8,
+      "p0": {
+        "active": 106,
+        "steps": 1588,
+        "controllers": 1558,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "seated",
+        "capsule": false,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "stand-40",
+      "tick": 1654,
+      "grounded": true,
+      "from": 1614,
+      "driftM": 0.000008,
+      "queue": 0,
+      "actions": [],
+      "p0": {
+        "active": 106,
+        "steps": 1654,
+        "controllers": 1598,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": true,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "plate-refused",
+      "tick": 1857,
+      "grounded": true,
+      "offsetM": 0.166139,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "p0": {
+        "active": 106,
+        "steps": 1857,
+        "controllers": 1801,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": true,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "plate-clear",
+      "tick": 1942,
+      "grounded": true,
+      "offsetM": 0.874946,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "p0": {
+        "active": 106,
+        "steps": 1942,
+        "controllers": 1886,
+        "fallback": "",
+        "reason": ""
+      },
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": true,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    }
+  ],
+  "rawPrefixHash": "27b7898c20e6ebc55bd6265403f315cae4b3e7fb419a0c1050b1780b145d01ab"
+}
