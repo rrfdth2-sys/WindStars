@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scope": "controller controls, actual first segment geometry, synthetic clear query only",
+  "frozen": 14,
+  "typecheck": true,
+  "original": {
+    "status": "PASS",
+    "class": "controller-only, not Web or Android",
+    "clock": 1901,
+    "low": 0.5691721167473573,
+    "high": 1.15,
+    "reverse": 0.85,
+    "obstacleStayed": true,
+    "invalidStops": true
+  },
+  "auto": "15 isolated physical-command adapter scenarios passed; hosts and physical integration not tested.",
+  "throughTests": 8,
+  "valid": 27,
+  "deniedWhenLocked": 27,
+  "invalid": 14,
+  "invalidCaps": 4,
+  "conflictingHolds": true,
+  "levels": [
+    {
+      "target": 0.5,
+      "cap": 2.74591174106704,
+      "last": 0.4930531139843898,
+      "peakLast18": 0.49959037270560563,
+      "s": 4.156158064864804
+    },
+    {
+      "target": 1.8,
+      "cap": 2.6,
+      "last": 1.7995933401915958,
+      "peakLast18": 1.7996685609415228,
+      "s": 6.8486713342755134
+    },
+    {
+      "target": 3.1,
+      "cap": 2.6,
+      "last": 2.596753013464817,
+      "peakLast18": 2.599687655634329,
+      "s": 14.323944297309751
+    },
+    {
+      "target": 0.5,
+      "cap": 2.6,
+      "last": 0.4942201074240037,
+      "peakLast18": 0.49999981367571805,
+      "s": 16.19768621176042
+    }
+  ],
+  "coast": true,
+  "reversalBrakeTicks": 21,
+  "dwellOnlyTicks": 8,
+  "reversalWithEngagementSeconds": 0.15
+}

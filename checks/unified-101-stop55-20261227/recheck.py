@@ -40,3 +40,23 @@ assert len(read('predicates.json')['locked'])==14 and len(read('predicates.json'
 r=json.loads(subprocess.check_output(['node',here/'verify-north.mjs']))
 assert r==read('north-clearance.json')
 print('PASS 854 / 101 / 38 / 55; reverse 853 / 101 / 37 / 54; north',r['steps'],'steps and',r['walking'],'grounded walking steps')
+t,w,l,c=map(read,('touch.json','touch-check.json','silver.json','regression.json'))
+assert t['source']==l['source']==b['source'] and t['web']==l['web']==b['web']
+assert t['launcher']==b['launcher'] and not t['errors'] and t['assets']==89
+assert t['session'][-1]['state']=='closed' and t['session'][-1]['status']==0
+assert t['closedLog']['originals']==6 and t['closedLog']['legacyOverwrites']==t['closedLog']['deletions']==0
+assert w==json.loads(subprocess.check_output(['node',here/'verify-touch.mjs']))
+rejects=subprocess.check_output(['node',here/'negative-touch.mjs'],text=True).splitlines()
+assert rejects[0]=='Original ACCEPTED' and len(rejects)==20 and all(x.endswith(' REJECTED') for x in rejects[1:])
+rim=json.loads(subprocess.check_output([sys.executable,'-B',here/'rim.py']))
+assert rim==read('rim.json') and abs(rim['outMM']-w['out']['profileMinRimGapMM'])<1e-8
+assert abs(rim['backMM']-w['ret']['profileMinRimGapMM'])<1e-8 and abs(rim['returnMM']/1000-w['reboardDistance'])<1e-8
+assert l['crossCheck']['source101']==s['baseSource'] and l['crossCheck']['web101']==a['web']
+assert l['steps']==l['solves']==l['crossCheck']['sameStepsExceptTimeVs101']==l['integrity']['bothBuffers']==5063
+assert l['stableRowsDigest']=='8b13c7bef8b12531f4963ee1ddf7cf9d014ea6cead19efc351cd5e63bced948d'
+assert l['integrity']['active']==[106,106] and not l['integrity']['full'] and not l['integrity']['guardFallbacks']
+assert l['defines']==55 and l['quality']==2 and l['legacyEveryStep']==8 and l['newKeysOnly']==2
+assert l['trips']['same'] and l['trips']['lockedTicks']==2194 and l['finalGround'] and l['exitPanelHidden']
+assert l['ground']==l['walkingSteps']==l['computed']==1919 and len(l['mutationsRejected'])==11
+assert c['typecheck'] and c['valid']==c['deniedWhenLocked']==27 and c['coast'] and c['dwellOnlyTicks']==8
+print('PASS touch',w['frames'],w['fixed'],w['touchDown'],'actions. Silver',l['steps'],'steps. Valid targets',c['valid'])
