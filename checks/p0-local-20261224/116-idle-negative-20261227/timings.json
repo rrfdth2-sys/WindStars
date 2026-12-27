@@ -1,0 +1,250 @@
+{
+  "notes": "Serial fresh host processes. A is exact R8-96, B is rejected experiment. CPU measures process.threadCpuUsage user + system around full simulation step. Step P95 is wall time, nearest rank. Excludes rendering, post-step comparisons and pose inspection. No per-query profiler. Counts at stationary tile call site only. No physical GPU or Android.",
+  "columns": [
+    "stationaryTileCalls",
+    "mainThreadUs",
+    "wholeStepUs",
+    "deskUs",
+    "obstacleIncludingProofUs"
+  ],
+  "warmup": 108,
+  "hz": 60,
+  "segments": [
+    [
+      "idle",
+      48
+    ],
+    [
+      "walk",
+      72
+    ],
+    [
+      "turn",
+      48
+    ],
+    [
+      "stop",
+      48
+    ],
+    [
+      "repeat",
+      216
+    ]
+  ],
+  "metrics": {
+    "input": {
+      "pairs": [
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 6590.595,
+            "cpuMeanMs": 30.512,
+            "stepMeanMs": 30.4608,
+            "stepP95Ms": 48.643,
+            "deskMeanMs": 6.0347,
+            "obstacleMeanMs": 2.8829
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 304,
+            "cpuTotalMs": 7143.661,
+            "cpuMeanMs": 33.0725,
+            "stepMeanMs": 33.4723,
+            "stepP95Ms": 48.531,
+            "deskMeanMs": 5.2095,
+            "obstacleMeanMs": 1.6185
+          }
+        ],
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 6648.768,
+            "cpuMeanMs": 30.7813,
+            "stepMeanMs": 30.8332,
+            "stepP95Ms": 40.627,
+            "deskMeanMs": 5.9915,
+            "obstacleMeanMs": 2.8525
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 304,
+            "cpuTotalMs": 7387.225,
+            "cpuMeanMs": 34.2001,
+            "stepMeanMs": 34.4205,
+            "stepP95Ms": 53.544,
+            "deskMeanMs": 5.718,
+            "obstacleMeanMs": 2.0116
+          }
+        ],
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 6927.031,
+            "cpuMeanMs": 32.0696,
+            "stepMeanMs": 32.1536,
+            "stepP95Ms": 46.716,
+            "deskMeanMs": 6.3183,
+            "obstacleMeanMs": 2.8211
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 304,
+            "cpuTotalMs": 5758.2,
+            "cpuMeanMs": 26.6583,
+            "stepMeanMs": 26.7432,
+            "stepP95Ms": 38.345,
+            "deskMeanMs": 3.841,
+            "obstacleMeanMs": 1.3799
+          }
+        ]
+      ],
+      "pooled": [
+        {
+          "steps": 648,
+          "seconds": 10.8,
+          "calls": 196992,
+          "cpuTotalMs": 20166.394,
+          "cpuMeanMs": 31.121,
+          "stepMeanMs": 31.1492,
+          "stepP95Ms": 46.129,
+          "deskMeanMs": 6.1148,
+          "obstacleMeanMs": 2.8521
+        },
+        {
+          "steps": 648,
+          "seconds": 10.8,
+          "calls": 912,
+          "cpuTotalMs": 20289.086,
+          "cpuMeanMs": 31.3103,
+          "stepMeanMs": 31.5453,
+          "stepP95Ms": 50.453,
+          "deskMeanMs": 4.9228,
+          "obstacleMeanMs": 1.67
+        }
+      ],
+      "changePct": {
+        "calls": -99.537,
+        "cpuMeanMs": 0.608,
+        "stepP95Ms": 9.374,
+        "deskMeanMs": -19.494,
+        "obstacleMeanMs": -41.447
+      }
+    },
+    "repeat": {
+      "pairs": [
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 4606.056,
+            "cpuMeanMs": 21.3243,
+            "stepMeanMs": 21.5515,
+            "stepP95Ms": 28.665,
+            "deskMeanMs": 4.9637,
+            "obstacleMeanMs": 2.4197
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 0,
+            "cpuTotalMs": 5767.867,
+            "cpuMeanMs": 26.7031,
+            "stepMeanMs": 27.0368,
+            "stepP95Ms": 42.06,
+            "deskMeanMs": 5.6699,
+            "obstacleMeanMs": 1.815
+          }
+        ],
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 5430.615,
+            "cpuMeanMs": 25.1417,
+            "stepMeanMs": 25.1715,
+            "stepP95Ms": 34.474,
+            "deskMeanMs": 5.8225,
+            "obstacleMeanMs": 2.7257
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 0,
+            "cpuTotalMs": 6122.736,
+            "cpuMeanMs": 28.346,
+            "stepMeanMs": 28.6039,
+            "stepP95Ms": 51.835,
+            "deskMeanMs": 5.8221,
+            "obstacleMeanMs": 1.987
+          }
+        ],
+        [
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 65664,
+            "cpuTotalMs": 5379.769,
+            "cpuMeanMs": 24.9063,
+            "stepMeanMs": 24.8994,
+            "stepP95Ms": 32.518,
+            "deskMeanMs": 5.9146,
+            "obstacleMeanMs": 2.7412
+          },
+          {
+            "steps": 216,
+            "seconds": 3.6,
+            "calls": 0,
+            "cpuTotalMs": 4664.438,
+            "cpuMeanMs": 21.5946,
+            "stepMeanMs": 21.7406,
+            "stepP95Ms": 28.908,
+            "deskMeanMs": 4.0374,
+            "obstacleMeanMs": 1.3304
+          }
+        ]
+      ],
+      "pooled": [
+        {
+          "steps": 648,
+          "seconds": 10.8,
+          "calls": 196992,
+          "cpuTotalMs": 15416.44,
+          "cpuMeanMs": 23.7908,
+          "stepMeanMs": 23.8741,
+          "stepP95Ms": 32.032,
+          "deskMeanMs": 5.567,
+          "obstacleMeanMs": 2.6288
+        },
+        {
+          "steps": 648,
+          "seconds": 10.8,
+          "calls": 0,
+          "cpuTotalMs": 16555.041,
+          "cpuMeanMs": 25.5479,
+          "stepMeanMs": 25.7938,
+          "stepP95Ms": 39.87,
+          "deskMeanMs": 5.1765,
+          "obstacleMeanMs": 1.7108
+        }
+      ],
+      "changePct": {
+        "calls": -100.0,
+        "cpuMeanMs": 7.386,
+        "stepP95Ms": 24.469,
+        "deskMeanMs": -7.015,
+        "obstacleMeanMs": -34.921
+      }
+    }
+  }
+}
