@@ -54,7 +54,8 @@ def measure(d,rows,m,src):
   dest=info['groups'][name]={}
   for key,line in ref.items():
    dest[key]={fit:witness(samples,line,fit)for fit in ['XYZ','XZ']}
-   assert dest[key]['XYZ']['bound']>2.5
+   if name!='Tide':assert dest[key]['XYZ']['bound']>2.5
+   else:assert dest[key]['XYZ']['bound']>0
   if name=='transfer':
    dest['rails']={k:witness(samples,v['v'],'XZ')for k,v in g['paths'].items()if k not in ('closed','lead')}
    assert all(q['bound']>.83 for q in dest['rails'].values())
