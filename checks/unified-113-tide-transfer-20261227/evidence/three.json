@@ -5,7 +5,7 @@
   "startUTC": "2026-12-27T07:48:53.147Z",
   "endUTC": null,
   "driverSha256": "34b6f34d7acf69b4a51f159d074a204261f47c9037374cb4a00797c34ad8064b",
-  "rawSha256": "73c57961e2f24b70a9356eebb4b22ccb61f7198645b7493b3343e29000b630e1",
+  "rawSha256": "5b3e03ae8102b8f222fe676119dd276d5bd82470a3ff3e4ce43fce986198eef6",
   "identity": {
     "source": "dae404fb46332d5bc6025a53b8fa8ed04de2668ab01f07e32246f91724aa2e0f",
     "sourceCount": 854,
@@ -18,7 +18,7 @@
   },
   "oldKeys": 8,
   "oldWrites": 0,
-  "oldCheckRounds": 14460,
+  "oldCheckRounds": 15600,
   "candidateWrites": null,
   "saves": null,
   "vehicles": 5,
@@ -38,13 +38,13 @@
   "afterRestoreWarpCalls": 0,
   "tide": "m02.ridge-tide.loaded",
   "legacySyntheticHash": "761778d4a3cc8ec7f638378c634cda2d08b854d8bbb60af4a9b8767c241d2a8d",
-  "steps": 14460,
-  "solves": 14460,
+  "steps": 15600,
+  "solves": 15600,
   "summary": {
     "after": 0,
-    "through": 14460,
-    "steps": 14460,
-    "meters": 303.8288298026209,
+    "through": 15600,
+    "steps": 15600,
+    "meters": 323.3978798041317,
     "horizontal": null,
     "y": [
       -25.574000701904296,
@@ -189,7 +189,7 @@
     [
       "coach",
       13157,
-      14460
+      15600
     ]
   ],
   "events": [
@@ -1884,6 +1884,17 @@
         31.283897,
         -204.617166
       ]
+    },
+    {
+      "s": "east-end",
+      "tick": 15462,
+      "position": [
+        -56.778327,
+        30.973897,
+        -222.101205
+      ],
+      "m": 37.47857969867094,
+      "noExit": true
     }
   ],
   "inputs": [
@@ -2071,6 +2082,11 @@
       14366,
       "yard",
       "depart"
+    ],
+    [
+      15463,
+      "yard",
+      "return"
     ]
   ],
   "windows": {
@@ -2163,9 +2179,9 @@
     0
   ],
   "endPosition": [
-    -63.132682106376286,
-    31.28389663921701,
-    -205.56166995994855
+    -57.437823555350896,
+    30.973897173274626,
+    -220.38463748924542
   ],
   "lastBlocker": null,
   "maxVelocity": 1.15,
@@ -2340,13 +2356,13 @@
   "inputLogHash": "73be1a3f152a5703726b2ffdd270445249bbecce7a6ed90402fe491a8e67e76c",
   "oldWritesVerified": false,
   "motion": {
-    "starts": 2,
-    "ends": 1,
+    "starts": 3,
+    "ends": 2,
     "revokes": 0,
     "refused": 0,
-    "direct": 58499,
+    "direct": 1300169,
     "demand": 0,
-    "rayPairs": 597,
+    "rayPairs": 7531,
     "walkerClear": 0
   },
   "elevated": {
@@ -2354,8 +2370,8 @@
     "released": 0,
     "prewarms": 1,
     "woken": 0,
-    "checks": 96,
-    "targets": 382,
+    "checks": 1237,
+    "targets": 4942,
     "stops": 0,
     "failure": "",
     "arrival": 0,
@@ -2367,20 +2383,20 @@
     5210
   ],
   "coachBodyY": [
-    32.00689697265625,
+    31.696897506713867,
     32.00689697265625
   ],
   "seatTravel": {
     "from": 14365,
-    "to": 14460,
-    "coachM": 1.0118104234450485,
-    "lockSteps": 95,
+    "to": 15600,
+    "coachM": 20.578193951853528,
+    "lockSteps": 1235,
     "endCoach": {
-      "phase": "outbound",
+      "phase": "inbound",
       "seat": "seated",
-      "v": 1.156614655915879,
+      "v": 1.1464788994149981,
       "brake": "power",
-      "s": 19.75110027278052,
+      "s": 39.317483801189,
       "deck": false,
       "cabin": false,
       "door": false,
@@ -2433,8 +2449,8 @@
     "layer": "L0",
     "sameTideAfterExit": true
   },
-  "postExitMountedCoachSteps": 95,
-  "postExitStationaryTideSteps": 4009,
+  "postExitMountedCoachSteps": 1235,
+  "postExitStationaryTideSteps": 5149,
   "postExitOtherTideMotion": 0.0,
   "layerChanges": [
     [
@@ -2484,6 +2500,7 @@
     "three-13.txt": "983213c992053b407ec80a0adaf2a096f938a0855fe18f6415519ba288ae4437",
     "three-14.txt": "42bedce438e87275d8dea4df22120bcf6d6081ca2118ac44925280da85001cc1",
     "three-15.txt": "bfa5b239b608e288ad32d9acda79a5746c45a12577eada323d941208ef72f5e5",
-    "three-16.txt": "20fc88c3184d524ad784a5545f7bac29737edb904a253c4f9258305bd2109cea"
+    "three-16.txt": "0031564e1ee7a174b6ee2de7fa885f55c867fa31f4dc4ccdc351bf93151aca53",
+    "three-17.txt": "45dc0bc1bcc3dee70219773aba6e1ebc54d6880bbdc29798fbf241fcf64108d6"
   }
 }
