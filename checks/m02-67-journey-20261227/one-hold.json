@@ -1,0 +1,38 @@
+{
+  "session": "a7573193-d08c-4ea1-9c73-021a33ca0762",
+  "started": "2026-12-27T10:51:27.059Z",
+  "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "driver": "d494ab8ee8e7c9a928a81c021ee56afea5dca0b39e8d2718eda1f91d53e3f14b",
+  "readbackSHA256": "68ae5b6140a3cea758e93c497b1243a2e4b71633e5b6fac42a0b6dd3c3a42521",
+  "state": "OBSERVER_HOLD",
+  "includedInJourney": false,
+  "rows": 7134,
+  "reported": 7135,
+  "rawSha256": "b9b77713a3779efd99a5db021494ed2d4e33a749d5f60e7d7dddf56def405d1e",
+  "lastXYZ": [
+    -94.4972152709961,
+    29.068985595703126,
+    -194.05433654785156
+  ],
+  "beforeRequest": [
+    false,
+    false,
+    "召唤潮汐矿车"
+  ],
+  "action": {
+    "n": 7134,
+    "panel": "rail",
+    "k": "call",
+    "text": "召唤潮汐矿车",
+    "hidden": false,
+    "disabled": false,
+    "offered": true,
+    "callback": true
+  },
+  "accepted": true,
+  "lastComplete": 7134,
+  "failedAfterSolve": 7135,
+  "assertion": "assert(!status()&&c.receiver&&c.donor===false&&c.shaft===null)",
+  "reason": "The coach receiver predicate includes !host.busy(). The original Tide call withdraws coach permission. The observer incorrectly required permission to remain available.",
+  "correction": "Keep the original permission reading. Independently check the real receiver crossbar plus both protected physical buffers every step, alongside the docked, closed, unoccupied coach."
+}
