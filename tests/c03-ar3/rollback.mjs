@@ -14,7 +14,7 @@ const tmp = fresh(dest, ...roots)
 const act = 'src/animation/actions.ts',
   grip = 'src/animation/powerGrip.ts'
 const patch = read(new URL('../../forge/c03-ar3/stride-on-D.patch', import.meta.url))
-assert.equal(sha(patch), '7e9c75ee44ea810f8c3c9d997edce2c3d7346d36c7e2f6bdc945f1190f025f09')
+assert.equal(sha(patch), '56619b48c7651d47718d9dc6a18e7a3bc55a591544489bb1a3235889c602e618')
 const a = json(join(d, 'audit.json')),
   b = json(join(f, 'audit.json'))
 assert.equal(a.hostDigest, b.hostDigest)
@@ -55,6 +55,21 @@ for (const r of [D, F]) {
     base.rows.map((x) => x.name),
   )
 }
+// Read the admitted-input windows from the real 69 source. No combat is run.
+function timing(source) {
+  const beat = source.get('src/animation/beats.ts')
+  const game = source.get('src/game.ts')
+  const motion = source.get('src/animation/motion.ts')
+  const windows = [...beat.toString().matchAll(/buffer:\s*([.0-9]+)/g)].map((m) => Number(m[1]))
+  assert.deepEqual(windows, [0.225, 0.233, 0.245, 0.25])
+  assert(game.includes('const ttl=Math.max(b?.buffer??.24,wait+1e-8);'))
+  assert(motion.includes('this.phase = (this.phase + distance / this.span) % 1;'))
+  assert(motion.includes('this.jumpLead = Math.sin(2 * Math.PI * this.phase) > 0 ? -1 : 1;'))
+  return { bufferSeconds: windows, beats: sha(beat), game: sha(game), motion: sha(motion) }
+}
+const keptTiming = timing(base)
+assert.deepEqual(timing(D), keptTiming)
+assert.deepEqual(timing(F), keptTiming)
 const path = join(tmp, act)
 save(path, F.get(act))
 const apply = (...options) => execFileSync('git', ['apply', ...options, '-'], { cwd: tmp, input: patch })
@@ -90,6 +105,7 @@ console.log(
       files: 849,
       patch: sha(patch),
       temporaryFileOnly: act,
+      keptTiming,
       reverseToD: backD,
       forwardToF: againF,
       restoredHostFromTwoOriginals: back69,

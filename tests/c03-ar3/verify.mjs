@@ -71,6 +71,12 @@ assert.equal(build.D.world, build.F.world)
 assert.equal(build.F.review.bytes - build.D.review.bytes, guard.webByteDelta)
 assert.equal(guard.patch, sha(readFile('../../forge/c03-ar3/stride-on-D.patch')))
 assert.equal(guard.patch, rollback.patch)
+assert.deepEqual(rollback.keptTiming, {
+  bufferSeconds: [0.225, 0.233, 0.245, 0.25],
+  beats: src.D.preserved['src/animation/beats.ts'],
+  game: src.D.preserved['src/game.ts'],
+  motion: src.D.preserved['src/animation/motion.ts'],
+})
 assert.equal(rollback.reverseToD, guard.D)
 assert.equal(rollback.forwardToF, guard.F)
 assert.equal(rollback.restoredHostFromTwoOriginals, src.D.hostDigest)
