@@ -1,0 +1,22 @@
+--- a/host.mjs
++++ b/coldhost.mjs
+@@ -110,7 +110,7 @@
+   }
+   assert.equal(stats.owners.length,3);assert.equal(JSON.parse(d.m02Unified).authority,'native-services-only')
+   assert.equal(JSON.parse(d.m02TideShaft).closedPort,'m02.ridge-link.run.end')
+-  tick(6);assert(phys.grounded&&d.m02Station==='m02.silver-foothills.foot'&&d.m02CanBoard==='true')
++  tick(6);assert(phys.grounded&&phys.capsule.isEnabled()&&!r.busy()&&!game.air&&!d.m02DualActive)
+   stats.origin=p.toArray()
+   console.log('Start site',stats.origin,stats.colliders,guard())
+   const result=await task({...ctx,w,r,d,p,frame,service,tick,guard,stats,save,put,out})
+@@ -121,7 +121,9 @@
+   put('result.json',JSON.stringify({stats,...result},null,2)+'\n')
+   console.log('Finished',stats.ticks,stats.solves,stats.guard)
+  },'tour',s=>{
+-   for(const [k,v] of Object.entries(legacy))s.setItem(k,v)
++   const history=json(resolve(out,'../'+process.argv[5]+'/copy.local.json'))
++   for(const [k,v] of Object.entries(legacy))assert.equal(history[k],v)
++   for(const [k,v] of Object.entries(history))s.setItem(k,v)
+    globalThis.changed54=[]
+  })
+  }finally{process.chdir(now)}

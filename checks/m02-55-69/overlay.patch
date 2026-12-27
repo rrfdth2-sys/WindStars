@@ -1,0 +1,183 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -243,6 +243,7 @@
+     rail=await railEntry.openM02WorldRail({
+       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
+       ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{coachLook:()=>yaw}:{}),
++      ...(import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND==="1"?{dryGroundWorld:world}:{}),
+       dryRail:()=>railWeatherReady&&[0,1].includes(select("weather").selectedIndex),
+       clearFootInput:()=>{releaseControls();game.resetFootActions();},
+       seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
+--- a/vite.m02-world.config.ts
++++ b/vite.m02-world.config.ts
+@@ -296,6 +296,7 @@
+     'import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT':JSON.stringify(unifiedYardSeat),
+     'import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER':JSON.stringify(closedYardShaftReceiver),
+     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
++    'import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND':JSON.stringify(unified==="1"&&process.env.WS_M02_PRIVATE_DRY_GROUND==="1"?"1":""),
+     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
+     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),
+     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,3 +1,4 @@
++import {dryStep,prep,flight,total,type Step55,type GroundWorld} from "./m02-dry-step";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+ import {cruiseMinMps,railSpeedEnvelope,riderChoice,riderDemand} from "./m02-speed-choice";
+ import {composeM02ConstructionPockets} from "./m02-combine-pockets";
+@@ -64,7 +65,7 @@
+ type ReceivingHold = Readonly<{valid:()=>boolean;release:()=>boolean}>;
+ type ReceivingHoldPort = Readonly<{acquire:(body:R.Collider, approachClear:()=>boolean,
+   closedToApproaches:()=>boolean)=>ReceivingHold|null}>;
+-type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
++type Props={dryGroundWorld?:GroundWorld;scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+   saddleReceivingHold?: (port:ReceivingHoldPort)=>void;
+   intertieCapture?:(i:WorldRailInfrastructure,line:RailLine,parts:RailPart[],body:R.Collider)=>void;
+   pointDrive?:{
+@@ -675,9 +676,39 @@
+     return new V(-.18,.999,0).applyQuaternion(f.q).add(f.p);
+   }
+   let receivingHold:ReceivingHold|null=null;
++  // Only the original unbranched surface cart may propose the surveyed, non-station move.
++  let crossing:Step55|null=null;
++  const ground=import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND==="1"&&riderSpeedEnabled&&o.dryGroundWorld&&
++    o.combined&&o.vehicleId==="m02.north-ring.cart"&&through&&through.service.order.length===3&&
++    through.service.order[1].runId==="m02.north-ring.feeder"&&o.intertieCapture&&!o.jadeMouth&&!o.lap&&
++    !bankTrial&&!eastPocket&&!!o.claimBlocked?
++    dryStep({phys,game,core:o.dryGroundWorld,body:obstacle,model,cargo,frame:s=>railFrame(lane.at(s)),
++      weather:()=>o.dryRail?.()===true,
++      ready:s=>{
++        const v=vehicle.view();
++        return v.s===s&&v.prev===s&&v.v===0&&v.arm==="brake"&&v.reason==="BRAKE"&&v.branch==="main"&&
++          !v.blockedBy&&!v.occupied&&!v.switchContext&&v.edge==="m02.north-ring.feeder.4"&&
++          !receivingHold&&o.claimBlocked?.()===false&&trip==="off"&&!stopControl.view()&&!chooseOpen&&
++          !intent.sign()&&!intent.conflict()&&driver.view().label==="PARK"&&
++          !stationAt()&&mapGate().regionReady("m02.north-ring")&&
++          fixedSeams.length===2&&fixedSeams.every(x=>Math.abs(x.railM-s)>=railCartPreset.occupiedHalfM)&&
++          platforms.every(p=>Math.abs(p.sM-s)>=4.65)&&!query(s,s-.04).blockerId&&!query(s,s+.04).blockerId;
++      }}):null;
++  function beginStep(q:Step55){
++    o.clearFootInput();
++    if(q.board)o.save();
++    crossing=q;phase=q.board?"board":"exit";serial++;elapsed=0;anchor=null;
++    stopControl.cancel();chooseOpen=false;intent.clear();driver.park();phys.capsule.setEnabled(false);
++    game.queue.length=0;game.hold=-1;game.action=game.anim="idle";game.strike=0;game.v.setScalar(0);
++    return true;
++  }
+   const available=()=>{
+     if(receivingHold||phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+     const p=stationAt();
++    if(!p&&ground){
++      const q=ground.plan(vehicle.view().s,seat(),true);
++      return q?{crossing:q}:null;
++    }
+     if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
+     // Accept useful room along the platform, not a tiny pixel hunt, but a
+     // player outside it or standing on an overlapping surface cannot board.
+@@ -703,6 +734,7 @@
+   }
+   function board(){
+     const k=available();if(!k)return false;
++    if(k.crossing)return beginStep(k.crossing);
+     const s=seat();
+     if(!transferClear(game.p,s,k.p)){o.toast("站台与矿车之间有障碍");return false;}
+     o.clearFootInput();o.save();phase="board";serial++;elapsed=0;anchor=k.p;stopControl.cancel();chooseOpen=false;
+@@ -715,6 +747,10 @@
+   key("exit").onclick=()=>{
+     cancelAutomatic();
+     if(!mounted()||!o.uiAvailable())return;
++    if(ground&&!stationAt()&&trip==="off"&&!stopControl.view()){
++      const q=ground.plan(vehicle.view().s,seat(),false);
++      if(q){beginStep(q);return;}
++    }
+     halt(false);
+     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
+     const p=stationAt();
+@@ -864,6 +900,18 @@
+         if(trip==="run"&&list[0]===arrival.id){list.shift();dwell=1.1;if(!list.length){trip="off";note=arrival.title+" · 巡航完成";}}
+       }else if(trip==="run"&&v.blockedBy&&v.v===0)halt(true);
+       game.p.copy(seat());
++    }else if(crossing&&ground){
++      const q=crossing,m=ground.advance(q);
++      game.p.copy(m.p);
++      if(m.seat){
++        phase="ride";crossing=null;renderWeight=1;
++        note=q.returning?"落点变化 · 已沿原路退回":"";
++      }else if(m.land){
++        phase="walk";crossing=null;renderWeight=0;
++        o.clearFootInput();o.releasePhysics(game.p);o.save();
++        if(q.returning)o.toast("车侧受阻 · 已退回地面");
++        return true;
++      }
+     }else{
+       elapsed=Math.min(transferS,elapsed+dt);
+       const u=T.MathUtils.smoothstep(elapsed,0,transferS);
+@@ -893,7 +941,9 @@
+     const b=hero.bone(n);saved.push([b,b.quaternion.clone(),b.scale.clone()]);
+     b.rotation.set(x,y,z);b.scale.y*=s;
+   };
++  let restoreBlade:(()=>void)|undefined;
+   function restoreHero(){
++    restoreBlade?.();restoreBlade=undefined;
+     for(const [b,q,s] of saved){b.quaternion.copy(q);b.scale.copy(s);}saved.length=0;
+   }
+   function draw(alpha:number){
+@@ -913,6 +963,48 @@
+       lastObstacleS=renderedS;lastObstacleY=p.p.y;
+     }
+     if(!busy())return;
++    if(crossing){
++      // Stand and turn before translating. Retain the stock seat constraint only
++      // during the rise. Feet then travel with the actual swept body.
++      const step=T.MathUtils.lerp(crossing.previous,crossing.index,alpha);
++      const seated=1-T.MathUtils.smoothstep(step,0,prep);
++      const airborne=T.MathUtils.clamp((step-prep)/flight,0,1);
++      const facing=T.MathUtils.smoothstep(step,prep*.60,prep+4);
++      const lead=crossing.board?-1:1;
++      const side=p.right.clone().multiplyScalar(-lead);
++      const turn=new Q().setFromAxisAngle(up,Math.atan2(-side.x,-side.z));
++      const tuck=T.MathUtils.smoothstep(step,prep-5,prep+5)*(1-T.MathUtils.smoothstep(step,prep+flight-11,prep+flight+2));
++      const absorb=Math.sin(Math.PI*T.MathUtils.clamp((step-prep-flight+2)/(total-prep-flight+2),0,1));
++      const k=Math.max(seated,tuck,absorb*.62);
++      hero.root.quaternion.setFromAxisAngle(up,-Math.PI/2).premultiply(p.q).slerp(turn,facing)
++        .slerp(new Q().setFromAxisAngle(up,game.yaw),T.MathUtils.smoothstep(step,prep+flight-5,total));
++      // Preserve the sheathed blade's transform relative to the belt as the hand poses change.
++      const blade=hero.bone("blade"),hip=hero.bone("pelvis");
++      const oldPos=blade.position.clone(),oldRot=blade.quaternion.clone();
++      restoreBlade=()=>{blade.position.copy(oldPos);blade.quaternion.copy(oldRot);};
++      const socket=hip.worldToLocal(blade.getWorldPosition(new V()));
++      const belt=hip.getWorldQuaternion(new Q()).invert().multiply(blade.getWorldQuaternion(new Q()));
++      stylize("chest",-.14*seated-.20*tuck-.26*absorb);
++      stylize("tail",-1.02*seated-.84*tuck,-.21*seated);
++      stylize("tips",-.65*seated-.36*tuck);
++      stylize("hem",.055*seated,0,0,1-.66*seated-.28*tuck);
++      for(const s of [-1,1]){
++        const lift=tuck*(1+s*lead*.18*Math.cos(Math.PI*airborne));
++        stylize("thigh"+s,1.52*seated+1.02*lift+.40*absorb,0,s*(.055*seated+.12*tuck));
++        stylize("calf"+s,-1.43*seated-1.40*lift-.84*absorb);
++        stylize("foot"+s,-.09*seated+.18*tuck+.36*absorb);
++        stylize("ribbon"+s,-1.03*seated-.62*tuck,0,s*.06);
++        stylize("arm"+s,.63*seated+s*lead*.52*tuck,0,s*(.13*seated+.62*tuck));
++        stylize("fore"+s,.83*seated+.47*tuck);
++      }
++      for(const [b,r,scale] of saved){b.quaternion.slerp(r,1-k);b.scale.lerp(scale,1-k);}
++      hero.root.position.addScaledVector(seat(alpha).sub(hero.bone("pelvis").getWorldPosition(new V())),seated);
++      hero.root.position.y-=.034*absorb;
++      const align=T.MathUtils.smoothstep(step,0,5);
++      blade.position.lerp(blade.parent!.worldToLocal(hip.localToWorld(socket)),align);
++      blade.quaternion.slerp(blade.parent!.getWorldQuaternion(new Q()).invert().multiply(hip.getWorldQuaternion(new Q())).multiply(belt),align);
++      return;
++    }
+     renderWeight=phase==="ride"?1:phase==="board"?elapsed/transferS:1-elapsed/transferS;
+     if(renderWeight>0){
+       const q=new Q().setFromAxisAngle(up,-Math.PI/2);
+@@ -983,7 +1075,8 @@
+       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+           "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+-      berth?berth.p.title+" · 矿车已停稳":"";
++      berth?(berth.crossing?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
++    if(ground&&crossing)output.textContent=crossing.waiting?"通道受阻 · 已制动":crossing.returning?"通道变化 · 正在退回":crossing.board?"跨栏上车":"跨栏下车";
+     bankState();
+     const currentFrame=vehicle.at(1),d=canvas.dataset;
+     d.m02RidePhase=phase;d.m02Cart=currentFrame.position.map(x=>x.toFixed(5)).join(",");

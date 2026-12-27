@@ -1,0 +1,11 @@
+--- a/host.mjs
++++ b/host.mjs
+@@ -46,7 +46,7 @@
+   'const base={web:atlas,disk:join(recovery,"inputs/field-habitat-v1/districts.json"),flora:join(recovery,"inputs/flora.json")},{web,disk,flora}=base;browserAdapter(web);')
+  sub('cacheDir:resolve(".m04-a-cache")','envFile:false,cacheDir:'+JSON.stringify(join(out,'cache')))
+  sub('const canvas=new UI(),game=', 'const canvas=Object.assign(new UI(),{parentElement:document.body}),game=')
+- sub('hero,save(){},clearFootInput()', 'hero,save(){globalThis.save54?.()},coachLook:()=>0,clearFootInput()')
++ sub('hero,save(){},clearFootInput()', 'hero,dryGroundWorld:world,save(){globalThis.save54?.()},coachLook:()=>0,clearFootInput()')
+  sub('(await mod("cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);','(await mod("world/sealed-cells")).armSealedCells(phys,canvas);')
+  sub('dryRail:()=>true','dryRail:()=>globalThis.weather54!==false')
+  sub('setItem(k,v){this.data.set(k,String(v));}', 'setItem(k,v){globalThis.changed54?.push(k);this.data.set(k,String(v));}')
