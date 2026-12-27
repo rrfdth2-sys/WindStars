@@ -1,0 +1,462 @@
+diff --git a/src/cartography/m02-loaded-lift-device.ts b/src/cartography/m02-loaded-lift-device.ts
+--- a/src/cartography/m02-loaded-lift-device.ts
++++ b/src/cartography/m02-loaded-lift-device.ts
+@@ -1,2 +1,3 @@
++import {device116} from "../world/negative116";
+ import {liftActor53,useForge52} from "../world/p0-owner53";
+ import * as T from "three";
+@@ -31,4 +32,8 @@
+  const [p0,p1]=checkLoadedLiftPortPair(c,g.center,g.forward,g.low,g.high);
+  const ctl=createLoadedRailLift(c,"low",lab), owned=new Set<number>();
++ if(import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1")device116(world,true,()=>{
++   const a=ctl.view();
++   return a.phase==="dock"&&a.side==="low"&&a.goal===a.side&&a.y===0&&a.v===0&&a.dy===0&&a.owner===null;
++ });
+  const q=new T.Quaternion().setFromAxisAngle(Y,YAW(g.forward));
+  const spec:RailLiftSpec={id:c.id,center:[...g.center],forward:[...g.forward],
+diff --git a/src/cartography/m02-transfer-desk.ts b/src/cartography/m02-transfer-desk.ts
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -1,2 +1,3 @@
++import {proof116} from "../world/negative116";
+ /** Isolated native-to-dispatch adapter. Guards the existing dispatcher using
+  * assembled stock, native pin liveness and a separate explicit rider action. */
+@@ -22,5 +23,5 @@
+ type Pending={token:number;issuedAt:number;cmd:SeatGate;committed:boolean;delivered:boolean};
+ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehicles:Readonly<Record<ExchangeRole,Drive>>,
+- options:{confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
++ options:{remote116?:(p:R.Vector,r:number)=>boolean;confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
+  const d=createTransferDispatcher(site.contract,{emptyPassengerCommissioning:options.emptyPassengerCommissioning}),confirmFor=options.confirmationTicks??1200;
+  let prompt:Pending|null=null,last:Snapshot|null=null,nonce=0;
+@@ -51,4 +52,7 @@
+  }
+  for(const a of sections83)a.broad=cover83(a.list);
++ const eligible116=import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1"&&motion83&&options.remote116&&
++   site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
++ const proof=eligible116?proof116(world,()=>native.physical,sections83.flatMap(x=>x.list.map(b=>b.p)),positions):undefined;
+  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+  function hardware(k:Throat){
+@@ -89,5 +93,5 @@
+    return {id:registered,vMps:q.v,brake,stopped,planted:landed,body:[...body],berth:landed?berth.zone:null};
+  }
+- function snapshot(tick:number):Snapshot{
++ function snapshot(tick:number,live116=false):Snapshot{
+    const points={west:hardware("west"),east:hardware("east")};
+    const owners={passenger:body("passenger",points),mine:body("mine",points)};
+@@ -104,5 +108,17 @@
+      return a?.group==="intrusion"||!a;
+    };
+-   if(moving83(world)){
++   // Only this dispatch step may consume a clear result. Reset, seat,
++   // explicit snapshots and parking saves always resample the original tiles.
++   const pass116=proof?.(tick,()=>live116&&tick===native.tick&&Number.isSafeInteger(tick)&&tick>1&&
++     !prompt&&native.openBoardingRole===null&&!moving83(world)&&d.state().phase==="idle"&&
++     site.contract.topology==="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"&&
++     roles.every(r=>owners[r].stopped&&owners[r].planted&&owners[r].brake&&
++       owners[r].berth===(r==="mine"?"mine-store":"surface")&&native.travel[r].stationary&&
++       vehicles[r].cart.view().arm==="brake"&&!vehicles[r].target())&&
++     [points.west,points.east].every(t=>t.valid&&!t.moving&&t.stage==="dock"&&t.set==="through"&&
++       t.pin===t.set&&t.blade===t.set&&t.runningHeadProved&&!t.occupied.length),options.remote116!);
++   if(pass116?.reuse){
++     // Fresh occupants/hardware and original seven explicit false fields.
++   }else if(moving83(world)){
+      const f=pure83(blockers);
+      const hit=(x:Box83)=>!!world.intersectionWithShape(x.p,x.rot,x.shape,undefined,undefined,undefined,undefined,f);
+@@ -114,4 +130,5 @@
+         obstacle[k.zone]=true;
+    }
++   if(pass116&&exchangeZones.every(z=>obstacle[z]===false))pass116.commit();
+    let shaft:Snapshot["shaft"];try{shaft=options.observeShaft()||shaftNone;}catch{shaft=shaftNone;}
+    return {tick:native.tick,topology:site.contract.topology,vehicles:owners,occupied,obstacle,points,player:options.observePlayer(),shaft};
+@@ -119,5 +136,5 @@
+  function step(tick:number):Command|SafePrompt|SeatRelease{
+    let h:Snapshot;
+-   try{h=snapshot(tick);}catch{
++   try{h=snapshot(tick,true);}catch{
+       d.cancel(false);prompt=null;last=null;
+       return {kind:"brake-both",reason:"native-feedback-exception",manualEligible:null};
+diff --git a/src/cartography/m02-unified-yard.local.ts b/src/cartography/m02-unified-yard.local.ts
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -148,4 +148,13 @@
+   let coach:ReturnType<typeof mountCoachService>|undefined;
+   const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{
++    ...(import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1"&&guardedCall?{
++      remote116:(p:R.Vector,r:number)=>{
++        const x=host.game.p,b=host.phys.capsule,q=b.translation();
++        return !coach&&!pending&&!authorized&&!readyToDock&&!plate&&!passenger.busy()&&!host.busy()&&
++          ui.hidden&&host.uiAvailable()&&b.isValid()&&b.isEnabled()&&!b.isSensor()&&
++          rig.receiverBuffer?.isEnabled()===true&&!rig.receiverBuffer.isSensor()&&!rig.points.donor&&
++          Math.hypot(x.x-p.x,x.z-p.z)>r+64&&Math.hypot(q.x-p.x,q.z-p.z)>r+64;
++      }
++    }:{}),
+     emptyPassengerCommissioning:offerCoach,observeShaft:()=>absent,
+     observePlayer:()=>coach?coach.observePlayer():{on:null,safePlatform:safeFloor()}
+diff --git a/src/cartography/m02-world-ride.ts b/src/cartography/m02-world-ride.ts
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,2 +1,3 @@
++import {device116} from "../world/negative116";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+ import {cruiseMinMps,railSpeedEnvelope,speedChoice} from "./m02-speed-choice";
+@@ -492,4 +493,8 @@
+     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
+     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
++  if(import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1")device116(world,false,()=>{
++    const a=vehicle.view();
++    return !busy()&&!mounted()&&a.v===0&&a.arm==="brake"&&obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor();
++  });
+   if(useForge52)railActor53(world,lift?.line.id??o.vehicleId??spec.id+".cart",()=>{
+     if(!obstacle.isValid())throw Error("Missing mounted rail vehicle");
+diff --git a/src/physics.ts b/src/physics.ts
+--- a/src/physics.ts
++++ b/src/physics.ts
+@@ -1,2 +1,3 @@
++import {track116} from "./world/negative116";
+ import {previewFootDelta} from "./cartography/m02-android-preview-scope";
+ import { exteriors, renderedCell } from "./cartography/active";
+@@ -19,5 +20,6 @@
+   supportDelta = new V();
+   carriers: import("./cartography/traffic").Carrier[] = [];
+-  world = new R.World({ x: 0, y: -9.81, z: 0 });
++  world = import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1"
++    ?track116(new R.World({ x: 0, y: -9.81, z: 0 })):new R.World({ x: 0, y: -9.81, z: 0 });
+   body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
+   capsule = this.world.createCollider(C.capsule(0.56, 0.3), this.body);
+diff --git a/src/world/negative116.ts b/src/world/negative116.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/negative116.ts
+@@ -0,0 +1,245 @@
++// Private R8-96 only. No new world, query, actuator or simulation clock.
++// Invalidate at the raw Rapier entry, also for pre-bound and prototype calls.
++// Installation precedes publication of the only game world. Other instances
++// keep the native implementation and never share a revision or a certificate.
++import R from "@dimforge/rapier3d-compat";
++import type {Physics} from "../physics";
++type V=R.Vector;
++type Tag={group:string;id:string};
++type Raw=Record<string,any>;
++type Key=(raw:Raw,name:string,a:any[],result?:number)=>void;
++type Book={set?:(h:number,on:boolean)=>void;mark?:Key;valid:()=>boolean;
++  fleet:(()=>boolean)[];lifts:(()=>boolean)[];arm?:(tick:number,center:V,r:number)=>boolean;
++  scan?:(tick:number,center:V,r:number)=>boolean;rev:number;reason:string;reused:number;full:number;dead:string};
++const books=new WeakMap<R.World,Book>();
++const listeners=new WeakMap<object,Book>();
++const bound=new WeakMap<object,Map<string,Function>>();
++const prior=new WeakMap<Function,Function>();
++function release(raw:Raw){
++ const proto=Object.getPrototypeOf(raw),hooks=bound.get(proto);
++ if(!hooks)return;
++ for(const [key,fn] of hooks)if(proto[key]===fn)proto[key]=prior.get(fn);
++ bound.delete(proto);listeners.delete(raw);
++}
++const same=(v:V,w:V)=>v.x===w.x&&v.y===w.y&&v.z===w.z;
++const distance=(p:V,q:V)=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);
++const planar=(p:V,q:V)=>Math.hypot(p.x-q.x,p.z-q.z);
++function watch(raw:Raw,book:Book){
++ const proto=Object.getPrototypeOf(raw);
++ let hooks=bound.get(proto);
++ if(!hooks){
++   hooks=new Map();bound.set(proto,hooks);
++   const names=Object.getOwnPropertyNames(proto).filter(k=>/^(?:co(?:Set|Propagate|Combine)|rb(?:Set|Add|Apply|Sleep|Wake|Reset|Lock|Enable|Recompute)|create|remove|free)/.test(k));
++   for(const key of names){
++     const original=proto[key];
++     if(typeof original!=="function"||Object.hasOwn(raw,key))throw Error("non-native mutator");
++     const call=function(this:Raw,...args:any[]){
++       const b=listeners.get(this),mark=b?.mark;
++       if(!b||!mark)return original.apply(this,args);
++       // Fail closed even on partial writes and throwing setters.
++       try{
++         const result=original.apply(this,args);
++         try{mark(this,key,args,result)}catch{b.dead="observer";}
++         return result;
++       }catch(e){b.dead="failed-write";throw e;}
++     };
++     prior.set(call,original);hooks.set(key,call);proto[key]=call;
++   }
++ }
++ listeners.set(raw,book);
++ const ids=Array.from(hooks);
++ return ()=>Object.getPrototypeOf(raw)===proto&&listeners.get(raw)===book&&ids.every(([k,v])=>proto[k]===v);
++}
++export function track116(w:R.World){
++ if(R.version()!=="0.17.3")return w;
++ const c=w.colliders.raw,b=w.bodies.raw;
++ // The original two private, balanced mask owners bind once at arm time.
++ // Never pass a non-observing setter to a public caller or a second world.
++ if(bound.has(Object.getPrototypeOf(c))||bound.has(Object.getPrototypeOf(b)))return w;
++ const book:Book={set:c.coSetEnabled.bind(c),valid:()=>false,rev:0,reason:"cold",reused:0,full:0,dead:"",fleet:[],lifts:[]};
++ try{
++   const a=watch(c,book),d=watch(b,book);
++   book.valid=()=>c===w.colliders.raw&&b===w.bodies.raw&&a()&&d();
++   const free=w.free;
++   w.free=function(){
++     if(this===w){
++       book.dead="released";books.delete(w);release(c);release(b);
++     }
++     return free.call(this);
++   };
++   books.set(w,book);
++ }catch{book.dead="unsupported-build";release(c);release(b);}
++ return w;
++}
++export function bindMasks116(w:R.World){
++ const b=books.get(w),set=b?.set;
++ if(b)b.set=undefined;
++ return set;
++}
++export function device116(w:R.World,lift:boolean,check:()=>boolean){
++ const b=books.get(w);if(b)(lift?b.lifts:b.fleet).push(check);
++}
++function farStatic(c:R.Collider,p:V,r:number){
++ if(!c.isValid()||c.parent())return false;
++ const t=c.translation(),d=distance(t,p);
++ switch(c.shapeType()){
++   case R.ShapeType.Cuboid:{const h=c.halfExtents();return d>r+Math.hypot(h.x,h.y,h.z)}
++   case R.ShapeType.Ball:return d>r+Math.abs(c.radius());
++   case R.ShapeType.Cylinder:case R.ShapeType.Capsule:return d>r+Math.abs(c.radius())+Math.abs(c.halfHeight());
++   case R.ShapeType.HeightField:{
++     const s=c.heightfieldScale(),q=c.rotation();
++     return q.x===0&&q.z===0&&Math.abs(q.w)===1&&q.y===0&&planar(t,p)>r+Math.hypot(s.x,s.z);
++   }
++   default:return false;
++ }
++}
++export function arm116(phys:Physics,canvas:HTMLCanvasElement,guard:(tick:number,p:V,r:number)=>boolean){
++ const w=phys.world,book=books.get(w);
++ if(!book||book.set||book.mark||!book.valid())return;
++ const cs=w.colliders,bs=w.bodies,cr=cs.raw,br=bs.raw,qp=w.queryPipeline;
++ const player=phys.body,capsule=phys.capsule,carriers=phys.carriers.slice();
++ const actors=[player,...phys.props.map(q=>q.body),...carriers.map(q=>q.collider.parent()!)];
++ const active=new Set(actors),dynamic=new Set(phys.props.map(q=>q.body.handle));
++ const doors=new Map<number,string>(),transit=new Set<number>();
++ const moving=actors.map(b=>{
++   const n=b.numColliders(),cols:R.Collider[]=[];
++   const passenger=b!==player&&!b.isDynamic();
++   if(passenger)transit.add(b.handle);
++   for(let i=0;i<n;i++){
++     const c=b.collider(i);cols.push(c);
++     if(passenger)doors.set(c.handle,"");
++   }
++   return {b,cols,kind:b.bodyType()};
++ });
++ let parked=0;
++ w.forEachRigidBody(b=>{
++   if(active.has(b))return;
++   const q=b.rotation(),u=b.nextRotation();
++   if(b.bodyType()!==R.RigidBodyType.KinematicPositionBased||!same(b.translation(),b.nextTranslation())||
++     !same(q,u)||q.w!==u.w)book.dead="unclassified-motion";
++   parked++;
++ });
++ if(parked!==1389||bs.len()!==1414||active.size!==25||dynamic.size!==18||transit.size!==6||
++    book.fleet.length!==3||book.lifts.length!==2)book.dead="registration";
++ const nativeQuery=qp.raw,read=cs.get,filter=cs.castClosure,fetch=w.getCollider;
++ const originalMethods=[R.Collider.prototype.isEnabled,R.Collider.prototype.isSensor,R.Collider.prototype.isValid];
++ const methods=[cr,br].map(o=>Object.keys(o).map(k=>[k,(o as Raw)[k]] as const).filter(x=>typeof x[1]==="function"));
++ const monitored=[cr,br].map(o=>Array.from(bound.get(Object.getPrototypeOf(o))!.keys()).map(k=>[k,(o as Raw)[k]] as const));
++ const edited=new Set<number>(),near=new Set<number>();
++ if(cs.len()!==21792&&cs.len()!==21793)book.dead="unknown-initial-set";
++ let expected=cs.len(),center:V|undefined,radius=0,query:Function|undefined,rawQuery:Function|undefined;
++ const stats=()=>({rev:book.rev,reused:book.reused,full:book.full,reason:book.reason,dead:book.dead,
++     parked,active:active.size,carriers:transit.size,dynamic:dynamic.size,dirty:edited.size,near:near.size,
++     fleet:book.fleet.length,lifts:book.lifts.length});
++ Object.defineProperty(canvas,"__negative116",{value:stats});
++ book.mark=(raw,key,a,result)=>{
++   if(book.dead)return;
++   const h=a[0];
++   if(raw===br){
++     if(key==="rbSetNextKinematicTranslation"&&(h===player.handle||transit.has(h))){
++       if(h!==player.handle){
++         const t=bs.get(h)!.translation();
++         if(t.x!==Math.fround(a[1])||t.y!==Math.fround(a[2])||t.z!==Math.fround(a[3]))book.rev++;
++       }
++       return;
++     }
++     if(dynamic.has(h)&&/^(rbApplyImpulse|rbSleep|rbWakeUp)$/.test(key))return;
++     book.rev++;
++     if(!dynamic.has(h)||!/^rbSet(Translation|Rotation|Linvel|Angvel)$/.test(key))book.dead="body-"+key;
++     return;
++   }
++   if(raw!==cr){book.dead="unregistered-set";return}
++   if(key==="coSetTranslationWrtParent"&&doors.has(h)){
++     const value=[a[1],a[2],a[3]].map(Math.fround).join("/");
++     if(doors.get(h)!==value){doors.set(h,value);book.rev++}
++     return;
++   }
++   book.rev++;
++   if(key==="createCollider"&&typeof result==="number"){expected++;edited.add(result);return}
++   if(key==="remove"){expected--;edited.delete(h);near.delete(h);return}
++   if(!/^coSet(Translation|Rotation|Shape|HalfExtents|Radius|HalfHeight|RoundRadius|Sensor|Enabled|CollisionGroups|SolverGroups|ContactSkin|ActiveEvents|ActiveHooks|ActiveCollisionTypes)$/.test(key)||typeof h!=="number"){book.dead="unclassified-"+key;return}
++   if(cr.coParent(h)!==undefined){book.dead="attachment-"+key;return}
++   edited.add(h);
++ };
++ book.arm=guard;
++ book.scan=(tick,p,r)=>{
++   if(book.dead)return false;
++   const reject=(reason:string)=>{book.reason=reason;return false};
++   if(!center){center=p;radius=r;query=w.intersectionWithShape;rawQuery=qp.intersectionWithShape;}
++   if(!book.valid()||center!==p||r!==radius||phys.world!==w||player!==phys.body||capsule!==phys.capsule||
++      cs!==w.colliders||bs!==w.bodies||qp!==w.queryPipeline||query!==w.intersectionWithShape||
++      qp.raw!==nativeQuery||read!==cs.get||filter!==cs.castClosure||fetch!==w.getCollider||
++      originalMethods[0]!==R.Collider.prototype.isEnabled||originalMethods[1]!==R.Collider.prototype.isSensor||
++      originalMethods[2]!==R.Collider.prototype.isValid||rawQuery!==qp.intersectionWithShape||w.timestep!==Math.fround(1/60)||
++      bs.len()!==1414||cs.len()!==expected||cr.len()!==expected||br.len()!==1414||
++      [cr,br].some((o,i)=>methods[i].some(([k,v])=>(o as Raw)[k]!==v)||monitored[i].some(([k,v])=>(o as Raw)[k]!==v))){
++     book.dead="unknown-write";return false;
++   }
++   if(!book.arm?.(tick,p,r))return reject("sealed");
++   if(book.fleet.length!==3||book.lifts.length!==2||!book.fleet.every(f=>f())||!book.lifts.every(f=>f())||
++      carriers.length!==phys.carriers.length||carriers.some((q,i)=>q!==phys.carriers[i]||q.moving))return reject("traffic");
++   for(const h of edited){
++     const c=cs.get(h);
++     if(!c||c.handle!==h||!c.isValid()){book.dead="lost-static";return false}
++     if(farStatic(c,p,r+12))near.delete(h);else near.add(h);
++   }
++   edited.clear();
++   if(near.size)return reject("near-write");
++   for(const {b,kind,cols} of moving){
++     if(!b.isValid()||bs.get(b.handle)!==b||b.bodyType()!==kind||!b.isEnabled()||b.numColliders()!==cols.length)
++       return reject("actor-change");
++     const t=b.translation(),v=b.linvel(),n=b.nextTranslation();
++     // All current leaves and next body centres. Offset and rotation are
++     // covered by the live body-to-leaf distance and circumscribed radius.
++     const margin=r+12+Math.hypot(v.x,v.y,v.z)*(3+w.timestep)+distance(n,t);
++     for(const c of cols){
++       if(!c.isValid()||cs.get(c.handle)!==c||c.parent()!==b)return reject("leaf-change");
++       const pos=c.translation(),type=c.shapeType();
++       let extent=NaN;
++       if(type===R.ShapeType.Cuboid){const h=c.halfExtents();extent=Math.hypot(h.x,h.y,h.z)}
++       if(type===R.ShapeType.Ball)extent=c.radius();
++       if(type===R.ShapeType.Capsule||type===R.ShapeType.Cylinder)extent=c.radius()+c.halfHeight();
++       if(!(extent>0&&distance(t,p)>margin+distance(t,pos)+extent))return reject("approach");
++     }
++   }
++   book.reason="proved";return true;
++ };
++}
++// The dispatch filter also depends on mutable JS ownership, including
++// in-place tag edits. Match exact entries in registration order. No QBVH
++// enumeration, no static pose reads and no probabilistic signature.
++export function proof116(w:R.World,owner:()=>Map<number,Tag>,samples:V[],tiles:readonly {zone:string;p:readonly number[];t:readonly number[]}[]){
++ const initial=tiles.map(a=>({a,zone:a.zone,p:[...a.p],t:[...a.t]}));
++ const sameTile=({a,zone,p,t}:typeof initial[number],i:number)=>tiles[i]===a&&a.zone===zone&&
++   p[0]===a.p[0]&&p[1]===a.p[1]&&p[2]===a.p[2]&&t[0]===a.t[0]&&t[1]===a.t[1]&&t[2]===a.t[2];
++ const tags=owner(),refs=Array.from(tags,([h,t])=>({h,t,id:t.id,group:t.group}));
++ const p={x:0,y:0,z:0};
++ for(const v of samples){p.x+=v.x;p.y+=v.y;p.z+=v.z}
++ p.x/=samples.length;p.y/=samples.length;p.z/=samples.length;
++ const radius=2+Math.max(...samples.map(v=>distance(v,p)));
++ const sourceGet=tags.get,sourceEach=tags.forEach;
++ let count=0,ok=true;
++ function check(t:Tag,h:number){
++   const a=refs[count++];
++   if(!a||a.h!==h||t!==a.t||t.id!==a.id||t.group!==a.group)ok=false;
++ }
++ let prior=-1,epoch=-1;
++ return (tick:number,eligible:()=>boolean,remote:(p:V,r:number)=>boolean)=>{
++   const b=books.get(w),old=prior;prior=-1;
++   if(!b||b.dead||!b.scan)return;
++   const revision=b.rev;
++   try{
++     if(!eligible()||samples.length!==304||refs.length!==3406||!(radius>28&&radius<55)||!remote(p,radius)){
++       b.reason="not-idle";return;
++     }
++     if(tiles.length!==304||!initial.every(sameTile)){b.reason="sample";return}
++     if(owner()!==tags||sourceGet!==Map.prototype.get||tags.get!==sourceGet||sourceEach!==tags.forEach||tags.size!==refs.length){b.reason="owner";return}
++     count=0;ok=true;sourceEach.call(tags,check);
++     if(!ok||count!==refs.length){b.reason="owner";return}
++     if(!b.scan(tick,p,radius)||b.rev!==revision)return;
++     const reuse=old+1===tick&&epoch===revision;
++     if(reuse)b.reused++;else b.full++;
++     return {reuse,commit:()=>{if(!b.dead&&b.rev===revision){prior=tick;epoch=revision}}};
++   }catch{b.dead="proof-error";return}
++ };
++}
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -1,2 +1,3 @@
++import {arm116,bindMasks116} from "./negative116";
+ import {forgeSharedBounds,forgeSolidBounds} from "../../studio/forge/p0-playable-registry";
+ import {armMine55} from "./p0-dock55";
+@@ -129,5 +130,6 @@
+   // Keep the original setter, also used by the synchronous full-index pass.
+   if(retirement&&(!Object.isExtensible(raw)||Object.hasOwn(raw,"coSetEnabled")))return;
+-  const setOwned=retirement?raw.coSetEnabled.bind(raw):undefined;
++  const mask116=import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1"?bindMasks116(w):undefined;
++  const setOwned=retirement?(mask116??raw.coSetEnabled.bind(raw)):undefined;
+   const write=(c:R.Collider,on:boolean)=>setOwned?setOwned(c.handle,on):c.setEnabled(on);
+   let elapsed=0,nextRetire=0;
+@@ -231,5 +233,5 @@
+   const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+-    ?createSolverRegions(w,canvas,byHandle):undefined;
++    ?createSolverRegions(w,canvas,byHandle,mask116):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+@@ -524,4 +526,18 @@
+       });
+     }
++    if(import.meta.env.VITE_WS_PRIVATE_P0_NEGATIVE_116==="1"&&retirement&&localReady&&guard&&dock&&mask116){
++      let tested:Vector|undefined,clear=false;
++      // Skipped reads may not wake or renew even a single non-pinned cell.
++      try{arm116(phys,canvas,(tick,p,r)=>{
++        if(!tested){
++          const box=swept(vec(p),vec(p),r+.2);
++          tested=p;clear=!!box&&!cells.some(c=>!pinned.has(c)&&overlaps(c,box));
++        }
++        return p===tested&&clear&&armed&&fullTree&&!dirty&&!state.fallback&&state.steps===tick-1&&
++          state.active===106&&state.total===7784&&pins.length===2&&pins.every(h=>{
++            const c=w.colliders.get(h);return c?.isValid()&&c.isEnabled()&&!c.isSensor();
++          });
++      })}catch{/* No observer means full checks. */}
++    }
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+diff --git a/src/world/solver-regions.ts b/src/world/solver-regions.ts
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -62,8 +62,8 @@
+ }
+ 
+-export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>,mask116?:(h:number,on:boolean)=>void){
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+-  const set=raw.coSetEnabled.bind(raw);
++  const set=mask116??raw.coSetEnabled.bind(raw);
+   const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
+   const last=new WeakMap<Band,Span>();
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_NEGATIVE_116": "1"
+   },
+   "files": {
+@@ -89,5 +90,5 @@
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+     "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+-    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
++    "src/physics.ts": "7762200b29df1d0548c613e8b01a45306fc974be10c11901a1393056f0fc6c92",
+     "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+     "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+@@ -118,5 +119,5 @@
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
+-    "src/cartography/m02-world-ride.ts": "3151740ce9d0d658a0cfd6167c7cecb4dd54c975239cb665f53fd78c173c0936",
++    "src/cartography/m02-world-ride.ts": "e0bc95e79a0625cece1f8aabd570c3f13ac4ab6bfacc46b1fff1a7f17944863a",
+     "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+@@ -150,5 +151,5 @@
+     "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "e346ce78904fedddd95d9624712c40e170d839b5a48e74e4756c513714e7d64f",
+     "src/world/p0-owner53.ts": "c41c6d110decf130dcf3ebb4bb48e20ca2d292492e0d15e81adb6fb11141ab12",
+     "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",

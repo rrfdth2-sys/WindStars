@@ -1,0 +1,141 @@
+{
+  "repository": "rrfdth2-sys/WindStars",
+  "commit": "dca786730f968879a06f839a26b68c697d42f74e",
+  "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "files": 853,
+  "web": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+  "prior": {
+    "archive": "25d91a56e9bc294d9b98e7ebcf82a819fcb716a1",
+    "readmeBlob": "86d7f8915f1bdad4e03d7df560eb29b9770cbb5d",
+    "candidates": 2611,
+    "steel": 1720,
+    "ties": 609,
+    "foreignMeshes": 6
+  },
+  "surveySteps": 144,
+  "calls": {
+    "b/rbApplyImpulse/dyn": 864,
+    "b/rbSleep/dyn": 24,
+    "b/rbSetNextKinematicTranslation/kin": 864,
+    "c/coSetTranslationWrtParent/otherBody": 576,
+    "b/rbSetNextKinematicTranslation/player": 144,
+    "c/coSetTranslation/otherStatic": 3,
+    "c/coSetRotation/otherStatic": 3,
+    "c/createCollider/new": 30,
+    "c/remove/otherStatic": 30
+  },
+  "distinctFirstArgs": {
+    "b/rbApplyImpulse/dyn": 6,
+    "b/rbSleep/dyn": 12,
+    "b/rbSetNextKinematicTranslation/kin": 6,
+    "c/coSetTranslationWrtParent/otherBody": 4,
+    "b/rbSetNextKinematicTranslation/player": 1,
+    "c/coSetTranslation/otherStatic": 3,
+    "c/coSetRotation/otherStatic": 3,
+    "c/createCollider/new": 1,
+    "c/remove/otherStatic": 30
+  },
+  "roles": {
+    "foreign/10": 249,
+    "foreign/1": 10566,
+    "foreign/6": 6990,
+    "foreign/7": 9,
+    "stringer/1": 104,
+    "pier/1": 112,
+    "deck/1": 1,
+    "walk/1": 7,
+    "bumper/1": 9,
+    "steel/1": 1098,
+    "bed/1": 366,
+    "tie/1": 749,
+    "support/1": 100,
+    "receiver-closed/1": 3
+  },
+  "bodies": {
+    "2/1/2/foreign": 1,
+    "0/1/1/foreign": 6,
+    "0/1/10/foreign": 6,
+    "0/1/0/foreign": 6,
+    "2/1/1/foreign": 533,
+    "2/8/1/foreign": 1,
+    "2/3/6/foreign": 4,
+    "2/1/1/steel": 852,
+    "2/1/1/point-pin": 2,
+    "2/1/1/vehicle": 3
+  },
+  "ownershipEntries": 3406,
+  "surveyDigest": "a30e5241a7cb4c623d27acd1dab1dcfb8d4c767565e3a1998c58d7d6c2f1a663",
+  "pilotOnly": {
+    "checkedFields": [
+      "input",
+      "out",
+      "cmd",
+      "h",
+      "counts",
+      "guard",
+      "solverState",
+      "props",
+      "hits",
+      "active",
+      "status",
+      "pins",
+      "keys",
+      "dt",
+      "solves"
+    ],
+    "different": 0,
+    "control": {
+      "steps": 216,
+      "calls": 65664,
+      "ms": {
+        "cpu": {
+          "mean": 26.6694,
+          "p95": 39.761
+        },
+        "step": {
+          "mean": 27.8462,
+          "p95": 43.5385
+        },
+        "interlock": {
+          "mean": 5.8329,
+          "p95": 8.6015
+        },
+        "obstacle": {
+          "mean": 3.042,
+          "p95": 4.2136
+        }
+      }
+    },
+    "pilot": {
+      "steps": 216,
+      "calls": 304,
+      "ms": {
+        "cpu": {
+          "mean": 24.302,
+          "p95": 37.588
+        },
+        "step": {
+          "mean": 24.3548,
+          "p95": 37.3442
+        },
+        "interlock": {
+          "mean": 3.8634,
+          "p95": 6.1312
+        },
+        "obstacle": {
+          "mean": 1.357,
+          "p95": 2.725
+        }
+      }
+    },
+    "pilotSource": "ea6dee8d08ccbc5b7c13d0b3b9820fd4619f58baa70775b1bce9c611f236901b",
+    "pilotFullCheckSteps": [
+      1,
+      2,
+      7,
+      8,
+      279
+    ],
+    "description": "Pilot only. Added owner, sample and query checks afterwards. Do not pool with final timings."
+  }
+}
