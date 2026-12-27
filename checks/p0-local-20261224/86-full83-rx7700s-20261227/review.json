@@ -1,0 +1,1140 @@
+{
+  "stage": "P0-86",
+  "decision": "HOLD",
+  "dateUTC": "2026-12-27",
+  "sameSessionOnly": true,
+  "serialRuns": 3,
+  "first": {
+    "commit": "7e7a4c8270167acc25b72ebd08b35a11f6798d48",
+    "status": "completed / benchmark only",
+    "csvSHA256": "d5888e01e744f8045fa26c75b423dd75d97579bb63cf7f0cca20bb3bcba83cfb",
+    "driverSHA256": "96dc06a65c52c7f0651e558e8ff251c8b674a0b1ad313327ab5911f26fe4d217",
+    "frameRecords": 1972,
+    "worldSteps": 5898,
+    "coachTicks": 5703,
+    "exactTraces": {
+      "data": {
+        "A1": {
+          "empty": {
+            "startAt": 179,
+            "steps": 630,
+            "fullPrecisionSHA256": "0db0e17922537982bf8e25d3ba775478e7debd655da927d5d0d1148203240110",
+            "lengthM": 18.632577971
+          },
+          "ride": {
+            "startAt": 1245,
+            "steps": 192,
+            "fullPrecisionSHA256": "ebe754b54f3b62bb5229c7a695d5e574c5e8ad350ec7043de3a8db860e1cbe53",
+            "lengthM": 3.349012081
+          },
+          "walk": {
+            "startAt": 958,
+            "steps": 84,
+            "fullPrecisionSHA256": "28c598587e1a343684ec09166db1700cd0bde3abc7c6e001ecf4ef62ddd958dc",
+            "lengthM": 2.166045891
+          }
+        },
+        "B1": {
+          "empty": {
+            "startAt": 194,
+            "steps": 630,
+            "fullPrecisionSHA256": "0db0e17922537982bf8e25d3ba775478e7debd655da927d5d0d1148203240110",
+            "lengthM": 18.632577971
+          },
+          "ride": {
+            "startAt": 1217,
+            "steps": 192,
+            "fullPrecisionSHA256": "ebe754b54f3b62bb5229c7a695d5e574c5e8ad350ec7043de3a8db860e1cbe53",
+            "lengthM": 3.349012081
+          },
+          "walk": {
+            "startAt": 957,
+            "steps": 84,
+            "fullPrecisionSHA256": "f63a09a0d8ebc5e9f4ee4bf7445881b543b2af1304c7588181e8ea52b95ddf2f",
+            "lengthM": 2.165935499
+          }
+        },
+        "B2": {
+          "empty": {
+            "startAt": 175,
+            "steps": 630,
+            "fullPrecisionSHA256": "0db0e17922537982bf8e25d3ba775478e7debd655da927d5d0d1148203240110",
+            "lengthM": 18.632577971
+          },
+          "ride": {
+            "startAt": 1192,
+            "steps": 192,
+            "fullPrecisionSHA256": "ebe754b54f3b62bb5229c7a695d5e574c5e8ad350ec7043de3a8db860e1cbe53",
+            "lengthM": 3.349012081
+          },
+          "walk": {
+            "startAt": 931,
+            "steps": 84,
+            "fullPrecisionSHA256": "28c598587e1a343684ec09166db1700cd0bde3abc7c6e001ecf4ef62ddd958dc",
+            "lengthM": 2.166045891
+          }
+        },
+        "A2": {
+          "empty": {
+            "startAt": 153,
+            "steps": 630,
+            "fullPrecisionSHA256": "0db0e17922537982bf8e25d3ba775478e7debd655da927d5d0d1148203240110",
+            "lengthM": 18.632577971
+          },
+          "ride": {
+            "startAt": 1203,
+            "steps": 192,
+            "fullPrecisionSHA256": "ebe754b54f3b62bb5229c7a695d5e574c5e8ad350ec7043de3a8db860e1cbe53",
+            "lengthM": 3.349012081
+          },
+          "walk": {
+            "startAt": 922,
+            "steps": 84,
+            "fullPrecisionSHA256": "28c598587e1a343684ec09166db1700cd0bde3abc7c6e001ecf4ef62ddd958dc",
+            "lengthM": 2.166045891
+          }
+        }
+      },
+      "phases": {
+        "empty": {
+          "allExact": true,
+          "totalPoints": 631,
+          "matchingPoints": 631,
+          "pairs": [
+            {
+              "arms": [
+                "A1",
+                "B1"
+              ],
+              "exact": true,
+              "commonFrameEnds": 47,
+              "maxDrawDifference": 1,
+              "maxTriangleDifference": 108,
+              "equalDrawsAndTriangles": 11
+            },
+            {
+              "arms": [
+                "A2",
+                "B2"
+              ],
+              "exact": true,
+              "commonFrameEnds": 56,
+              "maxDrawDifference": 1,
+              "maxTriangleDifference": 144,
+              "equalDrawsAndTriangles": 15
+            }
+          ]
+        },
+        "ride": {
+          "allExact": true,
+          "totalPoints": 193,
+          "matchingPoints": 193,
+          "pairs": [
+            {
+              "arms": [
+                "A1",
+                "B1"
+              ],
+              "exact": true,
+              "commonFrameEnds": 0
+            },
+            {
+              "arms": [
+                "A2",
+                "B2"
+              ],
+              "exact": true,
+              "commonFrameEnds": 0
+            }
+          ]
+        },
+        "walk": {
+          "allExact": false,
+          "totalPoints": 85,
+          "matchingPoints": 0,
+          "pairs": [
+            {
+              "arms": [
+                "A1",
+                "B1"
+              ],
+              "exact": false,
+              "commonFrameEnds": 26,
+              "maxXZmm": 0.2158,
+              "maxYmm": 1.5793,
+              "maxDrawDifference": 1,
+              "maxTriangleDifference": 12,
+              "equalDrawsAndTriangles": 22
+            },
+            {
+              "arms": [
+                "A2",
+                "B2"
+              ],
+              "exact": true,
+              "commonFrameEnds": 22,
+              "maxXZmm": 0,
+              "maxYmm": 0,
+              "maxDrawDifference": 1,
+              "maxTriangleDifference": 72,
+              "equalDrawsAndTriangles": 8,
+              "singlePairOnly": true,
+              "frameBoundaryChoices": [
+                {
+                  "id": "A2",
+                  "fps": [
+                    29.967892,
+                    29.967892
+                  ]
+                },
+                {
+                  "id": "B2",
+                  "fps": [
+                    32.824319,
+                    32.892332
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "frameEnds": "Exclusive of initial boundary, inclusive of final boundary"
+    },
+    "precisionFields": {
+      "emptyAndRide": [
+        "s",
+        "v",
+        "body",
+        "permitted",
+        "lock",
+        "door",
+        "cap",
+        "seat",
+        "point",
+        "gap",
+        "hold",
+        "phase",
+        "safe"
+      ],
+      "walk": [
+        "position XYZ"
+      ],
+      "hashInput": "JSON.stringify of ordered original samples including start and end, no rounding",
+      "shared588": [
+        "s",
+        "v",
+        "body",
+        "permitted"
+      ]
+    },
+    "common588AndStop": {
+      "A1": {
+        "distanceM": 18.471451321,
+        "directTraceSHA256": "aff455cffce070b74cabbf8969411808db30d297beb8796c273564f61012c2bd",
+        "arrivalStep": 692,
+        "arrivalS": 18.73928984933547,
+        "callToArrivalPermitted": 691,
+        "stoppedWithSameBodyCount": 72,
+        "footGroundChecks": "not recorded in initial trace",
+        "walkNetM": 2.1660458905115227,
+        "maxSeatGapM": 0,
+        "afterGapSumMs": 14632.2,
+        "afterGapFPS": 6.697557,
+        "rawStepCount": 588
+      },
+      "B1": {
+        "distanceM": 18.471451321,
+        "directTraceSHA256": "aff455cffce070b74cabbf8969411808db30d297beb8796c273564f61012c2bd",
+        "arrivalStep": 692,
+        "arrivalS": 18.73928984933547,
+        "callToArrivalPermitted": 691,
+        "stoppedWithSameBodyCount": 72,
+        "footGroundChecks": "not recorded in initial trace",
+        "walkNetM": 2.1659354985129906,
+        "maxSeatGapM": 0,
+        "afterGapSumMs": 9826.7,
+        "afterGapFPS": 28.392034,
+        "rawStepCount": 588
+      },
+      "B2": {
+        "distanceM": 18.471451321,
+        "directTraceSHA256": "aff455cffce070b74cabbf8969411808db30d297beb8796c273564f61012c2bd",
+        "arrivalStep": 692,
+        "arrivalS": 18.73928984933547,
+        "callToArrivalPermitted": 691,
+        "stoppedWithSameBodyCount": 72,
+        "footGroundChecks": "not recorded in initial trace",
+        "walkNetM": 2.1660458905115227,
+        "maxSeatGapM": 0,
+        "afterGapSumMs": 9810.1,
+        "afterGapFPS": 31.702021,
+        "rawStepCount": 588
+      },
+      "A2": {
+        "distanceM": 18.471451321,
+        "directTraceSHA256": "aff455cffce070b74cabbf8969411808db30d297beb8796c273564f61012c2bd",
+        "arrivalStep": 692,
+        "arrivalS": 18.73928984933547,
+        "callToArrivalPermitted": 691,
+        "stoppedWithSameBodyCount": 72,
+        "footGroundChecks": "not recorded in initial trace",
+        "walkNetM": 2.1660458905115227,
+        "maxSeatGapM": 0,
+        "afterGapSumMs": 14915.3,
+        "afterGapFPS": 6.570434,
+        "rawStepCount": 588
+      }
+    },
+    "firstFrameAfterDeparture": {
+      "A1": {
+        "relativeEnd": 2,
+        "frame": {
+          "arm": "A1",
+          "serial": 341,
+          "step": 1247,
+          "steps": 2,
+          "solverCalls": 2,
+          "rafMs": 33.4,
+          "frameMs": 451.4,
+          "simMs": 439.4,
+          "rapierMs": 419.9,
+          "renderMs": 8.9,
+          "queryMs": 14.1,
+          "treeMs": 11,
+          "reads": 1287,
+          "trees": 4,
+          "draw": 307,
+          "tri": 1135801,
+          "active": 7784,
+          "colliders": 21809,
+          "fullSolveCount": 2,
+          "safe": 1
+        },
+        "followingRafMs": 467.2
+      },
+      "B1": {
+        "relativeEnd": 1,
+        "frame": {
+          "arm": "B1",
+          "serial": 568,
+          "step": 1218,
+          "steps": 1,
+          "solverCalls": 1,
+          "rafMs": 16.7,
+          "frameMs": 403.4,
+          "simMs": 391.8,
+          "rapierMs": 386.4,
+          "renderMs": 8.3,
+          "queryMs": 1.4,
+          "treeMs": 0,
+          "reads": 225,
+          "trees": 3,
+          "draw": 307,
+          "tri": 1135729,
+          "active": 7784,
+          "colliders": 21809,
+          "fullSolveCount": 1,
+          "safe": 1
+        },
+        "followingRafMs": 450.5
+      },
+      "B2": {
+        "relativeEnd": 1,
+        "frame": {
+          "arm": "B2",
+          "serial": 605,
+          "step": 1193,
+          "steps": 1,
+          "solverCalls": 1,
+          "rafMs": 16,
+          "frameMs": 345.2,
+          "simMs": 333.8,
+          "rapierMs": 327.4,
+          "renderMs": 8.2,
+          "queryMs": 1.5,
+          "treeMs": 0,
+          "reads": 225,
+          "trees": 3,
+          "draw": 307,
+          "tri": 1135765,
+          "active": 7784,
+          "colliders": 21809,
+          "fullSolveCount": 1,
+          "safe": 1
+        },
+        "followingRafMs": 384.2
+      },
+      "A2": {
+        "relativeEnd": 3,
+        "frame": {
+          "arm": "A2",
+          "serial": 349,
+          "step": 1206,
+          "steps": 3,
+          "solverCalls": 3,
+          "rafMs": 50.2,
+          "frameMs": 488.4,
+          "simMs": 477.6,
+          "rapierMs": 446.3,
+          "renderMs": 8.1,
+          "queryMs": 23.1,
+          "treeMs": 16,
+          "reads": 1895,
+          "trees": 5,
+          "draw": 307,
+          "tri": 1135729,
+          "active": 7784,
+          "colliders": 21809,
+          "fullSolveCount": 3,
+          "safe": 1
+        },
+        "followingRafMs": 500.4
+      }
+    },
+    "windowsAndStop": {
+      "A1": {
+        "alignment": {
+          "empty": {
+            "frames": 105,
+            "steps": 630,
+            "gt100": 105,
+            "rafSumMs": 15466,
+            "rafP95Ms": 183.5,
+            "rafMaxMs": 233.5,
+            "workP95Ms": 176.1,
+            "workMaxMs": 235.2,
+            "trees": 631,
+            "reads": 487085,
+            "rapierSum": 3679.1,
+            "frameWorkSum": 15357.5,
+            "renderSum": 1061.7,
+            "draws": 44706,
+            "triangles": 178836184,
+            "followingP95Ms": 183.5,
+            "followingMaxMs": 233.5,
+            "followingGt100": 105
+          },
+          "walk": {
+            "frames": 36,
+            "steps": 81,
+            "gt100": 0,
+            "rafSumMs": 1351.5,
+            "rafP95Ms": 66.9,
+            "rafMaxMs": 83.3,
+            "workP95Ms": 67.8,
+            "workMaxMs": 87.6,
+            "trees": 3,
+            "reads": 7823,
+            "rapierSum": 473.4,
+            "frameWorkSum": 1316.3,
+            "renderSum": 362.3,
+            "draws": 15461,
+            "triangles": 58847724,
+            "followingP95Ms": 66.9,
+            "followingMaxMs": 83.3,
+            "followingGt100": 0
+          },
+          "ride": {
+            "frames": 31,
+            "steps": 186,
+            "gt100": 31,
+            "rafSumMs": 6507.2,
+            "rafP95Ms": 349.9,
+            "rafMaxMs": 350.9,
+            "workP95Ms": 345.9,
+            "workMaxMs": 356.6,
+            "trees": 186,
+            "reads": 165442,
+            "rapierSum": 3344,
+            "frameWorkSum": 6604.4,
+            "renderSum": 267.4,
+            "draws": 9581,
+            "triangles": 35305024,
+            "followingP95Ms": 349.9,
+            "followingMaxMs": 350.9,
+            "followingGt100": 31
+          }
+        },
+        "afterStopStable72": {
+          "frames": 12,
+          "steps": 72,
+          "gt100": 12,
+          "rafSumMs": 1801.8,
+          "rafP95Ms": 316.9,
+          "rafMaxMs": 316.9,
+          "workP95Ms": 138.5,
+          "workMaxMs": 138.5,
+          "trees": 72,
+          "reads": 11148,
+          "rapierSum": 1213.4,
+          "frameWorkSum": 1591.4,
+          "renderSum": 100.7,
+          "draws": 3564,
+          "triangles": 13596336
+        },
+        "afterStopIgnoringFirst6": {
+          "frames": 11,
+          "steps": 66,
+          "gt100": 11,
+          "rafSumMs": 1484.9,
+          "rafP95Ms": 150.2,
+          "rafMaxMs": 150.2,
+          "workP95Ms": 138.5,
+          "workMaxMs": 138.5,
+          "trees": 66,
+          "reads": 10153,
+          "rapierSum": 1113.7,
+          "frameWorkSum": 1459.6,
+          "renderSum": 92.9,
+          "draws": 3267,
+          "triangles": 12463308
+        },
+        "fromDepartureToStopAtVaryingStep": {
+          "frames": 53,
+          "steps": 314,
+          "gt100": 52,
+          "rafSumMs": 13080.3,
+          "rafP95Ms": 450.6,
+          "rafMaxMs": 517.1,
+          "workP95Ms": 451.4,
+          "workMaxMs": 516.2,
+          "trees": 316,
+          "reads": 359367,
+          "rapierSum": 6051.2,
+          "frameWorkSum": 13285.6,
+          "renderSum": 459.7,
+          "draws": 16303,
+          "triangles": 60290766,
+          "peakWorkFrame": {
+            "relativeEndStep": 236,
+            "steps": 6,
+            "workMs": 516.2,
+            "rapierMs": 147.1,
+            "renderMs": 10.4,
+            "trees": 6,
+            "queries": 12565
+          }
+        },
+        "firstStopFrame": {
+          "raf": 316.9,
+          "work": 131.8,
+          "trees": 6
+        }
+      },
+      "B1": {
+        "alignment": {
+          "empty": {
+            "frames": 303,
+            "steps": 629,
+            "gt100": 1,
+            "rafSumMs": 10494.1,
+            "rafP95Ms": 50.3,
+            "rafMaxMs": 100.5,
+            "workP95Ms": 56,
+            "workMaxMs": 86.1,
+            "trees": 10,
+            "reads": 147406,
+            "rapierSum": 3364.4,
+            "frameWorkSum": 10199,
+            "renderSum": 2867.9,
+            "draws": 129190,
+            "triangles": 516074118,
+            "followingP95Ms": 50.3,
+            "followingMaxMs": 100.5,
+            "followingGt100": 1
+          },
+          "walk": {
+            "frames": 48,
+            "steps": 82,
+            "gt100": 0,
+            "rafSumMs": 1351.5,
+            "rafP95Ms": 33.7,
+            "rafMaxMs": 49.8,
+            "workP95Ms": 34.2,
+            "workMaxMs": 58.2,
+            "trees": 3,
+            "reads": 8944,
+            "rapierSum": 402.3,
+            "frameWorkSum": 1309.6,
+            "renderSum": 424.2,
+            "draws": 20305,
+            "triangles": 77001276,
+            "followingP95Ms": 33.7,
+            "followingMaxMs": 49.8,
+            "followingGt100": 0
+          },
+          "ride": {
+            "frames": 32,
+            "steps": 190,
+            "gt100": 26,
+            "rafSumMs": 3487,
+            "rafP95Ms": 133.4,
+            "rafMaxMs": 133.6,
+            "workP95Ms": 143.2,
+            "workMaxMs": 143.5,
+            "trees": 3,
+            "reads": 31848,
+            "rapierSum": 2419.6,
+            "frameWorkSum": 3441.4,
+            "renderSum": 290.9,
+            "draws": 9893,
+            "triangles": 36451381,
+            "followingP95Ms": 133.4,
+            "followingMaxMs": 133.6,
+            "followingGt100": 26
+          }
+        },
+        "afterStopStable72": {
+          "frames": 12,
+          "steps": 72,
+          "gt100": 12,
+          "rafSumMs": 1635.1,
+          "rafP95Ms": 150.2,
+          "rafMaxMs": 150.2,
+          "workP95Ms": 156.1,
+          "workMaxMs": 156.1,
+          "trees": 73,
+          "reads": 11032,
+          "rapierSum": 1252.8,
+          "frameWorkSum": 1641.9,
+          "renderSum": 101.4,
+          "draws": 3564,
+          "triangles": 13596300
+        },
+        "afterStopIgnoringFirst6": {
+          "frames": 11,
+          "steps": 66,
+          "gt100": 11,
+          "rafSumMs": 1518.2,
+          "rafP95Ms": 150.2,
+          "rafMaxMs": 150.2,
+          "workP95Ms": 147.9,
+          "workMaxMs": 147.9,
+          "trees": 66,
+          "reads": 10153,
+          "rapierSum": 1138,
+          "frameWorkSum": 1485.8,
+          "renderSum": 92.7,
+          "draws": 3267,
+          "triangles": 12463200
+        },
+        "fromDepartureToStopAtVaryingStep": {
+          "frames": 54,
+          "steps": 317,
+          "gt100": 45,
+          "rafSumMs": 6173,
+          "rafP95Ms": 133.5,
+          "rafMaxMs": 450.5,
+          "workP95Ms": 143.2,
+          "workMaxMs": 403.4,
+          "trees": 8,
+          "reads": 53193,
+          "rapierSum": 4438.6,
+          "frameWorkSum": 6165.2,
+          "renderSum": 484.2,
+          "draws": 16611,
+          "triangles": 61435951,
+          "peakWorkFrame": {
+            "relativeEndStep": 1,
+            "steps": 1,
+            "workMs": 403.4,
+            "rapierMs": 386.4,
+            "renderMs": 8.3,
+            "trees": 3,
+            "queries": 225
+          }
+        },
+        "firstStopFrame": {
+          "raf": 116.9,
+          "work": 156.1,
+          "trees": 7
+        }
+      },
+      "B2": {
+        "alignment": {
+          "empty": {
+            "frames": 336,
+            "steps": 628,
+            "gt100": 0,
+            "rafSumMs": 10477.5,
+            "rafP95Ms": 50.1,
+            "rafMaxMs": 100,
+            "workP95Ms": 51.9,
+            "workMaxMs": 112.7,
+            "trees": 10,
+            "reads": 150197,
+            "rapierSum": 3218.5,
+            "frameWorkSum": 10146.5,
+            "renderSum": 2979.8,
+            "draws": 143892,
+            "triangles": 572299322,
+            "followingP95Ms": 50.1,
+            "followingMaxMs": 100,
+            "followingGt100": 0
+          },
+          "walk": {
+            "frames": 45,
+            "steps": 83,
+            "gt100": 0,
+            "rafSumMs": 1368.1,
+            "rafP95Ms": 50,
+            "rafMaxMs": 83.4,
+            "workP95Ms": 42.7,
+            "workMaxMs": 68.1,
+            "trees": 3,
+            "reads": 8737,
+            "rapierSum": 432.8,
+            "frameWorkSum": 1335.2,
+            "renderSum": 402.4,
+            "draws": 19244,
+            "triangles": 73024736,
+            "followingP95Ms": 50,
+            "followingMaxMs": 83.4,
+            "followingGt100": 0
+          },
+          "ride": {
+            "frames": 31,
+            "steps": 186,
+            "gt100": 30,
+            "rafSumMs": 3420.3,
+            "rafP95Ms": 133.5,
+            "rafMaxMs": 133.6,
+            "workP95Ms": 131.9,
+            "workMaxMs": 133.1,
+            "trees": 3,
+            "reads": 31155,
+            "rapierSum": 2394.8,
+            "frameWorkSum": 3385.6,
+            "renderSum": 264.2,
+            "draws": 9580,
+            "triangles": 35304739,
+            "followingP95Ms": 133.5,
+            "followingMaxMs": 133.6,
+            "followingGt100": 30
+          }
+        },
+        "afterStopStable72": {
+          "frames": 12,
+          "steps": 72,
+          "gt100": 12,
+          "rafSumMs": 1552.2,
+          "rafP95Ms": 150.2,
+          "rafMaxMs": 150.2,
+          "workP95Ms": 136.6,
+          "workMaxMs": 136.6,
+          "trees": 73,
+          "reads": 11032,
+          "rapierSum": 1189.9,
+          "frameWorkSum": 1561.8,
+          "renderSum": 94.6,
+          "draws": 3564,
+          "triangles": 13596552
+        },
+        "afterStopIgnoringFirst6": {
+          "frames": 11,
+          "steps": 66,
+          "gt100": 11,
+          "rafSumMs": 1452.1,
+          "rafP95Ms": 150.2,
+          "rafMaxMs": 150.2,
+          "workP95Ms": 136.6,
+          "workMaxMs": 136.6,
+          "trees": 66,
+          "reads": 10153,
+          "rapierSum": 1090.9,
+          "frameWorkSum": 1426.9,
+          "renderSum": 86.1,
+          "draws": 3267,
+          "triangles": 12463416
+        },
+        "fromDepartureToStopAtVaryingStep": {
+          "frames": 53,
+          "steps": 313,
+          "gt100": 47,
+          "rafSumMs": 6005.7,
+          "rafP95Ms": 133.5,
+          "rafMaxMs": 384.2,
+          "workP95Ms": 133.1,
+          "workMaxMs": 345.2,
+          "trees": 8,
+          "reads": 52497,
+          "rapierSum": 4301.2,
+          "frameWorkSum": 5989.2,
+          "renderSum": 456.9,
+          "draws": 16306,
+          "triangles": 60291143,
+          "peakWorkFrame": {
+            "relativeEndStep": 1,
+            "steps": 1,
+            "workMs": 345.2,
+            "rapierMs": 327.4,
+            "renderMs": 8.2,
+            "trees": 3,
+            "queries": 225
+          }
+        },
+        "firstStopFrame": {
+          "raf": 100.1,
+          "work": 134.9,
+          "trees": 7
+        }
+      },
+      "A2": {
+        "alignment": {
+          "empty": {
+            "frames": 105,
+            "steps": 630,
+            "gt100": 105,
+            "rafSumMs": 15883.1,
+            "rafP95Ms": 183.5,
+            "rafMaxMs": 233.6,
+            "workP95Ms": 174.3,
+            "workMaxMs": 230.1,
+            "trees": 631,
+            "reads": 487085,
+            "rapierSum": 3797.2,
+            "frameWorkSum": 15711.4,
+            "renderSum": 1071.6,
+            "draws": 44719,
+            "triangles": 178837110,
+            "followingP95Ms": 183.5,
+            "followingMaxMs": 233.6,
+            "followingGt100": 105
+          },
+          "walk": {
+            "frames": 42,
+            "steps": 84,
+            "gt100": 0,
+            "rafSumMs": 1401.5,
+            "rafP95Ms": 50.1,
+            "rafMaxMs": 66.7,
+            "workP95Ms": 50.7,
+            "workMaxMs": 56.7,
+            "trees": 3,
+            "reads": 8526,
+            "rapierSum": 461.3,
+            "frameWorkSum": 1357.9,
+            "renderSum": 402.5,
+            "draws": 17773,
+            "triangles": 67371092,
+            "followingP95Ms": 50.1,
+            "followingMaxMs": 66.7,
+            "followingGt100": 0
+          },
+          "ride": {
+            "frames": 31,
+            "steps": 186,
+            "gt100": 31,
+            "rafSumMs": 6189.9,
+            "rafP95Ms": 300.7,
+            "rafMaxMs": 333.8,
+            "workP95Ms": 292.3,
+            "workMaxMs": 335.7,
+            "trees": 186,
+            "reads": 166372,
+            "rapierSum": 3172.1,
+            "frameWorkSum": 6287.3,
+            "renderSum": 253.9,
+            "draws": 9581,
+            "triangles": 35307340,
+            "followingP95Ms": 300.7,
+            "followingMaxMs": 333.8,
+            "followingGt100": 31
+          }
+        },
+        "afterStopStable72": {
+          "frames": 12,
+          "steps": 72,
+          "gt100": 12,
+          "rafSumMs": 1685.1,
+          "rafP95Ms": 283.6,
+          "rafMaxMs": 283.6,
+          "workP95Ms": 130,
+          "workMaxMs": 130,
+          "trees": 72,
+          "reads": 11148,
+          "rapierSum": 1145.9,
+          "frameWorkSum": 1506.3,
+          "renderSum": 94.2,
+          "draws": 3564,
+          "triangles": 13596300
+        },
+        "afterStopIgnoringFirst6": {
+          "frames": 11,
+          "steps": 66,
+          "gt100": 11,
+          "rafSumMs": 1401.5,
+          "rafP95Ms": 133.6,
+          "rafMaxMs": 133.6,
+          "workP95Ms": 130,
+          "workMaxMs": 130,
+          "trees": 66,
+          "reads": 10153,
+          "rapierSum": 1050.5,
+          "frameWorkSum": 1379.6,
+          "renderSum": 86.5,
+          "draws": 3267,
+          "triangles": 12463236
+        },
+        "fromDepartureToStopAtVaryingStep": {
+          "frames": 53,
+          "steps": 315,
+          "gt100": 52,
+          "rafSumMs": 12329.4,
+          "rafP95Ms": 333.7,
+          "rafMaxMs": 500.4,
+          "workP95Ms": 333,
+          "workMaxMs": 488.4,
+          "trees": 317,
+          "reads": 361164,
+          "rapierSum": 5733.8,
+          "frameWorkSum": 12488.5,
+          "renderSum": 435.9,
+          "draws": 16305,
+          "triangles": 60294058,
+          "peakWorkFrame": {
+            "relativeEndStep": 3,
+            "steps": 3,
+            "workMs": 488.4,
+            "rapierMs": 446.3,
+            "renderMs": 8.1,
+            "trees": 5,
+            "queries": 1895
+          }
+        },
+        "firstStopFrame": {
+          "raf": 283.6,
+          "work": 126.7,
+          "trees": 6
+        }
+      }
+    }
+  },
+  "second": {
+    "commit": "10fba4f1553d7d860dbd8268d64929a93f23c25d",
+    "status": "HOLD / excluded from accepted FPS",
+    "csvSHA256": "3f26b148c4fc6438655859a7ba6e5110291f9b0fed7d641f23b4616a3a6e62b3",
+    "driverSHA256": "08af65ee3f4cc05da7db76a318dd7a7b38613e48efd55027d183ccc47139a0e7",
+    "invalid": [
+      {
+        "id": "A2",
+        "target": "aisle",
+        "residualMm": 331,
+        "limitExclusiveMm": 135
+      }
+    ],
+    "frameRecords": 3642,
+    "worldSteps": 15900,
+    "coachTicks": 15741,
+    "reference": "rejected.json",
+    "exactTraceFields": [
+      "s",
+      "v",
+      "body",
+      "m",
+      "legs",
+      "brake",
+      "permitted",
+      "phase",
+      "hold",
+      "seat",
+      "cap",
+      "lock",
+      "door",
+      "fixed",
+      "gap",
+      "point",
+      "safe"
+    ],
+    "retainedActivity": {
+      "A1": {
+        "fullSolverHeldFromDeparture": true,
+        "fromHomeFrames": 103,
+        "activeValues": [
+          7784
+        ],
+        "lastColliders": 21793,
+        "lastFrameWorldStep": 4117,
+        "firstClosedFrame": 4039,
+        "closedFrameCount": 14,
+        "closedSteps": 84,
+        "closedTrees": 85,
+        "closedLongRafCount": 14,
+        "endRaf": 133.5,
+        "lastWork": 118.9
+      },
+      "B1": {
+        "fullSolverHeldFromDeparture": true,
+        "fromHomeFrames": 103,
+        "activeValues": [
+          7784
+        ],
+        "lastColliders": 21793,
+        "lastFrameWorldStep": 4099,
+        "firstClosedFrame": 4021,
+        "closedFrameCount": 14,
+        "closedSteps": 84,
+        "closedTrees": 85,
+        "closedLongRafCount": 14,
+        "endRaf": 133.8,
+        "lastWork": 123.4
+      },
+      "B2": {
+        "fullSolverHeldFromDeparture": true,
+        "fromHomeFrames": 103,
+        "activeValues": [
+          7784
+        ],
+        "lastColliders": 21793,
+        "lastFrameWorldStep": 4095,
+        "firstClosedFrame": 4017,
+        "closedFrameCount": 14,
+        "closedSteps": 84,
+        "closedTrees": 85,
+        "closedLongRafCount": 14,
+        "endRaf": 133.6,
+        "lastWork": 121.6
+      },
+      "A2": {
+        "fullSolverHeldFromDeparture": true,
+        "fromHomeFrames": 103,
+        "activeValues": [
+          7784
+        ],
+        "lastColliders": 21793,
+        "lastFrameWorldStep": 4079,
+        "firstClosedFrame": 4001,
+        "closedFrameCount": 14,
+        "closedSteps": 84,
+        "closedTrees": 85,
+        "closedLongRafCount": 14,
+        "endRaf": 116.8,
+        "lastWork": 116
+      }
+    }
+  },
+  "third": {
+    "status": "HOLD / cancelled on low RAM",
+    "reason": "insufficient memory",
+    "minimumRequiredGiB": 4,
+    "attempted": [
+      "A1"
+    ],
+    "completed": [],
+    "notRun": [
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "lastActionRequested": "return",
+    "timeLastActionUTC": "2026-12-27T01:30:11.064Z",
+    "acceptedFrames": 0,
+    "monitor": {
+      "preflight": {
+        "AC": true,
+        "idleSeconds": 2557.478,
+        "freeGiB": 6.94,
+        "cpuPct": 3.38,
+        "maxGpuEnginePct": 0,
+        "otherGame": false,
+        "otherBenchmarks": 0,
+        "logicalProcessors": 16
+      },
+      "startedUTC": "2026-12-27T01:28:39Z",
+      "finishedUTC": "2026-12-27T01:30:28Z",
+      "minFreeGiB": 3.99,
+      "interrupted": true,
+      "exitCode": 1,
+      "columns": [
+        "secondsFromStart",
+        "testTreeCpuPct",
+        "externalCpuPct",
+        "testTreeMaxGpuEnginePct",
+        "externalMaxGpuEnginePct"
+      ],
+      "samples": [
+        [
+          13,
+          6.94,
+          18.25,
+          0,
+          1
+        ],
+        [
+          25,
+          8.5,
+          21.94,
+          9,
+          0
+        ],
+        [
+          37,
+          11.56,
+          21.12,
+          23,
+          0
+        ],
+        [
+          49,
+          6.69,
+          19.81,
+          4,
+          0
+        ],
+        [
+          61,
+          6.62,
+          7.75,
+          3,
+          0
+        ],
+        [
+          73,
+          8.75,
+          8.19,
+          3,
+          0
+        ],
+        [
+          85,
+          6.38,
+          18.44,
+          3,
+          0
+        ],
+        [
+          98,
+          6.56,
+          20.75,
+          0,
+          0
+        ]
+      ],
+      "scope": "OS formatted counters for launched process tree, sparse samples, not per-frame GPU time"
+    },
+    "finalIdleSeconds": 2666.218,
+    "postCheck": {
+      "utc": "2026-12-27T01:30:58",
+      "activeTestProcesses": 0,
+      "cancelRequested": true,
+      "exit": 1,
+      "completeRecords": 0,
+      "liveSummary": true,
+      "rejectedSummary": false,
+      "originalDriver": "96dc06a65c52c7f0651e558e8ff251c8b674a0b1ad313327ab5911f26fe4d217",
+      "secondaryDriver": "08af65ee3f4cc05da7db76a318dd7a7b38613e48efd55027d183ccc47139a0e7"
+    }
+  },
+  "notRun": [
+    "physical display presentation times",
+    "GPU frame timestamps",
+    "pixel equivalence",
+    "high quality launch",
+    "Android",
+    "normal exit after emergency stop",
+    "additional tracks or lifts",
+    "new build",
+    "publish or merge"
+  ]
+}
