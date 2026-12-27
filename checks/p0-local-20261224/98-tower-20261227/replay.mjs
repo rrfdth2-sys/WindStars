@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 // Offline CPU witness only. Restore saved camera matrices on the original
 // assembled shaft. Compare frustum and painter order with the actual archive.
 import {load} from './fixture.mjs';
@@ -17,7 +18,8 @@ const source=data.toString().trim().split('\n').map(s=>JSON.parse(s));
 const meta=source[0].value;
 const fixed=new Set(meta.groups.filter(x=>x.family==='shaft-steel').flatMap(x=>x.ids));
 const cameras=source.filter(x=>x.key==='frame').flatMap(({value:f})=>['main','mirror'].filter(k=>f[k].camera).map(k=>({tag:f.tag,k,raw:f[k]})));
-async function run(){
+export async function run(sample){
+
  const {T,WebGLRenderLists,mountRailLift,buildShaftLeads,low,high,recipe,installTower98}=await load(root,true);
  const {map,plan,c,g}=buildShaftLeads(low.map.runs[0],high.map.runs[0],recipe);
  const s=new T.Scene(),parent=new T.Group(),main=new T.PerspectiveCamera(),mirror=new T.PerspectiveCamera();
@@ -60,6 +62,7 @@ async function run(){
  for(const item of cameras){
    const {tag,k,raw}=item,cam=pose(item);
    renderer.render(s,cam);
+   if(sample)await sample(T,cam,list,item,source.find(y=>y.key==="frame"&&y.value.tag===tag).value.shadow.camera);
    const expected=raw.rows.filter(row=>mset.has(row[0]));
    const actual=[],flat=[],groups=[],components=[];
    for(const it of list.opaque){
@@ -98,11 +101,11 @@ async function run(){
  const total=key=>result.reduce((n,a)=>n+a[key],0);
  const summary={cameraCount:result.length,fullMatches:result.filter(x=>x.matchedFullOrder).length,interleaves:total('otherDrawGaps'),
   fixed:total('fixed'),packed:total('packed'),batches:total('batches'),modeledSavings:total('saved')};
- console.log(summary,JSON.stringify(result.slice(0,2)));
- console.log('unmatched',result.filter(x=>!x.matchedFullOrder||x.otherDrawGaps).map(x=>x.tag+'/'+x.k));
+ if(!sample)console.log(summary,JSON.stringify(result.slice(0,2)));
+ if(!sample)console.log('unmatched',result.filter(x=>!x.matchedFullOrder||x.otherDrawGaps).map(x=>x.tag+'/'+x.k));
  assert(release());
  const report={scope:'CPU only. Original assembler, parked initial gate pose and original r180 frustum/order. Archive 96 control. No GPU timings or pixels.',
     original:pin.sha256,summary,rows:result};
- writeFileSync(destination,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+ if(!sample)writeFileSync(destination,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 }
-run().catch(e=>{console.error(String(e).slice(0,600));process.exitCode=1});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)run().catch(e=>{console.error(String(e).slice(0,600));process.exitCode=1});

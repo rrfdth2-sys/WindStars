@@ -33,8 +33,11 @@ def unpack(label):
  assert len(raw)==v['bytes'] and digest(raw)==v['sha256']
  return parse(raw,v['filename'].endswith('.jsonl'))
 if __name__=='__main__':
- local=Path(sys.argv[1]);label=sys.argv[2]
- if label=='census':pack(local/label/'census.json',label)
- else:
-  assert label in ('control','instrumented')
-  pack(local/sys.argv[3]/(label+'.jsonl'),label)
+ local=Path(sys.argv[1])
+ for label in sys.argv[2:] or ['A','B','A2']:
+  assert label in ('A','B','A2')
+  source=local/(label+'.jsonl')
+  rows=parse(source.read_bytes(),True)
+  assert rows[0]['key']=='begin' and rows[-1]['key']=='end'
+  assert not rows[-1]['value']['errors']
+  pack(source,label)

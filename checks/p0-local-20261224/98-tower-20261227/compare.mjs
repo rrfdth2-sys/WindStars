@@ -7,13 +7,16 @@ import {inflateSync} from 'node:zlib';
 import {boot,menu,sha,closeShared} from './shared.mjs';
 import {prepare} from './tap.mjs';
 import {observe} from './observe.mjs';
-const [runner,candidate,out]=process.argv.slice(2);
+const [runner,candidate,out,mode]=process.argv.slice(2);
+const resume=mode==='after-original-stop';
+assert(resume||mode===undefined);
 const on=JSON.parse(readFileSync(new URL('./on.json',import.meta.url)));
 process.umask(0o077);mkdirSync(out);
 const cache=new Map(),twin=new Map();
 const seconds=Number(process.env.WS_STOP_AT||1e12)-Date.now()/1000;
 // Fix the same view list once for all three contexts before the first launch.
-const short=seconds<555,brief=seconds<400,ticks=short?0:9;
+const short=seconds<(resume?320:555),brief=seconds<(resume?250:400);
+const ticks=(resume?seconds<440:short)?0:9;
 const channels=['main','mirror','shadow','post'];
 function diff(a,b){
  assert.equal(a.length,b.length);let count=0,channels=0,max=0,total=0;
@@ -62,7 +65,14 @@ async function session(side){
          assert.equal(sha(raw),im.sha);assert.equal(raw.length,im.width*im.height*4);
          item={sha:im.sha,bytes};
        }
-       if(side==='A')cache.set(k,item);
+       if(resume){
+         if(side==='B')cache.set(k,item);
+         else{
+           assert(a&&side==='A2');
+           log('pixels',{k,pair:'A2-B',...diff(inflateSync(item.bytes),inflateSync(a.bytes))});
+           cache.delete(k);
+         }
+       }else if(side==='A')cache.set(k,item);
        else{
          assert(a);log('pixels',{k,pair:'A-'+side,...diff(inflateSync(a.bytes),inflateSync(item.bytes))});
          if(side==='B')twin.set(k,item);
@@ -108,6 +118,6 @@ async function session(side){
  }finally{log('end',await finish())}
 }
 try{
- for(const side of ['A','B','A2'])await session(side);
+ for(const side of (resume?['B','A2']:['A','B','A2']))await session(side);
  assert.equal(cache.size+twin.size,0);
 }finally{await closeShared()}

@@ -7,7 +7,7 @@ local=Path(sys.argv[1])
 name=sys.argv[2]
 browser=Path(sys.argv[3]).resolve()
 assert hashlib.sha256(browser.read_bytes()).hexdigest()=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
-assert name in ['comparison'] and not (local/(name+'.log')).exists()
+assert name in ['comparison','resume'] and not (local/(name+'.log')).exists()
 now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 def cpu():
  a=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
@@ -41,7 +41,7 @@ while n<3:
  ok=r['markers']==0 and r['hotPeers']==0 and r['memMiB']>=5400 and min(r['diskMiB'],r['tmpMiB'])>=980 and r['cpu'] is not None and r['cpu']<35
  n=n+1 if ok else 0
  if n or time.time()-last>45:emit('wait',r);last=time.time()
- if time.time()>until-235:emit('HOLD',r);sys.exit(4)
+ if time.time()>until-(165 if name=='resume' else 235):emit('HOLD',r);sys.exit(4)
 r=status()
 if r['markers'] or r['hotPeers']:emit('HOLD',r);sys.exit(5)
 emit('launch',r)
