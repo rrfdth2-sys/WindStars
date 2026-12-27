@@ -1,0 +1,599 @@
+{
+  "status": "PASS",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "manifest": "c31c63591750b8ad8c40ad9c1b1fa4aa50005fad67406600d59c72d14632e55b",
+  "launcher": "74835e1e8358cdad4e3e2fe5bebf36153d75486025ab9c16707d0d385d6e6fd0",
+  "assets": 89,
+  "nativeTick": 5868,
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "fresh": true,
+  "shots": {
+    "seated": {
+      "bytes": 388407,
+      "sha256": "d292ede1d55fc29099d240943302d3c9a93479f6924960c908cb05c297607f97"
+    },
+    "switch": {
+      "bytes": 398736,
+      "sha256": "6943f30a675d7c37ee54be80ef26401c73881f463bbe71984ca8c5365b7d5e2b"
+    }
+  },
+  "errors": [],
+  "inputs": [
+    [
+      "tap",
+      "board",
+      "上车",
+      true,
+      "touch"
+    ],
+    [
+      "keydown",
+      "KeyW",
+      true
+    ],
+    [
+      "keyup",
+      "KeyW",
+      true
+    ],
+    [
+      "keydown",
+      "KeyF",
+      true
+    ],
+    [
+      "tap",
+      "exit",
+      "下车",
+      false,
+      ""
+    ],
+    [
+      "keyup",
+      "KeyF",
+      true
+    ],
+    [
+      "tap",
+      "west",
+      "↱ 载车井·银岭",
+      true,
+      "touch"
+    ],
+    [
+      "tap",
+      "main",
+      "← 潮汐廊原线",
+      true,
+      "touch"
+    ],
+    [
+      "keydown",
+      "KeyS",
+      true
+    ],
+    [
+      "keyup",
+      "KeyS",
+      true
+    ],
+    [
+      "tap",
+      "exit",
+      "下车",
+      true,
+      "touch"
+    ]
+  ],
+  "restoreErrorM": 0.00013083379139586265,
+  "rawSHA256": "bda513e2910ca5e6b335045c8eac5695b17325c103dd15d164fa69afa2404784",
+  "shared": {
+    "quality": 2,
+    "size": [
+      960,
+      540
+    ],
+    "adaptive": false,
+    "offline": true,
+    "weather": 0,
+    "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "lost": false,
+    "ground": true,
+    "hp": 100,
+    "bones": 65,
+    "bodies": 1414,
+    "colliders": 21802,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "fallback": "",
+    "vehicles": 5,
+    "lifts": 2,
+    "owned": 7784,
+    "fullResets": 0,
+    "query": true,
+    "authority": "native-services-only",
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "closed": "m02.ridge-link.run.end",
+    "noPublic": true,
+    "routable": false,
+    "signal": 2.55,
+    "vehicle": "m02.ridge-tide.loaded",
+    "owner": "m02.ridge-tide",
+    "blocker": null,
+    "slider": 0,
+    "keys": [
+      "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+      "windstars.u01-g-m02-unified-copy-v2.windstars.save.2"
+    ],
+    "session": []
+  },
+  "changes": [
+    {
+      "name": "restored",
+      "p": [
+        -90.09083557128906,
+        -25.574000701904296,
+        -198.24020385742188
+      ],
+      "busy": false,
+      "steps": 72,
+      "controllers": 72,
+      "phase": "walk",
+      "station": "m02.tide-ledge.b",
+      "revision": 0,
+      "board": true,
+      "capsule": true,
+      "s": 1.8,
+      "speed": 0,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": false,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "上车"
+      ],
+      "text": "潮汐廊站 · 矿车已停稳"
+    },
+    {
+      "name": "boarded",
+      "p": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 192,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "m02.tide-ledge.b",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 1.8,
+      "speed": 0,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "下车"
+      ],
+      "text": "0.00 m/s · 前进"
+    },
+    {
+      "name": "signal-moving",
+      "p": [
+        -89.85309211670398,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 354,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 1.81309,
+      "speed": 0.16176,
+      "car": "-90.03309,-25.93600,-196.22000",
+      "brake": "power",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "下车"
+      ],
+      "text": "0.16 m/s · 前进"
+    },
+    {
+      "name": "signal-stopped",
+      "p": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 492,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.55,
+      "speed": 0,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "brake": "power",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.00 m/s · 前进"
+    },
+    {
+      "name": "brake-after-release",
+      "p": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 504,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.55,
+      "speed": 0,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.00 m/s · 前进"
+    },
+    {
+      "name": "off-platform-refusal",
+      "p": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 534,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.55,
+      "speed": 0,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "locked-west",
+      "p": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 648,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.55,
+      "speed": 0,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "west",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "west",
+          "seated": "west",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "locked-main",
+      "p": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 912,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.55,
+      "speed": 0,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "return-moving",
+      "p": [
+        -90.58943839366997,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 936,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 2.54944,
+      "speed": -0.01915,
+      "car": "-90.76944,-25.93600,-196.22000",
+      "brake": "power",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "← 潮汐廊原线",
+        "↱ 载车井·银岭",
+        "下车"
+      ],
+      "text": "0.02 m/s · 后退"
+    },
+    {
+      "name": "return-stopped",
+      "p": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "busy": true,
+      "steps": 1086,
+      "controllers": 156,
+      "phase": "ride",
+      "station": "m02.tide-ledge.b",
+      "revision": 1,
+      "board": false,
+      "capsule": false,
+      "s": 1.8,
+      "speed": 0,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "brake": "power",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "前进",
+        "后退",
+        "手动停靠",
+        "下车"
+      ],
+      "text": "0.00 m/s · 后退"
+    },
+    {
+      "name": "alighted",
+      "p": [
+        -90.0199966430664,
+        -25.57390151977539,
+        -198.24000549316406
+      ],
+      "busy": false,
+      "steps": 1182,
+      "controllers": 166,
+      "phase": "walk",
+      "station": "m02.tide-ledge.b",
+      "revision": 2,
+      "board": true,
+      "capsule": true,
+      "s": 1.8,
+      "speed": 0,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "brake": "brake",
+      "sw": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "buttons": [
+        "上车"
+      ],
+      "text": "潮汐廊站 · 矿车已停稳"
+    }
+  ]
+}

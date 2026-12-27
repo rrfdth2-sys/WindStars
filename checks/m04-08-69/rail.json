@@ -1,0 +1,447 @@
+{
+  "status": "PARTIAL",
+  "last": "braked",
+  "next": "north-stop",
+  "short": {
+    "id": "m02.ridge-tide.loaded",
+    "home": 1.8000000000000007,
+    "signal": 2.55,
+    "reverseSignal": 14.25,
+    "deck": 36.083307585810985,
+    "rise": 58.43519482333088,
+    "closedPort": "m02.ridge-link.run.end",
+    "noPublicRouting": true,
+    "oldTideWestInService": false
+  },
+  "stats": {
+    "reads": 5626,
+    "minimum": 0,
+    "maximum": 1.15,
+    "brakeHold": 3248,
+    "up": 3019,
+    "down": 0,
+    "pinMotion": 0,
+    "openMotion": 0,
+    "missingRider": 0,
+    "minY": 0.00009027777777777777,
+    "maxY": 58.43519482333088,
+    "pausedS": 3019,
+    "maxStep": 0.10376503931914113,
+    "observedBlockers": [],
+    "offPlatformBrake": 1
+  },
+  "rawSHA256": "6ab103b3cada2b3ed4f33a6263959321ffa426f6dd9b03434420501c3ee1dda0",
+  "events": [
+    {
+      "event": "platform-m02.tide-ledge.b",
+      "tick": 19,
+      "sM": 1.8,
+      "speed": 0,
+      "at": "m02.tide-ledge.b",
+      "phase": "walk",
+      "revision": 0,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "player": [
+        -90.09084,
+        -25.57386,
+        -198.2402
+      ],
+      "health": 100,
+      "capsule": true,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 28,
+        "headRays": 0,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "event": "board-m02.tide-ledge.b",
+      "tick": 52,
+      "sM": 1.8,
+      "speed": 0,
+      "at": "m02.tide-ledge.b",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-90.02000,-25.93600,-196.22000",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 0,
+      "side": "low",
+      "player": [
+        -89.84,
+        -24.937,
+        -196.22
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake"
+    },
+    {
+      "event": "signal",
+      "tick": 210,
+      "sM": 2.55,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 0,
+      "side": "low",
+      "player": [
+        -90.59,
+        -24.937,
+        -196.22
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "brake": "power"
+    },
+    {
+      "event": "lock-west",
+      "tick": 275,
+      "sM": 2.55,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-90.77000,-25.93600,-196.22000",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 0,
+      "side": "low",
+      "player": [
+        -90.59,
+        -24.937,
+        -196.22
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake",
+      "sw": {
+        "selected": "west",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "west",
+          "seated": "west",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      }
+    },
+    {
+      "event": "lower-deck",
+      "tick": 2148,
+      "sM": 36.08331,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-95.87170,-25.93600,-169.01620",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 0,
+      "side": "low",
+      "player": [
+        -95.90295,
+        -24.937,
+        -169.19347
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "brake": "power"
+    },
+    {
+      "event": "ready-high",
+      "tick": 2161,
+      "sM": 36.08331,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-95.87170,-25.93600,-169.01620",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 0,
+      "side": "low",
+      "player": [
+        -95.90295,
+        -24.937,
+        -169.19347
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-2",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake",
+      "deck": {
+        "y": 0,
+        "rider": true,
+        "phase": "dock",
+        "brake": "brake",
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "align": [
+          true,
+          false
+        ],
+        "permit": true,
+        "deckFit": true,
+        "ready": true,
+        "movingWithPin": 0,
+        "movingSteps": 0,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "event": "motion-high",
+      "tick": 2210,
+      "sM": 36.08331,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-95.87170,-25.93591,-169.01620",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 1,
+      "side": "low",
+      "player": [
+        -95.90295,
+        -24.93691,
+        -169.19347
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L-1",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake",
+      "deck": {
+        "y": 0.00009027777777777777,
+        "rider": true,
+        "phase": "transfer",
+        "brake": "brake",
+        "gate": [
+          false,
+          false
+        ],
+        "pins": [
+          false,
+          false
+        ],
+        "align": [
+          true,
+          false
+        ],
+        "permit": false,
+        "deckFit": true,
+        "ready": false,
+        "movingWithPin": 0,
+        "movingSteps": 1,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "event": "dock-high",
+      "tick": 5291,
+      "sM": 36.08331,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-95.87170,32.49920,-169.01620",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 3019,
+      "side": "high",
+      "player": [
+        -95.90295,
+        33.4982,
+        -169.19347
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L0",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake",
+      "deck": {
+        "y": 58.43519482333088,
+        "rider": true,
+        "phase": "dock",
+        "brake": "brake",
+        "gate": [
+          false,
+          true
+        ],
+        "pins": [
+          false,
+          true
+        ],
+        "align": [
+          false,
+          true
+        ],
+        "permit": true,
+        "deckFit": true,
+        "ready": true,
+        "movingWithPin": 0,
+        "movingSteps": 3019,
+        "ports": [
+          true,
+          true
+        ]
+      },
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 32648,
+        "headRays": 13910,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "event": "clear-high",
+      "tick": 5644,
+      "sM": 42.09194,
+      "speed": 1.14545,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-94.82831,32.49919,-163.09886",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 3019,
+      "side": "high",
+      "player": [
+        -94.85957,
+        33.49819,
+        -163.27612
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L0",
+      "active": 106,
+      "fallback": "",
+      "brake": "power"
+    },
+    {
+      "event": "braked",
+      "tick": 5677,
+      "sM": 42.43836,
+      "speed": 0,
+      "at": "",
+      "phase": "ride",
+      "revision": 1,
+      "car": "-94.76815,32.49919,-162.75769",
+      "vehicle": "m02.ridge-tide.loaded",
+      "pinMotion": 0,
+      "transferSteps": 3019,
+      "side": "high",
+      "player": [
+        -94.79941,
+        33.49819,
+        -162.93496
+      ],
+      "health": 100,
+      "capsule": false,
+      "standing": true,
+      "observer": "idle",
+      "layer": "L0",
+      "active": 106,
+      "fallback": "",
+      "brake": "brake",
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 36940,
+        "headRays": 15866,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    }
+  ]
+}
