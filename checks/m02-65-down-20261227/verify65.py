@@ -254,7 +254,37 @@ if back:
     assert m['postSteps']==len(rows)-boarded[0]-6
     near(measured(back),high-rows[-1]['t']['train'][0])
     assert all(at(n)['mounted']for n,_ in back)
+# Join actual dispatches to the input edges consumed by the next physics step.
+# An aligned cut can omit an edge on its final boundary until the following step.
+if back:
+    observed=[]
+    for k in m['operations']:
+        if k['n']>=len(rows):continue
+        if 'click'in k:
+            assert k['hidden'] is False and k['disabled'] is False and k['text']
+            observed.append([k['n'],['rail',k['click']]])
+            if k['click']=='lift':
+                q=at(k['n']);l=q['l']
+                assert q['mounted'] and q['train'][:2]==[deck,0] and q['call']['arm']=='brake'
+                assert l['ready'] and l['rider'] and l['deckFit'] and l['side']=='high'
+                assert l['gate']==l['pins']==l['align']==highLock
+        else:
+            assert k['key']=='KeyS' and type(k['down'])is bool
+            observed.append([k['n'],['keyboard',k['key'],k['down']]])
+    assert observed==inputs[2:]
+    assert [[n,k]for n,k,_ in m['tally']['clicks']if n<len(rows)]==[[n,a[1]]for n,a in inputs if a[0]=='rail']
+    for pause in m.get('pauses',[]):
+        q=rows[pause['n']-1]
+        assert q['post']['segment']==pause['segment'] and q['post']['held']==pause['held']
+        ends=[e for e in events if e['n']==pause['n'] and e.get('label')=='window-end']
+        assert ends and ends[-1]['body']==shell(q) and ends[-1]['p']==q['t']['p']
+        if not pause.get('resumed'):assert pause['n']==len(rows)
+        else:
+            resumed=next(e for e in events if e['n']==pause['n']and e.get('label')=='window-resume')
+            for key in ['train','body','p','phase','seated','enabled','held','keys']:
+                assert resumed[key]==ends[-1][key]
 if down:
+    assert len([1 for n,a in inputs if a==['rail','lift'] and n<down[0][0]])==1
     assert 'highPort'in gateReport and gateReport['highPort']['proof']>0
     assert milestones['loadedCustody']<milestones['loadedClamped']<milestones['loadedClosed']<milestones['loadedClear']<down[0][0]
     assert all(at(n)['mounted']for n,_ in down)

@@ -1,13 +1,13 @@
 {
   "result": "VERIFIED_PREFIX_HOLD",
   "session": "2026-12-27T09:35:14.132Z",
-  "ticks": 10800,
-  "solves": 10800,
+  "ticks": 15840,
+  "solves": 15840,
   "complete": false,
   "emptyRailM": 129.3003458008442,
   "emptyRiseM": 58.435194823327514,
-  "loadedRailM": 7.341696514692828,
-  "loadedDropM": 0.0,
+  "loadedRailM": 95.01703821503324,
+  "loadedDropM": 5.352291666666668,
   "railSegments": {
     "empty": [
       [
@@ -26,7 +26,7 @@
     "loaded": [
       [
         10384,
-        10800
+        15467
       ]
     ]
   },
@@ -35,7 +35,11 @@
     5181,
     3019
   ],
-  "descent": null,
+  "descent": [
+    15518,
+    15840,
+    323
+  ],
   "occupancy": [
     [
       344,
@@ -59,12 +63,12 @@
     "rider": 10364,
     "reverse": 10378,
     "reverseMotion": 10384,
-    "onHighDeck": null,
-    "requestReady": null,
-    "loadedCustody": null,
-    "loadedClamped": null,
-    "loadedClosed": null,
-    "loadedClear": null,
+    "onHighDeck": 15467,
+    "requestReady": 15469,
+    "loadedCustody": 15470,
+    "loadedClamped": 15485,
+    "loadedClosed": 15499,
+    "loadedClear": 15516,
     "lowPin": null,
     "lowOpen": null,
     "lowPermit": null,
@@ -97,6 +101,27 @@
       "proof": 273,
       "query": 63234,
       "indexes": 31590
+    },
+    "highPort": {
+      "n": 15242,
+      "s": 38.856306865066465,
+      "previous": 38.875397753955355,
+      "v": -1.1454533333333332,
+      "position": [
+        -95.39016723632812,
+        33.12919616699219,
+        -166.2853240966797
+      ],
+      "rider": [
+        -95.4214268723673,
+        33.4981960144043,
+        -166.4625966787945
+      ],
+      "layer": "L0",
+      "side": "high",
+      "proof": 463,
+      "query": 104967,
+      "indexes": 45529
     }
   },
   "controls": [
@@ -121,22 +146,37 @@
         "KeyS",
         true
       ]
+    ],
+    [
+      15467,
+      [
+        "keyboard",
+        "KeyS",
+        false
+      ]
+    ],
+    [
+      15469,
+      [
+        "rail",
+        "lift"
+      ]
     ]
   ],
   "maxBodyStepM": 0.020000457763671875,
   "maxHighDriftM": 0.08721490105868607,
-  "maxSeatErrorM": 8.41237781696343e-06,
-  "maxDeckErrorM": 1.1910734158959713e-06,
+  "maxSeatErrorM": 8.562629809365037e-06,
+  "maxDeckErrorM": 1.8742477436717309e-06,
   "maxRailMps": 1.15,
   "maxLiftMps": 1.2,
-  "postDrawSteps": 431,
+  "postDrawSteps": 5471,
   "fullIndexes": [
     1,
     51,
     30713,
-    32175
+    47273
   ],
-  "query": 64989,
+  "query": 106079,
   "body": 803158892473,
   "legacy": 8,
   "active": 106,
@@ -155,57 +195,57 @@
     ]
   ],
   "end": {
-    "n": 10800,
-    "s": 123.7586492861514,
-    "v": -1.138707718936668,
+    "n": 15840,
+    "s": 36.083307585810985,
+    "v": 0,
     "position": [
-      -91.40383911132812,
-      29.462493896484375,
-      -187.3002166748047
+      -95.87169647216797,
+      27.77690315246582,
+      -169.01620483398438
     ],
     "actor": [
-      -91.32185876330202,
-      29.853074803606486,
-      -187.20383912362206
+      -95.90295314388173,
+      28.14590299987793,
+      -169.19346786810257
     ],
     "model": [
-      -91.34664,
-      28.83871,
-      -187.23297
+      -95.8717,
+      27.1469,
+      -169.0162
     ],
     "state": "ride",
     "gear": -1,
-    "arm": "power",
-    "reason": "RUN",
+    "arm": "brake",
+    "reason": "BERTH",
     "station": "",
     "target": null,
     "block": null,
     "hit": null,
     "lift": {
       "id": "m02.ridge-tide.loaded",
-      "phase": "dock",
+      "phase": "transfer",
       "side": "high",
-      "owner": null,
-      "y": 58.43519482333088,
-      "v": 0,
-      "dy": 0,
-      "brake": "power",
-      "custody": "rail",
+      "owner": "m02.ridge-tide.loaded",
+      "y": 53.08290315666355,
+      "v": -1.2,
+      "dy": -0.02,
+      "brake": "brake",
+      "custody": "deck",
       "ready": false,
-      "permit": true,
+      "permit": false,
       "align": [
         false,
-        true
+        false
       ],
       "gate": [
         false,
-        true
+        false
       ],
       "pins": [
         false,
-        true
+        false
       ],
-      "movingSteps": 3019,
+      "movingSteps": 3342,
       "movingWithPin": 0,
       "seam": 36.083307585810985,
       "ports": [
@@ -216,32 +256,32 @@
         33.30830758581099,
         38.858307585810984
       ],
-      "deckFit": false,
+      "deckFit": true,
       "rider": true,
-      "station": 123.77762774813367,
-      "delta": 3.6631409391246983
+      "station": 36.083307585810985,
+      "delta": -0.020000457763671875
     },
     "mechanics": {
-      "deckM": 58.4351960144043,
+      "deckM": 53.08290299987793,
       "bars": [
         -1.3732910164598877e-07,
         -5.187988282306932e-07,
         -9.002685548153977e-07,
-        2.549998291903493,
-        2.5499998177823993,
-        2.5500013436613056
+        -9.451570537333254e-07,
+        5.807218524944702e-07,
+        -1.7080965069027343e-06
       ],
       "bolt": [
         -1.1922816796072766e-06,
-        0.19999711005995757
+        -1.6956079422758563e-06
       ],
       "chock": [
-        -0.06000228881836023,
-        -0.06000228881836023,
-        -0.06000228881836023,
-        -0.06000228881836023
+        0.310000457763671,
+        0.310000457763671,
+        0.310000457763671,
+        0.310000457763671
       ],
-      "error": 6.905882808770757e-06,
+      "error": 6.824716932030644e-06,
       "solid": true
     },
     "points": {
@@ -258,7 +298,7 @@
       },
       "denied": 0
     },
-    "held": true,
+    "held": false,
     "seat": true,
     "capsule": false,
     "ground": true,
@@ -269,8 +309,8 @@
         true,
         true
       ],
-      "portRays": 173252,
-      "headRays": 58810,
+      "portRays": 216440,
+      "headRays": 93888,
       "maxEndGap": 0.01450562165463935,
       "fixed": {
         "samples": 7728,
@@ -281,7 +321,7 @@
         "maxBedM": 0.00016172051429749063
       }
     },
-    "trigger": "reverse-to-high-deck"
+    "trigger": "down"
   },
   "pauses": [],
   "mutations": [
@@ -309,9 +349,15 @@
     "loaded-body",
     "loaded-fixture",
     "loaded-key",
-    "loaded-direction"
+    "loaded-direction",
+    "down-pin",
+    "down-door",
+    "down-chock",
+    "down-brake",
+    "down-deck",
+    "down-authority"
   ],
-  "hash": "42664fa2e226ac34e4418625d08fde1762abc8f34c264de0908430bc04130995",
+  "hash": "4835b5de958244ebeadceb0667172ab50f9847df2148e132cb3c49532bc9c8d6",
   "phaseCounters": [
     {
       "name": "station-start",
@@ -426,12 +472,36 @@
       "first": 10370,
       "priorIndexes": 30782,
       "priorQueries": 61311,
-      "last": 10800,
-      "indexes": 32175,
-      "shapeQueries": 64989,
-      "builds": 1393,
-      "steps": 431,
-      "shapes": 3678
+      "last": 15467,
+      "indexes": 46204,
+      "shapeQueries": 106079,
+      "builds": 15422,
+      "steps": 5098,
+      "shapes": 44768
+    },
+    {
+      "name": "high-ready",
+      "first": 15468,
+      "priorIndexes": 46204,
+      "priorQueries": 106079,
+      "last": 15469,
+      "indexes": 46209,
+      "shapeQueries": 106079,
+      "builds": 5,
+      "steps": 2,
+      "shapes": 0
+    },
+    {
+      "name": "down",
+      "first": 15470,
+      "priorIndexes": 46209,
+      "priorQueries": 106079,
+      "last": 15840,
+      "indexes": 47273,
+      "shapeQueries": 106079,
+      "builds": 1064,
+      "steps": 371,
+      "shapes": 0
     }
   ]
 }
