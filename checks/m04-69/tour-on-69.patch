@@ -1,0 +1,813 @@
+diff --git a/src/preview/m04-d/ridge-dye.generated.json b/src/preview/m04-d/ridge-dye.generated.json
+index 6949b048babf16b7be3c70ed5e1a8420cf61dd64..8298c02fd5f718d79237d7a349b132960812e596 100644
+--- a/src/preview/m04-d/ridge-dye.generated.json
++++ b/src/preview/m04-d/ridge-dye.generated.json
+@@ -55,7 +55,7 @@
+     {
+       "key": "return",
+       "name": "青穗回径",
+-      "hint": "沿青色绣纹回到站台，登上来时的车。",
++      "hint": "沿青穗回站。走中线避开站牌，再登上来时的车。",
+       "at": [
+         -128.45,
+         29.8780546,
+diff --git a/src/preview/m04-d/ridge-tour.ts b/src/preview/m04-d/ridge-tour.ts
+index 41822d760d6671b921e9f5e28412c8e70e517c8c..9fb942127ead9dd24ea6ac5da64e778fb54f1224 100644
+--- a/src/preview/m04-d/ridge-tour.ts
++++ b/src/preview/m04-d/ridge-tour.ts
+@@ -8,18 +8,19 @@ import type { XYZ } from "./plan"
+ type View=Readonly<DOMStringMap>
+ type Leg="idle"|"stopped"|"leaving"|"walking"|"back"|"boarding"|"returned"
+ const station=new T.Vector3(...raw.platform as XYZ)
++const seam=new T.Vector3(...raw.nose as XYZ)
+ const dry=new T.Vector3(...raw.landing as XYZ)
+ const marks=raw.stops.map(s=>new T.Vector3(...s.at as XYZ))
+ const expectedOwner=raw.train
+ export function ridgeVisit(d:View,layer:(p:T.Vector3)=>string,toast:(msg:string)=>void){
+   let phase:Leg="idle",revision=0,at=0,index=0,car="",rawTrains="",parked=false
+-  let distance=0
+-  const prior=new T.Vector3()
++  let distance=0,missed=0
++  const prior=new T.Vector3(),vehicle=new T.Vector3()
+   const checkpoints=[dry,...marks,dry,station]
+   function cancel(){
+     phase="idle"
+-    revision=index=distance=0
+-    rawTrains=""
++    revision=index=distance=missed=at=0
++    car=rawTrains=""
+     parked=false
+   }
+   function sameOwner(){
+@@ -29,34 +30,44 @@ export function ridgeVisit(d:View,layer:(p:T.Vector3)=>string,toast:(msg:string)
+       const trains:unknown=JSON.parse(rawTrains)
+       if(!Array.isArray(trains))return false
+       const owners=trains.filter(q=>Array.isArray(q)&&q[0]===expectedOwner)
+-      parked=owners.length===1&&Math.abs(owners[0][1]-at)<.0001&&owners[0][2]===0
++      parked=owners.length===1&&Number.isFinite(owners[0][1])&&Math.abs(owners[0][1]-at)<.0001&&owners[0][2]===0
+     }
+     return parked
+   }
+   function witness(p:T.Vector3,onFoot:boolean){
+-    if(Math.abs(p.x-station.x)>24||Math.abs(p.z-station.z)>30){
++    if(!Number.isFinite(p.x+p.y+p.z)||Math.abs(p.x-station.x)>24||Math.abs(p.z-station.z)>30){
+       if(phase!=="idle")cancel()
+       return
+     }
+-    const here=d.m02DualActive===expectedOwner&&d.m02Station===raw.station&&Number(d.m02Speed)===0
++    const selected=d.m02DualActive===expectedOwner
++    const here=selected&&d.m02Station===raw.station&&!!d.m02Speed?.trim()&&Number(d.m02Speed)===0
++    const railS=d.m02RailS?.trim()?Number(d.m02RailS):NaN
+     const serial=Number(d.m02RideRevision)
+     const ride=d.m02RidePhase
+-    if(phase==="returned"){
+-      if(!here||ride!=="ride")cancel()
+-      return
+-    }
+     if(phase==="idle"){
+       if(!here||ride!=="ride"||!d.m02Cart||!d.m02TideShaft||!Number.isSafeInteger(serial)||serial<1)return
++      if(onFoot||d.m02AvatarCollider!=="false"||!Number.isFinite(railS))return
++      const xyz=d.m02Cart.split(",")
++      if(xyz.length!==3||!xyz.every(n=>n.trim()&&Number.isFinite(Number(n))))return
++      vehicle.fromArray(xyz.map(Number))
++      if(vehicle.distanceToSquared(p)>2.25||vehicle.distanceToSquared(station)>9)return
+       const service=JSON.parse(d.m02TideShaft)
+       if(service.id!==raw.vehicle)return
+       const stop=service.stop.find((s:[string,number])=>s[0]===raw.station)
+-      if(!stop||Math.abs(stop[1]-Number(d.m02RailS))>.0001)return
++      if(!stop||!Number.isFinite(stop[1])||Math.abs(stop[1]-railS)>.0001)return
+       at=stop[1];car=d.m02Cart;revision=serial
+       if(!sameOwner())return cancel()
+       phase="stopped"
+       return
+     }
+-    if(!sameOwner())return cancel()
++    // The real UI shows a different service's data with an empty active ID
++    // outside boarding range. Use the parked owner row throughout that gap.
++    if(!sameOwner()||d.m02DualActive&&!selected)return cancel()
++    if(selected&&(!here||d.m02Cart!==car||!Number.isFinite(railS)||Math.abs(railS-at)>.0001))return cancel()
++    if(phase==="returned"){
++      if(!here||ride!=="ride"||serial!==revision+2)cancel()
++      return
++    }
+     if(phase==="stopped"){
+       if(here&&ride==="exit"&&serial===revision+1)phase="leaving"
+       else if(!here||ride!=="ride"||serial!==revision)cancel()
+@@ -65,25 +76,38 @@ export function ridgeVisit(d:View,layer:(p:T.Vector3)=>string,toast:(msg:string)
+     if(phase==="leaving"){
+       if(!here||serial!==revision+1)return cancel()
+       if(ride==="exit")return
+-      if(ride!=="walk"||!onFoot||d.m02CanBoard!=="true")return
++      if(ride!=="walk")return cancel()
++      if(!onFoot||d.m02CanBoard!=="true")return
++      if(d.m02AvatarCollider!=="true"||d.m02Feet!=="true")return cancel()
+       if(!d.m02ShaftDismount||p.distanceTo(station)>.95||layer(p)!=="L0")return cancel()
+       const foot=JSON.parse(d.m02ShaftDismount)
+-      if(foot.id!==raw.station||!foot.capsuleEnabled||!Array.isArray(foot.xyz)||
++      if(foot.id!==raw.station||foot.capsuleEnabled!==true||!Array.isArray(foot.xyz)||
++        foot.xyz.length!==3||!foot.xyz.every(Number.isFinite)||
+         new T.Vector3().fromArray(foot.xyz).distanceTo(station)>.12)return cancel()
+       prior.copy(p);phase="walking"
+-      toast("岩台北站 · 沿站台尽头的缓坡走，松下在晒染布。")
++      toast("岩台北站 · 沿站台中央走过坡口，再停下看松林里的染布。")
+       return
+     }
+     if(phase==="walking"||phase==="back"){
+-      if(phase==="back"&&here&&ride==="board"&&serial===revision+2&&d.m02Cart===car){
+-        phase="boarding"
+-        return
+-      }
+       const delta=prior.distanceTo(p)
+       if(!Number.isFinite(delta)||delta>.33||layer(p)!=="L0")return cancel()
+       prior.copy(p)
+-      if(!onFoot)return
+-      distance+=delta
++      if(phase==="back"&&here&&ride==="board"&&serial===revision+2){
++        if(onFoot||d.m02AvatarCollider!=="false"||p.distanceTo(station)>1.55)return cancel()
++        phase="boarding"
++        return
++      }
++      if(selected&&(ride!=="walk"||serial!==revision+1))return cancel()
++      if(!onFoot){
++        // Neither a transient contact loss nor the wait for an updated HUD
++        // can satisfy a waypoint or add distance. Never override physics.
++        missed++
++        if(phase==="back"&&here&&p.distanceTo(station)<1.55&&missed<=10)return
++        if(p.distanceTo(seam)<.85&&missed<=3)return
++        return cancel()
++      }
++      if(missed===0)distance+=delta
++      missed=0
+       if(phase==="back"||p.distanceTo(checkpoints[index])>(index===checkpoints.length-1?1.18:1.3))return
+       if(index>0&&index<=marks.length)toast(raw.stops[index-1].hint)
+       index++
+@@ -96,6 +120,7 @@ export function ridgeVisit(d:View,layer:(p:T.Vector3)=>string,toast:(msg:string)
+     if(phase==="boarding"){
+       if(!here||serial!==revision+2||d.m02Cart!==car)return cancel()
+       if(ride==="ride"){
++        if(onFoot||d.m02AvatarCollider!=="false"||vehicle.distanceToSquared(p)>2.25)return cancel()
+         phase="returned"
+         toast("岩台晒染坡 · 已回到来时的车。")
+       }else if(ride!=="board")cancel()
+diff --git a/src/preview/m04-d/session.ts b/src/preview/m04-d/session.ts
+index f65d262bc46e867be76140f0902ed75775c9a318..180268f24656e7652e1fd54f5b33c922f833dcbf 100644
+--- a/src/preview/m04-d/session.ts
++++ b/src/preview/m04-d/session.ts
+@@ -43,6 +43,7 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
+   const wings=route.wings.map(w=>new T.Vector3(...w.center))
+   const previous=new T.Vector3(),sight=new T.Vector3(...route.sight)
+   const direction=new T.Vector3(),one=new T.Vector3(),two=new T.Vector3()
++  const holdAt=new T.Vector3(),clip=new T.Vector3()
+   let valid=false,continuity=0,active=-1,entered=false,hold=0,stationary=false
+   let last:Location|undefined
+   function step(p:T.Vector3,groundedWalk:boolean){
+@@ -50,7 +51,10 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
+     const good=groundedWalk&&[p.x,p.y,p.z].every(Number.isFinite)
+     const continuous=valid&&good&&delta<=.33
+     continuity=continuous?Math.min(2,continuity+delta):0
+-    stationary=continuous&&delta<.032
++    // The original physics tick is 1/60 s. Allow contact noise but reject
++    // slow analog walking, including motion between two rendered frames.
++    stationary=continuous&&delta<=.006
++    if(!stationary||hold>0&&p.distanceToSquared(holdAt)>.055**2)hold=0
+     previous.copy(p)
+     valid=good
+     if(!good||!continuous){entered=false;hold=0;last=undefined}
+@@ -72,7 +76,10 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
+       if(ack.value.changed)commit(ack.value.state)
+       if(ack.value.changed||active===stops.length-1&&!done()){
+         const missing=stops.find(s=>s!==pine&&!state.discovered.includes(s.id))
+-        toast(active===stops.length-1&&missing?"石印还缺一道纹路。回望来路，找找「"+missing.name+"」。":route.stops[active].hint)
++        const atPine=active===stops.length-1
++        const hint=route.stops[active].hint
++        toast(atPine&&missing?"石印还缺一道纹路。回望来路，找找「"+missing.name+"」。":
++          atPine&&puzzle?hint+" 铜翼越亮，燕影越近。":hint)
+       }
+     }
+     if(active===stops.length-1&&entered){
+@@ -80,14 +87,19 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
+       last=world.layer(p)===pine.at.layer&&region===pine.at.region?
+         {region,layer:pine.at.layer,xyz:p.toArray()}:undefined
+     }else last=undefined
++    if(!last)hold=0
+   }
+   function sightline(eye:T.Vector3,dir:T.Vector3,target:T.Vector3){
+     const len=target.distanceTo(eye)
+     return len>1&&clear(eye,dir,len)>=len-.025
+   }
++  function inFrame(point:T.Vector3,camera:T.Camera){
++    clip.copy(point).project(camera)
++    return Math.abs(clip.x)<=.98&&Math.abs(clip.y)<=.98&&Math.abs(clip.z)<=1
++  }
+   function expose(camera:T.Camera,dt:number,playing:boolean){
+     if(!puzzle||done()||!playing||!stationary||!last||state.discovered.length!==stops.length||
+-      camera.position.distanceToSquared(sight)>2.25||!Number.isFinite(dt)||dt<=0){
++      camera.position.distanceToSquared(sight)>10.24||!Number.isFinite(dt)||dt<=0){
+       hold=0
+       return done()?1:0
+     }
+@@ -95,22 +107,30 @@ export function trailSession(route:Trail,world:Reader,toast:(msg:string)=>void,
+     camera.getWorldDirection(direction)
+     one.copy(wings[0]).sub(eye).normalize()
+     two.copy(wings[1]).sub(eye).normalize()
+-    // Intersection in perspective, ahead of the player. Actual geometry must
+-    // be visible, and the hero has to remain still on the inlay.
+-    if(!(one.dot(two)>.99961&&direction.dot(one)>.94&&
++    const alignment=one.dot(two),aim=direction.dot(one)
++    // A wide cone alone includes targets beyond a narrow phone viewport.
++    // The existing enamel uniform is the only feedback for a near miss.
++    if(!(alignment>.9955&&aim>.94&&inFrame(wings[0],camera)&&inFrame(wings[1],camera)&&
+       sightline(eye,one,wings[0])&&sightline(eye,two,wings[1]))){
+       hold=0
+       return 0
+     }
++    const gap=eye.distanceToSquared(sight)
++    if(alignment<=.99961||gap>2.25){
++      hold=0
++      return .4*T.MathUtils.smoothstep(alignment,.9955,.99961)*
++        (1-T.MathUtils.smoothstep(gap,2.25,10.24))
++    }
++    if(hold===0)holdAt.copy(previous)
+     hold+=Math.min(.08,dt)
+     if(hold>=.46){
+       const ack=recordSite(catalog,state,star.id,"collect",last)
+       if(ack.ok&&ack.value.changed){
+         commit(ack.value.state)
+-        toast("两翼合拢，归燕衔星。获得「"+route.reward+"」 · 本次试游")
++        toast("两翼合拢，获得「"+route.reward+"」 · 本次试游。沿青羽回到旧石桥。")
+       }
+     }
+-    return Math.min(1,hold/.46)
++    return .4+.6*Math.min(1,hold/.46)
+   }
+   return {step,expose,key,catalog,snapshot:()=>structuredClone(state)}
+ }
+diff --git a/src/preview/m04-tour/guide.ts b/src/preview/m04-tour/guide.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..89bb68f2b504af536e4b1f56a624d176e7b2f4fd
+--- /dev/null
++++ b/src/preview/m04-tour/guide.ts
+@@ -0,0 +1,263 @@
++// Optional player directions only. No setters for physics, rail, inventory, saves or camera.
++import {Vector3,type Camera} from "three"
++import {walks,watch,bridge,swallow,mineStops,type Walk,type XZ,type Viewpoint} from "./paths"
++
++type P=Readonly<{x:number;y:number;z:number}>
++type Layer=(p:P)=>string
++type Leg=Walk|"up"|"down"
++type D=Readonly<{ridge:()=>string;star:()=>boolean}>
++const tide="m02.tide-ledge.b",ridge="m02.silver-ridge.b",train="m02.ridge-tide"
++const lane:Record<Leg,string>={
++  meadow:"风梳双岩 · 霞荫花湾",mines:"折光大矿厅 · 巡矿环线",pass:"归燕隘 · 寻羽",
++  up:"载车井 · 去晒染坡",dye:"岩台晒染坡",down:"载车井 · 回潮汐廊",return:"矿道 · 返回风语草原"
++}
++const south=bridge.length-1,north=south+swallow.length-1
++const gap=(p:P,t:XZ)=>Math.hypot(p.x-t[0],p.z-t[1])
++const relative=(p:P,t:XZ,yaw:number)=>Math.atan2(t[0]-p.x,p.z-t[1])-yaw
++const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(4*a/Math.PI)&7]
++const near=(p:P,t:XZ,y:number)=>gap(p,t)<=3.5&&Math.abs(p.y-y)<=1.4
++const ground=walks.mines[0],dock=walks.mines[walks.mines.length-1]
++const positive=(k:string|undefined)=>k!==undefined&&Number.isFinite(+k)
++const road=(k:Leg):k is Walk=>k!=="up"&&k!=="down"
++
++// Standard buttons stay authoritative. Only consult the published display when showing a rail hint.
++function railTip(view:Readonly<DOMStringMap>,up:boolean){
++  if(view.m02DualActive!==train)return "请确认载车井原车"
++  if(view.m02RidePhase!=="ride")return view.m02CanBoard==="true"?"上车 · "+(up?"前往银岭":"原车返回"):"等车停稳再操作"
++  if(!positive(view.m02Speed)||!positive(view.m02RailS))return ""
++  const s=Number(view.m02RailS),moving=Number(view.m02Speed)!==0
++  if(view.m02Station===(up?ridge:tide)&&!moving)return "已到站 · 下车"
++  try{
++    const site=JSON.parse(view.m02TideShaft||"null"),lift=JSON.parse(view.m02LiftRide||"null")
++    if(!lift||!site||lift.id!==site.id||lift.phase==="fault"||view.m02Blocker)return ""
++    if(Math.abs(s-site.signal)<.035&&!moving){
++      const points=JSON.parse(view.m02TideSwitch||"null"),turn=up?"west":"main"
++      if(!points||points.real.moving)return "等道岔锁定"
++      if(points.selected!==turn)return up?"选择「载车井·银岭」":"选择「潮汐廊原线」"
++      if(!points.real.proved||points.real.locked!==turn||up&&!points.authorized)return "等道岔锁定"
++      return up?"前进至升降机":"后退至潮汐廊"
++    }
++    if(Math.abs(s-site.deck)<.05){
++      if(lift.phase!=="dock"||!lift.permit)return "载车井 · 等待对位"
++      if(lift.side===(up?"low":"high"))return lift.ready?"启动升降机":"等待制动"
++    }
++    if(up&&s>site.highPort+3.2&&view.m02Target!==ridge)
++      return moving?"松开前进 · 按 F 制动":"手动停靠 · 选岩台北站"
++    return up?"按住前进":"按住后退"
++  }catch{return ""}
++}
++
++function radius(k:Walk,i:number){
++  if(k==="dye"||k==="pass"&&i>=south&&i<=north)return .66
++  if(k==="pass"){
++    const n=i<south?i:walks.pass.length-1-i
++    if(n>=20&&n<=22)return .36
++  }
++  return 1.04
++}
++
++function segmentNote(k:Walk,i:number){
++  if(k==="meadow")return i<=6?"沿草坡往双岩":i<=16?"绕到花湾":"循林缘回草原"
++  if(k==="mines"){
++    if(i<=2)return "从草坡南侧绕行"
++    if(i<=6)return "沿大石西侧下坡"
++    if(i<mineStops.gate-2)return "西行 · 寻洞口"
++    if(i<mineStops.atrium)return "沿干坡下矿厅"
++    return i<=mineStops.copper?"沿北壁往东":"干道 · 潮汐廊"
++  }
++  if(k==="return"){
++    const m=walks.return.length-1-i
++    return m>mineStops.copper?"原路上坡":m>mineStops.atrium?"沿矿道向西":
++      m>=mineStops.gate-1?"沿干坡回洞口":m>=3?"循林缘回草原":"沿南坡回起点"
++  }
++  if(k==="dye")return i<4||i>16?"走中线 · 避开站牌":i<9?"松下的染布":"青穗指向站台"
++  if(i<south||i>north){
++    const n=i<south?i:walks.pass.length-1-i
++    if(n>=19&&n<=23)return "旧屋东侧 · 缓行穿过高架"
++    return n>=24?"桥西侧 · 直行勿停":i<south?"向东绕过林带":"返回风语草原"
++  }
++  return i<=south+4?"归燕隘入口":i<=south+9?"沿溪寻羽":i<=south+18?"向双岩上坡":"沿西坡下山"
++}
++
++export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:string)=>void){
++  let leg:Leg|undefined,i=0,held=0,standing=false
++  let x=NaN,y=NaN,z=NaN
++  const seen=new Set<string>()
++  let focus:Viewpoint|undefined,correction=""
++  const clip=new Vector3(),origin=new Vector3()
++  function pause(){
++    focus=undefined
++    held=0
++    correction=""
++  }
++  const begin=(next?:Leg,index=0)=>{
++    leg=next;i=index;pause();standing=false;x=NaN
++  }
++  const add=(name:string,note?:string)=>{
++    if(seen.has(name))return
++    seen.add(name)
++    if(note)toast(name+" · "+note)
++  }
++  // Called once after the main scene render. Fixed-step catch-up is never viewing time.
++  function observe(camera:Camera,dt:number,playing:boolean){
++    const v=focus
++    if(!v)return
++    if(!playing||!Number.isFinite(dt)||dt<=0){pause();return}
++    clip.set(v.look[0],v.y+1.46,v.look[1]).project(camera)
++    if(!(Math.abs(clip.x)<=.96&&Math.abs(clip.y)<=.96&&Math.abs(clip.z)<=1)){
++      held=0
++      correction=clip.y<-.96?"向下看":clip.y>.96?"向上看":"将景点移入画面"
++      return
++    }
++    correction=""
++    // At least seven distinct rendered frames and a third of a second at normal rates.
++    held+=Math.min(.05,dt)
++    if(held+1e-8<1/3)return
++    add(v.stamp,v.note)
++    pause()
++    if(leg&&road(leg)&&i+1<walks[leg].length)i++
++  }
++  function step(p:P,onFoot:boolean,yaw:number,busy:boolean){
++    if(!leg)return
++    const dist=Math.hypot(p.x-x,p.y-y,p.z-z)
++    x=p.x;y=p.y;z=p.z
++    if(dist>.5){
++      begin()
++      toast("已离开步道，可在地图重新接续")
++      return
++    }
++    if(busy){
++      pause();standing=false
++      if(view.m02DualActive!==train)return
++      if(leg==="mines"&&view.m02Station===tide)begin("up")
++      if(leg==="dye"&&view.m02Station===ridge){
++        if(d.ridge()==="returned"){add(lane.dye);begin("down")}
++        else if(view.m02RidePhase==="ride"&&d.ridge()==="idle")begin("down")
++      }
++      return
++    }
++    if(!road(leg)){
++      if(onFoot&&view.m02DualActive===train&&view.m02CanBoard==="true"){
++        if(leg==="up"&&view.m02Station===ridge&&near(p,walks.dye[0],29.0568)&&d.ridge()==="walking")begin("dye")
++        if(leg==="down"&&view.m02Station===tide&&near(p,dock,-25.574))begin("return")
++      }
++      return
++    }
++    const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
++    if(leg==="pass"&&i===south+18&&onFoot&&r<=1.25&&Math.abs(p.y-24.40867)<1.2&&
++       !seen.has("归燕隘")&&layer(p)==="L0"&&d.star())add("归燕隘")
++    const settled=standing&&onFoot&&dist<.006
++    standing=onFoot
++    if(v&&!seen.has(v.stamp)){
++      const ok=settled&&r<=1.22&&Math.abs(p.y-v.y)<1&&layer(p)===v.layer
++      if(!ok||!(Math.cos(relative(p,v.look,yaw))>.91)){pause();return}
++      if(focus!==v||Math.hypot(origin.x-x,origin.y-y,origin.z-z)>.045){
++        pause()
++        origin.set(x,y,z)
++        focus=v
++      }
++      return
++    }else if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")){
++      return
++    }else if(r>radius(leg,i))return
++    if(i+1<path.length){i++;return}
++    if(!onFoot)return
++    if(leg==="mines"){
++      if(view.m02Station===tide&&view.m02CanBoard==="true"&&near(p,dock,-25.574))begin("up")
++    }else if(leg!=="dye"&&layer(p)==="L0"&&near(p,ground,18.3)){
++      toast("回到风语草原 · 已访 "+seen.size+"/6")
++      begin()
++    }
++  }
++  function hint(p:P,yaw:number){
++    if(!leg)return ""
++    if(!road(leg))return railTip(view,leg==="up")
++    const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
++    if(leg==="dye"&&d.ridge()==="back")return "站台已到 · 乘原车返回"
++    if(v&&!seen.has(v.stamp)&&r<=1.22){
++      const angle=relative(p,v.look,yaw)
++      if(!standing)return "在地面站稳"
++      if(!(Math.cos(angle)>.91))return arrow(angle)+" 转身看向"+v.stamp
++      return (correction||(focus?"保持视角":"停步观察"))+" · "+v.stamp
++    }
++    if(leg==="pass"&&i===south+18&&!seen.has("归燕隘")&&r<.7)
++      return "立在羽印上 · 回望溪水，让双翼重合"
++    const prev=path[Math.max(0,i-1)]
++    if(r>Math.hypot(prev[0]-target[0],prev[1]-target[1])+5)return "已偏离步道 · 地图接续"
++    return arrow(relative(p,target,yaw))+" "+segmentNote(leg,i)+" · "+Math.ceil(r)+" m"
++  }
++
++  // The map only offers nearby entrances. No straight line to a goal through a wall.
++  function join(k:Leg,p:P):number|undefined{
++    const live=layer(p)
++    if(k==="up"||k==="down"){
++      if(view.m02DualActive!==train||view.m02CanBoard!=="true")return
++      if(k==="up"&&view.m02Station===tide&&live==="L-2"&&near(p,dock,-25.574))return 0
++      if(k==="down"&&view.m02Station===ridge&&live==="L0"&&near(p,walks.dye[0],29.0568))return 0
++      return
++    }
++    if(k==="dye"&&d.ridge()!=="walking")return
++    if(k==="return"&&live==="L0"&&near(p,ground,18.3))return
++    if(k==="mines"&&live==="L-2"&&near(p,dock,-25.574))return
++    const path=walks[k]
++    if(k!=="return"&&k!=="dye"&&live==="L0"&&near(p,ground,18.3))return 1
++    let best=3.3,index:number|undefined
++    for(let n=0;n<path.length-1;n++){
++      const r=gap(p,path[n])
++      if(r>=best)continue
++      let expected="L0"
++      if(k==="mines"||k==="return"){
++        const m=k==="mines"?n:path.length-1-n
++        expected=m>=mineStops.deep?"L-2":m>=mineStops.gate?"L-1":"L0"
++      }
++      if(live===expected){best=r;index=n}
++    }
++    return index
++  }
++
++  function menu(list:HTMLElement,p:P,close:()=>void){
++    const panel=document.createElement("details"),title=document.createElement("summary")
++    panel.dataset.m04Tour="m04-six-walks"
++    title.textContent="六境游记 · 已访 "+seen.size+"/6"+(leg?" · "+lane[leg]:"")
++    panel.append(title)
++    const note=(t:string)=>{
++      const line=document.createElement("small")
++      line.textContent=t;panel.append(line)
++    }
++    function choice(label:string,name:string,help:string,action:()=>void){
++      const b=document.createElement("button"),tag=document.createElement("span")
++      b.type="button";tag.className="way-code";tag.textContent=label
++      const text=document.createElement("span"),sub=document.createElement("small")
++      sub.textContent=help;text.append(name,sub);b.append(tag,text)
++      b.onclick=()=>{action();close()}
++      panel.append(b)
++    }
++    if(seen.size)note([...seen].join(" · "))
++    note("只列附近入口。按箭头步行，转身观察。游记不写入存档。")
++    if(leg){
++      choice("×","结束指引","保留本次试游见闻",()=>begin())
++      if(road(leg)&&leg==="pass"&&i===south+18)
++        choice("↩","沿西坡返回","暂不解开双翼之谜",()=>begin("pass",south+19))
++    }
++    const entries:[Leg,string,string][]=[
++      ["meadow","01","沿西侧林缘绕回草原"],
++      ["pass","02","桥西侧通行，寻齐四处羽印"],
++      ["mines","03","西洞看青晶脉，可折返或继续下到潮汐廊站"],
++      ["up","04","选载车井，上层手动停靠岩台北站"],
++      ["dye","05","沿中线过坡口，避开外侧站牌"],
++      ["down","06","乘原车后退，下井后选潮汐廊原线"],
++      ["return","↩","沿干道返回草原"]
++    ]
++    let count=0
++    for(const [k,badge,help] of entries){
++      const from=join(k,p)
++      if(from===undefined||k===leg)continue
++      choice(badge,lane[k],help,()=>{begin(k,from);toast("步行指引 · "+lane[k])})
++      count++
++    }
++    if(!count&&!leg)note("可在风语草原出生处、潮汐廊站或已勘查的步道接续。")
++    list.prepend(panel)
++  }
++  return {step,observe,pause,hint,menu,clear:()=>begin(),active:()=>!!leg,
++    snapshot:()=>({leg,index:i,visited:[...seen]})}
++}
+diff --git a/src/preview/m04-tour/paths.ts b/src/preview/m04-tour/paths.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..61dbd47fd03ca8a4369592f9b1d1f958c12c3c35
+--- /dev/null
++++ b/src/preview/m04-tour/paths.ts
+@@ -0,0 +1,73 @@
++// Surveyed centres of existing walks. XZ in metres. No collision, terrain or save edits.
++export type XZ=readonly [number,number]
++export const meadow:XZ[]=[
++  [0,115],[0.25,118.5],[-5,117.8],[-10.5,119.5],[-15.6,122],
++  [-19,123.5],[-22.6,124.45],[-25.25,124.18],[-27.42,124.02],[-29.58,124.55],
++  [-32.5,124.64],[-36.36,124.53],[-40.45,124.8],[-44.92,125.14],[-48.4,124.5],
++  [-50.86,122.36],[-51.57,120.36],[-52.42,117.5],[-49.67,115.59],[-46.16,116.8],
++  [-45.09,120.5],[-44.92,125.14],[-40.45,124.8],[-36.36,124.53],[-32.5,124.64],
++  [-34.8,122.8],[-34,119.6],[-31.7,117.45],[-28.1,116.97],[-24.3,118.75],
++  [-21.8,122.4],[-19,123.5],[-15.6,122],[-10.5,119.5],[-5,117.8],
++  [0.25,118.5],[0,115]
++]
++// Use the open south edge of camp, then the gap west of the boulder.
++// Keep the middle of the dry gallery and the original berth unchanged.
++const westApproach:XZ[]=[
++  meadow[0],meadow[1],meadow[2],[-15,114],[-28.75,104],
++  [-29.55,87.5],[-29,81],[-55,57.5],[-81,32.6],[-95,16.9],
++  [-111,-1],[-113,-27],[-111,-36],[-113,-43],[-113,-50]
++]
++const gate=westApproach.length
++export const mineStops={gate,atrium:gate+3,copper:gate+8,deep:gate+13}
++export const mines:XZ[]=[
++  ...westApproach,[-113,-71],[-113,-85],
++  [-113.8,-93.2],[-109.4,-93.3],[-105,-92],[-100,-91],[-92,-91],
++  [-92,-96],[-92,-100.2],[-92,-104.8],[-92,-113],[-106,-113],
++  [-106,-120],[-106,-156],[-106,-160],[-106,-190],[-106,-200],
++  [-101,-200],[-97,-201],[-94.78,-198.24],[-93.94,-198.24],[-91.8,-198.24],
++  [-90.02,-198.24]
++]
++// M04-D 683f1c6 · from-spawn.approach plus the shared first pass point.
++export const bridge:XZ[]=[
++  [0,115],[9,115],[19,115],[25,109],[25,108],
++  [32,101],[42,101],[45,99],[54,98],[58,95],
++  [61,95],[68,88],[68,86],[74,80],[74,77],
++  [78,73],[78,66],[86,58],[90,50],[92.55,43],
++  [93.04,39],[93,36.6],[93.28,34.88],[96.5,34.97],[100.6,35.65],
++  [103.35,36.17],[105.77,35.68],[105.77,26],[106.5,18],[106.5,7],
++  [107,1.2],[108,-6]
++]
++export const swallow:XZ[]=[
++  [108,-6],[111,-8],[116,-8],[121,-11],[127,-14],
++  [133,-16],[139,-16],[143,-15],[146,-12],[151,-11],
++  [152,-15],[151,-19],[147,-20],[142,-22],[142,-26],
++  [142.5,-31],[142.5,-35],[144,-39],[148,-41],[150.3,-42.5],
++  [147,-45],[143,-46],[138,-47],[131,-46],[126,-42],
++  [125,-35],[124,-27],[125,-18],[127,-14],[121,-11],
++  [116,-8],[111,-8],[108,-6]
++]
++// Pause on the flat and on the ramp, never on top of the original platform joint.
++export const dye:XZ[]=[
++  [-112.6071592,-208.8988776],[-114.138,-209.74683],[-116.6308,-211.1283],[-119.7799,-212.8728],[-124.3722,-215.4171],
++  [-126.121642,-216.386353],[-125.32,-220],[-123.15,-221.5],[-121.78,-224.65],[-121.85,-226.8],
++  [-123.55,-228.35],[-126.5,-228.6],[-128.45,-226.7],[-128.65,-223.35],[-127.4,-220.6],
++  [-126.121642,-216.386353],[-124.3722,-215.4171],[-119.7799,-212.8728],[-116.6308,-211.1283],[-114.138,-209.74683],
++  [-112.6071592,-208.8988776]
++]
++export const pass=[...bridge.slice(0,-1),...swallow,...bridge.slice(0,-1).reverse()]
++export const walks={meadow,mines,return:[...mines].reverse(),pass,dye}
++export type Walk=keyof typeof walks
++export type Viewpoint={stamp:string;layer:string;y:number;look:XZ;note:string}
++export const watch:Partial<Record<Walk,Record<number,Viewpoint>>>={
++  meadow:{
++    6:{stamp:"风梳双岩",layer:"L0",y:20.45968,look:[-29.75,124.7],note:"双岩之间有一棵树，沿西侧草坡去花湾。"},
++    14:{stamp:"霞荫花湾",layer:"L0",y:13.78223,look:[-51.57,120.36],note:"粉树下的岩缝里也开了花。沿花丛外缘绕回草原。"}
++  },
++  mines:{
++    [mineStops.atrium]:{stamp:"折光大矿厅",layer:"L-1",y:-9.7,look:[-111.85,-100],note:"北壁两盏矿灯间是青晶脉。继续往东，或打开游记选 ↩ 回草原。"},
++    [mineStops.copper]:{stamp:"巡矿环线",layer:"L-1",y:-9.7,look:[-89,-100.94],note:"东侧的铁染层露出铜色，沿干道去下层。"}
++  }
++}
++// Returning after a station reload can recover both observations on the way out.
++watch.return=Object.fromEntries(Object.entries(watch.mines!).map(([key,v])=>
++  [mines.length-1-Number(key),{...v,note:v.stamp===watch.mines![mineStops.atrium].stamp?"沿北壁往西，转身上坡回草原。":"沿干道向西去折光大矿厅。"}]))
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b3db7058b2cc17063a83171cf7eae04deaff4de
+--- /dev/null
++++ b/tools/m04-69.mjs
+@@ -0,0 +1,199 @@
++// Private build-only adapter. attachRidge is taken verbatim from the pinned M04-06 plugin by stage.mjs.
++import assert from "node:assert/strict"
++import {readFileSync as read} from "node:fs"
++import {resolve} from "node:path"
++import {hash,digest,json,pins} from "./m04-a/pins.mjs"
++import {forgeRelief} from "./m04b-forge.mjs"
++
++export function tour69(env){
++  assert.equal(env.WS_M04_69,"1")
++  assert.equal(env.WS_M02_UNIFIED,"1")
++  assert.equal(env.WS_M02_DISTRICT_SHA256,pins.field)
++  assert.equal(env.WS_U01_FLORA_SHA256,pins.surface)
++  assert.equal(env.WS_M02_SHAFT_PIN,pins.shaft)
++  assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
++  const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
++  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
++  const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
++  const receipt=json("checks/m04-a/receipts/pair/native.json")
++  assert.equal(digest(plan),proof.plan)
++  assert.equal(receipt.planSHA256,proof.plan)
++  assert(receipt.route.sameAsOriginal && receipt.status==="PASS_NATIVE_R8")
++  let mounts=0
++  return [{name:"private-m04-69",enforce:"pre",apply:"build",
++    async transform(code,id){
++      if(id!==resolve("src/main.ts"))return null
++      assert.equal(++mounts,1)
++      assert.equal(hash(code),proof.files["src/main.ts"])
++      const {sites}=await forgeRelief(env.WS_M02_DISTRICTS,"studio/examples/m04b-lamina.json")
++      assert.equal(digest(sites),proof.sites)
++      const add=(anchor,line)=>{
++        assert.equal(code.split(anchor).length,2,anchor)
++        code=code.replace(anchor,()=>anchor+"\n  "+line)
++      }
++      add("const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);",
++        "const m04b=mountM04B(scene,"+JSON.stringify(sites)+");\n  const meadow04=mountHabitat(scene,assets.scenery.scene,"+JSON.stringify(plan)+");")
++      add("lod(camera, quality, underground);","meadow04.update(camera,quality,underground);")
++      code='import {mountRelief as mountM04B} from "./cartography/m04b-lamina.local";\n'+
++           'import {mountHabitat} from "./cartography/m04-a-surface";\n'+code
++      return attachRidge(code,true)
++    },
++    buildEnd(err){if(!err)assert.equal(mounts,1)}
++  }]
++}
++
++const proof={
++  "flags": {
++    "WS_RECOVERY_SEALED_FORGE": "1",
++    "WS_M02_UNIFIED_YARD_OPTIN": "1",
++    "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
++    "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
++    "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
++    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
++    "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
++    "VITE_WS_PRIVATE_FULL_PERF": "1",
++    "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
++    "VITE_WS_PRIVATE_C03_OBSERVER": "1",
++    "VITE_WS_PRIVATE_RENDER_OWNER_AUDIT": "1",
++    "VITE_WS_PRIVATE_YARD_TRACK_REGIONS": "1",
++    "VITE_WS_PRIVATE_FORGE_GUARD_PROFILE": "1",
++    "VITE_WS_PRIVATE_TURNOUT_INSTANCES": "1",
++    "VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD": "1",
++    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
++    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
++    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
++    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
++    "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1",
++    "VITE_WS_PRIVATE_P0_DOCK_SWEEP": "1",
++    "VITE_WS_PRIVATE_P0_DOCK_LEAVES": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_51": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_52": "1",
++    "VITE_WS_PRIVATE_P0_BENCH55": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_54": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_55": "1",
++    "VITE_WS_PRIVATE_M02_R8_COACH": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_56": "1",
++    "VITE_WS_PRIVATE_P0_FORGE_58": "1",
++    "VITE_WS_PRIVATE_P0_TERRAIN59": "1",
++    "VITE_WS_PRIVATE_P0_S43_62": "1",
++    "VITE_WS_PRIVATE_P0_WARM59": "1",
++    "VITE_WS_PRIVATE_P0_COACH_67": "1"
++  },
++  "files": {
++    "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
++    "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
++    "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
++    "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
++    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
++    "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
++    "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
++    "src/cartography/layout.ts": "c99a81982742ba8cb4f641e8da9bce865b75d0619feba15b75424de2110daa6c",
++    "src/resources/e09-data.json": "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
++    "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
++    "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
++    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
++    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
++    "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
++    "src/cartography/active.ts": "20bdb209ae7cec07e5e715d9917016626267d77e30ceafd2ff263a0684566b1b",
++    "src/cartography/cells.ts": "401e381d4c1a17d06c548694bc7516969f3c8b818b4e494b4f52207811238877",
++    "src/cartography/geology.ts": "f326c66576f1ce54de5cd3b455c4cffd852fccbde8a84aa5f58730611e1f64be",
++    "src/cartography/wall-mount.ts": "841a3a90a0b1c59adf7643a5b5fcc4eac345222a7dfd2336ffe7e521c3251fe2",
++    "src/cartography/water/map.ts": "ba79e1c2f44cb198b30ff34cd8bbb2b7d9daa91912ef2e348d38934c0978f957",
++    "src/cartography/paths.ts": "bbc3ff677da8e4b7730bbe6bb457dcbe25f6f60d2e563aa709e00a8a9743ec51",
++    "src/core/protocol.ts": "a0fa8b871d5b126f9ba74f17e2afb7b1d3e5a5b26b5045c12899f1f9f9663fad",
++    "studio/forge/geology.ts": "ceb597dea456e6bbae21fdb546128a0959fd0e234bd32e730acfe6c6ab5f33f8",
++    "studio/forge/scenes.ts": "94e6a0f10c1ec2a1564b13be550a2f7f783eb0772fe331675e4b295e7da405b5",
++    "tools/forge-loader.mjs": "f417d6b5a413a858250a543d8dec2a4cb0b3e464573cc0fc040c0d480ccf2b79",
++    "tools/m02-unified-web.mjs": "73cb972374e3e6c4723e0b67a20b388521fe943034266b12fa8a59be3aad93ed",
++    "tools/m02-world-preview.mjs": "8dcb418869e610a989c86a08ccc451e7da65d45bd41b0020d6f77c7612f8b695",
++    "tools/m02-shaft-pin.mjs": "0eaafcd3def64cdcf9f2ae013e827c9d9a5710b330f678a58b3281576bed82ad",
++    "vite.config.ts": "53796671fa79f0a621ff1e042763583a2082415bc75900dc112d1ac16a61829e",
++    "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
++    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
++    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
++    "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
++    "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
++    "src/cartography/m02-world-ride.ts": "3151740ce9d0d658a0cfd6167c7cecb4dd54c975239cb665f53fd78c173c0936",
++    "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
++    "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
++    "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
++    "src/exploration/common.ts": "e3879f8c366d73f96787e9a9aa45ab81997b371b4f0b1b008c3292904078db36",
++    "src/cartography/m04-a-surface.ts": "91ddb24c54474bdf0f088d6accf4c66f782dfaa554c520097a288ee85d7e602d",
++    "studio/forge/m04-a-habitat.ts": "109a30696367931a49213baf503e919c89d0f6ea1850e2d2db960f09acc05bc4",
++    "studio/examples/m04-a/meadow-pair.json": "d2ff1e133e26cf4ed7da796f1bb7a937c57cedae275a3327744513de05cb3546",
++    "tools/m04-a/overlay.mjs": "f0fa7430e12bfc756461b3dae0d9aa9fb72fbad59f3042fedd9810322fa8c468",
++    "tools/m04-a/pins.mjs": "b314a6bc321058260d899c930f0b237ceee442141ad31765e1ffc13439ab54c0",
++    "checks/m04-a/receipts/pair/habitat.plan.json": "94d8e3b8997e40048eb2f41f69d2d10fd5a8765c9895df1d491c408af5b12800",
++    "checks/m04-a/receipts/pair/native.json": "cdaa37a07e6580225eadee1fa0d74f07c9e3ffff6b7f65e0ef2c21f39ae22553",
++    "tools/m04-a/native-host.mjs": "c77807c23b4cbe4eea52cc1a68457a2257d3606e7d0890c7d229a9a5f0b41b13",
++    "tools/m04-a/survey.mjs": "35200a51c6ea899e09189f7dc840982e9b8f8c8d70a8d458d5cfdb2a7dada18f",
++    "tools/m04b-plugin.mjs": "f4d0e8c55878b9ef620c034621356b34bf7fc8ac1a7e54fe6607d8f91df39a28",
++    "tools/m04b-forge.mjs": "6a75e42186240c9113ccf5c3104ee02b01ea05d019f67a25b0f653261abd540b",
++    "src/cartography/m04b-lamina.local.ts": "92a80b5989d933f3d086d50d3e15e8b177b630274f8909bf582396c34f8d01bc",
++    "studio/forge/m04b-relief.ts": "865ba17a3611b4b3e4a97b036279b78ddaea534e5a7852f5bf5cbd51ca260135",
++    "studio/examples/m04b-lamina.json": "625f2a6eaa8836a08bc5230e817754b0234156e76faee5111d72e6b54d6a0cbc",
++    "src/preview/m04-d/art.ts": "0d7ecfac75ce69558bff451a989dda75f43fcd05ccb66db7cc050794a2f8ef44",
++    "src/preview/m04-d/ground.ts": "2c625d8a5d5a823ebc150914fb4dec45c2e10213ee1f9bd901888021ed5ef5fd",
++    "src/preview/m04-d/index.ts": "2c2db8fa55563af59fed48eafd64729f212e399c23d4518099d101bdbc03f348",
++    "src/preview/m04-d/plan.ts": "03aa66e03667f813feefec78cef53a0e1b5e0cb3d80df1d9e18b4ce3d0480aaa",
++    "src/preview/m04-d/ridge-cloth.ts": "eba3b68b24f336406b8c9c5253cbb6db3df0f02748e09da082d4d6c4a22c38a0",
++    "src/preview/m04-d/ridge-dye.generated.json": "bace4ca987f6cdcb4761471c76665cc1ead11e51499923e48a3864a10b925f38",
++    "src/preview/m04-d/ridge-tour.ts": "3deb8a664f56d7d35bb53ae90b9e2348dc9397e82262959082efa234dbc0ea0b",
++    "src/preview/m04-d/ridge.ts": "d661fece367d83e4ee9f9b5cb332bc8ead41a06e7eda109924c015c9c13d674a",
++    "src/preview/m04-d/session.ts": "b9f2343d4f45f3ab008617435a66ad1be7aab86512147f732e7589b028500220",
++    "src/preview/m04-d/swallow-pass.generated.json": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
++    "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
++    "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
++    "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
++    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/p0-owner53.ts": "c41c6d110decf130dcf3ebb4bb48e20ca2d292492e0d15e81adb6fb11141ab12",
++    "src/cartography/m02-coach-service.local.ts": "6cd6181364982d6f7ff97e5d3f7d4d243f2e092eff1cfc150375784ddadb1283",
++    "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
++    "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
++    "src/exploration/wayfinding.ts": "088da9a4a59c26266481dfc5fb964b8b04bbdcc75f0289471c6126074fd0216d"
++  },
++  "plan": "cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54",
++  "sites": "17089d61919e401b4993d8bb7e2f5fe218099f75073603283bc1b203c2258352"
++}
++function attachRidge(source,tour){
++  assert(!source.includes("m04d.")&&!source.includes("mountRidge("));
++  const after=(marker,snippet)=>{
++    assert.equal(source.split(marker).length,2,"D hook drift "+marker);
++    source=source.replace(marker,()=>marker+"\n"+snippet);
++  };
++  after("  const route = pilgrimage(world, book.data, p);",
++    '  const m04d = (await import("./preview/m04-d/ridge")).mountRidge('+
++    '{scene,collection:assets.scenery.scene,height,world,toast,\n'+
++    '    clearance:(o,d,l)=>lod.clearance(o,d,phys.ray(o,d,l))},{"visual":true,"discovery":true},canvas.dataset);');
++  after("    world.tick(p);",
++    "    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);");
++  after("    lod(camera, quality, underground);",
++    "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
++  if(tour){
++    source='import {makeTour as makeM04Tour} from "./preview/m04-tour/guide";\n'+source;
++    after('{"visual":true,"discovery":true},canvas.dataset);',
++      '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
++      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast);');
++    after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
++      '    if(m04tour.active())m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
++    // The map can skip rendering entirely. Discard partial views across pauses.
++    after('    dialog.classList.add("atlas-dialog");','    m04tour.pause();');
++    after('  document.addEventListener("visibilitychange", () => {','    m04tour.pause();');
++    after('    renderer.render(scene, camera);',
++      '    if(m04tour.active())m04tour.observe(camera,dt,!paused&&!lens&&!rail?.busy()&&!document.hidden);');
++    // The original clear, walk and tracking controls also dismiss our guide.
++    after('        control("wayClear","清除导航",()=>{','          m04tour.clear();');
++    after('          wayfinding.select(goal);','          m04tour.clear();');
++    after('          follow:item=>{','            m04tour.clear();');
++    assert.equal(source.split('}).disabled=!wayfinding.target;').length,2);
++    source=source.replace('}).disabled=!wayfinding.target;','}).disabled=!wayfinding.target&&!m04tour.active();');
++    after('        },id=>showMap("index",layer,id));',
++      '        if(layer===current&&!rail?.busy())m04tour.menu(el("wayList"),p,()=>{stopTracking();wayfinding.select();dialog.close()});');
++    after('      if(target&&!wet)routeHud.textContent=target;',
++      '      if(!target&&!wet&&!lens&&!wayfinding.target&&m04tour.active()){\n'+
++      '        const hint=m04tour.hint(p,yaw);if(hint)routeHud.textContent=hint;\n      }');
++  }
++  return source;
++}
+diff --git a/tools/m04-ab.mjs b/tools/m04-ab.mjs
+index 7a5ef4256bc1098dc4bce04114fa8da74b4d59e9..05d173cc05011df1a9a8d64404f8cf4a1ddc4eac 100644
+--- a/tools/m04-ab.mjs
++++ b/tools/m04-ab.mjs
+@@ -6,7 +6,11 @@ import {habitatPlugin} from "./m04-a/overlay.mjs";
+ import {dryMinePlugins} from "./m04b-plugin.mjs";
+ import {hash,json,digest} from "./m04-a/pins.mjs";
+ 
++import {tour69} from "./m04-69.mjs";
+ export function pairedPlugins(env){
++  assert([undefined,"0","1"].includes(env.WS_M04_69));
++  if(env.WS_M04_69==="1")return tour69(env);
++  assert(!Object.keys(env).some(k=>/^(VITE_)?WS_M04_/.test(k)&&k!=="WS_M04_69"),"Legacy M04 flags refused on 69");
+   const mode=env.WS_M04_AB_MODE;
+   const d=env.WS_M04_D==="1";
+   assert([undefined,"0","1"].includes(env.WS_M04_D)&&[undefined,"0","1"].includes(env.WS_M04_D_RIDGE));
