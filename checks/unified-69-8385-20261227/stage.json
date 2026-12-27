@@ -1,0 +1,209 @@
+{
+  "status": "PASS_COMPOSITION_TSC",
+  "base": "d6a0a790fc059133b1f5b5c77279e8f315257f18",
+  "inputs": [
+    {
+      "ref": "4e1ccc2c80742bd9a582978e7049c14f903dfaa2",
+      "patch": "83-r8/motion-on-69.patch",
+      "sha256": "da1506976905812017968e651172b798e0d58df65943e4570300b85e9ed4bd3d",
+      "blob": "5930a21bbf1379ccaafe8d58624c774bd46ee599",
+      "standalone": "8e778eaaf8fd7584e9e202a3eb21ce3e5d0cb812aa0a0df8ccd4735f12fcf433"
+    },
+    {
+      "ref": "8984725613e823632f1f802c6925d710f826622e",
+      "patch": "85-r8/cabin-on-83.patch",
+      "sha256": "e68809593b3605faccb21384f4b31e066444aadf44c9afdf3a2a4012abacb8fa",
+      "blob": "96ab96c185f3381548039f45bede042888da4d2c",
+      "standalone": "f756510e662f79334c4574245ee3b8e339555c117328c50d3c8499848f257a2f"
+    }
+  ],
+  "original": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+  "filesA": 852,
+  "motion": "66a89b4a6309c1a8a18dcebf5cb3e0d117b681e0ed0ef15f66885373b3cc0a75",
+  "both": "71820b0215f3896665d76c90a73033c1ce14877d95a86f940f66f04e6ebacc0a",
+  "candidate": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "filesB": 853,
+  "unchanged": 843,
+  "sharedFixture": {
+    "path": "src/cartography/m02-transfer-native-fixture.ts",
+    "board": [
+      [
+        48,
+        5,
+        48,
+        23
+      ]
+    ],
+    "motion": [
+      [
+        1,
+        4,
+        1,
+        5
+      ],
+      [
+        207,
+        9,
+        208,
+        43
+      ],
+      [
+        260,
+        6,
+        295,
+        7
+      ],
+      [
+        452,
+        9,
+        488,
+        13
+      ]
+    ],
+    "sha256": "344687c5d15396e4eb3ae368638311b405b11bb0ebbfd4b0997f7c54ecd7c6fc",
+    "boardFirstEqualsMotionFirst": true,
+    "reverseVerified": true
+  },
+  "changes": [
+    {
+      "path": "src/cartography/m02-coach-service.local.ts",
+      "before": "6cd6181364982d6f7ff97e5d3f7d4d243f2e092eff1cfc150375784ddadb1283",
+      "after": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb"
+    },
+    {
+      "path": "src/cartography/m02-s43-carrier.ts",
+      "before": "28e21abfd98e0cfcc9079d58c919162b67582a9f4652354ee4814c0f3d613a9e",
+      "after": "cf8760769479f8b8b0ea06d4ac2e6f13c91ab40212e095738400d394f37606fe"
+    },
+    {
+      "path": "src/cartography/m02-transfer-desk.ts",
+      "before": "6cc97d7616f7242fbcbf115908b66eec8d77345a5a0084dc063b1c04c1b3279e",
+      "after": "b4c90243b66b748effbe7a7e8d25ecde2fddf13ef4c29930be8ea9e7507707dc"
+    },
+    {
+      "path": "src/cartography/m02-transfer-native-fixture.ts",
+      "before": "aa7648b68f85be6c4f73900d97a6563f7e3a53c7e2bf969fe81a4c98b4784685",
+      "after": "344687c5d15396e4eb3ae368638311b405b11bb0ebbfd4b0997f7c54ecd7c6fc"
+    },
+    {
+      "path": "src/cartography/m02-transfer-travel.ts",
+      "before": "4006994391eb11b48d2fcf26e3eaf743ae75f59cb155c554b40ccbbd415cb9bc",
+      "after": "a95a61123fc42182edced2c5856a447a0440da40d19f2d87dc8b395cf4e587d2"
+    },
+    {
+      "path": "src/world/local-index.ts",
+      "before": "a7cf3a28f51537156273cc868d0b5a27be583d3aff71966d813ef66b1687be4b",
+      "after": "7b8f2f63b32c0f846f14e6a001a390c2e292717993facc1aefc9d9b6f4088ba4"
+    },
+    {
+      "path": "src/world/p0-coach67.ts",
+      "before": "39298db13c5722faff6cc10893c01c812faa2c041af999da1eeb09fcf991a013",
+      "after": "bf7f89c832e1aa3545f8447ae8e216ec2b5e289c1088eacf69e968908f266c1a"
+    },
+    {
+      "path": "src/world/p0-dock55.ts",
+      "before": "86c4fa96f3a4327d2a173107bb3bcd8e1b88f0a4835c4a8896f774f364342841",
+      "after": "6ef6acbcccf3874eba630aa28ee0df88c503de2a83ec94dc2cb02c3f62ed5fa3"
+    },
+    {
+      "path": "src/world/p0-motion83.ts",
+      "before": null,
+      "after": "3fb1fee8c5ac707982d3aca8e99805d11865683903cf51552e91df4871fe69aa"
+    },
+    {
+      "path": "tools/m04-69.mjs",
+      "before": "2e6d01dc0429ae4366921ee29378a7c5534c7d6e2a025fca09334e1041bb75da",
+      "after": "f75cc8aef7f8f403ffd6c5bbdbb9893e02dbabbe413aca50f9ac5c31973262f0"
+    }
+  ],
+  "trail": [
+    {
+      "action": "+83",
+      "files": 853,
+      "source": "66a89b4a6309c1a8a18dcebf5cb3e0d117b681e0ed0ef15f66885373b3cc0a75"
+    },
+    {
+      "action": "+85",
+      "files": 853,
+      "source": "71820b0215f3896665d76c90a73033c1ce14877d95a86f940f66f04e6ebacc0a"
+    },
+    {
+      "action": "-board",
+      "files": 853,
+      "source": "c55c36e2d45f70edf9ec8958b54fec7db56cfa0122db33df95c10d0f694c64da"
+    },
+    {
+      "action": "-85",
+      "files": 853,
+      "source": "4a4dfdb2eb6796af7aeb2f0a01f73a748b138fcb01d022a96c743b90fe05b3b4"
+    },
+    {
+      "action": "+board",
+      "files": 853,
+      "source": "66a89b4a6309c1a8a18dcebf5cb3e0d117b681e0ed0ef15f66885373b3cc0a75"
+    },
+    {
+      "action": "+85",
+      "files": 853,
+      "source": "71820b0215f3896665d76c90a73033c1ce14877d95a86f940f66f04e6ebacc0a"
+    },
+    {
+      "action": "-85",
+      "files": 853,
+      "source": "66a89b4a6309c1a8a18dcebf5cb3e0d117b681e0ed0ef15f66885373b3cc0a75"
+    },
+    {
+      "action": "-83",
+      "files": 852,
+      "source": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488"
+    },
+    {
+      "action": "+83",
+      "files": 853,
+      "source": "66a89b4a6309c1a8a18dcebf5cb3e0d117b681e0ed0ef15f66885373b3cc0a75"
+    },
+    {
+      "action": "+85",
+      "files": 853,
+      "source": "71820b0215f3896665d76c90a73033c1ce14877d95a86f940f66f04e6ebacc0a"
+    }
+  ],
+  "buildOnly": {
+    "path": "tools/m04-69.mjs",
+    "originalFlags": 34,
+    "flags": 36,
+    "newFlags": [
+      "VITE_WS_PRIVATE_P0_MOTION_83",
+      "VITE_WS_PRIVATE_P0_CABIN_85"
+    ],
+    "changedPin": "src/cartography/m02-coach-service.local.ts",
+    "pinCount": 71,
+    "transformUnchanged": true,
+    "flagsSHA": "7047fc497bba962a65baef7c7620307a3b14c597e5f67ee97b4ac45308b8b267"
+  },
+  "versions": {
+    "node": "v24.24.0",
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "@types/three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "vite": "6.4.6",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.0",
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "resources": 5,
+  "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+  "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+  "fixture": "490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6",
+  "package": {
+    "zip": "1c683e91ae54856b1be498bf55a78f8f81bdbdf0e41b8ae08d40abb94a042dfe",
+    "crc": true,
+    "members": 123,
+    "files": 101,
+    "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+    "launcher": "OK 101 6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56"
+  },
+  "tscNoEmit": true,
+  "result": "Only isolated source and type checks. Runtime and production Web require separate evidence."
+}
