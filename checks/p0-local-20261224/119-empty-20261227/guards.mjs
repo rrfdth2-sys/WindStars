@@ -82,11 +82,31 @@ check('parent',cam,'parent',new T.Group());check('xr',r.xr,'enabled',true);check
 check('low camera',cam.position,'y',.4);check('asymmetry',cam.projectionMatrix.elements,8,.05);
 check('roll',cam.rotation,'z',.1);check('environment',scene,'environment',tex);check('warmup',r.domElement,'__p0Warm59',()=>({state:'active'}));
 check('water shadow',lake,'castShadow',true);check('mirror tex',u.reflection,'value',new T.Texture());
-const weather=[];
-for(const t of [0,1,5000.5,999999])for(const rain of [0,1]){
+// These are CPU state transitions only. Real pictures require the Web triplets.
+const weather=[],snapshots=[],gate=sky.unused119;
+const dome=scene.children.find(x=>x.geometry?.type==='SphereGeometry'&&x.renderOrder===-10);
+assert(dome);
+const snapshot=()=>[...dome.position.toArray(),...sky.sun.position.toArray(),...sky.sun.target.position.toArray(),
+ ...sky.sun.color.toArray(),sky.sun.intensity,sky.ambient.intensity,...scene.fog.color.toArray(),scene.fog.density,
+ u.time.value,u.rain.value,u.day.value,u.enabled.value,...u.vp.value.elements,lake.visible,r.shadowMap.autoUpdate,rt===null];
+function compare(tag,t,rain){
  sky.update(cam,cam.position,15,rain?2:0,t,'outside');
- assert.equal(draw(),0);assert.equal(u.rain.value,rain);assert.equal(u.time.value,t);
- setFrame(data.frames[1]);assert.equal(draw(),1);assert.equal(u.rain.value,rain);assert.equal(u.time.value,t);
+ const start=draws,k=switches;
+ const rows=[];
+ for(const opt of [undefined,gate,undefined]){
+   sky.unused119=opt;
+   const n=draw();
+   rows.push({calls:n,state:snapshot()});
+ }
+ sky.unused119=gate;
+ assert.deepEqual(rows[0].state,rows[1].state);assert.deepEqual(rows[1].state,rows[2].state);
+ assert.deepEqual(rows.map(z=>z.calls),tag==='away'?[1,0,1]:[1,1,1]);
+ assert.equal(switches-k,2*(draws-start));assert.equal(u.time.value,t);assert.equal(u.rain.value,rain);
+ snapshots.push([tag,t,rain,rows.map(x=>x.calls),hash(JSON.stringify(rows[0].state))]);
+}
+for(const t of [0,1,5000.5,999999])for(const rain of [0,1]){
+ compare('away',t,rain);
+ setFrame(data.frames[1]);compare('return',t,rain);
  setFrame(data.frames[4]);assert.equal(draw(),0);weather.push([t,rain]);
 }
 // Independent Float32 replay of every submitted index. Also exercise the
@@ -127,4 +147,4 @@ setFrame(data.frames[4]);
 const count=draws;
 sky.reflect(r,cam,false);assert.equal(draws,count);assert.equal(u.enabled.value,0);
 r.domElement.dispatchEvent(new Event('webglcontextlost'));assert.equal(draw(),1);
-console.log(JSON.stringify({scope:'CPU guard tests with original shaders and nine measured camera poses. Mock endpoint only.',rows,guards,weather,sweep,disabled:true,contextLost:true},null,2));
+console.log(JSON.stringify({scope:'CPU guard tests with original shaders and nine measured camera poses. Mock endpoint only.',rows,guards,weather,snapshots,sweep,disabled:true,contextLost:true},null,2));

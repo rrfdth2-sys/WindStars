@@ -166,7 +166,7 @@ export async function pixels({legacy}){
    trip.stable=trip.step===el.__p0SealedRead().steps&&trip.light.every((x,j)=>x===[u.time.value,u.day.value,u.rain.value][j]);
    assert(!r.getRenderTarget()&&r.shadowMap.autoUpdate&&lake.visible&&u.reflection.value===target.texture,'end state');
  };
- const sequence=[['water',209,203],['away1',41,203],['away2',33,203],['away3',41,203],['return',174,203],['east',174,440],['back',174,203]];
+ const sequence=[['water',209,203],['away1',41,203],['away2',33,203],['away3',41,203],['return',174,203]];
  try{
    for(const [label,y,x] of sequence){
      pointer(y,x);

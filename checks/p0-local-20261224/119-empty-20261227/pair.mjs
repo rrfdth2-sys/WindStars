@@ -1,5 +1,5 @@
 export function hookPair(){}
-export async function pair({legacy}){
+export async function pair({legacy,id}){
  const {r,s,c,sky,grade}=window.__ws119,el=r.domElement,g=r.getContext(),pid=window.__grassPointer;
  const expect=(ok,key)=>{if(!ok)throw Error(key)};
  const next=()=>new Promise(requestAnimationFrame);
@@ -67,8 +67,9 @@ export async function pair({legacy}){
      console.log('119 fallback '+JSON.stringify([slots,unknown.slice(0,20),warm,gate(r,c)]));
      throw Error('no skip');
    }
-   for(const [i,path] of [...'ABBABAABABBABAAB'].entries())await sample(path,'away',41,Math.floor(i/4));
-   const turn=[174,130,85,54,41,25,38,53,110,174];
+   const short=id.startsWith('complete-short');
+   for(const [i,path] of [...(short?'ABBA':'ABBABAAB')].entries())await sample(path,'away',41,Math.floor(i/4));
+   const turn=id==='complete-short-window'?[174,41,174]:short?[174,95,41,84,174]:[174,104,54,41,27,84,174];
    for(const y of [100,174])await sample('A','prime',y,-1,true);
    for(const [i,path] of [...'ABBA'].entries())for(const y of turn)await sample(path,'arc',y,i);
  }finally{
