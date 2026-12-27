@@ -1,0 +1,53 @@
+{
+  "scope": "Component only. Actual passenger path, one synthetic floor, no unrelated movers or solver regions. Observer mimics a 4.9 m unbounded ray.",
+  "order": [
+    "age",
+    "demand",
+    "explicitIncludingDemand",
+    "stepBuilds"
+  ],
+  "cases": [
+    {
+      "observer": false,
+      "before": [
+        31,
+        0,
+        1,
+        0
+      ],
+      "afterFoot": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "released": [
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "observer": true,
+      "before": [
+        0,
+        31,
+        32,
+        0
+      ],
+      "afterFoot": [
+        0,
+        31,
+        32,
+        0
+      ],
+      "released": [
+        1,
+        31,
+        33,
+        0
+      ]
+    }
+  ]
+}

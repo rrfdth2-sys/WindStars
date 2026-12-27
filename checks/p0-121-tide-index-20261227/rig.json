@@ -1,0 +1,2061 @@
+{
+  "scope": "Component only. Measured native lift, synthetic cart at seam, two port inputs true. No rail dispatch or complete game world.",
+  "hz": 60,
+  "rise": 58.43519482333088,
+  "trials": [
+    {
+      "lane": "through",
+      "steps": 3171,
+      "moving": 3019,
+      "firstMotion": 49,
+      "lastMotion": 3067,
+      "phase": "dock",
+      "side": "high",
+      "y": 58.43519482333088,
+      "v": 0,
+      "decline": null,
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "b80d4d6facb1a6b690c6cbb616e152d2cfff8edd3f7dd64ace3c3a9018947b72",
+      "stats": {
+        "dock/rest": {
+          "steps": 44,
+          "index": {
+            "lift": 44,
+            "shell": 0,
+            "solve": 44
+          },
+          "changed": {},
+          "writes": 528,
+          "calls": {
+            "intersectionWithShape": 44,
+            "castRay": 176
+          },
+          "zeroPose": 44
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 3018,
+          "index": {
+            "lift": 3018,
+            "shell": 3018,
+            "solve": 3018
+          },
+          "changed": {
+            "chock": 12072,
+            "platform": 153918
+          },
+          "writes": 190134,
+          "calls": {
+            "intersectionWithShape": 3018,
+            "castShape": 3018,
+            "castRay": 12072
+          },
+          "zeroPose": 0
+        },
+        "landing/moving": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 1,
+            "solve": 1
+          },
+          "changed": {
+            "chock": 4,
+            "platform": 51
+          },
+          "writes": 63,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        },
+        "landing/rest": {
+          "steps": 61,
+          "index": {
+            "lift": 61,
+            "shell": 0,
+            "solve": 61
+          },
+          "changed": {
+            "pin": 17,
+            "bar": 87,
+            "platform": 5,
+            "chock": 60
+          },
+          "writes": 737,
+          "calls": {
+            "intersectionWithShape": 61,
+            "castRay": 244
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          3067,
+          "landing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          3068,
+          "landing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          3084,
+          "landing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          3085,
+          "landing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          3113,
+          "landing",
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          3114,
+          "landing",
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          3128,
+          "landing",
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          3129,
+          "dock",
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "lane": "withdraw",
+      "steps": 228,
+      "moving": 180,
+      "firstMotion": 49,
+      "lastMotion": 228,
+      "phase": "fault",
+      "side": "low",
+      "y": 1.798041666666668,
+      "v": 0,
+      "decline": {
+        "at": 160,
+        "y": 1.112291666666668,
+        "v": 1.2
+      },
+      "brake": 69,
+      "movingWithPin": 0,
+      "hash": "aa4cbc6229f168db13ac736ea4563dbc94b8110d42032d909a51154114d38bf3",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 111,
+          "index": {
+            "lift": 111,
+            "shell": 111,
+            "solve": 111
+          },
+          "changed": {
+            "chock": 444,
+            "platform": 5661
+          },
+          "writes": 6993,
+          "calls": {
+            "intersectionWithShape": 111,
+            "castShape": 111,
+            "castRay": 444
+          },
+          "zeroPose": 0
+        },
+        "emergencyBrake/moving": {
+          "steps": 68,
+          "index": {
+            "lift": 68,
+            "shell": 68,
+            "solve": 68
+          },
+          "changed": {
+            "chock": 272,
+            "platform": 3468
+          },
+          "writes": 4284,
+          "calls": {
+            "intersectionWithShape": 68,
+            "castShape": 68,
+            "castRay": 272
+          },
+          "zeroPose": 0
+        },
+        "fault/moving": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 1,
+            "solve": 1
+          },
+          "changed": {
+            "chock": 4,
+            "platform": 51
+          },
+          "writes": 63,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          160,
+          "emergencyBrake",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          228,
+          "fault",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "lane": "bar",
+      "steps": 160,
+      "moving": 111,
+      "firstMotion": 49,
+      "lastMotion": 159,
+      "phase": "fault",
+      "side": "low",
+      "y": 1.112291666666668,
+      "v": 0,
+      "decline": {
+        "at": 160,
+        "y": 1.112291666666668,
+        "v": 1.2
+      },
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "81582156f0792b547de16bc6ee730c2e691275a19b1d6438c660c44e054b58d0",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 111,
+          "index": {
+            "lift": 111,
+            "shell": 111,
+            "solve": 111
+          },
+          "changed": {
+            "chock": 444,
+            "platform": 5661
+          },
+          "writes": 6993,
+          "calls": {
+            "intersectionWithShape": 111,
+            "castShape": 111,
+            "castRay": 444
+          },
+          "zeroPose": 0
+        },
+        "fault/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {
+            "bar": 1
+          },
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          160,
+          "fault",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "lane": "pin",
+      "steps": 160,
+      "moving": 111,
+      "firstMotion": 49,
+      "lastMotion": 159,
+      "phase": "fault",
+      "side": "low",
+      "y": 1.112291666666668,
+      "v": 0,
+      "decline": {
+        "at": 160,
+        "y": 1.112291666666668,
+        "v": 1.2
+      },
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "663c43857a1d4930735d3be03eb96aba39a38f1c6e4bc3aba8ae3575602d8527",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 111,
+          "index": {
+            "lift": 111,
+            "shell": 111,
+            "solve": 111
+          },
+          "changed": {
+            "chock": 444,
+            "platform": 5661
+          },
+          "writes": 6993,
+          "calls": {
+            "intersectionWithShape": 111,
+            "castShape": 111,
+            "castRay": 444
+          },
+          "zeroPose": 0
+        },
+        "fault/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {
+            "pin": 1
+          },
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          160,
+          "fault",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "lane": "chock",
+      "steps": 160,
+      "moving": 111,
+      "firstMotion": 49,
+      "lastMotion": 159,
+      "phase": "fault",
+      "side": "low",
+      "y": 1.112291666666668,
+      "v": 0,
+      "decline": {
+        "at": 160,
+        "y": 1.112291666666668,
+        "v": 1.2
+      },
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "82fc86e1a7855face4de7b36578260889906de588a9fd8567087f0fe7cfa9c17",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 111,
+          "index": {
+            "lift": 111,
+            "shell": 111,
+            "solve": 111
+          },
+          "changed": {
+            "chock": 444,
+            "platform": 5661
+          },
+          "writes": 6993,
+          "calls": {
+            "intersectionWithShape": 111,
+            "castShape": 111,
+            "castRay": 444
+          },
+          "zeroPose": 0
+        },
+        "fault/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {
+            "chock": 1
+          },
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          160,
+          "fault",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "lane": "identity",
+      "steps": 160,
+      "moving": 111,
+      "firstMotion": 49,
+      "lastMotion": 159,
+      "phase": "fault",
+      "side": "low",
+      "y": 1.112291666666668,
+      "v": 0,
+      "decline": {
+        "at": 160,
+        "y": 1.112291666666668,
+        "v": 1.2
+      },
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "402f7e962c0ffa7711577327271eaf7530e0cb975917fb1ab372885b3e68dbc0",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "securing/rest": {
+          "steps": 46,
+          "index": {
+            "lift": 46,
+            "shell": 0,
+            "solve": 46
+          },
+          "changed": {
+            "bar": 87,
+            "chock": 60,
+            "platform": 5,
+            "pin": 17
+          },
+          "writes": 557,
+          "calls": {
+            "intersectionWithShape": 46,
+            "castRay": 184
+          },
+          "zeroPose": 0
+        },
+        "transfer/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        },
+        "transfer/moving": {
+          "steps": 111,
+          "index": {
+            "lift": 111,
+            "shell": 111,
+            "solve": 111
+          },
+          "changed": {
+            "chock": 444,
+            "platform": 5661
+          },
+          "writes": 6993,
+          "calls": {
+            "intersectionWithShape": 111,
+            "castShape": 111,
+            "castRay": 444
+          },
+          "zeroPose": 0
+        },
+        "fault/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {},
+          "writes": 12,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 1
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          2,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          16,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          30,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          31,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          47,
+          "securing",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          48,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          49,
+          "transfer",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          160,
+          "fault",
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "lane": "missing-low-pin",
+      "steps": 1,
+      "moving": 0,
+      "phase": "dock",
+      "side": "low",
+      "y": 0,
+      "v": 0,
+      "decline": null,
+      "brake": 0,
+      "movingWithPin": 0,
+      "hash": "9ac77b49911a75febc99371db053cab2a4841914752998efaf7cac1d1de44593",
+      "stats": {
+        "dock/rest": {
+          "steps": 1,
+          "index": {
+            "lift": 1,
+            "shell": 0,
+            "solve": 1
+          },
+          "changed": {
+            "bar": 3,
+            "pin": 1,
+            "platform": 5
+          },
+          "writes": 17,
+          "calls": {
+            "intersectionWithShape": 1,
+            "castRay": 4
+          },
+          "zeroPose": 0
+        }
+      },
+      "stages": [
+        [
+          1,
+          "dock",
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      ]
+    }
+  ]
+}

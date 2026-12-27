@@ -1,0 +1,521 @@
+{
+  "scope": "Offline source accounting, not measured stacks. Delta at each endpoint relative to its previous record. Residuals are observed minus modeled.",
+  "liftStepsMatched": 3129,
+  "native": {
+    "samples": 10448,
+    "observed": 30866,
+    "modeled": 30866,
+    "totals": {
+      "postSolveRead": 10399,
+      "initialDraw": 3,
+      "liftStill": 7151,
+      "terrain": 21,
+      "refusedAndPlug": 4,
+      "shellRail": 7080,
+      "pinBoundary": 1,
+      "wideTurnout": 48,
+      "liftGatePin": 107,
+      "liftTravel": 3019,
+      "shellVertical": 3019,
+      "boardDisable": 1,
+      "terrainSeated": 12,
+      "release": 1
+    },
+    "groups": [
+      {
+        "phase": "start",
+        "first": 2,
+        "last": 4,
+        "samples": 3,
+        "actual": 3,
+        "model": {
+          "postSolveRead": 3
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "walk",
+        "first": 5,
+        "last": 48,
+        "samples": 44,
+        "actual": 47,
+        "model": {
+          "postSolveRead": 44,
+          "initialDraw": 3
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "signal",
+        "first": 49,
+        "last": 200,
+        "samples": 152,
+        "actual": 455,
+        "model": {
+          "liftStill": 152,
+          "terrain": 3,
+          "postSolveRead": 152,
+          "refusedAndPlug": 4,
+          "shellRail": 144
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "points",
+        "first": 201,
+        "last": 250,
+        "samples": 50,
+        "actual": 101,
+        "model": {
+          "liftStill": 50,
+          "postSolveRead": 2,
+          "pinBoundary": 1,
+          "wideTurnout": 48
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lower",
+        "first": 251,
+        "last": 2114,
+        "samples": 1864,
+        "actual": 5597,
+        "model": {
+          "liftStill": 1864,
+          "terrain": 8,
+          "shellRail": 1862,
+          "postSolveRead": 1863
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift",
+        "first": 2115,
+        "last": 5242,
+        "samples": 3128,
+        "actual": 9275,
+        "model": {
+          "liftStill": 2,
+          "postSolveRead": 3128,
+          "liftGatePin": 107,
+          "liftTravel": 3019,
+          "shellVertical": 3019
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "upper",
+        "first": 5243,
+        "last": 10319,
+        "samples": 5077,
+        "actual": 15238,
+        "model": {
+          "liftStill": 5077,
+          "terrain": 10,
+          "postSolveRead": 5077,
+          "shellRail": 5074
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "walk",
+        "first": 10320,
+        "last": 10331,
+        "samples": 12,
+        "actual": 12,
+        "model": {
+          "postSolveRead": 12
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "board",
+        "first": 10332,
+        "last": 10362,
+        "samples": 31,
+        "actual": 32,
+        "model": {
+          "postSolveRead": 31,
+          "boardDisable": 1
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "ride",
+        "first": 10363,
+        "last": 10369,
+        "samples": 7,
+        "actual": 25,
+        "model": {
+          "postSolveRead": 7,
+          "liftStill": 6,
+          "terrainSeated": 12
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "exit",
+        "first": 10370,
+        "last": 10400,
+        "samples": 31,
+        "actual": 31,
+        "model": {
+          "postSolveRead": 31
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "walk",
+        "first": 10401,
+        "last": 10449,
+        "samples": 49,
+        "actual": 50,
+        "model": {
+          "postSolveRead": 49,
+          "release": 1
+        },
+        "unresolved": 0
+      }
+    ],
+    "residuals": [],
+    "digest": "6f63d0a5e2a908515559e05abf2efe8a4f5c67948888c9865725e46be8205b68"
+  },
+  "positive": {
+    "samples": 1806,
+    "observed": 31096,
+    "modeled": 31096,
+    "totals": {
+      "idlePeriodic": 5,
+      "liftStill": 7287,
+      "terrain": 21,
+      "standOrClick": 10222,
+      "shellRail": 7080,
+      "pinBoundary": 1,
+      "wideTurnout": 48,
+      "liftGatePin": 107,
+      "liftTravel": 3019,
+      "shellVertical": 3019,
+      "boardDisable": 1,
+      "terrainSeated": 284,
+      "stationFoot": 1,
+      "release": 1
+    },
+    "groups": [
+      {
+        "phase": "wait",
+        "first": 54,
+        "last": 150,
+        "samples": 17,
+        "actual": 2,
+        "model": {
+          "idlePeriodic": 2
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "signal",
+        "first": 156,
+        "last": 300,
+        "samples": 25,
+        "actual": 446,
+        "model": {
+          "liftStill": 150,
+          "terrain": 3,
+          "standOrClick": 150,
+          "shellRail": 143
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "points",
+        "first": 306,
+        "last": 348,
+        "samples": 8,
+        "actual": 98,
+        "model": {
+          "liftStill": 48,
+          "shellRail": 1,
+          "standOrClick": 4,
+          "pinBoundary": 1,
+          "wideTurnout": 44
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lower",
+        "first": 354,
+        "last": 2214,
+        "samples": 311,
+        "actual": 5600,
+        "model": {
+          "liftStill": 1866,
+          "wideTurnout": 4,
+          "terrain": 8,
+          "shellRail": 1861,
+          "standOrClick": 1861
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/securing",
+        "first": 2220,
+        "last": 2262,
+        "samples": 8,
+        "actual": 97,
+        "model": {
+          "liftStill": 3,
+          "shellRail": 1,
+          "standOrClick": 48,
+          "liftGatePin": 45
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/transfer",
+        "first": 2268,
+        "last": 5280,
+        "samples": 503,
+        "actual": 9052,
+        "model": {
+          "liftGatePin": 1,
+          "standOrClick": 3018,
+          "liftStill": 1,
+          "liftTravel": 3016,
+          "shellVertical": 3016
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/landing",
+        "first": 5286,
+        "last": 5340,
+        "samples": 10,
+        "actual": 123,
+        "model": {
+          "liftTravel": 3,
+          "shellVertical": 3,
+          "standOrClick": 60,
+          "liftGatePin": 57
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "upper",
+        "first": 5346,
+        "last": 10422,
+        "samples": 847,
+        "actual": 15246,
+        "model": {
+          "liftGatePin": 4,
+          "standOrClick": 5081,
+          "liftStill": 5077,
+          "terrain": 10,
+          "shellRail": 5074
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "waitAfter",
+        "first": 10428,
+        "last": 10530,
+        "samples": 18,
+        "actual": 1,
+        "model": {
+          "idlePeriodic": 1
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "board",
+        "first": 10536,
+        "last": 10560,
+        "samples": 5,
+        "actual": 1,
+        "model": {
+          "boardDisable": 1
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "ride",
+        "first": 10566,
+        "last": 10704,
+        "samples": 24,
+        "actual": 426,
+        "model": {
+          "liftStill": 142,
+          "terrainSeated": 284
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "exit",
+        "first": 10710,
+        "last": 10734,
+        "samples": 5,
+        "actual": 0,
+        "model": {},
+        "unresolved": 0
+      },
+      {
+        "phase": "walk",
+        "first": 10740,
+        "last": 10884,
+        "samples": 25,
+        "actual": 4,
+        "model": {
+          "stationFoot": 1,
+          "release": 1,
+          "idlePeriodic": 2
+        },
+        "unresolved": 0
+      }
+    ],
+    "residuals": [],
+    "digest": "e6d074ea6aebd26b8d0958ae5fea1d76aab57fe6714c393628df80ed346d8610"
+  },
+  "estop": {
+    "samples": 433,
+    "observed": 6990,
+    "modeled": 6990,
+    "totals": {
+      "idlePeriodic": 3,
+      "liftStill": 2068,
+      "terrain": 11,
+      "standOrClick": 2312,
+      "shellRail": 2006,
+      "pinBoundary": 1,
+      "wideTurnout": 48,
+      "liftGatePin": 46,
+      "liftTravel": 247,
+      "shellVertical": 247,
+      "terrainRelease": 1
+    },
+    "groups": [
+      {
+        "phase": "wait",
+        "first": 24,
+        "last": 108,
+        "samples": 15,
+        "actual": 1,
+        "model": {
+          "idlePeriodic": 1
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "signal",
+        "first": 114,
+        "last": 258,
+        "samples": 25,
+        "actual": 446,
+        "model": {
+          "liftStill": 150,
+          "terrain": 3,
+          "standOrClick": 150,
+          "shellRail": 143
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "points",
+        "first": 264,
+        "last": 306,
+        "samples": 8,
+        "actual": 98,
+        "model": {
+          "liftStill": 48,
+          "shellRail": 1,
+          "standOrClick": 4,
+          "pinBoundary": 1,
+          "wideTurnout": 44
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lower",
+        "first": 312,
+        "last": 2172,
+        "samples": 311,
+        "actual": 5600,
+        "model": {
+          "liftStill": 1866,
+          "wideTurnout": 4,
+          "terrain": 8,
+          "shellRail": 1861,
+          "standOrClick": 1861
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/securing",
+        "first": 2178,
+        "last": 2220,
+        "samples": 8,
+        "actual": 97,
+        "model": {
+          "liftStill": 3,
+          "shellRail": 1,
+          "standOrClick": 48,
+          "liftGatePin": 45
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/transfer",
+        "first": 2226,
+        "last": 2400,
+        "samples": 30,
+        "actual": 538,
+        "model": {
+          "liftGatePin": 1,
+          "standOrClick": 180,
+          "liftStill": 1,
+          "liftTravel": 178,
+          "shellVertical": 178
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/emergencyBrake",
+        "first": 2406,
+        "last": 2466,
+        "samples": 11,
+        "actual": 198,
+        "model": {
+          "liftTravel": 66,
+          "shellVertical": 66,
+          "standOrClick": 66
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "lift/fault",
+        "first": 2472,
+        "last": 2472,
+        "samples": 1,
+        "actual": 10,
+        "model": {
+          "liftTravel": 3,
+          "shellVertical": 3,
+          "standOrClick": 3,
+          "terrainRelease": 1
+        },
+        "unresolved": 0
+      },
+      {
+        "phase": "waitAfter",
+        "first": 2478,
+        "last": 2616,
+        "samples": 24,
+        "actual": 2,
+        "model": {
+          "idlePeriodic": 2
+        },
+        "unresolved": 0
+      }
+    ],
+    "residuals": [],
+    "digest": "dab58686129367255d23abbcd145d3659b89f08633dbf22ba7a77f9816b542a3"
+  }
+}
