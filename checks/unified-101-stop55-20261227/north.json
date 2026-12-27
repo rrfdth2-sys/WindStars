@@ -1,0 +1,582 @@
+{
+  "stats": {
+    "source": "ad821900819bd171a302fe0b07a2212e85cb8e04ee19531894bfab0506e6a42f",
+    "files": 854,
+    "web": "8f4c748acd67bd7522f91d62f39583c7ceb607a872567e5d756787d5d4c99712",
+    "original": false,
+    "service": {
+      "regionId": "m02.silver-foothills",
+      "runId": "m02.silver-foothills.western-corridor",
+      "s0": 0,
+      "s1": 41.083345953707585
+    },
+    "seam": 41.083345953707585,
+    "flags": 38,
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "bodies": 1414,
+    "colliders": 21798,
+    "ticks": 2861,
+    "solves": 2861,
+    "saves": 6,
+    "origin": [
+      -39.11106491088867,
+      5.992600574493408,
+      -69.76242065429688
+    ],
+    "ownKeys": 2,
+    "activeSteps": {
+      "106": 13,
+      "116": 1,
+      "121": 167,
+      "136": 24,
+      "140": 47,
+      "151": 1,
+      "153": 126,
+      "154": 255,
+      "156": 25,
+      "157": 23,
+      "159": 2,
+      "184": 48,
+      "193": 25,
+      "201": 2,
+      "211": 23,
+      "216": 25,
+      "236": 23,
+      "237": 25,
+      "242": 23,
+      "243": 48,
+      "244": 212,
+      "253": 213,
+      "256": 23,
+      "257": 12,
+      "259": 141,
+      "261": 15,
+      "262": 210,
+      "263": 98,
+      "270": 53,
+      "272": 19,
+      "276": 15,
+      "277": 60,
+      "278": 133,
+      "280": 45,
+      "282": 37,
+      "286": 29,
+      "290": 30,
+      "293": 75,
+      "295": 60,
+      "296": 23,
+      "301": 37,
+      "302": 153,
+      "303": 32,
+      "307": 97,
+      "312": 42,
+      "313": 53,
+      "314": 18
+    },
+    "effective": 55,
+    "legacyChecks": 17166,
+    "legacy": 6,
+    "guard": {
+      "active": 259,
+      "bufferCount": 2,
+      "vehicles": 5,
+      "lifts": 2,
+      "fallbacks": 0
+    }
+  },
+  "status": "NATIVE_COMPLETED",
+  "steps": 2861,
+  "guards": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "events": [
+    {
+      "name": "station",
+      "n": 6,
+      "s": 3.6,
+      "v": 0,
+      "pose": [
+        -39.11106491088867,
+        5.992600574493408,
+        -69.76242065429688
+      ],
+      "phase": "walk",
+      "owner": "m02.silver-foothills",
+      "rev": 0,
+      "station": "m02.silver-foothills.foot",
+      "collider": true,
+      "block": null,
+      "notice": "银月南麓站 · 矿车已停稳"
+    },
+    {
+      "name": "boarded",
+      "n": 44,
+      "s": 3.6,
+      "v": 0,
+      "pose": [
+        -38.09967551114502,
+        6.4795,
+        -68.01232388367757
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "m02.silver-foothills.foot",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 前进"
+    },
+    {
+      "name": "refuse-moving",
+      "n": 260,
+      "s": 9.543983619214282,
+      "v": 2.5768538826932836,
+      "pose": [
+        -32.97146497273376,
+        6.4285388392578175,
+        -71.1181271022001
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "2.58 m/s · 请先在任一站台停稳再下车",
+      "speedBefore": 2.5833988310609843
+    },
+    {
+      "name": "conflict-held",
+      "n": 381,
+      "s": 11.08751687874741,
+      "v": 0,
+      "pose": [
+        -31.552421819069586,
+        6.322207660277784,
+        -71.79832070490232
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 前进"
+    },
+    {
+      "name": "refused-near",
+      "n": 417,
+      "s": 11.08751687874741,
+      "v": 0,
+      "pose": [
+        -31.552421819069586,
+        6.322207660277784,
+        -71.79832070490232
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "braking-foothills",
+      "n": 1099,
+      "s": 37.76001868623524,
+      "v": 2.5862646093955943,
+      "pose": [
+        -5.518674715912927,
+        3.1909539367861925,
+        -75.4617286399874
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "power",
+      "command": "DRIVE",
+      "reason": "RUN",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "2.59 m/s · 前进",
+      "prediction": 39.33626888103912
+    },
+    {
+      "name": "parked-foothills",
+      "n": 1180,
+      "s": 39.33626888103912,
+      "v": 0,
+      "pose": [
+        -3.9808124118230177,
+        3.0870465579365978,
+        -75.46151834909537
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 制动停车",
+      "braking": 39.33626888103912
+    },
+    {
+      "name": "refused-foothills",
+      "n": 1216,
+      "s": 39.33626888103912,
+      "v": 0,
+      "pose": [
+        -3.9808124118230177,
+        3.0870465579365978,
+        -75.46151834909537
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "braking-north",
+      "n": 2121,
+      "s": 78.97228821279423,
+      "v": 3.096549758828727,
+      "pose": [
+        32.639834949626014,
+        4.227772823873081,
+        -65.58284175378232
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "power",
+      "command": "DRIVE",
+      "reason": "RUN",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "3.10 m/s · 前进",
+      "prediction": 81.00395234690369
+    },
+    {
+      "name": "parked-north",
+      "n": 2209,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        34.235140058888945,
+        4.227772823873081,
+        -64.32480329563155
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 制动停车",
+      "braking": 81.00395234690369
+    },
+    {
+      "name": "refused-wet",
+      "n": 2245,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        34.235140058888945,
+        4.227772823873081,
+        -64.32480329563155
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 1,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "withdraw-end",
+      "n": 2293,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        34.235140058888945,
+        4.227772823873081,
+        -64.32480329563155
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 2,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 落点变化 · 已沿原路退回"
+    },
+    {
+      "name": "exit-end",
+      "n": 2360,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        36.34271389116726,
+        3.510489304128208,
+        -66.67440593043933
+      ],
+      "phase": "walk",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 3,
+      "station": "",
+      "collider": true,
+      "block": null,
+      "notice": "原车已停稳 · 跨栏上车"
+    },
+    {
+      "name": "explore-refuse-far",
+      "n": 2502,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        38.121402740478516,
+        4.144804611206054,
+        -68.9906234741211
+      ],
+      "phase": "walk",
+      "owner": "",
+      "rev": 0,
+      "station": "m02.jade-west-return.bank",
+      "collider": true,
+      "block": null,
+      "far": 2.988470117153028
+    },
+    {
+      "name": "returned",
+      "n": 2646,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        36.35829162597656,
+        3.5223151588439943,
+        -66.6956787109375
+      ],
+      "phase": "walk",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 3,
+      "station": "",
+      "collider": true,
+      "block": null,
+      "notice": "原车已停稳 · 跨栏上车",
+      "miss": 0.028897194529418427,
+      "canBoard": "true"
+    },
+    {
+      "name": "board-end",
+      "n": 2708,
+      "s": 81.00395234690369,
+      "v": 0,
+      "pose": [
+        34.235140058888945,
+        4.227772823873081,
+        -64.32480329563155
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 4,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 前进"
+    },
+    {
+      "name": "departed",
+      "n": 2785,
+      "s": 80.53665267827118,
+      "v": -1.0225863584064232,
+      "pose": [
+        33.86820659955853,
+        4.227772823873081,
+        -64.61416261676683
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "power",
+      "command": "DRIVE",
+      "reason": "RUN",
+      "rev": 4,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "1.02 m/s · 后退"
+    },
+    {
+      "name": "refuse-adjacent",
+      "n": 2861,
+      "s": 80.25144466722084,
+      "v": 0,
+      "pose": [
+        33.64425531273289,
+        4.227772823873081,
+        -64.79076791310992
+      ],
+      "phase": "ride",
+      "owner": "m02.silver-foothills",
+      "arm": "brake",
+      "command": "PARK",
+      "reason": "BRAKE",
+      "rev": 4,
+      "station": "",
+      "collider": false,
+      "block": null,
+      "notice": "0.00 m/s · 请先在任一站台停稳再下车"
+    }
+  ],
+  "landing": [
+    36.34271389116726,
+    3.510489304128208,
+    -66.67440593043933
+  ],
+  "far": 2.988470117153028,
+  "back": [
+    36.35829162597656,
+    3.5223151588439943,
+    -66.6956787109375
+  ],
+  "recovery": [
+    {
+      "label": "landed",
+      "region": "windstars.base.site.mirror",
+      "layer": "L0",
+      "deviation": 0.015000228881836275
+    },
+    {
+      "label": "exploring",
+      "region": "windstars.base.site.mirror",
+      "layer": "L0",
+      "deviation": 0.018469636440276993
+    },
+    {
+      "label": "return",
+      "region": "windstars.base.site.mirror",
+      "layer": "L0",
+      "deviation": 0.02066326618194614
+    }
+  ],
+  "others": [
+    [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+    ],
+    [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+    ]
+  ],
+  "vertices": 91612,
+  "bones": 65,
+  "order": [
+    "pelvis",
+    "chest",
+    "foot1",
+    "foot-1",
+    "calf1",
+    "calf-1",
+    "hand1",
+    "hand-1"
+  ],
+  "trace": "0e40f896cf5460d2a442ea8d17d322fcf46c48d8e2473d47db0440615d9dc877",
+  "peak": 3.0999928008716,
+  "poseCheck": {
+    "withdraw": {
+      "steps": 48,
+      "first": 2246,
+      "last": 2293,
+      "barVertices": 0,
+      "sideVertices": 0,
+      "minVertexGap": 0.03676619570318044,
+      "maxStep": 0.09071560500984062,
+      "maxRootStep": 0.09071560500984434,
+      "minAboveRail": 0.0394383399900462
+    },
+    "exit": {
+      "steps": 62,
+      "first": 2299,
+      "last": 2360,
+      "barVertices": 0,
+      "sideVertices": 0,
+      "minVertexGap": 0.08471536124157288,
+      "maxStep": 0.10804197808946935,
+      "maxRootStep": 0.11302979805947812,
+      "minAboveRail": 0.12254112474469703
+    },
+    "board": {
+      "steps": 62,
+      "first": 2647,
+      "last": 2708,
+      "barVertices": 0,
+      "sideVertices": 0,
+      "minVertexGap": 0.1710353509466488,
+      "maxStep": 0.10844368879015186,
+      "maxRootStep": 0.11339008962123173,
+      "minAboveRail": 0.2349899973070888
+    }
+  },
+  "walkSteps": 286,
+  "raw": "d7e8bbd5d38274fbb4c9b79b311349ff9b96433e612ae2deec4809783a8d40a7",
+  "matched55ExceptStats": true,
+  "comparison55": "caeab974b2aa7e66029ef8287494cf9fcbc4052dbdd0a970ea27adc4b5cbeb85"
+}

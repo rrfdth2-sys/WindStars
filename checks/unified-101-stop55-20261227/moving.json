@@ -1,0 +1,87 @@
+{
+  "test": "isolated real Rapier bodies, no map changes",
+  "predicate": "3df437c9e30be83545175c02f0cec37bb6b6d4864571de2e1f91496681acd22f",
+  "source": "cb05b8750c82b1ffe8fa986e4dfd3ae4fca1c7ba7528c4f409b94e5bac011ff1",
+  "records": [
+    {
+      "name": "incoming",
+      "speed": 12,
+      "high": 0,
+      "r": 0.1,
+      "kind": "ball",
+      "dt": 1.0333333333333334,
+      "allowed": false,
+      "reversed": false
+    },
+    {
+      "name": "reverse",
+      "speed": -12,
+      "high": 0,
+      "r": 0.1,
+      "kind": "ball",
+      "dt": 1.0333333333333334,
+      "allowed": true,
+      "reversed": true
+    },
+    {
+      "name": "overhead",
+      "speed": 12,
+      "high": 12,
+      "r": 0.1,
+      "kind": "ball",
+      "dt": 1.0333333333333334,
+      "allowed": true,
+      "reversed": true
+    },
+    {
+      "name": "crosses-within-one-step",
+      "speed": 770,
+      "high": 0,
+      "r": 0.12,
+      "kind": "box",
+      "dt": 0.016666666666666666,
+      "allowed": false,
+      "reversed": false
+    },
+    {
+      "name": "sensor",
+      "speed": 12,
+      "high": 0,
+      "r": 0.1,
+      "kind": "sensor",
+      "dt": 1.0333333333333334,
+      "allowed": true,
+      "reversed": true
+    },
+    {
+      "name": "pending-target",
+      "speed": 0,
+      "high": 0,
+      "r": 0.15,
+      "kind": "kinematic",
+      "dt": 1.0333333333333334,
+      "allowed": false,
+      "reversed": false
+    },
+    {
+      "name": "parked-outside",
+      "speed": 0,
+      "high": 0,
+      "r": 0.25,
+      "kind": "ball",
+      "dt": 1.0333333333333334,
+      "allowed": true,
+      "reversed": true
+    },
+    {
+      "name": "near-edge",
+      "speed": 4.84,
+      "high": 0,
+      "r": 0.6,
+      "kind": "box",
+      "dt": 1.0333333333333334,
+      "allowed": false,
+      "reversed": false
+    }
+  ]
+}
