@@ -154,6 +154,43 @@ if done:
     marks=[q['label']for q in events if q.get('label')in expected]
     assert marks==expected
     assert len(pauses)==1
+work={}
+if done:
+    # The lift host only samples seated physics. Its rider field stays at
+    # the last seat-distance snapshot, even after the ride controller exits.
+    i=mil['exitPhase'];k=mil['restored'];home=mil['lowStation'];signal=mil['signal']
+    click=next(q['n']for q in meta['operations']if q.get('click')=='exit')
+    assert click==i-1 and home<click<k and all(rows[j]['t']['mounted']for j in range(cut,i))
+    assert all(not rows[j]['t']['mounted'] for j in range(i,N+1))
+    assert all(lift(j)==lift(click)for j in range(click,N+1))
+    assert all(rows[j]['x']['revision']==2 and rows[j]['t']['saves']==2 for j in range(k,N+1))
+    assert all(rows[j]['t']['ground'] and not rows[j]['t']['air'] for j in range(k,N+1))
+    assert stats['airborne']==[[1,3]] and meta['end']['airTicks']==3
+    assert not meta['tally']['bufferFailures'] and meta['tally']['low']==meta['tally']['high']==106
+    assert len(stats['occupancy'])==2 and stats['occupancy'][-1][1]<signal
+    platform=next(e for e in events if e.get('k')=='low-stable')
+    foot=platform['feet'];support=foot['support']
+    assert support['enabled'] and not support['sensor'] and foot['dry'] and foot['canStand']
+    assert foot['capObstruction'] is None and foot['normal']['y']>.99 and 0<=foot['gap']<.02
+    assert exitReceipt['xyz']==rows[k]['t']['p'] and exitReceipt==platform['exit']
+    assert rows[N]['t']['p']==foot['p']==platform['p']
+    finalPoints=rows[N]['t']['z'];assert finalPoints['authorized'] and not finalPoints['pending']
+    assert finalPoints['selected']==finalPoints['real']['seated']==finalPoints['real']['locked']=='main'
+    assert not finalPoints['real']['occupied'] and not finalPoints['real']['moving']
+    assert stats['end']['station']==low['id'] and stats['end']['reason']=='BERTH'
+    assert not stats['end']['target'] and not stats['end']['block'] and not stats['end']['hit']
+    work=dict(onSeat=[mil['mounted'],click,click-mil['mounted']+1],
+      occupancy=stats['occupancy'],airborneBeforeCall=stats['airborne'],
+      exitClick=click,settledAfter=k,observedAfterExit=N-k,
+      liftRiderSnapshotAtExit=lift(click)['rider'],controllerMountedAtEnd=rows[N]['t']['mounted'],
+      finalFeet=platform['p'],supportGapM=foot['gap'],upNormalY=foot['normal']['y'],
+      supportSolid=support['enabled'] and not support['sensor'],headroomM=foot['headroomM'],
+      dry=foot['dry'],canStand=foot['canStand'],canBoard=rows[N]['t']['canBoard'],
+      clearCapsule=foot['capObstruction'] is None,settleFirstStepM=rows[k+1]['delta'],
+      maxPostExitMotionM=max(rows[j]['delta']for j in range(k+1,N+1)),
+      originalKeys=stats['legacy'],active=stats['active'],roster=stats['roster'],
+      buffers=stats['buffers'],queriesAtPause=rows[cut]['t']['query'],queriesAtEnd=rows[N]['t']['query'],
+      indexesAtPause=rows[cut]['fullIndexes'],indexesAtEnd=rows[N]['fullIndexes'])
 status=lambda v:'PASS' if v else 'HOLD'
 marks=dict(pause=cut,resume=cut+1,land=land,lowPin=pin,lowOpen=opened,chockReleaseStart=unlock,chocksClear=released,railPermit=permit,
         lowDepart=start,lowCross=cross,reverseBrake=mil['reverseBrake'],signal=mil['signal'],mainLock=mil['main'],
@@ -166,7 +203,7 @@ result=dict(
         stopped=status(mil['lowStation']),restored=status(mil['restored']),stable48CanBoard=status(done)),
     resumed=dict(steps=N-cut,solves=N-cut,downM=drop,railM=rail,queryIndexes=rows[N]['fullIndexes']-rows[cut]['fullIndexes'],
         shapeQueries=rows[N]['t']['query']-rows[cut]['t']['query']),
-    exitReceipt=exitReceipt,
+    exitReceipt=exitReceipt,platformEvidence=work,
     prior=dict(steps=cut,rawParts=286,rawStepsSHA256=prefixSteps,rawPostSHA256=prefixPost,publicSHA256=prefixPublic,ledgerSHA256=prefixLedger),
     current=dict(steps=N,rawParts=len(ledger),rawStepsSHA256=meta['rawStepsSha256'],rawPostSHA256=meta['rawPostSha256'],
         publicSHA256=d.hexdigest(),ledgerSHA256=sha256((root/'ledger.json').read_bytes()).hexdigest()))

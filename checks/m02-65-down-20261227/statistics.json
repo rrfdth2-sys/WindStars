@@ -1,12 +1,12 @@
 {
-  "result": "VERIFIED_PREFIX_HOLD",
+  "result": "PASS",
   "session": "2026-12-27T09:35:14.132Z",
-  "ticks": 19080,
-  "solves": 19080,
-  "complete": false,
+  "ticks": 20897,
+  "solves": 20897,
+  "complete": true,
   "emptyRailM": 129.3003458008442,
   "emptyRiseM": 58.435194823327514,
-  "loadedRailM": 103.33646523618985,
+  "loadedRailM": 129.3003458008442,
   "loadedDropM": 58.435194823327514,
   "railSegments": {
     "empty": [
@@ -30,7 +30,15 @@
       ],
       [
         18614,
-        19080
+        19867
+      ],
+      [
+        19871,
+        20591
+      ],
+      [
+        20662,
+        20805
       ]
     ]
   },
@@ -48,6 +56,10 @@
     [
       344,
       746
+    ],
+    [
+      20046,
+      20448
     ]
   ],
   "milestones": {
@@ -76,13 +88,13 @@
     "lowPin": 18553,
     "lowOpen": 18582,
     "lowPermit": 18598,
-    "reverseBrake": null,
-    "signal": null,
-    "main": null,
-    "lowTarget": null,
-    "lowStation": null,
-    "exitPhase": null,
-    "restored": null
+    "reverseBrake": 19869,
+    "signal": 20591,
+    "main": 20653,
+    "lowTarget": 20655,
+    "lowStation": 20805,
+    "exitPhase": 20818,
+    "restored": 20849
   },
   "reverseCrossings": {
     "ridgeJoin": {
@@ -194,6 +206,58 @@
         "KeyS",
         true
       ]
+    ],
+    [
+      20591,
+      [
+        "keyboard",
+        "KeyS",
+        false
+      ]
+    ],
+    [
+      20603,
+      [
+        "rail",
+        "main"
+      ]
+    ],
+    [
+      20653,
+      [
+        "rail",
+        "auto"
+      ]
+    ],
+    [
+      20654,
+      [
+        "rail",
+        "low"
+      ]
+    ],
+    [
+      20655,
+      [
+        "keyboard",
+        "KeyS",
+        true
+      ]
+    ],
+    [
+      20805,
+      [
+        "keyboard",
+        "KeyS",
+        false
+      ]
+    ],
+    [
+      20817,
+      [
+        "rail",
+        "exit"
+      ]
     ]
   ],
   "maxBodyStepM": 0.020000457763671875,
@@ -202,14 +266,14 @@
   "maxDeckErrorM": 1.8742477436717309e-06,
   "maxRailMps": 1.15,
   "maxLiftMps": 1.2,
-  "postDrawSteps": 8711,
+  "postDrawSteps": 10528,
   "fullIndexes": [
     1,
     51,
     30713,
-    56935
+    62183
   ],
-  "query": 110215,
+  "query": 122400,
   "body": 803158892473,
   "legacy": 8,
   "active": 106,
@@ -228,29 +292,29 @@
     ]
   ],
   "end": {
-    "n": 19080,
-    "s": 27.763880564654375,
-    "v": -1.1454533333333332,
+    "n": 20897,
+    "s": 1.8000000000000007,
+    "v": 0,
     "position": [
-      -97.31635284423828,
+      -90.0199966430664,
       -25.305999755859375,
-      -177.20924377441406
+      -196.22000122070312
     ],
     "actor": [
-      -97.34760648533859,
-      -24.937,
-      -177.3865040991568
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
     ],
     "model": [
-      -97.31635,
+      -90.02,
       -25.936,
-      -177.20924
+      -196.22
     ],
-    "state": "ride",
+    "state": "walk",
     "gear": -1,
-    "arm": "power",
-    "reason": "RUN",
-    "station": "",
+    "arm": "brake",
+    "reason": "BERTH",
+    "station": "m02.tide-ledge.b",
     "target": null,
     "block": null,
     "hit": null,
@@ -262,7 +326,7 @@
       "y": 0,
       "v": 0,
       "dy": 0,
-      "brake": "power",
+      "brake": "brake",
       "custody": "rail",
       "ready": false,
       "permit": true,
@@ -291,7 +355,7 @@
       ],
       "deckFit": false,
       "rider": true,
-      "station": 27.782971453543265,
+      "station": 1.8000000000000007,
       "delta": 9.155273517080786e-08
     },
     "mechanics": {
@@ -318,32 +382,32 @@
       "solid": true
     },
     "points": {
-      "selected": "west",
+      "selected": "main",
       "pending": null,
       "authorized": true,
       "stage": "dock",
       "real": {
         "moving": false,
-        "locked": "west",
-        "seated": "west",
+        "locked": "main",
+        "seated": "main",
         "occupied": false,
         "proved": true
       },
       "denied": 0
     },
-    "held": true,
-    "seat": true,
-    "capsule": false,
+    "held": false,
+    "seat": false,
+    "capsule": true,
     "ground": true,
-    "saves": 1,
-    "board": false,
+    "saves": 2,
+    "board": true,
     "proof": {
       "ports": [
         true,
         true
       ],
-      "portRays": 244492,
-      "headRays": 96550,
+      "portRays": 258708,
+      "headRays": 110002,
       "maxEndGap": 0.01450562165463935,
       "fixed": {
         "samples": 7728,
@@ -354,7 +418,7 @@
         "maxBedM": 0.00016172051429749063
       }
     },
-    "trigger": "reverse-to-switch"
+    "trigger": "on-platform"
   },
   "pauses": [
     {
@@ -396,9 +460,32 @@
     "down-chock",
     "down-brake",
     "down-deck",
-    "down-authority"
+    "down-authority",
+    "low-false-permit",
+    "low-opening-in-motion",
+    "low-pin-not-engaged",
+    "low-no-low-lock",
+    "low-clamp-still-on",
+    "low-unproved-low-port",
+    "low-cross-wrong-side",
+    "low-cross-missing-grant",
+    "low-cross-unauthorized-switch",
+    "low-cross-unproved-switch",
+    "low-cross-wrong-layer",
+    "low-cross-no-seat",
+    "missing-reverse-stop",
+    "moving-while-occupied",
+    "points-under-power",
+    "wrong-station",
+    "platform-capsule",
+    "platform-receipt",
+    "platform-legacy",
+    "platform-closed-board",
+    "platform-standing",
+    "platform-yard-access",
+    "platform-missing-buffer"
   ],
-  "hash": "6819c8763b990a5ecbc403724b0abad69816e73ae64c29adb22d9cc55a3238cf",
+  "hash": "e196b29f8edb33c2845580926a45650e54bec18ab2270a36e7e3404ae2b7f206",
   "phaseCounters": [
     {
       "name": "station-start",
@@ -561,12 +648,108 @@
       "first": 18609,
       "priorIndexes": 55506,
       "priorQueries": 106129,
-      "last": 19080,
-      "indexes": 56935,
-      "shapeQueries": 110215,
-      "builds": 1429,
-      "steps": 472,
-      "shapes": 4086
+      "last": 20591,
+      "indexes": 61505,
+      "shapeQueries": 121827,
+      "builds": 5999,
+      "steps": 1983,
+      "shapes": 15698
+    },
+    {
+      "name": "signal-braked",
+      "first": 20592,
+      "priorIndexes": 61505,
+      "priorQueries": 121827,
+      "last": 20603,
+      "indexes": 61530,
+      "shapeQueries": 121827,
+      "builds": 25,
+      "steps": 12,
+      "shapes": 0
+    },
+    {
+      "name": "main-locked",
+      "first": 20604,
+      "priorIndexes": 61530,
+      "priorQueries": 121827,
+      "last": 20653,
+      "indexes": 61630,
+      "shapeQueries": 121977,
+      "builds": 100,
+      "steps": 50,
+      "shapes": 150
+    },
+    {
+      "name": "picker",
+      "first": 20654,
+      "priorIndexes": 61630,
+      "priorQueries": 121977,
+      "last": 20654,
+      "indexes": 61632,
+      "shapeQueries": 121980,
+      "builds": 2,
+      "steps": 1,
+      "shapes": 3
+    },
+    {
+      "name": "target-low",
+      "first": 20655,
+      "priorIndexes": 61632,
+      "priorQueries": 121980,
+      "last": 20655,
+      "indexes": 61634,
+      "shapeQueries": 121983,
+      "builds": 2,
+      "steps": 1,
+      "shapes": 3
+    },
+    {
+      "name": "reverse-to-low",
+      "first": 20656,
+      "priorIndexes": 61634,
+      "priorQueries": 121983,
+      "last": 20805,
+      "indexes": 62077,
+      "shapeQueries": 122400,
+      "builds": 443,
+      "steps": 150,
+      "shapes": 417
+    },
+    {
+      "name": "low-parked",
+      "first": 20806,
+      "priorIndexes": 62077,
+      "priorQueries": 122400,
+      "last": 20817,
+      "indexes": 62102,
+      "shapeQueries": 122400,
+      "builds": 25,
+      "steps": 12,
+      "shapes": 0
+    },
+    {
+      "name": "exit-low",
+      "first": 20818,
+      "priorIndexes": 62102,
+      "priorQueries": 122400,
+      "last": 20849,
+      "indexes": 62135,
+      "shapeQueries": 122400,
+      "builds": 33,
+      "steps": 32,
+      "shapes": 0
+    },
+    {
+      "name": "on-platform",
+      "first": 20850,
+      "priorIndexes": 62135,
+      "priorQueries": 122400,
+      "last": 20897,
+      "indexes": 62183,
+      "shapeQueries": 122400,
+      "builds": 48,
+      "steps": 48,
+      "shapes": 0
     }
   ]
 }

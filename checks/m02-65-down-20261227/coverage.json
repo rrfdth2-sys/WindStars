@@ -1,6 +1,6 @@
 {
   "nativeOnly": true,
-  "overall": "HOLD",
+  "overall": "PASS",
   "session": "2026-12-27T09:35:14.132Z",
   "priorHead": "75097cf8e3603505f9f618e5fd8abb0961318a68",
   "pausedSeconds": 186.341,
@@ -445,28 +445,65 @@
       "indexes": 56068,
       "queries": 107614
     },
-    "reverseBrake": null,
-    "signal": null,
-    "mainLock": null,
-    "manualTarget": null,
-    "lowStation": null,
-    "exitPhase": null,
-    "restored": null,
-    "last": {
-      "tick": 19080,
-      "railM": 27.763880564654375,
-      "railMps": -1.1454533333333332,
+    "reverseBrake": {
+      "tick": 19869,
+      "railM": 14.25,
+      "railMps": 0,
       "liftM": 0,
       "liftMps": 0,
       "position": [
-        -97.31635284423828,
+        -99.44425201416016,
         -25.305999755859375,
-        -177.20924377441406
+        -190.5366973876953
       ],
       "actor": [
-        -97.34760648533859,
+        -99.42793413683512,
         -24.937,
-        -177.3865040991568
+        -190.71595596728744
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": true,
+      "capsule": false,
+      "station": "",
+      "canBoard": false,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "west",
+      "indexes": 59301,
+      "queries": 116381
+    },
+    "signal": {
+      "tick": 20591,
+      "railM": 2.55,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.7699966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
       ],
       "layer": "L-2",
       "phase": "ride",
@@ -493,8 +530,272 @@
         -0.06000038146972657
       ],
       "switch": "west",
-      "indexes": 56935,
-      "queries": 110215
+      "indexes": 61505,
+      "queries": 121827
+    },
+    "mainLock": {
+      "tick": 20653,
+      "railM": 2.55,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.7699966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": true,
+      "capsule": false,
+      "station": "",
+      "canBoard": false,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 61630,
+      "queries": 121977
+    },
+    "manualTarget": {
+      "tick": 20655,
+      "railM": 2.55,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.7699966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -90.59000000000141,
+        -24.937,
+        -196.22
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": true,
+      "capsule": false,
+      "station": "",
+      "canBoard": false,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 61634,
+      "queries": 121983
+    },
+    "lowStation": {
+      "tick": 20805,
+      "railM": 1.8000000000000007,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.0199966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": true,
+      "capsule": false,
+      "station": "m02.tide-ledge.b",
+      "canBoard": false,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 62077,
+      "queries": 122400
+    },
+    "exitPhase": {
+      "tick": 20818,
+      "railM": 1.8000000000000007,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.0199966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -89.8405428804561,
+        -24.936887476634602,
+        -196.22609232497177
+      ],
+      "layer": null,
+      "phase": "exit",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": false,
+      "capsule": false,
+      "station": "m02.tide-ledge.b",
+      "canBoard": false,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 62103,
+      "queries": 122400
+    },
+    "restored": {
+      "tick": 20849,
+      "railM": 1.8000000000000007,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.0199966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -90.02000000001307,
+        -25.5280003516674,
+        -198.24
+      ],
+      "layer": null,
+      "phase": "walk",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": false,
+      "capsule": true,
+      "station": "m02.tide-ledge.b",
+      "canBoard": true,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 62135,
+      "queries": 122400
+    },
+    "last": {
+      "tick": 20897,
+      "railM": 1.8000000000000007,
+      "railMps": 0,
+      "liftM": 0,
+      "liftMps": 0,
+      "position": [
+        -90.0199966430664,
+        -25.305999755859375,
+        -196.22000122070312
+      ],
+      "actor": [
+        -90.0199966430664,
+        -25.57390151977539,
+        -198.24000549316406
+      ],
+      "layer": null,
+      "phase": "walk",
+      "body": 803158892473,
+      "arm": "brake",
+      "seated": false,
+      "capsule": true,
+      "station": "m02.tide-ledge.b",
+      "canBoard": true,
+      "custody": "rail",
+      "permit": true,
+      "pins": [
+        true,
+        false
+      ],
+      "doors": [
+        true,
+        false
+      ],
+      "chocksM": [
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
+      ],
+      "switch": "main",
+      "indexes": 62183,
+      "queries": 122400
     }
   },
   "ticks": {
@@ -508,35 +809,101 @@
     "railPermit": 18598,
     "lowDepart": 18614,
     "lowCross": 18791,
-    "reverseBrake": null,
-    "signal": null,
-    "mainLock": null,
-    "manualTarget": null,
-    "lowStation": null,
-    "exitPhase": null,
-    "restored": null,
-    "last": 19080
+    "reverseBrake": 19869,
+    "signal": 20591,
+    "mainLock": 20653,
+    "manualTarget": 20655,
+    "lowStation": 20805,
+    "exitPhase": 20818,
+    "restored": 20849,
+    "last": 20897
   },
   "acceptance": {
     "continuousPrefix": "PASS",
     "loadedDescent": "PASS",
     "lowInterlocks": "PASS",
     "lowCross": "PASS",
-    "reverseBrake": "HOLD",
-    "mainLock": "HOLD",
-    "stopped": "HOLD",
-    "restored": "HOLD",
-    "stable48CanBoard": "HOLD"
+    "reverseBrake": "PASS",
+    "mainLock": "PASS",
+    "stopped": "PASS",
+    "restored": "PASS",
+    "stable48CanBoard": "PASS"
   },
   "resumed": {
-    "steps": 2336,
-    "solves": 2336,
+    "steps": 4153,
+    "solves": 4153,
     "downM": 35.00290315666085,
-    "railM": 8.31942702115661,
-    "queryIndexes": 6950,
-    "shapeQueries": 4136
+    "railM": 34.28330758581099,
+    "queryIndexes": 12198,
+    "shapeQueries": 16321
   },
-  "exitReceipt": null,
+  "exitReceipt": {
+    "id": "m02.tide-ledge.b",
+    "xyz": [
+      -90.02000000001307,
+      -25.5280003516674,
+      -198.24
+    ],
+    "capsuleEnabled": true,
+    "stanceM": 0.058
+  },
+  "platformEvidence": {
+    "onSeat": [
+      10363,
+      20817,
+      10455
+    ],
+    "occupancy": [
+      [
+        344,
+        746
+      ],
+      [
+        20046,
+        20448
+      ]
+    ],
+    "airborneBeforeCall": [
+      [
+        1,
+        3
+      ]
+    ],
+    "exitClick": 20817,
+    "settledAfter": 20849,
+    "observedAfterExit": 48,
+    "liftRiderSnapshotAtExit": true,
+    "controllerMountedAtEnd": false,
+    "finalFeet": [
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
+    ],
+    "supportGapM": 0.012099655866624204,
+    "upNormalY": 1,
+    "supportSolid": true,
+    "headroomM": 5,
+    "dry": true,
+    "canStand": true,
+    "canBoard": true,
+    "clearCapsule": true,
+    "settleFirstStepM": 0.04600035068736906,
+    "maxPostExitMotionM": 0.04600035068736906,
+    "originalKeys": 8,
+    "active": 106,
+    "roster": [
+      5,
+      2
+    ],
+    "buffers": [
+      true,
+      true
+    ],
+    "queriesAtPause": 106079,
+    "queriesAtEnd": 122400,
+    "indexesAtPause": 49985,
+    "indexesAtEnd": 62183
+  },
   "prior": {
     "steps": 16744,
     "rawParts": 286,
@@ -546,11 +913,11 @@
     "ledgerSHA256": "1db970f7518302c9490b54aae60ea502f0c6fb91d6f3f048b8385a0e74280f42"
   },
   "current": {
-    "steps": 19080,
-    "rawParts": 327,
-    "rawStepsSHA256": "9961018d565c5471436e81a70fddc6cc982bdf7deea437f7694fc59a3557289c",
-    "rawPostSHA256": "07ff08d7c8de02ee76853479e25fd74e0f9d9e48a6af83ee4a4e35c7ae69d9c2",
-    "publicSHA256": "6819c8763b990a5ecbc403724b0abad69816e73ae64c29adb22d9cc55a3238cf",
-    "ledgerSHA256": "cd8c684bcbffb3eea244e260cc126893d27f185f0491fc0b6e635a54257359d1"
+    "steps": 20897,
+    "rawParts": 366,
+    "rawStepsSHA256": "cc8e36fe8ef7718454a3338ac0f7771088e8504492a602a57c74449c345b5ac0",
+    "rawPostSHA256": "0899b1789869f7bc9ec09cebe6ecde423c8d1934ccd3bae78b751a2a9f6c61f2",
+    "publicSHA256": "e196b29f8edb33c2845580926a45650e54bec18ab2270a36e7e3404ae2b7f206",
+    "ledgerSHA256": "013b60e3e1190094982d1cc10fdd49fe09d26271030121beef39a91883718087"
   }
 }

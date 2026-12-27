@@ -162,6 +162,12 @@ def validate(u,r):
         if dy:assert locked and not free and cleared and closed==both
         if ds or l['permit']:assert free and not locked and closed==l['pins'][::-1]
     else:assert s==high or t['calling']
+    if a and abs(s-home)<1e-7 and v==0:
+        assert t['station']==lo['id'] and z['selected']=='main' and z['authorized']
+        if t['phase']=='walk':
+            assert a['exit']['id']==lo['id'] and a['exit']['capsuleEnabled'] and t['capsule'] and not t['busy']
+            if a['segment']=='on-platform':
+                assert t['canBoard'] and t['ground'] and not t['air'] and math.dist(t['p'],lo['platform']['center'])<.08
     if not t['busy'] and not t['calling']:
         assert v==0 and c['arm']=='brake' and not t['window']
         assert t['station']==(hi['id']if s==high else lo['id'])
@@ -261,7 +267,22 @@ if back:
     for k in m['operations']:
         if k['n']>=len(rows):continue
         if 'click'in k:
-            assert k['hidden'] is False and k['disabled'] is False and k['text']
+            assert k['hidden'] is False and k['disabled'] is False
+            # The native Element stub does not parse static innerHTML labels.
+            # Exit is the pinned [data-m02="exit"] callback. Verify its actual
+            # state transition and the next-step input instead of inventing text.
+            labels={'lift':'启动升降机','main':'← 潮汐廊原线','auto':'手动停靠','low':'潮汐廊站','exit':None}
+            assert k['text']==labels[k['click']]
+            if k['click']=='exit':
+                i=k['n'];before=at(i);after=at(i+1)
+                assert k['station']==before['station']==after['station']==lo['id']
+                assert before['train'][:2]==after['train'][:2]==[home,0] and before['call']['arm']=='brake'
+                assert before['mounted'] and not before['capsule'] and not after['mounted']
+                assert after['phase']=='exit' and after['busy'] and not after['capsule']
+                assert rows[i]['inputs']==[['rail','exit']] and rows[i]['x']['revision']==rows[i-1]['x']['revision']+1
+                assert milestones['exitPhase']==i+1
+            if k['click']=='low':
+                assert k['target']==lo['id'] and milestones['lowTarget']==k['n']+1
             observed.append([k['n'],['rail',k['click']]])
             if k['click']=='lift':
                 q=at(k['n']);l=q['l']
@@ -342,6 +363,38 @@ if '--mutations'in sys.argv:
             ('chock',['x','hardware','chock',2],-.06),('brake',['t','l','brake'],'power'),
             ('deck',['x','hardware','deckM'],0),('authority',['t','l','permit'],True)]:
             reject(down[0][0],'down-'+name,path,v)
+    # New checks cover observed low-side frames only. No live state is changed.
+    if milestones['lowPermit']:
+        landing=down[-1][0]
+        for n,name,path,v in [
+            (landing,'false-permit',['t','l','permit'],True),
+            (landing,'opening-in-motion',['x','hardware','bars',0],2.55),
+            (milestones['lowPin'],'pin-not-engaged',['x','hardware','bolt',0],0),
+            (milestones['lowOpen'],'no-low-lock',['t','l','pins'],off),
+            (milestones['lowPermit'],'clamp-still-on',['x','hardware','chock'],[.31]*4),
+            (milestones['lowPermit'],'unproved-low-port',['t','l','ports'],highLock)]:
+            reject(n,'low-'+name,path,v)
+    if 'lowPort'in gateReport:
+        i=gateReport['lowPort']['n']
+        for name,path,v in [('wrong-side',['t','l','side'],'high'),('missing-grant',['t','l','permit'],False),
+              ('unauthorized-switch',['t','z','authorized'],False),('unproved-switch',['t','z','real','proved'],False),
+              ('wrong-layer',['post','layer'],'L0'),('no-seat',['t','mounted'],False)]:
+            reject(i,'low-cross-'+name,path,v)
+    if milestones['reverseBrake'] and back[-1][0]>milestones['reverseBrake']:
+        crossing=next((i for i,_ in back if at(i)['train'][0]<st['reverseSignal']-1e-7),None)
+        if crossing:reject(crossing,'missing-reverse-stop',['x','reverse'],None)
+    if milestones['main']:
+        i=next(q['n']for q in rows if q['n']>milestones['signal']and q['t']['z']['real']['moving'])
+        reject(i,'moving-while-occupied',['t','z','real','occupied'],True)
+        reject(i,'points-under-power',['t','call','arm'],'power')
+    if milestones['lowStation']:
+        reject(milestones['lowStation'],'wrong-station',['t','station'],hi['id'])
+    if done:
+        n=len(rows)
+        for name,path,v in [('capsule',['t','capsule'],False),('receipt',['post','exit','id'],hi['id']),
+             ('legacy',['legacyCount'],7),('closed-board',['t','canBoard'],False),('standing',['t','ground'],False),
+             ('yard-access',['x','receiver',3],True),('missing-buffer',['buffers',1],False)]:
+            reject(n,'platform-'+name,path,v)
 r=rows[-1];t=r['t']
 stats=dict(result='PASS' if done else 'VERIFIED_PREFIX_HOLD',session=m['started'],ticks=len(rows),solves=r['solves'],
     complete=done,emptyRailM=measured(out),emptyRiseM=measured(up),loadedRailM=measured(back),loadedDropM=measured(down),
