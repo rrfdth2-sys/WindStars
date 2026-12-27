@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "scope": "M04 isolated R8, native Adventure and Rapier. CPU camera, no WebGL in this check.",
+  "recipe": "312161e0e4fa227d9ad7beddb33c88e5a26e57652d1a044657ea3932678bee83",
+  "traceSHA256": "4d5598752de3b75f01efee9e6e8bff3e931c23bb026942314d683d17999edbe9",
+  "checkpoints": 73,
+  "approach": {
+    "stepMaxM": 0.2,
+    "offsetsM": [
+      -0.6,
+      0.6
+    ],
+    "before": {
+      "samples": 1184,
+      "bad": 88,
+      "sideSamples": 2368,
+      "side": 139
+    },
+    "after": {
+      "samples": 1255,
+      "bad": 0,
+      "sideSamples": 2510,
+      "side": 0
+    },
+    "oldFirstDirection": {
+      "wallTicks": 44,
+      "climbTicks": 5,
+      "firstTick": 36,
+      "p": [
+        -0.88079,
+        18.14746,
+        114.68463
+      ]
+    }
+  },
+  "start": {
+    "tick": 20,
+    "m": 0.1,
+    "p": [
+      -0.00007,
+      18.29816,
+      114.99966
+    ],
+    "layer": "L0",
+    "region": "windstars.base.site.meadow",
+    "min": 100,
+    "stand": true,
+    "ground": true,
+    "buffers": true,
+    "retained": 52211,
+    "visits": 0
+  },
+  "observations": [
+    {
+      "stamp": "风梳双岩",
+      "tick": 473,
+      "m": 27.53,
+      "p": [
+        -22.1877,
+        20.44332,
+        124.39166
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "tile": "m04-a/L0/windcomb",
+      "seed": 296364,
+      "offsetM": 0.4164,
+      "yaw": -1.5046,
+      "cameraDistanceM": 6.25,
+      "cpuGroups": 6,
+      "before": 0,
+      "interrupted": 0,
+      "after": 1
+    },
+    {
+      "stamp": "霞荫花湾",
+      "tick": 908,
+      "m": 54.74,
+      "p": [
+        -48.04121,
+        13.86339,
+        124.56717
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "tile": "m04-a/L0/petalshade",
+      "seed": 1327234,
+      "offsetM": 0.36503,
+      "yaw": -0.60016,
+      "cameraDistanceM": 6.25,
+      "cpuGroups": 6,
+      "before": 1,
+      "interrupted": 1,
+      "after": 2
+    },
+    {
+      "stamp": "折光大矿厅",
+      "tick": 5869,
+      "m": 419.66,
+      "p": [
+        -109.81065,
+        -9.68789,
+        -93.29546
+      ],
+      "region": "windstars.base.network.prism-atrium",
+      "layer": "L-1",
+      "tile": "m04b/mica-brow",
+      "seed": 48151,
+      "offsetM": 0.41068,
+      "yaw": -0.17059,
+      "cameraDistanceM": 2.82,
+      "cpuGroups": 3,
+      "before": 2,
+      "interrupted": 2,
+      "after": 3
+    }
+  ],
+  "regions": [
+    {
+      "tick": 21,
+      "layer": "L0",
+      "region": "windstars.base.site.meadow"
+    },
+    {
+      "tick": 4029,
+      "layer": "L0",
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "tick": 5191,
+      "layer": "L-1",
+      "region": "windstars.base.network.fern-descent"
+    },
+    {
+      "tick": 5638,
+      "layer": "L-1",
+      "region": "windstars.base.network.prism-atrium"
+    },
+    {
+      "tick": 6054,
+      "layer": "L-1",
+      "region": "windstars.base.network.fern-descent"
+    },
+    {
+      "tick": 6570,
+      "layer": "L0",
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "tick": 7734,
+      "layer": "L0",
+      "region": "windstars.base.site.meadow"
+    }
+  ],
+  "home": [
+    {
+      "tick": 2178,
+      "m": 141.76,
+      "p": [
+        0.01009,
+        18.32257,
+        115.11829
+      ],
+      "layer": "L0",
+      "region": "windstars.base.site.meadow",
+      "min": 100,
+      "stand": true,
+      "ground": true,
+      "buffers": true,
+      "retained": 52211,
+      "visits": 2
+    },
+    {
+      "tick": 9689,
+      "m": 698.37,
+      "p": [
+        0.01012,
+        18.32248,
+        115.11835
+      ],
+      "layer": "L0",
+      "region": "windstars.base.site.meadow",
+      "min": 100,
+      "stand": true,
+      "ground": true,
+      "buffers": true,
+      "retained": 52211,
+      "visits": 3
+    }
+  ],
+  "reload": {
+    "tick": 20,
+    "m": 0.09,
+    "p": [
+      0.01005,
+      18.32242,
+      115.118
+    ],
+    "layer": "L0",
+    "region": "windstars.base.site.meadow",
+    "min": 100,
+    "stand": true,
+    "ground": true,
+    "buffers": true,
+    "retained": 52211,
+    "visits": 0,
+    "errorM": 0.00036
+  },
+  "movement": {
+    "checked": 1611,
+    "refused": 0,
+    "air": 0,
+    "wall": 0,
+    "climb": 0,
+    "wet": 0,
+    "movingCapsuleOff": 0,
+    "groundGapMaxM": 0.10135,
+    "stepMaxM": 0.09208,
+    "initialSettlingAirTicks": 3
+  },
+  "limits": [
+    "WebGL NOT RUN by native tests",
+    "Android NOT RUN",
+    "full unified acceptance NOT RUN"
+  ]
+}

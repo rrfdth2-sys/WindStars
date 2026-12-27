@@ -6,10 +6,20 @@ import {legacyRestore} from "./legacy.mjs"
 
 const [root,atlas,out,existingV2]=process.argv.slice(2)
 assert(root&&atlas&&out,"RECOVERY RAIL_DATA NEW_RESULT [READ_ONLY_V2_EXPORT]")
-const legs=[20,[-14,110],[-23,101],[-29,81],[-81,29],[-111,-1],[-113,-27],[-113,-50],[-113,-71],[-113,-85],[-113.8,-93.2],[-109.4,-93.3],15,[-105,-92],[-100,-91],[-92,-91],[-92,-96],[-92,-100.2],12,[-92,-104.8],[-92,-113],[-106,-113],[-106,-120],[-106,-156],[-106,-160],[-106,-190],[-106,-200],[-101,-200],[-97,-201],12,[-94.78,-198.24],[-93.94,-198.24],[-91.8,-198.24],[-90.02,-198.24],20]
 await scenario(root,atlas,async s=>{
   const {game,pos,r,phys,canvas,mod,world,book}=s
   assert(Math.hypot(game.p.x,game.p.z-115)<.001&&!book.data.position)
+  const {mines,mineStops}=await mod("preview/m04-tour/paths")
+  const legs=[20],stops=[]
+  for(let i=1;i<mines.length;i++){
+    legs.push(mines[i])
+    if(i===mineStops.atrium||i===mineStops.copper){
+      stops.push(legs.length)
+      legs.push(i===mineStops.atrium?15:12)
+    }
+    if(i===mines.length-5)legs.push(12)
+  }
+  legs.push(20)
   const origin=pos(),route=walk(s,legs)
   r.updateUI()
   const legacy=await legacyRestore(s,existingV2)
@@ -17,7 +27,7 @@ await scenario(root,atlas,async s=>{
   assert(phys.grounded&&!game.air&&!r.busy()&&!game.fly&&!game.climb&&!game.swim)
   assert(!r.yardTransferSaveTarget?.()&&phys.canStand(game.p))
   assert.equal(route.wet,0);assert.equal(pos().min,100)
-  for(const index of [12,18]){
+  for(const index of stops){
     assert.equal(route.records[index].layer,"L-1")
     assert(route.records[index].ground)
   }

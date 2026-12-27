@@ -9,7 +9,7 @@ assert(root&&atlas,"RECOVERY RAIL_DATA")
 assert.throws(()=>pairedPlugins({WS_M04_TOUR:"1"}),/requires/)
 await withHost(root,atlas,async ({mod,land,T})=>{
   const {makeTour}=await mod("preview/m04-tour/guide")
-  const {mines,watch,meadow,pass}=await mod("preview/m04-tour/paths")
+  const {mines,watch,meadow,pass,mineStops}=await mod("preview/m04-tour/paths")
   const {terrainSurface}=await mod("cartography/ravine-habitat")
   for(const [i,v] of Object.entries(watch.meadow))
     assert(Math.abs(terrainSurface(land.height,...meadow[i])-v.y)<.002)
@@ -37,7 +37,7 @@ await withHost(root,atlas,async ({mod,land,T})=>{
   check("D source revision",manifest.refs.d==="683f1c690c483c527c76e582a3dc45e1e5fa5dec")
   const pick=label=>choose(g,p,label).leg
   check("camp entry",pick("03")==="mines")
-  check("forward arrow follows yaw",g.hint(p,0).startsWith("←")&&g.hint(p,-Math.PI/2).startsWith("↑"))
+  check("forward arrow follows yaw",g.hint(p,0).startsWith("↓")&&g.hint(p,Math.PI/2).startsWith("→")&&g.hint(p,Math.PI).startsWith("↑"))
   const move=(x,y,z)=>{
     const a={...p},n=Math.ceil(Math.hypot(x-a.x,y-a.y,z-a.z)/.17)||1
     for(let k=1;k<=n;k++){
@@ -47,9 +47,9 @@ await withHost(root,atlas,async ({mod,land,T})=>{
   }
   for(let i=1;i<mines.length;i++){
     const [x,z]=mines[i]
-    layer=i>=21?"L-2":i>=8?"L-1":"L0"
+    layer=i>=mineStops.deep?"L-2":i>=mineStops.gate?"L-1":"L0"
     if(i===mines.length-1)Object.assign(view,{m02DualActive:"m02.ridge-tide",m02Station:"m02.tide-ledge.b",m02CanBoard:"true"})
-    const y=i<8?terrainSurface(land.height,x,z):i>=21?-25.57:-9.7
+    const y=i<mineStops.gate?terrainSurface(land.height,x,z):i>=mineStops.deep?-25.57:-9.7
     move(x,y,z)
     const v=watch.mines[i]
     if(!v)continue

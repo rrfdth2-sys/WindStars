@@ -1,6 +1,6 @@
 // Optional player directions only. No setters for physics, rail, inventory, saves or camera.
 import {Vector3,type Camera} from "three"
-import {walks,watch,bridge,swallow,type Walk,type XZ,type Viewpoint} from "./paths"
+import {walks,watch,bridge,swallow,mineStops,type Walk,type XZ,type Viewpoint} from "./paths"
 
 type P=Readonly<{x:number;y:number;z:number}>
 type Layer=(p:P)=>string
@@ -58,8 +58,18 @@ function radius(k:Walk,i:number){
 
 function segmentNote(k:Walk,i:number){
   if(k==="meadow")return i<=6?"沿草坡往双岩":i<=16?"绕到花湾":"循林缘回草原"
-  if(k==="mines")return i<6?"西行 · 寻洞口":i<11?"沿干坡下矿厅":i<17?"沿北壁往东":"干道 · 潮汐廊"
-  if(k==="return")return i<12?"原路上坡":i<22?"沿矿道回洞口":"风语草原"
+  if(k==="mines"){
+    if(i<=2)return "从草坡南侧绕行"
+    if(i<=6)return "沿大石西侧下坡"
+    if(i<mineStops.gate-2)return "西行 · 寻洞口"
+    if(i<mineStops.atrium)return "沿干坡下矿厅"
+    return i<=mineStops.copper?"沿北壁往东":"干道 · 潮汐廊"
+  }
+  if(k==="return"){
+    const m=walks.return.length-1-i
+    return m>mineStops.copper?"原路上坡":m>mineStops.atrium?"沿矿道向西":
+      m>=mineStops.gate-1?"沿干坡回洞口":m>=3?"循林缘回草原":"沿南坡回起点"
+  }
   if(k==="dye")return i<4||i>16?"走中线 · 避开站牌":i<9?"松下的染布":"青穗指向站台"
   if(i<south||i>north){
     const n=i<south?i:walks.pass.length-1-i
@@ -198,7 +208,7 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
       let expected="L0"
       if(k==="mines"||k==="return"){
         const m=k==="mines"?n:path.length-1-n
-        expected=m>=21?"L-2":m>=8?"L-1":"L0"
+        expected=m>=mineStops.deep?"L-2":m>=mineStops.gate?"L-1":"L0"
       }
       if(live===expected){best=r;index=n}
     }
@@ -232,7 +242,7 @@ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:st
     const entries:[Leg,string,string][]=[
       ["meadow","01","沿西侧林缘绕回草原"],
       ["pass","02","桥西侧通行，寻齐四处羽印"],
-      ["mines","03","穿过西洞，下到潮汐廊站"],
+      ["mines","03","西洞看青晶脉，可折返或继续下到潮汐廊站"],
       ["up","04","选载车井，上层手动停靠岩台北站"],
       ["dye","05","沿中线过坡口，避开外侧站牌"],
       ["down","06","乘原车后退，下井后选潮汐廊原线"],

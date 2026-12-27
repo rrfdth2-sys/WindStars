@@ -10,9 +10,17 @@ export const meadow:XZ[]=[
   [-21.8,122.4],[-19,123.5],[-15.6,122],[-10.5,119.5],[-5,117.8],
   [0.25,118.5],[0,115]
 ]
+// Use the open south edge of camp, then the gap west of the boulder.
+// Keep the middle of the dry gallery and the original berth unchanged.
+const westApproach:XZ[]=[
+  meadow[0],meadow[1],meadow[2],[-15,114],[-28.75,104],
+  [-29.55,87.5],[-29,81],[-55,57.5],[-81,32.6],[-95,16.9],
+  [-111,-1],[-113,-27],[-111,-36],[-113,-43],[-113,-50]
+]
+const gate=westApproach.length
+export const mineStops={gate,atrium:gate+3,copper:gate+8,deep:gate+13}
 export const mines:XZ[]=[
-  [0,115],[-14,110],[-23,101],[-29,81],[-81,29],
-  [-111,-1],[-113,-27],[-113,-50],[-113,-71],[-113,-85],
+  ...westApproach,[-113,-71],[-113,-85],
   [-113.8,-93.2],[-109.4,-93.3],[-105,-92],[-100,-91],[-92,-91],
   [-92,-96],[-92,-100.2],[-92,-104.8],[-92,-113],[-106,-113],
   [-106,-120],[-106,-156],[-106,-160],[-106,-190],[-106,-200],
@@ -53,13 +61,13 @@ export type Viewpoint={stamp:string;layer:string;y:number;look:XZ;note:string}
 export const watch:Partial<Record<Walk,Record<number,Viewpoint>>>={
   meadow:{
     6:{stamp:"风梳双岩",layer:"L0",y:20.45968,look:[-29.75,124.7],note:"双岩之间有一棵树，沿西侧草坡去花湾。"},
-    14:{stamp:"霞荫花湾",layer:"L0",y:13.78223,look:[-51.57,120.36],note:"树影落进花湾，沿花丛外缘绕回草原。"}
+    14:{stamp:"霞荫花湾",layer:"L0",y:13.78223,look:[-51.57,120.36],note:"粉树下的岩缝里也开了花。沿花丛外缘绕回草原。"}
   },
   mines:{
-    11:{stamp:"折光大矿厅",layer:"L-1",y:-9.7,look:[-111.85,-100],note:"抬头看北壁，青晶脉在折面间延伸。"},
-    16:{stamp:"巡矿环线",layer:"L-1",y:-9.7,look:[-89,-100.94],note:"东侧的铁染层露出铜色，沿干道去下层。"}
+    [mineStops.atrium]:{stamp:"折光大矿厅",layer:"L-1",y:-9.7,look:[-111.85,-100],note:"北壁两盏矿灯间是青晶脉。继续往东，或打开游记选 ↩ 回草原。"},
+    [mineStops.copper]:{stamp:"巡矿环线",layer:"L-1",y:-9.7,look:[-89,-100.94],note:"东侧的铁染层露出铜色，沿干道去下层。"}
   }
 }
 // Returning after a station reload can recover both observations on the way out.
 watch.return=Object.fromEntries(Object.entries(watch.mines!).map(([key,v])=>
-  [mines.length-1-Number(key),{...v,note:"沿原干道回到西洞口。"}]))
+  [mines.length-1-Number(key),{...v,note:v.stamp===watch.mines![mineStops.atrium].stamp?"沿北壁往西，转身上坡回草原。":"沿干道向西去折光大矿厅。"}]))

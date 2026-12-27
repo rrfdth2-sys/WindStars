@@ -9,7 +9,7 @@ import {inventory,json,hash} from "../../tools/m04-a/pins.mjs"
 const require=createRequire(resolve("package.json")), {chromium}=require("playwright")
 const [tour,off,privateRoot,output,scenarioPath]=process.argv.slice(2)
 assert(output&&process.env.CHROMIUM_BIN,"CHROMIUM_BIN=... node .../browser.mjs TOUR OFF PRIVATE_HANDOFF_DIR NEW_OUTPUT_DIR [INPUT_STEPS_JSON]")
-const expected={tour:process.env.M04_TOUR_SHA256??"f203038edf1642255bab6333b3b36715030e16369870410ef6ae1a27a3c72478",defaultOff:"72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"}
+const expected={tour:process.env.M04_TOUR_SHA256??"c58983ba0915b9d0fb7466f7a99fb2696b29d108af28a0929f9e4a95d5ca5263",defaultOff:"72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d"}
 const root=realpathSync(privateRoot),out=resolve(output),build={tour:realpathSync(tour),off:realpathSync(off)}
 const entry="https://appassets.androidplatform.net/index.html",origin=new URL(entry).origin
 const scope="windstars.u01-g-m02-unified-copy-v2.",slot=scope+"windstars.save.2"

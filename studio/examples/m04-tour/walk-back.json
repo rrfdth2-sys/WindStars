@@ -1,0 +1,44 @@
+{
+  "schema": "windstars.forge.m04.walk-back.1",
+  "world": "windstars",
+  "mode": "tour",
+  "units": "m",
+  "origin": {
+    "layer": "L0",
+    "region": "windstars.base.site.meadow"
+  },
+  "routes": [
+    {
+      "badge": "01",
+      "leg": "meadow",
+      "sites": [
+        {
+          "stamp": "风梳双岩",
+          "tile": "windcomb",
+          "region": "windstars.base.site.meadow",
+          "seed": 296364
+        },
+        {
+          "stamp": "霞荫花湾",
+          "tile": "petalshade",
+          "region": "windstars.base.site.meadow",
+          "seed": 1327234
+        }
+      ],
+      "return": "loop"
+    },
+    {
+      "badge": "03",
+      "leg": "mines",
+      "sites": [
+        {
+          "stamp": "折光大矿厅",
+          "tile": "mica-brow",
+          "region": "windstars.base.network.prism-atrium",
+          "seed": 48151
+        }
+      ],
+      "return": "↩"
+    }
+  ]
+}

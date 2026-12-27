@@ -8,7 +8,7 @@ const [dir,action,...rest]=process.argv.slice(2)
 assert(dir&&(!action||["--check","--verify"].includes(action))&&!rest.length,
   "node tests/m04-tour/visit.mjs TOUR_DIR [--verify | --check]")
 const entry="https://appassets.androidplatform.net/index.html",origin=new URL(entry).origin
-const expected={files:96,bytes:28081188,sha256:"f203038edf1642255bab6333b3b36715030e16369870410ef6ae1a27a3c72478"}
+const expected={files:96,bytes:28081714,sha256:"c58983ba0915b9d0fb7466f7a99fb2696b29d108af28a0929f9e4a95d5ca5263"}
 const root=resolve(dir),sha=b=>createHash("sha256").update(b).digest("hex")
 const contents=new Map(),names=[]
 function scan(base){
