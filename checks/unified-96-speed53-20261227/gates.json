@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "reference": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "candidate": "265dac881320994b94d4ee63484d23b1f5891347cb941bd4da7ba024052cb0a8",
+  "unchanged": {
+    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
+    "src/physics.ts": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+    "src/controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+    "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
+    "src/cartography/m02-dual-entry.ts": "7cae96ef0ed642ef9525ac34e4d90d3484342291e42afb55572b1c9c0f51fd05",
+    "src/cartography/m02-transfer-native-fixture.ts": "344687c5d15396e4eb3ae368638311b405b11bb0ebbfd4b0997f7c54ecd7c6fc",
+    "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",
+    "src/cartography/m02-s43-carrier.ts": "cf8760769479f8b8b0ea06d4ac2e6f13c91ab40212e095738400d394f37606fe",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8",
+    "src/cartography/rail-hold.ts": "77827155066c272ce8381dcfdc0f992c883cbbf1c895ccf8357da6556cb8e478",
+    "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
+    "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+    "src/world/p0-motion83.ts": "3fb1fee8c5ac707982d3aca8e99805d11865683903cf51552e91df4871fe69aa",
+    "src/world/p0-coach67.ts": "bf7f89c832e1aa3545f8447ae8e216ec2b5e289c1088eacf69e968908f266c1a",
+    "src/world/local-index.ts": "7b8f2f63b32c0f846f14e6a001a390c2e292717993facc1aefc9d9b6f4088ba4",
+    "src/animation/actions.ts": "799e276be576e9b6749f75d51a264411df46e42404c80262993db32bf8b85c28",
+    "src/animation/powerGrip.ts": "f51fe74cbed91f419de53cd443f3cd1074a371929b52d47ba53c95b911e0d974",
+    "tools/m04-ab.mjs": "e876a53986aaa3184c89bb9b4dac67e6dd01daf4ee31f58f48b1c0f7ddb7027d",
+    "vite.m02-world.config.ts": "69d96f4c6287697d640e342be0b3a94722aef0eecff8bcf7ec35c39370dcaec5"
+  },
+  "changedBytes": {
+    "assets/index.css": 1771,
+    "assets/m02-dual-entry.js": 2697
+  },
+  "wrapperDenials": [
+    [
+      "bad",
+      true,
+      false,
+      "Invalid rider speed option"
+    ],
+    [
+      "1",
+      false,
+      false,
+      "Private 69 Web only"
+    ],
+    [
+      "1",
+      true,
+      true,
+      "Private 69 Web only"
+    ]
+  ],
+  "buildLockDenials": [
+    [
+      "WS_M02_UNIFIED_RIDER_SPEED",
+      null
+    ],
+    [
+      "WS_M02_UNIFIED_RIDER_SPEED",
+      "0"
+    ],
+    [
+      "VITE_WS_PRIVATE_P0_CABIN_85",
+      "0"
+    ],
+    [
+      "VITE_WS_PRIVATE_P0_MOTION_83",
+      "0"
+    ],
+    [
+      "VITE_WS_PRIVATE_UNREVIEWED",
+      "1"
+    ]
+  ],
+  "marks": "Build gate and pinned files only. No live route or Android in this check."
+}
