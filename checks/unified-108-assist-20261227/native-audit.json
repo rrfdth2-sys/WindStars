@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "steps": 11760,
+  "solves": 11760,
+  "runs": [
+    {
+      "case": "fast",
+      "step": 1659,
+      "chosen": 3.1,
+      "speed": 3.0293905634160434,
+      "clickM": 72.48505319960437,
+      "leadM": 7.545128800395631,
+      "brakeCommandAfter": 2009,
+      "brakeSpeed": 0.48519062473856345,
+      "brakeM": 79.93153790448025,
+      "rest": 2027,
+      "actualM": 80.01445991339463,
+      "differenceM": -0.015722086605364893,
+      "maxReplayResidual": 4.996592029016256e-10,
+      "observed": 373
+    },
+    {
+      "case": "reverse",
+      "step": 2423,
+      "chosen": 1.2,
+      "speed": -1.1943451072135898,
+      "clickM": 82.06558461989437,
+      "leadM": 2.03540261989437,
+      "brakeCommandAfter": 2572,
+      "brakeSpeed": -0.4961365674498856,
+      "brakeM": 80.13451022846861,
+      "rest": 2590,
+      "actualM": 80.04852015030006,
+      "differenceM": 0.01833815030006747,
+      "maxReplayResidual": 4.987157353752991e-10,
+      "observed": 172
+    },
+    {
+      "case": "middle",
+      "step": 3348,
+      "chosen": 1.7,
+      "speed": 1.6646238665913173,
+      "clickM": 76.10646242039104,
+      "leadM": 3.9237195796089566,
+      "brakeCommandAfter": 3569,
+      "brakeSpeed": 0.4832849213341409,
+      "brakeM": 79.93175878876417,
+      "rest": 3587,
+      "actualM": 80.01414664267915,
+      "differenceM": -0.016035357320845378,
+      "maxReplayResidual": 4.996678626412177e-10,
+      "observed": 244
+    },
+    {
+      "case": "slow",
+      "step": 4252,
+      "chosen": 0.5,
+      "speed": 0.49700112460858126,
+      "clickM": 78.68402159032176,
+      "leadM": 1.3461604096782338,
+      "brakeCommandAfter": 4405,
+      "brakeSpeed": 0.49781023662423524,
+      "brakeM": 79.9297418530823,
+      "rest": 4423,
+      "actualM": 80.01620104871931,
+      "differenceM": -0.013980951280686327,
+      "maxReplayResidual": 4.990718394104476e-10,
+      "observed": 176
+    }
+  ],
+  "aborts": [
+    {
+      "kind": "cancel",
+      "request": 5085,
+      "next": 5086,
+      "stoppedBy": 5129,
+      "s": 73.8956651429431,
+      "nextBlock": null
+    },
+    {
+      "kind": "brake",
+      "request": 5523,
+      "next": 5524,
+      "stoppedBy": 5568,
+      "s": 73.92369744129627,
+      "nextBlock": null
+    },
+    {
+      "kind": "blur",
+      "request": 5962,
+      "next": 5963,
+      "stoppedBy": 6006,
+      "s": 73.88330832795441,
+      "nextBlock": null
+    },
+    {
+      "kind": "weather",
+      "request": 6398,
+      "next": 6399,
+      "stoppedBy": 6442,
+      "s": 73.89206246592869,
+      "nextBlock": null
+    },
+    {
+      "kind": "obstacle",
+      "request": 6834,
+      "next": 6835,
+      "stoppedBy": 6873,
+      "s": 73.76718341209347,
+      "nextBlock": "m02.visible.obstruction"
+    }
+  ],
+  "lateGuards": [
+    "blocked-landing",
+    "late-weather"
+  ],
+  "reverseWait": 16,
+  "manualPast": 84.85531796703398,
+  "autoHome": 3.623810274259088,
+  "autoError": 0.023810274259087993,
+  "atPlatformOnFoot": true,
+  "legacyChecks": 70560,
+  "peaks": [
+    106,
+    335
+  ]
+}
