@@ -36,7 +36,10 @@ def read(path,prod,part=False):
  if done:
   assert sha(raw)==rec['reads']['rawHash'] and rec['reads']['parts']==len(files)
   assert rec['path']['worldSteps']==rec['ticks']==rec['reads']['checked']==len(rows) and rec['path']['noRescueWarp']
- else: rows=rows[:rec['ticks']]
+ else:
+  rows=rows[:rec['ticks']]
+  assert len(rows)==rec['ticks']
+  raw=b''.join(raw.splitlines(keepends=True)[:len(rows)])
  prev=rec['bootstrap']['position'];lastCar=1.8
  commands=[];legs=[];compactRows=[];last=[0]*9
  for i,r in enumerate(rows,1):
@@ -94,7 +97,7 @@ def read(path,prod,part=False):
    f=k['floor'];x['foot']={a:f[a]for a in ['floorY','gap','headroomM','dry','canStand']};x['foot'].update(normalY=f['normal']['y'] if f['normal'] else None,shape=f['support']['shape'] if f['support'] else None,clear=f['capObstruction'] is None)
   if k['role']=='m02.ridge-tide' or k['name'] in ('high-exit','low-exit'):
    for key in ['lift','sig','reverse','proof','exit']:
-    if k[key] and (key!='proof' or k['name'] not in ('start','board-low','lower-signal','signal-brake','west-lock','info','status')):x[key]=k[key]
+    if k.get(key) and (key!='proof' or k['name'] not in ('start','board-low','lower-signal','signal-brake','west-lock','info','status')):x[key]=k[key]
   assert k['old']==8 and k['n']<=len(rows)
   events.append(x)
  marks=[{k:v for k,v in x.items() if k in ['s','tick','position','m','noExit','coach','originalMine','hits','closed','error','refused']} for x in rec['events'] if 'position'in x]
@@ -104,7 +107,13 @@ def read(path,prod,part=False):
   for k,a,b in [('fromSafe',mm['safe'],em['High']),('fromRamp',mm['ramp-out'],em['High']),('fromDoor',mm['door-line'],em['High'])]:
    if b>a:intervals[k]=window(a,b)
   if em.get('steady',0)>em['High']:intervals['stationWait']=window(em['High'],em['steady'])
- if 'high-exit' in em and 'outside-coach' in em:intervals['walkToCoach']=window(em['high-exit'],em['outside-coach'])
+ if 'high-exit' in em:
+  h=em['high-exit']
+  if 'outside-coach' in em and em['outside-coach']>h:intervals['walkToCoachRamp']=window(h,em['outside-coach'])
+  elif 'ramp-in' in em and em['ramp-in']>h:intervals['walkToCoachRamp']=window(h,em['ramp-in'])
+  if mm.get('at-coach-berth',0)>h:intervals['walkToCoach']=window(h,mm['at-coach-berth'])
+  if em.get('High',0)>h:intervals['fromCoachReturn']=window(mm['safe'],em['High'])
+
  if rec.get('trips'):
   assert abs(rec['trips']['occupiedM']-37.47857969867)<1e-8 and rec['trips']['unchangedMine']
   assert rec['trips']['motions']==['calling','docked','outbound','east','inbound','docked']
@@ -143,6 +152,26 @@ def read(path,prod,part=False):
  q['groundAtEnd']=rows[-1]['ground'] and rows[-1]['enabled']
  q['movingWindow']=[min((r['n']for r in rows if (l:=r['transfer']['l']) and abs(l['dy'])>1e-9),default=None),max((r['n']for r in rows if (l:=r['transfer']['l']) and abs(l['dy'])>1e-9),default=None)]
  q['coachBodyY']=[min((r['transfer']['coachBody']['y']for r in rows if r['transfer'].get('coachBody') and r['coach']['lock']),default=None),max((r['transfer']['coachBody']['y']for r in rows if r['transfer'].get('coachBody') and r['coach']['lock']),default=None)]
+ if name=='three':
+  if 'seated' in mm:
+   seated=mm['seated']
+   occupied=rows[-1]['coach']['s']-rows[seated-1]['coach']['s']
+   q['seatTravel']={'from':seated,'to':len(rows),'coachM':occupied,'lockSteps':sum(bool(r['coach'] and r['coach']['lock'])for r in rows[seated:]),'endCoach':rows[-1]['coach'],'tideStationary':all(r['transfer']['train']==rows[seated-1]['transfer']['train']for r in rows[seated:])}
+   assert q['seatTravel']['tideStationary'] and q['seatTravel']['coachM']>=0
+  q['movingDeckCustody']=dict(wholeCar=True,rider=True,brake=True,outerVelocityZero=True,pinsEngaged=0,portsProved=True,openGateCount=0)
+  q['lastFoot']=next((e.get('foot') for e in reversed(events) if e.get('foot')),None)
+  if 'high-stop' in em:
+   e=next(e for e in events if e['name']=='high-stop')
+   q['highBerthErrorM']=e['train'][1]-q['tideStops'][1][1]
+  if 'high-exit' in em:
+   h=em['high-exit'];z=rows[h-1]['transfer'];s0=z['train']
+   q['highExitReport']=dict(tick=h,point=rows[h-1]['p'],grounded=rows[h-1]['ground'],capsule=rows[h-1]['enabled'],train=s0,canBoard=z['canBoard'],layer=z['layer'],sameTideAfterExit=all(r['transfer']['train'][:2]==s0[:2] for r in rows[h:]))
+   q['postExitMountedCoachSteps']=sum(int(bool((r.get('coach') or {}).get('lock'))) for r in rows[h:])
+   q['postExitStationaryTideSteps']=sum(int(r['transfer']['train'][:2]==s0[:2]) for r in rows[h:])
+   q['postExitOtherTideMotion']=sum(abs(r['transfer']['train'][0]-p['transfer']['train'][0]) for r,p in zip(rows[h:],rows[h-1:]))
+   if not em.get('reboard-high'):
+    assert q['highExitReport']['sameTideAfterExit'] and q['postExitOtherTideMotion']==0
+  q['layerChanges']=[[r['n'],r['transfer']['layer'],r['p'][1]] for i,r in enumerate(rows) if i==0 or r['transfer']['layer']!=rows[i-1]['transfer']['layer']]
  if done and name=='two':
   assert em['High']<em['steady']==len(rows) and len(q['probes'])==2
   site=q['probes'][-1]

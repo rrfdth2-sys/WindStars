@@ -110,14 +110,35 @@ def trip(q,rows):
   assert not f['capObstruction'] and f['headroomM']==5 and f['normal']['y']==1
   close(f['floorY'],29.0568);close(f['gap'],.012096)
  if name=='three':
+  assert q['movingWindow']==[2192,5210] and q['movingDeckSteps']==3019
+  assert q['liftPhase'][:5]==['dock','securing','transfer','landing','dock']
+  # The landing phase is published in the final moving step.
+  assert all(bit(rows[n],15) for n in range(2191,5210)) and not bit(rows[5210],15)
+  for n in range(2192,5211):
+   assert rows[n][6]>rows[n-1][6] and rows[n][4]==0
+   assert all(bit(rows[n],j)for j in (7,16,17,18,25)) and not any(bit(rows[n],j)for j in (1,19,20,21,22))
   assert events['west-lock']['sig']['denied']==0 and bit(rows[269],12)
   assert bit(rows[219],18) and bit(rows[2143],13)
   if 'lift-high' in events:
    e=events['lift-high'];r=rows[e['n']];close(vertical,58.435194823)
    assert bit(r,14) and bit(r,20) and bit(r,22) and e['lift']['side']=='high'
+  if 'seatTravel' in q:
+   travel=q['seatTravel'];t=travel['from']
+   assert travel['tideStationary'] and travel['to']==end and bit(rows[t],8)
+   close(rows[end][5]-rows[t][5],travel['coachM'])
+   assert sum(bit(r,9) for r in rows[t+1:])==travel['lockSteps']
   if 'high-exit' in events:
    e=events['high-exit'];assert e['ground'] and e['capsule'] and e['layer']=='L0'
    close(e['train'][1],131.100345801,.04)
+   h=e['n'];assert q['highExitReport']['sameTideAfterExit'] and q['postExitStationaryTideSteps']==end-h
+   assert all(r[3]==rows[h][3] and r[4]==0 for r in rows[h:])
+   if q['coach']:
+    assert q['postExitMountedCoachSteps']==2194 and h<marks['at-coach-berth']['tick']<marks['coach-only']['tick']
+    assert q['windows']['walkToCoach']['through']==marks['at-coach-berth']['tick']
+    assert all(not bit(r,7) for r in rows[h:])
+    if 'High' in events:
+     assert marks['safe']['tick']<events['High']['n'] and events['High']['board']
+
  return end
 def rejects(q,rows,i,j,k):
  old=rows[i][j];rows[i][j]=k
@@ -131,6 +152,9 @@ if __name__=='__main__':
  if parent.exists():
   old=load(parent)['versions']['113'];new=load(root/'identity.json')['build']
   assert [old[k]for k in ('source','web','all120')]==[new[k]for k in ('source','web','runtimeTree')]
+ rec=load(data/'stage1-readback.json')
+ assert rec['branchStatus']=='identical' and rec['diffOk'] and rec['deletions']==0 and rec['files']==len(rec['readback'])==26
+ assert rec['base']==load(root/'identity.json')['parent'] and all(v['exact'] for v in rec['readback'])
  for name in load(root/'identity.json')['cases']:
   q=load(data/(name+'.json'));rows=decode(q);assert q['case']==name
   n=trip(q,rows);rejects(q,rows,25,0,rows[25][0]+2)
