@@ -1,0 +1,179 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -34,0 +35,1 @@
++import {installTower98} from "./world/p0-tower98";
+@@ -1508,0 +1510,1 @@
++  if(import.meta.env.VITE_WS_PRIVATE_P0_TOWER98==="1")installTower98(renderer,scene,camera);
+diff --git a/src/cartography/rail-lift-view.ts b/src/cartography/rail-lift-view.ts
+--- a/src/cartography/rail-lift-view.ts
++++ b/src/cartography/rail-lift-view.ts
+@@ -1,0 +2,1 @@
++import {registerTower98} from "../world/p0-tower98";
+@@ -196,0 +198,1 @@
++  if(import.meta.env.VITE_WS_PRIVATE_P0_TOWER98==="1"&&labBays)registerTower98(scene,structure,geo);
+diff --git a/src/world/p0-tower98.ts b/src/world/p0-tower98.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-tower98.ts
+@@ -0,0 +1,160 @@
++// Private 69 experiment. No changes to the assembly, physical handles or scene graph.
++// Three r180 sorts each camera's individual objects first. Never combine across a
++// different object, material, height band, sort boundary, or full-height member.
++import * as T from "three";
++type Steel = T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
++type Authored = {root:T.Group; unit:T.BoxGeometry; members:Steel[]};
++const owners = /* @__PURE__ */ new WeakMap<T.Group,Authored>();
++const cap = 12;
++export function registerTower98(root:T.Group, structure:T.Group, unit:T.BoxGeometry){
++  if(root.name!=="m02.ridge-tide"||structure.parent!==root||owners.has(structure))return;
++  const members=structure.children.filter((m):m is Steel=>
++    m instanceof T.Mesh && m.constructor===T.Mesh && m.geometry===unit &&
++    m.material instanceof T.MeshLambertMaterial);
++  if(members.length===274&&new Set(members.map(o=>o.material)).size===5)
++    owners.set(structure,{root,unit,members});
++}
++function plain(m:T.MeshLambertMaterial){
++  return m.constructor===T.MeshLambertMaterial && m.visible && !m.transparent && m.opacity===1 &&
++    m.depthWrite && m.depthTest && m.colorWrite && m.depthFunc===T.LessEqualDepth && !m.stencilWrite &&
++    !m.polygonOffset && !m.alphaTest && !m.alphaHash && !m.alphaToCoverage && !m.wireframe &&
++    m.side===T.FrontSide && m.blending===T.NormalBlending && !m.vertexColors && !m.flatShading &&
++    !m.map && !m.alphaMap && !m.lightMap && !m.aoMap && !m.emissiveMap && !m.envMap &&
++    !m.specularMap && !m.bumpMap && !m.normalMap && !m.displacementMap && !m.clippingPlanes &&
++    m.onBeforeCompile===T.Material.prototype.onBeforeCompile &&
++    m.onBeforeRender===T.Material.prototype.onBeforeRender &&
++    m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey;
++}
++function matrices98(){
++  return {ws98Model:{value:new Float32Array(16*cap)},ws98View:{value:new Float32Array(16*cap)},
++    ws98Normal:{value:new Float32Array(9*cap)}};
++}
++// The same three CPU products, downcast once as in WebGLUniforms. No world-space
++// vertex baking, no shader recomposition of view*world, no approximate normals.
++function variant(source:T.MeshLambertMaterial) {
++  const m=source.clone(),data=matrices98();
++  m.customProgramCacheKey=()=>"p0-98/exact-lambert-12";
++  m.onBeforeCompile=(shader)=>{
++    Object.assign(shader.uniforms,data);
++    shader.vertexShader="uniform mat4 ws98Model[12], ws98View[12];\nuniform mat3 ws98Normal[12];\n"+
++      shader.vertexShader
++        .replace("#include <project_vertex>",T.ShaderChunk.project_vertex.replaceAll("modelViewMatrix","ws98View[gl_InstanceID]"))
++        .replace("#include <defaultnormal_vertex>",T.ShaderChunk.defaultnormal_vertex.replaceAll("normalMatrix","ws98Normal[gl_InstanceID]"))
++        .replace("#include <worldpos_vertex>",T.ShaderChunk.worldpos_vertex.replaceAll("modelMatrix","ws98Model[gl_InstanceID]"));
++  };
++  return {m,data};
++}
++export function installTower98(r:T.WebGLRenderer,s:T.Scene,main:T.PerspectiveCamera){
++  if(T.REVISION!=="180"||!r.capabilities.isWebGL2||r.capabilities.maxVertexUniforms<256||
++    !T.ShaderChunk.project_vertex.includes("modelViewMatrix")||
++    !T.ShaderChunk.defaultnormal_vertex.includes("normalMatrix")||
++    !T.ShaderChunk.worldpos_vertex.includes("modelMatrix"))return;
++  const tagged=s.children.filter(x=>x.name==="m02.ridge-tide").flatMap(x=>x.children)
++    .filter((x):x is T.Group=>x instanceof T.Group && owners.has(x));
++  if(tagged.length!==1)return;
++  const structure=tagged[0],{root,unit,members}=owners.get(structure)!;
++  const {position,normal,uv}=unit.attributes,idx=unit.index;
++  if(!idx||idx.count!==36||position.count!==24||normal.count!==24||uv.count!==24||
++     Object.keys(unit.attributes).length!==3||!position.array.every(n=>Math.abs(n)===.5))return;
++  const attrs=[idx,position,normal,uv] as T.BufferAttribute[],versions=attrs.map(a=>a.version);
++  const bands=new Map<T.Object3D,number>();
++  structure.updateWorldMatrix(true,true);
++  const valid=members.map(o=>{
++    const origin=o.matrixWorld.clone(),m=o.material;
++    if(o.scale.y<=8)bands.set(o,Math.floor(o.position.y/8));
++    return ()=>o.parent===structure&&o.geometry===unit&&o.material===m&&o.visible&&o.frustumCulled&&
++      o.matrixWorld.equals(origin)&&o.scale.x>0&&o.scale.y>0&&o.scale.z>0&&o.layers.mask===1&&
++      !o.children.length&&!o.renderOrder&&!o.castShadow&&!o.receiveShadow&&!o.morphTargetInfluences&&
++      o.onBeforeRender===T.Object3D.prototype.onBeforeRender&&o.onAfterRender===T.Object3D.prototype.onAfterRender;
++  });
++  const mats=[...new Set(members.map(o=>o.material))];
++  const clean=mats.map(m=>{
++    const version=m.version,copy=m.clone();
++    return ()=>plain(m)&&m.version===version&&m.color.equals(copy.color)&&m.emissive.equals(copy.emissive)&&
++      m.emissiveIntensity===copy.emissiveIntensity&&m.fog===copy.fog&&m.toneMapped===copy.toneMapped&&
++      m.dithering===copy.dithering&&m.precision===copy.precision&&m.premultipliedAlpha===copy.premultipliedAlpha;
++  });
++  if(!clean.every(test=>test())||bands.size!==262)return;
++  // Reuse only the already-uploaded source buffers. This view has no copies,
++  // per-instance attributes, separate bounds or independent scene membership.
++  const geo=new T.InstancedBufferGeometry();
++  geo.setIndex(idx);geo.setAttribute("position",position);geo.setAttribute("normal",normal);geo.setAttribute("uv",uv);
++  const variants=new Map(mats.map(m=>[m,[variant(m),variant(m)]]));
++  const mv=new T.Matrix4(),nm=new T.Matrix3();
++  function slot(){
++    const proxy=new T.Mesh(geo,mats[0]),rows:Steel[]=[];
++    const info={rows,source:mats[0],data:matrices98(),band:0};
++    Object.defineProperty(proxy,"__tower98",{value:info});
++    proxy.name="p0-98/ordered-tower";
++    proxy.onBeforeRender=(_r,_s,c)=>{
++      const {ws98View,ws98Normal,ws98Model}=info.data;
++      geo.instanceCount=rows.length;
++      for(let i=0;i<rows.length;i++){
++        const w=rows[i].matrixWorld;
++        mv.multiplyMatrices(c.matrixWorldInverse,w);
++        nm.getNormalMatrix(mv);
++        w.toArray(ws98Model.value,i*16);mv.toArray(ws98View.value,i*16);nm.toArray(ws98Normal.value,i*9);
++      }
++    };
++    return {proxy,info};
++  }
++  const pool:ReturnType<typeof slot>[]=[],output:T.RenderItem[]=[];
++  function pack(items:T.RenderItem[]){
++    if(root.parent!==s||structure.parent!==root||!root.visible||!structure.visible||
++      unit.index!==idx||unit.attributes.position!==position||unit.attributes.normal!==normal||unit.attributes.uv!==uv||
++      Object.keys(unit.attributes).length!==3||Object.keys(unit.morphAttributes).length||
++      unit.drawRange.start!==0||unit.drawRange.count<36||!attrs.every((a,i)=>a.version===versions[i])||
++      !clean.every(test=>test())||!valid.every(test=>test()))return;
++    let slots=0;
++    output.length=0;
++    for(let i=0;i<items.length;){
++      const a=items[i],band=bands.get(a.object);
++      if(band===undefined){output.push(a);i++;continue}
++      const m=a.material as T.MeshLambertMaterial,bank=variants.get(m);
++      if(!bank||a.group!==null||a.geometry!==unit||m!==(a.object as Steel).material)return;
++      let j=i+1;
++      while(j<items.length&&j-i<cap){
++        const b=items[j];
++        if(b.material!==m||b.geometry!==unit||b.group!==null||b.groupOrder!==a.groupOrder||
++          b.renderOrder!==a.renderOrder||bands.get(b.object)!==band||(b.object as Steel).material!==m)break;
++        j++;
++      }
++      if(j===i+1){output.push(a);i++;continue}
++      // Alternating material ids force the renderer to refresh all array uniforms
++      // even if a single material spans consecutive batches.
++      const {proxy,info}=pool[slots]??(pool[slots]=slot()),v=bank[slots++%2];
++      info.rows.length=0;info.source=m;info.data=v.data;info.band=band;
++      while(i<j)info.rows.push(items[i++].object as Steel);
++      proxy.material=v.m;
++      output.push({...a,object:proxy,geometry:geo,material:v.m});
++    }
++    if(!slots)return;
++    for(let i=0;i<output.length;i++)items[i]=output[i];
++    items.length=output.length;
++  }
++  const original=r.render;
++  let busy=false;
++  function wrapped(this:T.WebGLRenderer,sc:T.Object3D,c:T.Camera){
++    const rt=r.getRenderTarget();
++    if(busy||sc!==s||!r.sortObjects||r.xr.enabled||s.overrideMaterial||r.localClippingEnabled||
++      r.clippingPlanes.length||!(c instanceof T.PerspectiveCamera)||"isArrayCamera" in c||c.parent||
++      c.reversedDepth||!c.layers.isEnabled(0)||r.shadowMap.type===T.VSMShadowMap||
++      (c===main?rt!==null:(!rt||r.shadowMap.autoUpdate||c.layers.mask!==1)))return original.call(this,sc,c);
++    const list=r.renderLists.get(s,0),sort=list.sort;
++    busy=true;
++    list.sort=function(...args){
++      sort.apply(this,args);
++      if(!args[0]&&!this.transmissive.length&&!s.overrideMaterial)pack(this.opaque);
++    };
++    try {original.call(this,sc,c)}
++    finally {list.sort=sort;busy=false;output.length=0}
++  }
++  r.render=wrapped;
++  return ()=>{
++    if(r.render!==wrapped||busy)return false;
++    r.render=original;
++    for(const pair of variants.values())for(const v of pair)v.m.dispose();
++    pool.length=0;geo.dispose();
++    return true;
++  };
++}
