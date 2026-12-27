@@ -1,0 +1,476 @@
+--- a/src/cartography/m02-dual-entry.ts
++++ b/src/cartography/m02-dual-entry.ts
+@@ -29,14 +29,14 @@
+ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
+   if(import.meta.env.VITE_WS_M02_JADE_MIRROR==="1"&&!import.meta.env.VITE_WS_M02_UNIFIED)return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host);
+   if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
+-    let yardSeatBusy=()=>false;
+-    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld({...host,uiAvailable:()=>!yardSeatBusy()&&(host.uiAvailable?.()??true)},true);
++    let yardSeatBusy=()=>false,yardClear:()=>boolean=()=>false;
++    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld({...host,tideClear:()=>yardClear(),uiAvailable:()=>!yardSeatBusy()&&(host.uiAvailable?.()??true)},true);
+     if(import.meta.env.VITE_WS_M03_RIVER_LOOKOUT)
+       (await import("./m03-river-lookout.local")).mountM03RiverLookout(host);
+     if(import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1")
+       (import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1"?await import("./m02-forge-p054.local"):await import("./m02-forge-co-install-recovery.local")).mountRecoveredSealedForge(host);
+     if(yard){const dispatch=yard.mount({...host,busy:()=>state.busy()||state.calling(),uiAvailable:host.uiAvailable??(()=>true)});
+-      yardSeatBusy=dispatch.busy;
++      yardSeatBusy=dispatch.busy;yardClear=dispatch.clearForTide;
+       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+         ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
+         yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -206,7 +206,7 @@
+  const world=host.phys.world,pins:LakePin[]=[],share:{stock:boolean;closed?:()=>boolean}={stock:true},services:Train[]=[];
+  let steel:ReturnType<typeof mountMeasuredRunningHeads>|undefined;
+  // Same physical through service, four donor stops and the original Float Bay berth.
+- const lake=await openLake({...host,combined:true,claimBlocked:()=>!share.stock||services.some((s,i)=>i>0&&s.busy()),
++ const lake=await openLake({...host,combined:true,claimBlocked:()=>!share.stock||services.some((s,i)=>i>0&&(s.busy()||s.calling())),
+   northStock:unified?{
+     closed:()=>services.length===3&&share.closed?.()===true&&services.slice(1).every(s=>{
+       const v=s.state();
+@@ -228,14 +228,20 @@
+  services.push(lake);
+  const data=host.canvas.dataset;
+  data.m02LakeProtectedWater=data.m02ProtectedWater!;
+- const combined={...host,combined:true,claimBlocked:()=>lake.calling()||services.some((s,i)=>i!==1&&s.busy())};
++ const combined={...host,combined:true,claimBlocked:()=>lake.calling()||services.some((s,i)=>i!==1&&(s.busy()||s.calling()))};
+  const service=await openManualLiftWorldRail(combined,p=>mountPassage(combined,p,pins[0],lake,share));
+  if(!data.m02JadeMirror||!data.m02JadeReturnProtectedWater||!data.m02LakeProtectedWater||!data.m02FoothillsProtected)
+     throw Error("Incomplete physical host receipts");
+  services.push(service);
+  if(unified){
+    const {openTideShaft}=await import("./m02-shaft-entry");
+-   const mine:Train=await openTideShaft({...host,combined:true,claimBlocked:()=>lake.calling()||services.some(s=>s!==mine&&s.busy())});
++   const mine:Train=await openTideShaft({...host,combined:true,
++     tideClear:()=>host.tideClear?.()===true&&services.length===3&&services[2]===mine&&share.stock&&
++       share.closed?.()===true&&services.slice(0,2).every(s=>{
++         const v=s.state();
++         return !s.calling()&&!s.busy()&&!v.occupied&&!v.switchContext&&!v.blockedBy&&v.reason!=="QUERY_FAULT"&&
++           v.arm==="brake"&&v.v===0&&!s.map().dynamic.selected?.length;
++       }),claimBlocked:()=>lake.calling()||services.some(s=>s!==mine&&s.busy())});
+    services.push(mine);
+    data.m02Unified=JSON.stringify((await import("./m02-unified-contract")).validateUnifiedRail(services.map(s=>s.map())));
+    if(useForge52){
+@@ -259,16 +265,17 @@
+    const busy=services.filter(s=>s.busy());if(busy.length>1)throw Error("Multiple simultaneous passenger authorities");return busy[0];
+  };
+  const candidate=()=>{const q=services.filter(s=>s.canBoard());return q.length===1?q[0]:undefined;};
++ const dispatcher=()=>services.find(s=>s.calling());
+  data.u01RailVehicleOwners=String(services.length);
+  return {
+     liveLayer:()=>occupied()?.liveLayer()??null,
+-    calling:lake.calling,
+-    board:()=>!lake.calling()&&!occupied()&&(candidate()?.board()??false),busy:()=>!!occupied(),mounted:()=>occupied()?.mounted()??false,
+-    tick:(dt:number)=>lake.calling()?lake.tick(dt):occupied()?.tick(dt)??false,keyEvent:(e:KeyboardEvent,down:boolean)=>occupied()?.keyEvent(e,down)??false,
++    calling:()=>!!dispatcher(),
++    board:()=>!dispatcher()&&!occupied()&&(candidate()?.board()??false),busy:()=>!!occupied(),mounted:()=>occupied()?.mounted()??false,
++    tick:(dt:number)=>(dispatcher()??occupied())?.tick(dt)??false,keyEvent:(e:KeyboardEvent,down:boolean)=>occupied()?.keyEvent(e,down)??false,
+     draw:(a:number)=>{for(const s of services)s.draw(a);},restoreHero:()=>{for(const s of services)s.restoreHero();},
+     clear:()=>{for(const s of services)s.clear();},pauseManual:()=>occupied()?.pauseManual(),
+     updateUI:()=>{
+-      const chosen=occupied()??candidate()??(lake.callPanel()?lake:undefined);
++      const chosen=dispatcher()??occupied()??candidate()??services.find(s=>s.callPanel());
+       for(const s of services)if(s!==chosen)s.updateUI(false);
+       (chosen??service).updateUI(true,!chosen);
+       data.m02DualActive=chosen?.map().atlas.id??"";
+--- a/src/cartography/m02-lift-through.ts
++++ b/src/cartography/m02-lift-through.ts
+@@ -54,7 +54,7 @@
+      return [lo,Math.min(hi,permit&&v.side==="low"?seam:Math.max(s,intake[0]))];
+    return [Math.max(lo,permit&&v.side==="high"?seam:Math.min(s,intake[1])),Math.min(hi,permittedUpper)];
+  }
+- function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider}){
++ function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider;emptyGrant?:boolean;emptyStart?:boolean}){
+    const before=o.lift.view(),on=Math.abs(q.s-seam)<1e-5;
+    const c=o.lift.datum(),error=q.position.distanceTo(new T.Vector3(...c));
+    const rider=q.actor.distanceTo(q.seat)<.055;
+@@ -69,8 +69,13 @@
+    // not captured early: the separate fullyOnDeck check still requires the
+    // complete centered footprint, stable rider and exact actual brake.
+    const participant=Math.abs(q.s-seam)<=half+1.20&&Math.abs(q.position.y-c[1])<.10;
+-   const observation={tick:++tick,power:true,authority:physical.every(Boolean),
+-     physicalPortReady:physical,cart:participant?{id,fullyOnDeck:on&&deckFit,riderOnCart:q.seated&&rider,
++   // The dispatcher renews permission every fixed step. A withdrawn
++   // grant must still present the real retained load for emergency braking.
++   const remote=q.emptyGrant!==undefined;
++   const empty=remote&&id==="m02.ridge-tide.loaded"&&q.seated===false&&q.actor.distanceTo(q.seat)>1.5&&
++     q.body.isValid()&&q.body.isEnabled()&&!q.body.isSensor()&&Math.abs(collider.y-c[1]-.63)<.005;
++   const observation={tick:++tick,power:true,authority:physical.every(Boolean)&&(!remote||q.emptyGrant===true),
++     physicalPortReady:physical,cart:participant?{id,fullyOnDeck:on&&deckFit,riderOnCart:q.seated&&rider,emptyTide:empty?true:undefined,
+        brakeHeld:q.arm==="brake"&&q.v===0,vx:q.v,colliders:[q.body]}:null};
+    const next=o.lift.step(dt,observation);
+    if(import.meta.env.VITE_WS_PRIVATE_SHAFT_QUERY_WITNESS==="1"&&import.meta.env.VITE_WS_M02_SHAFT_PIN)refreshThroughLiftQueries(o.world);
+@@ -79,16 +84,21 @@
+    if(Math.abs(next.dy)>1e-9){movingSteps++;if(!mechanics.allBoltsClear)movingWithPin++;}
+    if(request){
+      request=false;
+-     active=o.lift.request(next.side==="low"?"high":"low",id,tick)||active;
++     if(!remote)active=o.lift.request(next.side==="low"?"high":"low",id,tick)||active;
++   }
++   if(empty&&q.emptyStart===true&&q.emptyGrant===true&&!active&&on&&deckFit&&q.arm==="brake"&&q.v===0&&
++      next.phase==="dock"&&next.side==="low"&&o.lift.permitted("low",tick)){
++     active=o.lift.requestEmptyTide(tick);
+    }
+    if(next.phase==="dock"&&before.phase!=="dock"){lastSide=next.side;active=false;hold=true;}
+    const permit=!!o.lift.permitted(next.side,tick);
+-   eligible=permit&&on&&q.v===0&&q.arm==="brake"&&deckFit&&rider&&next.phase==="dock"&&!active;
++   eligible=permit&&on&&q.v===0&&q.arm==="brake"&&deckFit&&q.seated&&rider&&next.phase==="dock"&&!active;
+    const blocked=active||on&&(next.phase!=="dock"||!permit);
+    o.canvas.dataset.m02LiftRide=JSON.stringify({id,phase:next.phase,side:next.side,owner:next.owner,
+      y:next.y,v:next.v,dy:next.dy,brake:q.arm,custody:blocked?"deck":"rail",ready:eligible,permit,
+      align:mechanics.aligned,gate:mechanics.gateOpen,pins:mechanics.berthLock,
+-     movingSteps,movingWithPin,
++     movingSteps,movingWithPin,...(remote?{emptyGrant:q.emptyGrant,empty,closed:mechanics.gateClosed,
++       boltsClear:mechanics.allBoltsClear,clamped:mechanics.chockLocked,free:mechanics.chockClear}:{}),
+      seam,ports:physical,joint:[o.low.lengthM,out],deckFit,rider,station:q.s,delta:o.lift.datum()[1]-q.position.y});
+    const stationary=blocked||hold&&on;hold=false;
+    return stationary;
+--- a/src/cartography/m02-loaded-lift-device.ts
++++ b/src/cartography/m02-loaded-lift-device.ts
+@@ -87,7 +87,7 @@
+    }));
+    ctl.step(dt,{tick:input.tick,power:input.power,authority:input.authority===true&&input.physicalPortReady?.[0]===true&&input.physicalPortReady?.[1]===true,clear:!blocked&&supported&&coreReady(),
+      gateClosed:m.gateClosed,gateOpen:m.gateOpen,berthLock:m.berthLock,boltsClear:m.allBoltsClear,aligned:m.aligned,
+-     cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,brakeHeld:car.brakeHeld,
++     cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,emptyTide:car.emptyTide,brakeHeld:car.brakeHeld,
+        chockLocked:m.chockLocked,chockClear:m.chockClear,vx:car.vx}:null});
+    const state=ctl.view();
+    // The controller can enter landing on the terminal integration step.
+@@ -153,6 +153,6 @@
+    return {positive,members:byMember.size,pieces:pieces.length,overlaps:overlaps.length,
+      minimumLapM:overlaps.length?Math.min(...overlaps):null,maximumLapM:overlaps.length?Math.max(...overlaps):null};
+  }
+- return {step,railEnds,auditExternalStroke,labSupports,labSupportSurvey,request:(to:LoadedLiftLanding,cartId:string,tick:number)=>ctl.request(to,cartId,tick),
++ return {step,requestEmptyTide:ctl.requestEmptyTide,railEnds,auditExternalStroke,labSupports,labSupportSurvey,request:(to:LoadedLiftLanding,cartId:string,tick:number)=>ctl.request(to,cartId,tick),
+    permitted:ctl.permitted,view:ctl.view,datum,assembly:platform.assembly,fixtures:mechanics.read};
+ }
+--- a/src/cartography/m02-shaft-entry.ts
++++ b/src/cartography/m02-shaft-entry.ts
+@@ -314,6 +314,17 @@
+    request:()=>host.dryRail?.()===true&&ride.request(),
+    available:()=>host.dryRail?.()===true&&ride.available()},shaft:{
+    signal:junction.join-2.45,centerM:ride.seam,
++   inspectEmpty:(s)=>{
++     const q=junction.lock(),n=q.real,d=device.view(),m=device.fixtures(),k=d.side==="low"?0:1;
++     const lock=q.authorized&&!q.pending&&!n.moving&&n.locked===q.selected&&n.seated===q.selected&&n.railProved;
++     const valid=corridor.live()&&dryAt(s)&&installed().every(Boolean)&&n.vehicleId===cartId&&
++       junction.assembly.pin.isValid()&&junction.assembly.pin.isEnabled()&&!junction.assembly.pin.isSensor()&&
++       (!mainWindow||mainReceiverLocked())&&d.phase!=="fault"&&d.phase!=="emergencyBrake"&&
++       (d.phase==="dock"?m.berthLock[k]&&m.aligned[k]&&m.gateOpen[k]&&m.gateClosed[1-k]&&
++         !m.gateOpen[1-k]&&m.chockClear&&!m.chockLocked: d.owner===cartId&&d.goal==="high");
++     return {valid,lock,selected:q.selected,pending:q.pending,occupied:n.occupied,moving:n.moving,
++       side:d.side,phase:d.phase,owned:q.owned,owner:d.owner};
++   },
+    reverse:{stopM:junction.far+2.55,confirmed:()=>{
+      const q=junction.lock(),n=q.real;
+      return q.authorized&&q.selected==="west"&&!q.pending&&!n.moving&&!n.occupied&&n.vehicleId===cartId&&
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -324,6 +324,13 @@
+    }}:{}),
+    yardTransferSaveTarget:()=>coach?coach.yardTransferSaveTarget():yardTransferSaveTarget(),
+    tick:(dt:number)=>{if(coach)return coach.tick(dt);tick(dt);return passenger.tick(dt);},
++   // Read only. No route, transfer, plate or seat can be borrowed.
++   clearForTide:()=>closedReceiver&&!pending&&!authorized&&!plate&&!rig.openBoardingRole&&
++     !(coach??passenger).busy()&&!!rig.receiverBuffer?.isValid()&&rig.receiverBuffer.isEnabled()&&
++     !rig.receiverBuffer.isSensor()&&!rig.points.donor&&desk.state().phase==="idle"&&roles.every(r=>{
++       const d=drives[r],v=d.cart.view();
++       return !d.target()&&rig.travel[r].stationary&&v.v===0&&v.arm==="brake"&&!v.blockedBy&&v.reason!=="QUERY_FAULT";
++     }),
+    busy:()=> (coach??passenger).busy(),draw:()=> (coach??passenger).draw(),restoreHero:()=> (coach??passenger).restoreHero()};
+  }};
+ }
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -60,13 +60,15 @@
+  automaticState?:(s:number)=>AutoLapSample["lift"];
+ };
+ type ShaftAdapter={
++ inspectEmpty:(s:number)=>{valid:boolean;lock:boolean;selected:"main"|"west";pending:"main"|"west"|null;
++   occupied:boolean;moving:boolean;side:"low"|"high";phase:string;owned:boolean;owner:string|null};
+  signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
+  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
+ };
+ type ReceivingHold = Readonly<{valid:()=>boolean;release:()=>boolean}>;
+ type ReceivingHoldPort = Readonly<{acquire:(body:R.Collider, approachClear:()=>boolean,
+   closedToApproaches:()=>boolean)=>ReceivingHold|null}>;
+-type Props={dryGroundWorld?:GroundWorld;scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
++type Props={tideClear?:()=>boolean;dryGroundWorld?:GroundWorld;scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+   northStock?:{closed:()=>boolean;supports:(s:number)=>boolean};
+   saddleReceivingHold?: (port:ReceivingHoldPort)=>void;
+   intertieCapture?:(i:WorldRailInfrastructure,line:RailLine,parts:RailPart[],body:R.Collider)=>void;
+@@ -338,7 +340,9 @@
+     const empty=calling()||scanning;
+     if(empty){
+       phys.stream(game.p,at.p);
+-      if(!o.northStock?.supports(a)||!o.northStock.supports(b))return {freeM:0,blockerId:"m02.north.missing-head"};
++      // A shaft query arrives from the original shaft host after its
++      // wheel, live boundary and S43 proofs. Never borrow lake steel.
++      if(!shaft&&(!o.northStock?.supports(a)||!o.northStock.supports(b)))return {freeM:0,blockerId:"m02.north.missing-head"};
+     }else phys.stream(at.p);
+     if(heads&&!heads.supports(b))return {freeM:0,blockerId:"m02.ridge-west.missing-head"};
+     const passage=o.pointDrive?.gate(a,b);
+@@ -483,6 +487,7 @@
+   let shaftReturnProved=false,shaftReturnStops=0;
+   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
+     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
++    if(shaft&&recall)b0[1]=Math.min(b0[1],recall.sM);
+     if(shaft&&shaft.available()&&railS>=shaft.signal-1e-6){
+       const reverseGuard=!shaftReturnProved&&railS>=shaft.reverse.stopM-1e-6?shaft.reverse.stopM:shaft.signal;
+       b0[0]=Math.max(b0[0],reverseGuard);
+@@ -818,8 +823,13 @@
+   }
+   // One proved ordinary berth. Never infer a target from a map pin, a
+   // hidden control or the closest centreline. Recheck the actual top face.
++  const highCall=shaft&&o.tideClear&&o.dryGroundWorld&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
++    import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND==="1"&&import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1"&&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&lift?.line.id==="m02.ridge-tide.loaded"&&west.id==="m02.tide-ledge.b"?
++    platforms.find(p=>p.id==="m02.silver-ridge.a"):undefined;
+   const north=ground&&o.northStock&&fixedSeams.length===2?
+     platforms.find(p=>p.id==="m02.mirror-lake.north-bank"):undefined;
++  const callSite=highCall??north;
+   function walkingHere(){
+     return !busy()&&!receivingHold&&!crossing&&o.uiAvailable()&&o.claimBlocked?.()===false&&
+       phys.grounded&&phys.capsule.isEnabled()&&!game.air&&!game.climb&&!game.swim&&!game.fly&&!game.glide;
+@@ -833,7 +843,7 @@
+       Math.abs(hit.timeOfImpact-.30)<=.05;
+   }
+   function waiting(){
+-    return !!north&&walkingHere()&&!!onPlatform(north)&&dryDeckBelow(north)&&phys.canStand(game.p);
++    return !!callSite&&walkingHere()&&!!onPlatform(callSite)&&dryDeckBelow(callSite)&&phys.canStand(game.p);
+   }
+   function localStockReady(){
+     const v=vehicle.view();
+@@ -849,12 +859,13 @@
+   }
+   // A request prompt only. Never carry a UI result into dispatch or an empty-car tick.
+   function callPanel(){
+-    return !!north&&!busy()&&(calling()||stationAt()!==north&&walkingHere()&&
+-      game.p.distanceTo(new V(...north.center))<=1.36&&dryDeckBelow(north));
++    return !!callSite&&!busy()&&(calling()||stationAt()!==callSite&&walkingHere()&&
++      game.p.distanceTo(new V(...callSite.center))<=1.36&&dryDeckBelow(callSite));
+   }
+   function parkedForCall(){
+     const v=vehicle.view();
+-    return !!north&&!trial&&!calling()&&!scanning&&stationAt()!==north&&!stopControl.view()&&v.v===0&&
++    return !!callSite&&!trial&&!calling()&&!scanning&&stationAt()!==callSite&&!stopControl.view()&&v.v===0&&
++      (!highCall||v.direction===1&&v.s===west.sM&&fault==="")&&
+       v.s===v.prev&&v.arm==="brake";
+   }
+   function readyToCall(){
+@@ -877,13 +888,99 @@
+     }catch{return false;}
+     finally{scanning=false;phys.stream(game.p,null);}
+   }
+-  const callButton=north?document.createElement("button"):null;
++  // Only this original, cold low berth may start the upward empty trip.
++  // Prove each section under its own physical lock. A request never sweeps
++  // across an unlocked turnout or through an undocked landing.
++  let block:"signal"|"points"|"lower"|"lift"|"upper"="signal",fault="",age=0;
++  const revoke=(why:string)=>{stopping=true;fault||=why;};
++  function provedSection(a:number,b:number){
++    if(!shaftRuntime||!Number.isFinite(b)||!(b>a))return false;
++    scanning=true;
++    try{
++      const count=Math.ceil((b-a)/.25);
++      for(let i=0;i<count;i++){
++        const x=a+(b-a)*i/count,y=i+1===count?b:a+(b-a)*(i+1)/count;
++        const hit=shaftRuntime.probe(x,y,"main");
++        if(hit.blockerId!==null||Math.abs(hit.freeM-(y-x))>1e-7)return false;
++      }
++      return true;
++    }catch{return false;}
++    finally{scanning=false;phys.stream(game.p,null);}
++  }
++  function tideReady(){
++    if(!shaft||!highCall||!parkedForCall()||!waiting()||!localStockReady()||o.tideClear?.()!==true)return false;
++    const t=shaft.inspectEmpty(vehicle.view().s);
++    return t.valid&&t.side==="low"&&t.phase==="dock"&&!t.owner&&t.selected==="main"&&
++      !t.pending&&!t.moving&&!t.occupied&&!t.owned;
++  }
++  function tickTide(dt:number){
++    if(!shaft||!lift||!shaftRuntime||!highCall||recall!==highCall)throw Error("Invalid Tide owner");
++    const a=vehicle.view(),seam=shaft.centerM,atSignal=a.s===shaft.signal,atDeck=a.s===seam;
++    const settled=a.v===0&&a.s===a.prev&&a.arm==="brake";
++    if(stopping)revoke("cancelled");
++    if(!waiting())revoke("platform");
++    if(!localStockReady()||o.tideClear?.()!==true||a.direction!==1||a.v<0||stopControl.view()||
++       ++age>12500||a.s<west.sM||a.s>highCall.sM)revoke("stock-or-weather");
++    const t=shaft.inspectEmpty(a.s);
++    if(!t.valid||t.occupied&&!t.owned||block==="points"&&(!atSignal||!settled||t.occupied)||
++       block!=="points"&&(t.pending||t.moving||!t.lock&&age>1||t.selected!==(block==="signal"?"main":"west"))||
++       block!=="lift"&&(t.phase!=="dock"||t.side!==(block==="upper"?"high":"low")))revoke("interlock");
++    if(block==="lower"&&atDeck&&settled)block="lift";
++    hostTick++;railS=a.s;shaftReturnProved=false;
++    const vertical=shaftRuntime.update(dt,{s:a.s,v:a.v,arm:a.arm,position:railFrame(vehicle.at(1)).p,
++      actor:game.p,seat:seat(),seated:false,body:obstacle,emptyGrant:!stopping,emptyStart:block==="lift"});
++    const z=shaft.inspectEmpty(a.s);
++    if(!z.valid)revoke("device");
++    if(block!=="points"&&(!z.lock||z.moving||z.pending))revoke("points-proof");
++    if(!stopping&&block==="signal"&&atSignal&&settled){
++      if(z.occupied||!shaft.request("west"))revoke("west-declined");
++      else block="points";
++    }else if(!stopping&&block==="points"&&!z.pending&&!z.moving){
++      if(!z.lock||z.selected!=="west"||!shaft.available()||!provedSection(a.s,seam))revoke("lower-blocked");
++      else block="lower";
++    }else if(!stopping&&block==="lift"){
++      if(!atDeck||!settled)revoke("custody");
++      else if(z.phase==="dock"){
++        if(z.side!=="high"||z.owner!==line.id||!provedSection(a.s,highCall.sM))revoke("upper-blocked");
++        else block="upper";
++      }
++    }
++    if(vertical||block==="points"||block==="lift")driver.park();
++    else{
++      if(stopping)vehicle.input("emergency");
++      else driver.apply(block==="signal"&&atSignal||block==="lower"&&atDeck||a.s===highCall.sM?0:1,dt);
++      vehicle.step(dt);
++    }
++    recordMotion(a.s);
++    const v=vehicle.view();
++    syncShell(railFrame(vehicle.at(1)),v.s);
++    if(v.blockedBy||v.reason==="QUERY_FAULT")revoke(v.blockedBy??"query");
++    const arrived=!stopping&&block==="upper"&&v.s===highCall.sM&&v.prev===v.s&&v.arm==="brake"&&v.v===0;
++    // Retain the sole dispatcher during emergency braking and pin reseating.
++    if(!arrived&&(!stopping||v.v!==0||z.moving||z.pending||z.phase!=="dock"&&z.phase!=="fault"))return;
++    driver.park();recall=null;phys.stream(game.p,null);
++    o.toast(arrived?"松岭南站 · 潮汐矿车已停稳":"空车已制动 · 请检查站位与线路");
++  }
++  const callButton=callSite?document.createElement("button"):null;
++  const stopTide=highCall?document.createElement("button"):null;
++  if(stopTide){
++    const b=stopTide;b.type="button";b.dataset.m02="stop-tide";b.textContent="紧急停车";b.hidden=true;
++    key("board").before(b);
++    b.onclick=()=>{if(recall===highCall&&!controls.hidden&&!b.hidden&&!b.disabled)revoke("user-stop");};
++  }
+   if(callButton){
+     const b=callButton;
+     b.type="button";b.dataset.m02="call";b.textContent="召唤矿车";b.hidden=true;
+     key("board").before(b);
+     b.onclick=()=>{
+-      if(!north||controls.hidden||b.hidden||b.disabled)return;
++      if(controls.hidden||b.hidden||b.disabled)return;
++      if(highCall&&shaft){
++        if(!tideReady()||!provedSection(vehicle.view().s,shaft.signal)||!tideReady()){
++          o.toast("潮汐矿车未获许可 · 请检查站位、天气和线路");return;
++        }
++        recall=highCall;stopping=false;block="signal";age=0;b.disabled=true;intent.clear();driver.park();return;
++      }
++      if(!north)return;
+       if(!readyToCall()){o.toast("请确认站位、天气和线路后重试");return;}
+       if(!routeClear(vehicle.view().s,north.sM)||!readyToCall()||
+          stopControl.choose(north.id,"AUTO",vehicle.view())!=="SELECTED"){
+@@ -1031,7 +1128,7 @@
+     };
+   }
+   function tick(dt:number){
+-    if(!busy()){if(recall)tickEmpty(dt);return false;}
++    if(!busy()){if(recall){if(highCall)tickTide(dt);else tickEmpty(dt);}return false;}
+     game.prev.copy(game.p);game.v.setScalar(0);game.anim="idle";game.traversalAnim=undefined;
+     game.fly=game.glide=game.swim=game.climb=game.air=false;
+     game.time+=dt;
+@@ -1221,7 +1318,13 @@
+       callButton.hidden=!waitingHere;
+       // Only a request. The click must prove the other services and physical interlocks.
+       callButton.disabled=!waitingHere||!parkedForCall()||!localStockReady();
+-      callButton.textContent=recall?stopping?"制动中":"召车中":"召唤矿车";
++      callButton.textContent=recall?stopping?"制动中":"召车中":highCall?"召唤潮汐矿车":"召唤矿车";
++      if(stopTide){
++        stopTide.hidden=!waitingHere||!recall;stopTide.disabled=stopping;
++        canvas.dataset.m02TideCall=JSON.stringify({block,fault,age,calling:calling(),direction:v.direction,
++          arm:v.arm,reason:v.reason,travel:v.travelM,id:line.id,body:obstacle.handle/Number.MIN_VALUE,
++          position:obstacle.translation(),live:obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor()});
++      }
+       callButton.dataset.motion=JSON.stringify([v.tick,v.travelM,v.arm,v.reason,v.safetyInterventions]);
+     }
+     controls.hidden=!visible;
+@@ -1276,6 +1379,9 @@
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+           "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+       berth?("crossing" in berth?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
++    if(waitingHere&&highCall)output.textContent=highCall.title+" · "+(fault?"空车已制动 · 本次召车中止":
++      !recall?callButton?.disabled?"请等车辆与线路就绪":"点按召车，请在站台等候":
++      ({signal:"驶向西岔",points:"西岔正在转辙",lower:"空车驶向井台",lift:"空车升井中",upper:"空车进站，剩 "+(highCall.sM-v.s).toFixed(1)+" 米"})[block]);
+     if(waitingHere&&north)output.textContent=north.title+" · "+(recall?
+       (stopping?"联锁制动":"请留在站台 · 还剩 "+Math.abs(north.sM-v.s).toFixed(1)+" 米 · "+Math.abs(v.v).toFixed(2)+" m/s"):
+       callButton?.disabled?"请等线路与天气恢复":"点按请求召车 · 将核验站位与线路");
+--- a/src/cartography/rail-lift.ts
++++ b/src/cartography/rail-lift.ts
+@@ -132,7 +132,7 @@
+  tick:number; power:boolean; authority:boolean; clear:boolean;
+  gateClosed:readonly [boolean,boolean]; gateOpen:readonly [boolean,boolean];
+  berthLock:readonly [boolean,boolean]; boltsClear:boolean; aligned:readonly [boolean,boolean];
+- cart:null|Readonly<{id:string; fullyOnDeck:boolean; riderOnCart:boolean; brakeHeld:boolean; chockLocked:boolean; chockClear:boolean; vx:number}>;
++ cart:null|Readonly<{id:string; fullyOnDeck:boolean; riderOnCart:boolean; emptyTide?:boolean; brakeHeld:boolean; chockLocked:boolean; chockClear:boolean; vx:number}>;
+ }>;
+ export type LoadedLiftConfig = Readonly<{
+  id:string; measuredRiseM:number; deckLengthM:number; deckWidthM:number;
+@@ -153,7 +153,12 @@
+  let side=start,goal=start,phase:LoadedLiftPhase="dock",y=datum(start),v=0,dy=0;
+  let lastTick=-1,owner:string|null=null,old:LoadedLiftObservation|null=null,pending=false;
+  const current=(o:LoadedLiftObservation)=>o.power===true&&o.authority===true&&o.clear===true;
+- const stable=(o:LoadedLiftObservation)=>!!o.cart?.id && o.cart.fullyOnDeck===true && o.cart.riderOnCart===true &&
++ // An empty carriage and an empty lift are different. Latch the payload
++ // on acquisition. Neither loss nor appearance of a rider can change it.
++ let emptyOwner=false;
++ const stable=(o:LoadedLiftObservation,empty:boolean)=>!!o.cart?.id && o.cart.fullyOnDeck===true &&
++   (empty ? o.cart.emptyTide===true&&o.cart.riderOnCart===false&&o.cart.vx===0 :
++     o.cart.riderOnCart===true&&o.cart.emptyTide===undefined) &&
+    o.cart.brakeHeld===true && Number.isFinite(o.cart.vx)&&Math.abs(o.cart.vx)<=liftLimits.stationaryMps;
+  const shutdown=()=>{phase="fault";v=0;dy=0;};
+  const bothClosed=(o:LoadedLiftObservation)=>o.gateClosed[0]===true&&o.gateClosed[1]===true&&o.gateOpen[0]===false&&o.gateOpen[1]===false;
+@@ -169,8 +174,14 @@
+  }
+  function request(to:LoadedLiftLanding,cartId:string,tick:number){
+    if(to!=="low"&&to!=="high")return false;
+-   if(!old||to===side||!permitted(side,tick)||!stable(old)||old.cart?.id!==cartId)return false;
+-   owner=cartId;goal=to;phase="securing";pending=true;return true;
++   if(!old||to===side||!permitted(side,tick)||!stable(old,false)||old.cart?.id!==cartId)return false;
++   emptyOwner=false;owner=cartId;goal=to;phase="securing";pending=true;return true;
++ }
++ function requestEmptyTide(tick:number){
++   if(!lab||lab.id!==c.id||c.id!=="m02.ridge-tide.shaft"||side!=="low"||owner!==null||
++      !old||!permitted("low",tick)||!stable(old,true)||old.cart?.id!=="m02.ridge-tide.loaded"||
++      old.cart.chockClear!==true||old.cart.chockLocked!==false)return false;
++   emptyOwner=true;owner=old.cart.id;goal="high";phase="securing";pending=true;return true;
+  }
+  function step(dt:number,o:LoadedLiftObservation){
+    if(!Number.isFinite(dt)||dt<=0||dt>liftLimits.fastestStepS)throw Error("M02 loaded lift requires fixed game step");
+@@ -180,10 +191,10 @@
+      ![o.gateClosed,o.gateOpen,o.berthLock,o.aligned].every(feedback)||contradictory(o)){shutdown();return;}
+    lastTick=o.tick;old=structuredClone(o);
+    if(phase==="dock"){
+-     if(owner&&!o.cart){owner=null;pending=false;}
++     if(owner&&!o.cart){owner=null;pending=false;emptyOwner=false;}
+      return;
+    }
+-   if(o.cart?.id!==owner||!stable(o)){shutdown();return;}
++   if(o.cart?.id!==owner||!stable(o,emptyOwner)){shutdown();return;}
+    if(phase==="securing"){
+      if(!current(o)){shutdown();return;}
+      if(bothClosed(o)&&o.cart.chockLocked===true&&o.boltsClear===true&&o.berthLock[idx(side)]===false&&aligned(o,side))phase="transfer";
+@@ -212,7 +223,7 @@
+      if(nextV===0||Math.abs(target-y)<1e-9){phase="fault";v=0;}
+    }else if(Math.abs(target-y)<1e-9){v=0;phase="landing";}
+  }
+- return {step,request,permitted,view:()=>{
++ return {step,request,requestEmptyTide,permitted,view:()=>{
+    const physicalLock=old?.berthLock[idx(goal)]===true;
+    return {phase,side,goal,y,v,dy,owner,
+      berthLockCommand:phase==="dock"?side:phase==="landing"?goal:
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -118,9 +118,9 @@
+     "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+-    "src/cartography/m02-dual-entry.ts": "9c980f0e6dbafd0fd86eb2a3fc2b242bdfdbf3d0fcbd98c7420360c076d76fff",
+-    "src/cartography/m02-world-ride.ts": "f75b1f802ff7daefea87f172e9370ef3f36676f45549e9a15d820390488f298b",
+-    "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
++    "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
++    "src/cartography/m02-world-ride.ts": "e67ba398e01ba2501b9308de7f39c30cddd06912f631e44984f3d2e31b08391f",
++    "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
+     "src/exploration/common.ts": "e3879f8c366d73f96787e9a9aa45ab81997b371b4f0b1b008c3292904078db36",
