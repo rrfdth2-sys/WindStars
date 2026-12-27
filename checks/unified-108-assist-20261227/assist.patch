@@ -1,0 +1,168 @@
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -569,7 +569,7 @@
+     };
+     brake.onclick=()=>{
+       if(!manual())return;
+-      intent.clear();driver.park();note="制动停车";
++      stopTrial("制动停车");intent.clear();driver.park();note="制动停车";
+     };
+   }
+   const chooser=document.createElement("div");chooser.dataset.m02Picker="true";chooser.hidden=true;controls.prepend(chooser);
+@@ -647,7 +647,7 @@
+ 
+   for(const [id,sign] of [["forward",1],["back",-1]] as const){
+     const b=key(id);b.onpointerdown=e=>{if(!mounted()||e.button!==0||!o.uiAvailable())return;
+-      e.preventDefault();b.setPointerCapture(e.pointerId);cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
++      e.preventDefault();b.setPointerCapture(e.pointerId);takeOver();cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
+     const release=(e:PointerEvent)=>intent.release("p:"+e.pointerId);
+     b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+   }
+@@ -694,7 +694,79 @@
+           fixedSeams.length===2&&fixedSeams.every(x=>Math.abs(x.railM-s)>=railCartPreset.occupiedHalfM)&&
+           platforms.every(p=>Math.abs(p.sM-s)>=4.65)&&!query(s,s-.04).blockerId&&!query(s,s+.04).blockerId;
+       }}):null;
++  // An opt-in contact for this cart only. No new station, authority or save.
++  const trialMark=80.030182;
++  type TrialState={dir:1|-1;phase:"approach"|"braking"|"cancelled"};
++  let trial:TrialState|null=null;
++  const trialButton=ground?document.createElement("button"):null;
++  type Reading=ReturnType<typeof vehicle.view>;
++  const room=(v:Reading)=>(trialMark-v.s)*v.direction;
++  function trialLine(v:Reading){
++    return !!ground&&mounted()&&o.uiAvailable()&&!controls.hidden&&!receivingHold&&o.claimBlocked?.()===false&&
++      trip==="off"&&!stopControl.view()&&!chooseOpen&&!intent.conflict()&&!crossing&&
++      v.branch==="main"&&v.edge==="m02.north-ring.feeder.4"&&!v.occupied&&!v.switchContext&&
++      !v.blockedBy&&v.reason==="RUN"&&v.v*v.direction>0&&Math.abs(v.v)<=originalLimitMps&&
++      (v.arm==="power"||v.arm==="coast")&&Math.abs(room(v))<=9&&
++      obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor()&&game.health>0&&
++      o.dryRail?.()===true&&mapGate().regionReady("m02.north-ring");
++  }
++  function offerTrial(v:Reading){
++    // Leave room for the whole speed reduction plus a low-speed approach.
++    return !trial&&room(v)<=9&&room(v)>=.75+v.v*v.v/4&&trialLine(v)&&
++      (!intent.sign()||intent.sign()===v.direction);
++  }
++  function stopTrial(message:string){
++    if(!trial||trial.phase==="cancelled")return;
++    trial.phase="cancelled";intent.clear();driver.park();note=message;
++  }
++  function takeOver(){
++    if(trial){stopTrial("");trial=null;note="";}
++  }
++  if(trialButton){
++    const b=trialButton;
++    b.type="button";b.dataset.m02="trial";b.hidden=true;
++    b.style.cssText="position:absolute;bottom:calc(100% + 4px);justify-self:center;min-height:44px;background:#23564f;border-color:#98ceae";
++    controls.append(b);
++    b.onclick=e=>{
++      if(!e.isTrusted||b.hidden||b.disabled||!mounted()||!o.uiAvailable()||controls.hidden)return;
++      if(trial){stopTrial("已取消试停 · 制动停车");return;}
++      const v=vehicle.view();
++      if(!offerTrial(v))return;
++      intent.clear();note="";trial={dir:v.direction,phase:"approach"};
++      key("exit").hidden=true;
++    };
++  }
++  function trialDemand(v:Reading){
++    if(trial?.phase!=="approach")return chosenSpeed;
++    if(!trialLine(v)||trial.dir!==v.direction||intent.sign()){
++      stopTrial("试停中止 · 制动停车");return chosenSpeed;
++    }
++    const gap=room(v),speed=Math.abs(v.v),c=railCartPreset;
++    // On the surveyed level edge, include the brake build-up. Let the
++    // stock driver and cart do every last step, including a possible miss.
++    if(gap<=speed*(c.brakeRampS/2+speed/(2*(c.brakeMps2+c.dragBaseMps2)))){
++      trial.phase="braking";driver.park();return chosenSpeed;
++    }
++    return Math.min(chosenSpeed,1.5,Math.sqrt(cruiseMinMps**2+1.6*Math.max(0,gap-.60)));
++  }
++  function showTrial(v:Reading,visible:boolean){
++    if(!trialButton||!ground)return;
++    const active=trial?.phase==="approach";
++    trialButton.hidden=!visible||!(active||offerTrial(v));
++    const label=active?"取消试停":"辅助试停";
++    if(!trialButton.hidden&&trialButton.textContent!==label)trialButton.textContent=label;
++    if(!trial||!mounted())return;
++    // Never cache a transfer. The original exit handler plans again on click.
++    const stopped=v.v===0&&v.prev===v.s&&v.arm==="brake"&&driver.view().label==="PARK";
++    const ok=visible&&stopped&&inPatch(v.s)&&!!ground.plan(v.s,seat(),false);
++    key("exit").hidden=!ok;
++    if(!visible||v.blockedBy||v.reason==="QUERY_FAULT")return;
++    if(stopped)output.textContent=ok?"已停稳 · 可下车探索":"已停稳 · 此处暂不可下车";
++    else if(active)output.textContent=Math.abs(v.v).toFixed(2)+" m/s · 试停辅助中";
++    else if(trial.phase==="braking")output.textContent="试停制动 · 停稳再查";
++  }
+   function beginStep(q:Step55){
++    trial=null;
+     o.clearFootInput();
+     if(q.board)o.save();
+     crossing=q;phase=q.board?"board":"exit";serial++;elapsed=0;anchor=null;
+@@ -745,6 +817,7 @@
+   }
+   key("board").onclick=board;
+   key("exit").onclick=()=>{
++    if(trial&&key("exit").hidden)return;
+     cancelAutomatic();
+     if(!mounted()||!o.uiAvailable())return;
+     if(ground&&!stationAt()&&trip==="off"&&!stopControl.view()){
+@@ -766,6 +839,7 @@
+   key("auto").onclick=()=>{
+     cancelAutomatic();
+     if(!mounted()||!o.uiAvailable())return;
++    takeOver();
+     if(sample){
+       if(!sample.west)return;const v=vehicle.view();
+       if(v.v!==0||stationAt())return;intent.clear();driver.park();
+@@ -793,7 +867,7 @@
+     // Only the selected riding locomotion commands are owned here.
+     const sign=e.code==="ArrowUp"||e.code==="KeyW"?1:e.code==="ArrowDown"||e.code==="KeyS"?-1:0;
+     if(sign&&mounted()){
+-      if(down&&!e.repeat){cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
++      if(down&&!e.repeat){takeOver();cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
+       else if(!down)intent.release("k:"+e.code);
+       return true;
+     }
+@@ -805,7 +879,7 @@
+     {...lap.automatic,finishM:lap.endM},{strictNativeWest:true,requestLift:()=>lift.request(),requestWest:()=>turnout.select("west"),
+     recheckWestStop:q=>turnout.ask(q.s,q.s+.4,"main").blockerId===null}):null;
+   let hostTick=0;
+-  function cancelAutomatic(){if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
++  function cancelAutomatic(){if(trial?.phase==="approach")stopTrial("试停中止 · 制动停车");if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
+   function physicalAutomaticMarker(v:ReturnType<typeof vehicle.view>){
+     const native=turnout?.automaticState(),pin=lap?.automatic;
+     if(!native||!pin||!turnout||!mounted()||native.revoked||native.active||!obstacle.isValid()||!obstacle.isEnabled()||obstacle.isSensor()||
+@@ -852,7 +926,7 @@
+       const moving=vehicle.view();
+       if(import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&riderSpeedEnabled){
+         const max=moving.direction===1?originalLimitMps:Math.min(originalLimitMps,reverseCapMps);
+-        riderSpeedSelection=riderDemand(lane,moving.s,moving.direction,max,chosenSpeed,moving.v,railCartPreset);
++        riderSpeedSelection=riderDemand(lane,moving.s,moving.direction,max,trialDemand(moving),moving.v,railCartPreset);
+       }
+       if(trip==="run"&&!stopControl.view()){
+         if(moving.blockedBy){halt(true);}
+@@ -866,7 +940,7 @@
+           }
+         }
+       }
+-      const sign=stopControl.desired(moving,intent.sign());
++      const sign=stopControl.desired(moving,trial?.phase==="approach"?trial.dir:intent.sign());
+       hostTick++;
+       const before=moving.s;
+       if(shaft&&(sign===1||!shaft.available()))shaftReturnProved=false;
+@@ -895,6 +969,7 @@
+       if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
+       railS=vehicle.view().s;
+       const v=vehicle.view();
++      if(trial&&(v.blockedBy||v.reason==="QUERY_FAULT"))stopTrial("试停中止 · 前方受阻");
+       const d=Math.abs(v.s-before);
+       if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
+       const arrival=stopControl.atRest(v);
+@@ -1093,6 +1168,7 @@
+         output.textContent="已停稳 · 点下车检查左侧干地";
+       }
+     }
++    showTrial(v,visible&&!suppress);
+     if(ground&&crossing)output.textContent=crossing.waiting?"通道受阻 · 已制动":crossing.returning?"通道变化 · 正在退回":crossing.board?"跨栏上车":"跨栏下车";
+     bankState();
+     const currentFrame=vehicle.at(1),d=canvas.dataset;
