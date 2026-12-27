@@ -1,0 +1,390 @@
+--- a/src/cartography/m02-dual-entry.ts
++++ b/src/cartography/m02-dual-entry.ts
+@@ -35,7 +35,7 @@
+       (await import("./m03-river-lookout.local")).mountM03RiverLookout(host);
+     if(import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1")
+       (import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1"?await import("./m02-forge-p054.local"):await import("./m02-forge-co-install-recovery.local")).mountRecoveredSealedForge(host);
+-    if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
++    if(yard){const dispatch=yard.mount({...host,busy:()=>state.busy()||state.calling(),uiAvailable:host.uiAvailable??(()=>true)});
+       yardSeatBusy=dispatch.busy;
+       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+         ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -50,7 +50,7 @@
+    occupied:objects.some(([a,b,r])=>(a-x)**2+(b-z)**2<(r+.33)**2)};
+  };
+ }
+-async function mountPassage(host:Host,p:WestPin,n:LakePin,lake:Train,share:{stock:boolean}){
++async function mountPassage(host:Host,p:WestPin,n:LakePin,lake:Train,share:{stock:boolean;closed?:()=>boolean}){
+  const {world}=host.phys;
+  const {closed,west,resident}=p;
+  const {spec,northM,hollowM,jadeM,stock,throat,measuredRoute:lane}=compileIntertieAlignment(
+@@ -182,6 +182,14 @@
+      if(!p||!floors.has(p.id))throw Error("Missing physical berth");
+      return {...p,sM:spec.stops[i].sM};
+    }),floors}});
++ // The shared berth remains a stock stop only with both physical points
++ // locked away from the intertie and its other car braked at the far end.
++ share.closed=()=>{
++   const q=points.view(),v=runtime.state();
++   return share.stock&&!permanent&&!active&&!ready&&valid(p.jadeHold)&&p.s43Held()&&
++     q.phase==="closed"&&q.readings.length===2&&q.readings.every(x=>x.ready&&!x.steel)&&
++     Math.abs(v.s-bank.sM)<=.04&&v.v===0&&v.arm==="brake"&&!runtime.busy();
++ };
+  const inbound=runtime.map(),old=lake.map(),guest=inbound.index.regions.find(r=>r.id===spec.id);
+  if(!guest)throw Error("Intertie station ownership missing");
+  const shared=shareRegisteredBerths(guest,[...old.index.regions,...west.service.index.regions],[old.atlas]);
+@@ -195,13 +203,22 @@
+    import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==="1"||import.meta.env.VITE_WS_U01_V2_COPY!=="1"||
+    import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"||import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1")
+     throw Error("Jade–Mirror requires exclusive welded G world candidate");
+- const world=host.phys.world,pins:LakePin[]=[],share={stock:true},services:Train[]=[];
++ const world=host.phys.world,pins:LakePin[]=[],share:{stock:boolean;closed?:()=>boolean}={stock:true},services:Train[]=[];
++ let steel:ReturnType<typeof mountMeasuredRunningHeads>|undefined;
+  // Same physical through service, four donor stops and the original Float Bay berth.
+  const lake=await openLake({...host,combined:true,claimBlocked:()=>!share.stock||services.some((s,i)=>i>0&&s.busy()),
++  northStock:unified?{
++    closed:()=>services.length===3&&share.closed?.()===true&&services.slice(1).every(s=>{
++      const v=s.state();
++      return !s.busy()&&v.v===0&&v.arm==="brake"&&!v.blockedBy&&!v.occupied&&!v.switchContext&&
++        v.reason!=="QUERY_FAULT"&&!s.map().dynamic.selected?.length;
++    }),
++    supports:s=>steel?.supports(s)===true
++  }:undefined,
+   intertieCapture:(i,line,parts,body)=>{
+     if(pins.length)throw Error("Duplicate physical source");
+     const old=new Set<number>();world.forEachCollider(c=>old.add(c.handle));
+-    mountMeasuredRunningHeads(world,line,parts);
++    steel=mountMeasuredRunningHeads(world,line,parts);
+     const heads=new Set<R.Collider>();world.forEachCollider(c=>{if(!old.has(c.handle))heads.add(c);});
+     const near=i.platforms.find(q=>q.id==="m02.mirror-lake.north-bank");
+     if(!near||!i.floors.has("m02.mirror-lake.east-bank")||heads.size!==line.routes.main.edges.length)throw Error("Lake berth or track missing");
+@@ -211,14 +228,14 @@
+  services.push(lake);
+  const data=host.canvas.dataset;
+  data.m02LakeProtectedWater=data.m02ProtectedWater!;
+- const combined={...host,combined:true,claimBlocked:()=>services.some((s,i)=>i!==1&&s.busy())};
++ const combined={...host,combined:true,claimBlocked:()=>lake.calling()||services.some((s,i)=>i!==1&&s.busy())};
+  const service=await openManualLiftWorldRail(combined,p=>mountPassage(combined,p,pins[0],lake,share));
+  if(!data.m02JadeMirror||!data.m02JadeReturnProtectedWater||!data.m02LakeProtectedWater||!data.m02FoothillsProtected)
+     throw Error("Incomplete physical host receipts");
+  services.push(service);
+  if(unified){
+    const {openTideShaft}=await import("./m02-shaft-entry");
+-   const mine:Train=await openTideShaft({...host,combined:true,claimBlocked:()=>services.some(s=>s!==mine&&s.busy())});
++   const mine:Train=await openTideShaft({...host,combined:true,claimBlocked:()=>lake.calling()||services.some(s=>s!==mine&&s.busy())});
+    services.push(mine);
+    data.m02Unified=JSON.stringify((await import("./m02-unified-contract")).validateUnifiedRail(services.map(s=>s.map())));
+    if(useForge52){
+@@ -245,12 +262,13 @@
+  data.u01RailVehicleOwners=String(services.length);
+  return {
+     liveLayer:()=>occupied()?.liveLayer()??null,
+-    board:()=>!occupied()&&(candidate()?.board()??false),busy:()=>!!occupied(),mounted:()=>occupied()?.mounted()??false,
+-    tick:(dt:number)=>occupied()?.tick(dt)??false,keyEvent:(e:KeyboardEvent,down:boolean)=>occupied()?.keyEvent(e,down)??false,
++    calling:lake.calling,
++    board:()=>!lake.calling()&&!occupied()&&(candidate()?.board()??false),busy:()=>!!occupied(),mounted:()=>occupied()?.mounted()??false,
++    tick:(dt:number)=>lake.calling()?lake.tick(dt):occupied()?.tick(dt)??false,keyEvent:(e:KeyboardEvent,down:boolean)=>occupied()?.keyEvent(e,down)??false,
+     draw:(a:number)=>{for(const s of services)s.draw(a);},restoreHero:()=>{for(const s of services)s.restoreHero();},
+     clear:()=>{for(const s of services)s.clear();},pauseManual:()=>occupied()?.pauseManual(),
+     updateUI:()=>{
+-      const chosen=occupied()??candidate();
++      const chosen=occupied()??candidate()??(lake.callPanel()?lake:undefined);
+       for(const s of services)if(s!==chosen)s.updateUI(false);
+       (chosen??service).updateUI(true,!chosen);
+       data.m02DualActive=chosen?.map().atlas.id??"";
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,3 +1,4 @@
++import {waters} from "./water/map";
+ import {dryStep,prep,flight,total,inPatch,parkingCue,type Step55,type GroundWorld} from "./m02-dry-step";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+ import {cruiseMinMps,railSpeedEnvelope,riderChoice,riderDemand} from "./m02-speed-choice";
+@@ -66,6 +67,7 @@
+ type ReceivingHoldPort = Readonly<{acquire:(body:R.Collider, approachClear:()=>boolean,
+   closedToApproaches:()=>boolean)=>ReceivingHold|null}>;
+ type Props={dryGroundWorld?:GroundWorld;scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
++  northStock?:{closed:()=>boolean;supports:(s:number)=>boolean};
+   saddleReceivingHold?: (port:ReceivingHoldPort)=>void;
+   intertieCapture?:(i:WorldRailInfrastructure,line:RailLine,parts:RailPart[],body:R.Collider)=>void;
+   pointDrive?:{
+@@ -325,12 +327,19 @@
+     bankObstruction=c.handle===bankTrial.stop.handle?westBufferId:"m02.jade-bank.other-solid";
+   }
+   let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0,shoreForward=0,shoreReverse=0;
++  let recall:WorldRailPlatform|null=null,scanning=false,stopping=false;
++  const calling=()=>!!recall;
++  const emptySolid=(c:R.Collider)=>c.handle!==obstacle.handle&&!c.isSensor()&&c.isEnabled();
+   function query(a:number,b:number){
+     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
+     // Stream the actual area using the same neighboring chunk policy even
+     // before a seated player reaches the new district.
+     const at=railFrame(lane.at(a));
+-    phys.stream(at.p);
++    const empty=calling()||scanning;
++    if(empty){
++      phys.stream(game.p,at.p);
++      if(!o.northStock?.supports(a)||!o.northStock.supports(b))return {freeM:0,blockerId:"m02.north.missing-head"};
++    }else phys.stream(at.p);
+     if(heads&&!heads.supports(b))return {freeM:0,blockerId:"m02.ridge-west.missing-head"};
+     const passage=o.pointDrive?.gate(a,b);
+     if(passage)return passage;
+@@ -440,10 +449,10 @@
+     for(let j=1;j<=count;j++){
+       const f=railFrame(lane.at(a+(b-a)*j/count)),start=pos(prev,wide),to=pos(f,wide);
+       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
+-       undefined,undefined,undefined,undefined,solid);
++       undefined,undefined,undefined,undefined,empty?emptySolid:solid);
+       shapeQueries++;
+       if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:trunkStop(hit.collider)??(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?westBufferId:null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+-      const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
++      const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,empty?emptySolid:solid);
+       if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:trunkStop(overlap)??(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?westBufferId:null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+       prev=f;
+     }
+@@ -703,13 +712,16 @@
+     return true;
+   }
+   const available=()=>{
+-    if(receivingHold||phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
++    if(calling()||receivingHold||phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+     const p=stationAt();
+     if(!p&&ground){
+       const q=ground.plan(vehicle.view().s,seat(),true);
+       return q?{crossing:q}:null;
+     }
+-    if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
++    return p?onPlatform(p):null;
++  };
++  function onPlatform(p:WorldRailPlatform){
++    if(game.p.distanceTo(new V(...p.center))>1.36)return null;
+     // Accept useful room along the platform, not a tiny pixel hunt, but a
+     // player outside it or standing on an overlapping surface cannot board.
+     const origin=game.p.clone().addScaledVector(up,.30),owned=floorHandles.get(p.id);
+@@ -719,7 +731,7 @@
+     const foot=stationFoot(p);
+     if(!foot||game.p.distanceTo(foot)>1.36)return null;
+     return {p,foot};
+-  };
++  }
+   function transferClear(a:T.Vector3,b:T.Vector3,p:WorldRailPlatform){
+     const filter=(c:R.Collider)=>solid(c)&&!floorHandles.get(p.id)?.has(c.handle);
+     let old=a.clone().addScaledVector(up,.897);
+@@ -732,9 +744,96 @@
+     }
+     return true;
+   }
++  // One proved ordinary berth. Never infer a target from a map pin, a
++  // hidden control or the closest centreline. Recheck the actual top face.
++  const north=ground&&o.northStock&&fixedSeams.length===2?
++    platforms.find(p=>p.id==="m02.mirror-lake.north-bank"):undefined;
++  function waiting(){
++    if(!north||busy()||receivingHold||crossing||!o.uiAvailable()||o.claimBlocked?.()!==false||
++       !phys.grounded||!phys.capsule.isEnabled()||game.air||game.climb||game.swim||game.fly||game.glide||
++       !onPlatform(north)||o.dryGroundWorld?.layer(game.p)!=="L0"||o.dryGroundWorld.inside(game.p)||
++       waters.sample(game.p,game.time)||waters.surface(game.p.x,game.p.z,game.time))return false;
++    const hit=world.castRayAndGetNormal(new R.Ray(game.p.clone().addScaledVector(up,.30),down),.48,true,
++      undefined,undefined,phys.capsule,undefined,solid);
++    return !!hit&&!!i.floors.get(north.id)?.has(hit.collider)&&hit.normal.y>=.96&&
++      Math.abs(hit.timeOfImpact-.30)<=.05&&phys.canStand(game.p);
++  }
++  function stockSafe(){
++    const v=vehicle.view();
++    if(!obstacle.isValid()||!obstacle.isEnabled()||obstacle.isSensor())return false;
++    const f=railFrame(vehicle.at(1)),rotation=obstacle.rotation();
++    return f.p.clone().addScaledVector(f.u,.63).distanceTo(new V().copy(obstacle.translation()))<=.004&&
++      Math.abs(f.q.dot(new Q(rotation.x,rotation.y,rotation.z,rotation.w)))>.99999&&
++      trip==="off"&&!chooseOpen&&!intent.sign()&&!intent.conflict()&&o.dryRail?.()===true&&
++      !v.blockedBy&&!v.occupied&&!v.switchContext&&v.branch==="main"&&v.reason!=="QUERY_FAULT"&&
++      o.northStock?.closed()===true;
++  }
++  function callPanel(){
++    return !!north&&!busy()&&(calling()||stationAt()!==north&&waiting());
++  }
++  function readyToCall(){
++    const v=vehicle.view();
++    return !!north&&!calling()&&!scanning&&stationAt()!==north&&!stopControl.view()&&v.v===0&&
++      v.s===v.prev&&v.arm==="brake"&&waiting()&&stockSafe();
++  }
++  function routeClear(fromM:number,toM:number){
++    if(!through||fromM<west.sM||fromM>east.sM||!Number.isFinite(fromM)||!Number.isFinite(toM))return false;
++    scanning=true;
++    try{
++      // Bound each sweep within the actual streamed terrain. Recheck the
++      // measured rails, all seams and full vehicle envelope before dispatch.
++      const n=Math.ceil(Math.abs(toM-fromM)/4);
++      for(let j=0;j<n;j++){
++        const a=T.MathUtils.lerp(fromM,toM,j/n),b=T.MathUtils.lerp(fromM,toM,(j+1)/n);
++        const q=query(a,b);
++        if(q.blockerId!==null||q.freeM!==Math.abs(b-a))return false;
++      }
++      const route=through.selected(fromM,toM,mapGate());
++      return !!route.length&&Math.abs(route.reduce((sum,x)=>sum+x.toM-x.fromM,0)-(toM-fromM))<1e-6;
++    }catch{return false;}
++    finally{scanning=false;phys.stream(game.p,null);}
++  }
++  const callButton=north?document.createElement("button"):null;
++  if(callButton){
++    const b=callButton;
++    b.type="button";b.dataset.m02="call";b.textContent="召唤矿车";b.hidden=true;
++    key("board").before(b);
++    b.onclick=()=>{
++      if(!north||controls.hidden||b.hidden||b.disabled||!readyToCall())return;
++      if(!routeClear(vehicle.view().s,north.sM)||!readyToCall()||
++         stopControl.choose(north.id,"AUTO",vehicle.view())!=="SELECTED"){
++        o.toast("轨道未确认畅通，暂不能召车");return;
++      }
++      recall=north;stopping=false;b.disabled=true;intent.clear();driver.park();
++    };
++  }
++  function recordMotion(before:number){
++    railS=vehicle.view().s;
++    const d=Math.abs(railS-before);
++    if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
++  }
++  function tickEmpty(dt:number){
++    const v=vehicle.view(),request=stopControl.view();
++    if(!waiting()||!stockSafe()||!request||request.mode!=="AUTO"||request.station!==recall)stopping=true;
++    if(stopping){stopControl.cancel();vehicle.input("emergency");}
++    else driver.apply(stopControl.desired(v,0),dt);
++    vehicle.step(dt);
++    recordMotion(v.s);
++    const q=vehicle.view();
++    // Walking collisions follow the fixed-step authority, even if a render
++    // frame spans multiple solves. The player keeps their own normal tick.
++    syncShell(railFrame(vehicle.at(1)),q.s);
++    if(q.blockedBy||q.reason==="QUERY_FAULT")stopping=true;
++    if(q.v!==0)return;
++    if(!stopping&&q.prev!==q.s)return;
++    const arrived=!stopping&&stopControl.atRest(q);
++    if(!arrived&&!stopping)return;
++    stopControl.cancel();driver.park();recall=null;phys.stream(game.p,null);
++    o.toast(arrived?arrived.title+" · 矿车已停稳":"空车已制动，请检查站位与线路");
++  }
+   function board(){
+     const k=available();if(!k)return false;
+-    if(k.crossing)return beginStep(k.crossing);
++    if("crossing" in k)return beginStep(k.crossing);
+     const s=seat();
+     if(!transferClear(game.p,s,k.p)){o.toast("站台与矿车之间有障碍");return false;}
+     o.clearFootInput();o.save();phase="board";serial++;elapsed=0;anchor=k.p;stopControl.cancel();chooseOpen=false;
+@@ -781,6 +880,7 @@
+     note="";intent.clear();driver.park();
+   };
+   function clear(){
++    if(recall)stopping=true;
+     cancelAutomatic();
+     halt(true);
+     intent.clear();driver.park();chooseOpen=false;
+@@ -844,7 +944,7 @@
+     };
+   }
+   function tick(dt:number){
+-    if(!busy())return false;
++    if(!busy()){if(recall)tickEmpty(dt);return false;}
+     game.prev.copy(game.p);game.v.setScalar(0);game.anim="idle";game.traversalAnim=undefined;
+     game.fly=game.glide=game.swim=game.climb=game.air=false;
+     game.time+=dt;
+@@ -893,10 +993,8 @@
+       }else if(pointsHold||vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
+       else {driver.apply(output,dt);vehicle.step(dt);}
+       if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
+-      railS=vehicle.view().s;
++      recordMotion(before);
+       const v=vehicle.view();
+-      const d=Math.abs(v.s-before);
+-      if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
+       const arrival=stopControl.atRest(v);
+       if(arrival){
+         note=arrival.title+" · 已到站";intent.clear();driver.park();
+@@ -949,6 +1047,13 @@
+     restoreBlade?.();restoreBlade=undefined;
+     for(const [b,q,s] of saved){b.quaternion.copy(q);b.scale.copy(s);}saved.length=0;
+   }
++  function syncShell(p:PartCal,renderedS:number){
++    if(renderedS!==lastObstacleS||p.p.y!==lastObstacleY){
++      const c=p.p.clone().addScaledVector(p.u,.63);
++      obstacle.setTranslation(c);obstacle.setRotation(p.q);world.updateSceneQueries();
++      lastObstacleS=renderedS;lastObstacleY=p.p.y;
++    }
++  }
+   function draw(alpha:number){
+     const p=railFrame(vehicle.at(alpha)),inverted=p.q.clone().invert(),v=vehicle.view();
+     model.position.copy(p.p);model.quaternion.copy(p.q);
+@@ -960,11 +1065,7 @@
+     // Use the same world, never an extra stepping body for the cart. The
+     // avatar sees its real stationary shell as an obstacle once off-board.
+     const renderedS=v.prev+(v.s-v.prev)*alpha;
+-    if(renderedS!==lastObstacleS||p.p.y!==lastObstacleY){
+-      const c=p.p.clone().addScaledVector(p.u,.63);
+-      obstacle.setTranslation(c);obstacle.setRotation(p.q);world.updateSceneQueries();
+-      lastObstacleS=renderedS;lastObstacleY=p.p.y;
+-    }
++    if(!recall)syncShell(p,renderedS);
+     if(!busy())return;
+     if(crossing){
+       // Stand and turn before translating. Retain the stock seat constraint only
+@@ -1026,7 +1127,13 @@
+       controls.id="m02-rail-controls";
+     }
+     const berth=suppress?null:available(),v=vehicle.view();
+-    const visible=o.uiAvailable()&&(busy()||!!berth);
++    const waitingHere=!suppress&&!berth&&callPanel();
++    const visible=o.uiAvailable()&&(busy()||!!berth||waitingHere);
++    if(callButton){
++      callButton.hidden=!waitingHere;callButton.disabled=!waitingHere||!readyToCall();
++      callButton.textContent=recall?stopping?"制动中":"召车中":"召唤矿车";
++      callButton.dataset.motion=JSON.stringify([v.tick,v.travelM,v.arm,v.reason,v.safetyInterventions]);
++    }
+     controls.hidden=!visible;
+     document.body.classList.toggle("m02-riding",busy()&&visible);
+     key("board").hidden=!berth;
+@@ -1078,7 +1185,10 @@
+       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+           "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+-      berth?(berth.crossing?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
++      berth?("crossing" in berth?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
++    if(waitingHere&&north)output.textContent=north.title+" · "+(recall?
++      (stopping?"联锁制动":"请留在站台 · 还剩 "+Math.abs(north.sM-v.s).toFixed(1)+" 米 · "+Math.abs(v.v).toFixed(2)+" m/s"):
++      callButton?.disabled?"请等线路与天气恢复":"可召唤北环矿车");
+     // These hints never call plan(), change control input or grant a transfer.
+     // Keep faults, trip choices, station notices and changing weather authoritative.
+     if(ground&&visible&&!suppress&&mounted()&&!v.blockedBy&&!v.occupied&&!v.switchContext&&
+@@ -1151,6 +1261,6 @@
+       return ticket;
+     }}));
+   }
+-  return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual,canBoard:()=>!!available(),state:()=>vehicle.view(),
++  return {board,calling,callPanel,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual,canBoard:()=>!!available(),state:()=>vehicle.view(),
+     liveLayer:()=>mounted()?shaftRuntime?.layer()??null:null};
+ }
+--- a/src/physics.ts
++++ b/src/physics.ts
+@@ -97,14 +97,21 @@
+         .setRotation({ x: 0, y: sin(yaw / 2), z: 0, w: cos(yaw / 2) }),
+     );
+   }
+-  stream(p: T.Vector3) {
++  // Keep the ordinary player window during a remote rail sweep. Only the
++  // empty train supplies a second centre. Release it explicitly at rest.
++  private railWindow?:number[];
++  stream(p: T.Vector3, rail?:T.Vector3|null) {
+     const a = Math.floor(p.x / 32),
+       b = Math.floor(p.z / 32);
+-    if (this.center === a + "," + b) return;
++    const old=this.railWindow, next=rail===undefined?old:
++      rail?[Math.floor(rail.x/32),Math.floor(rail.z/32)]:undefined;
++    if (this.center === a + "," + b && old?.[0]===next?.[0] && old?.[1]===next?.[1]) return;
++    this.railWindow=next;
+     this.center = a + "," + b;
+     const keep = new Set<string>();
+-    for (let i = a - 1; i <= a + 1; i++)
+-      for (let j = b - 1; j <= b + 1; j++) {
++    for (const [cx,cz] of next?[[a,b],next]:[[a,b]])
++    for (let i = cx - 1; i <= cx + 1; i++)
++      for (let j = cz - 1; j <= cz + 1; j++) {
+         const key = i + "," + j;
+         keep.add(key);
+         if (this.chunks.has(key)) continue;

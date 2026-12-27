@@ -1,0 +1,305 @@
+{
+  "stats": {
+    "source": "24a964938d5ee3a245c5aa5acc2e199bf3498e3583909513a220fd9fb7f4c37a",
+    "files": 850,
+    "web": "1697d4d2656501fdf013339c958f8a9f87d6f28d48c9701d90fffc2581c2a18d",
+    "original": false,
+    "service": {
+      "regionId": "m02.silver-foothills",
+      "runId": "m02.silver-foothills.western-corridor",
+      "s0": 0,
+      "s1": 41.083345953707585
+    },
+    "seam": 41.083345953707585,
+    "flags": 36,
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "bodies": 1414,
+    "colliders": 21794,
+    "ticks": 621,
+    "solves": 621,
+    "saves": 1,
+    "origin": [
+      35.178955078125,
+      3.4604255104064943,
+      -67.61219787597656
+    ],
+    "legacy": 6,
+    "guard": {
+      "active": 191,
+      "bufferCount": 2,
+      "vehicles": 5,
+      "lifts": 2,
+      "fallbacks": 0
+    }
+  },
+  "seed": "92fd917a6fa0c38e591c1559a797577a19dff46fd89afed8a15db35c8d19b6ec",
+  "checkpoint": "4ba5b1188f3b2ef0d5e13b6ca620c286f044c9719fb5a9f95e9e9c90baf78a30",
+  "approach": {
+    "length": 10.047699850535022,
+    "firstOffer": 230,
+    "steps": 280,
+    "deckHash": "812a37e1bd54b55f15d830cc4d9f94f0617775d12f6855fa25df3618fcc86b51",
+    "at": [
+      39.79479217529297,
+      3.740897789001465,
+      -62.506988525390625
+    ]
+  },
+  "owner": "m02.silver-foothills",
+  "id": "m02.mirror-lake.north-bank",
+  "origin": 3.6,
+  "end": 86.36387789554766,
+  "startStep": 286,
+  "firstMotion": 294,
+  "topSpeed": 2.6168623025897326,
+  "topAt": 588,
+  "maxGap": 0.012097692489624001,
+  "maxShell": 0.0000041925064840687015,
+  "maxModel": 0,
+  "maxStep": 0.04361437170982896,
+  "duplicates": 5,
+  "crossings": [],
+  "transitions": [
+    [
+      287,
+      3,
+      3.6
+    ],
+    [
+      421,
+      0,
+      6.0465551859396545
+    ],
+    [
+      449,
+      3,
+      6.507572969962585
+    ],
+    [
+      589,
+      0,
+      9.622564474236366
+    ]
+  ],
+  "refused": [
+    "off-platform",
+    "wet-before-click",
+    "occupied-destination",
+    "obstacle-beyond-lookahead",
+    "missing-boundary-support",
+    "duplicate-before-first-step"
+  ],
+  "events": [
+    {
+      "name": "cold",
+      "n": 6,
+      "stock": [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      "pose": [
+        35.178955078125,
+        3.4604255104064943,
+        -67.61219787597656
+      ],
+      "caption": null,
+      "phase": "walk",
+      "canCall": false,
+      "calling": false,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": null,
+      "active": "",
+      "grounded": true,
+      "collider": true
+    },
+    {
+      "name": "ready",
+      "n": 286,
+      "stock": [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      "pose": [
+        39.79479217529297,
+        3.740897789001465,
+        -62.506988525390625
+      ],
+      "caption": "镜月北岸站 · 可召唤北环矿车",
+      "phase": "walk",
+      "canCall": true,
+      "calling": false,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": [
+        0,
+        0,
+        "brake",
+        "BRAKE",
+        0
+      ],
+      "active": "m02.silver-foothills",
+      "grounded": true,
+      "collider": true
+    },
+    {
+      "name": "dry-lost",
+      "n": 420,
+      "stock": [
+        "m02.silver-foothills",
+        6.010083316515286,
+        2.2725392125171258,
+        3
+      ],
+      "pose": [
+        39.79479217529297,
+        3.740897789001465,
+        -62.506988525390625
+      ],
+      "caption": "镜月北岸站 · 请留在站台 · 还剩 80.4 米 · 2.27 m/s",
+      "phase": "walk",
+      "canCall": false,
+      "calling": true,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": [
+        134,
+        2.410083316515283,
+        "power",
+        "RUN",
+        0
+      ],
+      "active": "m02.silver-foothills",
+      "grounded": true,
+      "collider": true
+    },
+    {
+      "name": "dry-stop",
+      "n": 448,
+      "stock": [
+        "m02.silver-foothills",
+        6.507572969962585,
+        0,
+        0
+      ],
+      "pose": [
+        39.79479217529297,
+        3.740897789001465,
+        -62.506988525390625
+      ],
+      "caption": "镜月北岸站 · 请等线路与天气恢复",
+      "phase": "walk",
+      "canCall": false,
+      "calling": false,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": [
+        162,
+        2.9075729699625823,
+        "brake",
+        "EMERGENCY",
+        0
+      ],
+      "active": "m02.silver-foothills",
+      "grounded": true,
+      "collider": true
+    },
+    {
+      "name": "obstacle-added",
+      "n": 587,
+      "stock": [
+        "m02.silver-foothills",
+        9.536702243886298,
+        2.5975457381033222,
+        3
+      ],
+      "pose": [
+        39.79479217529297,
+        3.740897789001465,
+        -62.506988525390625
+      ],
+      "caption": "镜月北岸站 · 请留在站台 · 还剩 76.8 米 · 2.60 m/s",
+      "phase": "walk",
+      "canCall": false,
+      "calling": true,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": [
+        301,
+        5.936702243886296,
+        "power",
+        "RUN",
+        0
+      ],
+      "active": "m02.silver-foothills",
+      "grounded": true,
+      "collider": true
+    },
+    {
+      "name": "obstacle-stop",
+      "n": 621,
+      "stock": [
+        "m02.silver-foothills",
+        10.266522884792849,
+        0,
+        0
+      ],
+      "pose": [
+        39.79479217529297,
+        3.740897789001465,
+        -62.506988525390625
+      ],
+      "caption": "镜月北岸站 · 可召唤北环矿车",
+      "phase": "walk",
+      "canCall": true,
+      "calling": false,
+      "canBoard": false,
+      "mounted": false,
+      "canExit": false,
+      "motion": [
+        335,
+        6.666522884792843,
+        "brake",
+        "EMERGENCY",
+        0
+      ],
+      "active": "m02.silver-foothills",
+      "grounded": true,
+      "collider": true
+    }
+  ],
+  "trace": "1a0414d90dac492f1393c7c1688b6caac30d4c5ff899e88b853b64428e029dc4",
+  "steps": 335,
+  "other": [
+    [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+    ],
+    [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+    ]
+  ],
+  "seamMisses": 1,
+  "mode": "abort",
+  "restartAt": 6.507572969962585,
+  "obstacleAt": 15.536702243886298,
+  "stop": 10.266522884792849
+}
