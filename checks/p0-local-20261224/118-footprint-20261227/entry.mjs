@@ -58,7 +58,25 @@ try{
  assert(Math.hypot(init.avatar[0],init.avatar[2]-115)<.25&&init.layer.includes('L0'));
  await page.mouse.move(203,174);await page.mouse.down({button:'right'});
 
- const result=stock?await page.evaluate(census,{legacy}):await page.evaluate((await import('./pair.mjs')).pair,{legacy});
+ const times=[],cdp=stock?null:await ctx.newCDPSession(page);
+ if(cdp){
+   cdp.on('Tracing.dataCollected',({value})=>{for(const e of value){
+     if(e.name.startsWith('ws118-')||e.name==='FireAnimationFrame'&&e.ph==='X')
+       times.push({name:e.name,ts:e.ts,tts:e.tts,tdur:e.tdur,dur:e.dur,tid:e.tid});
+   }});
+   await cdp.send('Tracing.start',{categories:'blink.user_timing,devtools.timeline',transferMode:'ReportEvents'});
+ }
+ const result=stock?await page.evaluate(census,{legacy}):await page.evaluate((await import('./pair.mjs')).pair,{legacy,id});
+ if(cdp){
+   const stop=new Promise(resolve=>cdp.once('Tracing.tracingComplete',resolve));
+   await cdp.send('Tracing.end');await stop;await cdp.detach();
+   out('trace',times);
+   for(const row of result.timing){
+     const a=times.find(x=>x.name==='ws118-in-'+row.index),b=times.find(x=>x.name==='ws118-out-'+row.index);
+     const f=times.find(x=>x.name==='FireAnimationFrame'&&x.tid===a?.tid&&x.ts<=a.ts&&x.ts+x.dur>=b?.ts);
+     row.trace={renderCPU:a&&b&&b.tts>=a.tts?(b.tts-a.tts)/1000:null,callbackCPU:f?.tdur>0?f.tdur/1000:null,callbackWall:f?.dur>0?f.dur/1000:null};
+   }
+ }
  await page.mouse.up({button:'right'});
  out('record',{browser:ctx.browser().version(),init,errors,digest:host.expected,oldHash:hash(JSON.stringify(legacy)),...result});
  assert.equal(errors.length,0);assert(result.alive&&!result.error);

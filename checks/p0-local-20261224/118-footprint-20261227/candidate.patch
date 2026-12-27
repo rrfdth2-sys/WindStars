@@ -1,0 +1,213 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,2 +1,3 @@
++import {install118} from "./world/footprint118";
+ import { gain, followHeading, StandardPad } from "./controls";
+ import { shieldBanks } from "./cartography/water/bank-roots";
+@@ -1507,4 +1508,5 @@
+   if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+   if(import.meta.env.VITE_WS_PRIVATE_P0_TERRAIN59==="1") (await import("./world/p0-terrain59")).installTerrain59(renderer,scene,camera);
++  if(import.meta.env.VITE_WS_PRIVATE_P0_WATER118==="1")install118(renderer,scene,camera);
+   requestAnimationFrame(animate);
+   if (import.meta.env.DEV)
+diff --git a/src/sky.ts b/src/sky.ts
+--- a/src/sky.ts
++++ b/src/sky.ts
+@@ -1,2 +1,3 @@
++import {register118} from "./world/footprint118";
+ import {surfaceGeometry} from "./water/tributary";
+ import { underground } from "./cartography/cells";
+@@ -199,4 +200,5 @@
+   };
+   scene.add(water);
++  if(import.meta.env.VITE_WS_PRIVATE_P0_WATER118==="1"&&isExtended)register118(scene,water,target,mirror,matrix);
+   let fog = (scene.fog = new T.FogExp2(0xb6e9ff, 0.004));
+   return {
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_WATER118": "1"
+   },
+   "files": {
+@@ -96,5 +97,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "f00620bc84832c8274f7cbc38c85ebf0d11499a0c336833b38d3a0db1eec1607",
++    "src/main.ts": "560779fb431a1743fd703fa39254431357e1af549c4118b2a4a5611e6dc955bd",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+diff --git a/src/world/footprint118.ts b/src/world/footprint118.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/footprint118.ts
+@@ -0,0 +1,164 @@
++// Private R8-96 only. Preserve scene traversal, LOD, callbacks, the full target
++// clear and the previous sun map. Suppress only unreachable mirror submissions.
++import * as T from "three";
++const identity=new T.Matrix4(),one=new T.Vector3(1,1,1),zero=new T.Vector3(),unit=new T.Quaternion();
++type Lake=T.Mesh<T.BufferGeometry,T.ShaderMaterial>;
++const sources=new WeakMap<T.Scene,{lake:Lake;target:T.WebGLRenderTarget;mirror:T.PerspectiveCamera;
++  vp:T.Matrix4;seal:()=>boolean;check:()=>boolean;plane:T.Vector4[];reach:T.Vector4[]}>();
++function corners(b:T.Box3){
++  const out:T.Vector4[]=[];
++  for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])
++    out.push(new T.Vector4(x,y,z,1));
++  return out;
++}
++// Called only at the pinned surfaceGeometry construction, after the real
++// shader and refraction callback exist. Never infer water from a scene name.
++export function register118(scene:T.Scene,lake:Lake,target:T.WebGLRenderTarget,mirror:T.PerspectiveCamera,vp:T.Matrix4){
++  const g=lake.geometry,p=g.getAttribute("position") as T.BufferAttribute,i=g.index,m=lake.material;
++  if(!p||!i||!p.isBufferAttribute||p.normalized||p.itemSize!==3||!(p.array instanceof Float32Array)||
++    p.count!==1889||i.count!==9150||g.userData.s4?.baseTriangles!==10||g.userData.s4?.channelTriangles!==3040||
++    Object.keys(g.morphAttributes).length||sources.has(scene))return;
++  const flat=new T.Box3(),raised=new T.Box3(),v=new T.Vector3();
++  for(let j=0;j<i.count;j++){
++    const k=i.getX(j);
++    if(k<0||k>=p.count)return;
++    v.fromBufferAttribute(p,k);
++    if(!v.toArray().every(Number.isFinite))return;
++    (j<30?flat:raised).expandByPoint(v);
++  }
++  if(!flat.min.equals(new T.Vector3(-260,0,-260))||!flat.max.equals(new T.Vector3(260,0,260))||
++    raised.min.x<256||raised.max.x>363||raised.min.y<0||raised.max.y>16||raised.min.z<8||raised.max.z>81)return;
++  const data=p.array.slice(),ix=i.array.slice(),pv=p.version,iv=i.version,
++    vs=m.vertexShader,original=m.fragmentShader,u=m.uniforms,texture=target.texture;
++  let hook=lake.onBeforeRender,fs=original;
++  // Three known dry-portal masks are installed by the original world before
++  // the first frame. Their only effect is to discard additional fragments.
++  function seal(){
++    const split=original.indexOf("void main(){"),body=original.indexOf("if(abs(w.x+144.)");
++    const final=m.fragmentShader;
++    if(split<=0||body<split||!final.startsWith(original.slice(0,split))||!final.endsWith(original.slice(body))||
++       final.slice(split,final.indexOf("if(abs(w.x+144.)")).match(/#|\breflection\b|gl_FragColor|gl_FragDepth|\btexture2D\b/))return false;
++    fs=final;hook=lake.onBeforeRender;
++    return true;
++  }
++  const check=()=>lake.parent===scene&&lake.name==="s4/lake-and-river"&&!lake.visible&&!lake.children.length&&
++    lake.position.equals(zero)&&lake.quaternion.equals(unit)&&lake.scale.equals(one)&&lake.matrixAutoUpdate&&
++    lake.matrixWorldAutoUpdate&&lake.matrixWorld.equals(identity)&&lake.matrix.equals(identity)&&
++    lake.onBeforeRender===hook&&lake.onAfterRender===T.Mesh.prototype.onAfterRender&&
++    lake.geometry===g&&lake.material===m&&g.attributes.position===p&&g.index===i&&i.version===iv&&p.version===pv&&
++    !p.normalized&&p.itemSize===3&&p.array.length===data.length&&i.array.length===ix.length&&
++    data.every((x,j)=>x===p.array[j])&&ix.every((x,j)=>x===i.array[j])&&
++    !Object.keys(g.morphAttributes).length&&m.uniforms===u&&m.vertexShader===vs&&m.fragmentShader===fs&&
++    m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&m.onBeforeRender===T.Material.prototype.onBeforeRender&&
++    !Object.keys(m.defines).length&&m.precision===null&&u.enabled.value===1&&u.vp.value===vp&&
++    u.reflection.value===texture&&target.texture===texture&&Number.isFinite(u.time.value)&&Math.abs(u.time.value)<1e7&&
++    u.waves.value===.28&&(u.rain.value===0||u.rain.value===1)&&texture.wrapS===T.ClampToEdgeWrapping&&
++    texture.wrapT===T.ClampToEdgeWrapping&&texture.magFilter===T.LinearFilter&&texture.minFilter===T.LinearFilter&&
++    texture.anisotropy===1&&!texture.generateMipmaps&&!texture.mipmaps?.length&&!texture.flipY;
++  sources.set(scene,{lake,target,mirror,vp,seal,check,plane:corners(flat),reach:corners(raised)});
++}
++function ordinary(o:T.Object3D){
++  return o.position.equals(zero)&&o.quaternion.equals(unit)&&o.scale.equals(one)&&o.matrixWorld.equals(identity)&&o.matrix.equals(identity);
++}
++function single(scene:T.Scene,lake:Lake,tex:T.Texture){
++  let valid=true;
++  const seen=new Set<T.Material>();
++  scene.traverse(o=>{
++    if(!valid||o===lake)return;
++    const m=(o as T.Mesh).material;
++    if(m===lake.material||o.name===lake.name){valid=false;return}
++    const test=(v:T.Material)=>{
++      if(seen.has(v))return;seen.add(v);
++      if(v===lake.material){valid=false;return}
++      if(v instanceof T.ShaderMaterial)for(const k in v.uniforms){
++        const u=v.uniforms[k]?.value;
++        if(k==="reflection"||u===tex||(Array.isArray(u)&&u.includes(tex)))valid=false;
++      }
++      const slots=v as unknown as Record<string,unknown>;
++      for(const key in slots)if((key==="map"||key.endsWith("Map"))&&slots[key]===tex)valid=false;
++    };
++    if(Array.isArray(m))m.forEach(test);else if(m)test(m);
++  });
++  return valid&&scene.background!==tex&&scene.environment!==tex;
++}
++// The two projections are symmetric about y=0, with equal w. For visible
++// base fragments eye height >=8, Pyy>=1.5 implies w>=8/(1+1/1.5).
++// Test homogeneous support also at the rear corners, never divide there.
++export function bound118(main:T.Matrix4,vp:T.Matrix4,plane:T.Vector4[],reach:T.Vector4[]){
++  const b=reach.map(v=>v.clone().applyMatrix4(main));
++  if(![0,1].some(axis=>[-1,1].some(sign=>b.every(q=>sign*q.getComponent(axis)>q.w+.5))))return 0;
++  const a=plane.map(v=>v.clone().applyMatrix4(vp));
++  if(a.some(q=>!Number.isFinite(q.y+q.w)))return 0;
++  if(plane.every(v=>{const q=v.clone().applyMatrix4(main);return q.y+q.w<-.5}))return 480;
++  let c=1;
++  for(const q of a)if(q.w>0)c=Math.min(c,(q.y-.5)/q.w);
++  if(!a.every(q=>q.y-c*q.w>.49)||!(c>-.85&&c<1))return 0;
++  // f is a convex blend of unit fb noises plus 0.47*n, hence [0,1.47].
++  // The worst downward offset is .068*.75=.051. Use .052, then three
++  // extra rows for linear filtering, interpolation and outward rounding.
++  return Math.max(0,Math.floor((.5+.5*c-.052)*480)-3);
++}
++export function below118(o:T.Object3D,g:T.BufferGeometry,m:T.Material,row:number,py:number){
++  if(Object.getPrototypeOf(o)!==T.Mesh.prototype||!(o instanceof T.Mesh)||o.material!==m||o.geometry!==g||
++    Object.getPrototypeOf(m)!==T.MeshLambertMaterial.prototype||!(m instanceof T.MeshLambertMaterial)||m.transparent||m.wireframe||
++    m.displacementMap||m.onBeforeCompile!==T.Material.prototype.onBeforeCompile||m.onBeforeRender!==T.Material.prototype.onBeforeRender||
++    m.precision!==null||o.onBeforeRender!==T.Mesh.prototype.onBeforeRender||o.onAfterRender!==T.Mesh.prototype.onAfterRender||
++    Object.getPrototypeOf(g)!==T.BoxGeometry.prototype||g.morphAttributes.position||o.morphTargetInfluences||o.castShadow||o.receiveShadow)return false;
++  const p=g.attributes.position as T.BufferAttribute;
++  if(!p?.isBufferAttribute||p.count!==24||p.itemSize!==3||p.normalized||!p.array||p.array.length!==72||
++    !(p.array instanceof Float32Array)||p.version!==0||!p.array.every(x=>Math.abs(x)===.5))return false;
++  // Support of the complete unit box in clip coordinates. Use the actual
++  // model-view computed at this draw, not cached object transforms or radii.
++  const e=o.modelViewMatrix.elements,c=2*(row-2)/480-1;
++  if(!e.every(x=>Number.isFinite(x)&&Math.abs(x)<1024))return false;
++  const h=(i:number)=>py*e[i+1]+c*e[i+2];
++  return -e[14]-.5*(Math.abs(e[2])+Math.abs(e[6])+Math.abs(e[10]))>8&&
++    h(12)+.5*(Math.abs(h(0))+Math.abs(h(4))+Math.abs(h(8)))<-.25;
++}
++export function install118(r:T.WebGLRenderer,scene:T.Scene,cam:T.PerspectiveCamera){
++  const src=sources.get(scene),gl=r.getContext();
++  if(!src||!src.seal()||T.REVISION!=="180"||r.capabilities.precision!=="highp"||
++    [gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].some(t=>(gl.getShaderPrecisionFormat(t,gl.HIGH_FLOAT)?.precision??0)<23))return;
++  const {lake,target,mirror,vp,check,plane,reach}=src,original=r.render,view=new T.Matrix4(),main=new T.Matrix4(),proj=new T.Matrix4();
++  let busy=false,lost=false;
++  r.domElement.addEventListener("webglcontextlost",()=>{lost=true},{once:true});
++  const q: {state:string;row:number;skipped:number}={state:"initial",row:0,skipped:0};
++  const sceneHook=scene.onBeforeRender;
++  function plan(){
++    const p=cam.projectionMatrix.elements,t=target.viewport;
++    if(lost||r.xr.enabled||r.shadowMap.autoUpdate||r.shadowMap.needsUpdate||r.getRenderTarget()!==target||
++      !r.autoClear||!r.autoClearColor||!r.autoClearDepth||r.localClippingEnabled||r.clippingPlanes.length||
++      scene.overrideMaterial||scene.onBeforeRender!==sceneHook||!ordinary(scene)||scene.parent||
++      target.width!==768||target.height!==480||target.samples!==0||target.scissorTest||t.x||t.y||t.z!==768||t.w!==480||
++      cam.parent||mirror.parent||cam.reversedDepth||mirror.reversedDepth||!cam.matrixAutoUpdate||!cam.matrixWorldAutoUpdate||
++      !cam.scale.equals(one)||cam.rotation.order!=="YXZ"||!(Math.abs(cam.rotation.z)<1e-10&&Math.abs(cam.rotation.x)<.9)||
++      !(cam.position.y>=8&&cam.position.y<=165&&Math.hypot(cam.position.x,cam.position.z)<163)||
++      !(cam.near>=.06&&cam.near<=.2&&cam.far<=1000&&p[0]>.5&&p[0]<4&&p[5]>=1.5&&p[5]<4)||
++      [1,2,3,4,6,7,8,9,12,13,15].some(j=>p[j]!==0)||p[11]!==-1||!cam.projectionMatrix.equals(mirror.projectionMatrix)||
++      !check()||!single(scene,lake,target.texture))return 0;
++    view.compose(cam.position,cam.quaternion,cam.scale).invert();
++    main.multiplyMatrices(cam.projectionMatrix,view);
++    proj.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
++    if(!vp.equals(proj)||!main.elements.every((x,j)=>Number.isFinite(x)&&
++      Math.abs(x-((j%4===1)!==(j>=4&&j<=7)?-1:1)*vp.elements[j])<1e-7))return 0;
++    return bound118(main,vp,plane,reach);
++  }
++  function wrapped(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
++    if(busy||s!==scene||c!==mirror)return original.call(this,s,c);
++    let row=0;
++    try{row=plan()}catch{row=0}
++    q.row=row;q.skipped=0;q.state=row===480?"empty":row?"partial":"full";
++    if(!row)return original.call(this,s,c);
++    const draw=r.renderBufferDirect;
++    busy=true;
++    r.renderBufferDirect=function(eye,world,g,m,o,group){
++      if(eye===mirror&&world===scene&&r.getRenderTarget()===target&&
++         (row===480||below118(o,g,m,row,mirror.projectionMatrix.elements[5]))){q.skipped++;return}
++      return draw.call(this,eye,world,g,m,o,group);
++    };
++    try{return original.call(this,s,c)}
++    finally{r.renderBufferDirect=draw;busy=false}
++  }
++  Object.defineProperty(wrapped,"__water118",{value:()=>({...q})});
++  r.render=wrapped;
++}
