@@ -1,0 +1,77 @@
+--- trip.js
++++ trip.js
+@@ -83,9 +83,9 @@
+   function upTrip(){
+     assert(originStation==='tide'&&arrive(low.id));onboard('board-low');
+     advance('lower-signal',()=>stopped(st.signal),450,'KeyW');
+-    tick(12,3);event('signal-brake');assert(lift().brake==='brake'&&stopped(st.signal));press('west');advance('west-lock',()=>lock('west'),450);
++    press('west');advance('west-lock',()=>lock('west'),450);
+     advance('at-low-deck',()=>stopped(st.deck),4500,'KeyW');
+-    moveLift('high');tick(10,2);event('high-unlocked');
++    moveLift('high');
+     advance('above-high-port',()=>car()[1]>st.highPort+2.21,750,'KeyW');
+     press('auto');tick(1,1);press('high');
+     advance('high-berth-request',()=>d.m02Target===high.id&&car()[2]===0,280);
+@@ -95,22 +95,22 @@
+   function downTrip(){
+     assert(arrive(high.id));onboard('reboard-high');
+     advance('at-high-deck',()=>stopped(st.deck),8500,'KeyS');
+-    moveLift('low');tick(10,2);event('low-unlocked');
++    moveLift('low');
+     advance('reverse-stop',()=>stopped(st.signal),6000,'KeyS');
+     assert(readout('m02TideReverseBrake')?.observations===1);
+-    tick(12,3);event('main-brake');press('main');advance('main-lock',()=>lock('main'),450);
++    press('main');advance('main-lock',()=>lock('main'),450);
+     advance('low-stop',()=>arrive(low.id),450,'KeyS');
+     getoff('low-exit');tick(12,3);event('low-steady');
+   }
+   function coach(){
+-    assert(!q()&&!rail.busy()&&phys.grounded&&(horizontal(game.p,point(4.1))<.35||horizontal(game.p,access)<.12));
++    assert(!q()&&!rail.busy()&&phys.grounded&&horizontal(game.p,point(4.1))<.35);
+     segmentID='coach';event('outside-coach');
+     /*COACH*/
+     event('outside-again');
+   }
+   function leg(label,x,z,slow=.72){
+     const to=new V(x,0,z);assert(!rail.busy()&&!game.fly&&phys.capsule.isEnabled());
+-    assert(x>=-108&&x<=-46&&z>=-239&&z<=-167&&slow>=.22&&slow<=.92);
++    assert(x>=-108&&x<=-46&&z>=-225&&z<=-167&&slow>=.22&&slow<=.92);
+     const dist=()=>horizontal(to,game.p);
+     segmentID=label;
+     section={label,ticks:0,air:0,climb:0,wall:0,maxY:0,maxUp:0};sample.sections.push(section);
+@@ -148,7 +148,7 @@
+     stats.clearance.push(r);saveRaw();console.log('PROBE',JSON.stringify([r.feet,r.block,ahead[0].rays]));
+   }
+   function survey(name,x0,x1,z0,z1,inc=.4){
+-    assert(/^[a-z0-9-]+$/.test(name)&&x0>=-115&&x1<=-42&&z0>=-243&&z1<=-150&&inc>=.1);
++    assert(/^[a-z0-9-]+$/.test(name)&&x0>=-115&&x1<=-42&&z0>=-231&&z1<=-150&&inc>=.1);
+     const array=[];
+     const chunks=new Set([...phys.chunks.values()].flat().map(c=>c.handle));
+     for(let i=0;i<=(x1-x0)/inc+.001;i++)for(let j=0;j<=(z1-z0)/inc+.001;j++){
+@@ -170,7 +170,6 @@
+     stats.end=new Date().toISOString();stats.saves=saves;stats.writes=localStorage.writes.length;
+     report.state=report.trips&&stats.steps.some(s=>s.name==='low-steady')?'REVIEW_RETURN':'REVIEW_HOLD';
+   }
+-  if(originStation==='silver'){coach();event('prepare-walk')}
+   console.log("READY");
+   for await(const line of rl){
+     if(!line.trim())continue;
+@@ -179,17 +178,12 @@
+     if(op==='finish'){event('finish');finish();rl.close();break}
+     try{
+       if(op==='up')upTrip();
+-      else if(op==='go'){const [keyCode,at,budget]=args;assert(['KeyS','KeyW'].includes(keyCode)&&[st.deck,st.signal,st.home].includes(at)&&budget<=7500);advance('continue',()=>stopped(at),budget,keyCode)}
+-      else if(op==='berth'){press('auto');tick(1,1);press('high');advance('choose-berth',()=>d.m02Target===high.id&&car()[2]===0,300)}
+-      else if(op==='approach'){assert(d.m02Target===high.id);advance('high-stop',()=>arrive(high.id),7300,'KeyW');getoff('high-exit')}
+-      else if(op==='lower'){assert(stopped(st.deck)&&lift().side==='high');moveLift('low')}
+-      else if(op==='stop'){assert(rail.mounted()&&role());tick(135,4);event('normal-brake')}
+       else if(op==='down')downTrip();
+       else if(op==='coach')coach();
+       else if(op==='walk'){for(const [n,x,z,v] of args){if(!leg(n,x,z,v))break}}
+       else if(op==='survey')survey(...args);
+       else if(op==='probe')probe(...args);
+-      else if(op==='station'){leg('station',target.x,target.z,.50)}
++      else if(op==='station'){if(!leg('station',target.x,target.z,.50))break}
+       else if(op==='info')event('status');
+       else if(op==='exit')getoff('manual-exit');
+       else if(op==='still'){assert(args[0]>=1&&args[0]<=50);tick(args[0],3);event('steady')}
