@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-27 · 09:17 C03-AR3 角色 D 接入69、F跑跳发束精修（保D、F HOLD）
+
+- [a19ea4ae D接入](https://github.com/rrfdth2-sys/WindStars/commit/a19ea4ae877b9905ca404e7cfecbafed2573d068) 核实原69=R20，D只接actions.ts、powerGrip.ts和已核验私有GLB，原847源不变、原69游戏/输入/技能时序不动，65骨28动作169202面。原构建器仅接受R20，独立review替换核验衍生件、69非角色静态资源与原地图来源/启动库不变；真实地表中画质3角色draw，D/F实际入口各39姿态/11帧。历史四连106非本轮复测。
+- [777790d F候选](https://github.com/rrfdth2-sys/WindStars/commit/777790d000775312366733f84614427d29933073) [61ef4cdd报告与图](https://github.com/rrfdth2-sys/WindStars/blob/61ef4cddedbc843517e1d77a975d274d08208d40/checks/c03-ar3-20261227/README.md) 地表相交姿态7→1、累计发面118→4，平地53姿态24→9、累计1164→181，位置/动作/接地/绘制逐帧同，原地和三张下落PNG逐字节同；仅mane/tips变更、未加骨/面/材质/灯/碰撞，+112B Web及Forge可编辑配方。落地164步3→4、起跳100步43→45局部退步，F HOLD，保D。三轮停止、38变更和依赖文件回读；849源正反向哈希匹配，旧69 Web100原样。Windows/Android/实际手感/新四连伤害NOT RUN，地图、铁路、物理、存档、旧4f11028、B25、主干和挡架未动，新轨0m、无APK。
+
 ## 2026-12-27 · 09:14 P0-88 同画质渲染候选（CPU差分通过，配对0帧，HOLD）
 
 - [e7c6bec6 报告](https://github.com/rrfdth2-sys/WindStars/blob/e7c6bec6b39d12232b072e40679e29e3bef29ae6/checks/p0-local-20261224/88-render-20261227/README.zh-CN.md)，21文件回读，原69 Q1 1280×720 SwiftShader采A地表16帧、47画面缓冲摘要、6 V8调用计数，反射与主画面之间实例版本91次变化，必须保留动态。候选单位变换合成/矩阵乘法优化仍遍历全节点，CPU 291组/125712数值无差异，关闭/逆撤100 Web与849源还原。旧实际调用统计独立存证，不能当收益。
