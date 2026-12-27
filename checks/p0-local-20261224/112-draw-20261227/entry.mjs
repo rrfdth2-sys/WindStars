@@ -21,7 +21,8 @@ const k='windstars.save.2',legacy=[[k,testSeed],['wind-stars-v1','{"open":[0],"f
 const {chromium}=createRequire(boot)('./runtime/index.js'),launch=chromium.launchPersistentContext;
 chromium.launchPersistentContext=async function(...a){
  const ctx=await launch.apply(this,a);
- await ctx.addInitScript(prime,{stock});
+ if(stock)await ctx.addInitScript(prime,{stock});
+ else await ctx.addInitScript((await import('./pair.mjs')).hookPair);
  await ctx.addInitScript(({url,legacy})=>{
   if(location.href!==url||top!==self)return;
   if(localStorage.length)throw Error("Expected fresh temporary profile");
