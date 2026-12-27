@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-27 · 20:17 R8-126/M02-69 独立完整大世界Web试玩包已交本人，今日收口
+
+- [438e8392 验收报告](https://github.com/rrfdth2-sys/WindStars/blob/438e8392bd40431a1acde658f15ca2fd2d69e98d/checks/m02-69-private-web-20261227/README.zh-CN.md)，blob a5d155aa1082707eccfc0208c3ea6d9f77b240ec 回读、9项独立脱敏材料。准确63原101Web/17运行依赖/清单逐字节同，仅play.mjs四行版本和资料目录修改，新默认WindStars/R8-63-Unified-Rail-Private/Profile，原103 WindStars/R8-101-Stop55-Isolated/Profile不迁移、不合并。独立解压实际空档高档草原、短走2.486457m、设置保存正常关闭和冷重开通过，保存坐标误差0m、重开实脚位差0.023mm，模拟103的50文件9标记前后同、8条CRC32C通过。首访0键、重开2自己的键，原用户档未读写。127成员CRC、独立解压、15异常成员拒绝及双构造包字节同，包内中文PLAY、两张实际XYZ路线图与校验，Node22/24+桌面浏览器，Windows双击Play-High.cmd或node play.mjs --high，--verify验101。
+- **本人已经收到** WindStars-R8-63-Unified-Rail-Web-Private.zip 17,913,521B，127文件，SHA256 73a58c08b0c8b0cf88152537b5ed9bbcf5dd7294bf4ea52f4962058846c4a65d；私有Library元数据已核实际名称/文件版本0/字节与本地回执，未重新下载作第二哈希。交付消息 Sentinel_81691c726e448191b6f928272325d641。保原103，不覆盖档。原生67同会话27983步两实体联运通过、64真实横屏空召升井乘降/紧停通过，本次仅启动冷重开，完整Web联运、真Windows/Android/GPU/Node22未测，严格逐步全接地FAIL、全网/封闭Forge未公共通车，矿车冷重开回地下可再召。123/124停车尾HOLD保持OFF，不把绘制/物理减量误称最终FPS。无APK/签发/公开发布/正式图修改，B25/G/main/develop/PR1–6及NO-GO双挡架不动，新轨0m。
+- 实查共享额度14%，额外61未用。按今日收口指令冻结新增开发；独立可玩的Web包已经交付，不为消耗额度继续空转。后续待本人试玩反馈、实际真机与明确新任务再继续。
+
 ## 2026-12-27 · 19:58 R8-125/M02-68 正常大世界及高站冷读档预交付验收
 
 - [315c02b 报告](https://github.com/rrfdth2-sys/WindStars/blob/315c02b473fe0dadf1e26c6f70c74cc73e7e3a7a/checks/m02-68-preflight-20261227/README.zh-CN.md)，blob d34d38d372ab709886f2e4d6c9e662507d13f5b7 回读、21文件。准确63生产Web3次真实独立Chromium 158/844×390/SwiftShader隔离档，131帧54可信事件，正常空档风语草原高画质实际水平走2.941403m/转−0.48rad/普攻slash1后idle、五层星图/六境游记可操作，所测地点无实验场锁。空档原自适应844×390→531×245，合成高站关自适应仍844×390，不手改质量。空档关闭星图7步取证缺口HOLD，非完整技能/全地图搜索。
