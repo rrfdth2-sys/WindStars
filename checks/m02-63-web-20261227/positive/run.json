@@ -1,0 +1,705 @@
+{
+  "lane": "positive",
+  "observer": "1b95e9ad40e11c24ca6891008ea48c82de16965110a70f827f4153cc5d465f5f",
+  "start": "2026-12-27T08:45:11.860Z",
+  "base": "54946666744e73fb7a04f08e4ecc4f8946621537",
+  "web": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+  "launcher": "e5610cbb69c84a71b6b82b2be56aaf1bbc11fb2df9240c75741f478800ce75ec",
+  "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "checkpoint": "aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "events": [
+    {
+      "name": "ready",
+      "frame": 7,
+      "observed": 32007.79999999702,
+      "wall": 1798361144113,
+      "ownerSteps": 54,
+      "legacy": 8,
+      "lift": null,
+      "switch": {
+        "selected": "main",
+        "pending": null,
+        "authorized": false,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 40,
+        "headRays": 0,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      "dismount": null,
+      "mounted": false,
+      "canBoard": false,
+      "queries": 0,
+      "railMotion": "0,0.00000000",
+      "yard": [
+        {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.mine-store",
+          "moving": false,
+          "xyz": [
+            -62.79714780594309,
+            30.46589663921701,
+            -218.09337695705437
+          ]
+        },
+        {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        false,
+        false,
+        true,
+        true
+      ],
+      "fallback": "",
+      "weather": 0,
+      "hp": "100%",
+      "perf": [
+        167.89999999850988,
+        132,
+        59.5,
+        55,
+        37.6000000089407,
+        2415,
+        17.5,
+        210,
+        913815
+      ],
+      "n": 54,
+      "fixed": 6,
+      "solves": 6,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "other": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ]
+      ],
+      "motion": [
+        0,
+        0,
+        "brake",
+        "BRAKE",
+        0
+      ],
+      "stop": false,
+      "tide": {
+        "block": "signal",
+        "fault": "",
+        "age": 0,
+        "calling": false,
+        "direction": 1,
+        "arm": "brake",
+        "reason": "BRAKE",
+        "travel": 0,
+        "id": "m02.ridge-tide.loaded",
+        "body": 803158892473,
+        "position": {
+          "x": -90.0199966430664,
+          "y": -25.305999755859375,
+          "z": -196.22000122070312
+        },
+        "live": true
+      },
+      "fleet": [
+        5,
+        2,
+        [
+          true,
+          true
+        ],
+        7784,
+        0
+      ],
+      "xyz": [
+        -94.5,
+        29.06880630493164,
+        -194.05775451660156
+      ],
+      "phase": "walk",
+      "owner": "m02.ridge-tide",
+      "station": "m02.tide-ledge.b",
+      "revision": 0,
+      "trialHidden": false,
+      "call": true,
+      "board": false,
+      "exit": false,
+      "text": "松岭南站 · 点按召车，请在站台等候",
+      "foot": true,
+      "busy": false,
+      "capsule": true,
+      "cart": [
+        -90.02,
+        -25.936,
+        -196.22
+      ],
+      "active": 106,
+      "fullIndexes": 4,
+      "revokes": 0,
+      "refused": 0,
+      "cabinFailure": "",
+      "good": true
+    },
+    {
+      "name": "depart",
+      "frame": 27,
+      "observed": 45477.89999999851,
+      "wall": 1798361157584,
+      "ownerSteps": 174,
+      "legacy": 8,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "emptyGrant": true,
+        "empty": true,
+        "closed": [
+          false,
+          true
+        ],
+        "boltsClear": false,
+        "clamped": false,
+        "free": true,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": false,
+        "station": 1.8271451492411093,
+        "delta": 9.155273517080786e-08
+      },
+      "switch": {
+        "selected": "main",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "main",
+          "seated": "main",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 416,
+        "headRays": 176,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      "dismount": null,
+      "mounted": false,
+      "canBoard": false,
+      "queries": 92,
+      "railMotion": "17,0.00432862",
+      "yard": [
+        {
+          "id": "m02.ridge-tide.exchange.car.mine",
+          "berth": "m02.ridge-tide.exchange.mine.mine-store",
+          "moving": false,
+          "xyz": [
+            -62.79714780594309,
+            30.46589663921701,
+            -218.09337695705437
+          ]
+        },
+        {
+          "id": "m02.ridge-tide.exchange.car.passenger",
+          "xyz": [
+            -58.277513937072946,
+            30.155896639217012,
+            -219.4259030822479
+          ]
+        },
+        false,
+        false,
+        true,
+        true
+      ],
+      "fallback": "",
+      "weather": 0,
+      "hp": "100%",
+      "perf": [
+        481.09999999403954,
+        450,
+        64.70000001043081,
+        59.600000001490116,
+        95.39999998360872,
+        3811,
+        17.19999999552965,
+        210,
+        913707
+      ],
+      "n": 174,
+      "fixed": 6,
+      "solves": 6,
+      "stock": [
+        "m02.ridge-tide",
+        1.8314737666884289,
+        0.2597170468391811,
+        0
+      ],
+      "other": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ]
+      ],
+      "motion": [
+        24,
+        0.03147376668842848,
+        "power",
+        "RUN",
+        0
+      ],
+      "stop": true,
+      "tide": {
+        "block": "signal",
+        "fault": "",
+        "age": 24,
+        "calling": true,
+        "direction": 1,
+        "arm": "power",
+        "reason": "RUN",
+        "travel": 0.03147376668842848,
+        "id": "m02.ridge-tide.loaded",
+        "body": 803158892473,
+        "position": {
+          "x": -90.05147552490234,
+          "y": -25.305999755859375,
+          "z": -196.22000122070312
+        },
+        "live": true
+      },
+      "fleet": [
+        5,
+        2,
+        [
+          true,
+          true
+        ],
+        7784,
+        0
+      ],
+      "xyz": [
+        -94.5,
+        29.06880630493164,
+        -194.05775451660156
+      ],
+      "phase": "walk",
+      "owner": "m02.ridge-tide",
+      "station": "",
+      "revision": 0,
+      "trialHidden": false,
+      "call": false,
+      "board": false,
+      "exit": false,
+      "text": "松岭南站 · 驶向西岔",
+      "foot": true,
+      "busy": false,
+      "capsule": true,
+      "cart": [
+        -90.05147,
+        -25.936,
+        -196.22
+      ],
+      "active": 106,
+      "fullIndexes": 74,
+      "revokes": 0,
+      "refused": 0,
+      "cabinFailure": "",
+      "good": true
+    }
+  ],
+  "touches": [
+    [
+      144,
+      "pointerdown",
+      "call",
+      true,
+      "touch",
+      421.9921875,
+      275
+    ],
+    [
+      144,
+      "pointerup",
+      "call",
+      true,
+      "touch",
+      421.9921875,
+      275
+    ],
+    [
+      150,
+      "click",
+      "call",
+      true,
+      "touch",
+      422,
+      275
+    ]
+  ],
+  "boxes": {
+    "call": {
+      "x": 366.984375,
+      "y": 253,
+      "width": 110.015625,
+      "height": 44
+    }
+  },
+  "images": {
+    "ready": {
+      "bytes": 401960,
+      "sha256": "639abff63e196e14ed620791681ee4119cc287905a5d426142b4b1d50b9936d4",
+      "pre": 54,
+      "post": 132
+    },
+    "depart": {
+      "bytes": 402364,
+      "sha256": "15208abc90690a8fd65d2101856bb426bc5ad7d0ee4ba8c3f8e1c1a872184a9d",
+      "pre": 180,
+      "post": 264
+    },
+    "points": {
+      "bytes": 399093,
+      "sha256": "ecc161fc1d36ef3beb8d49dfce2c1a5bfea6c3e377b154b465cb76e47bad40bb",
+      "pre": 312,
+      "post": 402
+    },
+    "west": {
+      "bytes": 399510,
+      "sha256": "816a64cb743fc5d8adecd91f76cd78d962240260aa60d13b66c81efdafe417d0",
+      "pre": 456,
+      "post": 528
+    }
+  },
+  "status": "PREFIX",
+  "android": "NOT RUN",
+  "deviceFPS": "NOT RUN",
+  "fresh": true,
+  "version": "158.0.8127.0",
+  "assetCount": 89,
+  "environment": {
+    "offline": true,
+    "viewport": [
+      844,
+      390
+    ],
+    "coarse": true,
+    "quality": "低",
+    "weather": 0,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "closed": "m02.ridge-link.run.end",
+    "noPublic": true,
+    "authority": "native-services-only"
+  },
+  "observedFrames": 180,
+  "last": {
+    "frame": 185,
+    "observed": 154917.29999999702,
+    "wall": 1798361267023,
+    "ownerSteps": 1122,
+    "legacy": 8,
+    "lift": {
+      "id": "m02.ridge-tide.loaded",
+      "phase": "dock",
+      "side": "low",
+      "owner": null,
+      "y": 0,
+      "v": 0,
+      "dy": 0,
+      "brake": "power",
+      "custody": "rail",
+      "ready": false,
+      "permit": true,
+      "align": [
+        true,
+        false
+      ],
+      "gate": [
+        true,
+        false
+      ],
+      "pins": [
+        true,
+        false
+      ],
+      "movingSteps": 0,
+      "movingWithPin": 0,
+      "emptyGrant": true,
+      "empty": true,
+      "closed": [
+        false,
+        true
+      ],
+      "boltsClear": false,
+      "clamped": false,
+      "free": true,
+      "seam": 36.083307585810985,
+      "ports": [
+        true,
+        true
+      ],
+      "joint": [
+        33.30830758581099,
+        38.858307585810984
+      ],
+      "deckFit": false,
+      "rider": false,
+      "station": 16.681320357695302,
+      "delta": 9.155273517080786e-08
+    },
+    "switch": {
+      "selected": "west",
+      "pending": null,
+      "authorized": true,
+      "stage": "dock",
+      "real": {
+        "moving": false,
+        "locked": "west",
+        "seated": "west",
+        "occupied": false,
+        "proved": true
+      },
+      "denied": 0
+    },
+    "proof": {
+      "ports": [
+        true,
+        true
+      ],
+      "portRays": 12496,
+      "headRays": 7840,
+      "maxEndGap": 0.01450562165463935,
+      "fixed": {
+        "samples": 24,
+        "witnesses": 3,
+        "forward": 0,
+        "reverse": 0,
+        "maxHeadM": 0.0003044953346252599,
+        "maxBedM": 0.00016172051429749063
+      }
+    },
+    "dismount": null,
+    "mounted": false,
+    "canBoard": false,
+    "queries": 7351,
+    "railMotion": "913,0.01916667",
+    "yard": [
+      {
+        "id": "m02.ridge-tide.exchange.car.mine",
+        "berth": "m02.ridge-tide.exchange.mine.mine-store",
+        "moving": false,
+        "xyz": [
+          -62.79714780594309,
+          30.46589663921701,
+          -218.09337695705437
+        ]
+      },
+      {
+        "id": "m02.ridge-tide.exchange.car.passenger",
+        "xyz": [
+          -58.277513937072946,
+          30.155896639217012,
+          -219.4259030822479
+        ]
+      },
+      false,
+      false,
+      true,
+      true
+    ],
+    "fallback": "",
+    "weather": 0,
+    "hp": "100%",
+    "perf": [
+      540.7000000029802,
+      510.79999999701977,
+      68.19999999552965,
+      63.099999994039536,
+      109.70000003278255,
+      5023,
+      16.100000001490116,
+      210,
+      913743
+    ],
+    "n": 1122,
+    "fixed": 6,
+    "solves": 6,
+    "stock": [
+      "m02.ridge-tide",
+      16.70048702436197,
+      1.15,
+      0
+    ],
+    "other": [
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-mirror.intertie.passage",
+        372.6372808898723,
+        0,
+        0
+      ]
+    ],
+    "motion": [
+      922,
+      14.900487024361963,
+      "power",
+      "RUN",
+      0
+    ],
+    "stop": true,
+    "tide": {
+      "block": "lower",
+      "fault": "",
+      "age": 972,
+      "calling": true,
+      "direction": 1,
+      "arm": "power",
+      "reason": "RUN",
+      "travel": 14.900487024361963,
+      "id": "m02.ridge-tide.loaded",
+      "body": 803158892473,
+      "position": {
+        "x": -99.23748779296875,
+        "y": -25.305999755859375,
+        "z": -188.10455322265625
+      },
+      "live": true
+    },
+    "fleet": [
+      5,
+      2,
+      [
+        true,
+        true
+      ],
+      7784,
+      0
+    ],
+    "xyz": [
+      -94.5,
+      29.068951263427735,
+      -194.05775451660156
+    ],
+    "phase": "walk",
+    "owner": "m02.ridge-tide",
+    "station": "",
+    "revision": 0,
+    "trialHidden": false,
+    "call": false,
+    "board": false,
+    "exit": false,
+    "text": "松岭南站 · 空车驶向井台",
+    "foot": true,
+    "busy": false,
+    "capsule": true,
+    "cart": [
+      -99.23749,
+      -25.936,
+      -188.10455
+    ],
+    "active": 106,
+    "fullIndexes": 2873,
+    "revokes": 0,
+    "refused": 0,
+    "cabinFailure": "",
+    "good": true
+  }
+}
