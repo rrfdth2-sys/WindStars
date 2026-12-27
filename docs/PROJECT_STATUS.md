@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-27 · 08:44 M04-06 花湾、折光大矿厅原生往返与矿厅触控实景（独立PASS/统一版HOLD）
+
+- [40e2408 路线及Forge](https://github.com/rrfdth2-sys/WindStars/commit/40e24082b7530bbfc09cd9620c4dea5bd2e68cbc) 与 [97debe9 触控原图回执](https://github.com/rrfdth2-sys/WindStars/blob/97debe97a421b4aa2603a4465ca3a841a817f89f/checks/m04-ab/README.md)，15+6文件回读。基于旧afffba2独立宿主，新角色两次回营，双岩/霞荫花湾/折光大矿厅698.37m、9689步、73路点/1611站立抽检通过，生命100，出发后零碰壁/攀爬/离地/涉水，游记3/6，重启回营并游记重置。原03路线44步碰壁/5次攀爬改绕箱和岩石，中心拒绝88/1184→0/1255，两侧139/2368→0/2510，未改地形碰撞。配方/引导另备，70资源同，关闭原95 Web字节一致。
+- 矿厅真实Chromium触屏摇杆步行5.01m，背向0/6、转身观察1/6、退出引导保留1/6，L−1，生命100。高画质1280×720同机位主相机M04绘制+3/三角面+3072，全帧1126draw不变，碰撞66258与刚体1414不变，点光0；软件rAF负载不等不能估真机FPS。实景册两原图和5触控截图私有保留，页面本身未渲染验证。花湾Web/HOLD，后续现代R8统一与Android/签发/完整六区最终一轮NOT RUN。临时浏览器一个非停车前缀外键未采集名值、未发现正式save/backup，保留读写边界。没有改铁路/末板/联锁/正式地图、双挡架及0新轨，主分支/PR1–6/B25不触，不发APK。
+
 ## 2026-12-27 · 08:37 P0-86 原机完整83与精确69源码移交（硬件NOT RUN/HOLD）
 
 - [45df8efa 验收](https://github.com/rrfdth2-sys/WindStars/blob/45df8efa08196b43132af777f6afbf3c3bbf966d/checks/p0-local-20261224/86-full83-rx7700s-20261227/README.zh-CN.md) [源与回退](https://github.com/rrfdth2-sys/WindStars/blob/45df8efa08196b43132af777f6afbf3c3bbf966d/checks/p0-local-20261224/86-full83-rx7700s-20261227/SOURCE.zh-CN.md) 真机RX7700S、Node24、Edge159，完整69/83 100 Web、70固定资源、17运行组件通过；83独立改5增1，逆撤849源/34设置/100 Web逐字节回69。Windows新目录保存精确原69 849源，不覆盖旧工程，仍缺@napi-rs/canvas 0.1.100及未转移的历史未脱敏快照，原机完整构建和84改动均NOT RUN，严禁假称就绪。工具离线自检通过。
