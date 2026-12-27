@@ -1,0 +1,925 @@
+{
+  "status": "PASS_PREFIX",
+  "reference": "b6a86dc37eff78cfb25bda4acac2088ffd0f95f390c934f65bc5db8d733be13c",
+  "seed": "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+  "sources": [
+    {
+      "source": "7e69463e4a0c7ab71e27ba3a51b743bebb2dbf6c3589ef5ef1ba20689d10aa3c",
+      "web": "74ce97c5740d7641d5bda2ae892602940b5b1a0dea4cf8eccfed16569f2ae3aa",
+      "driver": "b6ebdb84a3989bd851e79fce77f4ce3663cd6ba645754cb1eb4a81a8759d410f",
+      "raw": "8e9d5c8e43a9df93882e6ae278ce1f5e1126a16ed25058727182e3901005e72d",
+      "allButTiming": "88031c6233a618444a14cdc96e37692fb46f63043291b36f4543a1ee297ef7f1",
+      "input": "143d784c73c1896ab2bb3f71c5b1db30bd826109fa8a141d977b9aebbc709179",
+      "trace": "3f31d7718737fc6f1c1bb572d0253c068f85b02197b43ccee5714c3fd70fd557",
+      "coachTrace": "a116cf02fdaa37f87ec84a538714888673e1309db093556cdf80d178b9e0089b"
+    },
+    {
+      "source": "99f6851d1dd8039ec1195d38cc0aa0ee2d74e915ee5400ea1a0ac55aa6d1d78f",
+      "web": "e27ab71f785b38cbc138fef3fb4e3d03bd46a0d6e141a94e6346b6e77aae41db",
+      "driver": "82721ed52ffbbf94729496a9be24f2c11601fcc32faa3146cc75806c9469f5b3",
+      "raw": "7a939e5d94a962c376f819327cc7534ac392b2905ab5925813c6b070b2091a21",
+      "allButTiming": "88031c6233a618444a14cdc96e37692fb46f63043291b36f4543a1ee297ef7f1",
+      "input": "143d784c73c1896ab2bb3f71c5b1db30bd826109fa8a141d977b9aebbc709179",
+      "trace": "3f31d7718737fc6f1c1bb572d0253c068f85b02197b43ccee5714c3fd70fd557",
+      "coachTrace": "a116cf02fdaa37f87ec84a538714888673e1309db093556cdf80d178b9e0089b"
+    }
+  ],
+  "stepsEach": 1680,
+  "solvesEach": 1680,
+  "quality": 2,
+  "compared": "All fields except time. Same as recorded 103 prefix and fresh 108, including exact inputs.",
+  "historical103Differences": [],
+  "changedFields": [],
+  "commands": 39,
+  "activeRange": [
+    106,
+    106
+  ],
+  "fallbacks": 0,
+  "legacy": 8,
+  "cabinLive": 92,
+  "motionLive": 782,
+  "walking": 804,
+  "grounded": 804,
+  "tread": {
+    "run": 0.365,
+    "width": 1.45,
+    "drop": 0.125,
+    "meshColliderError": 0,
+    "rotationDot": 1,
+    "solids": 1
+  },
+  "buffers": 2,
+  "vehicles": 5,
+  "lifts": 2,
+  "clicks": [
+    [
+      666,
+      "passenger"
+    ],
+    [
+      1358,
+      "deploy"
+    ],
+    [
+      1450,
+      "retract"
+    ],
+    [
+      1558,
+      "sit"
+    ],
+    [
+      1584,
+      "vista"
+    ],
+    [
+      1584,
+      "vista"
+    ],
+    [
+      1588,
+      "depart"
+    ]
+  ],
+  "samples": [
+    {
+      "n": 1,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 460,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.012101859785616398,
+        "normalY": 0.613479733467102,
+        "normalDot": 0.8362489596809269,
+        "topLocal": [
+          0.19290676083107766,
+          0.18781818994221705,
+          0.04466412019798879
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 461,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.012105791829526424,
+        "normalY": 0.7444382905960083,
+        "normalDot": 0.9206102014425931,
+        "topLocal": [
+          0.19290591841792243,
+          0.18781790144456115,
+          0.044108692605992705
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 466,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.01246681809425354,
+        "normalY": 0.9460595846176147,
+        "normalDot": 0.9999999985614961,
+        "topLocal": [
+          0.16446990691133845,
+          0.1878172946486593,
+          0.04117126374520814
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 467,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.012107878923416138,
+        "normalY": 0.9460598826408386,
+        "normalDot": 0.9999999920428986,
+        "topLocal": [
+          0.12748350299737202,
+          0.18781584556159536,
+          0.04013211837100648
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 468,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.012192755937576294,
+        "normalY": 0.9460592865943909,
+        "normalDot": 1.000000001530846,
+        "topLocal": [
+          0.09299376176050994,
+          0.187816608488,
+          0.039966972623691525
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 469,
+      "ground": true,
+      "active": 106,
+      "label": "outside-ramp",
+      "enabled": true,
+      "busy": false,
+      "support6": {
+        "gap": 0.012178033590316772,
+        "normalY": 0.9460594058036804,
+        "normalDot": 1.000000014847061,
+        "topLocal": [
+          0.05718074975577801,
+          0.18781781854246146,
+          0.039383698745470985
+        ],
+        "half": [
+          0.19290541723860427,
+          0.18781697413760234,
+          0.725
+        ],
+        "offset": 0.012000000104308128,
+        "enabled": true,
+        "capsuleDelta": [
+          0,
+          0.8599999999999994,
+          0
+        ]
+      },
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 666,
+      "ground": true,
+      "active": 106,
+      "label": "at-coach-berth",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": null,
+      "perf": {
+        "motion": {
+          "starts": 0,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 667,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": {
+        "phase": "calling",
+        "seat": "walk",
+        "s": 0,
+        "v": 0,
+        "door": false,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 0,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 0,
+          "reason": "",
+          "run": true,
+          "revoked": false,
+          "leaves": 2
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": {
+        "phase": "calling",
+        "seat": "walk",
+        "s": 9.100688749306505,
+        "v": 2.4,
+        "door": false,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 0,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 43783,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 13,
+          "reason": "",
+          "run": true,
+          "revoked": false,
+          "leaves": 2
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 1358,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": {
+        "phase": "docked",
+        "seat": "walk",
+        "s": 18.73928984933547,
+        "v": 0,
+        "door": false,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 0
+        }
+      }
+    },
+    {
+      "n": 1362,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": {
+        "phase": "docked",
+        "seat": "walk",
+        "s": 18.73928984933547,
+        "v": 0,
+        "door": true,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 15,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "n": 1453,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": true,
+      "busy": false,
+      "support6": null,
+      "coach": {
+        "phase": "docked",
+        "seat": "walk",
+        "s": 18.73928984933547,
+        "v": 0,
+        "door": true,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 15,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "n": 1588,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": false,
+      "busy": true,
+      "support6": null,
+      "coach": {
+        "phase": "docked",
+        "seat": "seated",
+        "s": 18.73928984933547,
+        "v": 0,
+        "door": true,
+        "lock": false,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 15,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "n": 1589,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": false,
+      "busy": true,
+      "support6": null,
+      "coach": {
+        "phase": "outbound",
+        "seat": "seated",
+        "s": 18.739520404891028,
+        "v": 0.013833333333333331,
+        "door": false,
+        "lock": true,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 2,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60420,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": true,
+          "revoked": false,
+          "leaves": 17
+        },
+        "cabin": {
+          "sealed": 1,
+          "released": 0,
+          "prewarms": 1,
+          "woken": 0,
+          "checks": 2,
+          "targets": 6,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": true,
+          "members": 16,
+          "epoch": 2
+        }
+      }
+    },
+    {
+      "n": 1680,
+      "ground": true,
+      "active": 106,
+      "label": "",
+      "enabled": false,
+      "busy": true,
+      "support6": null,
+      "coach": {
+        "phase": "outbound",
+        "seat": "seated",
+        "s": 19.693358959889476,
+        "v": 1.1512404271272196,
+        "door": false,
+        "lock": true,
+        "receiver": true,
+        "same": true
+      },
+      "perf": {
+        "motion": {
+          "starts": 2,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 112259,
+          "demand": 0,
+          "rayPairs": 79,
+          "walkerClear": 628,
+          "reason": "",
+          "run": true,
+          "revoked": false,
+          "leaves": 17
+        },
+        "cabin": {
+          "sealed": 1,
+          "released": 0,
+          "prewarms": 1,
+          "woken": 0,
+          "checks": 93,
+          "targets": 370,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": true,
+          "members": 16,
+          "epoch": 2
+        }
+      }
+    }
+  ]
+}
