@@ -60,9 +60,18 @@ python3 recover.py "$SOURCE849_ZIP" "$ORIGINAL69_WEB_ZIP" ../m04-69 "$NEW_RECEIP
 
 三条既有服务维持独立归属。井的旧西侧服务未接入，`m02.ridge-link.run.end` 仍封闭，不允许公共选路。双挡架、NO-GO 0–5.8 米、B25、G、正式地图、主分支、开发分支、PR 1–6 均冻结。新增轨道 0 米。未发布或打包 APK。
 
+原生复跑还需要 [57.1 固定校验器及其 pinned.json](https://github.com/rrfdth2-sys/WindStars/tree/c7732ae0147cc84b1a3a935c0deabf012fc68991/checks/r8-unified-20261226)。已从该提交取回 `inputs.mjs`，SHA-256 与驱动固定值 `a2430837ec2f331132e46f5c5d8099816e08228e881c7d255349cad56bbb3262` 相同。取回的 `pinned.json` 中五个恢复输入与原版资源清单逐项一致。另有两个必要对象未从本次取回的两包还原，复跑时保留校验器的原检查。
+
+| 仍需从私有现场取回 | 原校验器所需 SHA-256 |
+| --- | --- |
+| `REC/c03-composite-r8-on` 的 Web 清单 | `72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d` |
+| `REC/c03-composite-r8-on.receipt.json` 的文件字节 | `a8c1cb7be2638c58e3bb702caac384c4a49987b14025580dc7ff7218e7de7c8a` |
+
+重新准备 07 开启宿主时，沿用 [前序重建说明](../m04-69/README.md)，保留原依赖和单独输出位置。关键区别是本次 Web 的 101 项总计 28,181,983 字节，清单摘要 `c31c63591750b8ad8c40ad9c1b1fa4aa50005fad67406600d59c72d14632e55b`。仅文件数相同不足以复用其他视觉版本。重新取得的 `WindStars-R8-69-Source849-Private.zip` 和原 Web 可直接执行上方轻量审计，无须取回这两个现场对象。
+
 ## 已提交记录的离线检查
 
-无需私有输入，在本目录执行 `node verify.mjs` 核对构建身份、事件顺序、触控与按键、乘降与原生求解计数。附加 `--require-return` 时，返程证据不完整会以 2 退出。离线检查只判读现有记录。首批 [e7db61c2](https://github.com/rrfdth2-sys/WindStars/commit/e7db61c26b6273cd2f0a8d67e5c565e5cc115845) 已通过 GitHub 逐项回读，13 个文件与提交前文本相同。本轮运行中断后的输入核对单独计数。
+无需私有输入，在本目录执行 `node verify.mjs` 核对构建身份、事件顺序、触控与按键、乘降与原生求解计数。附加 `--require-return` 时，返程证据不完整会以 2 退出。离线检查只判读现有记录。首批 [e7db61c2](https://github.com/rrfdth2-sys/WindStars/commit/e7db61c26b6273cd2f0a8d67e5c565e5cc115845) 已通过 GitHub 逐项回读，13 个文件与提交前文本相同。随后 [2034a5eb](https://github.com/rrfdth2-sys/WindStars/commit/2034a5eb5b2850642521137623dd97e25b0e1fdd) 相对 07 共 18 项文件，均再次按提交号取回并逐字核对。严格模式实测返回 2。
 
 ## 独立复跑
 
