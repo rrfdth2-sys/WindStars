@@ -1,0 +1,476 @@
+{
+  "status": "PASS_WINDOW",
+  "scope": "Earlier P0-55 / 49-input comparison, two historical failures. One fresh unified 69 station run. Different builds and later timing. No historical trajectory reused.",
+  "historical": {
+    "commit": "28563111c9b56eea45d78a9512693da98a22d301",
+    "path": "checks/m02/local-m02-train-ux-20261224/49-input/ramp.json",
+    "sha256": "adc04081613ca0fe1f15d115ece130284fef479db2a672a9741a05e786fedcab",
+    "originalStatus": "HOLD_CLIMB_REPRODUCED_BOTH",
+    "cases": [
+      {
+        "flag": "0",
+        "oldApproachSteps": 686,
+        "firstWall": 456,
+        "height": 0.339107,
+        "wallTicks": 2,
+        "offGround": [
+          457,
+          477
+        ],
+        "air": 21,
+        "climb": [
+          457
+        ],
+        "peakVy": 3.28,
+        "newGroundedAtSameTicks": 21
+      },
+      {
+        "flag": "1",
+        "oldApproachSteps": 697,
+        "firstWall": 456,
+        "height": 0.339107,
+        "wallTicks": 13,
+        "offGround": [
+          468,
+          488
+        ],
+        "air": 21,
+        "climb": [
+          468
+        ],
+        "peakVy": 3.28,
+        "newGroundedAtSameTicks": 21
+      }
+    ]
+  },
+  "current": {
+    "source": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+    "test": "315e497fd2bddb211dd828928dc3fd2b6b54afa9e45f6432ab11dfca7f0c7db9",
+    "raw": "0db1f9e6d3baf25c5a149f57a21b28587dd0a1b022ae39f4e38626d2a8282189",
+    "startMatchesRounded": true,
+    "autostep": 0.32,
+    "snap": 0.31,
+    "firstDiscrete": {
+      "tick": 457,
+      "label": "outside-ramp",
+      "normalY": 0.265313,
+      "height": 0.216998,
+      "change": 0.022291,
+      "ground": true,
+      "computed": true,
+      "climb": false,
+      "wall": false,
+      "vy": 0,
+      "step": 0.32
+    },
+    "columns": [
+      "tick",
+      "footDeltaY",
+      "vy",
+      "ground",
+      "computedGround",
+      "climb",
+      "wall",
+      "animation",
+      "discreteHits"
+    ],
+    "samples": [
+      [
+        454,
+        0.009289,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "start",
+        "other"
+      ],
+      [
+        455,
+        0.009876,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "start",
+        "other"
+      ],
+      [
+        456,
+        0.00824,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "other"
+      ],
+      [
+        457,
+        0.022291,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "other+exit.6"
+      ],
+      [
+        458,
+        0.016613,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        459,
+        0.016676,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        460,
+        0.05261,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        461,
+        0.0404,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        462,
+        0.017588,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        463,
+        0.016603,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        464,
+        0.015488,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        465,
+        0.013105,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        466,
+        0.010403,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        467,
+        0.011217,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        468,
+        0.011675,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        469,
+        0.011597,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6"
+      ],
+      [
+        470,
+        0.026176,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.6+exit.5"
+      ],
+      [
+        471,
+        0.019604,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        472,
+        0.054701,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        473,
+        0.042152,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        474,
+        0.018183,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        475,
+        0.016779,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        476,
+        0.015369,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        477,
+        0.013649,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        478,
+        0.010082,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        479,
+        0.006073,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        480,
+        0.001858,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        481,
+        -0.001926,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5"
+      ],
+      [
+        482,
+        0.00535,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.5+exit.4"
+      ],
+      [
+        483,
+        0.041464,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        484,
+        0.018215,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        485,
+        0.016939,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        486,
+        0.015364,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        487,
+        0.012627,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        488,
+        0.009628,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ],
+      [
+        489,
+        0.005901,
+        0,
+        1,
+        1,
+        0,
+        0,
+        "walk",
+        "exit.4"
+      ]
+    ]
+  }
+}
