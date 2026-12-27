@@ -1,0 +1,104 @@
+{
+  "visual": "PASS within observed channel-level, game-quality scope",
+  "pixelExact": false,
+  "endToEndOwnReflection": "UNVERIFIED",
+  "coldTurnPixelCount": "UNKNOWN",
+  "hardwareFPS": "UNKNOWN",
+  "integration": "HOLD",
+  "release": "HOLD",
+  "sameTickViews": 7,
+  "targets": 20,
+  "expandedRows": 22993,
+  "nonMirrorPixels": 18255872,
+  "savedDraws": 1199,
+  "savedPercent": 5.2146,
+  "mirrorPixels": 655360,
+  "differences": [
+    19,
+    23,
+    11
+  ],
+  "peak": 1,
+  "alphaChanges": 0,
+  "overOne": 0,
+  "independentOriginals": [
+    {
+      "tag": "meadow",
+      "changed": 10,
+      "beforeTower": 10,
+      "changedOrderMain": 7,
+      "changedOrderMirror": 0
+    },
+    {
+      "tag": "right",
+      "changed": 0,
+      "beforeTower": null,
+      "changedOrderMain": 29,
+      "changedOrderMirror": 22
+    },
+    {
+      "tag": "back",
+      "changed": 7,
+      "beforeTower": 7,
+      "changedOrderMain": 7,
+      "changedOrderMirror": 0
+    }
+  ],
+  "unmatchedColdMain": [
+    [
+      "same",
+      "control",
+      "right"
+    ],
+    [
+      "same",
+      "repeat",
+      "right"
+    ]
+  ],
+  "medianFrameLessSimulationMs": {
+    "A": 98.2,
+    "B": 93.2
+  },
+  "negativeCount": 38,
+  "rejected": [
+    "semantic-order",
+    "semantic-node",
+    "semantic-geometry",
+    "semantic-material",
+    "semantic-matrices",
+    "semantic-animation",
+    "semantic-blend",
+    "semantic-look",
+    "buffer-byte",
+    "missing-object",
+    "transparent-count",
+    "shadow-draw",
+    "mutable-lift",
+    "missing-normal-upload",
+    "matrix-value",
+    "wrong-band",
+    "wrong-camera",
+    "wrong-camera-proof",
+    "wrong-turn-depth",
+    "assembly-shift",
+    "draw-owner",
+    "reflection-alpha",
+    "reflection-2lsb",
+    "changed-shadow-history",
+    "shared-reflection-handle",
+    "tentative-footprint-overlap",
+    "grade-pixel",
+    "display-pixel",
+    "mirror-missing",
+    "stale-animation",
+    "missing-solver-step",
+    "input-not-trusted",
+    "missing-original-context",
+    "missing-return",
+    "cold-input-drift",
+    "suppress-cold-turn",
+    "premature-end",
+    "candidate-off"
+  ]
+}
