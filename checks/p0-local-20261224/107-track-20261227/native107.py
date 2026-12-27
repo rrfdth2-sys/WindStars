@@ -15,7 +15,7 @@ def one(s,a,b):
  assert s.count(a)==1,(a,s.count(a))
  return s.replace(a,b)
 def run(which,scene,name):
- assert which in ('A','B','off') and scene in ('far','near','ride','walk','brake')
+ assert which in ('A','B','off') and scene in ('far','near','ride','walk','brake','repeat')
  out=L/name
  out.mkdir()
  fs=source(S)
@@ -53,7 +53,7 @@ def run(which,scene,name):
         }
         if(id.endsWith('/cartography/m02-transfer-desk.ts')){""")
  s=one(s,'  plugins: [','  plugins: [\n'+hooks+',')
- s=one(s,'const lane="ride";','const lane='+json.dumps(scene)+';')
+ s=one(s,'const lane="ride";','const lane='+json.dumps('ride' if scene=='repeat' else scene)+';')
  if scene=='far':
   grass=(A/'entry.mjs').read_text()
   start=grass.index('const testSeed=');end=grass.index('const {chromium}',start)
@@ -71,7 +71,7 @@ def run(which,scene,name):
  t=s.index('// This block runs inside')
  tail=s[s.rindex('} catch (e) {'):]
  capture=(P/'capture.js').read_text()+'\n'+(H/'census.js').read_text()
- if scene=='ride':
+ if scene in ('ride','repeat'):
   capture=one(capture,'const a=status();','''const coach=readout("m02Coach");
     if(coach){
       label105=coach.phase;
@@ -101,7 +101,7 @@ def run(which,scene,name):
   const hits=w.intersectionWithShape;""")
   s=one(s,'      const cpu0=process.threadCpuUsage()', '      meter107.begin();const cpu0=process.threadCpuUsage()')
   s=one(s,'      capture();observe();','      capture();log105.at(-1).qp=meter107.totals();observe();')
- if scene in ('far','walk','brake'):
+ if scene in ('far','walk','brake','repeat'):
   s=one(s,'  const hits=w.intersectionWithShape;',"""  const pipeline107=w.physicsPipeline,solve107=pipeline107.step;
   pipeline107.step=function(...a){const start=performance.now();try{return solve107.apply(this,a)}
     finally{perf.solver=performance.now()-start;perf.calls++}};

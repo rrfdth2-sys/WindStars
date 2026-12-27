@@ -1,0 +1,186 @@
+{
+  "A": {
+    "run": {
+      "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "driver": "8ebf9e9050bb3314bafad38ab13137761b9b10302257caa3fd33f07f83e209ea",
+      "observations": "749930cda353cc2cfe89cc60178b4b30cb007358e8c663f83c218682aa1f6799",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "A",
+      "scene": "walk",
+      "seconds": 49.4,
+      "status": "MEASURED",
+      "ticks": 1103,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "6d4dcffa174fd28da81fd5a948e07d88aab2f9a53d8975e4d4e8b24ec0f81555"
+    },
+    "checkCount": 60,
+    "edges": 6,
+    "successful": 60,
+    "sections": {
+      "onto-track": {
+        "steps": 140,
+        "grounded": 127,
+        "supportTicks": {
+          "deck": 61,
+          "steel": 13,
+          "tie": 30
+        },
+        "wall": 0,
+        "start": [
+          2.026,
+          2.72,
+          0.778
+        ],
+        "end": [
+          2.026,
+          0.071,
+          0.118
+        ],
+        "heightRangeM": [
+          0.118,
+          0.7785
+        ]
+      },
+      "cross-joint": {
+        "steps": 228,
+        "grounded": 228,
+        "supportTicks": {
+          "tie": 182
+        },
+        "wall": 0,
+        "start": [
+          2.02,
+          0.071,
+          0.118
+        ],
+        "end": [
+          -2.646,
+          0.072,
+          0.113
+        ],
+        "heightRangeM": [
+          0.0537,
+          0.119
+        ]
+      },
+      "over-far-rail": {
+        "steps": 69,
+        "grounded": 69,
+        "supportTicks": {
+          "tie": 19,
+          "steel": 43
+        },
+        "wall": 0,
+        "start": [
+          -2.646,
+          0.067,
+          0.113
+        ],
+        "end": [
+          -2.644,
+          -0.754,
+          0.157
+        ],
+        "heightRangeM": [
+          0.113,
+          0.2186
+        ]
+      }
+    },
+    "groundAfter": true,
+    "health": 100,
+    "guardFallbacks": 0
+  },
+  "B": {
+    "run": {
+      "source": "ed8c46cebb962f9b6a558c7f51a79f16c3a4c411f4107daa4fb7c477cdce67dc",
+      "driver": "8a9440a0d954497c922d1013855a0b56f38a6ba081b3e6559f5163be7710d193",
+      "observations": "ecf8a088c9153c16e10979ee04a29f605e648eb4dcd7ba04237116bf89c28ad9",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "B",
+      "scene": "walk",
+      "seconds": 43.12,
+      "status": "MEASURED",
+      "ticks": 1091,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "029a6acf48e251d9eb298e63d698b1838dc252e61d5c024bc3220554c2adaa3e"
+    },
+    "checkCount": 60,
+    "edges": 6,
+    "successful": 60,
+    "sections": {
+      "onto-track": {
+        "steps": 140,
+        "grounded": 127,
+        "supportTicks": {
+          "deck": 61,
+          "steel": 13,
+          "bed": 30
+        },
+        "wall": 0,
+        "start": [
+          2.026,
+          2.72,
+          0.778
+        ],
+        "end": [
+          2.025,
+          0.071,
+          0.118
+        ],
+        "heightRangeM": [
+          0.1176,
+          0.7785
+        ]
+      },
+      "cross-joint": {
+        "steps": 216,
+        "grounded": 216,
+        "supportTicks": {
+          "bed": 216
+        },
+        "wall": 0,
+        "start": [
+          2.02,
+          0.071,
+          0.118
+        ],
+        "end": [
+          -2.654,
+          0.071,
+          0.118
+        ],
+        "heightRangeM": [
+          0.1172,
+          0.1194
+        ]
+      },
+      "over-far-rail": {
+        "steps": 69,
+        "grounded": 69,
+        "supportTicks": {
+          "bed": 19,
+          "steel": 42
+        },
+        "wall": 0,
+        "start": [
+          -2.654,
+          0.066,
+          0.118
+        ],
+        "end": [
+          -2.654,
+          -0.761,
+          0.151
+        ],
+        "heightRangeM": [
+          0.1177,
+          0.2187
+        ]
+      }
+    },
+    "groundAfter": true,
+    "health": 100,
+    "guardFallbacks": 0
+  }
+}

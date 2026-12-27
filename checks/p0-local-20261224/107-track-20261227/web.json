@@ -1,0 +1,196 @@
+{
+  "order": "B,A",
+  "quality": 2,
+  "adaptive": false,
+  "size": [
+    480,
+    300
+  ],
+  "driver": "547cc0fad6ef717e7a4186cbef53ec8d59c12f2224e324cba2806be58529eee8",
+  "scope": "simulate(), physicsPipeline.step(), instrumented world reads inside simulate(). Overlap. Software rendering.",
+  "A": {
+    "source": "9f49eaeec93adf8dcf398e3b511f41394bcba7969bb0b05af14f12f190a3a960",
+    "browser": "158.0.8127.0",
+    "frames": 23,
+    "counts": {
+      "idle": 24,
+      "walk": 82,
+      "stop": 30
+    },
+    "active": 106,
+    "colliders": 21793,
+    "bodies": 1414,
+    "forge": 7784,
+    "clips": 28,
+    "bones": 65,
+    "keys": 8,
+    "guards": true,
+    "buffers": 2,
+    "groundTicks": 136,
+    "health": 100,
+    "errors": 0,
+    "hiddenAtStart": true,
+    "shownAtEnd": true,
+    "metrics": {
+      "total": {
+        "n": 136,
+        "p50": 16.4,
+        "p95": 27.9,
+        "sumMs": 2353.0
+      },
+      "solver": {
+        "n": 136,
+        "p50": 6,
+        "p95": 8.5,
+        "sumMs": 852.1
+      },
+      "readMs": {
+        "n": 136,
+        "p50": 3.7,
+        "p95": 9.3,
+        "sumMs": 602.4
+      }
+    },
+    "readsWithinSteps": 49401,
+    "outsideReadsPerFrame": 89,
+    "record": "f1ea3cc66f1d0c87f1caba7a8959b88282467f6ee140c311f9517f094305a6da",
+    "screens": [
+      [
+        "idle",
+        "16a401ea71724cd812e1885a73dee4e51ad81577cd43abc2613234475a9ebd4a"
+      ],
+      [
+        "walk",
+        "78a9588bc70777b050e072691d2fc333bec6e51af4079cd01e167c2e408f3e07"
+      ],
+      [
+        "stop",
+        "fba2c05e62913b954908dddaa3b3a2c5100f57e42d82592ab7b9d58db85411e8"
+      ]
+    ],
+    "matchingPrefix": {
+      "total": {
+        "n": 106,
+        "p50": 16,
+        "p95": 31.4,
+        "sumMs": 1819.5
+      },
+      "solver": {
+        "n": 106,
+        "p50": 5.6,
+        "p95": 8.4,
+        "sumMs": 644.2
+      },
+      "readMs": {
+        "n": 106,
+        "p50": 3.6,
+        "p95": 8.2,
+        "sumMs": 452.3
+      }
+    }
+  },
+  "B": {
+    "source": "aee0b4a9a99f5d7c4ce1c8d59e6eddeedec8dfb5974c90146293cc580163c1fe",
+    "browser": "158.0.8127.0",
+    "frames": 23,
+    "counts": {
+      "idle": 24,
+      "walk": 84,
+      "stop": 30
+    },
+    "active": 106,
+    "colliders": 20419,
+    "bodies": 1414,
+    "forge": 7784,
+    "clips": 28,
+    "bones": 65,
+    "keys": 8,
+    "guards": true,
+    "buffers": 2,
+    "groundTicks": 138,
+    "health": 100,
+    "errors": 0,
+    "hiddenAtStart": true,
+    "shownAtEnd": true,
+    "metrics": {
+      "total": {
+        "n": 138,
+        "p50": 17,
+        "p95": 35.7,
+        "sumMs": 2950.1
+      },
+      "solver": {
+        "n": 138,
+        "p50": 6,
+        "p95": 14.8,
+        "sumMs": 951.4
+      },
+      "readMs": {
+        "n": 138,
+        "p50": 4.3,
+        "p95": 11.2,
+        "sumMs": 790.3
+      }
+    },
+    "readsWithinSteps": 50129,
+    "outsideReadsPerFrame": 89,
+    "record": "2770785eb408a209ab16e858a2345a965ebc0d3d3d97eb0d332610404202d4e2",
+    "screens": [
+      [
+        "idle",
+        "16a401ea71724cd812e1885a73dee4e51ad81577cd43abc2613234475a9ebd4a"
+      ],
+      [
+        "walk",
+        "4be05f52f34c78481400cec4698fed597245a48ceedb10fc2ac1006a26f75df8"
+      ],
+      [
+        "stop",
+        "096f83384a96d7eb07d8d14c467c05206349efc261a807cf8ae0180b3061fb07"
+      ]
+    ],
+    "matchingPrefix": {
+      "total": {
+        "n": 106,
+        "p50": 17.4,
+        "p95": 38,
+        "sumMs": 2434.7
+      },
+      "solver": {
+        "n": 106,
+        "p50": 6.1,
+        "p95": 14.9,
+        "sumMs": 768.8
+      },
+      "readMs": {
+        "n": 106,
+        "p50": 4.4,
+        "p95": 11.7,
+        "sumMs": 660.2
+      }
+    }
+  },
+  "samePrefix": {
+    "steps": 106,
+    "frames": 12,
+    "equal": "Step inputs, outputs and read counts. Frame cameras, hero, scenery, draw, triangles and programs."
+  },
+  "images": {
+    "idle": {
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "total": 144000
+    },
+    "walk": {
+      "changedPixels": 122227,
+      "maxChannel": 206,
+      "total": 144000
+    },
+    "stop": {
+      "changedPixels": 132591,
+      "maxChannel": 202,
+      "total": 144000
+    }
+  },
+  "differentLengths": true
+}
