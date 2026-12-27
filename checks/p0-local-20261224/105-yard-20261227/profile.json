@@ -1,0 +1,573 @@
+{
+  "raw": "3318aa26bff497b6dccf9fdc566164b5c6de136d450fbc20922630542fa6411a",
+  "web": "d99066b84de954093bee7c1ace562d49af9bba666d9b13950a991643c9056092",
+  "browser": "158.0.8127.0",
+  "quality": 2,
+  "fixed": 216,
+  "solves": 216,
+  "oldHash": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+  "old": 8,
+  "entryStep": 108,
+  "inputs": "2d31bd52d3643e91db3ff43b70994479135375a64e49d50c6d6e645a98f7ddad",
+  "trajectory": "35b7d68a9fb6612d7a62ad0ee40c8a3247ef14ce255c8880a10a8268fed8afbb",
+  "interlockTrace": "e42b666f483100c76fd901f150a413981a5857bbf4d0596905b65e4f93b0a6a7",
+  "matrices": "27e3a9fac9db9fa05de9be3aececbdef00ae25cb5b6f8709783c8d443ce0d56a",
+  "images": {
+    "idle": "47cfcee3c115501c042f8d6419130b3ab069714872ff532248c186e67800eb84",
+    "walk": "0364c7f19da39d9aad8ffc057f8cc6caedfb51428d15cef464e8f04e2b95a453",
+    "turn": "43206af60b752d451eca02ecddfd2bc94e69a7ff5aa4f0a59a4bbb2bd883de00",
+    "stop": "e36619ef5207a90c72335e2e2a56d454ed9246edf1317ddc899d468f3ab5b009"
+  },
+  "routeQueries": 65664,
+  "distribution": {
+    "304": 216
+  },
+  "pipelineReads": 81615,
+  "active": [
+    106
+  ],
+  "cells": 7784,
+  "render": {
+    "draw": {
+      "total": 157586,
+      "p50": 4577.5,
+      "p95": 4888,
+      "peak": 4888
+    },
+    "tri": {
+      "total": 198084106,
+      "p50": 6069602.0,
+      "p95": 6124618,
+      "peak": 6142377
+    },
+    "render": {
+      "total": 10013.5,
+      "p50": 75.6,
+      "p95": 3262.3,
+      "peak": 4247.9
+    },
+    "sim": {
+      "total": 5550.9,
+      "p50": 149.8,
+      "p95": 282.2,
+      "peak": 300.6
+    },
+    "raf": {
+      "total": 169226.6,
+      "p50": 250.0,
+      "p95": 45431.5,
+      "peak": 70063.8
+    }
+  },
+  "ms": {
+    "all": {
+      "step": {
+        "total": 5544.3,
+        "p50": 22.95,
+        "p95": 52.3,
+        "peak": 102.4
+      },
+      "interlock": {
+        "total": 1025.3,
+        "p50": 4.4,
+        "p95": 6.5,
+        "peak": 48.3
+      },
+      "pointsBodies": {
+        "total": 456.8,
+        "p50": 2.1,
+        "p95": 3.1,
+        "peak": 8.5
+      },
+      "obstacle": {
+        "total": 545.1,
+        "p50": 2.2,
+        "p95": 3.8,
+        "peak": 37.8
+      },
+      "safety": {
+        "total": 1298.2,
+        "p50": 3.3,
+        "p95": 17.7,
+        "peak": 26.2
+      },
+      "native": {
+        "total": 2544.4,
+        "p50": 11.0,
+        "p95": 18.8,
+        "peak": 90.2
+      },
+      "yardMechanism": {
+        "total": 268.4,
+        "p50": 1.1,
+        "p95": 2,
+        "peak": 11
+      },
+      "yardUI": {
+        "total": 19.3,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 1.7
+      },
+      "yardReadback": {
+        "total": 233.3,
+        "p50": 0.1,
+        "p95": 10.4,
+        "peak": 35.3
+      }
+    },
+    "idle": {
+      "step": {
+        "total": 1271.8,
+        "p50": 24.1,
+        "p95": 43.7,
+        "peak": 53.6
+      },
+      "interlock": {
+        "total": 220.8,
+        "p50": 4.65,
+        "p95": 6.2,
+        "peak": 7.4
+      },
+      "pointsBodies": {
+        "total": 98.7,
+        "p50": 2.2,
+        "p95": 2.7,
+        "peak": 2.9
+      },
+      "obstacle": {
+        "total": 117.8,
+        "p50": 2.4,
+        "p95": 3.5,
+        "peak": 4.8
+      },
+      "safety": {
+        "total": 351.7,
+        "p50": 3.45,
+        "p95": 21.3,
+        "peak": 26.2
+      },
+      "native": {
+        "total": 605.8,
+        "p50": 12.2,
+        "p95": 19,
+        "peak": 25.6
+      },
+      "yardMechanism": {
+        "total": 54.6,
+        "p50": 1.1,
+        "p95": 1.8,
+        "peak": 2.4
+      },
+      "yardUI": {
+        "total": 4.5,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 0.2
+      },
+      "yardReadback": {
+        "total": 3.4,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 0.2
+      }
+    },
+    "walk": {
+      "step": {
+        "total": 2097.0,
+        "p50": 23.75,
+        "p95": 60.6,
+        "peak": 102.4
+      },
+      "interlock": {
+        "total": 373.1,
+        "p50": 4.4,
+        "p95": 9.3,
+        "peak": 48.3
+      },
+      "pointsBodies": {
+        "total": 153.8,
+        "p50": 2.1,
+        "p95": 3.3,
+        "peak": 5.9
+      },
+      "obstacle": {
+        "total": 208.6,
+        "p50": 2.2,
+        "p95": 4.5,
+        "peak": 37.8
+      },
+      "safety": {
+        "total": 482.9,
+        "p50": 3.35,
+        "p95": 17.3,
+        "peak": 25.8
+      },
+      "native": {
+        "total": 902.7,
+        "p50": 10.65,
+        "p95": 19.8,
+        "peak": 90.2
+      },
+      "yardMechanism": {
+        "total": 90.3,
+        "p50": 1.1,
+        "p95": 2,
+        "peak": 7.9
+      },
+      "yardUI": {
+        "total": 8.4,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 1.7
+      },
+      "yardReadback": {
+        "total": 187.5,
+        "p50": 0.1,
+        "p95": 13,
+        "peak": 20.7
+      }
+    },
+    "turn": {
+      "step": {
+        "total": 1066.3,
+        "p50": 20.5,
+        "p95": 35.3,
+        "peak": 77.1
+      },
+      "interlock": {
+        "total": 210.9,
+        "p50": 4.15,
+        "p95": 6.0,
+        "peak": 19.5
+      },
+      "pointsBodies": {
+        "total": 96.8,
+        "p50": 1.85,
+        "p95": 3.3,
+        "peak": 8.5
+      },
+      "obstacle": {
+        "total": 110.2,
+        "p50": 2.1,
+        "p95": 3.2,
+        "peak": 10.8
+      },
+      "safety": {
+        "total": 240.8,
+        "p50": 3.0,
+        "p95": 14.3,
+        "peak": 21.4
+      },
+      "native": {
+        "total": 485.5,
+        "p50": 9.3,
+        "p95": 13.3,
+        "peak": 24.6
+      },
+      "yardMechanism": {
+        "total": 59.4,
+        "p50": 1.1,
+        "p95": 1.8,
+        "peak": 9.1
+      },
+      "yardUI": {
+        "total": 3.1,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 0.2
+      },
+      "yardReadback": {
+        "total": 38.5,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 35.3
+      }
+    },
+    "stop": {
+      "step": {
+        "total": 1109.2,
+        "p50": 22.65,
+        "p95": 33.3,
+        "peak": 34.2
+      },
+      "interlock": {
+        "total": 220.5,
+        "p50": 4.35,
+        "p95": 6.3,
+        "peak": 11.1
+      },
+      "pointsBodies": {
+        "total": 107.5,
+        "p50": 2.05,
+        "p95": 3.1,
+        "peak": 8.2
+      },
+      "obstacle": {
+        "total": 108.5,
+        "p50": 2.2,
+        "p95": 3.5,
+        "peak": 3.8
+      },
+      "safety": {
+        "total": 222.8,
+        "p50": 3.2,
+        "p95": 13.2,
+        "peak": 14.4
+      },
+      "native": {
+        "total": 550.4,
+        "p50": 11.45,
+        "p95": 17.1,
+        "peak": 20.5
+      },
+      "yardMechanism": {
+        "total": 64.1,
+        "p50": 1.1,
+        "p95": 2.2,
+        "peak": 11
+      },
+      "yardUI": {
+        "total": 3.3,
+        "p50": 0.1,
+        "p95": 0.1,
+        "peak": 0.3
+      },
+      "yardReadback": {
+        "total": 3.9,
+        "p50": 0.1,
+        "p95": 0.2,
+        "peak": 0.2
+      }
+    }
+  },
+  "survey": {
+    "n": 304,
+    "parts": 31,
+    "before": 106,
+    "runs": [
+      {
+        "zone": "shaft",
+        "len": 53,
+        "h": [
+          8.9691577985524,
+          0.834196971226455,
+          2.7612472103533308
+        ],
+        "n": 203,
+        "foreign": 3,
+        "types": {
+          "6": 3
+        },
+        "groups": {
+          "steel": 197,
+          "receiver-closed": 3
+        },
+        "hit": 6,
+        "active": 106
+      },
+      {
+        "zone": "west",
+        "len": 15,
+        "h": [
+          2.600159474954465,
+          0.8207473832251722,
+          1.1500000000000614
+        ],
+        "n": 95,
+        "foreign": 2,
+        "types": {
+          "6": 2
+        },
+        "groups": {
+          "steel": 93
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "platform",
+        "len": 48,
+        "h": [
+          8.120000000000045,
+          0.820000000000001,
+          1.1500000000000756
+        ],
+        "n": 8,
+        "foreign": 0,
+        "types": {},
+        "groups": {
+          "pier": 7,
+          "deck": 1
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "east",
+        "len": 15,
+        "h": [
+          2.6247997355177106,
+          0.8615594129331601,
+          1.1500000000000756
+        ],
+        "n": 491,
+        "foreign": 0,
+        "types": {},
+        "groups": {
+          "steel": 457,
+          "stringer": 12,
+          "point-pin": 1,
+          "tie": 15,
+          "bed": 6
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "surface",
+        "len": 38,
+        "h": [
+          6.4077813609728755,
+          0.8387170602341427,
+          1.1500000000000614
+        ],
+        "n": 82,
+        "foreign": 0,
+        "types": {},
+        "groups": {
+          "steel": 57,
+          "stringer": 3,
+          "tie": 9,
+          "vehicle": 2,
+          "bumper": 3,
+          "bed": 7,
+          "support": 1
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "east",
+        "len": 15,
+        "h": [
+          2.8784085985388246,
+          0.820000000000001,
+          1.328122698430504
+        ],
+        "n": 0,
+        "foreign": 0,
+        "types": {},
+        "groups": {},
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "mine-store",
+        "len": 24,
+        "h": [
+          4.119989379282173,
+          0.820000000000001,
+          1.150000000000033
+        ],
+        "n": 4,
+        "foreign": 0,
+        "types": {},
+        "groups": {
+          "vehicle": 1,
+          "bumper": 3
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "west",
+        "len": 15,
+        "h": [
+          2.7924678842790898,
+          0.820000000000001,
+          1.269970556966334
+        ],
+        "n": 2,
+        "foreign": 2,
+        "types": {
+          "6": 2
+        },
+        "groups": {},
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "passenger-store",
+        "len": 49,
+        "h": [
+          8.451529383140679,
+          0.820000000000001,
+          1.2163102000498174
+        ],
+        "n": 6,
+        "foreign": 3,
+        "types": {
+          "6": 3
+        },
+        "groups": {
+          "bumper": 3
+        },
+        "hit": null,
+        "active": 106
+      },
+      {
+        "zone": "shaft",
+        "len": 32,
+        "h": [
+          5.698481630638866,
+          0.935672613117627,
+          1.6391116936127463
+        ],
+        "n": 46,
+        "foreign": 4,
+        "types": {
+          "6": 4
+        },
+        "groups": {
+          "steel": 24,
+          "tie": 15,
+          "bumper": 3
+        },
+        "hit": 6,
+        "active": 106
+      }
+    ],
+    "whole": {
+      "zone": "shaft",
+      "len": 304,
+      "h": [
+        31.147632947665485,
+        1.3216229164178592,
+        10.450342090368009
+      ],
+      "n": 2611,
+      "foreign": 6,
+      "types": {
+        "6": 6
+      },
+      "groups": {
+        "walk": 6,
+        "pier": 8,
+        "steel": 1720,
+        "stringer": 78,
+        "tie": 609,
+        "vehicle": 3,
+        "bumper": 9,
+        "support": 20,
+        "bed": 147,
+        "receiver-closed": 3,
+        "point-pin": 1,
+        "deck": 1
+      },
+      "hit": 6,
+      "active": 106
+    },
+    "after": 106
+  }
+}
