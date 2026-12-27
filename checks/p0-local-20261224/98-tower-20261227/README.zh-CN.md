@@ -53,3 +53,34 @@
 [逐通道数据](raster.json) 和 [复核程序](raster-check.py) 覆盖 29 个有固定箱提交的通道。共 18,595,840 个像素位置，其中 24 张有覆盖、累计 282,788 个实际覆盖像素。两侧逐像素差 0。井口俯视和井内各覆盖 135,176 和 127,508 个像素。故意替换颜色能检出差异。独立测试实绘由 6,301 次降至 3,004 次，三角面保持 75,612。不能以独立测试的数字代替完整游戏的收益或画面。
 
 若双轮守卫未能启动浏览器，[短驱动](quick.mjs) 只在验证此前确实没有开启 B 和 A2 后运行。使用同样的前三通道与画面摘要，先重现最初的 11 个视角，再核对临界点和 Q1 井筒。不保存像素，摘要不同只能标为未知差量。保持总进入次数至多三次。
+
+## 复算与撤回
+
+[前五阶段 Git 回读](readbacks.json) 覆盖 54 个文件次，含后续更新的同路径。对实际测试输入有授权的环境可用下列命令。SRC69 指向已有 base 和 original/runner 的受控目录。ARCH96 指向归档 96 的检查目录。输出目录必须是未创建的隔离路径，依赖使用已有固定版本。脚本不需要网络。不得把构建输入、生成的 runner、资料目录或游戏资产放入检查仓库。
+
+```sh
+python3 -B build.py "$SRC69" "$OUT/inputs" inputs
+python3 -B build.py "$SRC69" "$OUT/on" on
+python3 -B build.py "$SRC69" "$OUT/off" off
+python3 -B build.py "$SRC69" "$OUT/reverse" reverse
+node fixture.mjs "$OUT/reverse/coach" "$OUT/on/coach" "$OUT/assembly.json"
+python3 -B survey.py "$ARCH96"
+python3 -B original.py "$ARCH96"
+node replay.mjs "$OUT/on/coach" "$ARCH96" "$OUT/replayed.json"
+OPENBLAS_NUM_THREADS=1 python3 -B vertex.py "$OUT/on/coach" "$ARCH96" "$OUT/vertices.json" "$OUT/raster.json"
+```
+
+复测整场时先确认没有其它浏览器，按本次固定版本 Chromium 路径和 UTC 截止秒数运行守卫。完整三轮预案为 compare.mjs 的默认模式，时限不足时会缩短视角表。本次首轮中断后使用的恢复模式为 after-original-stop。analyze.py、negative.py 对应完整 B、A2 成对日志，只有这两份完整日志存在时才适用。中止前缀和短轮使用 original.py 及 quick-check.py，各自都不补齐遗失帧。
+
+```sh
+WS_STOP_AT="$STOP_EPOCH" python3 -B guard.py "$OUT" comparison "$CHROMIUM_BIN" "$PWD/compare.mjs" "$SRC69/original/runner" "$OUT/on/runner" "$OUT/comparison"
+```
+
+无需游戏的数字复核只需 Python 3.10 以上和标准库。不要用 -O 禁用断言。复核通过表示收据自洽，不能恢复已丢失的像素。用自带的 SHA256SUMS 验证归档文件完整性。
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -B audit.py
+```
+
+原 69 没有安装此实验。复测后直接回到原启动器即可。若已应用隔离补丁，可不设 VITE_WS_PRIVATE_P0_TOWER98 重新构建，或用 git apply --unidiff-zero -R 移除 tower98.patch 后重新构建。对原版本的两个回退方式均已实建验证。保留正式图、B25、G、双挡架、NO-GO 新轨 0 米、main、develop、PR 1–6、实际 70% 和额外 61 的冻结状态。未碰 Windows、硬件 GPU、安卓真机或 APK。没有真实玩家从草原进入井筒、载人升降或全图通行证明。
