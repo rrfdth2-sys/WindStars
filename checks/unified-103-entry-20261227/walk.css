@@ -1,0 +1,9 @@
+/* Restore the hidden copy action and fit its label when no rail panel is showing. */
+body:not(.lens):not(:has(> :is(#m02-rail-controls, #m02-unified-yard-controls):not([hidden]))) > #ws-full-perf > button[hidden] {
+  display: none;
+}
+body:not(.lens):not(:has(> :is(#m02-rail-controls, #m02-unified-yard-controls):not([hidden]))) > #ws-full-perf > button:not([hidden]) {
+  display: inline-flex;
+  width: auto;
+  white-space: nowrap;
+}
