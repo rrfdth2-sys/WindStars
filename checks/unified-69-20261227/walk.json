@@ -1,0 +1,197 @@
+{
+  "status": "PASS",
+  "source": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+  "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+  "scope": "Fresh native game input, memory storage, CPU observation, no GPU",
+  "sameTraceAsM0407": true,
+  "trace": "64fe12529322122eb5f591861f20b5a1aa4772161abc6da4f52efd893f70d6a7",
+  "rows": 79,
+  "waypoints": 73,
+  "observations": [
+    {
+      "stamp": "风梳双岩",
+      "tick": 473,
+      "m": 27.53,
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "tile": "m04-a/L0/windcomb",
+      "seed": 296364,
+      "footErrorM": 0.41640265724761644,
+      "cpuGroups": 6,
+      "before": 0,
+      "afterSplitHold": 0,
+      "after": 1
+    },
+    {
+      "stamp": "霞荫花湾",
+      "tick": 908,
+      "m": 54.74,
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "tile": "m04-a/L0/petalshade",
+      "seed": 1327234,
+      "footErrorM": 0.3650268157469339,
+      "cpuGroups": 6,
+      "before": 1,
+      "afterSplitHold": 1,
+      "after": 2
+    },
+    {
+      "stamp": "折光大矿厅",
+      "tick": 5869,
+      "m": 419.66,
+      "region": "windstars.base.network.prism-atrium",
+      "layer": "L-1",
+      "tile": "m04b/mica-brow",
+      "seed": 48151,
+      "footErrorM": 0.41067882682659024,
+      "cpuGroups": 3,
+      "before": 2,
+      "afterSplitHold": 2,
+      "after": 3
+    }
+  ],
+  "spawn": {
+    "tick": 20,
+    "m": 0.1,
+    "layer": "L0",
+    "region": "windstars.base.site.meadow",
+    "visited": [],
+    "active": 106,
+    "colliders": 21798,
+    "bodies": 1414
+  },
+  "returns": [
+    {
+      "tick": 2178,
+      "m": 141.76,
+      "layer": "L0",
+      "region": "windstars.base.site.meadow",
+      "visited": [
+        "风梳双岩",
+        "霞荫花湾"
+      ],
+      "active": 106,
+      "colliders": 21792,
+      "bodies": 1414
+    },
+    {
+      "tick": 9689,
+      "m": 698.37,
+      "layer": "L0",
+      "region": "windstars.base.site.meadow",
+      "visited": [
+        "风梳双岩",
+        "霞荫花湾",
+        "折光大矿厅"
+      ],
+      "active": 106,
+      "colliders": 21792,
+      "bodies": 1414
+    }
+  ],
+  "reload": {
+    "tick": 20,
+    "m": 0.09,
+    "layer": "L0",
+    "region": "windstars.base.site.meadow",
+    "visited": [],
+    "active": 106,
+    "colliders": 21792,
+    "bodies": 1414,
+    "errorM": 0.00035731593335136834,
+    "badges": [
+      "01",
+      "03"
+    ]
+  },
+  "movement": {
+    "checked": 1611,
+    "refused": 0,
+    "air": 0,
+    "longestAir": 0,
+    "wall": 0,
+    "climb": 0,
+    "groundGapM": 0.10135192155838091,
+    "movingCapsuleOff": 0,
+    "wet": 0,
+    "maxStepM": 0.09208319935214221,
+    "initialSettlingAirTicks": 3
+  },
+  "p0": {
+    "before": [
+      21792,
+      1414
+    ],
+    "after": [
+      21792,
+      1414
+    ],
+    "ownerCount": 3,
+    "authority": "native-services-only",
+    "bones": 65,
+    "clips": 28,
+    "total": 7784,
+    "low": 106,
+    "high": 1181,
+    "minWorld": 21778,
+    "maxWorld": 21831,
+    "checked": 9689,
+    "solves": 9689,
+    "baseSteps": 0,
+    "buffers": 2,
+    "vehicles": 5,
+    "lifts": 2,
+    "final": {
+      "total": 7784,
+      "cells": 527,
+      "active": 106,
+      "pinned": 2,
+      "live": 14,
+      "steps": 9689,
+      "queries": 3593351,
+      "controllers": 9689,
+      "changes": 28,
+      "updates": 0,
+      "fallback": "",
+      "last": "far-exit",
+      "scans": 2250062,
+      "nearby": 8,
+      "predicted": 0,
+      "fullIndexes": 2653,
+      "dockMode": true,
+      "reusedWakeIndexes": 1,
+      "retirement": true,
+      "retiredCells": 14,
+      "retiredHandles": 1075,
+      "retireBatches": 1,
+      "wokenHandles": 1075,
+      "buffers": [
+        true,
+        true
+      ]
+    },
+    "guard": {
+      "owned": 7784,
+      "bodies": 1414,
+      "dynamics": 18,
+      "kinematic": 1395,
+      "groups": 37,
+      "vehicles": 5,
+      "lifts": 2,
+      "plans": 1102,
+      "checks": 9690,
+      "covered": 8588,
+      "selected": 47,
+      "fallbacks": 0,
+      "reason": "",
+      "halos": [
+        false,
+        false
+      ],
+      "epoch": 1
+    }
+  },
+  "localKeys": 2,
+  "sessionKeys": 0
+}

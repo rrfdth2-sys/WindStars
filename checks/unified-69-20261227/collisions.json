@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "Full native map at blank spawn, before guard activation, geometry and collision settings. No protected reads after activation except normal guard observer.",
+  "baseSource": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+  "candidateSource": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+  "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+  "shapes": {
+    "0": 6,
+    "1": 14519,
+    "2": 1,
+    "6": 7002,
+    "7": 9,
+    "10": 255
+  },
+  "colliders": 21792,
+  "unchanged": 21791,
+  "changed": 1,
+  "unchangedHash": "54e68899e155da7726888cb222ebfde10b3836e80ac420afede5e220db9f0bb6",
+  "before": "a73c416c3d564734ed3d01423dd6fb360f3852713fbc419d9a26ba891b8a8172",
+  "after": "7a8021080306cc3790c2a8b428f26a1011891ef7ce5fd02adaf52c0749a49885",
+  "beforeBoard": {
+    "index": 18490,
+    "id": "m02.ridge-tide.exchange.exit.6",
+    "invariant": "7f60e16a3dec9f51b7771b17edb4a6e08e8c402da48935ce59d94c0225ab46a2",
+    "drop": 0,
+    "run": 0.365,
+    "width": 1.45,
+    "meshErrorM": 4.90910758824428e-8,
+    "rotationDot": 0.9999999755536944
+  },
+  "afterBoard": {
+    "index": 18490,
+    "id": "m02.ridge-tide.exchange.exit.6",
+    "invariant": "7f60e16a3dec9f51b7771b17edb4a6e08e8c402da48935ce59d94c0225ab46a2",
+    "drop": 0.125,
+    "run": 0.365,
+    "width": 1.45,
+    "meshErrorM": 4.9684268935690274e-8,
+    "rotationDot": 0.9999999766162326
+  },
+  "bodies": 1414,
+  "bodyHash": "9a652ee610cd3ca6452ea31bc5ab871ed2858bc24d3635a71238cc8a2da61b2b",
+  "guard": {
+    "owned": 7784,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "vehicles": 5,
+    "lifts": 2,
+    "steps": 0
+  }
+}
