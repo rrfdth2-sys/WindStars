@@ -73,7 +73,17 @@ def reverse():
     contents=normalize(inventory(cand/'runner/web'))
     tour=stable['tour']
     data=contents['assets/index.js'][tour['offset']:tour['endExclusive']]
-    assert sha(data)==tour['sha256'] and all(k.encode() in data for k in tour['labels'])
+    # 59 changed identifier minification in this slice. Check the actual upstream
+    # 108 bytes separately, plus the entire normalized entry on 60, 61 and join.
+    reference=normalize(inventory(orig/'runner/web'))['assets/index.js'][tour['offset']:tour['endExclusive']]
+    assert sha(reference)==tour['sha256'] and all(k.encode() in reference for k in tour['labels'])
+    assert sha(data)=='2498a7d7d7a3e385bff1d8d3915d3751a7f19a54337eed26970213da147d3ff4'
+    for g in [prior.base,base,P/'reverse']:
+        assert contents['assets/index.js']==normalize(inventory(g/'runner/web'))['assets/index.js']
+    assert all(k.encode() in data for k in tour['labels'])
+    guides={k:v for k,v in names.items() if 'tour' in k}
+    assert len(guides)==3 and all(sha(src[k])==v for k,v in guides.items())
+    assert len(reference)==len(data) and all(x==y or (chr(x).isascii() and chr(y).isascii()) for x,y in zip(reference,data))
     assert sha(contents['liora.glb'])==MODEL
     assert (Y/'walk.css').read_bytes() in contents['index.html']
     assert sha(src['src/cartography/m02-dry-step.ts'])==stable['previous57']['dryStep']
@@ -84,7 +94,7 @@ def reverse():
     assert added.count(b'ground.plan(')==1 and b'e.isTrusted' in added and b'v.prev===v.s' in added
     rr=dict(verified=saved,restoredSource=854,restoredWeb=101,restoredRuntime=120,unchangedDryStep=stable['previous57']['dryStep'],
             wrongDirectionRejected=rb['wrongDirectionsRefused'],negative=negative,style53=sha(src['src/style.css']),style105=result['uiCSS'],
-            preservedModel=MODEL,tour=tour['sha256'],flags=38,effective=55,hooks=result['observed']['hooks'],addedTrackM=0)
+            preservedModel=MODEL,tour108=tour['sha256'],tour=sha(data),entry60onward=sha(contents['assets/index.js']),tourSources=guides,flags=38,effective=55,hooks=result['observed']['hooks'],addedTrackM=0)
     save(receipt/'reversal.json',rr)
     print('restored',saved['back'],negative)
 def silver():
@@ -97,4 +107,3 @@ def silver():
     print(q)
 if __name__=='__main__':
     for mode in sys.argv[1:]:{'station':station,'web':web,'reverse':reverse,'silver':silver}[mode]()
-

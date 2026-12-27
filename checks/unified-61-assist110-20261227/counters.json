@@ -1,0 +1,972 @@
+{
+  "drivers": {
+    "counter.mjs": "bdd3f635768d568c78b088df75e7e39bc3ba547072c429f27b9986c46bf986e1",
+    "timed.mjs": "e2abf8ffd66134c436884856e3707709744b6e83b9ae2248917ba66928c7855e",
+    "phase-host.mjs": "0ce6279d1214f69a22795f43e4a7144c73318301e13c93a3fd7cc02cea2a7ab8",
+    "cold.mjs": "efae0e533e081a53ce9f9d9a61ef033b068a333999e10c78330a851ab67f2b31"
+  },
+  "sources": {
+    "108": "7e69463e4a0c7ab71e27ba3a51b743bebb2dbf6c3589ef5ef1ba20689d10aa3c",
+    "61": "1039fa1e1825adff7ad44ea817e3c03f993ff712fce70c8131929a51191792cc",
+    "join": "dae404fb46332d5bc6025a53b8fa8ed04de2668ab01f07e32246f91724aa2e0f"
+  },
+  "counts": {
+    "108": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "01cc2ede526d0cfb0ee12d358434410051f4a3c9682bbe7eb73de2b15cbc1140",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "path": "ccc1fbc258ab170f9b4c09a9b08103deef662ca45cde3bd4ce165df454199008",
+      "byStep": {
+        "indexes": "114f1a7c39cb67756ab816eaf71512a506d4832fc8a84c7f64aa5d5bb0c7bdf0",
+        "offers": "d0bd0f8eec53bfe4d001cccc77d14e8eeeffacbc300ceeae099efe7f350653f7",
+        "active": "6a01d43800040da1cc2d836b1889854c46bc5c9227533d73810fb33c0e1575d5"
+      },
+      "spans": [
+        {
+          "name": "center",
+          "from": 6,
+          "to": 246,
+          "steps": 240,
+          "offers": 0,
+          "indexes": 4,
+          "explicit": 0,
+          "stepsBuilt": 4,
+          "demand": 0,
+          "why": {
+            "periodic": 4
+          },
+          "all": {
+            "intersectionWithShape": 75840,
+            "castRay": 24000,
+            "castRayAndGetNormal": 1680,
+            "castShape": 1200,
+            "updateUI": 240
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 10080,
+            "castRayAndGetNormal": 480,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkOut",
+          "from": 246,
+          "to": 347,
+          "steps": 101,
+          "offers": 0,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 31916,
+            "castRay": 10100,
+            "castRayAndGetNormal": 707,
+            "castShape": 505,
+            "updateUI": 101
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4242,
+            "castRayAndGetNormal": 202,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "outside",
+          "from": 347,
+          "to": 467,
+          "steps": 120,
+          "offers": 0,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkBack",
+          "from": 467,
+          "to": 569,
+          "steps": 102,
+          "offers": 0,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 32232,
+            "castRay": 10200,
+            "castRayAndGetNormal": 714,
+            "castShape": 510,
+            "updateUI": 102
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4284,
+            "castRayAndGetNormal": 204,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "return",
+          "from": 569,
+          "to": 689,
+          "steps": 120,
+          "offers": 0,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        }
+      ]
+    },
+    "61": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "333dc2600f13ae1cfeac2f935b9fe548be42ff19c6d0cf80acf1e42d1e82c9a5",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "path": "ccc1fbc258ab170f9b4c09a9b08103deef662ca45cde3bd4ce165df454199008",
+      "byStep": {
+        "indexes": "114f1a7c39cb67756ab816eaf71512a506d4832fc8a84c7f64aa5d5bb0c7bdf0",
+        "offers": "ee8ca478e00e73c3478adb8f1ae9b5e386356444709f62fe0156fa48d28fdc99",
+        "active": "6a01d43800040da1cc2d836b1889854c46bc5c9227533d73810fb33c0e1575d5"
+      },
+      "spans": [
+        {
+          "name": "center",
+          "from": 6,
+          "to": 246,
+          "steps": 240,
+          "offers": 240,
+          "indexes": 4,
+          "explicit": 0,
+          "stepsBuilt": 4,
+          "demand": 0,
+          "why": {
+            "periodic": 4
+          },
+          "all": {
+            "intersectionWithShape": 75840,
+            "castRay": 24000,
+            "castRayAndGetNormal": 1680,
+            "castShape": 1200,
+            "updateUI": 240
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 10080,
+            "castRayAndGetNormal": 480,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkOut",
+          "from": 246,
+          "to": 347,
+          "steps": 101,
+          "offers": 45,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 31916,
+            "castRay": 10100,
+            "castRayAndGetNormal": 707,
+            "castShape": 505,
+            "updateUI": 101
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4242,
+            "castRayAndGetNormal": 202,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "outside",
+          "from": 347,
+          "to": 467,
+          "steps": 120,
+          "offers": 0,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkBack",
+          "from": 467,
+          "to": 569,
+          "steps": 102,
+          "offers": 59,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 32232,
+            "castRay": 10200,
+            "castRayAndGetNormal": 714,
+            "castShape": 510,
+            "updateUI": 102
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4284,
+            "castRayAndGetNormal": 204,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "return",
+          "from": 569,
+          "to": 689,
+          "steps": 120,
+          "offers": 120,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        }
+      ]
+    },
+    "join": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "05f7d3b2195eb8c13e30a5136843a0dafbc3393920be3dc1d9ba082e5fff2467",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "path": "ccc1fbc258ab170f9b4c09a9b08103deef662ca45cde3bd4ce165df454199008",
+      "byStep": {
+        "indexes": "114f1a7c39cb67756ab816eaf71512a506d4832fc8a84c7f64aa5d5bb0c7bdf0",
+        "offers": "ee8ca478e00e73c3478adb8f1ae9b5e386356444709f62fe0156fa48d28fdc99",
+        "active": "6a01d43800040da1cc2d836b1889854c46bc5c9227533d73810fb33c0e1575d5"
+      },
+      "spans": [
+        {
+          "name": "center",
+          "from": 6,
+          "to": 246,
+          "steps": 240,
+          "offers": 240,
+          "indexes": 4,
+          "explicit": 0,
+          "stepsBuilt": 4,
+          "demand": 0,
+          "why": {
+            "periodic": 4
+          },
+          "all": {
+            "intersectionWithShape": 75840,
+            "castRay": 24000,
+            "castRayAndGetNormal": 1680,
+            "castShape": 1200,
+            "updateUI": 240
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 10080,
+            "castRayAndGetNormal": 480,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkOut",
+          "from": 246,
+          "to": 347,
+          "steps": 101,
+          "offers": 45,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 31916,
+            "castRay": 10100,
+            "castRayAndGetNormal": 707,
+            "castShape": 505,
+            "updateUI": 101
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4242,
+            "castRayAndGetNormal": 202,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "outside",
+          "from": 347,
+          "to": 467,
+          "steps": 120,
+          "offers": 0,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "walkBack",
+          "from": 467,
+          "to": 569,
+          "steps": 102,
+          "offers": 59,
+          "indexes": 7,
+          "explicit": 7,
+          "stepsBuilt": 0,
+          "demand": 6,
+          "why": {
+            "castRayAndGetNormal": 6
+          },
+          "all": {
+            "intersectionWithShape": 32232,
+            "castRay": 10200,
+            "castRayAndGetNormal": 714,
+            "castShape": 510,
+            "updateUI": 102
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 4284,
+            "castRayAndGetNormal": 204,
+            "castShape": 0
+          }
+        },
+        {
+          "name": "return",
+          "from": 569,
+          "to": 689,
+          "steps": 120,
+          "offers": 120,
+          "indexes": 2,
+          "explicit": 0,
+          "stepsBuilt": 2,
+          "demand": 0,
+          "why": {
+            "periodic": 2
+          },
+          "all": {
+            "intersectionWithShape": 37920,
+            "castRay": 12000,
+            "castRayAndGetNormal": 840,
+            "castShape": 600,
+            "updateUI": 120
+          },
+          "ui": {
+            "canStand": 0,
+            "intersectionsWithShape": 0,
+            "intersectionWithShape": 0,
+            "castRay": 5040,
+            "castRayAndGetNormal": 240,
+            "castShape": 0
+          }
+        }
+      ]
+    }
+  },
+  "serial": [
+    "108-a",
+    "61-a",
+    "join-a",
+    "join-b",
+    "61-b",
+    "108-b"
+  ],
+  "timing": {
+    "108-a": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "d846e543e8a2e1c490b383ba38f7b2fa8fff5c1dc37b10024286bc900d820666",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "8a517bd78b1048ad9249e77865c3c90f5470a116077a7c15759e10391a1f505b",
+      "table": "afe368a6ba70069a839ef2ff0ed45f8528bede97d84a01412137f338e47ce262",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 5470.399634,
+          "waitMs": 30.761246,
+          "slices": 198,
+          "ticks": 552,
+          "idle": 1,
+          "steal": 54,
+          "threadMs": 5470.4
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2537.054165,
+          "waitMs": 17.803685,
+          "slices": 105,
+          "ticks": 257,
+          "idle": 0,
+          "steal": 20,
+          "threadMs": 2537.054
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 3041.384222,
+          "waitMs": 16.904046,
+          "slices": 92,
+          "ticks": 306,
+          "idle": 1,
+          "steal": 32,
+          "threadMs": 3041.384
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2509.383905,
+          "waitMs": 4.660748,
+          "slices": 69,
+          "ticks": 251,
+          "idle": 0,
+          "steal": 24,
+          "threadMs": 2509.384
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2910.143232,
+          "waitMs": 10.507244,
+          "slices": 112,
+          "ticks": 293,
+          "idle": 1,
+          "steal": 37,
+          "threadMs": 2906.136
+        }
+      }
+    },
+    "61-a": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "b9987635a4750875f07b8273901a9082b4fb7b75b297ad49d8f3c789092131ca",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "a98aecef4bb7f9bcaca91dd4e89bea48120e1fdebd405c80ca263bbb14d07adc",
+      "table": "3fc55e376a623d70691970a26eca0895f8d4affd5cf750a2b2a0b34b70e02f4b",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 6201.586069,
+          "waitMs": 109.002219,
+          "slices": 191,
+          "ticks": 632,
+          "idle": 1,
+          "steal": 93,
+          "threadMs": 6197.502
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2030.902465,
+          "waitMs": 7.625393,
+          "slices": 41,
+          "ticks": 203,
+          "idle": 0,
+          "steal": 23,
+          "threadMs": 2030.902
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 2728.486328,
+          "waitMs": 29.71873,
+          "slices": 86,
+          "ticks": 277,
+          "idle": 0,
+          "steal": 33,
+          "threadMs": 2728.487
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2101.898144,
+          "waitMs": 12.18777,
+          "slices": 55,
+          "ticks": 211,
+          "idle": 0,
+          "steal": 19,
+          "threadMs": 2101.898
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2743.550897,
+          "waitMs": 7.866981,
+          "slices": 63,
+          "ticks": 276,
+          "idle": 1,
+          "steal": 27,
+          "threadMs": 2743.551
+        }
+      }
+    },
+    "join-a": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "d5097c46c82ae82a24df86ed2e035d38a860967ac976bda7c9b1a43629a22f59",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "e0bcf0bf2448abc358dcf7aa31116c7f0b43a94cf91297d5e139292d290b53f1",
+      "table": "62540272f43be78ca8e1155077c0ced569be5fdd8c4d732eae210d9b3539bbe2",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 5389.401096,
+          "waitMs": 24.494706,
+          "slices": 174,
+          "ticks": 543,
+          "idle": 0,
+          "steal": 51,
+          "threadMs": 5389.402
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2408.965739,
+          "waitMs": 10.416841,
+          "slices": 34,
+          "ticks": 241,
+          "idle": 0,
+          "steal": 23,
+          "threadMs": 2408.966
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 2574.890879,
+          "waitMs": 4.833599,
+          "slices": 27,
+          "ticks": 259,
+          "idle": 0,
+          "steal": 24,
+          "threadMs": 2574.891
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2432.020621,
+          "waitMs": 5.855667,
+          "slices": 40,
+          "ticks": 243,
+          "idle": 0,
+          "steal": 30,
+          "threadMs": 2432.02
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2494.817375,
+          "waitMs": 4.290184,
+          "slices": 41,
+          "ticks": 251,
+          "idle": 0,
+          "steal": 20,
+          "threadMs": 2494.817
+        }
+      }
+    },
+    "join-b": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "bb6150e5000460d44ba02ffe083fdde82b7e49efc80d302380e4f5d8bfc27b93",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "1cb311016783506bc99e9be1fcedd1cbc10b1fbe48097c730f49c42f6bc09574",
+      "table": "c77ee9fc848533d48193f31dc2b9f86f5720cfa1dac0e7c6bda381c6d1c2ba15",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 5658.884475,
+          "waitMs": 51.702664,
+          "slices": 168,
+          "ticks": 571,
+          "idle": 0,
+          "steal": 42,
+          "threadMs": 5654.864
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2228.875719,
+          "waitMs": 18.254813,
+          "slices": 44,
+          "ticks": 224,
+          "idle": 0,
+          "steal": 19,
+          "threadMs": 2228.875
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 2528.029167,
+          "waitMs": 9.696275,
+          "slices": 40,
+          "ticks": 255,
+          "idle": 1,
+          "steal": 23,
+          "threadMs": 2528.028
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2320.906885,
+          "waitMs": 5.509244,
+          "slices": 36,
+          "ticks": 232,
+          "idle": 0,
+          "steal": 16,
+          "threadMs": 2320.908
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2672.79766,
+          "waitMs": 8.888324,
+          "slices": 32,
+          "ticks": 268,
+          "idle": 0,
+          "steal": 28,
+          "threadMs": 2672.797
+        }
+      }
+    },
+    "61-b": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "b0ba30b53b6c6aa6f59998c7a242ba7bffe21fef22bc8a1a3927654b37aa47d0",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "4bb8d2dda07e5a1099097ee5959f9591208e5c1227efeb81b63cfc4327127c14",
+      "table": "e70901e6b59015219bfea085a81d88ce3ef98ecfe32849316b95f7e40250f4ef",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 5157.251576,
+          "waitMs": 16.245911,
+          "slices": 55,
+          "ticks": 517,
+          "idle": 0,
+          "steal": 34,
+          "threadMs": 5153.257
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2071.307429,
+          "waitMs": 5.48818,
+          "slices": 36,
+          "ticks": 209,
+          "idle": 1,
+          "steal": 18,
+          "threadMs": 2071.307
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 2672.573373,
+          "waitMs": 6.43095,
+          "slices": 33,
+          "ticks": 269,
+          "idle": 1,
+          "steal": 20,
+          "threadMs": 2672.574
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2185.549562,
+          "waitMs": 4.467618,
+          "slices": 36,
+          "ticks": 219,
+          "idle": 0,
+          "steal": 20,
+          "threadMs": 2185.549
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2320.698504,
+          "waitMs": 4.986178,
+          "slices": 35,
+          "ticks": 233,
+          "idle": 0,
+          "steal": 24,
+          "threadMs": 2320.699
+        }
+      }
+    },
+    "108-b": {
+      "guard": {
+        "ticks": 689,
+        "solves": 689,
+        "legacy": 6,
+        "windows": {
+          "9": 689
+        },
+        "peakActive": 219,
+        "minActive": 106,
+        "indexes": [
+          4,
+          26
+        ],
+        "rawResult": "b5a7b62e3965ade15c9b7ab8ef4b49baa113bd7fb2518c03c1078a1f775fe487",
+        "rawGuard": "532d3a3ed54a77a0e0ad7311539e3062d59fd6c42d7d82032d22a397458ae710"
+      },
+      "raw": "bb8b7695b8af0687c3346b83fa73418357f86d5e536c68c0002cb6b12594a0fd",
+      "table": "bb9ec08483b2cf9a0379633b9317747b83ce065257da46c6b8b24ccd3c85b959",
+      "scheduling": {
+        "center": {
+          "cpu": 3,
+          "runningMs": 5366.995602,
+          "waitMs": 19.476694,
+          "slices": 135,
+          "ticks": 540,
+          "idle": 1,
+          "steal": 65,
+          "threadMs": 5366.996
+        },
+        "walkOut": {
+          "cpu": 3,
+          "runningMs": 2293.816077,
+          "waitMs": 5.716326,
+          "slices": 48,
+          "ticks": 230,
+          "idle": 0,
+          "steal": 29,
+          "threadMs": 2293.816
+        },
+        "outside": {
+          "cpu": 3,
+          "runningMs": 3113.056439,
+          "waitMs": 17.817684,
+          "slices": 43,
+          "ticks": 314,
+          "idle": 0,
+          "steal": 60,
+          "threadMs": 3113.057
+        },
+        "walkBack": {
+          "cpu": 3,
+          "runningMs": 2687.387203,
+          "waitMs": 33.756888,
+          "slices": 68,
+          "ticks": 272,
+          "idle": 1,
+          "steal": 49,
+          "threadMs": 2687.387
+        },
+        "return": {
+          "cpu": 3,
+          "runningMs": 2603.631616,
+          "waitMs": 6.201797,
+          "slices": 44,
+          "ticks": 263,
+          "idle": 1,
+          "steal": 58,
+          "threadMs": 2603.631
+        }
+      }
+    }
+  },
+  "units": "microsecond integer samples, milliseconds in summary",
+  "performance": "HOLD"
+}
