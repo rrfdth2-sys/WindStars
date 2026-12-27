@@ -3,6 +3,7 @@ from pathlib import Path
 import json,math,gzip,hashlib,sys,copy,collections
 from export67 import enc,sha,read,safe
 from ride67 import rider
+from interlocks67 import interlocks
 assert __debug__
 here=Path(__file__).resolve().parent
 def xyz(o):return [o[k]for k in 'xyz']
@@ -306,7 +307,7 @@ def analyse(rows,m,events):
   if p['n']<N:assert p['resumedSHA']==p['snapshotSHA'] and p['resume']
  assert last['perf']['motion']['starts']==last['perf']['motion']['ends']==3
  assert last['perf']['cabin']['sealed']==last['perf']['cabin']['released']==1
- return dict(rider=rider(rows,m,events,full),handover=handover(rows,m) if N>15837 else None,session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
+ return dict(interlocks=interlocks(rows,m,full),rider=rider(rows,m,events,full),handover=handover(rows,m) if N>15837 else None,session=m['session']['id'],ticks=N,seconds=N/60,kind=m['kind'],fullJourney=full,raw=m['rawSha256'],project=m['projectionsSha256'],
     walk=steps,corner=corner,strictGround=False,walkPlayable=True,coach=coach,clicks=clicks,tide=tide,changes=changes,calls=calls,mounted=mounted,
     maxStep=max(r['delta']for r in rows),maxSeatError=maxSeat,guard83=last['perf']['motion'],guard85=last['perf']['cabin'],
     final=dict(n=N,stage=last['link']['stage'],p=last['p'],body=(last['post']or{}).get('body',last['link']['shellXYZ']),

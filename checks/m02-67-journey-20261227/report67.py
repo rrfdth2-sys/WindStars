@@ -53,6 +53,31 @@ def junction(g):
   lines.append(f"* {word}在第 {s['first']}–{s['last']} 步核对 {s['count']} 点，原轨最近样点索引从 {s['fromIndex']} 到 {s['toIndex']}，距最近样点最大 {s['worstM']*1000:.3f} 毫米。")
  return '引线起点与在役上轨共切，单看水平投影无法证明轨道归属。在沿轨 85–110 米范围把实车中心下移 0.63 米至轨道基准，逐步对照原 63 上轨几何，结合西岔实锁、横挡、原车控制权和无接轨状态核查。最近样点距离包括采样间隙。\n\n'+'\n'.join(lines)
 
+def locking(a):
+ b=a.get('interlocks')
+ if not b:return ''
+ tags={'highDeck':'载人停在高侧井台','highReady':'井台允许操作','deckCustody':'井台接管车辆','stopClamped':'四个止轮器夹紧','gatesClosed':'六根闸杆关闭','pinsRetracted':'两端锁销收回','downStart':'首次向下位移','downEnd':'实际下降结束','lowerPin':'低端锁销就位','lowerGate':'低端闸门开启','lowerPermit':'恢复低端通行','lowerMove':'首次低端反向位移','reverseBrake':'反向制动观测','signalStop':'在信号点停车','mainLocked':'主线实锁','lowTarget':'潮汐廊目标生效','lowPark':'潮汐廊停车','exit':'开始下车','walkAgain':'恢复步行胶囊'}
+ order=' → '.join(f'{v}（{b["milestones"][k]}）'for k,v in tags.items()if k in b['milestones'])
+ gates={'ridgeJoin':'松岭连接处','highPort':'井台高侧接口','lowPort':'井台低侧接口'}
+ rows=[]
+ for name,q in b['ports'].items():
+  side,gate=name.split('-');mode='空车' if side=='empty' else '载人'
+  rows.append(f"| {q['n']} | {mode} · {gates[gate]} | {q['limit']:.6f} | {q['previous']:.6f} → {q['s']:.6f} | {q['speed']:.6f} | {triplet(q['body'])} |")
+ listRows='\n'.join(rows)
+ end='本次尚未触发下降操作。' if not order else order+'。'
+ result='';r=b['reverseBrake']
+ if r:result=f"反向制动观测 {r['observations']} 次，s = {r['s']:.2f} 米，车速为 {r['v']:.2f} 米/秒。"
+ return f"""## 轨道接口与物理闭锁
+
+过界步按前后两次真实沿轨坐标夹住接口的位置判定。每次通过均复核通行许可、实锁方向、原车实体和井轨交接权。速度带方向。下表中的两个井口分别位于井台停车位置两侧。
+
+| 步 | 状态与接口 | 接口 s（米） | 前一步 → 本步 s（米） | 速度（米/秒） | 车体 XYZ（米） |
+| ---: | --- | ---: | --- | ---: | --- |
+{listRows}
+
+**原车载人闭锁顺序**　{end}{result}
+"""
+
 def report(rows,m,e,a,g):
  n=len(rows);assert n==a['ticks']==g['steps']and m['rawSha256']==a['raw']
  c=a['coach'];w=a['walk'];t=a['tide'];f=a['final'];p=m['session'];k=a['corner']
@@ -118,6 +143,8 @@ def report(rows,m,e,a,g):
 {connection(a,m)}
 
 {passenger(rows,m,e,a,g)}
+
+{locking(a)}
 ## 一条连续的输入与物理记录
 
 * 实际使用 [M02-63](https://github.com/rrfdth2-sys/WindStars/commit/54946666744e73fb7a04f08e4ecc4f8946621537) 云原生候选。唯一计入的第二轮标识为 `{p['id']}`，启动于 {p['started']}。采用真实游戏逻辑、角色、Rapier 碰撞和原控件回调。测试宿主模拟 DOM 输入，未启动浏览器或实机。固定步长 1/60 秒，一共覆盖 {a["seconds"]:.3f} 秒物理解算，游戏内时钟末值 {f["gameTime"]:.6f} 秒。
