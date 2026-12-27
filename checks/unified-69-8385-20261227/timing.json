@@ -1,0 +1,284 @@
+{
+  "status": "PASS_CLOCK_RECHECK",
+  "controlsPaired": 5063,
+  "intervals": 15,
+  "scope": "A and B columns in that order. B minus A inside each step pair. Thresholds are fixed-step costs only. Single pair on shared Linux, B first. No pose rendering or GPU in the clocks. No frame-rate conversion.",
+  "records": {
+    "call": {
+      "n": 692,
+      "fixedWallMs": {
+        "medianPairedDeltaMs": -22.59108,
+        "lower": 677,
+        "same": 0,
+        "higher": 15,
+        "above1000over60ms": [
+          681,
+          161
+        ],
+        "above1000over30ms": [
+          434,
+          8
+        ],
+        "above50ms": [
+          136,
+          6
+        ],
+        "maxAtTick": [
+          705,
+          919
+        ]
+      },
+      "fixedThreadMs": {
+        "medianPairedDeltaMs": -20.0535,
+        "lower": 675,
+        "same": 1,
+        "higher": 16,
+        "above1000over60ms": [
+          678,
+          118
+        ],
+        "above1000over30ms": [
+          374,
+          7
+        ],
+        "above50ms": [
+          82,
+          5
+        ],
+        "maxAtTick": [
+          846,
+          919
+        ]
+      },
+      "worldStepWallMs": {
+        "medianPairedDeltaMs": -2.5337,
+        "lower": 525,
+        "same": 0,
+        "higher": 167,
+        "above1000over60ms": [
+          93,
+          17
+        ],
+        "above1000over30ms": [
+          0,
+          3
+        ],
+        "above50ms": [
+          0,
+          1
+        ],
+        "maxAtTick": [
+          747,
+          745
+        ]
+      }
+    },
+    "locked": {
+      "n": 2194,
+      "fixedWallMs": {
+        "medianPairedDeltaMs": -39.40598,
+        "lower": 2178,
+        "same": 0,
+        "higher": 16,
+        "above1000over60ms": [
+          2194,
+          1586
+        ],
+        "above1000over30ms": [
+          2107,
+          147
+        ],
+        "above50ms": [
+          1655,
+          19
+        ],
+        "maxAtTick": [
+          1589,
+          2252
+        ]
+      },
+      "fixedThreadMs": {
+        "medianPairedDeltaMs": -38.5105,
+        "lower": 2181,
+        "same": 0,
+        "higher": 13,
+        "above1000over60ms": [
+          2194,
+          1393
+        ],
+        "above1000over30ms": [
+          2081,
+          96
+        ],
+        "above50ms": [
+          1600,
+          16
+        ],
+        "maxAtTick": [
+          1589,
+          2252
+        ]
+      },
+      "worldStepWallMs": {
+        "medianPairedDeltaMs": -12.55228,
+        "lower": 2137,
+        "same": 0,
+        "higher": 57,
+        "above1000over60ms": [
+          2194,
+          207
+        ],
+        "above1000over30ms": [
+          219,
+          10
+        ],
+        "above50ms": [
+          11,
+          8
+        ],
+        "maxAtTick": [
+          1589,
+          2252
+        ]
+      }
+    },
+    "stand": {
+      "n": 26,
+      "fixedWallMs": {
+        "medianPairedDeltaMs": -13.08372,
+        "lower": 26,
+        "same": 0,
+        "higher": 0,
+        "above1000over60ms": [
+          26,
+          26
+        ],
+        "above1000over30ms": [
+          8,
+          2
+        ],
+        "above50ms": [
+          5,
+          0
+        ],
+        "maxAtTick": [
+          3792,
+          3813
+        ]
+      },
+      "fixedThreadMs": {
+        "medianPairedDeltaMs": -12.002,
+        "lower": 25,
+        "same": 0,
+        "higher": 1,
+        "above1000over60ms": [
+          26,
+          20
+        ],
+        "above1000over30ms": [
+          7,
+          0
+        ],
+        "above50ms": [
+          5,
+          0
+        ],
+        "maxAtTick": [
+          3792,
+          3813
+        ]
+      },
+      "worldStepWallMs": {
+        "medianPairedDeltaMs": -19.04005,
+        "lower": 26,
+        "same": 0,
+        "higher": 0,
+        "above1000over60ms": [
+          26,
+          2
+        ],
+        "above1000over30ms": [
+          5,
+          0
+        ],
+        "above50ms": [
+          1,
+          0
+        ],
+        "maxAtTick": [
+          3792,
+          3791
+        ]
+      }
+    },
+    "all": {
+      "n": 5063,
+      "fixedWallMs": {
+        "medianPairedDeltaMs": -19.76441,
+        "lower": 4626,
+        "same": 0,
+        "higher": 437,
+        "above1000over60ms": [
+          4735,
+          2688
+        ],
+        "above1000over30ms": [
+          2805,
+          202
+        ],
+        "above50ms": [
+          1849,
+          34
+        ],
+        "maxAtTick": [
+          1589,
+          1
+        ]
+      },
+      "fixedThreadMs": {
+        "medianPairedDeltaMs": -18.525,
+        "lower": 4607,
+        "same": 15,
+        "higher": 441,
+        "above1000over60ms": [
+          4589,
+          2133
+        ],
+        "above1000over30ms": [
+          2608,
+          134
+        ],
+        "above50ms": [
+          1736,
+          29
+        ],
+        "maxAtTick": [
+          1589,
+          1
+        ]
+      },
+      "worldStepWallMs": {
+        "medianPairedDeltaMs": -8.43791,
+        "lower": 4421,
+        "same": 0,
+        "higher": 642,
+        "above1000over60ms": [
+          3624,
+          459
+        ],
+        "above1000over30ms": [
+          332,
+          24
+        ],
+        "above50ms": [
+          49,
+          16
+        ],
+        "maxAtTick": [
+          1589,
+          1
+        ]
+      }
+    }
+  }
+}
