@@ -1,0 +1,437 @@
+{
+  "result": "VERIFIED_PREFIX_HOLD",
+  "session": "2026-12-27T09:35:14.132Z",
+  "ticks": 10800,
+  "solves": 10800,
+  "complete": false,
+  "emptyRailM": 129.3003458008442,
+  "emptyRiseM": 58.435194823327514,
+  "loadedRailM": 7.341696514692828,
+  "loadedDropM": 0.0,
+  "railSegments": {
+    "empty": [
+      [
+        56,
+        199
+      ],
+      [
+        252,
+        2113
+      ],
+      [
+        5245,
+        10318
+      ]
+    ],
+    "loaded": [
+      [
+        10384,
+        10800
+      ]
+    ]
+  },
+  "rise": [
+    2163,
+    5181,
+    3019
+  ],
+  "descent": null,
+  "occupancy": [
+    [
+      344,
+      746
+    ]
+  ],
+  "milestones": {
+    "firstMove": 56,
+    "switchUnlock": 201,
+    "switchWest": 251,
+    "lowDeck": 2113,
+    "liftClamp": 2130,
+    "gatesClosed": 2144,
+    "pinsClear": 2161,
+    "highPin": 5198,
+    "highOpen": 5227,
+    "highPermit": 5243,
+    "highCallReleased": 10319,
+    "boardPhase": 10332,
+    "mounted": 10363,
+    "rider": 10364,
+    "reverse": 10378,
+    "reverseMotion": 10384,
+    "onHighDeck": null,
+    "requestReady": null,
+    "loadedCustody": null,
+    "loadedClamped": null,
+    "loadedClosed": null,
+    "loadedClear": null,
+    "lowPin": null,
+    "lowOpen": null,
+    "lowPermit": null,
+    "reverseBrake": null,
+    "signal": null,
+    "main": null,
+    "lowTarget": null,
+    "lowStation": null,
+    "exitPhase": null,
+    "restored": null
+  },
+  "reverseCrossings": {
+    "ridgeJoin": {
+      "n": 10605,
+      "s": 127.48277476916215,
+      "previous": 127.50194143582881,
+      "v": -1.15,
+      "position": [
+        -93.75102996826172,
+        29.18680763244629,
+        -190.0595703125
+      ],
+      "rider": [
+        -93.6345977426775,
+        29.555951445717586,
+        -189.9226914758964
+      ],
+      "layer": "L0",
+      "side": "high",
+      "proof": 273,
+      "query": 63234,
+      "indexes": 31590
+    }
+  },
+  "controls": [
+    [
+      48,
+      [
+        "rail",
+        "call"
+      ]
+    ],
+    [
+      10331,
+      [
+        "rail",
+        "board"
+      ]
+    ],
+    [
+      10369,
+      [
+        "keyboard",
+        "KeyS",
+        true
+      ]
+    ]
+  ],
+  "maxBodyStepM": 0.020000457763671875,
+  "maxHighDriftM": 0.08721490105868607,
+  "maxSeatErrorM": 8.41237781696343e-06,
+  "maxDeckErrorM": 1.1910734158959713e-06,
+  "maxRailMps": 1.15,
+  "maxLiftMps": 1.2,
+  "postDrawSteps": 431,
+  "fullIndexes": [
+    1,
+    51,
+    30713,
+    32175
+  ],
+  "query": 64989,
+  "body": 803158892473,
+  "legacy": 8,
+  "active": 106,
+  "roster": [
+    5,
+    2
+  ],
+  "buffers": [
+    true,
+    true
+  ],
+  "airborne": [
+    [
+      1,
+      3
+    ]
+  ],
+  "end": {
+    "n": 10800,
+    "s": 123.7586492861514,
+    "v": -1.138707718936668,
+    "position": [
+      -91.40383911132812,
+      29.462493896484375,
+      -187.3002166748047
+    ],
+    "actor": [
+      -91.32185876330202,
+      29.853074803606486,
+      -187.20383912362206
+    ],
+    "model": [
+      -91.34664,
+      28.83871,
+      -187.23297
+    ],
+    "state": "ride",
+    "gear": -1,
+    "arm": "power",
+    "reason": "RUN",
+    "station": "",
+    "target": null,
+    "block": null,
+    "hit": null,
+    "lift": {
+      "id": "m02.ridge-tide.loaded",
+      "phase": "dock",
+      "side": "high",
+      "owner": null,
+      "y": 58.43519482333088,
+      "v": 0,
+      "dy": 0,
+      "brake": "power",
+      "custody": "rail",
+      "ready": false,
+      "permit": true,
+      "align": [
+        false,
+        true
+      ],
+      "gate": [
+        false,
+        true
+      ],
+      "pins": [
+        false,
+        true
+      ],
+      "movingSteps": 3019,
+      "movingWithPin": 0,
+      "seam": 36.083307585810985,
+      "ports": [
+        true,
+        true
+      ],
+      "joint": [
+        33.30830758581099,
+        38.858307585810984
+      ],
+      "deckFit": false,
+      "rider": true,
+      "station": 123.77762774813367,
+      "delta": 3.6631409391246983
+    },
+    "mechanics": {
+      "deckM": 58.4351960144043,
+      "bars": [
+        -1.3732910164598877e-07,
+        -5.187988282306932e-07,
+        -9.002685548153977e-07,
+        2.549998291903493,
+        2.5499998177823993,
+        2.5500013436613056
+      ],
+      "bolt": [
+        -1.1922816796072766e-06,
+        0.19999711005995757
+      ],
+      "chock": [
+        -0.06000228881836023,
+        -0.06000228881836023,
+        -0.06000228881836023,
+        -0.06000228881836023
+      ],
+      "error": 6.905882808770757e-06,
+      "solid": true
+    },
+    "points": {
+      "selected": "west",
+      "pending": null,
+      "authorized": true,
+      "stage": "dock",
+      "real": {
+        "moving": false,
+        "locked": "west",
+        "seated": "west",
+        "occupied": false,
+        "proved": true
+      },
+      "denied": 0
+    },
+    "held": true,
+    "seat": true,
+    "capsule": false,
+    "ground": true,
+    "saves": 1,
+    "board": false,
+    "proof": {
+      "ports": [
+        true,
+        true
+      ],
+      "portRays": 173252,
+      "headRays": 58810,
+      "maxEndGap": 0.01450562165463935,
+      "fixed": {
+        "samples": 7728,
+        "witnesses": 966,
+        "forward": 500,
+        "reverse": 463,
+        "maxHeadM": 0.0003044953346252599,
+        "maxBedM": 0.00016172051429749063
+      }
+    },
+    "trigger": "reverse-to-high-deck"
+  },
+  "pauses": [],
+  "mutations": [
+    "second-solve",
+    "active-count",
+    "legacy",
+    "guard",
+    "yard-grant",
+    "buffer",
+    "switch",
+    "wrong-shell",
+    "false-board",
+    "early-traction",
+    "teleport",
+    "false-speed",
+    "pin",
+    "gate",
+    "grant",
+    "clamp",
+    "seat",
+    "owner",
+    "loaded-rider-lost",
+    "loaded-capsule",
+    "loaded-seat",
+    "loaded-body",
+    "loaded-fixture",
+    "loaded-key",
+    "loaded-direction"
+  ],
+  "hash": "42664fa2e226ac34e4418625d08fde1762abc8f34c264de0908430bc04130995",
+  "phaseCounters": [
+    {
+      "name": "station-start",
+      "first": 1,
+      "priorIndexes": 1,
+      "priorQueries": 0,
+      "last": 48,
+      "indexes": 51,
+      "shapeQueries": 0,
+      "builds": 50,
+      "steps": 48,
+      "shapes": 0
+    },
+    {
+      "name": "empty-signal",
+      "first": 49,
+      "priorIndexes": 51,
+      "priorQueries": 0,
+      "last": 200,
+      "indexes": 502,
+      "shapeQueries": 423,
+      "builds": 451,
+      "steps": 152,
+      "shapes": 423
+    },
+    {
+      "name": "empty-points",
+      "first": 201,
+      "priorIndexes": 502,
+      "priorQueries": 423,
+      "last": 250,
+      "indexes": 603,
+      "shapeQueries": 423,
+      "builds": 101,
+      "steps": 50,
+      "shapes": 0
+    },
+    {
+      "name": "empty-lower",
+      "first": 251,
+      "priorIndexes": 603,
+      "priorQueries": 423,
+      "last": 2114,
+      "indexes": 6200,
+      "shapeQueries": 16277,
+      "builds": 5597,
+      "steps": 1864,
+      "shapes": 15854
+    },
+    {
+      "name": "empty-lift",
+      "first": 2115,
+      "priorIndexes": 6200,
+      "priorQueries": 16277,
+      "last": 5242,
+      "indexes": 15475,
+      "shapeQueries": 16277,
+      "builds": 9275,
+      "steps": 3128,
+      "shapes": 0
+    },
+    {
+      "name": "empty-upper",
+      "first": 5243,
+      "priorIndexes": 15475,
+      "priorQueries": 16277,
+      "last": 10318,
+      "indexes": 30710,
+      "shapeQueries": 61281,
+      "builds": 15235,
+      "steps": 5076,
+      "shapes": 45004
+    },
+    {
+      "name": "high-walk",
+      "first": 10319,
+      "priorIndexes": 30710,
+      "priorQueries": 61281,
+      "last": 10331,
+      "indexes": 30725,
+      "shapeQueries": 61281,
+      "builds": 15,
+      "steps": 13,
+      "shapes": 0
+    },
+    {
+      "name": "high-board",
+      "first": 10332,
+      "priorIndexes": 30725,
+      "priorQueries": 61281,
+      "last": 10362,
+      "indexes": 30757,
+      "shapeQueries": 61281,
+      "builds": 32,
+      "steps": 31,
+      "shapes": 0
+    },
+    {
+      "name": "high-ride",
+      "first": 10363,
+      "priorIndexes": 30757,
+      "priorQueries": 61281,
+      "last": 10369,
+      "indexes": 30782,
+      "shapeQueries": 61311,
+      "builds": 25,
+      "steps": 7,
+      "shapes": 30
+    },
+    {
+      "name": "reverse-to-high-deck",
+      "first": 10370,
+      "priorIndexes": 30782,
+      "priorQueries": 61311,
+      "last": 10800,
+      "indexes": 32175,
+      "shapeQueries": 64989,
+      "builds": 1393,
+      "steps": 431,
+      "shapes": 3678
+    }
+  ]
+}
