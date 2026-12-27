@@ -1,0 +1,823 @@
+{
+  "accepted": false,
+  "decision": "HOLD",
+  "candidateInstalled": false,
+  "base": "dca786730f968879a06f839a26b68c697d42f74e",
+  "scope": "R8-96 native Node, Rapier 0.17.3, single world. A stock, B withdrawn. No GPU or Web measurement.",
+  "receipt": [
+    {
+      "base": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "driver": "a3a3b6d54a28af21c61eccd43a827b1dd7c8e16e5b0e929e79f6ca7945e120b7",
+      "readings": "e34acb956a6b110c13fac3466c35bf042cb958980076c9329d34882bda25d65d",
+      "web": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "steps": 1260,
+      "legacy": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+      "profile": {
+        "quality": 2,
+        "rig": 65,
+        "clips": 28,
+        "motion": false,
+        "cabin": false
+      }
+    },
+    {
+      "base": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "source": "adc29bb848052bb827bad77b8dfc5cf84a9a3b7400ca2822554c402b5213f965",
+      "driver": "9d4a79f4bf24a4d3bb0882254435d80d14dc6e8701419d19558cb1f3711c2ae1",
+      "readings": "ce944d76a9e1343aef64a347406a062ba630624619fca06d7b63c0519d0aaec2",
+      "web": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "steps": 1260,
+      "legacy": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+      "profile": {
+        "quality": 2,
+        "rig": 65,
+        "clips": 28,
+        "motion": false,
+        "cabin": false
+      }
+    }
+  ],
+  "rollback": {
+    "action": "withdrawn",
+    "sha256": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+    "stock": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+    "items": 853,
+    "web": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+    "webItems": 101,
+    "runtime": 17,
+    "launcher": "09930fff680975cba6780c086d761d1e64b0193fe6a87fdc250abeb40d4f237d",
+    "candidate": "adc29bb848052bb827bad77b8dfc5cf84a9a3b7400ca2822554c402b5213f965",
+    "patch": "9ebeb07c3870ec78cabb597a3a856202336f46ff70c208888644056a5eda1b73",
+    "installed": false
+  },
+  "same": {
+    "inputs": "a08b904c6a45ba507812b31fed91fa643685a4a873c0f354047f436435f48a92",
+    "interlock": "92541a9a9cfaa8353e5c2a3faf9ac9a6ad10a08b2f9e4ff4af1109f781a54b0f",
+    "commands": "a6175fc5ce29f425b9b8da9185446f20e9c242a3538b4bfb11f07d62741b0569",
+    "legacyCount": 8,
+    "guards": [
+      1260,
+      1262
+    ],
+    "obstaclesPerTick": 304,
+    "identicalNonPositionState": "3d8410cad63f1e7864955a3be2a85fae882c2f1b9d5dc89a509b71dbccc2037b"
+  },
+  "all": [
+    {
+      "ticks": 1260,
+      "logicalSeconds": 21.0,
+      "solves": 1260,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 1260,
+      "integratedTicks": 1260,
+      "grounded": 1121,
+      "metres3d": 25.2789053,
+      "metresXZ": 17.3356242,
+      "cpuMs": {
+        "mean": 25.4337,
+        "p50": 23.998,
+        "p95": 39.999
+      },
+      "cpuSixMs": {
+        "mean": 152.6022,
+        "p50": 146.526,
+        "p95": 231.993
+      },
+      "stepMs": {
+        "mean": 25.85448,
+        "p50": 23.81126,
+        "p95": 40.56808
+      },
+      "stepSixMs": {
+        "mean": 155.12689,
+        "p50": 150.77287,
+        "p95": 229.94386
+      },
+      "solverMs": {
+        "mean": 8.97471,
+        "p50": 7.70109,
+        "p95": 13.86363
+      },
+      "kccMs": {
+        "mean": 0.64236,
+        "p50": 0.15723,
+        "p95": 0.4401
+      },
+      "interlockMs": {
+        "mean": 5.87024,
+        "p50": 5.57267,
+        "p95": 8.26173
+      }
+    },
+    {
+      "ticks": 1260,
+      "logicalSeconds": 21.0,
+      "solves": 1205,
+      "hz": 57.38095,
+      "dt30": 55,
+      "dt60": 1150,
+      "integratedTicks": 1260,
+      "grounded": 1121,
+      "metres3d": 25.2758674,
+      "metresXZ": 17.3337888,
+      "cpuMs": {
+        "mean": 25.3629,
+        "p50": 23.999,
+        "p95": 39.996
+      },
+      "cpuSixMs": {
+        "mean": 152.17739,
+        "p50": 146.53,
+        "p95": 223.817
+      },
+      "stepMs": {
+        "mean": 25.78207,
+        "p50": 24.18767,
+        "p95": 40.78127
+      },
+      "stepSixMs": {
+        "mean": 154.69243,
+        "p50": 149.60761,
+        "p95": 220.86281
+      },
+      "solverMs": {
+        "mean": 8.84435,
+        "p50": 8.01888,
+        "p95": 13.81232
+      },
+      "kccMs": {
+        "mean": 0.62781,
+        "p50": 0.15707,
+        "p95": 0.41288
+      },
+      "interlockMs": {
+        "mean": 5.80225,
+        "p50": 5.62165,
+        "p95": 8.20534
+      }
+    }
+  ],
+  "postWarmup": [
+    {
+      "ticks": 828,
+      "logicalSeconds": 13.8,
+      "solves": 828,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 828,
+      "integratedTicks": 828,
+      "grounded": 692,
+      "metres3d": 25.18477,
+      "metresXZ": 17.3256785,
+      "cpuMs": {
+        "mean": 23.72615,
+        "p50": 23.937,
+        "p95": 39.842
+      },
+      "cpuSixMs": {
+        "mean": 142.35688,
+        "p50": 135.946,
+        "p95": 207.982
+      },
+      "stepMs": {
+        "mean": 24.20622,
+        "p50": 22.59858,
+        "p95": 38.99882
+      },
+      "stepSixMs": {
+        "mean": 145.23732,
+        "p50": 136.37953,
+        "p95": 212.92899
+      },
+      "solverMs": {
+        "mean": 7.95638,
+        "p50": 7.1722,
+        "p95": 12.6619
+      },
+      "kccMs": {
+        "mean": 0.86245,
+        "p50": 0.13934,
+        "p95": 9.65751
+      },
+      "interlockMs": {
+        "mean": 5.62568,
+        "p50": 5.43526,
+        "p95": 7.25709
+      }
+    },
+    {
+      "ticks": 828,
+      "logicalSeconds": 13.8,
+      "solves": 773,
+      "hz": 56.01449,
+      "dt30": 55,
+      "dt60": 718,
+      "integratedTicks": 828,
+      "grounded": 692,
+      "metres3d": 25.1817321,
+      "metresXZ": 17.3238431,
+      "cpuMs": {
+        "mean": 24.76491,
+        "p50": 23.997,
+        "p95": 39.999
+      },
+      "cpuSixMs": {
+        "mean": 148.58948,
+        "p50": 144.162,
+        "p95": 226.533
+      },
+      "stepMs": {
+        "mean": 25.13318,
+        "p50": 23.65085,
+        "p95": 41.68742
+      },
+      "stepSixMs": {
+        "mean": 150.79908,
+        "p50": 146.05803,
+        "p95": 236.33159
+      },
+      "solverMs": {
+        "mean": 8.11312,
+        "p50": 7.38762,
+        "p95": 13.83172
+      },
+      "kccMs": {
+        "mean": 0.857,
+        "p50": 0.14331,
+        "p95": 9.3491
+      },
+      "interlockMs": {
+        "mean": 5.80331,
+        "p50": 5.56531,
+        "p95": 8.37554
+      }
+    }
+  ],
+  "walk": [
+    {
+      "ticks": 408,
+      "logicalSeconds": 6.8,
+      "solves": 408,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 408,
+      "integratedTicks": 408,
+      "grounded": 408,
+      "metres3d": 10.2063172,
+      "metresXZ": 9.1722911,
+      "cpuMs": {
+        "mean": 22.80343,
+        "p50": 22.526,
+        "p95": 35.995
+      },
+      "cpuSixMs": {
+        "mean": 136.82056,
+        "p50": 131.928,
+        "p95": 174.551
+      },
+      "stepMs": {
+        "mean": 23.35707,
+        "p50": 22.35665,
+        "p95": 36.64543
+      },
+      "stepSixMs": {
+        "mean": 140.14239,
+        "p50": 132.39899,
+        "p95": 180.7473
+      },
+      "solverMs": {
+        "mean": 8.02201,
+        "p50": 7.23988,
+        "p95": 11.86002
+      },
+      "kccMs": {
+        "mean": 0.16854,
+        "p50": 0.14572,
+        "p95": 0.22397
+      },
+      "interlockMs": {
+        "mean": 5.59259,
+        "p50": 5.50984,
+        "p95": 7.20369
+      }
+    },
+    {
+      "ticks": 408,
+      "logicalSeconds": 6.8,
+      "solves": 353,
+      "hz": 51.91176,
+      "dt30": 55,
+      "dt60": 298,
+      "integratedTicks": 408,
+      "grounded": 408,
+      "metres3d": 10.2051419,
+      "metresXZ": 9.1708715,
+      "cpuMs": {
+        "mean": 23.841,
+        "p50": 23.995,
+        "p95": 39.816
+      },
+      "cpuSixMs": {
+        "mean": 143.04603,
+        "p50": 143.991,
+        "p95": 212.06
+      },
+      "stepMs": {
+        "mean": 24.16822,
+        "p50": 23.28083,
+        "p95": 39.36681
+      },
+      "stepSixMs": {
+        "mean": 145.00931,
+        "p50": 144.8768,
+        "p95": 209.92274
+      },
+      "solverMs": {
+        "mean": 7.85207,
+        "p50": 7.56276,
+        "p95": 12.94741
+      },
+      "kccMs": {
+        "mean": 0.16409,
+        "p50": 0.14645,
+        "p95": 0.26544
+      },
+      "interlockMs": {
+        "mean": 5.89315,
+        "p50": 5.57849,
+        "p95": 9.14853
+      }
+    }
+  ],
+  "selectedPostHoc": [
+    {
+      "ticks": 114,
+      "logicalSeconds": 1.9,
+      "solves": 114,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 114,
+      "integratedTicks": 114,
+      "grounded": 114,
+      "metres3d": 2.8000422,
+      "metresXZ": 2.4498256,
+      "cpuMs": {
+        "mean": 22.61736,
+        "p50": 22.528,
+        "p95": 32.001
+      },
+      "stepMs": {
+        "mean": 23.10863,
+        "p50": 22.16925,
+        "p95": 33.87568
+      },
+      "solverMs": {
+        "mean": 7.24159,
+        "p50": 6.8314,
+        "p95": 9.03074
+      },
+      "kccMs": {
+        "mean": 0.17724,
+        "p50": 0.15095,
+        "p95": 0.24269
+      },
+      "interlockMs": {
+        "mean": 5.93344,
+        "p50": 5.89413,
+        "p95": 8.61692
+      }
+    },
+    {
+      "ticks": 114,
+      "logicalSeconds": 1.9,
+      "solves": 59,
+      "hz": 31.05263,
+      "dt30": 55,
+      "dt60": 4,
+      "integratedTicks": 114,
+      "grounded": 114,
+      "metres3d": 2.7990156,
+      "metresXZ": 2.4487036,
+      "cpuMs": {
+        "mean": 18.65075,
+        "p50": 16.01,
+        "p95": 31.911
+      },
+      "stepMs": {
+        "mean": 18.95837,
+        "p50": 17.3017,
+        "p95": 37.7914
+      },
+      "solverMs": {
+        "mean": 3.65402,
+        "p50": 0,
+        "p95": 9.96799
+      },
+      "kccMs": {
+        "mean": 0.17263,
+        "p50": 0.14281,
+        "p95": 0.25514
+      },
+      "interlockMs": {
+        "mean": 5.54495,
+        "p50": 5.5649,
+        "p95": 7.72868
+      }
+    }
+  ],
+  "descending": [
+    {
+      "ticks": 216,
+      "logicalSeconds": 3.6,
+      "solves": 216,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 216,
+      "integratedTicks": 216,
+      "grounded": 216,
+      "metres3d": 6.112874,
+      "metresXZ": 5.5527042,
+      "cpuMs": {
+        "mean": 24.21087,
+        "p50": 23.998,
+        "p95": 36.005
+      },
+      "cpuSixMs": {
+        "mean": 145.26522,
+        "p50": 146.526,
+        "p95": 181.075
+      },
+      "stepMs": {
+        "mean": 24.78395,
+        "p50": 23.53243,
+        "p95": 38.03606
+      },
+      "stepSixMs": {
+        "mean": 148.70372,
+        "p50": 147.33351,
+        "p95": 198.74913
+      },
+      "solverMs": {
+        "mean": 9.03397,
+        "p50": 8.43233,
+        "p95": 11.93788
+      },
+      "kccMs": {
+        "mean": 0.1655,
+        "p50": 0.13493,
+        "p95": 0.20051
+      },
+      "interlockMs": {
+        "mean": 5.66482,
+        "p50": 5.50985,
+        "p95": 7.59935
+      }
+    },
+    {
+      "ticks": 216,
+      "logicalSeconds": 3.6,
+      "solves": 194,
+      "hz": 53.88889,
+      "dt30": 22,
+      "dt60": 172,
+      "integratedTicks": 216,
+      "grounded": 216,
+      "metres3d": 6.113018,
+      "metresXZ": 5.5528263,
+      "cpuMs": {
+        "mean": 23.93288,
+        "p50": 23.997,
+        "p95": 36.005
+      },
+      "cpuSixMs": {
+        "mean": 143.59731,
+        "p50": 143.991,
+        "p95": 182.459
+      },
+      "stepMs": {
+        "mean": 24.42005,
+        "p50": 23.99129,
+        "p95": 37.7914
+      },
+      "stepSixMs": {
+        "mean": 146.52031,
+        "p50": 146.78749,
+        "p95": 188.14917
+      },
+      "solverMs": {
+        "mean": 8.59513,
+        "p50": 8.49965,
+        "p95": 12.68126
+      },
+      "kccMs": {
+        "mean": 0.13664,
+        "p50": 0.13247,
+        "p95": 0.21309
+      },
+      "interlockMs": {
+        "mean": 5.6098,
+        "p50": 5.48796,
+        "p95": 8.05573
+      }
+    }
+  ],
+  "ascending": [
+    {
+      "ticks": 192,
+      "logicalSeconds": 3.2,
+      "solves": 192,
+      "hz": 60.0,
+      "dt30": 0,
+      "dt60": 192,
+      "integratedTicks": 192,
+      "grounded": 192,
+      "metres3d": 4.0934432,
+      "metresXZ": 3.6195869,
+      "cpuMs": {
+        "mean": 21.22005,
+        "p50": 20.001,
+        "p95": 30.551
+      },
+      "cpuSixMs": {
+        "mean": 127.32031,
+        "p50": 122.535,
+        "p95": 164.878
+      },
+      "stepMs": {
+        "mean": 21.75182,
+        "p50": 21.20825,
+        "p95": 32.76457
+      },
+      "stepSixMs": {
+        "mean": 130.51089,
+        "p50": 130.3434,
+        "p95": 171.44205
+      },
+      "solverMs": {
+        "mean": 6.88356,
+        "p50": 6.66544,
+        "p95": 9.11607
+      },
+      "kccMs": {
+        "mean": 0.17195,
+        "p50": 0.15876,
+        "p95": 0.23381
+      },
+      "interlockMs": {
+        "mean": 5.51134,
+        "p50": 5.48643,
+        "p95": 6.78567
+      }
+    },
+    {
+      "ticks": 192,
+      "logicalSeconds": 3.2,
+      "solves": 159,
+      "hz": 49.6875,
+      "dt30": 33,
+      "dt60": 126,
+      "integratedTicks": 192,
+      "grounded": 192,
+      "metres3d": 4.092124,
+      "metresXZ": 3.6180452,
+      "cpuMs": {
+        "mean": 23.73764,
+        "p50": 23.329,
+        "p95": 40.447
+      },
+      "cpuSixMs": {
+        "mean": 142.42584,
+        "p50": 143.316,
+        "p95": 215.98
+      },
+      "stepMs": {
+        "mean": 23.8849,
+        "p50": 22.47986,
+        "p95": 42.02065
+      },
+      "stepSixMs": {
+        "mean": 143.30943,
+        "p50": 142.10252,
+        "p95": 215.24502
+      },
+      "solverMs": {
+        "mean": 7.01613,
+        "p50": 7.18773,
+        "p95": 13.27201
+      },
+      "kccMs": {
+        "mean": 0.19498,
+        "p50": 0.16866,
+        "p95": 0.30232
+      },
+      "interlockMs": {
+        "mean": 6.21192,
+        "p50": 5.84457,
+        "p95": 10.28341
+      }
+    }
+  ],
+  "timing": {
+    "cpu": "process.threadCpuUsage in ms",
+    "step": "performance.now wall in ms",
+    "solver": "wrapped pipeline wall in ms",
+    "kcc": "controller wall in ms",
+    "p95": "nearest rank",
+    "six": "sum of six logical samples in a source-host group. No drawing or idle time."
+  },
+  "events": {
+    "tiles": [
+      [
+        1,
+        "0,3"
+      ],
+      [
+        7,
+        "-1,3"
+      ],
+      [
+        676,
+        "0,3"
+      ]
+    ],
+    "active": [
+      [
+        1,
+        106
+      ],
+      [
+        1219,
+        1181
+      ],
+      [
+        1222,
+        1414
+      ]
+    ],
+    "ground": [
+      [
+        1,
+        false
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        932,
+        false
+      ],
+      [
+        1014,
+        true
+      ],
+      [
+        1096,
+        false
+      ],
+      [
+        1150,
+        true
+      ]
+    ],
+    "wall": [
+      [
+        1,
+        false
+      ],
+      [
+        1095,
+        true
+      ],
+      [
+        1123,
+        false
+      ]
+    ],
+    "brakeFirstZero": [
+      655,
+      871,
+      1195
+    ],
+    "jumpPeak": [
+      [
+        2.314107894897461,
+        972
+      ],
+      [
+        2.314107894897461,
+        972
+      ]
+    ],
+    "strike": 41,
+    "two60": [
+      640,
+      772
+    ],
+    "intervals": [
+      [
+        446,
+        449
+      ],
+      [
+        451,
+        458
+      ],
+      [
+        607,
+        640
+      ],
+      [
+        692,
+        695
+      ],
+      [
+        697,
+        744
+      ],
+      [
+        757,
+        772
+      ]
+    ],
+    "blockerAnchorMatched": true,
+    "nearPropMinM": 4.49004744171995
+  },
+  "position": {
+    "maxPlayerErrorM": [
+      0.00256710815926577,
+      758
+    ],
+    "maxUncommittedGapM": [
+      0.031135582450665375,
+      635
+    ],
+    "largestCommittedGapM": 0
+  },
+  "props": {
+    "count": 18,
+    "minAwakeWalking": [
+      3,
+      3
+    ],
+    "drift": [
+      {
+        "index": 0,
+        "kind": 0,
+        "peakM": 7.034762288821098e-05,
+        "firstPeak": 760,
+        "endM": 6.122113741189588e-05,
+        "sleepMismatches": 0,
+        "minPlayerDistanceM": 21.238439701364143
+      },
+      {
+        "index": 1,
+        "kind": 1,
+        "peakM": 0.17012319287046948,
+        "firstPeak": 902,
+        "endM": 0.11296822388487715,
+        "sleepMismatches": 0,
+        "minPlayerDistanceM": 21.992977989168402
+      },
+      {
+        "index": 2,
+        "kind": 2,
+        "peakM": 0.009806333292634936,
+        "firstPeak": 1224,
+        "endM": 0.009806333292634936,
+        "sleepMismatches": 0,
+        "minPlayerDistanceM": 22.269519478668094
+      },
+      {
+        "index": 3,
+        "kind": 0,
+        "peakM": 0.0006851511164270914,
+        "firstPeak": 759,
+        "endM": 4.553732447171525e-05,
+        "sleepMismatches": 0,
+        "minPlayerDistanceM": 18.211832315199295
+      },
+      {
+        "index": 4,
+        "kind": 1,
+        "peakM": 0.05936466659274418,
+        "firstPeak": 872,
+        "endM": 0.007185999193527282,
+        "sleepMismatches": 0,
+        "minPlayerDistanceM": 16.568150098521624
+      },
+      {
+        "index": 5,
+        "kind": 2,
+        "peakM": 0.6195572053068218,
+        "firstPeak": 1155,
+        "endM": 0.6195572053068218,
+        "sleepMismatches": 29,
+        "minPlayerDistanceM": 25.620055303364822
+      }
+    ]
+  },
+  "walkingTable": "ad6e77fc028bbc777b6a5dfd61c75cb7ff121df09a45e31ba9f3d0f3065effe9"
+}
