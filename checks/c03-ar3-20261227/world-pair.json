@@ -1,0 +1,211 @@
+{
+  "mode": "R8-69",
+  "candidate": "F",
+  "pairedPoses": 39,
+  "exactObservations": true,
+  "poseHashes": [
+    "15e61002fdebabd87deb4cd733357b6ed5e054760fb0c49dc747458b80566f58",
+    "8da0a9f31f45d13cdc1c8a265c8a6f0818fda1eb2f35c42e46dbaadbc869086a"
+  ],
+  "changedJoints": [
+    4,
+    5
+  ],
+  "changedPoses": 27,
+  "peakManeDifferenceDeg": 10.24588,
+  "childResidualMm": 0.009457,
+  "D": {
+    "all": {
+      "poses": 39,
+      "affected": 7,
+      "groups": {
+        "armsCuffsHands": {
+          "poses": 7,
+          "facesSummed": 118,
+          "peak": 36
+        }
+      }
+    },
+    "byAction": {
+      "idle": {
+        "poses": 6,
+        "affected": 0,
+        "groups": {}
+      },
+      "start": {
+        "poses": 2,
+        "affected": 0,
+        "groups": {}
+      },
+      "run": {
+        "poses": 8,
+        "affected": 3,
+        "groups": {
+          "armsCuffsHands": {
+            "poses": 3,
+            "facesSummed": 38,
+            "peak": 26
+          }
+        }
+      },
+      "jump": {
+        "poses": 4,
+        "affected": 3,
+        "groups": {
+          "armsCuffsHands": {
+            "poses": 3,
+            "facesSummed": 77,
+            "peak": 36
+          }
+        }
+      },
+      "air": {
+        "poses": 8,
+        "affected": 0,
+        "groups": {}
+      },
+      "fall": {
+        "poses": 8,
+        "affected": 0,
+        "groups": {}
+      },
+      "land": {
+        "poses": 3,
+        "affected": 1,
+        "groups": {
+          "armsCuffsHands": {
+            "poses": 1,
+            "facesSummed": 3,
+            "peak": 3
+          }
+        }
+      }
+    },
+    "internalHairFacesSummed": 65877
+  },
+  "F": {
+    "all": {
+      "poses": 39,
+      "affected": 1,
+      "groups": {
+        "armsCuffsHands": {
+          "poses": 1,
+          "facesSummed": 4,
+          "peak": 4
+        }
+      }
+    },
+    "byAction": {
+      "idle": {
+        "poses": 6,
+        "affected": 0,
+        "groups": {}
+      },
+      "start": {
+        "poses": 2,
+        "affected": 0,
+        "groups": {}
+      },
+      "run": {
+        "poses": 8,
+        "affected": 0,
+        "groups": {}
+      },
+      "jump": {
+        "poses": 4,
+        "affected": 0,
+        "groups": {}
+      },
+      "air": {
+        "poses": 8,
+        "affected": 0,
+        "groups": {}
+      },
+      "fall": {
+        "poses": 8,
+        "affected": 0,
+        "groups": {}
+      },
+      "land": {
+        "poses": 3,
+        "affected": 1,
+        "groups": {
+          "armsCuffsHands": {
+            "poses": 1,
+            "facesSummed": 4,
+            "peak": 4
+          }
+        }
+      }
+    },
+    "internalHairFacesSummed": 65877
+  },
+  "contacts": [
+    {
+      "step": 44,
+      "action": "run",
+      "D": {
+        "armsCuffsHands": 9
+      },
+      "F": {}
+    },
+    {
+      "step": 48,
+      "action": "run",
+      "D": {
+        "armsCuffsHands": 26
+      },
+      "F": {}
+    },
+    {
+      "step": 52,
+      "action": "run",
+      "D": {
+        "armsCuffsHands": 3
+      },
+      "F": {}
+    },
+    {
+      "step": 76,
+      "action": "jump",
+      "D": {
+        "armsCuffsHands": 36
+      },
+      "F": {}
+    },
+    {
+      "step": 80,
+      "action": "jump",
+      "D": {
+        "armsCuffsHands": 29
+      },
+      "F": {}
+    },
+    {
+      "step": 84,
+      "action": "jump",
+      "D": {
+        "armsCuffsHands": 12
+      },
+      "F": {}
+    },
+    {
+      "step": 164,
+      "action": "land",
+      "D": {
+        "armsCuffsHands": 3
+      },
+      "F": {
+        "armsCuffsHands": 4
+      }
+    }
+  ],
+  "identicalScreens": [
+    "idle",
+    "fall-b",
+    "recover",
+    "late-fall"
+  ],
+  "peakSceneCalls": 4381,
+  "peakSceneTriangles": 5350007
+}
