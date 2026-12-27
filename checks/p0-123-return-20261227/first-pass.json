@@ -1,0 +1,55 @@
+{
+  "source": "0c6f4c926eb3434e28046cc5de9ba4d25da8786a8c70b15a1a283ca1a3db4604",
+  "reason": "Two point rays on one narrow gutter lip missed. At 95 exact deck seams a zero-width ray missed, both flanks and all 660 capsules held. Rejected before final comparison.",
+  "collision": {
+    "source": 6439,
+    "actual": 3421,
+    "tri": 49764,
+    "proxy": 319,
+    "newTri": 9900,
+    "oldTri": 39864,
+    "draw": 6439,
+    "visualTri": 79908,
+    "heads": 1546,
+    "caps": 22,
+    "visual": "c6c5f685876be51035219eb85304118f3c14fa60cbf705c1a9aad134fce5e068",
+    "steel": "816c7db0aa3c5ae7390c61a354cdafd5d6642e0ad5f0c4ea77e0367be3eb75fb",
+    "physics": "feb4d52507050407867826d9cd00cb0c67eb4265189f3c56a209b47c6a3af875",
+    "seams": 29,
+    "steelChecks": 464,
+    "cut": 445,
+    "grant": false
+  },
+  "missing": [
+    {
+      "role": "solid-cut-gutter-east-rim",
+      "index": 9733,
+      "side": 0,
+      "band": "p0.return.band.238",
+      "flanks": [
+        null,
+        null
+      ],
+      "ball": 0.07541634142398834,
+      "direct": -1
+    },
+    {
+      "role": "solid-cut-gutter-east-rim",
+      "index": 9735,
+      "side": 2,
+      "band": "p0.return.band.238",
+      "flanks": [
+        null,
+        null
+      ],
+      "ball": 0.06776345521211624,
+      "direct": -1
+    }
+  ],
+  "edgeRays": 1980,
+  "edgeMiss": 95,
+  "flankMiss": 0,
+  "footMiss": 0,
+  "footCount": 660,
+  "replacement": "Preserve all gutter rings and lap only onto adjacent verified deck neighbours. No steel overlap or cap edits."
+}

@@ -1,0 +1,20 @@
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -14,6 +14,7 @@
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_RETURN_123==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_RETURN_123:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+@@ -87,4 +88,7 @@
+   },
+   "files": {
++    "src/cartography/m02-return-bands.local.ts": "a43ff0118c2a3375094ec01f1b7a1451afd19d9798f6583b402082676ac05f76",
++    "src/cartography/m02-return-shared-mesh.ts": "426b3dfd5ffee8c8070026a3effafe714d1dfd23dd2e43a86899fa1dcda7f5e9",
++    "src/cartography/m02-return-unified-closed.ts": "c74812da6e7ff6a4eb0f6fe70399bfe451192bcb7f8e504faaef921cb49c7385",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",

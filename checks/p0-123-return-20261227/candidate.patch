@@ -1,0 +1,216 @@
+--- /dev/null
++++ b/src/cartography/m02-return-bands.local.ts
+@@ -0,0 +1,148 @@
++import {prepareReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
++
++type Part=ReturnMesh & {role:string};
++type Shape=ReturnType<typeof prepareReturnMeshes>[number];
++export type ReturnBands=ReadonlyMap<string,Shape|null>;
++
++// Only the already verified welded archive may call this. The two terminal
++// prisms of each chain, all steel, cross-bracing, piers and stops remain
++// separately owned. Never span a face discontinuity or a section boundary.
++const sections=new Set(`jade-buffer-bore
++subgap-closure
++deep-hollow
++supported-fold
++dry-approach
++stone.311-span
++west-valley
++center-dry-outlet
++center-ridge-retained-prefix
++north-first-batch-0
++north-first-batch-1
++north-first-batch-2
++north-first-batch-3
++north-pine-0
++north-pine-1
++north-s68-100-real-gap
++north-fern-bridge
++north-high-bridge
++north-rev3-trestle`.split(/\s+/));
++const roles=new Set(`founded-bed
++embedded-rock-sill-and-wall
++physical-crown
++founded-railway-bed
++continuous-truss-bearing
++rock-lining-wall
++solid-portal-crown
++through-deck
++continuous-supported-stringer
++continuous-deck
++underdeck-beam
++rail-deck
++continuous-underdeck-bearing
++continuous-embedded-foundation
++continuous-founded-rail-bed
++flared-sill-supported-sealed-wall
++embedded-side-backing
++supported-closed-crown
++rail-seat
++real-rock-anchored-cut-retaining-wall
++rock-cut-bearing-raft
++solid-cut-gutter-invert
++solid-cut-gutter-west-rim
++solid-cut-gutter-east-rim
++continuous-bearing-stringer
++carriage-deck
++bridge-girder`.split(/\s+/));
++const prism="0,1,2,0,2,3,4,6,5,4,7,6,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0";
++const face=(p:Part,k:number)=>p.positions.slice(k,k+12).map(Math.fround);
++const key=(p:Part,k:number)=>p.role+"|"+face(p,k).join(",");
++const invalid=():never=>{throw Error("Unverified return band topology")};
++
++// Simplify a closed four-corner sweep. A shortcut must fit every discarded
++// section on all four longitudinal edges at a common interpolation parameter.
++// Keep more rings in bends. Internal transverse caps disappear. No geometry
++// from the visible mesh is replaced. Each band still has two solid ends.
++const deck=new Set(["founded-bed","founded-railway-bed","through-deck","continuous-deck",
++ "rail-deck","continuous-founded-rail-bed","carriage-deck"]);
++function sweep(parts:Part[],id:string,left:Part,right:Part){
++ const rings=[face(parts[0],0),...parts.map(p=>face(p,12))];
++ const distance=[0];
++ for(let i=1;i<rings.length;i++){
++   const a=rings[i-1],b=rings[i];
++   const d=Math.hypot(...[0,1,2].map(k=>(b[k]+b[k+3]-a[k]-a[k+3])*.5));
++   if(!(d>.001))invalid();
++   distance.push(distance[i-1]+d);
++ }
++ // Do not move a narrow gutter lip laterally past its original midpoint.
++ const thin=parts[0].role.startsWith("solid-cut-gutter-");
++ function fits(i:number,j:number){
++   if(thin)return false;
++   for(let k=i+1;k<j;k++){
++     const t=(distance[k]-distance[i])/(distance[j]-distance[i]);
++     for(let h=0;h<12;h+=3){
++       const delta=(n:number)=>rings[k][n]-((1-t)*rings[i][n]+t*rings[j][n]);
++       if(Math.abs(delta(h+1))>.004||Math.hypot(delta(h),delta(h+2))>.012)return false;
++     }
++   }
++   return true;
++ }
++ const positions=rings[0].slice(),indices=[0,1,2,0,2,3];
++ for(let i=0;i<parts.length;){
++   let j=i+1;
++   while(j<parts.length&&fits(i,j+1))j++;
++   const off=positions.length/3-4;
++   positions.push(...rings[j]);
++   for(const t of parts[i].indices.slice(12))indices.push(off+t);
++   i=j;
++ }
++ // A zero-width downward ray may pass exactly between separately
++ // rebased triangles. Extend just the deck skin into its two verified
++ // neighbours. No gap, closed end, edge of a chain or rail is bridged.
++ if(deck.has(parts[0].role)){
++   for(const [k,next] of [[0,face(left,0)],[positions.length-12,face(right,12)]] as const){
++     const span=Math.max(...[0,3,6,9].map(j=>Math.hypot(...[0,1,2].map(n=>next[j+n]-positions[k+j+n]))));
++     const t=Math.min(.01,.003/span);
++     for(let n=0;n<12;n++)positions[k+n]+=(next[n]-positions[k+n])*t;
++   }
++ }
++ const e=positions.length/3-4;
++ indices.push(e,e+2,e+1,e,e+3,e+2);
++ return prepareReturnMeshes([{id,positions,indices,color:parts[0].color}])[0];
++}
++export function planReturnBands(src:readonly {id:string;partGroups:readonly (readonly Part[])[]}[]):ReturnBands{
++ const map=new Map<string,Shape|null>();
++ let chains=0,bands=0;
++ for(const section of src){
++   if(!sections.has(section.id))continue;
++   const parts=section.partGroups.flat().filter(p=>roles.has(p.role));
++   const starts=new Map(parts.map(p=>[key(p,0),p])),ends=new Set(parts.map(p=>key(p,12)));
++   if(starts.size!==parts.length||ends.size!==parts.length||
++      parts.some(p=>p.positions.length!==24||p.indices.join(",")!==prism))invalid();
++   let visited=0;
++   for(const start of parts){
++     if(ends.has(key(start,0)))continue;
++     const row:Part[]=[];
++     for(let p:Part|undefined=start;p;p=starts.get(key(p,12))){
++       if(++visited>parts.length)invalid();
++       row.push(p);
++     }
++     if(row.length<5)continue;
++     chains++;
++     const inside=row.slice(1,-1);
++     for(let offset=0;offset<inside.length;){
++       // Keep each local AABB short and avoid a one-piece tail.
++       const count=Math.min(inside.length-offset,inside.length-offset===13?11:12);
++       const slice=inside.slice(offset,offset+count);
++       const band=sweep(slice,"p0.return.band."+bands++,row[offset],row[offset+count+1]);
++       for(const item of slice){
++         if(map.has(item.id))invalid();
++         map.set(item.id,item===slice[0]?band:null);
++       }
++       offset+=count;
++     }
++   }
++   if(visited!==parts.length)invalid();
++ }
++ if(chains!==118||map.size!==3337)invalid();
++ return map;
++}
+--- a/src/cartography/m02-return-shared-mesh.ts
++++ b/src/cartography/m02-return-shared-mesh.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import type {ReturnBands} from "./m02-return-bands.local";
+ import R from "@dimforge/rapier3d-compat";
+ 
+ export type ReturnMesh={id:string;positions:readonly number[];indices:readonly number[];color:number};
+@@ -34,7 +35,7 @@
+ 
+ export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+- rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false){
++ rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false,bands?:ReturnBands){
+   // The upstream Forge contract may name the same integer reference for
+   // different owned steel bodies meeting at a face. Do not move either world
+   // mesh; only perform its native Float32 subtraction in the shared frame.
+@@ -55,11 +56,15 @@
+     geom.setIndex(new T.BufferAttribute(indices,1));
+     geom.computeVertexNormals();
+     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
++    const band=bands?.get(id);
++    if(band===null)continue;
++    const vertices=band?.positions??positions,faces=band?.indices??indices;
+     const prescribed=sharedOrigins?.get(id),o=prescribed?[...prescribed]:[0,0,0];
+-    if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+-    const local=rebase||prescribed?positions.map((x,n)=>x-o[n%3]):positions;
+-    const c=world.createCollider(R.ColliderDesc.trimesh(local,indices,R.TriMeshFlags.FIX_INTERNAL_EDGES).setTranslation(o[0],o[1],o[2]));
+-    colliders.set(id,c);
++    if(!prescribed&&rebase)for(let n=0;n<vertices.length;n++)o[n%3]+=vertices[n]/(vertices.length/3);
++    if(band)for(let i=0;i<3;i++)o[i]=Math.round(o[i]);
++    const local=rebase||prescribed?vertices.map((x,n)=>x-o[n%3]):vertices;
++    const c=world.createCollider(R.ColliderDesc.trimesh(local,faces,R.TriMeshFlags.FIX_INTERNAL_EDGES).setTranslation(o[0],o[1],o[2]));
++    colliders.set(band?.id??id,c);
+   }
+   scene.add(root);
+   world.updateSceneQueries();
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import {planReturnBands} from "./m02-return-bands.local";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
+ import {railFrame} from "./rail-volume";
+@@ -103,7 +104,9 @@
+    const a=compiled[i].run;return compileReturnFit(a,b.run,[{id:a.ends.end,revision:a.revision,geometrySha256:a.geometrySha256},
+     {id:b.run.ends.start,revision:b.run.revision,geometrySha256:b.run.geometrySha256}]);
+  });
+- return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
++ const bands=import.meta.env.VITE_WS_PRIVATE_P0_RETURN_123==="1"&&welded
++   ?planReturnBands(j.sections):undefined;
++ return {sha,metres:m.lengthM,compiled,fits,bands,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
+    refs,welded,traffic:false as const};
+ }
+ function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.001;}
+@@ -114,7 +117,7 @@
+ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<ReturnType<typeof prepareUnifiedReturn>>){
+  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
+  for(const s of p.compiled)for(const group of s.groups){
+-   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
++   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,p.bands);
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
