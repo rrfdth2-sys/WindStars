@@ -1,0 +1,56 @@
+/* Only the active Silver Foothills rider panel has this speed label.
+   Global label/button flex rules otherwise override the native hidden state. */
+#m02-rail-controls > label[data-m02-speed-panel][hidden],
+body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > button[hidden] {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Leave the radar and the right-hand settings cluster in place. The report
+     and copy fallback remain accessible by scrolling inside the instrument. */
+  body:not(.lens):has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf {
+    top: max(3px, env(safe-area-inset-top)) !important;
+    left: clamp(188px, 100vw - 353px, 50vw) !important;
+    width: clamp(144px, 100vw - 362px, 216px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    gap: 4px;
+    max-height: min(30svh, 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > button {
+    grid-row: 1;
+    width: 100%;
+    height: 44px;
+    font-size: 12px;
+    padding: 2px 4px !important;
+  }
+  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > :is(pre, textarea):not([hidden]) {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    pointer-events: auto !important;
+    touch-action: pan-y;
+    user-select: text;
+  }
+  /* Fit all four stops and mode switches above the normal driving row.
+     In edit mode the existing native scroll pane keeps the top HUD clear. */
+  #m02-rail-controls.m02-transport-panel:has(> [data-m02-speed-panel]) > :is([data-m02-picker], [data-m02-cruise]):not([hidden]) {
+    gap: 4px;
+    font-size: 13px;
+    touch-action: pan-y;
+  }
+  #m02-rail-controls.m02-transport-panel:has(> [data-m02-speed-panel]) > :is([data-m02-picker], [data-m02-cruise]) button {
+    padding-inline: 5px;
+  }
+  #m02-rail-controls:has(> [data-m02-speed-panel]):has(> [data-m02-picker]:not([hidden])) > [data-m02-cruise]:not([hidden]) {
+    max-height: clamp(66px, 100svh - 237px, 175px);
+  }
+  #m02-rail-controls:has(> [data-m02-speed-panel]) > [data-m02-cruise] output:empty {
+    display: none;
+  }
+  body:has(#ws-full-perf-summary:not([hidden])) #m02-rail-controls:has(> [data-m02-speed-panel]):has(> [data-m02-picker]:not([hidden])) > [data-m02-cruise]:not([hidden]) {
+    max-height: clamp(54px, 70svh - 168px, 150px);
+  }
+}
