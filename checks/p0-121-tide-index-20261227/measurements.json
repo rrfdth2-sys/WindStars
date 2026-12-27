@@ -1,0 +1,776 @@
+{
+  "decision": "HOLD",
+  "timing": "Shared CPU. Instrumentation in timed simulation. Diagnostic only, no speedup or runtime change.",
+  "hz": 60,
+  "counts": [
+    "fullIndexes",
+    "sealedQueries",
+    "stepBuilds",
+    "demand",
+    "explicitIncludingDemand",
+    "deferred",
+    "controllers"
+  ],
+  "pairedSteps": 337,
+  "stateDigest": "3dce1a46ed6324947d7cb5311fc279b1e5b1cc84ff6a8803bd47602cd00a2080",
+  "traces": {
+    "A": {
+      "all": {
+        "first": 1,
+        "last": 337,
+        "steps": 337,
+        "simSeconds": 5.616667,
+        "counts": [
+          775,
+          414928,
+          48,
+          239,
+          727,
+          289,
+          337
+        ],
+        "byTrigger": {
+          "observer": 24,
+          "initialShell": 3,
+          "fixture": 4,
+          "terrain": 11,
+          "stationaryLift": 265,
+          "stand": 214,
+          "movingShell": 205,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 137.9822,
+        "queriesPerSimSec": 73874.4214,
+        "railQueries": 982,
+        "railQueriesPerSimSec": 174.8368,
+        "threadMsPerSimSec": 4815.1189,
+        "threadMsPerStep": 80.252,
+        "threadP95ms": 117.115,
+        "wallP95ms": 118.254,
+        "worldStepP95ms": 34.892
+      },
+      "withObserver": {
+        "first": 1,
+        "last": 24,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          27,
+          12858,
+          0,
+          24,
+          27,
+          24,
+          24
+        ],
+        "byTrigger": {
+          "observer": 24,
+          "initialShell": 3
+        },
+        "treesPerSimSec": 67.5,
+        "queriesPerSimSec": 32145.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 2650.195,
+        "threadMsPerStep": 44.1699,
+        "threadP95ms": 43.321,
+        "wallP95ms": 42.515,
+        "worldStepP95ms": 31.306
+      },
+      "station": {
+        "first": 25,
+        "last": 48,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          0,
+          13404,
+          0,
+          0,
+          0,
+          24,
+          24
+        ],
+        "byTrigger": {},
+        "treesPerSimSec": 0.0,
+        "queriesPerSimSec": 33510.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 1523.48,
+        "threadMsPerStep": 25.3913,
+        "threadP95ms": 31.976,
+        "wallP95ms": 32.487,
+        "worldStepP95ms": 18.753
+      },
+      "callAndDrive": {
+        "first": 49,
+        "last": 312,
+        "steps": 264,
+        "simSeconds": 4.4,
+        "counts": [
+          745,
+          283019,
+          48,
+          215,
+          697,
+          216,
+          264
+        ],
+        "byTrigger": {
+          "fixture": 3,
+          "terrain": 10,
+          "stationaryLift": 264,
+          "stand": 214,
+          "movingShell": 205,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 169.3182,
+        "queriesPerSimSec": 64322.5,
+        "railQueries": 981,
+        "railQueriesPerSimSec": 222.9545,
+        "threadMsPerSimSec": 5523.3507,
+        "threadMsPerStep": 92.0558,
+        "threadP95ms": 119.708,
+        "wallP95ms": 119.527,
+        "worldStepP95ms": 34.77
+      },
+      "requestAndStart": {
+        "first": 49,
+        "last": 55,
+        "steps": 7,
+        "simSeconds": 0.116667,
+        "counts": [
+          21,
+          5472,
+          0,
+          6,
+          21,
+          7,
+          7
+        ],
+        "byTrigger": {
+          "fixture": 3,
+          "terrain": 5,
+          "stationaryLift": 7,
+          "stand": 6
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 46902.8571,
+        "railQueries": 26,
+        "railQueriesPerSimSec": 222.8571,
+        "threadMsPerSimSec": 4249.1657,
+        "threadMsPerStep": 70.8194,
+        "threadP95ms": 75.685,
+        "wallP95ms": 74.404,
+        "worldStepP95ms": 19.972
+      },
+      "signalMotion": {
+        "first": 56,
+        "last": 199,
+        "steps": 144,
+        "simSeconds": 2.4,
+        "counts": [
+          432,
+          143014,
+          0,
+          144,
+          432,
+          144,
+          144
+        ],
+        "byTrigger": {
+          "stand": 144,
+          "stationaryLift": 144,
+          "movingShell": 144
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 59589.1667,
+        "railQueries": 399,
+        "railQueriesPerSimSec": 166.25,
+        "threadMsPerSimSec": 5423.5479,
+        "threadMsPerStep": 90.3925,
+        "threadP95ms": 103.915,
+        "wallP95ms": 106.21,
+        "worldStepP95ms": 22.212
+      },
+      "signalBrake": {
+        "first": 200,
+        "last": 200,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          2,
+          1076,
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "stand": 1,
+          "stationaryLift": 1
+        },
+        "treesPerSimSec": 120.0,
+        "queriesPerSimSec": 64560.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4756.5,
+        "threadMsPerStep": 79.275,
+        "threadP95ms": 79.275,
+        "wallP95ms": 78.728,
+        "worldStepP95ms": 22.392
+      },
+      "points": {
+        "first": 201,
+        "last": 250,
+        "steps": 50,
+        "simSeconds": 0.833333,
+        "counts": [
+          101,
+          28578,
+          48,
+          3,
+          53,
+          2,
+          50
+        ],
+        "byTrigger": {
+          "stand": 2,
+          "stationaryLift": 50,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 121.2,
+        "queriesPerSimSec": 34293.6,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4284.7512,
+        "threadMsPerStep": 71.4125,
+        "threadP95ms": 92.0,
+        "wallP95ms": 94.48,
+        "worldStepP95ms": 37.694
+      },
+      "wideOnly": {
+        "first": 203,
+        "last": 250,
+        "steps": 48,
+        "simSeconds": 0.8,
+        "counts": [
+          96,
+          26448,
+          48,
+          0,
+          48,
+          0,
+          48
+        ],
+        "byTrigger": {
+          "stationaryLift": 48,
+          "wide": 48
+        },
+        "treesPerSimSec": 120.0,
+        "queriesPerSimSec": 33060.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4244.4388,
+        "threadMsPerStep": 70.7406,
+        "threadP95ms": 87.706,
+        "wallP95ms": 87.973,
+        "worldStepP95ms": 37.694
+      },
+      "proveLow": {
+        "first": 251,
+        "last": 251,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          6,
+          15316,
+          0,
+          0,
+          6,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "stationaryLift": 1,
+          "terrain": 5
+        },
+        "treesPerSimSec": 360.0,
+        "queriesPerSimSec": 918960.0,
+        "railQueries": 140,
+        "railQueriesPerSimSec": 8400.0,
+        "threadMsPerSimSec": 64113.54,
+        "threadMsPerStep": 1068.559,
+        "threadP95ms": 1068.559,
+        "wallP95ms": 1071.436,
+        "worldStepP95ms": 32.333
+      },
+      "lowMotion": {
+        "first": 252,
+        "last": 312,
+        "steps": 61,
+        "simSeconds": 1.016667,
+        "counts": [
+          183,
+          89563,
+          0,
+          61,
+          183,
+          61,
+          61
+        ],
+        "byTrigger": {
+          "stand": 61,
+          "stationaryLift": 61,
+          "movingShell": 61
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 88094.7541,
+        "railQueries": 416,
+        "railQueriesPerSimSec": 409.1803,
+        "threadMsPerSimSec": 5972.4905,
+        "threadMsPerStep": 99.5415,
+        "threadP95ms": 135.527,
+        "wallP95ms": 136.007,
+        "worldStepP95ms": 30.275
+      },
+      "intervention": {
+        "first": 313,
+        "last": 313,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          3,
+          5747,
+          0,
+          0,
+          3,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "fixture": 1,
+          "stationaryLift": 1,
+          "terrain": 1
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 344820.0,
+        "railQueries": 1,
+        "railQueriesPerSimSec": 60.0,
+        "threadMsPerSimSec": 7646.58,
+        "threadMsPerStep": 127.443,
+        "threadP95ms": 127.443,
+        "wallP95ms": 124.904,
+        "worldStepP95ms": 40.093
+      },
+      "faultWait": {
+        "first": 314,
+        "last": 337,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          0,
+          99900,
+          0,
+          0,
+          0,
+          24,
+          24
+        ],
+        "byTrigger": {},
+        "treesPerSimSec": 0.0,
+        "queriesPerSimSec": 249750.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 2363.155,
+        "threadMsPerStep": 39.3859,
+        "threadP95ms": 47.925,
+        "wallP95ms": 46.176,
+        "worldStepP95ms": 36.154
+      }
+    },
+    "B": {
+      "all": {
+        "first": 1,
+        "last": 337,
+        "steps": 337,
+        "simSeconds": 5.616667,
+        "counts": [
+          775,
+          414930,
+          48,
+          240,
+          727,
+          289,
+          337
+        ],
+        "byTrigger": {
+          "observer": 24,
+          "initialShell": 3,
+          "fixture": 3,
+          "terrain": 11,
+          "stationaryLift": 265,
+          "stand": 215,
+          "movingShell": 205,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 137.9822,
+        "queriesPerSimSec": 73874.7774,
+        "railQueries": 982,
+        "railQueriesPerSimSec": 174.8368,
+        "threadMsPerSimSec": 4668.8104,
+        "threadMsPerStep": 77.8135,
+        "threadP95ms": 127.849,
+        "wallP95ms": 129.587,
+        "worldStepP95ms": 36.806
+      },
+      "withObserver": {
+        "first": 1,
+        "last": 24,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          27,
+          12858,
+          0,
+          24,
+          27,
+          24,
+          24
+        ],
+        "byTrigger": {
+          "observer": 24,
+          "initialShell": 3
+        },
+        "treesPerSimSec": 67.5,
+        "queriesPerSimSec": 32145.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 2383.2075,
+        "threadMsPerStep": 39.7201,
+        "threadP95ms": 44.009,
+        "wallP95ms": 41.699,
+        "worldStepP95ms": 32.097
+      },
+      "station": {
+        "first": 25,
+        "last": 48,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          0,
+          13404,
+          0,
+          0,
+          0,
+          24,
+          24
+        ],
+        "byTrigger": {},
+        "treesPerSimSec": 0.0,
+        "queriesPerSimSec": 33510.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 1459.065,
+        "threadMsPerStep": 24.3178,
+        "threadP95ms": 28.001,
+        "wallP95ms": 27.415,
+        "worldStepP95ms": 16.377
+      },
+      "callAndDrive": {
+        "first": 49,
+        "last": 312,
+        "steps": 264,
+        "simSeconds": 4.4,
+        "counts": [
+          745,
+          283019,
+          48,
+          215,
+          697,
+          216,
+          264
+        ],
+        "byTrigger": {
+          "fixture": 3,
+          "terrain": 10,
+          "stationaryLift": 264,
+          "stand": 214,
+          "movingShell": 205,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 169.3182,
+        "queriesPerSimSec": 64322.5,
+        "railQueries": 981,
+        "railQueriesPerSimSec": 222.9545,
+        "threadMsPerSimSec": 5362.8461,
+        "threadMsPerStep": 89.3808,
+        "threadP95ms": 128.481,
+        "wallP95ms": 129.918,
+        "worldStepP95ms": 37.217
+      },
+      "requestAndStart": {
+        "first": 49,
+        "last": 55,
+        "steps": 7,
+        "simSeconds": 0.116667,
+        "counts": [
+          21,
+          5472,
+          0,
+          6,
+          21,
+          7,
+          7
+        ],
+        "byTrigger": {
+          "fixture": 3,
+          "terrain": 5,
+          "stationaryLift": 7,
+          "stand": 6
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 46902.8571,
+        "railQueries": 26,
+        "railQueriesPerSimSec": 222.8571,
+        "threadMsPerSimSec": 4180.1829,
+        "threadMsPerStep": 69.6697,
+        "threadP95ms": 79.807,
+        "wallP95ms": 79.658,
+        "worldStepP95ms": 20.518
+      },
+      "signalMotion": {
+        "first": 56,
+        "last": 199,
+        "steps": 144,
+        "simSeconds": 2.4,
+        "counts": [
+          432,
+          143014,
+          0,
+          144,
+          432,
+          144,
+          144
+        ],
+        "byTrigger": {
+          "stand": 144,
+          "stationaryLift": 144,
+          "movingShell": 144
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 59589.1667,
+        "railQueries": 399,
+        "railQueriesPerSimSec": 166.25,
+        "threadMsPerSimSec": 5412.1229,
+        "threadMsPerStep": 90.202,
+        "threadP95ms": 103.997,
+        "wallP95ms": 103.697,
+        "worldStepP95ms": 22.374
+      },
+      "signalBrake": {
+        "first": 200,
+        "last": 200,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          2,
+          1076,
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "stand": 1,
+          "stationaryLift": 1
+        },
+        "treesPerSimSec": 120.0,
+        "queriesPerSimSec": 64560.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4415.58,
+        "threadMsPerStep": 73.593,
+        "threadP95ms": 73.593,
+        "wallP95ms": 73.339,
+        "worldStepP95ms": 20.849
+      },
+      "points": {
+        "first": 201,
+        "last": 250,
+        "steps": 50,
+        "simSeconds": 0.833333,
+        "counts": [
+          101,
+          28578,
+          48,
+          3,
+          53,
+          2,
+          50
+        ],
+        "byTrigger": {
+          "stand": 2,
+          "stationaryLift": 50,
+          "pin": 1,
+          "wide": 48
+        },
+        "treesPerSimSec": 121.2,
+        "queriesPerSimSec": 34293.6,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4348.77,
+        "threadMsPerStep": 72.4795,
+        "threadP95ms": 87.583,
+        "wallP95ms": 85.14,
+        "worldStepP95ms": 41.456
+      },
+      "wideOnly": {
+        "first": 203,
+        "last": 250,
+        "steps": 48,
+        "simSeconds": 0.8,
+        "counts": [
+          96,
+          26448,
+          48,
+          0,
+          48,
+          0,
+          48
+        ],
+        "byTrigger": {
+          "stationaryLift": 48,
+          "wide": 48
+        },
+        "treesPerSimSec": 120.0,
+        "queriesPerSimSec": 33060.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 4330.3038,
+        "threadMsPerStep": 72.1717,
+        "threadP95ms": 87.583,
+        "wallP95ms": 85.14,
+        "worldStepP95ms": 41.456
+      },
+      "proveLow": {
+        "first": 251,
+        "last": 251,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          6,
+          15316,
+          0,
+          0,
+          6,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "stationaryLift": 1,
+          "terrain": 5
+        },
+        "treesPerSimSec": 360.0,
+        "queriesPerSimSec": 918960.0,
+        "railQueries": 140,
+        "railQueriesPerSimSec": 8400.0,
+        "threadMsPerSimSec": 55638.9,
+        "threadMsPerStep": 927.315,
+        "threadP95ms": 927.315,
+        "wallP95ms": 933.34,
+        "worldStepP95ms": 48.078
+      },
+      "lowMotion": {
+        "first": 252,
+        "last": 312,
+        "steps": 61,
+        "simSeconds": 1.016667,
+        "counts": [
+          183,
+          89563,
+          0,
+          61,
+          183,
+          61,
+          61
+        ],
+        "byTrigger": {
+          "stand": 61,
+          "stationaryLift": 61,
+          "movingShell": 61
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 88094.7541,
+        "railQueries": 416,
+        "railQueriesPerSimSec": 409.1803,
+        "threadMsPerSimSec": 5404.7774,
+        "threadMsPerStep": 90.0796,
+        "threadP95ms": 139.902,
+        "wallP95ms": 140.598,
+        "worldStepP95ms": 31.62
+      },
+      "intervention": {
+        "first": 313,
+        "last": 313,
+        "steps": 1,
+        "simSeconds": 0.016667,
+        "counts": [
+          3,
+          5749,
+          0,
+          1,
+          3,
+          1,
+          1
+        ],
+        "byTrigger": {
+          "stand": 1,
+          "stationaryLift": 1,
+          "terrain": 1
+        },
+        "treesPerSimSec": 180.0,
+        "queriesPerSimSec": 344940.0,
+        "railQueries": 1,
+        "railQueriesPerSimSec": 60.0,
+        "threadMsPerSimSec": 8157.78,
+        "threadMsPerStep": 135.963,
+        "threadP95ms": 135.963,
+        "wallP95ms": 136.807,
+        "worldStepP95ms": 36.806
+      },
+      "faultWait": {
+        "first": 314,
+        "last": 337,
+        "steps": 24,
+        "simSeconds": 0.4,
+        "counts": [
+          0,
+          99900,
+          0,
+          0,
+          0,
+          24,
+          24
+        ],
+        "byTrigger": {},
+        "treesPerSimSec": 0.0,
+        "queriesPerSimSec": 249750.0,
+        "railQueries": 0,
+        "railQueriesPerSimSec": 0.0,
+        "threadMsPerSimSec": 2384.3925,
+        "threadMsPerStep": 39.7399,
+        "threadP95ms": 44.0,
+        "wallP95ms": 44.917,
+        "worldStepP95ms": 34.594
+      }
+    }
+  }
+}

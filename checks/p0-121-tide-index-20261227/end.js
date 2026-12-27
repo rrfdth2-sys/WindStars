@@ -1,0 +1,27 @@
+  tick(48,6);
+  assert(phys.grounded&&game.p.distanceTo(target)<.12&&car()[1]===st.home&&!rail.busy()&&!recalling());
+  scope121='request';
+  const p121=globalThis.__ahead121(12);
+  const plug121=phys.box(p121.x,p121.y+91,p121.z,.24,.57,.24);w.updateSceneQueries();
+  assert.notEqual(earlier121,w.colliders.raw.coSetTranslation);
+  goodWeather=false;use('call');assert(!recalling());goodWeather=true;
+  const move121=(v)=>{earlier121.call(w.colliders.raw,plug121.handle,v.x,v.y,v.z);w.updateSceneQueries();assert(Math.abs(plug121.translation().y-v.y)<.0001)};
+  move121(new V(-92.19,-25.08,-196.22));use('call');assert(!recalling());
+  move121(p121.clone().addScaledVector(up,91));use("call");assert(recalling());assert(!rail.board());
+  held121.push([report.ticks,'request',prev121(),messages.length]);
+  tick(264,6);
+  assert(recalling()&&call().block==='lower'&&car()[2]>.7&&sw().real.locked==='west');
+  const vp=car()[1],center121=globalThis.__ahead121(vp+1.12).clone().addScaledVector(up,.80);
+  scope121='intervene';move121(center121);
+  held121.push([report.ticks,'old-native-write',prev121(),vp,car()[2],idx(plug121),center121.toArray()]);
+  tick(1,6);
+  held121.push([report.ticks,'first-response',prev121(),car()[1],car()[2],call(),readout('m02TideObstacle')]);
+  tick(24,6);
+  held121.push([report.ticks,'final',prev121(),car()[1],car()[2],call(),readout('m02TideObstacle')]);
+  const tail=prev121();
+  if(trace121)assert.equal(events121.length,tail[0]-beg121[0]);
+  flush('result121.json',{source:report.source,driver:report.test,trace:trace121,rows:rows121,events:events121,head:beg121,tail,stacks:stack121,patterns:serial121.map(JSON.parse),actions:held121});
+  assert(!recalling()&&call().fault&&car()[2]===0&&!rail.mounted()&&phys.grounded&&!phys.railWindow);
+  report.state='SHORT_REMOTE_BLOCKED';
+  checkpoint();assert.equal(reads.checked,report.ticks);
+
