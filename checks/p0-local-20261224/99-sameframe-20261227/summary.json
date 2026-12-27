@@ -1,0 +1,849 @@
+{
+  "receipt": "One shared simulation tick per view. Three render submissions per lane.",
+  "scope": "Pass-level comparison only. Main used final A reflection. Independent final output cross-checks in archive 98.",
+  "stats": {
+    "ab": 19,
+    "aa": 23,
+    "ba": 11,
+    "abComponents": 23,
+    "aaComponents": 30,
+    "baComponents": 11,
+    "targets": 20,
+    "pixels": 18911232,
+    "drawA": 22993,
+    "drawB": 21794,
+    "saved": 1199,
+    "triangles": 26643951,
+    "fixedA": 2321,
+    "fixedB": 1122,
+    "expanded": 22993,
+    "animatedLift": 766,
+    "transparent": 1545,
+    "matrices": 66256,
+    "batches": 417,
+    "buffers": 35321,
+    "bufferBytes": 679644800,
+    "otherInstances": 398792
+  },
+  "perChannel": {
+    "mirror": {
+      "targets": 4,
+      "pixels": 655360,
+      "drawA": 8927,
+      "drawB": 8547,
+      "saved": 380,
+      "triangles": 8714469,
+      "fixedA": 822,
+      "fixedB": 442,
+      "expanded": 8927,
+      "animatedLift": 264,
+      "transparent": 572,
+      "matrices": 21689,
+      "batches": 149,
+      "buffers": 13178,
+      "bufferBytes": 206285730,
+      "otherInstances": 195935
+    },
+    "main": {
+      "targets": 7,
+      "pixels": 6451200,
+      "drawA": 13021,
+      "drawB": 12202,
+      "saved": 819,
+      "triangles": 14907185,
+      "fixedA": 1499,
+      "fixedB": 680,
+      "expanded": 13021,
+      "animatedLift": 502,
+      "transparent": 973,
+      "matrices": 44567,
+      "batches": 268,
+      "buffers": 19282,
+      "bufferBytes": 376970438,
+      "otherInstances": 201202
+    },
+    "shadow": {
+      "targets": 7,
+      "pixels": 9961472,
+      "drawA": 1043,
+      "drawB": 1043,
+      "saved": 0,
+      "triangles": 3022293,
+      "fixedA": 0,
+      "fixedB": 0,
+      "expanded": 1043,
+      "animatedLift": 0,
+      "transparent": 0,
+      "matrices": 0,
+      "batches": 0,
+      "buffers": 2853,
+      "bufferBytes": 96388352,
+      "otherInstances": 1655
+    },
+    "grade": {
+      "targets": 2,
+      "pixels": 1843200,
+      "drawA": 2,
+      "drawB": 2,
+      "saved": 0,
+      "triangles": 4,
+      "fixedA": 0,
+      "fixedB": 0,
+      "expanded": 2,
+      "animatedLift": 0,
+      "transparent": 0,
+      "matrices": 0,
+      "batches": 0,
+      "buffers": 8,
+      "bufferBytes": 280,
+      "otherInstances": 0
+    }
+  },
+  "views": [
+    {
+      "tag": "meadow",
+      "drawA": 4519,
+      "drawB": 4261,
+      "triangles": 5598671,
+      "saved": 258,
+      "diagnostic": false
+    },
+    {
+      "tag": "right",
+      "drawA": 4585,
+      "drawB": 4585,
+      "triangles": 3506397,
+      "saved": 0,
+      "diagnostic": false
+    },
+    {
+      "tag": "back",
+      "drawA": 4495,
+      "drawB": 4237,
+      "triangles": 5593853,
+      "saved": 258,
+      "diagnostic": false
+    },
+    {
+      "tag": "high-ridge-cut",
+      "drawA": 794,
+      "drawB": 598,
+      "triangles": 1389205,
+      "saved": 196,
+      "diagnostic": true
+    },
+    {
+      "tag": "high-ridge-down",
+      "drawA": 550,
+      "drawB": 421,
+      "triangles": 1152878,
+      "saved": 129,
+      "diagnostic": true
+    },
+    {
+      "tag": "edge-in",
+      "drawA": 5309,
+      "drawB": 5070,
+      "triangles": 6101656,
+      "saved": 239,
+      "diagnostic": true
+    },
+    {
+      "tag": "edge-out",
+      "drawA": 2741,
+      "drawB": 2622,
+      "triangles": 3301291,
+      "saved": 119,
+      "diagnostic": true
+    }
+  ],
+  "reflections": [
+    {
+      "tag": "meadow",
+      "ab": {
+        "pixels": 5,
+        "components": 6,
+        "peak": 1,
+        "sum": 6,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          55,
+          141,
+          69,
+          146
+        ]
+      },
+      "aa": {
+        "pixels": 8,
+        "components": 10,
+        "peak": 1,
+        "sum": 10,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          55,
+          141,
+          69,
+          152
+        ]
+      },
+      "ba": {
+        "pixels": 6,
+        "components": 6,
+        "peak": 1,
+        "sum": 6,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          55,
+          141,
+          67,
+          152
+        ]
+      },
+      "region": [
+        157,
+        114,
+        168,
+        187
+      ],
+      "gapFinal": 90
+    },
+    {
+      "tag": "right",
+      "ab": {
+        "pixels": 0,
+        "components": 0,
+        "peak": 0,
+        "sum": 0,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": null
+      },
+      "aa": {
+        "pixels": 0,
+        "components": 0,
+        "peak": 0,
+        "sum": 0,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": null
+      },
+      "ba": {
+        "pixels": 0,
+        "components": 0,
+        "peak": 0,
+        "sum": 0,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": null
+      },
+      "region": null,
+      "gapFinal": null
+    },
+    {
+      "tag": "back",
+      "ab": {
+        "pixels": 9,
+        "components": 11,
+        "peak": 1,
+        "sum": 11,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          53,
+          141,
+          67,
+          153
+        ]
+      },
+      "aa": {
+        "pixels": 9,
+        "components": 12,
+        "peak": 1,
+        "sum": 12,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          53,
+          141,
+          67,
+          153
+        ]
+      },
+      "ba": {
+        "pixels": 3,
+        "components": 3,
+        "peak": 1,
+        "sum": 3,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          61,
+          141,
+          65,
+          141
+        ]
+      },
+      "region": [
+        155,
+        114,
+        167,
+        188
+      ],
+      "gapFinal": 90
+    },
+    {
+      "tag": "edge-in",
+      "ab": {
+        "pixels": 5,
+        "components": 6,
+        "peak": 1,
+        "sum": 6,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          87,
+          125,
+          484,
+          163
+        ]
+      },
+      "aa": {
+        "pixels": 6,
+        "components": 8,
+        "peak": 1,
+        "sum": 8,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          87,
+          125,
+          484,
+          163
+        ]
+      },
+      "ba": {
+        "pixels": 2,
+        "components": 2,
+        "peak": 1,
+        "sum": 2,
+        "alpha": 0,
+        "over1": 0,
+        "bbox": [
+          87,
+          125,
+          100,
+          128
+        ]
+      },
+      "region": [
+        167,
+        96,
+        179,
+        162
+      ],
+      "gapFinal": 67
+    }
+  ],
+  "prior98": {
+    "main": 11,
+    "orderDifferent": 19,
+    "shadow": 11,
+    "mirror": 8,
+    "mirrorDifferent": 6
+  },
+  "meadowLink": {
+    "main": {
+      "sameAs98A": false,
+      "sameAs98B": false,
+      "pixelsMatch98A": true,
+      "pixelsMatch98B": true
+    },
+    "mirror": {
+      "sameAs98A": false,
+      "sameAs98B": false,
+      "pixelsMatch98A": false,
+      "pixelsMatch98B": false
+    },
+    "shadow": {
+      "sameAs98A": true,
+      "sameAs98B": true,
+      "pixelsMatch98A": true,
+      "pixelsMatch98B": true
+    }
+  },
+  "timing": {
+    "excluded": "first return only",
+    "note": "Consecutive moving game ticks. No GPU fences, presentation or FPS inference.",
+    "samples": {
+      "A": {
+        "render": {
+          "n": 4,
+          "median": 89.75,
+          "mean": 90.35,
+          "maximum": 100.6,
+          "minimum": 81.3
+        },
+        "sim": {
+          "n": 4,
+          "median": 133.05,
+          "mean": 135.05,
+          "maximum": 144.6,
+          "minimum": 129.5
+        },
+        "frame": {
+          "n": 4,
+          "median": 234.75,
+          "mean": 233.375,
+          "maximum": 246.4,
+          "minimum": 217.6
+        },
+        "ms": {
+          "n": 4,
+          "median": 244.4,
+          "mean": 242.25,
+          "maximum": 262.3,
+          "minimum": 217.9
+        },
+        "draw": {
+          "n": 4,
+          "median": 4492.0,
+          "mean": 4491,
+          "maximum": 4493,
+          "minimum": 4487
+        },
+        "tri": {
+          "n": 4,
+          "median": 5590543.0,
+          "mean": 5590321.5,
+          "maximum": 5590633,
+          "minimum": 5589567
+        }
+      },
+      "B": {
+        "render": {
+          "n": 4,
+          "median": 86.75,
+          "mean": 88.9,
+          "maximum": 99.7,
+          "minimum": 82.4
+        },
+        "sim": {
+          "n": 4,
+          "median": 151.95,
+          "mean": 150.4,
+          "maximum": 170.2,
+          "minimum": 127.5
+        },
+        "frame": {
+          "n": 4,
+          "median": 245.15,
+          "mean": 245.4,
+          "maximum": 275.5,
+          "minimum": 215.8
+        },
+        "ms": {
+          "n": 4,
+          "median": 252.7,
+          "mean": 253.175,
+          "maximum": 281.6,
+          "minimum": 225.7
+        },
+        "draw": {
+          "n": 4,
+          "median": 4233.5,
+          "mean": 4233.5,
+          "maximum": 4236,
+          "minimum": 4231
+        },
+        "tri": {
+          "n": 4,
+          "median": 5590471.0,
+          "mean": 5590417,
+          "maximum": 5590705,
+          "minimum": 5590021
+        }
+      }
+    }
+  },
+  "independent": [
+    {
+      "from": "same",
+      "to": "control",
+      "tag": "meadow",
+      "main": {
+        "changedRows": 91,
+        "changedAppearanceRows": 91,
+        "sameImage": true,
+        "rowCount": 2258
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 76,
+        "changedAppearanceRows": 76,
+        "sameImage": false,
+        "rowCount": 2098,
+        "byStage": {
+          "pre": 10,
+          "through": 10,
+          "opaque": 10,
+          "final": 10
+        },
+        "final": {
+          "pixels": 10,
+          "components": 12,
+          "peak": 1,
+          "sum": 12,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            55,
+            141,
+            73,
+            149
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "same",
+      "to": "control",
+      "tag": "right",
+      "main": {
+        "changedRows": 128,
+        "changedAppearanceRows": 118,
+        "sameImage": false,
+        "rowCount": 2249
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 116,
+        "changedAppearanceRows": 110,
+        "sameImage": true,
+        "rowCount": 2173,
+        "byStage": {
+          "opaque": 0,
+          "final": 0
+        },
+        "final": {
+          "pixels": 0,
+          "components": 0,
+          "peak": 0,
+          "sum": 0,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": null
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "same",
+      "to": "control",
+      "tag": "back",
+      "main": {
+        "changedRows": 91,
+        "changedAppearanceRows": 91,
+        "sameImage": true,
+        "rowCount": 2241
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 76,
+        "changedAppearanceRows": 76,
+        "sameImage": false,
+        "rowCount": 2091,
+        "byStage": {
+          "pre": 7,
+          "through": 7,
+          "opaque": 7,
+          "final": 7
+        },
+        "final": {
+          "pixels": 7,
+          "components": 11,
+          "peak": 1,
+          "sum": 11,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            53,
+            141,
+            64,
+            153
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "same",
+      "to": "repeat",
+      "tag": "meadow",
+      "main": {
+        "changedRows": 91,
+        "changedAppearanceRows": 91,
+        "sameImage": true,
+        "rowCount": 2258
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 76,
+        "changedAppearanceRows": 76,
+        "sameImage": false,
+        "rowCount": 2098,
+        "byStage": {
+          "pre": 9,
+          "through": 9,
+          "opaque": 9,
+          "final": 9
+        },
+        "final": {
+          "pixels": 9,
+          "components": 13,
+          "peak": 1,
+          "sum": 13,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            55,
+            141,
+            69,
+            152
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "control",
+      "to": "repeat",
+      "tag": "meadow",
+      "main": {
+        "changedRows": 7,
+        "changedAppearanceRows": 6,
+        "sameImage": true,
+        "rowCount": 2258
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": false,
+        "rowCount": 2098,
+        "byStage": {
+          "pre": 10,
+          "through": 10,
+          "opaque": 10,
+          "final": 10
+        },
+        "final": {
+          "pixels": 10,
+          "components": 11,
+          "peak": 1,
+          "sum": 11,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            55,
+            141,
+            73,
+            152
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "same",
+      "to": "repeat",
+      "tag": "right",
+      "main": {
+        "changedRows": 115,
+        "changedAppearanceRows": 115,
+        "sameImage": false,
+        "rowCount": 2249
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 107,
+        "changedAppearanceRows": 107,
+        "sameImage": true,
+        "rowCount": 2173,
+        "byStage": {
+          "opaque": 0,
+          "final": 0
+        },
+        "final": {
+          "pixels": 0,
+          "components": 0,
+          "peak": 0,
+          "sum": 0,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": null
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "control",
+      "to": "repeat",
+      "tag": "right",
+      "main": {
+        "changedRows": 29,
+        "changedAppearanceRows": 18,
+        "sameImage": true,
+        "rowCount": 2249
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 22,
+        "changedAppearanceRows": 15,
+        "sameImage": true,
+        "rowCount": 2173,
+        "byStage": {
+          "opaque": 0,
+          "final": 0
+        },
+        "final": {
+          "pixels": 0,
+          "components": 0,
+          "peak": 0,
+          "sum": 0,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": null
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "same",
+      "to": "repeat",
+      "tag": "back",
+      "main": {
+        "changedRows": 91,
+        "changedAppearanceRows": 91,
+        "sameImage": true,
+        "rowCount": 2241
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 76,
+        "changedAppearanceRows": 76,
+        "sameImage": false,
+        "rowCount": 2091,
+        "byStage": {
+          "pre": 8,
+          "through": 8,
+          "opaque": 8,
+          "final": 8
+        },
+        "final": {
+          "pixels": 8,
+          "components": 10,
+          "peak": 1,
+          "sum": 10,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            53,
+            141,
+            67,
+            153
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    },
+    {
+      "from": "control",
+      "to": "repeat",
+      "tag": "back",
+      "main": {
+        "changedRows": 7,
+        "changedAppearanceRows": 6,
+        "sameImage": true,
+        "rowCount": 2241
+      },
+      "shadow": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": true,
+        "rowCount": 163
+      },
+      "mirror": {
+        "changedRows": 0,
+        "changedAppearanceRows": 0,
+        "sameImage": false,
+        "rowCount": 2091,
+        "byStage": {
+          "pre": 7,
+          "through": 7,
+          "opaque": 7,
+          "final": 7
+        },
+        "final": {
+          "pixels": 7,
+          "components": 9,
+          "peak": 1,
+          "sum": 9,
+          "over1": 0,
+          "alpha": 0,
+          "bbox": [
+            54,
+            141,
+            67,
+            146
+          ]
+        },
+        "unchangedStatistics": true
+      }
+    }
+  ],
+  "minMemoryMiB": 5671
+}
