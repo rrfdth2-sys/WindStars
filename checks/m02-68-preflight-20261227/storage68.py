@@ -23,6 +23,25 @@ def field(stream):
    b=stream.read(n);assert len(b)==n
    return b
  raise ValueError('invalid variable length')
+def verifiedBlocks(raw):
+ # LevelDB uses masked CRC32C over the physical record type byte followed by its payload.
+ def masked(chunk):
+  c=0xffffffff
+  for value in chunk:
+   c^=value
+   for _ in range(8): c=(c>>1)^(0x82f63b78 if c&1 else 0)
+  c^=0xffffffff
+  return (((c>>15)|(c<<17))+0xa282ead8)&0xffffffff
+ assert masked(b'123456789')==((((0xe3069283>>15)|(0xe3069283<<17))+0xa282ead8)&0xffffffff)
+ offset=count=0
+ while offset<len(raw):
+  digest,length,typ=struct.unpack_from('<IHB',raw,offset)
+  end=offset+7+length
+  assert typ==1 and end<=len(raw) and masked(raw[offset+6:end])==digest
+  offset=end
+  count+=1
+ assert offset==len(raw) and count
+ return count
 def entries(data):
  # These new directories have a single log under one block, only complete WriteBatch records.
  assert len(data)<32768
@@ -74,7 +93,7 @@ for kind in ('empty','station'):
  else:
   assert all(k not in values for k in old)
   assert sorted(json.loads(values[guide]))==['signs','target']
- out[kind]=dict(sealedLog=sha(data),applicationRecords=len(rows),distinctKeys=len(values),legacyKeysMatched=8 if kind=='station'else 0,
+ out[kind]=dict(sealedLog=sha(data),crc32cRecords=verifiedBlocks(data),applicationRecords=len(rows),distinctKeys=len(values),legacyKeysMatched=8 if kind=='station'else 0,
   guidePreference=guide in values,candidateKeys=len(baseline),preCloseDigestPresent=True,
   preCloseDigestIsLast=sha(saves[-1].encode())==records[kind]['savedEndHash'],lastVsMarkedLocalXYZ_M=distance,
   persistedHigh=True,originalAdaptiveSetting=final['prefs']['adaptive'])
