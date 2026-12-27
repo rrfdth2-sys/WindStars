@@ -1,13 +1,13 @@
 {
   "result": "VERIFIED_PREFIX_HOLD",
   "session": "2026-12-27T09:35:14.132Z",
-  "ticks": 16744,
-  "solves": 16744,
+  "ticks": 19080,
+  "solves": 19080,
   "complete": false,
   "emptyRailM": 129.3003458008442,
   "emptyRiseM": 58.435194823327514,
-  "loadedRailM": 95.01703821503324,
-  "loadedDropM": 23.432291666666668,
+  "loadedRailM": 103.33646523618985,
+  "loadedDropM": 58.435194823327514,
   "railSegments": {
     "empty": [
       [
@@ -27,6 +27,10 @@
       [
         10384,
         15467
+      ],
+      [
+        18614,
+        19080
       ]
     ]
   },
@@ -37,8 +41,8 @@
   ],
   "descent": [
     15518,
-    16744,
-    1227
+    18536,
+    3019
   ],
   "occupancy": [
     [
@@ -69,9 +73,9 @@
     "loadedClamped": 15485,
     "loadedClosed": 15499,
     "loadedClear": 15516,
-    "lowPin": null,
-    "lowOpen": null,
-    "lowPermit": null,
+    "lowPin": 18553,
+    "lowOpen": 18582,
+    "lowPermit": 18598,
     "reverseBrake": null,
     "signal": null,
     "main": null,
@@ -122,6 +126,27 @@
       "proof": 463,
       "query": 104967,
       "indexes": 45529
+    },
+    "lowPort": {
+      "n": 18791,
+      "s": 33.29205945354334,
+      "previous": 33.31122612021,
+      "v": -1.15,
+      "position": [
+        -96.35639190673828,
+        -25.305999755859375,
+        -171.76504516601562
+      ],
+      "rider": [
+        -96.38764829546622,
+        -24.937,
+        -171.9423106693406
+      ],
+      "layer": "L-2",
+      "side": "low",
+      "proof": 463,
+      "query": 107614,
+      "indexes": 56068
     }
   },
   "controls": [
@@ -161,6 +186,14 @@
         "rail",
         "lift"
       ]
+    ],
+    [
+      18608,
+      [
+        "keyboard",
+        "KeyS",
+        true
+      ]
     ]
   ],
   "maxBodyStepM": 0.020000457763671875,
@@ -169,14 +202,14 @@
   "maxDeckErrorM": 1.8742477436717309e-06,
   "maxRailMps": 1.15,
   "maxLiftMps": 1.2,
-  "postDrawSteps": 6375,
+  "postDrawSteps": 8711,
   "fullIndexes": [
     1,
     51,
     30713,
-    49985
+    56935
   ],
-  "query": 106079,
+  "query": 110215,
   "body": 803158892473,
   "legacy": 8,
   "active": 106,
@@ -195,57 +228,57 @@
     ]
   ],
   "end": {
-    "n": 16744,
-    "s": 36.083307585810985,
-    "v": 0,
+    "n": 19080,
+    "s": 27.763880564654375,
+    "v": -1.1454533333333332,
     "position": [
-      -95.87169647216797,
-      9.696903228759766,
-      -169.01620483398438
+      -97.31635284423828,
+      -25.305999755859375,
+      -177.20924377441406
     ],
     "actor": [
-      -95.90295314388173,
-      10.065903076171876,
-      -169.19346786810257
+      -97.34760648533859,
+      -24.937,
+      -177.3865040991568
     ],
     "model": [
-      -95.8717,
-      9.0669,
-      -169.0162
+      -97.31635,
+      -25.936,
+      -177.20924
     ],
     "state": "ride",
     "gear": -1,
-    "arm": "brake",
-    "reason": "BERTH",
+    "arm": "power",
+    "reason": "RUN",
     "station": "",
     "target": null,
     "block": null,
     "hit": null,
     "lift": {
       "id": "m02.ridge-tide.loaded",
-      "phase": "transfer",
-      "side": "high",
-      "owner": "m02.ridge-tide.loaded",
-      "y": 35.00290315666072,
-      "v": -1.2,
-      "dy": -0.02,
-      "brake": "brake",
-      "custody": "deck",
+      "phase": "dock",
+      "side": "low",
+      "owner": null,
+      "y": 0,
+      "v": 0,
+      "dy": 0,
+      "brake": "power",
+      "custody": "rail",
       "ready": false,
-      "permit": false,
+      "permit": true,
       "align": [
-        false,
+        true,
         false
       ],
       "gate": [
-        false,
+        true,
         false
       ],
       "pins": [
-        false,
+        true,
         false
       ],
-      "movingSteps": 4246,
+      "movingSteps": 6038,
       "movingWithPin": 0,
       "seam": 36.083307585810985,
       "ports": [
@@ -256,32 +289,32 @@
         33.30830758581099,
         38.858307585810984
       ],
-      "deckFit": true,
+      "deckFit": false,
       "rider": true,
-      "station": 36.083307585810985,
-      "delta": -0.020000457763671875
+      "station": 27.782971453543265,
+      "delta": 9.155273517080786e-08
     },
     "mechanics": {
-      "deckM": 35.002903076171876,
+      "deckM": 9.155273432426281e-08,
       "bars": [
-        -1.3732910164598877e-07,
-        -5.187988282306932e-07,
-        -9.002685548153977e-07,
+        2.549999099731445,
+        2.5500006256103513,
+        2.550000244140625,
         -9.451570537333254e-07,
         5.807218524944702e-07,
         -1.7080965069027343e-06
       ],
       "bolt": [
-        -1.1922816796072766e-06,
+        0.1999976133862209,
         -1.6956079422758563e-06
       ],
       "chock": [
-        0.310000457763671,
-        0.310000457763671,
-        0.310000457763671,
-        0.310000457763671
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657,
+        -0.06000038146972657
       ],
-      "error": 6.82850713612031e-06,
+      "error": 6.8242380727664605e-06,
       "solid": true
     },
     "points": {
@@ -298,7 +331,7 @@
       },
       "denied": 0
     },
-    "held": false,
+    "held": true,
     "seat": true,
     "capsule": false,
     "ground": true,
@@ -309,8 +342,8 @@
         true,
         true
       ],
-      "portRays": 223672,
-      "headRays": 93888,
+      "portRays": 244492,
+      "headRays": 96550,
       "maxEndGap": 0.01450562165463935,
       "fixed": {
         "samples": 7728,
@@ -321,14 +354,15 @@
         "maxBedM": 0.00016172051429749063
       }
     },
-    "trigger": "down"
+    "trigger": "reverse-to-switch"
   },
   "pauses": [
     {
       "n": 16744,
       "segment": "down",
       "held": false,
-      "at": "2026-12-27T10:01:45.085Z"
+      "at": "2026-12-27T10:01:45.085Z",
+      "resumed": "2026-12-27T10:04:51.426Z"
     }
   ],
   "mutations": [
@@ -364,7 +398,7 @@
     "down-deck",
     "down-authority"
   ],
-  "hash": "edbee64a6a61242f9aa9248479f1b9b4289826dd74b627fbfa374ce251a3808e",
+  "hash": "6819c8763b990a5ecbc403724b0abad69816e73ae64c29adb22d9cc55a3238cf",
   "phaseCounters": [
     {
       "name": "station-start",
@@ -503,12 +537,36 @@
       "first": 15470,
       "priorIndexes": 46209,
       "priorQueries": 106079,
-      "last": 16744,
-      "indexes": 49985,
+      "last": 18598,
+      "indexes": 55486,
       "shapeQueries": 106079,
-      "builds": 3776,
-      "steps": 1275,
+      "builds": 9277,
+      "steps": 3129,
       "shapes": 0
+    },
+    {
+      "name": "low-ready",
+      "first": 18599,
+      "priorIndexes": 55486,
+      "priorQueries": 106079,
+      "last": 18608,
+      "indexes": 55506,
+      "shapeQueries": 106129,
+      "builds": 20,
+      "steps": 10,
+      "shapes": 50
+    },
+    {
+      "name": "reverse-to-switch",
+      "first": 18609,
+      "priorIndexes": 55506,
+      "priorQueries": 106129,
+      "last": 19080,
+      "indexes": 56935,
+      "shapeQueries": 110215,
+      "builds": 1429,
+      "steps": 472,
+      "shapes": 4086
     }
   ]
 }
