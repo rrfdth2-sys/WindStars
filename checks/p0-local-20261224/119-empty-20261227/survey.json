@@ -1,0 +1,283 @@
+{
+  "browser": "158.0.8127.0",
+  "init": {
+    "offline": true,
+    "world": "风语草原",
+    "ground": true,
+    "bodies": 1414,
+    "colliders": 21798,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "size": [
+      480,
+      300
+    ],
+    "quality": 2,
+    "adaptive": false,
+    "bones": 65,
+    "clips": 28,
+    "old": 8,
+    "counter": 48,
+    "active": 106,
+    "total": 7784,
+    "buffers": [
+      true,
+      true
+    ],
+    "vehicles": 5,
+    "lifts": 2,
+    "prevented": true,
+    "cap": "m02.ridge-link.run.end",
+    "routable": false,
+    "switches": 2,
+    "layer": "L0  ·  18 m",
+    "probe": false,
+    "debug": false
+  },
+  "errors": [],
+  "digest": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+  "oldHash": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+  "frames": [
+    {
+      "label": "grass",
+      "mirror": [
+        2126,
+        2550428,
+        40.70000000298023
+      ],
+      "main": [
+        2439,
+        3540223,
+        46.600000001490116
+      ],
+      "post": [
+        1,
+        2,
+        0.10000000149011612
+      ],
+      "pitch": -0.11499999999999971,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 1
+    },
+    {
+      "label": "edge",
+      "mirror": [
+        805,
+        1692498,
+        28.899999998509884
+      ],
+      "main": [
+        1817,
+        3363208,
+        46.600000001490116
+      ],
+      "post": [
+        1,
+        2,
+        0.09999999403953552
+      ],
+      "pitch": 0.3810000000000004,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 0
+    },
+    {
+      "label": "away1",
+      "mirror": [
+        651,
+        1556163,
+        25.899999998509884
+      ],
+      "main": [
+        1658,
+        3253519,
+        49.79999999701977
+      ],
+      "post": [
+        1,
+        2,
+        0.20000000298023224
+      ],
+      "pitch": 0.4169999999999992,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 0
+    },
+    {
+      "label": "away2",
+      "mirror": [
+        651,
+        1556199,
+        23.900000005960464
+      ],
+      "main": [
+        1659,
+        3253567,
+        34.5
+      ],
+      "post": [
+        1,
+        2,
+        0.10000000149011612
+      ],
+      "pitch": 0.4169999999999998,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 0
+    },
+    {
+      "label": "away3",
+      "mirror": [
+        651,
+        1556199,
+        20.399999998509884
+      ],
+      "main": [
+        1660,
+        3253579,
+        33.5
+      ],
+      "post": [
+        1,
+        2,
+        0
+      ],
+      "pitch": 0.41699999999999865,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 0
+    },
+    {
+      "label": "tilt",
+      "mirror": [
+        466,
+        1261934,
+        17.100000001490116
+      ],
+      "main": [
+        1547,
+        3170199,
+        24.599999994039536
+      ],
+      "post": [
+        1,
+        2,
+        0.10000000149011612
+      ],
+      "pitch": 0.47300000000000075,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 0
+    },
+    {
+      "label": "back",
+      "mirror": [
+        2125,
+        2549816,
+        41.600000001490116
+      ],
+      "main": [
+        2449,
+        3540895,
+        3026
+      ],
+      "post": [
+        1,
+        2,
+        0
+      ],
+      "pitch": -0.11499999999999971,
+      "warm": "complete",
+      "steps": 6,
+      "solve": 6,
+      "active": 106,
+      "old": 8,
+      "samples": 1
+    }
+  ],
+  "records": [
+    {
+      "scene": "main",
+      "objects": 14759,
+      "types": {
+        "ShaderMaterial": 31,
+        "MeshLambertMaterial": 525,
+        "MeshStandardMaterial": 141,
+        "MeshBasicMaterial": 107,
+        "SpriteMaterial": 516,
+        "PointsMaterial": 5,
+        "LineBasicMaterial": 2,
+        "MeshToonMaterial": 1
+      },
+      "materials": 1328,
+      "compiled": 457,
+      "propertyKeys": [
+        "gradientMap",
+        "map",
+        "metalnessMap",
+        "normalMap",
+        "roughnessMap"
+      ],
+      "hooks": 215,
+      "casts": 1,
+      "readers": [
+        [
+          "lake",
+          "material.uniforms.reflection.value"
+        ],
+        [
+          "lake",
+          "linked.reflection.value"
+        ]
+      ]
+    },
+    {
+      "scene": "post",
+      "objects": 2,
+      "types": {
+        "ShaderMaterial": 1
+      },
+      "materials": 1,
+      "compiled": 1,
+      "propertyKeys": [],
+      "hooks": 1,
+      "casts": 0,
+      "readers": []
+    }
+  ],
+  "info": {
+    "positions": "4d077f07cb99b2434f73d29accb55cccd018abd3c3cd536f9d58db1b08903b98",
+    "indices": "0f370c0c346c5af9680726545665a9ad105dcc2339a9ae142735759f750e2072",
+    "vertex": "1972d3785e00c65bac9f497ba6e0c953b3f7f9ea1adf5f2b3c40e7ed689bc367",
+    "fragment": "45802aeff8341e98c080e3481b414b974b4c515637adca656561dae2e6b014b9"
+  },
+  "mirror": [
+    768,
+    480
+  ],
+  "sun": [
+    1536,
+    1536
+  ],
+  "alive": true,
+  "error": 0,
+  "recordSha256": "26993c58d2e07238f6adad692e515584bc5ffca6f8f177b0dfc588379f5f0363"
+}
