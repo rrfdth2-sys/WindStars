@@ -1,5 +1,6 @@
 // CPU-only contract of the original 69 assembler and Three sort. No rendering,
 // no new physics step. Both variants receive the same diagnostic drive poses.
+import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
 const [source,variant,out]=process.argv.slice(2);
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
-async function load(root,on){
+export async function load(root,on){
  const req=createRequire(resolve(root,'package.json'));
  const esbuild=req('esbuild');
  const code=`
@@ -114,7 +115,7 @@ async function sample(root,on){
  }
  return {members:boxes.length,over8:spans.length,colliderCount:colliders.length,setup:digest(colliders),sequence,controls};
 }
-try{
+if(import.meta.url===pathToFileURL(process.argv[1]).href)try{
  const a=await sample(source,false),b=await sample(variant,true);
  assert.equal(a.members,274);assert.equal(a.setup,b.setup);
  assert(b.sequence.every(x=>x.batches>0));
