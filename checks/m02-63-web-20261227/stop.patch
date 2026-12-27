@@ -1,0 +1,33 @@
+--- a/touch.mjs
++++ b/touch.mjs
+@@ -8,7 +8,7 @@
+ const sha=b=>createHash('sha256').update(b).digest('hex'),json=f=>JSON.parse(read(f))
+ const [candidate,native,fixture,out,chrome]=process.argv.slice(2,7).map(s=>resolve(s))
+ const lane=process.argv[7]??'positive'
+-assert(['positive','estop','leave'].includes(lane))
++assert.equal(lane,'estop')
+ const build=json(join(candidate,'result.json')),boot=join(candidate,'runner/play.mjs')
+ assert.equal(build.web,'84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb')
+ assert.equal(build.source,'c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513')
+@@ -164,7 +164,11 @@
+     await wait('settled',q=>q.n-off.n>=48&&q.canBoard&&q.foot&&q.capsule&&!q.busy,160)
+     await take('settled')
+   }else{
+-    if(lane==='estop')await tap('stop-tide')
++    if(lane==='estop'){
++      await wait('ascending',q=>q.stop&&q.tide?.calling&&q.tide.block==='lift'&&q.lift?.phase==='transfer'&&
++        q.lift.y>1.6&&q.lift.v===1.2&&q.lift.clamped&&q.lift.boltsClear&&q.lift.empty,2600)
++      await tap('stop-tide')
++    }
+     else{
+       report.keySteps=[]
+       report.keySteps.push((await page.evaluate(()=>window.frames59.at(-1))).n)
+@@ -172,7 +176,7 @@
+       try{await wait('leaving',q=>q.tide?.fault||q.n-report.keySteps[0]>=54,90)}
+       finally{await page.keyboard.up('KeyW');report.keySteps.push((await page.evaluate(()=>window.frames59.at(-1))).n)}
+     }
+-    const c=await wait('brake',q=>!!q.tide?.fault&&!q.tide.calling&&q.stock[2]===0,200)
++    const c=await wait('brake',q=>!!q.tide?.fault&&!q.tide.calling&&q.stock[2]===0&&q.lift?.v===0,200)
+     await wait('hold',q=>q.n-c.n>=48,120)
+     await take('hold')
+   }

@@ -69,7 +69,9 @@ def load(folder):
     assert report['web']==identity['web']=='84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb'
     assert report['launcher']==identity['loader']
     assert identity['observer']==sha((root/'touch.mjs').read_bytes())
-    assert report['observer']==identity['observer']
+    obs={'positive':identity['observer'],
+         'estop':'b25d681cb41786f426dee03f155121ed890e9a705eda43f3cdbe38a25b22fc50'}
+    assert report['observer']==obs[report['lane']]
     assert report['checkpoint']=='aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc'
     assert report['lane']==folder.name
     assert report['fresh'] and report['version']=='158.0.8127.0'
@@ -130,6 +132,7 @@ def check_frame(q,p,ref,lane):
     close(c['travel'],s-HOME)
     close(math.dist(pos(q),q['cart']),.63,.00004)
     if lane=='positive':assert not c['fault']
+    if lane=='estop':assert c['fault'] in ('','user-stop')
     if c['calling']:
         assert not (q['mounted'] or q['busy'] or q['canBoard'] or q['call']) and q['foot'] and q['capsule']
         assert l and not l['rider'] and l['ports']==BOTH
@@ -172,24 +175,30 @@ def check_frame(q,p,ref,lane):
         assert z['selected']==real['locked']==real['seated']==path
     if c['block']=='lift':
         assert l['owner']==ID and l['deckFit'] and l['custody']=='deck' and not l['permit']
-        assert c['calling'] and l['emptyGrant'] and l['empty'] and not l['rider'] and not q['mounted']
+        assert l['empty'] and not l['rider'] and not q['mounted'] and not q['busy']
+        if not c['fault']: assert c['calling'] and l['emptyGrant']
+        else: assert lane=='estop' and not l['emptyGrant'] and not l['permit']
         assert s==SEAM and v==0 and c['arm']==l['brake']=='brake' and l['station']==SEAM
         assert z['selected']==real['locked']=='west'
         x,b,h=pos(q)
         close(x,-95.87169647,.00002);close(h,-169.01620483,.00002)
         close(b,y-25.306,.00001)
-    if dy>1e-9 or l['v'] or l['dy']>1e-9:
+    # The UI retains the last controller sample after a latched fault.
+    # Count motion by the actual deck displacement and cumulative step count.
+    if dy>1e-9 or l['v'] or l['dy']>1e-9 and c['calling']:
         assert c['block']=='lift' and l['closed']==BOTH and l['gate']==l['pins']==NONE
         assert l['clamped'] and not l['free'] and not l['movingWithPin']
         if l['dy'] or l['v']:
-            assert l['boltsClear'] and l['phase']=='transfer'
+            assert l['boltsClear']
+            if lane=='estop' and c['fault']: assert l['phase'] in ('emergencyBrake','fault')
+            else: assert l['phase']=='transfer'
         else:
             # A render can contain the final substeps of motion followed by a
             # stationary lock approach. Only the last substep is in l.dy.
             assert dy>0 and dm>0 and l['phase']=='landing' and prior['boltsClear']
             close(l['y'],LIFT)
             assert not any(l['pins']) and not any(l['gate']) and l['movingWithPin']==0
-        assert l['phase'] in ('transfer','landing')
+        assert l['phase'] in (('transfer','emergencyBrake','fault') if lane=='estop' else ('transfer','landing'))
         assert dy<=.02*dm+1e-8
         if prior.get('v')==l['v']==1.2:
             assert dm==q['fixed']
@@ -288,6 +297,46 @@ def check(rows,r):
             out.update(arrival=arrival,seated=seated,walk=walk,restSteps=end['n']-walk,
                 staleFinalLiftRider=end['lift']['rider'],finalMounted=end['mounted'],finalFoot=end['xyz'],
                 finalPosition=pos(end),dismount=end['dismount'],endBoard=end['canBoard'])
+    if lane=='estop':
+        hit=clicks['stop-tide']
+        pre=next(q for q in rows if q['n']==hit)
+        assert move and occupied and move[1]<lock<occupied[0]<hit
+        assert pre['tide']['calling'] and pre['stop'] and not pre['tide']['fault']
+        assert pre['lift']['v']==1.2 and pre['lift']['phase']=='transfer' and pre['lift']['y']>1.6
+        assert all(q['foot'] and q['capsule'] and not q['busy'] and not q['mounted'] and not q['board'] for q in rows)
+        after=[q for q in rows if q['n']>hit]
+        assert distinct(q['lift']['phase'] for q in after)==['emergencyBrake','fault']
+        arrest=next(q for q in after if not q['tide']['calling'])
+        assert arrest['lift']['phase']=='fault' and end['n']-arrest['n']>=48
+        prior=pre
+        for q in after:
+            l=q['lift'];c=q['tide']
+            assert c['fault']=='user-stop' and not q['call'] and not q['stop'] and not q['canBoard']
+            assert not l['emptyGrant'] and l['empty'] and not l['rider'] and not l['permit']
+            assert l['custody']=='deck' and l['clamped'] and not l['free'] and l['boltsClear']
+            assert l['gate']==l['pins']==NONE and l['closed']==BOTH and not l['movingWithPin']
+            assert l['owner']==ID and l['deckFit'] and q['stock'][1:3]==[SEAM,0]
+            if q['n']<=arrest['n']:
+                # Compare frame boundaries against the original 1.05 m/s² brake.
+                # The intermediate values used in this calculation are not samples.
+                v=prior['lift']['v']; y=prior['lift']['y'];count=0
+                for _ in range(q['fixed']):
+                    if v==0: break
+                    nxt=max(0,v-1.05/60); y+=(nxt+v)/120; v=nxt;count+=1
+                close(l['v'],v);close(l['y'],y)
+                assert l['movingSteps']==prior['lift']['movingSteps']+count
+                assert c['calling']==(v>0)
+            else:
+                assert not c['calling'] and not l['v'] and l['y']==arrest['lift']['y'] and pos(q)==pos(arrest)
+                assert l['movingSteps']==arrest['lift']['movingSteps'] and l['phase']=='fault'
+            prior=q
+        braking=arrest['lift']['movingSteps']-pre['lift']['movingSteps'];assert braking==69
+        assert 0<pre['lift']['y']<arrest['lift']['y']<LIFT
+        out.update(stopClick=hit,brakeFrames=span(after,lambda q:q['lift']['phase']=='emergencyBrake'),
+            firstFaultHold=arrest['n'],movingStepsToRest=braking,holdSteps=end['n']-arrest['n'],
+            preStopY=pre['lift']['y'],preStopSpeed=pre['lift']['v'],heldY=end['lift']['y'],
+            coastM=end['lift']['y']-pre['lift']['y'],heldBody=pos(end),fault=end['tide']['fault'],
+            retainedLastLiftDy=end['lift']['dy'],movingWithPin=end['lift']['movingWithPin'])
     return out
 
 def reject_modified(rows,r):
