@@ -36,3 +36,25 @@ python -B station-serial.py "$L" "$C" farB station
 原生首趟基准与高画质入口剖析有时间重叠，归入试跑。候选首次原生计时器因函数多了一个可选参数未能匹配，停止于零步。修订后钩子兼容两个签名，增加准入及复用次数的观测。原生试跑文件哈希与最终钩子复测哈希会不同。首个构建因漏更新 sealed-cells 哈希被原校验拒绝，保留原检查，精确匹配四个文件的差分后才构建成功。rebuild.py 在独立目录用已锁定的候选差分重放原构建流程。操作前后均核对原 853 项，反向应用应恢复原 36 开关及 101 项 Web。
 
 原版矿车请求当步只处理等待中的请求，原生的下一步才执行调度器。这一步不能算作候选省下的查询。原生试验通过独立世界实放有体积的障碍和撤离障碍，不改调度返回值，既有故障退回全量保护的行为保留。新障碍未撤走时始终使用原逐格检查，旧请求、转辙、两车车身、运行授权、制动、乘降、占用及玩家检测均照常进行。
+
+## 第三阶段 · 核验，不调整候选
+
+在上述同一独立目录继续执行。Web 对照需 Pillow，其他比对只需 Python 标准库。每次生成结果时请使用空的新目录。原生反向复测先 B 再 A，逐步比对时先给 A 再给 B。
+
+```sh
+python -B web_compare.py "$L" A3 B3
+python -B rebuild.py "$A" "$S" "$B" "$F" "$O" "$L" rollback
+python -B rebuild.py "$A" "$S" "$B" "$F" "$O" "$L" off
+python -B native.py "$A" "$L" "$S" "$N" "$F" "$E" B far stress-B3
+python -B native.py "$A" "$L" "$S" "$N" "$F" "$E" A far stress-A3
+python -B native_compare.py "$L" stress-A3 stress-B3
+python -B flight.py "$A" "$L" "$S" "$N" "$F" "$E" B far flight-B2
+python -B flight.py "$A" "$L" "$S" "$N" "$F" "$E" A far flight-A
+python -B flight.py "$L" flight-A flight-B2
+python -B verify.py
+```
+
+飞行最初在第 26 步被步行夹具的禁止飞行断言中止。仅在本次双段飞行的测试观察器内允许飞行，依旧禁止游泳，逐步检查游戏原始位置、碰撞、两挡架和求解次数。flight.json 的 crossing 每行依次为步号、玩家或胶囊的较小水平距离减准入门限、门限、原生查障调用数。未传送角色或给速度赋值。
+
+第二阶段列出的 station-serial.py 只在无其他浏览器时启动，三次尝试均未获空闲时段。最后两次为遵守云端预算缩短等待，保留相同的内存、空盘和并发检查，均未打开近站页面。若有独立窗口可用，原命令成功后再运行 `python -B web_compare.py "$L" station`。不要将原生通过当成 Web 近站通过。摘要中的启动耗时、原始记录哈希和墙钟会随环境变化，逐步相等由脚本在每一对试验内重新判定。
+

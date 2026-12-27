@@ -1,0 +1,660 @@
+{
+  "records": [
+    {
+      "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "driver": "f40fa4f59f0d8b81b6dad1c2a81f5f222696eea5998197a50481df9851ef4613",
+      "observations": "2bd8b8d9534d4f62a2c38d036c815584457412c605332afa0533f6edb229ee98",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "A",
+      "scene": "far",
+      "seconds": 40.26,
+      "status": "MEASURED",
+      "ticks": 707,
+      "legacy": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+      "test": "055b0e114df938a58d93aa357a1c4f58aa55c81b5353b0d277479617c994186c"
+    },
+    {
+      "source": "241b6f9a7839dbcce30f06a703c1c48a950fc875a829c74f1e60d7e03dc66230",
+      "driver": "e550e7a9c5b18d2f64f5626c2ec4fe1d1062a86a0f886fe7f27feeddebb24716",
+      "observations": "793df7a0d2615f04f9651a5c60b0a08dfec302b6ce3245150d5ab6c09e357030",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "B",
+      "scene": "far",
+      "seconds": 41.61,
+      "status": "MEASURED",
+      "ticks": 707,
+      "legacy": "c0154fbbb970a94c05fb369e1801460dfb36c16a09d4ffa5804a48ebd6cd5a48",
+      "test": "e9c1881d6eb9ed5be9100248004ec4355be207a56e7c64744fee87fd44762fc0"
+    }
+  ],
+  "steps": 707,
+  "checked": [
+    "n",
+    "label",
+    "dt",
+    "solves",
+    "input",
+    "out",
+    "status",
+    "h",
+    "cmd",
+    "active",
+    "fallback",
+    "g",
+    "pins",
+    "keys",
+    "counts",
+    "full"
+  ],
+  "equal": "7fb10a36f125058177f299e555485398c7f1276c45d4358f56f95fbf6cc7e9a1",
+  "inputs": "87936ba75fd9f817e36fabee2d54b7c9bb21d3c227cc5be8acb68dd168bd6902",
+  "trajectory": "a88c88b34399d64bf468726d1c67c7632a4f75855a98a327ce4d074c47815637",
+  "pins": 2,
+  "legacy": 8,
+  "commands": {
+    "wait": 704,
+    "brake-both": 3
+  },
+  "route": [
+    {
+      "n": 216,
+      "queries": 65664,
+      "histogram": {
+        "304": 216
+      },
+      "ms": {
+        "step": {
+          "total": 5816.989,
+          "p50": 25.272,
+          "p95": 39.824,
+          "peak": 152.1385
+        },
+        "cpu": {
+          "total": 5689.692,
+          "p50": 24.002,
+          "p95": 36.001,
+          "peak": 156.036
+        },
+        "interlock": {
+          "total": 1194.4442,
+          "p50": 5.5294,
+          "p95": 7.0255,
+          "peak": 16.235
+        },
+        "obstacle": {
+          "total": 578.8354,
+          "p50": 2.6058,
+          "p95": 3.3371,
+          "peak": 12.7828
+        },
+        "safety": {
+          "total": 1547.8759,
+          "p50": 5.4753,
+          "p95": 13.2427,
+          "peak": 114.493
+        },
+        "native": {
+          "total": 2390.3244,
+          "p50": 11.1371,
+          "p95": 14.7454,
+          "peak": 26.5509
+        }
+      }
+    },
+    {
+      "n": 216,
+      "queries": 520,
+      "histogram": {
+        "1": 215,
+        "305": 1
+      },
+      "ms": {
+        "step": {
+          "total": 5797.1521,
+          "p50": 25.1941,
+          "p95": 40.0971,
+          "peak": 57.0882
+        },
+        "cpu": {
+          "total": 5587.486,
+          "p50": 24.0,
+          "p95": 36.002,
+          "peak": 46.875
+        },
+        "interlock": {
+          "total": 1106.5956,
+          "p50": 5.0701,
+          "p95": 7.3877,
+          "peak": 15.1517
+        },
+        "obstacle": {
+          "total": 550.6994,
+          "p50": 2.487,
+          "p95": 3.4964,
+          "peak": 12.3015
+        },
+        "safety": {
+          "total": 1535.948,
+          "p50": 5.858,
+          "p95": 14.0007,
+          "peak": 20.0499
+        },
+        "native": {
+          "total": 2482.1727,
+          "p50": 10.9621,
+          "p95": 18.5619,
+          "peak": 23.6491
+        }
+      }
+    }
+  ],
+  "stationary": [
+    {
+      "n": 216,
+      "queries": 65664,
+      "histogram": {
+        "304": 216
+      },
+      "ms": {
+        "step": {
+          "total": 4264.589,
+          "p50": 18.6502,
+          "p95": 29.0986,
+          "peak": 68.2018
+        },
+        "cpu": {
+          "total": 4096.132,
+          "p50": 18.4485,
+          "p95": 27.997,
+          "peak": 67.999
+        },
+        "interlock": {
+          "total": 1123.6694,
+          "p50": 4.4916,
+          "p95": 7.54,
+          "peak": 45.1266
+        },
+        "obstacle": {
+          "total": 541.4535,
+          "p50": 2.1255,
+          "p95": 3.8093,
+          "peak": 11.8362
+        },
+        "safety": {
+          "total": 1023.5413,
+          "p50": 4.5219,
+          "p95": 6.9297,
+          "peak": 11.7959
+        },
+        "native": {
+          "total": 1712.9876,
+          "p50": 7.4285,
+          "p95": 13.4864,
+          "peak": 22.1229
+        }
+      }
+    },
+    {
+      "n": 216,
+      "queries": 216,
+      "histogram": {
+        "1": 216
+      },
+      "ms": {
+        "step": {
+          "total": 5050.2934,
+          "p50": 19.9823,
+          "p95": 35.0294,
+          "peak": 228.3297
+        },
+        "cpu": {
+          "total": 4915.239,
+          "p50": 19.999,
+          "p95": 31.996,
+          "peak": 227.93
+        },
+        "interlock": {
+          "total": 1181.7537,
+          "p50": 5.0178,
+          "p95": 9.8153,
+          "peak": 56.8926
+        },
+        "obstacle": {
+          "total": 588.3426,
+          "p50": 2.4993,
+          "p95": 4.5434,
+          "peak": 20.4416
+        },
+        "safety": {
+          "total": 1351.8657,
+          "p50": 5.0185,
+          "p95": 10.5222,
+          "peak": 150.387
+        },
+        "native": {
+          "total": 1961.0688,
+          "p50": 7.858,
+          "p95": 14.8582,
+          "peak": 50.3163
+        }
+      }
+    }
+  ],
+  "events": {
+    "intrusion": {
+      "step": 541,
+      "count": 2,
+      "firstQueries": 281,
+      "lastQueries": 281,
+      "obstacle": [
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "removed": {
+      "step": 543,
+      "count": 2,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "new-handle": {
+      "step": 545,
+      "count": 2,
+      "firstQueries": 276,
+      "lastQueries": 276,
+      "obstacle": [
+        "platform",
+        "east"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "withdraw": {
+      "step": 547,
+      "count": 2,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "outside": {
+      "step": 549,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-platform": {
+      "step": 552,
+      "count": 1,
+      "firstQueries": 282,
+      "lastQueries": 282,
+      "obstacle": [
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-platform": {
+      "step": 553,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-west": {
+      "step": 556,
+      "count": 1,
+      "firstQueries": 243,
+      "lastQueries": 243,
+      "obstacle": [
+        "west",
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-west": {
+      "step": 557,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-east": {
+      "step": 560,
+      "count": 1,
+      "firstQueries": 276,
+      "lastQueries": 276,
+      "obstacle": [
+        "platform",
+        "east"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-east": {
+      "step": 561,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-mine-store": {
+      "step": 564,
+      "count": 1,
+      "firstQueries": 294,
+      "lastQueries": 294,
+      "obstacle": [
+        "mine-store"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-mine-store": {
+      "step": 565,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-passenger-store": {
+      "step": 568,
+      "count": 1,
+      "firstQueries": 281,
+      "lastQueries": 281,
+      "obstacle": [
+        "passenger-store"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-passenger-store": {
+      "step": 569,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-shaft": {
+      "step": 572,
+      "count": 1,
+      "firstQueries": 263,
+      "lastQueries": 263,
+      "obstacle": [
+        "shaft"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-shaft": {
+      "step": 573,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "entry-surface": {
+      "step": 576,
+      "count": 1,
+      "firstQueries": 287,
+      "lastQueries": 287,
+      "obstacle": [
+        "surface"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "exit-surface": {
+      "step": 577,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "replacement": {
+      "step": 580,
+      "count": 1,
+      "firstQueries": 281,
+      "lastQueries": 281,
+      "obstacle": [
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "sensor": {
+      "step": 581,
+      "count": 1,
+      "firstQueries": 305,
+      "lastQueries": 305,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "solid": {
+      "step": 582,
+      "count": 1,
+      "firstQueries": 281,
+      "lastQueries": 281,
+      "obstacle": [
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "disable": {
+      "step": 583,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "enable": {
+      "step": 586,
+      "count": 1,
+      "firstQueries": 281,
+      "lastQueries": 281,
+      "obstacle": [
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "size-before": {
+      "step": 587,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "size-grown": {
+      "step": 590,
+      "count": 1,
+      "firstQueries": 243,
+      "lastQueries": 243,
+      "obstacle": [
+        "west",
+        "platform"
+      ],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "size-cleared": {
+      "step": 591,
+      "count": 3,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "point-store": {
+      "step": 594,
+      "count": 50,
+      "firstQueries": 304,
+      "lastQueries": 304,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "held-store": {
+      "step": 644,
+      "count": 4,
+      "firstQueries": 304,
+      "lastQueries": 304,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "point-through": {
+      "step": 648,
+      "count": 50,
+      "firstQueries": 304,
+      "lastQueries": 305,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "held-through": {
+      "step": 698,
+      "count": 4,
+      "firstQueries": 1,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "pin-fault": {
+      "step": 702,
+      "count": 1,
+      "firstQueries": 304,
+      "lastQueries": 304,
+      "obstacle": [],
+      "pinValid": false,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "restored": {
+      "step": 703,
+      "count": 2,
+      "firstQueries": 305,
+      "lastQueries": 1,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "wait",
+      "active": 106,
+      "fault": ""
+    },
+    "unavailable": {
+      "step": 705,
+      "count": 1,
+      "firstQueries": 304,
+      "lastQueries": 304,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "brake-both",
+      "active": 7784,
+      "fault": "dock55-unexpected-coSetEnabled"
+    },
+    "live": {
+      "step": 706,
+      "count": 2,
+      "firstQueries": 304,
+      "lastQueries": 304,
+      "obstacle": [],
+      "pinValid": true,
+      "cmd": "brake-both",
+      "active": 7784,
+      "fault": "dock55-unexpected-coSetEnabled"
+    }
+  }
+}

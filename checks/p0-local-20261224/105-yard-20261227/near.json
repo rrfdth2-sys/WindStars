@@ -1,0 +1,228 @@
+{
+  "records": [
+    {
+      "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+      "driver": "2f209e0afb6321ce01a2cb4fac7c3e38feeab7c3116e536c58c4d1bd65f23a73",
+      "observations": "b5d1c5a349de31f4fa8ae3d440a8329cd6330b765f3b78bbc258e033a8b2706d",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "A",
+      "scene": "near",
+      "seconds": 39.25,
+      "status": "MEASURED",
+      "ticks": 743,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "e17690201cea23666d63892fea382978f90332824a12050be433cb9f71466f27"
+    },
+    {
+      "source": "241b6f9a7839dbcce30f06a703c1c48a950fc875a829c74f1e60d7e03dc66230",
+      "driver": "6f417fd2c60533649b270d6c7b305fa9a7270f78f0147ca7b440f0274dcfde81",
+      "observations": "05d041196fbb85f14ad8f92452c8227f5a1d7b304535230f68c0e1489e486c08",
+      "entry": "c16f9b67457dad59685f276dfc8d808086eacafcf01af9d2230f3d2b188ce83a",
+      "variant": "B",
+      "scene": "near",
+      "seconds": 39.12,
+      "status": "MEASURED",
+      "ticks": 743,
+      "legacy": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "test": "0ad3f84ce401f39efb443f10034bf86b93dc62f5f89a07ed09bf9b807eb264c6"
+    }
+  ],
+  "steps": 743,
+  "checked": [
+    "n",
+    "label",
+    "dt",
+    "solves",
+    "input",
+    "out",
+    "status",
+    "h",
+    "cmd",
+    "active",
+    "fallback",
+    "g",
+    "pins",
+    "keys",
+    "counts",
+    "full"
+  ],
+  "equal": "7bdba35fba4f370e4c7b6a710d60084d64cb9086ea053f8c237d951ee9eb49f5",
+  "inputs": "9f63cbbfe1f85daddb94a211b00d86daa8a045a684b088da88ace2ac5933c0b2",
+  "trajectory": "b05831c9491aac97eec4f608e15c19c0b3abaae73d12da0e5effaa98bcb47341",
+  "pins": 2,
+  "legacy": 8,
+  "commands": {
+    "wait": 715,
+    "pending": 1,
+    "request-point": 1,
+    "run": 7,
+    "brake-both": 19
+  },
+  "motionBefore": 0.0005338164251207714,
+  "firstTick": {
+    "warmup": {
+      "n": 1,
+      "speed": 0,
+      "cmd": {
+        "kind": "wait",
+        "reason": "idle"
+      },
+      "queries": 304
+    },
+    "call": {
+      "n": 667,
+      "speed": 0,
+      "cmd": null,
+      "queries": 0
+    },
+    "dispatch": {
+      "n": 668,
+      "speed": 0,
+      "cmd": {
+        "kind": "request-point",
+        "tick": 668,
+        "throat": "east",
+        "side": "store"
+      },
+      "queries": 304
+    },
+    "intrusion-in-motion": {
+      "n": 725,
+      "speed": 0,
+      "cmd": {
+        "kind": "brake-both",
+        "reason": "route-blocked-or-storage-full",
+        "manualEligible": null
+      },
+      "queries": 280
+    },
+    "braking": {
+      "n": 726,
+      "speed": 0,
+      "cmd": {
+        "kind": "brake-both",
+        "reason": "route-blocked-or-storage-full",
+        "manualEligible": null
+      },
+      "queries": 280
+    },
+    "clear": {
+      "n": 734,
+      "speed": 0,
+      "cmd": {
+        "kind": "brake-both",
+        "reason": "route-blocked-or-storage-full",
+        "manualEligible": null
+      },
+      "queries": 304
+    },
+    "user-stop": {
+      "n": 739,
+      "speed": 0,
+      "cmd": {
+        "kind": "brake-both",
+        "reason": "cancelled",
+        "manualEligible": null
+      },
+      "queries": 304
+    }
+  },
+  "near": [
+    {
+      "n": 743,
+      "queries": 225352,
+      "histogram": {
+        "0": 1,
+        "280": 9,
+        "304": 733
+      },
+      "ms": {
+        "step": {
+          "total": 17226.5238,
+          "p50": 21.5123,
+          "p95": 40.0615,
+          "peak": 287.7503
+        },
+        "cpu": {
+          "total": 16247.425,
+          "p50": 20,
+          "p95": 36,
+          "peak": 286.105
+        },
+        "interlock": {
+          "total": 4373.505,
+          "p50": 5.5406,
+          "p95": 9.4499,
+          "peak": 52.5187
+        },
+        "obstacle": {
+          "total": 2257.5759,
+          "p50": 2.7273,
+          "p95": 4.589,
+          "peak": 34.1834
+        },
+        "safety": {
+          "total": 3906.4693,
+          "p50": 4.7322,
+          "p95": 10.2702,
+          "peak": 42.6018
+        },
+        "native": {
+          "total": 6444.2664,
+          "p50": 7.6345,
+          "p95": 17.3155,
+          "peak": 251.8719
+        }
+      }
+    },
+    {
+      "n": 743,
+      "queries": 225352,
+      "histogram": {
+        "0": 1,
+        "280": 9,
+        "304": 733
+      },
+      "ms": {
+        "step": {
+          "total": 18300.4079,
+          "p50": 21.7948,
+          "p95": 42.9515,
+          "peak": 329.3024
+        },
+        "cpu": {
+          "total": 17662.807,
+          "p50": 20.005,
+          "p95": 40.002,
+          "peak": 324.155
+        },
+        "interlock": {
+          "total": 4414.0548,
+          "p50": 5.6124,
+          "p95": 8.2777,
+          "peak": 55.8169
+        },
+        "obstacle": {
+          "total": 2352.3681,
+          "p50": 2.9225,
+          "p95": 4.3125,
+          "peak": 31.0716
+        },
+        "safety": {
+          "total": 4082.976,
+          "p50": 5.047,
+          "p95": 10.1539,
+          "peak": 43.0916
+        },
+        "native": {
+          "total": 7266.0173,
+          "p50": 8.3503,
+          "p95": 21.2715,
+          "peak": 294.8311
+        }
+      }
+    }
+  ],
+  "noReuse": true,
+  "panelFirstVisible": 178
+}
