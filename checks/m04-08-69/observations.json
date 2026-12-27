@@ -1,0 +1,342 @@
+{
+  "format": "Manual extract of console lines and JSON fields displayed during this run. Neither an automatically regenerated raw file nor a replay. Original private files unavailable after executor disconnect.",
+  "rail": {
+    "status": "INTERRUPTED",
+    "lastCompleteEvent": "braked",
+    "verifiedMilestone": 5677,
+    "lastConfirmedStep": 10500,
+    "stationReached": false,
+    "scope": "stationReached refers to confirmed arrival at the northern destination. Final outcome after this observation unknown.",
+    "lines": [
+      "steps 500 500 500 106 true 6.09106 ride 1798334695310 1006",
+      "steps 1000 1000 1000 106 true 15.61719 ride 1798334736288 1029",
+      "steps 1500 1500 1500 106 true 25.16241 ride 1798334766076 1030",
+      "steps 2000 2000 2000 106 true 34.78422 ride 1798334797154 1030",
+      "steps 2500 2500 2500 106 true 36.08331 ride 1798334831663 1030",
+      "steps 3000 3000 3000 106 true 36.08331 ride 1798334867721 1030",
+      "steps 3500 3500 3500 106 true 36.08331 ride 1798334904397 1035",
+      "steps 4000 4000 4000 106 true 36.08331 ride 1798334936399 1043",
+      "steps 4500 4500 4500 106 true 36.08331 ride 1798334968063 1051",
+      "steps 5000 5000 5000 106 true 36.08331 ride 1798335002968 1051",
+      "steps 5500 5500 5500 106 true 39.28005 ride 1798335037309 1051",
+      "steps 6000 6000 6000 106 true 47.81143 ride 1798335069459 1051",
+      "steps 6500 6500 6500 106 true 57.37322 ride 1798335100972 1051",
+      "steps 7000 7000 7000 106 true 66.91622 ride 1798335132493 1051",
+      "steps 7500 7500 7500 106 true 76.49953 ride 1798335166275 1051",
+      "steps 8000 8000 8000 106 true 86.10203 ride 1798335199418 1051",
+      "steps 8500 8500 8500 106 true 95.66145 ride 1798335235446 1051",
+      "steps 9000 9000 9000 106 true 105.22579 ride 1798335271797 1051",
+      "steps 9500 9500 9500 106 true 114.81512 ride 1798335307234 1051",
+      "steps 10000 10000 10000 106 true 124.37929 ride 1798335339906 1051",
+      "steps 10500 10500 10500 106 true 133.94766 ride 1798335374246 1051"
+    ],
+    "columns": [
+      "label",
+      "tick",
+      "world",
+      "solves",
+      "active",
+      "busy",
+      "displayRailS",
+      "phase",
+      "utcMs",
+      "rssMiB"
+    ]
+  },
+  "cruise": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stage": "home-foot",
+    "rawRetained": false,
+    "approach": {
+      "n": 36,
+      "goal": 26,
+      "at": [
+        -39.11106,
+        5.99257,
+        -69.76242
+      ],
+      "tick": 4128,
+      "m": 296.73,
+      "ground": true
+    },
+    "detours": [
+      {
+        "n": 19,
+        "tick": 3002,
+        "hand": 1,
+        "count": 40,
+        "p": [
+          -81.02052,
+          4.16765,
+          -39.84055
+        ]
+      }
+    ],
+    "commands": [
+      [
+        4128,
+        "上车"
+      ],
+      [
+        4160,
+        "选择站点"
+      ],
+      [
+        4160,
+        "编辑巡航"
+      ],
+      [
+        4160,
+        "终点 北环望湖站"
+      ],
+      [
+        4160,
+        "往返"
+      ],
+      [
+        4160,
+        "确认巡航"
+      ],
+      [
+        4318,
+        "暂停巡航"
+      ],
+      [
+        4446,
+        "确认巡航"
+      ],
+      [
+        7531,
+        "下车"
+      ]
+    ],
+    "run": {
+      "steps": 3435,
+      "forward": 1128,
+      "reverse": 2088,
+      "peakForward": 3.1,
+      "peakReverse": -1.25,
+      "pausedTicks": 128,
+      "first": "m02.silver-foothills.foot",
+      "turn": "m02.north-ring.pine",
+      "walkAir": 125,
+      "walkClimb": 4,
+      "available": [
+        [
+          "m02.silver-foothills.foot",
+          "银月南麓站"
+        ],
+        [
+          "m02.north-ring.pine",
+          "北环望湖站"
+        ],
+        [
+          "m02.mirror-lake.north-bank",
+          "镜月北岸站"
+        ],
+        [
+          "m02.mirror-lake.east-bank",
+          "浮岛湾站"
+        ]
+      ],
+      "loopDisabled": true,
+      "terminalDelta": 0.023382493451295266
+    },
+    "eventColumns": [
+      "name",
+      "tick",
+      "s",
+      "v",
+      "trip"
+    ],
+    "events": [
+      [
+        "at-platform",
+        4128,
+        3.6,
+        0,
+        "off"
+      ],
+      [
+        "seated",
+        4160,
+        3.6,
+        0,
+        "off"
+      ],
+      [
+        "auto-depart",
+        4318,
+        7.00385,
+        2.67747,
+        "run"
+      ],
+      [
+        "held",
+        4386,
+        8.58396,
+        0,
+        "pause"
+      ],
+      [
+        "held-one-second",
+        4446,
+        8.58396,
+        0,
+        "pause"
+      ],
+      [
+        "resumed",
+        4453,
+        8.58399,
+        0.00202,
+        "run"
+      ],
+      [
+        "north-stop",
+        5363,
+        44.68335,
+        0,
+        "run"
+      ],
+      [
+        "auto-reverse",
+        5443,
+        44.68334,
+        -0.00053,
+        "run"
+      ],
+      [
+        "home-stop",
+        7531,
+        3.62338,
+        0,
+        "off"
+      ],
+      [
+        "home-foot",
+        7563,
+        3.62338,
+        0,
+        "off"
+      ]
+    ],
+    "seatedCart": "-37.94703,5.48050,-68.10771",
+    "resumed": {
+      "tick": 4453,
+      "mode": "AUTO",
+      "target": "m02.north-ring.pine",
+      "phase": "ride",
+      "capsule": false,
+      "health": 100
+    },
+    "returning": {
+      "tick": 5443,
+      "mode": "AUTO",
+      "target": "m02.silver-foothills.foot",
+      "phase": "ride",
+      "capsule": false,
+      "health": 100
+    },
+    "foot": {
+      "tick": 7563,
+      "owner": "m02.silver-foothills",
+      "phase": "walk",
+      "station": "m02.silver-foothills.foot",
+      "serial": 2,
+      "s": 3.62338,
+      "v": 0,
+      "trip": "off",
+      "cart": "-37.92720,5.48050,-68.12010",
+      "capsule": true,
+      "health": 100,
+      "ground": true
+    },
+    "audit": {
+      "before": [
+        21792,
+        1414
+      ],
+      "after": [
+        21792,
+        1414
+      ],
+      "ownerCount": 3,
+      "authority": "native-services-only",
+      "bones": 65,
+      "clips": 28,
+      "total": 7784,
+      "low": 106,
+      "high": 284,
+      "minWorld": 21778,
+      "maxWorld": 21807,
+      "checked": 7563,
+      "solves": 7563,
+      "baseSteps": 0,
+      "buffers": 2,
+      "vehicles": 5,
+      "lifts": 2,
+      "walking": 4129,
+      "riding": 3434,
+      "final": {
+        "total": 7784,
+        "cells": 527,
+        "active": 280,
+        "pinned": 2,
+        "live": 43,
+        "steps": 7563,
+        "queries": 2983205,
+        "controllers": 4128,
+        "changes": 123,
+        "updates": 0,
+        "fallback": "",
+        "last": "guarded-approach",
+        "scans": 1756830,
+        "nearby": 8,
+        "predicted": 0,
+        "fullIndexes": 4030,
+        "dockMode": true,
+        "reusedWakeIndexes": 31,
+        "retirement": true,
+        "retiredCells": 47,
+        "retiredHandles": 247,
+        "retireBatches": 23,
+        "wokenHandles": 421,
+        "buffers": [
+          true,
+          true
+        ]
+      },
+      "guard": {
+        "owned": 7784,
+        "bodies": 1414,
+        "dynamics": 18,
+        "kinematic": 1395,
+        "groups": 37,
+        "vehicles": 5,
+        "lifts": 2,
+        "plans": 646,
+        "checks": 7564,
+        "covered": 6918,
+        "selected": 47,
+        "fallbacks": 0,
+        "reason": "",
+        "halos": [
+          false,
+          false
+        ],
+        "epoch": 1
+      }
+    },
+    "timing": {
+      "steps": 7563,
+      "p50Ms": 27.552187999986927,
+      "p95Ms": 54.934250000020256,
+      "scope": "Node logic, no renderer",
+      "maxDelta": 0.12902829020002693,
+      "wet": 0,
+      "air": 168
+    }
+  }
+}
