@@ -1,0 +1,37 @@
+{
+  "status": "PASS_TRAJECTORY_CONTROL",
+  "scope": "Native B1 inferred from post-step positions, 4537–4981. Web from the save replay, actual Rapier velocity. Same two registered buffer halos from Web. Includes 1 m replan margin on all steps.",
+  "nativeRawSHA": "231a9fa3b3306df9c38e023ac16e4d1c7b25140ea4148a865b137bc80d0185a6",
+  "nativeLabels": {
+    "deck-to-ramp": 88,
+    "ramp-out": 115,
+    "world-out": 242
+  },
+  "native": {
+    "steps": 445,
+    "peakMps": 5.03305243532552,
+    "peakAbsY": 4.451637035895443,
+    "largestDropM": 0.07419395446777344,
+    "clearanceY": [
+      10.47742719424614,
+      14.763659188875046
+    ],
+    "intersections": []
+  },
+  "web": {
+    "steps": 564,
+    "peakMps": 9.537951342011013,
+    "peakAbsY": 8.344344139099121,
+    "largestDropM": 0.13907240957150968,
+    "clearanceY": [
+      -3.395476101876966,
+      0.8907558927519403
+    ],
+    "intersections": [
+      [
+        228,
+        0
+      ]
+    ]
+  }
+}
