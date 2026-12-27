@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-27 · 13:12 R8-105 综合 R8-103 首访验收与私有试玩包交付
+
+- [aa0fac12 报告](https://github.com/rrfdth2-sys/WindStars/blob/aa0fac1272d2d7ae25f59953a2c1ef319914a803/checks/unified-103-entry-20261227/README.zh-CN.md)，blob 0b1746aea23f05447b977c3bfd50fde66494eec3 回读，16文件/14反例。原103包空资料高画质自适应，从出生打开星图游记、六引导点实走27.540m、右键视角327px、风梳双岩已访1/6、结束导航。100样本54–647步，42可信事件、7按钮，106活动体，双挡架、5车2井无全量回退、6旧键保持。软件SwiftShader，不报硬件FPS；576×336内部362×211/844×390内部531×245。
+- 同实际步行界面844×390诊断原文字6行、复制按钮错误5命中、交集472.81平方CSS像素，经两条435B CSS改为一行、未录制复制0命中、交集0；记录后复制5/5，A/B/A/B一致。未实际访问剪贴板、未重跑北环同地点；最终ZIP改index.html及校验/说明，30脚本/资源/17启动组件原样，解压123项及启动器验证、个人文件回读一致，封包后不再浏览器启动。
+- WindStars-R8-103-Unified-D-Web-Private.zip 已经交付本人（17,861,967B，123项，SHA256 8a7ea2d12f26b22020f24a2f8d650f67bee22293908389b6e2626aea0f47409d），保原96与D/游记/末板/83/85、52/53/55；不混57/58，不覆盖原档。限定同会话安全干地返登、冷重载原车3.60m。用户收到独立附件及启动说明。Windows/实体GPU/Android实测未完成、正式发布HOLD，未签APK、主干冻结地图/双挡架保留、新轨0m。
+
 ## 2026-12-27 · 13:09 M02-58 北环冷读档→步行返站原生PASS
 
 - [a59ec1dc 报告](https://github.com/rrfdth2-sys/WindStars/blob/a59ec1dcb0eecff7eb9a709d6aa270501b7c2c21/checks/m02-58-return/README.md)，blob d8992c6ddee06df6e17f94da0d741b8659fb5ff2 回读，18文件/70反例。[实走路线图](https://github.com/rrfdth2-sys/WindStars/blob/a59ec1dcb0eecff7eb9a709d6aa270501b7c2c21/checks/m02-58-return/route.svg) 依据逐步XYZ绘制。旧55/57两份实际合成离车档冷启动第6步误差0.044305/0.029317mm，初始各2/3步沉降。原车按原规则在银月南麓3.60m，不挪车。
