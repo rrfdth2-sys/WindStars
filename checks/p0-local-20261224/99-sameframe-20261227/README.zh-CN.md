@@ -67,9 +67,12 @@
 
 ## 复核入口
 
+[前四次 GitHub 回读](readbacks.json) 核对 34 个文件次的实际正文、Git blob 与提交范围。投影、装配、右转相机、输入验证均在另一输出位置重新计算并逐字节核对。本轮新建的临时 coach、runner 已清理，清理后原版 849 个源文件、100 个 Web 文件和启动器再次通过原校验。全目录文件校验值见 [SHA256SUMS](SHA256SUMS)。
+
 只复算收据时需要本目录和相邻的归档 98，保留两个目录的原名。Python 3.10 以上，不能禁用断言。Node 使用归档版本 24.24.0。[archive.py](archive.py) 验证每份压缩数值的长度和 SHA-256。[audit.py](audit.py) 重算统计并核对跨启动例外。[check.py](check.py) 在脱离游戏的数字副本上注入 38 项反例。[sanity.mjs](sanity.mjs) 独立检验实际比较函数对分量、缓冲区和换序的检出能力。数值复核无法还原已经释放的图像。
 
 ```sh
+sha256sum -c SHA256SUMS
 python3 -B audit.py --check
 python3 -B check.py --check
 node sanity.mjs
