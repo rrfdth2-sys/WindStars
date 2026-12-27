@@ -1,0 +1,14 @@
+--- a/play.mjs
++++ b/play.mjs
+@@ -1 +1 @@
+-// Private desktop launcher for the exact R8-101 Stop55 production Web directory.
++// Private desktop launcher for the exact R8-63 Unified Rail Private production Web directory.
+@@ -57 +57 @@
+-  return join(parent,'WindStars','R8-101-Stop55-Isolated','Profile');
++  return join(parent,'WindStars','R8-63-Unified-Rail-Private','Profile');
+@@ -69 +69 @@
+-  console.log('WindStars R8-101 Stop55 Unified D · 正在加载本地世界。请保持此窗口打开。');
++  console.log('WindStars R8-63 Unified Rail Private · 正在加载本地世界。请保持此窗口打开。');
+@@ -130 +130 @@
+-  play().catch(e=>{console.error('启动未完成，请确认文件已完全解压，且没有另一个 R8-101 Stop55 在运行。',e.message);process.exitCode=1});
++  play().catch(e=>{console.error('启动未完成，请确认文件已完全解压，且没有另一个 R8-63 Unified Rail Private 在运行。',e.message);process.exitCode=1});
