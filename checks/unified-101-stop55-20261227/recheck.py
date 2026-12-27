@@ -60,3 +60,125 @@ assert l['trips']['same'] and l['trips']['lockedTicks']==2194 and l['finalGround
 assert l['ground']==l['walkingSteps']==l['computed']==1919 and len(l['mutationsRejected'])==11
 assert c['typecheck'] and c['valid']==c['deniedWhenLocked']==27 and c['coast'] and c['dwellOnlyTicks']==8
 print('PASS touch',w['frames'],w['fixed'],w['touchDown'],'actions. Silver',l['steps'],'steps. Valid targets',c['valid'])
+
+# The 101 controller and AUTO evidence checks, applied only to this build's wide run.
+import csv
+from collections import Counter
+from math import isclose
+root=here
+src=s
+build=b
+sha=digest
+def verify_wide():
+    name="wide"
+    doc=read(name+'.json');m=doc['metrics'];tab=name+'.tsv'
+    assert doc['status']=='PASS' and doc['source']==src['source'] and sha(tab)==doc['framesSHA']
+    assert m['web']==build['web'] and m['launcher']==build['launcher'] and m['fresh']
+    assert m['environment']['offline'] and m['environment']['motion83'] and m['environment']['cabin85']
+    assert m['environment']['controls']==[['m02-rail-controls',1],['',0],['',0]]
+    assert not any(m[k] for k in ['pageErrors','blockers','fullFallbacks','lost','motion83OrCabin85Faults'])
+    assert m['objects']==7784 and m['vehicles']==5 and m['lifts']==m['retainedBuffers']==2
+    with (root/tab).open(encoding='utf8') as f:r=list(csv.DictReader(f,delimiter='\t'))
+    assert len(r)==m['frames'] and sum(int(q['fixed']) for q in r)==m['fixed']==m['solves']
+    assert all(q['fixed']==q['solves'] and int(q['active'])<7784 for q in r)
+    assert Counter(q['active'] for q in r)==doc['activeHistogram']
+    assert [min(int(q['active']) for q in r),max(int(q['active']) for q in r)]==m['active']
+    gaps=[]
+    for x,y in zip(r,r[1:]):
+        seq,after,t,u,n=map(int,[x['serial'],y['serial'],x['step'],y['step'],y['fixed']])
+        assert u>=t
+        if after!=seq+1 or u-t!=n:gaps.append([seq,after,t,u,n])
+    assert gaps==m['gaps']
+    a={k['name']:k for k in doc['events']}
+    assert all(g[2]>a['on-foot']['step'] for g in gaps)
+    assert a['seated']['s']==a['low-set']['s']==3.6 and a['low-set']['v']==0
+    assert a['coast']['command']=='COAST' and a['braking']['v']>0
+    assert a['stopped']['s']==a['held']['s']==a['exit-refused']['s'] and a['stopped']['v']==0
+    assert a['held']['step']-a['stopped']['step']>=24 and a['exit-refused']['revision']==1
+    assert a['on-foot']['phase']=='walk' and a['on-foot']['revision']==2
+    assert a['on-foot']['viewport']==a['seated']['viewport']==m['environment']['viewport']
+    assert m['landing']['layer']=='L0' and m['landing']['sameRegion'] and m['landing']['savedError']<.09
+    assert any(int(x['step'])==a['on-foot']['step'] and x['collider']==x['foot']=='1' for x in r)
+    assert sum(q['phase']=='ride' for q in r)==m['rides']
+    assert all(x['collider']=='0' for x in r if x['phase']=='ride')
+    assert all(x['enabled']=='0' and x['value']=='0.5' for x in r if x['mode']=='AUTO' or x['trip'] in ['pause','run'])
+    assert sum(q['mode']=='AUTO' for q in r)==m['auto']==m['homeAuto']+m['northAuto']
+    assert sum(q['trip']=='pause' for q in r)==m['paused']
+    drives=[q for q in r if q['enabled']=='1' and q['command']=='DRIVE']
+    assert len(drives)==m['driveSamples'] and all(abs(float(q['v']))<=float(q['effective'])+.00001 for q in drives)
+    assert [level['target'] for level in m['levels']]==[.5,1.8,3.1]
+    for level in m['levels']:
+        q=next(q for q in drives if int(q['step'])==level['at'])
+        assert float(q['value'])==level['target'] and float(q['v'])==level['actual']
+        assert isclose(float(q['limit']),level['limit'],abs_tol=1e-8)
+        cap=min(level['limit'],level['target'])
+        assert cap-.028<=level['actual']<=cap+.00001
+    assert m['levels'][-1]['limit']==2.6
+    inputs=doc['inputs']
+    def clicks(label):return [q for q in inputs if q[1:5]==['click',label,True,'touch']]
+    assert len(clicks('board'))==len(clicks('brake'))==1 and len(clicks('exit'))==2
+    assert [q[5] for q in inputs if q[1:4]==['change','speed',True]]==[.5,1.8,3.1,.5]
+    assert all(q[0]>a['on-foot']['step'] for q in clicks('ws-full-perf-run'))
+    home='m02.silver-foothills.foot'
+    assert len(clicks(home))==len(doc['returnByTouch'])==1
+    for k,c in zip(doc['returnByTouch'],clicks(home)):
+        assert c[-2:]==k['point'] and k['hits']==5 and k['press']<=c[0]==k['click']<k['arrival']
+        segment=[q for q in r if k['click']<=int(q['step'])<=k['arrival'] and q['mode']=='AUTO' and q['target']==home]
+        assert len(segment)==k['autoFrames'] and min(float(q['v']) for q in segment)==k['minSpeed']<-.55
+        assert abs(k['endS']-3.6)<=.04 and k['endS']<k['startS']
+    assert sum(k['autoFrames'] for k in doc['returnByTouch'])==m['homeAuto']
+    assert all(x[3] for x in inputs) and m['settingsAtStart']==m['settingsAtEnd']
+    assert m['settingsAtEnd']==dict(quality=0,adaptive=True,flow=True)
+    old=doc['closedProfile']
+    assert old['status']=='PASS' and old['originals']==len(old['unchanged'])==6 and old['candidateKeys']==2
+    assert old['legacyOverwrites']==old['deletions']==0
+    print(name,'PASS',len(r),'samples',m['fixed'],'observed solves',len(gaps),'sampling gaps')
+    return old['unchanged']
+assert verify_wide()==t['closedLog']['unchanged']
+short=read('wide.json')
+assert short['metrics']['frames']==282 and short['metrics']['fixed']==1691 and not short['metrics']['gaps']
+assert len(short['negativeChecks'])==16 and short['returnByTouch'][0]['autoFrames']==101
+assert short['metrics']['environment']['viewport']==[844,390] and short['metrics']['active']==[106,253]
+assert short['metrics']['settingsAtEnd']=={k:t['finalSettings'][k] for k in ['quality','adaptive','flow']}
+if (here/'zip-receipt.json').is_file():
+    z=read('zip-receipt.json')
+    assert z['source']==s['source'] and z['web']['sha256']==b['web'] and z['launcher']==b['launcher']
+    assert z['runtime']['sha256']==b['runtimeSha256'] and z['original96']==s['archive96']
+    assert z['members']==z['web']['files']+z['runtime']['files']+z['nonGameFiles']==123
+    assert z['web']['bytes']==b['webBytes'] and z['model']==b['model'] and z['build']==digest('build.json')
+    assert z['crc'] and z['allBytesRoundTrip'] and z['repeatZipEqual'] and z['independentBuildExact']
+    assert z['verifiedBeforeAndAfterMutations']==b['verified'] and z['state']=='UNPUBLISHED_PRIVATE_TEST_ONLY'
+    assert len(z['negativeRejections'])==3 and all(code!=0 for _,code in z['negativeRejections'])
+    assert z['playerGuide']==digest('PLAYER.zh-CN.md') and z['profile']=='R8-101-Stop55-Isolated'
+    assert z['sidecar']==sha256((z['sha256']+'  '+z['archive']+'\n').encode()).hexdigest()
+    print('PASS archive receipt',z['sha256'],'(metadata only)')
+if (here/'postflight.json').is_file():
+    j=read('postflight.json')
+    assert j['status']=='PASS' and j['bundle']==z['sha256'] and j['source']==b['source'] and j['web']==b['web']
+    assert j['original96']==s['archive96'] and j['reverseSource']==s['baseSource'] and j['reverseWeb']==a['web']
+    assert len(j['reducedAgain'])==20 and all(digest(k)==d for k,d in j['reducedAgain'].items())
+    assert j['controllerIdenticalTo101']==digest('regression.json') and j['rebuiltSame']
+    for i,driver in [('touch','again.mjs'),('wide','web.mjs')]:
+        assert j['guards'][i]['status']==0 and j['guards'][i]['driver']==read('drivers.json')[driver]
+    assert j['guards']['touch']['closed']<j['guards']['wide']['start']
+    print('PASS closed-session report digests',len(j['reducedAgain']))
+if (here/'preserved.json').is_file():
+    m=read('preserved.json')
+    assert m['status']=='PASS_STATIC' and m['web']==z['web']['sha256'] and m['fromArchive']==z['sha256']
+    assert m['sourceUnchanged']['src/style.css']==s['unchangedCSS']
+    assert m['sourceUnchanged']['src/cartography/m02-speed-choice.ts']==s['unchangedSpeed']
+    assert len([k for k in m['sourceUnchanged'] if k.startswith('src/preview/m04-')])==13
+    assert m['normalizedWebUnchanged']['liora.glb']==b['model']
+    assert set(m['normalizedThenIndexImportResolved']).isdisjoint(m['otherNormalizedChanges'])
+    assert sorted(list(m['normalizedThenIndexImportResolved'])+m['otherNormalizedChanges'])==b['contentChanges']
+    assert len(m['normalizedThenIndexImportResolved'])==8
+    q=read('first-partial.json')
+    assert q['status']=='PARTIAL' and q['archive']==z['sha256'] and q['closed']==1 and q['fresh'] and not q['seeded']
+    assert q['driver']==digest('first-launch.mjs') and q['web']==b['web'] and q['launcher']==b['launcher']
+    assert [q[k]['step'] for k in ('start','last')]==[72,168] and q['assets']==89 and not q['errors']
+    assert q['notReached']==['atlas','tour','keyboard walk'] and list(q['screens'])==['last']
+    for k in ('start','last'):
+        x=q[k]
+        assert x['offline'] and x['ground'] and x['adaptive'] and x['quality']=='高' and x['active']==106
+        assert x['buffers']==[True,True] and x['originalKeys']==0 and x['candidateKeys']==2 and not x['lost']
+    print('PARTIAL high first launch. Spawn observed, screenshot timed out, atlas and tour input not reached.')
