@@ -1,0 +1,858 @@
+{
+  "packetSHA256": "20f7cd20c17e709966cb3ff9a88e721890da7275dd548f70f68930aa74fce005",
+  "stateSHA256": "2d2db7e522c1efd91ee4d651e0fe7c4c6d4fefd37b097f3caa78b4d4717ee4be",
+  "steps": 3883,
+  "columns": [
+    "active",
+    "actual",
+    "blocked",
+    "bodies",
+    "body",
+    "brake",
+    "bypass",
+    "cabin",
+    "cap",
+    "changes",
+    "checks",
+    "coach",
+    "cohort",
+    "deck",
+    "dist",
+    "door",
+    "failure",
+    "feet",
+    "fixed",
+    "gateLive",
+    "ground",
+    "guardEpoch",
+    "hold",
+    "hp",
+    "i",
+    "input",
+    "leaves",
+    "legs",
+    "live",
+    "lock",
+    "masked",
+    "members",
+    "old",
+    "p",
+    "parts",
+    "phase",
+    "point",
+    "reason",
+    "released",
+    "restored",
+    "retired",
+    "s",
+    "scans",
+    "seat",
+    "secure",
+    "selected",
+    "solves",
+    "step",
+    "total",
+    "v",
+    "validExtras",
+    "woken"
+  ],
+  "marks": {
+    "aisle": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 1306
+    },
+    "align": {
+      "buttons": [],
+      "i": 297
+    },
+    "arrived": {
+      "buttons": [
+        "deploy"
+      ],
+      "i": 1171
+    },
+    "berth": {
+      "buttons": [
+        "passenger"
+      ],
+      "i": 450
+    },
+    "closed": {
+      "buttons": [
+        "deploy"
+      ],
+      "i": 3800
+    },
+    "doorway": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 3668
+    },
+    "east": {
+      "buttons": [
+        "return"
+      ],
+      "i": 2477
+    },
+    "foot": {
+      "buttons": [],
+      "i": 243
+    },
+    "home": {
+      "buttons": [
+        "stand",
+        "depart"
+      ],
+      "i": 3583
+    },
+    "idle84": {
+      "buttons": [
+        "deploy"
+      ],
+      "i": 3883
+    },
+    "inbound": {
+      "buttons": [
+        "stop"
+      ],
+      "i": 2516
+    },
+    "open": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 1182
+    },
+    "outbound": {
+      "buttons": [
+        "stop"
+      ],
+      "i": 1411
+    },
+    "plate": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 3747
+    },
+    "platform": {
+      "buttons": [
+        "passenger"
+      ],
+      "i": 479
+    },
+    "refusal1": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 1309
+    },
+    "refusal2": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 3750
+    },
+    "safe": {
+      "buttons": [
+        "retract"
+      ],
+      "i": 3799
+    },
+    "seated": {
+      "buttons": [
+        "stand",
+        "depart"
+      ],
+      "i": 1372
+    },
+    "start": {
+      "buttons": [],
+      "i": 36
+    },
+    "stood": {
+      "buttons": [
+        "retract",
+        "sit"
+      ],
+      "i": 3617
+    },
+    "up": {
+      "buttons": [
+        "passenger"
+      ],
+      "i": 402
+    },
+    "window": {
+      "buttons": [
+        "retract",
+        "sit"
+      ],
+      "i": 1346
+    }
+  },
+  "travel": {
+    "continuousSteps": 2875,
+    "headChecks": 79224,
+    "lastFault": null,
+    "maxRemapM": 4.627024390380107e-06,
+    "maxStepM": 0.042941110704429346,
+    "motion83": {
+      "groups": 2383,
+      "liveSteps": 2886,
+      "refined": 187,
+      "samples": 3126,
+      "saved": 30719,
+      "surveyMiss": 0,
+      "surveys": 3,
+      "unavailable": 0
+    },
+    "shapeChecks": 13204,
+    "totalM": 56.217869548006405
+  },
+  "moves": [
+    {
+      "error": 62,
+      "ground": true,
+      "move": 8691,
+      "name": "foot"
+    },
+    {
+      "error": 50,
+      "ground": true,
+      "move": 888,
+      "name": "align"
+    },
+    {
+      "error": 37,
+      "ground": true,
+      "move": 3895,
+      "name": "up"
+    },
+    {
+      "error": 49,
+      "ground": true,
+      "move": 728,
+      "name": "berth"
+    },
+    {
+      "error": 50,
+      "ground": true,
+      "move": 237,
+      "name": "platform"
+    },
+    {
+      "error": 60,
+      "ground": true,
+      "move": 2714,
+      "name": "aisle"
+    },
+    {
+      "error": 54,
+      "ground": true,
+      "move": 441,
+      "name": "window"
+    },
+    {
+      "error": 37,
+      "ground": true,
+      "move": 493,
+      "name": "doorway"
+    },
+    {
+      "error": 56,
+      "ground": true,
+      "move": 1538,
+      "name": "plate"
+    },
+    {
+      "error": 47,
+      "ground": true,
+      "move": 754,
+      "name": "safe"
+    }
+  ],
+  "capsuleGapMetres": [
+    0.011284634470939636,
+    0.014998853206634521
+  ],
+  "support": {
+    "car.passenger.body.1": 88,
+    "car.passenger.body.1+boarding-plate": 1,
+    "boarding-plate": 20,
+    "board": 158
+  },
+  "windows": {
+    "standing": {
+      "start": 3592,
+      "end": 3617,
+      "steps": 26,
+      "queriesWithActions": 1675,
+      "timed85": {
+        "builds": 27,
+        "solves": 26,
+        "queriesInSteps": 1663,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 1311.825394,
+          "mean": 50.454823,
+          "median": 53.586029,
+          "p95": 83.096451,
+          "maximum": 84.322712
+        },
+        "cpuMs": {
+          "total": 875.802,
+          "mean": 33.684692,
+          "median": 32.384,
+          "p95": 49.265,
+          "maximum": 53.977
+        },
+        "solveMs": {
+          "total": 337.631689,
+          "mean": 12.985834,
+          "median": 11.719322,
+          "p95": 25.601659,
+          "maximum": 28.441858
+        },
+        "nativeTreeMs": {
+          "total": 434.419964,
+          "mean": 16.70846,
+          "median": 15.010982,
+          "p95": 32.872731,
+          "maximum": 33.989365
+        }
+      },
+      "timed90": {
+        "builds": 2,
+        "solves": 26,
+        "queriesInSteps": 1663,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 573.867814,
+          "mean": 22.071839,
+          "median": 17.713712,
+          "p95": 37.186394,
+          "maximum": 68.550964
+        },
+        "cpuMs": {
+          "total": 519.127,
+          "mean": 19.966423,
+          "median": 16.0005,
+          "p95": 40.002,
+          "maximum": 60.227
+        },
+        "solveMs": {
+          "total": 198.871438,
+          "mean": 7.648901,
+          "median": 7.05628,
+          "p95": 8.66295,
+          "maximum": 24.305375
+        },
+        "nativeTreeMs": {
+          "total": 40.957446,
+          "mean": 1.575286,
+          "median": 0.0,
+          "p95": 9.313533,
+          "maximum": 31.643913
+        }
+      },
+      "trace85": {
+        "builds": 27,
+        "solves": 26,
+        "queriesInSteps": 1663,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 914.869772,
+          "mean": 35.187299,
+          "median": 30.136161,
+          "p95": 43.768821,
+          "maximum": 115.659176
+        },
+        "cpuMs": {
+          "total": 840.432,
+          "mean": 32.324308,
+          "median": 28.0,
+          "p95": 36.001,
+          "maximum": 106.409
+        },
+        "solveMs": {
+          "total": 195.393418,
+          "mean": 7.515131,
+          "median": 7.27337,
+          "p95": 8.668505,
+          "maximum": 17.165922
+        },
+        "nativeTreeMs": {
+          "total": 247.672785,
+          "mean": 9.525876,
+          "median": 9.10129,
+          "p95": 10.014581,
+          "maximum": 23.384493
+        }
+      },
+      "trace90": {
+        "builds": 2,
+        "solves": 26,
+        "queriesInSteps": 1663,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 722.743714,
+          "mean": 27.797835,
+          "median": 19.738975,
+          "p95": 34.474426,
+          "maximum": 180.03886
+        },
+        "cpuMs": {
+          "total": 647.257,
+          "mean": 24.8945,
+          "median": 19.845,
+          "p95": 28.91,
+          "maximum": 145.112
+        },
+        "solveMs": {
+          "total": 211.401399,
+          "mean": 8.130823,
+          "median": 8.039611,
+          "p95": 12.049329,
+          "maximum": 12.079314
+        },
+        "nativeTreeMs": {
+          "total": 15.003425,
+          "mean": 0.577055,
+          "median": 0.0,
+          "p95": 6.184841,
+          "maximum": 8.818584
+        }
+      }
+    },
+    "walking": {
+      "start": 3618,
+      "end": 3799,
+      "steps": 182,
+      "queriesWithActions": 10513,
+      "timed85": {
+        "builds": 3,
+        "solves": 182,
+        "queriesInSteps": 10481,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 3381.224249,
+          "mean": 18.578155,
+          "median": 17.133162,
+          "p95": 31.068032,
+          "maximum": 45.682466
+        },
+        "cpuMs": {
+          "total": 3132.097,
+          "mean": 17.209324,
+          "median": 16.0,
+          "p95": 26.467,
+          "maximum": 44.008
+        },
+        "solveMs": {
+          "total": 1363.964426,
+          "mean": 7.49431,
+          "median": 7.163694,
+          "p95": 11.899898,
+          "maximum": 21.709354
+        },
+        "nativeTreeMs": {
+          "total": 25.506425,
+          "mean": 0.140145,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 9.557084
+        }
+      },
+      "timed90": {
+        "builds": 3,
+        "solves": 182,
+        "queriesInSteps": 10481,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 2964.244947,
+          "mean": 16.28706,
+          "median": 16.135,
+          "p95": 27.273274,
+          "maximum": 32.927253
+        },
+        "cpuMs": {
+          "total": 2724.577,
+          "mean": 14.970203,
+          "median": 15.992,
+          "p95": 20.138,
+          "maximum": 28.217
+        },
+        "solveMs": {
+          "total": 1330.483845,
+          "mean": 7.310351,
+          "median": 6.744693,
+          "p95": 15.782156,
+          "maximum": 21.466372
+        },
+        "nativeTreeMs": {
+          "total": 23.367686,
+          "mean": 0.128394,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 10.305093
+        }
+      },
+      "trace85": {
+        "builds": 3,
+        "solves": 182,
+        "queriesInSteps": 10481,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 3069.228972,
+          "mean": 16.863895,
+          "median": 14.968795,
+          "p95": 26.477059,
+          "maximum": 107.736444
+        },
+        "cpuMs": {
+          "total": 2869.254,
+          "mean": 15.765132,
+          "median": 15.998,
+          "p95": 19.999,
+          "maximum": 104.366
+        },
+        "solveMs": {
+          "total": 1229.115025,
+          "mean": 6.753379,
+          "median": 6.431813,
+          "p95": 10.211347,
+          "maximum": 20.537695
+        },
+        "nativeTreeMs": {
+          "total": 27.386202,
+          "mean": 0.150474,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 9.517428
+        }
+      },
+      "trace90": {
+        "builds": 3,
+        "solves": 182,
+        "queriesInSteps": 10481,
+        "buttonBuilds": 0,
+        "wallMs": {
+          "total": 3705.259407,
+          "mean": 20.358568,
+          "median": 18.821839,
+          "p95": 32.819794,
+          "maximum": 115.844788
+        },
+        "cpuMs": {
+          "total": 3193.21,
+          "mean": 17.54511,
+          "median": 16.616,
+          "p95": 24.387,
+          "maximum": 99.716
+        },
+        "solveMs": {
+          "total": 1543.029428,
+          "mean": 8.478184,
+          "median": 7.893245,
+          "p95": 16.773591,
+          "maximum": 25.679417
+        },
+        "nativeTreeMs": {
+          "total": 23.470497,
+          "mean": 0.128959,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 10.016946
+        }
+      }
+    },
+    "closed84": {
+      "start": 3800,
+      "end": 3883,
+      "steps": 84,
+      "queriesWithActions": 3843,
+      "timed85": {
+        "builds": 2,
+        "solves": 84,
+        "queriesInSteps": 3780,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 1376.904238,
+          "mean": 16.391717,
+          "median": 16.117636,
+          "p95": 24.510084,
+          "maximum": 37.839824
+        },
+        "cpuMs": {
+          "total": 1305.193,
+          "mean": 15.538012,
+          "median": 15.9985,
+          "p95": 20.001,
+          "maximum": 35.199
+        },
+        "solveMs": {
+          "total": 647.899119,
+          "mean": 7.713085,
+          "median": 7.21686,
+          "p95": 13.291373,
+          "maximum": 27.630103
+        },
+        "nativeTreeMs": {
+          "total": 12.921143,
+          "mean": 0.153823,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 6.63146
+        }
+      },
+      "timed90": {
+        "builds": 2,
+        "solves": 84,
+        "queriesInSteps": 3780,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 1650.540852,
+          "mean": 19.649296,
+          "median": 17.77005,
+          "p95": 32.073578,
+          "maximum": 65.945796
+        },
+        "cpuMs": {
+          "total": 1545.421,
+          "mean": 18.397869,
+          "median": 16.0015,
+          "p95": 27.942,
+          "maximum": 64.91
+        },
+        "solveMs": {
+          "total": 738.671882,
+          "mean": 8.793713,
+          "median": 7.878986,
+          "p95": 17.155105,
+          "maximum": 32.940168
+        },
+        "nativeTreeMs": {
+          "total": 19.86879,
+          "mean": 0.236533,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 10.252178
+        }
+      },
+      "trace85": {
+        "builds": 2,
+        "solves": 84,
+        "queriesInSteps": 3780,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 1170.771839,
+          "mean": 13.93776,
+          "median": 13.461166,
+          "p95": 21.891717,
+          "maximum": 29.628843
+        },
+        "cpuMs": {
+          "total": 1108.512,
+          "mean": 13.196571,
+          "median": 12.001,
+          "p95": 17.917,
+          "maximum": 28
+        },
+        "solveMs": {
+          "total": 514.682092,
+          "mean": 6.127168,
+          "median": 5.842272,
+          "p95": 8.159085,
+          "maximum": 15.660687
+        },
+        "nativeTreeMs": {
+          "total": 14.5777,
+          "mean": 0.173544,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 7.706461
+        }
+      },
+      "trace90": {
+        "builds": 2,
+        "solves": 84,
+        "queriesInSteps": 3780,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 1903.125404,
+          "mean": 22.656255,
+          "median": 20.146647,
+          "p95": 33.840467,
+          "maximum": 65.042545
+        },
+        "cpuMs": {
+          "total": 1704.052,
+          "mean": 20.286333,
+          "median": 19.7895,
+          "p95": 26.436,
+          "maximum": 58.252
+        },
+        "solveMs": {
+          "total": 873.398339,
+          "mean": 10.397599,
+          "median": 8.971635,
+          "p95": 19.002022,
+          "maximum": 39.763463
+        },
+        "nativeTreeMs": {
+          "total": 22.630656,
+          "mean": 0.269413,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 12.572429
+        }
+      }
+    },
+    "handoff": {
+      "start": 3592,
+      "end": 3883,
+      "steps": 292,
+      "queriesWithActions": 16031,
+      "timed85": {
+        "builds": 32,
+        "solves": 292,
+        "queriesInSteps": 15924,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 6069.953881,
+          "mean": 20.787513,
+          "median": 16.883205,
+          "p95": 48.054586,
+          "maximum": 84.322712
+        },
+        "cpuMs": {
+          "total": 5313.092,
+          "mean": 18.195521,
+          "median": 16.001,
+          "p95": 33.312,
+          "maximum": 53.977
+        },
+        "solveMs": {
+          "total": 2349.495234,
+          "mean": 8.046217,
+          "median": 7.289489,
+          "p95": 16.050087,
+          "maximum": 28.441858
+        },
+        "nativeTreeMs": {
+          "total": 472.847532,
+          "mean": 1.619341,
+          "median": 0.0,
+          "p95": 14.717417,
+          "maximum": 33.989365
+        }
+      },
+      "timed90": {
+        "builds": 7,
+        "solves": 292,
+        "queriesInSteps": 15924,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 5188.653613,
+          "mean": 17.769362,
+          "median": 16.932837,
+          "p95": 29.309603,
+          "maximum": 68.550964
+        },
+        "cpuMs": {
+          "total": 4789.125,
+          "mean": 16.401113,
+          "median": 15.999,
+          "p95": 24.002,
+          "maximum": 64.91
+        },
+        "solveMs": {
+          "total": 2268.027165,
+          "mean": 7.767216,
+          "median": 7.371618,
+          "p95": 15.832633,
+          "maximum": 32.940168
+        },
+        "nativeTreeMs": {
+          "total": 84.193922,
+          "mean": 0.288335,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 31.643913
+        }
+      },
+      "trace85": {
+        "builds": 32,
+        "solves": 292,
+        "queriesInSteps": 15924,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 5154.870583,
+          "mean": 17.653666,
+          "median": 14.91585,
+          "p95": 30.659102,
+          "maximum": 115.659176
+        },
+        "cpuMs": {
+          "total": 4818.198,
+          "mean": 16.500678,
+          "median": 15.997,
+          "p95": 28,
+          "maximum": 106.409
+        },
+        "solveMs": {
+          "total": 1939.190535,
+          "mean": 6.641063,
+          "median": 6.413206,
+          "p95": 10.211347,
+          "maximum": 20.537695
+        },
+        "nativeTreeMs": {
+          "total": 289.636687,
+          "mean": 0.991906,
+          "median": 0.0,
+          "p95": 9.1079,
+          "maximum": 23.384493
+        }
+      },
+      "trace90": {
+        "builds": 7,
+        "solves": 292,
+        "queriesInSteps": 15924,
+        "buttonBuilds": 1,
+        "wallMs": {
+          "total": 6331.128525,
+          "mean": 21.681947,
+          "median": 19.575668,
+          "p95": 33.840467,
+          "maximum": 180.03886
+        },
+        "cpuMs": {
+          "total": 5544.519,
+          "mean": 18.988079,
+          "median": 18.5045,
+          "p95": 26.436,
+          "maximum": 145.112
+        },
+        "solveMs": {
+          "total": 2627.829166,
+          "mean": 8.999415,
+          "median": 8.187504,
+          "p95": 17.349227,
+          "maximum": 39.763463
+        },
+        "nativeTreeMs": {
+          "total": 61.104578,
+          "mean": 0.209262,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 12.572429
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "rapier": "0.17.3",
+  "source": "3c706a9911879edc5dd2567c8fe833da3a26d302b471cd77e691240ac3bbbb7f",
+  "module": "69532c9e06c7241ad75a7134617706a207f3747a6bb36c789369b362fafe8137",
+  "control": [
+    [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "cases": [
+    {
+      "name": "unbound",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "disabled at both ends",
+      "builds": 0,
+      "steps": 1,
+      "why": {},
+      "demand": 0
+    },
+    {
+      "name": "wrong witness",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "witness ended",
+      "builds": 1,
+      "steps": 2,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "enabled before solve",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "disable before refresh",
+      "builds": 1,
+      "steps": 0,
+      "why": {
+        "mutation": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "reenable before next solve",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "mutation": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "another moving collider",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "new static obstacle",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "mutation": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "foreign identity",
+      "builds": 1,
+      "steps": 1,
+      "why": {
+        "castRayAndGetNormal": 1
+      },
+      "demand": 1
+    },
+    {
+      "name": "full fallback",
+      "builds": 1,
+      "steps": 1,
+      "why": {},
+      "demand": 0
+    },
+    {
+      "name": "periodic update",
+      "builds": 1,
+      "steps": 60,
+      "why": {
+        "periodic": 1
+      },
+      "demand": 0
+    }
+  ]
+}

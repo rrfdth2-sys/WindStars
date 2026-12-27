@@ -1,0 +1,89 @@
+diff --git a/src/cartography/m02-coach-service.local.ts b/src/cartography/m02-coach-service.local.ts
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -13,6 +13,7 @@
+ import {SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
+ import {railFrame} from "./rail-volume";
+ import {waters} from "./water/map";
++import {returnedSeat90} from "../world/local-index";
+ 
+ type Host=DockAvatarHost&{coachLook?:()=>number;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean};
+ type Rig=ReturnType<typeof mountIsolatedTransfer>;
+@@ -212,6 +213,15 @@
+      stop("return-seal");return;
+    }
+    phase="docked";lease=-1;host.toast("已回银岭 · 请起身，沿原踏板下车");
++   if(import.meta.env.VITE_WS_PRIVATE_P0_STAND_90==="1"){
++     // A completed return owns only this seated revision and its original plate.
++     const returned=rev,board=plate;
++     returnedSeat90(world,()=>{
++       const r=rider.view();
++       return phase==="docked"&&!hold&&board&&board===plate&&board.c.isValid()&&board.c.isEnabled()&&
++         coachFixed()&&r.phase==="stand"&&r.revision===returned&&!r.capsule?actor:undefined;
++     });
++   }
+    });
+  }
+  function add(name:string,label:string,action:()=>void){
+diff --git a/src/world/local-index.ts b/src/world/local-index.ts
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -18,6 +18,11 @@
+ type Leaf = Bounds & {i: number; proof?:Proof56; checked?:number};
+ type Host = Record<string, any>;
+ 
++const stand90=new WeakMap<R.World,()=>R.Collider|undefined>();
++export function returnedSeat90(w:R.World,read:()=>R.Collider|undefined){
++  stand90.set(w,read);
++}
++
+ export function installLocalIndex(phys: Physics, canvas: HTMLCanvasElement,
+     moving: Mover[], enabled: () => boolean,
+     envelope: (name: string, a: any[]) => Bounds | null, regions?:SolverRegions,
+@@ -38,6 +43,9 @@
+   const counters83={starts:0,ends:0,revokes:0,refused:0,direct:0,demand:0,rayPairs:0,walkerClear:0,reason:""};
+   const additions83=new WeakMap<any[],R.RayColliderHit>();
+   const cabin85=motion83&&import.meta.env.VITE_WS_PRIVATE_P0_CABIN_85==="1";
++  const use90=cabin85&&import.meta.env.VITE_WS_PRIVATE_P0_STAND_90==="1";
++  const walker=phys.capsule,carrier=phys.body;
++  let absent90=false;
+   let finish85=false;
+   const useIndex=()=>enabled()||!cabin85&&run83&&!revoked83;
+   if(motion83){
+@@ -122,6 +130,15 @@
+       if(old[j]===p.x && old[j+1]===p.y && old[j+2]===p.z && old[j+3]===q.x &&
+          old[j+4]===q.y && old[j+5]===q.z && old[j+6]===q.w)continue;
+       if(++changes>256)return false;
++      // The last completed native rebuild excluded this disabled player.
++      // There is no leaf to move until re-enable. Keep every pose write,
++      // edit veto, other mover, query, periodic refresh and release refresh.
++      if(use90&&absent90&&!run83&&!finish85&&c===walker&&phys.capsule===walker&&
++          phys.body===carrier&&w.colliders.raw===cset&&w.bodies.raw===bset&&
++          w.colliders.get(c.handle)===c&&c.isValid()&&!c.isEnabled()&&!c.isSensor()&&
++          c.parent()===carrier&&carrier.isEnabled()&&carrier.isKinematic()&&
++          carrier.numColliders()===1&&carrier.collider(0)===c&&
++          stand90.get(w)?.()===c)continue; // stand90
+       const r=radius+.1;
+       const leaf:Leaf={i,min:[Math.min(old[j],p.x)-r,Math.min(old[j+1],p.y)-r,Math.min(old[j+2],p.z)-r],
+         max:[Math.max(old[j],p.x)+r,Math.max(old[j+1],p.y)+r,Math.max(old[j+2],p.z)+r]};
+@@ -205,6 +222,7 @@
+       finish85=false;personal83.clear();moving=original83;old=old.subarray(0,moving.length*7);
+     }
+     if(!useIndex()){
++      absent90=false;
+       const result=rebuild.apply(this,args);
+       if(this===qp && args[0]===w.colliders){
+         // Account only for completed pass-through builds. The full wake's
+@@ -226,9 +244,12 @@
+     }else stats.explicit++;
+     rebuilding=true;
+     try{
++      absent90=false;
+       rebuild.apply(this,args);
+       age=0;
+       invalid=this!==qp || args[0]!==w.colliders || !poses(true);
++      if(use90&&!invalid&&w.colliders.raw===cset&&w.colliders.get(walker.handle)===walker)
++        absent90=walker.isValid()&&!walker.isEnabled();
+     }finally{rebuilding=false;}
+   };
+   function guard(name:string, box:Bounds|null, exclude?:number, ray?:R.Ray,args?:any[]){
