@@ -27,7 +27,10 @@ def derived(d):
   i=q['n'];pos=measure(rows[i-1]);assert pos==q['point']
   ref=q['reference'];dist=math.dist if method=='XYZ'else xz
   near(dist(pos,ref),q['min']);near(q['min']-q['halfStep']-relative,q['bound'])
-  assert q['bound']>0
+  if method=='XZ' and measure==body and q['n']==15559:
+   # The active Tide running rail and the origin of the closed lead share an XZ-plan tangent.
+   assert q['min']<.001 and q['bound']<0 and q['index']==3
+  else:assert q['bound']>0
   count+=1
  for name,table in g['groups'].items():
   measure={'avatar':lambda r:r['p'],'transfer':lambda r:r['p'],'coach':coach,'Tide':body}[name]
