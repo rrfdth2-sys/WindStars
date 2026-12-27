@@ -9,7 +9,8 @@ def mem():return int(next(s for s in Path('/proc/meminfo').read_text().splitline
 def free():return min(shutil.disk_usage(d).free//1048576 for d in [root,Path(tempfile.gettempdir())])
 def occupied():return len(list(Path(tempfile.gettempdir()).glob('playwright-artifacts-*')))
 def emit(*a):print(time.strftime('%H:%M:%S',time.gmtime()),*a,flush=True)
-until=time.monotonic()+450
+quick=sys.argv[4].startswith('account-')
+until=time.monotonic()+(130 if quick else 450)
 n=0
 while n<3:
  n=n+1 if not occupied() and mem()>5200 and free()>980 else 0
@@ -24,7 +25,7 @@ while p.poll() is None:
  try:p.wait(timeout=2);break
  except subprocess.TimeoutExpired:pass
  low=min(low,mem())
- if occupied()>1 or mem()<3200 or free()<768 or time.monotonic()>until+300:
+ if occupied()>1 or mem()<3200 or free()<768 or time.monotonic()>until+(115 if quick else 300):
   emit('stop own browser',occupied(),mem(),free())
   os.killpg(p.pid,signal.SIGTERM)
   try:p.wait(timeout=8)

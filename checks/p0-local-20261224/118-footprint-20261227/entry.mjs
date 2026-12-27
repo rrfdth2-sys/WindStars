@@ -58,7 +58,8 @@ try{
  assert(Math.hypot(init.avatar[0],init.avatar[2]-115)<.25&&init.layer.includes('L0'));
  await page.mouse.move(203,174);await page.mouse.down({button:'right'});
 
- const times=[],cdp=stock?null:await ctx.newCDPSession(page);
+ const count=id.startsWith('account-');
+ const times=[],cdp=stock||count?null:await ctx.newCDPSession(page);
  if(cdp){
    cdp.on('Tracing.dataCollected',({value})=>{for(const e of value){
      if(e.name.startsWith('ws118-')||e.name==='FireAnimationFrame'&&e.ph==='X')
@@ -66,7 +67,7 @@ try{
    }});
    await cdp.send('Tracing.start',{categories:'blink.user_timing,devtools.timeline',transferMode:'ReportEvents'});
  }
- const result=stock?await page.evaluate(census,{legacy}):await page.evaluate((await import('./pair.mjs')).pair,{legacy,id});
+ const result=stock?await page.evaluate(census,{legacy}):count?await page.evaluate((await import('./account.mjs')).account):await page.evaluate((await import('./pair.mjs')).pair,{legacy,id});
  if(cdp){
    const stop=new Promise(resolve=>cdp.once('Tracing.tracingComplete',resolve));
    await cdp.send('Tracing.end');await stop;await cdp.detach();
