@@ -1,0 +1,153 @@
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -92,11 +92,114 @@
+  // Test the installed running surface once per new itinerary (both
+  // rails at <= 5 cm spacing, including the whole axle overhang). Only
+- // authorise grouped braking forecasts. Actual movement always re-tests
+- // every wheel on real steel and both vehicle/rider envelopes.
++ // authorise grouped braking forecasts. Motion retains both vehicle/rider
++ // envelopes. Only the separate, live 110 proof can cover wheel support.
+  const metrics83={surveys:0,samples:0,surveyMiss:0,groups:0,refined:0,saved:0,liveSteps:0,unavailable:0};
+  if(motion83&&role==='passenger')Object.assign(evidence,{motion83:metrics83});
+  let proved83=false;
++ // P0-110: one original, unswitched 8 m edge. Proofs belong to ONE
++ // itinerary. They never grant movement, return contacts, or cover forecasts.
++ const use110=import.meta.env.VITE_WS_PRIVATE_P0_SUPPORT_110==="1"&&motion83&&role==="passenger"&&
++   import.meta.env.VITE_WS_PRIVATE_P0_CABIN_85==="1"&&physical.occupiedPassengerEastRoundTripTrial;
++ const stats110={epoch:0,warm:0,reject:0,proxies:0,inside:0,blocked:0,revoked:0,groups:0,omitted:0};
++ if(use110)Object.assign(evidence,{support110:stats110});
++ let valid110:((a:number,b:number)=>boolean)|undefined;
++ const id110="m02.ridge-tide.exchange.platform.e1";
++ // Resolve the original registered colliders before any itinerary can run.
++ const own110=physical.physical,cs110=world.colliders,raw110=cs110.raw;
++ const heads110=use110?[...own110].flatMap(([h,t])=>{
++   if(t.id!==id110||t.group!=="steel")return [];
++   const c=cs110.get(h);
++   if(!c?.isValid()||c.shapeType()!==R.ShapeType.Cuboid)return [];
++   const half=c.halfExtents();
++   return half.y===Math.fround(.016)&&half.z===Math.fround(.0385)?[{c,t,h}]:[];
++ }):[];
++ function prepare110(){
++   const route=mapped,edges=base.edges,e=edges[1],raw=site.lanes.common.run.edges[1];
++   if(!route||!e||!raw||!proved83||!moving83(world)||heads110.length!==44||
++      e.id!==id110||raw.id!==id110||e.radius!==null||e.grade!==0||e.bankDeg!==0||
++      !(Math.abs(e.s0-8)<1e-6&&Math.abs(e.s1-16)<1e-6&&Math.abs(e.lengthM-8)<1e-6)||
++      edges.length!==2||raw.points.length!==4||model.gaugeM!==1.06||railHeadTopM!==.206)return;
++   const f=railFrame(e.at(0)),laneAt=base.at,edgeAt=e.at,lookup=route.at;
++   const forward=route.id==="platform/surface",dir=forward?1:-1;
++   if((!forward&&route.id!=="surface/platform")||orientation!==-dir||
++      !(Math.abs(f.f.y)<1e-9&&Math.abs(f.u.y-1)<1e-9&&f.p.length()<2048))return;
++   const origin=offsetS,epoch=stats110.epoch;
++   const local=(s:number)=>forward?s-origin-e.s0:route.lengthM-(s-origin)-e.s0;
++   const point=(s:number,y:number,z:number)=>f.p.clone().addScaledVector(f.f,s).addScaledVector(f.u,y).addScaledVector(f.right,z);
++   // The four Bezier controls must be a uniform line in real XYZ.
++   for(const [i,p] of raw.points.entries())if(!(point(i*8/3,0,0).distanceTo(new V(...p))<1e-6))return;
++   const offsets=layout.flatMap(x=>x.axles.map(a=>(x.offset+a)*orientation*dir));
++   if(offsets.length!==6||!offsets.every(Number.isFinite))return;
++   const lo=.08-Math.min(...offsets),hi=7.92-Math.max(...offsets);
++   if(!(hi>lo&&lo>3&&hi<5))return;
++   const registry=new Set<R.Collider>(),tiles=new Set<number>();
++   const snapshots:{c:R.Collider;h:number;t:{id:string;group:string};p:R.Vector;q:R.Rotation;d:R.Vector}[]=[];
++   for(const {c,h,t} of heads110){
++     if(!c.isValid()||cs110.get(h)!==c||c.parent()||!c.isEnabled()||c.isSensor()||
++         c.shapeType()!==R.ShapeType.Cuboid||raw110.coParent(h)!==undefined||
++         own110.get(h)!==t||t.id!==id110||t.group!=="steel")return;
++     const p=c.translation(),q=c.rotation(),d=c.halfExtents(),pos=new V(p.x,p.y,p.z);
++     const axis=new T.Quaternion(q.x,q.y,q.z,q.w),delta=pos.clone().sub(f.p);
++     const j=Math.floor(delta.dot(f.f)*22/8),side=delta.dot(f.right)>0?1:-1;
++     if(!(j>=0&&j<22&&Math.abs(axis.lengthSq()-1)<1e-6&&
++         new V(0,1,0).applyQuaternion(axis).dot(f.u)>.999999&&
++         Math.abs(d.x-(4/22+.003))<.00001&&d.y===Math.fround(.016)&&d.z===Math.fround(.0385)))return;
++     // Each native top face must contain the full 44 mm contact strip
++     // over a complete tile. Four corners suffice for a convex, planar box.
++     // Adjacent certified tiles overlap by 2 mm inside the 6 mm native lap.
++     const inv=axis.normalize().invert();
++     for(const s of [j*8/22-.001,(j+1)*8/22+.001])for(const z of [-.022,.022]){
++       const u=point(s,railHeadTopM,side*.53+z).sub(pos).applyQuaternion(inv);
++       if(!(Math.abs(u.x)<d.x-.0005&&Math.abs(u.z)<d.z-.005&&Math.abs(u.y-d.y)<.0005))return;
++     }
++     registry.add(c);tiles.add(j+(side>0?22:0));snapshots.push({c,h,t,p,q,d});
++   }
++   if(tiles.size!==44||registry.size!==44)return;
++   const pos=point(4,.295,0),shape=new R.Cuboid(3.96,.10,.59);
++   const other=pure83((c:R.Collider)=>!registry.has(c));
++   const live=()=>{
++     if(epoch!==stats110.epoch||!proved83||!moving83(world)||route!==mapped||lookup!==route.at||
++        world.colliders!==cs110||cs110.raw!==raw110||world.timestep!==Math.fround(1/60)||
++        physical.physical!==own110||site.lanes.common.lane!==base||base.at!==laneAt||
++        base.edges!==edges||edges[1]!==e||e.at!==edgeAt||e.id!==id110||
++        offsetS!==origin||orientation!==-dir||!activeTo||dockRoll||
++        !physical.receiverBuffer?.isEnabled()||!physical.points.east.pin.isEnabled())return false;
++     // A content version from the actual native fields also catches edits
++     // made through previously captured setters. No hash or frame lifetime.
++     for(const {c,h,t,p,q,d} of snapshots){
++       if(cs110.get(h)!==c||own110.get(h)!==t||t.id!==id110||t.group!=="steel"||
++          !c.isValid()||c.parent()||raw110.coParent(h)!==undefined||!c.isEnabled()||c.isSensor()||
++          c.shapeType()!==R.ShapeType.Cuboid)return false;
++       const a=c.translation(),b=c.rotation(),k=c.halfExtents();
++       if(a.x!==p.x||a.y!==p.y||a.z!==p.z||b.x!==q.x||b.y!==q.y||b.z!==q.z||b.w!==q.w||
++          k.x!==d.x||k.y!==d.y||k.z!==d.z)return false;
++     }
++     return true;
++   };
++   const clear=()=>!world.intersectionWithShape(pos,f.q,shape,undefined,undefined,undefined,undefined,other);
++   if(!live()||!clear()||!moving83(world))return;
++   stats110.warm++;stats110.proxies=registry.size;
++   return (a:number,b:number)=>{
++     const x=local(a),y=local(b);
++     // Both ends of this real wheel sweep must fit. No partial axles,
++     // mixed edges, seam or endpoint. Leave every other probe untouched.
++     if(!(a<b&&b-a<=.045&&x>=lo&&x<=hi&&y>=lo&&y<=hi))return false;
++     stats110.inside++;
++     if(!live()){stats110.revoked++;valid110=undefined;return false}
++     const axleFrame=at(b);
++     if(axleFrame.edgeId!==id110||axleFrame.bankRad!==0||
++        !(point(y,0,0).distanceTo(new V(...axleFrame.position))<.0001&&
++          new V(...axleFrame.tangent).dot(f.f)*dir>.999999)){stats110.revoked++;valid110=undefined;return false}
++     // One fresh native check for *any* other object across both rail tops.
++     // All live dispatch, body, rider, pin, brake and forward tests stay in place.
++     if(!clear()||!moving83(world)){stats110.blocked++;return false}
++     stats110.groups++;return true;
++   };
++ }
++
++
+  function load83(){
+    proved83=false;
++   if(use110){stats110.epoch++;valid110=undefined}
+    if(!motion83||role!=="passenger"||!mapped||!["surface/platform","platform/surface"].includes(mapped.id)||
+      !physical.occupiedPassengerEastRoundTripTrial||site.contract.topology!=="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090")return;
+@@ -111,4 +214,8 @@
+    }
+    proved83=true;
++   if(use110){
++     try{valid110=prepare110()}catch{valid110=undefined}
++     if(!valid110)stats110.reject++;
++   }
+  }
+  function forecast83(a:number,b:number,n:number){
+@@ -162,4 +269,8 @@
+      const riderLocal=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bodyP.x,bodyP.y,bodyP.z))
+        .applyQuaternion(new T.Quaternion(bodyQ.x,bodyQ.y,bodyQ.z,bodyQ.w).invert()):null;
++     let supported110=false;
++     if(use110&&valid110&&n===1){
++       try{supported110=valid110(a,s)}catch{valid110=undefined;stats110.revoked++}
++     }
+      for(const [part,p] of layout.entries()){
+        const f=bodyAt(p,s);
+@@ -170,4 +281,5 @@
+        if(riderLocal&&part===riderIndex&&world.intersectionWithShape(riderLocal.clone().applyQuaternion(f.q).add(f.center),
+           f.q,new R.Capsule(.30,.225),undefined,undefined,undefined,undefined,external))return "rider-envelope-blocked";
++       if(supported110){stats110.omitted+=p.axles.length*2;continue}
+        for(const axle of p.axles)for(const side of [-1,1]){
+           const wheelAt=s+(p.offset+axle)*orientation;
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -82,5 +82,6 @@
+     "VITE_WS_PRIVATE_P0_COACH_67": "1",
+     "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+-    "VITE_WS_PRIVATE_P0_CABIN_85": "1"
++    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
++    "VITE_WS_PRIVATE_P0_SUPPORT_110": "1"
+   },
+   "files": {
