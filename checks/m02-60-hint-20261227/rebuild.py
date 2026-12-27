@@ -42,7 +42,7 @@ def make(phase):
     _,proofs=proof(tree0);flags=proofs['flags']
     assert flags==meta['observed']['flags']==j(base/'flags.json') and len(flags)==38
     assert len(proofs['files'])==73 and all(sha(tree0[k])==v for k,v in proofs['files'].items())
-    delta=pin(receipt/'hint.patch','3e28f59bc3fdca049dd69ad2c30d04bfd7bd1a13c8c14c17b9fb64c55c41484c')
+    delta=pin(receipt/'hint.patch','f241b72ddcb81ceed4c660e96ddaf594305859a87e974893219bb16b61c4189d')
     assert re.findall(rb'^--- a/(.*)$',delta,re.M)==[RIDE.encode(),LOCK.encode()]
     dist=P/phase;code=dist/'coach';r=dist/'runner'
     prior=inventory(P/'candidate/coach') if reverse else tree0
@@ -60,10 +60,12 @@ def make(phase):
     proofs['files'][RIDE]=newhash
     assert proof(final)[1]==proofs and all(sha(final[k])==v for k,v in proofs['files'].items())
     # Route, interlocks, dispatch after the first gate and driving remain byte-for-byte.
+    restored=swap(final[RIDE],b'  function localStockReady(){',b'  function stockSafe(){')
+    restored=swap(restored,b'v.reason!=="QUERY_FAULT";\n  }\n  function stockSafe(){\n    return localStockReady()&&o.northStock?.closed()===true;',b'v.reason!=="QUERY_FAULT"&&\n      o.northStock?.closed()===true;')
     for x,y in [('function onPlatform(', 'function transferClear('),('function stockSafe()', '// A request prompt only.'),
                 ('function routeClear(', 'const callButton='),('if(!routeClear(', 'function board()')]:
         def part(b,stop):return b.decode().split(x,1)[1].split(stop,1)[0].rstrip()
-        assert part(tree0[RIDE],'function callPanel()' if y.startswith('//') else y)==part(final[RIDE],y)
+        assert part(tree0[RIDE],'function callPanel()' if y.startswith('//') else y)==part(restored,y)
     print(phase,tree(result),'source delta',sha(delta),flush=True)
     cfg=json.loads(pin(w/'base/recipe.json','ddb196216162d709f2f1c582aaf5440b42f73c7e8ad45ac09856a6d355d5d519'))
     assert subprocess.check_output(['node','-v']).strip()==b'v24.24.0'
