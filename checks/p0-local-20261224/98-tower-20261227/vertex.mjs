@@ -21,10 +21,18 @@ function glsl(T,m){
  return output;
 }
 async function sample(T,cam,list,item,shadow){
- const batches=[];
+ const batches=[],draws=[];
  for(const it of list.opaque){
    const a=it.object.__tower98;
-   if(!a)continue;
+   if(!a){
+     const o=it.object;
+     if(o.parent?.parent?.name==='m02.ridge-tide'&&o.geometry.type==='BoxGeometry'){
+       const w=o.matrixWorld,v=new T.Matrix4().multiplyMatrices(cam.matrixWorldInverse,w),nm=new T.Matrix3().getNormalMatrix(v);
+       const one=[w,v,nm].map(x=>x.elements.map(Math.fround));
+       draws.push({A:[one],B:null,color:o.material.color.toArray()});
+     }
+     continue;
+   }
    if(!data.A){
      data.A=glsl(T,a.source);data.B=glsl(T,it.material);
      assert.equal(data.A.fragment,data.B.fragment);
@@ -35,6 +43,7 @@ async function sample(T,cam,list,item,shadow){
      const canonical=s=>s.replace(/\/\*[\s\S]*?\*\//g,'').split('\n').map(line=>line.replace(/\/\/.*$/,'').trim()).filter(Boolean).join('\n');
      assert.equal(canonical(revert),canonical(data.A.vertex));
      const g=it.geometry;
+     data.unit={index:Array.from(g.index.array),position:Array.from(g.attributes.position.array),normal:Array.from(g.attributes.normal.array)};
      for(const k of ['position','normal'])data[k]=Array.from(g.index.array).flatMap(i=>Array.from(g.attributes[k].array.slice(3*i,3*i+3)));
    }
    it.object.onBeforeRender(null,null,cam);
@@ -45,11 +54,11 @@ async function sample(T,cam,list,item,shadow){
    });
    const B=uniforms.map((x,j)=>Array.from(x.subarray(0,n*(j===2?9:16))));
    A.forEach((row,i)=>row.forEach((m,j)=>assert.deepEqual(m,B[j].slice(i*m.length,(i+1)*m.length))));
-   batches.push({A,B});
+   batches.push({A,B});draws.push({A,B,color:a.source.color.toArray()});
  }
  const bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
  const shadowMatrix=bias.multiply(new T.Matrix4().fromArray(shadow,16)).multiply(new T.Matrix4().fromArray(shadow).invert());
- data.passes.push({tag:item.tag,k:item.k,projection:cam.projectionMatrix.elements.slice(),view:cam.matrixWorldInverse.elements.slice(),shadow:shadowMatrix.elements,batches});
+ data.passes.push({tag:item.tag,k:item.k,draws,projection:cam.projectionMatrix.elements.slice(),view:cam.matrixWorldInverse.elements.slice(),shadow:shadowMatrix.elements,batches});
 }
 try{
  assert.equal(process.env.WS_VERTEX_PIPE,'1');

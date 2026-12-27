@@ -98,6 +98,9 @@ result=dict(scope='Standalone GLES transform feedback on packed tower instances 
  driver=driver,version=version,vertexA=h(data['A']['vertex'].encode()),vertexB=h(data['B']['vertex'].encode()),
  sameFragment=h(data['A']['fragment'].encode()),outputs=[x.decode() for x in vary],faultDetected=True,
  vertices=sum(r['vertices']for r in rows),differentFloats=sum(r['differentFloats']for r in rows),passes=rows)
+if len(sys.argv)>4:
+ from raster import raster
+ raster(globals(),Path(sys.argv[4]))
 assert eglMakeCurrent(display,None,None,None) and eglTerminate(display)
 print(driver,version,len(rows),result['vertices'],result['differentFloats'])
 with Path(sys.argv[3]).open('x') as out:json.dump(result,out,indent=2);out.write('\n')

@@ -7,7 +7,7 @@ local=Path(sys.argv[1])
 name=sys.argv[2]
 browser=Path(sys.argv[3]).resolve()
 assert hashlib.sha256(browser.read_bytes()).hexdigest()=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
-assert name in ['comparison','resume'] and not (local/(name+'.log')).exists()
+assert name in ['comparison','resume','quick'] and not (local/(name+'.log')).exists()
 now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 def cpu():
  a=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
@@ -24,7 +24,7 @@ def status():
    for d in root.glob(pattern):
     if d.is_dir():
      for f in [*d.glob('*.log'),*d.glob('local/*.log'),*d.glob('logs/*.log'),*d.glob('local/*guard.jsonl')]:
-      if f.exists() and time.time()-f.stat().st_mtime<22:peers.append(f.name)
+      if f.exists() and time.time()-f.stat().st_mtime<(4 if name=='quick' else 22):peers.append(f.name)
  return dict(utc=now(),markers=len(list(Path('/tmp').glob('playwright-artifacts-*'))),hotPeers=len(peers),
   cpu=pc,memMiB=mem,diskMiB=shutil.disk_usage(base).free//1048576,tmpMiB=shutil.disk_usage('/tmp').free//1048576)
 def emit(kind,r):
@@ -33,6 +33,10 @@ def emit(kind,r):
  print(row,flush=True)
 prev=cpu()
 until=float(os.environ['WS_STOP_AT'])
+if name=='quick':
+ proof=[json.loads(l) for l in (local/'resume-guard.jsonl').read_text().splitlines()]
+ assert proof[-1]['phase']=='HOLD' and not any(x['phase']=='launch' for x in proof)
+ assert not (local/'resume').exists()
 n=0
 last=0
 while n<3:
@@ -41,7 +45,7 @@ while n<3:
  ok=r['markers']==0 and r['hotPeers']==0 and r['memMiB']>=5400 and min(r['diskMiB'],r['tmpMiB'])>=980 and r['cpu'] is not None and r['cpu']<35
  n=n+1 if ok else 0
  if n or time.time()-last>45:emit('wait',r);last=time.time()
- if time.time()>until-(165 if name=='resume' else 235):emit('HOLD',r);sys.exit(4)
+ if time.time()>until-(52 if name=='quick' else 165 if name=='resume' else 235):emit('HOLD',r);sys.exit(4)
 r=status()
 if r['markers'] or r['hotPeers']:emit('HOLD',r);sys.exit(5)
 emit('launch',r)
