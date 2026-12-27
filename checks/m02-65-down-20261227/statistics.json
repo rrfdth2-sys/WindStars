@@ -1,13 +1,13 @@
 {
   "result": "VERIFIED_PREFIX_HOLD",
   "session": "2026-12-27T09:35:14.132Z",
-  "ticks": 15840,
-  "solves": 15840,
+  "ticks": 16744,
+  "solves": 16744,
   "complete": false,
   "emptyRailM": 129.3003458008442,
   "emptyRiseM": 58.435194823327514,
   "loadedRailM": 95.01703821503324,
-  "loadedDropM": 5.352291666666668,
+  "loadedDropM": 23.432291666666668,
   "railSegments": {
     "empty": [
       [
@@ -37,8 +37,8 @@
   ],
   "descent": [
     15518,
-    15840,
-    323
+    16744,
+    1227
   ],
   "occupancy": [
     [
@@ -169,12 +169,12 @@
   "maxDeckErrorM": 1.8742477436717309e-06,
   "maxRailMps": 1.15,
   "maxLiftMps": 1.2,
-  "postDrawSteps": 5471,
+  "postDrawSteps": 6375,
   "fullIndexes": [
     1,
     51,
     30713,
-    47273
+    49985
   ],
   "query": 106079,
   "body": 803158892473,
@@ -195,22 +195,22 @@
     ]
   ],
   "end": {
-    "n": 15840,
+    "n": 16744,
     "s": 36.083307585810985,
     "v": 0,
     "position": [
       -95.87169647216797,
-      27.77690315246582,
+      9.696903228759766,
       -169.01620483398438
     ],
     "actor": [
       -95.90295314388173,
-      28.14590299987793,
+      10.065903076171876,
       -169.19346786810257
     ],
     "model": [
       -95.8717,
-      27.1469,
+      9.0669,
       -169.0162
     ],
     "state": "ride",
@@ -226,7 +226,7 @@
       "phase": "transfer",
       "side": "high",
       "owner": "m02.ridge-tide.loaded",
-      "y": 53.08290315666355,
+      "y": 35.00290315666072,
       "v": -1.2,
       "dy": -0.02,
       "brake": "brake",
@@ -245,7 +245,7 @@
         false,
         false
       ],
-      "movingSteps": 3342,
+      "movingSteps": 4246,
       "movingWithPin": 0,
       "seam": 36.083307585810985,
       "ports": [
@@ -262,7 +262,7 @@
       "delta": -0.020000457763671875
     },
     "mechanics": {
-      "deckM": 53.08290299987793,
+      "deckM": 35.002903076171876,
       "bars": [
         -1.3732910164598877e-07,
         -5.187988282306932e-07,
@@ -281,7 +281,7 @@
         0.310000457763671,
         0.310000457763671
       ],
-      "error": 6.824716932030644e-06,
+      "error": 6.82850713612031e-06,
       "solid": true
     },
     "points": {
@@ -309,7 +309,7 @@
         true,
         true
       ],
-      "portRays": 216440,
+      "portRays": 223672,
       "headRays": 93888,
       "maxEndGap": 0.01450562165463935,
       "fixed": {
@@ -323,7 +323,14 @@
     },
     "trigger": "down"
   },
-  "pauses": [],
+  "pauses": [
+    {
+      "n": 16744,
+      "segment": "down",
+      "held": false,
+      "at": "2026-12-27T10:01:45.085Z"
+    }
+  ],
   "mutations": [
     "second-solve",
     "active-count",
@@ -357,7 +364,7 @@
     "down-deck",
     "down-authority"
   ],
-  "hash": "4835b5de958244ebeadceb0667172ab50f9847df2148e132cb3c49532bc9c8d6",
+  "hash": "edbee64a6a61242f9aa9248479f1b9b4289826dd74b627fbfa374ce251a3808e",
   "phaseCounters": [
     {
       "name": "station-start",
@@ -496,11 +503,11 @@
       "first": 15470,
       "priorIndexes": 46209,
       "priorQueries": 106079,
-      "last": 15840,
-      "indexes": 47273,
+      "last": 16744,
+      "indexes": 49985,
       "shapeQueries": 106079,
-      "builds": 1064,
-      "steps": 371,
+      "builds": 3776,
+      "steps": 1275,
       "shapes": 0
     }
   ]
