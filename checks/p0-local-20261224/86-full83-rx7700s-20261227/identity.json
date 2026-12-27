@@ -1,0 +1,135 @@
+{
+  "stage": "P0-86",
+  "decision": "HOLD",
+  "checksOnly": true,
+  "baseline": "f9ce431b961a466cb44cfa655973a391966fcc55",
+  "candidate": "4e1ccc2c80742bd9a582978e7049c14f903dfaa2",
+  "sourceRequest": "e8f9bc04e36b806fb9e455f2721cc722826b6e4d",
+  "status": "HOLD",
+  "A": {
+    "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "count": 849,
+    "flags": 34,
+    "Web": {
+      "files": 100,
+      "bytes": 28063063,
+      "sha256": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a"
+    },
+    "manifest": "d774f45de7612caf63c8d24f0504d4f0f597d2fe883bd5d9c9a75b3f1866068b",
+    "flagsHash": "e6c35105d52e0297d6eeec3819d35d7159225617857e3a81746fd7d681e84ce6"
+  },
+  "B": {
+    "source": "8e778eaaf8fd7584e9e202a3eb21ce3e5d0cb812aa0a0df8ccd4735f12fcf433",
+    "count": 850,
+    "flags": 35,
+    "Web": {
+      "files": 100,
+      "bytes": 28071926,
+      "sha256": "21f94fd8d7e279ea0140755b1c459b9f6f659c8ec830a925b1d45ca50d484484"
+    },
+    "manifest": "59d4d51da0576196975274613e7ca607d0f90ae36d1a19c3aa1d56d7dc4c10a4",
+    "flagsHash": "24202d8e75041e8fd8122edd5c3e1505b55533c1e0a203ce9155e9d52485fe0b"
+  },
+  "inverse": {
+    "source": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+    "count": 849,
+    "flags": 34,
+    "Web": {
+      "files": 100,
+      "bytes": 28063063,
+      "sha256": "809381dba46ef1643a5ef86352706da4e96d5b29323122f6156e4eb4979e592a"
+    },
+    "manifest": "d774f45de7612caf63c8d24f0504d4f0f597d2fe883bd5d9c9a75b3f1866068b",
+    "flagsHash": "e6c35105d52e0297d6eeec3819d35d7159225617857e3a81746fd7d681e84ce6"
+  },
+  "reversePaths": 6,
+  "reverseByteEqual": 849,
+  "fixedBytesEqual": 70,
+  "sameByName": 83,
+  "rollbackWebBytesEqual": 100,
+  "runtime": 17,
+  "launcher": {
+    "build": "21f94fd8d7e279ea0140755b1c459b9f6f659c8ec830a925b1d45ca50d484484",
+    "launcherSHA": "cc910f7a4ddcfb309dc9e33370ec793102057cbf6a648fa16e1fba5c45c0c090",
+    "source": "8e778eaaf8fd7584e9e202a3eb21ce3e5d0cb812aa0a0df8ccd4735f12fcf433",
+    "baseLauncher": "146eb26a0792e392f69900dc202acbcd9479891db1453f606d20ef9bfc30bdbf",
+    "release": "HOLD"
+  },
+  "patch": "da1506976905812017968e651172b798e0d58df65943e4570300b85e9ed4bd3d",
+  "worldSourceIdentical": true,
+  "changedFlag": "VITE_WS_PRIVATE_P0_MOTION_83=1",
+  "originalConfigSHA256": "ddb196216162d709f2f1c582aaf5440b42f73c7e8ad45ac09856a6d355d5d519",
+  "checkedAgainstGitBlob": {
+    "source.json": "c6583b6f69329d4a636e8379b3397f806463bdaf",
+    "web-coach.json": "701742a4e5f951a794fc3682a9640c42132962a1"
+  },
+  "archiveChecks": [
+    {
+      "role": "B Web HOLD",
+      "sha256": "8c4a9457c5cadcb8cda83134d9e280c2fffeca6adffa0ebe3c5ccab0943cb885",
+      "bytes": 18119591,
+      "entries": 120,
+      "windowsEntryByteMatches": 120
+    },
+    {
+      "role": "A source",
+      "sha256": "7a2f9466734facf28ea540f55ecccec07e39c3a18a63ed7cb4f1300f55234170",
+      "bytes": 3608505,
+      "entries": 859,
+      "windowsEntryByteMatches": 859
+    }
+  ],
+  "windows": {
+    "sourceFilesMatched": 849,
+    "sourceDigestMatched": true,
+    "resourceHashMatches": 5,
+    "sourceMatchesMissing84": 5,
+    "LibrariesInPreviousWorkspace": {
+      "typescript": {
+        "expected": "5.9.3",
+        "oldProject": "5.9.3"
+      },
+      "three": {
+        "expected": "0.180.0",
+        "oldProject": "0.180.0"
+      },
+      "@types/three": {
+        "expected": "0.180.0",
+        "oldProject": "0.180.0"
+      },
+      "@dimforge/rapier3d-compat": {
+        "expected": "0.17.3",
+        "oldProject": "0.17.3"
+      },
+      "vite": {
+        "expected": "6.4.6",
+        "oldProject": "6.4.6"
+      },
+      "esbuild": {
+        "expected": "0.25.12",
+        "oldProject": "0.25.12"
+      },
+      "playwright": {
+        "expected": "1.66.0",
+        "oldProject": "1.66.0"
+      },
+      "@napi-rs/canvas": {
+        "expected": "0.1.100",
+        "oldProject": null
+      }
+    },
+    "threeR180PinnedHashes": {
+      "build/three.module.js": true,
+      "src/renderers/WebGLRenderer.js": true,
+      "src/renderers/webgl/WebGLProgram.js": true,
+      "src/renderers/webgl/WebGLPrograms.js": true
+    },
+    "dependenciesInstalledHere": false,
+    "build": "NOT RUN",
+    "verifiedLaunchers": 2,
+    "launcherWebEntriesPerBuild": 100
+  },
+  "priorHarness": "0f2ea205f5cb7757b32fb57db070d96b593920b3",
+  "measurementDriverSHA256": "96dc06a65c52c7f0651e558e8ff251c8b674a0b1ad313327ab5911f26fe4d217",
+  "privateDataPublished": false
+}
