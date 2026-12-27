@@ -1,0 +1,46 @@
+{
+  "status": "PASS_NEGATIVE_ONLY",
+  "scope": "Separate in-memory world only. Not included in positive steps or timing.",
+  "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "originalDriver": "0c7e3cf9d843d37bf99bd7296421ac3ef39a27a060c56e1323c90e921188ea83",
+  "driver": "4e86dc90cf3de3120802dfbaf5b23a238e316b30dc37dc54067d771ca906b64b",
+  "guardScript": "89835350048635dde5c533a2fb93b4899991814f61e6018f79faf3bfabeea0e3",
+  "mutationFragment": "b2c2f6006c9705961c4c1aa427753e2b78bcdd747467df4b7a824bd743f3df7c",
+  "raw": "f28280579b690c9269ba1d16402b026469c70a43cb3ddefbb3c93b0364b9b2c1",
+  "matchBeforeExceptTime": 1684,
+  "observedFirstFull": {
+    "tick": 1685,
+    "reason": "new-attachment",
+    "active": 7784,
+    "phase": "outbound",
+    "seat": "seated"
+  },
+  "outcome": {
+    "size": 17,
+    "immediate": {
+      "active": 7784,
+      "steps": 1684,
+      "controllers": 1558,
+      "fallback": "new-attachment",
+      "reason": ""
+    },
+    "before": {
+      "active": 106,
+      "steps": 1684,
+      "controllers": 1558,
+      "fallback": "",
+      "reason": ""
+    },
+    "restored": 16,
+    "after": {
+      "active": 7784,
+      "steps": 1692,
+      "controllers": 1558,
+      "fallback": "new-attachment",
+      "reason": ""
+    },
+    "retained": 8,
+    "locked": true,
+    "legacy": 8
+  }
+}

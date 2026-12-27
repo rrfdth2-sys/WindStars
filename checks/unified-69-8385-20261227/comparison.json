@@ -1,0 +1,2436 @@
+{
+  "status": "PASS_NATIVE_PAIRED",
+  "stage": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+  "reference": "d6a0a790fc059133b1f5b5c77279e8f315257f18",
+  "scope": "Linux Node simulated DOM, fixed-step controls at quality 2. Fresh B1 then A1 on the same shared cloud host. Background load varied. Raw solver and input rows stay local.",
+  "method": {
+    "ignored": [
+      "active",
+      "fallback",
+      "fullIndexes"
+    ],
+    "added": [
+      "perf",
+      "input",
+      "time",
+      "legacyCount"
+    ],
+    "comparison": "Drop added measurements from the 94 comparison. All other non-management fields are identical on every solve. A1 and B1 also compare all new input samples and dispatched events.",
+    "clocks": "performance.now and process.threadCpuUsage from before io.simulate through school.tick inclusive. Nested world.step includes the existing host wrappers. Excludes pose display, click handlers outside the tick, sampling, rendering and GPU. Median averages two central ranks. p95 and p99 use ceiling ranks. No warmup discarded or outliers removed.",
+    "timingOrder": [
+      "B1",
+      "A1"
+    ],
+    "deviceFPS": "UNMEASURED"
+  },
+  "runs": [
+    {
+      "name": "A1",
+      "route": "ride-support",
+      "pins": {
+        "test": "ride",
+        "source": "103010a000a17d357c240f6bba68414efe27bf473e230861b9af0ddae68a8488",
+        "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+        "driver": "e69f5943de00e560fec0c8224dada96e925eec3a629290a9141e7d4683fdf30a",
+        "host": "ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef",
+        "fixture": "490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6",
+        "proof": "5ca2d9cc3b317e018c41b2e8b1c16529e2cc3a4c333850627374365e2cae71bf",
+        "base": "b86ab61162ac8289f7652d5802a7f86314d9b00f4aa8f1780dfce873eec78bbb",
+        "which": "A",
+        "route": "ride-support"
+      },
+      "raw": "fa0b29f8065fa5e4315c4ae4c060098374f149f94ab138ea33942fd479e5e950",
+      "previousRaw": "7df974bae8f52a7249fee44d0ac0b0dd652da67f01bb5398d9e24e114d6c2f86",
+      "parts": 112,
+      "summarySHA": "57631710add9d00c3b8003bf3689a416abc1bb0007e2d1a3ecc2c7c6830d2a27",
+      "previousSummary": "f17d489c063a281b429eb5c7d6355e13a23b205b7357b0f174793fc32f5eea16",
+      "controlSHA": "f7607596da986da720eb712c6d1ebd484e894da1d5fa5637edf324a30183a8b1",
+      "controlSteps": 5063,
+      "requests": 95,
+      "requestSHA": "01ede001dd41983d4113d061ce16956c32695813c367284d339b5e8d57001c39",
+      "comparableSHA": "af43f2d192327514013807de408cf21219aa0ad20268fe6eddfb5fabb764adf0",
+      "gameplayMismatches": 0,
+      "player": "92b604e7e3165fa277f5a4445a3baded6d8b05cefead142f88b0bbb2932627cf",
+      "coach": "75e18d5f534b083266a45360a773338e22e93dcb54ea01338914c5d24610764f",
+      "identicalEvents": 34,
+      "eventSHA": "1690a1add84210cf3fa2043da5913dcb8bc1919e5d1585bd7589c31c036da1d3",
+      "syntheticKeys": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "legacyEveryStep": 8,
+      "writes": [
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+        "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+      ],
+      "walk": 1919,
+      "ground": 1919,
+      "controller": 1919,
+      "sections": 15,
+      "probes": 26,
+      "probeSHA": "f136eafed705d3a3b044062a96aed1a8cb2eec314cf941974676608bfd8d502a",
+      "different": {},
+      "integrity": {
+        "vehicles": 5,
+        "lifts": 2,
+        "bothBuffers": 5063,
+        "coachTicks": 4397,
+        "locked": 2194,
+        "maxV": 2.4,
+        "active": [
+          106,
+          7784
+        ],
+        "full": 3475,
+        "fallbacks": {
+          "new-attachment": 3475
+        },
+        "guardFallbacks": 0,
+        "firstFallback": {
+          "tick": 1589,
+          "reason": "new-attachment",
+          "active": 7784,
+          "phase": "outbound",
+          "seat": "seated"
+        },
+        "guardReasons": [
+          "new-attachment"
+        ],
+        "lastFullIndexes": 4254
+      },
+      "timeline": [],
+      "run": {
+        "exit": 0,
+        "elapsedSec": 257.95,
+        "node": "v24.24.0",
+        "system": "Linux",
+        "arch": "x86_64",
+        "nice": 12
+      }
+    },
+    {
+      "name": "B1",
+      "route": "ride-support",
+      "pins": {
+        "test": "ride",
+        "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+        "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+        "driver": "0c7e3cf9d843d37bf99bd7296421ac3ef39a27a060c56e1323c90e921188ea83",
+        "host": "ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef",
+        "fixture": "490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6",
+        "proof": "910d09342eef243314ff054c049df2125b42116080a25de6037da8d5f820332f",
+        "base": "b86ab61162ac8289f7652d5802a7f86314d9b00f4aa8f1780dfce873eec78bbb",
+        "which": "B",
+        "route": "ride-support"
+      },
+      "raw": "231a9fa3b3306df9c38e023ac16e4d1c7b25140ea4148a865b137bc80d0185a6",
+      "previousRaw": "7df974bae8f52a7249fee44d0ac0b0dd652da67f01bb5398d9e24e114d6c2f86",
+      "parts": 112,
+      "summarySHA": "363248aae4dcf786787886a1181ce4f4b3962925f4c5e256feaee2f6ef6f0e80",
+      "previousSummary": "f17d489c063a281b429eb5c7d6355e13a23b205b7357b0f174793fc32f5eea16",
+      "controlSHA": "f7607596da986da720eb712c6d1ebd484e894da1d5fa5637edf324a30183a8b1",
+      "controlSteps": 5063,
+      "requests": 95,
+      "requestSHA": "01ede001dd41983d4113d061ce16956c32695813c367284d339b5e8d57001c39",
+      "comparableSHA": "af43f2d192327514013807de408cf21219aa0ad20268fe6eddfb5fabb764adf0",
+      "gameplayMismatches": 0,
+      "player": "92b604e7e3165fa277f5a4445a3baded6d8b05cefead142f88b0bbb2932627cf",
+      "coach": "75e18d5f534b083266a45360a773338e22e93dcb54ea01338914c5d24610764f",
+      "identicalEvents": 34,
+      "eventSHA": "1690a1add84210cf3fa2043da5913dcb8bc1919e5d1585bd7589c31c036da1d3",
+      "syntheticKeys": "b96e09bda0133dff8d6a31a69b5896314f043f7210b5f7ce395eedb4ce7f03fe",
+      "legacyEveryStep": 8,
+      "writes": [
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+        "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+      ],
+      "walk": 1919,
+      "ground": 1919,
+      "controller": 1919,
+      "sections": 15,
+      "probes": 26,
+      "probeSHA": "f136eafed705d3a3b044062a96aed1a8cb2eec314cf941974676608bfd8d502a",
+      "different": {
+        "fullIndexes": 4386,
+        "active": 3475,
+        "fallback": 3475
+      },
+      "integrity": {
+        "vehicles": 5,
+        "lifts": 2,
+        "bothBuffers": 5063,
+        "coachTicks": 4397,
+        "locked": 2194,
+        "maxV": 2.4,
+        "active": [
+          106,
+          106
+        ],
+        "full": 0,
+        "fallbacks": {},
+        "guardFallbacks": 0,
+        "firstFallback": null,
+        "guardReasons": [],
+        "lastFullIndexes": 200
+      },
+      "perf": {
+        "motion": {
+          "starts": 3,
+          "ends": 3,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 2323739,
+          "demand": 0,
+          "rayPairs": 1510,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 1,
+          "released": 1,
+          "prewarms": 2,
+          "woken": 0,
+          "checks": 2197,
+          "targets": 8782,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0.03286028819870577,
+          "live": false,
+          "members": 1,
+          "epoch": 6
+        }
+      },
+      "timeline": [
+        [
+          1,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          667,
+          true,
+          2,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1357,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1359,
+          false,
+          0,
+          false,
+          15,
+          0,
+          0
+        ],
+        [
+          1589,
+          true,
+          17,
+          true,
+          16,
+          1,
+          0
+        ],
+        [
+          2685,
+          false,
+          0,
+          true,
+          16,
+          1,
+          0
+        ],
+        [
+          2686,
+          true,
+          17,
+          true,
+          16,
+          1,
+          0
+        ],
+        [
+          3783,
+          false,
+          0,
+          false,
+          15,
+          1,
+          1
+        ],
+        [
+          4139,
+          false,
+          0,
+          false,
+          1,
+          1,
+          1
+        ],
+        [
+          4142,
+          false,
+          0,
+          false,
+          15,
+          1,
+          1
+        ],
+        [
+          4534,
+          false,
+          0,
+          false,
+          1,
+          1,
+          1
+        ]
+      ],
+      "run": {
+        "exit": 0,
+        "elapsedSec": 119.716,
+        "node": "v24.24.0",
+        "system": "Linux",
+        "arch": "x86_64",
+        "nice": 12
+      }
+    },
+    {
+      "name": "B2",
+      "route": "station",
+      "pins": {
+        "test": "station",
+        "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+        "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+        "driver": "68ff72601aa0d4c7638a646e2b6622eb37e64204ab03dc3a62f2c9b1747fa0c0",
+        "host": "ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef",
+        "fixture": "490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6",
+        "proof": "2b77ba8150222784a7df731ba15d3a1d4bda07d2213b4e8a83bf6fdc9e698e10",
+        "base": "1be747e9d94ac72e53b43a95643de1e6bdeaa7b5d2ec10bf8731ca14f6e1b9e5",
+        "which": "B",
+        "route": "station"
+      },
+      "raw": "b0102d011450c12e99bb358aded7a3f2fb9edc7872a0b23a19e83b53e885c763",
+      "previousRaw": "0db1f9e6d3baf25c5a149f57a21b28587dd0a1b022ae39f4e38626d2a8282189",
+      "parts": 73,
+      "summarySHA": "981e23b289c78a7af8924abeb1237f8194e92bcb20bb33fc61c2062b114567f1",
+      "previousSummary": "67b4623951048d7c5b5a3f059f60a7cc2766cdc8dd59c628cdf5bcd4d85e4f07",
+      "controlSHA": "bb039272f092a78077b886857d46fa17bf5e1ff4cd7d22406be1be80129f8c8c",
+      "controlSteps": 2864,
+      "requests": 76,
+      "requestSHA": "12e9ed4735c9eea7f932ac78e7ce7ea17fcef60da04f2a39585d9ff86a11cd92",
+      "comparableSHA": "c4e17a629990e135343b746cf0ecc2aa6e819bfa1c1c9b2608171eb81d9b5208",
+      "gameplayMismatches": 0,
+      "player": "9a381e64572eda676f0fe76cf0cf9ee61b060da3d268020a42a2a4def81037f9",
+      "coach": "509c3b34261d3daabf8b0bdcfae6182e8ff43a379f36b88402fba4ccad9ddd88",
+      "identicalEvents": 32,
+      "eventSHA": "92489c58256a4c52dea16f04d161d51fa8af91a4951e3a2db5e96afdfd0e6d16",
+      "syntheticKeys": "07dcc64e264fdb35126eb840c3df696edf4ed2ccd4fa71e0dc7cca0a7e5bfc01",
+      "legacyEveryStep": 8,
+      "writes": [
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+        "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+      ],
+      "walk": 1919,
+      "ground": 1919,
+      "controller": 1919,
+      "sections": 15,
+      "probes": 0,
+      "probeSHA": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "different": {
+        "fullIndexes": 2187
+      },
+      "integrity": {
+        "vehicles": 5,
+        "lifts": 2,
+        "bothBuffers": 2864,
+        "coachTicks": 2198,
+        "locked": 0,
+        "maxV": 2.4,
+        "active": [
+          106,
+          106
+        ],
+        "full": 0,
+        "fallbacks": {},
+        "guardFallbacks": 0,
+        "firstFallback": null,
+        "guardReasons": [],
+        "lastFullIndexes": 155
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 4
+        }
+      },
+      "timeline": [
+        [
+          1,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          667,
+          true,
+          2,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1357,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1359,
+          false,
+          0,
+          false,
+          15,
+          0,
+          0
+        ],
+        [
+          1940,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1943,
+          false,
+          0,
+          false,
+          15,
+          0,
+          0
+        ],
+        [
+          2335,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ]
+      ],
+      "run": {
+        "exit": 0,
+        "elapsedSec": 79.07,
+        "node": "v24.24.0",
+        "system": "Linux",
+        "arch": "x86_64",
+        "nice": 12
+      }
+    },
+    {
+      "name": "B3",
+      "route": "station-support",
+      "pins": {
+        "test": "station",
+        "source": "df70ea270ad09bda48cb0c152b67d7cffeb610029268c16fbeee299f8c40ed7b",
+        "web": "6306e2c92ceeb58afcafb48e907a004604f6ceb8d1e72b531671c0e893af7d56",
+        "driver": "febc771b0c71e63bbad51b65c9fd345d9b52d6efacaa6686dc5b1379fb32e372",
+        "host": "ec3698a99b01d1c6524917e3342c70f653506d7b13c0cc9814f253b4599770ef",
+        "fixture": "490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6",
+        "proof": "aa4756fdedceeec75dcfb1e457f08608d3682a6a08f4c8659ff1ce77db0b8c28",
+        "base": "057a2de48ea475c5358b2c364aaf4711781aa53aefe39e51316bc1cebac18055",
+        "which": "B",
+        "route": "station-support"
+      },
+      "raw": "2256e62ac87d2ec0b0bdd80d29e094dc3f008ee56c11ae81d1656f0809b4497e",
+      "previousRaw": "120f134a3b55dbc4006d74bda39a5ae2f59e7452a0562e331a5a48b134323ebb",
+      "parts": 73,
+      "summarySHA": "eb458dd14decfce851fe31729967ec33e4bd0caf857f1f6eb71e0e07a7e34818",
+      "previousSummary": "2c6676c2db915298aedf3a8a02da7c4ced232910b4f852786e47d8778569652d",
+      "controlSHA": "bb039272f092a78077b886857d46fa17bf5e1ff4cd7d22406be1be80129f8c8c",
+      "controlSteps": 2864,
+      "requests": 76,
+      "requestSHA": "12e9ed4735c9eea7f932ac78e7ce7ea17fcef60da04f2a39585d9ff86a11cd92",
+      "comparableSHA": "88948266ad78ce2a2581593462cebcba5b3a63cdcc61c2d4c1a009cc79262e6c",
+      "gameplayMismatches": 0,
+      "player": "9a381e64572eda676f0fe76cf0cf9ee61b060da3d268020a42a2a4def81037f9",
+      "coach": "509c3b34261d3daabf8b0bdcfae6182e8ff43a379f36b88402fba4ccad9ddd88",
+      "identicalEvents": 32,
+      "eventSHA": "92489c58256a4c52dea16f04d161d51fa8af91a4951e3a2db5e96afdfd0e6d16",
+      "syntheticKeys": "07dcc64e264fdb35126eb840c3df696edf4ed2ccd4fa71e0dc7cca0a7e5bfc01",
+      "legacyEveryStep": 8,
+      "writes": [
+        "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+        "windstars.u01-g-m02-unified-copy-v2.wind-stars-v1"
+      ],
+      "walk": 1919,
+      "ground": 1919,
+      "controller": 1919,
+      "sections": 15,
+      "probes": 26,
+      "probeSHA": "f136eafed705d3a3b044062a96aed1a8cb2eec314cf941974676608bfd8d502a",
+      "different": {
+        "fullIndexes": 2187
+      },
+      "integrity": {
+        "vehicles": 5,
+        "lifts": 2,
+        "bothBuffers": 2864,
+        "coachTicks": 2198,
+        "locked": 0,
+        "maxV": 2.4,
+        "active": [
+          106,
+          106
+        ],
+        "full": 0,
+        "fallbacks": {},
+        "guardFallbacks": 0,
+        "firstFallback": null,
+        "guardReasons": [],
+        "lastFullIndexes": 155
+      },
+      "perf": {
+        "motion": {
+          "starts": 1,
+          "ends": 1,
+          "revokes": 0,
+          "refused": 0,
+          "direct": 60260,
+          "demand": 0,
+          "rayPairs": 0,
+          "walkerClear": 628,
+          "reason": "",
+          "run": false,
+          "revoked": false,
+          "leaves": 0
+        },
+        "cabin": {
+          "sealed": 0,
+          "released": 0,
+          "prewarms": 0,
+          "woken": 0,
+          "checks": 0,
+          "targets": 0,
+          "stops": 0,
+          "failure": "",
+          "arrival": 0,
+          "live": false,
+          "members": 1,
+          "epoch": 4
+        }
+      },
+      "timeline": [
+        [
+          1,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          667,
+          true,
+          2,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1357,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1359,
+          false,
+          0,
+          false,
+          15,
+          0,
+          0
+        ],
+        [
+          1940,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ],
+        [
+          1943,
+          false,
+          0,
+          false,
+          15,
+          0,
+          0
+        ],
+        [
+          2335,
+          false,
+          0,
+          false,
+          1,
+          0,
+          0
+        ]
+      ],
+      "run": {
+        "exit": 0,
+        "elapsedSec": 77.071,
+        "node": "v24.24.0",
+        "system": "Linux",
+        "arch": "x86_64",
+        "nice": 12
+      }
+    }
+  ],
+  "flags": {
+    "VITE_WS_PRIVATE_P0_MOTION_83": "1",
+    "VITE_WS_PRIVATE_P0_CABIN_85": "1",
+    "VITE_WS_PRIVATE_FULL_PERF": "1",
+    "VITE_WS_PRIVATE_FORGE_VISUAL_TILES": "1",
+    "VITE_WS_PRIVATE_C03_OBSERVER": "1",
+    "VITE_WS_PRIVATE_RENDER_OWNER_AUDIT": "1",
+    "VITE_WS_PRIVATE_YARD_TRACK_REGIONS": "1",
+    "VITE_WS_PRIVATE_FORGE_GUARD_PROFILE": "1",
+    "VITE_WS_PRIVATE_TURNOUT_INSTANCES": "1",
+    "VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD": "1",
+    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_SWEEP": "1",
+    "VITE_WS_PRIVATE_P0_DOCK_LEAVES": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_51": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_52": "1",
+    "VITE_WS_PRIVATE_P0_BENCH55": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_54": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_55": "1",
+    "VITE_WS_PRIVATE_M02_R8_COACH": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_56": "1",
+    "VITE_WS_PRIVATE_P0_FORGE_58": "1",
+    "VITE_WS_PRIVATE_P0_TERRAIN59": "1",
+    "VITE_WS_PRIVATE_P0_S43_62": "1",
+    "VITE_WS_PRIVATE_P0_WARM59": "1",
+    "VITE_WS_PRIVATE_P0_COACH_67": "1",
+    "VITE_WS_M02_UNIFIED": "1",
+    "VITE_WS_M02_WORLD": "1",
+    "VITE_WS_M02_DUAL": "1",
+    "VITE_WS_M02_THROUGH": "1",
+    "VITE_WS_U01_JOINT": "1",
+    "VITE_WS_U01_G": "1",
+    "VITE_WS_U01_REGIONAL": "1",
+    "VITE_WS_U01_NORTH": "1",
+    "VITE_WS_U01_SIGHT": "1",
+    "VITE_WS_U01_V2_COPY": "1",
+    "VITE_WS_U01_G_MANUAL_LIFT": "1",
+    "VITE_WS_U01_G_S43": "1",
+    "VITE_WS_U01_RETURN_MOUTH_PILOT": "lap",
+    "VITE_WS_U01_RETURN_COLD": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "VITE_WS_M02_SHAFT_PIN": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+    "VITE_WS_M02_JADE_RETURN": "1",
+    "VITE_WS_M02_UPLAND": "1",
+    "VITE_WS_RECOVERY_SEALED_FORGE": "1",
+    "VITE_WS_M02_UNIFIED_YARD": "1",
+    "VITE_WS_M02_UNIFIED_YARD_DOCK": "1",
+    "VITE_WS_M02_UNIFIED_YARD_BENCH": "1",
+    "VITE_WS_M02_UNIFIED_YARD_SEAT": "1",
+    "VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER": "1",
+    "VITE_WS_M02_YARD_SAFE_RELOAD": "1"
+  },
+  "tour": {
+    "quality": 2,
+    "initial": {
+      "index": 0,
+      "visited": []
+    },
+    "beforeVisual": [
+      743,
+      25
+    ],
+    "beforeRidge": [
+      21792,
+      1414
+    ],
+    "collisionDelta": 0,
+    "final": {
+      "index": 0,
+      "visited": []
+    }
+  },
+  "station": {
+    "owners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "restored": true,
+    "authority": "native-services-only",
+    "publicRoute": false
+  },
+  "trips": {
+    "metres": {
+      "calling": 18.73928984933547,
+      "outbound": 18.73928984933547,
+      "inbound": 18.739289849335464
+    },
+    "liveSteps": {
+      "calling": 680,
+      "outbound": 1097,
+      "inbound": 1098
+    },
+    "totalM": 56.217869548006405,
+    "occupiedM": 37.478579698670934,
+    "peakBody": 0.04294135462587266,
+    "peakGap": 0,
+    "lockedTicks": 2194,
+    "motions": [
+      "calling",
+      "docked",
+      "outbound",
+      "east",
+      "inbound",
+      "docked"
+    ],
+    "handleCount": 5,
+    "same": true,
+    "unchangedMine": true
+  },
+  "walk": {
+    "ticks": 1919,
+    "ground": 1919,
+    "computed": 1919,
+    "air": 0,
+    "climb": 0,
+    "wall": 0,
+    "assist": 0,
+    "autostep": 0.32,
+    "snap": 0.31,
+    "contactTicks": {
+      "ramp-foot": {
+        "other": 422
+      },
+      "outside-ramp": {
+        "other": 11,
+        "exit.6": 14,
+        "exit.5": 13,
+        "exit.4": 11,
+        "exit.3": 11,
+        "exit.2": 12,
+        "exit.1": 11,
+        "exit.0": 12,
+        "board": 47
+      },
+      "at-coach-berth": {
+        "board": 86
+      },
+      "aisle": {
+        "board": 37,
+        "plate": 14,
+        "body": 38
+      },
+      "at-window": {
+        "body": 74
+      },
+      "door-line": {
+        "body": 74
+      },
+      "edge": {
+        "body": 45,
+        "plate": 28,
+        "board": 54
+      },
+      "safe": {
+        "board": 82
+      },
+      "return-aisle": {
+        "board": 28,
+        "plate": 18,
+        "body": 77
+      },
+      "return-window": {
+        "body": 74
+      },
+      "exit-aisle": {
+        "body": 72
+      },
+      "dry-deck": {
+        "body": 28,
+        "plate": 16,
+        "board": 78
+      },
+      "deck-to-ramp": {
+        "board": 88
+      },
+      "ramp-out": {
+        "board": 30,
+        "exit.0": 3,
+        "exit.1": 2,
+        "exit.2": 3,
+        "exit.3": 2,
+        "exit.4": 3,
+        "exit.5": 2,
+        "other": 16
+      },
+      "world-out": {
+        "other": 14
+      }
+    },
+    "terminal": {
+      "run": 0.365,
+      "width": 1.45,
+      "drop": 0.125,
+      "meshColliderError": 0,
+      "rotationDot": 1,
+      "solids": 1
+    }
+  },
+  "topFace": {
+    "outside-ramp": [
+      {
+        "n": 466,
+        "gap": 0.012467,
+        "normalY": 0.94606,
+        "normalDot": 1,
+        "edgeMargin": 0.028436,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 467,
+        "gap": 0.012108,
+        "normalY": 0.94606,
+        "normalDot": 1,
+        "edgeMargin": 0.065422,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 468,
+        "gap": 0.012193,
+        "normalY": 0.946059,
+        "normalDot": 1,
+        "edgeMargin": 0.099912,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 469,
+        "gap": 0.012178,
+        "normalY": 0.946059,
+        "normalDot": 1,
+        "edgeMargin": 0.135725,
+        "face": true,
+        "skin": true
+      }
+    ],
+    "ramp-out": [
+      {
+        "n": 4712,
+        "gap": 0.012007,
+        "normalY": 0.94606,
+        "normalDot": 1,
+        "edgeMargin": 0.132745,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 4713,
+        "gap": 0.012003,
+        "normalY": 0.94606,
+        "normalDot": 1,
+        "edgeMargin": 0.091403,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 4714,
+        "gap": 0.012021,
+        "normalY": 0.946059,
+        "normalDot": 1,
+        "edgeMargin": 0.050019,
+        "face": true,
+        "skin": true
+      },
+      {
+        "n": 4715,
+        "gap": 0.012007,
+        "normalY": 0.946053,
+        "normalDot": 1,
+        "edgeMargin": 0.010014,
+        "face": true,
+        "skin": true
+      }
+    ]
+  },
+  "finish": {
+    "tick": 4981,
+    "ground": true,
+    "wall": false,
+    "climb": false,
+    "positionError": 0.11316077138977786,
+    "legacy": 8,
+    "closed": true,
+    "panelHidden": true,
+    "preJumpAir": 0,
+    "postJumpAir": 81,
+    "finalEnabled": true,
+    "finalGround": true
+  },
+  "events": [
+    {
+      "s": "inside-refused",
+      "tick": 1453,
+      "grounded": true,
+      "offsetM": -1.318395,
+      "deck": false,
+      "cabin": true,
+      "hits": [
+        "clear",
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": true,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "seated",
+      "tick": 1588,
+      "grounded": true,
+      "commands": [
+        "KeyE",
+        "KeyQ",
+        "KeyZ",
+        "KeyR",
+        "Space",
+        "KeyX"
+      ],
+      "queue": 0,
+      "camera": [
+        "window",
+        "exterior",
+        "window"
+      ],
+      "safeReload": true,
+      "legacy": 8,
+      "live": {
+        "phase": "docked",
+        "legs": 1,
+        "v": 0,
+        "s": 18.73928984933547,
+        "brake": "brake",
+        "seat": "seated",
+        "capsule": false,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "east-end",
+      "tick": 2685,
+      "grounded": true,
+      "m": 37.47857969867094,
+      "locked": true,
+      "noExit": true,
+      "live": {
+        "phase": "east",
+        "legs": 2,
+        "v": 0,
+        "s": 37.47857969867094,
+        "brake": "brake",
+        "seat": "seated",
+        "capsule": false,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": true,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "back-same-train",
+      "tick": 3787,
+      "grounded": true,
+      "m": 56.217869548006405,
+      "queue": 0,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "seated",
+        "capsule": false,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "stand-40",
+      "tick": 3853,
+      "grounded": true,
+      "from": 3813,
+      "driftM": 0.000008,
+      "queue": 0,
+      "actions": [],
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": true,
+        "deck": false,
+        "blocked": 1,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "plate-refused",
+      "tick": 4056,
+      "grounded": true,
+      "offsetM": 0.166139,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "avatar"
+      ],
+      "refused": 1,
+      "closed": false,
+      "fixed": true,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": false,
+        "deck": true,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "plate-clear",
+      "tick": 4141,
+      "grounded": true,
+      "offsetM": 0.874946,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": true,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "same-car-reentry",
+      "tick": 4341,
+      "grounded": true,
+      "m": 56.217869548006405,
+      "enabled": true,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": true,
+        "fixed": true,
+        "cabin": true,
+        "deck": false,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "sealed-again",
+      "tick": 4536,
+      "grounded": true,
+      "offsetM": 0.900937,
+      "deck": true,
+      "cabin": false,
+      "hits": [
+        "clear",
+        "clear"
+      ],
+      "refused": 0,
+      "closed": true,
+      "fixed": false,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": true,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": false,
+      "protectedKeys": 8
+    },
+    {
+      "s": "ordinary-reload",
+      "tick": 4981,
+      "grounded": true,
+      "reopened": true,
+      "saves": 5,
+      "legacy": 8,
+      "error": 0,
+      "canStand": true,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": false,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": true,
+      "protectedKeys": 8
+    },
+    {
+      "s": "jump-landed",
+      "tick": 5063,
+      "grounded": true,
+      "backToGround": true,
+      "riseFromStart": 0.047493,
+      "live": {
+        "phase": "docked",
+        "legs": 3,
+        "v": 0,
+        "s": 56.217869548006405,
+        "brake": "brake",
+        "seat": "walk",
+        "capsule": true,
+        "door": false,
+        "fixed": false,
+        "cabin": false,
+        "deck": false,
+        "blocked": 2,
+        "queue": 0,
+        "lock": false,
+        "receiver": true
+      },
+      "hidden": true,
+      "protectedKeys": 8
+    }
+  ],
+  "clicks": [
+    [
+      666,
+      "passenger"
+    ],
+    [
+      1358,
+      "deploy"
+    ],
+    [
+      1450,
+      "retract"
+    ],
+    [
+      1558,
+      "sit"
+    ],
+    [
+      1584,
+      "vista"
+    ],
+    [
+      1584,
+      "vista"
+    ],
+    [
+      1588,
+      "depart"
+    ],
+    [
+      2685,
+      "return"
+    ],
+    [
+      3787,
+      "stand"
+    ],
+    [
+      4053,
+      "retract"
+    ],
+    [
+      4138,
+      "retract"
+    ],
+    [
+      4141,
+      "deploy"
+    ],
+    [
+      4533,
+      "retract"
+    ]
+  ],
+  "samples": [
+    {
+      "n": 1588,
+      "phase": "docked",
+      "seat": "seated",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        106,
+        "",
+        766
+      ],
+      "B": [
+        106,
+        "",
+        99
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 1589,
+      "phase": "outbound",
+      "seat": "seated",
+      "door": false,
+      "lock": true,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        769
+      ],
+      "B": [
+        106,
+        "",
+        101
+      ],
+      "members": 16,
+      "live": true
+    },
+    {
+      "n": 2685,
+      "phase": "east",
+      "seat": "seated",
+      "door": false,
+      "lock": true,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        1865
+      ],
+      "B": [
+        106,
+        "",
+        121
+      ],
+      "members": 16,
+      "live": true
+    },
+    {
+      "n": 2686,
+      "phase": "inbound",
+      "seat": "seated",
+      "door": false,
+      "lock": true,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        1866
+      ],
+      "B": [
+        106,
+        "",
+        122
+      ],
+      "members": 16,
+      "live": true
+    },
+    {
+      "n": 3782,
+      "phase": "inbound",
+      "seat": "seated",
+      "door": false,
+      "lock": true,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        2962
+      ],
+      "B": [
+        106,
+        "",
+        140
+      ],
+      "members": 16,
+      "live": true
+    },
+    {
+      "n": 3783,
+      "phase": "docked",
+      "seat": "seated",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        2964
+      ],
+      "B": [
+        106,
+        "",
+        143
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 3787,
+      "phase": "docked",
+      "seat": "seated",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": false,
+      "A": [
+        7784,
+        "new-attachment",
+        2968
+      ],
+      "B": [
+        106,
+        "",
+        144
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 3813,
+      "phase": "docked",
+      "seat": "walk",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        2997
+      ],
+      "B": [
+        106,
+        "",
+        172
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 3853,
+      "phase": "docked",
+      "seat": "walk",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        3038
+      ],
+      "B": [
+        106,
+        "",
+        173
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 4056,
+      "phase": "docked",
+      "seat": "walk",
+      "door": true,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        3242
+      ],
+      "B": [
+        106,
+        "",
+        177
+      ],
+      "members": 15,
+      "live": false
+    },
+    {
+      "n": 4141,
+      "phase": "docked",
+      "seat": "walk",
+      "door": false,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        3328
+      ],
+      "B": [
+        106,
+        "",
+        180
+      ],
+      "members": 1,
+      "live": false
+    },
+    {
+      "n": 4536,
+      "phase": "docked",
+      "seat": "walk",
+      "door": false,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        3727
+      ],
+      "B": [
+        106,
+        "",
+        191
+      ],
+      "members": 1,
+      "live": false
+    },
+    {
+      "n": 4981,
+      "phase": "docked",
+      "seat": "walk",
+      "door": false,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        4172
+      ],
+      "B": [
+        106,
+        "",
+        198
+      ],
+      "members": 1,
+      "live": false
+    },
+    {
+      "n": 5063,
+      "phase": "docked",
+      "seat": "walk",
+      "door": false,
+      "lock": false,
+      "ground": true,
+      "enabled": true,
+      "A": [
+        7784,
+        "new-attachment",
+        4254
+      ],
+      "B": [
+        106,
+        "",
+        200
+      ],
+      "members": 1,
+      "live": false
+    }
+  ],
+  "times": {
+    "ingress": {
+      "first": 25,
+      "last": 666,
+      "n": 642,
+      "A": {
+        "fixedWallMs": {
+          "mean": 21.203,
+          "median": 20.6367,
+          "p95": 34.4916,
+          "p99": 41.9849,
+          "max": 82.1054
+        },
+        "fixedThreadMs": {
+          "mean": 19.7863,
+          "median": 19.9965,
+          "p95": 30.482,
+          "p99": 39.988,
+          "max": 73.668
+        },
+        "worldStepWallMs": {
+          "mean": 12.6619,
+          "median": 12.3255,
+          "p95": 20.5656,
+          "p99": 25.7248,
+          "max": 70.6596
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 18.2665,
+          "median": 17.1037,
+          "p95": 26.6063,
+          "p99": 37.7548,
+          "max": 46.0635
+        },
+        "fixedThreadMs": {
+          "mean": 17.9663,
+          "median": 16.002,
+          "p95": 27.669,
+          "p99": 39.996,
+          "max": 46.099
+        },
+        "worldStepWallMs": {
+          "mean": 11.2599,
+          "median": 10.7755,
+          "p95": 16.6099,
+          "p99": 20.1831,
+          "max": 38.7746
+        }
+      },
+      "lowerWallSteps": 431,
+      "wallMedianDeltaPct": -17.12
+    },
+    "call": {
+      "first": 667,
+      "last": 1358,
+      "n": 692,
+      "A": {
+        "fixedWallMs": {
+          "mean": 38.8453,
+          "median": 36.9532,
+          "p95": 60.5086,
+          "p99": 66.1603,
+          "max": 79.2278
+        },
+        "fixedThreadMs": {
+          "mean": 36.034,
+          "median": 35.559,
+          "p95": 51.997,
+          "p99": 56.004,
+          "max": 66.486
+        },
+        "worldStepWallMs": {
+          "mean": 12.8056,
+          "median": 12.2713,
+          "p95": 22.602,
+          "p99": 28.2043,
+          "max": 31.5385
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 15.1514,
+          "median": 13.4457,
+          "p95": 24.1819,
+          "p99": 39.6917,
+          "max": 96.8223
+        },
+        "fixedThreadMs": {
+          "mean": 14.833,
+          "median": 12.005,
+          "p95": 23.892,
+          "p99": 35.823,
+          "max": 92.721
+        },
+        "worldStepWallMs": {
+          "mean": 9.9565,
+          "median": 8.9371,
+          "p95": 14.3785,
+          "p99": 22.955,
+          "max": 75.1218
+        }
+      },
+      "lowerWallSteps": 677,
+      "wallMedianDeltaPct": -63.6142
+    },
+    "boarding": {
+      "first": 1359,
+      "last": 1588,
+      "n": 230,
+      "A": {
+        "fixedWallMs": {
+          "mean": 18.0643,
+          "median": 15.7912,
+          "p95": 30.6044,
+          "p99": 43.5682,
+          "max": 140.0803
+        },
+        "fixedThreadMs": {
+          "mean": 16.7873,
+          "median": 15.9935,
+          "p95": 27.997,
+          "p99": 38.311,
+          "max": 127.373
+        },
+        "worldStepWallMs": {
+          "mean": 12.9499,
+          "median": 11.866,
+          "p95": 21.2091,
+          "p99": 28.1711,
+          "max": 131.5505
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 15.2109,
+          "median": 13.1662,
+          "p95": 27.497,
+          "p99": 38.0983,
+          "max": 45.6508
+        },
+        "fixedThreadMs": {
+          "mean": 15.1413,
+          "median": 12.002,
+          "p95": 27.988,
+          "p99": 39.999,
+          "max": 44.114
+        },
+        "worldStepWallMs": {
+          "mean": 10.8592,
+          "median": 9.9713,
+          "p95": 16.596,
+          "p99": 23.2231,
+          "max": 27.0468
+        }
+      },
+      "lowerWallSteps": 153,
+      "wallMedianDeltaPct": -16.6232
+    },
+    "outbound": {
+      "first": 1589,
+      "last": 2685,
+      "n": 1097,
+      "A": {
+        "fixedWallMs": {
+          "mean": 61.7911,
+          "median": 57.4022,
+          "p95": 97.2387,
+          "p99": 127.662,
+          "max": 466.5674
+        },
+        "fixedThreadMs": {
+          "mean": 59.7037,
+          "median": 55.992,
+          "p95": 90.548,
+          "p99": 111.973,
+          "max": 442.719
+        },
+        "worldStepWallMs": {
+          "mean": 24.7917,
+          "median": 22.5559,
+          "p95": 35.3775,
+          "p99": 39.112,
+          "max": 440.7393
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 22.3811,
+          "median": 21.2892,
+          "p95": 35.262,
+          "p99": 45.5257,
+          "max": 144.2866
+        },
+        "fixedThreadMs": {
+          "mean": 21.6645,
+          "median": 20,
+          "p95": 33.621,
+          "p99": 43.992,
+          "max": 126.724
+        },
+        "worldStepWallMs": {
+          "mean": 12.9996,
+          "median": 12.4092,
+          "p95": 21.9442,
+          "p99": 27.6379,
+          "max": 108.9316
+        }
+      },
+      "lowerWallSteps": 1090,
+      "wallMedianDeltaPct": -62.9122
+    },
+    "inbound": {
+      "first": 2686,
+      "last": 3782,
+      "n": 1097,
+      "A": {
+        "fixedWallMs": {
+          "mean": 69.9079,
+          "median": 66.8311,
+          "p95": 106.4666,
+          "p99": 143.8334,
+          "max": 232.4543
+        },
+        "fixedThreadMs": {
+          "mean": 65.8817,
+          "median": 63.985,
+          "p95": 98.333,
+          "p99": 130.69,
+          "max": 231.996
+        },
+        "worldStepWallMs": {
+          "mean": 27.3576,
+          "median": 26.767,
+          "p95": 38.8253,
+          "p99": 45.4236,
+          "max": 139.2784
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 20.9252,
+          "median": 19.9555,
+          "p95": 34.9485,
+          "p99": 45.9061,
+          "max": 118.8593
+        },
+        "fixedThreadMs": {
+          "mean": 19.8174,
+          "median": 19.991,
+          "p95": 31.993,
+          "p99": 40.006,
+          "max": 110.191
+        },
+        "worldStepWallMs": {
+          "mean": 12.1126,
+          "median": 11.635,
+          "p95": 20.0606,
+          "p99": 26.4539,
+          "max": 96.9656
+        }
+      },
+      "lowerWallSteps": 1088,
+      "wallMedianDeltaPct": -70.1404
+    },
+    "locked": {
+      "first": 1589,
+      "last": 3782,
+      "n": 2194,
+      "A": {
+        "fixedWallMs": {
+          "mean": 65.8495,
+          "median": 61.0977,
+          "p95": 104.0379,
+          "p99": 130.3962,
+          "max": 466.5674
+        },
+        "fixedThreadMs": {
+          "mean": 62.7927,
+          "median": 59.902,
+          "p95": 94.525,
+          "p99": 114.518,
+          "max": 442.719
+        },
+        "worldStepWallMs": {
+          "mean": 26.0747,
+          "median": 24.9957,
+          "p95": 37.891,
+          "p99": 43.4693,
+          "max": 440.7393
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 21.6532,
+          "median": 20.6194,
+          "p95": 35.1274,
+          "p99": 45.5257,
+          "max": 144.2866
+        },
+        "fixedThreadMs": {
+          "mean": 20.7409,
+          "median": 19.998,
+          "p95": 32,
+          "p99": 42.498,
+          "max": 126.724
+        },
+        "worldStepWallMs": {
+          "mean": 12.5561,
+          "median": 11.9858,
+          "p95": 20.5294,
+          "p99": 26.9344,
+          "max": 108.9316
+        }
+      },
+      "lowerWallSteps": 2178,
+      "wallMedianDeltaPct": -66.2518
+    },
+    "releaseAndChallenge": {
+      "first": 3783,
+      "last": 3787,
+      "n": 5,
+      "A": {
+        "fixedWallMs": {
+          "mean": 38.5317,
+          "median": 37.3187,
+          "p95": 61.0633,
+          "p99": 61.0633,
+          "max": 61.0633
+        },
+        "fixedThreadMs": {
+          "mean": 36.4978,
+          "median": 30.509,
+          "p95": 59.997,
+          "p99": 59.997,
+          "max": 59.997
+        },
+        "worldStepWallMs": {
+          "mean": 29.5308,
+          "median": 27.8398,
+          "p95": 37.1343,
+          "p99": 37.1343,
+          "max": 37.1343
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 19.9911,
+          "median": 10.6622,
+          "p95": 54.4443,
+          "p99": 54.4443,
+          "max": 54.4443
+        },
+        "fixedThreadMs": {
+          "mean": 19.1386,
+          "median": 12.001,
+          "p95": 51.699,
+          "p99": 51.699,
+          "max": 51.699
+        },
+        "worldStepWallMs": {
+          "mean": 9.5765,
+          "median": 8.5745,
+          "p95": 17.0925,
+          "p99": 17.0925,
+          "max": 17.0925
+        }
+      },
+      "lowerWallSteps": 5,
+      "wallMedianDeltaPct": -71.4293
+    },
+    "stand": {
+      "first": 3788,
+      "last": 3813,
+      "n": 26,
+      "A": {
+        "fixedWallMs": {
+          "mean": 42.2925,
+          "median": 31.7808,
+          "p95": 59.8426,
+          "p99": 194.9594,
+          "max": 194.9594
+        },
+        "fixedThreadMs": {
+          "mean": 41.5344,
+          "median": 31.9985,
+          "p95": 58.497,
+          "p99": 195.222,
+          "max": 195.222
+        },
+        "worldStepWallMs": {
+          "mean": 34.3143,
+          "median": 28.148,
+          "p95": 49.5935,
+          "p99": 134.4627,
+          "max": 134.4627
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 23.3217,
+          "median": 21.7748,
+          "p95": 33.9057,
+          "p99": 39.6633,
+          "max": 39.6633
+        },
+        "fixedThreadMs": {
+          "mean": 22.6143,
+          "median": 20.404,
+          "p95": 32,
+          "p99": 32.742,
+          "max": 32.742
+        },
+        "worldStepWallMs": {
+          "mean": 10.9346,
+          "median": 9.7544,
+          "p95": 18.1562,
+          "p99": 20.4819,
+          "max": 20.4819
+        }
+      },
+      "lowerWallSteps": 26,
+      "wallMedianDeltaPct": -31.4844
+    },
+    "afterStand": {
+      "first": 3814,
+      "last": 3853,
+      "n": 40,
+      "A": {
+        "fixedWallMs": {
+          "mean": 34.698,
+          "median": 31.4821,
+          "p95": 45.0242,
+          "p99": 136.0572,
+          "max": 136.0572
+        },
+        "fixedThreadMs": {
+          "mean": 32.1123,
+          "median": 28.007,
+          "p95": 47.99,
+          "p99": 126.509,
+          "max": 126.509
+        },
+        "worldStepWallMs": {
+          "mean": 29.0275,
+          "median": 27.4861,
+          "p95": 39.5433,
+          "p99": 100.3377,
+          "max": 100.3377
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 13.6323,
+          "median": 12.6135,
+          "p95": 18.48,
+          "p99": 28.8691,
+          "max": 28.8691
+        },
+        "fixedThreadMs": {
+          "mean": 13.9922,
+          "median": 12.0005,
+          "p95": 19.997,
+          "p99": 32.004,
+          "max": 32.004
+        },
+        "worldStepWallMs": {
+          "mean": 10.4324,
+          "median": 9.8353,
+          "p95": 15.1164,
+          "p99": 15.4925,
+          "max": 15.4925
+        }
+      },
+      "lowerWallSteps": 40,
+      "wallMedianDeltaPct": -59.9344
+    },
+    "toPlate": {
+      "first": 3854,
+      "last": 4056,
+      "n": 203,
+      "A": {
+        "fixedWallMs": {
+          "mean": 35.8431,
+          "median": 32.0841,
+          "p95": 48.0932,
+          "p99": 137.603,
+          "max": 258.1487
+        },
+        "fixedThreadMs": {
+          "mean": 33.0606,
+          "median": 30.512,
+          "p95": 39.997,
+          "p99": 139.953,
+          "max": 238.496
+        },
+        "worldStepWallMs": {
+          "mean": 31.6968,
+          "median": 28.1917,
+          "p95": 40.1614,
+          "p99": 122.3407,
+          "max": 247.7499
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 16.2956,
+          "median": 15.0753,
+          "p95": 26.1367,
+          "p99": 39.3165,
+          "max": 109.2298
+        },
+        "fixedThreadMs": {
+          "mean": 15.4452,
+          "median": 15.592,
+          "p95": 23.987,
+          "p99": 38.198,
+          "max": 98.626
+        },
+        "worldStepWallMs": {
+          "mean": 12.684,
+          "median": 11.705,
+          "p95": 22.4425,
+          "p99": 33.1196,
+          "max": 65.1004
+        }
+      },
+      "lowerWallSteps": 197,
+      "wallMedianDeltaPct": -53.0132
+    },
+    "clearPlate": {
+      "first": 4057,
+      "last": 4141,
+      "n": 85,
+      "A": {
+        "fixedWallMs": {
+          "mean": 35.428,
+          "median": 31.4388,
+          "p95": 50.6777,
+          "p99": 154.6253,
+          "max": 154.6253
+        },
+        "fixedThreadMs": {
+          "mean": 34.086,
+          "median": 30.627,
+          "p95": 52.031,
+          "p99": 153.096,
+          "max": 153.096
+        },
+        "worldStepWallMs": {
+          "mean": 30.776,
+          "median": 27.8327,
+          "p95": 43.0647,
+          "p99": 143.8464,
+          "max": 143.8464
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 15.7695,
+          "median": 15.753,
+          "p95": 26.49,
+          "p99": 31.188,
+          "max": 31.188
+        },
+        "fixedThreadMs": {
+          "mean": 14.9658,
+          "median": 15.998,
+          "p95": 20.002,
+          "p99": 28.002,
+          "max": 28.002
+        },
+        "worldStepWallMs": {
+          "mean": 12.3772,
+          "median": 12.4748,
+          "p95": 23.1736,
+          "p99": 27.6038,
+          "max": 27.6038
+        }
+      },
+      "lowerWallSteps": 84,
+      "wallMedianDeltaPct": -49.8931
+    },
+    "reentry": {
+      "first": 4142,
+      "last": 4536,
+      "n": 395,
+      "A": {
+        "fixedWallMs": {
+          "mean": 29.1263,
+          "median": 24.9564,
+          "p95": 42.5323,
+          "p99": 135.2269,
+          "max": 201.923
+        },
+        "fixedThreadMs": {
+          "mean": 26.9409,
+          "median": 23.998,
+          "p95": 35.999,
+          "p99": 126.348,
+          "max": 184.77
+        },
+        "worldStepWallMs": {
+          "mean": 25.4764,
+          "median": 21.7914,
+          "p95": 37.4898,
+          "p99": 111.7559,
+          "max": 145.1831
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 17.7907,
+          "median": 17.2422,
+          "p95": 27.8668,
+          "p99": 41.0934,
+          "max": 78.4907
+        },
+        "fixedThreadMs": {
+          "mean": 16.7697,
+          "median": 16,
+          "p95": 23.998,
+          "p99": 40.001,
+          "max": 57.921
+        },
+        "worldStepWallMs": {
+          "mean": 13.8681,
+          "median": 13.4943,
+          "p95": 23.208,
+          "p99": 26.4703,
+          "max": 62.5223
+        }
+      },
+      "lowerWallSteps": 367,
+      "wallMedianDeltaPct": -30.9107
+    },
+    "exit": {
+      "first": 4537,
+      "last": 4981,
+      "n": 445,
+      "A": {
+        "fixedWallMs": {
+          "mean": 25.8927,
+          "median": 21.8795,
+          "p95": 31.2251,
+          "p99": 177.3769,
+          "max": 354.446
+        },
+        "fixedThreadMs": {
+          "mean": 25.7696,
+          "median": 20.005,
+          "p95": 32,
+          "p99": 175.994,
+          "max": 354.831
+        },
+        "worldStepWallMs": {
+          "mean": 22.4957,
+          "median": 19.502,
+          "p95": 27.844,
+          "p99": 119.5462,
+          "max": 335.414
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 16.307,
+          "median": 14.7229,
+          "p95": 29.1401,
+          "p99": 42.3847,
+          "max": 71.7367
+        },
+        "fixedThreadMs": {
+          "mean": 15.0043,
+          "median": 15.973,
+          "p95": 22.474,
+          "p99": 32.001,
+          "max": 71.544
+        },
+        "worldStepWallMs": {
+          "mean": 13.2764,
+          "median": 11.8749,
+          "p95": 25.0948,
+          "p99": 33.0432,
+          "max": 69.3046
+        }
+      },
+      "lowerWallSteps": 392,
+      "wallMedianDeltaPct": -32.7092
+    },
+    "jump": {
+      "first": 4982,
+      "last": 5063,
+      "n": 82,
+      "A": {
+        "fixedWallMs": {
+          "mean": 24.8532,
+          "median": 20.5956,
+          "p95": 29.8894,
+          "p99": 173.2059,
+          "max": 173.2059
+        },
+        "fixedThreadMs": {
+          "mean": 24.8486,
+          "median": 20,
+          "p95": 31.997,
+          "p99": 175.32,
+          "max": 175.32
+        },
+        "worldStepWallMs": {
+          "mean": 21.9756,
+          "median": 18.3465,
+          "p95": 26.647,
+          "p99": 155.5886,
+          "max": 155.5886
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 18.5169,
+          "median": 16.4662,
+          "p95": 29.4317,
+          "p99": 36.819,
+          "max": 36.819
+        },
+        "fixedThreadMs": {
+          "mean": 17.0439,
+          "median": 16,
+          "p95": 23.998,
+          "p99": 30.51,
+          "max": 30.51
+        },
+        "worldStepWallMs": {
+          "mean": 15.2954,
+          "median": 13.6134,
+          "p95": 25.4843,
+          "p99": 33.7704,
+          "max": 33.7704
+        }
+      },
+      "lowerWallSteps": 59,
+      "wallMedianDeltaPct": -20.0499
+    },
+    "all": {
+      "first": 1,
+      "last": 5063,
+      "n": 5063,
+      "A": {
+        "fixedWallMs": {
+          "mean": 45.0267,
+          "median": 37.3169,
+          "p95": 96.6545,
+          "p99": 120.6832,
+          "max": 466.5674
+        },
+        "fixedThreadMs": {
+          "mean": 42.7281,
+          "median": 34.819,
+          "p95": 90.468,
+          "p99": 110.509,
+          "max": 442.719
+        },
+        "worldStepWallMs": {
+          "mean": 21.9067,
+          "median": 20.3938,
+          "p95": 36.6049,
+          "p99": 49.0789,
+          "max": 440.7393
+        }
+      },
+      "B": {
+        "fixedWallMs": {
+          "mean": 18.8736,
+          "median": 17.0618,
+          "p95": 31.9882,
+          "p99": 43.4823,
+          "max": 263.8917
+        },
+        "fixedThreadMs": {
+          "mean": 18.1266,
+          "median": 16.001,
+          "p95": 28.003,
+          "p99": 39.999,
+          "max": 263.055
+        },
+        "worldStepWallMs": {
+          "mean": 12.1787,
+          "median": 11.3111,
+          "p95": 20.2559,
+          "p99": 26.984,
+          "max": 246.3931
+        }
+      },
+      "lowerWallSteps": 4626,
+      "wallMedianDeltaPct": -54.2786
+    }
+  },
+  "repeats": {
+    "candidateSolves": 10791,
+    "stationExactExceptTimeAndSupport": 2864,
+    "ridePrefixExceptTime": 1588,
+    "alignedWalkPerRun": 1919,
+    "walkingSHA": "1f39b55e3fc2c226c1ec180f05c2555b201373e09a8b8355d7e8ee54118249d9",
+    "supportPairs": 26
+  }
+}

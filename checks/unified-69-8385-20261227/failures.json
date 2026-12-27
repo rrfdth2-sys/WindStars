@@ -1,0 +1,42 @@
+{
+  "scope": "Native, build and launch preparation. Browser run outcome is separate.",
+  "failures": [
+    {
+      "step": "B1 native verification v1",
+      "state": "FAIL",
+      "commandStatus": 1,
+      "simulationExit": 0,
+      "simulation": "PASS_RIDE",
+      "steps": 5063,
+      "oldVerifier": "79526602c0636af7b19ffda2cdef890b4b3d6447d5e08625a780a1ae82aef6fb",
+      "before": "The verifier required motion and cabin hooks to be registered in the initial scene probe.",
+      "observed": {
+        "quality": 2,
+        "rig": 65,
+        "clips": 28,
+        "motion": false,
+        "cabin": false
+      },
+      "reason": "Probe occurs before armSealedCells. Both hooks are present on every real solve.",
+      "fixedVerifier": "d22f3b80e90039d3174b473699ae3931d7a6cff9fcbd693f8a1ae85b6f9b5201",
+      "correction": "verify() requires both absent at the initial probe, both present on each B solve, both absent on each A solve. Rechecked identical original raw B1 without changing host or simulation.",
+      "raw": "231a9fa3b3306df9c38e023ac16e4d1c7b25140ea4148a865b137bc80d0185a6",
+      "recheck": "PASS"
+    },
+    {
+      "step": "Chromium version check",
+      "state": "FAIL",
+      "reason": "The system Chromium wrapper had no executable at its expected path.",
+      "correction": "Use existing cloud QA Chromium 158.0.8127.0. No download or installation."
+    }
+  ],
+  "warnings": [
+    "Both production builds reported chunks over 500 kB after minification. Original chunking preserved.",
+    "Rapier initialization deprecation warning in Node. Dependencies and initialization unchanged."
+  ],
+  "limitations": [
+    "No original-device GPU measurements",
+    "No archive or signed build",
+    "The original field-input assembly was not rerun. All 70 supplied fixed web files were verified and reused."
+  ]
+}
