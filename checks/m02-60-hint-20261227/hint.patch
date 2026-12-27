@@ -1,0 +1,91 @@
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -748,15 +748,20 @@
+   // hidden control or the closest centreline. Recheck the actual top face.
+   const north=ground&&o.northStock&&fixedSeams.length===2?
+     platforms.find(p=>p.id==="m02.mirror-lake.north-bank"):undefined;
+-  function waiting(){
+-    if(!north||busy()||receivingHold||crossing||!o.uiAvailable()||o.claimBlocked?.()!==false||
+-       !phys.grounded||!phys.capsule.isEnabled()||game.air||game.climb||game.swim||game.fly||game.glide||
+-       !onPlatform(north)||o.dryGroundWorld?.layer(game.p)!=="L0"||o.dryGroundWorld.inside(game.p)||
++  function walkingHere(){
++    return !busy()&&!receivingHold&&!crossing&&o.uiAvailable()&&o.claimBlocked?.()===false&&
++      phys.grounded&&phys.capsule.isEnabled()&&!game.air&&!game.climb&&!game.swim&&!game.fly&&!game.glide;
++  }
++  function dryDeckBelow(platform:WorldRailPlatform){
++    if(o.dryGroundWorld?.layer(game.p)!=="L0"||o.dryGroundWorld.inside(game.p)||
+        waters.sample(game.p,game.time)||waters.surface(game.p.x,game.p.z,game.time))return false;
+     const hit=world.castRayAndGetNormal(new R.Ray(game.p.clone().addScaledVector(up,.30),down),.48,true,
+       undefined,undefined,phys.capsule,undefined,solid);
+-    return !!hit&&!!i.floors.get(north.id)?.has(hit.collider)&&hit.normal.y>=.96&&
+-      Math.abs(hit.timeOfImpact-.30)<=.05&&phys.canStand(game.p);
++    return !!hit&&!!i.floors.get(platform.id)?.has(hit.collider)&&hit.normal.y>=.96&&
++      Math.abs(hit.timeOfImpact-.30)<=.05;
++  }
++  function waiting(){
++    return !!north&&walkingHere()&&!!onPlatform(north)&&dryDeckBelow(north)&&phys.canStand(game.p);
+   }
+   function stockSafe(){
+     const v=vehicle.view();
+@@ -768,13 +773,18 @@
+       !v.blockedBy&&!v.occupied&&!v.switchContext&&v.branch==="main"&&v.reason!=="QUERY_FAULT"&&
+       o.northStock?.closed()===true;
+   }
++  // A request prompt only. Never carry a UI result into dispatch or an empty-car tick.
+   function callPanel(){
+-    return !!north&&!busy()&&(calling()||stationAt()!==north&&waiting());
+-  }
+-  function readyToCall(){
++    return !!north&&!busy()&&(calling()||stationAt()!==north&&walkingHere()&&
++      game.p.distanceTo(new V(...north.center))<=1.36&&dryDeckBelow(north));
++  }
++  function parkedForCall(){
+     const v=vehicle.view();
+     return !!north&&!calling()&&!scanning&&stationAt()!==north&&!stopControl.view()&&v.v===0&&
+-      v.s===v.prev&&v.arm==="brake"&&waiting()&&stockSafe();
++      v.s===v.prev&&v.arm==="brake";
++  }
++  function readyToCall(){
++    return parkedForCall()&&waiting()&&stockSafe();
+   }
+   function routeClear(fromM:number,toM:number){
+     if(!through||fromM<west.sM||fromM>east.sM||!Number.isFinite(fromM)||!Number.isFinite(toM))return false;
+@@ -799,7 +809,8 @@
+     b.type="button";b.dataset.m02="call";b.textContent="召唤矿车";b.hidden=true;
+     key("board").before(b);
+     b.onclick=()=>{
+-      if(!north||controls.hidden||b.hidden||b.disabled||!readyToCall())return;
++      if(!north||controls.hidden||b.hidden||b.disabled)return;
++      if(!readyToCall()){o.toast("请确认站位、天气和线路后重试");return;}
+       if(!routeClear(vehicle.view().s,north.sM)||!readyToCall()||
+          stopControl.choose(north.id,"AUTO",vehicle.view())!=="SELECTED"){
+         o.toast("轨道未确认畅通，暂不能召车");return;
+@@ -1130,7 +1141,7 @@
+     const waitingHere=!suppress&&!berth&&callPanel();
+     const visible=o.uiAvailable()&&(busy()||!!berth||waitingHere);
+     if(callButton){
+-      callButton.hidden=!waitingHere;callButton.disabled=!waitingHere||!readyToCall();
++      callButton.hidden=!waitingHere;callButton.disabled=!waitingHere||!parkedForCall()||!stockSafe();
+       callButton.textContent=recall?stopping?"制动中":"召车中":"召唤矿车";
+       callButton.dataset.motion=JSON.stringify([v.tick,v.travelM,v.arm,v.reason,v.safetyInterventions]);
+     }
+@@ -1188,7 +1199,7 @@
+       berth?("crossing" in berth?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
+     if(waitingHere&&north)output.textContent=north.title+" · "+(recall?
+       (stopping?"联锁制动":"请留在站台 · 还剩 "+Math.abs(north.sM-v.s).toFixed(1)+" 米 · "+Math.abs(v.v).toFixed(2)+" m/s"):
+-      callButton?.disabled?"请等线路与天气恢复":"可召唤北环矿车");
++      callButton?.disabled?"请等线路与天气恢复":"点按请求召车 · 将核验站位与线路");
+     // These hints never call plan(), change control input or grant a transfer.
+     // Keep faults, trip choices, station notices and changing weather authoritative.
+     if(ground&&visible&&!suppress&&mounted()&&!v.blockedBy&&!v.occupied&&!v.switchContext&&
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -119,7 +119,7 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "9c980f0e6dbafd0fd86eb2a3fc2b242bdfdbf3d0fcbd98c7420360c076d76fff",
+-    "src/cartography/m02-world-ride.ts": "5492a369ae40a26ade4aeb89ca39309070190000dfb1c68b9b0404a2da566e71",
++    "src/cartography/m02-world-ride.ts": "d6195f9ba5858117bfcdc6a0d2862dfaad88d85527bddf4922ef3afd21a5f3de",
+     "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
