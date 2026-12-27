@@ -6,7 +6,6 @@ import sys,os
 if not __debug__:raise SystemExit('assertions required')
 os.umask(0o077)
 h,f,out=map(lambda x:Path(x).resolve(),sys.argv[1:4])
-here=Path(__file__).parent.resolve()
 def read(p,d):
     b=p.read_bytes()
     assert sha256(b).hexdigest()==d,p
@@ -40,7 +39,6 @@ patch('for(let j=1;j<=8;j++){','for(let j=1;j<=36;j++){')
 patch('const t=j/8,next=a.clone().lerp(b,t).addScaledVector(up,.897+.2*Math.sin(t*Math.PI))','const t=j/36,next=a.clone().lerp(b,t).addScaledVector(up,.897+.40*4*t*(1-t))')
 patch('if(edge)result.rim.push(j)','if(edge)result.rim.push(j);if(cargo.castShape(previous,Q,delta,rimBody,opposite,rot,zero,.01,1,true))result.far.push(j)')
 patch('result.at=(j-1+mid)/8','result.at=(j-1+mid)/36')
-patch("const directions=[]","const directions=[]")
 patch("for(const angle of [Math.PI,0,Math.PI/2,3*Math.PI/4,Math.PI/4])","for(const angle of [Math.PI/2,3*Math.PI/4,Math.PI/4])")
 patch('const y=z.foot',"""if(z.region!==goal.region||!z.clear){row.failed='region';break}
       const y=z.foot""")

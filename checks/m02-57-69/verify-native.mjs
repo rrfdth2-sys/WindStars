@@ -22,7 +22,11 @@ assert.equal(json('moving.json').source,on.changedSource['src/cartography/m02-dr
 export function site(p){
  assert(p.carFree&&p.cart&&p.seam>=1.70&&p.s>=78.32&&p.s<=81.04)
  assert(p.lat===3.15&&p.along===.02&&p.side===-1&&p.center==='1,-3'&&p.goal.id===p.center)
+ assert.equal(p.stream.length,9)
  assert.equal(new Set(p.stream).size,9)
+ assert.deepEqual(p.trackNormal,[0,1,0])
+ const within=([x,,z],radius)=>x>32+radius&&x<64-radius&&z>-96+radius&&z< -64-radius
+ assert(within(p.rail,0)&&within(p.goal.ground,.30))
  for(let i=0;i<3;i++)for(let j=-4;j<=-2;j++)assert(p.stream.includes(i+','+j))
  assert(!p.goal.reason&&p.goal.layer==='L0'&&p.goal.region==='windstars.base.site.mirror')
  const e=p.goal.exact
@@ -36,6 +40,16 @@ export function site(p){
  const left=p.rim.map((n,i)=>(n-p.rail[i]-(i===1?1.01:0))/.58)
  const ahead=[-left[2],0,left[0]]
  close(Math.hypot(...left),1)
+ close(dist(ahead,[.7852208849285017,0,.6192157635849567]),0)
+ const witness=[36.34271389116726,3.495489304128208,-66.67440593043933]
+ const anchor=witness.map((x,i)=>x+ahead[i]*(p.s-81.00395234690369))
+ assert(dist(landing,anchor)<=.30)
+ close(Math.hypot(p.goal.ground[0]-anchor[0],p.goal.ground[2]-anchor[2]),0)
+ close(Math.hypot(1.13,.02,p.goal.ground[1]-p.rail[1]-.5),p.nominalReach)
+ assert(Math.hypot(1.13,.02,landing[1]-p.rail[1]-.5)<=1.36)
+ close(dist(trail.dir,ahead.map((a,i)=>(a+left[i])/Math.SQRT2)),0)
+ assert(within(trail.end,.30))
+ close(Math.hypot(...[0,2].map(i=>landing[i]+3.20*trail.dir[i]-trail.end[i])),0)
  close(dist(p.seat,p.rail.map((n,i)=>n+(i===1?.999:0)-.18*ahead[i])),0)
  close(Math.hypot(landing[0]-p.rail[0]-3.15*left[0]-.02*ahead[0],landing[2]-p.rail[2]-3.15*left[2]-.02*ahead[2]),0)
  close(Math.hypot(trail.end[0]-landing[0],trail.end[2]-landing[2]),3.2)
@@ -78,10 +92,20 @@ export function audit(label,r=json(label+'.json')){
  assert(steps===stats.ticks&&steps===stats.solves&&stats.legacy===6&&stats.files===850&&stats.flags===36)
  assert(r.status==='NATIVE_COMPLETED'&&r.peak<=3.1&&r.guards.every(Boolean)&&r.vertices===91612&&r.bones===65)
  assert(stats.guard.bufferCount===2&&stats.guard.vehicles===5&&stats.guard.lifts===2&&!stats.guard.fallbacks)
- assert(r.others.length===2)
+ assert.deepEqual(r.guards,Array(8).fill(true))
+ assert.deepEqual(stats.owners,['m02.silver-foothills','m02.jade-mirror.intertie.passage','m02.ridge-tide'])
+ assert.deepEqual(r.others.map(q=>q[0]),stats.owners.slice(1))
+ assert(r.others.every(q=>q[2]===0&&q[3]===0))
+ const tables=[label+'-poses.tsv',label+'-walk.tsv']
+ if(label==='legacy')tables.push('legacy-near56.tsv','legacy-lower.tsv')
+ assert.deepEqual(Object.keys(r.tables),tables)
  for(const [name,h] of Object.entries(r.tables))assert.equal(hash(name),h)
  const events=Object.fromEntries(r.events.map(x=>[x.name,x]))
  const s=p.s
+ assert.equal(Object.keys(events).length,r.events.length)
+ assert(r.events.every((q,i)=>q.n<=steps&&(!i||q.n>=r.events[i-1].n)))
+ assert(events['refuse-adjacent'].n===steps&&events['refuse-adjacent'].s===r.adjacent.s)
+ assert(events['refuse-adjacent'].center===r.adjacent.center&&events['refuse-adjacent'].footChunk===r.adjacent.goal.id)
  close(dist(site(p),r.landing),0)
  assert(r.shoulder.lat===2.02&&r.shoulder.goal.reason==='owner'&&r.shoulder.s===s)
  assert(events.station.station==='m02.silver-foothills.foot'&&events.boarded.rev===1)
@@ -92,8 +116,19 @@ export function audit(label,r=json(label+'.json')){
  const parked=events['parked-north'],loaded=events['board-end']
  assert(parked.notice.includes('点下车检查')&&events['refused-wet'].notice.includes('暂不可下车'))
  assert(r.events.filter(q=>q.n>=parked.n&&q.n<=loaded.n).every(q=>q.s===s&&q.v===0&&!q.block))
+ for(const [key,rev,foot,pos] of [
+    ['parked-north',1,false,p.seat],['refused-wet',1,false,p.seat],['withdraw-end',2,false,p.seat],
+    ['exit-end',3,true,r.landing],['returned',3,true,r.back],['board-end',4,false,p.seat]]){
+   const e=events[key]
+   assert(e.owner===stats.owners[0]&&e.arm==='brake'&&e.reason==='BRAKE'&&e.command==='PARK'&&!e.station)
+   assert(e.rev===rev&&e.collider===foot&&e.phase===(foot?'walk':'ride'))
+   close(dist(e.pose,pos),0)
+ }
+ assert(events['withdraw-end'].n-events['refused-wet'].n===48&&events['exit-end'].n-events['withdraw-end'].n===67)
+ assert(events.returned.n-events['exit-end'].n===286&&loaded.n-events.returned.n===62)
  assert(loaded.phase==='ride'&&events.departed.v<-.1&&r.adjacent.s<78.32&&r.adjacent.center!==r.adjacent.goal.id)
  assert(events.returned.miss<.18&&events.returned.canBoard==='true'&&!events.returned.station)
+ assert.deepEqual(r.recovery.map(x=>x.label),['landed','exploring','return'])
  assert(r.recovery.length===3&&r.recovery.every(q=>q.layer==='L0'&&q.region===p.goal.region&&q.deviation<.045))
  if(label==='cue'){
    assert(s<80.76&&events['slow-notice'].notice.includes('请减速'))
@@ -137,10 +172,15 @@ export function audit(label,r=json(label+'.json')){
     assert(tick===events['exit-end'].n+j+1&&ground&&cap&&!busy&&!air)
     const pos=[x,y,z]
     assert(dist(last,pos)<.1);close(dist(pos,r.landing),d);last=pos
-    if(tick===events['explore-refuse-far'].n)assert(!board&&d>2.94)
+    if(tick===events['explore-refuse-far'].n){
+       assert(!board&&d>2.94)
+       close(d,r.far)
+       close(dist(pos,events['explore-refuse-far'].pose),0)
+    }
     max=Math.max(d,max)
  }
  close(dist(last,r.back),0)
+ assert(walk.length===286&&events['explore-refuse-far'].n>events['exit-end'].n&&events['explore-refuse-far'].n<events.returned.n)
  assert(walk.at(-1)[0]===events.returned.n&&walk.at(-1)[8]&&r.far>2.94)
  close(events.returned.miss,dist(last,r.landing))
  return {s,steps,walk:walk.length,max,miss:events.returned.miss,metrics}
