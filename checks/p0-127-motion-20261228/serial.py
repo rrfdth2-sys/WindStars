@@ -27,4 +27,16 @@ with open(Path(tempfile.gettempdir())/'windstars-render-serial.lock','a')as lock
    execute(['--require',here/'live.cjs','play.mjs','--high'],label)
    q=json.loads((out/(label+'.json')).read_text())
    assert q['pass']and q['closed']and q['disconnected'] and not q['errors']
+ elif mode=='tour':
+  import tour
+  execute(['--require',tour.make(out),'play.mjs','--high'],mode)
+  rec=json.loads((out/'tour.json').read_text())
+  assert rec['pass']and rec['closed']and rec['disconnected']and not rec['errors']
+ elif mode.startswith('grid-'):
+  import grid
+  key=mode.removeprefix('grid-')
+  execute([grid.make(out,key)],key)
+ elif mode=='field':
+  import field
+  execute([field.make(out)],mode)
  else:execute([here/'web.mjs'],mode)

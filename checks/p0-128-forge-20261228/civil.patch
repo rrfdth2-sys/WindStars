@@ -1,0 +1,153 @@
+--- a/src/cartography/m02-return-shared-mesh.ts
++++ b/src/cartography/m02-return-shared-mesh.ts
+@@ -1,3 +1,4 @@
++import type {Packing135} from "./p0-civil135";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+ 
+@@ -34,7 +35,7 @@
+ 
+ export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+- rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false){
++ rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false,packing?:Packing135){
+   // The upstream Forge contract may name the same integer reference for
+   // different owned steel bodies meeting at a face. Do not move either world
+   // mesh; only perform its native Float32 subtraction in the shared frame.
+@@ -55,6 +56,15 @@
+     geom.setIndex(new T.BufferAttribute(indices,1));
+     geom.computeVertexNormals();
+     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
++    // Render every authored item, including all members of a fixed set.
++    const fixed=packing?.get(id);
++    if(fixed===null)continue;
++    if(fixed){
++      const [x,y,z]=fixed.origin;
++      const d=R.ColliderDesc.trimesh(fixed.positions,fixed.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES);
++      colliders.set(fixed.id,world.createCollider(d.setTranslation(x,y,z)));
++      continue;
++    }
+     const prescribed=sharedOrigins?.get(id),o=prescribed?[...prescribed]:[0,0,0];
+     if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+     const local=rebase||prescribed?positions.map((x,n)=>x-o[n%3]):positions;
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -1,3 +1,5 @@
++import {stationary135} from "./p0-civil135";
++import {rail127} from "../world/p0-motion83";
+ import * as T from "three";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
+@@ -67,7 +69,8 @@
+  if(welded?j.pineWeldSHA!=="a7b98b4cf5be5c669e669e410c620f9c66cfe47f2616acf56c937dd97230c82a":!!j.pineWeldSHA)
+    block("incorrect pine steel witness identity");
+  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
+- const compiled=j.sections.map(s=>{
++ const fixed=rail127&&import.meta.env.VITE_WS_PRIVATE_P0_CIVIL_135==="1"&&welded;
++ const compiled=j.sections.map((s,si)=>{
+    const owner=s.id,heads:string[]=[];
+    const groups=s.partGroups.map(parts=>{
+      for(const p of parts){
+@@ -88,7 +91,10 @@
+    const run:BuiltReturnRun={id:"m02.return.unified."+owner,revision:1,geometrySha256:s.root,gaugeM:1.06,mode:"ISOLATED_CONSTRUCTION",
+     ends:{start:"m02.return.unified."+owner+".start",end:"m02.return.unified."+owner+".end"},
+     edges:s.edges,limits:{grade:.16,radiusM:6,bankDeg:0}};
+-   return {owner,groups,heads,run};
++   // Keep both terminal sections and every head, stop and stair separate.
++   const packing=fixed&&si>0&&si+1<j.sections.length?groups.map((g,gi)=>
++     stationary135(g,new Map(s.partGroups[gi].map(x=>[x.id,x.role])),"m02.civil."+si+"."+gi,refs)):undefined;
++   return {owner,groups,heads,run,packing};
+  });
+  if(physical.size!==(welded?6439:6441)||foundCaps.size!==22||new Set(j.physicalCaps).size!==22||
+    j.physicalCaps.some(id=>!foundCaps.has(id))||[...refs.keys()].some(id=>!physical.has(id)))
+@@ -113,11 +119,12 @@
+  * a driver, a path registry, a cleared cap or a custody lease. */
+ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<ReturnType<typeof prepareUnifiedReturn>>){
+  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
+- for(const s of p.compiled)for(const group of s.groups){
+-   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
++ for(const s of p.compiled)for(const [i,group] of s.groups.entries()){
++   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,s.packing?.[i]);
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
++ if(p.compiled.some(s=>s.packing)&&objects.size!==3395)throw Error("Unexpected civil grouping");
+  const closed=p.caps.map(id=>{
+    const q=objects.get(id);
+    if(!q||!q.isValid()||!q.isEnabled()||q.isSensor()||world.getCollider(q.handle)!==q)
+--- /dev/null
++++ b/src/cartography/p0-civil135.ts
+@@ -0,0 +1,50 @@
++// Preserve every original triangle and every separate gameplay owner.
++// Only disconnected stationary pieces of the same role in one small tile
++// can share a native shape. No surface fit or clipping at the tile boundary.
++import type {prepareReturnMeshes} from "./m02-return-shared-mesh";
++type Batch=ReturnType<typeof prepareReturnMeshes>;
++type Row={item:Batch[number];lo:number[];hi:number[];local:Float32Array};
++type Bin={o:number[];rows:Row[]};
++export type Fixed135={id:string;positions:Float32Array;indices:Uint32Array;origin:number[]};
++export type Packing135=ReadonlyMap<string,Fixed135|null>;
++
++export function stationary135(batch:Batch,roles:ReadonlyMap<string,string>,prefix:string,refs:ReadonlyMap<string,unknown>){
++ const buckets=new Map<string,Bin[]>(),packed=new Map<string,Fixed135|null>();
++ for(const item of batch){
++   const {id,positions:p,indices}=item,role=roles.get(id);
++   if(!role)throw Error("Missing civil drawing role");
++   if(/head|stop|tread|landing|stair/.test(role)||refs.has(id)||p.length!==24||indices.length!==36)continue;
++   const prev=[0,0,0],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
++   // Recreate the exact former Float32 collider vertices in the world frame.
++   for(let i=0;i<p.length;i++)prev[i%3]+=p[i]/8;
++   const v=p.map((x,i)=>{
++     const k=i%3,y=Math.fround(Math.fround(x-prev[k])+Math.fround(prev[k]));
++     lo[k]=Math.min(lo[k],y);hi[k]=Math.max(hi[k],y);
++     return y;
++   });
++   const o=lo.map((a,i)=>Math.floor((a+hi[i])/16)*8+4);
++   const local=v.map((x,i)=>x-o[i%3]);
++   if(local.some((x,i)=>Math.abs(x)>12||x+o[i%3]!==v[i]))continue;
++   const key=role+"/"+o.join(","),list=buckets.get(key)??[];
++   if(!list.length)buckets.set(key,list);
++   // More than a standing capsule between distinct components. In
++   // particular, a shared vertex, wall joint or deck seam cannot be welded.
++   let bin=list.find(b=>b.rows.length<16&&b.rows.every(a=>lo.some((l,k)=>
++     Math.max(l-a.hi[k],a.lo[k]-hi[k])>(k===1?1.95:.75))));
++   if(!bin){bin={o,rows:[]};list.push(bin);}
++   bin.rows.push({item,lo,hi,local});
++ }
++ let count=0;
++ for(const bins of buckets.values())for(const {rows,o} of bins){
++   if(rows.length<2)continue;
++   const positions=new Float32Array(24*rows.length),indices=new Uint32Array(36*rows.length);
++   const id=prefix+"."+count++;
++   rows.forEach(({item,local},i)=>{
++     if(packed.has(item.id))throw Error("Duplicate static shape");
++     positions.set(local,i*24);
++     indices.set(item.indices.map(k=>k+8*i),i*36);
++     packed.set(item.id,i===0?{id,origin:o,positions,indices}:null);
++   });
++ }
++ return packed as Packing135;
++}
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_CIVIL_135==="1")active.VITE_WS_PRIVATE_P0_CIVIL_135="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -89,9 +90,12 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/cartography/m02-return-shared-mesh.ts": "18e12cbc9eef3e08ce882f541cda466f12e08f2f5d38889d241aac2ef90390bf",
++    "src/cartography/m02-return-unified-closed.ts": "73a062f093352fbb659d2bec636013859a90938528a4adb081d024fe4739a9e5",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
++    "src/cartography/p0-civil135.ts": "07180aa5c7cf61bf30b5cce52013306c68ad862060d9ca0f550be779bf370f85",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",

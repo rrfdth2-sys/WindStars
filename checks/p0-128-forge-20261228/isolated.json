@@ -1,0 +1,160 @@
+{
+ "scope": "HOLD. One independent add-on per K tree. No gameplay performance claim.",
+ "base": [
+  {
+   "files": 854,
+   "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513"
+  },
+  {
+   "files": 854,
+   "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+   "patch": "motion.patch",
+   "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873"
+  },
+  {
+   "files": 854,
+   "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+   "patch": "kinematic.patch",
+   "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de"
+  }
+ ],
+ "branches": {
+  "rider": {
+   "files": 854,
+   "source": "26afbc33cbdda8dab7ee6a675dbb77606f6b6b4499668d7a6df10d64f62f2020",
+   "patch": "rider.patch",
+   "sha256": "3ab2674f52a75cbc5f24da4bd26913cb6a8b65b580e12d4db7d2c291d8db9936",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "RIDER_131"
+   ],
+   "tsc": "PASS",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN",
+   "webBuild": {
+    "mode": "on",
+    "source": "26afbc33cbdda8dab7ee6a675dbb77606f6b6b4499668d7a6df10d64f62f2020",
+    "sourceFiles": 854,
+    "flags": 41,
+    "effective": 58,
+    "unchangedAssets": 70,
+    "observed": true,
+    "mounts": {
+     "mountM04B(": 1,
+     "mountHabitat(": 1,
+     ".mountRidge(": 1,
+     "makeM04Tour(": 1,
+     "m04d.step(": 1,
+     "m04tour.step(": 1,
+     "m04tour.observe(": 1
+    },
+    "storage": 30,
+    "copyReject": 6,
+    "entries": 101,
+    "unchangedByPath": 82,
+    "manifest": "b54413b1e9f2ee45b99bfb1e276cf67b432bdf850c2b1f201a580e62b4de97a2",
+    "baseManifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+    "chunks": 29,
+    "reachable": 29,
+    "byteExact": false,
+    "launcher": "7675b91158b48ef219b5bceeb0ed4898dc8ad3acba82b7c3d933e06886610b65",
+    "verified": [
+     "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+     "OK 101 b54413b1e9f2ee45b99bfb1e276cf67b432bdf850c2b1f201a580e62b4de97a2"
+    ]
+   }
+  },
+  "sleeve": {
+   "files": 854,
+   "source": "aa9555821f3eb9918ff68501f9bc3dec83021267b661484150a40e77e1e94f21",
+   "patch": "sleeve.patch",
+   "sha256": "bcc34e46970827fed249e3594ce2b064959700c0ec02262cbfaf8b5f1d2b00a3",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "SLEEVE_132"
+   ],
+   "tsc": "PASS",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN",
+   "observerAborted": [
+    {
+     "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+     "ticks": 0,
+     "error": "Cannot access 'v' before initialization",
+     "state": "HOLD",
+     "reportSHA": "b6b55448b64ca12f3a595f37cfd394a2323b48cf313522cca2580cf895653c55"
+    },
+    {
+     "source": "aa9555821f3eb9918ff68501f9bc3dec83021267b661484150a40e77e1e94f21",
+     "ticks": 0,
+     "error": "Cannot access 'v' before initialization",
+     "state": "HOLD",
+     "reportSHA": "2168b1c8caf16eee9d097d1eb89f8f932058d5567d60fc46fa1c5578a19c6ef8"
+    }
+   ]
+  },
+  "head": {
+   "files": 854,
+   "source": "8e4915527a62cc741dc9538b885119b36499033e43fa20361f6f16cf1dd25479",
+   "patch": "head.patch",
+   "sha256": "6f32723a98d307a36fb78cc3cd76d9ee1d87bfe1a4dbc64dad2ed269b73be70c",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "HEAD_133"
+   ],
+   "tsc": "NOT RUN",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN"
+  },
+  "clearance": {
+   "files": 854,
+   "source": "f306d09b0180a3fcaa9b964bab02a6556f132834f1a01aa162f3cdc87e8fcc68",
+   "patch": "clearance.patch",
+   "sha256": "77c9ff080bacef24870d7d2bd7d70832ee8683b126dab466bc8f0796f36c0c3c",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "DESK_134"
+   ],
+   "tsc": "NOT RUN",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN"
+  },
+  "focused": {
+   "files": 854,
+   "source": "990e40c1f4f2c8b7465c1f66aeacadaf82fd3b6fc40b712e8a8ab0e4efaa2b81",
+   "patch": "focused.patch",
+   "sha256": "eecc3b9272d6859962f55e57e1bd68a9da73692d1344654448c69d8e1efdf4c0",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "HEAD_133",
+    "DESK_134"
+   ],
+   "tsc": "NOT RUN",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN"
+  },
+  "civil": {
+   "files": 855,
+   "source": "f9f02d34cf237da0acf43c49301b303925a618ae866f4133c5dc56717f10ce9f",
+   "patch": "civil.patch",
+   "sha256": "470bf157d17ba6796f1285fd1ef81d46f6db07ce1e65cbd9e3e028d8aae30659",
+   "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "flags": [
+    "CIVIL_135"
+   ],
+   "tsc": "NOT RUN",
+   "gameplay": "NOT RUN",
+   "performance": "NOT RUN",
+   "staticProjection": {
+    "inputSHA": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "algorithmSHA": "07180aa5c7cf61bf30b5cce52013306c68ad862060d9ca0f550be779bf370f85",
+    "original": 6439,
+    "members": 4052,
+    "groups": 1008,
+    "projected": 3395,
+    "faces": 79908,
+    "worldMeasured": false
+   }
+  }
+ }
+}

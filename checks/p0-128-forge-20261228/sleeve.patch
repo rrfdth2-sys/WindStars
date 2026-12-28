@@ -1,0 +1,72 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -238,5 +238,5 @@
+   }
+   return {engage};
+  }
+- return {at,put,beam,names,carriers};
++ return {at,put,beam,names,carriers,drawTrim:drawBeam};
+ }
+--- a/src/cartography/m02-s43-install.ts
++++ b/src/cartography/m02-s43-install.ts
+@@ -10,6 +10,7 @@
+ import {mountS43Next} from "./m02-s43-next";
+ import type {RailProbe} from "./rail-cart";
+ import {createS43Carrier} from "./m02-s43-carrier";
++import {rail127} from "../world/p0-motion83";
+ type Lane=RailLine["routes"]["main"];
+ const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),windowM=5;
+ type Driver={s:number;v:number;arm:string;body:R.Collider};
+@@ -29,16 +30,31 @@
+  if(!stockEdge||stockEdge.s0>raw.candidate.start-1.4||stockEdge.s1<raw.candidate.start+windowM+1.4)throw Error("s43 crop not entirely inside one rail edge");
+  const west=compileFixedRailLane("main",[{id:raw.stableDeviceCandidateId+".closed-test",points:raw.candidate.controls} as unknown as RailEdge],.16,6,0);
+  const stockHeads:R.Collider[]=[];
+- const {at,put,beam,names,carriers}=createS43Carrier({...o,branch:west,startM:raw.candidate.start,id:raw.stableDeviceCandidateId,prefix:"m02.s43."});
++ // Only the stocked fixed approaches in this measured installation.
++ // Never change the movable body, jaws, blocks, support or receiver.
++ const trim=rail127&&import.meta.env.VITE_WS_PRIVATE_P0_SLEEVE_132==="1";
++ let heads=0,webs=0;
++ const {at,put,beam,names,carriers,drawTrim}=createS43Carrier({...o,branch:west,startM:raw.candidate.start,id:raw.stableDeviceCandidateId,prefix:"m02.s43."});
+  for(const [name,r,a,b] of [["stock",0,stockEdge.s0-raw.candidate.start,-.004],
+    ["main",0,windowM+.004,stockEdge.s1-raw.candidate.start],["west",1,windowM+.004,9.0]] as const){
+    const n=Math.ceil((b-a)/.10);
+    for(const side of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
+      const q=beam(at(r,a+(b-a)*j/n,p.y,side),at(r,a+(b-a)*(j+1)/n,p.y,side));
++     if(trim){
++       if(p===railSteels[0]||p===railSteels[1]){
++         if(p===railSteels[0]?p.y!==.121||p.height!==.024||p.width!==.105:
++            p.y!==.154||p.height!==.062||p.width!==.038)throw Error("Unexpected S43 lower profile");
++         drawTrim(q,p.height,p.width,p.color,q.span);webs++;continue;
++       }
++       if(p!==railSteels[2]||p.y!==.19||p.height!==.032||p.width!==.077)
++         throw Error("Unexpected S43 running profile");
++       heads++;
++     }
+      const own=put(q,p.height,p.width,p.color,undefined,q.span,name+"."+side+"."+p.y+"."+j).c;
+      if(name==="west"&&p.y>.16&&a+(b-a)*(j+1)/n>=8.5)stockHeads.push(own);
+    }
+  }
++ if(trim&&(webs!==524||heads!==262))throw Error("Unexpected S43 approach roster");
+  const {engage}=carriers();
+  // These five same measured dry sites are visible in the lab. They only
+  // seat equipment and do not provide a hidden player/rail collision floor.
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_SLEEVE_132==="1")active.VITE_WS_PRIVATE_P0_SLEEVE_132="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -89,7 +90,8 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
+-    "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
++    "src/cartography/m02-s43-carrier.ts": "778144d63c6a0c38f7fccb29864f1f132986a6e6b07a01aae66814edba284d1b",
++    "src/cartography/m02-s43-install.ts": "f70203841703dcc6ce8658af3051065b714b677abb424ffa36832660091578f3",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",

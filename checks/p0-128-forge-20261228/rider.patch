@@ -1,0 +1,96 @@
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -347,6 +347,7 @@
+   let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0,shoreForward=0,shoreReverse=0;
+   let recall:WorldRailPlatform|null=null,scanning=false,stopping=false;
+   const calling=()=>!!recall;
++  let seatTrack131=false;
+   const emptySolid=(c:R.Collider)=>c.handle!==obstacle.handle&&!c.isSensor()&&c.isEnabled();
+   function query(a:number,b:number){
+     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
+@@ -359,6 +360,10 @@
+       // A shaft query arrives from the original shaft host after its
+       // wheel, live boundary and S43 proofs. Never borrow lake steel.
+       if(!shaft&&(!o.northStock?.supports(a)||!o.northStock.supports(b)))return {freeM:0,blockerId:"m02.north.missing-head"};
++    }else if(seatTrack131){
++      // Use the already surveyed cart centre and the real passenger. No
++      // guessed look-ahead, no permission change and no camera dependency.
++      phys.stream(game.p,null,at.p);
+     }else phys.stream(at.p);
+     if(heads&&!heads.supports(b))return {freeM:0,blockerId:"m02.ridge-west.missing-head"};
+     const passage=o.pointDrive?.gate(a,b);
+@@ -1143,6 +1148,8 @@
+     };
+   }
+   function tick(dt:number){
++    seatTrack131=!!tideBody&&import.meta.env.VITE_WS_PRIVATE_P0_RIDER_131==="1"&&
++      phase==="ride"&&!phys.capsule.isEnabled();
+     if(!busy()){if(recall){if(highCall)tickTide(dt);else tickEmpty(dt);}return false;}
+     game.prev.copy(game.p);game.v.setScalar(0);game.anim="idle";game.traversalAnim=undefined;
+     game.fly=game.glide=game.swim=game.climb=game.air=false;
+--- a/src/physics.ts
++++ b/src/physics.ts
+@@ -100,13 +100,23 @@
+   // Keep the ordinary player window during a remote rail sweep. Only the
+   // empty train supplies a second centre. Release it explicitly at rest.
+   private railWindow?:number[];
+-  stream(p: T.Vector3, rail?:T.Vector3|null) {
++  // An occupied car has a different terrain owner from an empty recall.
++  // At a chunk seam the seat and the running centre can be in adjacent
++  // tiles. Keep BOTH complete neighbourhoods until the real dismount.
++  private seatWindow?:number[];
++  stream(p: T.Vector3, rail?:T.Vector3|null, seatTrack?:T.Vector3|null) {
+     const a = Math.floor(p.x / 32),
+       b = Math.floor(p.z / 32);
+-    const old=this.railWindow, next=rail===undefined?old:
++    const old=this.railWindow??this.seatWindow;
++    const train=rail===undefined?this.railWindow:
+       rail?[Math.floor(rail.x/32),Math.floor(rail.z/32)]:undefined;
++    const carrier=seatTrack===undefined?this.seatWindow:
++      seatTrack?[Math.floor(seatTrack.x/32),Math.floor(seatTrack.z/32)]:undefined;
++    if(train&&carrier)throw Error("Two Tide terrain owners");
++    const next=train??carrier;
++    this.railWindow=train;
++    this.seatWindow=carrier;
+     if (this.center === a + "," + b && old?.[0]===next?.[0] && old?.[1]===next?.[1]) return;
+-    this.railWindow=next;
+     this.center = a + "," + b;
+     const keep = new Set<string>();
+     for (const [cx,cz] of next?[[a,b],next]:[[a,b]])
+@@ -277,7 +287,7 @@
+     this.world.step();
+   }
+   finishSeatedRail(p:T.Vector3) {
+-    this.stream(p);
++    this.stream(p,undefined,null);
+     this.body.setTranslation(new V(p.x,p.y+.86,p.z),false);
+     this.body.setNextKinematicTranslation(new V(p.x,p.y+.86,p.z));
+     this.capsule.setEnabled(true);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_RIDER_131==="1")active.VITE_WS_PRIVATE_P0_RIDER_131="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -98,7 +99,7 @@
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+     "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+-    "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
++    "src/physics.ts": "0b7a4c61eba4af6ff66f3ae31d2a0b4b6ee2e7d74ef8b1cc0b905bef95f5a9f9",
+     "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+     "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+     "src/cartography/layout.ts": "c99a81982742ba8cb4f641e8da9bce865b75d0619feba15b75424de2110daa6c",
+@@ -127,7 +128,7 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
++    "src/cartography/m02-world-ride.ts": "8b751c53fe0121d586388cd87188232e4133713d29f554adba1d62402f571420",
+     "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",

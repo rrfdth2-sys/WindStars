@@ -1,0 +1,49 @@
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -50,6 +50,11 @@
+    a.list.push({p,rot:f.q,shape:new R.Cuboid(.19,.79,1.12)});
+  }
+  for(const a of sections83)a.broad=cover83(a.list);
++ // The broad and the narrow tests select the same physical obstruction.
++ // Run the original fine boxes on each real candidate. A miss on the
++ // first object must never hide the second. Leave every observer live.
++ const localClearance=rail127&&import.meta.env.VITE_WS_PRIVATE_P0_DESK_134==="1"&&
++   site.contract.hub==="m02.ridge-tide.exchange"&&!!native.receiverBuffer;
+  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
+  function hardware(k:Throat){
+    const lost={valid:false,moving:false,set:null,blade:null,pin:null,runningHeadProved:false,
+@@ -108,7 +113,14 @@
+    if(moving83(world)||rail127&&site.contract.hub==="m02.ridge-tide.exchange"&&native.receiverBuffer){
+      const f=pure83(blockers);
+      const hit=(x:Box83)=>!!world.intersectionWithShape(x.p,x.rot,x.shape,undefined,undefined,undefined,undefined,f);
+-     for(const a of sections83)if(!obstacle[a.zone]&&(!a.broad||hit(a.broad))&&a.list.some(hit))obstacle[a.zone]=true;
++     for(const a of sections83)if(!obstacle[a.zone]){
++       const b=a.broad;
++       if(localClearance&&b){
++         const overlaps=pure83((c:R.Collider)=>blockers(c)&&c.intersectsShape(b.shape,b.p,b.rot)&&
++           a.list.some(q=>c.intersectsShape(q.shape,q.p,q.rot)));
++         obstacle[a.zone]=!!world.intersectionWithShape(b.p,b.rot,b.shape,undefined,undefined,undefined,undefined,overlaps);
++       }else if((!b||hit(b))&&a.list.some(hit))obstacle[a.zone]=true;
++     }
+    }else for(const k of positions){
+      if(obstacle[k.zone])continue;
+      const f=railFrame({position:k.p,tangent:k.t}),p=f.p.clone().addScaledVector(f.u,1.03);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_DESK_134==="1")active.VITE_WS_PRIVATE_P0_DESK_134="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -90,7 +91,7 @@
+   },
+   "files": {
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+-    "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
++    "src/cartography/m02-transfer-desk.ts": "2e5c2d6625d39147697c8a1cecccc8c1f5650e3b04924bf37a1d1a3f5506be4a",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
