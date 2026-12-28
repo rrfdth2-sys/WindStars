@@ -312,6 +312,318 @@
     true,
     true
    ]
+  },
+  {
+   "mode": "away",
+   "command": "node play.mjs --high",
+   "boot": "98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94",
+   "engine": "158.0.8127.0",
+   "audit": "81ea9e62fff859671f563785169c8867e55727d80f33a42244dea5b7a51a27c5",
+   "start": "2026-12-28T03:29:07.983Z",
+   "end": "2026-12-28T03:31:43.603Z",
+   "assetCount": 90,
+   "pass": true,
+   "errors": [],
+   "closed": true,
+   "disconnected": true,
+   "code": 0,
+   "screenshot": "cdbc2ff8d8db819fb01d7968a6c30475b284a82fd36f4d31655e819bc1626230",
+   "raw": "555e73aad3c03745e7f06f3b5bda5efcc85a1bba019d13df53206b21015eaf7b",
+   "events": [
+    [
+     168,
+     "pointerdown",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     168,
+     "pointerup",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     168,
+     "click",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     576,
+     "keydown",
+     "KeyW",
+     true,
+     null
+    ],
+    [
+     606,
+     "keyup",
+     "KeyW",
+     true,
+     null
+    ],
+    [
+     684,
+     "keydown",
+     "Space",
+     true,
+     null
+    ],
+    [
+     690,
+     "keyup",
+     "Space",
+     true,
+     null
+    ],
+    [
+     690,
+     "keydown",
+     "KeyS",
+     true,
+     null
+    ],
+    [
+     726,
+     "keyup",
+     "KeyS",
+     true,
+     null
+    ]
+   ],
+   "guard": [
+    5,
+    2,
+    7784,
+    106,
+    true,
+    true
+   ],
+   "canvas": [
+    844,
+    390
+   ],
+   "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "quality": 2,
+   "adaptive": false,
+   "legacy": 8,
+   "rig": [
+    65,
+    28
+   ],
+   "states": [
+    {
+     "label": "start",
+     "n": 48,
+     "ground": true,
+     "free": true,
+     "canCall": true,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ],
+     "full": 4,
+     "queries": 19305,
+     "fault": "",
+     "lock": "main"
+    },
+    {
+     "label": "moving",
+     "n": 192,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8314737666884289,
+      0.2597170468391811,
+      0
+     ],
+     "full": 74,
+     "queries": 82819,
+     "fault": "",
+     "lock": "main"
+    },
+    {
+     "label": "west",
+     "n": 570,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      5.797083691028684,
+      1.15,
+      0
+     ],
+     "full": 1161,
+     "queries": 578292,
+     "fault": "",
+     "lock": "west"
+    },
+    {
+     "label": "left",
+     "n": 606,
+     "ground": false,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0.07580728977187304,
+      0
+     ],
+     "full": 1256,
+     "queries": 641866,
+     "fault": "platform",
+     "lock": "west"
+    },
+    {
+     "label": "parked-away",
+     "n": 618,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0,
+      0
+     ],
+     "full": 1258,
+     "queries": 652108,
+     "fault": "platform",
+     "lock": "west"
+    },
+    {
+     "label": "held-away",
+     "n": 678,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0,
+      0
+     ],
+     "full": 1260,
+     "queries": 700098,
+     "fault": "platform",
+     "lock": "west"
+    },
+    {
+     "label": "back",
+     "n": 780,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0,
+      0
+     ],
+     "full": 1262,
+     "queries": 784515,
+     "fault": "platform",
+     "lock": "west"
+    },
+    {
+     "label": "stopped",
+     "n": 792,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0,
+      0
+     ],
+     "full": 1262,
+     "queries": 796617,
+     "fault": "platform",
+     "lock": "west"
+    },
+    {
+     "label": "hold",
+     "n": 852,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      21802,
+      1414
+     ],
+     "train": [
+      "m02.ridge-tide",
+      6.360097528656278,
+      0,
+      0
+     ],
+     "full": 1263,
+     "queries": 857127,
+     "fault": "platform",
+     "lock": "west"
+    }
+   ],
+   "awayM": 1.996398926145704,
+   "backM": 0.20803580577069267,
+   "outsideOwners": [
+    "",
+    ""
+   ],
+   "outsidePanelLastCalling": [
+    true,
+    true
+   ]
   }
  ]
 }

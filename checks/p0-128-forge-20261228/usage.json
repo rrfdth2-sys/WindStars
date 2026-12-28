@@ -1,0 +1,105 @@
+{
+ "source": "ee4ed1c6af9d0678d7e28449162f4f89f9136a052365979bdae3394412ab878e",
+ "driver": "80008a8402f45c45ceb14e162b845adc032a1dab0eb977cee8c351cd5560076e",
+ "states": "118bb785e6fe886a41dc365d4ff64207c724466c68a82d4a4b51dabcdaf5fb86",
+ "inputs": "42631117608b27b14d80d90d00b26b0a5ecd4d9dcb3ea9722d0f5534f5cab393",
+ "support": "e5345fb2ec0276757bfcfb64ad057761a4f80dffbb18febf5339622d984df7f9",
+ "phaseHash": "f213a95036bd3c23025085ebd5e12d453eb3d610fad65ef28ef1e903aa4a0f77",
+ "builds": 572,
+ "cause": [
+  2,
+  570,
+  288,
+  431
+ ],
+ "queries": 118475,
+ "direct": 113430,
+ "rawHash": "e24621e4527ac92376c92550ab8e342cd3a6a24c294d665d4743bbfada3a2420",
+ "checked": [
+  "KF1",
+  "KF2"
+ ],
+ "trace": "93c0ebcf3324072e5bf9e101e95ed2f56e3dd6f1529bb8428d31dcdad54010a8",
+ "total": {
+  "tree": 572,
+  "scene": 118475
+ },
+ "scope": {
+  "scene": {
+   "simulate": 82251,
+   "ui": 34875,
+   "observe": 48,
+   "pose": 1032,
+   "request": 269
+  },
+  "tree": {
+   "observe": 24,
+   "pose": 3,
+   "request": 7,
+   "simulate": 537,
+   "ui": 1
+  }
+ },
+ "groups": {
+  "other": {
+   "simulate": 15374,
+   "ui": 2055,
+   "observe": 48,
+   "pose": 648,
+   "request": 71
+  },
+  "measured head": {
+   "simulate": 32670,
+   "ui": 32820,
+   "pose": 384,
+   "request": 198
+  },
+  "clearance": {
+   "simulate": 34207
+  },
+  "index": {
+   "observe": 24,
+   "pose": 3,
+   "request": 7,
+   "simulate": 537,
+   "ui": 1
+  }
+ },
+ "firstGameFrame": {
+  "scene": {
+   "castRay @ eval (cartography/m02-s43-carrier.ts:200:59)": 66072,
+   "intersectionWithShape @ hit (cartography/m02-transfer-desk.ts:107:34)": 34207,
+   "castRay @ eval (cartography/m02-shaft-entry.ts:333:25)": 4980,
+   "intersectionWithShape @ occupied (cartography/m02-transfer-native-fixture.ts:330:27)": 3464,
+   "castShape @ wheels (cartography/m02-shaft-entry.ts:377:27)": 1858,
+   "castRay @ eval (cartography/m02-loaded-lift-device.ts:87:22)": 1060,
+   "castShape @ query (cartography/m02-world-ride.ts:446:25)": 982,
+   "intersectionWithShape @ query (cartography/m02-world-ride.ts:467:29)": 980,
+   "castRayAndGetNormal @ eval (cartography/m02-unified-yard.local.ts:144:52)": 660,
+   "castRayAndGetNormal @ dryDeckBelow (cartography/m02-world-ride.ts:995:23)": 600,
+   "castRay @ Physics.ray (physics.ts:380:23)": 557,
+   "castRayAndGetNormal @ Object.proof (cartography/m02-intertie-switch.ts:128:27)": 544,
+   "castRayAndGetNormal @ deckRead (cartography/m02-unified-yard.local.ts:192:45)": 430,
+   "castShape @ Physics.tailSweep (physics.ts:348:23)": 360,
+   "castRayAndGetNormal @ wheels (cartography/m02-shaft-entry.ts:422:27)": 330,
+   "castRayAndGetNormal @ onPlatform (cartography/m02-world-ride.ts:963:27)": 269,
+   "castRayAndGetNormal @ stationFoot (cartography/m02-world-ride.ts:830:25)": 269,
+   "intersectionWithShape @ stationFoot (cartography/m02-world-ride.ts:833:15)": 269,
+   "intersectionsWithShape @ Physics.canStand (physics.ts:174:16)": 269,
+   "intersectionWithShape @ Object.step (cartography/m02-loaded-lift-device.ts:71:29)": 265,
+   "castRayAndGetNormal @ (unresolved)": 48,
+   "castShape @ Object.step (cartography/m02-lift-through.ts:86:31)": 1,
+   "castShape @ Object.step (cartography/m02-lift-through.ts:88:31)": 1
+  },
+  "tree": {
+   "tree @ Object.step (cartography/m02-lift-through.ts:87:15)": 265,
+   "tree @ Physics.canStand (physics.ts:174:16)": 263,
+   "tree @ (unresolved)": 27,
+   "tree @ Physics.stream (physics.ts:155:16)": 11,
+   "tree @ syncShell (cartography/m02-world-ride.ts:1663:15)": 2,
+   "tree @ Physics.move (physics.ts:329:16)": 2,
+   "tree @ syncShell (cartography/m02-world-ride.ts:1658:17)": 1,
+   "tree @ eval (cartography/m02-s43-carrier.ts:200:59)": 1
+  }
+ }
+}

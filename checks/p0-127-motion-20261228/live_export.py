@@ -3,7 +3,7 @@ import json,math,sys
 from pathlib import Path
 from verify import sha,j,digest
 assert __debug__
-BOOTS={'98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94':7784,'0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549':5069}
+BOOTS={'fe941781e329c7e0771bddf425aab3e9789a9be20b48fe9fb928f717746600b7':7784,'98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94':7784,'0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549':5069}
 def one(f):
  raw=j(f)
  m=raw['mode']
