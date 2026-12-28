@@ -26,7 +26,7 @@ def change(s,a,b):
     return s.replace(a,b)
 flag='VITE_WS_PRIVATE_P0_DRAW129'
 delta=Path(__file__).with_name('candidate.patch').read_bytes()
-allowed={'src/world/p0-terrain59.ts','src/world/p0-draw129.ts','tools/m04-69.mjs'}
+allowed={'src/sky.ts','src/world/p0-terrain59.ts','src/world/p0-draw129.ts','tools/m04-69.mjs'}
 assert set(x.decode() for x in re.findall(rb'^\+\+\+ b/(.*)$',delta,re.M))==allowed
 def apply(root,reverse=False,only=False):
     for test in ([True] if only else [True,False]):
@@ -81,7 +81,7 @@ graph=b'\n'.join(b for k,b in full.items()if k.endswith('.js'))
 assert (b'__p0Draw129'in graph)==(mode=='on')
 assert all(k.encode() in graph for k in ['召唤潮汐矿车','紧急停车','空车升井中','辅助试停','制动停车'])
 assert not any(k in graph for k in (b'p0.return.band.',b'Unexpected S43'))
-if mode=='reverse':assert web==full
+if mode in ('off','reverse'):assert web==full
 runner=dest/'runner'
 for k,b in full.items():
     dst=runner/'web'/k

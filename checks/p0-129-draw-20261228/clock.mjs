@@ -3,19 +3,25 @@
 import assert from 'node:assert/strict';
 export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
  const [schedule='ABBABAAB',poses='still,turn,walk',sweep='48',verbosity='normal']=opts;
- assert(/^[ABC]+$/.test(schedule));
- const warm=await page.evaluate(async()=>{
+ assert(/^[ABC]+$/.test(schedule)&&['normal','profile','isolated'].includes(verbosity));
+ const isolated=verbosity==='isolated';
+ if(isolated)assert(/^(A+|B+)$/.test(schedule)&&schedule.length>=4&&schedule.length<=64&&poses==='still,sweep,walk');
+ const warm=await page.evaluate(async isolated=>{
    const w=window.__draw129,r=w.r,control=r.__p0Draw129,c=r.domElement;
    const next=()=>new Promise(requestAnimationFrame);
    for(let i=0;i<16&&c.__p0Warm59?.().state==='active';i++)await next();
-   if(!control)return {warm:c.__p0Warm59?.().state??'none',available:false};
+   if(isolated)for(let i=0;i<4;i++)await next();
+   if(!control||isolated)return {warm:c.__p0Warm59?.().state??'none',...(control??{}),available:!!control};
    for(const path of 'ABBA'){
       control.active=path==='B';await next();
    }
    return {warm:c.__p0Warm59?.().state??'none',...control,available:true};
- });
+ },isolated);
  console.log('129 warm',JSON.stringify(warm));save('warm',warm);
- assert(warm.available||!/[BC]/.test(schedule)&&!poses.includes('sweep'));
+ if(isolated){
+   assert(schedule[0]==='A'?!warm.available:warm.available&&warm.active&&warm.fine&&warm.pair);
+ }else assert(warm.available||!/[BC]/.test(schedule)&&!poses.includes('sweep'));
+ save('protocol',{schedule,poses,verbosity,isolated,web:metadata.web,launcher:metadata.launcher});
  const cdp=await ctx.newCDPSession(page),events=[];
  cdp.on('Tracing.dataCollected',({value})=>{for(const e of value){
    if(e.name.startsWith('ws129.')||e.name==='FireAnimationFrame'&&e.ph==='X')
@@ -27,19 +33,21 @@ export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
     let sample=null;
     const raw=r.render,mark=t=>performance.mark('ws129.'+sample.index+'.'+t);
     function profile(scene,cam,name,draw){
-      const list=r.renderLists.get(scene,0),sort=list.sort,update=scene.updateMatrixWorld,original=scene.onBeforeRender;
+      const list=r.renderLists.get(scene,0),sort=list.sort,init=list.init,update=scene.updateMatrixWorld,original=scene.onBeforeRender;
       const shadow=r.shadowMap.render,log=k=>mark(name+'-'+k);
+      let updated=false;
       scene.updateMatrixWorld=function(...a){
-        log('world');update.apply(this,a);log('updated');
-        const p=this.onBeforeRender;
-        this.onBeforeRender=function(...a){
-          log('pre');try{return p.apply(this,a)}finally{log('prepared')}
-        };
+        log('world');update.apply(this,a);log('updated');updated=true;
       };
+      scene.onBeforeRender=function(...a){
+        if(!updated){log('world');log('updated')}
+        log('pre');return original.apply(this,a);
+      };
+      list.init=function(...a){log('prepared');return init.apply(this,a)};
       list.sort=function(...a){log('sort');try{return sort.apply(this,a)}finally{log('sorted')}};
       r.shadowMap.render=function(...a){log('shadow');try{return shadow.apply(this,a)}finally{log('shadowed')}};
       try{return draw()}
-      finally{scene.updateMatrixWorld=update;scene.onBeforeRender=original;list.sort=sort;r.shadowMap.render=shadow}
+      finally{scene.updateMatrixWorld=update;scene.onBeforeRender=original;list.init=init;list.sort=sort;r.shadowMap.render=shadow}
     }
     r.render=function(scene,cam,...rest){
       if(!sample)return raw.call(this,scene,cam,...rest);
@@ -59,7 +67,7 @@ export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
       }
     };
     w.begin=(index,path,phase)=>{
-      if(ctrl){ctrl.active=path!=='A';ctrl.fine=path==='B'}
+      if(ctrl&&verbosity!=='isolated'){ctrl.active=path!=='A';ctrl.fine=path==='B'}
       sample={index,path,phase,order:[]};
     };
     w.finish=()=>{
@@ -69,22 +77,24 @@ export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
       if(ctrl&&ctrl.active)s.batches=[{...ctrl.mirror},{...ctrl.main}];
       return s;
     };
-    w.arm=(index,path,phase,x)=>{
-      let fire;
-      w.moved=new Promise(resolve=>{fire=resolve});
+    w.arm=points=>{
+      let i=0;
       const trigger=e=>{
+        const [index,path,phase,x]=points[i];
         if(!e.isTrusted||e.buttons!==2||e.target.id!=='world'||e.clientX!==x)return;
         document.removeEventListener('pointermove',trigger,true);
         w.begin(index,path,phase);
         const capture=()=>{
           if(!sample.order.length){requestAnimationFrame(capture);return}
-          fire({...w.finish(),x,buttons:e.buttons,trusted:e.isTrusted});
+          const row={...w.finish(),x,buttons:e.buttons,trusted:e.isTrusted};
+          if(++i<points.length)document.addEventListener('pointermove',trigger,true);
+          window.__ws129Captured(row);
         };
         requestAnimationFrame(capture);
       };
       document.addEventListener('pointermove',trigger,true);
     };
-    w.clear=()=>{sample=null;r.render=raw;if(ctrl){ctrl.active=true;ctrl.fine=true}};
+    w.clear=()=>{sample=null;r.render=raw;if(ctrl&&verbosity!=='isolated'){ctrl.active=true;ctrl.fine=true}};
  },verbosity);
  const rows=[];
  const next=async(phase,sched=schedule)=>{
@@ -115,24 +125,30 @@ export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
    if(poses.includes('sweep')){
      const half=[...schedule],n=half.length,extent=Math.min(294,Math.floor(width*.44));
      assert(n<=extent/2&&half.every(s=>s==='A'||s==='B'));
-     const inverse={A:'B',B:'A'};
+     const inverse=isolated?{A:'A',B:'B'}:{A:'B',B:'A'};
      const at=i=>cx+Math.round(extent*(i+1)/(n+1));
-     const move=async(phase,x,path)=>{
-       await page.evaluate(p=>window.__draw129.arm(...p),[rows.length,path,phase,x]);
-       await page.mouse.move(x,cy);
-       const row=await page.evaluate(async()=>{
-         const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Error('missing input')),30000));
-         return Promise.race([window.__draw129.moved,timeout]);
-       });
-       assert(row.trusted&&row.x===x&&row.buttons===2&&row.index===rows.length);
-       rows.push(row);
-       if(rows.length%4===0)console.log('129 rotate',phase,rows.length,row.x,row.yaw,row.state.input.move);
-     };
+     const plan=[];
+     for(let i=0;i<n;i++)plan.push([rows.length+plan.length,half[i],'right',at(i)]);
+     for(let i=n-1;i>=0;i--)plan.push([rows.length+plan.length,inverse[half[i]],'left',at(i)]);
+     let received;
+     await page.exposeFunction('__ws129Captured',row=>received(row));
      await page.mouse.move(cx,cy);await page.mouse.down({button:'right'});
      try{
-       for(let i=0;i<n;i++)await move('right',at(i),half[i]);
-       await page.mouse.move(cx+extent,cy);
-       for(let i=n-1;i>=0;i--)await move('left',at(i),inverse[half[i]]);
+       await page.evaluate(data=>window.__draw129.arm(data),plan);
+       for(let i=0;i<plan.length;i++){
+         if(i===n)await page.mouse.move(cx+extent,cy);
+         const [index,path,phase,x]=plan[i];
+         const done=new Promise(res=>{received=res});
+         await page.mouse.move(x,cy);
+         let timer,row;
+         try{
+           const fail=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('missing trusted input at '+index)),240000)});
+           row=await Promise.race([done,fail]);
+         }finally{clearTimeout(timer)}
+         assert(row.trusted&&row.x===x&&row.buttons===2&&row.index===rows.length&&row.path===path);
+         rows.push(row);
+         console.log('129 rotate',phase,rows.length,row.state.f.serial,Math.round(row.yaw*1000),row.state.input.move);
+       }
        await page.mouse.move(cx,cy);
      }finally{await page.mouse.up({button:'right'})}
    }
@@ -140,12 +156,17 @@ export async function run({page,ctx,save,cx,cy,width,height,metadata,opts}){
      await page.keyboard.down('w');
      try{await next('walk')}finally{await page.keyboard.up('w')}
    }
-   const nextIntervals=await page.evaluate(async()=>{
+   const {nextIntervals,span}=await page.evaluate(async isolated=>{
      const w=window.__draw129;
      w.clear();
      await new Promise(requestAnimationFrame);
-     return Object.fromEntries(w.r.domElement.__p0Frames55().map(f=>[f.serial-1,f.raf]));
-   });
+     const frames=w.r.domElement.__p0Frames55();
+     const nextIntervals=Object.fromEntries(frames.map(f=>[f.serial-1,f.raf]));
+     const span=frames.map(f=>Object.fromEntries(
+       'serial draw tri render frame sim raf programs steps solverCalls colliders pins fallback active'.split(' ').map(k=>[k,f[k]])));
+     return {nextIntervals,span};
+   },isolated);
+   save('span',span);
    for(const row of rows){
      row.nextRaf=nextIntervals[row.state.f.serial];
      assert(row.nextRaf>0);

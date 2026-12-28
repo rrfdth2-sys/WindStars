@@ -48,7 +48,7 @@ M02 这 23,952 个实例在四帧普查中均未观察到所属对象的世界�
 
 ## 候选选择
 
-[64](https://github.com/rrfdth2-sys/WindStars/blob/9a4745ef343bd4079bf71cbd74f24725e3195b7f/checks/p0-local-20261224/64-r8/README.zh-CN.md) 的 520 件支架省了 1,022 次，软件中位耗时上升。98/99 的短井架按高度切碎后批次仍多。112 仅覆盖交通构件，少 334 次，固定长数组三组矩阵上传 276 次，提交 P95 升高。96 的延迟遮挡查询不能保证转镜和镜面安全。118 局部镜面在草原只省 100 次。[119](https://github.com/rrfdth2-sys/WindStars/blob/86132583a2b62bdb21678990e5a97753ca390843/checks/p0-local-20261224/119-empty-20261227/README.zh-CN.md) 后续本地 gate-0913 复验中无水跳过有效，转镜渲染 CPU 中位 69.164 → 70.205 ms，仍 HOLD。未找到单列 P0-120 的独立记录，未将后续复验虚标为该编号。
+[64](https://github.com/rrfdth2-sys/WindStars/blob/9a4745ef343bd4079bf71cbd74f24725e3195b7f/checks/p0-local-20261224/64-r8/README.zh-CN.md) 的 520 件支架省了 1,022 次，软件中位耗时上升。98/99 的短井架按高度切碎后批次仍多。[112](https://github.com/rrfdth2-sys/WindStars/blob/9a1a4f97dadd09b92d0ac4e3292f7965d55a8590/checks/p0-local-20261224/112-draw-20261227/README.zh-CN.md) 仅覆盖交通构件，少 334 次，固定长数组三组矩阵上传 276 次，提交 P95 升高。96 的延迟遮挡查询不能保证转镜和镜面安全。[118](https://github.com/rrfdth2-sys/WindStars/blob/5cd542eb0d82f4da8e3f6fcfd1dc279877e278e4/checks/p0-local-20261224/118-footprint-20261227/README.zh-CN.md) 局部镜面在草原只省 100 次，混合整帧 P95 从 295.9 增至 332.0 ms。[119](https://github.com/rrfdth2-sys/WindStars/blob/86132583a2b62bdb21678990e5a97753ca390843/checks/p0-local-20261224/119-empty-20261227/README.zh-CN.md) 后续本地 gate-0913 复验中无水跳过有效，转镜渲染 CPU 中位 69.164 → 70.205 ms，仍 HOLD。未找到单列 P0-120 的独立记录，未将后续复验虚标为该编号。
 
 选择跨创建者的相机可见队列合批，把普通小构件与已按空间分格的重复模型放在同一个渲染阶段处理。目标是复用实际可见顺序与持久缓冲，减少每帧遍历和上传。原有影图、倒影及场景对象必须保留。仅在独立开关内验证。
 

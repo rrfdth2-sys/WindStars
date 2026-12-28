@@ -18,6 +18,17 @@ const g=geo.clone().setAttribute('wsWorld129',new T.InterleavedBufferAttribute(n
 const proxy=new T.Mesh(g,mat);proxy.name='p0-129/Test';
 witness(a,cam,geo,m,inst);witness(a,cam,geo,m,mesh);witness(b,cam,geo,m,p);witness(b,cam,g,mat,proxy);
 console.log('independent audit',verifySource(a,b));
+a.calls=2;a.tri=0;b.calls=3;b.tri=0;
+assert.throws(()=>verifySource(a,b),/source attribution/);
+delete a.calls;delete a.tri;delete b.calls;delete b.tri;
+mat.emissiveIntensity=1.05;assert.throws(()=>verifySource(a,b),/material at/);mat.emissiveIntensity=1;
+const separate={},changed={};
+witness(separate,cam,geo,m,mesh);
+mesh.modelViewMatrix.elements[12]+=.25;
+witness(changed,cam,geo,m,mesh);
+assert.throws(()=>verifySource(separate,changed),/unbatched transform/);
+mesh.modelViewMatrix.identity();
+console.log('submission count, emissive intensity and unbatched matrix drift rejected');
 p.setMatrixAt(0,new T.Matrix4().makeTranslation(50,0,-4));
 witness(c,cam,geo,m,p);assert.throws(()=>verifySource(a,c),/unproved viewport rejection/);
 console.log('visible omission rejected');

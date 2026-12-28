@@ -6,7 +6,7 @@
 
 在受控机器按 [构建步骤](BUILD.zh-CN.md) 得到与 [on.json](on.json) 匹配的 runner。原版的普通启动器不含实验开关，不能代替。使用交流电、空闲桌面、与 P0-127 同一驱动及浏览器，保持原有空闲、用户输入、GPU 和进程组监控。有其它前台活动时停测。脚本只检查操作系统、可用内存、WebGL 设备、视口和游戏内守卫，无法代替系统级监控。
 
-在本目录用 PowerShell 指定 `$Runner` 和 `$Private` 两个现有绝对目录。后者是独立的本地诊断目录，不是个人游戏配置。每次运行需要新的子目录。命令中的 `-` 指示由脚本在新目录下创建专属空白配置。
+在本目录用 PowerShell 指定 `$Runner` 和 `$Private` 两个现有绝对目录。后者应为独立的本地诊断目录，与个人游戏配置隔离。每次运行需要新的子目录。命令中的 `-` 指示由脚本在新目录下创建专属空白配置。
 
 ```powershell
 node .\bench.mjs "$Runner" "$Private\r1" - rxclock 1912x948 ABBABAABBAABABBAABBABAABBAABABBA still,sweep,walk
@@ -15,6 +15,22 @@ python -B .\score.py --rx7700s .\on.json "$Private\summary" "$Private\r1" "$Priv
 ```
 
 每条命令完成且环境重新满足要求后再进行下一步。任一轮未完成时保留诊断，避免拼接残缺数据。不要把局部成绩当作完整地图或持续游玩的表现。
+
+## 独立进程复测
+
+另将 `$Stock` 指向原版完整交付目录，与 `$Runner` 的实验构建分开。A 要求原版 Web 与启动器指纹并拒绝任何已安装的实验控制开关，B 要求候选指纹和默认开启的优化。每次在新的浏览器配置下只运行一条路径，按 A、B、B、A 排列。每次结束核实运行环境仍然适合测量，再手动执行下一条命令。两路保持相同输入长度。
+
+```powershell
+$A = 'A' * 24
+$B = 'B' * 24
+node .\bench.mjs "$Stock" "$Private\stock1" - rxblock 1912x948 $A still,sweep,walk
+node .\bench.mjs "$Runner" "$Private\on1" - rxblock 1912x948 $B still,sweep,walk
+node .\bench.mjs "$Runner" "$Private\on2" - rxblock 1912x948 $B still,sweep,walk
+node .\bench.mjs "$Stock" "$Private\stock2" - rxblock 1912x948 $A still,sweep,walk
+python -B .\block.py --rx7700s .\on.json "$Private\blocks" "$Private\stock1" "$Private\on1" "$Private\on2" "$Private\stock2"
+```
+
+结果 `rx-block.json` 分开报告受信输入触发的采样帧和连续帧区间。各场景的 `contiguous.intervalFps` 使用该场景内首个到最后一个采样帧之间的全部实际帧间隔，包括事件间未插桩的帧。此项仍是浏览器 RAF 节拍，显示器的真实呈现时间需结合独立系统记录确认。
 
 ## 检查范围
 

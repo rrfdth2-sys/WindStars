@@ -50,8 +50,8 @@ for snap in [here/'profile.json',*sorted(here.glob('diagnostic-*.json'))]:
             values=[r[k] for r in rows]
             assert abs(statistics.median(values)-middle)<.0011 and max(values)==worst
     print(snap.name,len(p['rows']),'profile rows OK')
-def check_env(d,base=False):
-    assert d['web']==(WEB if base else proof['web']) and d['launcher']==(BOOT if base else proof['launcher'])
+def check_env(d,base=False,target=proof):
+    assert d['web']==(WEB if base else target['web']) and d['launcher']==(BOOT if base else target['launcher'])
     assert d['size']==size and d['settings']==config
     assert d['offline'] and d['verifiedGuards'] and not d['error'] and d['depth']==24 and d['sample']==4 and d['dpr']==1
     assert 'SwiftShader' in d['gpu']
@@ -67,7 +67,13 @@ def parse(x):
     except ValueError:return x
 if (here/'score.json').exists():
     stats=j(here/'score.json')
-    assert stats['base']==BASE and stats['softwareOnly'] and stats['patch']==delta and stats['samplesSha']==h(here/'samples.csv')
+    assert stats['base']==BASE and stats['softwareOnly'] and stats['samplesSha']==h(here/'samples.csv')
+    target=proof
+    if stats['patch']!=delta:
+        # The build milestone retains the pinned first diagnostic, pending the revised profile.
+        assert h(here/'score.json')=='2520cd869a78e24d70a25533be96703f740f56a3d12494211b09482ef106569f'
+        target=j(here/'alias-first.json')[0]['environment']
+        print('historical first profile only, no new time claim')
     data=[{k:parse(x) for k,x in row.items()}for row in csv.DictReader((here/'samples.csv').open())]
     for a in data:
         assert a['arm'] in ('A','B') and a['draw']==1+a['mirrorDraw']+a['mainDraw']
@@ -80,7 +86,7 @@ if (here/'score.json').exists():
         else:assert a['batches']==a['cut']==a['dirty']==a['packed']==0
     assert set(a['session']for a in data)==set(range(1,1+len(stats['sessions'])))
     for i,run in enumerate(stats['sessions'],1):
-        check_env(run['env']);rows=[a for a in data if a['session']==i]
+        check_env(run['env'],target=target);rows=[a for a in data if a['session']==i]
         assert [r['seq']for r in rows]==list(range(len(rows)))
         assert set(a['phase']for a in rows)==set(run['phases'])
         for k,res in run['phases'].items():
@@ -92,6 +98,22 @@ if (here/'score.json').exists():
         assert res==ab([a for a in data if a['phase']==name])
         print(name,res['A']['n'],'pairs',res['A']['renderCpu'],'->',res['B']['renderCpu'])
     print(len(data),'timed frames OK')
+if (here/'elapsed.json').exists():
+    from elapsed import summary,sampled
+    doc=j(here/'elapsed.json')
+    assert doc['softwareOnly'] and doc['web']==proof['web'] and doc['fixedSeconds']=='1/60' and doc['dtLimitSeconds']==.1
+    assert doc['profile']==h(here/'profile.json') and doc['window']==h(here/'window.csv')
+    serials=[{k:parse(v)for k,v in row.items()}for row in csv.DictReader((here/'window.csv').open())]
+    observed=j(here/'profile.json')['rows']
+    assert summary(observed,serials)==doc['continuousMixed']
+    assert sampled(observed)==doc['sampled']
+    for k in ['first','shared']:
+        assert sampled(j(here/('diagnostic-'+k+'.json'))['rows'])==doc['historical'][k]
+    assert len(observed)==len(data)
+    for a,b in zip(observed,data):
+        assert a['arm']==b['arm'] and a['steps']==b['steps'] and a['draw']==b['draw'] and a['tri']==b['tri']
+        assert a['render']==b['renderCpu'] and a['callbackCpu']==b['callbackCpu'] and abs(a['raf']-b['raf'])<.001
+    print(len(serials),'consecutive frames, simulated and elapsed time OK')
 if (here/'alias-first.json').exists():
     snap=here/'alias-first.json'
     assert h(snap)=='6b9cd7f0f18bf74f18baad2dd7ea69d1bdb267e3a4ea523e3fb6913d885830a6'
@@ -125,6 +147,15 @@ if (here/'pixels.json').exists():
                         assert test['rejected']==lane.get('stats',{}).get('cut',0)
                         assert test['components']==41*test['ordinary']+16*test['instances']
                         assert test['vertices']>=test['rejected'] and 'auditError' not in lane
+                        if row['mainOrder'][0]==1:
+                            groups=test['groups']
+                            assert set(groups)<={'CC0','lantern','M02','otherInstance','sprite','S43Box','liftBox','yardBox','otherBox','other'}
+                            assert all(len(v)==4 and all(x>=0 for x in v)for v in groups.values())
+                            original=sides[0][k]
+                            assert [sum(v)for v in zip(*groups.values())]==[original['calls'],lane['calls'],original['tri'],lane['tri']]
+                            if test['mixed']==0:
+                                assert all(v[2]==v[3] for name,v in groups.items()if name!='CC0')
+                                assert all(v[0]>=v[1] and v[2]>=v[3] for v in groups.values())
                 for k,v in zip(lanes,[768*480,math.prod(size),1536**2,math.prod(size)]):
                     a=s[k];assert a['pixels']==v and a['calls']==sum(a['gl'])
                 for v in ('tri','calls'):assert s[v]==sum(s[k][v]for k in lanes)

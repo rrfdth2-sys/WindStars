@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path';
 import {freemem} from 'node:os';
 process.umask(0o077);
 const [root,dir,tmp,task='census',size='1912x948',...opts]=process.argv.slice(2);
-const rx=task==='rxclock',mode=rx?'clock':task,pkg=resolve(root);
+const separate=task==='rxblock',rx=task==='rxclock'||separate,mode=rx?'clock':task,pkg=resolve(root);
 const profile=rx?join(dir,'isolated'):tmp;
 assert(['clock','census','pixels'].includes(mode));
 let watcher,stopped=false;
@@ -17,8 +17,14 @@ let minimum=free();
 if(rx){
  assert.equal(process.platform,'win32','RX 7700S checks run on Windows only');
  assert(tmp==='-'&&size==='1912x948'&&minimum>=6144);
- assert(/^(AB|BA)+$/.test(opts[0])&&opts[0].includes('B')&&opts[0].length<=64);
- assert(opts[1]&&opts[1].split(',').every(k=>['still','sweep','walk'].includes(k))&&opts.length===2);
+ assert(opts.length===2&&opts[0].length<=64);
+ if(separate){
+   assert(/^(A+|B+)$/.test(opts[0])&&opts[0].length>=4&&opts[1]==='still,sweep,walk');
+   opts.push('48','isolated');
+ }else{
+   assert(/^(AB|BA)+$/.test(opts[0])&&opts[0].includes('B'));
+   assert(opts[1].split(',').every(k=>['still','sweep','walk'].includes(k)));
+ }
 }
 const [width,height]=size.split('x').map(Number),viewport={width,height},cx=Math.round(width*.47),cy=Math.round(height*.52);
 const save=(k,v)=>write(join(dir,k+'.json'),JSON.stringify(v)+'\n',{flag:'wx'});
@@ -26,7 +32,8 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const boot=join(pkg,'play.mjs'),stock='84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb';
 const source=read(boot,'utf8');
 if(rx){
- const check=JSON.parse(read(new URL('on.json',import.meta.url),'utf8'));
+ const report=separate&&opts[0][0]==='A'?'off.json':'on.json';
+ const check=JSON.parse(read(new URL(report,import.meta.url),'utf8'));
  assert.equal(hash(source),check.launcher);
  assert.equal(hash(read(new URL('candidate.patch',import.meta.url))),check.patch);
  mkdirSync(dir,{recursive:false});

@@ -8,25 +8,42 @@ async function pair({label,paths}){
  // Keep private references in this call only. Compare actual GL submissions
  // expanded in original order, without relying on the candidate's registry.
  const queues=new WeakMap(),cameras=new WeakMap();
- function witness(L,cam,geo,mat,o){
+ // Coarse source labels only. Never export the live roots or object names.
+ function family(o,g){
+   if(o.isInstancedMesh){
+     if(o.name.startsWith('cc0/'))return 'CC0';
+     if(o.name.startsWith('mine-lanterns/')||o.parent?.name.startsWith('mine-lanterns/'))return 'lantern';
+     if(o.name.startsWith('m02.'))return 'M02';
+     return 'otherInstance';
+   }
+   if(o.isSprite)return 'sprite';
+   if(g.type!=='BoxGeometry')return 'other';
+   let top=o;
+   while(top.parent?.parent)top=top.parent;
+   if(top.name==='m02.return.foothill.s43.turnout')return 'S43Box';
+   if(top.name==='m02.ridge-tide'||top.name==='m02.lift-field.manual')return 'liftBox';
+   if(top.name==='m02.ridge-tide.exchange.physical-lab')return 'yardBox';
+   return 'otherBox';
+ }
+ function witness(L,cam,geo,mat,o,calls=1,tri=0){
    let q=queues.get(L);
    if(!q){
      q=[];queues.set(L,q);
      cameras.set(L,cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse));
    }
-   const proxy=o.name.startsWith('p0-129/');
+   const proxy=o.name.startsWith('p0-129/'),submit={calls,tri,family:proxy?'proxy':family(o,geo)};
    if(o.isInstancedMesh&&(proxy||/^(cc0\/|mine-lanterns\/|m02\.)/.test(o.name)||o.parent?.name.startsWith('mine-lanterns/'))){
      const transform=o.instanceMatrix.array.slice(0,16*o.count),colors=o.instanceColor?.array.slice(0,3*o.count);
-     for(let i=0;i<o.count;i++)q.push({o,geo,mat,kind:1,transform,colors,i});
+     for(let i=0;i<o.count;i++)q.push({o,geo,mat,kind:1,transform,colors,i,submit});
    }else if(proxy){
      const row=geo.attributes.wsWorld129,b=row.data;
      for(let i=0;i<geo.instanceCount;i++){
        const x=row.offset+b.stride*i;
-       q.push({o,geo,mat,kind:2,transform:b.array.slice(x,x+41)});
+       q.push({o,geo,mat,kind:2,transform:b.array.slice(x,x+41),i,submit});
      }
    }else{
      const transform=o.isMesh&&!o.isInstancedMesh?new Float32Array([...o.matrixWorld.elements,...o.modelViewMatrix.elements,...o.normalMatrix.elements]):null;
-     q.push({o,geo,mat,kind:0,transform});
+     q.push({o,geo,mat,kind:0,transform,submit});
    }
  }
  function exact(a,ia,b,ib,n){
@@ -66,7 +83,11 @@ async function pair({label,paths}){
    const xs=queues.get(base),ys=queues.get(L),vp=cameras.get(base);
    check(vp.equals(cameras.get(L)),'different camera');
    let i=0,j=0,stable=0,ordinary=0,instances=0,rejected=0,vertices=0,components=0,colors=0,identicalCopies=0;
+   const groups={},owners=new Map();
+   let mixed=0;
    for(const a of xs){
+     const name=a.submit.family,tot=groups[name]??=[0,0,0,0];
+     if(!a.i){tot[0]+=a.submit.calls;tot[2]+=a.submit.tri}
      const b=ys[j];
      if(a.kind===1){
        const direct=b?.geo===a.geo;
@@ -101,10 +122,15 @@ async function pair({label,paths}){
        if(a.transform)check(exact(a.transform,0,b.transform,0,41),'unbatched transform at '+i);
        stable++;
      }
+     if(!b.i){tot[1]+=b.submit.calls;tot[3]+=b.submit.tri;owners.set(b.submit,name)}
+     else if(owners.get(b.submit)!==name)mixed++;
      i++;j++;
    }
+   // Reject accounting inconsistencies against the independent GL hooks.
+   const totals=[0,1,2,3].map(k=>Object.values(groups).reduce((n,v)=>n+v[k],0));
+   if(base.calls!=null)check([base.calls,L.calls,base.tri,L.tri].every((n,k)=>n===totals[k]),'source attribution');
    check(j===ys.length&&rejected===(L.stats?.cut??0),'stream length');
-   return {stable,ordinary,instances,rejected,vertices,components,colors,identicalCopies};
+   return {stable,ordinary,instances,rejected,vertices,components,colors,identicalCopies,groups,mixed};
  }
  const px=t=>{
    const width=t?.width??g.drawingBufferWidth,height=t?.height??g.drawingBufferHeight;
@@ -225,15 +251,18 @@ async function pair({label,paths}){
      return fns[j].apply(this,a);
    });
    r.renderBufferDirect=function(cam,scene,geo,mat,o,group){
+     const calls=lane?.calls,tri=lane?.tri;
      if(lane){
-       if(lane===side.mirror||lane===side.main)witness(lane,cam,geo,mat,o);
        if(o===lake){
          check(lane===side.main&&u.reflection.value===targets[index].texture&&u.enabled.value===1,'reflection source');
          lane.water++;
        }
        if(o.name.startsWith('p0-129/'))lane.proxy++;
      }
-     return draw.call(this,cam,scene,geo,mat,o,group);
+     const value=draw.call(this,cam,scene,geo,mat,o,group);
+     if(lane&&lane.calls>calls&&(lane===side.mirror||lane===side.main))
+       witness(lane,cam,geo,mat,o,lane.calls-calls,lane.tri-tri);
+     return value;
    };
    r.shadowMap.render=function(...args){
      const saved=lane;
