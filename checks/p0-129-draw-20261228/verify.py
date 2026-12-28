@@ -126,9 +126,18 @@ if (here/'alias-first.json').exists():
 if (here/'pixels.json').exists():
     for session in j(here/'pixels.json'):
         check_env(session['environment'])
+        assert [x['label'] for x in session['rows']]==['spawn','yaw','east','walk']
+        assert all(session['environment']['trusted'].values())
+        assert [sum(r['sides'][i]['calls'] for r in session['rows'])for i in [0,1]]==[20100,9349]
+        assert [sum(r['sides'][i]['tri'] for r in session['rows'])for i in [0,1]]==[23714994,22172992]
+        assert sum(r['compare']['mirror']['A0B1']['count']for r in session['rows'])==7
+        assert sum(r['drift']['mirror']['pixels']for r in session['rows'])==5
         for row in session['rows']:
             sides=row['sides'];paths=''.join(s['path']for s in sides)
-            assert paths[0]==paths[-1]=='A' and 'B'in paths
+            assert paths=='ABCA' and row['mirrorOrder']==[0,2,3,1] and row['mainOrder']==[1,0,2,3]
+            assert row['graph']['nodes']==14759 and row['graph']['sky']==row['graph']['visibility']==1
+            assert row['compare']['mirror']['A0B1']['max']<=1 and row['compare']['mirror']['A0B1']['alpha']==0
+            assert all(sides[1][k]['audit']['mixed']==0 for k in ['main','mirror'])
             assert row['graph']['other']==0 and row['graph']['sky']==row['graph']['changed']
             if row['mainOrder'][0]==1:
                 assert row['mirrorOrder'][-1]==1 and sides[1]['main']['stats']['paired']==1
@@ -172,7 +181,7 @@ if (here/'pixels.json').exists():
                     assert (a[name]['hash']==b[name]['hash'])==(d['count']==0)
                     assert 0<=d['over1']<=d['count']<=d['components']<=d['sum']
                     assert d['alpha']<=d['components'] and d['max']<=d['sum']
-                    if name=='shadow':assert d['count']==0
+                    if name in ('shadow','main','grade'):assert d['count']==0
             print(row['label'],[s['calls']for s in sides],{k:[d['count']for d in row['compare'][k].values()]for k in lanes})
     print('pixel summaries OK')
 if (here/'block.json').exists():
