@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 09:36 P0-127 R8-63 真RX7700S高画质地表基线已测、整体HOLD
+
+- [6ce476c 实测报告](https://github.com/rrfdth2-sys/WindStars/blob/6ce476cb0b40461c05024777d8dda78b591aaf29/checks/r8-63-rx7700s-surface-20261228/README.zh-CN.md) blob b6d84aabcb2e3b4444279e7e9c13f6afe15a826a 回读。原已交付63 ZIP SHA校验匹配，101 Web/17运行组件校验通过，真实 Windows RX7700S / Edge159 ANGLE D3D11，独立档。1912×948 固定高画质两轮158帧，地表静止7.55、转镜6.66、步行6.92 FPS；帧间隔P50/P95分别133.4/166.9、133.5/350.4、133.5/183.6ms。GPU 3D中位14.9/12.5/13.0%，固定高整体7.06FPS；另有默认自适应25帧，单列。156/158帧6固定步，累计946步359356查询，模拟占已计时工作50.19%；步行61额外索引刷新343.2ms；最慢转镜450.9ms中绘制336.2ms，程序数增加但尚不能单独归因编译。每帧约4844绘制、6.695M三角面，GPU无持续饱和证据。不降画质，继续源头简化和合批。
+- 第二次返程偏起点2.535m超容差；独立复测前RAM 5.884GiB低于6GiB门槛，未再启动，最低4.773GiB。地下及载人0帧NOT RUN；无优化后硬件帧率或Android测试，未关闭用户应用、改包、原存档、冻结范围或NO-GO挡架。P0-128继续独立优化。实查共享98%，不为耗额度空转。
+
 ## 2026-12-27 · 20:17 R8-126/M02-69 独立完整大世界Web试玩包已交本人，今日收口
 
 - [438e8392 验收报告](https://github.com/rrfdth2-sys/WindStars/blob/438e8392bd40431a1acde658f15ca2fd2d69e98d/checks/m02-69-private-web-20261227/README.zh-CN.md)，blob a5d155aa1082707eccfc0208c3ea6d9f77b240ec 回读、9项独立脱敏材料。准确63原101Web/17运行依赖/清单逐字节同，仅play.mjs四行版本和资料目录修改，新默认WindStars/R8-63-Unified-Rail-Private/Profile，原103 WindStars/R8-101-Stop55-Isolated/Profile不迁移、不合并。独立解压实际空档高档草原、短走2.486457m、设置保存正常关闭和冷重开通过，保存坐标误差0m、重开实脚位差0.023mm，模拟103的50文件9标记前后同、8条CRC32C通过。首访0键、重开2自己的键，原用户档未读写。127成员CRC、独立解压、15异常成员拒绝及双构造包字节同，包内中文PLAY、两张实际XYZ路线图与校验，Node22/24+桌面浏览器，Windows双击Play-High.cmd或node play.mjs --high，--verify验101。
