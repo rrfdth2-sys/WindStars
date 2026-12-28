@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 14:58 P0-137 草地10m窗口换格直接归因、缓存热态减量HOLD
+
+- [e1592128](https://github.com/rrfdth2-sys/WindStars/commit/e1592128d9bd891ff47b8ad5bf6f0bf437b20e93)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e1592128d9bd891ff47b8ad5bf6f0bf437b20e93/checks/p0-137-meadow-20261228/README.zh-CN.md) blob a73bf1b4ac99d5ade280cea2b8675e8bee088d1a。三轮转镜换格实测同步草格生成占计时空档84–91%；候选保留49活动格、最多14近邻缓存/每次提前1格，后5次跨线35/35命中（A0/35），取格CPU合计360.923→0.278ms、首传2,473,296→0B，转镜8输入回调CPU P95 496.087→358.900ms，热态5输入415.341→334.918ms；热态最长后续间隔11.6996→12.1495s、真实推进率0.015328→0.013897（−9.34%），步行CPU P95 405.492→412.402ms，长尾未解。三同帧主/阴影/调色零差，步行镜面1像素1级。保留默认OFF/HOLD，不宣称FPS。
+- 主视图阶段等待仍未定位；可疑GPU/驱动/阴影路径缺精确成本数据，下一轮以实际队列归因而非反复缓存；云SwiftShader 478×237仅诊断，4浏览器正常退出，28文件回读，关/撤回复现101文件，真GPU/Android/长程NOT RUN；冻结保持。
+
 ## 2026-12-28 · 14:45 M02-73 低站倒挡实测、重复召车换向隔离候选
 
 - [e720f8b](https://github.com/rrfdth2-sys/WindStars/commit/e720f8bda5a01df73d4ad34902be90d93ac64b8e)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e720f8bda5a01df73d4ad34902be90d93ac64b8e/checks/m02-73-k-recall-20261228/README.zh-CN.md) blob f96a0a10134a14101b2a0dd467c2d8e8ddde14d8。六短测1658原生实求解/恢复、0旁路。低站倒挡停车1.8000000000000007m、下车后方向−1，二次登乘正常键盘可合法换+1；真实低站高站按钮隐藏，独立高站候车/召车/急停和进出1.36m候车区撤权验证。低站接祭场西廊实走10.594m，旧档不存车方向，重读不可算同局闭环。
