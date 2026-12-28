@@ -1,0 +1,130 @@
+--- a/src/preview/m04-tour/guide.ts
++++ b/src/preview/m04-tour/guide.ts
+@@ -1,12 +1,14 @@
+ // Optional player directions only. No setters for physics, rail, inventory, saves or camera.
+ import {Vector3,type Camera} from "three"
++import {wayMarks,wayNodes} from "../../cartography/wayfinding"
+ import {walks,watch,bridge,swallow,mineStops,type Walk,type XZ,type Viewpoint} from "./paths"
+ 
+ type P=Readonly<{x:number;y:number;z:number}>
+ type Layer=(p:P)=>string
+-type Leg=Walk|"up"|"down"
++type Leg=Walk|"up"|"down"|"home"
+ type D=Readonly<{ridge:()=>string;star:()=>boolean}>
+ const tide="m02.tide-ledge.b",ridge="m02.silver-ridge.b",train="m02.ridge-tide"
+ const lane:Record<Leg,string>={
++  home:"松岭南站 · 东坡绕行",
+   meadow:"风梳双岩 · 霞荫花湾",mines:"折光大矿厅 · 巡矿环线",pass:"归燕隘 · 寻羽",
+   up:"载车井 · 去晒染坡",dye:"岩台晒染坡",down:"载车井 · 回潮汐廊",return:"矿道 · 返回风语草原"
+@@ -19,5 +21,62 @@
+ const ground=walks.mines[0],dock=walks.mines[walks.mines.length-1]
+ const positive=(k:string|undefined)=>k!==undefined&&Number.isFinite(+k)
+-const road=(k:Leg):k is Walk=>k!=="up"&&k!=="down"
++const road=(k:Leg):k is Walk=>k!=="up"&&k!=="down"&&k!=="home"
++
++// E ends at the lift. These are surveyed foot positions on the existing east slope,
++// the north side of the yard and the original apron. No change to the mine graph.
++const exit=wayNodes["ore-upper"]
++const home:readonly [XZ,number,string][]=[
++  [[exit.x,exit.z],exit.y,"银松林站"],
++  [[-85.98,-92.87],9.65,"出梯沿坡向北"],
++  [[-79.33,-97.93],8.87,"双岩前向东折"],
++  [[-69.59,-103.94],7.88,"从大石东侧绕行"],
++  [[-67.06,-115.88],11.76,"沿林间空地上坡"],
++  [[-66.44,-128.25],18.74,"走林间石块西侧"],
++  [[-56,-137.86],20.24,"绕过树背向东北折"],
++  [[-55.99,-145.88],22.22,"大岩留在西边"],
++  [[-56.47,-161.93],24.54,"沿东坡向北"],
++  [[-56.48,-177.92],24.03,"从孤树西侧经过"],
++  [[-56.21,-193.93],26.74,"沿车场外坡前行"],
++  [[-50.97,-206.88],28.55,"松树后向东北折"],
++  [[-51,-230.4],23.20,"绕到车场北端外"],
++  [[-60.90,-231.04],26.11,"在轨端外向西转"],
++  [[-63.90,-229.96],26.43,"朝北坡双石走"],
++  [[-69.01,-220.15],30.17,"沿双石东侧上坡"],
++  [[-82.69,-206.11],33.61,"向西南上坡脊"],
++  [[-83.28,-201.54],33.99,"过脊线放慢脚步"],
++  [[-84.50,-184.97],29.45,"缓行下坡到站坪东"],
++  [[-84.53,-182.85],29.61,"外沿小转弯，勿穿轨"],
++  [[-86.60,-184.83],29.52,"沿站坪入口缓行"],
++  [[-89.49,-188.15],29.31,"沿站坪中线缓行"],
++  [[-94.56,-194.12],29.06,"在站台中部站稳"]
++]
++const apron=home.length-4
++function projectHome(p:P,n:number){
++  const [a,ay]=home[n-1],[b,by]=home[n]
++  const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz
++  const t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.z-a[1])*dz)/l2))
++  const d2=(p.x-a[0]-t*dx)**2+(p.z-a[1]-t*dz)**2
++  // Do not lead someone from the far side of a rail, another floor or the shaft.
++  if(d2>(n>=apron ? .50**2 : 1.65**2)||Math.abs(p.y-ay-t*(by-ay))>(n>=apron ? .25 : 1.65))return
++  return {t,d2,dx,dz,l2}
++}
++function homeJoin(p:P,live:string){
++  if(live!=="L0"&&live!=="L+1"||gap(p,home[home.length-1][0])<.55)return
++  let best=Infinity,found:number|undefined
++  for(let n=1;n<home.length;n++){
++    const q=projectHome(p,n)
++    if(q&&q.d2<=best){best=q.d2;found=n}
++  }
++  return found
++}
++function homeHint(p:P,n:number,yaw:number){
++  const q=projectHome(p,n)
++  if(!q)return "偏离步道 · 回原路，勿穿轨"
++  const [a]=home[n-1],[b,,note]=home[n]
++  // Follow the local centre of each leg so an eight-way arrow corrects drift early.
++  const t=Math.min(1,q.t+(n>=apron ? .85 : 2.4)/Math.sqrt(q.l2))
++  const turn=Math.atan2(a[0]+q.dx*t-p.x,p.z-a[1]-q.dz*t)-yaw
++  return arrow(turn)+" "+note+" · "+Math.ceil(gap(p,b))+" m"
++}
+ 
+ // Standard buttons stay authoritative. Only consult the published display when showing a rail hint.
+@@ -127,4 +186,14 @@
+       return
+     }
++    if(leg==="home"){
++      if(busy){begin();return}
++      if(!onFoot||gap(p,home[i][0])>(i>=apron-1 ? .32 : .74)||!projectHome(p,i))return
++      if(i+1<home.length)i++
++      else if(layer(p)==="L0"&&Math.abs(p.y-home[i][1])<.1){
++        begin()
++        toast("已到松岭南站 · 请留在站台内")
++      }
++      return
++    }
+     if(busy){
+       pause();standing=false
+@@ -172,4 +241,5 @@
+   function hint(p:P,yaw:number){
+     if(!leg)return ""
++    if(leg==="home")return homeHint(p,i,yaw)
+     if(!road(leg))return railTip(view,leg==="up")
+     const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
+@@ -191,4 +261,5 @@
+   function join(k:Leg,p:P):number|undefined{
+     const live=layer(p)
++    if(k==="home")return homeJoin(p,live)
+     if(k==="up"||k==="down"){
+       if(view.m02DualActive!==train||view.m02CanBoard!=="true")return
+@@ -241,4 +312,5 @@
+     }
+     const entries:[Leg,string,string][]=[
++      ["home",wayMarks.side.glyph,"银松林站起约 247 米 · 沿东坡绕过车场北端，切勿穿轨"],
+       ["meadow","01","沿西侧林缘绕回草原"],
+       ["pass","02","桥西侧通行，寻齐四处羽印"],
+@@ -253,4 +325,5 @@
+       const from=join(k,p)
+       if(from===undefined||k===leg)continue
++      if(k==="home")panel.open=true
+       choice(badge,lane[k],help,()=>{begin(k,from);toast("步行指引 · "+lane[k])})
+       count++
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -158,5 +158,5 @@
+     "src/preview/m04-d/swallow-pass.generated.json": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
+     "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
+-    "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
++    "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+     "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
