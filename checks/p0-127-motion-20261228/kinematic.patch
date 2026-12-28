@@ -1,0 +1,169 @@
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,4 +1,4 @@
+-import {rail127} from "../world/p0-motion83";
++import {rail127,tideBodies127} from "../world/p0-motion83";
+ import {waters} from "./water/map";
+ import {dryStep,prep,flight,total,inPatch,parkingCue,type Step55,type GroundWorld} from "./m02-dry-step";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+@@ -238,7 +238,22 @@
+     const tail=new T.Mesh(new T.SphereGeometry(.047,8,6),new T.MeshBasicMaterial({color:0xa13d39}));
+     tail.position.set(-1.194,.79,z);model.add(tail);
+   }
+-  const obstacle=phys.box(0,-999,0,2.4,.72,1.30);
++  // One proved ordinary berth. Never infer a target from a map pin, a
++  // hidden control or the closest centreline. Recheck the actual top face.
++  const highCall=shaft&&o.tideClear&&o.dryGroundWorld&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
++    import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND==="1"&&import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1"&&
++    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&lift?.line.id==="m02.ridge-tide.loaded"&&west.id==="m02.tide-ledge.b"?
++    platforms.find(p=>p.id==="m02.silver-ridge.a"):undefined;
++  // One physical shell. Only the surveyed Tide host can submit its next
++  // pose to the same fixed step as the kinematic passenger and deck.
++  const tideBody=rail127&&import.meta.env.VITE_WS_PRIVATE_P0_TIDE_127K==="1"&&highCall?(()=>{
++    // Keep the source sentinel until the first physical presentation. This
++    // also preserves initial call-button availability on a new save.
++    const b=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(0,-999,0));
++    tideBodies127.add(b);return b;
++  })():null;
++  const obstacle=tideBody?world.createCollider(R.ColliderDesc.cuboid(1.20,.36,.65),tideBody):
++    phys.box(0,-999,0,2.4,.72,1.30);
+   if(o.pointDrive&&((!import.meta.env.VITE_WS_M02_UNIFIED&&import.meta.env.VITE_WS_M02_JADE_MIRROR!=="1")||sample||through||lift||o.turnout||o.shaft||o.intertieCapture))
+     throw Error("Intertie: mutually exclusive service ownership required");
+   o.intertieCapture?.(i,physical,[...parts.values()].flat(),obstacle);
+@@ -826,12 +841,6 @@
+     }
+     return true;
+   }
+-  // One proved ordinary berth. Never infer a target from a map pin, a
+-  // hidden control or the closest centreline. Recheck the actual top face.
+-  const highCall=shaft&&o.tideClear&&o.dryGroundWorld&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
+-    import.meta.env.VITE_WS_M02_PRIVATE_DRY_GROUND==="1"&&import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1"&&
+-    !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&lift?.line.id==="m02.ridge-tide.loaded"&&west.id==="m02.tide-ledge.b"?
+-    platforms.find(p=>p.id==="m02.silver-ridge.a"):undefined;
+   const north=ground&&o.northStock&&fixedSeams.length===2?
+     platforms.find(p=>p.id==="m02.mirror-lake.north-bank"):undefined;
+   const callSite=highCall??north;
+@@ -852,7 +861,8 @@
+   }
+   function localStockReady(){
+     const v=vehicle.view();
+-    if(!obstacle.isValid()||!obstacle.isEnabled()||obstacle.isSensor())return false;
++    if(!obstacle.isValid()||!obstacle.isEnabled()||obstacle.isSensor()||
++       tideBody&&(!tideBody.isValid()||!tideBody.isEnabled()||!tideBody.isKinematic()||obstacle.parent()!==tideBody))return false;
+     const f=railFrame(vehicle.at(1)),rotation=obstacle.rotation();
+     return f.p.clone().addScaledVector(f.u,.63).distanceTo(new V().copy(obstacle.translation()))<=.004&&
+       Math.abs(f.q.dot(new Q(rotation.x,rotation.y,rotation.z,rotation.w)))>.99999&&
+@@ -1190,6 +1200,7 @@
+         note=arrival.title+" · 已到站";intent.clear();driver.park();
+         if(trip==="run"&&list[0]===arrival.id){list.shift();dwell=1.1;if(!list.length){trip="off";note=arrival.title+" · 巡航完成";}}
+       }else if(trip==="run"&&v.blockedBy&&v.v===0)halt(true);
++      if(tideBody)syncShell(railFrame(vehicle.at(1)),v.s);
+       game.p.copy(seat());
+     }else if(crossing&&ground){
+       const q=crossing,m=ground.advance(q);
+@@ -1240,7 +1251,25 @@
+   function syncShell(p:PartCal,renderedS:number){
+     if(renderedS!==lastObstacleS||p.p.y!==lastObstacleY){
+       const c=p.p.clone().addScaledVector(p.u,.63);
+-      obstacle.setTranslation(c);obstacle.setRotation(p.q);world.updateSceneQueries();
++      if(tideBody){
++        if(!tideBody.isValid()||!tideBody.isEnabled()||!tideBody.isKinematic()||obstacle.parent()!==tideBody)
++          throw Error("Lost Tide shell owner");
++        const close=phys.capsule.isEnabled()&&c.distanceToSquared(game.p)<=64;
++        const delta=c.distanceTo(new V().copy(obstacle.translation()));
++        if(!close&&delta<=.08){
++          // The chassis sweep and the pre-motion shaft barrier have already
++          // run. Use the real solver's tracked current and next transforms.
++          tideBody.setNextKinematicTranslation(c);tideBody.setNextKinematicRotation(p.q);
++        }else{
++          // Walking near the cart needs the new pose before the controller.
++          // Also use the immediate path for an out-of-envelope displacement.
++          tideBody.setTranslation(c,true);tideBody.setRotation(p.q,true);
++          tideBody.setNextKinematicTranslation(c);tideBody.setNextKinematicRotation(p.q);
++          world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries();
++        }
++      }else{
++        obstacle.setTranslation(c);obstacle.setRotation(p.q);world.updateSceneQueries();
++      }
+       lastObstacleS=renderedS;lastObstacleY=p.p.y;
+     }
+   }
+@@ -1252,10 +1281,10 @@
+       bogie.position.copy(f.p).sub(p.p).applyQuaternion(inverted);bogie.quaternion.copy(inverted).multiply(f.q);
+       for(const w of spins)w.quaternion.setFromAxisAngle(wheelAxle,-(v.travelM-(1-alpha)*(v.s-v.prev))/railCartPreset.wheelRadiusM).multiply(wheelUpright);
+     }
+-    // Use the same world, never an extra stepping body for the cart. The
+-    // avatar sees its real stationary shell as an obstacle once off-board.
++    // The Tide kinematic body belongs to fixed time. Interpolation is visual
++    // only. All other carts retain their original fixed collider behavior.
+     const renderedS=v.prev+(v.s-v.prev)*alpha;
+-    if(!recall)syncShell(p,renderedS);
++    if(!recall&&(!tideBody||!Number.isFinite(lastObstacleS)))syncShell(p,renderedS);
+     if(!busy())return;
+     if(crossing){
+       // Stand and turn before translating. Retain the stock seat constraint only
+--- a/src/world/p0-motion83.ts
++++ b/src/world/p0-motion83.ts
+@@ -9,6 +9,9 @@
+ export const rail127=motion83&&import.meta.env.VITE_WS_PRIVATE_P0_RAIL_127==="1"&&
+   import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1"&&import.meta.env.VITE_WS_PRIVATE_TURNOUT_INSTANCES==="1"&&
+   import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++// A moving train must not share a 12 m startup bucket with a stationary
++// actuator. Its whole current/next sweep is observed independently.
++export const tideBodies127=new WeakSet<R.RigidBody>();
+ type Test=(c:R.Collider)=>boolean;
+ type Host={open:(b:readonly R.RigidBody[])=>boolean;close:()=>void;live:()=>boolean};
+ const owners=new WeakMap<R.World,Host>();
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -1,3 +1,4 @@
++import {tideBodies127} from "./p0-motion83";
+ // Optional unified-host inputs for P0-52. No authority, camera or collider writes.
+ // The sealed-cell owner is the only caller allowed to change membership.
+ import R from "@dimforge/rapier3d-compat";
+@@ -103,7 +104,7 @@
+     if(b.isFixed())return;
+     const band=radii.get(b.handle);if(!band){ok=false;return}
+     const p=vector(b.translation()),self=b===player,dyn=b.isDynamic();
+-    const id=self?"player":dyn?"body/"+b.handle:"kin/"+p.map(v=>Math.floor(v/12)).join(",");
++    const id=self?"player":dyn||tideBodies127.has(b)?"body/"+b.handle:"kin/"+p.map(v=>Math.floor(v/12)).join(",");
+     if(!self){if(dyn)dynamics++;else kinematic++}
+     const zone=zones.get(id)??{id,role:self?"player":"dynamic",min:[0,0,0],max:[0,0,0],seen:0,members:0};
+     zone.members++;zones.set(id,zone);rosterBodies.set(b.handle,{body:b,band,zone,visit:0,type:b.bodyType()});
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -15,6 +15,7 @@
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
++  if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -92,7 +93,7 @@
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+-    "src/world/p0-motion83.ts": "8496f51be0f4b23b51fb0d1d48b263c3731d9202c41c8130e4ae3a85c109b0b6",
++    "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+@@ -126,7 +127,7 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "1b68aa4be3ec1dce08a98008194bdcb9febb60a72a980b787be575d19301d4a8",
++    "src/cartography/m02-world-ride.ts": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+     "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
+@@ -159,7 +160,7 @@
+     "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+     "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+-    "src/world/p0-owner53.ts": "c41c6d110decf130dcf3ebb4bb48e20ca2d292492e0d15e81adb6fb11141ab12",
++    "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+     "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
+     "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",

@@ -1,0 +1,164 @@
+{
+  "order": [
+    {
+      "file": "motion.patch",
+      "patch": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873",
+      "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2"
+    },
+    {
+      "file": "kinematic.patch",
+      "patch": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de",
+      "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9"
+    },
+    {
+      "file": "forge.patch",
+      "patch": "201dc2125590aafb92fdb6c71cae5d412f3903aeeb537a647f0149afd3d02e63",
+      "source": "ee4ed1c6af9d0678d7e28449162f4f89f9136a052365979bdae3394412ab878e"
+    }
+  ],
+  "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "originalFiles": 854,
+  "touched": [
+    "src/cartography/m02-s43-carrier.ts",
+    "src/cartography/m02-transfer-desk.ts",
+    "src/cartography/m02-transfer-native-fixture.ts",
+    "src/cartography/m02-world-ride.ts",
+    "src/cartography/rail-cart.ts",
+    "src/world/p0-forge128.ts",
+    "src/world/p0-motion83.ts",
+    "src/world/p0-owner53.ts",
+    "src/world/sealed-cells.ts",
+    "studio/forge/p0-playable-forge.ts",
+    "tools/m04-69.mjs"
+  ],
+  "builds": {
+    "bon": {
+      "mode": "on",
+      "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+      "sourceFiles": 854,
+      "flags": 39,
+      "effective": 56,
+      "unchangedAssets": 70,
+      "observed": true,
+      "mounts": {
+        "mountM04B(": 1,
+        "mountHabitat(": 1,
+        ".mountRidge(": 1,
+        "makeM04Tour(": 1,
+        "m04d.step(": 1,
+        "m04tour.step(": 1,
+        "m04tour.observe(": 1
+      },
+      "storage": 30,
+      "copyReject": 6,
+      "entries": 101,
+      "unchangedByPath": 82,
+      "manifest": "6f3eb23ea7d4cd68b266717987a3cd7b2e193b86e70a310d4f10b7065423bd69",
+      "baseManifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "chunks": 29,
+      "reachable": 29,
+      "byteExact": false,
+      "launcher": "5c3b7355655166dc606837f96d8d8eeffed2887d89cdbd47652c9f5fb1f40110",
+      "verified": [
+        "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+        "OK 101 6f3eb23ea7d4cd68b266717987a3cd7b2e193b86e70a310d4f10b7065423bd69"
+      ]
+    },
+    "kfon": {
+      "mode": "on",
+      "source": "ee4ed1c6af9d0678d7e28449162f4f89f9136a052365979bdae3394412ab878e",
+      "sourceFiles": 855,
+      "flags": 41,
+      "effective": 58,
+      "unchangedAssets": 70,
+      "observed": true,
+      "mounts": {
+        "mountM04B(": 1,
+        "mountHabitat(": 1,
+        ".mountRidge(": 1,
+        "makeM04Tour(": 1,
+        "m04d.step(": 1,
+        "m04tour.step(": 1,
+        "m04tour.observe(": 1
+      },
+      "storage": 30,
+      "copyReject": 6,
+      "entries": 101,
+      "unchangedByPath": 82,
+      "manifest": "215ba4afc20bfc6b029b47eacccd863123f2d6d8d4a1fcf8653a32156d3ad76a",
+      "baseManifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "chunks": 29,
+      "reachable": 29,
+      "byteExact": false,
+      "launcher": "0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549",
+      "verified": [
+        "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+        "OK 101 215ba4afc20bfc6b029b47eacccd863123f2d6d8d4a1fcf8653a32156d3ad76a"
+      ]
+    },
+    "kfoff": {
+      "mode": "off",
+      "source": "ee4ed1c6af9d0678d7e28449162f4f89f9136a052365979bdae3394412ab878e",
+      "sourceFiles": 855,
+      "flags": 38,
+      "effective": 55,
+      "unchangedAssets": 70,
+      "observed": true,
+      "mounts": {
+        "mountM04B(": 1,
+        "mountHabitat(": 1,
+        ".mountRidge(": 1,
+        "makeM04Tour(": 1,
+        "m04d.step(": 1,
+        "m04tour.step(": 1,
+        "m04tour.observe(": 1
+      },
+      "storage": 30,
+      "copyReject": 6,
+      "entries": 101,
+      "unchangedByPath": 82,
+      "manifest": "fdfa060a5fd8c2a2393660a30be9989b86b6ae67f979f4732599957e252a58ae",
+      "baseManifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "chunks": 29,
+      "reachable": 29,
+      "byteExact": false,
+      "launcher": "1fe28f8f23b7651648f6821fbd862990f0e0ed7801f75c29fc5ca10fb0cb6b53",
+      "verified": [
+        "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+        "OK 101 fdfa060a5fd8c2a2393660a30be9989b86b6ae67f979f4732599957e252a58ae"
+      ]
+    },
+    "rebase": {
+      "mode": "baseline",
+      "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+      "sourceFiles": 854,
+      "flags": 38,
+      "effective": 55,
+      "unchangedAssets": 70,
+      "observed": true,
+      "mounts": {
+        "mountM04B(": 1,
+        "mountHabitat(": 1,
+        ".mountRidge(": 1,
+        "makeM04Tour(": 1,
+        "m04d.step(": 1,
+        "m04tour.step(": 1,
+        "m04tour.observe(": 1
+      },
+      "storage": 30,
+      "copyReject": 6,
+      "entries": 101,
+      "unchangedByPath": 101,
+      "manifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "baseManifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "chunks": 29,
+      "reachable": 29,
+      "byteExact": true,
+      "launcher": "98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94",
+      "verified": [
+        "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+        "OK 101 84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb"
+      ]
+    }
+  }
+}

@@ -45,7 +45,11 @@ def short(d):
  out,steps,raw,perf=load(d)
  res=j(d/'result121.json');guard=j(d/'barriers.json');support=j(d/'support.json')
  assert raw['state']=='BARRIERS_REQUIRED' and not res['trace'] and res['source']==out['source']
- assert len(steps)==len(res['rows'])==433 and out['builds']==777
+ kinematic=out['flags'].get('VITE_WS_PRIVATE_P0_TIDE_127K')=='1'
+ forge=out['flags'].get('VITE_WS_PRIVATE_P0_FORGE_128')=='1'
+ assert out['protected']==[106,5069 if forge else 7784]
+ builds=572 if kinematic else 777
+ assert len(steps)==len(res['rows'])==433 and out['builds']==builds
  assert raw['reads']['clicks']==[[48,'call',False],[48,'call',False],[48,'call',True]]
  rows=[];still=set();body=set();phase=[]
  for i,(r,row,p) in enumerate(zip(res['rows'],steps,perf,strict=True),1):
@@ -67,27 +71,27 @@ def short(d):
   rows.append([r['threadUs'],r['wallUs'],r['solveCpuUs'],r['solveUs'],*p])
   phase.append([r['phase'],r['s'],r['v'],r.get('arm'),r.get('fault'),t['calling'],t['mounted']])
  assert len(body)==len(still)==1
- assert [b-a for a,b in zip(res['head'],res['tail'])]==[777,out['queries'],*out['cause'][:1],out['cause'][2],out['cause'][1],out['cause'][3],433]
+ assert [b-a for a,b in zip(res['head'],res['tail'])]==[builds,out['queries'],out['cause'][0],out['cause'][2],out['cause'][1],out['cause'][3],433]
  change,before,after=guard['extra']
  assert not change['changedCount'] and not change['changedMethod'] and change['pre']==change['post']
  assert before['direct'] and not before['hit'] and after['direct'] and after['hit']==guard['oldTarget']
- assert [before['pre'][0],after['pre'][0]]==[774,775]
+ assert [before['pre'][0],after['pre'][0]]==[builds-3,builds-2]
  assert guard['before']['direct'] and not guard['before']['hit'] and not guard['canStand'] and guard['after']['hit']==guard['oldTarget'] and guard['restored']
- assert [guard['before']['counts'][0],guard['after']['counts'][0]]==[778,779]
+ assert [guard['before']['counts'][0],guard['after']['counts'][0]]==[builds+1,builds+2]
  f=support['foot']
  assert not support['seat'] and support['active']==106 and f['canStand'] and f['dry'] and f['normal']['y']==1 and f['gap']<.02 and not f['capObstruction']
  assert f['support']['enabled'] and not f['support']['sensor']
  out.update(states=digest(steps),phaseHash=digest(phase),support=digest(support),actions=raw['reads']['clicks'],braking=[312,1.15,313,0,r['s'],120],
-            oldSetterCaught=[775,779],all=summary(rows),dispatch=summary(rows[48:312]),hold=summary(rows[313:]))
+            oldSetterCaught=[builds-2,builds+2],all=summary(rows),dispatch=summary(rows[48:312]),hold=summary(rows[313:]))
  return out,rows
 def export(dest,dirs):
  a=[short(d) for d in dirs]
  first=a[0][0]
  for i,(o,rows) in enumerate(a):
   if i:assert a[i-1][0]['end']<=o['start']
-  for k in ['inputs','states','phaseHash','support','actions','braking','oldSetterCaught','quality','protected','buffers','builds','reference']:assert first[k]==o[k],k
+  for k in ['inputs','states','phaseHash','support','actions','braking','quality','buffers','reference']:assert first[k]==o[k],k
  variants={}
- for o,rows in a:variants.setdefault(o['source'],[]).append((o,rows))
+ for o,rows in a:variants.setdefault(o['source']+('/off' if not o['flags'] and o['source']!=first['source'] else ''),[]).append((o,rows))
  result={}
  for k,v in variants.items():
   assert all((o['driver'],o['stock'],o['queries'],o['direct'],o['builds'])==(v[0][0]['driver'],v[0][0]['stock'],v[0][0]['queries'],v[0][0]['direct'],v[0][0]['builds']) for o,_ in v)

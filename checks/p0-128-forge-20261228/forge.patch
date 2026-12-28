@@ -1,0 +1,122 @@
+--- /dev/null
++++ b/src/world/p0-forge128.ts
+@@ -0,0 +1,9 @@
++// Private, surveyed 63 chain only. No service, route or portal changes.
++// Share the exact expected roster with registration to reject partial installs.
++export const forge128=import.meta.env.VITE_WS_PRIVATE_P0_FORGE_128==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_P0_FORGE_55==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
++  import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++export const expectedForge=forge128?
++  {total:5069,shared:349,track:1190,civil:3528,walk:174,strips:175}:
++  {total:7784,shared:319,track:3935,civil:3528,walk:159,strips:160};
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -1,3 +1,4 @@
++import {expectedForge} from "./p0-forge128";
+ import {forgeSharedBounds,forgeSolidBounds} from "../../studio/forge/p0-playable-registry";
+ import {armMine55} from "./p0-dock55";
+ import {guardOwner53,useForge51,useForge52,useForge54,useForge55,type OwnerRegistry53} from "./p0-owner53";
+@@ -58,12 +59,12 @@
+   if (!useSealedCells || R.version() !== "0.17.3") return;
+   pending ??= new WeakMap();
+   if (registry) {
+-    if(!useForge51||owned.length!==7784||shared?.size!==319||registry.byHandle.size!==owned.length||
++    if(!useForge51||owned.length!==expectedForge.total||shared?.size!==expectedForge.shared||registry.byHandle.size!==owned.length||
+        registry.pins.length!==2||pins.some(h=>!registry.pins.includes(h))||owned.some(h=>!registry.byHandle.has(h)))
+       throw Error("Unknown P0-51 registration");
+   } else if (shared && ((!forgeBend.ordinary && import.meta.env.VITE_WS_PRIVATE_P0_FORGE_100!=="1") || shared.size!==forgeBend.meshes || owned.length!==forgeBendStock))
+     throw Error("Mismatch in private Forge bend roster");
+-  if (pending.has(world) || owned.length !== (registry?7784:shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
++  if (pending.has(world) || owned.length !== (registry?expectedForge.total:shared?forgeBendStock:52211) || pins.length !== 2 || pins[0] === pins[1]) return;
+   // A 6 m cell is contained in one original 24 m cell, including negative
+   // coordinates. Keep the complete overhang bounds, safety halos, motion
+   // sweeps and the native all-solid query tree.
+--- a/studio/forge/p0-playable-forge.ts
++++ b/studio/forge/p0-playable-forge.ts
+@@ -13,7 +13,8 @@
+ import type {Physics} from "../../src/physics";
+ import {civilRuns} from "./p0-playable-civil";
+ import {createForgeOverlapRegistry,forgeSharedBounds,type ForgeSharedSpan} from "./p0-playable-registry";
+-export const playableStock=7784,playableShared=319;
++import {forge128,expectedForge} from "../../src/world/p0-forge128";
++export const playableStock=expectedForge.total,playableShared=expectedForge.shared;
+ type Compiled=ReturnType<typeof compileUndergroundChain>;
+ const V=T.Vector3;
+ const originalLineId="m02.forge.recovered.closed-survey";
+@@ -42,10 +43,23 @@
+  try{
+   const parts:RailPart[]=[];mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support"){parts.push(p);draw(p.position,p.rotation,p.size,p.color)}},root);
+   const endEdges=new Set([lane.edges[0].id,lane.edges[lane.edges.length-1].id]);
++  // The two original stops, their nearest 18 m of steel, fasteners, beds and
++  // sleepers are untouched. Snap outwards to complete beam boundaries.
++  // No group crosses an edge, a package seam or an endpoint.
++  const span=(e:typeof lane.edges[number]):[number,number]=>{
++   if(!endEdges.has(e.id))return [0,e.lengthM];
++   if(!forge128)return [0,0];
++   const step=e.lengthM/Math.ceil(e.lengthM/.37);
++   const keep=step*Math.ceil(18/step);
++   if(!(keep>=18&&keep<e.lengthM))throw Error("Unexpected sealed end span");
++   return e===lane.edges[0]?[keep,e.lengthM]:[0,e.lengthM-keep];
++  };
++  const spans=new Map(lane.edges.map(e=>[e,span(e)]));
+   const chunks=new Map<string,{v:number[];indices:number[]}>();let j=0;
+   function trackPart(e:typeof lane.edges[number],s:number,k:RailPart["kind"]){
+    const p=parts[j++];if(!p||p.id!==e.id||p.kind!==k)throw Error("P0-51 rail emitter drift");
+-   if(endEdges.has(e.id)){const h=solid(p.position,p.rotation,p.size,"solidTrack");if(k==="steel")steel.add(h);return}
++   const [lo,hi]=spans.get(e)!;
++   if(s<lo||s>=hi){const h=solid(p.position,p.rotation,p.size,"solidTrack");if(k==="steel")steel.add(h);return}
+    const key=e.id+"@"+Math.floor(s/6),chunk=chunks.get(key)??{v:[],indices:[]};chunks.set(key,chunk);
+    if(k==="steel"&&p.color===0xc1d4d3){stats.pooledHeads++;return}
+    if(k==="bed"||k==="tie"&&(p.color===0x71564a||p.color===0x7c6152)){
+@@ -59,8 +73,9 @@
+   for(const e of lane.edges){
+    const n=Math.ceil(e.lengthM/.37);for(let k=0;k<n;k++)for(let q=0;q<8;q++)trackPart(e,(k+.5)*e.lengthM/n,q<6?"steel":"bed");
+    for(let s=.22;s<e.lengthM;s+=.62)for(let q=0;q<7;q++)trackPart(e,s,"tie");
+-   if(!endEdges.has(e.id))for(let s=0;s<e.lengthM;s+=6){
+-    const stop=Math.min(s+6,e.lengthM),n=Math.max(1,Math.ceil((stop-s)/.18)),verts:number[]=[],faces:number[]=[];
++   const [lo,hi]=spans.get(e)!;
++   for(let s=lo;s<hi;s+=6){
++    const stop=Math.min(s+6,hi),n=Math.max(1,Math.ceil((stop-s)/.18)),verts:number[]=[],faces:number[]=[];
+     for(const side of [-1,1]){
+      const off=verts.length/3;
+      for(let k=0;k<=n;k++){
+@@ -77,7 +92,8 @@
+   civilRuns(lane,regions,draw,({p,q,size},kind)=>{const h=solid(p,q,size,"civil");if(kind===0)footing.add(h);if(kind===1)roadbed.add(h)});
+   const buffers=[0,lane.lengthM].map(s=>{const f=railFrame(lane.at(s)),p=f.p.clone().addScaledVector(f.u,1.3),size:RailVec=[.32,3.20,4.1];draw(p,f.q,size,0x43494e);return solid(p,f.q,size,"buffers")});
+   const partCount=[...boxes.values()].reduce((n,r)=>n+r.length,0);
+-  if(partCount!==52211||owned.length!==playableStock||meshBounds.size!==playableShared||types.solidTrack!==3935||types.civil!==3528||types.walkMesh!==159||types.railStrip!==160)throw Error("P0-51 expected roster drift");
++  if(partCount!==52211||owned.length!==playableStock||meshBounds.size!==playableShared||types.solidTrack!==expectedForge.track||
++     types.civil!==expectedForge.civil||types.walkMesh!==expectedForge.walk||types.railStrip!==expectedForge.strips)throw Error("P0-51 expected roster drift");
+   // Validate before mutating host rendering; shared shape spans are checked
+   // from actual Rapier vertices and match the existing P0-29 Shared API.
+   const registry=createForgeOverlapRegistry(w,owned,buffers,meshBounds);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_FORGE_128==="1")active.VITE_WS_PRIVATE_P0_FORGE_128="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -93,7 +94,9 @@
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
++    "src/world/p0-forge128.ts": "09f0de2aaea6c71c54c1fadf61fa916f0df62691553edd9940e5fa54c2222301",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
++    "studio/forge/p0-playable-forge.ts": "04f45d323103a9150502b4a2856ef5bc587401810c01ce51a7b93414d9f981f6",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+@@ -159,7 +162,7 @@
+     "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
+     "src/preview/m04-tour/guide.ts": "5984f8e6c0d6f8ab5081d20c3573b911d1a9539f90d215c2072bb8aa9858138c",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "2cd3dcab619a78d66ff7b0a0755c879fb12fb130ca404d27cee734f53fa60b40",
+     "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+     "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
