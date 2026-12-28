@@ -1,0 +1,111 @@
+--- a/src/batch.ts
++++ b/src/batch.ts
+@@ -1,3 +1,4 @@
+ import * as T from "three";
++import { indexBaked136 } from "./world/p0-baked136";
+ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+ // Bake solid material colours into local vertex streams, retaining pivoted meshes and LODs.
+@@ -45,4 +46,5 @@
+     });
+     const m = new T.Mesh(mergeGeometries(chunks), palette);
++    if (import.meta.env.VITE_WS_PRIVATE_P0_BAKED136 === "1") indexBaked136(m.geometry);
+     m.castShadow = m.receiveShadow = true;
+     scene.add(m);
+--- /dev/null
++++ b/src/world/p0-baked136.ts
+@@ -0,0 +1,76 @@
++// Only the newly merged, solid Lambert cells from batch(). No quantization.
++// Match every position, normal and baked colour bit, including signed zero.
++// Returned index order is the original triangle stream, without reordering it.
++import * as T from "three";
++
++export function indexBaked136(g: T.BufferGeometry): boolean {
++  if (T.REVISION !== "180" || g.index || g.groups.length ||
++      Object.keys(g.morphAttributes).length || Object.keys(g.attributes).length !== 3 ||
++      g.drawRange.start !== 0 || g.drawRange.count !== Infinity) return false;
++  const { position: p, normal: n, color: c } = g.attributes;
++  const count = p?.count;
++  // Bound scratch space per cell. Unsupported future layouts keep their original buffers.
++  if (!count || count % 3 || count > 262144) return false;
++  for (const a of [p, n, c]) {
++    if (!(a instanceof T.BufferAttribute) || a.itemSize !== 3 || a.normalized ||
++        a.count !== count || !(a.array instanceof Float32Array) ||
++        a.usage !== T.StaticDrawUsage || a.gpuType !== T.FloatType) return false;
++  }
++
++  const bits = (v: ArrayBufferView) => new Uint32Array(v.buffer, v.byteOffset, v.byteLength / 4);
++  const pos = bits(p.array), norm = bits(n.array), rgb = bits(c.array);
++  const same = (v: Uint32Array, i: number, j: number) =>
++    v[i] === v[j] && v[i + 1] === v[j + 1] && v[i + 2] === v[j + 2];
++
++  let capacity = 1;
++  while (capacity < 2 * count) capacity *= 2;
++  const bins = new Uint32Array(capacity), mask = capacity - 1;
++  const first = new Uint32Array(count), indices = new Uint32Array(count);
++  let unique = 0;
++  for (let k = 0; k < count; k++) {
++    const i = 3 * k;
++    // Hashing only locates candidates. A match always requires all nine words.
++    let h = Math.imul(pos[i], 0x9e3779b1) ^ Math.imul(pos[i + 1], 0x85ebca6b) ^
++            Math.imul(pos[i + 2], 0xc2b2ae35);
++    h = Math.imul(h ^ norm[i] ^ rgb[i], 0x85ebca6b);
++    h = Math.imul(h ^ norm[i + 1] ^ rgb[i + 1], 0xc2b2ae35);
++    h = Math.imul(h ^ norm[i + 2] ^ rgb[i + 2], 0x9e3779b1);
++    h ^= h >>> 16;
++    let slot = h & mask;
++    for (let attempts = 0; ; attempts++, slot = (slot + 1) & mask) {
++      if (attempts === 48) return false;
++      const found = bins[slot];
++      if (!found) {
++        first[unique] = i;
++        indices[k] = unique++;
++        bins[slot] = unique;
++        break;
++      }
++      const j = first[found - 1];
++      if (same(pos, i, j) && same(norm, i, j) && same(rgb, i, j)) {
++        indices[k] = found - 1;
++        break;
++      }
++    }
++  }
++
++  // 0xffff is the reserved primitive restart value for UNSIGNED_SHORT.
++  const narrow = unique <= 65535;
++  if (36 * unique + (narrow ? 2 : 4) * count >= 36 * count) return false;
++  const compact = (v: Uint32Array) => {
++    const out = new Float32Array(3 * unique), dst = bits(out);
++    for (let k = 0; k < unique; k++) {
++      const i = first[k], j = 3 * k;
++      dst[j] = v[i]; dst[j + 1] = v[i + 1]; dst[j + 2] = v[i + 2];
++    }
++    return new T.BufferAttribute(out, 3);
++  };
++  const position = compact(pos), normal = compact(norm), color = compact(rgb);
++  const index = new T.BufferAttribute(narrow ? new Uint16Array(indices) : indices, 1);
++  // Install only after the entire cell succeeded, before scene attachment.
++  g.setAttribute("position", position);
++  g.setAttribute("normal", normal);
++  g.setAttribute("color", color);
++  g.setIndex(index);
++  return true;
++}
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -14,6 +14,7 @@
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_BAKED136==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_BAKED136:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+@@ -87,4 +88,6 @@
+   },
+   "files": {
++    "src/batch.ts": "f66fd9edf44076ebf6b4d97e44cf845e2010a7eb89a52ca45bf34e846b8668bb",
++    "src/world/p0-baked136.ts": "3334b333b1730e24840802587e44295217270896305331711d6b4016c06be735",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
