@@ -1,0 +1,197 @@
+{
+  "edition": "WindStars R8-63 + 127/127K",
+  "scope": "Existing K production client only, private unsigned preview",
+  "repository": "rrfdth2-sys/WindStars",
+  "git": [
+    {
+      "ref": "54946666744e73fb7a04f08e4ecc4f8946621537",
+      "path": "checks/m02-63-tide-20261227/build.json",
+      "blob": "68159dd80fb1bb0427b123e2f5958b49f38ef109",
+      "sha256": "ba0183a7080a7a410d5b46d7f49e8bf03d2db86d18197ec1deb6c2daa6162942",
+      "bytes": 9435
+    },
+    {
+      "ref": "438e8392bd40431a1acde658f15ca2fd2d69e98d",
+      "path": "checks/m02-69-private-web-20261227/SHA256SUMS.package",
+      "blob": "b89a199692b74442b340ac62ceef66c3a5d06347",
+      "sha256": "babe58d4ef0a5eb138f9e86c6092a0650536378f324fb40c68fe9166cda505fa",
+      "bytes": 14711
+    },
+    {
+      "ref": "69270ccc738d8ea357e0941dc7d0a9c942337fb1",
+      "path": "checks/m02-71-k-web-20261228/SHA256SUMS",
+      "blob": "eb51dd73a7720820945acb6090e80d0788bac4f5",
+      "sha256": "f85d272ba4a699b51ea2559c8a9e396e0c79cede7917a863791a7f835d0a3762",
+      "bytes": 1776
+    },
+    {
+      "ref": "25cc03c9316056c0005171ba4bce9f3b04d3c93f",
+      "path": "checks/m02-72-k-wake-20261228/SHA256SUMS",
+      "blob": "ceb86a2200a92ac8b531be6757847f9dc876e052",
+      "sha256": "8b5552dfcb211dad9d20937b60c13a68a30ceed54cc51724d4805a100568808b",
+      "bytes": 1631
+    },
+    {
+      "ref": "36e04b28b81e6cc9ec053160d3a457e3ad2e146c",
+      "path": "checks/p0-127-motion-20261228/kinematic.patch",
+      "blob": "b3a1552e26dfac6b7ae9dab66fbf55d39676f064",
+      "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de",
+      "bytes": 11408
+    },
+    {
+      "ref": "36e04b28b81e6cc9ec053160d3a457e3ad2e146c",
+      "path": "checks/p0-127-motion-20261228/motion.patch",
+      "blob": "5b66431ca409f5197a6b8583476517bdb1a9d736",
+      "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873",
+      "bytes": 20230
+    },
+    {
+      "ref": "36e04b28b81e6cc9ec053160d3a457e3ad2e146c",
+      "path": "checks/p0-128-forge-20261228/k-build.json",
+      "blob": "a04d645c57943b4a2a6c49bf26e476cd283e4c8c",
+      "sha256": "9237b564f310beae1419e15040ce01f7e886e0e7e4e9b37fd6eda8b138fb85de",
+      "bytes": 945
+    }
+  ],
+  "sourceChain": [
+    {
+      "files": 854,
+      "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513"
+    },
+    {
+      "files": 854,
+      "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+      "patch": "motion.patch",
+      "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873"
+    },
+    {
+      "files": 854,
+      "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+      "patch": "kinematic.patch",
+      "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de"
+    }
+  ],
+  "reversed": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "changedFiles": 8,
+  "priorBaseSourceLocks": 73,
+  "priorProofs": 36,
+  "web": {
+    "files": 101,
+    "bytes": 28239181,
+    "manifest": "ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209",
+    "entry": "assets/index-HwrtzOex.js",
+    "entrySHA256": "39883d99f7e8364547924058ba05742f403f0aad5b081a1fb417774a33716ba0",
+    "reachableJS": 29,
+    "staticAssets": 70,
+    "staticManifest": "b2997732e85a4262860b20f54244222073d1f97d52fcbb3eb4178c9ba604e091",
+    "unchangedByPathVsR863": 82,
+    "glb": 39,
+    "gltf": 5,
+    "fixedAssetsUnchanged": true,
+    "externalMeshReferences": 31,
+    "gardenHashReferences": 21
+  },
+  "character": {
+    "variant": "D",
+    "glbSHA256": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+    "joints": 65,
+    "animations": 28
+  },
+  "runtime": {
+    "files": 17,
+    "bytes": 7824462,
+    "manifest": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+    "playwrightCore": "1.66.0",
+    "unchangedVsR863": true
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  },
+  "launcherInputSHA256": "fe941781e329c7e0771bddf425aab3e9789a9be20b48fe9fb928f717746600b7",
+  "switches": {
+    "inputCount": 40,
+    "effectiveCount": 57,
+    "inputSHA256": "8c63a3a4f7f3fb105e349be61d5e4f992a549deccd83c9b7ec79975d89dd4e3d",
+    "effectiveSHA256": "ce58fb639873a53c7ebdc5670906234263a0ed8d9cb401a3faecfc830c25f7a8",
+    "deltaVsR863": {
+      "VITE_WS_PRIVATE_P0_RAIL_127": "1",
+      "VITE_WS_PRIVATE_P0_TIDE_127K": "1"
+    },
+    "selectedOn": [
+      "VITE_WS_M02_DUAL",
+      "VITE_WS_M02_THROUGH",
+      "VITE_WS_M02_UNIFIED",
+      "VITE_WS_M02_UNIFIED_YARD",
+      "VITE_WS_M02_WORLD",
+      "VITE_WS_M02_YARD_SAFE_RELOAD",
+      "VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER",
+      "VITE_WS_PRIVATE_FULL_PERF",
+      "VITE_WS_PRIVATE_M02_R8_COACH",
+      "VITE_WS_PRIVATE_P0_RAIL_127",
+      "VITE_WS_PRIVATE_P0_TIDE_127K",
+      "VITE_WS_RECOVERY_SEALED_FORGE",
+      "VITE_WS_U01_G",
+      "VITE_WS_U01_JOINT",
+      "VITE_WS_U01_V2_COPY"
+    ],
+    "androidRailPreview": "absent",
+    "world": "full",
+    "m04Mounts": {
+      "mountM04B(": 1,
+      "mountHabitat(": 1,
+      ".mountRidge(": 1,
+      "makeM04Tour(": 1,
+      "m04d.step(": 1,
+      "m04tour.step(": 1,
+      "m04tour.observe(": 1
+    },
+    "baseCopyTests": 30,
+    "baseRefused": 6
+  },
+  "frozen": {
+    "rebuild": false,
+    "changesToClient": false,
+    "addedTrackM": 0,
+    "closedReceiver": true,
+    "publicForge": false,
+    "noGo": "two buffers, 0–5.8 m",
+    "signing": false,
+    "apk": false,
+    "excluded": [
+      "M02-73",
+      "P0-128 experimental patches",
+      "P0-129",
+      "P0-132",
+      "P0-134",
+      "P0-136",
+      "P0-137"
+    ]
+  },
+  "evidence": {
+    "webTraceSHA256": "cdabbc97930002fb0c816bdf8fc0fe42d4553246f551a98e0d64c334b0b04dc8",
+    "webCallbackCount": 1813,
+    "clockBudgetLastStep": 10878,
+    "webStoredLastStep": 10884,
+    "webRouteCaptured": false,
+    "webAscentDistanceM": 129.30034580084362,
+    "webLiftM": 58.43519482333088,
+    "webFirstStationary": 10422,
+    "webSeated": 10566,
+    "webDismount": 10740,
+    "unchangedSyntheticKeys": 8,
+    "webSeen": 89,
+    "webErrors": 0,
+    "webStrictComparison": "HOLD",
+    "webReturn": "HOLD",
+    "webOverall": "HOLD",
+    "wakeSolves": 4350,
+    "riderSolves": 232,
+    "wakeAndRider": "native local checks only",
+    "hardwareFPS": "NOT RUN",
+    "windows": "NOT RUN",
+    "android": "NOT RUN"
+  }
+}
