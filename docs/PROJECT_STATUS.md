@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 13:04 M02-70 西岔原生短程联锁、拒绝提示修复通过
+
+- [ca950b8](https://github.com/rrfdth2-sys/WindStars/commit/ca950b8acd3c2c965456f309b016d6f921be4cf4) 独立分支 feature/p0-127k-west-ui-20261228，[验收与坐标](https://github.com/rrfdth2-sys/WindStars/blob/ca950b8acd3c2c965456f309b016d6f921be4cf4/checks/p0-127k-west-20261228/README.zh-CN.md) blob ac739f8aa5c0474fd2e632f7536511ae02ef5d52，[观察器](https://github.com/rrfdth2-sys/WindStars/blob/ca950b8acd3c2c965456f309b016d6f921be4cf4/checks/p0-127k-west-20261228/observer.zh-CN.md) blob 78920e8fb5ca13440347d0e0b1b9d04aab0d3a27 回读。A/K/UI各2214真实步往返+316步双击补测，四边缘K均比A占用读数早1步、同绘制后轨迹、937占用步均锁定无待令；399/1373步制停4.122863/11.110463m并稳12步，重启；1164步14.25m回程验锁，1952步2.55m信号位、2010原线锁定，退1.8m低站正常下车重登。1915行驶步15816轨头检测、最大单步0.019167m、轨姿偏差<14μm，5车2井、106保护体、双挡架、8旧键不变。占用边缘无真实可用按钮，边缘并发NOT RUN；信号位真实两种顺序的双击保留首令。原A/K共六处拒绝无提示，独立UI补丁逐次提示，其他逐步字段同；TS诊断0、9路径补丁正反恢复854源码指纹，UI摘要22e71f5684a1541a74ea320991602c8a16da63b76126b9131c59c21f1e530adb。11核验器假记录负控通过，不是游戏注入。
+- 上次三次完整Web的5步中止，浮点示例在131072ms二进制边界可复现；实际首帧时标缺失，根因未定。仅测试观察器整数起点复算三组各1000种起点、保留每回调6实际求解断言与4负例，未重跑浏览器。完整Web、真实FPS及Android仍HOLD/NOT RUN。原K树不改；不撤挡架，不改轨道/正式图、B25、G、发布、PR1–6。已向本人简报。
+ 
 ## 2026-12-28 · 13:02 P0-132 持久静态批次零重复矩阵上传，候选HOLD
 
 - [c831ac0](https://github.com/rrfdth2-sys/WindStars/commit/c831ac0cfa147f57bfc2d316d2b5451156d64a7e) 独立分支 feature/p0-132-static-boxes-20261228，[报告](https://github.com/rrfdth2-sys/WindStars/blob/c831ac0cfa147f57bfc2d316d2b5451156d64a7e/checks/p0-132-static-20261228/README.zh-CN.md) blob f5cbc22687a20d73278e80ee38d7fc3a3f18b350，[上传实测](https://github.com/rrfdth2-sys/WindStars/blob/c831ac0cfa147f57bfc2d316d2b5451156d64a7e/checks/p0-132-static-20261228/UPLOADS.zh-CN.md) blob 040c861a99c907d6a38b1d6e77ed96be31e9b782 已回读。只将1311固定盒体预建79实例分段，活动轨/门/台/锁销/止挡与物理保原。956×474高档、4×MSAA、原阴影倒影四机位调用20104→17248(-14.21%)，两侧总23515510三角面相等，回程道岔1986→770(-61.23%)。43连续间隔固定矩阵重写及重复上传0字节，首次分区上传19840/31936B；全场其他缓冲更新仍存在，不能宣称总带宽下降。转镜矩阵uniform中位642978→507826B。
