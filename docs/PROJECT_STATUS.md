@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 20:00 综合 127K Four 独立完整世界 Web 待验包
+
+- [63de75b](https://github.com/rrfdth2-sys/WindStars/commit/63de75b59f15aaf1cebbc80daa60313360e010ab) [原始验收报告](https://github.com/rrfdth2-sys/WindStars/blob/63de75b59f15aaf1cebbc80daa60313360e010ab/checks/k-127-four-20261228/README.zh-CN.md)（blob fbf643dfe0e732c9b7b25aa88d10abb8c470c2cd）。自 f95b5e8 依次整合 397ac4d、b91cbdd、089b3fc、f91586a，34 次应用与重复拒绝、20 次选择性回退、83 构建器校验通过。101 Web 清单、70 原资源保持字节一致（原资源；镇北默认摆位改变，不称与旧 K 默认构建全部字节一致）；120 个重建文件一致。
+- 三个独立生产 Web 移动触屏短验分别验证站台旧按住抬指不误发车、新点击发车及急停，茶棚和折光矿厅导航互斥与进退；各加载 89 项、8/8 合成旧键无变化、页面错误 0。倒挡与 56 组车辆联锁为隔离复测；镇北物件仅复核默认/旧档避让；完整同局 Web、第二次高站到达及后续载人回程、动态净空、Windows 真机与硬件 FPS、Android 均 NOT RUN；保留旧严格接地/活跃数失败边界。
+- 独立私测包 WindStars-R8-63-127K-Four-World-Web-Private.zip，17,924,106 B，SHA256 57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4，个人存储回读逐字节一致；独立 Profile，旧 K 包不改；Play-High.cmd 启动。源码补丁/证据入独立 GitHub 分支，完整包、私人资料及存档不上传 GitHub。未改正式地图、碰撞引擎、画质策略、G/B25、main/develop；双挡架及 NO-GO 保留，新轨 0m，无 APK。20:00 共享额度实查 43%，本轮交付收口，暂停新增工作，待用户试玩反馈及可用真机测试。
+
 ## 2026-12-28 · 19:40 联合 K 站稳联锁及 M04 茶棚/折光矿厅收口
 
 - M02 [f91586a](https://github.com/rrfdth2-sys/WindStars/commit/f91586af527a90b1028204625917492769a54073)联锁补丁（报告blob de84babcb8415189bb52735e7bf5d3028e109beb），[f48d1be](https://github.com/rrfdth2-sys/WindStars/blob/f48d1be6aec6ed7c4dcc84283d63269b670fc4a6/checks/k-127-boarding-return-20261228/JOURNEY.zh-CN.md)连续行程证据blob c4ec571a1d8c50d150e78958db62f7cd3330df3e。19原位置隔离回归，真Web双指/旧按住抬指不误发、重新点按才叫车、急停有效，56组两车/线路异常夹具通过。原生26624步：首趟召车上站、载人跨井回低站、下车、414.09m步行/矿梯返站，48步导航+5步移动正确禁用，旧抬指不触发，新点换向/再召西岔通过，采集终止时下侧14.271m/1.145m/s，第二次到站/载人返程NOT RUN，未将断点当通车。另一Web局7364步至出矿梯西侧石路，未拼接；逐步接地与固定106严格FAIL，动态净空/Android/Windows/FPS NOT RUN。
