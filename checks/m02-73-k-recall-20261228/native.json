@@ -1,0 +1,1367 @@
+{
+ "scope": "K native SSR with synthetic legacy inputs, game controls and real Rapier, simulated DOM, no Web or device",
+ "legacy": {
+  "hash": "1ff148920a972925753e295e33802a57a1c7ea6b98c3c101e46702dc25231867",
+  "K67": "3f67e21949b27453ae3c01026258dff1f19858e13a15c267b2fe23a0eccf275c",
+  "range": [
+   27935,
+   27983,
+   49
+  ],
+  "secondHighCall": "NOT RUN",
+  "shared": [
+   "direction",
+   "brake",
+   "s",
+   "v",
+   "lock",
+   "occupied",
+   "board",
+   "cap",
+   "ground",
+   "station",
+   "busy",
+   "mounted",
+   "phase"
+  ]
+ },
+ "runs": {
+  "low1": {
+   "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+   "scene": "64866217d419fec9fb6f7f787c5760a3b1b881469a327d6ce25fd1e03f08d229",
+   "native": "43dac8330e248b31bf254a2501283e463402a0db88f040a8a18126c34132f0c8",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 116.357,
+   "code": 0,
+   "inputs": [
+    [
+     24,
+     "board"
+    ],
+    [
+     64,
+     "KeyW",
+     true
+    ],
+    [
+     107,
+     "KeyW",
+     false
+    ],
+    [
+     107,
+     "KeyS",
+     true
+    ],
+    [
+     238,
+     "KeyS",
+     false
+    ],
+    [
+     250,
+     "exit"
+    ],
+    [
+     294,
+     "board"
+    ],
+    [
+     334,
+     "KeyW",
+     true
+    ],
+    [
+     342,
+     "KeyW",
+     false
+    ],
+    [
+     348,
+     "KeyW",
+     true
+    ],
+    [
+     357,
+     "KeyW",
+     false
+    ],
+    [
+     369,
+     "exit"
+    ]
+   ],
+   "marks": [
+    [
+     24,
+     "restored"
+    ],
+    [
+     56,
+     "first-seated"
+    ],
+    [
+     107,
+     "outbound"
+    ],
+    [
+     128,
+     "braked"
+    ],
+    [
+     137,
+     "reversed"
+    ],
+    [
+     238,
+     "home"
+    ],
+    [
+     250,
+     "parked"
+    ],
+    [
+     282,
+     "back-landed"
+    ],
+    [
+     294,
+     "back-on-foot"
+    ],
+    [
+     326,
+     "again-seated"
+    ],
+    [
+     342,
+     "short-hold"
+    ],
+    [
+     348,
+     "released"
+    ],
+    [
+     356,
+     "full-minus-one"
+    ],
+    [
+     357,
+     "ninth"
+    ],
+    [
+     369,
+     "reparked"
+    ],
+    [
+     401,
+     "forward-landed"
+    ],
+    [
+     413,
+     "forward-on-foot"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L-2",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 4,
+   "health": 100,
+   "solves": 413,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 413,
+    "restored": 413,
+    "bypass": 0,
+    "masked": 6016,
+    "remaining": 6016
+   },
+   "log": "86c844a96b6bce64316b4dbd31aef0b5ff7ba39978119849ec3caa53efa99e7c"
+  },
+  "low3": {
+   "source": "d928e3c7ab7f320a4376b0fabd5a0af739fa59a89026a059e4587c36f6ead333",
+   "scene": "64866217d419fec9fb6f7f787c5760a3b1b881469a327d6ce25fd1e03f08d229",
+   "native": "61a25cc4df66a24c5467334b6cbae951a5ed966cc71f387de0b52975013f30c6",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 104.55,
+   "code": 0,
+   "inputs": [
+    [
+     24,
+     "board"
+    ],
+    [
+     64,
+     "KeyW",
+     true
+    ],
+    [
+     107,
+     "KeyW",
+     false
+    ],
+    [
+     107,
+     "KeyS",
+     true
+    ],
+    [
+     238,
+     "KeyS",
+     false
+    ],
+    [
+     250,
+     "exit"
+    ],
+    [
+     294,
+     "board"
+    ],
+    [
+     334,
+     "KeyW",
+     true
+    ],
+    [
+     342,
+     "KeyW",
+     false
+    ],
+    [
+     348,
+     "KeyW",
+     true
+    ],
+    [
+     357,
+     "KeyW",
+     false
+    ],
+    [
+     369,
+     "exit"
+    ]
+   ],
+   "marks": [
+    [
+     24,
+     "restored"
+    ],
+    [
+     56,
+     "first-seated"
+    ],
+    [
+     107,
+     "outbound"
+    ],
+    [
+     128,
+     "braked"
+    ],
+    [
+     137,
+     "reversed"
+    ],
+    [
+     238,
+     "home"
+    ],
+    [
+     250,
+     "parked"
+    ],
+    [
+     282,
+     "back-landed"
+    ],
+    [
+     294,
+     "back-on-foot"
+    ],
+    [
+     326,
+     "again-seated"
+    ],
+    [
+     342,
+     "short-hold"
+    ],
+    [
+     348,
+     "released"
+    ],
+    [
+     356,
+     "full-minus-one"
+    ],
+    [
+     357,
+     "ninth"
+    ],
+    [
+     369,
+     "reparked"
+    ],
+    [
+     401,
+     "forward-landed"
+    ],
+    [
+     413,
+     "forward-on-foot"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L-2",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 4,
+   "health": 100,
+   "solves": 413,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 413,
+    "restored": 413,
+    "bypass": 0,
+    "masked": 6016,
+    "remaining": 6016
+   },
+   "log": "86c844a96b6bce64316b4dbd31aef0b5ff7ba39978119849ec3caa53efa99e7c",
+   "readback": {
+    "restoredLayer": "L-2",
+    "gapM": 0.012098270460131098,
+    "writes": 0,
+    "routeLength": 54.973032494138266,
+    "rise": 54.630701519775386,
+    "vertical": {
+     "hit": 292,
+     "distance": 8.118489265441895,
+     "normalY": -0.9997767806053162
+    },
+    "direct": {
+     "hit": 292,
+     "distance": 8.141327857971191,
+     "normalY": -0.9991210103034973
+    },
+    "savedGear": false,
+    "candidate": true
+   }
+  },
+  "high1": {
+   "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+   "scene": "2147ebaaa65edee60eb4b7c3deaa025335ec1465e415f55015d06de895a446e0",
+   "native": "ac3247284f349f3157d683ebb930b9ddddfd4678f421c4404943a7b360fb63d8",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 72.727,
+   "code": 0,
+   "inputs": [
+    [
+     48,
+     "call"
+    ],
+    [
+     80,
+     "stop-tide"
+    ]
+   ],
+   "marks": [
+    [
+     48,
+     "dispatch"
+    ],
+    [
+     80,
+     "stop"
+    ],
+    [
+     86,
+     "braked"
+    ],
+    [
+     98,
+     "held"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L0",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 0,
+   "health": 100,
+   "solves": 98,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 98,
+    "restored": 98,
+    "bypass": 0,
+    "masked": 5994,
+    "remaining": 5994
+   },
+   "log": "3a9a4c9106d4c4dca7b161d2745adf1b919d8489c572a448cbb251120da0b826",
+   "firstEnabled": 5
+  },
+  "high3": {
+   "source": "d928e3c7ab7f320a4376b0fabd5a0af739fa59a89026a059e4587c36f6ead333",
+   "scene": "2147ebaaa65edee60eb4b7c3deaa025335ec1465e415f55015d06de895a446e0",
+   "native": "d93e7a1190b9faeb431abf18a8b783654fb68f477961b25f4534c23fb876d478",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 50.499,
+   "code": 0,
+   "inputs": [
+    [
+     48,
+     "call"
+    ],
+    [
+     80,
+     "stop-tide"
+    ]
+   ],
+   "marks": [
+    [
+     48,
+     "dispatch"
+    ],
+    [
+     80,
+     "stop"
+    ],
+    [
+     86,
+     "braked"
+    ],
+    [
+     98,
+     "held"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L0",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 0,
+   "health": 100,
+   "solves": 98,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 98,
+    "restored": 98,
+    "bypass": 0,
+    "masked": 5994,
+    "remaining": 5994
+   },
+   "log": "3a9a4c9106d4c4dca7b161d2745adf1b919d8489c572a448cbb251120da0b826",
+   "firstEnabled": 5
+  },
+  "walk1": {
+   "source": "d928e3c7ab7f320a4376b0fabd5a0af739fa59a89026a059e4587c36f6ead333",
+   "scene": "a6df49cc91bd944f3e1ca74b13c9625ea369fd2d27787210ed1a644c0b31366f",
+   "native": "f87ad6bdacdc467943dcdde8497a5edff7adc87a9692166ca051eccc8e80f5fa",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 100.059,
+   "code": 0,
+   "inputs": [
+    [
+     24,
+     "board"
+    ],
+    [
+     64,
+     "KeyW",
+     true
+    ],
+    [
+     107,
+     "KeyW",
+     false
+    ],
+    [
+     107,
+     "KeyS",
+     true
+    ],
+    [
+     238,
+     "KeyS",
+     false
+    ],
+    [
+     250,
+     "exit"
+    ],
+    [
+     294,
+     "KeyA",
+     true
+    ],
+    [
+     294,
+     "KeyW",
+     true
+    ],
+    [
+     336,
+     "KeyW",
+     false
+    ],
+    [
+     434,
+     "KeyA",
+     false
+    ]
+   ],
+   "marks": [
+    [
+     24,
+     "restored"
+    ],
+    [
+     56,
+     "first-seated"
+    ],
+    [
+     107,
+     "outbound"
+    ],
+    [
+     128,
+     "braked"
+    ],
+    [
+     137,
+     "reversed"
+    ],
+    [
+     238,
+     "home"
+    ],
+    [
+     250,
+     "parked"
+    ],
+    [
+     282,
+     "back-landed"
+    ],
+    [
+     294,
+     "back-on-foot"
+    ],
+    [
+     452,
+     "access"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L-2",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 2,
+   "health": 100,
+   "solves": 452,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 452,
+    "restored": 452,
+    "bypass": 0,
+    "masked": 6016,
+    "remaining": 6016
+   },
+   "log": "f816187813a559148b2afea504257820fbb2c351812961b7909b736ba8950985",
+   "walk": [
+    {
+     "n": 294,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "layer": "L-2",
+     "board": true,
+     "ground": true,
+     "cap": true,
+     "gapM": 54.973032494138266,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "outside",
+       null,
+       0,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "outside",
+       null,
+       0,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "outside",
+       null,
+       0,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 309,
+     "offset": [
+      -0.609527587890625,
+      7.2479248046875e-05,
+      -0.6094970703125
+     ],
+     "layer": "L-2",
+     "board": true,
+     "ground": true,
+     "cap": true,
+     "gapM": 54.97506480757085,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "outside",
+       null,
+       0,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "outside",
+       null,
+       0,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "outside",
+       null,
+       0,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 324,
+     "offset": [
+      -1.411712646484375,
+      -0.2878684997558594,
+      -1.4116668701171875
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": false,
+     "cap": true,
+     "gapM": 55.284455537057696,
+     "route": []
+    },
+    {
+     "n": 339,
+     "offset": [
+      -2.2478561401367188,
+      -0.4140605926513672,
+      -2.1737823486328125
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.45023882060242,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       195,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       226,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       169,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 354,
+     "offset": [
+      -3.349639892578125,
+      -0.4140148162841797,
+      -2.3019256591796875
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.43035580855298,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       194,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       225,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       168,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 369,
+     "offset": [
+      -4.5019989013671875,
+      -0.4139251708984375,
+      -2.3083038330078125
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.41831931510955,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       192,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       223,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       167,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 384,
+     "offset": [
+      -5.656852722167969,
+      -0.4139518737792969,
+      -2.3086090087890625
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.42970457507709,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       191,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       222,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       165,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 399,
+     "offset": [
+      -6.811653137207031,
+      -0.41394805908203125,
+      -2.3087921142578125
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.46509160106013,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       190,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       221,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       164,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 414,
+     "offset": [
+      -7.966682434082031,
+      -0.4139995574951172,
+      -2.30877685546875
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.52452487019851,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       189,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       220,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       163,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 429,
+     "offset": [
+      -9.121711730957031,
+      -0.41394805908203125,
+      -2.308837890625
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.60779769718193,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       188,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       219,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       162,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 444,
+     "offset": [
+      -9.614463806152344,
+      -0.4139995574951172,
+      -2.3088836669921875
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.65065563399586,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       187,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       218,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       162,
+       108.7297609882879
+      ]
+     ]
+    },
+    {
+     "n": 452,
+     "offset": [
+      -9.614463806152344,
+      -0.41391754150390625,
+      -2.3088836669921875
+     ],
+     "layer": "L-2",
+     "board": false,
+     "ground": true,
+     "cap": true,
+     "gapM": 55.65057451104061,
+     "route": [
+      [
+       "A",
+       "fern-out",
+       "walk",
+       "tide-in",
+       187,
+       147.68794890156067
+      ],
+      [
+       "B",
+       "moon-out",
+       "walk",
+       "tide-in",
+       218,
+       168.7827530594742
+      ],
+      [
+       "E",
+       "ore-upper",
+       "walk",
+       "tide-in",
+       162,
+       108.7297609882879
+      ]
+     ]
+    }
+   ],
+   "maxStep": 0.08805080479015467,
+   "distance": 10.594315108488184
+  },
+  "entry1": {
+   "source": "d928e3c7ab7f320a4376b0fabd5a0af739fa59a89026a059e4587c36f6ead333",
+   "scene": "d401bfa11eb8c84065bd0b2acec1ed54320b0b2a7656b832b65f72a28d85ac21",
+   "native": "2a1790075d6504c5610bdef68ec158ae943c33db96c1ea9d7317e29e0180b028",
+   "node": "v24.24.0",
+   "nice": 19,
+   "scheduler": "SCHED_IDLE",
+   "cpuCount": 1,
+   "seconds": 80.561,
+   "code": 0,
+   "inputs": [
+    [
+     24,
+     "KeyA",
+     true
+    ],
+    [
+     24,
+     "KeyW",
+     true
+    ],
+    [
+     52,
+     "KeyA",
+     false
+    ],
+    [
+     52,
+     "KeyW",
+     false
+    ],
+    [
+     64,
+     "KeyD",
+     true
+    ],
+    [
+     64,
+     "KeyS",
+     true
+    ],
+    [
+     92,
+     "KeyD",
+     false
+    ],
+    [
+     92,
+     "KeyS",
+     false
+    ],
+    [
+     104,
+     "call"
+    ],
+    [
+     104,
+     "KeyA",
+     true
+    ],
+    [
+     104,
+     "KeyW",
+     true
+    ],
+    [
+     132,
+     "KeyA",
+     false
+    ],
+    [
+     132,
+     "KeyW",
+     false
+    ],
+    [
+     144,
+     "KeyD",
+     true
+    ],
+    [
+     144,
+     "KeyS",
+     true
+    ],
+    [
+     172,
+     "KeyD",
+     false
+    ],
+    [
+     172,
+     "KeyS",
+     false
+    ]
+   ],
+   "marks": [
+    [
+     24,
+     "at-center"
+    ],
+    [
+     64,
+     "outside"
+    ],
+    [
+     104,
+     "returned"
+    ],
+    [
+     144,
+     "departed"
+    ],
+    [
+     184,
+     "back"
+    ]
+   ],
+   "home": 1.8000000000000007,
+   "signal": 2.55,
+   "layer": "L0",
+   "fleet": [
+    5,
+    2
+   ],
+   "keys": 8,
+   "saves": 0,
+   "health": 100,
+   "solves": 184,
+   "contacts": 0,
+   "receiver": [
+    true,
+    true,
+    true
+   ],
+   "body": 803158892473,
+   "parent": 337,
+   "inventory": {
+    "world": 19640,
+    "bodies": 627,
+    "mesh": 7004,
+    "tri": 384909,
+    "fixed": 18998,
+    "enabled": 11957,
+    "enabledStatic": 11315
+   },
+   "sealed": {
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": ""
+   },
+   "solver": {
+    "steps": 184,
+    "restored": 184,
+    "bypass": 0,
+    "masked": 5994,
+    "remaining": 5994
+   },
+   "log": "5760088dec7b6e5c94a1413be3ca424467b7feb0efabeaeb540fd60eb88177a0",
+   "entry": {
+    "firstOutside": 47,
+    "return73": 75,
+    "rolling73": 112,
+    "revoked73": 128,
+    "halt73": 130,
+    "last": 1.8310631053503674,
+    "floor73": 639950136803,
+    "offset": 0.08763902172865734
+   }
+  }
+ },
+ "low": "d3f38885de8677ecb6e972dd816ae8ffe155fd6abc66de99c2ed785a9a6bd5f3",
+ "high": "3d812eb32f9c2458f43bb303bb5c43e7af4269cd33cd60a3eb637cbab2a3637a",
+ "highFoot": {
+  "support": [
+   639950136803
+  ],
+  "gapMaxM": 0.012154769897460949
+ },
+ "walkRun": "walk1",
+ "entryRun": "entry1",
+ "entry": "881630d1c52af81c1ab65af888cec7ff35f76e0a3d06f916f3cb7e7040fe9872"
+}

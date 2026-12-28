@@ -1,0 +1,583 @@
+{
+ "scope": "isolated production logic with fixture feedback, no world or Web",
+ "original": {
+  "source": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+  "logic": "19042fb2a6f36b043de0e4e2d7ce6adae4c22144355bb71affbb12a11a87e0b0",
+  "inspectEmpty": "6320f82952d2d39e104cd41d7f624b28e5e57b07c7ff57b75eecb87746bde41d",
+  "home": 1.8000000000000007,
+  "signal": 2.55,
+  "returned": [
+   1.8000000000000007,
+   1.8000000000000007,
+   0,
+   -1,
+   "brake",
+   "BERTH",
+   194
+  ],
+  "panel": {
+   "visible": true,
+   "enabled": false,
+   "label": "召唤潮汐矿车",
+   "hint": "松岭南站 · 请等车辆与线路就绪",
+   "stop": false,
+   "block": "signal"
+  },
+  "matchedLow": 194,
+  "parkedForCall": false,
+  "waiting": true,
+  "localStockReady": true,
+  "clicks": [],
+  "manual": {
+   "parked": [
+    1.8000000000000007,
+    1.8000000000000007,
+    0,
+    1,
+    "brake",
+    "BRAKE",
+    237
+   ],
+   "matched": 237,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  }
+ },
+ "candidate": {
+  "source": "c331d333bf43d9a3fe491dce12215d6b7328756e4f512b564d230f2dd46e33bb",
+  "logic": "0642aa0592f38a567165b672d0e26e8e2a128a963d957c9ebb401d9978dbd0c0",
+  "inspectEmpty": "6320f82952d2d39e104cd41d7f624b28e5e57b07c7ff57b75eecb87746bde41d",
+  "home": 1.8000000000000007,
+  "signal": 2.55,
+  "returned": [
+   1.8000000000000007,
+   1.8000000000000007,
+   0,
+   -1,
+   "brake",
+   "BERTH",
+   194
+  ],
+  "panel": {
+   "visible": true,
+   "enabled": true,
+   "label": "原地换向",
+   "hint": "松岭南站 · 点原地换向，停稳后再点召车",
+   "stop": false,
+   "block": "signal"
+  },
+  "matchedLow": 194,
+  "parkedForCall": false,
+  "waiting": true,
+  "localStockReady": true,
+  "clicks": [
+   "原地换向",
+   "召唤潮汐矿车",
+   "紧急停车"
+  ],
+  "manual": {
+   "parked": [
+    1.8000000000000007,
+    1.8000000000000007,
+    0,
+    1,
+    "brake",
+    "BRAKE",
+    237
+   ],
+   "matched": 237,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  },
+  "alignment": {
+   "sequence": [
+    [
+     1,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     6
+    ],
+    [
+     2,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     9
+    ],
+    [
+     3,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     12
+    ],
+    [
+     4,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     15
+    ],
+    [
+     5,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     18
+    ],
+    [
+     6,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     21
+    ],
+    [
+     7,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     24
+    ],
+    [
+     8,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     27
+    ],
+    [
+     9,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     30
+    ],
+    [
+     10,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     33
+    ],
+    [
+     11,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     36
+    ],
+    [
+     12,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     39
+    ],
+    [
+     13,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     42
+    ],
+    [
+     14,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     45
+    ],
+    [
+     15,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     48
+    ],
+    [
+     16,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     51
+    ],
+    [
+     17,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     54
+    ],
+    [
+     18,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     57
+    ],
+    [
+     19,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     60
+    ],
+    [
+     20,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     63
+    ],
+    [
+     21,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     66
+    ],
+    [
+     22,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     69
+    ],
+    [
+     23,
+     1,
+     "brake",
+     "召唤潮汐矿车",
+     "signal",
+     false,
+     72
+    ]
+   ],
+   "orders": [
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "reverse",
+    "brake",
+    "brake"
+   ],
+   "toasts": [
+    "已换向并制动 · 请点召车"
+   ],
+   "hold": 12,
+   "grants": 0,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  },
+  "beforeDispatch": [
+   "bad-pin",
+   "disabled-pin",
+   "sensor-pin",
+   "wrong-vehicle",
+   "lock-seat",
+   "lock-read",
+   "rail-proof",
+   "wet-route",
+   "lost-port",
+   "main-receiver",
+   "fault",
+   "landing-stop",
+   "berth-lock",
+   "alignment",
+   "gate-low",
+   "gate-high",
+   "both-open",
+   "chock-clear",
+   "chock-locked",
+   "unlocked",
+   "occupied",
+   "loaded",
+   "yard",
+   "rain",
+   "left",
+   "obstacle",
+   "incomplete",
+   "nonfinite",
+   "query-throw",
+   "lost-after-sweep"
+  ],
+  "dispatch": {
+   "matched": 50,
+   "depart": [
+    56,
+    1.8000088969404193,
+    0.0005338164251207714,
+    "power",
+    "",
+    true
+   ],
+   "stop": [
+    86,
+    1.891919177657974,
+    0,
+    "brake",
+    "user-stop",
+    false
+   ],
+   "end": [
+    98,
+    1.891919177657974,
+    0,
+    "brake",
+    "user-stop",
+    false
+   ],
+   "grants": 32,
+   "revoked": 6
+  },
+  "denials": {
+   "occupiedSeatBeforeClick": true,
+   "beforeAndLastTickAndFreshRetry": [
+    "bad-pin",
+    "disabled-pin",
+    "sensor-pin",
+    "wrong-vehicle",
+    "lock-seat",
+    "lock-read",
+    "rail-proof",
+    "wet-route",
+    "lost-port",
+    "main-receiver",
+    "fault",
+    "landing-stop",
+    "berth-lock",
+    "alignment",
+    "gate-low",
+    "gate-high",
+    "both-open",
+    "chock-clear",
+    "chock-locked",
+    "left",
+    "menu",
+    "air",
+    "blocked-foot",
+    "capsule",
+    "fly",
+    "layer",
+    "indoors",
+    "water",
+    "foreign-floor",
+    "steep",
+    "no-floor",
+    "obstructed-foot",
+    "dead-body",
+    "disabled-body",
+    "dynamic-body",
+    "dead-shell",
+    "disabled-shell",
+    "sensor",
+    "other-parent",
+    "rotation",
+    "displaced",
+    "rain",
+    "yard",
+    "other-rider",
+    "named-stop",
+    "invalid",
+    "unlocked",
+    "pending",
+    "wrong-branch",
+    "occupied",
+    "owned",
+    "moving",
+    "high",
+    "transfer",
+    "loaded",
+    "obstacle",
+    "incomplete",
+    "nonfinite",
+    "query-throw",
+    "lost-after-sweep"
+   ],
+   "disabled": [
+    [
+     "rolling",
+     [
+      1.896664368799198,
+      1.899811094390059,
+      -0.18880353545166176,
+      -1,
+      "brake",
+      "RUN",
+      145
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "last-displacement",
+     [
+      1.8000000000000007,
+      1.801183808620218,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      182
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "short-of-home",
+     [
+      1.816532069354264,
+      1.816532069354264,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "unbraked",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "coast",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "emergency",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "emergency",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "not-K",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请等车辆与线路就绪"
+    ]
+   ],
+   "interrupt": [
+    [
+     "user-stop",
+     "user-stop",
+     false
+    ],
+    [
+     "blur",
+     "",
+     true
+    ],
+    [
+     "zero",
+     "",
+     true
+    ],
+    [
+     "negative",
+     "",
+     true
+    ],
+    [
+     "long",
+     "",
+     true
+    ],
+    [
+     "nan",
+     "",
+     true
+    ]
+   ]
+  }
+ }
+}

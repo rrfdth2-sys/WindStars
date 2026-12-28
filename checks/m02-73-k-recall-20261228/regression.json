@@ -1,0 +1,258 @@
+{
+ "scope": "isolated M02-63 assertions only, no world, original telemetry read only",
+ "input": {
+  "controller.mjs": "362d1c69d7e1785b65b20487c08088f2702dc7123c1698c811c4b9a7899a5b66",
+  "revoke63.mjs": "5b287a17e703d7e4c9bb54d59cffdbfacd0a5e89625098efaa88ae72fedb6601",
+  "controller.json": "133cd699de5391248080353b27ae4d9161ccf2049a831a62a7f58537028db4a7",
+  "revoke.json": "cc9c3ff60e19d2f893f9a44939563fd74c016d41f24eeddda74c77e2455c6ffc",
+  "raw/events-001.jsonl": "10e91dedadba7076b77afee8b63222bbcaed81d792b6f6191bceefe9cf5fbb75",
+  "raw/events-002.jsonl": "3f9a8c740841e5df60d0a867bd6cd22c36dec1cc6f5c0d7195bcaa332fbb96d1",
+  "raw/run.json": "3fdce8ae763501a6895fe0a4c165b2312d3d7982b3acfe8432e4aa10c41fd02e"
+ },
+ "original": {
+  "source": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+  "tickTide": "559bc3148bdcc3666d796532ff51be1741b7865d5449e8789d8bbbbec6c300c3",
+  "controller": "0e1a6c1f28f89c8279f7670f4fd76931dd07e83e03cc82f81424ea30c46b1502",
+  "counts": {
+   "rejected": 20,
+   "retained": 5,
+   "arrest": 13,
+   "braking": 2
+  },
+  "controllerExact": true,
+  "selection": "45ed2b58c62dfc76f9c8823623389ac4e16eb2db51e1ebd5b45ec531ecf83e89",
+  "revokeExact": 27
+ },
+ "candidate": {
+  "source": "c331d333bf43d9a3fe491dce12215d6b7328756e4f512b564d230f2dd46e33bb",
+  "tickTide": "559bc3148bdcc3666d796532ff51be1741b7865d5449e8789d8bbbbec6c300c3",
+  "controller": "0e1a6c1f28f89c8279f7670f4fd76931dd07e83e03cc82f81424ea30c46b1502",
+  "counts": {
+   "rejected": 20,
+   "retained": 5,
+   "arrest": 13,
+   "braking": 2
+  },
+  "controllerExact": true,
+  "selection": "d1985ab83f791ad19d7ee8e85356c08597d17a604be16b39e89c7d9c3253a42a",
+  "revokeExact": 27
+ },
+ "cases": [
+  [
+   960,
+   "lower",
+   "leave",
+   "platform",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "weather-or-stock",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "other-service",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "stop-control",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "occupied",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "pin-proof",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "pending",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "wrong-direction",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   960,
+   "lower",
+   "user-stop",
+   "user-stop",
+   "emergency",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "leave",
+   "platform",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "weather-or-stock",
+   "stock-or-weather",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "other-service",
+   "stock-or-weather",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "stop-control",
+   "stock-or-weather",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "occupied",
+   "interlock",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "pin-proof",
+   "interlock",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "pending",
+   "interlock",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "wrong-direction",
+   "stock-or-weather",
+   "park",
+   true
+  ],
+  [
+   2880,
+   "lift",
+   "user-stop",
+   "user-stop",
+   "park",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "leave",
+   "platform",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "weather-or-stock",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "other-service",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "stop-control",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "occupied",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "pin-proof",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "pending",
+   "interlock",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "wrong-direction",
+   "stock-or-weather",
+   "emergency",
+   true
+  ],
+  [
+   5280,
+   "upper",
+   "user-stop",
+   "user-stop",
+   "emergency",
+   true
+  ]
+ ]
+}

@@ -1,0 +1,153 @@
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -13,5 +13,5 @@
+ import type {Character} from "../character";
+ import {createRailCart,railCartPreset,type RailProbe} from "./rail-cart";
+-import {createHoldDriver,holdIntent} from "./rail-hold";
++import {createHoldDriver,holdIntent,reversalDwellSeconds} from "./rail-hold";
+ import {compileFixedRailLane,type RailLine,type RailVec} from "./rail-line";
+ import {railFrame,wheelCenterM,bogieOffsets} from "./rail-volume";
+@@ -347,5 +347,7 @@
+   let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0,shoreForward=0,shoreReverse=0;
+   let recall:WorldRailPlatform|null=null,scanning=false,stopping=false;
+-  const calling=()=>!!recall;
++  // Hold the dispatcher while aligning. No destination or traction grant.
++  let turning=false,turnAge=0,turnOffered=false;
++  const calling=()=>!!recall||turning;
+   const emptySolid=(c:R.Collider)=>c.handle!==obstacle.handle&&!c.isSensor()&&c.isEnabled();
+   function query(a:number,b:number){
+@@ -878,4 +880,10 @@
+       game.p.distanceTo(new V(...callSite.center))<=1.36&&dryDeckBelow(callSite));
+   }
++  function parkedForTurn(){
++    const v=vehicle.view();
++    return !!highCall&&!!tideBody&&!recall&&!trial&&!scanning&&!stopping&&!fault&&!stopControl.view()&&
++      stationAt()===west&&v.station==="home"&&v.parked&&v.direction===-1&&v.reason==="BERTH"&&
++      v.s===west.sM&&v.prev===v.s&&v.v===0&&v.arm==="brake"&&!v.denied;
++  }
+   function parkedForCall(){
+     const v=vehicle.view();
+@@ -917,5 +925,5 @@
+         const x=a+(b-a)*i/count,y=i+1===count?b:a+(b-a)*(i+1)/count;
+         const hit=shaftRuntime.probe(x,y,"main");
+-        if(hit.blockerId!==null||Math.abs(hit.freeM-(y-x))>1e-7)return false;
++        if(hit.blockerId!==null||!Number.isFinite(hit.freeM)||Math.abs(hit.freeM-(y-x))>1e-7)return false;
+       }
+       return true;
+@@ -926,6 +934,34 @@
+     if(!shaft||!highCall||!parkedForCall()||!waiting()||!localStockReady()||o.tideClear?.()!==true)return false;
+     const t=shaft.inspectEmpty(vehicle.view().s);
+-    return t.valid&&t.side==="low"&&t.phase==="dock"&&!t.owner&&t.selected==="main"&&
++    return t.valid&&(vehicle.view().tick===0||t.lock)&&t.side==="low"&&t.phase==="dock"&&!t.owner&&t.selected==="main"&&
+       !t.pending&&!t.moving&&!t.occupied&&!t.owned;
++  }
++  // Only a returned, unoccupied K wagon at the exact low berth. Recheck
++  // both sides of each sweep, including the last dwell tick. Never use a
++  // previous rider flag, a UI snapshot or the cold-start pin grace period.
++  function turnReady(){
++    if(!shaft||!parkedForTurn()||!waiting()||!(game.p.distanceTo(seat())>1.5)||
++       !localStockReady()||o.tideClear?.()!==true)return false;
++    const q=shaft.inspectEmpty(west.sM);
++    return q.valid===true&&q.lock===true&&q.selected==="main"&&q.pending===null&&q.occupied===false&&q.owned===false&&q.moving===false&&
++      q.side==="low"&&q.phase==="dock"&&q.owner===null;
++  }
++  function proveTurn(){
++    return !!shaft&&turnReady()&&provedSection(west.sM,shaft.signal)&&turnReady();
++  }
++  function tickTurn(dt:number){
++    turnAge+=dt;
++    const ok=Number.isFinite(dt)&&dt>0&&dt<=1/30&&turnAge<=railCartPreset.brakeRampS+reversalDwellSeconds+2/30&&proveTurn();
++    if(ok){
++      // A brake order alone does not build brake pressure. Integrate the
++      // original brake at the reverse end stop before selecting forward.
++      vehicle.step(dt);
++      if(turnAge<railCartPreset.brakeRampS)return;
++      driver.apply(1,dt,"park");
++      const v=vehicle.view();
++      if(!v.denied&&v.direction===-1)return;
++    }
++    turning=false;driver.park();
++    o.toast(ok&&parkedForCall()?"已换向并制动 · 请点召车":"换向已中止 · 请检查站位、天气和线路");
+   }
+   function tickTide(dt:number){
+@@ -982,5 +1018,5 @@
+     const b=stopTide;b.type="button";b.dataset.m02="stop-tide";b.textContent="紧急停车";b.hidden=true;
+     key("board").before(b);
+-    b.onclick=()=>{if(recall===highCall&&!controls.hidden&&!b.hidden&&!b.disabled)revoke("user-stop");};
++    b.onclick=()=>{if((recall===highCall||turning)&&!controls.hidden&&!b.hidden&&!b.disabled)revoke("user-stop");};
+   }
+   if(callButton){
+@@ -991,4 +1027,8 @@
+       if(controls.hidden||b.hidden||b.disabled)return;
+       if(highCall&&shaft){
++        if(turnOffered){
++          if(turning||!proveTurn()){o.toast("暂不能换向 · 请检查站位、天气和线路");return;}
++          b.disabled=true;turning=true;turnAge=0;driver.park();return;
++        }
+         if(!tideReady()||!provedSection(vehicle.view().s,shaft.signal)||!tideReady()){
+           o.toast("潮汐矿车未获许可 · 请检查站位、天气和线路");return;
+@@ -1081,4 +1121,5 @@
+   function clear(){
+     if(recall)stopping=true;
++    turning=false;
+     cancelAutomatic();
+     halt(true);
+@@ -1144,5 +1185,9 @@
+   }
+   function tick(dt:number){
+-    if(!busy()){if(recall){if(highCall)tickTide(dt);else tickEmpty(dt);}return false;}
++    if(!busy()){
++      if(turning)tickTurn(dt);
++      else if(recall){if(highCall)tickTide(dt);else tickEmpty(dt);}
++      return false;
++    }
+     game.prev.copy(game.p);game.v.setScalar(0);game.anim="idle";game.traversalAnim=undefined;
+     game.fly=game.glide=game.swim=game.climb=game.air=false;
+@@ -1352,9 +1397,10 @@
+       callButton.hidden=!waitingHere;
+       // Only a request. The click must prove the other services and physical interlocks.
+-      callButton.disabled=!waitingHere||!parkedForCall()||!localStockReady();
+-      callButton.textContent=recall?stopping?"制动中":"召车中":highCall?"召唤潮汐矿车":"召唤矿车";
++      turnOffered=waitingHere&&v.direction===-1&&!calling()&&parkedForTurn();
++      callButton.disabled=!waitingHere||(!turnOffered&&!parkedForCall())||!localStockReady();
++      callButton.textContent=turning?"换向中":turnOffered?"原地换向":recall?stopping?"制动中":"召车中":highCall?"召唤潮汐矿车":"召唤矿车";
+       if(stopTide){
+-        stopTide.hidden=!waitingHere||!recall;stopTide.disabled=stopping;
+-        canvas.dataset.m02TideCall=JSON.stringify({block,fault,age,calling:calling(),direction:v.direction,
++        stopTide.hidden=!waitingHere||!calling();stopTide.disabled=stopping;
++        canvas.dataset.m02TideCall=JSON.stringify({block:turning?"turn":block,fault,age:turning?0:age,calling:calling(),direction:v.direction,
+           arm:v.arm,reason:v.reason,travel:v.travelM,id:line.id,body:obstacle.handle/Number.MIN_VALUE,
+           position:obstacle.translation(),live:obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor()});
+@@ -1415,4 +1461,6 @@
+       berth?("crossing" in berth?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
+     if(waitingHere&&highCall)output.textContent=highCall.title+" · "+(fault?"空车已制动 · 本次召车中止":
++      turning?"制动换向中 · 请留在站台":turnOffered&&!callButton?.disabled?"点原地换向，停稳后再点召车":
++      !recall&&tideBody&&v.direction===-1&&!turnOffered?"请在潮汐廊倒回站底，松键停稳后再下车":
+       !recall?callButton?.disabled?"请等车辆与线路就绪":"点按召车，请在站台等候":
+       ({signal:"驶向西岔",points:"西岔正在转辙",lower:"空车驶向井台",lift:"空车升井中",upper:"空车进站，剩 "+(highCall.sM-v.s).toFixed(1)+" 米"})[block]);
+--- a/src/cartography/rail-hold.ts
++++ b/src/cartography/rail-hold.ts
+@@ -31,5 +31,5 @@
+       parking=true;dwell=0;staged=0;obstacleLock=false;cart.input("brake");
+     },
+-    apply(sign:Direction, dt:number){
++    apply(sign:Direction, dt:number, finish:"drive"|"park"="drive"){
+       const v=cart.view();
+       if(v.blockedBy&&v.v===0&&sign){
+@@ -63,4 +63,6 @@
+       }
+       dwell=0;
++      // A station may select a gear without authorizing traction.
++      if(finish==="park"){staged=0;cart.input("brake");label="PARK";return;}
+       cart.input("power");label="DRIVE";
+     },
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -128,5 +128,6 @@
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
++    "src/cartography/m02-world-ride.ts": "c331d333bf43d9a3fe491dce12215d6b7328756e4f512b564d230f2dd46e33bb",
++    "src/cartography/rail-hold.ts": "1676662e57d6021e03a6c23decf8381a5f434eecc2dd6e0526936fd2462fe65c",
+     "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
