@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 14:33 P0-136 48m分区静态顶点复用，首次分配减量但长帧HOLD
+
+- [1a9c91f0](https://github.com/rrfdth2-sys/WindStars/commit/1a9c91f0b42591a2ab497eb5b8d845e7524d189b)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/1a9c91f0b42591a2ab497eb5b8d845e7524d189b/checks/p0-136-local-20261228/README.zh-CN.md) blob 53c66c96928de42f9ad803eab0aa5de9e80141b2。原已有48m分区及按视锥首传；候选格内逐位一致9数据字顶点复用、不减三角面、原材质/视距/地形/阴影保留。6格首传6,866,640→2,728,752B(-60.26%)，全场首转连续21,289,436→17,151,548B(-19.44%)；首见峰帧墙钟9.311→10.336s，8帧回调CPU P95/最大570.243→604.181ms，热回等0.6模拟秒墙钟43.515→44.815s，长帧未解。连续2.3/2.2模拟秒，143.5776/124.6950墙钟秒，软件仅诊断；3视点主/阴影/调色像素同，镜面2像素越过重复范围1/255。
+- 两处慢帧与10m草地窗口换格推算时点吻合，尚无建格函数直接耗时证据，下一轮先归因；不重复顶点去重或全量预热。不合流，关闭/撤回复现101 Web/17组件，30文件回读。真GPU/Android/持续跨区/冲刺/飞行 NOT RUN，冻结全部保留。
+
 ## 2026-12-28 · 14:16 M02-72 跨井四碰撞体预测唤醒及低站乘降局部通过
 
 - [25cc03c](https://github.com/rrfdth2-sys/WindStars/commit/25cc03c9316056c0005171ba4bce9f3b04d3c93f)，[逐句柄报告](https://github.com/rrfdth2-sys/WindStars/blob/25cc03c9316056c0005171ba4bce9f3b04d3c93f/checks/m02-72-k-wake-20261228/README.zh-CN.md) blob d642c8d71bbfe99a76980ba0a6f02f2ea041fe9c、[乘员核验](https://github.com/rrfdth2-sys/WindStars/blob/25cc03c9316056c0005171ba4bce9f3b04d3c93f/checks/m02-72-k-wake-20261228/RIDER.zh-CN.md) blob 6e9bc454ebef205c74479ae5c332a2fe34282c0e 回读。K真实召车4350原生求解/4350恢复、旁路0，第3534步Y预测上沿15.997707→16.017707m，屏蔽5918→5916（鞍部站台顶面及基础）；4334步31.997793→32.017621m，5916→5914（上层a8/a7轨头）。四独立静态TriMesh实际几何哈希匹配，每个按预期启用，已观察临时禁用候选逐一恢复；非删必要碰撞。与旧Web重叠724采样的4项数据相同，未冒充Web逐句柄证据，原严格HOLD保留。
