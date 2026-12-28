@@ -1,0 +1,244 @@
+--- /dev/null
++++ b/src/world/p0-slots134.ts
+@@ -0,0 +1,181 @@
++// P0-134. Three r180 only. Reuse the fixed Float32 transforms of the existing
++// 48 m Forge tiles. No changes to the tile tests, shading or triangle order.
++import * as T from "three";
++
++type Row={mesh:T.InstancedMesh;cell:{hidden:boolean};z:number};
++type Pass={pool:T.Mesh & {dispose():void};submit:(f:T.Frustum,p:T.Matrix4)=>void};
++type Bin=Map<T.Material,Row[]>;
++const side=512; // four RGBA32F texels per matrix
++const prefix=`
++#define USE_INSTANCING
++uniform highp sampler2D wsTable134;
++attribute float wsSlot134;
++`;
++const load=`void main() {
++  int slot134 = int(wsSlot134);
++  ivec2 t134 = ivec2((slot134 & 511) << 2, slot134 >> 9);
++  mat4 instanceMatrix = mat4(
++    texelFetch(wsTable134, t134, 0),
++    texelFetch(wsTable134, t134 + ivec2(1,0), 0),
++    texelFetch(wsTable134, t134 + ivec2(2,0), 0),
++    texelFetch(wsTable134, t134 + ivec2(3,0), 0));
++`;
++
++// Each original material belongs exclusively to the recovered instanced
++// boxes. Preserve its id for sorting, its pigment hook and the stock variant.
++export function slots134(r:T.WebGLRenderer,scene:T.Scene,root:T.Object3D,bins:Bin,
++                         baseline:()=>Pass[][]){
++  const rows=[...bins.values()].flat(),count=rows.reduce((n,t)=>n+t.mesh.count,0);
++  if(T.REVISION!=="180"||count!==52211||r.capabilities.maxTextureSize<4*side||
++     r.capabilities.maxVertexTextures<1||r.capabilities.precision!=="highp"||
++     "__p0Slots134" in r||!T.ShaderLib.lambert.vertexShader.includes("void main() {"))return;
++  let foreign=false;
++  const owned=new Set<T.Object3D>(rows.map(t=>t.mesh));
++  scene.traverse(o=>{
++    if(!(o instanceof T.Mesh)||owned.has(o))return;
++    if((Array.isArray(o.material)?o.material:[o.material]).some(m=>bins.has(m)))foreign=true;
++  });
++  if(foreign||rows.some(t=>t.mesh.castShadow||t.mesh.receiveShadow||!(t.mesh.material instanceof T.MeshLambertMaterial)))return;
++
++  const h=Math.ceil(count/side),store=new Float32Array(side*h*16);
++  const table=new T.DataTexture(store,side*4,h,T.RGBAFormat,T.FloatType);
++  table.name="p0-134/forge";table.generateMipmaps=false;
++  table.magFilter=table.minFilter=T.NearestFilter;
++  const undo:Array<()=>void>=[];
++  for(const m of bins.keys()){
++    const hook=m.onBeforeCompile,cache=m.customProgramCacheKey,oldKey=cache.call(m);
++    m.customProgramCacheKey=()=>oldKey+"|p0-134";
++    m.onBeforeCompile=(s,renderer)=>{
++      hook.call(m,s,renderer);
++      // r180 caches the material uniform list across program changes. Keep
++      // the entry for both variants. The stock shader has no such sampler.
++      s.uniforms.wsTable134={value:table};
++      if(!s.instancing)s.vertexShader=prefix+s.vertexShader.replace("void main() {",load);
++    };
++    m.needsUpdate=true;
++    undo.push(()=>{m.onBeforeCompile=hook;m.customProgramCacheKey=cache;m.needsUpdate=true});
++  }
++  const resident=new Map<Row,Uint16Array>();
++  let end=0,flushed=0,warmBytes=0,warmRows=0,writeBytes=0;
++  function admit(t:Row,pre=false){
++    const known=resident.get(t);if(known)return known;
++    const n=t.mesh.count,ids=new Uint16Array(n);
++    store.set(t.mesh.instanceMatrix.array,end*16);
++    for(let j=0;j<n;j++)ids[j]=end+j;
++    end+=n;resident.set(t,ids);
++    if(pre){warmBytes+=n*64;warmRows++}
++    return ids;
++  }
++  // Three r180 accepts component ranges in a single scanline only. Addresses
++  // are assigned on first use, so pending data is always one compact suffix.
++  function flush(){
++    if(flushed===end)return;
++    while(flushed<end){
++      const len=Math.min(end-flushed,side-flushed%side);
++      table.addUpdateRange(16*flushed,16*len);flushed+=len;
++    }
++    table.needsUpdate=true;
++  }
++  function restored(){
++    table.clearUpdateRanges();flushed=0;flush();
++  }
++  r.domElement.addEventListener("webglcontextrestored",restored);
++  const prev=new T.Vector3(),ahead=new T.Vector3(),one=new T.Vector3(1,1,1);
++  const last=new T.Quaternion(),turn=new T.Quaternion(),q=new T.Quaternion();
++  const vp=new T.Matrix4(),predicted=new T.Frustum();
++  let seen=false;
++  function forecast(c:T.PerspectiveCamera,f:T.Frustum){
++    if(seen&&resident.size<rows.length){
++      const angle=last.angleTo(c.quaternion),travel=prev.distanceTo(c.position);
++      if((angle>1e-4||travel>.01)&&angle<.8&&travel<12){
++        turn.copy(last).invert().multiply(c.quaternion);
++        q.copy(c.quaternion).multiply(turn);
++        q.slerp(c.quaternion,1-Math.min(1,.18/Math.max(angle,.00001)));
++        ahead.subVectors(c.position,prev).clampLength(0,3).add(c.position);
++        vp.compose(ahead,q,one).invert().premultiply(c.projectionMatrix);
++        predicted.setFromProjectionMatrix(vp);
++        let budget=1024,picks=2;
++        for(const t of rows){
++          const m=t.mesh;
++          if(resident.has(t)||!m.visible||t.cell.hidden||m.count>budget||
++             m.boundingSphere!.distanceToPoint(ahead)>96||f.intersectsObject(m)||
++             !predicted.intersectsObject(m))continue;
++          admit(t,true);budget-=m.count;
++          if(!--picks)break;
++        }
++      }
++    }
++    seen=true;last.copy(c.quaternion);prev.copy(c.position);
++  }
++  function lane(bin:Row[]):Pass{
++    const first=bin[0].mesh,cap=bin.reduce((n,t)=>n+t.mesh.count,0);
++    const geo=new T.InstancedBufferGeometry(),source=first.geometry;
++    // Own the tiny unit box copies so disposing a lane never invalidates an
++    // original attribute. Preserve actual normals, index and UV bytes.
++    for(const [k,a] of Object.entries(source.attributes))geo.setAttribute(k,a.clone());
++    geo.setIndex(source.index!.clone());
++    geo.boundingSphere=first.boundingSphere!.clone();
++    for(const t of bin)geo.boundingSphere.union(t.mesh.boundingSphere!);
++    const slots=new T.InstancedBufferAttribute(new Uint16Array(cap),1).setUsage(T.DynamicDrawUsage);
++    slots.onUpload(()=>slots.clearUpdateRanges());
++    geo.setAttribute("wsSlot134",slots);geo.instanceCount=0;
++    const pool=Object.assign(new T.Mesh(geo,first.material),{dispose:()=>geo.dispose()});
++    pool.name="p0-134/"+first.name;pool.frustumCulled=false;pool.visible=false;root.add(pool);
++    const selected:Row[]=[],prior:Row[]=[],v=new T.Vector4();
++    function submit(f:T.Frustum,p:T.Matrix4){
++      selected.length=0;
++      for(const t of bin){
++        const m=t.mesh;
++        if(!m.visible||t.cell.hidden||!f.intersectsObject(m))continue;
++        const center=m.boundingSphere!.center;
++        t.z=v.set(center.x,center.y,center.z,1).applyMatrix4(p).z;selected.push(t);
++      }
++      if(!selected.length)return;
++      selected.sort((a,b)=>a.z-b.z||a.mesh.id-b.mesh.id);
++      let offset=0,dirty=-1;
++      for(let i=0;i<selected.length;i++){
++        const t=selected[i];
++        if(t!==prior[i]&&dirty<0)dirty=offset;
++        if(dirty>=0)slots.array.set(admit(t),offset);
++        prior[i]=t;offset+=t.mesh.count;
++      }
++      prior.length=selected.length;
++      if(dirty>=0){
++        slots.addUpdateRange(dirty,offset-dirty);slots.needsUpdate=true;
++        writeBytes+=2*(offset-dirty);
++      }
++      geo.instanceCount=offset;pool.visible=true;
++    }
++    return {pool,submit};
++  }
++  const indexed=[...bins.values()].map(bin=>[lane(bin),lane(bin)]);
++  const pools=indexed.slice();
++  let stock:Pass[][]|undefined,active=true,closed=false;
++  // Only the diagnostic switch allocates the old full-size pools. It runs
++  // between passes, keeping the original root population and order.
++  const control={
++    get active(){return active},
++    set active(next:boolean){
++      if(closed||active===next||pools.some(pair=>pair.some(l=>l.pool.visible)))return;
++      for(const pair of pools)for(const {pool} of pair)pool.removeFromParent();
++      const chosen=next?indexed:(stock??=baseline());
++      for(const pair of chosen)for(const {pool} of pair)if(!pool.parent)root.add(pool);
++      pools.splice(0,pools.length,...chosen);active=next;seen=false;
++    },
++    read:()=>({active,rows:resident.size,totalRows:rows.length,count:end,capacity:store.byteLength,
++               warmRows,warmBytes,writeBytes,prepared:end*64}),
++    table
++  };
++  Object.defineProperty(r,"__p0Slots134",{value:control,configurable:true});
++  return {pools,finish(c:T.PerspectiveCamera,f:T.Frustum,main:boolean){
++    if(active){if(main)forecast(c,f);flush()}
++  },dispose(){
++    if(closed)return;
++    closed=true;
++    for(const pair of (active?stock:indexed)??[])for(const {pool} of pair)pool.dispose();
++    for(const restore of undo)restore();
++    r.domElement.removeEventListener("webglcontextrestored",restored);
++    Reflect.deleteProperty(r,"__p0Slots134");
++    resident.clear();table.dispose();
++  }};
++}
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -3,6 +3,7 @@
+ // each 4 m square using only its vertices. Edges shared by tiles are 1 m.
+ // An unknown tile or any opening invalidates the whole 52 m square.
+ import * as T from "three";
++import {slots134} from "./p0-slots134";
+ import {returnBatches59} from "./p0-return59";
+ 
+ const identity = new T.Matrix4();
+@@ -196,7 +197,9 @@
+   if(total!==52211)return;
+   const gl=renderer.getContext();
+   const screen=gl.getParameter(gl.DEPTH_BITS)>=24?ground(scene):null, f=new T.Frustum(),p=new T.Matrix4();
+-  const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
++  const slots=import.meta.env.VITE_WS_PRIVATE_P0_SLOTS134==="1"?
++    slots134(renderer,scene,root,bins,()=>[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)])):undefined;
++  const pools=slots?.pools??[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
+   const original=renderer.render;
+   let busy=false;
+@@ -218,6 +221,7 @@
+         !renderer.localClippingEnabled&&screen.ready(c);
+       for(const cell of cells.values())cell.hidden=!!canHide&&screen!.hidden(c,cell.bounds);
+       for(const pair of pools)pair[isMain?0:1].submit(f,p);
++      slots?.finish(c,f,isMain);
+       if(renderer.shadowMap.type!==T.VSMShadowMap)
+         for(const group of structures)group.select(f,p,isMain?0:1,masked);
+       for(const {mesh} of rows)if(mesh.visible){masked.push(mesh);mesh.visible=false;}
+@@ -235,6 +239,7 @@
+   renderer.render=wrapped;
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    slots?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+     }
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -13,8 +13,9 @@
+   assert.equal(env.WS_M02_SHAFT_PIN,pins.shaft)
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_SLOTS134==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_SLOTS134:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+   const receipt=json("checks/m04-a/receipts/pair/native.json")
+@@ -86,6 +87,8 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/world/p0-slots134.ts": "9733b5985282148e47f46f45244f46126c3b1ba203e9258dd239f178cdc3b925",
++    "src/world/p0-terrain59.ts": "01c9e9b8a1151cd8137169ea1d68d50cd933463856d1fdffb1260ab481061665",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
