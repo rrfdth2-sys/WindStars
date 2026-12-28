@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 14:16 M02-72 跨井四碰撞体预测唤醒及低站乘降局部通过
+
+- [25cc03c](https://github.com/rrfdth2-sys/WindStars/commit/25cc03c9316056c0005171ba4bce9f3b04d3c93f)，[逐句柄报告](https://github.com/rrfdth2-sys/WindStars/blob/25cc03c9316056c0005171ba4bce9f3b04d3c93f/checks/m02-72-k-wake-20261228/README.zh-CN.md) blob d642c8d71bbfe99a76980ba0a6f02f2ea041fe9c、[乘员核验](https://github.com/rrfdth2-sys/WindStars/blob/25cc03c9316056c0005171ba4bce9f3b04d3c93f/checks/m02-72-k-wake-20261228/RIDER.zh-CN.md) blob 6e9bc454ebef205c74479ae5c332a2fe34282c0e 回读。K真实召车4350原生求解/4350恢复、旁路0，第3534步Y预测上沿15.997707→16.017707m，屏蔽5918→5916（鞍部站台顶面及基础）；4334步31.997793→32.017621m，5916→5914（上层a8/a7轨头）。四独立静态TriMesh实际几何哈希匹配，每个按预期启用，已观察临时禁用候选逐一恢复；非删必要碰撞。与旧Web重叠724采样的4项数据相同，未冒充Web逐句柄证据，原严格HOLD保留。
+- 正常低站原生232步两次登乘下车、66步步行、0.457985m横移，历史诊断rider=true不参与授权，实际座位/胶囊/出入联锁正常；不需改游戏。旧K67到低站dir=-1而高站召车parkedForCall要求+1，可能阻止重复召车，尚未实际触发，不能宣布Bug已复现。整趟载人Web返程和再召车、Android/真机NOT RUN。23文件读回、70离线负例均被拒绝；未改生产游戏、画质或冻结范围。
+
 ## 2026-12-28 · 14:02 P0-135 / P0-134 实测矩阵驻留上传减量，帧尾回退 HOLD
 
 - [10dcc0a](https://github.com/rrfdth2-sys/WindStars/commit/10dcc0a609129347ca7de5a16fb964d330803624)，[短测报告](https://github.com/rrfdth2-sys/WindStars/blob/10dcc0a609129347ca7de5a16fb964d330803624/checks/p0-134-owners-20261228/TIMING.zh-CN.md) blob b7377908c654f3dc7192205fb9ccd5e5483f6560 回读。4×MSAA高档云 SwiftShader 478×237，8配对转镜帧工坊重排16,705,792→522,056字节(−96.875%)，各48实际求解步；总局部更新21,267,568→5,083,832，渲染CPU中位104.4065→100.815ms、P95 137.884→152.069ms，回调CPU中位311.177→279.175、P95 374.741→407.342ms。连续21/20间隔126/120步2.1/2.0模拟秒、100.4626/87.5632墙钟秒，推进率0.020903→0.022841，最长间隔5.916→9.433秒回退。连续初分配双方21,289,436字节；候选预留3,342,336矩阵表、预热实传2,606,016，新增预测区域0（非实际全图流送）。
