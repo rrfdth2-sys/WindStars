@@ -1,0 +1,256 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -34,6 +34,8 @@
+    return f.p.clone().addScaledVector(f.u,h).addScaledVector(f.right,.53*hand);};
+  function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool"){
+    const mesh=new T.Mesh(box,mat(color));mesh.position.copy(z.p);mesh.quaternion.copy(z.q);mesh.scale.set(span,h,w);sleeve.add(mesh);
++   if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC132==="1"&&!body&&o.id==="m02.return.foothill.s43.turnout"&&
++      /^(stock|main|west)\.(-1|1)\./.test(label))mesh.userData.wsStatic132="rail."+label.split(".").slice(0,2).join(".");
+    const d=R.ColliderDesc.cuboid(span/2,h/2,w/2);
+    if(!body)d.setTranslation(z.p.x,z.p.y,z.p.z).setRotation(z.q);
+    const c=world.createCollider(d,body);
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -35,6 +35,8 @@
+  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
+  function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
+    const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC132==="1"&&!movable&&!localVisual&&r.id==="m02.ridge-tide.exchange"&&
++      (tag==="deck"||tag==="walk"||tag==="pier"||tag==="stringer"))mesh.userData.wsStatic132="yard";
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+    if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
+    const coll=world.createCollider(c,movable);
+--- a/src/cartography/rail-lift-view.ts
++++ b/src/cartography/rail-lift-view.ts
+@@ -29,6 +29,7 @@
+   const tracked:{mesh:T.Mesh;collider:ReturnType<ColliderFactory>;last:T.Vector3}[]=[];
+   function box(root:T.Group,pos:V3,size:V3,color:number,kind?:Kind,segment?:Segment){
+     const m=new T.Mesh(geo,material(color));m.position.set(...pos);m.scale.set(...size);root.add(m);
++    if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC132==="1"&&root===structure&&kind==="tower")m.userData.wsStatic132="tower";
+     if(kind){
+       const world=m.getWorldPosition(new V()),collider=colliderFactory(world,size,yaw,kind,segment);
+       if(root!==structure)tracked.push({mesh:m,collider,last:world.clone()});
+--- /dev/null
++++ b/src/world/p0-static132.ts
+@@ -0,0 +1,153 @@
++// R8-63 private trial. The creating function opts in individual fixed
++// visuals. No discovery by idle poses, no changes to Rapier or render lists.
++import * as T from "three";
++
++type Box=T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
++type Kind="tower"|"yard"|"rail";
++const proto=T.Mesh.prototype;
++const key=/* @__PURE__ */ T.Material.prototype.onBeforeCompile.toString();
++const plain=(m:T.MeshLambertMaterial)=>m.visible&&m.side===T.FrontSide&&m.opacity===1&&
++  !m.transparent&&!m.wireframe&&!m.alphaTest&&!m.alphaHash&&!m.vertexColors&&!m.stencilWrite&&
++  m.depthTest&&m.depthWrite&&m.depthFunc===T.LessEqualDepth&&m.colorWrite&&m.blending===T.NormalBlending&&
++  !m.polygonOffset&&!m.clippingPlanes&&!m.displacementMap&&!m.normalMap&&!m.bumpMap&&
++  m.onBeforeRender===T.Material.prototype.onBeforeRender;
++function leaf(o:T.Mesh){
++  return o.constructor===T.Mesh&&o.visible&&!o.children.length&&o.layers.mask===1&&
++    o.frustumCulled&&!o.castShadow&&!o.receiveShadow&&!o.renderOrder&&!o.morphTargetInfluences&&
++    !o.customDepthMaterial&&!o.customDistanceMaterial&&o.onBeforeRender===proto.onBeforeRender&&
++    o.onAfterRender===proto.onAfterRender;
++}
++function identify(o:T.Mesh,scene:T.Scene){
++  const p=o.parent,tag=o.userData.wsStatic132 as string|undefined;
++  if(!p||!tag||!(p instanceof T.Group))return;
++  if(tag==="tower"&&p.parent?.parent===scene&&
++    (p.parent.name==="m02.ridge-tide"||p.parent.name==="m02.lift-field.manual"))return "tower";
++  if(p.parent!==scene)return;
++  if(tag==="yard"&&p.name==="m02.ridge-tide.exchange.physical-lab")return "yard";
++  if(/^rail\.(stock|main|west)\.(-1|1)$/.test(tag)&&p.name==="m02.return.foothill.s43.turnout")return "rail";
++}
++type Cell={kind:Kind;rows:Box[]};
++function assemble(scene:T.Scene){
++  const bins=new Map<string,Cell>(),peers=new Map<T.Material,T.Mesh[]>(),tagged={tower:0,yard:0,rail:0};
++  // One mount-time walk, restricted to the four production roots. Store
++  // no world cache or per-view matrix streams. Original objects stay put.
++  for(const root of scene.children){
++    if(!["m02.ridge-tide","m02.lift-field.manual","m02.ridge-tide.exchange.physical-lab",
++      "m02.return.foothill.s43.turnout"].includes(root.name))continue;
++    root.updateWorldMatrix(true,true);
++    root.traverse(o=>{
++      if(!(o instanceof T.Mesh)||!(o.material instanceof T.MeshLambertMaterial))return;
++      const m=o.material,others=peers.get(m)??[];others.push(o);peers.set(m,others);
++      const kind=identify(o,scene);
++      if(!kind||!leaf(o)||!plain(m)||!(o.geometry instanceof T.BoxGeometry))return;
++      const g=o.geometry,cache=m.customProgramCacheKey();
++      if(cache!==key&&cache!==key+"-pigment"||!g.index||g.index.count!==36||g.attributes.position.count!==24||
++         g.drawRange.start||g.drawRange.count!==Infinity||!o.matrixWorld.elements.every(Number.isFinite)||
++         !(o.matrixWorld.determinant()>0)||!(o.matrix.determinant()>0))return;
++      if(!g.boundingSphere)g.computeBoundingSphere();
++      if(!g.boundingSphere||g.boundingSphere.center.lengthSq()!==0||!Number.isFinite(g.boundingSphere.radius))return;
++      tagged[kind]++;
++      const v=o.position,n=kind==="rail"?4:12;
++      const tile=kind==="tower"?Math.floor(v.y/n):
++        [Math.floor(v.x/n),Math.floor(v.y/n),Math.floor(v.z/n)].join("/");
++      const id=[o.userData.wsStatic132,o.parent!.id,g.id,m.uuid,tile].join(":");
++      let cell=bins.get(id);
++      if(!cell){cell={kind,rows:[]};bins.set(id,cell)}
++      cell.rows.push(o as Box);
++    });
++  }
++  const selected=new Set<Box>();
++  const cells=[...bins.values()].filter(c=>c.rows.length>=4);
++  for(const c of cells)for(const o of c.rows)selected.add(o);
++  return {cells,tagged,peers,selected};
++}
++function build({kind,rows}:Cell,others:T.Mesh[]){
++  const first=rows[0],parent=first.parent!,g=first.geometry,m=first.material;
++  const pos=g.attributes.position,norm=g.attributes.normal,uv=g.attributes.uv,ix=g.index!;
++  const stamp=[pos,norm,uv,ix].map(a=>(a as T.BufferAttribute).version);
++  const hook=m.onBeforeCompile,k=m.customProgramCacheKey,mv=m.version;
++  const group=parent.matrixWorld.clone(),world=rows.map(o=>o.matrixWorld.clone());
++  const batch=new T.InstancedMesh(g,m,rows.length);
++  batch.name="p0-132/"+kind;
++  batch.visible=false;batch.matrixAutoUpdate=false;
++  const buffer=batch.instanceMatrix,values=buffer.array;
++  buffer.setUsage(T.StaticDrawUsage);
++  // Sole write. Three uploads on first use. Share across all cameras.
++  for(let i=0;i<rows.length;i++)batch.setMatrixAt(i,rows[i].matrix);
++  batch.computeBoundingSphere();
++  const sphere=batch.boundingSphere!;
++  if(!Number.isFinite(sphere.radius)){batch.dispose();return}
++  parent.add(batch);
++  const version=buffer.version,tag=first.userData.wsStatic132;
++  const center=sphere.center.clone().applyMatrix4(group);
++  const valid=()=>parent.matrixWorld.equals(group)&&batch.parent===parent&&batch.matrixWorld.equals(group)&&
++    batch.material===m&&batch.geometry===g&&!batch.visible&&!batch.castShadow&&!batch.receiveShadow&&
++    batch.count===rows.length&&batch.instanceMatrix===buffer&&buffer.version===version&&buffer.array===values&&
++    !batch.instanceColor&&batch.layers.mask===1&&!batch.renderOrder&&batch.boundingSphere===sphere&&
++    m.version===mv&&m.onBeforeCompile===hook&&m.customProgramCacheKey===k&&plain(m)&&
++    g.attributes.position===pos&&g.attributes.normal===norm&&g.attributes.uv===uv&&g.index===ix&&
++    (pos as T.BufferAttribute).version===stamp[0]&&(norm as T.BufferAttribute).version===stamp[1]&&
++    (uv as T.BufferAttribute).version===stamp[2]&&ix.version===stamp[3]&&
++    g.drawRange.start===0&&g.drawRange.count===Infinity;
++  function show(f:T.Frustum,p:T.Matrix4){
++    if(!valid()||!f.intersectsObject(batch))return false;
++    // Use the same r180 clip z (no perspective divide). Never move a
++    // fixed segment across a live member of the same material's queue.
++    const e=p.elements;
++    let lo=e[2]*center.x+e[6]*center.y+e[10]*center.z+e[14],hi=lo;
++    for(let i=0;i<rows.length;i++){
++      const o=rows[i];
++      if(o.parent!==parent||o.geometry!==g||o.material!==m||o.userData.wsStatic132!==tag||
++        !leaf(o)||!o.matrixWorld.equals(world[i])||!f.intersectsObject(o))return false;
++      if(others.length){
++        const a=world[i].elements,z=e[2]*a[12]+e[6]*a[13]+e[10]*a[14]+e[14];
++        lo=Math.min(lo,z);hi=Math.max(hi,z);
++      }
++    }
++    for(const peer of others){
++      if(!peer.visible||peer.material!==m)continue;
++      if(peer.geometry!==g||peer instanceof T.InstancedMesh)return false;
++      const a=peer.matrixWorld.elements,z=e[2]*a[12]+e[6]*a[13]+e[10]*a[14]+e[14];
++      if(z>=lo-1e-7&&z<=hi+1e-7)return false;
++    }
++    return true;
++  }
++  return {kind,batch,rows,show};
++}
++
++export function staticBoxes132(renderer:T.WebGLRenderer,scene:T.Scene){
++  if(T.REVISION!=="180"||!renderer.capabilities.isWebGL2||renderer.capabilities.maxAttributes<7)return;
++  const {cells,peers,selected,tagged}=assemble(scene);
++  const active:T.InstancedMesh[]=[];
++  const totals={tower:0,yard:0,rail:0},bins={...totals};
++  const controls={active:true,tagged,totals,bins,main:{packed:0,batches:0},mirror:{packed:0,batches:0}};
++  const groups:NonNullable<ReturnType<typeof build>>[]=[];
++  for(const c of cells){
++    const group=build(c,peers.get(c.rows[0].material)!.filter(o=>!selected.has(o as Box)));
++    if(!group)continue;
++    groups.push(group);totals[c.kind]+=c.rows.length;bins[c.kind]++;
++  }
++  if(!groups.length)return;
++  Object.defineProperty(renderer,"__p0Static132",{value:controls,configurable:true});
++  function select(f:T.Frustum,p:T.Matrix4,screen:boolean,masked:T.Mesh[]){
++    const stats=screen?controls.main:controls.mirror;
++    stats.packed=stats.batches=0;
++    if(!controls.active||renderer.clippingPlanes.length||renderer.localClippingEnabled||
++       renderer.capabilities.logarithmicDepthBuffer)return;
++    for(const {batch,rows,show} of groups){
++      if(!show(f,p))continue;
++      for(const o of rows){masked.push(o);o.visible=false}
++      batch.visible=true;active.push(batch);
++      stats.packed+=rows.length;stats.batches++;
++    }
++  }
++  function clear(){
++    for(const b of active)b.visible=false;
++    active.length=0;
++  }
++  function dispose(){
++    clear();Reflect.deleteProperty(renderer,"__p0Static132");
++    for(const {batch} of groups){batch.removeFromParent();batch.dispose()}
++  }
++  return {select,clear,dispose};
++}
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -4,6 +4,7 @@
+ // An unknown tile or any opening invalidates the whole 52 m square.
+ import * as T from "three";
+ import {returnBatches59} from "./p0-return59";
++import {staticBoxes132} from "./p0-static132";
+ 
+ const identity = new T.Matrix4();
+ type Bounds = {x0:number;y0:number;z0:number;x1:number;y1:number;z1:number};
+@@ -198,6 +199,7 @@
+   const screen=gl.getParameter(gl.DEPTH_BITS)>=24?ground(scene):null, f=new T.Frustum(),p=new T.Matrix4();
+   const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
++  const fixed=import.meta.env.VITE_WS_PRIVATE_P0_STATIC132==="1"?staticBoxes132(renderer,scene):undefined;
+   const original=renderer.render;
+   let busy=false;
+   function wrapped(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
+@@ -220,6 +222,7 @@
+       for(const pair of pools)pair[isMain?0:1].submit(f,p);
+       if(renderer.shadowMap.type!==T.VSMShadowMap)
+         for(const group of structures)group.select(f,p,isMain?0:1,masked);
++      if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC132==="1"&&renderer.shadowMap.type!==T.VSMShadowMap&&(isMain||c.layers.mask===1))fixed?.select(f,p,isMain,masked);
+       for(const {mesh} of rows)if(mesh.visible){masked.push(mesh);mesh.visible=false;}
+     };
+     try { original.call(this,s,c); }
+@@ -227,6 +230,7 @@
+       scene.onBeforeRender=before;
+       for(const mesh of masked)mesh.visible=true;
+       masked.length=0;
++      fixed?.clear();
+       for(const pair of pools)pair[isMain?0:1].pool.visible=false;
+       for(const group of structures)group.lanes[isMain?0:1].pool.visible=false;
+       busy=false;
+@@ -235,6 +239,7 @@
+   renderer.render=wrapped;
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    fixed?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+     }
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -13,8 +13,9 @@
+   assert.equal(env.WS_M02_SHAFT_PIN,pins.shaft)
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_STATIC132==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_STATIC132:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+   const receipt=json("checks/m04-a/receipts/pair/native.json")
+@@ -86,6 +87,11 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/cartography/m02-s43-carrier.ts": "d61babd303765689fc663b50aa63cf6231f672caab26056489836f98561ad085",
++    "src/cartography/m02-transfer-native-fixture.ts": "506e09b6ec8b39382ba2211e25952953d5a8c0962959d2293587f4778769ed8f",
++    "src/cartography/rail-lift-view.ts": "038c75c00189cbd24f4fdc6ab101a565baeeffb0b6567728b92de18e30e57f8a",
++    "src/world/p0-static132.ts": "b45fed1cb9e0f7d9fd0c3322342838a8c67dc2ad8df181cf0ba7b48a1d466e19",
++    "src/world/p0-terrain59.ts": "85822b657474c3a2362fe989dde9e9e63df18dd083158bd4ed0c3c9ba7d3632c",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
