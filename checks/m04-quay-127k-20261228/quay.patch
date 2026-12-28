@@ -1,0 +1,335 @@
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/tea.ts
+@@ -0,0 +1,149 @@
++// A local detour, sharing the original tour's input, map, draw and clear hooks.
++// The standard tour remains the sole owner everywhere else. No game state setters.
++import {Vector3,type Object3D,type Camera} from "three"
++import {makeTour as six} from "./guide"
++import {bridge} from "./paths"
++import {dressQuay} from "./tea-art"
++import {wayMarks} from "../../cartography/wayfinding"
++
++type Args=Parameters<typeof six>
++type Foot=Parameters<Args[0]>[0]
++type Visit=readonly [number,number,number,string]
++const at=(i:number,y:number,label:string):Visit=>[bridge[i][0],y,bridge[i][1],label]
++const path:Visit[]=[
++  at(0,18.3,"风语草原"),at(1,16.8,"沿草原向东"),at(2,11.84,"沿坡下行"),
++  at(3,7.9,"树和岩石之间"),at(4,7.65,"转向青瓦"),at(5,5.68,"镇口缓坡"),
++  at(6,5.26,"绕到大石东侧"),[42.2,3.56,92.7,"循檐下紫藤靠近"],
++  [42.6,3.21,89.55,"到花丛间看茶案"],[44,3.21,88.9,"从正门入棚"],
++  [44,3.21,85.38,"在茶案前站稳"],[40.30,3.21,85.38,"从两柱之间向西"],
++  [38,3.21,85.38,"进入双排红灯"],[38,3.21,81.65,"西排第三盏前左转"],
++  [34.15,3.21,81.42,"找灯旁的星光"],[38,3.21,81.65,"回到灯巷中间"],
++  [38,3.21,85.20,"沿灯巷向南"],[38,3.21,88.6,"顺着石板出镇"],
++  [33.8,3.68,93,"转向大石西侧"],[33.6,5.14,98.55,"从西侧绕上坡"],
++  at(5,5.68,"重回镇口"),at(4,7.65,"循原路上坡"),at(3,7.9,"向树左侧转"),
++  at(2,11.84,"沿草坡向西"),at(1,16.8,"回到草原"),at(0,18.3,"在起点站稳")
++]
++const viewAt=8,starAt=14,turn=20
++const title="流灯茶棚 · 紫藤寻星"
++const gap=(p:Foot,k:number)=>Math.hypot(p.x-path[k][0],p.z-path[k][2])
++const arrow=(v:number)=>"↑↗→↘↓↙←↖"[Math.round(v*4/Math.PI)&7]
++const look=(p:Foot,yaw:number)=>Math.atan2(44-p.x,p.z-83.62)-yaw
++function line(p:Foot,k:number){
++  const [x,h,z]=path[k-1],[u,y,v]=path[k],dx=u-x,dz=v-z,l=Math.hypot(dx,dz)
++  const t=Math.max(0,Math.min(1,((p.x-x)*dx+(p.z-z)*dz)/(l*l)))
++  const d=Math.hypot(x+dx*t-p.x,z+dz*t-p.z)
++  if(d>(k>viewAt&&k<18?1.18:1.65)||Math.abs(p.y-h-(y-h)*t)>(k>=viewAt&&k<=17?.55:1.65))return
++  return {x,z,t,d,dx,dz,l}
++}
++function entrance(p:Foot){
++  let from=0,best=Infinity
++  for(let k=1;k<=viewAt;k++){
++    const q=line(p,k)
++    if(q&&q.d<=best){best=q.d;from=k}
++  }
++  return from
++}
++export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
++  collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
++  const original=six(layer,view,d,toast)
++  if(visual)dressQuay(visual,collection)
++  let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
++  let wasHere=false,standing=false
++  const last=new Vector3(),clip=new Vector3()
++  const pause=()=>{held=0;focused=false;original.pause()}
++  const stop=()=>{k=0;standing=false;observed=false;attempted=false;pause()}
++  const clear=()=>{stop();original.clear()}
++  const byCounter=(p:Foot)=>gap(p,viewAt)<.93&&Math.abs(p.y-3.21)<.33&&layer(p)==="L0"
++  function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
++    if(!k){original.step(p,foot,yaw,busy);return}
++    if(busy||layer(p)!=="L0"||Math.hypot(last.x-p.x,last.y-p.y,last.z-p.z)>.55){
++      stop();return
++    }
++    const still=standing&&foot&&Math.hypot(last.x-p.x,last.y-p.y,last.z-p.z)<.006
++    last.set(p.x,p.y,p.z);standing=foot
++    if(k===viewAt){
++      focused=still&&byCounter(p)&&Math.cos(look(p,yaw))>.85
++      if(!focused)held=0
++      return
++    }
++    if(!foot||!line(p,k))return
++    const radius=k===starAt?.39:k===path.length-1?.46:k>viewAt&&k<=17?.42:.69
++    if(gap(p,k)>radius)return
++    if(k===starAt){
++      if(!collected())return
++      toast(wasHere?"旧星仍在 · 循红灯回草原":"已找到灯下的星 · 循红灯回草原")
++    }
++    if(k===path.length-1){
++      if(!still)return
++      stamped=true;stop()
++      toast("小记 · 紫藤星茶　已回到风语草原")
++    }else k++
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!k){original.observe(camera,dt,playing);return}
++    if(k!==viewAt||observed||!focused)return
++    if(!playing||!(dt>0)||!Number.isFinite(dt)){held=0;return}
++    // Both glazed jars must fit on screen. Count distinct camera frames, never fixed-step catch-up.
++    for(const x of [43.45,44.55]){
++      clip.set(x,4.39,83.62).project(camera)
++      if(!(Math.abs(clip.x)<.94&&Math.abs(clip.y)<.9&&Math.abs(clip.z)<=1)){held=0;return}
++    }
++    held+=Math.min(.08,dt)
++    if(held>=.24)observed=true
++  }
++  function hint(p:Foot,yaw:number){
++    if(!k)return original.hint(p,yaw)
++    if(k===viewAt&&byCounter(p)){
++      if(observed)return "看清茶罐后，打开地图答题"
++      const diff=look(p,yaw)
++      return Math.cos(diff)>.85?"停步看茶案 · 留意两只青罐":arrow(diff)+" 转身看茶案"
++    }
++    if(k===path.length-1&&gap(p,k)<=.46)return "松开移动 · 在草原站稳"
++    const q=line(p,k)
++    if(!q)return "偏离小径 · 沿来路退回"
++    const t=Math.min(1,q.t+(k>=viewAt&&k<=17?.95:1.7)/q.l)
++    const angle=Math.atan2(q.x+q.dx*t-p.x,p.z-q.z-q.dz*t)-yaw
++    const name=k===starAt&&collected()?"到第三盏灯旁留印":path[k][3]
++    return arrow(angle)+" "+name+" · "+Math.ceil(gap(p,k))+" m"
++  }
++  function menu(list:HTMLElement,p:Foot,close:()=>void){
++    original.menu(list,p,()=>{stop();close()})
++    if(layer(p)!=="L0"||original.active())return
++    const start=entrance(p)
++    if(!start&&!k)return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Quay="lantern-tea"
++    panel.open=true
++    const quiz=k===viewAt&&byCounter(p)&&observed
++    head.textContent=quiz?"两只青罐之间，隔着几只白罐？":k?title+" · "+(k<=viewAt?"看茶案":k<=starAt?"寻灯":"归途"):stamped?"已收录 · 紫藤星茶":title
++    panel.append(head)
++    function choice(mark:string,label:string,small:string,action:()=>void){
++      const b=document.createElement("button"),badge=document.createElement("span")
++      const group=document.createElement("span"),note=document.createElement("small")
++      b.type="button";badge.className="way-code";badge.textContent=mark
++      note.textContent=small;group.append(label,note);b.append(badge,group)
++      b.onclick=()=>{action();close()};panel.append(b)
++    }
++    if(!k){
++      choice(wayMarks.side.glyph,stamped?"重游流灯茶棚":"看茶罐，解灯谜",collected()?"沿灯巷重访旧星，再步行回到风语草原":"穿过紫藤茶棚，寻找原有星光，再回草原",()=>{
++        clear();k=start;wasHere=collected();last.set(p.x,p.y,p.z)
++        toast("掌柜说，青罐之间藏着灯巷的线索")
++      })
++    }else if(quiz){
++      for(const answer of ["两只","一只","三只"])choice("?",answer,"",()=>{
++        if(answer==="一只"){
++          k=viewAt+1;pause()
++          toast("答对了！穿棚向西，从南首隔一盏，去第三盏红灯")
++        }else{attempted=true;observed=false;pause();toast("再看看 · 只数两只青罐中间的白罐")}
++      })
++    }else{
++      const note=document.createElement("small")
++      note.textContent=k===viewAt&&attempted?"只数两只青罐中间的白罐。":k<=viewAt?"站在花丛间看茶案，再开地图答题。":k<=starAt?"西排从南往北，隔过第二盏，找第三盏。":k<turn?"沿灯巷回到镇口。":"从镇口上坡，回草原收录小记。"
++      panel.append(note)
++    }
++    if(k)choice("×","结束茶棚指引","保留原有星光，谜题下次重来",clear)
++    list.prepend(panel)
++  }
++  return {step,observe,pause,hint,menu,clear,active:()=>!!k||original.active(),
++    snapshot:()=>k?{...original.snapshot(),leg:"tea" as const,index:k,observed,stamped}:stamped?{...original.snapshot(),stamped}:original.snapshot()}
++}
+diff --git a/src/preview/m04-tour/tea-art.ts b/src/preview/m04-tour/tea-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/tea-art.ts
+@@ -0,0 +1,155 @@
++// A small, original tea festival setting on the existing plaza.
++// All coordinates are in the existing WorldCore. No lights, scene tick or colliders.
++import * as T from "three"
++import {Ink,P,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import {terrainSurface} from "../../cartography/ravine-habitat"
++import {height} from "../../land"
++
++type Visual=ReturnType<typeof installTrail>
++const V=T.Vector3, TAU=Math.PI*2, {sin,cos}=Math
++const ground=(x:number,z:number)=>terrainSurface(height,x,z)
++const tile="1/3"
++const choice=(n:number)=>{const x=sin(n*61.81+9.34)*256.03;return x-Math.floor(x)}
++const iris=[0x7859b3,0x9375d6,0xb39af0,0xe3c5ff,0xffdded]
++const green=[0x196061,0x21826f,0x51aa80,0x86bf81,0xc2d98e]
++const petals=[0xff8fa5,0xffcbcc,0xffe9bf,0xe1c2ff,0xa4c6ff]
++
++function paint(){
++  const ink=new Ink()
++  const diamond=(x:number,y:number,z:number,w:number,h:number,color:number,shine:number)=>{
++    const at=(i:number)=>new V(x+sin(i*TAU/8)*w*(i%2?.28:1),y+cos(i*TAU/8)*h*(i%2?.28:1),z)
++    for(let i=0;i<8;i++)ink.tri(new V(x,y,z+.012),at(i),at(i+1),color,shine)
++  }
++  // Fold each leaf and petal along a raised midrib, with a warmer lit edge.
++  function leaf(p:T.Vector3,angle:number,r:number,dy:number,w:number,shade:number,tip:number,shine=0){
++    const u=cos(angle),v=sin(angle),q=p.clone().add(new V(r*u,dy,r*v))
++    const mid=p.clone().lerp(q,.47),ridge=mid.clone();ridge.y+=w*.44
++    for(const side of [-1,1]){
++      const edge=mid.clone().add(new V(v*w*side,0,-u*w*side))
++      ink.tri(p,ridge,edge,side>0?shade:tip,shine)
++      ink.tri(edge,ridge,q,tip,shine+.055)
++    }
++  }
++  function flower(p:T.Vector3,r:number,key:number,color:number){
++    for(let j=0;j<5;j++){
++      const t=TAU*j/5+key*4.12
++      leaf(p,t,r,.022+cos(t)*r*.35,.41*r,color,0xffe9df,.26)
++    }
++    diamond(p.x,p.y+.023,p.z+.017,r*.36,r*.41,P.gold,.95)
++  }
++  // Follow the curved eave. Open central bay leaves the counter readable.
++  ink.part("01 · violet racemes")
++  for(const side of [-1,1]){
++    const vine=(t:number)=>new V(44+side*(.22+2.81*t),6.40+.35*t**4+.073*cos(t*10),87.55+.13*sin(6*t))
++    for(let j=0;j<14;j++){
++      const t=j/14,p=vine(t),q=vine((j+1)/14)
++      tube(ink,p,q,.038,.034,P.pine,5,P.moss,0,false)
++      for(let f=0;f<5;f++){
++        const s=choice(j*7+f+side),a=p.clone().lerp(q,s)
++        leaf(a,TAU*s+f,.16+s*.15,.11-.31*choice(j-f*2),.078,green[f%3],green[2+f%3])
++      }
++      if(j<2||j===10||j===11)continue
++      const len=.20+t*.58+choice(j*5+side)*.54
++      const stem=(s:number)=>new V(p.x+.068*sin(s*6+j),p.y-s*len,p.z+.064*sin(s*3-j))
++      tube(ink,p,stem(1),.011,.003,green[1],4,green[2],0,false)
++      for(let f=0;f<8;f++){
++        const s=f/8,r=(.142-.076*s)*(.84+.24*choice(f*j+side))
++        for(let k=0;k<3;k++){
++          const a=stem(s),angle=k*TAU/3+f*2.4
++          const idx=Math.min(3,Math.floor(2.9*s+choice(f+k+j+side)))
++          leaf(a,angle,r,-r*.87,r*.52,iris[idx],iris[idx+1],.16+s*.27)
++        }
++      }
++    }
++    for(let j=0;j<3;j++){
++      const x=44+side*[.64,1.35,2.79][j],y=[5.91,5.59,5.25][j],z=87.75
++      tube(ink,new V(x,6.49+j*.057,z-.14),new V(x,y,z),.009,.007,P.brass,4,P.gold,.28,false)
++      diamond(x,y,z,.077+j*.015,.16+j*.019,P.gold,.92)
++      diamond(x,y,z+.024,.033,.095,P.ivory,1.3)
++    }
++  }
++  ink.part("02 · tea cloth and the garden moon")
++  // The fabric sits on the wooden face. It never spans the playable doorway.
++  const banner=(x:number,t:number)=>new V(x,4.16-t*(.65+.055*cos((x-44)*4.7)),83.974+.016*cos(x*13)+.035*t)
++  for(let j=0;j<64;j++){
++    const a=42.29+j*3.42/64,b=a+3.42/64
++    const stripe=(u:number,v:number,c:number,q:number)=>ink.quad(banner(a,u),banner(b,u),banner(b,v),banner(a,v),c,q)
++    stripe(0,.10,P.brass,.27)
++    stripe(.10,.81,j%5===0?0x235067:0x21445d,.23)
++    stripe(.81,.91,P.enamel,.32)
++    stripe(.91,1,P.gold,.32)
++  }
++  for(let j=-2;j<=2;j++){
++    const x=44+j*.55,y=3.835+.024*cos(j*5)
++    diamond(x,y,84.062,j===0?.145:.089,j===0?.17:.113,P.ivory,.85)
++    diamond(x,y,84.088,.037,.058,P.sky,.64)
++    if(j!==0)continue
++    const ring=(s:number,r:number)=>new V(x+cos(s)*r,y+sin(s)*r,84.049)
++    for(let i=0;i<24;i++){
++      const a=i*TAU/24,b=(i+1)*TAU/24
++      ink.quad(ring(a,.186),ring(a,.207),ring(b,.207),ring(b,.186),P.brass,.52)
++    }
++  }
++  ink.part("03 · lantern-side borders")
++  for(const [cx,cz,span,zspan,count] of beds){
++    for(let j=0;j<count;j++){
++      const t=j*2.39996,rr=Math.sqrt((j+.5)/count)
++      const x=cx+cos(t)*rr*span,z=cz+sin(t)*rr*zspan,y=ground(x,z)
++      const h=.24+.37*choice(j*13+cx),p=new V(x,y-.034,z)
++      const q=new V(x+.09*cos(t),y+h,z+.07*sin(t))
++      tube(ink,p,q,.012,.009,green[1],3,green[2],0,false)
++      for(let f=0;f<4;f++){
++        const s=choice(j*7+f+cx)
++        leaf(p.clone().lerp(q,.10+s*.33),t+f*1.7,.19+s*.18,.11+s*.05,.066,green[f],green[f+1],.09)
++      }
++      flower(q,.094+.051*choice(j+cx),t,petals[Math.floor(5*choice(j+cz))])
++    }
++  }
++  // Petals near the third red lantern and the tea counter. Stop clear of the star itself.
++  for(let i=0;i<46;i++){
++    const t=i*2.39996,r=.35+choice(i)*.72,x=(i<23?34.78:44)+r*cos(t)
++    const z=(i<23?80:86.25)+r*sin(t)
++    const p=new V(x,Math.max(3.238,ground(x,z)+.028),z)
++    leaf(p,t,.11,.011,.034,petals[i%5],P.ivory,.14)
++  }
++  return ink
++}
++
++// Preserve the main tracks at X=38 and X=42, and the route between the pavilion posts.
++const beds=[
++  [39.59,90.48,.88,.66,18],[39.25,91.65,.56,.76,11],
++  [46.56,87.72,.80,.62,17],[46.07,89.36,1.12,.68,24],[45.33,90.69,1.29,.61,24],
++  [34.00,79.58,.59,.36,11],[33.73,83.38,.67,.32,8]
++]
++
++export function dressQuay(visual:Visual,collection:T.Object3D){
++  const a=paint(),silk=new T.Mesh(a.geometry(),visual.material)
++  silk.name="quay-moon"
++  visual.add(silk,"landmarks",tile)
++  // E09 is already in the mounted Forge collection. Keep its instancing and wind material.
++  for(const [name,size] of [["Flower_3_Group",.29],["Fern_1",.112]] as const){
++    const model=collection.getObjectByName(name)
++    if(!model)throw Error("Missing original plant "+name)
++    model.traverse(part=>{
++      if(!(part instanceof T.Mesh))return
++      const batch=new T.InstancedMesh(part.geometry,part.material,beds.length*3)
++      const o=new T.Object3D()
++      beds.forEach(([cx,cz,rx,rz],j)=>{
++        for(let k=0;k<3;k++){
++          const i=j*3+k,t=i*2.4+size*9,x=cx+cos(t)*rx*.8,z=cz+sin(t)*rz*.83
++          o.position.set(x,ground(x,z)-.018,z)
++          o.rotation.y=t
++          o.scale.setScalar(size*(.91+.24*choice(i)))
++          o.updateMatrix()
++          batch.setMatrixAt(i,o.matrix)
++          batch.setColorAt(i,new T.Color(name==="Fern_1"?0xa3deb8:0xffdedc))
++        }
++      })
++      batch.computeBoundingBox();batch.computeBoundingSphere()
++      batch.boundingBox!.expandByScalar(.25);batch.boundingSphere!.radius+=.25
++      batch.name="quay-"+name
++      visual.add(batch,"plants",tile)
++    })
++  }
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -160,4 +160,6 @@
+     "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
+     "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
++    "src/preview/m04-tour/tea.ts": "80db7676d3bc7a17823ed66189b0bb42e78ac6d4f44e2aa33b522fc4047b77b9",
++    "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+     "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+@@ -188,8 +190,8 @@
+     "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
+   if(tour){
+-    source='import {makeTour as makeM04Tour} from "./preview/m04-tour/guide";\n'+source;
++    source='import {makeTour as makeM04Tour} from "./preview/m04-tour/tea";\n'+source;
+     after('{"visual":true,"discovery":true},canvas.dataset);',
+       '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
+-      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast);');
++      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast,()=>found.includes(3),m04d.visual,assets.scenery.scene);');
+     after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
+       '    if(m04tour.active())m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
