@@ -32,7 +32,16 @@ def summary(rows,span):
         f=span[r['serial']-begin]
         assert all(f[k]==r[k] for k in ['draw','tri','steps','renderWall','frameWall','elapsedInMs','raf','programs','arm','phase'])
     assert sum(r['steps']for r in span)==rows[-1]['ownerSteps']-rows[0]['ownerSteps']+rows[0]['steps']
-    return {**measure(span),'firstSerial':begin,'lastSerial':end,'sampled':len(rows)}
+    assert all(r['nextSteps']==r['nextSolverCalls']for r in span)
+    assert all(a['nextSteps']==b['steps']for a,b in zip(span,span[1:]))
+    intervals={}
+    for name,seq in [('all',span),('A',[s for s in span if s['arm']=='A']),('B',[s for s in span if s['arm']=='B'])]:
+        elapsed=sum(r['raf']for r in seq)/1000
+        count=sum(r['nextSteps']for r in seq)
+        intervals[name]=dict(frames=len(seq),fromNextSteps=count,advancedSeconds=round(count/60,6),
+                  actualSeconds=round(elapsed,6),simPerWall=round(count/(60*elapsed),7),
+                  fps=round(len(seq)/elapsed,5),p95ms=triple([r['raf']for r in seq])[1])
+    return {**measure(span),'firstSerial':begin,'lastSerial':end,'sampled':len(rows),'startToStart':intervals}
 def clocktimes(path):
     s=path.read_text()
     def moment(label):return datetime.strptime(re.search(r'(?m)^(\d\d:\d\d:\d\d) '+label+' ',s)[1],'%H:%M:%S')
@@ -50,7 +59,8 @@ def window(root,dest):
         s=frames[n];p=samples.get(n,{})
         assert s['pins'] and not s['fallback'] and s['steps']==s['solverCalls']
         selected.append(dict(serial=n,phase=p.get('phase','between'),arm=p.get('arm',''),steps=s['steps'],
-             solverCalls=s['solverCalls'],colliders=s['colliders'],pins=int(s['pins']),fallback=int(bool(s['fallback'])),
+             solverCalls=s['solverCalls'],nextSteps=frames[n+1]['steps'],nextSolverCalls=frames[n+1]['solverCalls'],
+             colliders=s['colliders'],pins=int(s['pins']),fallback=int(bool(s['fallback'])),
              active=s['active'],programs=s['programs'],draw=s['draw'],tri=s['tri'],elapsedInMs=round(s['raf'],4),
              raf=round(frames[n+1]['raf'],4),frameWall=round(s['frame'],3),renderWall=round(s['render'],3)))
     span=summary(rows,selected)
@@ -60,7 +70,7 @@ def window(root,dest):
     doc={'softwareOnly':True,'web':profile['web'],'profile':h(dest/'profile.json'),'window':h(out),
          'dayUTC':'2026-12-28','launch':clocktimes(root.with_suffix('.log')),'fixedSeconds':'1/60','dtLimitSeconds':.1,
          'sampled':sampled(rows),'continuousMixed':span,
-         'definition':'simPerWall divides by incoming intervals. intervalFps uses outgoing intervals. P50 / P95 / max are nearest rank.',
+         'definition':'startToStart pairs the outgoing interval with steps observed at the next callback. Other simPerWall divides by incoming intervals. intervalFps uses outgoing intervals. P50 / P95 / max are nearest rank.',
          'historical':{k:sampled(j(dest/('diagnostic-'+k+'.json'))['rows']) for k in ['first','shared']}}
     (dest/'elapsed.json').write_text(json.dumps(doc,separators=(',',':'))+'\n')
     return doc

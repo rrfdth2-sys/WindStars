@@ -50,8 +50,8 @@ for snap in [here/'profile.json',*sorted(here.glob('diagnostic-*.json'))]:
             values=[r[k] for r in rows]
             assert abs(statistics.median(values)-middle)<.0011 and max(values)==worst
     print(snap.name,len(p['rows']),'profile rows OK')
-def check_env(d,base=False,target=proof):
-    assert d['web']==(WEB if base else target['web']) and d['launcher']==(BOOT if base else target['launcher'])
+def check_env(d,base=False):
+    assert d['web']==(WEB if base else proof['web']) and d['launcher']==(BOOT if base else proof['launcher'])
     assert d['size']==size and d['settings']==config
     assert d['offline'] and d['verifiedGuards'] and not d['error'] and d['depth']==24 and d['sample']==4 and d['dpr']==1
     assert 'SwiftShader' in d['gpu']
@@ -67,13 +67,7 @@ def parse(x):
     except ValueError:return x
 if (here/'score.json').exists():
     stats=j(here/'score.json')
-    assert stats['base']==BASE and stats['softwareOnly'] and stats['samplesSha']==h(here/'samples.csv')
-    target=proof
-    if stats['patch']!=delta:
-        # The build milestone retains the pinned first diagnostic, pending the revised profile.
-        assert h(here/'score.json')=='2520cd869a78e24d70a25533be96703f740f56a3d12494211b09482ef106569f'
-        target=j(here/'alias-first.json')[0]['environment']
-        print('historical first profile only, no new time claim')
+    assert stats['base']==BASE and stats['softwareOnly'] and stats['patch']==delta and stats['samplesSha']==h(here/'samples.csv')
     data=[{k:parse(x) for k,x in row.items()}for row in csv.DictReader((here/'samples.csv').open())]
     for a in data:
         assert a['arm'] in ('A','B') and a['draw']==1+a['mirrorDraw']+a['mainDraw']
@@ -86,7 +80,7 @@ if (here/'score.json').exists():
         else:assert a['batches']==a['cut']==a['dirty']==a['packed']==0
     assert set(a['session']for a in data)==set(range(1,1+len(stats['sessions'])))
     for i,run in enumerate(stats['sessions'],1):
-        check_env(run['env'],target=target);rows=[a for a in data if a['session']==i]
+        check_env(run['env']);rows=[a for a in data if a['session']==i]
         assert [r['seq']for r in rows]==list(range(len(rows)))
         assert set(a['phase']for a in rows)==set(run['phases'])
         for k,res in run['phases'].items():
