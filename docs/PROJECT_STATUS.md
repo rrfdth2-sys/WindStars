@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 15:05 M02-74 R8-63+127/127K 完整大世界独立待验Web包
+
+- [66d5f1d](https://github.com/rrfdth2-sys/WindStars/commit/66d5f1d5db87307197d0deb7baf4591e5cd93da3)，[交付报告](https://github.com/rrfdth2-sys/WindStars/blob/66d5f1d5db87307197d0deb7baf4591e5cd93da3/checks/m02-74-k-private-web-20261228/README.zh-CN.md) blob 7e7b6652c0d3fdca354b3ccc05f3710f373f0b04。用户私人存储ZIP 17,915,865字节127项逐字读回一致，SHA256 28183860eaa97a407ce3a99107b8a0a19641535f1dc2ddba70a44deca30f3c5d；101Web ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209、17组件 a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99、70固定资源匹配。仅127/127K，角色D/全图/高档保留，未含73及全部渲染HOLD。仅改启动标识及独立资料路径，旧档键原样但独立浏览器Profile。
+- 完整解压双击Play-High.cmd，Node24+Edge/Chrome。37脚本语法、模拟首访/再次启动、101资源映射与5损坏包拒绝、自检通过，未真实启动新包Windows图形窗口/冷重开、硬件FPS/Android NOT RUN。M02-71同页面召车/升井/上下车与M02-72局部已核，不等于完整返程/整趟严格PASS，保持待验，不宣称正式放行；冻结范围、双挡架、轨道新增0、未签发APK/未转存本机/未向GitHub上传私包。
+
 ## 2026-12-28 · 14:58 P0-137 草地10m窗口换格直接归因、缓存热态减量HOLD
 
 - [e1592128](https://github.com/rrfdth2-sys/WindStars/commit/e1592128d9bd891ff47b8ad5bf6f0bf437b20e93)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e1592128d9bd891ff47b8ad5bf6f0bf437b20e93/checks/p0-137-meadow-20261228/README.zh-CN.md) blob a73bf1b4ac99d5ade280cea2b8675e8bee088d1a。三轮转镜换格实测同步草格生成占计时空档84–91%；候选保留49活动格、最多14近邻缓存/每次提前1格，后5次跨线35/35命中（A0/35），取格CPU合计360.923→0.278ms、首传2,473,296→0B，转镜8输入回调CPU P95 496.087→358.900ms，热态5输入415.341→334.918ms；热态最长后续间隔11.6996→12.1495s、真实推进率0.015328→0.013897（−9.34%），步行CPU P95 405.492→412.402ms，长尾未解。三同帧主/阴影/调色零差，步行镜面1像素1级。保留默认OFF/HOLD，不宣称FPS。
