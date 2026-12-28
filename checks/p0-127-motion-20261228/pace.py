@@ -63,16 +63,38 @@ def native(d,h,readRows=False):
  record=speed(r['started'],r['end']['utc'],n)
  assert n==h.get('steps',n)
  if readRows:
-  check=hashlib.sha256();cpu=[];wall=[];solve=[]
+  check=hashlib.sha256();cpu=[];wall=[];solve=[];indexes=[]
+  session=r['session67'];assert session['started']==r['started']
+  pauses={q['n']:q for q in session['pauses']}
+  assert len(pauses)==len(session['pauses'])
   for p in sorted(d.glob('steps-*.local.jsonl')):
    with p.open('rb')as f:
     for line in f:
      check.update(line)
      row=json.loads(line)
      assert row['steps']==row['solves']==row['n']==len(cpu)+1
+     if row['n'] in pauses:
+      q=pauses[row['n']]
+      assert q['snapshotSHA']==q['resumedSHA'] and q['rawSHA']==check.hexdigest()
+      assert stamp(r['started'])<=stamp(q['at'])<stamp(q['resume'])<=stamp(r['end']['utc'])
+     indexes.append(row['fullIndexes'])
      wall.append(round(1000*row['time'][0]));cpu.append(round(1000*row['time'][1]));solve.append(round(1000*row['time'][2]))
   assert len(cpu)==n and check.hexdigest()==h['rawHash']
+  assert indexes[0]==1 and all(y>=x for x,y in zip(indexes,indexes[1:]))
+  assert all(1<=i<=n for i in pauses)
+  held=round(sum((stamp(q['resume'])-stamp(q['at'])).total_seconds()for q in pauses.values()),3)
+  record.update(heldS=held,pauses=[{k:q[k]for k in ['n','at','resume','rawSHA','snapshotSHA','resumedSHA']}for q in pauses.values()],
+                excludingHold=speed(None,None,n,seconds=record['seconds']-held),
+                firstAndLastIndexCounter=[indexes[0],indexes[-1]],indexDeltaAfterFirst=indexes[-1]-indexes[0])
   timing=dict(sim=stats(cpu),simWall=stats(wall),worldStepWall=stats(solve))
+  # One counter snapshot before draw per actual step, including host probes.
+  # Step one has no earlier snapshot. Do not assume an initial counter value.
+  periods=[('toCoach',1,666),('coach',667,4138),('transfer',4139,7134),
+           ('summon',7135,17405),('board',17406,17455),('TideBack',17456,27983),('exit',27935,27983)]
+  assert n==periods[-1][-1] and all(x[2]+1==y[1]for x,y in zip(periods[:-2],periods[1:-1]))
+  record['phases']={k:dict(first=i,last=z,sim=stats(cpu[i-1:z]),simWall=stats(wall[i-1:z]),
+      deltaAfter=max(1,i-1),indexDelta=indexes[z-1]-indexes[max(0,i-2)])for k,i,z in periods}
+  assert sum(record['phases'][k]['indexDelta']for k,i,z in periods[:-1])==record['indexDeltaAfterFirst']
  else:
   assert h['all']['n']==n
   timing={k:h['all'][k] for k in ['sim','simWall','simPlusUI','worldStep']}
@@ -111,12 +133,22 @@ def previous(dest,evidence,root):
  dest.write_text(json.dumps(payload,indent=1)+'\n')
 def journey(dest,summary,a,b):
  s=j(summary)
+ before=j(a/'complete.local.json');after=j(b/'complete.local.json')
+ assert before['source']=='c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513'
+ assert after['source']=='3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9'
+ differences={'VITE_WS_PRIVATE_P0_RAIL_127':'1','VITE_WS_PRIVATE_P0_TIDE_127K':'1'}
+ assert not set(differences).intersection(before['flags']) and after['flags']==before['flags']|differences
+ common=['inputs','seedPosition','legacyInput','probe','trips','walk','goals','downSHA','bootstrap','candidateKeys']
+ assert all(before[k]==after[k]for k in common)
  left=native(a,dict(source=s['base'],rawHash=s['referenceSteps']),True)
  right=native(b,s,True)
  assert left['steps']==right['steps']==27983 and right['timing']['sim']==s['all']['sim']
  assert right['timing']['simWall']==s['all']['simWall']
- print(left,right)
- out=dict(scope='M02-67 UTC route start to end. Native with no renderer, no presentation timestamps. Different sessions and diagnostic overhead. P50 P95 mean milliseconds. Not a speed certification.',original=left,K=right)
+ assert left['heldS']==166.049 and right['heldS']==0
+ for lane,t in [('A',left),('K',right)]:
+  print(lane,t['seconds'],t['simulatedSPerWallS'],t['excludingHold']['seconds'],t['excludingHold']['simulatedSPerWallS'],t['firstAndLastIndexCounter'],t['timing']['sim'])
+  print([(k,p['indexDelta'],p['sim'][:2])for k,p in t['phases'].items()])
+ out=dict(scope='M02-67 UTC route start to end. Native with no renderer, no presentation timestamps. Different sessions and diagnostic overhead. Elapsed includes pauses. excludingHold deducts verified pause spans only. Index delta counts snapshots after first through last, including probes. exit overlaps TideBack. A lacks scene/direct totals. P50 P95 mean milliseconds. Not a speed certification.',original=left,K=right,addedFlags=differences,matchingFields=common)
  dest.write_text(json.dumps(out,indent=1)+'\n')
 if __name__=='__main__':
  args=sys.argv[1:]

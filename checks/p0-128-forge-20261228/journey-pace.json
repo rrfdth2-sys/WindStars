@@ -1,0 +1,360 @@
+{
+ "scope": "M02-67 UTC route start to end. Native with no renderer, no presentation timestamps. Different sessions and diagnostic overhead. Elapsed includes pauses. excludingHold deducts verified pause spans only. Index delta counts snapshots after first through last, including probes. exit overlaps TideBack. A lacks scene/direct totals. P50 P95 mean milliseconds. Not a speed certification.",
+ "original": {
+  "start": "2026-12-27T10:56:35.880Z",
+  "end": "2026-12-27T11:40:21.556Z",
+  "seconds": 2625.676,
+  "steps": 27983,
+  "simulatedS": 466.383333,
+  "simulatedSPerWallS": 0.177624,
+  "solvesPerWallS": 10.6574,
+  "renderedFrames": null,
+  "observedFPS": null,
+  "heldS": 166.049,
+  "pauses": [
+   {
+    "n": 15837,
+    "at": "2026-12-27T11:16:55.020Z",
+    "resume": "2026-12-27T11:19:41.069Z",
+    "rawSHA": "d8d6259057975d29d5fdfe6a6e175f607eae253bde7bb14559063ecda1d92211",
+    "snapshotSHA": "3077edcf562b2fc35c51bcb4d5d58189bdcf78456f12b00ef3dc9b237a516040",
+    "resumedSHA": "3077edcf562b2fc35c51bcb4d5d58189bdcf78456f12b00ef3dc9b237a516040"
+   }
+  ],
+  "excludingHold": {
+   "start": null,
+   "end": null,
+   "seconds": 2459.627,
+   "steps": 27983,
+   "simulatedS": 466.383333,
+   "simulatedSPerWallS": 0.189615,
+   "solvesPerWallS": 11.3769,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "firstAndLastIndexCounter": [
+   1,
+   69292
+  ],
+  "indexDeltaAfterFirst": 69291,
+  "phases": {
+   "toCoach": {
+    "first": 1,
+    "last": 666,
+    "sim": [
+     20.041,
+     33.503,
+     23.996
+    ],
+    "simWall": [
+     21.55,
+     33.562,
+     23.979
+    ],
+    "deltaAfter": 1,
+    "indexDelta": 668
+   },
+   "coach": {
+    "first": 667,
+    "last": 4138,
+    "sim": [
+     20.002,
+     35.808,
+     22.227
+    ],
+    "simWall": [
+     20.404,
+     34.671,
+     22.41
+    ],
+    "deltaAfter": 666,
+    "indexDelta": 3489
+   },
+   "transfer": {
+    "first": 4139,
+    "last": 7134,
+    "sim": [
+     16.001,
+     24.011,
+     16.936
+    ],
+    "simWall": [
+     15.612,
+     24.844,
+     16.982
+    ],
+    "deltaAfter": 4138,
+    "indexDelta": 3002
+   },
+   "summon": {
+    "first": 7135,
+    "last": 17405,
+    "sim": [
+     70.89,
+     102.831,
+     74.114
+    ],
+    "simWall": [
+     73.471,
+     110.967,
+     78.017
+    ],
+    "deltaAfter": 7134,
+    "indexDelta": 30662
+   },
+   "board": {
+    "first": 17406,
+    "last": 17455,
+    "sim": [
+     26.517,
+     111.612,
+     36.219
+    ],
+    "simWall": [
+     26.901,
+     123.346,
+     39.879
+    ],
+    "deltaAfter": 17405,
+    "indexDelta": 69
+   },
+   "TideBack": {
+    "first": 17456,
+    "last": 27983,
+    "sim": [
+     47.97,
+     77.53,
+     51.048
+    ],
+    "simWall": [
+     48.376,
+     81.52,
+     52.714
+    ],
+    "deltaAfter": 17455,
+    "indexDelta": 31401
+   },
+   "exit": {
+    "first": 27935,
+    "last": 27983,
+    "sim": [
+     20.001,
+     39.973,
+     22.33
+    ],
+    "simWall": [
+     22.125,
+     41.786,
+     24.651
+    ],
+    "deltaAfter": 27934,
+    "indexDelta": 50
+   }
+  },
+  "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "trace": "393672e73040e119f43fcbe4bc1ed9d7dfe4321ce1fbd436d7966f9407730d92",
+  "timing": {
+   "sim": [
+    51.628,
+    89.735,
+    51.616
+   ],
+   "simWall": [
+    52.034,
+    96.014,
+    53.708
+   ],
+   "worldStepWall": [
+    18.688,
+    32.361,
+    19.942
+   ]
+  },
+  "hostTotalS": null,
+  "builds": null,
+  "queries": null,
+  "direct": null
+ },
+ "K": {
+  "start": "2026-12-28T04:00:13.967Z",
+  "end": "2026-12-28T04:16:37.445Z",
+  "seconds": 983.478,
+  "steps": 27983,
+  "simulatedS": 466.383333,
+  "simulatedSPerWallS": 0.474218,
+  "solvesPerWallS": 28.4531,
+  "renderedFrames": null,
+  "observedFPS": null,
+  "heldS": 0,
+  "pauses": [],
+  "excludingHold": {
+   "start": null,
+   "end": null,
+   "seconds": 983.478,
+   "steps": 27983,
+   "simulatedS": 466.383333,
+   "simulatedSPerWallS": 0.474218,
+   "solvesPerWallS": 28.4531,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "firstAndLastIndexCounter": [
+   1,
+   49466
+  ],
+  "indexDeltaAfterFirst": 49465,
+  "phases": {
+   "toCoach": {
+    "first": 1,
+    "last": 666,
+    "sim": [
+     12.001,
+     20.002,
+     13.08
+    ],
+    "simWall": [
+     11.378,
+     19.594,
+     13.161
+    ],
+    "deltaAfter": 1,
+    "indexDelta": 668
+   },
+   "coach": {
+    "first": 667,
+    "last": 4138,
+    "sim": [
+     12.003,
+     22.907,
+     14.024
+    ],
+    "simWall": [
+     12.255,
+     22.068,
+     14.145
+    ],
+    "deltaAfter": 666,
+    "indexDelta": 3489
+   },
+   "transfer": {
+    "first": 4139,
+    "last": 7134,
+    "sim": [
+     8.005,
+     15.995,
+     9.792
+    ],
+    "simWall": [
+     8.886,
+     14.883,
+     9.874
+    ],
+    "deltaAfter": 4138,
+    "indexDelta": 3002
+   },
+   "summon": {
+    "first": 7135,
+    "last": 17405,
+    "sim": [
+     24.005,
+     40.01,
+     27.254
+    ],
+    "simWall": [
+     24.921,
+     41.024,
+     27.383
+    ],
+    "deltaAfter": 7134,
+    "indexDelta": 21058
+   },
+   "board": {
+    "first": 17406,
+    "last": 17455,
+    "sim": [
+     12.151,
+     59.759,
+     20.348
+    ],
+    "simWall": [
+     13.159,
+     58.786,
+     20.168
+    ],
+    "deltaAfter": 17405,
+    "indexDelta": 69
+   },
+   "TideBack": {
+    "first": 17456,
+    "last": 27983,
+    "sim": [
+     23.994,
+     35.991,
+     24.601
+    ],
+    "simWall": [
+     22.972,
+     35.528,
+     24.671
+    ],
+    "deltaAfter": 17455,
+    "indexDelta": 21179
+   },
+   "exit": {
+    "first": 27935,
+    "last": 27983,
+    "sim": [
+     12.004,
+     24.76,
+     13.363
+    ],
+    "simWall": [
+     11.339,
+     26.162,
+     13.077
+    ],
+    "deltaAfter": 27934,
+    "indexDelta": 50
+   }
+  },
+  "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+  "trace": "3f67e21949b27453ae3c01026258dff1f19858e13a15c267b2fe23a0eccf275c",
+  "timing": {
+   "sim": [
+    23.862,
+    36.004,
+    22.395
+   ],
+   "simWall": [
+    22.279,
+    36.659,
+    22.494
+   ],
+   "worldStepWall": [
+    8.707,
+    14.116,
+    9.44
+   ]
+  },
+  "hostTotalS": 1002.385,
+  "builds": 49466,
+  "queries": 5564813,
+  "direct": 2299368
+ },
+ "addedFlags": {
+  "VITE_WS_PRIVATE_P0_RAIL_127": "1",
+  "VITE_WS_PRIVATE_P0_TIDE_127K": "1"
+ },
+ "matchingFields": [
+  "inputs",
+  "seedPosition",
+  "legacyInput",
+  "probe",
+  "trips",
+  "walk",
+  "goals",
+  "downSHA",
+  "bootstrap",
+  "candidateKeys"
+ ]
+}
