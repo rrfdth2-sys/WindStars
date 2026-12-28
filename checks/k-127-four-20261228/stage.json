@@ -1,0 +1,318 @@
+{
+ "parent": "572114b3de2a4056110772acecb389cb04c9700f63aa1541c565640d00f81c85",
+ "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+ "files": 857,
+ "effective": 57,
+ "pins": 83,
+ "entry": {
+  "original": "2099242cc741cd1706f806566ca4bc74336c96b250908a0344f6b3a2fffabd52",
+  "candidate": "bf383c5cfcbd12ac3dd0f2dbbd9b0dbdcc51cd4c96ea43790ea5467bacfa6105",
+  "off": "74f4cebb2a700675aa922eab3063b9cc0ec059d257c6a6ba97e4d15c57be9b53",
+  "lines": 3,
+  "sha256": "498cad33bc0fb2dbe471c7d7e6c41020faab6194940ea302612881a954ffe055",
+  "handoff": "cef8af3347f418acf96598c3d878737b4cf4dfb3e94e679b10da72bdae1dfd32",
+  "tea": "005d42aa5bd3542e4fc8b2f5125b678b957626a5e1be195fdb8a54fc88fc0654",
+  "town": "74f4cebb2a700675aa922eab3063b9cc0ec059d257c6a6ba97e4d15c57be9b53"
+ },
+ "flags": "c91cf318d2ae614a6bf620bfca201057ee93250dcb0185fa5fefad8587f31be1",
+ "patches": {
+  "handoff": {
+   "commit": "f91586af527a90b1028204625917492769a54073",
+   "sha256": "bdda4104d1bff8c237415e083879e5dc4f5a89dd24ee55fcc3e00ee6a57a008c",
+   "path": "checks/k-127-boarding-return-20261228/handoff.patch"
+  },
+  "quay": {
+   "commit": "397ac4d66299073f3e222dac8a7994a90fd7cccb",
+   "sha256": "474434fa221c5ae8a6ff2190d2a2b5e595115464079ada7632145fe832f044d8",
+   "path": "checks/m04-quay-127k-20261228/quay.patch"
+  },
+  "landing": {
+   "commit": "089b3fc5b98fedbd7c1140785c65266cd6f7ddd9",
+   "sha256": "768ea3231e387f8dc6c4d581fb6724cd10a550a735714e0c379ef9db51922328",
+   "path": "checks/m04-prop11-127k-20261228/landing.patch"
+  },
+  "prism": {
+   "commit": "b91cbdd22ddd2ec762b08216f72befaafeeb05ac",
+   "sha256": "576957397ad78a76a7fdcfa7c9c95a5f95874e1d4d6f39aa182f20faa6f79197",
+   "path": "checks/m04-prism-127k-20261228/prism.patch"
+  }
+ },
+ "changed": {
+  "src/cartography/m02-world-ride.ts": [
+   "c331d333bf43d9a3fe491dce12215d6b7328756e4f512b564d230f2dd46e33bb",
+   "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3"
+  ],
+  "src/preview/m04-d/ridge.ts": [
+   "d661fece367d83e4ee9f9b5cb332bc8ead41a06e7eda109924c015c9c13d674a",
+   "acac639bbbe86294a7ff8e384c214d860379d9d3775789baa019e1bac1d01cee"
+  ],
+  "src/preview/m04-tour/prism.ts": [
+   null,
+   "a11e930fcc5bd087999a4acf4f02bf0e78a9b445f2c0cbe333cfc1c6ea4b052a"
+  ],
+  "src/preview/m04-tour/tea-art.ts": [
+   null,
+   "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750"
+  ],
+  "src/preview/m04-tour/tea.ts": [
+   null,
+   "15966180e282229f7c73bc757a37877206395833d3e3477169d39a2d93302e70"
+  ],
+  "src/valley.ts": [
+   "f994fdfdeee572dcc607b33678167fe5424b6b66c936bff65510c1427de27939",
+   "af27cc2110e8af5410ba4e7c8c14ec2c0fd39cbac36e97d081b45076f0ceed3c"
+  ],
+  "tools/m04-69.mjs": [
+   "6984a559e5c9cbd533ba45c7d629acb11a7f59933b295b8f1847b1ae73f6b4f4",
+   "4cba592dfb6ba14e076c2403d1e59ba3df5ef3128e945e6b1c6a140aab3eea13"
+  ]
+ },
+ "order": {
+  "H": "handoff",
+  "Q": "quay",
+  "L": "landing",
+  "P": "prism"
+ },
+ "history": [
+  {
+   "action": "H",
+   "key": "H",
+   "source": "452efaa36b4cad6b8058add8f0173dbf739f7fa6186bb55888b27af346d1e937",
+   "files": 854,
+   "pins": 79
+  },
+  {
+   "action": "Q",
+   "key": "HQ",
+   "source": "11c6b8ec08b2b3aa43111fa57eede51c7d321e66f8ecd0aff338e009736126eb",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "L",
+   "key": "HLQ",
+   "source": "a657f4ffcb89572d62b0e3c36a10565bafb04d14ee9186d4768606ce703cf2ed",
+   "files": 856,
+   "pins": 82
+  },
+  {
+   "action": "P",
+   "key": "HLPQ",
+   "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "h",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "l",
+   "key": "PQ",
+   "source": "7e0ca54eb6e667f194c8952f7c3679b4045ee6230b790c196cf3d349801a7883",
+   "files": 857,
+   "pins": 82
+  },
+  {
+   "action": "L",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "p",
+   "key": "LQ",
+   "source": "2339bb937e6b1e8871d07f8bf7cfb8c8e7ede690dee116ac865225a2ec3d3548",
+   "files": 856,
+   "pins": 82
+  },
+  {
+   "action": "P",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "p",
+   "key": "LQ",
+   "source": "2339bb937e6b1e8871d07f8bf7cfb8c8e7ede690dee116ac865225a2ec3d3548",
+   "files": 856,
+   "pins": 82
+  },
+  {
+   "action": "l",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "q",
+   "key": "",
+   "source": "572114b3de2a4056110772acecb389cb04c9700f63aa1541c565640d00f81c85",
+   "files": 854,
+   "pins": 79
+  },
+  {
+   "action": "Q",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "q",
+   "key": "",
+   "source": "572114b3de2a4056110772acecb389cb04c9700f63aa1541c565640d00f81c85",
+   "files": 854,
+   "pins": 79
+  },
+  {
+   "action": "Q",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "P",
+   "key": "PQ",
+   "source": "7e0ca54eb6e667f194c8952f7c3679b4045ee6230b790c196cf3d349801a7883",
+   "files": 857,
+   "pins": 82
+  },
+  {
+   "action": "p",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "L",
+   "key": "LQ",
+   "source": "2339bb937e6b1e8871d07f8bf7cfb8c8e7ede690dee116ac865225a2ec3d3548",
+   "files": 856,
+   "pins": 82
+  },
+  {
+   "action": "P",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "l",
+   "key": "PQ",
+   "source": "7e0ca54eb6e667f194c8952f7c3679b4045ee6230b790c196cf3d349801a7883",
+   "files": 857,
+   "pins": 82
+  },
+  {
+   "action": "L",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "H",
+   "key": "HLPQ",
+   "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "l",
+   "key": "HPQ",
+   "source": "ebce93c746979225f65b47cc4d1cafe5599475d0e3b705d30a08d20436f58a2b",
+   "files": 857,
+   "pins": 82
+  },
+  {
+   "action": "L",
+   "key": "HLPQ",
+   "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "h",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "H",
+   "key": "HLPQ",
+   "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "h",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "p",
+   "key": "LQ",
+   "source": "2339bb937e6b1e8871d07f8bf7cfb8c8e7ede690dee116ac865225a2ec3d3548",
+   "files": 856,
+   "pins": 82
+  },
+  {
+   "action": "l",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "q",
+   "key": "",
+   "source": "572114b3de2a4056110772acecb389cb04c9700f63aa1541c565640d00f81c85",
+   "files": 854,
+   "pins": 79
+  },
+  {
+   "action": "Q",
+   "key": "Q",
+   "source": "839c49a1a71ab1a818a5dc03d752d61ef85e645fce4a49cc5de691c0e5e5bab1",
+   "files": 856,
+   "pins": 81
+  },
+  {
+   "action": "P",
+   "key": "PQ",
+   "source": "7e0ca54eb6e667f194c8952f7c3679b4045ee6230b790c196cf3d349801a7883",
+   "files": 857,
+   "pins": 82
+  },
+  {
+   "action": "L",
+   "key": "LPQ",
+   "source": "77e5a5d31892c6f1077c1b16b1e1f34b0ed6ea853fa81fd09c87921a2ce81366",
+   "files": 857,
+   "pins": 83
+  },
+  {
+   "action": "H",
+   "key": "HLPQ",
+   "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+   "files": 857,
+   "pins": 83
+  }
+ ],
+ "duplicateRejected": 34,
+ "parentUnchanged": true
+}

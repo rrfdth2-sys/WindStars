@@ -1,0 +1,908 @@
+{
+ "scope": "isolated production logic with fixture feedback, no world or Web",
+ "original": {
+  "source": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+  "logic": "19042fb2a6f36b043de0e4e2d7ce6adae4c22144355bb71affbb12a11a87e0b0",
+  "inspectEmpty": "6320f82952d2d39e104cd41d7f624b28e5e57b07c7ff57b75eecb87746bde41d",
+  "home": 1.8000000000000007,
+  "signal": 2.55,
+  "returned": [
+   1.8000000000000007,
+   1.8000000000000007,
+   0,
+   -1,
+   "brake",
+   "BERTH",
+   194
+  ],
+  "panel": {
+   "visible": true,
+   "enabled": false,
+   "label": "召唤潮汐矿车",
+   "hint": "松岭南站 · 请等车辆与线路就绪",
+   "stop": false,
+   "block": "signal"
+  },
+  "matchedLow": 194,
+  "parkedForCall": false,
+  "waiting": true,
+  "localStockReady": true,
+  "clicks": [],
+  "manual": {
+   "parked": [
+    1.8000000000000007,
+    1.8000000000000007,
+    0,
+    1,
+    "brake",
+    "BRAKE",
+    237
+   ],
+   "matched": 237,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  }
+ },
+ "candidate": {
+  "source": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
+  "logic": "c8460b3822c6c3477ae07ff8ef0883afd767ae3369d62a696985affad47c2896",
+  "inspectEmpty": "6320f82952d2d39e104cd41d7f624b28e5e57b07c7ff57b75eecb87746bde41d",
+  "home": 1.8000000000000007,
+  "signal": 2.55,
+  "returned": [
+   1.8000000000000007,
+   1.8000000000000007,
+   0,
+   -1,
+   "brake",
+   "BERTH",
+   194
+  ],
+  "panel": {
+   "visible": true,
+   "enabled": true,
+   "label": "原地换向",
+   "hint": "松岭南站 · 点原地换向，停稳后再点召车",
+   "stop": false,
+   "block": "signal"
+  },
+  "matchedLow": 194,
+  "parkedForCall": false,
+  "waiting": true,
+  "localStockReady": true,
+  "clicks": [
+   "原地换向",
+   "召唤潮汐矿车",
+   "紧急停车"
+  ],
+  "manual": {
+   "parked": [
+    1.8000000000000007,
+    1.8000000000000007,
+    0,
+    1,
+    "brake",
+    "BRAKE",
+    237
+   ],
+   "matched": 237,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  },
+  "alignment": {
+   "sequence": [
+    [
+     1,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     6
+    ],
+    [
+     2,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     9
+    ],
+    [
+     3,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     12
+    ],
+    [
+     4,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     15
+    ],
+    [
+     5,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     18
+    ],
+    [
+     6,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     21
+    ],
+    [
+     7,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     24
+    ],
+    [
+     8,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     27
+    ],
+    [
+     9,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     30
+    ],
+    [
+     10,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     33
+    ],
+    [
+     11,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     36
+    ],
+    [
+     12,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     39
+    ],
+    [
+     13,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     42
+    ],
+    [
+     14,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     45
+    ],
+    [
+     15,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     48
+    ],
+    [
+     16,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     51
+    ],
+    [
+     17,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     54
+    ],
+    [
+     18,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     57
+    ],
+    [
+     19,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     60
+    ],
+    [
+     20,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     63
+    ],
+    [
+     21,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     66
+    ],
+    [
+     22,
+     -1,
+     "brake",
+     "换向中",
+     "turn",
+     true,
+     69
+    ],
+    [
+     23,
+     1,
+     "brake",
+     "召唤潮汐矿车",
+     "signal",
+     false,
+     72
+    ]
+   ],
+   "orders": [
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "brake",
+    "reverse",
+    "brake",
+    "brake"
+   ],
+   "toasts": [
+    "已换向并制动 · 请点召车"
+   ],
+   "hold": 12,
+   "grants": 0,
+   "ready": {
+    "visible": true,
+    "enabled": true,
+    "label": "召唤潮汐矿车",
+    "hint": "松岭南站 · 点按召车，请在站台等候",
+    "stop": false,
+    "block": "signal"
+   }
+  },
+  "beforeDispatch": [
+   "guide",
+   "move",
+   "unknown",
+   "bad-pin",
+   "disabled-pin",
+   "sensor-pin",
+   "wrong-vehicle",
+   "lock-seat",
+   "lock-read",
+   "rail-proof",
+   "wet-route",
+   "lost-port",
+   "main-receiver",
+   "fault",
+   "landing-stop",
+   "berth-lock",
+   "alignment",
+   "gate-low",
+   "gate-high",
+   "both-open",
+   "chock-clear",
+   "chock-locked",
+   "unlocked",
+   "occupied",
+   "loaded",
+   "yard",
+   "rain",
+   "left",
+   "obstacle",
+   "incomplete",
+   "nonfinite",
+   "query-throw",
+   "lost-after-sweep"
+  ],
+  "dispatch": {
+   "matched": 50,
+   "depart": [
+    56,
+    1.8000088969404193,
+    0.0005338164251207714,
+    "power",
+    "",
+    true
+   ],
+   "stop": [
+    86,
+    1.891919177657974,
+    0,
+    "brake",
+    "user-stop",
+    false
+   ],
+   "end": [
+    98,
+    1.891919177657974,
+    0,
+    "brake",
+    "user-stop",
+    false
+   ],
+   "grants": 32,
+   "revoked": 6
+  },
+  "handoff": [
+   {
+    "mode": "returned",
+    "key": "guide",
+    "j": "原地换向",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 按东坡指引走到站台中央",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   },
+   {
+    "mode": "returned",
+    "key": "move",
+    "j": "原地换向",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 松开移动，站稳后再操作",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   },
+   {
+    "mode": "returned",
+    "key": "unknown",
+    "j": "原地换向",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 松开移动，站稳后再操作",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   },
+   {
+    "mode": "manual-forward",
+    "key": "guide",
+    "j": "召唤潮汐矿车",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 按东坡指引走到站台中央",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   },
+   {
+    "mode": "manual-forward",
+    "key": "move",
+    "j": "召唤潮汐矿车",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 松开移动，站稳后再操作",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   },
+   {
+    "mode": "manual-forward",
+    "key": "unknown",
+    "j": "召唤潮汐矿车",
+    "locked": "等候站稳",
+    "hint": "松岭南站 · 松开移动，站稳后再操作",
+    "blocked": [
+     "disabled-to-ready",
+     "before-ui-update",
+     "held-across-lock",
+     "wrong-pointer",
+     "secondary-pointer",
+     "cancel",
+     "blur"
+    ],
+    "freshAccepted": true
+   }
+  ],
+  "oldWindow": {
+   "method": "offline original 19 landing positions + guide leg, isolated decision fixture only",
+   "sha": "fc3f88c9ed955d383cccb190ec8a4eca05560a2f9064418f7511313853495350",
+   "checked": [
+    [
+     4705,
+     [
+      -93.89989471435547,
+      29.068850173950196,
+      -192.9698028564453
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4706,
+     [
+      -93.92435455322266,
+      29.068943634033204,
+      -193.0366668701172
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4707,
+     [
+      -93.94438171386719,
+      29.069025650024415,
+      -193.10537719726562
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4708,
+     [
+      -93.96077728271484,
+      29.068924560546876,
+      -193.1755828857422
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4709,
+     [
+      -93.98406982421875,
+      29.068775787353516,
+      -193.24293518066406
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4710,
+     [
+      -94.01301574707031,
+      29.068876876831055,
+      -193.30795288085938
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4711,
+     [
+      -94.04658508300781,
+      29.06889976501465,
+      -193.3710479736328
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4712,
+     [
+      -94.08393096923828,
+      29.068901672363282,
+      -193.4325714111328
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4713,
+     [
+      -94.12438201904297,
+      29.06889976501465,
+      -193.49281311035156
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4714,
+     [
+      -94.16736602783203,
+      29.06891311645508,
+      -193.552001953125
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4715,
+     [
+      -94.20489501953125,
+      29.068800582885743,
+      -193.60279846191406
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4716,
+     [
+      -94.23780822753906,
+      29.07159866333008,
+      -193.6465606689453
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4717,
+     [
+      -94.26720428466797,
+      29.06885208129883,
+      -193.6848602294922
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4718,
+     [
+      -94.29360961914062,
+      29.068895950317383,
+      -193.7185516357422
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4719,
+     [
+      -94.31756591796875,
+      29.06889976501465,
+      -193.74847412109375
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4720,
+     [
+      -94.33950805664062,
+      29.06892074584961,
+      -193.77529907226562
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4721,
+     [
+      -94.35980987548828,
+      29.068871154785157,
+      -193.79959106445312
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4722,
+     [
+      -94.3787612915039,
+      29.068892135620118,
+      -193.82180786132812
+     ],
+     "等候站稳",
+     false,
+     0
+    ],
+    [
+     4723,
+     [
+      -94.39661407470703,
+      29.068892135620118,
+      -193.8423309326172
+     ],
+     "等候站稳",
+     false,
+     0
+    ]
+   ]
+  },
+  "denials": {
+   "occupiedSeatBeforeClick": true,
+   "beforeAndLastTickAndFreshRetry": [
+    "guide",
+    "move",
+    "unknown",
+    "bad-pin",
+    "disabled-pin",
+    "sensor-pin",
+    "wrong-vehicle",
+    "lock-seat",
+    "lock-read",
+    "rail-proof",
+    "wet-route",
+    "lost-port",
+    "main-receiver",
+    "fault",
+    "landing-stop",
+    "berth-lock",
+    "alignment",
+    "gate-low",
+    "gate-high",
+    "both-open",
+    "chock-clear",
+    "chock-locked",
+    "left",
+    "menu",
+    "air",
+    "blocked-foot",
+    "capsule",
+    "fly",
+    "layer",
+    "indoors",
+    "water",
+    "foreign-floor",
+    "steep",
+    "no-floor",
+    "obstructed-foot",
+    "dead-body",
+    "disabled-body",
+    "dynamic-body",
+    "dead-shell",
+    "disabled-shell",
+    "sensor",
+    "other-parent",
+    "rotation",
+    "displaced",
+    "rain",
+    "yard",
+    "other-rider",
+    "named-stop",
+    "invalid",
+    "unlocked",
+    "pending",
+    "wrong-branch",
+    "occupied",
+    "owned",
+    "moving",
+    "high",
+    "transfer",
+    "loaded",
+    "obstacle",
+    "incomplete",
+    "nonfinite",
+    "query-throw",
+    "lost-after-sweep"
+   ],
+   "disabled": [
+    [
+     "rolling",
+     [
+      1.896664368799198,
+      1.899811094390059,
+      -0.18880353545166176,
+      -1,
+      "brake",
+      "RUN",
+      145
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "last-displacement",
+     [
+      1.8000000000000007,
+      1.801183808620218,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      182
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "short-of-home",
+     [
+      1.816532069354264,
+      1.816532069354264,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "unbraked",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "coast",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "emergency",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "emergency",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请在潮汐廊倒回站底，松键停稳后再下车"
+    ],
+    [
+     "not-K",
+     [
+      1.8000000000000007,
+      1.8000000000000007,
+      0,
+      -1,
+      "brake",
+      "BERTH",
+      194
+     ],
+     "松岭南站 · 请等车辆与线路就绪"
+    ]
+   ],
+   "interrupt": [
+    [
+     "user-stop",
+     "user-stop",
+     false
+    ],
+    [
+     "blur",
+     "",
+     true
+    ],
+    [
+     "zero",
+     "",
+     true
+    ],
+    [
+     "negative",
+     "",
+     true
+    ],
+    [
+     "long",
+     "",
+     true
+    ],
+    [
+     "nan",
+     "",
+     true
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+diff --git a/src/valley.ts b/src/valley.ts
+--- a/src/valley.ts
++++ b/src/valley.ts
+@@ -11,5 +11,6 @@
+   house: T.Group,
+   far: T.Group,
+   collection: T.Group,
++  saved?: import("./core/save").Location,
+ ) {
+   const wood = 0x774f3f,
+@@ -227,14 +228,20 @@
+   let open = false;
+   // Interactive props stay in the physical world while their simulation sleeps.
+-  for (let [x, z] of [
++  // The old row started inside the rotated north house. Both surveyed rows
++  // lie east of the lanterns. Keep a returning player's original foot space.
++  const reserved = saved?.layer === "L0" && saved.region === "windstars.base.site.quay" &&
++    saved.xyz[0] >= 3.5 && saved.xyz[0] <= 8.4 && Math.abs(saved.xyz[2] + 11) < 1;
++  for (let [x, z, north] of [
+     [6, 110],
+     [-13, 97],
+     [37, 79],
+-    [39, 70],
++    [42.6, reserved ? 77 : 75, 1],
+     [106, 34],
+     [-139, -18],
+   ]) {
+     for (let k = 0; k < 3; k++) {
+-      let o = group(scene, x + k * 1.36, height(x + k * 1.36, z) + 0.93, z);
++      // Half heights from Physics.addProp with 16 mm for the stone paving.
++      const offset = north ? [0.46, 0.59, 0.42][k] + 0.016 : 0.93;
++      let o = group(scene, x + k * 1.36, height(x + k * 1.36, z) + offset, z);
+       o.userData.dynamic = true;
+       if (k === 0) {
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -36,4 +36,5 @@
+         assert.equal(code.split(anchor).length,2,anchor)
+         code=code.replace(anchor,()=>anchor+"\n  "+line)
+       }
++      add("    assets.far.scene,\n    assets.scenery.scene,","  book.data.position,")
+       add("const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);",
+@@ -100,3 +101,4 @@
+     "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+     "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
++    "src/valley.ts": "af27cc2110e8af5410ba4e7c8c14ec2c0fd39cbac36e97d081b45076f0ceed3c",
+     "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",

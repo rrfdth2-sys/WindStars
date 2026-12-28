@@ -1,0 +1,120 @@
+{
+ "scope": "UI contract only. No game world or save.",
+ "checks": [
+  "original menu, layer, height, priority and handover",
+  "clear cancels walk",
+  "busy cancels walk",
+  "jump cancels walk",
+  "layer cancels walk",
+  "close cancels walk",
+  "fixed steps, dt cap, hidden, offscreen, pause, wrong answer resets",
+  "cannot progress without actual star",
+  "old star, return stamp and six visits independent",
+  {
+   "first": "tea",
+   "selected": "tea",
+   "hint": "→ 沿草原向东 · 10 m",
+   "layerTransfer": "cleared"
+  },
+  {
+   "first": "tea",
+   "selected": "prism",
+   "hint": "↘ 走过金环 · 5 m",
+   "layerTransfer": "cleared"
+  },
+  {
+   "first": "prism",
+   "selected": "prism",
+   "hint": "↘ 走过金环 · 5 m",
+   "layerTransfer": "cleared"
+  },
+  {
+   "first": "prism",
+   "selected": "tea",
+   "hint": "→ 沿草原向东 · 10 m",
+   "layerTransfer": "cleared"
+  },
+  {
+   "prismCancel": "clear"
+  },
+  {
+   "prismCancel": "busy"
+  },
+  {
+   "prismCancel": "jump"
+  },
+  {
+   "prismCancel": "height"
+  },
+  {
+   "prismCancel": "close"
+  },
+  {
+   "placement": [
+    7.32,
+    -11,
+    "L0",
+    "quay"
+   ],
+   "selectedZ": 77
+  },
+  {
+   "placement": [
+    3.5,
+    -11,
+    "L0",
+    "quay"
+   ],
+   "selectedZ": 77
+  },
+  {
+   "placement": [
+    8.4,
+    -11,
+    "L0",
+    "quay"
+   ],
+   "selectedZ": 77
+  },
+  {
+   "placement": [
+    8.41,
+    -11,
+    "L0",
+    "quay"
+   ],
+   "selectedZ": 75
+  },
+  {
+   "placement": [
+    7.32,
+    -10,
+    "L0",
+    "quay"
+   ],
+   "selectedZ": 75
+  },
+  {
+   "placement": [
+    7.32,
+    -11,
+    "L0",
+    "meadow"
+   ],
+   "selectedZ": 75
+  },
+  {
+   "placement": [
+    7.32,
+    -11,
+    "L-1",
+    "quay"
+   ],
+   "selectedZ": 75
+  },
+  {
+   "placement": "absent",
+   "selectedZ": 75
+  }
+ ]
+}
