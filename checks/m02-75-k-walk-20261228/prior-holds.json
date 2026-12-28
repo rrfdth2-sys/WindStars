@@ -1,0 +1,38 @@
+[
+ {
+  "case": 1,
+  "reason": "original fixed active count",
+  "failedTick": 727,
+  "lastTick": 726,
+  "point": [
+   -105.94606018066406,
+   -25.988002166748046,
+   -178.6287384033203
+  ],
+  "distance": 38.3146303892355,
+  "wall": false,
+  "error": "The expression evaluated to a falsy value:\n\n  assert(g.vehicles===5&&g.lifts===2&&g.owned===7784&&a.total===7784&&a.active===106)",
+  "equalCommonThrough": 726,
+  "host": "fe320d8b085a989c47723a3d2bc1b9c610c723dfbb21507296e674286c31eb29",
+  "log": "c238cad0e2d1d27dd152f440517b825a90fd9315987990a589dfa7256f9b102f",
+  "low": "f816187813a559148b2afea504257820fbb2c351812961b7909b736ba8950985"
+ },
+ {
+  "case": 2,
+  "reason": "avatar state assertion after wall contact",
+  "failedTick": 2442,
+  "lastTick": 2441,
+  "point": [
+   -87.82110595703125,
+   10.682564392089844,
+   -100.59205627441406
+  ],
+  "distance": 191.72302595834654,
+  "wall": true,
+  "error": "The expression evaluated to a falsy value:\n\n  assert(game.health===100&&!game.fly&&!game.swim&&!game.climb&&!game.glide)",
+  "equalCommonThrough": 2380,
+  "host": "73eb505fadac080fc13f56cac412bbc3a49ba432a46679d5af825c8604df1642",
+  "log": "7af1cdd10b1e28238b2b894ebd46c46c4e4e36585d3b612ba2c7381a39f8bc64",
+  "low": "f816187813a559148b2afea504257820fbb2c351812961b7909b736ba8950985"
+ }
+]

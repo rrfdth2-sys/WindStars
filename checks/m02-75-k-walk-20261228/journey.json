@@ -1,0 +1,971 @@
+{
+ "meta": {
+  "parent": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+  "source": "d928e3c7ab7f320a4376b0fabd5a0af739fa59a89026a059e4587c36f6ead333",
+  "count": 854,
+  "patch": "fb624e3c3414b4df9cb4b6298ad30508ddb3a79fb0c7b4997346ec844a45a07f",
+  "changed": {
+   "src/cartography/m02-world-ride.ts": [
+    "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+    "c331d333bf43d9a3fe491dce12215d6b7328756e4f512b564d230f2dd46e33bb"
+   ],
+   "src/cartography/rail-hold.ts": [
+    "77827155066c272ce8381dcfdc0f992c883cbbf1c895ccf8357da6556cb8e478",
+    "1676662e57d6021e03a6c23decf8381a5f434eecc2dd6e0526936fd2462fe65c"
+   ],
+   "tools/m04-69.mjs": [
+    "c4a50a8e6f271443bc53572121d88bad059d7b95605a438de50a0c61b60d3bed",
+    "ae3d632069d28358ba748996a8017777bdde569e7dca51e5a05e5b9ea189e839"
+   ]
+  },
+  "pins": 79,
+  "effective": 57,
+  "cpuCount": 1,
+  "nice": 19,
+  "scheduler": "SCHED_IDLE",
+  "node": "v24.24.0",
+  "host73": "f87ad6bdacdc467943dcdde8497a5edff7adc87a9692166ca051eccc8e80f5fa",
+  "host75": "b4ab8273b6c42bce690e73d679c49eeb683ac6809aef5930f5d7b8f5e19a25b3",
+  "files": {
+   "native75.py": "e7cd1ed87c3cf1b2501a04184b3b41e1907e53122f5920976414b9c7053571c9",
+   "monitor.mjs": "d22d86f68c4be107a08593c87d5dc16b5e7f934ba194e7d893c4e36a9f9f17d0",
+   "journey.mjs": "cdc9dc416210d5c074ec4922155eac4d48d228027bdd987ef9a6b7cb1edce153"
+  },
+  "seconds": 473.248,
+  "code": 0,
+  "rechecked": true
+ },
+ "start": {
+  "n": 294,
+  "p": [
+   -90.0199966430664,
+   -25.57390151977539,
+   -198.24000549316406
+  ],
+  "layer": "L-2",
+  "high": [
+   -94.55598900613522,
+   29.0568,
+   -194.12351106938866
+  ],
+  "ore": [
+   [
+    "矿脉下站",
+    [
+     -86,
+     -9.7,
+     -84
+    ],
+    [
+     -86,
+     -9.617999999999999,
+     -87.55
+    ]
+   ],
+   [
+    "银松林站",
+    [
+     -86,
+     9.2,
+     -84
+    ],
+    [
+     -86,
+     9.282,
+     -87.55
+    ]
+   ]
+  ]
+ },
+ "end": 4195,
+ "lowMatched": 294,
+ "walkMatched": 452,
+ "lowMarks": [
+  [
+   24,
+   "restored"
+  ],
+  [
+   56,
+   "first-seated"
+  ],
+  [
+   107,
+   "outbound"
+  ],
+  [
+   128,
+   "braked"
+  ],
+  [
+   137,
+   "reversed"
+  ],
+  [
+   238,
+   "home"
+  ],
+  [
+   250,
+   "parked"
+  ],
+  [
+   282,
+   "back-landed"
+  ],
+  [
+   294,
+   "back-on-foot"
+  ],
+  [
+   452,
+   "access"
+  ]
+ ],
+ "inputs": [
+  [
+   24,
+   "board"
+  ],
+  [
+   64,
+   "KeyW",
+   true
+  ],
+  [
+   107,
+   "KeyW",
+   false
+  ],
+  [
+   107,
+   "KeyS",
+   true
+  ],
+  [
+   238,
+   "KeyS",
+   false
+  ],
+  [
+   250,
+   "exit"
+  ],
+  [
+   294,
+   "KeyA",
+   true
+  ],
+  [
+   294,
+   "KeyW",
+   true
+  ],
+  [
+   336,
+   "KeyW",
+   false
+  ],
+  [
+   434,
+   "KeyA",
+   false
+  ],
+  [
+   573,
+   "ShiftLeft",
+   true
+  ],
+  [
+   845,
+   "ShiftLeft",
+   false
+  ],
+  [
+   945,
+   "ShiftLeft",
+   true
+  ],
+  [
+   1084,
+   "ShiftLeft",
+   false
+  ],
+  [
+   1161,
+   "ShiftLeft",
+   true
+  ],
+  [
+   1300,
+   "ShiftLeft",
+   false
+  ],
+  [
+   1337,
+   "ShiftLeft",
+   true
+  ],
+  [
+   1381,
+   "ShiftLeft",
+   false
+  ],
+  [
+   1411,
+   "ShiftLeft",
+   true
+  ],
+  [
+   1502,
+   "ShiftLeft",
+   false
+  ],
+  [
+   1531,
+   "ShiftLeft",
+   true
+  ],
+  [
+   1677,
+   "ShiftLeft",
+   false
+  ],
+  [
+   1930,
+   "KeyF",
+   true
+  ],
+  [
+   1930,
+   "KeyF",
+   false
+  ],
+  [
+   2710,
+   "ShiftLeft",
+   true
+  ],
+  [
+   2816,
+   "ShiftLeft",
+   false
+  ],
+  [
+   2849,
+   "ShiftLeft",
+   true
+  ],
+  [
+   3017,
+   "ShiftLeft",
+   false
+  ],
+  [
+   3162,
+   "ShiftLeft",
+   true
+  ],
+  [
+   3213,
+   "ShiftLeft",
+   false
+  ],
+  [
+   3246,
+   "ShiftLeft",
+   true
+  ],
+  [
+   3374,
+   "ShiftLeft",
+   false
+  ],
+  [
+   3403,
+   "ShiftLeft",
+   true
+  ],
+  [
+   3460,
+   "ShiftLeft",
+   false
+  ],
+  [
+   4110,
+   "call"
+  ],
+  [
+   4145,
+   "call"
+  ],
+  [
+   4177,
+   "stop-tide"
+  ]
+ ],
+ "actions": [
+  [
+   452,
+   [
+    "walk",
+    "tide-in",
+    -101,
+    -200,
+    false
+   ]
+  ],
+  [
+   489,
+   [
+    "walk",
+    "dry-bend",
+    -106,
+    -200,
+    false
+   ]
+  ],
+  [
+   573,
+   [
+    "walk",
+    "balcony-fork",
+    -106,
+    -160
+   ]
+  ],
+  [
+   874,
+   [
+    "walk",
+    "ramp-foot",
+    -106,
+    -156,
+    false
+   ]
+  ],
+  [
+   945,
+   [
+    "walk",
+    "ramp-lo",
+    -106,
+    -138.6
+   ]
+  ],
+  [
+   1120,
+   [
+    "walk",
+    "ramp-hi",
+    -106,
+    -137.4,
+    false
+   ]
+  ],
+  [
+   1161,
+   [
+    "walk",
+    "descent",
+    -106,
+    -120
+   ]
+  ],
+  [
+   1337,
+   [
+    "walk",
+    "fork",
+    -106,
+    -113
+   ]
+  ],
+  [
+   1411,
+   [
+    "walk",
+    "ring-ne",
+    -92,
+    -113
+   ]
+  ],
+  [
+   1531,
+   [
+    "walk",
+    "ring-east",
+    -92,
+    -91
+   ]
+  ],
+  [
+   1707,
+   [
+    "walk",
+    "ore-turn",
+    -86,
+    -91,
+    false
+   ]
+  ],
+  [
+   1802,
+   [
+    "walk",
+    "ore-lower",
+    -86,
+    -87.55,
+    false
+   ]
+  ],
+  [
+   1865,
+   [
+    "walk",
+    "ore-board",
+    -86,
+    -84,
+    false
+   ]
+  ],
+  [
+   1930,
+   [
+    "ore",
+    "ore-up"
+   ]
+  ],
+  [
+   2226,
+   [
+    "walk",
+    "ore-upper",
+    -86,
+    -87.55,
+    false
+   ]
+  ],
+  [
+   2289,
+   [
+    "walk",
+    "silver-ramp",
+    -86,
+    -93,
+    false
+   ]
+  ],
+  [
+   2380,
+   [
+    "walk",
+    "pine-edge",
+    -86,
+    -98.9,
+    false
+   ]
+  ],
+  [
+   2477,
+   [
+    "look",
+    "tree",
+    5,
+    0.25
+   ]
+  ],
+  [
+   2477,
+   [
+    "walk",
+    "west-turn",
+    -95.4,
+    -99.1,
+    false
+   ]
+  ],
+  [
+   2619,
+   [
+    "look",
+    "west-turn-scan",
+    6,
+    0.25
+   ]
+  ],
+  [
+   2619,
+   [
+    "walk",
+    "pine-bend",
+    -96.5,
+    -104,
+    false
+   ]
+  ],
+  [
+   2710,
+   [
+    "walk",
+    "pine-south",
+    -97.8,
+    -118
+   ]
+  ],
+  [
+   2849,
+   [
+    "walk",
+    "pine-north",
+    -101,
+    -148
+   ]
+  ],
+  [
+   3029,
+   [
+    "look",
+    "slope-scan",
+    6,
+    0.25
+   ]
+  ],
+  [
+   3029,
+   [
+    "walk",
+    "slope-east",
+    -99.1,
+    -136.7,
+    false
+   ]
+  ],
+  [
+   3070,
+   [
+    "walk",
+    "slope-back",
+    -99.15,
+    -141.2,
+    false
+   ]
+  ],
+  [
+   3162,
+   [
+    "walk",
+    "pine-north",
+    -101,
+    -148
+   ]
+  ],
+  [
+   3246,
+   [
+    "walk",
+    "west-of-shaft",
+    -102,
+    -167
+   ]
+  ],
+  [
+   3403,
+   [
+    "walk",
+    "west-ridge",
+    -101,
+    -176
+   ]
+  ],
+  [
+   3490,
+   [
+    "walk",
+    "track-approach",
+    -88.9,
+    -178.43,
+    false
+   ]
+  ],
+  [
+   3712,
+   [
+    "look",
+    "grade",
+    5,
+    0.25
+   ]
+  ],
+  [
+   3712,
+   [
+    "walk",
+    "outer",
+    -84.21,
+    -183.46,
+    false,
+    0.065
+   ]
+  ],
+  [
+   3825,
+   [
+    "walk",
+    "lip",
+    -87.37,
+    -185.28,
+    false,
+    0.065
+   ]
+  ],
+  [
+   3895,
+   [
+    "walk",
+    "apron",
+    -89.51,
+    -188.18,
+    false,
+    0.08
+   ]
+  ],
+  [
+   3964,
+   [
+    "walk",
+    "high",
+    -94.5,
+    -194.055,
+    false,
+    0.085
+   ]
+  ],
+  [
+   4086,
+   [
+    "wait",
+    "on-platform",
+    24
+   ]
+  ],
+  [
+   4110,
+   [
+    "turn",
+    "align"
+   ]
+  ],
+  [
+   4145,
+   [
+    "dispatch",
+    "recall"
+   ]
+  ],
+  [
+   4195,
+   [
+    "finish",
+    "done"
+   ]
+  ]
+ ],
+ "turn": 4110,
+ "dispatch": 4145,
+ "comparison": {
+  "rows": 50,
+  "fields": [
+   "s",
+   "v",
+   "gear",
+   "arm",
+   "reason",
+   "call",
+   "stop",
+   "calling",
+   "age",
+   "grant",
+   "fault",
+   "locked",
+   "selected",
+   "occupied",
+   "frame",
+   "body"
+  ],
+  "differences": []
+ },
+ "body": 803158892473,
+ "parent": 337,
+ "berth": 1.8000000000000007,
+ "signal": 2.55,
+ "observedCarPosition": [
+  -90.0199966430664,
+  -25.305999755859375,
+  -196.22000122070312
+ ],
+ "maxStep": 0.16620882404357698,
+ "total": 319.83882822935124,
+ "air": [
+  {
+   "first": 311,
+   "last": 325,
+   "steps": 15,
+   "regained": 326,
+   "at": [
+    -90.7348861694336,
+    -25.57837043762207,
+    -198.95486450195312
+   ],
+   "lastPoint": [
+    -91.53985595703125,
+    -25.946244583129882,
+    -199.75982666015625
+   ],
+   "maxDropM": 0.37059974670410156
+  },
+  {
+   "first": 1338,
+   "last": 1340,
+   "steps": 3,
+   "regained": 1341,
+   "at": [
+    -106.00154876708984,
+    -9.709409103393554,
+    -120.11487579345703
+   ],
+   "lastPoint": [
+    -106.00192260742188,
+    -9.678760871887206,
+    -119.96855926513672
+   ],
+   "maxDropM": 0.0
+  },
+  {
+   "first": 3749,
+   "last": 3750,
+   "steps": 2,
+   "regained": 3751,
+   "at": [
+    -87.28160095214844,
+    29.969164505004883,
+    -180.27061462402344
+   ],
+   "lastPoint": [
+    -87.18827819824219,
+    29.998272552490235,
+    -180.3746795654297
+   ],
+   "maxDropM": 0.0
+  },
+  {
+   "first": 3790,
+   "last": 3804,
+   "steps": 15,
+   "regained": 3805,
+   "at": [
+    -85.27018737792969,
+    30.0143896484375,
+    -182.3947296142578
+   ],
+   "lastPoint": [
+    -84.46759033203125,
+    29.646515502929688,
+    -183.2025909423828
+   ],
+   "maxDropM": 0.3678741455078125
+  },
+  {
+   "first": 3848,
+   "last": 3848,
+   "steps": 1,
+   "regained": 3849,
+   "at": [
+    -85.47807312011719,
+    29.53876174926758,
+    -184.17446899414062
+   ],
+   "lastPoint": [
+    -85.54402160644531,
+    29.533312454223633,
+    -184.2130126953125
+   ],
+   "maxDropM": 0.0054492950439453125
+  }
+ ],
+ "wall": [
+  [
+   3017,
+   3027
+  ]
+ ],
+ "water": [],
+ "overlap": [],
+ "floorMissing": [],
+ "visited": [
+  1,
+  5
+ ],
+ "role": [
+  [
+   295,
+   309
+  ],
+  [
+   4053,
+   4195
+  ]
+ ],
+ "moving": [
+  [
+   1931,
+   2213
+  ]
+ ],
+ "carrier": [
+  [
+   1895,
+   2253
+  ]
+ ],
+ "strict106Fail": [
+  [
+   727,
+   3105
+  ],
+  [
+   3760,
+   3885
+  ]
+ ],
+ "rangeActive": [
+  106,
+  1164
+ ],
+ "countNot106": 2505,
+ "q": 2,
+ "bones": 65,
+ "clips": 28,
+ "result": {
+  "fleet": [
+   5,
+   2
+  ],
+  "keys": 8,
+  "saves": 2,
+  "solves": 4195,
+  "health": 100,
+  "contacts": 0,
+  "receiver": [
+   true,
+   true,
+   true
+  ],
+  "solver": {
+   "indexed": 8208,
+   "mesh": 6670,
+   "shallow": 1538,
+   "tiles": 2593,
+   "activated": 2303,
+   "invalidated": 4,
+   "steps": 4195,
+   "bypass": 0,
+   "masked": 5901,
+   "peak": 6143,
+   "restored": 4195,
+   "scans": 2630892,
+   "visits": 45641,
+   "remaining": 5901,
+   "unvisited": 2113
+  },
+  "sealed": {
+   "total": 7784,
+   "cells": 527,
+   "active": 106,
+   "pinned": 2,
+   "live": 14,
+   "steps": 4195,
+   "queries": 781576,
+   "controllers": 3937,
+   "changes": 164,
+   "updates": 0,
+   "fallback": "",
+   "last": "far-exit",
+   "scans": 978062,
+   "nearby": 8,
+   "predicted": 0,
+   "fullIndexes": 1622,
+   "dockMode": true,
+   "reusedWakeIndexes": 29,
+   "retirement": true,
+   "retiredCells": 82,
+   "retiredHandles": 1536,
+   "retireBatches": 20,
+   "wokenHandles": 1536,
+   "buffers": [
+    true,
+    true
+   ]
+  },
+  "highFloor": [
+   639950136803,
+   0.012099456787109386,
+   1
+  ],
+  "strictEvents": [
+   [
+    311,
+    325,
+    "ungrounded",
+    15,
+    326
+   ],
+   [
+    1338,
+    1340,
+    "ungrounded",
+    3,
+    1341
+   ],
+   [
+    3749,
+    3750,
+    "ungrounded",
+    2,
+    3751
+   ],
+   [
+    3790,
+    3804,
+    "ungrounded",
+    15,
+    3805
+   ],
+   [
+    3848,
+    3848,
+    "ungrounded",
+    1,
+    3849
+   ]
+  ],
+  "messages": [
+   [
+    4132,
+    "已换向并制动 · 请点召车"
+   ],
+   [
+    4182,
+    "空车已制动 · 请检查站位与线路"
+   ]
+  ]
+ },
+ "sha256": {
+  "lowpos.local.jsonl": "85521c116e1e04df2629eaac575f68a459e47d2af9130674f129e2b76a07efb8",
+  "path.local.jsonl": "40c7b6cc4dc0c4aae2d7e38da8082cfb5e911c34322c15859e6fa416b0dc1ebf",
+  "ticks.local.jsonl": "f816187813a559148b2afea504257820fbb2c351812961b7909b736ba8950985",
+  "sealed.local.jsonl": "1b74935c478058ba22e7056a90c603adb16218874e2a92154bb5f7475719cfca",
+  "stick.local.jsonl": "6a823d31ee043c53a6f84b447178f11d45539c233259dc69e023246b7ccefed5",
+  "commands.jsonl": "4a7757efc9e7d464dc24fbb83afe9d714d86599c4610bea2b80000358658ec7e"
+ }
+}
