@@ -1,8 +1,8 @@
 """Derive a compact comparison for review. No environment paths or scene coordinates."""
 from pathlib import Path
-import json
+import json,sys
 from statistics import median
-base=Path(__file__).resolve().parent
+base=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent
 def read(k):return json.loads((base/(k+'.json')).read_text())
 timing=read('timing')
 A,B=timing['A'],timing['B']
