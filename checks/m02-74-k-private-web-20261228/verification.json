@@ -1,0 +1,87 @@
+{
+  "packageSHA256": "28183860eaa97a407ce3a99107b8a0a19641535f1dc2ddba70a44deca30f3c5d",
+  "node": "v24.24.0",
+  "cmdFile": "Play-High.cmd",
+  "cmdCRLFExact": true,
+  "cmdDirectorySwitch": "cd /d \"%~dp0\" || exit /b 1",
+  "command": "node play.mjs --high",
+  "windowsDoubleClick": "NOT RUN",
+  "syntaxPassed": {
+    "play.mjs": 1,
+    "runtime": 6,
+    "web": 30
+  },
+  "host": "Linux",
+  "browserAPI": "substitute Chromium.launchPersistentContext at the runtime boundary, no child process permission",
+  "syntheticPathCases": {
+    "simulatedWindowsPaths": 6,
+    "browserPathSuccesses": 5,
+    "missingBrowserRejections": 1,
+    "realWindows": false
+  },
+  "probe": [
+    {
+      "transport": "stub",
+      "graphical": false,
+      "offline": true,
+      "stage": "fresh",
+      "requestsChecked": 101,
+      "blockedRequests": 7,
+      "menu": [
+        "open",
+        "change:2",
+        "close"
+      ],
+      "status": "PASS_STUB",
+      "serviceWorkers": "block",
+      "profileVerified": true,
+      "sandbox": true,
+      "virtualOrigin": true,
+      "stubbedNoContent": 2,
+      "bytesChecked": 28239181
+    },
+    {
+      "transport": "stub",
+      "graphical": false,
+      "offline": true,
+      "stage": "existing",
+      "requestsChecked": 101,
+      "blockedRequests": 7,
+      "menu": [],
+      "status": "PASS_STUB",
+      "serviceWorkers": "block",
+      "profileVerified": true,
+      "sandbox": true,
+      "virtualOrigin": true,
+      "stubbedNoContent": 2,
+      "bytesChecked": 28239181
+    }
+  ],
+  "syntheticOldProfileMarkers": 2,
+  "syntheticOldMarkerFileBytesUnchanged": true,
+  "realUserProfilesRead": 0,
+  "realUserProfilesWritten": 0,
+  "actualBrowserStarts": 0,
+  "actualGameUI": "NOT RUN",
+  "actualSaveReload": "NOT RUN",
+  "localTransport": "Each known path explicitly requested in the substitute. Does not indicate actual game resource loads.",
+  "fakeSettingsMenu": "Synthetic DOM built from index.html quality options only. No game code executed.",
+  "tamperCopiesRejected": [
+    "change web/index.html",
+    "remove web/liora.glb",
+    "add web/extra.txt",
+    "change runtime/LICENSE",
+    "remove runtime/lib/bootstrap.js"
+  ],
+  "unknownOptionRejected": true,
+  "postCheck": "OK 101 ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209",
+  "filesMatchAfterChecks": 127,
+  "existingWebEvidence": "M02-71",
+  "existingNativeEvidence": "M02-72",
+  "strictWebComparison": "HOLD",
+  "samePageReturn": "HOLD",
+  "completeJourney": "HOLD",
+  "hardwareFPS": "NOT RUN",
+  "android": "NOT RUN",
+  "signed": false
+}
