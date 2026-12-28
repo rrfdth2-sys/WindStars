@@ -1,0 +1,101 @@
+{
+  "case": "P0-127K",
+  "engine": "v24.24.0",
+  "receipt": "9e81603de296c9525aa79c59c5232f87324694c0f8000a0e4037012d88d1606c",
+  "baseline": "b22038c61acd78edea61028cf4993238b54683ca403b0524af940b978a5e0273",
+  "baselineLast": 10884,
+  "observer": "f308c67941b87cb3540b45c630f4ad503358bcf3d0124412f57009d1ea01f1ba",
+  "gridObserver": "126379609341875ac035a840305873cc2c3e57ada4db3f888942e51580074539",
+  "desktopGrid": "a144e957c65ca746c0a5b81bdce97b934238fb657482e593e80c4695c6a79b52",
+  "measuredInitialStamp": null,
+  "observedFaults": "REJECTED_NO_TIMING",
+  "result": "ARITHMETIC_ONLY",
+  "correctedBrowserReplay": "NOT RUN",
+  "naturalFPS": null,
+  "results": [
+    {
+      "name": "fullK",
+      "trace": "dbb3cd000fe44dfeafd9772a251f91f4d787b81d2bb9b74953a311bafa86ac93",
+      "status": "REJECTED_NO_TIMING",
+      "previous": 702,
+      "frame": 117,
+      "final": 707,
+      "fixed": 5,
+      "solves": 5,
+      "illustration": {
+        "first": 119400.3,
+        "i": 117,
+        "last": 131000.3,
+        "stamp": 131100.3,
+        "ms": 99.99999999998545,
+        "ticks": 5,
+        "n": 707,
+        "residual": 0.016666666666655363
+      },
+      "unroundedBadTenths": [
+        3,
+        8
+      ],
+      "integerStartsTested": 1000,
+      "controlledPerStart": 1813,
+      "integerArithmeticFaults": 0,
+      "negativeControlsRejected": 4
+    },
+    {
+      "name": "fullKF",
+      "trace": "a2e9a67319dc321ef43f4ccd306dfb18d05f17c4e947b745fcd0744fa01041a7",
+      "status": "REJECTED_NO_TIMING",
+      "previous": 618,
+      "frame": 103,
+      "final": 623,
+      "fixed": 5,
+      "solves": 5,
+      "illustration": {
+        "first": 120800.3,
+        "i": 103,
+        "last": 131000.3,
+        "stamp": 131100.3,
+        "ms": 99.99999999998545,
+        "ticks": 5,
+        "n": 623,
+        "residual": 0.016666666666654974
+      },
+      "unroundedBadTenths": [
+        3,
+        8
+      ],
+      "integerStartsTested": 1000,
+      "controlledPerStart": 1813,
+      "integerArithmeticFaults": 0,
+      "negativeControlsRejected": 4
+    },
+    {
+      "name": "fieldA",
+      "trace": "569bd91dcf46dea0d11900cfbcee298eb1d3a9b3f5690594767e45a990f00a3e",
+      "status": "REJECTED_NO_TIMING",
+      "previous": 792,
+      "frame": 132,
+      "final": 797,
+      "fixed": 5,
+      "solves": 5,
+      "illustration": {
+        "first": 117900.3,
+        "i": 132,
+        "last": 131000.3,
+        "stamp": 131100.3,
+        "ms": 99.99999999998545,
+        "ticks": 5,
+        "n": 797,
+        "residual": 0.01666666666665578
+      },
+      "unroundedBadTenths": [
+        3,
+        8
+      ],
+      "integerStartsTested": 1000,
+      "controlledPerStart": 181,
+      "integerArithmeticFaults": 0,
+      "negativeControlsRejected": 4
+    }
+  ]
+}
