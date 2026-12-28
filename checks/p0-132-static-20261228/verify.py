@@ -29,6 +29,9 @@ def build():
     equal(on['source'],off['source']);equal(rev['source'],orig['source']);equal(rev['files'],854)
     assert not on['identicalWeb'] and on['files']==855
     equal([k for k in on if on[k]!=measured.get(k)],['source','patch'])
+    integration=read('integration')
+    equal(integration,dict(calls=150,completed=148,exceptionsRestored=2,partialViews=69,forcedOriginal=13,
+                           staticDraws=65,staticDisposals=1,sourceDisposals=0))
     tests=read('guards')
     equal(tests['guards'],dict(rejects=26,partial=20,exceptionRestored=True,disposed=True))
     assert tests['lift']['poses']==41 and tests['lift']['matches']
@@ -39,6 +42,13 @@ def build():
     equal(text.count('batch.setMatrixAt('),1)
     assert 'DynamicDrawUsage' not in text and 'needsUpdate=' not in text and 'p0-draw129' not in text
     assert 'VITE_WS_PRIVATE_P0_STATIC132' in text
+    additions=[x[1:] for x in text.splitlines() if x.startswith('+')and not x.startswith('+++')]
+    assert not any(re.search(r'(?:world|phys)\.(?:step|create|remove)|setNextKinematic|setTranslation\(',x) for x in additions)
+    for path in allowed[:3]:
+        block=text.split('+++ b/'+path+'\n')[1].split('\n--- ',1)[0]
+        assert not any(x.startswith('-') for x in block.splitlines())
+        extra=' '.join(x[1:] for x in block.splitlines() if x.startswith('+'))
+        assert 'VITE_WS_PRIVATE_P0_STATIC132' in extra and 'userData.wsStatic132' in extra
     return on
 def env(d,on):
     meta=d['environment']
@@ -81,11 +91,23 @@ def timed(d,on,gl=False):
     summary=aggregate(ss,span)
     if gl:
         stream(d)
+        equal([d['first'][k] for k in ('serial','alloc','allocBytes')],[7,21,18048])
+        equal([d['last'][k] for k in ('serial','alloc','allocBytes')],[50,61,69824])
+        equal([row for row in d['perFrame'] if row[3]],[[31,0,0,19840,0],[35,0,0,31936,0]])
+        per_frame={row[0]:row[3] for row in d['perFrame']}
+        count=d['first']['alloc']
         for s in ss:
             g=s['gl']
             equal(g['draw'],s['draw']);equal(g['tri'],s['tri'])
             equal(g['uniformBytes'],36*g['uniformMatrix3fv']+64*g['uniformMatrix4fv'])
-            equal([g['static'][k]for k in ('writeBytes','subBytes','placed')],[0,0,0])
+            equal([g['static'][k]for k in ('writeBytes','subBytes','placed','identity','sub','batches','rows')],[0]*7)
+            equal(g['static']['allocBytes'],per_frame[s['serial']])
+            assert 0<=g['static']['allocBytes']<=g['newBytes']
+            assert 0<=g['static']['alloc']<=g['bufferData']
+            count+=g['static']['alloc']
+            if s['phase']=='still':
+                equal([g['bufferData'],g['newBytes'],g['bufferSubData'],g['updatedBytes']],[0,0,6,35280])
+        equal(count,d['last']['alloc'])
         for phase in ('still','turn'):
             for arm in ('A','B'):
                 data=[s['gl']for s in ss if s['phase']==phase and s['arm']==arm]
@@ -100,7 +122,21 @@ def pixels(d,on):
     eyes=['mirror','main','shadow','grade']
     sizes=[768*480,956*474,1536**2,956*474]
     combined={k:[0,0]for k in eyes};packed=0
-    for row in d['rows']:
+    expected=[[4849,4327],[4917,4395],[5513,4223],[4825,4303]]
+    totals={k:[0,0]for k in eyes}
+    first=d['first'];cum={first['serial']:first['allocBytes']}
+    for serial,_,_,allocation,_ in d['perFrame']:cum[serial]=cum[serial-1]+allocation
+    for pos,row in enumerate(d['rows']):
+        equal(cum[row['serial']],row['buffers']['allocBytes'])
+        equal([row['sides'][i]['calls']for i in range(2)],expected[pos])
+        for name in eyes:
+            for i in [0,1]:totals[name][i]+=row['sides'][i][name]['calls']
+            equal(row['drift'][name]['pixels'],int((pos==0 and name=='mirror')or(pos==3 and name in ('main','grade'))))
+        fixed={'tower':[145,108],'rail':[993,385]} if pos==2 else {'tower':[364,182],'yard':[324,245]}
+        for eye in ('mirror','main'):
+            groups=row['sides'][1][eye]['audit']['groups']
+            equal({k:v[:2] for k,v in groups.items()if k!='other'},fixed)
+            equal(groups['other'][0],groups['other'][1])
         sides=row['sides'];equal(''.join(a['path']for a in sides),'ABA')
         a,b,c=sides;equal(a['calls'],c['calls']);equal(a['tri'],c['tri']);equal(a['tri'],b['tri'])
         for i,s in enumerate(sides):
@@ -128,6 +164,8 @@ def pixels(d,on):
             u=row['diff'][k]['A0B1']
             combined[k][0]+=u['count'];combined[k][1]=max(combined[k][1],u['max'])
     equal(combined,d['summary']['changed']);equal(packed,3036)
+    equal(totals,dict(mirror=[9448,8020],main=[9940,8512],shadow=[712,712],grade=[4,4]))
+    equal([row for row in d['perFrame'] if row[3]],[[19,0,0,43008,0]])
     equal(combined,dict(mirror=[5,1],main=[1,1],shadow=[0,0],grade=[1,1]))
     for k,field,expected in [('calls','calls',[20104,17248,20104]),('tri','triangles',[23715510]*3)]:
         equal([sum(x['sides'][i][k]for x in d['rows'])for i in range(3)],expected)
@@ -135,5 +173,5 @@ def pixels(d,on):
     print('pixel audit',d['summary'])
 if __name__=='__main__':
     on=build();timed(read('timing'),on);pixels(read('pixels'),on)
-    if (here/'uploads.json').exists():timed(read('uploads'),on,True)
+    timed(read('uploads'),on,True)
     print('Verified recorded measurements. HOLD. No hardware performance claim.')

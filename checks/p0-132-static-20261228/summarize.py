@@ -1,6 +1,6 @@
 """Reduce private launcher runs. Output contains no positions, profiles, saves, screenshots or raw traces."""
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,timezone
 import sys,math,statistics,hashlib,json,re
 assert __debug__
 here=Path(__file__).resolve().parent
@@ -25,9 +25,15 @@ def environment(folder,mode):
     log=folder.with_suffix('.log').read_text()
     def moment(label):return datetime.strptime(re.search(r'(?m)^(\d\d:\d\d:\d\d) '+label+' ',log)[1],'%H:%M:%S')
     start,end=moment('start'),moment('end 0')
+    # The pinned serial driver logs UTC times without a date. Read the
+    # original init time in UTC and handle a run spanning midnight.
+    init=datetime.fromtimestamp((folder/'init.json').stat().st_mtime,timezone.utc)
+    from datetime import timedelta
+    day=init.date()-timedelta(days=int(start.time()>init.time()))
+    seconds=int((end-start).total_seconds())%86400
     return dict(web=e['web'],launcher=e['launcher'],browser=e['browser'],gpu='SwiftShader',screen=e['size'],settings=i['state']['settings'],
-      DPR=1,MSAA=4,depth=24,guarded=True,errors=0,inputs=e['end']['state']['input'],dayUTC='2026-12-28',
-      startUTC=start.strftime('%H:%M:%S'),endUTC=end.strftime('%H:%M:%S'),runSeconds=int((end-start).total_seconds())),state
+      DPR=1,MSAA=4,depth=24,guarded=True,errors=0,inputs=e['end']['state']['input'],dayUTC=day.isoformat(),
+      startUTC=start.strftime('%H:%M:%S'),endUTC=end.strftime('%H:%M:%S'),runSeconds=seconds),state
 def aggregate(samples,intervals):
     keys='draw tri renderCpu callbackCpu mirrorSort mainSort sortCpu preCpu postSortCpu renderWall frameWall nextRaf'.split()
     result={}
@@ -48,13 +54,18 @@ def aggregate(samples,intervals):
     return result
 def timing(folder):
     env,state=environment(folder,'clock')
-    assert load(folder/'protocol.json')['verbosity']=='profile'
+    protocol=load(folder/'protocol.json')
+    assert protocol['verbosity']=='profile' and protocol['poses']=='still,sweep'
+    assert protocol['schedule'] in ('ABBABA','BAABAB') and protocol['web']==env['web']
     warm=load(folder/'warm.json')
     assert warm['warm']=='complete' and warm['available']
     events=load(folder/'trace.json')
     stamps={n:t for n,_,t,*_ in events if n.startswith('ws129.')}
     raw=load(folder/'timed.json');assert len(raw)==18
     frames={s['serial']:s for s in load(folder/'span.json')}
+    schedule=protocol['schedule']
+    assert ''.join(x['path']for x in raw)==schedule*2+schedule[::-1].translate(str.maketrans('AB','BA'))
+    assert [x['phase']for x in raw]==['still']*6+['right']*6+['left']*6
     samples=[];poses={}
     for i,a in enumerate(raw):
         state(a['state']);f=a['state']['f'];num=f['serial'];us=a['us']
@@ -158,6 +169,7 @@ def pixels(folder):
 def uploads(folder):
     doc=timing(folder)
     assert all('gl'in s for s in doc['samples'])
+    assert load(folder/'protocol.json')['schedule']=='BAABAB'
     seq=load(folder/'stream.json')
     assert len(seq)>1 and all(row['identity']==row['placed']==row['rows']==1311 and row['batches']==79 and
        row['writeBytes']==167808 and row['sub']==row['subBytes']==0 for row in seq)
