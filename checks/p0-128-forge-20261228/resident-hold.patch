@@ -1,0 +1,34 @@
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -40,6 +40,13 @@
+   const p=c.translation(), q=c.rotation();
+   if(!Number.isFinite(p.x+p.y+p.z+q.x+q.y+q.z+q.w))return null;
+   if(c.shapeType()===R.ShapeType.TriMesh){
++    // Keep complete static twelve-face structures resident. Nothing is
++    // removed from the solver, the scene query world, or any controller.
++    // A local wake then no longer writes this enabled bit twice each step.
++    if(import.meta.env.VITE_WS_PRIVATE_P0_PASSIVE_130==="1"&&
++      import.meta.env.VITE_WS_PRIVATE_P0_RAIL_127==="1"&&
++      import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++      c.indices()?.length===36)return null;
+     // Native triangle coordinates may be local to a distant shared frame.
+     // Never classify by the transform origin or render bounds alone.
+     if(q.x || q.y || q.z || Math.abs(q.w)!==1)return null;
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -17,6 +17,7 @@
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
+   if(env.VITE_WS_PRIVATE_P0_FORGE_128==="1")active.VITE_WS_PRIVATE_P0_FORGE_128="1"
++  if(env.VITE_WS_PRIVATE_P0_PASSIVE_130==="1")active.VITE_WS_PRIVATE_P0_PASSIVE_130="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -96,6 +97,7 @@
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+     "src/world/p0-forge128.ts": "09f0de2aaea6c71c54c1fadf61fa916f0df62691553edd9940e5fa54c2222301",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
++    "src/world/solver-regions.ts": "8add97687de2b5dfc1bb2883a574ce8c45feed6aa680ec7ed877be1eb7e3e9b2",
+     "studio/forge/p0-playable-forge.ts": "04f45d323103a9150502b4a2856ef5bc587401810c01ce51a7b93414d9f981f6",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
