@@ -24,29 +24,29 @@ def bench(rows):
   for i,name in enumerate(k):d[name]=profile(x[field][i] for x in rows)
  for k in ['wall','readMs','reads','rapier']:d[k]=profile(x[k]for x in rows)
  return d
-def pixels(x,y):
- assert x.shape==y.shape and x.shape[:2]==(390,844)
+def pixels(x,y,width=844,height=390):
+ assert x.shape==y.shape and x.shape[:2]==(height,width)
  d=np.abs(x.astype('int16')-y)
  v,u=np.where(d.any(axis=2))
  return dict(changed=len(v),bounds=[int(z)for z in (u.min(),v.min(),u.max(),v.max())]if len(v) else None,
   max=int(d.max()),mae=round(float(d.mean()),9))
-def compare_shots(left,right):
+def compare_shots(left,right,width=844,height=390):
  out={}
  for tag,item in left[0]['shots'].items():
   raw=[];images=[];hashes=[]
   for report,d in [left,right]:
    stamp=report['shots'][tag]
-   assert item['frame']==stamp['frame'] and item['n']==stamp['n'] and stamp['width']==844 and stamp['height']==390
+   assert item['frame']==stamp['frame'] and item['n']==stamp['n'] and stamp['width']==width and stamp['height']==height
    rgba=(d/(tag+'.rgba')).read_bytes()
    png=d/(tag+'.png')
    assert sha(rgba)==stamp['rgba'] and sha(png.read_bytes())==stamp['png']
-   raw.append(np.frombuffer(rgba,dtype='u1').reshape(390,844,4))
+   raw.append(np.frombuffer(rgba,dtype='u1').reshape(height,width,4))
    assert len(np.unique(raw[-1][::16,::16,0]))>32
    with Image.open(png)as im:
     assert im.mode in ['RGB','RGBA']
     images.append(np.array(im))
    hashes.append([stamp['rgba'],stamp['png']])
-  out[tag]=dict(n=item['n'],sha256=hashes,webGL=pixels(*raw),screen=pixels(*images))
+  out[tag]=dict(n=item['n'],sha256=hashes,webGL=pixels(*raw,width,height),screen=pixels(*images,width,height))
  return out
 def verify(d,web):
  r=j(d/'report.json');mode=r['mode']
