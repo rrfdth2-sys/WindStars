@@ -54,8 +54,9 @@ def make(template,base,game,d,kind):
       scope121='observe';observe();scope121='pose';""")
   src=sub(src,"  const tail=prev121();","""  const tail=prev121();
   flush('perf127.json',{rows:perf127,narrow:narrow127,stats:[canvas.__p0SealedRead(),canvas.__p0LocalRead(),canvas.__p0Guard53(),canvas.__p0SolverRead(),canvas.__p0DockSweepRead()]});""")
- elif kind=='course':
-  assert driver=='acc725e4f750a23f42652c158a565dacb682e312b54c88f397ba7e2f6b673544'
+ elif kind in ('course','journey'):
+  assert driver==dict(course='acc725e4f750a23f42652c158a565dacb682e312b54c88f397ba7e2f6b673544',
+      journey='efeb5d2de179620147aad88c5cc8ebc640d020252eaa8d7d4ea6114817f75fba')[kind]
   ext=(template/'down65.mjs').read_bytes()
   assert sha(ext)=='e69c9ed081473e81f15b064866d0d1803be71b04d0a8fc86e59d85b8654930e8'
   (d/'down65.mjs').write_bytes(ext)

@@ -3,12 +3,18 @@ from pathlib import Path
 import json,sys,math,hashlib
 from verify import load,j,sha,digest,stats,summary
 assert __debug__
-def ledger(steps,preDraw=True):
+def ledger(steps,preDraw=True,probe=True):
  h=hashlib.sha256()
  for r in steps:
   v={k:x for k,x in r.items() if k not in ['time','fullIndexes']}
   if not preDraw and r['tide']['mounted'] and r['tide']['call']:
    v['tide']=dict(v['tide']);v['tide']['call']={k:x for k,x in v['tide']['call'].items()if k!='position'}
+   if not probe and r['n']>=10370:
+    v['tide'].pop('foot')
+    if r['n']in (20045,20448):
+     z=v['tide']['z'].copy()
+     z['real']={k:x for k,x in z['real'].items()if k!='occupied'}
+     v['tide']['z']=z
   h.update((json.dumps(v,sort_keys=True,separators=(',',':'))+'\n').encode())
  return h.hexdigest()
 def course(d):
@@ -55,7 +61,7 @@ def course(d):
  err=max(x['seatError']for x in events if x['seatError'] is not None)
  assert err<.0001
  o.update(steps=len(s),state=r['state'],marks=check,upSteps=up,downSteps=down,seated=seated,remote=recall,postRows=len(events),
-          maxSeatErrorM=err,maxStepM=maxStep,states=ledger(s),excludingMountedPreDraw=ledger(s,False),
+          maxSeatErrorM=err,maxStepM=maxStep,states=ledger(s),excludingMountedPreDraw=ledger(s,False),excludingMountedShellObservations=ledger(s,False,False),
           preDraw=digest(pre),post=sha(post),actions=digest(r['operations']),other=digest([r['other'],r['yardOther']]),saves=r['end']['saves'])
  for name,a,b in [('all',1,20897),('empty',49,10319),('lowOut',252,2100),('rising',2250,5150),('upperOut',5400,10100),
                    ('on',10332,10369),('upperBack',10440,15300),('descending',15590,18490),('lowBack',18650,20520),('parked',20849,20897)]:
@@ -66,8 +72,13 @@ def course(d):
 def run(dest,*ds):
  runs=list(map(course,ds))
  for r in runs[1:]:
-  for key in ['inputs','actions','post','other','saves','state','marks','quality','steps','upSteps','downSteps','seated','remote','excludingMountedPreDraw']:
+  for key in ['inputs','actions','post','other','saves','state','marks','quality','steps','upSteps','downSteps','seated','remote','excludingMountedShellObservations']:
    assert r[key]==runs[0][key],(r['lane'],key)
   if 'VITE_WS_PRIVATE_P0_TIDE_127K' not in r['flags']:assert r['states']==runs[0]['states']
+ if 'VITE_WS_PRIVATE_P0_TIDE_127K' in runs[-1]['flags']:
+  from seat_delta import run as compare
+  # Every excluded physical observation is independently proven against
+  # the previous or current rendered shell. No loose gameplay tolerance.
+  compare(dest.with_name("seat-delta.json"),ds[0],ds[-1])
  dest.write_text(json.dumps(dict(units='ms. P50 P95 mean. Work = sim scene/direct/index then UI scene/direct/index. allIndexDelta includes instrumentation.',runs=runs),indent=1)+'\n')
 if __name__=='__main__':run(*map(Path,sys.argv[1:]))

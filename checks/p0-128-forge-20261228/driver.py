@@ -7,6 +7,15 @@ assert __debug__
 original=run.make
 def configure(template,base,game,d,kind):
  meta=original(template,base,game,d,kind)
+ if kind=='journey':
+  # The M02-67 host reads an external UTC window between ticks.
+  # Never inherit a historical expired window or change the controls.
+  import datetime,os
+  window=os.environ['WS_WINDOW_UTC']
+  until=datetime.datetime.fromisoformat(window.replace('Z','+00:00'))
+  assert until>datetime.datetime.now(datetime.timezone.utc)
+  (d/'window.utc').write_text(window+'\n')
+  meta.update(window=window)
  if meta['flags'].get('VITE_WS_PRIVATE_P0_FORGE_128')=='1':
   src=(d/'yard.mjs').read_text()
   assert 'total:5069,shared:349,track:1190,civil:3528,walk:174,strips:175' in (game/'coach/src/world/p0-forge128.ts').read_text()
