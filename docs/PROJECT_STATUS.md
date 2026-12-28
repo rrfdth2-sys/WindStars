@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 19:40 联合 K 站稳联锁及 M04 茶棚/折光矿厅收口
+
+- M02 [f91586a](https://github.com/rrfdth2-sys/WindStars/commit/f91586af527a90b1028204625917492769a54073)联锁补丁（报告blob de84babcb8415189bb52735e7bf5d3028e109beb），[f48d1be](https://github.com/rrfdth2-sys/WindStars/blob/f48d1be6aec6ed7c4dcc84283d63269b670fc4a6/checks/k-127-boarding-return-20261228/JOURNEY.zh-CN.md)连续行程证据blob c4ec571a1d8c50d150e78958db62f7cd3330df3e。19原位置隔离回归，真Web双指/旧按住抬指不误发、重新点按才叫车、急停有效，56组两车/线路异常夹具通过。原生26624步：首趟召车上站、载人跨井回低站、下车、414.09m步行/矿梯返站，48步导航+5步移动正确禁用，旧抬指不触发，新点换向/再召西岔通过，采集终止时下侧14.271m/1.145m/s，第二次到站/载人返程NOT RUN，未将断点当通车。另一Web局7364步至出矿梯西侧石路，未拼接；逐步接地与固定106严格FAIL，动态净空/Android/Windows/FPS NOT RUN。
+- M04 [089b3fc](https://github.com/rrfdth2-sys/WindStars/blob/089b3fc5b98fedbd7c1140785c65266cd6f7ddd9/checks/m04-prop11-127k-20261228/README.zh-CN.md)报告blob c2a424a1f998b069d94cf72ace46a924d4ed2c6c。查实北屋与可推木箱/桶/石出生重叠，私测调整出生点及旧落脚避让，保留质量、形状、物理/保护和外观；相同失败输入前1089步一致，第1090步石Y−11.411→3.618861m、0.01154m/s，1852步145.528m解谜拾星往返0回退，F推石90步0.959m、隔离8键不变，未验本版完整Web/真实旧档及实机。
+- M04 [b91cbdd](https://github.com/rrfdth2-sys/WindStars/blob/b91cbdd22ddd2ec762b08216f72befaafeeb05ac/checks/m04-prism-127k-20261228/README.zh-CN.md)报告blob 0bf6f6d3d1f40483fea2346d485cf9ef9fcdfc5f，折光矿厅「守灯人的星砂」复用V2晶簇与旧瓶、1网格204面，24m内可见，增0灯、碰撞、纹理、阴影、动画；13.853m/386步观察辨色往返，预留人物盒最小2.704m，无碰壁/重叠/入水/求解回退。Web入口加载通过但截图215秒超时HOLD；全程Web/实际画质回读、联合运行、真机NOT RUN；两美术补丁可逆和两顺序同树，101入口清单通过。所有提交独立、未修改正式冻结基线、双挡架、新轨0m，无APK，当前实际共享44%、额外0。
+
 ## 2026-12-28 · 19:02 M04 流灯茶棚「紫藤寻星」实景候选与探索闭环
 
 - [397ac4d](https://github.com/rrfdth2-sys/WindStars/commit/397ac4d66299073f3e222dac8a7994a90fd7cccb)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/397ac4d66299073f3e222dac8a7994a90fd7cccb/checks/m04-quay-127k-20261228/README.zh-CN.md) blob 259ccd9324a054af03a7afe322359ccd60e3b846，独立于联合K f95b5e8。原创垂藤、星穗、茶幡与花草，复用CC0 E09植被，1合批+3实例批、近距离31441面，新增实时灯/投影/碰撞/独立计时/网络均0；无原神资源。70静态资源、101发布清单、旧档键及回退验证通过。
