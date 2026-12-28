@@ -1,0 +1,8 @@
+[["frames",18],["map"],["tap","wayNavigate"],["tap","east"],["frames",8],["pic","guide"],["tap","call"],["frames",8],["check","no-departure"]]
+[["down","call"],["hold","ControlLeft"],["hold","KeyW"],["hold","KeyA"],["center"],["letgo","KeyW"],["letgo","KeyA"],["letgo","ControlLeft"],["frames",12],["up"],["frames",12],["check","held-then-released"]]
+[["down","stick",0.055,0.065],["frames",5],["down","call"],["frames",5],["cancel"],["frames",18],["check","two-finger-release"]]
+[["down","stick",0.057,0.067],["frames",30],["up"],["frames",12],["map"],["tap","east"],["frames",8],["map"],["tap","cancel"],["frames",12],["check","manual-guide-exit"]]
+[["pic","map-exit"],["tap","cancel"],["frames",12],["check","manual-guide-exit"]]
+[["tap","wayClear"],["check","clear"],["key","m"],["frames",12],["check","manual-guide-exit"]]
+[["tap","close"],["frames",12],["check","exit"],["down","stick"],["frames",8],["down","call"],["frames",8],["cancel"],["frames",15],["check","centered-stick-released"],["tap","call"],["frames",35],["check","moving"],["tap","stop-tide"],["stationary"],["frames",12],["check","emergency-held"],["pic","braked"]]
+[["tap","call"],["frames",12],["check","denied-after-stop"],["finish"]]
