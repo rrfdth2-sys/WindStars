@@ -1,0 +1,190 @@
+{
+ "source": {
+  "roots": [
+   {
+    "files": 854,
+    "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513"
+   },
+   {
+    "files": 854,
+    "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+    "patch": "motion.patch",
+    "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873"
+   },
+   {
+    "files": 854,
+    "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+    "patch": "kinematic.patch",
+    "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de"
+   }
+  ],
+  "reversed": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+  "web": [
+   101,
+   "ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209"
+  ],
+  "runtime": [
+   17,
+   "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99"
+  ],
+  "fixed": [
+   70,
+   "b2997732e85a4262860b20f54244222073d1f97d52fcbb3eb4178c9ba604e091"
+  ],
+  "entry": "39883d99f7e8364547924058ba05742f403f0aad5b081a1fb417774a33716ba0",
+  "boot": "fe941781e329c7e0771bddf425aab3e9789a9be20b48fe9fb928f717746600b7",
+  "flags": {
+   "VITE_WS_PRIVATE_P0_RAIL_127": "1",
+   "VITE_WS_PRIVATE_P0_TIDE_127K": "1"
+  },
+  "observed": 57,
+  "chrome": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "node": "v24.24.0",
+  "python": "3.12.16"
+ },
+ "profile": {
+  "loop": true,
+  "cam": true,
+  "scene": true,
+  "quality": "高",
+  "offline": true,
+  "viewport": [
+   844,
+   390,
+   1
+  ],
+  "touch": true,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "authority": "native-services-only",
+  "port": "m02.ridge-link.run.end",
+  "notPublic": true,
+  "ret": null
+ },
+ "browser": "158.0.8127.0",
+ "checkpoint": "aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc",
+ "fixedSeen": 62,
+ "fixedSeenDigest": "774b6db1a460e9fc7523a4d285f8abd93041a319caae34efa5eaaff00588fca0",
+ "seen": 89,
+ "startupThreshold": 131072,
+ "probe": {
+  "clock": {
+   "observer": "50a8e3385f68ee00701646d58a52d38abb244707c326f580960e2917c177b333",
+   "record": "ca1a7644b479b6fa6d85819eaa44ea8d34da7c6836cad81ff4d948c1d766219c",
+   "start": "2026-12-28T05:11:57.271Z",
+   "controlledStart": "2026-12-28T05:12:23.149Z",
+   "startup": {
+    "raw": 21851.9,
+    "stamp": 130752,
+    "n": 6,
+    "clock": {
+     "acc": 2.0816681711721685e-17,
+     "stamp": 130752,
+     "delta": 109062.09999999404
+    }
+   },
+   "boundary": {
+    "frame": 4,
+    "n": 30,
+    "from": 131052,
+    "to": 131152,
+    "delta": 100,
+    "solves": 6,
+    "fixed": 6,
+    "acc": 1.3183898417423734e-16
+   },
+   "frames": 14,
+   "bounds": [
+    12,
+    90
+   ],
+   "fixed": 84,
+   "solves": 84,
+   "simulatedSec": 1.4,
+   "seenDeltas": [
+    100
+   ],
+   "accRangeSeconds": [
+    4.85722573273506e-17,
+    4.0939474033052647e-16
+   ],
+   "rawDeltaMs": [
+    100.0,
+    8166.238
+   ],
+   "hostDeltaMs": [
+    101.1509,
+    7838.6349
+   ],
+   "elapsedToLastReadSec": 16.733061,
+   "clockAndStepDigest": "9340f3eb536eb6e2c678fac76e9ae3dcfdd7d51747af4dd1197ddfaa4aff1101",
+   "samples": [
+    {
+     "frame": 1,
+     "n": 12,
+     "fixed": 6,
+     "solves": 6,
+     "acc": 4.85722573273506e-17,
+     "stamp": 130852,
+     "delta": 100,
+     "raw": 25685.1,
+     "input": 130852,
+     "elapsed": 963.7730300000003
+    },
+    {
+     "frame": 3,
+     "n": 24,
+     "fixed": 6,
+     "solves": 6,
+     "acc": 1.0408340855860843e-16,
+     "stamp": 131052,
+     "delta": 100,
+     "raw": 26785.028,
+     "input": 131052,
+     "elapsed": 1230.3762700000007
+    },
+    {
+     "frame": 4,
+     "n": 30,
+     "fixed": 6,
+     "solves": 6,
+     "acc": 1.3183898417423734e-16,
+     "stamp": 131152,
+     "delta": 100,
+     "raw": 26901.7,
+     "input": 131152,
+     "elapsed": 1331.5272089999999
+    },
+    {
+     "frame": 5,
+     "n": 36,
+     "fixed": 6,
+     "solves": 6,
+     "acc": 1.5959455978986625e-16,
+     "stamp": 131252,
+     "delta": 100,
+     "raw": 27001.7,
+     "input": 131252,
+     "elapsed": 1446.8680399999976
+    },
+    {
+     "frame": 14,
+     "n": 90,
+     "fixed": 6,
+     "solves": 6,
+     "acc": 4.0939474033052647e-16,
+     "stamp": 132152,
+     "delta": 100,
+     "raw": 36484.722,
+     "input": 132152,
+     "elapsed": 16733.060997999997
+    }
+   ]
+  },
+  "status": "CAPTURED",
+  "end": "2026-12-28T05:12:40.006Z",
+  "elapsedSec": 42.735,
+  "controlledSec": 16.854858,
+  "closed": true,
+  "errors": 0
+ }
+}
