@@ -1,0 +1,141 @@
+{
+ "reference": {
+  "native": "Archived K67 only. Independent reference, never appended to Web.",
+  "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+  "sourceChecks": {
+   "sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+   "solver-regions.ts": "9ce5fc0ae30b6f565b2e2e32fcc190301419c47f73e2b0d8b185627d0653b376"
+  },
+  "archivedTrace": "3f67e21949b27453ae3c01026258dff1f19858e13a15c267b2fe23a0eccf275c",
+  "archivedPerf": "e6d8b374b994404d65ac889ce517767252dd39703f6c870f51d0e39092c4dda6",
+  "nativeCallAfter": 7134,
+  "nominalRadius": 17.031417726968172,
+  "route": "Empty lift, steady 1.2 m/s. Upper bounds use nominal speed. Individual Web mask handles and body velocity per physics step were not captured.",
+  "nativeEdges": [
+   {
+    "nativeStep": 10518,
+    "dispatchAge": 3384,
+    "masked": [
+     5918,
+     5916
+    ],
+    "nominalUpperBounds": [
+     15.997709392999056,
+     16.01770937392557
+    ],
+    "tileBoundary": 16,
+    "motionStep": 1270,
+    "position": {
+     "x": -95.87169647216797,
+     "y": -1.0137083530426025,
+     "z": -169.01620483398438
+    }
+   },
+   {
+    "nativeStep": 11318,
+    "dispatchAge": 4184,
+    "masked": [
+     5916,
+     5914
+    ],
+    "nominalUpperBounds": [
+     31.997709154580477,
+     32.01770961234415
+    ],
+    "tileBoundary": 32,
+    "motionStep": 2070,
+    "position": {
+     "x": -95.87169647216797,
+     "y": 14.986291885375977,
+     "z": -169.01620483398438
+    }
+   }
+  ]
+ },
+ "webEdges": [
+  {
+   "before": 3528,
+   "after": 3534,
+   "age": [
+    3378,
+    3384
+   ],
+   "movingSteps": [
+    1264,
+    1270
+   ],
+   "bodyY": [
+    -1.1337083578109741,
+    -1.0137083530426025
+   ],
+   "A": 5918,
+   "K": 5916
+  },
+  {
+   "before": 4332,
+   "after": 4338,
+   "age": [
+    4182,
+    4188
+   ],
+   "movingSteps": [
+    2068,
+    2074
+   ],
+   "bodyY": [
+    14.94629192352295,
+    15.066291809082031
+   ],
+   "A": 5918,
+   "K": 5914
+  }
+ ],
+ "maskIntervals": [
+  {
+   "start": 12,
+   "through": 150,
+   "frames": 24,
+   "masked": [
+    6002,
+    6002
+   ]
+  },
+  {
+   "start": 156,
+   "through": 300,
+   "frames": 25,
+   "masked": [
+    5994,
+    5994
+   ]
+  },
+  {
+   "start": 306,
+   "through": 3528,
+   "frames": 538,
+   "masked": [
+    5918,
+    5918
+   ]
+  },
+  {
+   "start": 3534,
+   "through": 4332,
+   "frames": 134,
+   "masked": [
+    5918,
+    5916
+   ]
+  },
+  {
+   "start": 4338,
+   "through": 10884,
+   "frames": 1092,
+   "masked": [
+    5918,
+    5914
+   ]
+  }
+ ],
+ "differentCallbacks": 1226
+}
