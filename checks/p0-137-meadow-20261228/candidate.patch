@@ -1,0 +1,156 @@
+--- a/src/nature.ts
++++ b/src/nature.ts
+@@ -1,2 +1,3 @@
++import { adjacentMeadow137 } from "./world/p0-meadow137";
+ import {trialScatter} from "./scatter-trial";
+ export {reserveMeadow,type MeadowMask} from "./scatter-trial";
+@@ -28,4 +29,5 @@
+   const tiles = new Map<string, T.Mesh>();
+   const trial=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trialScatter(scene,"meadow",10,tiles,tile):undefined;
++  const pool = import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1" ? adjacentMeadow137(scene, tile) : undefined;
+   function tile(a: number, b: number) {
+     let seed = (a * 51421 + b * 7331) ^ 431;
+@@ -116,5 +118,5 @@
+       g.setAttribute(key, new T.Float32BufferAttribute(arr, n));
+     let mesh = new T.Mesh(g, material);
+-    scene.add(mesh);
++    if (!(import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1") || !pool!.staging) scene.add(mesh);
+     return mesh;
+   }
+@@ -124,4 +126,5 @@
+   return (x: number, z: number, q: number, y=0, zoom=1) => {
+     crag?.(x,z,q,y,zoom);
++    if (import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1") pool!.begin(x,z,q);
+     let radius = Math.min(4, q + 1),
+       keys = new Set<string>();
+@@ -132,5 +135,5 @@
+           key = a + "," + b;
+         keys.add(key);
+-        if (!tiles.has(key)) tiles.set(key, tile(a, b));
++        if (!tiles.has(key)) tiles.set(key, import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1" ? pool!.enter(key,a,b) : tile(a, b));
+         let g = tiles.get(key)!.geometry;
+         g.setDrawRange(
+@@ -147,7 +150,9 @@
+       if (!keys.has(k)) {
+         scene.remove(m);
+-        m.geometry.dispose();
++        if (import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1") pool!.leave(k,m);
++        else m.geometry.dispose();
+         tiles.delete(k);
+       }
++    if (import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1") pool!.prepare();
+   };
+ }
+--- a/src/scatter-trial.ts
++++ b/src/scatter-trial.ts
+@@ -1,2 +1,3 @@
++import { resetMeadow137 } from "./world/p0-meadow137";
+ // DEV only. Plant roots in metres; bounds are [minX,minZ,maxX,maxZ].
+ // One service for both of the existing scatter streams. No second RNG or
+@@ -50,4 +51,5 @@
+   sets.set(layer,mask=>{
+     function refresh(){
++      if (import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1" && layer === "meadow") resetMeadow137(scene);
+       // Regenerate at most intersecting resident tiles. Build replacements
+       // synchronously before disposal so a bad predicate cannot lose old data.
+--- /dev/null
++++ b/src/world/p0-meadow137.ts
+@@ -0,0 +1,78 @@
++import type * as T from "three";
++
++// The live 7x7 remains owned by meadow(). This pool contains detached meshes only.
++const resets = import.meta.env.VITE_WS_PRIVATE_P0_MEADOW137 === "1"
++  ? new WeakMap<T.Scene, () => void>() : undefined;
++export function resetMeadow137(scene: T.Scene) { resets?.get(scene)?.(); }
++
++export function adjacentMeadow137(scene: T.Scene, tile: (x: number, z: number) => T.Mesh) {
++  const spare = new Map<string, T.Mesh>();
++  let x0 = NaN, z0 = NaN, cx = NaN, cz = NaN, enabled = false, staging = false;
++  let forward = 0, side = 0;
++  function evict(key: string) {
++    const mesh = spare.get(key)!;
++    spare.delete(key);
++    mesh.geometry.dispose();
++  }
++  function clear() {
++    for (const key of spare.keys()) evict(key);
++    forward = side = 0;
++    x0 = z0 = cx = cz = NaN;
++    enabled = false;
++  }
++  resets!.set(scene, clear);
++  function near(key: string) {
++    const [a, b] = key.split(",").map(Number);
++    return Math.max(Math.abs(a - cx), Math.abs(b - cz)) <= 4;
++  }
++  return {
++    get staging() { return staging; },
++    begin(x: number, z: number, quality: number) {
++      if (quality !== 2 || !Number.isFinite(x + z)) { clear(); return; }
++      const a = Math.floor(x / 10), b = Math.floor(z / 10);
++      const dx = x - x0, dz = z - z0;
++      const moved = a !== cx || b !== cz;
++      if (Math.max(Math.abs(a - cx), Math.abs(b - cz)) > 1) clear();
++      enabled = true;
++      cx = a; cz = b; x0 = x; z0 = z;
++      forward = side = 0;
++      if (moved) {
++        for (const key of spare.keys()) if (!near(key)) evict(key);
++        return;
++      }
++      // Only approach a boundary within 3.5 m. Ignore sub-centimetre idle drift.
++      const tx = dx > 0 ? (cx + 1) * 10 - x : x - cx * 10;
++      const tz = dz > 0 ? (cz + 1) * 10 - z : z - cz * 10;
++      const vx = tx <= 3.5 && Math.abs(dx) >= 0.01 ? Math.abs(dx) / (tx + 0.001) : 0;
++      const vz = tz <= 3.5 && Math.abs(dz) >= 0.01 ? Math.abs(dz) / (tz + 0.001) : 0;
++      if (vx > vz) side = Math.sign(dx);
++      else if (vz > 0) forward = Math.sign(dz);
++    },
++    enter(key: string, a: number, b: number) {
++      const mesh = spare.get(key);
++      if (!mesh) return tile(a,b);
++      spare.delete(key);
++      scene.add(mesh);
++      return mesh;
++    },
++    leave(key: string, mesh: T.Mesh) {
++      if (!enabled || !near(key)) { mesh.geometry.dispose(); return; }
++      if (spare.size >= 14) evict(spare.keys().next().value!);
++      spare.set(key,mesh);
++    },
++    prepare() {
++      // At most one predicted tile. Never evict a recent view for speculation.
++      if ((!side && !forward) || spare.size >= 14) return;
++      for (const offset of [0,-1,1,-2,2,-3,3]) {
++        const a = cx + (side ? 4 * side : offset);
++        const b = cz + (forward ? 4 * forward : offset);
++        const key = a + "," + b;
++        if (spare.has(key)) continue;
++        staging = true;
++        try { spare.set(key,tile(a,b)); }
++        finally { staging = false; }
++        return;
++      }
++    },
++  };
++}
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -14,6 +14,7 @@
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_MEADOW137==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_MEADOW137:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+@@ -87,4 +88,7 @@
+   },
+   "files": {
++    "src/nature.ts": "4faba88d162b30bf9858bd1c1a41b37eb0f8a999ac24a78c91d04b5e6e050b5f",
++    "src/scatter-trial.ts": "50a8138cf24c2041282108c5818c1ec2b304da1cd2ab031aa5ab62066b811003",
++    "src/world/p0-meadow137.ts": "b0fab34a60248ea47373fed8274bace14167024f34b8b47d2fbcf3faf3abd430",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
