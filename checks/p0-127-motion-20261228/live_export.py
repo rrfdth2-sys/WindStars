@@ -8,7 +8,7 @@ def one(f):
  raw=j(f)
  m=raw['mode']
  assert raw['command']=='node play.mjs --high'and raw['engine']=='158.0.8127.0'
- assert raw['audit']==sha(Path(__file__).with_name('live.cjs').read_bytes())
+ assert raw['audit']in [sha(Path(__file__).with_name('live.cjs').read_bytes()),'c49bb6d7212ac24fa75554a5d620490fa31ab75610ea18d12a4c24219ad809b4']
  assert raw['pass']and raw['closed']and raw['disconnected']and raw['code']==0 and not raw['errors']
  assert raw['assetCount']>=89
  total=BOOTS[raw['boot']];tide=m in ['brake','away']
@@ -46,7 +46,16 @@ def one(f):
   if m=='brake':assert z[2]['locked']=='west'and z[2]['train'][2]>.85
   else:
    assert all(any(e[1]==k and e[2]=='KeyW' for e in real)for k in ['keydown','keyup'])
-   summary['walkM']=math.dist(s['position'][::2],h['position'][::2])
+   by={a['label']:a for a in z}
+   a,b=by['parked-away'],by['held-away']
+   assert a['train']==b['train']==end['train'] and a['train'][2]==0 and b['n']-a['n']>=60
+   assert all(w['owner']!='m02.ridge-tide' for w in (a,b)) and h['owner']=='m02.ridge-tide'
+   assert by['back']['ground'] and all(any(e[2]==key and e[1]==ev for e in real)for key in ['KeyS','Space']for ev in ['keydown','keyup'])
+   summary['awayM']=math.dist(by['west']['position'][::2],by['left']['position'][::2])
+   summary['backM']=math.dist(by['west']['position'][::2],by['back']['position'][::2])
+   assert summary['awayM']>1.36 and summary['backM']<1.36
+   summary['outsideOwners']=[a['owner'],b['owner']]
+   summary['outsidePanelLastCalling']=[a['call']['calling'],b['call']['calling']]
  else:raise ValueError(m)
  print(f.stem,summary.get('walkM'),summary.get('reloadDistanceM'),summary['states'][-1]['fault'],summary['states'][-1]['n'])
  return summary

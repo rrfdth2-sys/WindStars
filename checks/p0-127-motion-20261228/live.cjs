@@ -66,7 +66,7 @@ chromium.launchPersistentContext=async function(dir,opts){
     return {label,n:s.steps,full:s.fullIndexes,queries:s.queries,quality:document.querySelector('#quality').selectedIndex,adaptive:document.querySelector('#adaptive').checked,
      canvas:[c.width,c.height],graphics:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),lost:gl.isContextLost(),offline:!navigator.onLine,
      position:h.p,rig:[h.bones,h.clips.length],inventory:[h.colliders,h.bodies],guard:[g.vehicles,g.lifts,g.owned,s.active,...s.buffers],fallback:!!(g.fallbacks||s.fallback),
-     train:j('m02DualTrains')[2],call:j('m02TideCall'),phase:d.m02RidePhase,locked:j('m02TideSwitch')?.real?.locked,canCall:!!ok('call'),canBoard:!!ok('board'),
+     train:j('m02DualTrains')[2],call:j('m02TideCall'),phase:d.m02RidePhase,owner:d.m02DualActive,locked:j('m02TideSwitch')?.real?.locked,canCall:!!ok('call'),canBoard:!!ok('board'),
      ground:h.grounded,free:d.m02AvatarCollider==='true'&&!h.busy,closed:j('m02TideShaft').noPublicRouting&&!j('m02RecoveredForge').routable,
      preserved:Object.entries(k.copy).filter(([key,v])=>localStorage.getItem(key)===v).length,events:k.events,
      save:slotData&&{p:slotData.position.xyz,quality:slotData.prefs.quality,adaptive:slotData.prefs.adaptive,region:slotData.position.region}}
@@ -99,8 +99,38 @@ chromium.launchPersistentContext=async function(dir,opts){
     await page.waitForFunction(()=>{const d=document.querySelector('#world').dataset;return JSON.parse(d.m02TideSwitch).real.locked==='west'&&JSON.parse(d.m02DualTrains)[2][2]>.85},null,{timeout:360000})
     await state('west');await tap('stop-tide')
    }else{
-    await page.keyboard.down('KeyW')
-    try{await advance(a.n+60)}finally{await page.keyboard.up('KeyW')}
+    // The Tide HUD is owned by a dispatcher only while in range or
+    // actively dispatching. Once outside, observe the global trains, then
+    // return on foot to get a new Tide panel before checking its fault.
+    await page.waitForFunction(()=>{const d=document.querySelector('#world').dataset;return JSON.parse(d.m02TideSwitch).real.locked==='west'&&JSON.parse(d.m02DualTrains)[2][1]>5.7},null,{timeout:360000})
+    const line=await state('west')
+    const walk=async(code,limit,origin,threshold,outside)=>{
+      await page.keyboard.down(code)
+      try{await page.waitForFunction(({limit,origin,threshold,outside})=>{
+       const c=document.querySelector('#world'),p=c.c03ReadOnly.p,dist=Math.hypot(p[0]-origin[0],p[2]-origin[2])
+       return c.__p0SealedRead().steps>=limit||(outside?dist>threshold:dist<threshold)
+      },{limit,origin,threshold,outside},{timeout:180000})}
+      finally{await page.keyboard.up(code)}
+    }
+    const dist=b=>Math.hypot(b.position[0]-line.position[0],b.position[2]-line.position[2])
+    await walk('KeyW',line.n+120,line.position,1.67,true)
+    const left=await state('left')
+    rec.awayM=dist(left);assert(rec.awayM>1.36)
+    await page.waitForFunction(()=>{const d=document.querySelector('#world').dataset;return d.m02DualActive!=='m02.ridge-tide'&&JSON.parse(d.m02DualTrains)[2][2]===0},null,{timeout:150000})
+    const parked=await state('parked-away')
+    await advance(parked.n+60)
+    const still=await state('held-away')
+    assert.deepEqual(parked.train,still.train)
+    // The deck stands above the surrounding terrain. Use the actual jump
+    // action to step back onto it. Wait for landing before reading the HUD.
+    assert(still.ground)
+    await page.keyboard.press('Space')
+    await walk('KeyS',still.n+82,line.position,1.02,false)
+    await advance(still.n+96)
+    const back=await state('back')
+    assert(back.ground)
+    rec.backM=dist(back);assert(rec.backM<1.36)
+    assert.deepEqual(back.train,still.train)
    }
    await page.waitForFunction(()=>{const d=document.querySelector('#world').dataset,t=JSON.parse(d.m02TideCall);return t.fault&&!t.calling&&JSON.parse(d.m02DualTrains)[2][2]===0},null,{timeout:300000})
    const stopped=await state('stopped');await advance(stopped.n+60)
