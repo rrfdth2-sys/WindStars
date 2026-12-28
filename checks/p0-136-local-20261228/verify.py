@@ -96,6 +96,22 @@ assert a['window']['new']-b['window']['new']==a['window']['baked']-b['window']['
 assert a['preTurn']['new']-b['preTurn']['new']==23166876
 assert a['throughTurn']['new']-b['throughTurn']['new']==27304764
 print('PASS timed allocation, phase and continuous accounting')
+ph=j('phases')
+for key in ('original','candidate','priorOriginal','priorOriginalCensus'):
+    series=ph[key];rows=series['rows']
+    assert series['web']==(j('on')['web']if key=='candidate'else identity['web'])
+    for x,serial,frame,sim,draw,elapsed in rows:
+        assert round(frame-sim-draw,3)==elapsed and elapsed>=0
+    peaks=sorted(sorted(range(len(rows)),key=lambda i:rows[i][5],reverse=True)[:2])
+    assert [(rows[i][0],i<len(rows)//2)for i in peaks]==[(147,True),(49,False)]
+    if key in ('original','candidate'):
+        bench=data['B' if key=='candidate'else 'A']['frames'][:9]
+        assert [(z[0],z[1])for z in rows]==[(r['x'],r['serial'])for r in bench]
+assert ph['priorCensusDeletes']==[0]*9+[12,12] and not ph['priorCensusHasEnd'] and ph['priorOriginalClockHasEnd']
+lengths=ph['priorUnknownAllocAndLateGrassLengths']
+assert len(lengths)==12 and sum(lengths)==1236648
+assert all(lengths[i]==lengths[i+1]==3*lengths[i+2] for i in range(0,12,3))
+print('PASS phase boundaries and prior-only reference accounting')
 if '--timing-only'in sys.argv:sys.exit()
 im=j('images');streams=im['streams']
 session(streams['reference'],False);session(im['session'],True)
@@ -119,3 +135,38 @@ for row in im['views']:
     print(row['label'],{k:v['diffs']['A0B1']['count']for k,v in p.items()})
 assert 25 in im['views'][1]['passes']['mirror']['audit']['ids']
 print('PASS geometric hashes and image accounting. See image deltas separately.')
+# Assert what was actually observed, including the two isolated mirror differences.
+png=j('readback')
+assert len(png)==3 and [r['cameraYawDeg'] for r in png]==[0,-70.18733,0]
+assert png[2]['stepDistanceXZ']>.2 and max(r['stepDistanceXZ'] for r in png[:2])<.001
+for row,proof in zip(im['views'],png,strict=True):
+    assert row['steps']==6 and (row['label'],row['serial'])==(proof['label'],proof['serial'])
+    assert proof['rgbaSHA256']==row['passes']['grade']['hashes'][:2]
+    for name,v in row['passes'].items():
+        assert all(re.fullmatch('[0-9a-f]{64}',h)for h in v['hashes'])
+        out=v['envelope']
+        assert out['pixels']<=min(v['diffs'][key]['count']for key in ['A0B1','B1A2'])
+        assert out['max']<=min(v['diffs'][key]['max']for key in ['A0B1','B1A2'])
+        if name!='mirror':
+            assert len(set(v['hashes']))==1 and out['pixels']==0
+        else:
+            assert (out['pixels'],out['max'])==((2,1) if row['label']=='spawn' else (0,0))
+            assert v['diffs']['A0B1']['max']==1
+assert a['clockHashesValid'] is b['clockHashesValid'] is False
+for record in (a,b):
+    f=record['frames']
+    hot=progress([z for z in record['span'] if f[5]['serial']<z[0]<=f[8]['serial']+1])
+    assert hot['steps']==36 and hot['count']==6 and hot['simulationSec']==.6
+    assert hot['rafSec']==(43.515 if record is a else 44.8149)
+    assert record['turns']['sub']['sum']==21267568
+print('PASS PNG receipts and same-step hot interval. Spawn mirror has 2 out-of-envelope pixels at 1/255.')
+grid=j('boundary')
+endpoints=grid['measuredPictureEndpoints']
+assert endpoints['labels']==[r['label']for r in png]
+assert endpoints['absoluteGridSteps10m']==[1,1] and endpoints['absoluteGridSteps16m']==[0,0]
+for side,rows in grid['assumingUnobstructedInitialBoomOnly'].items():
+    assert rows['inputs']==[r['x'] for r in data[side]['frames'][:9]]
+    assert rows['absoluteGridSteps10m']==[0,1,0,0,0,0,1,0]
+    assert rows['absoluteGridSteps16m']==[0]*8
+assert max(max(x)for x in grid['offsetErrorAt0And245Metres'])<.001
+print('PASS observed grid endpoints and conditional estimates, no timing attribution.')
