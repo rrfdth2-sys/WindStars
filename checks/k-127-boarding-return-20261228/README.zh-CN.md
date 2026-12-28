@@ -1,5 +1,7 @@
 # 联合 K 候选 · 到站后再换向
 
+[同一候选的连续行程与原始断点](JOURNEY.zh-CN.md) · 首趟载人下车和步行返站已完成，再召过西岔。第二次抵达高站及后续乘坐未测。
+
 本目录仅提供基于 [f95b5e8](https://github.com/rrfdth2-sys/WindStars/commit/f95b5e8213cb6e7d11deb76fd60ea887710434a8) 的 [handoff.patch](handoff.patch) 与验证材料。原始底座仍是 R8-63 加 127/127K、M02-73 重复召车修复和 M03 东坡指引。未混入其他 HOLD 改动。没有另发游戏包。
 
 ## 玩家看到的变化

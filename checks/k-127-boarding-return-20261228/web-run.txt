@@ -1,0 +1,57 @@
+WindStars R8-63 127K World Private · 正在加载本地世界。请保持此窗口打开。
+Opening the production entry
+Game ready. Local files loaded 89
+世界已就绪。按 Esc 打开设置，按 M 查看星图。退出时先关闭游戏窗口。
+STATE startup 30 [ -90.02, -25.574, -198.24 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 潮汐廊站 · 矿车已停稳 false 
+STATE frames:18 60 [ -90.02, -25.574, -198.24 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 潮汐廊站 · 矿车已停稳 false 
+STATE tap:board 105 [ -90.02, -25.574, -198.24 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 潮汐廊站 · 矿车已停稳 false 
+STATE until:boarded-low 147 [ -89.84, -24.937, -196.22 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 0.00 m/s · 前进 false 
+STATE frames:12 159 [ -89.84, -24.937, -196.22 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 0.00 m/s · 前进 false 
+STATE drive:KeyW 213 [ -90.149, -24.937, -196.22 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 0.63 m/s · 前进 false 
+STOP [ 'drive', 'KeyS', 'park', 315 ] Error: observed before park: [531,[-89.84000000001306,-24.937,-196.22],"ride","m02.tide-ledge.b",1.8000000000000007,0,"dock",""]
+AWAIT 1
+AT 603 ride 1.8000000000000007 0 low 0 -1  true
+STOP [ 'until', 'out', 80 ] Error: observed before out: [615,[-89.84000000001306,-24.937,-196.22],"ride","m02.tide-ledge.b",1.8000000000000007,0,"dock",""]
+AWAIT 2
+STATE until:park 681 [ -89.84, -24.937, -196.22 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 0.00 m/s · 后退 false 
+STATE tap:exit 705 [ -89.84, -24.937, -196.22 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 0.00 m/s · 后退 false 
+STATE until:out 741 [ -90.02, -25.574, -198.24 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 潮汐廊站 · 矿车已停稳 false 
+STATE frames:15 759 [ -90.02, -25.574, -198.24 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 召唤潮汐矿车 true 潮汐廊站 · 矿车已停稳 false 
+STATE walk:apron-low 909 [ -92.103, -25.988, -200.2 ] false ✧ 西 星泉密殿 · 南 干路 / 暗河 undefined undefined  false 
+STOP [ 'walk', 'tide-in', -101, -200, false ] Error: check footing tide-in [-102.06342315673828,-25.987899169921874,-199.9759521484375]
+AWAIT 3
+AT 1203  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE hold:ControlLeft 1317 [ -102.063, -25.988, -199.976 ] false  undefined undefined  false 
+STATE walk:dry-bend 1521 [ -105.959, -25.988, -199.999 ] false  undefined undefined  false 
+AT 1803  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:balcony-fork 2151 [ -105.999, -25.988, -160.213 ] false  undefined undefined  false 
+STATE walk:ramp-foot 2361 [ -105.999, -25.988, -156.135 ] false  undefined undefined  false 
+AT 2403  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:ramp-lo 2799 [ -105.998, -18.216, -138.902 ] false ✧ 北 密殿干路 · 东 悬瀑 · 南 矿厅 undefined undefined  false 
+STATE walk:ramp-hi 2931 [ -105.998, -17.638, -137.626 ] false ✧ 北 密殿干路 · 东 悬瀑 · 南 矿厅 undefined undefined  false 
+AT 3003  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:descent 3345 [ -105.998, -9.771, -120.25 ] false  undefined undefined  false 
+STATE walk:fork 3585 [ -106, -9.688, -113.141 ] false  undefined undefined  false 
+AT 3603  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:ring-ne 3897 [ -92.147, -9.688, -113.002 ] false ✧ 北侧岔口下行至密殿 · 南回矿厅 undefined undefined  false 
+AT 4203  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:ring-east 4293 [ -92.001, -9.688, -91.123 ] false ✧ 西 辉晶洞 · 东 矿梯 · 北 环线 undefined undefined  false 
+STATE walk:ore-turn 4569 [ -86.106, -9.688, -91.002 ] false ✧ 西 辉晶洞 · 东 矿梯 · 北 环线 undefined undefined  false 
+STATE walk:ore-lower 4761 [ -86.001, -9.606, -87.574 ] false ✧ 东 折光矿厅 · 北 地湖 · 南 银月门 undefined undefined  false 
+AT 4803  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:ore-board 4964 [ -86, -9.686, -84.028 ] false ✧ 东 折光矿厅 · 北 地湖 · 南 银月门 undefined undefined  false 
+STATE key:f 4964 [ -86, -9.686, -84.028 ] false ✧ 东 折光矿厅 · 北 地湖 · 南 银月门 undefined undefined  false 
+STATE until:ore 5234 [ -86, 9.081, -84.028 ] false ✧ 流灯茶棚 ↓ 211 m undefined undefined  false 
+STATE frames:15 5252 [ -86, 9.214, -84.028 ] false ✧ 流灯茶棚 ↓ 211 m undefined undefined  false 
+AT 5402  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:ore-upper 5450 [ -86, 9.294, -87.534 ] false ✧ 流灯茶棚 ↓ 213 m undefined undefined  false 
+AWAIT 4
+STATE check:silver-exit 5450 [ -86, 9.294, -87.534 ] false ✧ 流灯茶棚 ↓ 213 m undefined undefined  false 
+STATE walk:silver-ramp 5720 [ -85.938, 9.64, -92.834 ] false ✧ 流灯茶棚 ↓ 218 m undefined undefined  false 
+AT 6002  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:east-turn 6080 [ -79.439, 8.882, -97.838 ] false ✧ 流灯茶棚 ↓ 218 m undefined undefined  false 
+STATE walk:clear-rock 6368 [ -69.671, 7.876, -103.852 ] false ✧ 流灯茶棚　218 m undefined undefined  false 
+AT 6602  1.8000000000000007 0 undefined undefined undefined  undefined
+STATE walk:oak-slope 6698 [ -67.168, 11.659, -115.669 ] false ✧ 流灯茶棚 ↓ 227 m undefined undefined  false 
+STATE walk:stone-west 7136 [ -66.321, 18.492, -127.941 ] false ✧ 流灯茶棚 ↓ 238 m undefined undefined  false 
+AT 7202  1.8000000000000007 0 undefined undefined undefined  undefined
