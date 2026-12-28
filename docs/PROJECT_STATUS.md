@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 13:34 P0-133 / P0-134 转镜大量缓冲更新源头确认，候选 HOLD
+
+- [a8d9035](https://github.com/rrfdth2-sys/WindStars/commit/a8d903536cab55065e173ebae03593ecef4a99e4)， [归因](https://github.com/rrfdth2-sys/WindStars/blob/a8d903536cab55065e173ebae03593ecef4a99e4/checks/p0-134-owners-20261228/OWNERS.zh-CN.md) blob ce5626a3e6af3ce0273e374581cb337b85255b44、[候选报告](https://github.com/rrfdth2-sys/WindStars/blob/a8d903536cab55065e173ebae03593ecef4a99e4/checks/p0-134-owners-20261228/README.zh-CN.md) blob 78db01430487af28b52e05fdc8e893bf6513fbed 回读。原 R8-63 高档云 SwiftShader 956×474（4×MSAA）10个真实转镜帧共26,995,104字节局部更新：Forge固定盒体矩阵21,194,496（78.51%，镜面17,307,520/主视3,886,976），回程索引5,447,808（20.18%），特效352,800（1.31%）。中位2,652,160字节。首次分配峰8,779,396，其中静态分块6,511,104，单次成本非每帧。27间隔162固定步2.7模拟秒，111.1122墙钟秒，探针超时缺正常退出，不作帧率依据。
+- 已实现工坊矩阵按需驻留与独立视图编号重排、有限预测预热；默认关闭的101项 Web 文件逐字相同，补丁反向应用预检完成。M02-71占用共享渲染锁，候选实际上传/CPU/P95/同机位画面/DrawCall及真GPU、Android NOT RUN，默认 OFF/HOLD，保持 R8-63；待锁空短测复验，不重复归因。未合并、未改冻结区域。
+
 ## 2026-12-28 · 13:04 M02-70 西岔原生短程联锁、拒绝提示修复通过
 
 - [ca950b8](https://github.com/rrfdth2-sys/WindStars/commit/ca950b8acd3c2c965456f309b016d6f921be4cf4) 独立分支 feature/p0-127k-west-ui-20261228，[验收与坐标](https://github.com/rrfdth2-sys/WindStars/blob/ca950b8acd3c2c965456f309b016d6f921be4cf4/checks/p0-127k-west-20261228/README.zh-CN.md) blob ac739f8aa5c0474fd2e632f7536511ae02ef5d52，[观察器](https://github.com/rrfdth2-sys/WindStars/blob/ca950b8acd3c2c965456f309b016d6f921be4cf4/checks/p0-127k-west-20261228/observer.zh-CN.md) blob 78920e8fb5ca13440347d0e0b1b9d04aab0d3a27 回读。A/K/UI各2214真实步往返+316步双击补测，四边缘K均比A占用读数早1步、同绘制后轨迹、937占用步均锁定无待令；399/1373步制停4.122863/11.110463m并稳12步，重启；1164步14.25m回程验锁，1952步2.55m信号位、2010原线锁定，退1.8m低站正常下车重登。1915行驶步15816轨头检测、最大单步0.019167m、轨姿偏差<14μm，5车2井、106保护体、双挡架、8旧键不变。占用边缘无真实可用按钮，边缘并发NOT RUN；信号位真实两种顺序的双击保留首令。原A/K共六处拒绝无提示，独立UI补丁逐次提示，其他逐步字段同；TS诊断0、9路径补丁正反恢复854源码指纹，UI摘要22e71f5684a1541a74ea320991602c8a16da63b76126b9131c59c21f1e530adb。11核验器假记录负控通过，不是游戏注入。
