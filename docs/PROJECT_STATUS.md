@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 12:32 P0-129 高画质四机位调用大幅减少，转镜长尾HOLD
+
+- [ada39e6 独立报告](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/README.zh-CN.md) blob a2caeeb456dbbc25a6414314c207b2fa26b62904、[画面](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/VISUAL.zh-CN.md) blob e8878d2ce2849d5c06da215bb0897dfc835d7b7e、[计时](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/TIMING.zh-CN.md) blob 8d092b0233814542a86411be4f516d4d648d2491 均已回读。高档1912×948，4倍MSAA，24位深度，DPR1；4机位真实WebGL总调用20100→9349(-53.49%)，总面23714994→22172992(-6.50%)，主画面、阴影、调色逐像素同；倒影中间7像素差1色阶，严格零差FAIL。井架/换乘1376→212、回程道岔1986→28调用，原几何与材质不拆；CC0 8m分区细剔除符合视锥/风摆，70静态资源保留。
+- SwiftShader 6帧/组渲染线程CPU通常中位93.799→80.858ms，但转镜4对仅2对更快，P95 123.865→139.059ms、整个回调CPU P95 337.884→433.389；额外批整理/上传可能有长尾。连续混合28帧254.1231s推进168步2.8s，模拟/墙钟0.0110183，RAF 0.11018 FPS，P95 22115.7ms，不能外推真机或为A/B独立FPS。独立真硬件、连续行走、完整路线/地下/载人NOT RUN。默认关闭，关闭或撤回101Web+17运行组件+启动器逐字节恢复，撤回854源码指纹同。未改物理、正式地图、冻结基线及签发。保留原版、继续处理排序/缓冲长尾，P0-131真GPU物理对照独立。已向本人报告绘制降幅与HOLD，不宣称帧率提升。
+
 ## 2026-12-28 · 12:19 P0-128 主候选 127+127K 原生联程通过、完整Web与硬件HOLD
 
 - 独立分支 feature/p0-127-motion-20261228，最终 [36e04b2](https://github.com/rrfdth2-sys/WindStars/commit/36e04b28b81e6cc9ec053160d3a457e3ad2e146c)，[联程证据](https://github.com/rrfdth2-sys/WindStars/blob/36e04b28b81e6cc9ec053160d3a457e3ad2e146c/checks/p0-128-forge-20261228/journey.zh-CN.md) blob 490732e3c95febb9d78135b941e50b8232cde857，[时间证据](https://github.com/rrfdth2-sys/WindStars/blob/36e04b28b81e6cc9ec053160d3a457e3ad2e146c/checks/p0-128-forge-20261228/pace.zh-CN.md) blob 7e975d1d48556d6f069d8ed1a42576afc69219d3 回读。保留模型、贴图、实轨头、锁销、支承，788运动轨腰/底及1374固定装饰碰撞体改纯显示，潮汐车壳进60Hz求解。短测碰撞21802→19640，启用14119→11957，查询814530→118475；两版27983真实求解、466.383模拟秒，完整两实体联程步行换乘、上下井、召车、制动、上下车、双挡架及8旧键通过本路线，10528绘制后记录逐字节一致；原版一步离地仍保留；两次西岔占用提前一步均锁定，无待发命令，转辙边界完整时序未测。
