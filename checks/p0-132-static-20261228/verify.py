@@ -171,7 +171,30 @@ def pixels(d,on):
         equal([sum(x['sides'][i][k]for x in d['rows'])for i in range(3)],expected)
         equal(d['summary'][field],expected)
     print('pixel audit',d['summary'])
+def compare_turns():
+    # Compare at the same input. Keep the GL-instrumented run separate.
+    a,b=read('timing'),read('uploads')
+    report=(here/'UPLOADS.zh-CN.md').read_text()
+    for off in range(49,295,49):
+        def pair(d):
+            x,y=sorted((s for s in d['samples'] if s['offset']==off),key=lambda s:s['arm'])
+            equal((x['arm'],y['arm']),('A','B'))
+            assert x['direction']!=y['direction']
+            return x,y
+        x,y=pair(a);u,v=pair(b)
+        equal(x['direction'],v['direction'])
+        saved=0
+        for label in ('mirrorGroups','mainGroups'):
+            equal(y[label],v[label])
+            saved+=y[label][0]-y[label][1]
+        cpu=y['renderCpu']-x['renderCpu']
+        hooked=v['renderCpu']-u['renderCpu']
+        traffic=v['gl']['uniformBytes']-u['gl']['uniformBytes']
+        line=f'| {off*.005:.3f} | {saved:,} | {cpu:+.3f} | {hooked:+.3f} | {traffic:+,} |'
+        equal(report.count(line),1)
+        if off==294:equal(saved,read('pixels')['rows'][2]['sides'][0]['calls']-read('pixels')['rows'][2]['sides'][1]['calls'])
+    print('Verified paired directions, per-view static counts and separate CPU deltas at 6 angles.')
 if __name__=='__main__':
     on=build();timed(read('timing'),on);pixels(read('pixels'),on)
-    timed(read('uploads'),on,True)
+    timed(read('uploads'),on,True);compare_turns()
     print('Verified recorded measurements. HOLD. No hardware performance claim.')
