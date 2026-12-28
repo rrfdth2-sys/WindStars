@@ -1,0 +1,302 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -1,7 +1,7 @@
+ /** Shared native S43 mechanism. No clock, cart integration, route grants,
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
+-import {moving83,pure83} from "../world/p0-motion83";
++import {moving83,pure83,rail127} from "../world/p0-motion83";
+ import R from "@dimforge/rapier3d-compat";
+ import {markSteel} from "../world/dock-sweep";
+ import type {RailLine} from "./rail-line";
+@@ -32,39 +32,53 @@
+  }
+  const at=(r:number,s:number,h:number,hand:number)=>{const f=railFrame(paths[r].at(starts[r]+s));
+    return f.p.clone().addScaledVector(f.u,h).addScaledVector(f.right,.53*hand);};
++ function drawBeam(z:Steel,h:number,w:number,color:number,span:number){
++   const mesh=new T.Mesh(box,mat(color));mesh.position.copy(z.p);mesh.quaternion.copy(z.q);mesh.scale.set(span,h,w);sleeve.add(mesh);
++   return mesh;
++ }
+  function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool"){
+-   const mesh=new T.Mesh(box,mat(color));mesh.position.copy(z.p);mesh.quaternion.copy(z.q);mesh.scale.set(span,h,w);sleeve.add(mesh);
++   const mesh=drawBeam(z,h,w,color,span);
+    const d=R.ColliderDesc.cuboid(span/2,h/2,w/2);
+    if(!body)d.setTranslation(z.p.x,z.p.y,z.p.z).setRotation(z.q);
+    const c=world.createCollider(d,body);
+    names.set(c.handle,o.prefix+label);return {mesh,c};
+  }
+- // Private visual-only instance groups scoped to the three measured mechanisms.
+- // Every original native body and local visual transform is retained. No
+- // physics criteria, routes, or kinematic updates are changed.
++ // Only these three mounts have the known two-arm 5 m geometry.
++ // The receiver and every other installation keep all original bodies.
+  const instanceEnabled=import.meta.env.VITE_WS_PRIVATE_TURNOUT_INSTANCES==="1"&&o.bothArms&&(
+    o.id==="m02.ridge-tide.switch"&&o.vehicleId==="m02.ridge-tide.loaded"||
+    o.segments===71&&o.vehicleId==="m02.ridge-tide.exchange.local-shunting"&&
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  );
++ const runningOnly=rail127&&instanceEnabled&&n===(o.id==="m02.ridge-tide.switch"?55:71);
+  let seated=false,live=false;
+  function carriers(){
+   if(seated)throw Error("Duplicate S43 assembly");
+   seated=true;
+  const rows:{body:R.RigidBody;active:(t:number)=>Steel;mesh:T.Mesh;c:R.Collider}[]=[];
++ // Keep every physical running head at the original height, gauge, length and
++ // sample spacing. The foot and web below it cannot dispatch or support wheels.
++ type Visual={mesh:T.Mesh;active:(fraction:number)=>Steel};
++ const visuals:Visual[]=[],trim:Visual[]=[];
+  for(const hand of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
+    const a=.004+j*(windowM-.008)/n,b=.004+(j+1)*(windowM-.008)/n;
+    const active=(t:number)=>beam(at(0,a,p.y,hand).lerp(at(1,a,p.y,hand),t),at(0,b,p.y,hand).lerp(at(1,b,p.y,hand),t));
+-   const z=active(0),body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
+-   const assembly=put(z,p.height,p.width,p.color,body,Math.min(z.span,active(1).span),"carrier."+hand+"."+p.y+"."+j);
+-   rows.push({body,active,...assembly});
+- }
+- // Batch only the row meshes, never the independently moving lock pin.
+- const visualBatches:{batch:T.InstancedMesh;members:typeof rows}[]=[];
++   const z=active(0),span=Math.min(z.span,active(1).span);
++   if(runningOnly&&(p===railSteels[0]||p===railSteels[1])){
++     const item={mesh:drawBeam(z,p.height,p.width,p.color,span),active};
++     visuals.push(item);trim.push(item);continue;
++   }
++   const body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
++   const assembly=put(z,p.height,p.width,p.color,body,span,"carrier."+hand+"."+p.y+"."+j);
++   rows.push({body,active,...assembly});visuals.push(rows[rows.length-1]);
++ }
++ if(runningOnly&&(rows.length!==2*n||trim.length!==4*n))throw Error("Unexpected S43 rail section");
++ // Batch the original meshes in draw order, including the animated trim.
++ const visualBatches:{batch:T.InstancedMesh;members:Visual[]}[]=[];
+  if(instanceEnabled){
+-   const bins=new Map<T.Material,typeof rows>();
++   const bins=new Map<T.Material,Visual[]>();
+    let valid=true;
+-   for(const row of rows){const m=row.mesh;
++   for(const row of visuals){const m=row.mesh;
+      if(m.parent!==sleeve||m.geometry!==box||m.children.length||Array.isArray(m.material)||
+        !(m.material instanceof T.MeshLambertMaterial)||m.material.transparent||!m.visible||!m.frustumCulled||
+        m.castShadow||m.receiveShadow||m.layers.mask!==1||m.renderOrder!==0||
+@@ -139,7 +153,18 @@
+    }
+    return list;
+  })();
++ // A test for one known body needs no scene lookup. Re-evaluate its live
++ // Rapier shape on every observation. Only the surveyed test boxes are static.
++ const probes=runningOnly&&broad?[0,1].flatMap(k=>Array.from({length:17},(_,j)=>{
++   const s=Math.min(windowM,.16+j*.30);
++   return {p:at(k,s,.68,0),rot:railFrame(paths[k].at(starts[k]+s)).q,shape:new R.Cuboid(.18,.80,1.2)};
++ })):null;
+  const occup=(body:R.Collider)=>{
++   if(probes&&broad&&body.isValid()&&body.isEnabled()&&!body.isSensor()&&
++      (!body.parent()||body.parent()!.isEnabled())&&world.colliders.get(body.handle)===body){
++     const hit=(q:typeof probes[number])=>body.intersectsShape(q.shape,q.p,q.rot);
++     return broad.some(hit)&&probes.some(hit);
++   }
+    // These queries select exactly one known live collider. Test that
+    // collider directly in Rapier, including over the moving switch.
+    if(broad&&o.bothArms&&moving83(world)&&body.isValid()&&body.isEnabled()&&body.parent()?.isEnabled()&&world.colliders.get(body.handle)===body){
+@@ -169,7 +194,7 @@
+     import.meta.env.VITE_WS_PRIVATE_P0_FORGE_58==="1"&&
+     import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1"&&
+     import.meta.env.VITE_WS_PRIVATE_P0_DOCK_LEAVES==="1"&&
+-    staticEndpointTargets&&n===(o.id==="m02.ridge-tide.switch"?55:71)&&rows.length===6*n)
++    staticEndpointTargets&&n===(o.id==="m02.ridge-tide.switch"?55:71)&&rows.length===(runningOnly?2:6)*n)
+    markSteel(rows);
+  function observe():S43Observation{
+    const index=t<.001?0:t>.999?1:null,target=index===0?"main":index===1?"west":null;
+@@ -187,6 +212,13 @@
+  function update(dt:number,next:Driver){
+    q=next;tick++;
+    if(o.bothArms&&stage==="dock")return; // No idle writes; physical feedback stays live.
++   // The stock meshes read the previous completed pose before submitting
++   // the next command. Animate the lower profiles at that same fraction.
++   for(const row of trim){
++     const {p,q}=row.active(t),f=Math.fround;
++     row.mesh.position.set(f(p.x),f(p.y),f(p.z));
++     row.mesh.quaternion.set(f(q.x),f(q.y),f(q.z),f(q.w));
++   }
+    if(stage==="unlock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t).addScaledVector(up,.09))<.002)stage="move";
+    if(stage==="move"&&!occup(q.body)){
+      t+=Math.sign(goal-t)*Math.min(Math.abs(goal-t),dt/0.8);if(t===goal)stage="lock";
+--- a/src/cartography/m02-transfer-desk.ts
++++ b/src/cartography/m02-transfer-desk.ts
+@@ -1,6 +1,6 @@
+ /** Isolated native-to-dispatch adapter. Guards the existing dispatcher using
+  * assembled stock, native pin liveness and a separate explicit rider action. */
+-import {motion83,moving83,pure83,cover83,type Box83} from "../world/p0-motion83";
++import {motion83,moving83,pure83,rail127,cover83,type Box83} from "../world/p0-motion83";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import {railFrame,railHeadTopM} from "./rail-volume";
+@@ -103,7 +103,9 @@
+      // the motion owner always does full, actual vehicle sweeps.
+      return a?.group==="intrusion"||!a;
+    };
+-   if(moving83(world)){
++   // Keep checking every zone on idle and Tide ticks too. Reject only
++   // empty broad boxes. A positive or unknown bound still tests each tile.
++   if(moving83(world)||rail127&&site.contract.hub==="m02.ridge-tide.exchange"&&native.receiverBuffer){
+      const f=pure83(blockers);
+      const hit=(x:Box83)=>!!world.intersectionWithShape(x.p,x.rot,x.shape,undefined,undefined,undefined,undefined,f);
+      for(const a of sections83)if(!obstacle[a.zone]&&(!a.broad||hit(a.broad))&&a.list.some(hit))obstacle[a.zone]=true;
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -1,5 +1,5 @@
+ /** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
+-import {motion83,moving83,pure83} from "../world/p0-motion83";
++import {motion83,moving83,pure83,rail127} from "../world/p0-motion83";
+ import {railPredicate56} from "../world/p0-query56";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+@@ -33,8 +33,12 @@
+  const physical=new Map<number,{id:string;group:string}>();
+  const norm=(p:RailVec)=>new V(...p).normalize();
+  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
++ function model(id:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec,localVisual?:T.Group){
++   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   return mesh;
++ }
+  function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
+-   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
++   const mesh=model(id,color,p,q,size,localVisual);
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+    if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
+    const coll=world.createCollider(c,movable);
+@@ -122,12 +126,17 @@
+  const base=site.lanes.common.lane;
+  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:r.id,gaugeM:1.06,maxGrade:.16,
+     switchM:0,homeM:0,routes:{main:base,siding:base}};
+- // These meshes have no later visual or kinematic owner: the fixed
+- // track callback only registers its native collider and opaque box mesh.
+- // Keep native placement byte-for-byte; spatial instance batches are a
+- // private visual-only experiment with a strict original-mesh fallback.
++ // Physical beds, timber sleepers, piers, walking and boarding surfaces
++ // stay solid. Narrow foot/web, plate and bolt details stay in the same
++ // draw batches. The complete running head remains live for all wheel tests.
+  const staticTrack=import.meta.env.VITE_WS_PRIVATE_YARD_TRACK_REGIONS==="1"&&externalTerrain&&closedOriginalShaftReceiverTrial?[] as T.Mesh[]:null;
+  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
++    if(rail127&&staticTrack&&r.id==="m02.ridge-tide.exchange"&&(
++       p.kind==="steel"&&(p.size[1]===.024&&p.size[2]===.105||p.size[1]===.062&&p.size[2]===.038)||
++       p.kind==="tie"&&(p.size[0]===.17&&p.size[1]===.028&&p.size[2]===.22||
++                         p.size[0]===.036&&p.size[1]===.026&&p.size[2]===.036))){
++      staticTrack.push(model(p.id,p.color,p.position,p.rotation,p.size));return;
++    }
+     const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
+     staticTrack?.push(placed.mesh);
+  },group);
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -1,3 +1,4 @@
++import {rail127} from "../world/p0-motion83";
+ import {waters} from "./water/map";
+ import {dryStep,prep,flight,total,inPatch,parkingCue,type Step55,type GroundWorld} from "./m02-dry-step";
+ import {railActor53,useForge52} from "../world/p0-owner53";
+@@ -488,11 +489,14 @@
+   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
+     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
+     if(shaft&&recall)b0[1]=Math.min(b0[1],recall.sM);
+-    if(shaft&&shaft.available()&&railS>=shaft.signal-1e-6){
++    // One live observation for both bounds of the same synchronous read.
++    // The next command, proof, sweep or UI read calls the hardware again.
++    const ready=shaft?.available();
++    if(shaft&&ready&&railS>=shaft.signal-1e-6){
+       const reverseGuard=!shaftReturnProved&&railS>=shaft.reverse.stopM-1e-6?shaft.reverse.stopM:shaft.signal;
+       b0[0]=Math.max(b0[0],reverseGuard);
+     }
+-    if(shaft&&!shaft.available()&&railS<=shaft.signal+1e-6)b0[1]=Math.min(b0[1],shaft.signal);
++    if(shaft&&!(rail127?ready:shaft.available())&&railS<=shaft.signal+1e-6)b0[1]=Math.min(b0[1],shaft.signal);
+     if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
+       return [b0[0],turnout.testEndM];
+     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
+@@ -505,6 +509,7 @@
+   const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:originalLimitMps,
+     requestedSpeedMps:riderSpeedEnabled?(s,d,maximum)=>riderSpeedSelection===null||!mounted()||import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&(trip!=="off"||stopControl.view()?.mode==="AUTO")?maximum:
+       Math.min(riderSpeedSelection,railSpeedEnvelope(lane,s,d,maximum)):undefined,
++    singleStopRead:rail127&&!!shaft,
+     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
+     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
+   if(useForge52)railActor53(world,lift?.line.id??o.vehicleId??spec.id+".cart",()=>{
+--- a/src/cartography/rail-cart.ts
++++ b/src/cartography/rail-cart.ts
+@@ -14,8 +14,8 @@
+ const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
+ const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
+ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
+-  motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,requestedSpeedMps}:{
+-  explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
++  motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,singleStopRead=false,requestedSpeedMps}:{
++  singleStopRead?:boolean;explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
+   motion?:{[K in keyof typeof railCartPreset]: K extends "id" ? string : number};
+   endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>number;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
+ }={}) {
+@@ -129,10 +129,18 @@
+       distance<=.024?(waitingChoice?"SWITCH_WAIT":"BERTH"):arm==="brake"?"BRAKE":"RUN";
+   }
+   return { input,step,
+-    view:()=>({s,prev,v,travelM,tick,branch,direction,arm,reason,blockedBy,denied,
+-      occupied:occupied(),parked:park(),station:station(),safetyInterventions,
+-      edge:routedEdge(),limitM:berth(),choice,choiceStopM:switchStopM,
+-      switchContext:explicitChoice&&(occupied()||(direction===1&&s>=choicePromptM&&s<=line.switchM-footprint))}),
++    view:()=>{
++      // A snapshot must describe one observed berth. No value crosses a
++      // call boundary. step() and reverse input take their own observations.
++      const limit=singleStopRead?berth():undefined;
++      const at=limit===undefined?null:Math.abs(s-line.homeM)<=cfg.stationToleranceM?"home":
++          Math.abs(s-limit)<=cfg.stationToleranceM?branch:null;
++      return {s,prev,v,travelM,tick,branch,direction,arm,reason,blockedBy,denied,
++      occupied:occupied(),parked:singleStopRead?v===0&&(arm==="brake"||arm==="emergency")&&at!==null:park(),
++      station:singleStopRead?at:station(),safetyInterventions,
++      edge:routedEdge(),limitM:limit??berth(),choice,choiceStopM:switchStopM,
++      switchContext:explicitChoice&&(occupied()||(direction===1&&s>=choicePromptM&&s<=line.switchM-footprint))} as const;
++    },
+     at(alpha:number,offset=0){return route().at(prev+(s-prev)*clamp(alpha,0,1)+offset);}
+   };
+   function routedEdge(){return route().at(s).edgeId;}
+--- a/src/world/p0-motion83.ts
++++ b/src/world/p0-motion83.ts
+@@ -5,6 +5,10 @@
+ export const motion83=import.meta.env.VITE_WS_PRIVATE_P0_MOTION_83==="1"&&
+   import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&
+   import.meta.env.VITE_WS_PRIVATE_P0_COACH_67==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1";
++// The fixed 63 unified world only. This flag never enables a motion lease.
++export const rail127=motion83&&import.meta.env.VITE_WS_PRIVATE_P0_RAIL_127==="1"&&
++  import.meta.env.VITE_WS_PRIVATE_P0_S43_62==="1"&&import.meta.env.VITE_WS_PRIVATE_TURNOUT_INSTANCES==="1"&&
++  import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
+ type Test=(c:R.Collider)=>boolean;
+ type Host={open:(b:readonly R.RigidBody[])=>boolean;close:()=>void;live:()=>boolean};
+ const owners=new WeakMap<R.World,Host>();
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -13,8 +13,10 @@
+   assert.equal(env.WS_M02_SHAFT_PIN,pins.shaft)
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active={...proof.flags}
++  if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+   const receipt=json("checks/m04-a/receipts/pair/native.json")
+@@ -86,6 +88,11 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
++    "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
++    "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
++    "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
++    "src/world/p0-motion83.ts": "8496f51be0f4b23b51fb0d1d48b263c3731d9202c41c8130e4ae3a85c109b0b6",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+@@ -119,7 +126,7 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "e67ba398e01ba2501b9308de7f39c30cddd06912f631e44984f3d2e31b08391f",
++    "src/cartography/m02-world-ride.ts": "1b68aa4be3ec1dce08a98008194bdcb9febb60a72a980b787be575d19301d4a8",
+     "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
