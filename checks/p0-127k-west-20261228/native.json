@@ -1,0 +1,1595 @@
+{
+ "baseCommit": "36e04b28b81e6cc9ec053160d3a457e3ad2e146c",
+ "status": "NATIVE_UI_ONLY",
+ "vehicle": "m02.ridge-tide.loaded",
+ "restoredPlayerXYZ": [
+  -90.02000000001307,
+  -25.52800016927719,
+  -198.24
+ ],
+ "manifest": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+ "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+ "runs": [
+  {
+   "label": "A",
+   "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "trace": "fea86aa1c8a946617589a5579a6ee98282d6d148134c65f8b3c121e500aaac32",
+   "driver": "c20d5e7cd3f698604709fe9fff646dd839573ce11a2e027b00ba476bfa23f0a3",
+   "case": "cf4b283c5a852e4515a0295ff4487bf564e857913f9a9d32d2137c0a66f64470",
+   "vehicleCollider": 803158892473,
+   "solves": 2214,
+   "edges": [
+    367,
+    836,
+    1341,
+    1809
+   ],
+   "occupiedSteps": 937,
+   "mounted": 2115,
+   "switchButtons": {
+    "hidden": 1710,
+    "disabled": 277,
+    "offered": 128
+   },
+   "moving": 1915,
+   "headReads": 15816,
+   "shapeQueries": 13446,
+   "maxStepM": 0.019166666666666998,
+   "maxSeatErrorM": 8.502895504401165e-06,
+   "maxShellErrorM": 1.3890123972929557e-05
+  },
+  {
+   "label": "K",
+   "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+   "trace": "a19eeb68a13aaffcbd47c78b37cc983abdd4c1d8c091ece666fca9f65440a1fc",
+   "driver": "9b87e1997312a10e508b9b64556ce19287a47ca4f161c4d4346191f1bab1bc9d",
+   "case": "cf4b283c5a852e4515a0295ff4487bf564e857913f9a9d32d2137c0a66f64470",
+   "vehicleCollider": 803158892473,
+   "solves": 2214,
+   "edges": [
+    366,
+    835,
+    1340,
+    1808
+   ],
+   "occupiedSteps": 937,
+   "mounted": 2115,
+   "switchButtons": {
+    "hidden": 1710,
+    "disabled": 277,
+    "offered": 128
+   },
+   "moving": 1915,
+   "headReads": 15816,
+   "shapeQueries": 13446,
+   "maxStepM": 0.019166666666666998,
+   "maxSeatErrorM": 8.502895504401165e-06,
+   "maxShellErrorM": 1.3890123972929557e-05
+  },
+  {
+   "label": "UI",
+   "source": "22e71f5684a1541a74ea320991602c8a16da63b76126b9131c59c21f1e530adb",
+   "trace": "6658449b760ef4809c78a1a2cca34df78433f4bb44805ce27b1d3acaa4be4bbb",
+   "driver": "d06dae0af1053523b76cb0bc2b2cd5a1c6bea2ed15afc315e4f1ffedcf90f719",
+   "case": "cf4b283c5a852e4515a0295ff4487bf564e857913f9a9d32d2137c0a66f64470",
+   "vehicleCollider": 803158892473,
+   "solves": 2214,
+   "edges": [
+    366,
+    835,
+    1340,
+    1808
+   ],
+   "occupiedSteps": 937,
+   "mounted": 2115,
+   "switchButtons": {
+    "hidden": 1710,
+    "disabled": 277,
+    "offered": 128
+   },
+   "moving": 1915,
+   "headReads": 15816,
+   "shapeQueries": 13446,
+   "maxStepM": 0.019166666666666998,
+   "maxSeatErrorM": 8.502895504401165e-06,
+   "maxShellErrorM": 1.3890123972929557e-05
+  }
+ ],
+ "A_K_differingFields": {
+  "pre": 1914,
+  "points": 4,
+  "stage": 2
+ },
+ "commonMotion": "0bd6d01a1772d28a5157c813d06975be2f7fad925c9055a782f487a1085ed5f8",
+ "validationOnlyRejected": [
+  "missing-solve",
+  "no-west-pin",
+  "switch-offered-under-cart",
+  "one-buffer-missing",
+  "moving-while-occupied",
+  "sliding-after-stop",
+  "missing-wheel-sample",
+  "conflicting-route-replaced",
+  "seat-detached",
+  "jump-in-shell",
+  "reverse-proof-missing"
+ ],
+ "sameShellWhileRouteChanged": [
+  1037
+ ],
+ "earlyOccupationTicks": [
+  366,
+  835,
+  1340,
+  1808
+ ],
+ "sharedInputsAfterTick": [
+  [
+   24,
+   [
+    [
+     "rail",
+     "board"
+    ]
+   ]
+  ],
+  [
+   56,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   207,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ]
+   ]
+  ],
+  [
+   213,
+   [
+    [
+     "rail",
+     "west"
+    ]
+   ]
+  ],
+  [
+   215,
+   [
+    [
+     "rail",
+     "main"
+    ]
+   ]
+  ],
+  [
+   263,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   366,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ],
+    [
+     "keyboard",
+     "KeyS",
+     true
+    ]
+   ]
+  ],
+  [
+   399,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     false
+    ]
+   ]
+  ],
+  [
+   411,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   989,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ],
+    [
+     "keyboard",
+     "KeyS",
+     true
+    ]
+   ]
+  ],
+  [
+   1340,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     false
+    ],
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   1373,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ]
+   ]
+  ],
+  [
+   1385,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     true
+    ]
+   ]
+  ],
+  [
+   1952,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     false
+    ]
+   ]
+  ],
+  [
+   1960,
+   [
+    [
+     "rail",
+     "main"
+    ]
+   ]
+  ],
+  [
+   1962,
+   [
+    [
+     "rail",
+     "west"
+    ]
+   ]
+  ],
+  [
+   2010,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     true
+    ]
+   ]
+  ],
+  [
+   2160,
+   [
+    [
+     "keyboard",
+     "KeyS",
+     false
+    ]
+   ]
+  ],
+  [
+   2170,
+   [
+    [
+     "rail",
+     "exit"
+    ]
+   ]
+  ]
+ ],
+ "unavailableAtOccupiedEdge": "NOT RUN: both controls hidden and disabled",
+ "conflictingClicksAfterTick": [
+  215,
+  1962
+ ],
+ "beforeMessages": [],
+ "afterMessages": [
+  [
+   215,
+   "西岔联锁中，未接受新请求"
+  ],
+  [
+   1962,
+   "西岔联锁中，未接受新请求"
+  ]
+ ],
+ "extraHUDSteps": {
+  "西岔转辙中，请等待": 98,
+  "西岔占用，禁止变轨": 937
+ },
+ "observations": [
+  {
+   "n": 206,
+   "sM": 2.5494354780992157,
+   "mps": 0.11651863218668813,
+   "arm": "power",
+   "xyz": [
+    -90.7694320678711,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 0,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "disabled",
+   "occupiedA": false,
+   "originalHUD": "0.12 m/s · 前进",
+   "feedbackHUD": "0.12 m/s · 前进"
+  },
+  {
+   "n": 207,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "power",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 0,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进"
+  },
+  {
+   "n": 213,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 0,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进"
+  },
+  {
+   "n": 214,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": "west",
+   "denied": 0,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "unlock",
+   "lock": null,
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 215,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": "west",
+   "denied": 0,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "move",
+   "lock": null,
+   "seated": null,
+   "proved": false,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 216,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": "west",
+   "denied": 1,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "move",
+   "lock": null,
+   "seated": null,
+   "proved": false,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 262,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": "west",
+   "denied": 1,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "lock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 263,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进"
+  },
+  {
+   "n": 270,
+   "sM": 2.5500088969404184,
+   "mps": 0.0005338164251207714,
+   "arm": "power",
+   "xyz": [
+    -90.77001190185547,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "disabled",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进"
+  },
+  {
+   "n": 320,
+   "sM": 2.91970564590457,
+   "mps": 0.9104785987312234,
+   "arm": "power",
+   "xyz": [
+    -91.13970184326172,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.91 m/s · 前进",
+   "feedbackHUD": "0.91 m/s · 前进"
+  },
+  {
+   "n": 365,
+   "sM": 3.7573450316820147,
+   "mps": 1.15,
+   "arm": "power",
+   "xyz": [
+    -91.97734832763672,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进"
+  },
+  {
+   "n": 366,
+   "sM": 3.7764359205709037,
+   "mps": 1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -91.9964370727539,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": false,
+   "publishedBeforeDrawA": [
+    -91.97734832763672,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "publishedBeforeDrawK": [
+    -91.9964370727539,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 367,
+   "sM": 3.795403819877828,
+   "mps": 1.1380739584154589,
+   "arm": "brake",
+   "xyz": [
+    -92.0154037475586,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.14 m/s · 前进",
+   "feedbackHUD": "1.14 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 368,
+   "sM": 3.814201574452766,
+   "mps": 1.1278652744962783,
+   "arm": "brake",
+   "xyz": [
+    -92.0342025756836,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.13 m/s · 前进",
+   "feedbackHUD": "1.13 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 399,
+   "sM": 4.1228626309282514,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -92.34286499023438,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 411,
+   "sM": 4.1228626309282514,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -92.34286499023438,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 426,
+   "sM": 4.128850467107486,
+   "mps": 0.10269694304462307,
+   "arm": "power",
+   "xyz": [
+    -92.3488540649414,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.10 m/s · 前进",
+   "feedbackHUD": "0.10 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 834,
+   "sM": 11.47050744038804,
+   "mps": 1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -98.59503936767578,
+    -25.305999755859375,
+    -193.15927124023438
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 835,
+   "sM": 11.489674107054707,
+   "mps": 1.15,
+   "arm": "power",
+   "xyz": [
+    -98.60479736328125,
+    -25.305999755859375,
+    -193.1427764892578
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": true,
+   "publishedBeforeDrawA": [
+    -98.59503936767578,
+    -25.305999755859375,
+    -193.15927124023438
+   ],
+   "publishedBeforeDrawK": [
+    -98.60479736328125,
+    -25.305999755859375,
+    -193.1427764892578
+   ],
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进"
+  },
+  {
+   "n": 836,
+   "sM": 11.508764995943595,
+   "mps": 1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -98.61446380615234,
+    -25.305999755859375,
+    -193.12631225585938
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进"
+  },
+  {
+   "n": 837,
+   "sM": 11.527931662610262,
+   "mps": 1.15,
+   "arm": "power",
+   "xyz": [
+    -98.62411499023438,
+    -25.305999755859375,
+    -193.10975646972656
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 前进",
+   "feedbackHUD": "1.15 m/s · 前进"
+  },
+  {
+   "n": 1022,
+   "sM": 14.784310061316269,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -99.46991729736328,
+    -25.305999755859375,
+    -190.003173828125
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 前进",
+   "feedbackHUD": "0.00 m/s · 前进"
+  },
+  {
+   "n": 1036,
+   "sM": 14.784310061316269,
+   "mps": 0,
+   "arm": "power",
+   "xyz": [
+    -99.46991729736328,
+    -25.305999755859375,
+    -190.003173828125
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 1037,
+   "sM": 14.78430116437585,
+   "mps": -0.0005338164251207714,
+   "arm": "power",
+   "xyz": [
+    -99.46991729736328,
+    -25.305999755859375,
+    -190.003173828125
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 1163,
+   "sM": 14.25,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -99.44425201416016,
+    -25.305999755859375,
+    -190.5366973876953
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 回程岔口 · 停稳验锁",
+   "feedbackHUD": "0.00 m/s · 回程岔口 · 停稳验锁"
+  },
+  {
+   "n": 1164,
+   "sM": 14.25,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -99.44425201416016,
+    -25.305999755859375,
+    -190.5366973876953
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 1339,
+   "sM": 11.478433657469441,
+   "mps": -1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -98.59908294677734,
+    -25.305999755859375,
+    -193.1524658203125
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退"
+  },
+  {
+   "n": 1340,
+   "sM": 11.459266990802774,
+   "mps": -1.15,
+   "arm": "power",
+   "xyz": [
+    -98.58929443359375,
+    -25.305999755859375,
+    -193.1689453125
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": false,
+   "publishedBeforeDrawA": [
+    -98.59908294677734,
+    -25.305999755859375,
+    -193.1524658203125
+   ],
+   "publishedBeforeDrawK": [
+    -98.58929443359375,
+    -25.305999755859375,
+    -193.1689453125
+   ],
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1341,
+   "sM": 11.440223404651405,
+   "mps": -1.1426151690821256,
+   "arm": "brake",
+   "xyz": [
+    -98.57952117919922,
+    -25.305999755859375,
+    -193.18528747558594
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.14 m/s · 后退",
+   "feedbackHUD": "1.14 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1342,
+   "sM": 11.421350054056235,
+   "mps": -1.1324010357101448,
+   "arm": "brake",
+   "xyz": [
+    -98.56979370117188,
+    -25.305999755859375,
+    -193.2014617919922
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.13 m/s · 后退",
+   "feedbackHUD": "1.13 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1373,
+   "sM": 11.110462814318955,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -98.40249633789062,
+    -25.305999755859375,
+    -193.4634552001953
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1385,
+   "sM": 11.110462814318955,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -98.40249633789062,
+    -25.305999755859375,
+    -193.4634552001953
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1400,
+   "sM": 11.104474978139722,
+   "mps": -0.10269694304462307,
+   "arm": "power",
+   "xyz": [
+    -98.3991470336914,
+    -25.305999755859375,
+    -193.46841430664062
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "0.10 m/s · 后退",
+   "feedbackHUD": "0.10 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1807,
+   "sM": 3.781908893748038,
+   "mps": -1.15,
+   "arm": "power",
+   "xyz": [
+    -92.00190734863281,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": true,
+   "button": "hidden",
+   "occupiedA": true,
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退 · 西岔占用，禁止变轨"
+  },
+  {
+   "n": 1808,
+   "sM": 3.762818004859149,
+   "mps": -1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -91.98281860351562,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": true,
+   "publishedBeforeDrawA": [
+    -92.00190734863281,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "publishedBeforeDrawK": [
+    -91.98281860351562,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退"
+  },
+  {
+   "n": 1809,
+   "sM": 3.7436513381924823,
+   "mps": -1.15,
+   "arm": "power",
+   "xyz": [
+    -91.96365356445312,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退"
+  },
+  {
+   "n": 1810,
+   "sM": 3.7245604493035933,
+   "mps": -1.1454533333333332,
+   "arm": "power",
+   "xyz": [
+    -91.9445571899414,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "1.15 m/s · 后退",
+   "feedbackHUD": "1.15 m/s · 后退"
+  },
+  {
+   "n": 1951,
+   "sM": 2.550661230121991,
+   "mps": -0.11206220553223034,
+   "arm": "power",
+   "xyz": [
+    -90.77066040039062,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "disabled",
+   "occupiedA": false,
+   "originalHUD": "0.11 m/s · 后退",
+   "feedbackHUD": "0.11 m/s · 后退"
+  },
+  {
+   "n": 1952,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "power",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 1960,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": null,
+   "denied": 1,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "west",
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 1961,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": "main",
+   "denied": 1,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "unlock",
+   "lock": null,
+   "seated": "west",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 1962,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": "main",
+   "denied": 1,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "move",
+   "lock": null,
+   "seated": null,
+   "proved": false,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 1963,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": "main",
+   "denied": 2,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "move",
+   "lock": null,
+   "seated": null,
+   "proved": false,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 2009,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "west",
+   "pending": "main",
+   "denied": 2,
+   "authorized": false,
+   "switchMoving": true,
+   "stage": "lock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 2010,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 2,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "offered",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 2160,
+   "sM": 1.8000000000000007,
+   "mps": 0,
+   "arm": "power",
+   "xyz": [
+    -90.0199966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 2,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "0.00 m/s · 后退",
+   "feedbackHUD": "0.00 m/s · 后退"
+  },
+  {
+   "n": 2214,
+   "sM": 1.8000000000000007,
+   "mps": 0,
+   "arm": "brake",
+   "xyz": [
+    -90.0199966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "selected": "main",
+   "pending": null,
+   "denied": 2,
+   "authorized": true,
+   "switchMoving": false,
+   "stage": "dock",
+   "lock": "main",
+   "seated": "main",
+   "proved": true,
+   "occupied": false,
+   "button": "hidden",
+   "occupiedA": false,
+   "originalHUD": "潮汐廊站 · 矿车已停稳",
+   "feedbackHUD": "潮汐廊站 · 矿车已停稳"
+  }
+ ],
+ "patch": {
+  "parent": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+  "patch": "df56c169697f683b16c499dc993c326fb92d21515590b4169627585372ce45c9",
+  "virtualSource": "22e71f5684a1541a74ea320991602c8a16da63b76126b9131c59c21f1e530adb",
+  "reversed": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+  "sourceFiles": 854,
+  "changed": {
+   "src/cartography/m02-shaft-entry.ts": "337d9e12841bd40708f1da234a050243faaf2e25c309d9cede672e2bc64cf68a",
+   "src/cartography/m02-world-ride.ts": "61d487c5ed8330f0e5f9e54b607c1bdab9304068c0640cd563fe7471cb809dfc",
+   "tools/m04-69.mjs": "f9b28d82ef3d1d9c9c08450748952df6ea52b9b9289221f38ecccc40df600521"
+  },
+  "loaded": [
+   "src/cartography/m02-shaft-entry.ts",
+   "src/cartography/m02-world-ride.ts"
+  ]
+ },
+ "types": {
+  "ts": "5.9.3",
+  "files": [
+   [
+    "src/cartography/m02-shaft-entry.ts",
+    0
+   ],
+   [
+    "src/cartography/m02-world-ride.ts",
+    0
+   ]
+  ]
+ },
+ "web": "NOT RUN",
+ "device": "HOLD"
+}

@@ -1,0 +1,56 @@
+--- a/src/cartography/m02-shaft-entry.ts
++++ b/src/cartography/m02-shaft-entry.ts
+@@ -339,6 +339,8 @@
+      return actual;
+    },publish(){
+-     d.m02TideSwitch=JSON.stringify(state());
++     const view=state();
++     d.m02TideSwitch=JSON.stringify(view);
+      d.m02TideProofs=JSON.stringify({ports:installed(),portRays,headRays,maxEndGap,fixed:actual.counts,...(mainWindow?{upperWindow:{treadReads:upperMotionReads,maxErrorM:upperMotionMaxErrorM,mainLocked:mainReceiverLocked()}}:{})});
++     return view;
+    }
+  }});
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -64,5 +64,6 @@
+  inspectEmpty:(s:number)=>{valid:boolean;lock:boolean;selected:"main"|"west";pending:"main"|"west"|null;
+    occupied:boolean;moving:boolean;side:"low"|"high";phase:string;owned:boolean;owner:string|null};
+- signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
++ signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;
++ publish:()=>{pending:"main"|"west"|null;real:{moving:boolean;occupied:boolean}};
+  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
+ };
+@@ -634,4 +635,5 @@
+       if(!mounted()||!o.uiAvailable()||v.v!==0||Math.abs(v.s-shaft.signal)>.05)return;
+       if(shaft.request(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}
++      else if(tideBody)o.toast("西岔联锁中，未接受新请求");
+     };
+     key("exit").before(b);return b;
+@@ -1382,5 +1384,8 @@
+       b.setAttribute("aria-pressed",String((b.dataset.m02Shaft==="west")===shaft!.available()));
+     }
+-    shaft?.publish();
++    // Reuse the physical snapshot already published for this UI update.
++    const westState=shaft?.publish();
++    const westHint=tideBody&&westState?(westState.real.occupied?" · 西岔占用，禁止变轨":
++      westState.real.moving||westState.pending?" · 西岔转辙中，请等待":""):"";
+     if(lift){
+       key("auto").hidden=!mounted()||!platforms.some(p=>lift.canStop(v.s,p.sM));
+@@ -1412,5 +1417,5 @@
+       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
+         (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+-          "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
++          "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:(v.direction<0?"后退":"前进")+westHint)):phase==="board"?"正在上车":"正在下车"):
+       berth?("crossing" in berth?"原车已停稳 · 跨栏上车":berth.p.title+" · 矿车已停稳"):"";
+     if(waitingHere&&highCall)output.textContent=highCall.title+" · "+(fault?"空车已制动 · 本次召车中止":
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -128,6 +128,6 @@
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "8042205df4b4c6cf856daa302e248e61539030487d0ed5a9a5fc370071b5bb20",
+-    "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
++    "src/cartography/m02-world-ride.ts": "61d487c5ed8330f0e5f9e54b607c1bdab9304068c0640cd563fe7471cb809dfc",
++    "src/cartography/m02-shaft-entry.ts": "337d9e12841bd40708f1da234a050243faaf2e25c309d9cede672e2bc64cf68a",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
