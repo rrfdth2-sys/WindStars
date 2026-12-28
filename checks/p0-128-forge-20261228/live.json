@@ -1,0 +1,438 @@
+{
+ "note": "Actual local launcher, isolated profile, normal wall clock. Inputs depend on machine speed. Do not compare timing or simulated distance between runs.",
+ "runs": [
+  {
+   "mode": "brake",
+   "command": "node play.mjs --high",
+   "boot": "0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549",
+   "engine": "158.0.8127.0",
+   "audit": "c49bb6d7212ac24fa75554a5d620490fa31ab75610ea18d12a4c24219ad809b4",
+   "start": "2026-12-28T01:55:44.310Z",
+   "end": "2026-12-28T01:57:42.840Z",
+   "assetCount": 90,
+   "pass": true,
+   "errors": [],
+   "closed": true,
+   "disconnected": true,
+   "code": 0,
+   "screenshot": "10227cc3e046088823db6710125132e3050d41eafc86a5331c335cf80b42c1a3",
+   "raw": "5186f2cac6797df7a2958626a7004c098bd82da31fe48755306c81e0348ed13e",
+   "events": [
+    [
+     171,
+     "pointerdown",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     171,
+     "pointerup",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     171,
+     "click",
+     "call",
+     true,
+     "touch"
+    ],
+    [
+     447,
+     "pointerdown",
+     "stop-tide",
+     true,
+     "touch"
+    ],
+    [
+     447,
+     "pointerup",
+     "stop-tide",
+     true,
+     "touch"
+    ],
+    [
+     447,
+     "click",
+     "stop-tide",
+     true,
+     "touch"
+    ]
+   ],
+   "guard": [
+    5,
+    2,
+    5069,
+    106,
+    true,
+    true
+   ],
+   "canvas": [
+    844,
+    390
+   ],
+   "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "quality": 2,
+   "adaptive": false,
+   "legacy": 8,
+   "rig": [
+    65,
+    28
+   ],
+   "states": [
+    {
+     "label": "start",
+     "n": 60,
+     "ground": true,
+     "free": true,
+     "canCall": true,
+     "canBoard": false,
+     "inventory": [
+      16925,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ],
+     "full": 4,
+     "queries": 8775,
+     "fault": "",
+     "lock": "main"
+    },
+    {
+     "label": "moving",
+     "n": 201,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16925,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8642644080947302,
+      0.3764962557085708,
+      0
+     ],
+     "full": 69,
+     "queries": 32975,
+     "fault": "",
+     "lock": "main"
+    },
+    {
+     "label": "west",
+     "n": 423,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16925,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      2.945011993913407,
+      0.941684326712416,
+      0
+     ],
+     "full": 518,
+     "queries": 87570,
+     "fault": "",
+     "lock": "west"
+    },
+    {
+     "label": "stopped",
+     "n": 465,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16925,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      3.510924404422949,
+      0,
+      0
+     ],
+     "full": 595,
+     "queries": 98631,
+     "fault": "user-stop",
+     "lock": "west"
+    },
+    {
+     "label": "hold",
+     "n": 525,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16925,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      3.510924404422949,
+      0,
+      0
+     ],
+     "full": 596,
+     "queries": 107361,
+     "fault": "user-stop",
+     "lock": "west"
+    }
+   ]
+  },
+  {
+   "mode": "fresh",
+   "command": "node play.mjs --high",
+   "boot": "0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549",
+   "engine": "158.0.8127.0",
+   "audit": "c49bb6d7212ac24fa75554a5d620490fa31ab75610ea18d12a4c24219ad809b4",
+   "start": "2026-12-28T02:03:50.959Z",
+   "end": "2026-12-28T02:08:36.912Z",
+   "assetCount": 90,
+   "pass": true,
+   "errors": [],
+   "closed": true,
+   "disconnected": true,
+   "code": 0,
+   "screenshot": "50f883fb6680a05da6cb120512561c63b217f5f6398980432e914410934a8b73",
+   "raw": "b99d1000a89afd6ab490e3f9c5c8a4d022697b5868547d57fa91d89389ba03cc",
+   "events": [
+    [
+     102,
+     "pointerdown",
+     "settings",
+     true,
+     "mouse"
+    ],
+    [
+     102,
+     "pointerup",
+     "settings",
+     true,
+     "mouse"
+    ],
+    [
+     102,
+     "click",
+     "settings",
+     true,
+     "mouse"
+    ],
+    [
+     102,
+     "pointerdown",
+     "close",
+     true,
+     "mouse"
+    ],
+    [
+     102,
+     "pointerup",
+     "close",
+     true,
+     "mouse"
+    ],
+    [
+     102,
+     "click",
+     "close",
+     true,
+     "mouse"
+    ],
+    [
+     198,
+     "keydown",
+     "KeyS",
+     true,
+     null
+    ],
+    [
+     210,
+     "keyup",
+     "KeyS",
+     true,
+     null
+    ],
+    [
+     246,
+     "keydown",
+     "Escape",
+     true,
+     null
+    ],
+    [
+     246,
+     "keyup",
+     "Escape",
+     true,
+     null
+    ],
+    [
+     246,
+     "pointerdown",
+     "close",
+     true,
+     "mouse"
+    ],
+    [
+     246,
+     "pointerup",
+     "close",
+     true,
+     "mouse"
+    ],
+    [
+     246,
+     "click",
+     "close",
+     true,
+     "mouse"
+    ]
+   ],
+   "guard": [
+    5,
+    2,
+    5069,
+    106,
+    true,
+    true
+   ],
+   "canvas": [
+    844,
+    390
+   ],
+   "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "quality": 2,
+   "adaptive": false,
+   "legacy": 0,
+   "rig": [
+    65,
+    28
+   ],
+   "states": [
+    {
+     "label": "start",
+     "n": 132,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16921,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ],
+     "full": 7,
+     "queries": 18815,
+     "fault": null,
+     "lock": null
+    },
+    {
+     "label": "saved",
+     "n": 264,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16921,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ],
+     "full": 10,
+     "queries": 36511,
+     "fault": null,
+     "lock": null
+    }
+   ],
+   "walkM": 0.7008291820216327
+  },
+  {
+   "mode": "reopen",
+   "command": "node play.mjs --high",
+   "boot": "0854774e1af7ae8620148afce3e1b2e242d218c3cd40973ede8a27e85b3b5549",
+   "engine": "158.0.8127.0",
+   "audit": "c49bb6d7212ac24fa75554a5d620490fa31ab75610ea18d12a4c24219ad809b4",
+   "start": "2026-12-28T02:08:37.592Z",
+   "end": "2026-12-28T02:10:23.085Z",
+   "assetCount": 89,
+   "pass": true,
+   "errors": [],
+   "closed": true,
+   "disconnected": true,
+   "code": 0,
+   "screenshot": "7d73e73398a7304556d9da63299a07c924162e967c7884373185cf01cb01f4cc",
+   "raw": "1263c54f0d13550ac67b6582036adbc26ecdfcfd365df684ae86a2a93038281d",
+   "events": [],
+   "guard": [
+    5,
+    2,
+    5069,
+    106,
+    true,
+    true
+   ],
+   "canvas": [
+    844,
+    390
+   ],
+   "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "quality": 2,
+   "adaptive": false,
+   "legacy": 0,
+   "rig": [
+    65,
+    28
+   ],
+   "states": [
+    {
+     "label": "start",
+     "n": 54,
+     "ground": true,
+     "free": true,
+     "canCall": false,
+     "canBoard": false,
+     "inventory": [
+      16921,
+      627
+     ],
+     "train": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ],
+     "full": 4,
+     "queries": 7158,
+     "fault": null,
+     "lock": null
+    }
+   ],
+   "reloadDistanceM": 0.0013085489166039673
+  }
+ ]
+}

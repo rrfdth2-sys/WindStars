@@ -36,3 +36,35 @@ python3 -B "$C/serial.py" "$A69" "$CHROME" "$SHORT" "$SEED" "$WORK/westA" brakeW
 python3 -B "$C/web_export.py" west.json "$WORK/westA" "$WORK/westKF"
 ```
 
+## 原时钟启动与存档
+
+[入口记录](live.json)没有固定帧回调，浏览器原时钟继续运行，触控实际生效步数由浏览器负载决定。仅用于实际流程验证，不能比较这几次运行的耗时和最终停车里程。
+
+* 旧键合成副本中点击召车和紧停。第 171 步触控召车，第 423 步观察到西岔锁定，第 447 步触控急停。第 465 步已停在 3.510924404422949 米，第 525 步位置不变。8 个原键逐次核验，玩家仍可步行。
+* 空目录新建草原角色，实际按 S、Esc 进入设置并关闭，行走 0.70083 米。等到进程和浏览器均退出，再以相同隔离配置重启。高画质和关闭自适应得到保存，落地后与先前退出前读数相差 0.00131 米。
+* 三次运行均为独立浏览器进程，高画质、65 骨、28 动作、106 活跃、双挡架，未发生丢失绘制上下文、页面报错或守卫回退。
+
+## 出生位置碰撞体归属
+
+[启动清单](roster.json)在松岭南站合成存档下，对 63 与组合分别重新载入完整世界。安装守卫前记录当时存活的每个碰撞体及其创建栈，安装后再查询启用量。按创建栈首个非通用模块归属。3 个未得到代码栈的三角网格在两侧的数量、姿态、三角形数相同。此处未对网格顶点内容做推断。
+
+|来源|63 碰撞体|组合碰撞体|减少|
+|---|---:|---:|---:|
+|封闭线|7,784|5,069|2,715|
+|交换场|2,552|1,178|1,374|
+|道岔|2,178|1,390|788|
+|回程共享网格模块|6,495|6,495|0|
+|其他|2,793|2,793|0|
+|合计|21,802|16,925|4,877|
+
+数量差只出在前三项。P0-123/124 未纳入。车辆外壳从单独碰撞体换成运动刚体附件，碰撞体数不变。启用量从 14,119 到 11,957。当前区域休眠的封闭线从 7,678 到 4,963。草原新档时地形、阻挡物流送集合不同，组合实际为 16,921 个，总量不套用到其他出生点。
+
+```sh
+python3 -B "$C/serial.py" "$KF69" "$CHROME" "$SHORT" "$SEED" "$WORK/liveKF" brake
+python3 -B "$C/serial.py" "$KF69" "$CHROME" "$SHORT" "$SEED" "$WORK/saveKF" fresh
+python3 -B "$C/live_export.py" live.json "$WORK/liveKF/brake.json" "$WORK/saveKF/fresh.json" "$WORK/saveKF/reopen.json"
+python3 -B "$F/owner.py" "$A" "$A" "$SHORT" "$INPUTS" "$SEED" "$WORK/inventoryA"
+python3 -B "$F/owner.py" "$A" "$KF" "$SHORT" "$INPUTS" "$SEED" "$WORK/inventoryKF"
+python3 -B "$F/roster.py" roster.json "$WORK/inventoryA" "$WORK/inventoryKF"
+```
+
