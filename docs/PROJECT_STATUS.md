@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 15:07 P0-139 新K待验成品本机安全检查HOLD
+
+- 新独立K成品已交付，Windows在线；07:06:54 UTC 只读检查AC已接、闲置5h25m24s、可用RAM仅5.163GiB，仍低于6GiB安全门槛。立即停止，GPU/开发竞争未进一步检查，未下载或启动、未访问用户档、未更改系统配置、不关闭任何AI应用，A/K/A新设备帧0，真实帧率NOT RUN。不重复相同预检，等资源确实改变或用户安排实测。
+
 ## 2026-12-28 · 15:05 M02-74 R8-63+127/127K 完整大世界独立待验Web包
 
 - [66d5f1d](https://github.com/rrfdth2-sys/WindStars/commit/66d5f1d5db87307197d0deb7baf4591e5cd93da3)，[交付报告](https://github.com/rrfdth2-sys/WindStars/blob/66d5f1d5db87307197d0deb7baf4591e5cd93da3/checks/m02-74-k-private-web-20261228/README.zh-CN.md) blob 7e7b6652c0d3fdca354b3ccc05f3710f373f0b04。用户私人存储ZIP 17,915,865字节127项逐字读回一致，SHA256 28183860eaa97a407ce3a99107b8a0a19641535f1dc2ddba70a44deca30f3c5d；101Web ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209、17组件 a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99、70固定资源匹配。仅127/127K，角色D/全图/高档保留，未含73及全部渲染HOLD。仅改启动标识及独立资料路径，旧档键原样但独立浏览器Profile。
