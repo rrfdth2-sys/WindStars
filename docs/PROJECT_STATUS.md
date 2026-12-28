@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 12:34 P0-131 真RX7700S候选短测预检HOLD，新增0帧
+
+- [e640072 独立预检](https://github.com/rrfdth2-sys/WindStars/blob/e640072b396105187b91d9fd2453aed6f0c7b584/checks/p0-127k-rx7700s-preflight-20261228/README.zh-CN.md) blob a25b2258e027bfb50cc4cab5f94c0a27fa57ae22 回读。定向检查5542目录/18ZIP，未找到准确R8-63的854源码（本机旧69仅849项目，8补丁目标缺2），授权仓库该提交无完整TS源码。原包126校验/101Web/17运行组件和两个补丁SHA通过，但不等同K构建。AC两次接通、空闲>160分钟，可用RAM5.865、5.449GiB都低于6GiB，GPU竞争检查未进入；A/K/A均0帧NOT RUN，未关闭应用、转移私包或改系统设置。独立10负控通过。历史固定高158帧复核7.0566 FPS、946步/15.7667模拟秒，六窗口22.498s，推进率0.7008，非新候选实测。真机待准确授权输入与安全资源均满足再测，不重复预检空转。已通知本人，继续云端推进。
+ 
 ## 2026-12-28 · 12:32 P0-129 高画质四机位调用大幅减少，转镜长尾HOLD
 
 - [ada39e6 独立报告](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/README.zh-CN.md) blob a2caeeb456dbbc25a6414314c207b2fa26b62904、[画面](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/VISUAL.zh-CN.md) blob e8878d2ce2849d5c06da215bb0897dfc835d7b7e、[计时](https://github.com/rrfdth2-sys/WindStars/blob/ada39e68bec4483f47605fc520a4ce9323850833/checks/p0-129-draw-20261228/TIMING.zh-CN.md) blob 8d092b0233814542a86411be4f516d4d648d2491 均已回读。高档1912×948，4倍MSAA，24位深度，DPR1；4机位真实WebGL总调用20100→9349(-53.49%)，总面23714994→22172992(-6.50%)，主画面、阴影、调色逐像素同；倒影中间7像素差1色阶，严格零差FAIL。井架/换乘1376→212、回程道岔1986→28调用，原几何与材质不拆；CC0 8m分区细剔除符合视锥/风摆，70静态资源保留。
