@@ -9,6 +9,8 @@ from verify import digest,sha,j
 assert __debug__
 BASE='84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb'
 CAND='215ba4afc20bfc6b029b47eacccd863123f2d6d8d4a1fcf8653a32156d3ad76a'
+KONLY='ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209'
+NUMBERS={BASE:(7784,1414,21802),KONLY:(7784,627,19640),CAND:(5069,627,16925)}
 CHECK='aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc'
 END={'full':10884,'emergency':2616,'brakeWest':570}
 CLICKS={'brakeWest':[(150,'call'),(420,'stop-tide')],'emergency':[(108,'call'),(2400,'stop-tide')],'full':[(150,'call'),(10530,'board'),(10704,'exit')]}
@@ -62,11 +64,14 @@ def verify(d,web):
  raw=(d/'frames.jsonl').read_bytes();rows=list(map(json.loads,raw.splitlines()))
  assert len(rows)==r['count'] and [v['n']for v in rows]==list(range(12,END[mode]+1,6))
  assert [(x['tag'],x['n'])for x in rows if x['tag']]==[(k,v['n'])for k,v in r['shots'].items()]
- base=web==BASE
+ total,bodies,count=NUMBERS[web]
  data={x['n']:x for x in rows}
  for i,x in enumerate(rows,1):
-  assert x['fixed']==x['solves']==6 and x['frame']==i and x['active']==106 and x['total']==(7784 if base else 5069)
-  assert x['body']==([21802,1414]if base else [16925,627])
+  assert x['fixed']==x['solves']==6 and x['frame']==i and x['active']==106 and x['total']==total
+  # The original terrain streamer installs and releases chunk colliders.
+  # Check its true trajectory pairwise below, including movements near seams.
+  assert x['body'][1]==bodies and x['body'][0]>0
+  if i==1:assert x['body'][0]==count
   assert x['quality']==2 and not x['auto'] and x['shadow'] and [x['width'],x['height']]==[844,390] and x['rig'][:2]==[65,28]
   assert len(x['cam'])==33 and x['tri']>0 and x['draw']>0
   assert not(x['lost']or x['fallback']or x['jade']['firstFault']or x['jade']['authorized']or x['jade']['public'])
@@ -104,15 +109,22 @@ def verify(d,web):
   guard=[final['active'],final['total']],world=final['body'],windowSteps=sum(x['solves']for x in kept),reads=sum(x['reads']for x in kept),
   all=bench(rows),window=bench(kept),windowNoPhoto=bench(plain),
   segments={s:bench([x for x in plain if a<=x['n']<=b])for s,(a,b)in ranges.items()})
+ if mode!='brakeWest':
+  out['worldColliderRange']=[min(x['body'][0]for x in rows),max(x['body'][0]for x in rows)]
+  out['terrainDelta']=digest([x['body'][0]-rows[0]['body'][0] for x in rows])
  print(d.name,'window',out['windowDelta'],'end',out['endCounts'],'plain',out['windowNoPhoto']['rendererThread'],out['windowNoPhoto']['frame'],'sim',out['windowNoPhoto']['sim'],'tail',out['segments'].get('parked',{}).get('rendererThread'),flush=True)
  return out,r,rows
 def run(dest,a,b):
  left,l,x=verify(a,BASE)
- right,r,y=verify(b,CAND)
+ variant=j(b/'report.json')['web']
+ assert variant in (KONLY,CAND)
+ right,r,y=verify(b,variant)
  assert l['end']<=r['start']or r['end']<=l['start']
  for key in ['checkpoint','touches','fixed','seen','env','mode','browser','observer','cpu']:assert l[key]==r[key],key
  assert list(l['shots'])==list(r['shots'])
- dif=collections.Counter(k for i,h in zip(x,y,strict=True)for k in set(i)|set(h)if k not in i or k not in h or i[k]!=h[k])
+ reduction=NUMBERS[BASE][2]-NUMBERS[variant][2]
+ assert all(i['body'][0]-h['body'][0]==reduction for i,h in zip(x,y,strict=True))
+ dif=collections.Counter(k for i,h in zip(x,y,strict=True)for k in sorted(set(i)|set(h))if k not in i or k not in h or i[k]!=h[k])
  print('Different fields',dif)
  assert not set(dif)-set(COST) and left['state']==right['state']
  shots=compare_shots((l,a),(r,b))
