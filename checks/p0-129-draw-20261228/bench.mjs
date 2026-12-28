@@ -3,22 +3,58 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-import {readFileSync as read,writeFileSync as write} from 'node:fs';
-import {join} from 'node:path';
+import {readFileSync as read,writeFileSync as write,mkdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {freemem} from 'node:os';
 process.umask(0o077);
-const [pkg,dir,profile,mode='census',size='1912x948',...opts]=process.argv.slice(2);
+const [root,dir,tmp,task='census',size='1912x948',...opts]=process.argv.slice(2);
+const rx=task==='rxclock',mode=rx?'clock':task,pkg=resolve(root);
+const profile=rx?join(dir,'isolated'):tmp;
+assert(['clock','census','pixels'].includes(mode));
+let watcher,stopped=false;
+const free=()=>Math.floor(freemem()/1048576);
+let minimum=free();
+if(rx){
+ assert.equal(process.platform,'win32','RX 7700S checks run on Windows only');
+ assert(tmp==='-'&&size==='1912x948'&&minimum>=6144);
+ assert(/^(AB|BA)+$/.test(opts[0])&&opts[0].includes('B')&&opts[0].length<=64);
+ assert(opts[1]&&opts[1].split(',').every(k=>['still','sweep','walk'].includes(k))&&opts.length===2);
+}
 const [width,height]=size.split('x').map(Number),viewport={width,height},cx=Math.round(width*.47),cy=Math.round(height*.52);
 const save=(k,v)=>write(join(dir,k+'.json'),JSON.stringify(v)+'\n',{flag:'wx'});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const boot=join(pkg,'play.mjs'),stock='84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb';
-const source=read(boot,'utf8'),app=await import(pathToFileURL(boot));
+const source=read(boot,'utf8');
+if(rx){
+ const check=JSON.parse(read(new URL('on.json',import.meta.url),'utf8'));
+ assert.equal(hash(source),check.launcher);
+ assert.equal(hash(read(new URL('candidate.patch',import.meta.url))),check.patch);
+ mkdirSync(dir,{recursive:false});
+}
+const app=await import(pathToFileURL(boot));
 assert.equal(hash(source.replace(app.expected,stock)),'98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94');
 if(mode==='census')assert.equal(app.expected,stock);
-const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding',
+const args=rx?['--start-maximized','--disable-background-networking']:['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding',
  '--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-angle-features=enableParallelCompileAndLink'];
 const {chromium}=createRequire(boot)('./runtime/index.js'),launch=chromium.launchPersistentContext;
 chromium.launchPersistentContext=async function(...a){
+ if(rx){
+   assert(a[0]===join(profile,'Profile')&&a[1].offline&&a[1].serviceWorkers==='block');
+   // Retain the fresh directory and fixed viewport. Use normal desktop
+   // sandboxing and a visible window on the launcher-selected browser.
+   a[1].headless=false;a[1].chromiumSandbox=true;
+ }
  const ctx=await launch.apply(this,a);
+ if(rx){
+   watcher=setInterval(()=>{
+     minimum=Math.min(minimum,free());
+     if(minimum<4096&&!stopped){
+       stopped=true;console.error('Stopping below 4 GiB available memory');
+       ctx.close().catch(()=>{});
+     }
+   },1000);
+   watcher.unref();
+ }
  await ctx.addInitScript(({mode,url})=>{
   if(location.href!==url||top!==self)return;
   const w=window.__draw129={input:{down:0,move:0,up:0,key:0,release:0},fresh:localStorage.length===0};
@@ -49,9 +85,9 @@ chromium.launchPersistentContext=async function(...a){
  },{mode,url:app.entry});
  return ctx;
 };
-const {page,ctx,errors,seen,fresh}=await app.openWorld({high:true,test:{directory:profile,browser:process.env.CHROMIUM_BIN,viewport,args}});
+const {page,ctx,errors,seen,fresh}=await app.openWorld({high:true,test:{directory:profile,browser:rx?undefined:process.env.CHROMIUM_BIN,viewport,args}});
 chromium.launchPersistentContext=launch;
-const metadata={browser:ctx.browser().version(),web:app.expected,launcher:hash(source),size:[width,height],mode};
+const metadata={browser:ctx.browser().version(),web:app.expected,launcher:hash(source),size:[width,height],mode,...(rx?{device:'RX7700S',visible:true,sandbox:true,platform:process.platform}:{})};
 try{
  assert(fresh&&app.entry===page.url()&&seen.has('liora.glb')&&seen.has('scenery.glb'));
  page.on('console',m=>{if(m.text().startsWith('129 '))console.log(m.text())});
@@ -81,6 +117,10 @@ try{
     bone:p.bones,clips:p.clips.length,active:s.active,total:s.total,buffers:s.buffers,vehicles:g.vehicles,lifts:g.lifts,prevented:t.noPublicRouting,
     cap:t.closedPort,routable:f.routable,switches:f.endBuffers,layer:$('en').textContent,dpr:devicePixelRatio,renderer:!!r,state:w.read()};
  });
+ if(rx){
+   assert(/RX\s*7700S/i.test(init.gpu)&&/D3D11|Direct3D11/i.test(init.gpu)&&!/swiftshader|llvmpipe|software|warp/i.test(init.gpu));
+   assert(init.sample===4&&init.depth===24&&!stopped);
+ }
  metadata.init=init;save('init',metadata);console.log('129 spawn',JSON.stringify(metadata));
  assert(init.offline&&init.fresh&&!init.debug&&init.state.ground&&init.renderer&&init.dpr===1);
  assert.deepEqual(init.state.size,metadata.size);assert.deepEqual(init.state.settings.slice(0,5),[2,true,true,9.1,0]);
@@ -94,5 +134,6 @@ try{
    return {state:w.read(),lost:gl.isContextLost(),error:gl.getError()};
  });
  console.log('129 complete',mode,JSON.stringify(end.state.input));assert(!end.lost&&!end.error);assert.deepEqual(errors,[]);
+ if(rx){assert(!stopped&&minimum>=4096);metadata.minimumAvailableMiB=minimum}
  save('end',{...metadata,end,errors,seen:seen.size});
-}finally{await ctx.close()}
+}finally{clearInterval(watcher);await ctx.close()}
