@@ -25,9 +25,10 @@ def pairci(d):
 def input_state(state):
     assert state['settings']==config and state['size']==size and state['safe']
     f=state['f'];assert f['pins'] and not f['fallback'] and f['steps']==f['solverCalls'] and f['colliders']==21798
-def initcheck(folder):
+def initcheck(folder,expected=None):
     entry=j(folder/'end.json');init=entry['init']
-    assert entry['web']==proof['web'] and entry['launcher']==proof['launcher']
+    if expected is None:expected=proof
+    assert entry['web']==expected['web'] and entry['launcher']==expected['launcher']
     assert entry['size']==size and init['sample']==4 and init['depth']==24 and init['dpr']==1
     assert init['offline'] and init['fresh'] and not init['debug']
     if rx:
@@ -78,7 +79,12 @@ def pixcheck(folder,meta):
                 _,i,_,m=key
                 assert (d['count']==0)==(sides[int(i)][name]['hash']==sides[int(m)][name]['hash'])
                 if name=='shadow':assert d['count']==0
-        out.append({'label':row['label'],'sides':sides,'compare':row['results'],'drift':row.get('drift'),'input':row['after']['input']})
+        assert row['graph']['other']==0 and row['graph']['changed']==row['graph']['sky']
+        if row['mainOrder'][0]==1:
+            assert row['mirrorOrder'][-1]==1 and sides[1]['main']['stats']['paired']==1
+            assert all(s[k]['audit']['identicalCopies']==0 for s in sides[1:]for k in ['main','mirror'])
+        out.append({'label':row['label'],'sides':sides,'compare':row['results'],'drift':row.get('drift'),'input':row['after']['input'],
+                    'graph':row['graph'],'mirrorOrder':row['mirrorOrder'],'mainOrder':row['mainOrder']})
     return {'environment':meta,'source':h(folder/'paired.json'),'rows':out}
 def pairs(rows):
     # Every timed sweep angle occurs on the outward and return paths with
@@ -100,7 +106,7 @@ def aggregate(rows,paired):
     for arm in ('A','B'):
         r=[s for s in rows if s['arm']==arm]
         assert len(r)==len(paired)
-        if arm=='B':fields=keys+['packed','batches','cut','cells','dirty']
+        if arm=='B':fields=keys+['packed','batches','cut','cells','dirty']+[k for k in ('writes','paired','reused') if k in r[0]]
         else:fields=keys
         out[arm]={'n':len(r),**{k:triple([a[k]for a in r]) for k in fields}}
         if rx:out[arm]['intervalFps']=rnd(1000*len(r)/sum(a['raf']for a in r))
@@ -111,8 +117,9 @@ def aggregate(rows,paired):
                   'p95Pct':rnd(100*(out['B'][k][1]/out['A'][k][1]-1))}
         if k in ('renderCpu','callbackCpu'):delta[k]['pairBootstrap']=pairci(v)
     return {**out,'paired':delta}
-def clocks(folder,meta,index):
-    timed=j(folder/'timed.json');rows=[]
+def records(timed,index):
+    rows=[]
+    extra=[k for k in ('writes','paired','reused') if any(k in b for t in timed for b in t.get('batches',[]))]
     for i,s in enumerate(timed):
         assert s['index']==i and s['order']==['mirror','main','grade'] and s['path'] in ('A','B')
         state=s['state'];input_state(state);f=state['f'];a=s['us']
@@ -126,13 +133,21 @@ def clocks(folder,meta,index):
             batches=s['batches']
             assert len(batches)==2 and all(b['packed']>b['batches']>0 for b in batches)
         else:batches=[]
+        metrics=['packed','batches','cut','cells','dirty']+extra
+        if batches and 'paired' in extra:assert batches[0]['paired']==0 and batches[1]['paired']==1
         rows.append(dict(session=index,seq=i,phase='sweep' if motion else phase,arm=s['path'],
            direction=phase if motion else '',angle=int(s['x']-round(size[0]*.47))if motion else '',
            draw=f['draw'],tri=f['tri'],mirrorDraw=s['mirror'][0],mainDraw=s['main'][0],mirrorTri=s['mirror'][1],mainTri=s['main'][1],
            renderCpu=(a[6]-a[3])/1000,callbackCpu=a[7]/1000,mirrorCpu=(a[4]-a[3])/1000,
            mainCpu=(a[5]-a[4])/1000,gradeCpu=(a[6]-a[5])/1000,
            renderWall=rnd(f['render']),frameWall=rnd(f['frame']),raf=rnd(s['nextRaf']),sim=rnd(f['sim']),
-           programs=f['programs'],steps=f['steps'],active=f['active'],**{k:sum(b[k] for b in batches) for k in ['packed','batches','cut','cells','dirty']}))
+           programs=f['programs'],steps=f['steps'],active=f['active'],**{k:sum(b[k] for b in batches) for k in metrics}))
+    return rows
+def clocks(folder,meta,index):
+    if (folder/'protocol.json').exists():
+        assert not j(folder/'protocol.json')['isolated']
+    timed=j(folder/'timed.json')
+    rows=records(timed,index)
     phases=list(dict.fromkeys(x['phase']for x in rows));details={}
     for phase in phases:
         rs=[r for r in rows if r['phase']==phase];p=list(pairs(rs))

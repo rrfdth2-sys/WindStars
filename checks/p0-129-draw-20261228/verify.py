@@ -13,14 +13,46 @@ for mode in ('on','off','reverse'):
     assert q['oldWeb']==WEB and q['verify']=='OK 101 '+q['web'] and q['runtime']==RUNTIME
     assert q['assets']==70 and q['webFiles']==101 and q['types'] and q['observed'] and q['reachable']==29
     assert q['storage']==30 and q['reject']==6 and q['flags']==38+int(mode=='on')
-    if mode=='reverse':
-        assert q['source']==ROOT and q['web']==WEB and q['identicalWeb'] and q['launcher']==BOOT and q['unchanged']==101
+    assert q['edits']==proof['edits']
+    if mode in ('off','reverse'):
+        assert q['web']==WEB and q['identicalWeb'] and q['launcher']==BOOT and q['unchanged']==101
+    if mode=='off':assert q['source']==proof['source']
+    if mode=='reverse':assert q['source']==ROOT
     if mode=='on':assert q['web']!=WEB and not q['identicalWeb']
 g=j(here/'guards.json')
 assert g['passes']>=64 and g['negativeCases']>=27 and g['components']>500000 and g['removed']
+if 'src/sky.ts' in proof['edits']:
+    assert g['paired']>=9 and g['blocked']>=6 and g['verified']>90000
+    assert g['paintedPackets']>0 and g['basicPackets']>0
+    p=j(here/'page.json')
+    assert p['passes']>=30 and p['components']>2000000 and p['mainPages']>=3 and p['mirrorPages']>=3
+    assert p['separate'] and p['unchangedWrites']==0 and p['bufferSubData']>0 and p['plainFallbacks']>0
+    if b'stats.reused' in (here/'candidate.patch').read_bytes():
+        cache=j(here/'cache.json')
+        assert cache['identity'] and cache['changes'] and cache['removed'] and cache['passes']>=12
+        assert cache['instances']>=300 and cache['components']==16*cache['instances']
+if (here/'runs.json').exists():
+    runs=j(here/'runs.json');survey=j(here/'survey.json')
+    assert runs['base']==BASE and runs['web']==WEB and runs['inputSha']==survey['raw']
+    assert list(runs['poses'])==[f['label']for f in survey['frames']]
+    for results in runs['poses'].values():
+        for group,c in results.items():
+            assert c[0]+c[2]==c[1] and 0<=c[5]<=c[3] and c[1]<=c[3] and c[4]>0
 print('source, patch, builds, guards OK')
-def check_env(d):
-    assert d['web']==proof['web'] and d['launcher']==proof['launcher'] and d['size']==size and d['settings']==config
+for snap in [here/'profile.json',*sorted(here.glob('diagnostic-*.json'))]:
+    if not snap.exists():continue
+    p=j(snap)
+    if not p.get('rows'):continue
+    import statistics
+    for arm in ['A','B']:
+        rows=[r for r in p['rows'] if r['arm']==arm]
+        for k,(middle,worst) in p[arm].items():
+            values=[r[k] for r in rows]
+            assert abs(statistics.median(values)-middle)<.0011 and max(values)==worst
+    print(snap.name,len(p['rows']),'profile rows OK')
+def check_env(d,base=False):
+    assert d['web']==(WEB if base else proof['web']) and d['launcher']==(BOOT if base else proof['launcher'])
+    assert d['size']==size and d['settings']==config
     assert d['offline'] and d['verifiedGuards'] and not d['error'] and d['depth']==24 and d['sample']==4 and d['dpr']==1
     assert 'SwiftShader' in d['gpu']
     a=d['trusted']
@@ -42,7 +74,9 @@ if (here/'score.json').exists():
         assert a['tri']==2+a['mirrorTri']+a['mainTri']
         assert abs(a['renderCpu']-sum(a[k+'Cpu']for k in ('main','mirror','grade')))<.00001
         assert 0<a['renderCpu']<=a['callbackCpu'] and a['raf']>0
-        if a['arm']=='B':assert 0<a['batches']<a['packed']
+        if a['arm']=='B':
+            assert 0<a['batches']<a['packed']
+            if 'paired'in a:assert a['paired']==1 and a['writes']>=0
         else:assert a['batches']==a['cut']==a['dirty']==a['packed']==0
     assert set(a['session']for a in data)==set(range(1,1+len(stats['sessions'])))
     for i,run in enumerate(stats['sessions'],1):
@@ -58,12 +92,31 @@ if (here/'score.json').exists():
         assert res==ab([a for a in data if a['phase']==name])
         print(name,res['A']['n'],'pairs',res['A']['renderCpu'],'->',res['B']['renderCpu'])
     print(len(data),'timed frames OK')
+if (here/'alias-first.json').exists():
+    snap=here/'alias-first.json'
+    assert h(snap)=='6b9cd7f0f18bf74f18baad2dd7ea69d1bdb267e3a4ea523e3fb6913d885830a6'
+    session,=j(snap);row,=session['rows']
+    assert session['environment']['web'].startswith('8910c928') and row['label']=='spawn'
+    a,b,c,d=row['sides']
+    assert [s['calls']for s in [a,b,c,d]]==[4849,2012,2015,4849]
+    assert [s['tri']for s in [a,b,c,d]]==[6693800,6226489,6693800,6693800]
+    for k in ['main','mirror']:
+        assert b[k]['audit']['identicalCopies']==c[k]['audit']['identicalCopies']==11976
+        assert b[k]['audit']['rejected']==b[k]['stats']['cut']
+    assert all(row['compare'][k]['A0B1']['count']==0 for k in ['main','shadow','grade'])
+    assert row['drift']['mirror']['pixels']==0
+    assert [sum(s[k]['bufferSubData']for k in row['compare'])for s in [a,b]]==[6,372]
+    print('first geometry and upload check OK')
 if (here/'pixels.json').exists():
     for session in j(here/'pixels.json'):
         check_env(session['environment'])
         for row in session['rows']:
             sides=row['sides'];paths=''.join(s['path']for s in sides)
             assert paths[0]==paths[-1]=='A' and 'B'in paths
+            assert row['graph']['other']==0 and row['graph']['sky']==row['graph']['changed']
+            if row['mainOrder'][0]==1:
+                assert row['mirrorOrder'][-1]==1 and sides[1]['main']['stats']['paired']==1
+                assert all(s[k]['audit']['identicalCopies']==0 for s in sides[1:] for k in ['main','mirror'])
             lanes=['mirror','main','shadow','grade']
             for idx,s in enumerate(sides):
                 if idx:
@@ -97,3 +150,29 @@ if (here/'pixels.json').exists():
                     if name=='shadow':assert d['count']==0
             print(row['label'],[s['calls']for s in sides],{k:[d['count']for d in row['compare'][k].values()]for k in lanes})
     print('pixel summaries OK')
+if (here/'block.json').exists():
+    from block import summary
+    doc=j(here/'block.json')
+    assert doc['softwareOnly'] and doc['base']==BASE and doc['patch']==delta
+    def read(name):
+        f=here/('block-'+name+'.csv')
+        assert h(f)==doc['sha'][f.name]
+        return [{k:parse(x)for k,x in row.items()}for row in csv.DictReader(f.open())]
+    selected,whole=read('trace'),read('span')
+    assert len(doc['sessions'])==2*len(doc['poseChecks'])
+    for i,r in enumerate(doc['sessions'],1):
+        check_env(r['env'],r['arm']=='A')
+        rows=[a for a in selected if a['session']==i];span=[a for a in whole if a['session']==i]
+        n=r['n']
+        assert len(rows)==4*n and [a['seq']for a in rows]==list(range(4*n))
+        assert [a['serial']for a in span]==list(range(rows[0]['serial'],1+rows[-1]['serial']))
+        assert all(a['arm']==r['arm']for a in rows+span)
+        assert r['walkMetres']>0 and r['phases']==summary(rows,span)
+        assert all(a['tri']==a['mainTri']+a['mirrorTri']+2 and a['draw']==a['mainDraw']+a['mirrorDraw']+1 for a in rows)
+        if i%2==0:
+            check=doc['poseChecks'][i//2-1];assert max(check['yaw'],check['pitch'])<.002 and check['span']>.5
+            assert prev['arm']!=r['arm'] and prev['n']==n
+            assert angles==[(a['phase'],a['direction'],a['angle'])for a in rows]
+        else:
+            prev=r;angles=[(a['phase'],a['direction'],a['angle'])for a in rows]
+    print(len(doc['sessions']),'fresh launches',len(selected),'timed samples',len(whole),'serials OK')
