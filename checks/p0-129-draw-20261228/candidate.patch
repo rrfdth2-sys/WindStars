@@ -1,0 +1,452 @@
+--- /dev/null
++++ b/src/world/p0-draw129.ts
+@@ -0,0 +1,405 @@
++// R8-63 private WebGL2 experiment, pinned to Three r180.
++// Only compact runs selected by r180 for this camera. Original actors, light
++// lists, per-object frusta, LOD updates and the entire shadow pass stay live.
++import * as T from "three";
++import type {RenderItem as Item} from "three/src/renderers/webgl/WebGLRenderLists.js";
++
++type Mat=T.MeshLambertMaterial | T.MeshStandardMaterial | T.MeshBasicMaterial;
++type Row=T.Mesh<T.BufferGeometry,Mat>;
++type Inst=T.InstancedMesh<T.BufferGeometry,Mat>;
++const identity=/* @__PURE__ */ new T.Matrix4();
++const ATTRS=["position","normal","uv"];
++const worldKey=/* @__PURE__ */ T.Material.prototype.onBeforeCompile.toString();
++const cluster=/^(cc0\/|mine-lanterns\/|m02\.)/;
++const primitive=/^(Box|Cylinder|Torus|Octahedron|Sphere|Dodecahedron|Icosahedron|Cone)Geometry$/;
++const noop=T.Mesh.prototype;
++const marker="p0-129/";
++const opacity=(m:Mat)=>m.visible&&!m.transparent&&m.depthTest&&m.depthWrite&&m.colorWrite&&
++  !m.wireframe&&!m.polygonOffset&&!m.stencilWrite&&!m.clippingPlanes&&
++  m.blending===T.NormalBlending&&m.onBeforeRender===T.Material.prototype.onBeforeRender;
++function plain(o:T.Object3D):o is Row {
++  if(!(o instanceof T.Mesh)||(o.constructor!==T.Mesh&&o.constructor!==T.InstancedMesh)||
++     o.onBeforeRender!==noop.onBeforeRender||o.onAfterRender!==noop.onAfterRender||
++     o.morphTargetInfluences||o.customDepthMaterial||o.customDistanceMaterial||!o.frustumCulled||
++     o.renderOrder||o.layers.mask!==1||o.name.startsWith("p0-59/"))return false;
++  const m=o.material;
++  if(!(m.constructor===T.MeshLambertMaterial||m.constructor===T.MeshStandardMaterial||
++       m.constructor===T.MeshBasicMaterial)||!opacity(m))return false;
++  const g=o.geometry;
++  if(g.drawRange.start||g.drawRange.count!==Infinity||Object.keys(g.morphAttributes).length||
++     !g.attributes.position||!g.attributes.normal)return false;
++  if(o instanceof T.InstancedMesh){
++    if(o.morphTexture||(!cluster.test(o.name)&&!o.parent?.name.startsWith("mine-lanterns/")))return false;
++    const k=m.customProgramCacheKey();
++    return k===worldKey||k===worldKey+"-pigment"||k===worldKey+"-pigmentstone"||k===worldKey+"-pigmentcedar"||
++      k==="windstars-canopy-pigment"||k==="windstars-foliage-pigment";
++  }
++  return primitive.test(g.type)&&g.attributes.position.count<=256&&
++    !m.vertexColors&&!m.map&&!m.alphaMap&&!m.alphaTest&&!m.alphaHash&&!m.envMap&&!m.lightMap&&
++    !m.aoMap&&(!("normalMap" in m)||(!m.bumpMap&&!m.normalMap&&!m.displacementMap&&!m.emissiveMap))&&
++    (!("roughnessMap" in m)||(!m.roughnessMap&&!m.metalnessMap))&&
++    (!("specularMap" in m)||!m.specularMap)&&m.opacity===1&&Object.keys(g.attributes).length===3&&
++    ATTRS.every(k=>g.attributes[k] instanceof T.BufferAttribute)&&
++    (m.onBeforeCompile===T.Material.prototype.onBeforeCompile||m.customProgramCacheKey()===worldKey+"-pigment");
++}
++
++// Geometry equivalence is by original bytes, not shape parameters or color.
++function equal(a:T.BufferAttribute|null,b:T.BufferAttribute|null){
++  if(a===b)return true;
++  if(!a||!b||a.itemSize!==b.itemSize||a.normalized!==b.normalized||a.gpuType!==b.gpuType||
++     a.array.constructor!==b.array.constructor||a.array.byteLength!==b.array.byteLength)return false;
++  const x=new Uint8Array(a.array.buffer,a.array.byteOffset,a.array.byteLength);
++  const y=new Uint8Array(b.array.buffer,b.array.byteOffset,b.array.byteLength);
++  for(let i=0;i<x.length;i++)if(x[i]!==y[i])return false;
++  return true;
++}
++// All of these checks run synchronously between projection and submission.
++// The shared material and geometry are checked at most once in a given view.
++function perEye(check:()=>boolean){
++  let seen=-1,ok=false;
++  return (eye:number)=>{
++    if(eye!==seen){seen=eye;ok=check()}
++    return ok;
++  };
++}
++function materialGuard(m:Mat,inst:boolean){
++  const hook=m.onBeforeCompile,cache=m.customProgramCacheKey,key=m.customProgramCacheKey(),v=m.version;
++  // InstancedMesh reuses the live material. A cloned variant may only vary
++  // the color and physical properties explicitly synchronized in ordinary().
++  const live=new Set(["color","emissive","emissiveIntensity","roughness","metalness"]);
++  const snap=inst?[]:Object.entries(m).filter(([k])=>!live.has(k));
++  return perEye(()=>{
++    if(m.onBeforeCompile!==hook||m.customProgramCacheKey!==cache||m.version!==v||
++       m.customProgramCacheKey()!==key||!opacity(m))return false;
++    for(const [k,x]of snap)if((m as any)[k]!==x)return false;
++    return true;
++  });
++}
++function guard(g:T.BufferGeometry){
++  const p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,j=g.index;
++  const stamp=(a:T.BufferAttribute|T.InterleavedBufferAttribute|undefined|null)=>{
++    if(!a)return ()=>true;
++    const d=a instanceof T.InterleavedBufferAttribute?a.data:a,v=d.version,b=d.array;
++    const size=a.itemSize,norm=a.normalized;
++    return ()=>d.version===v&&d.array===b&&a.itemSize===size&&a.normalized===norm;
++  };
++  const p0=stamp(p),n0=stamp(n),u0=stamp(u),i0=stamp(j);
++  return perEye(()=>g.index===j&&g.attributes.position===p&&g.attributes.normal===n&&g.attributes.uv===u&&
++    !g.drawRange.start&&g.drawRange.count===Infinity&&!Object.keys(g.morphAttributes).length&&p0()&&n0()&&u0()&&i0());
++}
++function paint(m:Mat){
++  const copy=m.clone() as Mat;
++  const key=m.customProgramCacheKey();
++  copy.customProgramCacheKey=()=>key+"|ws129";
++  copy.onBeforeCompile=(shader,renderer)=>{
++    m.onBeforeCompile(shader,renderer);
++    shader.vertexShader=[
++      "attribute mat4 wsWorld129;", "attribute mat4 wsView129;", "attribute mat3 wsNormal129;",
++      "#define modelMatrix wsWorld129", "#define modelViewMatrix wsView129",
++      "#define normalMatrix wsNormal129", shader.vertexShader
++    ].join("\n");
++  };
++  return copy;
++}
++type Cell={box:T.Box3;serial:number;hit:boolean};
++type Cut={bound:T.Sphere;cell:Cell};
++type Gate=(eye:number)=>boolean;
++type Shape={g:T.BufferGeometry;valid:Gate};
++type Key={shape:Shape;m:Mat;inst:boolean;color:boolean;receive:boolean;entries:number;variant?:Mat;valid:Gate};
++type Entry={mesh:Row;key:Key;valid:Gate;cuts?:Cut[];cutVersion?:number;cutBuffer?:T.InstancedBufferAttribute;
++            cutArray?:T.InstancedBufferAttribute["array"]};
++
++// Build a world-space 8 m grid over the original CC0 transforms. Cell boxes
++// enclose the *whole* padded volume, even for crowns crossing cell borders.
++// Keep the original source order when walking cells, including tinted leaves.
++function partition(o:Inst,grid:Map<string,Cell>){
++  if(!o.name.startsWith("cc0/")||!o.count||o.count>128||("displacementMap" in o.material&&o.material.displacementMap))return;
++  const k=o.material.customProgramCacheKey();
++  const wind=k==="windstars-canopy-pigment"||k==="windstars-foliage-pigment";
++  if(!wind&&![worldKey+"-pigment",worldKey+"-pigmentstone",worldKey+"-pigmentcedar"].includes(k))return;
++  const g=o.geometry;
++  if(!g.boundingSphere)g.computeBoundingSphere();
++  const b=g.boundingSphere!,matrix=new T.Matrix4(),cuts:Cut[]=[];
++  const pad=wind?.018*Math.max(0,b.center.y+b.radius)*Math.hypot(1,.31):0;
++  for(let i=0;i<o.count;i++){
++    o.getMatrixAt(i,matrix);
++    if(!matrix.elements.every(Number.isFinite)||matrix.elements[3]||matrix.elements[7]||matrix.elements[11]||matrix.elements[15]!==1)return;
++    const bound=b.clone();
++    // Each row sum of |Aᵀ A| bounds contributions to the squared scale.
++    // The maximum is conservative even under shear. Add a rounding margin.
++    const e=matrix.elements;
++    bound.center.applyMatrix4(matrix);
++    const dot=(i:number,j:number)=>Math.abs(e[i]*e[j]+e[i+1]*e[j+1]+e[i+2]*e[j+2]);
++    const xy=dot(0,4),yz=dot(4,8),xz=dot(0,8);
++    const scale=Math.sqrt(Math.max(dot(0,0)+xy+xz,dot(4,4)+xy+yz,dot(8,8)+xz+yz));
++    bound.radius=(bound.radius+pad)*scale+.25;
++    if(!Number.isFinite(bound.radius))return;
++    const c=bound.center,id=[Math.floor(c.x/8),Math.floor(c.y/8),Math.floor(c.z/8)].join();
++    let cell=grid.get(id);
++    if(!cell){cell={box:new T.Box3(),serial:-1,hit:true};grid.set(id,cell)}
++    cell.box.expandByPoint(c.clone().addScalar(bound.radius));
++    cell.box.expandByPoint(c.clone().addScalar(-bound.radius));
++    cuts.push({bound,cell});
++  }
++  return cuts;
++}
++function registry(scene:T.Scene){
++  const shapes=new Map<T.BufferGeometry,Shape>(),hashes=new Map<string,Shape[]>(),cells=new Map<string,Cell>();
++  const bins=new Map<string,Key>(),entries=new Map<T.Object3D,Entry>();
++  const stamps=new Map<T.BufferGeometry,Gate>();
++  scene.traverse(obj=>{
++    if(!plain(obj))return;
++    const m=obj.material,g=obj.geometry,isInst=obj instanceof T.InstancedMesh;
++    const test=stamps.get(g)??guard(g);stamps.set(g,test);
++    let shape=shapes.get(g);
++    if(!shape){
++      const tag=isInst?"i"+g.id:g.type+JSON.stringify((g as T.BoxGeometry).parameters);
++      const matches=hashes.get(tag)??[];
++      shape=matches.find(q=>q.g===g||(!isInst&&equal(q.g.index,g.index)&&
++        ATTRS.every(k=>equal(q.g.attributes[k] as T.BufferAttribute,g.attributes[k] as T.BufferAttribute))));
++      if(!shape){shape={g,valid:test};matches.push(shape);hashes.set(tag,matches)}
++      shapes.set(g,shape);
++    }
++    const color=isInst&&!!obj.instanceColor,recv=obj.receiveShadow;
++    const name=[shape.g.id,m.uuid,+isInst,+color,+recv].join();
++    const key:Key=bins.get(name)??{shape,m,inst:isInst,color,receive:recv,entries:0,valid:materialGuard(m,isInst)};
++    key.entries++;bins.set(name,key);
++    const valid=(eye:number)=>obj.geometry===g&&obj.material===m&&!obj.morphTargetInfluences&&
++      obj.onBeforeRender===noop.onBeforeRender&&obj.onAfterRender===noop.onAfterRender&&
++      obj.layers.mask===1&&obj.receiveShadow===recv&&!obj.renderOrder&&obj.frustumCulled&&test(eye);
++    const e:Entry={mesh:obj,key,valid};
++    if(isInst){
++      e.cuts=partition(obj,cells);e.cutVersion=obj.instanceMatrix.version;e.cutBuffer=obj.instanceMatrix;e.cutArray=obj.instanceMatrix.array;
++    }
++    entries.set(obj,e);
++  });
++  for(const [o,e] of entries)if(e.key.entries<2)entries.delete(o);
++  return {entries,bins,cells:cells.size};
++}
++
++function packet(key:Key,capacity:number){
++  const src=key.shape.g;
++  let proxy:Row,stream:T.InstancedInterleavedBuffer|undefined;
++  if(key.inst){
++    const mesh=new T.InstancedMesh(src,key.m,capacity);
++    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
++    mesh.instanceMatrix.onUpload(()=>mesh.instanceMatrix.clearUpdateRanges());
++    if(key.color){
++      const color=new T.InstancedBufferAttribute(new Float32Array(3*capacity),3).setUsage(T.DynamicDrawUsage);
++      color.onUpload(()=>color.clearUpdateRanges());mesh.instanceColor=color;
++    }
++    mesh.boundingSphere=new T.Sphere(new T.Vector3(),1);proxy=mesh;
++  }else{
++    const g=new T.InstancedBufferGeometry();
++    g.setIndex(src.index);
++    for(const k of ATTRS)g.setAttribute(k,src.attributes[k]);
++    // r180 expects 16 + 16 + 9 matrix elements, stride 164 bytes.
++    const buf=new T.InstancedInterleavedBuffer(new Float32Array(capacity*41),41);
++    buf.setUsage(T.DynamicDrawUsage);buf.onUpload(()=>buf.clearUpdateRanges());
++    g.setAttribute("wsWorld129",new T.InterleavedBufferAttribute(buf,16,0));
++    g.setAttribute("wsView129",new T.InterleavedBufferAttribute(buf,16,16));
++    g.setAttribute("wsNormal129",new T.InterleavedBufferAttribute(buf,9,32));
++    g.boundingSphere=new T.Sphere(new T.Vector3(),1);stream=buf;
++    key.variant??=paint(key.m);
++    proxy=new T.Mesh(g,key.variant);
++  }
++  proxy.frustumCulled=false;proxy.receiveShadow=key.receive;proxy.castShadow=false;
++  proxy.name=marker+key.m.type;proxy.matrixAutoUpdate=false;
++  function dispose(){
++    if(proxy instanceof T.InstancedMesh)proxy.dispose();
++    else{
++      // The source geometry still owns the shared index and attributes.
++      const g=proxy.geometry;
++      g.setIndex(null);for(const k of ATTRS)g.deleteAttribute(k);g.dispose();
++    }
++  }
++  return {capacity,proxy,stream,dispose};
++}
++type Packet=ReturnType<typeof packet>;
++type Store={serial:number;used:number;packets:Packet[]};
++type Pass={stores:Map<Key,Store>;stats:{source:number;batches:number;packed:number;cut:number;cells:number;dirty:number}};
++function pass():Pass{
++  return {stores:new Map(),stats:{source:0,batches:0,packed:0,cut:0,cells:0,dirty:0}};
++}
++function getPacket(lane:Pass,key:Key,n:number,serial:number){
++  let store=lane.stores.get(key);
++  if(!store){store={serial,used:0,packets:[]};lane.stores.set(key,store)}
++  if(store.serial!==serial){store.serial=serial;store.used=0}
++  const i=store.used++;
++  let pkt=store.packets[i];
++  if(!pkt||pkt.capacity<n){
++    const cap=Math.max(8,T.MathUtils.ceilPowerOfTwo(n));
++    pkt?.dispose();pkt=packet(key,cap);store.packets[i]=pkt;
++  }
++  return pkt;
++}
++function ordinary(p:Packet,rows:Item[],first:number,stop:number,c:T.Camera,stats:Pass["stats"]){
++  const buf=p.stream!,a=buf.array;
++  const mat=p.proxy.material,src=rows[first].material as Mat;
++  mat.color=src.color;
++  if(mat instanceof T.MeshStandardMaterial&&src instanceof T.MeshStandardMaterial){
++    mat.roughness=src.roughness;mat.metalness=src.metalness;
++  }
++  if("emissive" in mat&&"emissive" in src){mat.emissive=src.emissive;mat.emissiveIntensity=src.emissiveIntensity}
++  let lo=-1,hi=0;
++  for(let i=first;i<stop;i++){
++    const obj=rows[i].object,off=(i-first)*41;
++    // Reproduce WebGLRenderer.renderObject()'s CPU arithmetic and rounding.
++    obj.modelViewMatrix.multiplyMatrices(c.matrixWorldInverse,obj.matrixWorld);
++    obj.normalMatrix.getNormalMatrix(obj.modelViewMatrix);
++    const w=obj.matrixWorld.elements,v=obj.modelViewMatrix.elements,n=obj.normalMatrix.elements;
++    for(let j=0;j<41;j++){
++      const x=Math.fround(j<16?w[j]:j<32?v[j-16]:n[j-32]);
++      if(!Object.is(a[off+j],x)){a[off+j]=x;if(lo<0)lo=off;hi=off+41}
++    }
++  }
++  (p.proxy.geometry as T.InstancedBufferGeometry).instanceCount=stop-first;
++  if(lo>=0){buf.clearUpdateRanges();buf.addUpdateRange(lo,hi-lo);buf.needsUpdate=true;stats.dirty+=4*(hi-lo)}
++}
++function native(p:Packet,selected:Entry[],f:T.Frustum,serial:number,stats:Pass["stats"],fine:boolean){
++  const target=p.proxy as Inst,ta=target.instanceMatrix.array,tc=target.instanceColor?.array;
++  let n=0,lo=-1,hi=0;
++  for(const e of selected){
++    const o=e.mesh as Inst,a=o.instanceMatrix.array,b=o.instanceColor?.array;
++    const cuts=fine&&e.cutArray===a&&e.cutBuffer===o.instanceMatrix&&e.cutVersion===o.instanceMatrix.version&&e.cuts?.length===o.count?e.cuts:undefined;
++    for(let j=0;j<o.count;j++){
++      if(cuts){
++        const {cell,bound}=cuts[j];
++        if(cell.serial!==serial){cell.serial=serial;cell.hit=f.intersectsBox(cell.box);stats.cells++}
++        if(!cell.hit||!f.intersectsSphere(bound)){stats.cut++;continue}
++      }
++      let changed=false;
++      for(let k=0;k<16;k++){
++        const x=a[j*16+k];
++        if(!Object.is(ta[n*16+k],x)){ta[n*16+k]=x;changed=true}
++      }
++      if(tc&&b)for(let k=0;k<3;k++){
++        const x=b[j*3+k];
++        if(!Object.is(tc[n*3+k],x)){tc[n*3+k]=x;changed=true}
++      }
++      if(changed){if(lo<0)lo=n;hi=n+1}
++      n++;
++    }
++  }
++  target.count=n;
++  if(lo>=0)for(const b of [target.instanceMatrix,target.instanceColor]){
++    if(!b)continue;
++    b.clearUpdateRanges();b.addUpdateRange(b.itemSize*lo,b.itemSize*(hi-lo));b.needsUpdate=true;
++    stats.dirty+=b.itemSize*(hi-lo)*4;
++  }
++  return n;
++}
++
++function compatible(item:Item,e:Entry,eye:number){
++  const o=e.mesh,m=o.material;
++  if(item.group!==null||item.geometry!==o.geometry||item.material!==m||!e.valid(eye))return false;
++  if(e.key.inst){
++    const s=o as Inst;
++    const im=s.instanceMatrix,ic=s.instanceColor;
++    return s.matrixWorld.equals(identity)&&!s.morphTexture&&Number.isInteger(s.count)&&s.count>0&&
++      im.itemSize===16&&im.array instanceof Float32Array&&im.count>=s.count&&!im.normalized&&
++      (e.key.color?!!ic&&ic.itemSize===3&&ic.count>=s.count&&ic.array instanceof Float32Array&&!ic.normalized:!ic);
++  }
++  return o.matrixWorld.determinant()>0&&Number.isFinite(o.matrixWorld.elements[12]);
++}
++
++export function installDraw129(r:T.WebGLRenderer,scene:T.Scene,main:T.PerspectiveCamera){
++  if(T.REVISION!=="180"||!r.capabilities.isWebGL2||r.capabilities.maxAttributes<14||!r.renderLists||
++     !r.sortObjects||r.xr.enabled||scene.overrideMaterial||r.capabilities.logarithmicDepthBuffer)return;
++  const {entries,bins,cells}=registry(scene),old=r.render;
++  if(!entries.size)return;
++  const screen=pass(),mirror=pass(),f=new T.Frustum(),proj=new T.Matrix4();
++  const selected:Entry[]=[],runs:number[]=[],saved:Item[]=[];
++  const tail=new T.LOD();
++  tail.name=marker+"projection";tail.matrixAutoUpdate=false;tail.matrixWorldAutoUpdate=false;
++  let serial=0,busy=false;
++  // A private comparison switch on this renderer only. No scene input or clock.
++  const control={active:true,fine:true,entries:entries.size,cells,main:screen.stats,mirror:mirror.stats};
++  Object.defineProperty(r,"__p0Draw129",{value:control,configurable:true});
++  function plan(lane:Pass,rows:Item[],c:T.PerspectiveCamera){
++    serial++;runs.length=0;
++    const s=lane.stats;
++    s.source=rows.length;s.batches=s.cut=s.packed=s.dirty=s.cells=0;
++    f.setFromProjectionMatrix(proj.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
++    for(let i=0;i+1<rows.length;){
++      const row=rows[i],e=entries.get(row.object);
++      if(!e||entries.get(rows[i+1].object)?.key!==e.key||!e.key.shape.valid(serial)||!e.key.valid(serial)||!compatible(row,e,serial)){i++;continue}
++      const key=e.key;
++      let stop=i,cap=0;selected.length=0;
++      while(stop<rows.length){
++        const other=rows[stop],next=entries.get(other.object);
++        if(next?.key!==key||other.groupOrder!==row.groupOrder||other.renderOrder!==row.renderOrder||
++           (stop!==i&&!compatible(other,next,serial)))break;
++        const n=key.inst?(next.mesh as Inst).count:1;
++        if(cap+n>8192)break;
++        selected.push(next);cap+=n;stop++;
++      }
++      if(stop-i<2){i++;continue}
++      const pkt=getPacket(lane,key,cap,serial);
++      let count=cap;
++      if(key.inst)count=native(pkt,selected,f,serial,s,control.fine);
++      else ordinary(pkt,rows,i,stop,c,s);
++      const slot=count?tail.children.length:-1;
++      if(count)tail.add(pkt.proxy);
++      runs.push(i,stop,slot);s.packed+=stop-i;s.batches+=+(count>0);
++      i=stop;
++    }
++  }
++  function wrapped(this:T.WebGLRenderer,sc:T.Object3D,c:T.Camera){
++    const target=r.getRenderTarget(),isMain=c===main&&target===null;
++    if(!control.active||busy||sc!==scene||!r.sortObjects||r.xr.enabled||scene.overrideMaterial||
++       !(c instanceof T.PerspectiveCamera)||"isArrayCamera" in c||c.parent||c.reversedDepth||
++       !c.layers.isEnabled(0)||r.shadowMap.type===T.VSMShadowMap||r.clippingPlanes.length||r.localClippingEnabled||
++       (!isMain&&(!target||c===main||r.shadowMap.autoUpdate||c.layers.mask!==1)))
++      return old.call(this,sc,c);
++    const list=r.renderLists.get(scene,0),sort=list.sort,rows=list.opaque;
++    const lane=isMain?screen:mirror;
++    let count=-1,used=false;
++    busy=true;
++    // r180 projects children in order. This final view-dependent node sees
++    // the exact camera queue. Its children get normal attribute uploads
++    // before sort/finish. No light, shadow or draw callback is impersonated.
++    tail.update=eye=>{
++      if(eye!==c||count>=0||list.transmissive.length||scene.children.at(-1)!==tail)return;
++      count=rows.length;
++      (sort as ()=>void).call(list);
++      for(let i=0;i<count;i++)saved[i]=rows[i];
++      plan(lane,rows,c);
++    };
++    const detach=()=>{tail.removeFromParent();tail.clear()};
++    list.sort=function(a,b){
++      if(count<0)return sort.call(list,a,b);
++      let ok=!a&&!b&&rows.length===count+tail.children.length;
++      for(let i=0;i<tail.children.length&&ok;i++)ok=rows[count+i].object===tail.children[i];
++      detach();
++      if(!ok){rows.length=count;return sort.call(list,a,b)}
++      let ri=0,wi=0;
++      for(let k=0;k<runs.length;k+=3){
++        const start=runs[k],end=runs[k+1],slot=runs[k+2];
++        while(ri<start)rows[wi++]=rows[ri++];
++        if(slot>=0)rows[wi++]=rows[count+slot];
++        ri=end;
++      }
++      while(ri<count)rows[wi++]=rows[ri++];
++      rows.length=wi;used=true;
++    };
++    try{
++      scene.add(tail);
++      return old.call(this,sc,c);
++    }finally{
++      list.sort=sort;detach();
++      if(count>=0&&saved.length>=count&&(used||rows.length!==count)){
++        for(let i=0;i<count;i++)rows[i]=saved[i];
++        rows.length=count;
++      }
++      selected.length=saved.length=runs.length=0;busy=false;
++    }
++  }
++  r.render=wrapped;
++  return ()=>{
++    if(r.render===wrapped)r.render=old;
++    Reflect.deleteProperty(r,"__p0Draw129");
++    for(const lane of [screen,mirror])for(const s of lane.stores.values())for(const p of s.packets)p.dispose();
++    for(const b of bins.values())b.variant?.dispose();
++  };
++}
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -3,6 +3,7 @@
+ // each 4 m square using only its vertices. Edges shared by tiles are 1 m.
+ // An unknown tile or any opening invalidates the whole 52 m square.
+ import * as T from "three";
++import {installDraw129} from "./p0-draw129";
+ import {returnBatches59} from "./p0-return59";
+ 
+ const identity = new T.Matrix4();
+@@ -233,7 +234,10 @@
+     }
+   }
+   renderer.render=wrapped;
++  const remove129=import.meta.env.VITE_WS_PRIVATE_P0_DRAW129==="1"
++    ? installDraw129(renderer,scene,main):undefined;
+   return ()=>{
++    remove129?.();
+     if(renderer.render===wrapped)renderer.render=original;
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -13,8 +13,9 @@
+   assert.equal(env.WS_M02_SHAFT_PIN,pins.shaft)
+   assert(!env.WS_ANDROID_RAIL_PREVIEW && !env.WS_M03_RIVER_LOOKOUT_RECEIPT)
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+-  for(const [key,v] of Object.entries(proof.flags))assert.equal(env[key],v,key)
+-  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(proof.flags,k),k)
++  const active=env.VITE_WS_PRIVATE_P0_DRAW129==="1"?{...proof.flags,VITE_WS_PRIVATE_P0_DRAW129:"1"}:proof.flags
++  for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
++  for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+   const plan=json("checks/m04-a/receipts/pair/habitat.plan.json")
+   const receipt=json("checks/m04-a/receipts/pair/native.json")
+@@ -86,6 +87,8 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/world/p0-draw129.ts": "5f97bfeed14c2324b9017d6b03a50fef2cde6759f206e558c3d63ea07de0750f",
++    "src/world/p0-terrain59.ts": "f2b54ce13fcaf8c8d42b50f89433cefe6a1aa32dd9f82d18b91756f5a99392e1",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",

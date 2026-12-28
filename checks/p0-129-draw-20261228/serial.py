@@ -12,7 +12,8 @@ def free(d):return shutil.disk_usage(d).free//1048576
 def others():return len(list(Path('/tmp').glob('playwright-artifacts-*')))
 def emit(*a):print(time.strftime('%H:%M:%S',time.gmtime()),*a,flush=True)
 lock=open('/tmp/windstars-render-serial.lock','a')
-fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+emit('waiting for browser slot')
+fcntl.flock(lock.fileno(),fcntl.LOCK_EX)
 for i in range(4):
     if others() or mem()<5000 or free(out.parent)<512 or free('/tmp')<800:
         raise SystemExit('Waiting for the other session or for memory')
