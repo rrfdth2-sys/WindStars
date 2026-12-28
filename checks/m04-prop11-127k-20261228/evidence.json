@@ -1,0 +1,848 @@
+{
+ "stage": "2339bb937e6b1e8871d07f8bf7cfb8c8e7ede690dee116ac865225a2ec3d3548",
+ "original": {
+  "report": "10009f31a13677da54d572b1be04cdf9d3795a3043dc0d949eff3e0074c4469a",
+  "control": "913485dd7e6bd0c0dfb23897201dc106e8cbf591ee15f9ad2d2c20a85abe0fe9",
+  "keys": 10,
+  "sticks": 155,
+  "sameRecords": 1089,
+  "first1089": "dca2c6fea264f694a347902a16a5286f9a673b8187d74784918a488834eb0da1",
+  "xyz": "3b8e79f761735161022d03989c98ead2391d38d77efc86cb26b3135de694bbd5",
+  "referenceRock": [
+   {
+    "n": 960,
+    "index": 11,
+    "speed": 0.5213325461126465,
+    "xyz": [
+     41.85977554321289,
+     3.3333029747009277,
+     69.74404907226562
+    ],
+    "estimateRadius": 14.992686514106483,
+    "grid": [
+     6,
+     6,
+     6
+    ],
+    "cells": 216
+   },
+   {
+    "n": 1020,
+    "index": 11,
+    "speed": 6.448649112468254,
+    "xyz": [
+     41.72662353515625,
+     1.014448642730713,
+     69.2308578491211
+    ],
+    "estimateRadius": 32.87342482261256,
+    "grid": [
+     12,
+     12,
+     12
+    ],
+    "cells": 1728
+   },
+   {
+    "n": 1080,
+    "index": 11,
+    "speed": 13.906073427815146,
+    "xyz": [
+     41.56556701660156,
+     -9.250782012939453,
+     68.11498260498047
+    ],
+    "estimateRadius": 55.36998817390902,
+    "grid": [
+     20,
+     19,
+     19
+    ],
+    "cells": 7220
+   },
+   {
+    "n": 1089,
+    "index": 11,
+    "speed": 14.896918783712701,
+    "xyz": [
+     41.54649353027344,
+     -11.411348342895508,
+     67.96776580810547
+    ],
+    "estimateRadius": 58.35903833086665,
+    "grid": [
+     20,
+     20,
+     21
+    ],
+    "cells": 8400
+   }
+  ],
+  "halt": {
+   "n": 1090,
+   "worldSteps": 1090,
+   "delta": 1090,
+   "s": {
+    "indexed": 8206,
+    "mesh": 6668,
+    "shallow": 1538,
+    "tiles": 2577,
+    "activated": 2085,
+    "invalidated": 0,
+    "steps": 1090,
+    "bypass": 1,
+    "masked": 0,
+    "peak": 6143,
+    "restored": 1089,
+    "scans": 684057,
+    "visits": 37543,
+    "remaining": 6121,
+    "unvisited": 2097
+   },
+   "g": {
+    "owned": 7784,
+    "bodies": 627,
+    "dynamics": 18,
+    "kinematic": 608,
+    "groups": 38,
+    "vehicles": 5,
+    "lifts": 2,
+    "plans": 441,
+    "checks": 1091,
+    "covered": 650,
+    "selected": 7784,
+    "fallbacks": 1,
+    "reason": "out-of-domain-or-motion",
+    "halos": [
+     true,
+     true
+    ],
+    "epoch": 1
+   },
+   "p": [
+    36.95499801635742,
+    3.2121802711486818,
+    81.5880126953125
+   ]
+  }
+ },
+ "art": {
+  "teaSame": {
+   "quayArt": "3bbd217471ecd7e55c58d1b1ddf088c1ef7bc1098eff4371df031f69f1a9a63b",
+   "tour": "e9c239e2da003ff146c5129ea3ab3826bc146c57b67834d4724bdeb30fb3ad39",
+   "probe": "07dcbc5696a64bb9680ec61a73a0d871ece6d1204b82c4329305e7876fdeed3d",
+   "flags": "ce58fb639873a53c7ebdc5670906234263a0ed8d9cb401a3faecfc830c25f7a8",
+   "bootstrap": "e6cc3c2538e197f9b272b85d73fc12817b809079a91ce5c159409dda939d6f13",
+   "main": "6b941e45a721c574d3a5b6da4590ccd998fc4e8ec1e624fe7d4fddc0dbd9d0ee"
+  },
+  "nonJSExcludingIndex": 70,
+  "exactStaticHash": "4b47115d9d21c13d18ef909d969546499f1f512fec5aa3685dd8fa51c2dcb432",
+  "sameByPath": 86,
+  "models": [
+   {
+    "kind": 0,
+    "model": [
+     {
+      "name": "Prop_Crate",
+      "shape": "47d34b55e7f5fc03cb16865761e82b7e9aaccee4f5075d456debe09ee60ed7cc",
+      "material": "MI_WoodTrim",
+      "scale": [
+       0.86,
+       0.86,
+       0.86
+      ],
+      "offset": [
+       0,
+       -0.46,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     }
+    ],
+    "mass": 5,
+    "ccd": true,
+    "shape": 1,
+    "friction": 0.7200000286102295,
+    "restitution": 0.11999999731779099
+   },
+   {
+    "kind": 1,
+    "model": [
+     {
+      "name": "",
+      "shape": "59d0515fd10497e3f9e05dae23ccd15eec09c96f0c5b0e1e35ed5fd72cd6b841",
+      "material": "",
+      "scale": [
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     },
+     {
+      "name": "",
+      "shape": "3f83d2f5a0e89a3e9056cf10b2a1f37f78e6d94db653b028cf0c05439d3f5e59",
+      "material": "",
+      "scale": [
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       -0.46,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     },
+     {
+      "name": "",
+      "shape": "3f83d2f5a0e89a3e9056cf10b2a1f37f78e6d94db653b028cf0c05439d3f5e59",
+      "material": "",
+      "scale": [
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     },
+     {
+      "name": "",
+      "shape": "3f83d2f5a0e89a3e9056cf10b2a1f37f78e6d94db653b028cf0c05439d3f5e59",
+      "material": "",
+      "scale": [
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0.46,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     }
+    ],
+    "mass": 8,
+    "ccd": true,
+    "shape": 10,
+    "friction": 0.5299999713897705,
+    "restitution": 0.23999999463558197
+   },
+   {
+    "kind": 2,
+    "model": [
+     {
+      "name": "Rock_Medium_1",
+      "shape": "c7d83ffab9d5d2bf76f5317cd902748cead3d05b19f0fbaa88ec8e3f4d3a8e87",
+      "material": "Rocks",
+      "scale": [
+       0.26,
+       0.38,
+       0.26
+      ],
+      "offset": [
+       0,
+       -0.34,
+       0
+      ],
+      "shadow": [
+       true,
+       true
+      ]
+     }
+    ],
+    "mass": 21,
+    "ccd": true,
+    "shape": 0,
+    "friction": 0.8999999761581421,
+    "restitution": 0.3799999952316284
+   }
+  ],
+  "unchangedByKind": true,
+  "spawn": [
+   [
+    {
+     "kind": 0,
+     "xyz": [
+      39,
+      4.13,
+      70
+     ],
+     "conflicts": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "landing": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "surface": [
+      4.13,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": 1,
+     "xyz": [
+      40.36000061035156,
+      4.13,
+      70
+     ],
+     "conflicts": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "landing": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "surface": [
+      4.13,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": 2,
+     "xyz": [
+      41.720001220703125,
+      4.13,
+      70
+     ],
+     "conflicts": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "landing": [
+      {
+       "type": 1,
+       "centre": [
+        43,
+        8.678600311279297,
+        68
+       ],
+       "dynamic": false,
+       "half": [
+        4.829999923706055,
+        5.692500114440918,
+        4.829999923706055
+       ],
+       "yaw": -0.35999999442633307
+      }
+     ],
+     "surface": [
+      4.13,
+      0,
+      1
+     ]
+    }
+   ],
+   [
+    {
+     "kind": 0,
+     "xyz": [
+      42.599998474121094,
+      3.6760001182556152,
+      75
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.200000047683716,
+      1,
+      7
+     ]
+    },
+    {
+     "kind": 1,
+     "xyz": [
+      43.959999084472656,
+      3.805999994277954,
+      75
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.200000047683716,
+      1,
+      7
+     ]
+    },
+    {
+     "kind": 2,
+     "xyz": [
+      45.31999969482422,
+      3.635999917984009,
+      75
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.200000047683716,
+      1,
+      7
+     ]
+    }
+   ],
+   [
+    {
+     "kind": 0,
+     "xyz": [
+      42.599998474121094,
+      3.6760001182556152,
+      77
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.200000047683716,
+      1,
+      7
+     ]
+    },
+    {
+     "kind": 1,
+     "xyz": [
+      43.959999084472656,
+      3.8076000213623047,
+      77
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.201919913291931,
+      0.9999979734420776,
+      7
+     ]
+    },
+    {
+     "kind": 2,
+     "xyz": [
+      45.31999969482422,
+      3.640000104904175,
+      77
+     ],
+     "conflicts": [],
+     "landing": [],
+     "surface": [
+      3.2039999961853027,
+      0.9999680519104004,
+      7
+     ]
+    }
+   ]
+  ]
+ },
+ "walk": {
+  "ledger": [
+   {
+    "step": 1036,
+    "id": "windstars.base.star.004",
+    "at": [
+     35.20536422729492,
+     3.2120176696777345,
+     81.73625946044922
+    ],
+    "centre": [
+     34.058825480493,
+     4.36,
+     80.37751932848195
+    ]
+   }
+  ],
+  "snap": {
+   "index": 0,
+   "visited": [],
+   "stamped": true
+  },
+  "quay": true,
+  "launchStars": [
+   5,
+   20
+  ],
+  "finishedStars": [
+   5,
+   20,
+   3
+  ],
+  "solver": {
+   "indexed": 8206,
+   "mesh": 6668,
+   "shallow": 1538,
+   "tiles": 2577,
+   "activated": 2067,
+   "invalidated": 0,
+   "steps": 1852,
+   "bypass": 0,
+   "masked": 6139,
+   "peak": 6143,
+   "restored": 1852,
+   "scans": 1161831,
+   "visits": 40339,
+   "remaining": 6139,
+   "unvisited": 2210
+  },
+  "sealed": {
+   "total": 7784,
+   "cells": 527,
+   "active": 106,
+   "pinned": 2,
+   "live": 14,
+   "steps": 1852,
+   "queries": 319289,
+   "controllers": 1852,
+   "changes": 0,
+   "updates": 0,
+   "fallback": "",
+   "last": "armed",
+   "scans": 432143,
+   "nearby": 8,
+   "predicted": 0,
+   "fullIndexes": 531,
+   "dockMode": true,
+   "reusedWakeIndexes": 0,
+   "retirement": true,
+   "retiredCells": 0,
+   "retiredHandles": 0,
+   "retireBatches": 0,
+   "wokenHandles": 0,
+   "buffers": [
+    true,
+    true
+   ]
+  },
+  "fleet": [
+   5,
+   2
+  ],
+  "total": 145.52761899761205,
+  "messages": [
+   [
+    24,
+    "掌柜说，青罐之间藏着灯巷的线索"
+   ],
+   [
+    685,
+    "再看看 · 只数两只青罐中间的白罐"
+   ],
+   [
+    758,
+    "答对了！穿棚向西，从南首隔一盏，去第三盏红灯"
+   ],
+   [
+    869,
+    "✧ 流灯茶棚 · 1 / 7　龙翼已充能"
+   ],
+   [
+    1036,
+    "星光  +1"
+   ],
+   [
+    1050,
+    "已找到灯下的星 · 循红灯回草原"
+   ],
+   [
+    1800,
+    "小记 · 紫藤星茶　已回到风语草原"
+   ]
+  ],
+  "strictEvents": [
+   [
+    1,
+    3,
+    "air",
+    3,
+    4
+   ]
+  ],
+  "maxStep": 0.16280236144085372,
+  "guards": [
+   {
+    "n": 1089,
+    "rock": [
+     45.186344146728516,
+     3.618860960006714,
+     75,
+     0.01121243555098772,
+     -0.001139039993286295,
+     0,
+     0.000186920166015625
+    ],
+    "restored": 1089,
+    "masked": 6139,
+    "bypass": 0,
+    "active": 106,
+    "guard": 0,
+    "reason": ""
+   },
+   {
+    "n": 1090,
+    "rock": [
+     45.18653869628906,
+     3.618860960006714,
+     75,
+     0.011539734899997711,
+     -0.001139039993286295,
+     0,
+     0.000194549560546875
+    ],
+    "restored": 1090,
+    "masked": 6139,
+    "bypass": 0,
+    "active": 106,
+    "guard": 0,
+    "reason": ""
+   },
+   {
+    "n": 1091,
+    "rock": [
+     45.186737060546875,
+     3.618860960006714,
+     75,
+     0.01186287309974432,
+     -0.001139039993286295,
+     0,
+     0.0001983642578125
+    ],
+    "restored": 1091,
+    "masked": 6139,
+    "bypass": 0,
+    "active": 106,
+    "guard": 0,
+    "reason": ""
+   },
+   {
+    "n": 1150,
+    "rock": [
+     45.20480728149414,
+     3.618860960006714,
+     75,
+     0.02113480679690838,
+     -0.001139039993286295,
+     0,
+     0.0003509521484375
+    ],
+    "restored": 1150,
+    "masked": 6139,
+    "bypass": 0,
+    "active": 106,
+    "guard": 0,
+    "reason": ""
+   }
+  ],
+  "tour": {
+   "quality": 2,
+   "initial": {
+    "index": 0,
+    "visited": []
+   },
+   "beforeVisual": [
+    743,
+    25
+   ],
+   "beforeRidge": [
+    19630,
+    627
+   ],
+   "collisionDelta": 0
+  },
+  "quality": 2,
+  "returnGap": 0.30724669078518124
+ },
+ "push": {
+  "before": {
+   "n": 50,
+   "p": [
+    45.31999969482422,
+    3.2121001625061036,
+    75
+   ],
+   "xyz": [
+    45.32057189941406,
+    3.622771739959717,
+    76.98748779296875
+   ],
+   "speed": 0.03282618185287891
+  },
+  "after3": {
+   "n": 53,
+   "p": [
+    45.31999969482422,
+    3.2121001625061036,
+    75
+   ],
+   "xyz": [
+    45.32048034667969,
+    3.629239797592163,
+    77.02944946289062
+   ],
+   "speed": 0.8396148769845366
+  },
+  "after90": {
+   "n": 140,
+   "p": [
+    45.31999969482422,
+    3.2121001625061036,
+    75
+   ],
+   "xyz": [
+    45.04779052734375,
+    3.630150079727173,
+    77.9063720703125
+   ],
+   "speed": 0.5271887226527355
+  },
+  "restored": [
+   45.31999969482422,
+   3.200000057220459,
+   75
+  ],
+  "savedLayer": "L0",
+  "sourceKeys": 8,
+  "copyOnly": true,
+  "action": [
+   51,
+   "推动物件"
+  ],
+  "inputs": [
+   [
+    50,
+    "KeyF",
+    true
+   ],
+   [
+    51,
+    "KeyF",
+    false
+   ]
+  ],
+  "visits": 1,
+  "stars": 2,
+  "saves": 1,
+  "solver": {
+   "indexed": 8206,
+   "mesh": 6668,
+   "shallow": 1538,
+   "tiles": 2577,
+   "activated": 2063,
+   "invalidated": 0,
+   "steps": 140,
+   "bypass": 0,
+   "masked": 6143,
+   "peak": 6143,
+   "restored": 140,
+   "scans": 88407,
+   "visits": 11412,
+   "remaining": 6143,
+   "unvisited": 2365
+  },
+  "barrel110": [
+   110,
+   0.538195619025151,
+   -0.05011848449707046,
+   0.0016858964777785035
+  ],
+  "xzTravel": 0.9585186446272748
+ },
+ "notRun": [
+  "hardware",
+  "browser rendering of this candidate",
+  "Android",
+  "real profile",
+  "third-party modifications",
+  "long unattended world",
+  "pure K patched gameplay"
+ ]
+}
