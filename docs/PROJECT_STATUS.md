@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 13:45 M02-71 K 单一生产 Web 跨井召车、乘降实测，整趟 HOLD
+
+- [69270cc](https://github.com/rrfdth2-sys/WindStars/commit/69270ccc738d8ea357e0941dc7d0a9c942337fb1)，[主报告](https://github.com/rrfdth2-sys/WindStars/blob/69270ccc738d8ea357e0941dc7d0a9c942337fb1/checks/m02-71-k-web-20261228/README.zh-CN.md) blob d646eb70e448640ca910f0e19dd76430216bb65a，[屏蔽诊断](https://github.com/rrfdth2-sys/WindStars/blob/69270ccc738d8ea357e0941dc7d0a9c942337fb1/checks/m02-71-k-web-20261228/MASK.zh-CN.md) blob c4051dd4be8496f656607b7d50323cdb857034ed。R8-63+127/127K，Chromium模拟真实触控，同一会话下站召车→上井→上层停车→第10566步落座→10740下车恢复步行，129.300346m实轨、升58.435195m、3019升降步带销运动0，停稳无漂移，预算内最后10878步连续24样本接地、可登乘，双挡架/5车2井/106活动保护体/8合成旧键保留，WebGL 15/15同像素，整屏14/15同。测试首帧取整修正后1813回调全部100ms/6实求解，跨131072/262144ms，末批10884超预设截止1.673s，原断言失败，routeCaptured=false，返程未启动，严格整趟HOLD。
+- 同窗口索引新增31096→21492(-30.89%)，场景查询9261634→2608260(-71.84%)；模拟181.3s/含加载墙钟1752.666s，软件受控非设备FPS。1226批末求解屏蔽数不同（3534步5918→5916、4338步5916→5914），旧原生对应16/32m预测唤醒边界，原因待逐项确认，不放宽原判据；离车井设备rider保留历史读数，原版同样。新候选未改变游戏源码，返程/真机/Android NOT RUN，轨道新增0，冻结全部保留。
+
 ## 2026-12-28 · 13:34 P0-133 / P0-134 转镜大量缓冲更新源头确认，候选 HOLD
 
 - [a8d9035](https://github.com/rrfdth2-sys/WindStars/commit/a8d903536cab55065e173ebae03593ecef4a99e4)， [归因](https://github.com/rrfdth2-sys/WindStars/blob/a8d903536cab55065e173ebae03593ecef4a99e4/checks/p0-134-owners-20261228/OWNERS.zh-CN.md) blob ce5626a3e6af3ce0273e374581cb337b85255b44、[候选报告](https://github.com/rrfdth2-sys/WindStars/blob/a8d903536cab55065e173ebae03593ecef4a99e4/checks/p0-134-owners-20261228/README.zh-CN.md) blob 78db01430487af28b52e05fdc8e893bf6513fbed 回读。原 R8-63 高档云 SwiftShader 956×474（4×MSAA）10个真实转镜帧共26,995,104字节局部更新：Forge固定盒体矩阵21,194,496（78.51%，镜面17,307,520/主视3,886,976），回程索引5,447,808（20.18%），特效352,800（1.31%）。中位2,652,160字节。首次分配峰8,779,396，其中静态分块6,511,104，单次成本非每帧。27间隔162固定步2.7模拟秒，111.1122墙钟秒，探针超时缺正常退出，不作帧率依据。
