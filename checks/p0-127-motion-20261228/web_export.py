@@ -52,7 +52,8 @@ def verify(d,web):
  r=j(d/'report.json');mode=r['mode']
  assert r['status']=='CAPTURED' and not r['errors'] and r['web']==web and r['checkpoint']==CHECK
  src=Path(__file__).with_name('web.mjs').read_bytes()
- assert r['observer']in (sha(src),sha(src.replace(b'directory:process.env.HOME,browser:chrome',b'directory:out,browser:chrome')))
+ from grid import origin
+ assert r['observer']in (sha(origin().encode()),sha(src),sha(src.replace(b'directory:process.env.HOME,browser:chrome',b'directory:out,browser:chrome')))
  assert r['cpu']==['ThreadTime','ProcessTime','TaskDuration','ScriptDuration']
  e=r['env']
  assert all(e[k]for k in ['loop','cam','scene','offline','touch','notPublic']) and e['viewport']==[844,390,1] and e['port']=='m02.ridge-link.run.end'

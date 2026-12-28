@@ -1,0 +1,1115 @@
+{
+ "notes": [
+  "Each simulation step is 1/60 s. Native records have no rendered frames. Null FPS means not measured.",
+  "Web uses controlled 100 ms callbacks and real UTC wall intervals. These are completed callbacks, not presentation timestamps or device FPS. Marked intervals are open on the left and closed on the right.",
+  "logged includes screenshot overhead and input. noCaptureIntervals pools complete adjacent logged intervals with no readback. windowNoPhoto uses all frames from n=48 without readback, not a contiguous stopwatch.",
+  "Timing arrays are P50, P95, mean in milliseconds. Browser frame measures game callback wall time. Renderer thread = CDP ThreadTime including probe. No per-presentation P95 was recorded.",
+  "M02-65 uses route UTC start/end and includes native probes and logging. Host total includes boot. Matrix times are process start/end in Unix seconds including boot."
+ ],
+ "westA": {
+  "web": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+  "route": "brakeWest",
+  "logged": {
+   "start": "2026-12-28T02:00:15.871Z",
+   "end": "2026-12-28T02:01:49.655Z",
+   "seconds": 93.784,
+   "steps": 558,
+   "simulatedS": 9.3,
+   "simulatedSPerWallS": 0.099164,
+   "solvesPerWallS": 5.9498,
+   "renderedFrames": 93,
+   "observedFPS": 0.99164,
+   "after": 12,
+   "through": 570,
+   "captures": 8
+  },
+  "noCaptureIntervals": {
+   "start": null,
+   "end": null,
+   "seconds": 9.358,
+   "steps": 102,
+   "simulatedS": 1.7,
+   "simulatedSPerWallS": 0.181663,
+   "solvesPerWallS": 10.8998,
+   "renderedFrames": 17,
+   "observedFPS": 1.816627,
+   "boundaries": [
+    [
+     210,
+     294,
+     7.276
+    ],
+    [
+     420,
+     438,
+     2.082
+    ]
+   ],
+   "timing": {
+    "count": 17,
+    "bounds": [
+     216,
+     438
+    ],
+    "frame": [
+     500,
+     1113.2,
+     530.524
+    ],
+    "sim": [
+     452.8,
+     1054.3,
+     485.829
+    ],
+    "solver": [
+     51.5,
+     121.8,
+     59.124
+    ],
+    "render": [
+     21.8,
+     29.5,
+     21.118
+    ],
+    "rendererThread": [
+     464.979,
+     726.212,
+     475.293
+    ],
+    "process": [
+     500,
+     790.0,
+     510.0
+    ],
+    "taskWall": [
+     505.209,
+     1118.479,
+     537.834
+    ],
+    "scriptWall": [
+     499.965,
+     1113.038,
+     530.72
+    ],
+    "wall": [
+     500,
+     1113.2,
+     530.641
+    ],
+    "readMs": [
+     105.0,
+     391.5,
+     127.818
+    ],
+    "reads": [
+     4987,
+     16161,
+     6718.529
+    ],
+    "rapier": [
+     56.2,
+     125.6,
+     64.371
+    ]
+   }
+  },
+  "windowNoPhoto": {
+   "count": 80,
+   "bounds": [
+    54,
+    564
+   ],
+   "frame": [
+    388,
+    574.6,
+    392.436
+   ],
+   "sim": [
+    323.2,
+    540.8,
+    334.719
+   ],
+   "solver": [
+    50.5,
+    79.2,
+    53.764
+   ],
+   "render": [
+    18.8,
+    27,
+    19.413
+   ],
+   "rendererThread": [
+    359.289,
+    516.692,
+    355.614
+   ],
+   "process": [
+    390.0,
+    600.0,
+    391.5
+   ],
+   "taskWall": [
+    394.82,
+    579.914,
+    397.768
+   ],
+   "scriptWall": [
+    387.913,
+    574.57,
+    392.557
+   ],
+   "wall": [
+    388,
+    574.6,
+    392.51
+   ],
+   "readMs": [
+    97.0,
+    184.1,
+    111.153
+   ],
+   "reads": [
+    4987,
+    12061,
+    5984.875
+   ],
+   "rapier": [
+    56.2,
+    120.9,
+    65.002
+   ]
+  },
+  "initThroughEndS": 118.177,
+  "rawHash": "63a1b9617c232677a66d231e9a9b37879d8141848d57686c4793bc7558d83515",
+  "logSHA": "3861a109b2e9391a3ec5055cc5710c98535a39fa76c255f6ed355ef5eed1ce24",
+  "marksHash": "f9f68be1e38998dee4b71fc915fc7a2dd3aaddb09c07803dfd66c53441879915"
+ },
+ "westKF": {
+  "web": "215ba4afc20bfc6b029b47eacccd863123f2d6d8d4a1fcf8653a32156d3ad76a",
+  "route": "brakeWest",
+  "logged": {
+   "start": "2026-12-28T01:58:18.939Z",
+   "end": "2026-12-28T01:59:50.445Z",
+   "seconds": 91.506,
+   "steps": 558,
+   "simulatedS": 9.3,
+   "simulatedSPerWallS": 0.101633,
+   "solvesPerWallS": 6.098,
+   "renderedFrames": 93,
+   "observedFPS": 1.016327,
+   "after": 12,
+   "through": 570,
+   "captures": 8
+  },
+  "noCaptureIntervals": {
+   "start": null,
+   "end": null,
+   "seconds": 4.578,
+   "steps": 102,
+   "simulatedS": 1.7,
+   "simulatedSPerWallS": 0.371341,
+   "solvesPerWallS": 22.2805,
+   "renderedFrames": 17,
+   "observedFPS": 3.713412,
+   "boundaries": [
+    [
+     210,
+     294,
+     3.627
+    ],
+    [
+     420,
+     438,
+     0.951
+    ]
+   ],
+   "timing": {
+    "count": 17,
+    "bounds": [
+     216,
+     438
+    ],
+    "frame": [
+     238.6,
+     486.4,
+     250.253
+    ],
+    "sim": [
+     211.5,
+     455.8,
+     222.029
+    ],
+    "solver": [
+     32.6,
+     44.2,
+     33.788
+    ],
+    "render": [
+     20.8,
+     41.9,
+     21.724
+    ],
+    "rendererThread": [
+     225.05,
+     435.417,
+     233.771
+    ],
+    "process": [
+     250,
+     540.0,
+     265.882
+    ],
+    "taskWall": [
+     242.134,
+     491.786,
+     256.424
+    ],
+    "scriptWall": [
+     238.362,
+     486.5,
+     250.244
+    ],
+    "wall": [
+     238.6,
+     486.5,
+     250.335
+    ],
+    "readMs": [
+     21.0,
+     40.5,
+     22.565
+    ],
+    "reads": [
+     1543,
+     1645,
+     1530.647
+    ],
+    "rapier": [
+     35.9,
+     47.7,
+     37.571
+    ]
+   }
+  },
+  "windowNoPhoto": {
+   "count": 80,
+   "bounds": [
+    54,
+    564
+   ],
+   "frame": [
+    186.3,
+    305.2,
+    189.93
+   ],
+   "sim": [
+    159.5,
+    274.3,
+    158.78
+   ],
+   "solver": [
+    31.1,
+    50.0,
+    33.939
+   ],
+   "render": [
+    21.1,
+    36.8,
+    23.883
+   ],
+   "rendererThread": [
+    180.505,
+    250.335,
+    167.381
+   ],
+   "process": [
+    210.0,
+    310.0,
+    194.0
+   ],
+   "taskWall": [
+    192.159,
+    309.691,
+    195.543
+   ],
+   "scriptWall": [
+    186.501,
+    305.226,
+    190.031
+   ],
+   "wall": [
+    186.5,
+    305.3,
+    190.105
+   ],
+   "readMs": [
+    18.8,
+    34.3,
+    20.081
+   ],
+   "reads": [
+    879,
+    1645,
+    1219.15
+   ],
+   "rapier": [
+    35.9,
+    55.5,
+    38.018
+   ]
+  },
+  "initThroughEndS": 116.197,
+  "rawHash": "c8f744a335f6d353cb4c8c52bbc02b03bb38c5f409a328e0c6e92e736178f1d3",
+  "logSHA": "3f43c49b587b099b91a20237b42f78838c98cc4bd06e85643ccfa5c41d6ad5d1",
+  "marksHash": "8d62d6637f42a616f95eec5ed70d85b9e42d1bd0e3475c67ac6ce392c08ce63d"
+ },
+ "fullA": {
+  "web": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+  "route": "full",
+  "logged": {
+   "start": "2026-12-28T02:50:40.505Z",
+   "end": "2026-12-28T03:20:28.139Z",
+   "seconds": 1787.634,
+   "steps": 10872,
+   "simulatedS": 181.2,
+   "simulatedSPerWallS": 0.101363,
+   "solvesPerWallS": 6.0818,
+   "renderedFrames": 1812,
+   "observedFPS": 1.01363,
+   "after": 12,
+   "through": 10884,
+   "captures": 15
+  },
+  "noCaptureIntervals": {
+   "start": null,
+   "end": null,
+   "seconds": 1490.576,
+   "steps": 9768,
+   "simulatedS": 162.8,
+   "simulatedSPerWallS": 0.10922,
+   "solvesPerWallS": 6.5532,
+   "renderedFrames": 1628,
+   "observedFPS": 1.092195,
+   "boundaries": [
+    [
+     210,
+     294,
+     8.095
+    ],
+    [
+     390,
+     438,
+     6.049
+    ],
+    [
+     438,
+     582,
+     14.655
+    ],
+    [
+     582,
+     726,
+     17.427
+    ],
+    [
+     726,
+     870,
+     25.304
+    ],
+    [
+     870,
+     1014,
+     22.27
+    ],
+    [
+     1014,
+     1158,
+     23.013
+    ],
+    [
+     1158,
+     1302,
+     24.059
+    ],
+    [
+     1302,
+     1446,
+     22.581
+    ],
+    [
+     1446,
+     1590,
+     22.852
+    ],
+    [
+     1590,
+     1734,
+     23.858
+    ],
+    [
+     1734,
+     1878,
+     23.513
+    ],
+    [
+     1878,
+     2022,
+     23.165
+    ],
+    [
+     2022,
+     2166,
+     21.974
+    ],
+    [
+     2292,
+     2310,
+     1.37
+    ],
+    [
+     2310,
+     2454,
+     13.471
+    ],
+    [
+     2454,
+     2598,
+     20.942
+    ],
+    [
+     2598,
+     2742,
+     23.18
+    ],
+    [
+     2742,
+     2886,
+     23.347
+    ],
+    [
+     2886,
+     3030,
+     25.618
+    ],
+    [
+     3030,
+     3174,
+     23.198
+    ],
+    [
+     3174,
+     3318,
+     24.483
+    ],
+    [
+     3318,
+     3462,
+     23.976
+    ],
+    [
+     3600,
+     3606,
+     0.34
+    ],
+    [
+     3606,
+     3750,
+     12.13
+    ],
+    [
+     3750,
+     3894,
+     16.204
+    ],
+    [
+     3894,
+     4038,
+     20.346
+    ],
+    [
+     4038,
+     4182,
+     20.436
+    ],
+    [
+     4182,
+     4326,
+     21.618
+    ],
+    [
+     4326,
+     4470,
+     24.946
+    ],
+    [
+     4470,
+     4614,
+     21.455
+    ],
+    [
+     4614,
+     4758,
+     21.746
+    ],
+    [
+     4758,
+     4902,
+     21.536
+    ],
+    [
+     4902,
+     5046,
+     20.625
+    ],
+    [
+     5046,
+     5190,
+     21.391
+    ],
+    [
+     5190,
+     5334,
+     22.35
+    ],
+    [
+     5436,
+     5478,
+     3.658
+    ],
+    [
+     5478,
+     5622,
+     13.02
+    ],
+    [
+     5622,
+     5766,
+     20.269
+    ],
+    [
+     5766,
+     5910,
+     24.334
+    ],
+    [
+     5910,
+     6054,
+     23.858
+    ],
+    [
+     6054,
+     6198,
+     23.861
+    ],
+    [
+     6198,
+     6342,
+     28.834
+    ],
+    [
+     6342,
+     6486,
+     26.763
+    ],
+    [
+     6486,
+     6630,
+     24.645
+    ],
+    [
+     6630,
+     6774,
+     20.574
+    ],
+    [
+     6774,
+     6918,
+     21.933
+    ],
+    [
+     6918,
+     7062,
+     21.355
+    ],
+    [
+     7062,
+     7206,
+     24.106
+    ],
+    [
+     7206,
+     7350,
+     21.787
+    ],
+    [
+     7350,
+     7494,
+     23.253
+    ],
+    [
+     7494,
+     7638,
+     24.992
+    ],
+    [
+     7638,
+     7782,
+     22.559
+    ],
+    [
+     7782,
+     7926,
+     27.603
+    ],
+    [
+     7926,
+     8070,
+     20.995
+    ],
+    [
+     8070,
+     8214,
+     21.211
+    ],
+    [
+     8214,
+     8358,
+     22.292
+    ],
+    [
+     8358,
+     8502,
+     22.657
+    ],
+    [
+     8502,
+     8646,
+     22.963
+    ],
+    [
+     8646,
+     8790,
+     24.407
+    ],
+    [
+     8790,
+     8934,
+     23.675
+    ],
+    [
+     8934,
+     9078,
+     24.79
+    ],
+    [
+     9078,
+     9222,
+     24.404
+    ],
+    [
+     9222,
+     9366,
+     23.265
+    ],
+    [
+     9366,
+     9510,
+     25.534
+    ],
+    [
+     9510,
+     9654,
+     26.3
+    ],
+    [
+     9654,
+     9798,
+     26.471
+    ],
+    [
+     9798,
+     9942,
+     26.464
+    ],
+    [
+     10020,
+     10086,
+     6.293
+    ],
+    [
+     10086,
+     10230,
+     14.086
+    ],
+    [
+     10230,
+     10374,
+     23.648
+    ],
+    [
+     10476,
+     10518,
+     1.7
+    ],
+    [
+     10596,
+     10662,
+     7.208
+    ],
+    [
+     10770,
+     10806,
+     1.286
+    ]
+   ],
+   "timing": {
+    "count": 1628,
+    "bounds": [
+     216,
+     10806
+    ],
+    "frame": [
+     682.4,
+     849.1,
+     669.233
+    ],
+    "sim": [
+     631.3,
+     802.7,
+     621.598
+    ],
+    "solver": [
+     74.8,
+     111.8,
+     77.32
+    ],
+    "render": [
+     20.7,
+     38.9,
+     23.043
+    ],
+    "rendererThread": [
+     507.449,
+     629.51,
+     513.141
+    ],
+    "process": [
+     550.0,
+     730.0,
+     564.171
+    ],
+    "taskWall": [
+     689.474,
+     855.868,
+     675.545
+    ],
+    "scriptWall": [
+     682.939,
+     849.16,
+     669.389
+    ],
+    "wall": [
+     682.5,
+     849.2,
+     669.337
+    ],
+    "readMs": [
+     137.6,
+     206.2,
+     142.178
+    ],
+    "reads": [
+     5023,
+     10309,
+     5204.838
+    ],
+    "rapier": [
+     81.9,
+     121.1,
+     84.326
+    ]
+   }
+  },
+  "windowNoPhoto": {
+   "count": 1792,
+   "bounds": [
+    54,
+    10878
+   ],
+   "frame": [
+    671.1,
+    850.2,
+    656.388
+   ],
+   "sim": [
+    618.2,
+    802.7,
+    608.454
+   ],
+   "solver": [
+    74.5,
+    112.5,
+    77.047
+   ],
+   "render": [
+    20.8,
+    39.1,
+    23.197
+   ],
+   "rendererThread": [
+    506.435,
+    633.49,
+    506.464
+   ],
+   "process": [
+    550.0,
+    740.0,
+    557.913
+   ],
+   "taskWall": [
+    677.627,
+    856.332,
+    662.814
+   ],
+   "scriptWall": [
+    671.238,
+    849.439,
+    656.534
+   ],
+   "wall": [
+    671.2,
+    850.2,
+    656.496
+   ],
+   "readMs": [
+    135.8,
+    206.0,
+    139.81
+   ],
+   "reads": [
+    5023,
+    5236,
+    5135.91
+   ],
+   "rapier": [
+    81.7,
+    121.6,
+    84.302
+   ]
+  },
+  "initThroughEndS": 1820.571,
+  "rawHash": "b22038c61acd78edea61028cf4993238b54683ca403b0524af940b978a5e0273",
+  "logSHA": "f186ee0387cd7fc92224a5f2fd24809669bb817da49f860cd54be130799d5be6",
+  "marksHash": "80a9b30722d21a1b6f78ebc552043a2660cc67babb5bcf538705f2287c3561a0"
+ },
+ "native65": {
+  "A": {
+   "start": "2026-12-28T01:46:55.740Z",
+   "end": "2026-12-28T02:21:35.158Z",
+   "seconds": 2079.418,
+   "steps": 20897,
+   "simulatedS": 348.283333,
+   "simulatedSPerWallS": 0.167491,
+   "solvesPerWallS": 10.0494,
+   "renderedFrames": null,
+   "observedFPS": null,
+   "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "trace": "697e315016b0ab3526f599c482c6b643a612b610631d2e9c286d0c83b5058c13",
+   "timing": {
+    "sim": [
+     55.998,
+     85.908,
+     60.22
+    ],
+    "simWall": [
+     58.123,
+     92.11,
+     62.705
+    ],
+    "simPlusUI": [
+     70.498,
+     104.32,
+     74.429
+    ],
+    "worldStep": [
+     19.868,
+     27.998,
+     19.561
+    ]
+   },
+   "hostTotalS": 2097.981,
+   "builds": 62183,
+   "queries": 23437197,
+   "direct": 0
+  },
+  "B": {
+   "start": "2026-12-28T01:29:22.172Z",
+   "end": "2026-12-28T01:46:36.987Z",
+   "seconds": 1034.815,
+   "steps": 20897,
+   "simulatedS": 348.283333,
+   "simulatedSPerWallS": 0.336566,
+   "solvesPerWallS": 20.1939,
+   "renderedFrames": null,
+   "observedFPS": null,
+   "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+   "trace": "ff42ba189d6b5d0c99ba18b45e26ae61754e909bbb905ff136ffc18995cfbc75",
+   "timing": {
+    "sim": [
+     31.4,
+     45.075,
+     31.321
+    ],
+    "simWall": [
+     30.641,
+     46.299,
+     31.815
+    ],
+    "simPlusUI": [
+     32.001,
+     48.003,
+     33.482
+    ],
+    "worldStep": [
+     8.003,
+     13.915,
+     9.553
+    ]
+   },
+   "hostTotalS": 1053.124,
+   "builds": 62183,
+   "queries": 6222354,
+   "direct": 1475274
+  },
+  "KF": {
+   "start": "2026-12-28T02:22:05.523Z",
+   "end": "2026-12-28T02:38:14.540Z",
+   "seconds": 969.017,
+   "steps": 20897,
+   "simulatedS": 348.283333,
+   "simulatedSPerWallS": 0.359419,
+   "solvesPerWallS": 21.5652,
+   "renderedFrames": null,
+   "observedFPS": null,
+   "source": "ee4ed1c6af9d0678d7e28449162f4f89f9136a052365979bdae3394412ab878e",
+   "trace": "434c39d0935affe586f08cb37652e7ede7f77836d57268d9aa3bcae1169bd269",
+   "timing": {
+    "sim": [
+     28.0,
+     42.727,
+     30.276
+    ],
+    "simWall": [
+     29.283,
+     47.123,
+     32.127
+    ],
+    "simPlusUI": [
+     31.99,
+     47.818,
+     33.554
+    ],
+    "worldStep": [
+     10.525,
+     15.996,
+     10.76
+    ]
+   },
+   "hostTotalS": 994.574,
+   "builds": 42357,
+   "queries": 6222354,
+   "direct": 1475274
+  }
+ },
+ "shortProcess": {
+  "A1": {
+   "start": 1798425852.980235,
+   "end": 1798425913.8334448,
+   "seconds": 60.853,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.118592,
+   "solvesPerWallS": 7.1155,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "B1": {
+   "start": 1798425914.0120482,
+   "end": 1798425953.2442794,
+   "seconds": 39.232,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.183948,
+   "solvesPerWallS": 11.0369,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "K1": {
+   "start": 1798425953.4279854,
+   "end": 1798425990.2543852,
+   "seconds": 36.826,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.195967,
+   "solvesPerWallS": 11.758,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "KF1": {
+   "start": 1798425990.4976344,
+   "end": 1798426026.768996,
+   "seconds": 36.271,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.198965,
+   "solvesPerWallS": 11.9379,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "KF2": {
+   "start": 1798426026.927768,
+   "end": 1798426062.8443117,
+   "seconds": 35.917,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.200926,
+   "solvesPerWallS": 12.0556,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "K2": {
+   "start": 1798426063.0318947,
+   "end": 1798426103.120996,
+   "seconds": 40.089,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.180016,
+   "solvesPerWallS": 10.801,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "B2": {
+   "start": 1798426103.3206089,
+   "end": 1798426140.8677263,
+   "seconds": 37.547,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.192204,
+   "solvesPerWallS": 11.5322,
+   "renderedFrames": null,
+   "observedFPS": null
+  },
+  "A2": {
+   "start": 1798426141.0375082,
+   "end": 1798426206.6869984,
+   "seconds": 65.649,
+   "steps": 433,
+   "simulatedS": 7.216667,
+   "simulatedSPerWallS": 0.109928,
+   "solvesPerWallS": 6.5957,
+   "renderedFrames": null,
+   "observedFPS": null
+  }
+ }
+}
