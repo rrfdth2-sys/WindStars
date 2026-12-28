@@ -1,0 +1,690 @@
+{
+ "status": "NATIVE_PANEL_ONLY",
+ "vehicle": "m02.ridge-tide.loaded",
+ "runs": [
+  {
+   "label": "A",
+   "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+   "trace": "115b6f752e222fbfcf357578b2be4e31decbdf4ffda382f6fd5a359f817f14c7",
+   "driver": "7ed0d1482e04f8fb05df55461da0430edccf670d727dabeebeaae383f63f5e92",
+   "solves": 316,
+   "messages": [],
+   "clicks": [
+    [
+     24,
+     "board"
+    ],
+    [
+     207,
+     "west"
+    ],
+    [
+     208,
+     "west"
+    ],
+    [
+     209,
+     "west"
+    ],
+    [
+     209,
+     "main"
+    ],
+    [
+     260,
+     "main"
+    ],
+    [
+     260,
+     "west"
+    ]
+   ]
+  },
+  {
+   "label": "K",
+   "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+   "trace": "987e5763677c7181800d1be55322895457e75aead6eb3276968777536d837c57",
+   "driver": "9c344ae06280a45734a90c9365b113cbbc76380363c19e2be0bd40f91c7a6c30",
+   "solves": 316,
+   "messages": [],
+   "clicks": [
+    [
+     24,
+     "board"
+    ],
+    [
+     207,
+     "west"
+    ],
+    [
+     208,
+     "west"
+    ],
+    [
+     209,
+     "west"
+    ],
+    [
+     209,
+     "main"
+    ],
+    [
+     260,
+     "main"
+    ],
+    [
+     260,
+     "west"
+    ]
+   ]
+  },
+  {
+   "label": "UI",
+   "source": "22e71f5684a1541a74ea320991602c8a16da63b76126b9131c59c21f1e530adb",
+   "trace": "b4a357d06b9e1f4d6a9b57f34057f779587b59c0b2b0b2d157d45cd6478233d1",
+   "driver": "c6f446017ceb9785b99de294d625f7efae6adc5894b7e18b5fbfa2d83bf16435",
+   "solves": 316,
+   "messages": [
+    [
+     207,
+     "西岔联锁中，未接受新请求"
+    ],
+    [
+     208,
+     "西岔联锁中，未接受新请求"
+    ],
+    [
+     209,
+     "西岔联锁中，未接受新请求"
+    ],
+    [
+     260,
+     "西岔联锁中，未接受新请求"
+    ]
+   ],
+   "clicks": [
+    [
+     24,
+     "board"
+    ],
+    [
+     207,
+     "west"
+    ],
+    [
+     208,
+     "west"
+    ],
+    [
+     209,
+     "west"
+    ],
+    [
+     209,
+     "main"
+    ],
+    [
+     260,
+     "main"
+    ],
+    [
+     260,
+     "west"
+    ]
+   ]
+  }
+ ],
+ "commonInputs": "19db0ea7018bfa44d45495c62e6a1af57214e91ba2889a90337aeaed67eb4f68",
+ "case": "7af707ece0c8caab42042933afd04510ccbcf7f38b6277b94a1f1c94550435de",
+ "sharedInputsAfterTick": [
+  [
+   24,
+   [
+    [
+     "rail",
+     "board"
+    ]
+   ]
+  ],
+  [
+   56,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   207,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ],
+    [
+     "rail",
+     "west"
+    ]
+   ]
+  ],
+  [
+   208,
+   [
+    [
+     "rail",
+     "west"
+    ]
+   ]
+  ],
+  [
+   209,
+   [
+    [
+     "rail",
+     "west"
+    ],
+    [
+     "rail",
+     "main"
+    ]
+   ]
+  ],
+  [
+   259,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ]
+  ],
+  [
+   260,
+   [
+    [
+     "rail",
+     "main"
+    ],
+    [
+     "rail",
+     "west"
+    ]
+   ]
+  ],
+  [
+   310,
+   [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ]
+   ]
+  ]
+ ],
+ "snapshots": [
+  {
+   "n": 206,
+   "xyz": [
+    -90.7694320678711,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "power",
+   "priorMps": 0.15904281690030184,
+   "sM": 2.5494354780992157,
+   "mps": 0.11651863218668813,
+   "arm": "power",
+   "buttons": [
+    false,
+    true,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 0
+   },
+   "labelK": "0.12 m/s · 前进",
+   "labelUI": "0.12 m/s · 前进"
+  },
+  {
+   "n": 207,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "power",
+   "priorMps": 0.11651863218668813,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "power",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 0
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 208,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "power",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [
+    [
+     "keyboard",
+     "KeyW",
+     false
+    ],
+    [
+     "rail",
+     "west"
+    ]
+   ],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 1
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 209,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [
+    [
+     "rail",
+     "west"
+    ]
+   ],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 2
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 210,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [
+    [
+     "rail",
+     "west"
+    ],
+    [
+     "rail",
+     "main"
+    ]
+   ],
+   "lockStatus": {
+    "selected": "main",
+    "pending": "west",
+    "authorized": false,
+    "stage": "unlock",
+    "real": {
+     "moving": true,
+     "locked": null,
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 3
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 258,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "main",
+    "pending": "west",
+    "authorized": false,
+    "stage": "lock",
+    "real": {
+     "moving": true,
+     "locked": "west",
+     "seated": "west",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 3
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 259,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "west",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "west",
+     "seated": "west",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 3
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 260,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "power",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [
+    [
+     "keyboard",
+     "KeyW",
+     true
+    ]
+   ],
+   "lockStatus": {
+    "selected": "west",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "west",
+     "seated": "west",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 3
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 261,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "power",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [
+    [
+     "rail",
+     "main"
+    ],
+    [
+     "rail",
+     "west"
+    ]
+   ],
+   "lockStatus": {
+    "selected": "west",
+    "pending": "main",
+    "authorized": false,
+    "stage": "unlock",
+    "real": {
+     "moving": true,
+     "locked": null,
+     "seated": "west",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 4
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 309,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "west",
+    "pending": "main",
+    "authorized": false,
+    "stage": "lock",
+    "real": {
+     "moving": true,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 4
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进 · 西岔转辙中，请等待"
+  },
+  {
+   "n": 310,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 4
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  },
+  {
+   "n": 316,
+   "xyz": [
+    -90.7699966430664,
+    -25.305999755859375,
+    -196.22000122070312
+   ],
+   "priorArm": "brake",
+   "priorMps": 0,
+   "sM": 2.55,
+   "mps": 0,
+   "arm": "brake",
+   "buttons": [
+    false,
+    false,
+    true
+   ],
+   "afterPriorTick": [],
+   "lockStatus": {
+    "selected": "main",
+    "pending": null,
+    "authorized": true,
+    "stage": "dock",
+    "real": {
+     "moving": false,
+     "locked": "main",
+     "seated": "main",
+     "occupied": false,
+     "proved": true
+    },
+    "denied": 4
+   },
+   "labelK": "0.00 m/s · 前进",
+   "labelUI": "0.00 m/s · 前进"
+  }
+ ]
+}

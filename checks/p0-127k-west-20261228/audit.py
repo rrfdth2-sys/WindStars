@@ -53,6 +53,21 @@ def check_rows(x):
     moving+=1
  assert controls==dict(hidden=1710,disabled=277,offered=128)
  assert len(occupation)==937 and moving==1915
+ def ranges(numbers):
+  found=[]
+  for n in numbers:
+   if found and n==found[-1][1]+1:found[-1][1]=n
+   else:found.append([n,n])
+  return found
+ visible=[r['n']for r in x if r['mounted'] and not r['buttons'][0][0]]
+ enabled=[n for n in visible if x[n-1]['buttons'][0]==OFFERED]
+ assert ranges(visible)==[[120,319],[1865,2069]] and ranges(enabled)==[[207,269],[1952,2016]]
+ assert not set(occupation).intersection(visible)and all(x[n-1]['s']==2.55 for n in enabled)
+ nearest=min(abs(x[n-1]['s']-2.55)for n in occupation)
+ assert nearest>1.21 and nearest-.36>.85
+ windows=dict(visible=ranges(visible),enabled=ranges(enabled),occupied=ranges(occupation),
+  minSignalDistanceWhileOccupiedM=nearest,minimumGapToVisibleBoundaryM=nearest-.36,
+  occupiedAndVisible=0,occupiedAndEnabled=0)
  assert x[1163]['reverse']['observations']==1
  assert x[1163]['s']==14.25 and x[1163]['arm']=='brake'
  assert '停稳验锁'in x[1162]['label']
@@ -63,7 +78,7 @@ def check_rows(x):
   assert all(q['v']==0 and q['s']==x[stop-1]['s']and q['post']==x[stop-1]['post']and q['points']['real']['occupied'] for q in x[stop-1:stop+12])
   assert x[go-1]['v']*sign>.1 and x[go-1]['arm']=='power'
  assert x[-1]['station']=='m02.tide-ledge.b' and x[-1]['ground'] and x[-1]['capsule']and not x[-1]['mounted']
- return dict(edges=physical,occupiedSteps=len(occupation),mounted=sum(controls.values()),switchButtons=dict(controls),
+ return dict(edges=physical,occupiedSteps=len(occupation),mounted=sum(controls.values()),switchButtons=dict(controls),windows=windows,
    moving=moving,headReads=x[-1]['heads'],shapeQueries=x[-1]['queries'],maxStepM=max(abs(a['s']-b['s'])for a,b in zip(x,x[1:])),
    maxSeatErrorM=max(r.get('seat')or 0 for r in x),maxShellErrorM=max(r.get('err')or 0 for r in x))
 def negative_controls(x):
@@ -181,7 +196,7 @@ def compare(a,k,u):
   # Includes t-1, t, t+1, t+2 around each K transition and the following A transition.
   for path in rows:
    assert all(lock(r['points'],'west')and r['buttons']==[HIDDEN,HIDDEN]for r in path[edge-2:edge+2])
- assert set(diff)<=set(['stage','points','body','pre']) and diff['points']==4 and diff['pre']==1914
+ assert diff==dict(stage=2,points=4,pre=1914)
  # 1915 route changes, 1914 distinct shell transitions. At #1037 the first
  # reverse increment is < 9 micrometres and both measured XYZs are identical.
  coincident=[n for n in range(5,len(k)+1)if k[n-1]['s']!=k[n-2]['s']and k[n-1]['post']==k[n-2]['post']]
