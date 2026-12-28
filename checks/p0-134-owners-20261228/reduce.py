@@ -85,14 +85,29 @@ def compare(left,right):
         assert i['bytes']['forge']==32*j['bytes']['slots']
         assert i['bytes']['returnIndex']==j['bytes']['returnIndex']
     diffs=[{k:round(j['ms'][k]-i['ms'][k],3) for k in ('callback','render')} for i,j in zip(x[1:],y[1:])]
+    # Compare the real pointer origin locally without publishing any coordinates.
+    del a['info']['origin'],b['info']['origin']
     return dict(A=a,B=b,deltas=diffs,faster={k:sum(d[k]<0 for d in diffs) for k in diffs[0]})
 def images(p):
-    info=verify(p,True);pairs=read(p,'paired')
+    info=verify(p,True);del info['origin'];pairs=read(p,'paired')
     out=[]
     for row in pairs:
         f=state(row['after']);prev=state(row['before'])
         assert f['serial']==prev['serial']+1 and not row['graph']['other']
+        # Recover the camera direction from the measured world-to-view matrix.
+        view=row['view']
+        camera=[round(math.atan2(view[2],view[10]),9),round(-math.asin(view[6]),9)]
+        graph={k:row['graph'][k] for k in ('nodes','visibility','changed','sky','other')}
         sides=row['sides']
+        assert row['mainOrder']==row['mirrorOrder']==[0,1,2]
+        assert row['after']['f']['steps']==row['after']['f']['fixed']
+        assert row['after']['f']['ownerSteps']-row['before']['f']['ownerSteps']==row['after']['f']['steps']
+        assert row['graph']['visibility']==1 and row['graph']['sky']==row['graph']['changed']==1
+        assert all(s['main']['water']==1 and not s['mirror']['water'] and not s['shadow']['proxy'] for s in sides)
+        for k in ('mirror','main','shadow','grade'):
+            for s in sides:
+                assert s[k]['calls']==sum(s[k]['gl'])
+        assert sides[1]['main']['stats']['active'] and sides[1]['mirror']['stats']['active']
         assert ''.join(s['path'] for s in sides)=='ABA'
         for k in ('calls','tri'):assert sum(s[k] for s in sides)==f['draw' if k=='calls' else 'tri']
         streams={k:sides[1][k]['audit'] for k in ['main','mirror']}
@@ -108,7 +123,7 @@ def images(p):
                 comparisons=row['results'][k],envelope=row['drift'][k])
         pngs=[hashlib.sha256((p/(row['label']+'-'+s+'.png')).read_bytes()).hexdigest() for s in 'AB']
         out.append(dict(label=row['label'],serial=f['serial'],steps=f['steps'],draw=sides[0]['calls'],tri=sides[0]['tri'],
-                        streams=streams,channels=channels,privatePNG=pngs))
+                        streams=streams,channels=channels,privatePNG=pngs,camera=camera,graph=graph))
     return dict(info=info,views=out)
 if __name__=='__main__':
     command,*args=sys.argv[1:]

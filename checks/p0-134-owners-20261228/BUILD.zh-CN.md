@@ -29,20 +29,27 @@ python3 -B identity.py "$BASE63" "$DELIVERY63"
 python3 -B build.py "$BASE63" "$DELIVERY63" "$INPUTS" "$OBSERVER" "$NEW/on" on
 python3 -B build.py "$BASE63" "$DELIVERY63" "$INPUTS" "$OBSERVER" "$NEW/off" off
 python3 -B build.py "$BASE63" "$DELIVERY63" "$INPUTS" "$OBSERVER" "$NEW/reverse" reverse
-node guards.mjs "$NEW/on/coach"
+node guards.mjs "$NEW/on/coach" > "$NEW/guards.json"
+for item in on off reverse; do cp "$NEW/$item/proof.json" "$NEW/$item.json"; done
 ```
 
-未改文件与静态资源使用硬链接，依赖使用已有只读目录。不要在生成的目录里原地改写链接文件。逆向应用预检已通过，完整 reverse 构建留待空闲时执行。原料只读。原始源码根、原启动器、依赖、70 个固定资源和 17 个运行组件均参与核对。完整构建各执行 TypeScript、30 项存储、6 项拒绝检查和 101 文件入口清单校验。见[开启版](on.json)、[默认关闭版](off.json)。完整 reverse 表另待生成。关闭版已与原版入口、Web 清单逐字节相同。恢复使用可直接选择原交付包。
+未改文件与静态资源使用硬链接，依赖使用已有只读目录。不要在生成的目录里原地改写链接文件。本次复用已有开启、关闭两套构建，只另做了一次反向应用和撤回构建。原料只读。原始源码根、原启动器、依赖、70 个固定资源和 17 个运行组件均参与核对。完整构建各执行 TypeScript、30 项存储、6 项拒绝检查和 101 文件入口清单校验。见[开启版](on.json)、[默认关闭版](off.json)。[完全撤回版](reverse.json)还原了全部 854 个源文件。关闭版和撤回版均与原版入口、Web 清单逐字节相同。恢复使用可直接选择原交付包。
 
 ```sh
-python3 -B serial.py "$NEW/on/runner" "$CHROMIUM" "$NEW/clockB" clock 478x237 B
-python3 -B serial.py "$DELIVERY63" "$CHROMIUM" "$NEW/clockA" clock 478x237 A
-python3 -B serial.py "$NEW/on/runner" "$CHROMIUM" "$NEW/pictures" pixels 478x237 spawn,yaw,east
+python3 -B serial.py "$NEW/on/runner" "$CHROMIUM" "$NEW/clockB" clock 478x237 B > "$NEW/clockB.log" 2>&1
+python3 -B serial.py "$DELIVERY63" "$CHROMIUM" "$NEW/clockA" clock 478x237 A > "$NEW/clockA.log" 2>&1
+python3 -B serial.py "$NEW/on/runner" "$CHROMIUM" "$NEW/pictures" pixels 478x237 spawn,yaw,east > "$NEW/pictures.log" 2>&1
 python3 -B reduce.py clock "$NEW/clockA" "$NEW/clockB" > "$NEW/timing.json"
 python3 -B reduce.py pixels "$NEW/pictures" > "$NEW/pixels.json"
-python3 -B report.py "$NEW"
-python3 -B verify.py --builds-only
+python3 -B sessions.py "$NEW" > "$NEW/sessions.json"
+python3 -B report.py "$NEW" > "$NEW/TIMING.zh-CN.md"
+python3 -B verify.py
 ```
 
-待运行的[合成检查](guards.mjs)调用原生产挂载与 Three 对象，使用自建的 60 行、52,211 个矩阵。逐字对比实际排序和可见性，包含负零、镜面相机、预热、上下文恢复事件、跨纹理行、切换、异常与卸载。渲染末端为测试替身，不能证明真 GPU 性能。只在浏览器空闲时运行原包对照。原始像素、对象路径、存档、坐标、构建产物不随报告上传。
+[合成检查](guards.mjs)已[通过](guards.json)。它调用原生产挂载与 Three 对象，使用自建的 60 行、52,211 个矩阵。逐字对比实际排序和可见性，包含负零、镜面相机、预热、上下文恢复事件、跨纹理行、切换、异常与卸载。渲染末端为测试替身，不能证明真 GPU 性能。合成场景中 140 次检查累计比较了 22,241,184 个 32 位字，预测 8 行，覆盖 2 次异常、1 次恢复事件、4 种不支持条件和 7 种强制回退。卸载没有释放共享原件，实际 GPU 上下文丢失与恢复仍未实测。只在浏览器空闲时运行原包对照。原始像素、对象路径、存档、坐标、构建产物不随报告上传。
 
+## 离线复算与边界
+
+上面的 NEW 是隔离复跑的结果目录。保留 serial.py 的原始日志文件名、原始 init.json 时间和各自的子目录，供 [sessions.py](sessions.py) 提取退出时间及经脱敏的逐帧计数。运行 [verify.py](verify.py) 时校验的是与脚本同目录的已提交证据，既有快照可直接复核。要检查复跑的新数值，可在临时副本中用 NEW 下同名摘要替换原摘要后复算。独立会话的相位、墙钟和输入间隙会有变化。不要把重跑产生的私有目录或日志直接提交。原包的详细归因沿用先前记录，短对照没有重复运行归因探针。
+
+独立计时两侧从各自的原封启动模块进入，原件 A 等同 Play-High.cmd 对应的 `play.mjs --high` 路径，测试参数使用隔离目录和指定的无头 Chromium、软件渲染启动选项及诊断画布。未在 Windows 启动 .cmd。图片轮在开启构建中切回原矩阵池获得 A₁ 和 A₂，并对照真实的 B。三个路径都保留同一帧的镜面、主视图、阴影和调色，使用各自实际的镜面结果。图片轮的 CPU 与绘制开销不计入独立性能数据。
