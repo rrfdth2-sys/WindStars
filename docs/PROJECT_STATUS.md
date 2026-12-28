@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-28 · 19:02 M04 流灯茶棚「紫藤寻星」实景候选与探索闭环
+
+- [397ac4d](https://github.com/rrfdth2-sys/WindStars/commit/397ac4d66299073f3e222dac8a7994a90fd7cccb)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/397ac4d66299073f3e222dac8a7994a90fd7cccb/checks/m04-quay-127k-20261228/README.zh-CN.md) blob 259ccd9324a054af03a7afe322359ccd60e3b846，独立于联合K f95b5e8。原创垂藤、星穗、茶幡与花草，复用CC0 E09植被，1合批+3实例批、近距离31441面，新增实时灯/投影/碰撞/独立计时/网络均0；无原神资源。70静态资源、101发布清单、旧档键及回退验证通过。
+- 原生正常输入实走145.923m/2026步，观察茶罐、答错重试、解谜、拾原有星（2/30→3/30）及返草原收录，站稳后触壁/重叠/离地0；开始三步落地，严格首步接地FAIL，生命100。原生对照146.576m/1930步。生产Web高画质同机位图、实际答题按钮/清导航/旧键不变通过，题面单独截图超时保留页面读数。另一路冲刺节奏原/候均第1090步完整求解回退，原有第11动态石头下落至Y−11.411、速度14.897m/s，估算8400格>8192上限，HOLD，不削弱保护；完整Web连走/真机/FPS/Android NOT RUN。未改正式地图/轨道/联锁/旧档/冻结基线，双挡架留存、新轨0m，不发APK。现有原神BLB封装只读检查无成功提取，不将其素材加入WindStars。
+- 18:22实际共享52%，恢复两条原开发线；19:02实查48%、额外0；Windows可用5.775GiB低于测试安全门，重型硬件实测仍待条件；铁路闭环另线进行。
+
 ## 2026-12-28 · 16:35 K+73+M03 同候选联合验收完成、待真机
 
 - [f95b5e8](https://github.com/rrfdth2-sys/WindStars/commit/f95b5e8213cb6e7d11deb76fd60ea887710434a8)，[完整报告](https://github.com/rrfdth2-sys/WindStars/blob/f95b5e8213cb6e7d11deb76fd60ea887710434a8/checks/k-127-recall-return-20261228/README.zh-CN.md) blob c41156f884ea64304bed85ea8bef54c0d3271e94。仅叠73及048d112两份原补丁，两个顺序同854源码整树572114b3de2a4056110772acecb389cb04c9700f63aa1541c565640d00f81c85，可独立撤回，101 Web清单8b9dba583514dd49f275ea385bf23f66282f9263ebbcdb74fa9223146bee26f4，两构建逐字节一致，70固定资源不变，普通Vite关闭与纯K 5文件一致。生产高画质Linux Web实际星图/东坡导航选择及两种退出、独立合成旧键检查通过。
