@@ -1,0 +1,221 @@
+{
+  "schema": "windstars.p0-127k.rx7700s.hold.v1",
+  "status": "HOLD",
+  "reason": [
+    "no-verified-local-R8-63-source",
+    "preflight-RAM-below-6-GiB"
+  ],
+  "base": "f5043d1a79cc72edb401c28019b2d764f6d089e4",
+  "references": {
+    "motion": "36e04b28b81e6cc9ec053160d3a457e3ad2e146c",
+    "surface": "6ce476cb0b40461c05024777d8dda78b591aaf29",
+    "sourceReceipt": "54946666744e73fb7a04f08e4ecc4f8946621537",
+    "sourceReceiptFiles": 514,
+    "motionFiles": 604,
+    "sourceTsFilesAtEitherCommit": 0
+  },
+  "gate": {
+    "at": "2026-12-28 12:22:03 +0800",
+    "ac": true,
+    "idleSeconds": 9633.703,
+    "availableBytes": 6297812992,
+    "minIdleSeconds": 1200,
+    "minAvailableBytes": 6442450944,
+    "stopAtOrBelowBytes": 4294967296,
+    "gpuCompetition": "NOT CHECKED",
+    "gpuSamples": 0,
+    "launch": false
+  },
+  "workspace": {
+    "directories": 5542,
+    "archives": 18,
+    "errors": 0,
+    "motionFile": 0,
+    "buildFile": 0,
+    "targetsTogether": 0,
+    "candidateLauncher": 0,
+    "baselineLauncher": 1,
+    "candidateManifest": 0,
+    "baselineManifest": 1,
+    "archiveMotion": 0,
+    "archiveBuild": 0,
+    "archiveBoth": 0,
+    "archiveCandidateLauncher": 0,
+    "archiveBaselineLauncher": 1,
+    "archiveOther": 0
+  },
+  "local": {
+    "baseline": {
+      "role": "A",
+      "web": "84b734187b5d1213b64965e5cae3a1ad08b603a232fc51af2a4362e9a13f90cb",
+      "launcher": "98e68d631bb61b172671c55c1fa945e51b446c9d84f1d6cc6c45906b2b49be94",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "entries": 126,
+      "sums": "babe58d4ef0a5eb138f9e86c6092a0650536378f324fb40c68fe9166cda505fa",
+      "zip": "73a58c08b0c8b0cf88152537b5ed9bbcf5dd7294bf4ea52f4962058846c4a65d",
+      "guard": "d32a65fbe8a3a9abe64f2033636432f8fefe2f5e0196517b59de7a7ed46cbe8f",
+      "observer": "5c11e53fdaf340c7a129df1b49174c9cd8b246d0da1d966a459e5c84e5080c62",
+      "waypoints": 38,
+      "guide": "5e60f01fdcdff152d6fd13f75ad4f5c0e6ce280e328091f7fae40224d1552f63"
+    },
+    "coach": {
+      "files": 849,
+      "sha256": "87aa56313129457671257ca308a2fafa9a08ff3c3e49364aa21604533746c82f",
+      "missing": [
+        "src/world/p0-motion83.ts",
+        "tools/m04-69.mjs"
+      ],
+      "matchesA": false
+    }
+  },
+  "build": {
+    "nodeOnPath": "v24.14.0",
+    "requiredByReferenceBuild": "v24.24.0",
+    "localSourceVerified": false,
+    "privateTransferAttempted": false,
+    "patchesApplied": false,
+    "builtHere": false
+  },
+  "receiptOnly": {
+    "sourceChain": [
+      {
+        "files": 854,
+        "source": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513"
+      },
+      {
+        "files": 854,
+        "source": "ee12fd6e666a8eaa0afd9ff8323f11cd0c6200f6a7c898011c234d6a24bbd3f2",
+        "patch": "motion.patch",
+        "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873"
+      },
+      {
+        "files": 854,
+        "source": "3a8ccc194980a9706a8b7b443d3d3ccf09ccb30b82b38595d233e1b09fc1e7c9",
+        "patch": "kinematic.patch",
+        "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de"
+      }
+    ],
+    "reverse": "c904e5237d2bdf7475369a4d2f63e4f299c8aaa3604ed359727206854fd96513",
+    "patchChecks": [
+      {
+        "patch": "motion.patch",
+        "gitBlob": "5b66431ca409f5197a6b8583476517bdb1a9d736",
+        "sha256": "3df3ac2c79c28379070b5c0d06153dcf2614c89a1f5348cb42942acf9a944873",
+        "match": true,
+        "targets": 7
+      },
+      {
+        "patch": "kinematic.patch",
+        "gitBlob": "b3a1552e26dfac6b7ae9dab66fbf55d39676f064",
+        "sha256": "2ae5e1c455ae62109c1da003968c4c071b556d0a63a8c467415695f3df80a0de",
+        "match": true,
+        "targets": 4
+      }
+    ],
+    "uniqueTargets": 8,
+    "extraFlags": {
+      "VITE_WS_PRIVATE_P0_RAIL_127": "1",
+      "VITE_WS_PRIVATE_P0_TIDE_127K": "1"
+    },
+    "webK": "ea9cdc2033594a1835f7bce6ebffd2a6a4114c74378d2f351baf99a04af9e209",
+    "launcherK": "fe941781e329c7e0771bddf425aab3e9789a9be20b48fe9fb928f717746600b7",
+    "webEntries": 101,
+    "fixedAssets": 70
+  },
+  "planned": {
+    "roleOrder": [
+      "A",
+      "K",
+      "A"
+    ],
+    "clock": "natural",
+    "quality": "high",
+    "adaptive": false,
+    "canvas": [
+      1912,
+      948
+    ],
+    "dpr": 1
+  },
+  "observedNow": {
+    "starts": 0,
+    "frames": [
+      0,
+      0,
+      0
+    ],
+    "screenFps": null,
+    "rafFps": null,
+    "frameMsP50P95": null,
+    "fixedSteps": null,
+    "simulatedSeconds": null,
+    "simPerWallSecond": null,
+    "routeWallSeconds": null,
+    "gpu3DPct": null,
+    "cpuPct": null,
+    "drawCalls": null,
+    "triangles": null,
+    "visualParity": null,
+    "underground": "NOT RUN",
+    "summon": "NOT RUN",
+    "surface": "NOT RUN",
+    "fullWeb": "HOLD",
+    "nativeReplay": false
+  },
+  "historicalOnly": {
+    "scope": "HISTORICAL_SURFACE_ONLY",
+    "rowsSha256": "c611db27ceea67b96b0f6db9ad78335f26a47b1479b7d3eb6d40597a01bb796c",
+    "frameCount": 158,
+    "hostSamples": 49,
+    "windowMs": 22498,
+    "rafMs": 22390.4,
+    "fixedSteps": 946,
+    "simulatedSec": 15.76667,
+    "simPerWindowSec": 0.7008,
+    "simPerRafSec": 0.70417,
+    "rafFps": 7.0566,
+    "p50p95": {
+      "raf": [
+        133.5,
+        183.6
+      ],
+      "frame": [
+        130,
+        194.3
+      ],
+      "sim": [
+        67.4,
+        98.2
+      ],
+      "render": [
+        52.5,
+        81.8
+      ],
+      "draw": [
+        4844,
+        5279
+      ],
+      "tri": [
+        6694612,
+        6799967
+      ],
+      "test3D": [
+        14.3818,
+        19.7903
+      ],
+      "testCpu": [
+        8.511,
+        15.046
+      ]
+    },
+    "traceSha256": "c15fa587f5eed15698969b91d78a469616c33a51da015ad5abff530faeb0fa02"
+  },
+  "lastSnapshot": {
+    "at": "2026-12-28 12:31:25 +0800",
+    "ac": true,
+    "idleSeconds": 10195.844,
+    "availableBytes": 5850845184
+  },
+  "inspection": "Targeted names, loader digests and ZIP directories. No full-machine inventory.",
+  "unusedSourceScan": "Early broad project checksum walk stopped after the bounded marker scan completed."
+}
