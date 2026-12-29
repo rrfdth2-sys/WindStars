@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:50 P0 主相机静态索引，局部收益，HOLD/OFF
+
+- [53b074e8](https://github.com/rrfdth2-sys/WindStars/commit/53b074e852d405962ee2fb03b63cfb5ca5178082) [报告](https://github.com/rrfdth2-sys/WindStars/blob/53b074e852d405962ee2fb03b63cfb5ca5178082/checks/p0-four-main-20261229/README.zh-CN.md) blob73e72f76e8f9a4fbeba9093df9436ca71bc176aa。排除22封口、井口/道岔/补面后24组4026固定件建一次索引；96对区块79快，Linux原生局部CPU中位7.2→4.8ms，P95 20.000→19.997ms、约多2.1MiB，595848静态判定未漏可见对象，新实绘节省0。绕过所有者直接改变叶节点反例漏显，未启用。仍有每帧主镜8052世界矩阵更新、两次重放值不变，尚未改变传播。
+- 21个文件回读，关闭撤销101/101逐字节恢复。共享锁立即忙不排队，候选Web A/B/像素/FPS/Android NOT RUN，不称整帧增益。原正式图/联锁/物理/地图/冻结/双挡架保持，新轨0m，无APK。
+
 ## 2026-12-29 · 14:48 C03 长帧方向 TapAim 与 Forge 东坡双路标
 
 - C03 [160b371](https://github.com/rrfdth2-sys/WindStars/commit/160b371fb39fd68b9ea26e70589b71e1071c192d) [报告](https://github.com/rrfdth2-sys/WindStars/blob/160b371fb39fd68b9ea26e70589b71e1071c192d/checks/c03-longframe-20261229/README.zh-CN.md) blobac41ff6da7891c0118ecffd2b4a67ff0347c0b47。原真实控制器+调度短测11组2648步373事件，350ms右闪从误前4.43m→右4.42m；600ms左Q从误前2.83m→左0.69m，与分帧轨迹一致；375ms转镜右闪恢复右向。分帧306+边界423步逐项一致。普通76ms短推仍漏、右闪人物朝向仍前、无实际地面错向Web事件复现；真实触控/人工/Win/Android/FPS未测，TapAim独立HOLD且未与f913855组合叠加。101入口、83摘要、70资源、857回退合格，24文件读回。
