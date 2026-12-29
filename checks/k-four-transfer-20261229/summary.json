@@ -1,12 +1,12 @@
 {
   "notSameBuildEndToEnd": true,
-  "trace": "ba10ce7f2e6088499ee491895f034a551e471ab2ff255b20b770ec7725e87e17",
+  "trace": "92f23891c2353b14e76261966dc5d1a173a2f8104a6f4fbb3327b3f5bcddf748",
   "closed": false,
   "documents": 2,
-  "samples": 914,
-  "events": 320,
-  "inputRows": 94,
-  "trustedPointers": 65,
+  "samples": 1450,
+  "events": 567,
+  "inputRows": 181,
+  "trustedPointers": 134,
   "clicks": [
     [
       1,
@@ -127,6 +127,96 @@
       2,
       5705,
       "stick"
+    ],
+    [
+      2,
+      5735,
+      "map"
+    ],
+    [
+      2,
+      5735,
+      "wayNavigate"
+    ],
+    [
+      2,
+      5735,
+      "BUTTON"
+    ],
+    [
+      2,
+      6005,
+      "stick"
+    ],
+    [
+      2,
+      6188,
+      "stick"
+    ],
+    [
+      2,
+      6331,
+      "stick"
+    ],
+    [
+      2,
+      6541,
+      "stick"
+    ],
+    [
+      2,
+      6791,
+      "stick"
+    ],
+    [
+      2,
+      6881,
+      "stick"
+    ],
+    [
+      2,
+      6971,
+      "stick"
+    ],
+    [
+      2,
+      7192,
+      "stick"
+    ],
+    [
+      2,
+      7288,
+      "stick"
+    ],
+    [
+      2,
+      7365,
+      "stick"
+    ],
+    [
+      2,
+      7490,
+      "stick"
+    ],
+    [
+      2,
+      7574,
+      "stick"
+    ],
+    [
+      2,
+      7838,
+      "stick"
+    ],
+    [
+      2,
+      7892,
+      "stick"
+    ],
+    [
+      2,
+      8264,
+      "rail/call"
     ]
   ],
   "nonTrustedOnStartupAndFileSelection": [
@@ -167,22 +257,22 @@
   ],
   "main": {
     "first": 229,
-    "last": 5705,
-    "count": 914,
+    "last": 8912,
+    "count": 1450,
     "maxGap": 6,
     "solver": [
       229,
-      5705
+      8912
     ],
     "active": [
       106,
-      106
+      1164
     ],
-    "stepsOtherThan106": 0,
+    "stepsOtherThan106": 91,
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 914
+      "settings": 1450
     }
   },
   "refresh": null,
@@ -192,30 +282,36 @@
       0,
       "confirm",
       "The expression evaluated to a falsy value:\n\n  assert(info.ready==='1'&&!info.loading&&info.offli"
+    ],
+    [
+      2,
+      8072,
+      "drive",
+      "guard stationary while pressed [8066,\"docked\",[-94.74813842773438,29.068897857666016,-194.347381"
     ]
   ],
   "exportStatus": [],
   "firstClick": 325,
   "last": {
-    "n": 5705,
+    "n": 8912,
     "p": [
-      -51.053653717041016,
-      28.558310165405274,
-      -206.77796936035156
+      -94.74813842773438,
+      29.068897857666016,
+      -194.34738159179688
     ],
     "ground": true,
     "busy": false,
     "stage": "docked",
     "seat": "walk",
-    "railText": "",
-    "s": 1.8000000000000007,
-    "v": 0,
-    "lift": null,
-    "side": null,
-    "dir": null
+    "railText": "召车中",
+    "s": 10.502763024362013,
+    "v": 1.15,
+    "lift": "dock",
+    "side": "low",
+    "dir": 1
   },
   "coach": {
-    "samples": 897,
+    "samples": 1433,
     "legs": [
       {
         "name": "passenger",
@@ -274,7 +370,7 @@
       [
         "docked",
         3865,
-        5705
+        8912
       ]
     ],
     "rider": [
@@ -301,7 +397,7 @@
       [
         "walk",
         3919,
-        5705
+        8912
       ]
     ],
     "stationaryMine": true,
@@ -400,12 +496,238 @@
         "yaw": 0
       },
       "backup": true
+    },
+    {
+      "n": 7586,
+      "label": "foot-interchange",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "at": [
+          -85.14071655273438,
+          29.579146041870118,
+          -183.46165466308594
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 8174,
+      "label": "wait-platform",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.251861572265625,
+          19.589319176904816,
+          -182.34738159179688
+        ],
+        "yaw": 0
+      },
+      "backup": true
     }
   ],
-  "samePageCoachToDispatch": false,
+  "samePageCoachToDispatch": true,
   "samePageCoachToLowerDismount": false,
   "standingReverse": "NOT RUN",
   "recalledAfterReverse": "NOT RUN",
   "webFullRoundtrip": "NOT RUN",
-  "dynamicClearance": "NOT RUN"
+  "dynamicClearance": "NOT RUN",
+  "hudNavigation": [
+    5735,
+    5735,
+    5735
+  ],
+  "noSharedPlatformButtons": true,
+  "walkTransfer": {
+    "start": 4459,
+    "end": 8264,
+    "sampled3d": 125.182454,
+    "sampledFootDriftMax": 0.929346,
+    "air": [],
+    "guides": [
+      "✧ 流灯茶棚 ↓ 306 m",
+      "✧ 流灯茶棚 ↓ 307 m",
+      "✧ 流灯茶棚 ↓ 305 m",
+      "✧ 流灯茶棚 ↓ 304 m",
+      "✧ 流灯茶棚 ↓ 303 m",
+      "↑ 绕到车场北端外 · 24 m",
+      "↑ 绕到车场北端外 · 23 m",
+      "↑ 绕到车场北端外 · 22 m",
+      "↑ 绕到车场北端外 · 21 m",
+      "↑ 绕到车场北端外 · 20 m",
+      "↑ 绕到车场北端外 · 19 m",
+      "↑ 绕到车场北端外 · 18 m",
+      "↑ 绕到车场北端外 · 17 m",
+      "↑ 绕到车场北端外 · 16 m",
+      "↑ 绕到车场北端外 · 15 m",
+      "↑ 绕到车场北端外 · 14 m",
+      "↑ 绕到车场北端外 · 13 m",
+      "↑ 绕到车场北端外 · 12 m",
+      "↑ 绕到车场北端外 · 11 m",
+      "↑ 绕到车场北端外 · 10 m",
+      "↑ 绕到车场北端外 · 9 m",
+      "↑ 绕到车场北端外 · 8 m",
+      "↑ 绕到车场北端外 · 7 m",
+      "↑ 绕到车场北端外 · 6 m",
+      "↑ 绕到车场北端外 · 5 m",
+      "↑ 绕到车场北端外 · 4 m",
+      "↑ 绕到车场北端外 · 3 m",
+      "↑ 绕到车场北端外 · 2 m",
+      "↑ 绕到车场北端外 · 1 m",
+      "← 在轨端外向西转 · 10 m",
+      "← 在轨端外向西转 · 9 m",
+      "← 在轨端外向西转 · 8 m",
+      "← 在轨端外向西转 · 7 m",
+      "← 在轨端外向西转 · 6 m",
+      "← 在轨端外向西转 · 5 m",
+      "← 在轨端外向西转 · 4 m",
+      "← 在轨端外向西转 · 3 m",
+      "← 在轨端外向西转 · 2 m",
+      "← 在轨端外向西转 · 1 m",
+      "← 朝北坡双石走 · 4 m",
+      "← 朝北坡双石走 · 3 m",
+      "← 朝北坡双石走 · 2 m",
+      "↙ 朝北坡双石走 · 2 m",
+      "↙ 朝北坡双石走 · 1 m",
+      "↙ 沿双石东侧上坡 · 12 m",
+      "↙ 沿双石东侧上坡 · 11 m",
+      "↙ 沿双石东侧上坡 · 10 m",
+      "↙ 沿双石东侧上坡 · 9 m",
+      "↙ 沿双石东侧上坡 · 8 m",
+      "↙ 沿双石东侧上坡 · 7 m",
+      "↓ 沿双石东侧上坡 · 6 m",
+      "↓ 沿双石东侧上坡 · 5 m",
+      "↓ 沿双石东侧上坡 · 4 m",
+      "↓ 沿双石东侧上坡 · 3 m",
+      "↓ 沿双石东侧上坡 · 2 m",
+      "↓ 沿双石东侧上坡 · 1 m",
+      "↙ 向西南上坡脊 · 20 m",
+      "↙ 向西南上坡脊 · 19 m",
+      "↙ 向西南上坡脊 · 18 m",
+      "↙ 向西南上坡脊 · 17 m",
+      "↙ 向西南上坡脊 · 16 m",
+      "↙ 向西南上坡脊 · 15 m",
+      "↙ 向西南上坡脊 · 14 m",
+      "↓ 向西南上坡脊 · 13 m",
+      "↓ 向西南上坡脊 · 12 m",
+      "↓ 向西南上坡脊 · 11 m",
+      "↓ 向西南上坡脊 · 10 m",
+      "↓ 向西南上坡脊 · 9 m",
+      "↓ 向西南上坡脊 · 8 m",
+      "↓ 向西南上坡脊 · 7 m",
+      "↓ 向西南上坡脊 · 6 m",
+      "↓ 向西南上坡脊 · 5 m",
+      "↓ 向西南上坡脊 · 4 m",
+      "↙ 向西南上坡脊 · 3 m",
+      "↓ 向西南上坡脊 · 2 m",
+      "↓ 向西南上坡脊 · 1 m",
+      "↓ 过脊线放慢脚步 · 6 m",
+      "↓ 过脊线放慢脚步 · 5 m",
+      "↓ 过脊线放慢脚步 · 4 m",
+      "↓ 过脊线放慢脚步 · 3 m",
+      "↓ 过脊线放慢脚步 · 2 m",
+      "↓ 过脊线放慢脚步 · 1 m",
+      "↓ 缓行下坡到站坪东 · 18 m",
+      "↓ 缓行下坡到站坪东 · 17 m",
+      "↓ 缓行下坡到站坪东 · 16 m",
+      "↓ 缓行下坡到站坪东 · 15 m",
+      "↓ 缓行下坡到站坪东 · 14 m",
+      "↓ 缓行下坡到站坪东 · 13 m",
+      "↓ 缓行下坡到站坪东 · 12 m",
+      "↓ 缓行下坡到站坪东 · 11 m",
+      "↓ 缓行下坡到站坪东 · 10 m",
+      "↓ 缓行下坡到站坪东 · 9 m",
+      "↓ 缓行下坡到站坪东 · 8 m",
+      "↓ 缓行下坡到站坪东 · 7 m",
+      "↓ 缓行下坡到站坪东 · 6 m",
+      "↓ 缓行下坡到站坪东 · 5 m",
+      "↓ 缓行下坡到站坪东 · 4 m",
+      "↓ 缓行下坡到站坪东 · 3 m",
+      "↓ 缓行下坡到站坪东 · 2 m",
+      "↓ 缓行下坡到站坪东 · 1 m",
+      "↓ 外沿小转弯，勿穿轨 · 3 m",
+      "↓ 外沿小转弯，勿穿轨 · 2 m",
+      "↓ 外沿小转弯，勿穿轨 · 1 m",
+      "↖ 沿站坪入口缓行 · 3 m",
+      "↖ 沿站坪入口缓行 · 2 m",
+      "↖ 沿站坪入口缓行 · 1 m",
+      "↖ 沿站坪中线缓行 · 5 m",
+      "↖ 沿站坪中线缓行 · 4 m",
+      "↖ 沿站坪中线缓行 · 3 m",
+      "↖ 沿站坪中线缓行 · 2 m",
+      "↖ 沿站坪中线缓行 · 1 m",
+      "↖ 在站台中部站稳 · 8 m",
+      "↖ 在站台中部站稳 · 7 m",
+      "↖ 在站台中部站稳 · 6 m",
+      "↖ 在站台中部站稳 · 5 m",
+      "↖ 在站台中部站稳 · 4 m",
+      "↖ 在站台中部站稳 · 3 m",
+      "↖ 在站台中部站稳 · 2 m",
+      "↖ 在站台中部站稳 · 1 m",
+      "✧ 流灯茶棚 ↓ 310 m",
+      "✧ 流灯茶棚 ↓ 311 m"
+    ]
+  },
+  "tide": {
+    "firstActive": 7838,
+    "lastActive": 8912,
+    "railBody": [
+      803158892473
+    ],
+    "callClicks": [
+      8264
+    ],
+    "firstPositive": 8276,
+    "guideHeld": 24,
+    "staleFinger": {
+      "down": 7922,
+      "stickDown": 7940,
+      "guideEnded": 7982,
+      "stickCentered": 8012,
+      "stillHeldAt": 8078,
+      "up": 8078,
+      "enabled": 8084,
+      "lastIdle": 8174,
+      "staleDispatched": false,
+      "samePointerThroughEnable": "NOT RUN",
+      "pausedBecauseStickHeld": true
+    },
+    "tracks": [
+      [
+        "signal",
+        7838,
+        8414
+      ],
+      [
+        "points",
+        8420,
+        8462
+      ],
+      [
+        "lower",
+        8468,
+        8912
+      ]
+    ],
+    "occupied": 59,
+    "points": [
+      [
+        8564,
+        8912
+      ]
+    ],
+    "longitudinal": 8.702763,
+    "liftMotion": 0,
+    "liftRange": null,
+    "lift": [
+      [
+        "dock",
+        8270,
+        8912
+      ]
+    ],
+    "hpMin": 100
+  }
 }

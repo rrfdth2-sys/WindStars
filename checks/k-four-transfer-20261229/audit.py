@@ -160,6 +160,15 @@ if refresh:
 ts=[r for r in journey if r['active']]
 report.update(samePageCoachToDispatch=False,samePageCoachToLowerDismount=False,standingReverse='NOT RUN',recalledAfterReverse='NOT RUN',webFullRoundtrip='NOT RUN',dynamicClearance='NOT RUN')
 if ts:
+ mapTouch=clicked('map')
+ navTouch=clicked('wayNavigate')
+ path=[e for e in inp if e['doc']==2 and e['event']=='click' and e['trusted'] and '松岭南站' in (e.get('label') or '') and '东坡' in e['label']]
+ assert clear and path and mapTouch and navTouch and clear['n']<mapTouch<=navTouch<=path[0]['step']<ts[0]['n']
+ assert all(not q['yard'] and not q['coach']['door'] and q['coach']['legs']==3 and q['coach']['v']==0 for q in ts)
+ assert all(q['busy'] or q['cap'] for q in ts)
+ assert all(not visible(q,'board','rail') for q in ts if q.get('call') or q.get('v') or q.get('dy'))
+ assert all(not q['fault'] for q in ts)
+ report.update(hudNavigation=[mapTouch,navTouch,path[0]['step']],noSharedPlatformButtons=True)
  assert all(r.get('v')==0 for r in journey if r['n']<(rail('call') or 10**9))
  assert all(not r.get('call') or r['cap'] and not r['busy'] for r in ts)
  moving=[r for r in ts if r.get('dy')]
@@ -185,6 +194,27 @@ if ts:
   assert not any(r['v'] or r.get('call') for r in early)
   assert not held['call'] and not actionable['call'] and not released['call']
   anti=dict(down=downs[-1]['step'],enabled=actionable['n'],up=ups[0]['step'],lastIdle=released['n'])
+ if not released and any(e['label']=='both-up-idle' for e in by('snapshot')):
+  held=next(e for e in by('snapshot') if e['label']=='old-press-held')
+  idle=next(e for e in by('snapshot') if e['label']=='both-up-idle')
+  d=next(e for e in inp if e['doc']==2 and e['event']=='pointerdown' and e['button']=='rail/call' and e.get('disabled'))
+  j=next(e for e in inp if e['event']=='pointerdown' and e['button']=='stick' and e['doc']==2 and e['step']>d['step'])
+  def endPress(p):return next(e for e in inp if e['doc']==2 and e['event']=='pointerup' and e['id']==p['id'] and e['step']>p['step'])
+  u=endPress(d);w=endPress(j)
+  assert d['step']<=held['n']<j['step']<u['step']==w['step']<idle['n'] and u['disabled'] and u['button']=='rail/call'
+  assert u['id']!=w['id'] and w['button']=='stick'
+  window=segment(d['step'],u['step'])
+  center=next(e for e in inp if e['doc']==2 and e['event']=='pointermove' and e['id']==j['id'] and abs(e['x']-87)<.5 and abs(e['y']-273)<.5)
+  assert window and '站台中部' in window[0]['guide'] and '站台中部' not in window[-1]['guide']
+  assert math.dist(window[-1]['p'],window[0]['p'])>.6 and all(r['railText']=='等候站稳' and not visible(r,'call','rail') for r in window)
+  assert not any(r['v'] or r.get('call') or r['s']!=window[0]['s'] for r in segment(d['step'],idle['n']))
+  assert not any(e['step']<=idle['n'] for e in hits('rail/call'))
+  unlocked=first(ts,lambda r:r['n']>=u['step'] and visible(r,'call','rail'))
+  assert unlocked and unlocked['n']<=idle['n'] and idle['railText']=='召唤潮汐矿车'
+  assert any(e['message'].startswith('guard stationary while pressed') for e in by('pause'))
+  anti=dict(down=d['step'],stickDown=j['step'],guideEnded=first(window,lambda r:'站台中部' not in r['guide'])['n'],
+    stickCentered=center['step'],stillHeldAt=window[-1]['n'],up=u['step'],enabled=unlocked['n'],lastIdle=idle['n'],
+    staleDispatched=False,samePointerThroughEnable='NOT RUN',pausedBecauseStickHeld=True)
  dispatch=rail('call')
  if firstMove:
   assert dispatch and dispatch<firstMove['n']
@@ -192,6 +222,7 @@ if ts:
    assert clear['n']<dispatch
    fs=segment(clear['n'],dispatch)
    assert all(not r['busy'] and r['anim']!='flight' for r in fs)
+   assert min(r['hp']for r in fs)==100 and all(r['cap'] for r in fs)
    report.update(samePageCoachToDispatch=True,walkTransfer=dict(start=fs[0]['n'],end=fs[-1]['n'],
     sampled3d=rounds(fs),sampledFootDriftMax=round(max(math.dist(a['p'],b['p']) for a,b in zip(fs,fs[1:])),6),
     air=[[lo,hi] for k,lo,hi in stages(fs,lambda r:r['ground']) if not k],
