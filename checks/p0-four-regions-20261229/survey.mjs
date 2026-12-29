@@ -16,6 +16,46 @@ export function install(){
    if(!sun||layers.size!==ref.size)throw Error('world identity');
    return {layers,ref,sun};
  }
+ // Private upper-bound probe on the first census only. No geometry writes.
+ // The real vertex stream is kept local. Include the largest CC0 wind
+ // displacement in both directions, then apply each real instance matrix.
+ function extents(data){
+   const seen=new Map(),rows=[];
+   for(const [i,o]of data.ref){
+     const cc=o.name.startsWith('cc0/'),g=o.geometry,m=o.material;
+     if(!o.isMesh||o.isSkinnedMesh||o.morphTargetInfluences||!g||!m||m.displacementMap||
+        !(m.isMeshLambertMaterial||cc&&m.isMeshStandardMaterial)||o.name.startsWith('p0-59/'))continue;
+     const p=g.attributes.position;
+     if(!p||!p.count||p.itemSize!==3||p.isGLBufferAttribute)continue;
+     let b=seen.get(p);
+     if(!b){
+       b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+       for(let j=0;j<p.count;j++){
+         const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+         b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.min(b[2],z);
+         b[3]=Math.max(b[3],x);b[4]=Math.max(b[4],y);b[5]=Math.max(b[5],z);
+       }
+       seen.set(p,b);
+     }
+     if(!b.every(Number.isFinite))continue;
+     const wind=cc ? .018*Math.max(b[4],0):0;
+     const mid=[0,1,2].map(k=>(b[k+3]+b[k])/2);
+     const half=[0,1,2].map(k=>(b[k+3]-b[k])/2+[wind,0,.31*wind][k]);
+     const box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+     const mx=o.matrixWorld.clone(),tmp=mx.clone(),n=o.isInstancedMesh?o.count:1;
+     for(let k=0;k<n;k++){
+       if(o.isInstancedMesh){o.getMatrixAt(k,tmp);mx.multiplyMatrices(o.matrixWorld,tmp)}
+       const a=mx.elements;
+       for(let j=0;j<3;j++){
+         const pos=a[j+12]+a[j]*mid[0]+a[j+4]*mid[1]+a[j+8]*mid[2];
+         const d=Math.abs(a[j])*half[0]+Math.abs(a[j+4])*half[1]+Math.abs(a[j+8])*half[2]+.05;
+         box[j]=Math.min(box[j],pos-d);box[j+3]=Math.max(box[j+3],pos+d);
+       }
+     }
+     if(n>0&&box.every(Number.isFinite))rows.push([i,...box]);
+   }
+   return rows;
+ }
  function columns(data){
    const a=[];
    for(const [i,o]of data.ref){
@@ -125,7 +165,11 @@ export function install(){
      stamp(lane+'.end');frame[lane]=delta(n);
      if(lane==='grade'){
        seq.push(frame);
-       if(snap){snap.frame=frame;snap.nodes=columns(snap.data);delete snap.data}
+       if(snap){
+         snap.frame=frame;snap.nodes=columns(snap.data);
+         if(!snap.x)snap.boxes=extents(snap.data);
+         delete snap.data;
+       }
        frame=null;
      }
    }
