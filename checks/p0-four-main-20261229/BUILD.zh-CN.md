@@ -19,7 +19,7 @@
 | [默认关闭](off.json) | 858 | 101 / 101 | 70 / 17 |
 | [补丁撤回](reverse.json) | 857 | 101 / 101 | 70 / 17 |
 
-三次串行构建均通过 TypeScript、30 个存储用例、6 个入口拒绝、29 个代码块可达和生产 play.mjs --verify。去掉新开关后的构建观测摘要相同。关闭和撤销后的整个运行目录分别与原版重建逐字节核对，无差异。没有发布包、安装客户端、导入存档或启动 Windows 软件。
+三次串行构建均通过 TypeScript、30 个存储用例、6 个入口拒绝、29 个代码块可达和生产 play.mjs --verify。关闭与撤销的入口转换摘要一致。开启版多一个开关，转换后的主入口多一行本帧许可，转换摘要相应不同。用 [入口重放脚本](transform.mjs) 独立核对了三次实际构建的原始摘要，开启版仅移除这一行便与关闭、撤销两个入口逐字节相同。去掉开关及 transformedMain 字段后其余观测摘要一致，见 [核对结果](transform.json)。关闭和撤销后的整个运行目录分别与原版重建逐字节核对，无差异。没有发布包、安装客户端、导入存档或启动 Windows 软件。
 
 临时旁路可令 `renderer.__fourMainOwner.active=false`。完整撤回直接使用原版交付，或只在私测树内对该补丁先运行 `git apply --reverse --check` 再反向应用。无持久开关或存档迁移。
 
@@ -32,4 +32,5 @@ do
 done
 diff -qr "$FOUR_RETAINED_BASELINE/runner" "$PRIVATE/off/runner"
 diff -qr "$FOUR_RETAINED_BASELINE/runner" "$PRIVATE/reverse/runner"
+node transform.mjs "$PRIVATE" "$INPUTS"
 ```
