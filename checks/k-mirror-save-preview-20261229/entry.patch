@@ -1,0 +1,290 @@
+--- a/driver.mjs
++++ b/driver.mjs
+@@ -13,5 +13,5 @@
+ const here=dirname(fileURLToPath(import.meta.url)),root=process.cwd(),boot=join(root,'play.mjs'),entry='https://appassets.androidplatform.net/index.html'
+ const sha=b=>createHash('sha256').update(b).digest('hex')
+-const build=JSON.parse(read(join(here,'build.json'))),fixtures=JSON.parse(read(join(here,'inputs-summary.json')))
++const build=JSON.parse(read(join(here,'build.json')))
+ assert.equal(sha(read(boot)),build.launcher)
+ assert.equal(build.launcher,'80bcf02b9efc87f0c4df355cbf7ce5002bdaf1606642bf27347db712ce0dbacf')
+@@ -21,16 +21,16 @@
+ assert.equal(sha(read(join(base,'src/core/save.ts'))),'f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371')
+ assert.deepEqual(process.argv.slice(1),[boot,'--high'])
+-assert(['A','B','restart'].includes(mode))
+-const group=mode==='A'?'A':'B'
++assert.equal(mode,'release')
++const group=mode
+ const home=join(dir,'home-'+group),downloads=join(home,'Downloads','WindStars')
+ assert.equal(homedir(),home)
+ const profile=join(home,'.local','share','WindStars',build.profile,'Profile')
+ const fresh=!existsSync(join(profile,'Default'))
+-assert.equal(fresh,mode!=='restart')
++assert(fresh)
+ const require=createRequire(join(base,'package.json'))
+ const bytes=require('esbuild').buildSync({entryPoints:[join(base,'src/core/save.ts')],platform:'node',format:'esm',bundle:true,write:false,logLevel:'silent'}).outputFiles[0].contents
+ const {decodeSave}=await import('data:text/javascript;base64,'+Buffer.from(bytes).toString('base64'))
+ const {chromium}=createRequire(boot)('./runtime/index.js'),launch=chromium.launchPersistentContext
+-const viewport={width:872,height:520},timeout=210000
++const viewport={width:872,height:520},timeout=360000
+ const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ const prefix='windstars.u01-g-m02-unified-copy-v2.'
+@@ -41,5 +41,5 @@
+ const report={mode,profile:group,fresh,manifest:build.manifest,launcher:build.launcher,driver:sha(read(fileURLToPath(import.meta.url))),
+  entry,cli:'node play.mjs --high',testArgument:false,viewport,androidBridgeInjected:false,storageWritesByDriver:0,
+- events:[],menus:[],boot:[],nav:[],requests:[],responses:[],exports:[],imports:[],storage:[],world:[],actions:[],status:'HOLD',errors:[],crashes:0,downloads:[],photos:[]}
++ keys:[],frames:[],checkpoints:[],events:[],menus:[],boot:[],nav:[],requests:[],responses:[],exports:[],imports:[],storage:[],world:[],actions:[],status:'HOLD',errors:[],crashes:0,downloads:[],photos:[]}
+ let doc=0,curr='',page,ctx,done=false
+ const store=()=>{write(log+'.tmp',JSON.stringify(report,null,1)+'\n');renameSync(log+'.tmp',log)}
+@@ -255,101 +255,135 @@
+  return Math.hypot(...data.xyz.map((v,i)=>v+origin[i]-s.world[i]))
+ }
+-async function deliverA(){
+- const a=JSON.parse(read(join(dir,'A.json'))).exports[0]
+- const folder=join(dir,'home-A','Downloads','WindStars')
+- const list=readdirSync(folder).filter(k=>sha(k)===a.nameTag)
+- assert.equal(list.length,1)
+- const path=join(folder,list[0]);assert.equal(sha(read(path)),a.file)
+- return {a,path}
+-}
+-async function rerender(a,old,tag){
+- const s=await world(tag)
+- const boot=report.boot.at(-1)
+- assert.equal(boot.backup,old.payloadHash)
+- assert.equal(s.backup,old.payloadHash)
+- const delta=compare(a.data,s.data),dist=distanceTo(a.data,report.world.at(-1))
+- assert(dist<.25)
+- report[tag]={delta,dist,stableBackup:true}
+- store();return s
+-}
++const yard=k=>'#m02-unified-yard-controls [data-yard="'+k+'"]'
++const advance=n=>page.waitForFunction(n=>document.getElementById('world').__p0SealedRead().steps>=n,n,{timeout:330000})
++async function observe(){
++ await page.evaluate(d=>{
++  const c=document.getElementById('world'),el=id=>document.getElementById(id),j=s=>JSON.parse(c.dataset[s]??'null')
++  let last=-1
++  function frame(){
++   const a=c.__p0SealedRead()
++   if(a.steps!==last){
++    last=a.steps
++    const state=c.c03ReadOnly,m=c.__p0SolverRead(),g=c.__p0Guard53(),w=j('m02UnifiedYard'),r=w?.receiver,k=j('m02Coach'),p=j('m02TideShaft')
++    const old=r?!!(r.closed&&r.bufferEnabled&&r.bufferSolid&&!r.authority&&!w.routeGrant&&!r.donorMounted):null
++    const sealed=p?.noPublicRouting===true&&p?.closedPort==='m02.ridge-link.run.end'&&p?.externalCap?.id==='m02.ridge-link.saddle.limit'
++    const info={doc:d,n:last,ground:state.grounded,p:state.p,busy:state.busy,solve:m.steps,restore:m.restored,bypass:m.bypass,
++      fallback:!!(a.fallback||g.fallbacks),buffers:a.buffers.map(Number),old,sealed,stock:[g.vehicles,g.lifts],quality:el('quality').selectedIndex,
++      lost:c.getContext('webgl2').isContextLost(),online:navigator.onLine,diag:['copy','summary','raw'].every(id=>!el('ws-full-perf-'+id).getClientRects().length),
++      coach:k?{phase:k.phase,hold:k.hold,same:k.same,door:k.door,deck:k.deck,s:k.s,v:k.v,metres:k.travel.totalM,receiver:k.receiver,donor:!!k.donor,shaft:!!k.shaft}:null}
++    console.log('wsFrame '+JSON.stringify(info))
++   }
++   requestAnimationFrame(frame)
++  }
++  frame()
++ },doc)
++}
++async function sample(label){
++ const s=await page.evaluate(()=>{
++   const c=document.getElementById('world'),state=c.c03ReadOnly,y=JSON.parse(c.dataset.m02Coach??'null')
++   const buttons=[...document.querySelectorAll('#m02-unified-yard-controls button[data-yard]')].filter(b=>b.getClientRects().length).map(b=>{
++    const box=b.getBoundingClientRect(),hit=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)
++    return {key:b.dataset.yard,title:b.textContent.trim(),hit:hit===b||b.contains(hit),enabled:!b.disabled}
++   })
++   return {n:c.__p0SealedRead().steps,p:state.p,ground:state.grounded,busy:state.busy,buttons,quality:document.querySelector('#quality').selectedIndex,
++    coach:y?{phase:y.phase,hold:y.hold,handles:y.handles,receiver:y.receiver,donor:!!y.donor,shaft:!!y.shaft,same:y.same,door:y.door,deck:y.deck,metres:y.travel.totalM,v:y.v}:null}
++ })
++ report.checkpoints.push({doc,label,...s});store()
++ console.log('SAMPLE',doc,label,s.n,s.ground,s.coach?.phase,s.coach?.metres)
++ assert.equal(s.quality,2)
++ if(s.coach)assert(s.coach.receiver&&!s.coach.donor&&!s.coach.shaft&&s.coach.same&&!s.coach.door)
++ return s
++}
++const usable=(z,key,title)=>z.buttons.some(b=>b.key===key&&b.title===title&&b.enabled&&b.hit)
+ async function run(){
+  await page.waitForURL(entry,{waitUntil:'domcontentloaded',timeout})
+- const marker=await world('initial')
+- if(mode!=='restart'){
+-  assert(!report.boot[0].current&&!report.boot[0].backup)
+-  assert.equal(marker.data.count[1],0)
+-  await menu()
+-  assert(!await at('#exportPrevious').isVisible())
+- }else assert(report.boot[0].current&&report.boot[0].backup)
+- if(mode==='A'){
+-  const input=join(dir,'A.local.json')
+-  assert.equal(sha(read(input)),fixtures.A.file)
+-  await choose(input,'load-A','restore')
+-  await menu()
+-  step('preference')
+-  assert(await at('#shake').isChecked())
+-  await click('#shake');assert(!await at('#shake').isChecked())
+-  const a=await exportClick('primary')
+-  assert(a.data.count[1]===3&&a.data.count[2]===1&&!a.data.shake&&a.data.quality===2)
+-  await capture('saved')
+-  const b=await exportClick('repeat')
+-  assert.equal(b.file,a.file);assert.notEqual(b.nameTag,a.nameTag)
+- }else if(mode==='B'){
+-  const {a,path}=await deliverA()
+-  const start=await exportClick('B-start')
+-  const input=join(dir,'B.local.json')
+-  assert.equal(sha(read(input)),fixtures.B.file)
+-  const prior=await choose(input,'load-B','restore')
+-  assert.equal(prior.backup,start.payloadHash)
+-  await menu()
+-  const before=await exportClick('B-before')
+-  assert(before.data.shake&&before.data.count[1]===1&&before.data.count[2]===1)
+-  assert.notEqual(before.data.fieldHash.quests,a.data.fieldHash.quests)
+-  assert.notEqual(before.data.fieldHash.stars,a.data.fieldHash.stars)
+-  const old=await exportClick('B-start-backup',true)
+-  assert.equal(old.file,start.file)
+-  await choose(join(dir,'invalid.local.json'),'damaged','bad')
+-  await choose(path,'cancel-A','cancel')
+-  assert.equal(report.imports.at(-1).nameTag,a.nameTag)
+-  const b=await snap('protected')
+-  assert.equal(b.current,before.payloadHash);assert.equal(b.backup,start.payloadHash)
+-  const restored=await choose(path,'restore-A','restore')
+-  assert.equal(report.imports.at(-1).nameTag,a.nameTag)
+-  assert.equal(restored.backup,before.payloadHash)
+-  await menu()
+-  const backup=await exportClick('B-original-backup',true)
+-  assert.equal(backup.file,before.file)
+-  await capture('backup')
+-  // Explicit export invokes the same save() used on pagehide, while the menu
+-  // pauses simulation. Pin its latest grounded pose, not a stale load-frame pose.
+-  const current=await exportClick('B-current-before-refresh')
+-  compare(a.data,current.data)
+-  step('reload')
+-  const beforeRefresh=await snap('before-refresh')
+-  assert.equal(beforeRefresh.current,current.payloadHash)
+-  assert.equal(beforeRefresh.backup,before.payloadHash)
+-  await page.reload({waitUntil:'domcontentloaded',timeout:300000})
+-  const stable=await rerender(a,before,'refreshed')
+-  assert.equal(report.boot.at(-1).current,beforeRefresh.current)
+-  assert.equal(stable.backup,before.payloadHash)
+-  await menu()
+-  const exit=await exportClick('B-before-restart')
+-  compare(a.data,exit.data)
+- }else{
+-  const {a}=await deliverA()
+-  const prev=JSON.parse(read(join(dir,'B.json'))),old=prev.exports.find(x=>x.label==='B-before')
+-  const launch=report.boot[0]
+-  assert.equal(launch.backup,old.payloadHash)
+-  report.restart={delta:compare(a.data,marker.data),dist:distanceTo(a.data,report.world[0]),stableBackup:true,exactAtExit:launch.current===prev.exitSlot}
+-  assert(report.restart.dist<=.25)
+-  assert(report.restart.exactAtExit)
+-  await menu()
+-  assert(await at('#exportPrevious').isVisible())
+-  const backup=await exportClick('restart-backup',true)
+-  assert.equal(backup.file,old.file)
+-  const resumed=await exportClick('restart-current')
+-  report.restart.reexport=compare(a.data,resumed.data)
++ const freshSlot=await world('natural-start')
++ assert(!report.boot[0].current&&!report.boot[0].backup&&freshSlot.data.count[1]===0)
++ assert.equal(report.world[0].title,'风语草原')
++ await observe()
++ step('map-key')
++ await page.keyboard.press('m')
++ await at('#wayNavigate').waitFor({state:'visible',timeout})
++ const nav=await at('#wayNavigate').innerText()
++ assert(nav.includes('步行导航'))
++ await click('#wayNavigate')
++ await at('#wayList').waitFor({state:'visible',timeout})
++ report.map=await page.evaluate(()=>({title:document.getElementById('title').textContent,open:!!document.querySelector('dialog[open]'),items:document.querySelectorAll('#wayList button').length,
++    navigation:document.getElementById('wayNavigate').textContent.trim()}))
++ assert(report.map.open&&report.map.items>0)
++ await click('#close')
++ await at('dialog[open]').waitFor({state:'detached',timeout})
++ step('explore-W')
++ const a=await sample('meadow')
++ assert(a.ground&&!a.busy&&Math.hypot(a.p[0],a.p[2]-115)<.5)
++ await page.keyboard.down('w')
++ try{
++  await page.waitForFunction(({p,n})=>{
++   const c=document.getElementById('world'),h=c.c03ReadOnly,m=c.__p0SealedRead()
++   return Math.hypot(h.p[0]-p[0],h.p[2]-p[2])>=10.5||m.steps-n>=290
++  },a,{timeout:450000})
++ }finally{await page.keyboard.up('w')}
++ const coast=await sample('released')
++ await advance(coast.n+30)
++ const b=await sample('explored')
++ report.walk={from:a.p,to:b.p,horizontal:Math.hypot(b.p[0]-a.p[0],b.p[2]-a.p[2]),steps:b.n-a.n}
++ assert(b.ground&&!b.busy&&report.walk.horizontal>2)
++ await menu()
++ const own=await exportClick('new-export')
++ assert.equal(own.data.quality,2)
++ assert(distanceTo(own.data,{world:b.p})<.25)
++ const input=process.env.WS_STATION
++ assert.equal(sha(read(input)),'5352230252e643abde802e809c8e4cf5f7283f45b119d62b5b40932d0ddbe6eb')
++ const landed=await choose(input,'menu-station','restore')
++ assert.equal(landed.backup,own.payloadHash)
++ assert.equal(landed.data.count[1],3)
++ assert.equal(landed.data.count[2],1)
++ assert.equal(landed.data.volume,.37);assert(!landed.data.shake)
++ await observe()
++ await menu()
++ const previous=await exportClick('meadow-backup',true)
++ assert.equal(previous.file,own.file)
++ await click('#close')
++ await at('dialog[open]').waitFor({state:'detached',timeout})
++ step('silver-platform')
++ await at(yard('passenger')).waitFor({state:'visible',timeout})
++ const deck=await sample('platform')
++ assert(deck.ground&&!deck.busy&&!deck.coach&&usable(deck,'passenger','召唤客车'))
++ assert(Math.hypot(deck.p[0]+61.76425,deck.p[1]-31.24690,deck.p[2]+202.82183)<.25)
++ await click(yard('passenger'))
++ await page.waitForFunction(()=>JSON.parse(document.getElementById('world').dataset.m02Coach??'null')?.phase==='calling',null,{timeout})
++ const grant=await sample('calling')
++ step('empty-approach')
++ await page.waitForFunction(start=>{
++   const c=document.getElementById('world'),k=JSON.parse(c.dataset.m02Coach??'null')
++   return k?.phase!=='calling'||k.travel.totalM>=2.5||c.__p0SealedRead().steps>=start+264
++ },grant.n,{timeout:480000})
++ const moving=await sample('in-motion')
++ assert(moving.coach.phase==='calling'&&moving.coach.metres>grant.coach.metres&&Math.abs(moving.coach.v)>0&&usable(moving,'stop','紧急停车'))
++ step('emergency-stop')
++ await click(yard('stop'))
++ await page.waitForFunction(()=>{
++  const k=JSON.parse(document.getElementById('world').dataset.m02Coach??'null')
++  return k?.phase==='hold'&&k.v===0
++ },null,{timeout:380000})
++ const stopped=await sample('stopped')
++ await advance(stopped.n+24)
++ const held=await sample('held')
++ for(const s of [stopped,held]){
++  assert(s.coach.phase==='hold'&&s.coach.hold==='user-stop'&&s.coach.v===0&&s.coach.metres===stopped.coach.metres)
++  assert.deepEqual(s.coach.handles,moving.coach.handles)
+  }
++ assert.deepEqual(grant.coach.handles,held.coach.handles)
++ assert(held.ground&&held.coach.deck&&held.coach.metres>=moving.coach.metres)
++ report.station={calling:grant.n,moving:moving.n,braked:stopped.n,stable:held.n,metres:held.coach.metres,beforeBrake:Math.abs(moving.coach.v),sameHandles:true}
++ assert.equal(report.boot.length,2)
++ assert.equal(report.imports.length,1)
++ assert(report.boot.every(x=>x.old.every(Boolean)))
++ assert(report.frames.length>10&&report.frames.every(s=>s.solve===s.n&&s.n===s.restore&&!s.bypass&&!s.fallback&&s.sealed&&s.buffers.join()==='1,1'&&
++    s.stock.join()==='5,2'&&s.quality===2&&s.diag&&!s.lost&&!s.online&&(s.coach?s.old===null&&s.coach.receiver&&s.coach.same&&!s.coach.door&&!s.coach.shaft&&!s.coach.donor:s.old)))
++ assert(report.keys.filter(k=>k.trusted).map(k=>k.type+'-'+k.code).join()==='keydown-KeyM,keyup-KeyM,keydown-KeyW,keyup-KeyW')
++ assert.deepEqual(report.events.filter(v=>v.trusted&&v.type==='click'&&['passenger','stop'].includes(v.id)).map(v=>v.id),['passenger','stop'])
+  const end=await snap('end')
++ assert.equal(end.backup,own.payloadHash)
+  report.exitSlot=end.current
+  report.files=files(downloads);report.pages=ctx.pages().length
+@@ -378,4 +412,10 @@
+  p.on('console',m=>{
+   const text=m.text()
++  if(text.startsWith('wsFrame ')){
++   const x=JSON.parse(text.slice(8))
++   report.frames.push(x)
++   if(report.frames.length%12===0)store()
++  }
++  if(text.startsWith('wsKey ')){report.keys.push(JSON.parse(text.slice(6)));store()}
+   if(text.startsWith('wsSavedBoot ')){
+    report.boot.push({doc,...JSON.parse(text.slice(12))});store();console.log('DOCUMENT',mode,doc,curr)
+@@ -408,8 +448,11 @@
+   const hex=async s=>s===null?null:[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(v=>v.toString(16).padStart(2,'0')).join('')
+   Promise.all([hex(slot),hex(prev)]).then(([current,backup])=>console.log('wsSavedBoot '+JSON.stringify({current,backup,old})))
++  for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
++   if(['KeyW','KeyM'].includes(e.code))console.log('wsKey '+JSON.stringify({type,code:e.code,trusted:e.isTrusted,step:document.getElementById('world')?.__p0SealedRead?.().steps}))
++  },{capture:true,passive:true})
+   for(const type of ['pointerdown','pointerup','click','change']){
+    document.addEventListener(type,e=>{
+     const t=e.target?.closest?.('button,input,summary,a')
+-    const id=t?.dataset.action||t?.id||(t?.tagName==='SUMMARY'?t.parentElement.id:t?.tagName)
++    const id=t?.dataset.yard||t?.dataset.action||t?.id||(t?.tagName==='SUMMARY'?t.parentElement.id:t?.tagName)
+     console.log('wsSavedInput '+JSON.stringify({type,id,trusted:e.isTrusted,device:e.pointerType,active:navigator.userActivation?.isActive,
+        step:document.querySelector('#world')?.__p0SealedRead?.().steps}))

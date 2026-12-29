@@ -296,3 +296,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ### 桌面存档同构建往返
 
 接续 [fb6d6ce](https://github.com/rrfdth2-sys/WindStars/commit/fb6d6ce6bdb29f736bd915816ff0989c86e989fd)，在 [41bd43c0 的完整世界菜单](checks/k-mirror-desktop-20261229/README.zh-CN.md) 上，B 的损坏导入和取消均保留原状。实际选择 A 退出后留下的 807 字节文件，确认恢复并重启，普通刷新后关闭整个启动器，再开 B 原目录。3 枚星光、任务、设置、站台位置及旧档保护通过。新旧进度均可导出，B 先前进度与两份备份逐字节一致。[三次进程退出后复查 10 份输出](checks/k-mirror-desktop-20261229/disk.json)。仅云端 Chromium 和合成数据，未操作 Windows、玩家资料或 Android，未发新包。现有预览无该改动。
+
+## 2026-12-29 · Mirror K 独立存档版预览
+
+从 [e6d14ae](https://github.com/rrfdth2-sys/WindStars/commit/e6d14ae996077e52f823250ecfaa22d924ce08e5) 复用已验完整世界、菜单和独立浏览器资料目录。已复核 [128 个归档文件](checks/k-mirror-save-preview-20261229/receipt.json)，解压后 101 项网页入口和 17 项运行依赖通过，70 项原资源未变。保留 e21d77a 对应的旧包和旧资料，新增 [存档导入与回退说明](checks/k-mirror-save-preview-20261229/SAVE.zh-CN.txt)。下一步从实际新包解压目录复核自然出生、步行、存读档和车站联锁。未合并性能实验，未改地图或签发。
