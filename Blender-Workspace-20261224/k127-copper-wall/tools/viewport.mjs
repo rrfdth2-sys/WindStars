@@ -56,7 +56,7 @@ export function copperViewport(T,data){
      material.dispose();ramp.dispose();
    }};
  }
- return async function preview(h,d,layer,before){
+ async function preview(h,d,layer,before){
    stop();
    const ticket=serial;
    if(layer!=='L-1'||before||d.id!=='copper-slit')return;
@@ -72,12 +72,16 @@ export function copperViewport(T,data){
    const title=document.createElement('span');
    title.textContent='东壁矿灯 · '+item.seed;
    box.append(title);
-   let active=null,guide=[];
+   let active=null,guide=null,gridVisible=false;
    const unmount=()=>{
       if(!active)return;
       active.dispose();active=null;
-      for(const [o,visible] of guide)o.visible=visible;
-      guide=[];
+      if(guide){
+        if(guide.children.length)h.overlay.add(...guide.children.slice());
+        guide.removeFromParent();
+        guide=null;
+      }
+      h.grid.visible=gridVisible;
       if(previous){
         h.ctrl.target.copy(previous.target);
         h.camera.position.copy(previous.eye);
@@ -95,8 +99,15 @@ export function copperViewport(T,data){
      const made=meshGroup(item,mode);
      previous={target:h.ctrl.target.clone(),eye:h.camera.position.clone(),zoom:h.camera.zoom};
      active=made;
-     guide=[h.grid,...h.overlay.children].map(o=>[o,o.visible]);
-     for(const [o] of guide)o.visible=false;
+     // Native draw() explicitly re-enables direct Sprite children. Keep the
+     // survey under an invisible group; preserve each original visibility bit.
+     guide=new T.Group();
+     guide.name='Copper review / retained survey';
+     guide.visible=false;
+     gridVisible=h.grid.visible;
+     h.grid.visible=false;
+     if(h.overlay.children.length)guide.add(...h.overlay.children.slice());
+     h.overlay.add(guide);
      h.overlay.add(active.root);
      const target=new T.Vector3(0,2.46,.35).applyMatrix4(active.root.matrix);
      const pos=new T.Vector3(-.72,3.12,8.2).applyMatrix4(active.root.matrix);
@@ -114,5 +125,7 @@ export function copperViewport(T,data){
    h.canvas.parentElement.append(box);
    control=box;
    draw('survey');
- };
+ }
+ preview.stop=stop;
+ return preview;
 }

@@ -40,6 +40,8 @@ Linux 下 Chromium 测试由 tools/serial.py 独占 /tmp/windstars-render-serial
 
 仅在锁可用时才可尝试 --check-view。此处为独立实验插件，未改动原 Studio 文件。插件按原生区域摘要匹配 L-1，显式切换近景或远景后显示本地三维装配，返回测绘时恢复参考视图。两次排队未取得共同渲染锁，该可选检查暂列 HOLD，未纳入原生入口通过统计。
 
+可先执行 `WS_JOB="$PRIVATE/copper-run" node tools/view-unit.mjs`。该命令只取已生成的装配与原生编译结果，用真实 Three.js 实例和模拟的控件、绘制回调核对层级切换、标签与相机恢复、资源回收和摘要匹配。需要原工作目录及 WS_STUDIO。未启动浏览器、WebGL 或 Studio 页面，不能据此判断帧率或 GPU 渲染结果。
+
 ## 独立的 Blender 顶点回传测试
 
 [风梢草操作说明](GRASS.md) 与 [回读记录](checks/grass.json) 给出实际 E10-B 候选登记、按 ID 导出、原生预制组重新放置及独立 Blender 重开流程。该试验使用单独的 CC0 短草，未将矿壁或游戏内其他素材重新登记。

@@ -11,6 +11,20 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const read=f=>JSON.parse(readFileSync(f,'utf8'));
 const src=resolve(process.env.WS_STUDIO);
 const entry=join(src,'studio/forge/viewport.ts');
+const pin='4b8cfc312ba50d8855486e58c279ad951fdcdd4143fad722846bef58dda3ab67';
+export function adapt(code,data){
+  assert.equal(hash(code),pin,'Review required for new Studio viewport');
+  const start='    clear();\n    const { district: d, terrain } = result;';
+  const end='    h.draw();\n  }\n  return { render, hit, pick, target };';
+  assert.equal(code.split(start).length,2);
+  assert.equal(code.split(end).length,2);
+  // Restore camera, guides, materials and grid before any early returns
+  // or native clear. Do not let stale presentation state leak to another layer.
+  const patched=code.replace(start,'    showCopper.stop();\n'+start)
+    .replace(end,'    if(new URLSearchParams(location.search).get("copper")==="1")void showCopper(h,d,layer,before);\n'+end);
+  const include=JSON.stringify(JSON.stringify(data));
+  return patched+'\nconst showCopper = ('+copperViewport.toString()+')(T,JSON.parse('+include+'));\n';
+}
 export async function serve(assets,cache){
   assets=resolve(assets);
   const doc=readFileSync(join(assets,'assembly.json'));
@@ -19,18 +33,11 @@ export async function serve(assets,cache){
   const data=JSON.parse(doc);
   assert.equal(data.schema,'windstars.copper-wall.1');
   assert.equal(data.base,'63de75b59f15aaf1cebbc80daa60313360e010ab');
-  const pin='4b8cfc312ba50d8855486e58c279ad951fdcdd4143fad722846bef58dda3ab67';
   assert.equal(hash(readFileSync(entry)),pin,'Review required for new Studio viewport');
-  const include=JSON.stringify(JSON.stringify(data));
   const plugin={name:'ws-private-copper-view',apply:'serve',enforce:'pre',
     transform(code,id){
       if(resolve(id.split('?')[0])!==entry)return;
-      assert.equal(hash(code),pin);
-      const end='    h.draw();\n  }\n  return { render, hit, pick, target };';
-      assert(code.includes(end));
-      const fn='const showCopper = ('+copperViewport.toString()+')(T,JSON.parse('+include+'));';
-      const out=code.replace(end,'    if(new URLSearchParams(location.search).get("copper")==="1")void showCopper(h,d,layer,before);\n'+end);
-      return {code:out+'\n'+fn+'\n',map:null};
+      return {code:adapt(code,data),map:null};
     }};
   const lib=createRequire(join(src,'package.json'));
   const {createServer}=await import(pathToFileURL(lib.resolve('vite')));
