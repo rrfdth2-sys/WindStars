@@ -1,0 +1,646 @@
+--- a/android/AndroidManifest.xml
++++ b/android/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.realm" android:versionCode="11" android:versionName="0.4.0">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.mirror127k.perf1" android:versionCode="1" android:versionName="127K.Mirror.Perf.1">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+- <application android:label="风与群星之境" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+- <activity android:name=".Game" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode">
++ <application android:label="风与群星 · 全图测帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
++ <activity android:name="art.windstars.realm.Game" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity></application>
+--- a/android/Game.java
++++ b/android/Game.java
+@@ -29,16 +29,18 @@
+                     !(ROOT+"index.html").equals(game.getUrl())) return;
+                 boolean photo = message.startsWith("photo:");
+-                if(!photo && !message.startsWith("save:")) return;
++                boolean perf = message.startsWith("perf:");
++                if(!photo && !perf && !message.startsWith("save:")) return;
+                 try{
+                     pending = Base64.decode(message.substring(photo?6:5),Base64.NO_WRAP);
+                     if(photo ? (pending.length<8 || pending[0]!=(byte)137 || pending[1]!=80 || pending[2]!=78 || pending[3]!=71)
+-                             : (pending.length>1024*1024 || pending.length<2 || pending[0]!='{')){
++                             : (pending.length>(perf?2:1)*1024*1024 || pending.length<2 || pending[0]!='{')){
+                         pending=null;
+                         return;
+                     }
++                    if(perf && !new String(pending,0,Math.min(pending.length,64),java.nio.charset.StandardCharsets.UTF_8).startsWith("{\"schema\":\"windstars.full-world-perf.v2\"")){pending=null;return;}
+                     Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                         .addCategory(Intent.CATEGORY_OPENABLE)
+                         .setType(photo?"image/png":"application/json")
+-                        .putExtra(Intent.EXTRA_TITLE,photo?"WindStars-photo.png":"WindStars-save.json");
++                        .putExtra(Intent.EXTRA_TITLE,photo?"WindStars-photo.png":perf?"WindStars-perf-"+System.currentTimeMillis()+".json":"WindStars-save.json");
+                     startActivityForResult(intent,EXPORT);
+                 }catch(RuntimeException error){
+@@ -84,4 +86,7 @@
+     private static final String ROOT="https://appassets.androidplatform.net/";
+     private static String type(String file) {
++        if(file.endsWith(".png"))return "image/png";
++        if(file.endsWith(".webp"))return "image/webp";
++        if(file.endsWith(".jpg"))return "image/jpeg";
+         if(file.endsWith(".json"))return "application/json";
+         if(file.endsWith(".js")) return "application/javascript";
+@@ -125,4 +130,8 @@
+                 String path=req.getUrl().getPath();
+                 if(req.getUrl().toString().startsWith(ROOT) && path!=null && !path.contains("..") && path.length()>1){
++                    if(path.equals("/__windstars_installed_build.json")){
++                        byte[] version="{\"versionName\":\"127K.Mirror.Perf.1\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
++                        return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(version));
++                    }
+                     try {
+                         return new WebResourceResponse(type(path),null,200,"OK",
+--- a/coach/src/cartography/atlas-host.ts
++++ b/coach/src/cartography/atlas-host.ts
+@@ -54,5 +54,5 @@
+       { kind: "site", id: SITE_IDS[i], title, x, z, layer: siteLayers[i] },
+       "site-" + i,
+-      open.includes(i) && world.save.unlocked.includes(SITE_IDS[i]),
++      true,
+     );
+   });
+@@ -110,5 +110,5 @@
+       },
+       id,
+-      world.save.visits.includes(id),
++      true,
+     );
+   }
+--- a/coach/src/cartography/m02-dual-entry.ts
++++ b/coach/src/cartography/m02-dual-entry.ts
+@@ -41,4 +41,5 @@
+         ...(import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"?{cabinCamera:dispatch.cabinCamera}:{}),
+         yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
++        perfTravelClear:()=>!state.calling()&&!state.busy()&&!dispatch.busy()&&dispatch.clearForTide(),
+         board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+         draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
+--- a/coach/src/cartography/m02-full-world-perf.local.ts
++++ b/coach/src/cartography/m02-full-world-perf.local.ts
+@@ -1,2 +1,3 @@
++import {output} from "../core/files";
+ import {traceFrames55} from "../world/p0-trace55";
+ // Private, opt-in, full-map performance capture. No quality or simulation
+@@ -5,7 +6,7 @@
+ import type {World} from "@dimforge/rapier3d-compat";
+ import type {WebGLRenderer} from "three";
+-type Sample={raf:number;frame:number;sim:number;rapier:number;solver:number;queryStep:number;queryOther:number;solverCalls:number;queryStepCalls:number;queryOtherCalls:number;render:number;fixed:number;steps:number;draw:number;tri:number;colliders:number;programs:number;cameraMoves:number;cameraHeld:boolean};
++type Sample={active:number;jsEstimate:number;raf:number;frame:number;sim:number;rapier:number;solver:number;queryStep:number;queryOther:number;solverCalls:number;queryStepCalls:number;queryOtherCalls:number;render:number;fixed:number;steps:number;draw:number;tri:number;colliders:number;programs:number;cameraMoves:number;cameraHeld:boolean};
+ const p=(rows:readonly number[],f:number)=>{const a=[...rows].sort((x,y)=>x-y);return a.length?a[Math.ceil(a.length*f)-1]:null;};
+-export function createFullWorldPerf(world:World,renderer:WebGLRenderer){
++export function createFullWorldPerf(world:World,renderer:WebGLRenderer,locate:()=>{region:string;layer:string;xyz:number[];quality:number;adaptive:boolean}){
+  const panel=document.createElement("div"),run=document.createElement("button"),summary=document.createElement("pre"),raw=document.createElement("textarea"),copy=document.createElement("button");
+  panel.id="ws-full-perf";panel.style.cssText="position:fixed;top:min(18vh,7rem);left:50%;transform:translateX(-50%);z-index:19;max-width:86vw;pointer-events:none;text-align:center;color:white;font:clamp(10px,1.6vw,14px)/1.25 monospace";
+@@ -14,5 +15,45 @@
+  raw.id="ws-full-perf-raw";raw.readOnly=true;raw.hidden=true;raw.style.cssText="pointer-events:auto;display:block;width:min(78vw,420px);height:70px;font:11px monospace;margin:3px auto;color:#fff;background:#102638";raw.style.display="none";
+  copy.type="button";copy.id="ws-full-perf-copy";copy.hidden=true;copy.textContent="复制诊断JSON";copy.style.cssText=run.style.cssText;
+- panel.append(run,summary,raw,copy);document.body.append(panel);
++ const download=document.createElement("button");
++ download.type="button";download.id="ws-perf-export";download.textContent="导出 JSON";download.hidden=true;
++ const collapse=document.createElement("button");
++ collapse.type="button";collapse.id="ws-perf-hide";collapse.textContent="收起";collapse.hidden=true;
++ const hint=document.createElement("span");hint.id="ws-perf-hint";hint.setAttribute("role","status");
++ for(const action of [download,copy,collapse])action.style.cssText=run.style.cssText;
++ panel.append(run,summary,raw,download,copy,collapse,hint);document.body.append(panel);
++ const style=document.createElement("style");
++ style.textContent=`
++ #ws-full-perf>button[hidden],#ws-full-perf>[hidden]{display:none!important}
++ #ws-full-perf>button:not([hidden]){min-height:30px;margin:1px;touch-action:manipulation}
++ #ws-full-perf #ws-perf-export,#ws-full-perf #ws-full-perf-copy,#ws-full-perf #ws-perf-hide{grid-row:auto}
++ #ws-full-perf #ws-perf-hint:not(:empty){display:block;grid-column:1/-1;max-width:66vw;background:#102638eb;padding:4px}
++ #ws-full-perf #ws-full-perf-summary{margin:2px auto;border-radius:7px;background:#0b2036ed;padding:5px 9px;font-variant-numeric:tabular-nums}
++ #ws-full-perf #ws-full-perf-raw:not([hidden]){display:block!important;max-height:12vh}
++ body:has(dialog[open]) #ws-full-perf{display:none!important}
++ @media(max-height:460px){#ws-full-perf>button:not([hidden]){font-size:11px!important;padding:3px 6px!important}}
++ `;
++ document.head.append(style);
++ const precision=(n:number)=>Math.round(n*100)/100;
++ type Place=ReturnType<typeof locate>;
++ let first:Place|undefined,lastPoint:Place|undefined;
++ const fmt=(n:number|null)=>n===null?"—":n.toFixed(1);
++ const line=(w:Place)=>w.region+" "+w.layer+" · "+w.xyz.join(" / ")+" · "+["低","中","高","极致"][w.quality]+(w.adaptive?" 自适应":" 固定");
++ const counts=()=> (canvas as HTMLCanvasElement&{__p0SealedRead?:()=>{active:number}}).__p0SealedRead?.().active??-1;
++ download.onclick=async e=>{
++   if(!raw.value||!e.isTrusted)return;
++   hint.textContent="";
++   try{
++     await output("WindStars-perf.json",new Blob([raw.value],{type:"application/json"}),e);
++     hint.textContent="请在文件选择器中保存，或复制诊断 JSON";
++   }catch{
++     hint.textContent="导出通道不可用，请复制诊断 JSON";
++     raw.hidden=false;raw.style.display="block";raw.focus();raw.select();
++   }
++ };
++ collapse.onclick=()=>{
++   const hide=!summary.hidden;summary.hidden=hide;copy.hidden=download.hidden=hide;
++   collapse.textContent=hide?"查看":"收起";raw.hidden=true;raw.style.display="none";hint.textContent="";
++ };
++
+  let active=false,start=0,lastRaf=0,frameStart=0,simStart=0,renderStart=0,sequence=0,priorSequence=0,lastPublish=0,sample:Sample|null=null,frames:Sample[]=[];
+  const canvas=renderer.domElement,held=new Set<number>();
+@@ -22,11 +63,31 @@
+  const finish=(status:string)=>{
+    active=false;sample=null;const q=(key:keyof Sample)=>{const n=frames.map(x=>Number(x[key]));return {p50:p(n,.5),p95:p(n,.95)};};
+-   const camera=frames.filter(f=>f.cameraHeld&&f.cameraMoves>0),stats={n:frames.length,elapsedMs:performance.now()-start,fps:frames.length?1000*frames.length/frames.reduce((s,x)=>s+x.raf,0):null,raf:q("raf"),sim:q("sim"),rapier:q("rapier"),solver:q("solver"),queryStep:q("queryStep"),queryOther:q("queryOther"),solverCalls:q("solverCalls"),queryStepCalls:q("queryStepCalls"),queryOtherCalls:q("queryOtherCalls"),render:q("render"),frame:q("frame"),draw:q("draw"),tri:q("tri"),colliders:q("colliders"),cameraFrames:camera.length,cameraRaf:{p50:p(camera.map(x=>x.raf),.5),p95:p(camera.map(x=>x.raf),.95)}};
+-   const report={schema:"windstars.full-world-perf.v1",status,scope:"full-map Web/Android WebView; wall time only",captureMs:10000,resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio(),stats,frames};
+-   raw.value=JSON.stringify(report);raw.style.display="none";raw.hidden=true;copy.hidden=false;
+-   const f=(x:number|null)=>x===null?"—":x.toFixed(1);summary.hidden=false;summary.textContent=`${status==="complete"?"记录完成":"记录中断"} · ${stats.n}帧 · ${f(stats.fps)} FPS\n帧间隔 ${f(stats.raf.p50)}/${f(stats.raf.p95)}ms\n转视角 ${stats.cameraFrames}帧 · ${f(stats.cameraRaf.p50)}/${f(stats.cameraRaf.p95)}ms\n模拟/Rapier ${f(stats.sim.p50)}/${f(stats.rapier.p50)}ms\n步进/查询刷新 ${f(stats.solver.p50)}/${f(stats.queryStep.p50)}ms · 绘制 ${f(stats.draw.p50)}\n${stats.n<20?"样本偏少，仅用于诊断":""}`;
++   const camera=frames.filter(f=>f.cameraHeld&&f.cameraMoves>0),stats={n:frames.length,elapsedMs:performance.now()-start,fps:frames.length?1000*frames.length/frames.reduce((s,x)=>s+x.raf,0):null,raf:q("raf"),sim:q("sim"),rapier:q("rapier"),solver:q("solver"),queryStep:q("queryStep"),queryOther:q("queryOther"),solverCalls:q("solverCalls"),queryStepCalls:q("queryStepCalls"),queryOtherCalls:q("queryOtherCalls"),render:q("render"),frame:q("frame"),draw:q("draw"),tri:q("tri"),active:q("active"),jsEstimate:q("jsEstimate"),colliders:q("colliders"),cameraFrames:camera.length,cameraRaf:{p50:p(camera.map(x=>x.raf),.5),p95:p(camera.map(x=>x.raf),.95)}};
++   const report={schema:"windstars.full-world-perf.v2",build:"MK127K-Android-Perf-1",status,
++     scope:"interactive WebView elapsed time, no GPU timer",captureMs:10000,
++     jsEstimate:"main frame minus World.step, other timed pipeline updates and synchronous render, includes unmetered native calls; not pure JS CPU",
++     collisionCounts:"active sealed-cell colliders / registered world colliders",
++     first,last:lastPoint,resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio(),stats,frames};
++   raw.value=JSON.stringify(report);raw.style.display="none";raw.hidden=true;
++   copy.hidden=download.hidden=collapse.hidden=false;summary.hidden=false;
++   summary.textContent=[
++     (status==="complete"?"记录完成":"未完成")+" · "+stats.n+" 帧 · "+fmt(stats.fps)+" FPS"+(stats.n<20?" · 样本少":""),
++     lastPoint?line(lastPoint):"暂无有效位置",
++     "帧时 P50 / P95  "+fmt(stats.raf.p50)+" / "+fmt(stats.raf.p95)+" ms",
++     "中位 ms  模拟 "+fmt(stats.sim.p50)+" · Rapier "+fmt(stats.rapier.p50)+" · JS估 "+fmt(stats.jsEstimate.p50),
++     "渲染 "+fmt(stats.render.p50)+" ms · 绘制 "+fmt(stats.draw.p50)+" · 三角 "+fmt(stats.tri.p50),
++     "碰撞 活跃 / 总数 "+fmt(stats.active.p50)+" / "+fmt(stats.colliders.p50)+" · 查询刷新 "+fmt(stats.queryOther.p50)+" ms"
++   ].join("\n");
+    run.textContent="再测 10秒";
+  };
+- run.addEventListener("click",()=>{if(active){finish("cancelled");return;}active=true;frames=[];sample=null;start=performance.now();lastRaf=0;priorSequence=sequence;lastPublish=0;copy.hidden=true;raw.hidden=true;raw.style.display="none";run.textContent="停止记录";summary.hidden=false;summary.textContent="保持当前区域，转视角或行走 10秒";});
++ run.addEventListener("click",()=>{
++   if(active){finish("cancelled");return;}
++   active=true;frames=[];sample=null;start=performance.now();lastRaf=0;priorSequence=sequence;lastPublish=0;
++   first=locate();lastPoint=first;
++   copy.hidden=download.hidden=collapse.hidden=raw.hidden=true;
++   collapse.textContent="收起";hint.textContent="";copy.textContent="复制 JSON";
++   raw.style.display="none";run.textContent="停止记录";summary.hidden=false;
++   summary.textContent=line(first)+"\n保持当前区域，转视角或行走 10 秒";
++ });
+  copy.addEventListener("click",async()=>{try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(raw.value);copy.textContent="已复制";}catch{raw.hidden=false;raw.style.display="block";raw.focus();raw.select();copy.textContent="已选中，长按复制";}});
+  const oldStep=world.step,pipe=world.physicsPipeline,queries=world.queryPipeline,oldSolver=pipe.step,oldQuery=queries.update;
+@@ -42,7 +103,28 @@
+  return {
+   reset,
+-  begin(now:number){if(!active&&!trace)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
++  begin(now:number){if(!active&&!trace)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
+   simBegin(){if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){if(sample)sample.sim=performance.now()-simStart;},renderBegin(){if(sample)renderStart=performance.now();},
+-  end(now:number){const s=sample;sample=null;if(!s)return;s.render=performance.now()-renderStart;s.frame=performance.now()-frameStart;s.draw=renderer.info.render.calls;s.tri=renderer.info.render.triangles;s.colliders=world.colliders.len();s.programs=renderer.info.programs?.length??0;trace?.end(s);if(!active)return;frames.push(s);if(performance.now()-start>=10000||frames.length>=1200){finish("complete");return;}if(now-lastPublish>=1000){lastPublish=now;summary.textContent="记录中 · "+frames.length+"帧 · "+Math.max(0,Math.ceil((10000-(performance.now()-start))/1000))+"秒";}}
++  end(now:number){
++    const s=sample;sample=null;if(!s)return;
++    s.render=performance.now()-renderStart;s.frame=performance.now()-frameStart;
++    s.draw=renderer.info.render.calls;s.tri=renderer.info.render.triangles;
++    s.colliders=world.colliders.len();s.programs=renderer.info.programs?.length??0;
++    trace?.end(s);if(!active)return;
++    s.active=counts();
++    s.jsEstimate=precision(Math.max(0,s.frame-s.rapier-s.queryOther-s.render));
++    frames.push(s);lastPoint=locate();
++    const elapsed=performance.now()-start;
++    if(elapsed>=10000||frames.length>=2400){finish("complete");return;}
++    if(now-lastPublish>=450){
++      lastPublish=now;
++      const gaps=frames.map(x=>x.raf),fps=1000*gaps.length/gaps.reduce((a,b)=>a+b,0);
++      summary.textContent=[
++        line(lastPoint),
++        "采样 "+Math.max(0,Math.ceil((10000-elapsed)/1000))+"s · "+fmt(fps)+" FPS · 帧时 P50 / P95 "+fmt(p(gaps,.5))+" / "+fmt(p(gaps,.95))+" ms",
++        "ms 模拟 "+fmt(s.sim)+" · Rapier "+fmt(s.rapier)+" · JS估 "+fmt(s.jsEstimate),
++        "渲染 "+fmt(s.render)+" ms · 绘制 "+s.draw+" · 碰撞 "+s.active+"/"+s.colliders
++      ].join("\n");
++    }
++  }
+  };
+ }
+--- a/coach/src/cartography/m02-unified-yard.local.ts
++++ b/coach/src/cartography/m02-unified-yard.local.ts
+@@ -22,5 +22,5 @@
+ import {mountCoachService} from "./m02-coach-service.local";
+ import {mountCabinCamera} from "./m02-cabin-camera.local";
+-const key="windstars.m02-unified-yard.park.v1";
++const key="windstars.mirror-perf.127k.m02-unified-yard.park.v1";
+ const topology="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
+ const recipe=recipeFile as TransferSiteRecipe;
+--- a/coach/src/core/files.ts
++++ b/coach/src/core/files.ts
+@@ -46,4 +46,7 @@
+ }
+ export async function output(name: string, file: Blob, click?: MouseEvent) {
++  const perf=name==="WindStars-perf.json"&&file.type==="application/json";
++  if(perf&&(!click?.isTrusted||click.type!=="click"||click.target!==document.getElementById("ws-perf-export")||!file.size||file.size>2*1024*1024))throw Error("请直接点按导出诊断");
++  if(perf&&android&&!exportChannel)throw Error("诊断导出通道未就绪");
+   let desktop: string | null = null;
+   if (android && !exportChannel && file.type === "application/json") {
+@@ -77,5 +80,5 @@
+     });
+     exportChannel.postMessage(
+-      (file.type === "image/png" ? "photo:" : "save:") + data,
++      (perf ? "perf:" : file.type === "image/png" ? "photo:" : "save:") + data,
+     );
+     return;
+--- a/coach/src/core/library.ts
++++ b/coach/src/core/library.ts
+@@ -168,5 +168,5 @@
+     try {
+       const store = (this.store = await AssetStore.open(
+-        isolated === "u01-g-m02-unified" ? folder + ".u01-g-m02-unified" :
++        isolated === "u01-g-m02-unified" ? folder + ".mirror-perf-127k" :
+         isolated === "u01-g-ridge-tide-shaft-test" ? folder + ".u01-g-ridge-tide-shaft-test" :
+         isolated === "u01-g-ridge-link-test" ? folder + ".u01-g-ridge-link-test" :
+--- a/coach/src/main.ts
++++ b/coach/src/main.ts
+@@ -1,2 +1,3 @@
++import {chooseLanding,travelBlock,type Spot} from "./perf-travel";
+ import { gain, followHeading, StandardPad } from "./controls";
+ import { shieldBanks } from "./cartography/water/bank-roots";
+@@ -101,5 +102,5 @@
+   let railWeatherReady=false;
+   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
+-    ? prepareV2Copy(localStorage,location.href) : null;
++    ? prepareV2Copy(localRailCandidateStorage(localStorage,"windstars.mirror-perf.127k."),location.href) : null;
+   const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+     prefs = book.data.prefs;
+@@ -125,5 +126,5 @@
+   const mobile = matchMedia("(pointer:coarse)").matches;
+   let quality =
+-      prefs.quality < 0 ? (mobile ? 0 : 1) : Math.min(3, prefs.quality),
++      prefs.quality < 0 ? 2 : Math.min(3, prefs.quality),
+     resolution = 1;
+   renderer.shadowMap.type = T.PCFSoftShadowMap;
+@@ -154,5 +155,5 @@
+   await loadingPacks;
+   const phys = new Physics();
+-  const frameMeter=import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"?createFullWorldPerf(phys.world,renderer):import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null;
++  const frameMeter=import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"?createFullWorldPerf(phys.world,renderer,()=>({region:world.label(p)||sites[area(p.x,p.z,p.y)][0],layer:shaftLayer()??world.layer(p),xyz:p.toArray().map(v=>+v.toFixed(2)),quality,adaptive:input("adaptive").checked})):import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null;
+   if(import.meta.env.VITE_WS_PRIVATE_SHAFT_QUERY_WITNESS==="1"&&androidPreviewScope==="shaft"&&import.meta.env.VITE_WS_M02_SHAFT_PIN)
+     registerPrivateShaftQueryWitness(phys.world,frameMeter?phys.world.step:null,canvas);
+@@ -220,5 +221,5 @@
+     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
+   game.courtSkills=!androidPreviewScope;
+-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;cabinCamera?:{active:()=>boolean;follow:(camera:T.PerspectiveCamera)=>boolean};yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
++  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {perfTravelClear?:()=>boolean;liveLayer?:()=>Layer|null;cabinCamera?:{active:()=>boolean;follow:(camera:T.PerspectiveCamera)=>boolean};yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
+   game.localUse = () => {
+     if(rail?.busy())return true;
+@@ -462,19 +463,39 @@
+   }
+   const previewDenied=()=>toast("铁路试玩 · 游戏内传送与全图探索已关闭");
++  function travelMessage(text:string){
++    if(dialog.open){
++      let line=document.getElementById("ws-travel-note");
++      if(!line){
++        line=document.createElement("div");line.id="ws-travel-note";
++        line.setAttribute("role","status");
++        line.style.cssText="position:sticky;top:0;z-index:8;background:#482a20;color:#fff2bd;padding:8px;border-radius:8px;text-align:center";
++        dialog.prepend(line);
++      }
++      line.textContent=text;dialog.scrollTop=0;
++    }else toast(text);
++  }
++  dialog.addEventListener("close",()=>document.getElementById("ws-travel-note")?.remove());
++  function jump(spot:Spot,look=0,tilt=.115){
++    if(androidPreviewScope){previewDenied();return;}
++    const block=travelBlock({
++      rider:!!rail?.busy()||!!rail?.mounted()||!phys.capsule.isEnabled(),
++      carrier:!!phys.support||phys.carriers.some(c=>c.aboard(p)||c.supported(p)),
++      railClear:rail?.perfTravelClear?.()===true&&rail?.yardTransferSaveTarget?.()===undefined
++    });
++    if(block){travelMessage(block);return;}
++    const dest=chooseLanding(phys,world,p,game.time,spot);
++    if(!dest){travelMessage("附近没有本层可站立的干地，请放大地图重选或使用其他地标");return;}
++    if(lens)photo();
++    releaseControls();game.resetFootActions();
++    wayfinding.select();stopTracking();
++    yaw=look;pitch=tilt;
++    game.warp(dest.x,dest.y,dest.z,-yaw);
++    if(dialog.open)dialog.close();
++    const offset=Math.hypot(spot.x-dest.x,spot.z-dest.z);
++    toast(spot.name+" · "+spot.layer+(offset>.4?" · 附近干地 "+offset.toFixed(1)+" m":""));
++  }
+   function travel(point: Point) {
+-    if(androidPreviewScope){previewDenied();return;}
+-    if (lens) photo();
+-    yaw = 0;
+-    pitch = 0.115;
+-    const { x, y, z } = point.at;
+-    game.warp(x, y, z, 0);
+-    dialog.close();
+-    toast(
+-      point.title +
+-        " · " +
+-        (point.region.body.kind === "timber-inn"
+-          ? "走近木门交互"
+-          : "沿金环靠近星核"),
+-    );
++    if(world.points.includes(point))jump({x:point.at.x,y:point.at.y,z:point.at.z,layer:point.layer,name:point.title});
++    else travelMessage("区域未加载，请重开地图");
+   }
+   if(androidPreviewScope){
+@@ -491,5 +512,5 @@
+   input("volume").value = String(prefs.volume);
+   for (const key of ["adaptive", "shake", "blur"] as const)
+-    input(key).checked = prefs[key];
++    input(key).checked = key==="adaptive"&&prefs.quality<0?false:prefs[key];
+   dialog.addEventListener("close", save);
+   dialog.addEventListener("close", () => {
+@@ -505,12 +526,13 @@
+     last = performance.now();
+   });
+-  function showMap(mode:"navigate"|"travel"|"index" = "navigate", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
++  function showMap(mode:"navigate"|"travel"|"index" = "travel", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
+     if(androidPreviewScope){previewDenied();return;}
+     if(rail?.busy())rail.pauseManual();
+     releaseControls();
++    document.getElementById("ws-travel-note")?.remove();
+     el("options").hidden = true;
+     el("journey").hidden = false;
+     const current = shaftLayer()??world.layer(p);
+-    el("title").textContent = (mode==="navigate"?"星图导航":mode==="travel"?"观景传送":"地标与标记")+
++    el("title").textContent = (mode==="navigate"?"星图导航":mode==="travel"?"自由传送":"地标与标记")+
+       " · " + current + " · " + Math.round(p.y) + " m";
+     const nav = el("layerNav"), controls=el("wayControls");
+@@ -527,5 +549,5 @@
+       }
+       control("wayNavigate","步行导航",()=>showMap("navigate",layer),mode==="navigate");
+-      control("wayFast","观景传送",()=>showMap("travel",layer),mode==="travel");
++      control("wayFast","自由传送",()=>showMap("travel",layer),mode==="travel");
+       control("chartIndex","地标与标记",()=>showMap("index",layer),mode==="index");
+       if(mode==="navigate"){
+@@ -544,5 +566,5 @@
+         tab.textContent = id + " " + layerNames[id];
+         tab.setAttribute("aria-pressed", String(id === layer));
+-        tab.onclick = () => draw(id);
++        tab.onclick = () => {document.getElementById("ws-travel-note")?.remove();draw(id);};
+         nav.append(tab);
+       }
+@@ -587,30 +609,35 @@
+         return;
+       }
+-      el("journey").replaceChildren(
+-        atlas(p.x, p.z, points, open, route, layer, world, current),
+-      );
+       const list = document.createElement("div");
+       list.id = "destinations";
+-      el("journey").append(list);
++      const target=document.createElement("button");
++      target.type="button";target.id="ws-land";target.disabled=true;
++      target.textContent="点地图空白处选位置，或直接选下方地标";
++      target.style.cssText="border-color:#9fe4d7;color:#c2fff3;padding:9px 12px;grid-column:1/-1";
++      const choose=(x:number,z:number)=>{
++        document.getElementById("ws-travel-note")?.remove();
++        target.disabled=false;
++        target.textContent="传送至 "+layer+" · X "+x.toFixed(1)+" / Z "+z.toFixed(1);
++        target.onclick=()=>jump({name:"地图选点",x,z,layer});
++        target.scrollIntoView({block:"nearest"});
++        target.focus({preventScroll:true});
++      };
++      const chart=atlas(p.x,p.z,points,open,route,layer,world,current,undefined,undefined,choose);
++      el("journey").replaceChildren(chart,list);
++      list.append(target);
+       sites.forEach(([name, x, z], i) => {
+         if (siteLayers[i] !== layer) return;
+         let b = document.createElement("button");
+         b.id = "site-" + i;
+-        b.disabled = !open.includes(i);
++        b.disabled = false;
+         b.innerHTML =
+           "<span>✧　" +
+           name +
+           "</span><span>" +
+-          (b.disabled ? "未解锁 · " : "传送 · ") +
++          "传送 · " +
+           Math.round(hypot(p.x - x, p.z - z)) +
+           " m</span>";
+-        b.onclick = () => {
+-          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
+-          yaw = i === 2 || i === 5 ? 0 : i ? Math.atan2(-x, z) : 0;
+-          pitch = i === 3 ? 0.43 : i === 2 ? -0.08 : i ? 0.26 : 0.115;
+-          game.warp(x, i === 2 ? 36 : ground(x, z), z, -yaw);
+-          dialog.close();
+-          toast(name);
+-        };
++        b.onclick = () => jump({name,x,z,y:i===2?36:ground(x,z),layer},
++          i===2||i===5?0:i?Math.atan2(-x,z):0,i===3?.43:i===2?-.08:i?.26:.115);
+         list.append(b);
+       });
+@@ -622,5 +649,5 @@
+         const b = document.createElement("button");
+         b.id = marker.id;
+-        b.disabled = !book.data.visits.includes(marker.id);
++        b.disabled = false;
+         const name = document.createElement("span"),
+           status = document.createElement("span");
+@@ -635,23 +662,10 @@
+         const site=diveSites.find(s=>s.key===marker.id);
+         status.textContent =
+-          (b.disabled ? "未探索" : "传送") +
++          (site?"邻近干地":"传送") +
+           " · " + (site?"水深 "+site.depth.toFixed(1):Math.round(marker.at.y)) + " m";
+         b.append(name, status);
+-        b.onclick = () => {
+-          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
+-          const a = marker.at;
+-          const dest = world.restore(world.locate(a, 0));
+-          if (!dest) {
+-            toast("落点被阻挡，请稍后再试");
+-            return;
+-          }
+-          yaw = 0;
+-          pitch = 0.12;
+-          game.warp(dest.x, dest.y, dest.z, 0);
+-          dialog.close();
+-          toast(marker.title);
+-        };
++        b.onclick = () => jump({name:marker.title,x:marker.at.x,y:marker.at.y,z:marker.at.z,layer});
+         if (stop)
+-          list.insertBefore(b, list.querySelector("button:not(.station)"));
++          list.insertBefore(b, list.querySelector("button:not(.station):not(#ws-land)"));
+         else list.append(b);
+       }
+@@ -660,5 +674,5 @@
+         heading.className = "interchange";
+         heading.textContent = "交通站点　·　靠站后走上甲板";
+-        list.prepend(heading);
++        target.after(heading);
+       }
+       for (const point of world.points) {
+@@ -667,5 +681,5 @@
+         b.id = point.id;
+         b.textContent = "✦　" + point.title + "　" + point.layer;
+-        b.onclick = () => rail?.busy()?toast("请先在站台下车，再前往解谜点"):travel(point);
++        b.onclick = () => travel(point);
+         list.append(b);
+       }
+@@ -698,15 +712,9 @@
+       card.textContent =
+         tip[layer] + (layer === "L0" ? "　" + card.textContent : "");
+-      if (layer === "L+2" && route.seen(arrival)) {
++      if (layer === "L+2") {
+         const b = document.createElement("button");
+         b.id = "toCourt";
+         b.textContent = "传送至天弦星庭　L+2";
+-        b.onclick = () => {
+-          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
+-          yaw = 0;
+-          pitch = 0.065;
+-          game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
+-          dialog.close();
+-        };
++        b.onclick = () => jump({name:"天弦星庭",x:arrival.x,y:arrival.y,z:arrival.z+3,layer},0,.065);
+         list.append(b);
+       }
+@@ -714,5 +722,5 @@
+       el("journey").insertAdjacentHTML(
+         "beforeend",
+-        "<p>红点为当前位置，编号为车站。到站后可传送；空站按交互召回，三站云舟在中站可左右换向。</p>",
++        "<p>红点为当前位置，编号为车站。本版所有地标均可选，无需事先探索。只在本层干地落脚，水下地标会在近岸落地。乘车时须先停靠下车。</p>",
+       );
+       groupMapPanel();
+--- a/coach/src/map.ts
++++ b/coach/src/map.ts
+@@ -458,4 +458,5 @@
+   guide?: GuideAtlas,
+   directory?:Directory,
++  chooseSpot?:(x:number,z:number)=>void,
+ ) {
+   const catalog=atlasData(world,open,!directory);
+@@ -465,5 +466,5 @@
+   canvas.setAttribute(
+     "aria-label",
+-    layerNames[layer] + (directory?"地标与自定义标记":guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
++    layerNames[layer] + (directory?"地标与自定义标记":guide ? "地图，点标记设置步行导航" : "自由传送，点标记查看地标，点空白处选择坐标"),
+   );
+   // The first draw is requested while the canvas is being built, before it
+@@ -486,5 +487,5 @@
+     c.save();
+     c.clearRect(0, 0, canvas.width, canvas.height);
+-    drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame,catalog,directory);
++    drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame,catalog,directory,chooseSpot);
+     c.restore();
+   };
+@@ -501,5 +502,5 @@
+   x:number, z:number, stars:(number[]|null)[], open:number[],
+   route:Pilgrimage, layer:Layer, world: WorldCore, current:Layer,
+-  guide:GuideAtlas|undefined, frame:Frame, catalog:AtlasCatalog,directory?:Directory,
++  guide:GuideAtlas|undefined, frame:Frame, catalog:AtlasCatalog,directory?:Directory,chooseSpot?:(x:number,z:number)=>void,
+ ){
+   const deep = layer.startsWith("L-");
+@@ -724,5 +725,5 @@
+     const key=nearest && dist(nearest)*b.width/510<20 ? nearest.id : undefined;
+     const item=key?catalog.items.find(q=>q.travel?.buttonId===key):pick(e).item;
+-    if(item && item.kind!=="pin")inspectTravel(world,open,layer,item);
++    if(item && item.kind!=="pin" && item.travel)inspectTravel(world,open,layer,item);
+     else if(key==="toCourt"){
+       const button=document.getElementById(key);
+@@ -731,4 +732,6 @@
+         button.focus({preventScroll:true});
+       }
++    }else if(e.isTrusted && canvas.isConnected){
++      chooseSpot?.(ox+a/zoom,oz+v/zoom);
+     }
+   };
+--- /dev/null
++++ b/coach/src/perf-travel.ts
+@@ -0,0 +1,86 @@
++import {Vector3 as V} from "three";
++import type {Physics} from "./physics";
++import type {WorldCore} from "./world/world";
++import type {Layer} from "./core/protocol";
++import {withinWorld} from "./cartography/active";
++import {waters} from "./cartography/water/map";
++import {diveSites} from "./cartography/water/discovery";
++import {ground} from "./land";
++import {standingSpawnClearanceM} from "./game";
++
++// Isolated diagnostic build. Only the normal Adventure.warp consumes the result.
++export function travelBlock(state:{rider:boolean;carrier:boolean;railClear:boolean}){
++  if(state.rider||state.carrier)return "请先停靠，正常下车并走回站台";
++  if(!state.railClear)return "请先结束召车、收起踏板并等车辆停稳";
++  return "";
++}
++export type Spot={x:number;z:number;y?:number;layer:Layer;name:string};
++export function chooseLanding(phys:Physics,world:WorldCore,actor:V,time:number,spot:Spot){
++  const {x,z,layer,y}=spot;
++  if(!Number.isFinite(x+z)||!withinWorld(x,z)||y!==undefined&&!Number.isFinite(y))return null;
++  const normal=new V();
++  const foot=(x:number,y:number,z:number,range:number)=>
++    phys.swordFloor(new V(x,y,z),range,normal);
++  // Probe from the selected floor, never the entire stacked world as one surface.
++  const wet=(p:V)=>!!waters.sample(p,time,.04);
++  const dry=(p:V)=>!wet(p)&&!phys.carriers.some(c=>c.aboard(p)||c.supported(p));
++  function tryFloor(cx:number,cz:number,cy:number){
++    const a=new V(cx,cy,cz);
++    if(cy< -34||cy>150.9||world.layer(a)!==layer||!dry(a))return null;
++    const raised=a.clone();raised.y+=standingSpawnClearanceM;
++    if(world.layer(raised)!==layer||!dry(raised)||!phys.canStand(a)||!phys.canStand(raised))return null;
++    for(const [dx,dz] of [[.28,0],[-.28,0],[0,.28],[0,-.28]]){
++      const fy=foot(cx+dx,cy+.45,cz+dz,.85);
++      if(fy===undefined||Math.abs(fy-cy)>.22||!withinWorld(cx+dx,cz+dz)||wet(new V(cx+dx,fy,cz+dz)))return null;
++    }
++    const location=world.locate(a,0),back=world.restore(location);
++    if(!back||back.distanceTo(a)>.12||world.layer(back)!==layer||!dry(back)||
++       !phys.canStand(back)||world.identify(raised)!==location.region)return null;
++    return a;
++  }
++  // Narrow downward tests avoid a ceiling or water above a lower gallery.
++  function probe(cx:number,cz:number){
++    if(!withinWorld(cx,cz))return null;
++    const terrain=ground(cx,cz);
++    phys.stream(new V(cx,terrain,cz));
++    const levels:number[]=[];
++    if(y!==undefined)levels.push(y);
++    if(layer==="L0"||layer==="L+1")levels.push(terrain);
++    for(const h of levels){
++      const cy=foot(cx,h+.85,cz,2.2);
++      if(cy!==undefined){
++        const valid=tryFloor(cx,cz,cy);if(valid)return valid;
++      }
++    }
++    if(layer==="L0"&&y===undefined)return null;
++    if(y!==undefined&&layer!=="L-1"&&layer!=="L-2")return null;
++    // Empty map taps can also address suspended paths and stacked underground floors.
++    const [highest,lowest]=layer==="L+2"?[151,19]:layer==="L+1"?[94,20]:[11,-34];
++    for(let top=highest;top>lowest;top-=4){
++      const cy=foot(cx,top,cz,4.25);
++      if(cy===undefined||cy<lowest)continue;
++      const valid=tryFloor(cx,cz,cy);if(valid)return valid;
++    }
++    return null;
++  }
++  let result:V|null=null;
++  try{
++    result=probe(x,z);
++    // Water, trees or a moving cabin can occupy a marker. Search the same layer only.
++    const dive=y!==undefined&&diveSites.some(s=>s.layer===layer&&s.at[0]===x&&s.at[1]===y&&s.at[2]===z);
++    // Submerged landmarks have no valid floor for a standing character.
++    // Search farther only for these authored water markers, never a free tap.
++    const rings=y===undefined?[1.25,3]:dive?[5,9,15,20,23,26,30,34,39,45,52]:[1,2.5,5,9,15,23];
++    const count=dive?16:8;
++    for(const radius of rings){
++      if(result)break;
++      for(let k=0;k<count&&!result;k++){
++        const a=k*2*Math.PI/count;
++        result=probe(x+radius*Math.cos(a),z+radius*Math.sin(a));
++      }
++    }
++    return result;
++  } finally {
++    if(!result)phys.stream(actor);
++  }
++}
+--- a/coach/tools/m04-69.mjs
++++ b/coach/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
++    "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+@@ -129,5 +129,5 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+-    "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
++    "src/cartography/m02-dual-entry.ts": "3e648f231be4990e073760334a2f01b618963c5ec1fdc880d060d464e70ceb16",
+     "src/cartography/m02-world-ride.ts": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
+     "src/cartography/rail-hold.ts": "1676662e57d6021e03a6c23decf8381a5f434eecc2dd6e0526936fd2462fe65c",
+@@ -217,4 +217,5 @@
+     after('    renderer.render(scene, camera);',
+       '    if(m04tour.active())m04tour.observe(camera,dt,!paused&&!lens&&!rail?.busy()&&!document.hidden);');
++    after('    wayfinding.select();stopTracking();','    m04tour.clear();');
+     // The original clear, walk and tracking controls also dismiss our guide.
+     after('        control("wayClear","清除导航",()=>{','          m04tour.clear();');
