@@ -1,0 +1,37 @@
+[
+ [
+  "src/cartography/m02-return-shared-mesh.ts",
+  "export type ReturnMesh=",
+  "import type {StaticBore128} from \"./bore-shell128\";\nexport type ReturnMesh="
+ ],
+ [
+  "src/cartography/m02-return-shared-mesh.ts",
+  "verifiedSteelFrame=false){",
+  "verifiedSteelFrame=false,bore?:StaticBore128){"
+ ],
+ [
+  "src/cartography/m02-return-shared-mesh.ts",
+  "    const prescribed=sharedOrigins?.get(id),o=",
+  "    // Rendering stays per original ID. Only verified closed civil fixtures\n    // can use a baked physical ID, and only in this exact mounting mode.\n    const packed=bore&&rebase&&verifiedSteelFrame?bore.get(id):undefined;\n    if(packed===null)continue;\n    if(packed){\n      const d=R.ColliderDesc.trimesh(packed.vertices,packed.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES);\n      colliders.set(packed.id,world.createCollider(d.setTranslation(...packed.origin)));\n      continue;\n    }\n    const prescribed=sharedOrigins?.get(id),o="
+ ],
+ [
+  "src/cartography/m02-return-unified-closed.ts",
+  "import {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh}",
+  "import {readBore128} from \"./bore-shell128\";\nimport {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh}"
+ ],
+ [
+  "src/cartography/m02-return-unified-closed.ts",
+  "prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number){",
+  "prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number,borePack?:ArrayBuffer){"
+ ],
+ [
+  "src/cartography/m02-return-unified-closed.ts",
+  " return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,",
+  " const bore128=welded&&borePack?await readBore128(borePack,j.sections.find(s=>s.id===\"north-real-cw-main-tunnel\"),refs,j.physicalCaps):undefined;\n return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,bore128,"
+ ],
+ [
+  "src/cartography/m02-return-unified-closed.ts",
+  "   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);",
+  "   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,\n     s.owner===\"north-real-cw-main-tunnel\"&&group===s.groups[0]?p.bore128:undefined);"
+ ]
+]

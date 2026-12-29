@@ -1,0 +1,216 @@
+{
+ "start": "2026-12-29T15:05:40.913Z",
+ "end": "2026-12-29T15:05:42.841Z",
+ "tag": "B1",
+ "n": 176,
+ "warm": 20,
+ "simSec": 2.933333333333333,
+ "wallMs": 868.3179850000006,
+ "threadMs": 433.0789999999997,
+ "rate": 3.3781787133354504,
+ "compile": {
+  "prepareMs": 634.4235040000003,
+  "prepareCpuMs": 436.03700000000026,
+  "before": {
+   "rss": 331747328,
+   "heapUsed": 131751288,
+   "external": 40771071,
+   "arrayBuffers": 10104802
+  },
+  "after": {
+   "rss": 365301760,
+   "heapUsed": 126066800,
+   "external": 46981291,
+   "arrayBuffers": 12761931
+  }
+ },
+ "mount": {
+  "ms": 146.03463400000055,
+  "cpuMs": 74.60099999999966,
+  "before": {
+   "rss": 365432832,
+   "heapUsed": 126217024,
+   "external": 46981323,
+   "arrayBuffers": 12761963
+  },
+  "after": {
+   "rss": 367792128,
+   "heapUsed": 133753072,
+   "external": 48506155,
+   "arrayBuffers": 12845003
+  },
+  "initial": 8,
+  "site": 413,
+  "total": 421
+ },
+ "movement": {
+  "n": 84,
+  "ground": 84,
+  "support": 84,
+  "wall": 0,
+  "maxGap": 0.014425163269042973,
+  "distance": 3.1957709818871125,
+  "panels": 6,
+  "trace": "2c7727897c6d5f8bf6f37c9d47341f7eb9e5e52874c127246e7ac9e8e5e9cba3"
+ },
+ "free": {
+  "steps": 112,
+  "probes": 218,
+  "wheels": 448,
+  "maxError": 0.0012125322818756223,
+  "braking": 0,
+  "maxSpeed": 1.9085216958544304,
+  "travelM": 1.6750973823743438,
+  "finalSpeed": 1.9085216958544304,
+  "arm": "power",
+  "reason": "RUN",
+  "rejected": 0,
+  "trace": "a67831989247b3ef38c2182468b9bdd8c19d55f0f9029497def3b58ccd32ea3b"
+ },
+ "windows": [
+  {
+   "name": "walk",
+   "n": 64,
+   "wallMs": 209.73301900000024,
+   "threadMs": 104.97800000000007,
+   "processMs": 209.76199999999972,
+   "pre": {
+    "meter": {
+     "step": 20,
+     "updates": 22,
+     "updateMs": 11.707146000003377,
+     "worldMs": 74.52054799999951,
+     "castRayAndGetNormal": 41,
+     "castShape": 0,
+     "intersectionWithShape": 0
+    },
+    "count": 431,
+    "mem": {
+     "rss": 376180736,
+     "heapUsed": 149275424,
+     "external": 51596423,
+     "arrayBuffers": 13117223
+    },
+    "load": [
+     0.78,
+     0.48,
+     0.38
+    ]
+   },
+   "post": {
+    "meter": {
+     "step": 84,
+     "updates": 86,
+     "updateMs": 34.83994000000712,
+     "worldMs": 196.92546900000343,
+     "castRayAndGetNormal": 169,
+     "castShape": 0,
+     "intersectionWithShape": 0
+    },
+    "count": 431,
+    "mem": {
+     "rss": 382210048,
+     "heapUsed": 150690936,
+     "external": 51596463,
+     "arrayBuffers": 13117263
+    },
+    "load": [
+     0.78,
+     0.48,
+     0.38
+    ]
+   }
+  },
+  {
+   "name": "ride",
+   "n": 112,
+   "wallMs": 658.5849660000003,
+   "threadMs": 328.10099999999966,
+   "processMs": 658.3639999999996,
+   "pre": {
+    "meter": {
+     "step": 84,
+     "updates": 88,
+     "updateMs": 35.04630200000793,
+     "worldMs": 196.92546900000343,
+     "castRayAndGetNormal": 169,
+     "castShape": 0,
+     "intersectionWithShape": 0
+    },
+    "count": 431,
+    "mem": {
+     "rss": 382210048,
+     "heapUsed": 150736336,
+     "external": 51596463,
+     "arrayBuffers": 13117263
+    },
+    "load": [
+     0.78,
+     0.48,
+     0.38
+    ]
+   },
+   "post": {
+    "meter": {
+     "step": 196,
+     "updates": 306,
+     "updateMs": 141.59955200000786,
+     "worldMs": 351.8475710000039,
+     "castRayAndGetNormal": 617,
+     "castShape": 961,
+     "intersectionWithShape": 961
+    },
+    "count": 431,
+    "mem": {
+     "rss": 402657280,
+     "heapUsed": 102696720,
+     "external": 51596463,
+     "arrayBuffers": 13117263
+    },
+    "load": [
+     0.78,
+     0.48,
+     0.38
+    ]
+   }
+  }
+ ],
+ "receipt": {
+  "hashes": {
+   "src/cartography/m02-return-shared-mesh.ts": "9b48d6c53aa5f04910771e490c2c3e567be75f0d03fd4ac2b2fc4ddbcee1d4e8",
+   "src/cartography/m02-return-unified-closed.ts": "308217a8ac2857623f5c7e6caf79caa2aac6cdd8d5c11a16ca046f5706832df8",
+   "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+   "src/cartography/rail-volume.ts": "8b3fa6055690198327b3f0bc90c54f62239a7586bc92dd610aba3487b087d025",
+   "src/cartography/rail-line.ts": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+   "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+   "src/animation/swordAssist.ts": "f9301e62708f76d71efafb3104ec5e66a6c2e8681a388aa5e01820e9a6e4c1af",
+   "src/cartography/m02-world-ride.ts": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
+   "studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json": "b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7"
+  },
+  "overlayHashes": {
+   "src/cartography/m02-return-shared-mesh.ts": "4e00cfb36eb2db718584a3cda1bda2489ff2ccb6323ef6f740ee5ee0e2543375",
+   "src/cartography/m02-return-unified-closed.ts": "aae4e799629455e062a89c6bf454f92993921a08a865335cd189ff9e2307d3aa",
+   "src/cartography/bore-shell128.ts": "8714bbdd076ab9b4d034eda7075a8fab0cddc42cc5f99a062fb0aa4cca3244ed"
+  },
+  "rideFragment": "4ee2aa02e9001a5395bbec9366063697725149c39abe5f6a6245fe5ba04a2603",
+  "inputs": {
+   "four": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+   "offline": "83845db35ba53f1f2a84b6fb1586c8b085ac32d381c2ca75b13f24043cced4a9",
+   "districts": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+   "flora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+   "flags": "ce58fb639873a53c7ebdc5670906234263a0ed8d9cb401a3faecfc830c25f7a8"
+  },
+  "rapier": "0.17.3",
+  "ts": "5.9.3",
+  "node": "v24.24.0"
+ },
+ "scripts": {
+  "host.mjs": "533d361054c6d35af7b689936ae2dd9f124f28c7a4f2bbc4de702777a63bba00",
+  "lab.mjs": "f5b3039ab9cb782e03de0d9a62a43443a453d683b4651bd019a669856122633c",
+  "gameplay.mjs": "bc9c23aa052a57183493f6438b7845414aa6408be7e859cf3a1c954739194375",
+  "audit.mjs": "71c6960b53622e6736b804033325ba19007bc3582fc8ac24acaaf89c4935cd74",
+  "bore-shell128.ts": "8714bbdd076ab9b4d034eda7075a8fab0cddc42cc5f99a062fb0aa4cca3244ed",
+  "changes.json": "4ea757541e1c797e697fdb148b47267171ec0f97cbf10ad1951d4d68d82d5af2",
+  "bake.py": "75913177419846d92dc7f2427b6a737ce1badb7e78638a0e0c0fe473772f516b"
+ }
+}

@@ -1,0 +1,99 @@
+diff --git a/src/cartography/m02-return-shared-mesh.ts b/src/cartography/m02-return-shared-mesh.ts
+--- a/src/cartography/m02-return-shared-mesh.ts
++++ b/src/cartography/m02-return-shared-mesh.ts
+@@ -2,4 +2,5 @@
+ import R from "@dimforge/rapier3d-compat";
+ 
++import type {StaticBore128} from "./bore-shell128";
+ export type ReturnMesh={id:string;positions:readonly number[];indices:readonly number[];color:number};
+ 
+@@ -35,5 +36,5 @@
+ export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+- rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false){
++ rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false,bore?:StaticBore128){
+   // The upstream Forge contract may name the same integer reference for
+   // different owned steel bodies meeting at a face. Do not move either world
+@@ -56,4 +57,13 @@
+     geom.computeVertexNormals();
+     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
++    // Rendering stays per original ID. Only verified closed civil fixtures
++    // can use a baked physical ID, and only in this exact mounting mode.
++    const packed=bore&&rebase&&verifiedSteelFrame?bore.get(id):undefined;
++    if(packed===null)continue;
++    if(packed){
++      const d=R.ColliderDesc.trimesh(packed.vertices,packed.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES);
++      colliders.set(packed.id,world.createCollider(d.setTranslation(...packed.origin)));
++      continue;
++    }
+     const prescribed=sharedOrigins?.get(id),o=prescribed?[...prescribed]:[0,0,0];
+     if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+diff --git a/src/cartography/m02-return-unified-closed.ts b/src/cartography/m02-return-unified-closed.ts
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -4,4 +4,5 @@
+ import {railFrame} from "./rail-volume";
+ import {auditReturnRunningHeads,compileReturnFit,type BuiltReturnRun} from "./m02-return-seam";
++import {readBore128} from "./bore-shell128";
+ import {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
+ import {prepareReturnTerrainParts} from "./m02-return-cut-contract";
+@@ -35,5 +36,5 @@
+ /** Exact pinned cold input from Forge. Source, phase ordering and declared
+  * patch owners must agree before anything is allowed to change a scene. */
+-export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number){
++export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number,borePack?:ArrayBuffer){
+  if(bytes.byteLength<800000||bytes.byteLength>6_000_000)block("unexpected archive byte count");
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+@@ -104,5 +105,6 @@
+     {id:b.run.ends.start,revision:b.run.revision,geometrySha256:b.run.geometrySha256}]);
+  });
+- return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
++ const bore128=welded&&borePack?await readBore128(borePack,j.sections.find(s=>s.id==="north-real-cw-main-tunnel"),refs,j.physicalCaps):undefined;
++ return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,bore128,
+    refs,welded,traffic:false as const};
+ }
+@@ -115,5 +117,6 @@
+  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
+  for(const s of p.compiled)for(const group of s.groups){
+-   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
++   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,
++     s.owner==="north-real-cw-main-tunnel"&&group===s.groups[0]?p.bore128:undefined);
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+diff --git a/src/cartography/bore-shell128.ts b/src/cartography/bore-shell128.ts
+new file mode 100644
+--- /dev/null
++++ b/src/cartography/bore-shell128.ts
+@@ -0,0 +1,32 @@
++// Optional private Four sidecar. The offline compiler already built every shell.
++// The normal caller supplies no bytes. Reject a stale bake before any registration.
++import type {ReturnMesh} from "./m02-return-shared-mesh";
++type Part=ReturnMesh & {role:string};
++type Target={id:string;root:string;partGroups:readonly (readonly Part[])[]};
++type Blob128={id:string;parts:string[];role:string;vertices:number[];indices:number[];origin:[number,number,number]};
++type Baked={id:string;vertices:Float32Array;indices:Uint32Array;origin:[number,number,number]};
++export type StaticBore128=ReadonlyMap<string,Baked|null>;
++const digest="83845db35ba53f1f2a84b6fb1586c8b085ac32d381c2ca75b13f24043cced4a9";
++export async function readBore128(bytes:ArrayBuffer,section:Target|undefined,
++  refs:ReadonlyMap<string,unknown>,caps:readonly string[]):Promise<StaticBore128|undefined>{
++  if(!section||section.id!=="north-real-cw-main-tunnel"||
++    section.root!=="67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"||
++    bytes.byteLength!==20535||section.partGroups[0]?.length!==400)return;
++  const owned=bytes.slice(0);
++  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",owned)),x=>x.toString(16).padStart(2,"0")).join("");
++  if(sha!==digest)return;
++  const rows=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(owned)) as Blob128[];
++  if(rows.length!==8)return;
++  const raw=new Map(section.partGroups[0].map(p=>[p.id,p]));
++  const plan=new Map<string,Baked|null>();
++  for(const row of rows){
++    if(raw.has(row.id)||!["sill-supported-sealed-wall","supported-closed-crown-under-old-road"].includes(row.role))return;
++    for(const [i,id]of row.parts.entries()){
++      const p=raw.get(id);
++      if(plan.has(id)||refs.has(id)||caps.includes(id)||!p||p.color!==0x686157||p.role!==row.role||
++        p.indices.length!==36||p.positions.length!==24)return;
++      plan.set(id,i===0?{id:row.id,vertices:new Float32Array(row.vertices),indices:new Uint32Array(row.indices),origin:row.origin}:null);
++    }
++  }
++  if(plan.size===55)return plan;
++}
