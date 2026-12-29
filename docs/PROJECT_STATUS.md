@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 03:14 P0 Mirror K 步外查询完整更新归因 / 只读完成，优化 HOLD
+
+- [fe8c3ec](https://github.com/rrfdth2-sys/WindStars/commit/fe8c3ecd7d78e1139288d79b70079a8129e195f5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/fe8c3ecd7d78e1139288d79b70079a8129e195f5/checks/p0-mirror-k-refresh-20261230/README.zh-CN.md) blob 1dc0a158c8e3cdf4920e493008b2c4ce9c543a0d。原80375fc6 Web 低层1866步/3740步外刷新（主循环42.27%），升井3018步/6036次（43.76%），待召120步0。原Web无逐步栈，不能由累计时间推算FPS。相同Mirror K原生合成站台短测，12步36请求/24实际全建树（站立11、井同步12、流送1），12次求解后请求全部延后，3882实际读取；第52步首棵树后40空间读，再12机构同坐标写、第2棵树后165读；144平移同坐标非全部写入可见性证明。建议只验证静止井且证明完整无查询可见写入时复用先前树，升井动件不能简单跳过同步。旧P0-121/122反例保留，12文件回读，未改游戏代码、未测提速/新Web/长联程/硬件/Android，正式地图/旧档/联锁/双挡架不动，新轨0m、无APK。
+
 ## 2026-12-30 · 02:59 M04 自由传送至林口实测 / 到达 PASS，观鸮 HOLD
 
 - [c647825](https://github.com/rrfdth2-sys/WindStars/commit/c64782599642c0c74239bc82e5c0f03cdf430934)，[原始证据](https://github.com/rrfdth2-sys/WindStars/blob/c64782599642c0c74239bc82e5c0f03cdf430934/checks/m04-roost-map-20261230/README.zh-CN.md) blob c75544bdb65e4a0ce61d105ca0cb105e886338bb。已交付诊断版源树+可逆鸮巢补丁，独立增量重链1脚本+10292B，100/101资源原字节，两入口101清单通过，12文件回读。高画质Web自然出生48步、7可信键鼠输入、L0点图确认第54步，第62步落地XYZ(-112.541878,6.173910,-15.907759)，距预定林口水平0.101m。地图截图9s及地图关闭等待55s超时退出1，不能断言地图仍开或传送拒绝；未重试，观鸮/往返/收录/森林实景/帧时/Android/Win NOT RUN。候选HOLD，不入原APK、不改正式地图/主干/存档/轨道/联锁/双挡架，无新APK。
