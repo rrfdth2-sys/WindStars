@@ -10,6 +10,7 @@ import {host as source,web,job as work,read as json,hash,sha,digest,save as keep
 const lib=createRequire(join(source,'package.json'));
 
 if(process.platform==='linux'){
+ assert(process.env.WS_RENDER_SERIAL_HELD==='1','Use tools/serial.py for browser checks');
  const other=spawnSync('pgrep',['-xc','chromium'],{encoding:'utf8'});
  assert(other.status===1&&Number(other.stdout)===0,'HOLD another chromium is running');
 }
