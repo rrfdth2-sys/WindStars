@@ -181,7 +181,23 @@ def timing(d):
     rows=d['samples'];assert [r['x']for r in rows]==[196,245,294,147]*4
     assert ''.join(q['side']for q in rows)=='ABBABAABBAABABBA'
     assert all(a['serial']<b['serial']for a,b in zip(rows,rows[1:]))
-    for row in rows:
+    checks=d['checks']
+    assert checks['trusted']==16 and checks['active']==[106]and checks['programs']==[138]
+    assert checks['maxYawErrorRad']<1e-6 and checks['maxPitchDeltaRad']<1e-6
+    assert len(checks['pairedDisplacementMM'])==8 and all(0<=x<1 for x in checks['pairedDisplacementMM'])
+    assert [r['serial']for r in d['interstitial']]==[27,33,35,39,41,44,47]
+    every=sorted(rows+d['interstitial'],key=lambda r:r['serial'])
+    assert [r['serial']for r in every]==list(intervals)
+    assert sum(r['steps']for r in every)==138 and all(r['steps']==6 and r['shadow'][0]==178 for r in every)
+    assert all(0<=r['afterCallback']==r['callbackSpan']-r['callbackWall']and r['otherIntervalWait']==0 for r in every)
+    assert sum(r['waitWall']for r in every)==79597972 and sum(r['callbackSpan']for r in every)==134674053
+    assert sum(r['afterCallback']for r in every)==48538631 and sum(r['renderWall']for r in every)==82610891
+    for k,count,med,wait in [('A',12,5283100,75455620),('B',7,5249700,4142352)]:
+        visible=[r for r in every if r['x']>=196 and r['side']==k]
+        assert len(visible)==count and statistics.median(r['nextRAF']for r in visible)==med
+        assert sum(r['waitWall']for r in visible)==wait
+    assert every[-2]['side']=='B' and every[-2]['waitWall']==4142352 and every[-2]['nextRAF']==8566300
+    for row in every:
         assert row['nextRAF']==intervals[row['serial']]
         assert row['waitWall']==sum(row[k+'Wall']for k in ['space','sync','other'])
         assert 0<=row['waitWall']<=row['renderWall']<=row['callbackWall']
@@ -222,5 +238,5 @@ def timing(d):
                 assert item['faster'][k]==sum(b[k]<a[k]for a,b in pairs)
 
 if __name__=='__main__':
-    inputs();source();v=data('visual');visual(v);rounding(v)
-    print("OK archive, 4 builds, survey, guards, 5 same-frame sets and 3 auxiliary views, arithmetic")
+    inputs();source();v=data('visual');visual(v);rounding(v);timing(data('tail'))
+    print("OK archive, 4 builds, survey, guards, 5 same-frame sets and 3 auxiliary views, arithmetic, 16 timed inputs and 7 intervening frames")

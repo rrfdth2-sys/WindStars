@@ -255,14 +255,25 @@ def tail(root):
     recorded={r['seq']:r for r in frames}
     meter={r['serial']:r for r in read(root/'span.json')}
     anchor=points[0]['state']['f']['serial']-points[0]['seq']
-    rows=[]
+    rows=[];extra=[]
     for i,(p,q) in enumerate(zip(points,plan['plan'])):
         n=p['seq'];s=p['state'];check_state(s)
         f=meter[n+anchor]
         assert all(p[k]==v for k,v in recorded[n].items())and all(f[k]==v for k,v in s['f'].items())
         assert p['orderId']==i and p['x']==q['x']and p['side']==q['side']and p['trusted']and p['skip']==(i<2)
-        assert p['order']==['mirror','main','grade']and p['target']==[768,480] and p['sameWorld'] and p['grade']==[1,2]
         assert s['input']['move']==i+1 and abs(p['yaw']+.005*p['x'])<1e-6
+    def callbackAt(n):
+        a,b=marks[n]['mirror.start'],marks[n]['grade.end']
+        event,=[t for t in cb if t[1]<=a[1] and b[1]<=t[1]+t[5]]
+        return event
+    interventions={p['seq']:p for p in points[2:]}
+    owner=None
+    for n in range(points[2]['seq'],points[-1]['seq']+1):
+        if n in interventions:owner=interventions[n]
+        p={**recorded[n],'x':owner['x']};f=meter[n+anchor]
+        assert p['side']==owner['side'] and abs(p['yaw']+.005*p['x'])<1e-6
+        assert p['order']==['mirror','main','grade']and p['target']==[768,480] and p['sameWorld'] and p['grade']==[1,2]
+        assert f['pins']and not f['fallback']and f['steps']==f['fixed']==f['solverCalls']and f['colliders']==19636
         assert sum(p[name][0]for name in p['order'])==f['draw']and sum(p[name][1]for name in p['order'])==f['tri']
         assert p['mirrorInfo']['shadow']==[0,0] and not p['mirrorInfo']['auto']and p['mainInfo']['auto']
         assert p['mainInfo']['map']==[1536,1536] and p['mainInfo']['shadow'][0]>0
@@ -270,9 +281,10 @@ def tail(root):
             st=p[eye+'Stats']
             reason='off' if p['side']=='A' else 'edge' if p['x']==147 else 'ok'
             assert st['reason']==reason and st['batches']==(18 if reason=='ok' else 0)
-        if i<2:continue
         m=marks[n];a=m['mirror.start'];b=m['grade.end']
-        callback,=[t for t in cb if t[1]<=a[1] and b[1]<=t[1]+t[5]]
+        callback=callbackAt(n);later=callbackAt(n+1)
+        cycle=later[1]-callback[1];gap=cycle-callback[5]
+        assert gap>=0
         assert callback[4]>0 and all([t[6],t[3]]==ids and t[2]>0 for t in m.values())
         def elapsed(first,last):
             a,b=m[first],m[last]
@@ -287,7 +299,9 @@ def tail(root):
             waits['space' if sp else 'sync' if sy else 'other']+=leaf[5]
             cpu+=leaf[4];count+=1
         render=elapsed('mirror.start','grade.end')
-        row=dict(serial=f['serial'],x=p['x'],side=p['side'],steps=f['steps'],draw=f['draw'],tri=f['tri'],
+        fullWait=sum(t[5]for t in leaves if inside(callback[1],later[1],t))
+        assert fullWait>=sum(waits.values())
+        row=dict(serial=f['serial'],callbackSpan=cycle,afterCallback=gap,otherIntervalWait=fullWait-sum(waits.values()),x=p['x'],side=p['side'],steps=f['steps'],draw=f['draw'],tri=f['tri'],
             shadow=p['mainInfo']['shadow'],callbackWall=callback[5],callbackCPU=callback[4],
             renderWall=render[0],renderCPU=render[1],waitWall=sum(waits.values()),waitCPU=cpu,waitCount=count,
             spaceWall=waits['space'],syncWall=waits['sync'],otherWall=waits['other'],nextRAF=round(meter[n+anchor+1]['raf']*1000),
@@ -300,9 +314,26 @@ def tail(root):
         for phase in phases:
             row[phase+'CPU']=sum(l[phase][1]for l in row['lanes'].values())
         assert 0<row['renderCPU']<=row['callbackCPU']and 0<=row['waitWall']<=row['renderWall']<=row['callbackWall']
-        rows.append(row)
-    assert len(set(r['serial']for r in rows))==len(rows)
-    return dict(environment=e,baseline=BASE,unit='us',dataLoss=info['lost'],
+        (rows if n in interventions else extra).append(row)
+    assert len(set(r['serial']for r in rows))==len(rows)==16
+    assert len(rows)+len(extra)==rows[-1]['serial']-rows[0]['serial']+1
+    assert sum(q['waitWall']+q['otherIntervalWait']for q in rows+extra)==sum(t[5]for t in leaves if inside(callbackAt(points[2]['seq'])[1],callbackAt(points[-1]['seq']+1)[1],t))
+    accepted=points[2:]
+    # Keep no absolute positions. Sample timings are matched by true input
+    # direction, not by assuming the moving world was frozen across rounds.
+    drift=[]
+    for i in [0,8]:
+        for j in range(4):
+            a,b=accepted[i+j],accepted[i+j+4]
+            assert a['x']==b['x'] and a['side']!=b['side']
+            drift.append(round(1000*math.dist(a['state']['at'],b['state']['at']),6))
+    checks=dict(trusted=sum(p['trusted']for p in accepted),pairedDisplacementMM=drift,
+        maxYawErrorRad=max(abs(p['yaw']+.005*p['x'])for p in accepted),
+        maxPitchDeltaRad=max(abs(p['pitch']-accepted[0]['pitch'])for p in accepted),
+        active=sorted({p['state']['f']['active']for p in accepted}),
+        programs=sorted({p['state']['f']['programs']for p in accepted}))
+    assert checks['trusted']==16 and checks['maxPitchDeltaRad']<1e-6
+    return dict(environment=e,baseline=BASE,unit='us',dataLoss=info['lost'],checks=checks,interstitial=extra,
         source={k:digest(root/(k+'.json'))for k in ('timed','frames','trace','trace-info','span','plan','end','wall')},
         duration=span(root,rows[0]['serial'],rows[-1]['serial']+1),samples=rows,
         summaryColumns=['median','nearestRankP95'],summary=summary(rows))
