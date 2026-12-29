@@ -1,0 +1,73 @@
+{
+  "schema": "windstars.studio-pending.queue.1",
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "checks": {
+    "web": {
+      "unchangedPinnedFiles": 7
+    },
+    "four": {
+      "unchangedPinnedFiles": 9
+    },
+    "studio": {
+      "unchangedPinnedFiles": 14,
+      "cleanWorktree": true,
+      "commit": "7af70d50a5335db3a90c691e0fb26a9b685c16b4"
+    },
+    "grass": {
+      "unchangedPinnedFiles": 10
+    },
+    "e10": {
+      "unchangedPinnedFiles": 6,
+      "cleanWorktree": true,
+      "commit": "27233de691835c4131bd32ef6d3c21218dd9d98c"
+    }
+  },
+  "formalCatalogSHA256": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+  "sharedRenderer": "HOLD",
+  "attempts": [
+    {
+      "attempt": 1,
+      "waitSeconds": 1200,
+      "method": "fcntl.flock",
+      "exitCode": 1,
+      "logSHA256": "2ab2f035736412f62f9089d0f038477c8ef06c1b4048ececab1b3c620d46b32c",
+      "result": "timeout"
+    },
+    {
+      "attempt": 2,
+      "waitSeconds": 3600,
+      "method": "fcntl.flock",
+      "exitCode": 1,
+      "logSHA256": "182aa99db28829f8090e1d20fcfba0aaa32829cddef00fa02d86dfda7c372a13",
+      "result": "timeout"
+    },
+    {
+      "attempt": 3,
+      "waitSeconds": 3600,
+      "method": "util-linux flock",
+      "exitCode": 75,
+      "logSHA256": "d0f1ade2d0777ed56797cf50a2200c1fedbdb693361323251a2e1184f3073243",
+      "result": "timeout"
+    }
+  ],
+  "totalWaitSeconds": 8400,
+  "chromiumStarted": false,
+  "browserImport": "NOT RUN",
+  "browserPlace": "NOT RUN",
+  "browserDownload": "NOT RUN",
+  "browserReopen": "NOT RUN",
+  "webGL": "NOT RUN",
+  "formalTrial": "NOT RUN",
+  "android": "NOT RUN",
+  "art": "HOLD",
+  "runtimeNewApproved": 0,
+  "privatePreflight": {
+    "sha256": "d944d92cdb0a1282a2590272a753cc8a588330188daf72a8fbea676c5129cbe2",
+    "verified": true,
+    "bytes": 71264,
+    "savedPrivately": true,
+    "emptyProjects": 2,
+    "fullBrowserProjects": 0,
+    "screenshotsAttached": false
+  }
+}
