@@ -1,0 +1,283 @@
+{
+  "method": "Private timers bracket complete loops in the native E host via Vite. All calls unchanged. Same tick counters and three marks as uninstrumented E1. Includes instrumentation, sampling jitter and external load. Wall shares based on sums, CPU as thread means only. No speedup or FPS inferred.",
+  "privateTraceHash": "385a04fc6e8a78e1752acdcb77fe4d4659b9a7028e01bfd5eefa257f903871c7",
+  "referenceHash": "83ce5ccf51f68d7e6ea1922a34e60e6d5edcc97776cb1522bdf0b4adffeaf1c9",
+  "allSteps": 312,
+  "measurement": "Each row sums each category per tick before calculating statistics.",
+  "afterCall": {
+    "steps": 264,
+    "indexes": 533,
+    "queries": 60966,
+    "perSide": {
+      "indexOn": {
+        "wallMedianP95Ms": [
+          1.6011,
+          1.9051
+        ],
+        "wallMeanMs": 1.7551,
+        "cpuMeanMs": 1.47334
+      },
+      "indexOff": {
+        "wallMedianP95Ms": [
+          1.6273,
+          2.1011
+        ],
+        "wallMeanMs": 1.7962,
+        "cpuMeanMs": 1.65928
+      },
+      "solverOff": {
+        "wallMedianP95Ms": [
+          0.2105,
+          0.2872
+        ],
+        "wallMeanMs": 0.2123,
+        "cpuMeanMs": 0.1658
+      },
+      "solverOn": {
+        "wallMedianP95Ms": [
+          0.1835,
+          0.2827
+        ],
+        "wallMeanMs": 0.1877,
+        "cpuMeanMs": 0.22719
+      }
+    },
+    "bothIndex": {
+      "wallMedianP95Ms": [
+        3.2412,
+        5.8201
+      ],
+      "wallMeanMs": 3.5514,
+      "cpuMeanMs": 3.13263
+    },
+    "bothSolver": {
+      "wallMedianP95Ms": [
+        0.394,
+        0.5822
+      ],
+      "wallMeanMs": 0.4001,
+      "cpuMeanMs": 0.39299
+    },
+    "allFour": {
+      "wallMedianP95Ms": [
+        3.6324,
+        6.0954
+      ],
+      "wallMeanMs": 3.9514,
+      "cpuMeanMs": 3.52562
+    },
+    "wallSharePct": {
+      "index": 6.35593,
+      "solver": 0.71598,
+      "together": 7.07191
+    },
+    "rawIndexInside": {
+      "wallMedianP95Ms": [
+        18.5967,
+        27.0704
+      ],
+      "wallMeanMs": 19.4534,
+      "cpuMeanMs": 18.43717
+    },
+    "rawSolveInside": {
+      "wallMedianP95Ms": [
+        6.0388,
+        10.1006
+      ],
+      "wallMeanMs": 6.3791,
+      "cpuMeanMs": 6.04867
+    },
+    "wholeTick": {
+      "wallMedianP95Ms": [
+        51.3905,
+        73.21
+      ],
+      "wallMeanMs": 55.8747,
+      "cpuMeanMs": 51.26813
+    }
+  },
+  "afterCallFirst24": {
+    "steps": 24,
+    "indexes": 48,
+    "queries": 5814,
+    "perSide": {
+      "indexOn": {
+        "wallMedianP95Ms": [
+          1.6953,
+          5.806
+        ],
+        "wallMeanMs": 3.0683,
+        "cpuMeanMs": 3.21037
+      },
+      "indexOff": {
+        "wallMedianP95Ms": [
+          1.7624,
+          2.1605
+        ],
+        "wallMeanMs": 1.8953,
+        "cpuMeanMs": 1.41075
+      },
+      "solverOff": {
+        "wallMedianP95Ms": [
+          0.2757,
+          0.3288
+        ],
+        "wallMeanMs": 0.2618,
+        "cpuMeanMs": 0.44762
+      },
+      "solverOn": {
+        "wallMedianP95Ms": [
+          0.2618,
+          0.3432
+        ],
+        "wallMeanMs": 0.2579,
+        "cpuMeanMs": 0.01658
+      }
+    },
+    "bothIndex": {
+      "wallMedianP95Ms": [
+        3.45,
+        7.5828
+      ],
+      "wallMeanMs": 4.9635,
+      "cpuMeanMs": 4.62113
+    },
+    "bothSolver": {
+      "wallMedianP95Ms": [
+        0.5298,
+        0.6294
+      ],
+      "wallMeanMs": 0.5197,
+      "cpuMeanMs": 0.46421
+    },
+    "allFour": {
+      "wallMedianP95Ms": [
+        3.951,
+        8.2088
+      ],
+      "wallMeanMs": 5.4832,
+      "cpuMeanMs": 5.08533
+    },
+    "wallSharePct": {
+      "index": 7.50135,
+      "solver": 0.78543,
+      "together": 8.28679
+    },
+    "rawIndexInside": {
+      "wallMedianP95Ms": [
+        18.8724,
+        36.2031
+      ],
+      "wallMeanMs": 22.272,
+      "cpuMeanMs": 20.04429
+    },
+    "rawSolveInside": {
+      "wallMedianP95Ms": [
+        6.2731,
+        8.4253
+      ],
+      "wallMeanMs": 6.779,
+      "cpuMeanMs": 6.07854
+    },
+    "wholeTick": {
+      "wallMedianP95Ms": [
+        58.3498,
+        91.8346
+      ],
+      "wallMeanMs": 66.1685,
+      "cpuMeanMs": 57.926
+    }
+  },
+  "approach": {
+    "steps": 240,
+    "indexes": 485,
+    "queries": 55152,
+    "perSide": {
+      "indexOn": {
+        "wallMedianP95Ms": [
+          1.596,
+          1.8784
+        ],
+        "wallMeanMs": 1.6238,
+        "cpuMeanMs": 1.29964
+      },
+      "indexOff": {
+        "wallMedianP95Ms": [
+          1.6146,
+          2.0853
+        ],
+        "wallMeanMs": 1.7863,
+        "cpuMeanMs": 1.68414
+      },
+      "solverOff": {
+        "wallMedianP95Ms": [
+          0.2074,
+          0.2595
+        ],
+        "wallMeanMs": 0.2074,
+        "cpuMeanMs": 0.13762
+      },
+      "solverOn": {
+        "wallMedianP95Ms": [
+          0.1806,
+          0.248
+        ],
+        "wallMeanMs": 0.1807,
+        "cpuMeanMs": 0.24825
+      }
+    },
+    "bothIndex": {
+      "wallMedianP95Ms": [
+        3.2122,
+        4.9061
+      ],
+      "wallMeanMs": 3.4101,
+      "cpuMeanMs": 2.98378
+    },
+    "bothSolver": {
+      "wallMedianP95Ms": [
+        0.3882,
+        0.4814
+      ],
+      "wallMeanMs": 0.3881,
+      "cpuMeanMs": 0.38587
+    },
+    "allFour": {
+      "wallMedianP95Ms": [
+        3.6057,
+        5.3279
+      ],
+      "wallMeanMs": 3.7982,
+      "cpuMeanMs": 3.36965
+    },
+    "wallSharePct": {
+      "index": 6.21774,
+      "solver": 0.7076,
+      "together": 6.92534
+    },
+    "rawIndexInside": {
+      "wallMedianP95Ms": [
+        18.5595,
+        25.4673
+      ],
+      "wallMeanMs": 19.1716,
+      "cpuMeanMs": 18.27646
+    },
+    "rawSolveInside": {
+      "wallMedianP95Ms": [
+        6.0357,
+        10.1006
+      ],
+      "wallMeanMs": 6.3391,
+      "cpuMeanMs": 6.04568
+    },
+    "wholeTick": {
+      "wallMedianP95Ms": [
+        50.909,
+        69.8896
+      ],
+      "wallMeanMs": 54.8453,
+      "cpuMeanMs": 50.60234
+    }
+  }
+}
