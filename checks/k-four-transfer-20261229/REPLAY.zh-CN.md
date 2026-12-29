@@ -7,6 +7,8 @@
 ~~~sh
 sha256sum -c --quiet SHA256SUMS
 python3 -B audit.py
+python3 -B crest_check.py
+python3 -B layout_check.py
 ~~~
 
 `records-*.jsonl.gz` 按编号解压拼接，每个新渲染采样保留原 JSON 行和换行。事件 `touch-*.jsonl.gz` 的 num 为当时已收到的样本数，hash 是前 num 行的原始字节 SHA-256。每次复核重算这些摘要及控制事件、导航、车辆和存储条件。n 为最近一帧看到的求解步号，input.step 为事件处理时游戏直接报告的步号。界面回调之间可能有多次求解，因此终点表述为首次观察到。地图、设置对话框暂停模拟时，同一序号可以记录多个输入。
@@ -15,7 +17,7 @@ doc 1 为草原新资料与唯一一次文件选择。doc 2 从游戏执行「�
 
 ## 私有环境重新运行
 
-需要 Node 24、原 Four 的 857 文件 coach 源树及其原依赖、完整原版包解压目录与原云端 Chromium。复建方式见 [Four](../k-127-four-20261228/REPLAY.zh-CN.md)。G 为 coach 路径，BOOT 含未修改的 play.mjs，CHROMIUM_BIN 指向匹配二进制，W 为新建在仓库外的空私有目录。均使用绝对路径。以下命令从本目录执行。原游戏树和包都只读复用。无需旧进度或真实玩家档案。
+需要 Node 24、原 Four 的 857 文件 coach 源树及其原依赖、完整原版包解压目录与原云端 Chromium。复建方式见 [Four](../k-127-four-20261228/REPLAY.zh-CN.md)。G 为 coach 路径，BOOT 含未修改的 play.mjs，CHROMIUM_BIN 指向匹配二进制，W 为新建在仓库外的空私有目录。均使用绝对路径。下面每个独立的命令块都从本证据目录执行。原游戏树和包都只读复用。无需旧进度或真实玩家档案。
 
 ~~~sh
 set -eu
@@ -105,3 +107,24 @@ S="$PWD"
 python3 -B "$S/pair_check.py" "$G" "$W" > "$W/order.local.json"
 cmp "$S/pair.json" "$W/order.local.json"
 ~~~
+
+## 横屏提示遮挡的独立触屏测试
+
+先生成唯一的 station.local.json 和 fixture.json，并完成独立横屏样式构建。两个文件都在 W 中，测试清单已在 W/css-run。独立验证使用全新浏览器资料，文件选择器仅提交同一份初始文件，不继承网页联程的任何游戏进度。真实提示在墙钟计时后消失，noticeFrames 由只读渲染回调在文字实际可见时读取，与稍后的外部测量分开核对。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+export WS_USER_TEST="$W" WS_LAYOUT="$W/ui-result" CHROMIUM_BIN
+mkdir "$WS_LAYOUT"
+cd "$W/css-run"
+node play.mjs --verify
+flock /tmp/windstars-render-serial.lock nice -n 12 ionice -c 3 taskset -c 0-6 node --v8-pool-size=1 "$S/probe.mjs"
+cp "$S"/{layout_check.py,probe.mjs,fixture.json,coach-toast.patch,overlay.json} "$WS_LAYOUT/"
+python3 -B "$WS_LAYOUT/layout_check.py"
+cd "$BOOT"
+node play.mjs --verify
+~~~
+
+诊断截图和新档留在私有目录。layout.json 仅保留匿名操作事件、清单、几何读数、游戏里程与截图摘要。独立布局判据不提供全程联运结论，也不替代实机测试。

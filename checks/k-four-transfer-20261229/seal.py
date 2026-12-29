@@ -49,6 +49,6 @@ m=next(i for i in callbacks if i['k']=='meta')
 info=dict(game='63de75b59f15aaf1cebbc80daa60313360e010ab',evidenceParent='18fb2ae629ff6ad5d2290439dd1d649812dd09e1',
  package='57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4',manifest=m['manifest'],count=m['length'],launcher=m['boot'],
  engine=m['engine'],viewport=m['viewport'],entry=m['entry'],fresh=m['fresh'],
- sha256={name:hashlib.sha256((dst/name).read_bytes()).hexdigest() for name in sorted(f.name for f in dst.glob('*.mjs') if f.name!='probe.mjs')})
+ sha256={name:hashlib.sha256((dst/name).read_bytes()).hexdigest() for name in sorted(f.name for f in dst.glob('*.mjs') if f.name not in ('probe.mjs','yard_probe.mjs'))})
 emit('source.json',(json.dumps(info,indent=2)+'\n').encode())
 print('sealed',len(fr),'frame samples',len(ev),'events',n,'batches, doc',end['doc'],'n',end['n'],end['hash'])
