@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:00 C03 四项组合真实Web实测，短坡FAIL，保持默认D
+
+- [58ac76f](https://github.com/rrfdth2-sys/WindStars/commit/58ac76f1af78845d95bfad288e6b6f74ca3bb3a7) [报告](https://github.com/rrfdth2-sys/WindStars/blob/58ac76f1af78845d95bfad288e6b6f74ca3bb3a7/checks/c03-quad-web-20261229/README.zh-CN.md) blob526f7ef91733b7a8d539b3b4cf35a17ee539ea09。独立dcc47be真实新档844×390高画质Chromium软渲染，原自适应降内部531×245，不用于同画质FPS。141显示采样/46可信触点，页面错误0，实际地面两次攻击后受击中断，未发三四击/伤害未知；蓄力取消及Q转闪避观察通过，普攻提前取消因触发到达待机未证明。短坡从推杆+36步已离地、+78下落，跳后滑翔 **FAIL**，与原D网页14个动作/接地相同、坐标差最大8.1cm；此前原生短坡PASS不代表实际Web通过，未定位Corner2失效条件。自然长帧四触点同852步送达，右闪4.4245m、前0.0043m，生成→接收约13.15s及rAF1383.3ms记录保留，非用户真实反应/硬件延迟；左Q/朝向/短推漏采仍待验。106伤害仅历史原生证据。8文件回读，未改代码、地图/物理/联锁/冻结/双挡架，新轨0m，无APK。四项组合HOLD不默认合入；真人/Windows/Android/真机FPS NOT RUN，锁已释放，阶段暂停，不重复重测。
+
 ## 2026-12-29 · 15:58 P0-139 RX7700S 真实Windows高画质性能基准
 
 - [bbaaae68](https://github.com/rrfdth2-sys/WindStars/commit/bbaaae68a61a790ff5d524bef886a988b2d19000) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/bbaaae68a61a790ff5d524bef886a988b2d19000/checks/p0-139-four-rx7700s-20261229/README.zh-CN.md) bloba601ea58d47de36bb27f4c67eeca7cd57fb71d35，原成品63de75b的Play-High.cmd，RX7700S ANGLE D3D11、1912×948固定高档/日照9.1/晴/自适应关。地面首轮7.66FPS(首次转镜P95 300.3ms)、第二10.90，合206帧9.26FPS，RAF P50/P95 100.1/150.2ms，模拟推进86%、1147步，渲染调用中位53.8ms、模拟38.6ms（求解15.1ms包含在内）、4827draw/6709601三角面；地下一处静止机位284帧36.77FPS、33.3/33.5ms、实时推进100.1%/464步，渲染13.4ms、模拟11.3ms、1050draw/2718656面。非整片地下/行车。原P0-127 7.06FPS为另一版本/时间，非同期A/B，不证明增幅。默认自适应23帧6.29下调分辨率，不计固定档。
