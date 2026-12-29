@@ -1,0 +1,343 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "pins": {
+    "world/solver-regions.ts": "9ce5fc0ae30b6f565b2e2e32fcc190301419c47f73e2b0d8b185627d0653b376",
+    "world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5"
+  },
+  "scope": "Only measured72 observed setter calls. Estimates cover two named loops inside game ticks, excluding controls, loading and other setters. They are not a profile or a claim of time saved. Costs use the original, uninstrumented route samples after 48 steps, one sequence per arm. Inner index meter excludes surrounding enable operations. Wall minus thread is a noisy residual, not the duration of the setters.",
+  "measured72": {
+    "arm": "E",
+    "hash": "b4233c33800dd766a4724b1e9fee04fff3eb40e155ec4e3f81d6e841464da746",
+    "reference": "83ce5ccf51f68d7e6ea1922a34e60e6d5edcc97776cb1522bdf0b4adffeaf1c9",
+    "before": {
+      "steps": 48,
+      "rawSetterCalls": 623630,
+      "forgeOff": 23034,
+      "forgeOn": 23034,
+      "otherOff": 288781,
+      "otherOn": 288781
+    },
+    "duringCall": {
+      "steps": 24,
+      "rawSetterCalls": 1024800,
+      "forgeOff": 368544,
+      "forgeOn": 368544,
+      "otherOff": 143856,
+      "otherOn": 143856
+    },
+    "total": {
+      "steps": 72,
+      "rawSetterCalls": 1648430,
+      "forgeOff": 391578,
+      "forgeOn": 391578,
+      "otherOff": 432637,
+      "otherOn": 432637
+    },
+    "patterns": [
+      {
+        "steps": 1,
+        "updatesPerStep": 3,
+        "maskedPerStep": 6139,
+        "countsPerStep": [
+          23034,
+          23034,
+          6139,
+          6139
+        ]
+      },
+      {
+        "steps": 4,
+        "updatesPerStep": 0,
+        "maskedPerStep": 6139,
+        "countsPerStep": [
+          0,
+          0,
+          6139,
+          6139
+        ]
+      },
+      {
+        "steps": 43,
+        "updatesPerStep": 0,
+        "maskedPerStep": 6002,
+        "countsPerStep": [
+          0,
+          0,
+          6002,
+          6002
+        ]
+      },
+      {
+        "steps": 24,
+        "updatesPerStep": 2,
+        "maskedPerStep": 5994,
+        "countsPerStep": [
+          15356,
+          15356,
+          5994,
+          5994
+        ]
+      }
+    ],
+    "order": [
+      "forgeOff",
+      "forgeOn",
+      "otherOff",
+      "otherOn"
+    ]
+  },
+  "modeledPerArm": {
+    "walk": {
+      "steps": 144,
+      "updates": 20,
+      "updateHistogram": {
+        "0": 126,
+        "1": 17,
+        "3": 1
+      },
+      "forgeWritesFromFullIndexes": 307120,
+      "regionWritesFromSolver": 1765362,
+      "estimatedTotal": 2072482,
+      "course": "487aca07ec8b0268818c676858404adf7f02ae5653e32a96bc773425383d670e",
+      "A": {
+        "steps": 96,
+        "wallMeanMs": 22.5454,
+        "tickCpuMeanMs": 19.3066,
+        "cpuMedianP95Ms": [
+          17.9015,
+          30.396
+        ],
+        "wallMedianP95Ms": [
+          21.4523,
+          35.3537
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          0.0,
+          9.004
+        ],
+        "wallMinusThreadMeanMs": 3.2389
+      },
+      "E": {
+        "steps": 96,
+        "wallMeanMs": 20.019,
+        "tickCpuMeanMs": 17.3115,
+        "cpuMedianP95Ms": [
+          15.982,
+          26.188
+        ],
+        "wallMedianP95Ms": [
+          18.1331,
+          38.8319
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          0.0,
+          8.0
+        ],
+        "wallMinusThreadMeanMs": 2.7075
+      }
+    },
+    "rider": {
+      "steps": 352,
+      "updates": 103,
+      "updateHistogram": {
+        "0": 253,
+        "1": 96,
+        "2": 2,
+        "3": 1
+      },
+      "forgeWritesFromFullIndexes": 1581668,
+      "regionWritesFromSolver": 4249018,
+      "estimatedTotal": 5830686,
+      "course": "0e49763acce4347a21ea7125c7a5c749b5b1173b3a3bf419a155534fb4e9f3d9",
+      "A": {
+        "steps": 304,
+        "wallMeanMs": 29.8336,
+        "tickCpuMeanMs": 27.0729,
+        "cpuMedianP95Ms": [
+          22.4205,
+          44.671
+        ],
+        "wallMedianP95Ms": [
+          24.3157,
+          58.6163
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          0.0,
+          11.484
+        ],
+        "wallMinusThreadMeanMs": 2.7607
+      },
+      "E": {
+        "steps": 304,
+        "wallMeanMs": 28.5756,
+        "tickCpuMeanMs": 25.2853,
+        "cpuMedianP95Ms": [
+          21.843,
+          44.315
+        ],
+        "wallMedianP95Ms": [
+          23.1194,
+          50.6695
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          0.0,
+          11.984
+        ],
+        "wallMinusThreadMeanMs": 3.2902
+      }
+    },
+    "tide": {
+      "steps": 576,
+      "updates": 759,
+      "updateHistogram": {
+        "0": 199,
+        "1": 2,
+        "2": 371,
+        "3": 3,
+        "6": 1
+      },
+      "forgeWritesFromFullIndexes": 11655204,
+      "regionWritesFromSolver": 6850378,
+      "estimatedTotal": 18505582,
+      "course": "dd276286c48560a200591b5300ad5e337089c0959f9b14a9699209db3b00f91e",
+      "A": {
+        "steps": 528,
+        "wallMeanMs": 49.4123,
+        "tickCpuMeanMs": 46.2787,
+        "cpuMedianP95Ms": [
+          48.568,
+          76.068
+        ],
+        "wallMedianP95Ms": [
+          50.4971,
+          85.4105
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          15.996,
+          26.096
+        ],
+        "wallMinusThreadMeanMs": 3.1336
+      },
+      "E": {
+        "steps": 528,
+        "wallMeanMs": 40.3714,
+        "tickCpuMeanMs": 37.8638,
+        "cpuMedianP95Ms": [
+          42.5675,
+          56.46
+        ],
+        "wallMedianP95Ms": [
+          43.6155,
+          68.4275
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          15.9565,
+          20.107
+        ],
+        "wallMinusThreadMeanMs": 2.5076
+      }
+    },
+    "upper": {
+      "steps": 11063,
+      "updates": 22569,
+      "updateHistogram": {
+        "0": 108,
+        "1": 19,
+        "2": 10327,
+        "3": 544,
+        "4": 63,
+        "6": 2
+      },
+      "forgeWritesFromFullIndexes": 346569564,
+      "regionWritesFromSolver": 130916654,
+      "estimatedTotal": 477486218,
+      "course": "31d11bd7f7d5f6250f66988fe2b78318541d02063bcaff5d4f72d4e1ba389367",
+      "A": {
+        "steps": 11015,
+        "wallMeanMs": 53.6726,
+        "tickCpuMeanMs": 51.5982,
+        "cpuMedianP95Ms": [
+          47.997,
+          71.464
+        ],
+        "wallMedianP95Ms": [
+          48.4814,
+          75.9835
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          15.997,
+          26.504
+        ],
+        "wallMinusThreadMeanMs": 2.0743
+      },
+      "E": {
+        "steps": 11015,
+        "wallMeanMs": 54.902,
+        "tickCpuMeanMs": 50.6345,
+        "cpuMedianP95Ms": [
+          47.057,
+          73.752
+        ],
+        "wallMedianP95Ms": [
+          50.0503,
+          80.7394
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          15.999,
+          27.607
+        ],
+        "wallMinusThreadMeanMs": 4.2676
+      }
+    },
+    "dock": {
+      "steps": 499,
+      "updates": 526,
+      "updateHistogram": {
+        "0": 167,
+        "1": 139,
+        "2": 192,
+        "3": 1
+      },
+      "forgeWritesFromFullIndexes": 8077256,
+      "regionWritesFromSolver": 6017722,
+      "estimatedTotal": 14094978,
+      "course": "ffead73df3fde2cad11bc2c551bb879b7126b3c8782291959cc03ea447beb08a",
+      "A": {
+        "steps": 451,
+        "wallMeanMs": 38.6663,
+        "tickCpuMeanMs": 36.2674,
+        "cpuMedianP95Ms": [
+          34.447,
+          53.338
+        ],
+        "wallMedianP95Ms": [
+          36.1656,
+          60.2153
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          8.001,
+          19.999
+        ],
+        "wallMinusThreadMeanMs": 2.3989
+      },
+      "E": {
+        "steps": 451,
+        "wallMeanMs": 37.3107,
+        "tickCpuMeanMs": 35.2717,
+        "cpuMedianP95Ms": [
+          33.231,
+          55.17
+        ],
+        "wallMedianP95Ms": [
+          35.1075,
+          60.0558
+        ],
+        "innerIndexCpuMedianP95Ms": [
+          8.001,
+          22.843
+        ],
+        "wallMinusThreadMeanMs": 2.039
+      }
+    }
+  }
+}
