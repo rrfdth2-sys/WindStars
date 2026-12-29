@@ -1,0 +1,144 @@
+{
+  "method": "Raw native adapter call stacks in the 312-step prefix only. No new long run. Line numbers in stacks refer to transformed modules.",
+  "version": "0.17.3",
+  "engine": {
+    "rapier.cjs.js": "05a44b80ea34fd1041a0bf9dbcd4b1f39fe75f4512714edc16b29fb2bf55a770",
+    "rapier.cjs.js.map": "5eb98b0e7d16cf45802c6f8fae13d74fe5464d4f05427b73d10ef940075a58ed",
+    "rapier_wasm3d_bg.wasm": "ed77ae07ee0177f8128a4c2e3b4321b31ac8f424e7d894bbec2e7acc1d546447",
+    "rapier.es.js": "e0f7783dae9d3d175ec62c0cafdad84261d8c64c5f7da6ae5b24e858cf9ab759"
+  },
+  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+  "prefixLog": "a6fa872d3851c663eaaa9e576d7ade27790d93ffe60befbf5114d8a0a5caa95c",
+  "prefixDigest": "6ae9c449a1bb54f91883fb8d9b84a305529579e0c06a32e99abadf74b83e976d",
+  "samePrefixFields": [
+    "step",
+    "nativeUpdates",
+    "queries",
+    "fullIndexes",
+    "colliders",
+    "activeForge",
+    "masked"
+  ],
+  "wholeArchive": {
+    "log": "4ba1789435bdb7f561e080fe0bb7d1673d1ef62d2053c8874d4b1bff79a7fbd4",
+    "steps": 11063,
+    "updates": 22569,
+    "histogram": {
+      "0": 108,
+      "1": 19,
+      "2": 10327,
+      "3": 544,
+      "4": 63,
+      "6": 2
+    }
+  },
+  "prefix": {
+    "steps": 312,
+    "updates": 536,
+    "histogram": {
+      "0": 47,
+      "2": 262,
+      "3": 2,
+      "6": 1
+    }
+  },
+  "remainingWithoutStacks": {
+    "steps": 10751,
+    "updates": 22033,
+    "histogram": {
+      "0": 61,
+      "1": 19,
+      "2": 10065,
+      "3": 542,
+      "4": 63,
+      "6": 1
+    }
+  },
+  "stepsBeforeCall": 48,
+  "preCallShellUpdates": 3,
+  "afterCall": {
+    "lift": 264,
+    "stream": 6,
+    "standing": 262,
+    "turnout": 1
+  },
+  "afterCallPatterns": [
+    {
+      "sequence": [
+        "lift",
+        "stream"
+      ],
+      "steps": 1
+    },
+    {
+      "sequence": [
+        "standing",
+        "lift"
+      ],
+      "steps": 261
+    },
+    {
+      "sequence": [
+        "standing",
+        "lift",
+        "turnout"
+      ],
+      "steps": 1
+    },
+    {
+      "sequence": [
+        "lift",
+        "stream",
+        "stream",
+        "stream",
+        "stream",
+        "stream"
+      ],
+      "steps": 1
+    }
+  ],
+  "sites": [
+    {
+      "label": "shell",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > syncShell (cartography/m02-world-ride.ts:1715) > Object.draw (cartography/m02-world-ride.ts:1732) > Object.draw (cartography/m02-jade-mirror-entry.ts:373) > Object.draw (cartography/m02-dual-entry.ts:51)"
+    },
+    {
+      "label": "shell",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > syncShell (cartography/m02-world-ride.ts:1710) > Object.draw (cartography/m02-world-ride.ts:1732) > Object.draw (cartography/m02-jade-mirror-entry.ts:373) > Object.draw (cartography/m02-dual-entry.ts:51)"
+    },
+    {
+      "label": "lift",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Object.step (cartography/m02-lift-through.ts:85) > Object.update (cartography/m02-shaft-host.ts:76) > tickTide (cartography/m02-world-ride.ts:1123) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "stream",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Physics.stream (physics.ts:154) > query (cartography/m02-world-ride.ts:321) > Object.query (cartography/m02-shaft-entry.ts:543) > checked (cartography/m02-shaft-host.ts:69) > Object.probe (cartography/m02-shaft-turnout.ts:47) > probe (cartography/m02-shaft-host.ts:72) > probe (cartography/rail-cart.ts:102) > Object.step (cartography/rail-cart.ts:108) > tickTide (cartography/m02-world-ride.ts:1155) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "standing",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > guard (world/local-index.ts:317) > obj.<computed> (world/local-index.ts:350) > obj.<computed> [as intersectionsWithShape] (world/sealed-cells.ts:390) > Physics.canStand (physics.ts:173) > waiting (cartography/m02-world-ride.ts:1016) > tickTide (cartography/m02-world-ride.ts:1115) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "turnout",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > guard (world/local-index.ts:317) > obj.<computed> (world/local-index.ts:350) > obj.<computed> [as castRay] (world/sealed-cells.ts:390) > w.castRay (world/local-index.ts:327) > eval (cartography/m02-s43-carrier.ts:200) > eval (cartography/m02-s43-carrier.ts:199) > Object.observe (cartography/m02-s43-carrier.ts:199) > observer (cartography/m02-shaft-turnout.ts:19) > Object.lock (cartography/m02-shaft-turnout.ts:55) > Object.available (cartography/m02-shaft-entry.ts:519) > limit (cartography/m02-world-ride.ts:518) > scopedStop (cartography/m02-world-ride.ts:538) > berth (cartography/rail-cart.ts:44) > Object.view (cartography/rail-cart.ts:167) > Object.draw (cartography/m02-world-ride.ts:1722) > Object.draw (cartography/m02-jade-mirror-entry.ts:373) > Object.draw (cartography/m02-dual-entry.ts:51)"
+    },
+    {
+      "label": "stream",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Physics.stream (physics.ts:154) > query (cartography/m02-world-ride.ts:321) > Object.query (cartography/m02-shaft-entry.ts:543) > checked (cartography/m02-shaft-host.ts:69) > forward (cartography/m02-shaft-turnout.ts:20) > Object.safeProbe (cartography/m02-s43-scoped-route.ts:83) > Object.probe (cartography/m02-shaft-turnout.ts:50) > Object.probe (cartography/m02-shaft-host.ts:72) > provedSection (cartography/m02-world-ride.ts:1072) > tickTide (cartography/m02-world-ride.ts:1142) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "stream",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Physics.stream (physics.ts:154) > query (cartography/m02-world-ride.ts:321) > Object.query (cartography/m02-shaft-entry.ts:543) > checked (cartography/m02-shaft-host.ts:69) > Object.probe (cartography/m02-shaft-turnout.ts:47) > Object.probe (cartography/m02-shaft-host.ts:72) > provedSection (cartography/m02-world-ride.ts:1072) > tickTide (cartography/m02-world-ride.ts:1142) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "stream",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Physics.stream (physics.ts:154) > provedSection (cartography/m02-world-ride.ts:1080) > tickTide (cartography/m02-world-ride.ts:1142) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    },
+    {
+      "label": "stream",
+      "stack": "query.update (world/sealed-cells.ts:522) > qp.update (world/local-index.ts:256) > Physics.stream (physics.ts:154) > query (cartography/m02-world-ride.ts:321) > Object.query (cartography/m02-shaft-entry.ts:543) > checked (cartography/m02-shaft-host.ts:69) > forward (cartography/m02-shaft-turnout.ts:20) > Object.safeProbe (cartography/m02-s43-scoped-route.ts:83) > Object.probe (cartography/m02-shaft-turnout.ts:50) > probe (cartography/m02-shaft-host.ts:72) > probe (cartography/rail-cart.ts:102) > Object.step (cartography/rail-cart.ts:108) > tickTide (cartography/m02-world-ride.ts:1155) > Object.tick (cartography/m02-world-ride.ts:1539) > Object.tick (cartography/m02-jade-mirror-entry.ts:370) > Object.tick (cartography/m02-dual-entry.ts:49)"
+    }
+  ],
+  "autoDeferred": 312,
+  "autoRebuilt": 0
+}
