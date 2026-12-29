@@ -1,0 +1,944 @@
+{
+  "scope": "one production game page after the sole initial menu restore",
+  "archive": "ed2b86095ea021384b1e75c39026a236bfa10046b04ba3f6b9865bde0ef1455b",
+  "manifest": "41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16",
+  "engine": "158.0.8127.0",
+  "trace": "c43d05d7bb831e664ebe7246333c878a378af0677863cd808be4d33249566277",
+  "closed": false,
+  "documents": 2,
+  "samples": 200,
+  "events": 137,
+  "first": 18,
+  "current": 1212,
+  "span": 1194,
+  "simSpanSec": 19.9,
+  "wallSpanSec": 406.6268999999985,
+  "inputs": 48,
+  "trustedPointers": 31,
+  "clicks": [
+    [
+      1,
+      126,
+      "settings"
+    ],
+    [
+      1,
+      126,
+      "content"
+    ],
+    [
+      1,
+      126,
+      "importSave"
+    ],
+    [
+      1,
+      126,
+      "previewPack"
+    ],
+    [
+      2,
+      48,
+      "yard/passenger"
+    ],
+    [
+      2,
+      756,
+      "yard/deploy"
+    ],
+    [
+      2,
+      906,
+      "stick"
+    ],
+    [
+      2,
+      984,
+      "stick"
+    ],
+    [
+      2,
+      1044,
+      "stick"
+    ],
+    [
+      2,
+      1122,
+      "stick"
+    ],
+    [
+      2,
+      1146,
+      "yard/sit"
+    ],
+    [
+      2,
+      1206,
+      "yard/depart"
+    ]
+  ],
+  "viewport": [
+    740,
+    360,
+    1
+  ],
+  "canvas": [
+    740,
+    360
+  ],
+  "allOffline": true,
+  "maxSampleGap": 6,
+  "firstPosition": [
+    -0.00013674615183845162,
+    18.298197402954102,
+    114.9992904663086
+  ],
+  "stationLanding": [
+    -61.764251708984375,
+    31.243801727294922,
+    -202.82183837890625
+  ],
+  "touch": true,
+  "highFixed": true,
+  "backupPreserved": true,
+  "emptyOldKeys": 9,
+  "driverStops": [],
+  "notRun": [
+    "continuous from meadow",
+    "hardware FPS",
+    "Windows",
+    "Android",
+    "dynamic clearance",
+    "real saves"
+  ],
+  "network": {
+    "requests": 184,
+    "responses": 184,
+    "external": 0,
+    "nonread": 0,
+    "worker": 0,
+    "websocket": 0,
+    "failed": 0
+  },
+  "onlineIndicatorSamples": 0,
+  "bootFlagsOffline": [
+    true,
+    true
+  ],
+  "offlineIndicator": "observed offline",
+  "priorAttempt": "HOLD before import, browser offline indicator",
+  "firstClick": 48,
+  "last": {
+    "n": 1212,
+    "p": [
+      -63.49381568181574,
+      31.28389663921701,
+      -204.62168277733136
+    ],
+    "ground": true,
+    "busy": true,
+    "stage": "outbound",
+    "seat": "seated",
+    "railText": "",
+    "s": 1.8000000000000007,
+    "v": 0,
+    "lift": null,
+    "side": null,
+    "dir": null
+  },
+  "coach": {
+    "samples": 194,
+    "legs": [
+      {
+        "name": "passenger",
+        "tap": 48,
+        "firstParkedSample": 744,
+        "observedSpan": 696,
+        "meters": 18.73929,
+        "totalM": 18.73928984933547,
+        "maxSpeed": 2.4
+      }
+    ],
+    "motion": [
+      [
+        "calling",
+        54,
+        738
+      ],
+      [
+        "docked",
+        744,
+        1206
+      ],
+      [
+        "outbound",
+        1212,
+        1212
+      ]
+    ],
+    "rider": [
+      [
+        "walk",
+        54,
+        1146
+      ],
+      [
+        "sit",
+        1152,
+        1170
+      ],
+      [
+        "seated",
+        1176,
+        1212
+      ]
+    ],
+    "stationaryMine": true,
+    "sameBodySet": true,
+    "pointLockedInService": true,
+    "timing": {
+      "arrived": 744,
+      "seated": 1176,
+      "east": null,
+      "returned": null,
+      "stood": null,
+      "off": null,
+      "retracted": null
+    },
+    "occupiedMeters": 0,
+    "footing": []
+  },
+  "saveObservations": [
+    {
+      "n": 18,
+      "label": "imported",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764251708984375,
+          31.243599548339844,
+          -202.82183837890625
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 1194,
+      "label": "seated",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764250117424474,
+          31.24689663921701,
+          -202.82183217151555
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    }
+  ],
+  "notSameBuildEndToEnd": true,
+  "coachComplete": false,
+  "samePageCoachToUpperBerth": false,
+  "samePageCoachToMineSeat": false,
+  "samePageCoachToDispatch": false,
+  "samePageCoachToLowerDismount": false,
+  "timing": {
+    "unit": "ms of measured browser wall time, counts as named, nearest rank [p50,p95]",
+    "software": true,
+    "hardwareFPS": null,
+    "stepSeconds": 0.016666666666666666,
+    "gapList": [],
+    "unmatchedSamples": [],
+    "all": {
+      "samples": 200,
+      "start": 18,
+      "end": 1212,
+      "sampledSimulationSec": 20.0,
+      "p50p95": {
+        "raf": [
+          1816.6,
+          4433.1
+        ],
+        "frame": [
+          218.8,
+          467.1
+        ],
+        "sim": [
+          161.2,
+          370.1
+        ],
+        "rapier": [
+          78.5,
+          175.5
+        ],
+        "solver": [
+          69.5,
+          153.2
+        ],
+        "queryStep": [
+          0,
+          11.6
+        ],
+        "queryOther": [
+          0,
+          13.4
+        ],
+        "readMs": [
+          22.5,
+          71.5
+        ],
+        "simOutsideStep": [
+          80.1,
+          233.8
+        ],
+        "betweenSimAndRender": [
+          9.9,
+          43.3
+        ],
+        "mainOutsideStepAndRender": [
+          94.1,
+          252.3
+        ],
+        "render": [
+          35.9,
+          95.3
+        ],
+        "draw": [
+          445,
+          448
+        ],
+        "tri": [
+          1339746,
+          1340110
+        ],
+        "colliders": [
+          19631,
+          19655
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "programs": [
+          39,
+          39
+        ],
+        "reads": [
+          869,
+          2102
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "range": {
+        "draw": [
+          351,
+          449
+        ],
+        "tri": [
+          791662,
+          1340148
+        ],
+        "colliders": [
+          19631,
+          19655
+        ],
+        "active": [
+          106,
+          106
+        ]
+      },
+      "totals": {
+        "frame": 50664.3,
+        "raf": 407583.7,
+        "sim": 38506.7,
+        "rapier": 18640.3,
+        "simOutsideStep": 19866.4,
+        "betweenSimAndRender": 3370.9,
+        "render": 8786.7,
+        "fixed": 1200,
+        "solver": 16318.5,
+        "queryStep": 314.3,
+        "queryOther": 832.2,
+        "readMs": 6028.3,
+        "steps": 1200,
+        "solverCalls": 1200,
+        "queryStepCalls": 14,
+        "queryOtherCalls": 40,
+        "reads": 160904
+      },
+      "sharePct": {
+        "rapier": 36.792,
+        "simOutsideStep": 39.212,
+        "betweenSimAndRender": 6.653,
+        "render": 17.343
+      },
+      "largestMeasuredSlice": "simOutsideStep",
+      "perFixedMs": {
+        "sim": 32.08892,
+        "rapier": 15.53358,
+        "solver": 13.59875,
+        "queryStep": 0.26192,
+        "simOutsideStep": 16.55533
+      },
+      "solverCountsDiffer": 0,
+      "queryCountsDiffer": 200
+    },
+    "phases": {
+      "coach-platform": {
+        "samples": 19,
+        "start": 18,
+        "end": 1206,
+        "sampledSimulationSec": 1.9,
+        "p50p95": {
+          "raf": [
+            1349.9,
+            3449.9
+          ],
+          "frame": [
+            261.9,
+            550.5
+          ],
+          "sim": [
+            193.2,
+            477.4
+          ],
+          "rapier": [
+            82.8,
+            278.7
+          ],
+          "solver": [
+            66.9,
+            248.6
+          ],
+          "queryStep": [
+            0,
+            0
+          ],
+          "queryOther": [
+            0,
+            167.9
+          ],
+          "readMs": [
+            20.1,
+            116
+          ],
+          "simOutsideStep": [
+            87.1,
+            315.7
+          ],
+          "betweenSimAndRender": [
+            11.3,
+            132.4
+          ],
+          "mainOutsideStepAndRender": [
+            99.0,
+            337.8
+          ],
+          "render": [
+            33.9,
+            81.6
+          ],
+          "draw": [
+            353,
+            449
+          ],
+          "tri": [
+            795479,
+            1340148
+          ],
+          "colliders": [
+            19646,
+            19646
+          ],
+          "active": [
+            106,
+            106
+          ],
+          "programs": [
+            39,
+            39
+          ],
+          "reads": [
+            281,
+            803
+          ],
+          "fixed": [
+            6,
+            6
+          ]
+        },
+        "range": {
+          "draw": [
+            351,
+            449
+          ],
+          "tri": [
+            791662,
+            1340148
+          ],
+          "colliders": [
+            19631,
+            19646
+          ],
+          "active": [
+            106,
+            106
+          ]
+        },
+        "totals": {
+          "frame": 5385.0,
+          "raf": 25849.1,
+          "sim": 4183.3,
+          "rapier": 1844.8,
+          "simOutsideStep": 2338.5,
+          "betweenSimAndRender": 427.9,
+          "render": 773.8,
+          "fixed": 114,
+          "solver": 1601.6,
+          "queryStep": 0,
+          "queryOther": 656.6,
+          "readMs": 566.0,
+          "steps": 114,
+          "solverCalls": 114,
+          "queryStepCalls": 0,
+          "queryOtherCalls": 31,
+          "reads": 8675
+        },
+        "sharePct": {
+          "rapier": 34.258,
+          "simOutsideStep": 43.426,
+          "betweenSimAndRender": 7.946,
+          "render": 14.37
+        },
+        "largestMeasuredSlice": "simOutsideStep",
+        "perFixedMs": {
+          "sim": 36.69561,
+          "rapier": 16.18246,
+          "solver": 14.04912,
+          "queryStep": 0.0,
+          "simOutsideStep": 20.51316
+        },
+        "solverCountsDiffer": 0,
+        "queryCountsDiffer": 19
+      },
+      "coach-recall": {
+        "samples": 115,
+        "start": 54,
+        "end": 738,
+        "sampledSimulationSec": 11.5,
+        "p50p95": {
+          "raf": [
+            1883.2,
+            4833.1
+          ],
+          "frame": [
+            218.8,
+            416.1
+          ],
+          "sim": [
+            166.4,
+            366.9
+          ],
+          "rapier": [
+            76.7,
+            166.6
+          ],
+          "solver": [
+            66.9,
+            143.6
+          ],
+          "queryStep": [
+            0,
+            14.6
+          ],
+          "queryOther": [
+            0,
+            0
+          ],
+          "readMs": [
+            26.9,
+            79.6
+          ],
+          "simOutsideStep": [
+            84.9,
+            222.3
+          ],
+          "betweenSimAndRender": [
+            8.6,
+            33.3
+          ],
+          "mainOutsideStepAndRender": [
+            98.9,
+            244.3
+          ],
+          "render": [
+            35.2,
+            95.3
+          ],
+          "draw": [
+            448,
+            448
+          ],
+          "tri": [
+            1340038,
+            1340110
+          ],
+          "colliders": [
+            19631,
+            19631
+          ],
+          "active": [
+            106,
+            106
+          ],
+          "programs": [
+            39,
+            39
+          ],
+          "reads": [
+            872,
+            2991
+          ],
+          "fixed": [
+            6,
+            6
+          ]
+        },
+        "range": {
+          "draw": [
+            442,
+            449
+          ],
+          "tri": [
+            1339482,
+            1340112
+          ],
+          "colliders": [
+            19631,
+            19631
+          ],
+          "active": [
+            106,
+            106
+          ]
+        },
+        "totals": {
+          "frame": 28491.1,
+          "raf": 242690.2,
+          "sim": 22038.4,
+          "rapier": 10351.5,
+          "simOutsideStep": 11686.9,
+          "betweenSimAndRender": 1472.0,
+          "render": 4980.7,
+          "fixed": 690,
+          "solver": 9007.3,
+          "queryStep": 204.0,
+          "queryOther": 13.3,
+          "readMs": 4006.6,
+          "steps": 690,
+          "solverCalls": 690,
+          "queryStepCalls": 11,
+          "queryOtherCalls": 1,
+          "reads": 129826
+        },
+        "sharePct": {
+          "rapier": 36.332,
+          "simOutsideStep": 41.019,
+          "betweenSimAndRender": 5.167,
+          "render": 17.482
+        },
+        "largestMeasuredSlice": "simOutsideStep",
+        "perFixedMs": {
+          "sim": 31.93971,
+          "rapier": 15.00217,
+          "solver": 13.05406,
+          "queryStep": 0.29565,
+          "simOutsideStep": 16.93754
+        },
+        "solverCountsDiffer": 0,
+        "queryCountsDiffer": 115
+      },
+      "board-or-leave": {
+        "samples": 65,
+        "start": 762,
+        "end": 1146,
+        "sampledSimulationSec": 6.5,
+        "p50p95": {
+          "raf": [
+            1950,
+            3833.1
+          ],
+          "frame": [
+            207.5,
+            508.9
+          ],
+          "sim": [
+            152.4,
+            381
+          ],
+          "rapier": [
+            84.2,
+            189.8
+          ],
+          "solver": [
+            73.8,
+            168.3
+          ],
+          "queryStep": [
+            0,
+            0
+          ],
+          "queryOther": [
+            0,
+            18.9
+          ],
+          "readMs": [
+            17.3,
+            48.6
+          ],
+          "simOutsideStep": [
+            72.0,
+            222.2
+          ],
+          "betweenSimAndRender": [
+            12.2,
+            43.7
+          ],
+          "mainOutsideStepAndRender": [
+            81.9,
+            265.2
+          ],
+          "render": [
+            38.8,
+            109.6
+          ],
+          "draw": [
+            361,
+            445
+          ],
+          "tri": [
+            807615,
+            1339746
+          ],
+          "colliders": [
+            19655,
+            19655
+          ],
+          "active": [
+            106,
+            106
+          ],
+          "programs": [
+            39,
+            39
+          ],
+          "reads": [
+            328,
+            334
+          ],
+          "fixed": [
+            6,
+            6
+          ]
+        },
+        "range": {
+          "draw": [
+            352,
+            446
+          ],
+          "tri": [
+            800515,
+            1339748
+          ],
+          "colliders": [
+            19646,
+            19655
+          ],
+          "active": [
+            106,
+            106
+          ]
+        },
+        "totals": {
+          "frame": 16510.1,
+          "raf": 138794.4,
+          "sim": 12051.9,
+          "rapier": 6377.7,
+          "simOutsideStep": 5674.2,
+          "betweenSimAndRender": 1463.2,
+          "render": 2995.0,
+          "fixed": 390,
+          "solver": 5650.5,
+          "queryStep": 110.3,
+          "queryOther": 162.3,
+          "readMs": 1408.1,
+          "steps": 390,
+          "solverCalls": 390,
+          "queryStepCalls": 3,
+          "queryOtherCalls": 8,
+          "reads": 21308
+        },
+        "sharePct": {
+          "rapier": 38.629,
+          "simOutsideStep": 34.368,
+          "betweenSimAndRender": 8.862,
+          "render": 18.14
+        },
+        "largestMeasuredSlice": "rapier",
+        "perFixedMs": {
+          "sim": 30.90231,
+          "rapier": 16.35308,
+          "solver": 14.48846,
+          "queryStep": 0.28282,
+          "simOutsideStep": 14.54923
+        },
+        "solverCountsDiffer": 0,
+        "queryCountsDiffer": 65
+      },
+      "coach-outbound": {
+        "samples": 1,
+        "start": 1212,
+        "end": 1212,
+        "sampledSimulationSec": 0.1,
+        "p50p95": {
+          "raf": [
+            250,
+            250
+          ],
+          "frame": [
+            278.1,
+            278.1
+          ],
+          "sim": [
+            233.1,
+            233.1
+          ],
+          "rapier": [
+            66.3,
+            66.3
+          ],
+          "solver": [
+            59.1,
+            59.1
+          ],
+          "queryStep": [
+            0,
+            0
+          ],
+          "queryOther": [
+            0,
+            0
+          ],
+          "readMs": [
+            47.6,
+            47.6
+          ],
+          "simOutsideStep": [
+            166.8,
+            166.8
+          ],
+          "betweenSimAndRender": [
+            7.8,
+            7.8
+          ],
+          "mainOutsideStepAndRender": [
+            174.6,
+            174.6
+          ],
+          "render": [
+            37.2,
+            37.2
+          ],
+          "draw": [
+            352,
+            352
+          ],
+          "tri": [
+            791674,
+            791674
+          ],
+          "colliders": [
+            19647,
+            19647
+          ],
+          "active": [
+            106,
+            106
+          ],
+          "programs": [
+            39,
+            39
+          ],
+          "reads": [
+            1095,
+            1095
+          ],
+          "fixed": [
+            6,
+            6
+          ]
+        },
+        "range": {
+          "draw": [
+            352,
+            352
+          ],
+          "tri": [
+            791674,
+            791674
+          ],
+          "colliders": [
+            19647,
+            19647
+          ],
+          "active": [
+            106,
+            106
+          ]
+        },
+        "totals": {
+          "frame": 278.1,
+          "raf": 250,
+          "sim": 233.1,
+          "rapier": 66.3,
+          "simOutsideStep": 166.8,
+          "betweenSimAndRender": 7.8,
+          "render": 37.2,
+          "fixed": 6,
+          "solver": 59.1,
+          "queryStep": 0,
+          "queryOther": 0,
+          "readMs": 47.6,
+          "steps": 6,
+          "solverCalls": 6,
+          "queryStepCalls": 0,
+          "queryOtherCalls": 0,
+          "reads": 1095
+        },
+        "sharePct": {
+          "rapier": 23.84,
+          "simOutsideStep": 59.978,
+          "betweenSimAndRender": 2.805,
+          "render": 13.376
+        },
+        "largestMeasuredSlice": "simOutsideStep",
+        "perFixedMs": {
+          "sim": 38.85,
+          "rapier": 11.05,
+          "solver": 9.85,
+          "queryStep": 0.0,
+          "simOutsideStep": 27.8
+        },
+        "solverCountsDiffer": 0,
+        "queryCountsDiffer": 1
+      }
+    }
+  }
+}
