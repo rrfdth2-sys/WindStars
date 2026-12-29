@@ -1,12 +1,12 @@
 {
   "notSameBuildEndToEnd": true,
-  "trace": "cfd1547a1e9171041a1941d3269e87a8cff5cf6ffd293dcfa8a3524b7f59d312",
+  "trace": "ba10ce7f2e6088499ee491895f034a551e471ab2ff255b20b770ec7725e87e17",
   "closed": false,
   "documents": 2,
-  "samples": 225,
-  "events": 156,
-  "inputRows": 48,
-  "trustedPointers": 31,
+  "samples": 914,
+  "events": 320,
+  "inputRows": 94,
+  "trustedPointers": 65,
   "clicks": [
     [
       1,
@@ -67,6 +67,66 @@
       2,
       1567,
       "yard/depart"
+    ],
+    [
+      2,
+      2767,
+      "yard/return"
+    ],
+    [
+      2,
+      3889,
+      "yard/stand"
+    ],
+    [
+      2,
+      3997,
+      "stick"
+    ],
+    [
+      2,
+      4075,
+      "stick"
+    ],
+    [
+      2,
+      4135,
+      "stick"
+    ],
+    [
+      2,
+      4279,
+      "stick"
+    ],
+    [
+      2,
+      4357,
+      "stick"
+    ],
+    [
+      2,
+      4417,
+      "stick"
+    ],
+    [
+      2,
+      4453,
+      "yard/retract"
+    ],
+    [
+      2,
+      5333,
+      "stick"
+    ],
+    [
+      2,
+      5585,
+      "stick"
+    ],
+    [
+      2,
+      5705,
+      "stick"
     ]
   ],
   "nonTrustedOnStartupAndFileSelection": [
@@ -107,12 +167,12 @@
   ],
   "main": {
     "first": 229,
-    "last": 1573,
-    "count": 225,
+    "last": 5705,
+    "count": 914,
     "maxGap": 6,
     "solver": [
       229,
-      1573
+      5705
     ],
     "active": [
       106,
@@ -122,7 +182,7 @@
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 225
+      "settings": 914
     }
   },
   "refresh": null,
@@ -137,16 +197,16 @@
   "exportStatus": [],
   "firstClick": 325,
   "last": {
-    "n": 1573,
+    "n": 5705,
     "p": [
-      -63.49381568181574,
-      31.28389663921701,
-      -204.62168277733136
+      -51.053653717041016,
+      28.558310165405274,
+      -206.77796936035156
     ],
     "ground": true,
-    "busy": true,
-    "stage": "outbound",
-    "seat": "seated",
+    "busy": false,
+    "stage": "docked",
+    "seat": "walk",
     "railText": "",
     "s": 1.8000000000000007,
     "v": 0,
@@ -155,7 +215,7 @@
     "dir": null
   },
   "coach": {
-    "samples": 208,
+    "samples": 897,
     "legs": [
       {
         "name": "passenger",
@@ -165,6 +225,24 @@
         "meters": 18.73929,
         "totalM": 18.73928984933547,
         "maxSpeed": 2.4
+      },
+      {
+        "name": "depart",
+        "tap": 1567,
+        "firstParkedSample": 2665,
+        "observedSpan": 1098,
+        "meters": 18.73929,
+        "totalM": 37.47857969867094,
+        "maxSpeed": 1.1653188662173974
+      },
+      {
+        "name": "return",
+        "tap": 2767,
+        "firstParkedSample": 3865,
+        "observedSpan": 1098,
+        "meters": 18.73929,
+        "totalM": 56.217869548006405,
+        "maxSpeed": 1.1626654284573268
       }
     ],
     "motion": [
@@ -181,7 +259,22 @@
       [
         "outbound",
         1573,
-        1573
+        2659
+      ],
+      [
+        "east",
+        2665,
+        2767
+      ],
+      [
+        "inbound",
+        2773,
+        3859
+      ],
+      [
+        "docked",
+        3865,
+        5705
       ]
     ],
     "rider": [
@@ -198,7 +291,17 @@
       [
         "seated",
         1459,
-        1573
+        3889
+      ],
+      [
+        "stand",
+        3895,
+        3913
+      ],
+      [
+        "walk",
+        3919,
+        5705
       ]
     ],
     "stationaryMine": true,
@@ -207,14 +310,20 @@
     "timing": {
       "arrived": 1021,
       "seated": 1459,
-      "east": null,
-      "returned": null,
-      "stood": null,
-      "off": null,
-      "retracted": null
+      "east": 2665,
+      "returned": 3865,
+      "stood": 3919,
+      "off": 4219,
+      "retracted": 4459
     },
-    "occupiedMeters": 0,
-    "footing": []
+    "occupiedMeters": 37.47858,
+    "footing": [],
+    "exitWalk": 2.843028,
+    "walkBackAt": [
+      -62.820987701416016,
+      31.243897094726563,
+      -203.2021484375
+    ]
   },
   "saveObservations": [
     {
@@ -235,6 +344,51 @@
     {
       "n": 1477,
       "label": "seated",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764250117424474,
+          31.24689663921701,
+          -202.82183217151555
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 2677,
+      "label": "east-locked",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764250117424474,
+          31.24689663921701,
+          -202.82183217151555
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 3877,
+      "label": "back-seated",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764250117424474,
+          31.24689663921701,
+          -202.82183217151555
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 4477,
+      "label": "safe-platform",
       "location": {
         "region": "windstars.base.site.meadow",
         "layer": "L+1",
