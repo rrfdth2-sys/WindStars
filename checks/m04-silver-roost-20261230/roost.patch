@@ -1,0 +1,364 @@
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -4,4 +4,5 @@
+ import {makeTour as six} from "./prism"
+ import {makeLake} from "./lake"
++import {makeRoost} from "./roost"
+ import {bridge} from "./paths"
+ import {dressQuay} from "./tea-art"
+@@ -47,5 +48,6 @@
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+   collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
+-  const original=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const lake=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const original=makeRoost(lake,layer,visual,collection)
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+diff --git a/src/preview/m04-tour/roost-forge.json b/src/preview/m04-tour/roost-forge.json
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/roost-forge.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Silver forest / moon-ear owls",
++  "units": "m",
++  "tile": 24,
++  "start": [-112.5,6.17,-16],
++  "watch": [-112.5,6.44,-20.5],
++  "fork": [-115.16,-23.62],
++  "ferns": [
++    [-114.75,-22.48,0.158],[-115.99,-22.51,0.213],[-116.54,-23.71,0.228],
++    [-110.39,-20.75,0.14],[-109.08,-21.95,0.19],[-110,-24.68,0.214]
++  ],
++  "stones": [
++    [-115.74,-22.82,0.24],[-114.28,-23.42,0.212],[-109.59,-20.3,0.238],[-109.36,-23.51,0.294]
++  ],
++  "shrubs": [
++    [-118.82,-24.62,4.83,1.42],[-117.53,-27.88,3.46,1.23],
++    [-116.01,-29.74,2.81,0.95],[-110.29,-29.56,2.28,0.94],
++    [-108.26,-26.83,4.28,1.66],[-106.8,-23.23,4.84,1.45]
++  ],
++  "beds": [
++    [-115.3,-21.32,1.0],[-115.96,-23.44,1.22],[-114.79,-24.72,1.21],
++    [-114.82,-18.65,0.71],[-109.52,-18.93,0.79],[-109.57,-22.02,1.12],[-109.84,-24.11,1.14]
++  ]
++}
+diff --git a/src/preview/m04-tour/roost-art.ts b/src/preview/m04-tour/roost-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/roost-art.ts
+@@ -0,0 +1,216 @@
++// Quaternius E09 fern and rock instances surround an original pair of owls.
++// All other surfaces use the shared M04 enamel. Distances are in metres.
++import * as T from "three"
++import {Ink,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import plan from "./roost-forge.json"
++
++type Visual=ReturnType<typeof installTrail>
++type Floor=(x:number,z:number)=>number
++type V=T.Vector3
++const V=T.Vector3,{sin,cos,PI}=Math,turn=2*PI
++const add=(o:V,x:number,y:number,z:number)=>new V(o.x+x,o.y+y,o.z+z)
++const pick=(s:number)=>{const k=sin(s*34.83+1.4)*132.32;return k-Math.floor(k)}
++const bark=0x50383b,rind=0x855041,honey=0xffb648,moss=0x548457,ivory=0xffe8b3
++const green=[0x16434a,0x226663,0x30866d,0x79ab69,0xb9d876]
++const {fork:[x,z]}=plan
++const origin=(floor:Floor)=>new V(x,floor(x,z),z)
++const crown=(o:V)=>add(o,.06,2.67,.07)
++
++function oval(ink:Ink,p:V,a:number,b:number,c:number,color:number,steps=7,bands=4,lit=0){
++  function point(i:number,j:number){
++    const t=turn*i/steps,v=PI*(j/bands-.5)
++    return add(p,a*sin(t)*cos(v),b*sin(v),c*cos(t)*cos(v))
++  }
++  for(let j=0;j<bands;j++)for(let i=0;i<steps;i++){
++    const l=point(i,j),r=point(i+1,j),u=point(i,j+1),v=point(i+1,j+1)
++    if(j)ink.tri(l,r,u,color,lit)
++    if(j+1<bands)ink.tri(u,r,v,color,lit)
++  }
++}
++function leaf(ink:Ink,o:V,t:number,len:number,rise:number,w:number,base:number,tip:number){
++  const m=add(o,.53*len*cos(t),rise*.62+w*.55,.53*len*sin(t))
++  const v=add(o,len*cos(t),rise,len*sin(t))
++  for(const sign of [-1,1]){
++    const e=add(m,-sign*w*sin(t),-w*.52,sign*w*cos(t))
++    ink.tri(o,e,m,base);ink.tri(m,e,v,tip)
++  }
++}
++// Fan-shaped shelves curve around the bark. Their cream lips catch skylight.
++function fan(ink:Ink,o:V,t:number,r:number,n:number,warm:boolean){
++  const point=(i:number,s:number,h:number)=>{
++    const a=t+(i/n-.5)*2.62,u=r*s*(1+.055*sin(i*4.92+t))
++    return add(o,u*cos(a),r*(h-.22*s+.066*sin(i*2.43)),u*sin(a))
++  }
++  for(let j=0;j<n;j++){
++    const a=point(j,.62,.29),b=point(j+1,.62,.29)
++    const c=point(j,1,.21),d=point(j+1,1,.21)
++    const u=point(j,.97,.045),v=point(j+1,.97,.045)
++    ink.tri(add(o,0,.32*r,0),a,b,warm?0xb54229:0x155369)
++    ink.quad(a,b,d,c,warm?0xf07b28:0x39bcaf,.19)
++    ink.quad(c,d,v,u,warm?0xffdb84:0x9dffdf,.58)
++    ink.tri(o,u,v,warm?0xd68c57:0x447b83)
++  }
++}
++
++function owl(ink:Ink,o:V,s:number,head:boolean,adult:boolean,far=false){
++  const at=(x:number,y:number,z:number)=>add(o,x*s,y*s,z*s)
++  const ball=(x:number,y:number,z:number,w:number,h:number,d:number,c:number,n=7,b=4,l=0)=>
++    oval(ink,at(x,y,z),w*s,h*s,d*s,c,n,b,l)
++  const sable=0x3a2934,feather=adult?0x895243:0x918083
++  if(!head){
++    ball(0,-.44,0,.36,.47,.324,feather,far?5:8,far?3:5)
++    if(far)return
++    ball(0,-.43,.104,.31,.375,.256,adult?0xf3c184:0xffe6bb)
++    for(const j of [-1,1]){
++      ball(.285*j,-.455,-.03,.135,.358,.224,adult?0x4d3341:0x645368)
++      for(let i=0;i<3;i++){
++        const p=at(j*(.067+i*.035),-.42-i*.095,.362-i*.023)
++        ink.tri(add(p,-s*.039,0,0),add(p,s*.039,0,0),add(p,j*s*.012,-.064*s,-.012*s),0x9c6236)
++      }
++      for(let k=-1;k<2;k++)tube(ink,at(.15*j,-.786,.044),at(.15*j+k*.054,-.895,.166),.032*s,.008*s,honey,3,0xbf7340,0,false)
++    }
++    return
++  }
++  ball(0,0,0,.47,.406,.39,feather,far?6:10,far?3:6)
++  for(const j of [-1,1]){
++    const a=at(j*.18,.22,.14),b=at(j*.46,.49,-.02),c=at(j*.399,.08,.086)
++    ink.tri(a,b,c,sable);ink.tri(a,b,at(j*.26,.18,-.18),feather)
++    if(far){ball(j*.16,-.025,.276,.23,.204,.099,ivory,5,3);continue}
++    ball(j*.174,-.021,.293,.25,.279,.105,adult?0xfac389:0xe5b488,9,5)
++    ball(j*.173,-.036,.324,.214,.234,.101,ivory,9,5,.08)
++    ball(j*.158,.013,.396,.124,.127,.061,sable,9,4)
++    ball(j*.158,.012,.44,.096,.094,.036,0xffb433,9,4,.38)
++    ball(j*.15,.016,.467,.066,.071,.021,0x162133,8,4)
++    ball(j*.15-.023,.047,.487,.022,.022,.012,0xffffec,5,3,.84)
++    ink.tri(at(j*.015,.11,.444),at(j*.362,.246,.349),at(j*.129,.207,.416),adult?sable:0xaf734b)
++    ink.tri(at(j*.031,.143,.439),at(j*.347,.28,.323),at(j*.129,.236,.416),ivory)
++  }
++  ink.tri(at(-.075,-.043,.428),at(.075,-.043,.428),at(0,-.176,.488),0xff9f28,.27)
++  ink.tri(at(-.075,-.043,.428),at(0,-.176,.488),at(0,-.137,.346),0xc05c22)
++}
++
++export function thicket(floor:Floor,far:boolean){
++  const ink=new Ink(),o=origin(floor),top=crown(o)
++  const sap=(x:number,z:number)=>new V(x,floor(x,z)-.054,z)
++  const limb=(a:V,b:V,r:number,s:number)=>tube(ink,a,b,r,s,bark,far?4:6,rind,0,false)
++  ink.part("silver hazel")
++  for(const [k,[u,v,h,r]] of plan.shrubs.entries()){
++    const p=sap(u,v),lean=u<x?1:-1
++    const m=add(p,lean*.27,h*.49,.05)
++    limb(p,m,.115,.087)
++    for(let j=0;j<(far?3:5);j++){
++      const a=j*2.39996+k
++      const c=add(p,(.96*cos(a)+lean*.38)*r,h*(1-.094*j),r*.74*sin(a))
++      limb(m,c,.065,.02)
++      oval(ink,c,r*(.93-.047*j),.53*r,.86*r,green[(k+j)%3],far?5:7,far?2:3)
++      if(!far){
++        for(let i=0;i<6;i++){
++          const t=a+i*turn/6
++          const root=add(c,.52*r*cos(t),(.22+.09*sin(t))*r,.56*r*sin(t))
++          leaf(ink,root,t,.52*r,.13*r,.16*r,green[j%3+1],green[(k+i)%2+2])
++        }
++      }
++    }
++  }
++  ink.part("heartwood")
++  const elbow=add(o,-.39,1.06,-.12),stand=add(top,0,-.93,0)
++  limb(add(o,-.55,-.16,-.06),elbow,.585,.461)
++  limb(elbow,stand,.45,.35)
++  tube(ink,stand,add(stand,0,.061,0),.342,.29,0xb7805d,8,0xe3ac6d,.05)
++  const bar=add(o,-1.14,1.63,.39)
++  limb(elbow,bar,.257,.155)
++  limb(bar,add(o,-1.74,1.64,.23),.145,.081)
++  const chick=add(bar,-.19,.712,-.01)
++  owl(ink,top,1,false,true,far)
++  owl(ink,chick,.68,false,false,far)
++  owl(ink,chick,.68,true,false,far)
++  if(far)owl(ink,top,1,true,true,true)
++  const root=sap(-109.32,-23.1),snag=add(root,.26,1.28,.22)
++  limb(root,snag,.27,.215)
++  limb(snag,add(snag,.56,.39,-.13),.147,.04)
++  if(far)return ink
++  ink.part("shelf fungi")
++  for(const [p,dx] of [[o,-.42],[root,.16]] as const){
++    for(let i=0;i<7;i++){
++      const t=.39+(i*2.4%2.55)
++      const q=add(p,dx+.19*cos(t),.33+i*.135,.218*sin(t)+.025)
++      fan(ink,q,t,.28+.27*pick(i+3),6,i%3!==1)
++    }
++  }
++  for(let j=0;j<8;j++){
++    const t=j*turn/8,a=.87+pick(j)*.42
++    const q=sap(o.x-.46+a*cos(t),o.z+a*sin(t))
++    limb(add(o,-.43,.54,0),q,.178,.047)
++    oval(ink,add(q,0,.09,0),.36,.16,.287,j%2?moss:0x438b55,6,3)
++  }
++  // Frond silhouettes and spore bells on the open side of each clump.
++  ink.part("amber seed bells")
++  for(const [k,[u,v,s]] of plan.beds.entries()){
++    for(let j=0;j<6;j++){
++      const a=(j+k)*2.39996,r=(.3+.58*pick(j+k*19))*s
++      const p=sap(u+r*cos(a),v+r*sin(a))
++      for(let i=0;i<6;i++){
++        const t=i*turn/6+a,len=s*(.24+.31*pick(i+k+j))
++        leaf(ink,p,t,len,.22*s+.84*len,.145*len,green[(i+k)%2],green[i%3+2])
++      }
++      if(j%2)continue
++      const b=add(p,.24*cos(a),s*(.73+.62*pick(j+21*k)),.25*sin(a))
++      tube(ink,p,b,.017,.011,0x32826d,3,0x81b779,0,false)
++      for(let i=0;i<3;i++){
++        const t=a+i*2.4
++        const q=add(b,.096*cos(t),-.117*i,.096*sin(t))
++        tube(ink,add(b,0,-.117*i,0),q,.009,.006,0x739356,3,0x84a855,0,false)
++        tube(ink,q,add(q,0,-.11-.036*pick(i*k+j),0),.024,.056,i===1?0xff9043:0xf4c95a,5,ivory,.42)
++      }
++    }
++  }
++  return ink
++}
++export function mountRoost(visual:Visual,collection:T.Object3D,floor:Floor){
++  const key=Math.floor(x/plan.tile)+"/"+Math.floor(z/plan.tile)
++  const at=crown(origin(floor))
++  // 'wings' is the existing paired near/far slot. Give both levels identical
++  // distance bounds so hysteresis never shows two copies or drops both.
++  const pair=[false,true].map(far=>{
++    const m=new T.Mesh(thicket(floor,far).geometry(),visual.material)
++    m.name=far?"roost-silhouette":"roost-fork"
++    visual.add(m,"wings",key,far?1:0)
++    m.receiveShadow=false
++    return visual.items[visual.items.length-1]
++  })
++  const face=new Ink()
++  owl(face,new V(),1,true,true)
++  const near=pair[0].mesh
++  const head=new T.Mesh(face.geometry(),visual.material)
++  head.name="roost-mask";head.position.copy(at)
++  near.add(head)
++  near.geometry.addEventListener("dispose",()=>head.geometry.dispose())
++  const bounds=pair[0].box.clone().union(pair[1].box).expandByPoint(add(at,0,.55,0))
++  for(const item of pair)item.box.copy(bounds)
++  for(const name of ["Fern_1","Rock_Medium_1"]){
++    const fern=name==="Fern_1",rows=fern?plan.ferns:plan.stones
++    collection.getObjectByName(name)?.traverse(part=>{
++      if(!(part instanceof T.Mesh))return
++      const mesh=new T.InstancedMesh(part.geometry,part.material,rows.length)
++      const o=new T.Object3D()
++      rows.forEach(([a,b,s],i)=>{
++        o.position.set(a,floor(a,b)-(fern?.036:.45*s),b)
++        o.rotation.y=.34+2.39996*i;o.scale.setScalar(s);o.updateMatrix()
++        mesh.setMatrixAt(i,o.matrix)
++        mesh.setColorAt(i,new T.Color(fern?i%2?0x8bf8da:0xb0df8a:0xa1bbbc))
++      })
++      mesh.name="roost-"+name
++      mesh.computeBoundingBox();mesh.computeBoundingSphere()
++      mesh.boundingBox!.expandByScalar(.25);mesh.boundingSphere!.radius+=.25
++      visual.add(mesh,"plants",key)
++    })
++  }
++  // No idle callback. Only the adult's neck turns during the short encounter.
++  function pose(t:number){
++    const smooth=t*t*(3-2*t)
++    head.rotation.set(.04+.16*sin(PI*t),-.78+1.13*smooth,-.15+.24*smooth)
++  }
++  pose(0)
++  return {at,pose,seen:()=>visual.root.visible&&near.visible}
++}
+diff --git a/src/preview/m04-tour/roost.ts b/src/preview/m04-tour/roost.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/roost.ts
+@@ -0,0 +1,79 @@
++// A session-only observation on the existing forest approach. The default
++// tour retains every active route, and entering this one is always opt-in.
++import {Vector3,type Camera,type Object3D} from "three"
++import {terrainSurface} from "../../cartography/ravine-habitat"
++import {height} from "../../land"
++import {wayMarks} from "../../cartography/wayfinding"
++import {mountRoost} from "./roost-art"
++import plan from "./roost-forge.json"
++type Prior=ReturnType<typeof import("./lake").makeLake>
++type Foot=Parameters<Prior["step"]>[0]
++const {start,watch}=plan
++const floor=(x:number,z:number)=>terrainSurface(height,x,z)
++const near=(p:Foot,q:number[])=>Math.hypot(p.x-q[0],p.z-q[2])<1.12&&Math.abs(p.y-q[1])<.65
++const corridor=(p:Foot)=>Math.abs(p.x+112.5)<1.82&&p.z>-22.7&&p.z< -13.7&&Math.abs(p.y-floor(p.x,p.z))<.76
++const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(a*4/Math.PI)&7]
++
++export function makeRoost(prior:Prior,layer:(p:Foot)=>string,
++    visual:Parameters<typeof mountRoost>[0]|undefined,collection:Object3D){
++  const grove=visual&&mountRoost(visual,collection,floor)
++  const last=new Vector3(),clip=new Vector3()
++  let stage=0,standing=false,focus=false,held=0,seen=false
++  const pause=()=>{focus=false;standing=false;if(stage===1&&held){grove?.pose(0);held=0}prior.pause()}
++  const reset=()=>{if(stage)grove?.pose(seen?1:0);stage=0;held=0;pause()}
++  const clear=()=>{reset();prior.clear()}
++  function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
++    if(!stage){prior.step(p,foot,yaw,busy);return}
++    const diff=Math.hypot(p.x-last.x,p.y-last.y,p.z-last.z)
++    if(busy||diff>.55||layer(p)!=="L0"||!corridor(p)){reset();return}
++    const still=standing&&foot&&diff<.006
++    last.set(p.x,p.y,p.z);standing=foot
++    if(stage===1){
++      focus=still&&near(p,watch)&&Math.cos(yaw+.26)>.78
++      if(!focus&&held){held=0;grove?.pose(0)}
++    }else if(stage===2&&still&&near(p,start)){seen=true;stage=3;held=0}
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!stage){prior.observe(camera,dt,playing);return}
++    if(!playing||!(dt>0)||!Number.isFinite(dt)){pause();return}
++    if(stage===3){held+=Math.min(.1,dt);if(held>=2.6)reset();return}
++    if(stage!==1||!focus||!grove)return
++    clip.copy(grove.at).project(camera)
++    if(!grove.seen()||!(Math.abs(clip.x)<.91&&Math.abs(clip.y)<.85&&Math.abs(clip.z)<=1)){
++      if(held)grove.pose(0)
++      held=0;return
++    }
++    held=Math.min(.96,held+Math.min(.08,dt))
++    grove.pose(held/.96)
++    if(held===.96){stage=2;held=0}
++  }
++  function hint(p:Foot,yaw:number){
++    if(!stage)return prior.hint(p,yaw)
++    if(stage===3)return "已收录 · 月耳菌上的夜哨"
++    const q=stage===1?watch:start
++    if(near(p,q))return stage===1?"站稳看北偏西的断木 · 等大鸮回头":"在南侧林口停步收录"
++    const a=Math.atan2(q[0]-p.x,p.z-q[2])-yaw
++    return arrow(a)+(stage===1?" 顺着金铃草找左侧鸮巢":" 两只林鸮 · 沿原路回林口")
++  }
++  function menu(list:HTMLElement,p:Foot,close:()=>void){
++    prior.menu(list,p,()=>{reset();close()})
++    if(!grove||prior.active()||layer(p)!=="L0"||!corridor(p))return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Roost="silver";panel.open=true
++    head.textContent=seen&&!stage?"已收录 · 月耳菌上的夜哨":"银月森林 · 月耳鸮巢"
++    const b=document.createElement("button"),badge=document.createElement("span")
++    const words=document.createElement("span"),note=document.createElement("small")
++    badge.className="way-code";badge.textContent=stage?"×":wayMarks.side.glyph
++    b.type="button";note.textContent=stage?"保留本局已收录的小记":"在两丛金铃草之间朝北看断木。等大鸮回头，再回到南侧林口。"
++    words.append(stage?"结束观鸮指引":seen?"再看林鸮":"沿林径看双鸮",note)
++    b.append(badge,words)
++    b.onclick=()=>{
++      const end=!!stage;clear()
++      if(!end){grove.pose(0);stage=1;last.set(p.x,p.y,p.z)}
++      close()
++    }
++    panel.append(head,b);list.prepend(panel)
++  }
++  return {step,observe,hint,pause,clear,menu,active:()=>!!stage||prior.active(),
++    snapshot:()=>stage?{...prior.snapshot(),leg:"roost" as const,index:stage,seen}:seen?{...prior.snapshot(),owls:true}:prior.snapshot()}
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -167,5 +167,8 @@
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+-    "src/preview/m04-tour/tea.ts": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
++    "src/preview/m04-tour/tea.ts": "5c8d85f6757a3a82d5aa5348f8cdcc45d4ed296f3e173ac52c84cfa97f8757a5",
++    "src/preview/m04-tour/roost-forge.json": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f",
++    "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
++    "src/preview/m04-tour/roost.ts": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",

@@ -1,0 +1,319 @@
+{
+ "scope": "Isolated real buffers. Draw counts for visible meshes per main pass, prior to frustum testing. Counts include the rotating child head. No GPU time claim.",
+ "licence": "b7a9351ca5f22ca91178b292748892e521515a6e98189dbfcd32a9cefeabe5ef",
+ "asset": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+ "watchEye": [
+  -112.463638,
+  8.624532,
+  -14.312637
+ ],
+ "targets": [
+  {
+   "id": "adult",
+   "xyz": [
+    -115.1,
+    8.786006,
+    -23.55
+   ],
+   "pixel": [
+    323,
+    220,
+    0.9849
+   ],
+   "distance": 9.607567170821442,
+   "ray": 9.607567170821442
+  },
+  {
+   "id": "chick",
+   "xyz": [
+    -116.49,
+    8.458006,
+    -23.24
+   ],
+   "pixel": [
+    223,
+    242,
+    0.9844
+   ],
+   "distance": 9.794749853637018,
+   "ray": 9.794749853637018
+  }
+ ],
+ "objects": [
+  {
+   "mesh": "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+   "material": "m04d/indigo-enamel",
+   "instances": 1,
+   "triangles": 6874,
+   "newBytes": 824880,
+   "casts": false
+  },
+  {
+   "mesh": "roost-mask",
+   "material": "m04d/indigo-enamel",
+   "instances": 1,
+   "triangles": 750,
+   "newBytes": 90000,
+   "casts": false
+  },
+  {
+   "mesh": "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1",
+   "material": "m04d/indigo-enamel",
+   "instances": 1,
+   "triangles": 632,
+   "newBytes": 75840,
+   "casts": false
+  },
+  {
+   "mesh": "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+   "material": "Leaves",
+   "instances": 6,
+   "triangles": 1728,
+   "newBytes": 456,
+   "casts": false
+  },
+  {
+   "mesh": "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0",
+   "material": "Rocks",
+   "instances": 4,
+   "triangles": 1368,
+   "newBytes": 304,
+   "casts": false
+  }
+ ],
+ "placement": {
+  "tile": 24,
+  "shrubs": 6,
+  "seedBeds": 7,
+  "ferns": 6,
+  "stones": 4,
+  "owls": 2,
+  "bracketFans": 14
+ },
+ "originalTerrainOffsetMax": 0.019178485330585637,
+ "newBytes": 991480,
+ "headStableDraws": 200,
+ "views": [
+  {
+   "z": -14.31263727332912,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  },
+  {
+   "z": 31,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 115,
+   "quality": 2,
+   "underground": false,
+   "meshes": [],
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "z": -14.31263727332912,
+   "quality": 2,
+   "underground": true,
+   "meshes": [],
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "z": 15,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 15,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  }
+ ],
+ "handoffs": [
+  {
+   "z": -15,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  },
+  {
+   "z": 7,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 65,
+   "quality": 0,
+   "underground": false,
+   "meshes": [],
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "z": 64,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 5,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 3,
+   "triangles": 3728
+  },
+  {
+   "z": 4,
+   "quality": 0,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  },
+  {
+   "z": -15,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  },
+  {
+   "z": 21,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 3,
+   "triangles": 3728
+  },
+  {
+   "z": 22,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 94,
+   "quality": 2,
+   "underground": false,
+   "meshes": [],
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "z": 93,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1"
+   ],
+   "draws": 1,
+   "triangles": 632
+  },
+  {
+   "z": 20,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-silhouette/LOD1",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 3,
+   "triangles": 3728
+  },
+  {
+   "z": 18,
+   "quality": 2,
+   "underground": false,
+   "meshes": [
+    "m04d/isolated/-5/-1/wings/roost-fork/LOD0",
+    "roost-mask",
+    "m04d/isolated/-5/-1/plants/roost-Fern_1/LOD0",
+    "m04d/isolated/-5/-1/plants/roost-Rock_Medium_1/LOD0"
+   ],
+   "draws": 4,
+   "triangles": 10720
+  }
+ ],
+ "headOnly": true,
+ "instancesReferToOriginal": true,
+ "ownPointLights": 0,
+ "scenePhysics": [
+  1,
+  202,
+  1015
+ ],
+ "after": [
+  1,
+  202,
+  1015
+ ]
+}
