@@ -34,7 +34,7 @@ python3 -B "$HERE/audit.py" "$WORK/probe"
 
 ## 记录复核
 
-完整进程记录齐备后即可离线审查。记录不全时不能据此宣称通过。运行以下两条命令。校验脚本直接读取压缩记录，用解压后的原始字节对照进程退出记录。脱敏的 `disk.json` 只记录重读结果，原始游戏存档不在版本库中。外部复跑会产生不同的文件名、时间和落脚微差，复跑时核对断言与游戏状态即可。初版 `first-*` 记录对应 [fadc481](https://github.com/rrfdth2-sys/WindStars/tree/fadc481292bde6b4857bcd3ad892a3fb7658854d/checks/k-mirror-desktop-20261229)，仅作问题来源，未纳入修复版成功统计。
+无需完整世界即可审查本次脱敏记录。运行以下两条命令。校验脚本直接读取压缩记录，用解压后的原始字节对照进程退出记录。脱敏的 `disk.json` 只记录重读结果，原始游戏存档不在版本库中。外部复跑会产生不同的文件名、时间和落脚微差，复跑时核对断言与游戏状态即可。初版 `first-*` 记录对应 [fadc481](https://github.com/rrfdth2-sys/WindStars/tree/fadc481292bde6b4857bcd3ad892a3fb7658854d/checks/k-mirror-desktop-20261229)，仅作问题来源，未纳入修复版成功统计。
 
 ```sh
 (cd "$HERE" && sha256sum --quiet -c SHA256SUMS)
