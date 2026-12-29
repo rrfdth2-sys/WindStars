@@ -75,7 +75,15 @@ python3 -B "$W/pair/crest_check.py" --write
 python3 -B "$W/pair/crest_check.py"
 ~~~
 
-此测试不需要改动原树。若要在单独的私有候选源树采用修补，在根目录先 `git apply --check "$S/crest.patch"` 再 `git apply "$S/crest.patch"`。用 `git apply -R "$S/crest.patch"` 精确撤销。只有 127K 私有开关启用时才参与角色动作判断。
+原生对照不改原树。若使用生产构建器，须在独立私有 Four 工作树中将人物修补与对应的构建摘要一起应用或撤销。原有 83 项文件检查始终开启。单独应用 crest.patch 会使生产构建器拒绝被改动的 game.ts。站前界面修补仍可独立应用或撤销。
+
+~~~sh
+git apply --check "$S/crest.patch" "$S/crest-pin.patch"
+git apply "$S/crest.patch" "$S/crest-pin.patch"
+# 撤销时同时执行以下两行
+git apply --check -R "$S/crest.patch" "$S/crest-pin.patch"
+git apply -R "$S/crest.patch" "$S/crest-pin.patch"
+~~~
 
 ## 独立横屏样式构建
 
@@ -108,23 +116,26 @@ python3 -B "$S/pair_check.py" "$G" "$W" > "$W/order.local.json"
 cmp "$S/pair.json" "$W/order.local.json"
 ~~~
 
-## 横屏提示遮挡的独立触屏测试
+## 站前复核及早期版本
 
-先生成唯一的 station.local.json 和 fixture.json，并完成独立横屏样式构建。两个文件都在 W 中，测试清单已在 W/css-run。独立验证使用全新浏览器资料，文件选择器仅提交同一份初始文件，不继承网页联程的任何游戏进度。真实提示在墙钟计时后消失，noticeFrames 由只读渲染回调在文字实际可见时读取，与稍后的外部测量分开核对。
+此目录的 coach-toast.patch 是最终单份差异，替代早期版本。重新跑早期版的三个实显提示与首次召车前的反例，须使用 [8c23e84 记录的整个证据目录](https://github.com/rrfdth2-sys/WindStars/blob/8c23e8456ae8953a479cbaf29e6e90f1c35ee067/checks/k-four-transfer-20261229/REPLAY.zh-CN.md) 与该目录的 overlay.py、coach-toast.patch、probe.mjs，单独运行其中的样式构建和横屏测试。早期 probe.mjs 只接受早期清单。当前目录的 layout_check.py 固定早期读数和脚本摘要。两个版本不可叠加。
+
+最终样式的首次召车前实测待独立验证。
+
+## 合并构建与回退
+
+使用准确的原始 Four。F 为包含 coach 和 flags.json 的源树上层，I 为包含 field-habitat-v1/districts.json 与 flora.json 的输入目录。PUBLIC 仅含原版包 web 下除 index.html 和 assets 目录之外的 70 项原资源，REF 含原始 observe.mjs 和 walk.css。OBS 为原 Four 的 observed.json。B 为固定的[构建辅助脚本](https://github.com/rrfdth2-sys/WindStars/blob/c7b386acea8e575317f8e82916c95c68be924cfd/checks/p0-128-four-20261229/build.py)，仅使用其通用构建与摘要函数，不应用该支线补丁。脚本和 OBS 的 SHA-256 均在运行前核验。生成目录不得预先存在，须与源树同一文件系统。未经改动的源文件为硬链接，禁止在生成树内直接编辑这些文件。
 
 ~~~sh
 set -eu
 umask 077
 S="$PWD"
-export WS_USER_TEST="$W" WS_LAYOUT="$W/ui-result" CHROMIUM_BIN
-mkdir "$WS_LAYOUT"
-cd "$W/css-run"
+nice -n 19 ionice -c 3 taskset -c "$CORE" python3 -B "$S/build_together.py" "$F" "$I" "$PUBLIC" "$REF" "$BOOT" "$OBS" "$B" "$W/combined"
+cmp "$S/together.json" "$W/combined/together.json"
+cd "$W/combined/build/runner"
 node play.mjs --verify
-flock /tmp/windstars-render-serial.lock nice -n 12 ionice -c 3 taskset -c 0-6 node --v8-pool-size=1 "$S/probe.mjs"
-cp "$S"/{layout_check.py,probe.mjs,fixture.json,coach-toast.patch,overlay.json} "$WS_LAYOUT/"
-python3 -B "$WS_LAYOUT/layout_check.py"
 cd "$BOOT"
 node play.mjs --verify
 ~~~
 
-诊断截图和新档留在私有目录。layout.json 仅保留匿名操作事件、清单、几何读数、游戏里程与截图摘要。独立布局判据不提供全程联运结论，也不替代实机测试。
+脚本每次应用或撤销都检查三份文件和所有 83 个固定摘要，并逐一比对完整回退后的 857 个原文件。最终构建仍须满足原有 57 个生效开关、存储检查、原资源不变以及原有运行库摘要。合并构建独立使用测试入口，不覆盖原版。

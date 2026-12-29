@@ -4,7 +4,7 @@
     Global label/button flex rules otherwise override the native hidden state. */
  #m02-rail-controls > label[data-m02-speed-panel][hidden],
 -body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > button[hidden] {
-+body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls.m02-coach-panel:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf > button[hidden] {
++body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf > button[hidden] {
    display: none;
  }
 @@ -1010,5 +1010,5 @@

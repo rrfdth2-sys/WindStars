@@ -17,7 +17,9 @@ assert o['isolated']=='989b0bf735ea97fecefd5bd5056dbbf1b2e9e4e1e7283e55438114f55
 assert o['reversed'] and o['count']==101 and o['sameWeb']==100 and len(o['diff'])==1
 a,b=o['diff'][0]
 assert a['name']==b['name']=='assets/index-DK68jbE2.css'
-assert o['patch']==sha('coach-toast.patch') and o['compiler']['suffixBytes']==13309
+# Historical recipe pinned at 661d01e. The revised yard rule has a separate replay.
+assert hashlib.sha256((json.dumps(o,indent=2)+'\n').encode()).hexdigest()=='e040d5755006192213d3e47dd12c5e0e925a5f8eb9ff4a371dfc52f13ff4acff'
+assert o['patch']=='33f6e41d2a3fd8802c70aa7262ef3077f0773ec88ae382d2f91c2b40aad9fe1f' and o['compiler']['suffixBytes']==13309
 assert a['sha256']=='a832c82d2eaa8364ad0a180ff58551c45503782bec0bdba83afaed13f3a8b136'
 assert b['sha256']=='532454deabcca83385f762ab1bff98a7c06821ed792eea73f6fbdb154fa869cd'
 assert o['compiler']['esbuild']=='0.25.12' and o['compiler']['suffixSha']=='92bd25efc35de9f964b1fb4331b85e7e40b28375e13fdb04c5f527c08592ab0d'

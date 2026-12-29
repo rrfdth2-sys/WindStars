@@ -23,6 +23,14 @@ new=(name+', > #m02-unified-yard-controls.m02-coach-panel:not([hidden]), > '
 assert source.count(old)==4
 patched=source.replace(old,new)
 assert patched.replace(new,old)==source
+# The station opens a standard panel before the user calls the passenger train.
+# Share the hidden-button rule with that state. Leave its toolbar layout alone.
+narrow=new+' > button[hidden]'
+wide=narrow.replace('#m02-unified-yard-controls.m02-coach-panel:not([hidden])',
+                    '#m02-unified-yard-controls:not([hidden])')
+assert narrow!=wide and patched.count(narrow)==1 and not patched.count(wide)
+patched=patched.replace(narrow,wide)
+assert patched.replace(wide,narrow).replace(new,old)==source
 delta=''.join(difflib.unified_diff(source.splitlines(True),patched.splitlines(True),fromfile='a/src/style.css',tofile='b/src/style.css',n=2))
 d=checks/'coach-toast.patch'
 if d.exists():assert d.read_text()==delta
@@ -43,7 +51,7 @@ for args,expected in [([],patched),(['-R'],source)]:
  assert dest.read_text()==expected
  if args:assert compile_part(dest.read_bytes())==prefix
  else:rebuilt=compile_part(dest.read_bytes())
-assert hashof(rebuilt+suffix)=='532454deabcca83385f762ab1bff98a7c06821ed792eea73f6fbdb154fa869cd'
+assert hashof(rebuilt+suffix)=='2731b0e22456b31d0a19474f7fcd7bd6598bddbaed4e976a30f72e6f43b2bcf8'
 for sub in ('web','runtime'):
  for f in (base/sub).rglob('*'):
   if not f.is_file():continue
