@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:52 M02 桌面Web存档导出候选，真实菜单HOLD
+
+- [0c50f86](https://github.com/rrfdth2-sys/WindStars/commit/0c50f864054fcfc4b23830b74525ce38b7697905) [报告](https://github.com/rrfdth2-sys/WindStars/blob/0c50f864054fcfc4b23830b74525ce38b7697905/checks/k-four-export-20261229/README.zh-CN.md) blob13fd5e7ee46ec75e90dcfc2fed96219d53267d95。原本桌面/Android共用appassets域导致无原生端口时报错；候选原Android端口优先、正常用户按钮+顶层安全上下文+单次启动器授权/文件名才走原SaveBook Blob，独立写Downloads/WindStars排他新建并核对原封套/摘要，实际落盘确认后才显示已保存；无可用通道给明确提示。31 Node夹具覆盖原格式/备份/六旧键/校验/权限/错误来源/重名，83校验/57原开关/101入口/70资源保持，15/15回读与撤销恢复。仅两源码文件和独立启动器差分；未选用K/样式、K/CrestLand冲突再次确认不可叠加。
+- 共享Chromium非阻塞返回73，未重试。真实菜单文件下载、关窗保留、再次导入、真实玩家旧档、Windows/Android 均NOT RUN，独立HOLD，不能默认接入。原正式图/物理/联锁/双挡架/冻结不动，新轨0m，无APK。先结束本阶段待真实浏览器短测，准备联合版本而非再重复长程。
+
 ## 2026-12-29 · 15:44 P0-128 四项物理独立候选均HOLD，锁定索引瓶颈
 
 - [ce6086ec](https://github.com/rrfdth2-sys/WindStars/commit/ce6086ec6d53c1ebe3cc816f04604ca18d37642a) [完整报告](https://github.com/rrfdth2-sys/WindStars/blob/ce6086ec6d53c1ebe3cc816f04604ca18d37642a/checks/p0-128-four-20261229/README.zh-CN.md) blob8ce16d8862f0046c70574c4e57a88f8496abfb47，基于Four 63de75b 15隔离提交、92文件全回读。不叠加数字：128A安装建树35→1，安装CPU410→330ms但P95/RSS升；128B静态段6439→4577碰撞少1862、三角面79908/原视觉保留，步行与停靠尾时升；128C分只读运动/权威查询，步行/乘降/跨区急停查询−21.30/21.14/27.26%，整步P50/P95 20.19/35.92→16.92/38.33、24.22/49.88→22.57/47.84、49.39/81.08→44.89/69.00ms；长程双方11063步/184.383模拟秒少906000查询(-25.97%)，建树22569次不变，P50/P95 48.48/75.98→50.05/80.74、经过596.518→609.896s、峰值RSS1374→1168MiB。128D局部循环2.59→1.32ms，三路线经过均延长。四候选均HOLD/OFF。
