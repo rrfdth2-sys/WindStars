@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:40 P0 otherMesh 实绘归因收口，未制作补丁
+
+- [73393aeb](https://github.com/rrfdth2-sys/WindStars/commit/73393aeb7954aceb3ec569658a73493f0a4af32a) [报告](https://github.com/rrfdth2-sys/WindStars/blob/73393aeb7954aceb3ec569658a73493f0a4af32a/checks/p0-four-other-mesh-20261229/README.zh-CN.md) blob3dc500c4a625a1be3022106ddf43313969b2be5c。去掉60拾取星标/7旋转浮标，四原机位单组乐观上限182/182/146/105笔；洞窟76青件至多150，加14暖灯至多176，1080原生视锥与原实绘一致，候选尚无实际收益且不达数百门槛，不写运行补丁，7文件回读。HOLD，Web A/B、硬件及Android NOT RUN。优先在真实硬件测CPU提交/驱动等待/GPU时间，再决定90e08fad潮汐井列表候选；不以云端原生估计推算整帧。冻结原图/联锁/双挡架不动，新轨0m，无APK。
+
 ## 2026-12-29 · 15:40 M04 镜月湖朱鲤往返及提示候选真实Web通过
 
 - [3f21849](https://github.com/rrfdth2-sys/WindStars/commit/3f21849854d31a52ba3066e50abc96fc8e99fbe2) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/3f21849854d31a52ba3066e50abc96fc8e99fbe2/checks/m04-mirror-red-20261229/README.zh-CN.md) blob8cf90e08825e391d1ec5998245537c30659bd253。原风语草原小径至东灯14.86m独立进湖，云端断开后另起两局：合成东灯档高画质键鼠992×600往返17.66m/699步，844×390真实触控往返21.20m/1100步，均完成朱鲤小记，求解回退/旁路/页面错误0；原19623碰撞、627刚体、合成旧键保持。两次往返与最初进湖非同局拼接、不称铁路站长途连接。双鲤支线本局留念。
