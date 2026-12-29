@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:27 P0 潮汐井固定托臂源头视觉组，HOLD/OFF
+
+- [90e08fad](https://github.com/rrfdth2-sys/WindStars/commit/90e08fad8b34be4b3da399498d8382498b758b1d) [报告](https://github.com/rrfdth2-sys/WindStars/blob/90e08fad8b34be4b3da399498d8382498b758b1d/checks/p0-four-tide-brackets-20261229/README.zh-CN.md) blob75d32b19dd71afaf79c6df52568506cc1e533262：172固定件创建点合成两静态几何，两个重点姿态主镜和倒影各172→2列表、共少340项；4原机位+144视锥匹配、14反例、325碰撞创建参数/213位置通知/356接触读数一致（隔离工厂非世界步进）。4128顶点6192索引法线UV保留，最大坐标差0.001897mm、投影0.00000314px；原对象保留并加5节点、数组144480B。局部CPU中位0.500→0.400ms(16/16)，屏外0.225→0.250ms风险，近景/半入锥走原件。换乘场208梁脚及53原轨批仅核对，未改M02。
+- 主/镜候选实际Web实绘、像素、整帧P95、真实FPS及设备均NOT RUN，锁忙立即停。17文件回读、OFF/撤回101文件逐字节原版；原地图/物理/交互/联锁双挡架/冻结不动，新轨0m，无APK。只在后续真正验收后考虑开启，不称硬件FPS提升。
+
 ## 2026-12-29 · 15:10 P0 回程结构源头合批核查，原有池已覆盖，HOLD
 
 - [52c93e45](https://github.com/rrfdth2-sys/WindStars/commit/52c93e45a0295ff04379e257d45812c6e15eea19) [报告](https://github.com/rrfdth2-sys/WindStars/blob/52c93e45a0295ff04379e257d45812c6e15eea19/checks/p0-four-return-pools-20261229/README.zh-CN.md) blobe864c2c23d3d0b942b455c8b1c77b6a9a987e286：24组4026件均有效独立碰撞；与S43对象/几何/材质交集0。扣1268轨头，其余2758件已在P0-59材质池，98笔生产原实绘逐笔匹配；8m拆组理论最多少214节点，却使目标可见机位非轨头27→估算163提交。48额外诊断视锥亦无可省的同材质实绘，新增实际节省0，不制作补丁，7文件回读。真实新Web/GPU/Android NOT RUN。正式地图/冻结/碰撞/联锁/双挡架不动，新轨0m，无APK。后续只转查独立潮汐升降、换乘场真实高提交类别，避免重复回程或S43。
