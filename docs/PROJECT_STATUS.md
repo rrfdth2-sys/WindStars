@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:40 127K Four Mirror K 完整世界私人预览交付
+
+- [e21d77a](https://github.com/rrfdth2-sys/WindStars/commit/e21d77a0cf5d27b505a34e89dc82e006e68f7d94) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/e21d77a0cf5d27b505a34e89dc82e006e68f7d94/checks/k-four-mirror-stage-20261229/README.zh-CN.md) blob113baef7ef1daa568815fc898c03e979112bdfea。Four D + 27f8镜月/3f218提示/8b673fd最终HUD（39f0a0d）+K坡沿及对应摘要，87源码/57开关/101Web/70静态资源/17运行库；12种合法装撤、96变化核全树、12回退857项原字节。排除CrestLand、C03真实FAIL候选、桌面导出/渲染物理HOLD及普通公告试样。21文件远端回读，原Four D不动，完整大世界高画质无试验场强限制。
+- 最终同一构建两个独立真实Web短测：740×360草原自然起步2.321m、设置/地图、实际菜单导入合成银岭站档、召客车后实点急停，第181–277步零速，130采样，三个hidden按钮不占布局；844×390独立合成东灯档216采样，朱鲤往返22.718m/收录，四提示框不重叠但瞬时不透明度0，未证明淡入可读时长。共346采样，六旧键未写、双挡架有效、页面错误/旁路0。非完整同局联程，本组合坡沿复跑/动态净空/Windows/Android/硬件FPS NOT RUN；以前8b673fd/K短测是历史，不拼接。底层接地FAIL及跳回重落地风险保留；Web导出无安卓桥未修。新增轨道0，无APK，不覆盖冻结。
+- 私有 WindStars-R8-63-127K-Four-Mirror-K-Preview.zip 17,960,832B SHA256 39697d2d3624c8f0bbdd238d9260e4890ea58979e1729708b1086bc9bafdd65f，Library保存后回读逐字节一致，127成员/126内部摘要/101入口。Web清单a2026983a823e9bb30962fb1ce716eff692b690c5c15e23a44146146e3d5ac73；新独立Profile，Windows需Node24、Edge或Chrome，解压新文件夹双击Play-High.cmd，原包原档不覆盖。独立高画质开发预览，非Android安装或正式发布；未承诺新的性能增幅。
+
 ## 2026-12-29 · 16:32 P0-90 RX7700S实机A/B/A HOLD/OFF
 
 - [9f4390b报告](https://github.com/rrfdth2-sys/WindStars/blob/9f4390baf7c79b69855297b7b817ca4cf27b6b35/checks/p0-four-tide90-rx-actual-20261229/README.zh-CN.md) blob4002a83f621e3a7505fe46af355c9b2d40187ff1。RX7700S D3D11/1912×948固定高档，A1/B/A2 871帧、RAF12.10/11.91/11.73，P50均83.4ms，P95 117.0/133.4/150.1ms，推进96.1/95.6/94.9%。B对A1−1.63%、对A2+1.46%、原A漂移3.04%；左转长尾退、不证明稳定提速。主线程CPU99.44/99.47/99.45%单线程，3D引擎22.05/21.51/20.94%。独立Bpixel三个静止机位36次像素比较差异0，前两各少340实际绘制，三角面不变，屏外不变；不证明运动画质。8文件回读、全退出、旧档及系统不改，无APK；纯GPU帧时、Android、全地下驾驶NOT RUN。保持候选OFF，下一阶段优先更大重复渲染和串行主线程负担。
