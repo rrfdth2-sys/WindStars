@@ -1,0 +1,102 @@
+[
+  [
+    "src/cartography/m02-return-unified-closed.ts",
+    "import * as T from \"three\";",
+    "import * as T from \"three\";\nimport {registerFern128} from \"../world/solver-regions\";"
+  ],
+  [
+    "src/cartography/m02-return-unified-closed.ts",
+    " const closed=p.caps.map(id=>{",
+    " // Only this immutable section in the exact welded return source. Neither\n // running steel nor releasable engineering stops enter the pilot roster.\n if(import.meta.env.VITE_WS_PRIVATE_P0_FERN_128===\"1\"&&p.welded&&p.sha===closedReturnWeldSHA){\n   const span=p.compiled.find(s=>s.owner===\"north-fern-bridge\");\n   const protectedIds=new Set([...p.caps,...p.compiled.flatMap(s=>s.heads)]);\n   if(span?.run.geometrySha256===\"9765043de15f37da43e58f863a11e9da717d59fc239ad172223574d54fdcb0f0\"&&\n       objects.size===6439&&protectedIds.size===1568&&[...protectedIds].every(id=>objects.has(id))){\n     const all=span.groups.flat(),fixed=all.filter(v=>!protectedIds.has(v.id));\n     if(all.length===554&&fixed.length===550)\n       registerFern128(world,fixed.map(v=>objects.get(v.id)!));\n   }\n }\n const closed=p.caps.map(id=>{"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "export function createSolverRegions",
+    "\n// One immutable physical section. No delivery or visual state is modified.\nconst fern128=new WeakMap<R.World,Set<R.Collider>>();\nexport function registerFern128(w:R.World,parts:readonly R.Collider[]){\n  // A second registration poisons this world for the whole experiment.\n  fern128.set(w,fern128.has(w)?new Set():new Set(parts));\n}\ntype Envelope128={min:readonly number[];max:readonly number[]};\ntype Policy128={time:()=>number;grace:number;exit:number;fail:(why:string)=>void};\nfunction createFern128(w:R.World,policy:Policy128,cold:Map<number,boolean>,set:(h:number,on:boolean)=>void){\n  const owners=fern128.get(w),raw=w.colliders.raw;\n  if(!owners||owners.size!==550||policy.grace!==1.5||policy.exit!==6)return;\n  const resolve=w.colliders.get.bind(w.colliders),rows:{c:R.Collider;h:number}[]=[];\n  const ids=new Set<number>(),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];\n  const shape=Object.getOwnPropertyDescriptor(R.Collider.prototype,\"shape\")?.get;\n  if(!shape)return;\n  for(const c of owners){\n    const h=c.handle,b=bounds(c);\n    if(!b||!valid(b)||cold.get(h)!==true||resolve(h)!==c||ids.has(h)||\n        c.collisionGroups()!==0xffffffff||c.solverGroups()!==0xffffffff||\n        !Object.isExtensible(c)||!Object.getOwnPropertyDescriptor(c,\"handle\")?.configurable||\n        Object.hasOwn(c,\"shape\")||Object.hasOwn(c,\"parent\"))return;\n    // Whole 16 m cells enclose every native vertex including shared frames.\n    for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],16*b[i]);hi[i]=Math.max(hi[i],16*(1+b[i+3]));}\n    rows.push({c,h});ids.add(h);\n  }\n  if(ids.size!==550)return;\n  const overlaps=(b:Envelope128,r:number)=>\n    b.max[0]+r>=lo[0]&&b.min[0]-r<=hi[0]&&b.max[1]+r>=lo[1]&&b.min[1]-r<=hi[1]&&\n    b.max[2]+r>=lo[2]&&b.min[2]-r<=hi[2];\n  let covered:readonly Envelope128[]|undefined;\n  let ownersNear=0,releaseAt=0,certified=false,coldNow=false,stopped=\"\";\n  const info={entries:0,retirements:0,plans:0,reuses:0,visits:0,writes:0,treeWrites:0,memberChecks:0,\n    queries:0,reads:0,approaches:0,peak:0,latest:\"\"};\n  function restore(reason:string){\n    if(stopped)return;\n    stopped=reason;\n    if(coldNow)for(const {c,h} of rows)if(resolve(h)===c&&raw.contains(h)){set(h,true);info.writes++;}\n    coldNow=false;\n  }\n  function fail(reason:string){\n    if(stopped)return;\n    restore(reason);policy.fail(reason);\n  }\n  function switchGroup(off:boolean,why:string){\n    if(stopped||coldNow===off)return;\n    // Check on a transition only. Never scan the group on a stationary tick.\n    for(const {c,h}of rows){\n      info.memberChecks++;\n      if(raw!==w.colliders.raw||resolve(h)!==c||!raw.contains(h)||raw.coIsEnabled(h)!==off){\n        fail(\"fern-membership\");return;\n      }\n    }\n    coldNow=true;\n    try{\n      for(const {h}of rows){set(h,!off);info.writes++;}\n      coldNow=off;info.latest=why;\n      if(off)info.retirements++;else info.entries++;\n    }catch(e){fail(\"fern-transition\");throw e;}\n  }\n  function renew(why:\"query\"|\"direct\"|\"motion\"){\n    if(stopped)return;\n    if(why===\"query\")info.queries++;else if(why===\"direct\")info.reads++;else info.approaches++;\n    releaseAt=policy.time()+policy.grace;\n    switchGroup(false,why);\n  }\n  function direct(){renew(\"direct\");}\n  const parent=R.Collider.prototype.parent;\n  // This pinned binding normally dereferences .handle on a cached public\n  // Collider. The cached shape and parent getters can bypass that property.\n  // Keep the same native identity and separate numeric keys for owner writes.\n  for(const {c,h}of rows){\n    Object.defineProperties(c,{\n      handle:{enumerable:true,configurable:true,get(){direct();return h;}},\n      shape:{configurable:true,get(){direct();return shape.call(this);}},\n      parent:{configurable:true,value:function(){direct();return parent.call(this);}}\n    });\n    cold.delete(h);\n  }\n  return {\n    restore,fail,owns:(h:number)=>ids.has(h),\n    direct(h:number){if(ids.has(h))direct();},\n    begin(){certified=false;},\n    cover(sweeps:readonly Envelope128[]){\n      if(stopped)return;\n      if(!sweeps.length){fail(\"fern-empty-plan\");return;}\n      // guard.close has just rechecked every body and service even on reuse.\n      // It replaces this immutable array whenever containment no longer holds.\n      if(sweeps===covered){info.reuses++;certified=true;return;}\n      let count=0;\n      for(const b of sweeps){\n        info.visits++;\n        if(b.min.length!==3||b.max.length!==3||!b.min.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b.max[i])&&v<=b.max[i])){\n          fail(\"fern-invalid-plan\");return;\n        }\n        if(overlaps(b,policy.exit))count++;\n      }\n      if(count)renew(\"motion\");\n      else if(ownersNear)releaseAt=policy.time()+policy.grace;\n      ownersNear=count;info.peak=Math.max(info.peak,count);info.plans++;\n      covered=sweeps;certified=true;\n    },\n    reach(b:Envelope128){\n      if(!stopped&&overlaps(b,0))renew(\"query\");\n    },\n    commit(){\n      if(stopped)return;\n      if(!certified||!Number.isFinite(policy.time())){fail(\"fern-uncertified\");return;}\n      certified=false;\n      if(!ownersNear&&!coldNow&&policy.time()>=releaseAt)switchGroup(true,\"vacant\");\n    },\n    index(on:boolean){\n      if(coldNow)for(const {h}of rows){set(h,on);info.treeWrites++;}\n    },\n    asleep:()=>coldNow?rows.length:0,\n    read:()=>({...info,sleeping:coldNow?rows.length:0,ownersNear,releaseAt,stopped})\n  };\n}\n\nexport function createSolverRegions"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "sealed:ReadonlyMap<number,unknown>){",
+    "sealed:ReadonlyMap<number,unknown>,policy?:Policy128){"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "  stats.indexed=cold.size;",
+    "  const cycle=policy&&import.meta.env.VITE_WS_PRIVATE_P0_FERN_128===\"1\"?createFern128(w,policy,cold,set):undefined;\n  stats.indexed=cold.size;"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "unvisited:tiles.size});",
+    "unvisited:tiles.size,...(cycle?{fern:cycle.read()}:{})});"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    begin(){prepared=false;safe=true;},",
+    "    cycle,\n    begin(){prepared=false;safe=true;cycle?.begin();},"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    edit(h:number){if(cold.delete(h))stats.invalidated++;},",
+    "    edit(h:number){if(cycle?.owns(h))cycle.fail(\"fern-edit\");if(cold.delete(h))stats.invalidated++;},"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "      if(!apply){stats.bypass++;stats.masked=0;return solve();}",
+    "      if(!apply){cycle?.fail(\"fern-unknown-solve\");stats.bypass++;stats.masked=0;return solve();}\n      cycle?.commit();"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "      stats.masked=handles.length;",
+    "      stats.masked=handles.length;\n      if(cycle)stats.masked+=cycle.asleep();"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "  function all(reason: string) {",
+    "  function all(reason: string) {\n    regions?.cycle?.restore(reason);"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    if (!overlaps(union,box)){flush();return}",
+    "    regions?.cycle?.reach(box);\n    if (!overlaps(union,box)){flush();return}"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "?createSolverRegions(w,canvas,byHandle):undefined;",
+    "?createSolverRegions(w,canvas,byHandle,retirement&&useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FERN_128===\"1\"?\n      {time:()=>elapsed,grace:graceSeconds,exit:exitMarginM,fail:all}:undefined):undefined;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "        if(plan)protect(plan.handles,guard.coverage());",
+    "        regions?.cycle?.cover(guard.coverage());\n        if(plan)protect(plan.handles,guard.coverage());"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "  const query=w.queryPipeline, originalUpdate=query.update;",
+    "  const query=w.queryPipeline,nativeUpdate=query.update,fern=regions?.cycle;\n  const originalUpdate:typeof nativeUpdate=fern?function(this:typeof query,...args){\n    try{fern.index(true);return nativeUpdate.apply(this,args);}\n    catch(e){fern.restore(\"fern-index-error\");throw e;}\n    finally{fern.index(false);}\n  }:nativeUpdate;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "      wrapQueries();",
+    "      wrapQueries();\n      if(fern)wrap(w.colliders,\"get\",a=>fern.direct(a[0]));"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    guard?.watch(all);",
+    "    guard?.watch(all,fern?.owns);"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    armed=false;\n    for (const h of byHandle.keys())",
+    "    fern?.restore(\"fern-arm\");\n    armed=false;\n    for (const h of byHandle.keys())"
+  ],
+  [
+    "src/world/p0-owner53.ts",
+    "function watch(restore:(reason:string)=>void){",
+    "function watch(restore:(reason:string)=>void,extra?:(h:number)=>boolean){"
+  ],
+  [
+    "src/world/p0-owner53.ts",
+    "if(membership.has(args[0])&&epochByWorld.get(w)===epoch){",
+    "if((membership.has(args[0])||extra?.(args[0]))&&epochByWorld.get(w)===epoch){"
+  ]
+]

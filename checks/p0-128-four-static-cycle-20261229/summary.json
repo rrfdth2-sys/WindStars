@@ -1,0 +1,161 @@
+{
+  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+  "sourceFiles": 857,
+  "baselineWeb": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+  "geometry": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+  "generator": "9b48d6c53aa5f04910771e490c2c3e567be75f0d03fd4ac2b2fc4ddbcee1d4e8",
+  "order": [
+    "B",
+    "A"
+  ],
+  "process": {
+    "A": {
+      "mode": "control",
+      "trial": false,
+      "elapsed": 48.71430539699941,
+      "load": [
+        [
+          1.294921875,
+          0.7900390625,
+          1.30322265625
+        ],
+        [
+          1.4013671875,
+          0.8974609375,
+          1.31494140625
+        ]
+      ],
+      "cpu": [
+        7
+      ],
+      "rssKiB": 1171504,
+      "hostSha": "0fa478803df070ec66e42134daaca2063c00613eb91ec04a3a87f4a682fed325",
+      "exit": 0
+    },
+    "B": {
+      "mode": "probe",
+      "trial": true,
+      "elapsed": 51.698623395997856,
+      "load": [
+        [
+          0.66064453125,
+          0.578125,
+          1.2744140625
+        ],
+        [
+          1.5302734375,
+          0.8173828125,
+          1.31787109375
+        ]
+      ],
+      "cpu": [
+        7
+      ],
+      "rssKiB": 1168052,
+      "hostSha": "4b0beb0cfb400b6d833ce777e18d185a98671fd5508d6c9b46611723e50ea94a",
+      "exit": 0
+    }
+  },
+  "raw": {
+    "A": "2a505ff58d5aebc9397f783dccf56c0c9f5a38fb339db5e477ed7b242dd0b2b2",
+    "B": "ee8ea41f42b08aa3ab8c5e836f20189afa2c48e0b01d98fa14db58061ebbe775"
+  },
+  "excluded": {
+    "reason": "Initial harness compared local save xyz to a global position. Switched to original world position, same 0.42 m tolerance.",
+    "lastStep": 192,
+    "partial": "c25dcd80c6bc77bc417dc2dd92370c6b9de8d07573ed3ef89ae24b1287b63eb7",
+    "code": 1
+  },
+  "statics": 6439,
+  "protected": 1568,
+  "section": 554,
+  "members": 550,
+  "priorCheck": "Guarded solver and query pipeline unchanged except for the four files in reversal.json.",
+  "same": [
+    "n",
+    "phase",
+    "position",
+    "ground",
+    "air",
+    "body",
+    "busy",
+    "total",
+    "forge",
+    "queries",
+    "builds",
+    "world"
+  ],
+  "finish": {
+    "n": 682,
+    "solves": 682,
+    "callbacks": 442,
+    "trace": "71e2b6d003e8aa9364afa0bb1a9c5460ca8b84b1346f94f4659ef0c087ef4af2"
+  },
+  "events": [
+    "late obstacle blocked, removal cleared",
+    "remote deck ray",
+    "lookup renewal",
+    "cached collider woke",
+    "unknown body restored both sets"
+  ],
+  "wheelSamples": 4,
+  "walk": {
+    "distance": 4.176697174162627,
+    "before": [
+      290,
+      0.7722594141960144,
+      0.9989748001098633
+    ],
+    "after": [
+      325,
+      0.7723667621612549,
+      0.9991352558135986
+    ]
+  },
+  "second": [
+    295,
+    0.7725034952163696,
+    0.9989969730377197
+  ],
+  "legIndex": [
+    "spawn",
+    "away",
+    "near-settle",
+    "run",
+    "brake",
+    "stay",
+    "leave-settle",
+    "grace",
+    "vacant",
+    "return-settle",
+    "walk",
+    "stand",
+    "exit-settle",
+    "quiet",
+    "renewed",
+    "departed",
+    "again"
+  ],
+  "nonGround": {
+    "spawn": 3,
+    "near-settle": 3,
+    "leave-settle": 3,
+    "return-settle": 3,
+    "exit-settle": 3
+  },
+  "active": 106,
+  "markerFieldsEqual": [
+    "n",
+    "label",
+    "ground",
+    "queries",
+    "builds",
+    "steps",
+    "checks",
+    "bodies",
+    "protected",
+    "active",
+    "fallback"
+  ],
+  "scope": "Native main simulation and ordinary movement keys. Synthetic save placements and a diagnostic obstacle. No WebGL, browser, FPS or continuous transit."
+}

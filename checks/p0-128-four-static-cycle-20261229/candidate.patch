@@ -1,0 +1,292 @@
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import {registerFern128} from "../world/solver-regions";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
+ import {railFrame} from "./rail-volume";
+@@ -118,6 +119,18 @@
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
++ // Only this immutable section in the exact welded return source. Neither
++ // running steel nor releasable engineering stops enter the pilot roster.
++ if(import.meta.env.VITE_WS_PRIVATE_P0_FERN_128==="1"&&p.welded&&p.sha===closedReturnWeldSHA){
++   const span=p.compiled.find(s=>s.owner==="north-fern-bridge");
++   const protectedIds=new Set([...p.caps,...p.compiled.flatMap(s=>s.heads)]);
++   if(span?.run.geometrySha256==="9765043de15f37da43e58f863a11e9da717d59fc239ad172223574d54fdcb0f0"&&
++       objects.size===6439&&protectedIds.size===1568&&[...protectedIds].every(id=>objects.has(id))){
++     const all=span.groups.flat(),fixed=all.filter(v=>!protectedIds.has(v.id));
++     if(all.length===554&&fixed.length===550)
++       registerFern128(world,fixed.map(v=>objects.get(v.id)!));
++   }
++ }
+  const closed=p.caps.map(id=>{
+    const q=objects.get(id);
+    if(!q||!q.isValid()||!q.isEnabled()||q.isSensor()||world.getCollider(q.handle)!==q)
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -61,7 +61,126 @@
+   return [cell(p.x-r),cell(p.y-r),cell(p.z-r),cell(p.x+r),cell(p.y+r),cell(p.z+r)];
+ }
+ 
+-export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++
++// One immutable physical section. No delivery or visual state is modified.
++const fern128=new WeakMap<R.World,Set<R.Collider>>();
++export function registerFern128(w:R.World,parts:readonly R.Collider[]){
++  // A second registration poisons this world for the whole experiment.
++  fern128.set(w,fern128.has(w)?new Set():new Set(parts));
++}
++type Envelope128={min:readonly number[];max:readonly number[]};
++type Policy128={time:()=>number;grace:number;exit:number;fail:(why:string)=>void};
++function createFern128(w:R.World,policy:Policy128,cold:Map<number,boolean>,set:(h:number,on:boolean)=>void){
++  const owners=fern128.get(w),raw=w.colliders.raw;
++  if(!owners||owners.size!==550||policy.grace!==1.5||policy.exit!==6)return;
++  const resolve=w.colliders.get.bind(w.colliders),rows:{c:R.Collider;h:number}[]=[];
++  const ids=new Set<number>(),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
++  const shape=Object.getOwnPropertyDescriptor(R.Collider.prototype,"shape")?.get;
++  if(!shape)return;
++  for(const c of owners){
++    const h=c.handle,b=bounds(c);
++    if(!b||!valid(b)||cold.get(h)!==true||resolve(h)!==c||ids.has(h)||
++        c.collisionGroups()!==0xffffffff||c.solverGroups()!==0xffffffff||
++        !Object.isExtensible(c)||!Object.getOwnPropertyDescriptor(c,"handle")?.configurable||
++        Object.hasOwn(c,"shape")||Object.hasOwn(c,"parent"))return;
++    // Whole 16 m cells enclose every native vertex including shared frames.
++    for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],16*b[i]);hi[i]=Math.max(hi[i],16*(1+b[i+3]));}
++    rows.push({c,h});ids.add(h);
++  }
++  if(ids.size!==550)return;
++  const overlaps=(b:Envelope128,r:number)=>
++    b.max[0]+r>=lo[0]&&b.min[0]-r<=hi[0]&&b.max[1]+r>=lo[1]&&b.min[1]-r<=hi[1]&&
++    b.max[2]+r>=lo[2]&&b.min[2]-r<=hi[2];
++  let covered:readonly Envelope128[]|undefined;
++  let ownersNear=0,releaseAt=0,certified=false,coldNow=false,stopped="";
++  const info={entries:0,retirements:0,plans:0,reuses:0,visits:0,writes:0,treeWrites:0,memberChecks:0,
++    queries:0,reads:0,approaches:0,peak:0,latest:""};
++  function restore(reason:string){
++    if(stopped)return;
++    stopped=reason;
++    if(coldNow)for(const {c,h} of rows)if(resolve(h)===c&&raw.contains(h)){set(h,true);info.writes++;}
++    coldNow=false;
++  }
++  function fail(reason:string){
++    if(stopped)return;
++    restore(reason);policy.fail(reason);
++  }
++  function switchGroup(off:boolean,why:string){
++    if(stopped||coldNow===off)return;
++    // Check on a transition only. Never scan the group on a stationary tick.
++    for(const {c,h}of rows){
++      info.memberChecks++;
++      if(raw!==w.colliders.raw||resolve(h)!==c||!raw.contains(h)||raw.coIsEnabled(h)!==off){
++        fail("fern-membership");return;
++      }
++    }
++    coldNow=true;
++    try{
++      for(const {h}of rows){set(h,!off);info.writes++;}
++      coldNow=off;info.latest=why;
++      if(off)info.retirements++;else info.entries++;
++    }catch(e){fail("fern-transition");throw e;}
++  }
++  function renew(why:"query"|"direct"|"motion"){
++    if(stopped)return;
++    if(why==="query")info.queries++;else if(why==="direct")info.reads++;else info.approaches++;
++    releaseAt=policy.time()+policy.grace;
++    switchGroup(false,why);
++  }
++  function direct(){renew("direct");}
++  const parent=R.Collider.prototype.parent;
++  // This pinned binding normally dereferences .handle on a cached public
++  // Collider. The cached shape and parent getters can bypass that property.
++  // Keep the same native identity and separate numeric keys for owner writes.
++  for(const {c,h}of rows){
++    Object.defineProperties(c,{
++      handle:{enumerable:true,configurable:true,get(){direct();return h;}},
++      shape:{configurable:true,get(){direct();return shape.call(this);}},
++      parent:{configurable:true,value:function(){direct();return parent.call(this);}}
++    });
++    cold.delete(h);
++  }
++  return {
++    restore,fail,owns:(h:number)=>ids.has(h),
++    direct(h:number){if(ids.has(h))direct();},
++    begin(){certified=false;},
++    cover(sweeps:readonly Envelope128[]){
++      if(stopped)return;
++      if(!sweeps.length){fail("fern-empty-plan");return;}
++      // guard.close has just rechecked every body and service even on reuse.
++      // It replaces this immutable array whenever containment no longer holds.
++      if(sweeps===covered){info.reuses++;certified=true;return;}
++      let count=0;
++      for(const b of sweeps){
++        info.visits++;
++        if(b.min.length!==3||b.max.length!==3||!b.min.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b.max[i])&&v<=b.max[i])){
++          fail("fern-invalid-plan");return;
++        }
++        if(overlaps(b,policy.exit))count++;
++      }
++      if(count)renew("motion");
++      else if(ownersNear)releaseAt=policy.time()+policy.grace;
++      ownersNear=count;info.peak=Math.max(info.peak,count);info.plans++;
++      covered=sweeps;certified=true;
++    },
++    reach(b:Envelope128){
++      if(!stopped&&overlaps(b,0))renew("query");
++    },
++    commit(){
++      if(stopped)return;
++      if(!certified||!Number.isFinite(policy.time())){fail("fern-uncertified");return;}
++      certified=false;
++      if(!ownersNear&&!coldNow&&policy.time()>=releaseAt)switchGroup(true,"vacant");
++    },
++    index(on:boolean){
++      if(coldNow)for(const {h}of rows){set(h,on);info.treeWrites++;}
++    },
++    asleep:()=>coldNow?rows.length:0,
++    read:()=>({...info,sleeping:coldNow?rows.length:0,ownersNear,releaseAt,stopped})
++  };
++}
++
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>,policy?:Policy128){
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+   const set=raw.coSetEnabled.bind(raw);
+@@ -82,6 +201,7 @@
+     });
+   });
+   stats.tiles=tiles.size;
++  const cycle=policy&&import.meta.env.VITE_WS_PRIVATE_P0_FERN_128==="1"?createFern128(w,policy,cold,set):undefined;
+   stats.indexed=cold.size;
+   const handles:number[]=[];
+   let prepared=false,safe=false;
+@@ -93,10 +213,11 @@
+     // Permanent activation for the session. Reversals cannot re-suspend.
+     tiles.delete(k);
+   };
+-  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size,...(cycle?{fern:cycle.read()}:{})});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+   return {
+-    begin(){prepared=false;safe=true;},
++    cycle,
++    begin(){prepared=false;safe=true;cycle?.begin();},
+     sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+       stats.scans++;
+@@ -117,17 +238,19 @@
+       }
+     },
+     end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    edit(h:number){if(cycle?.owns(h))cycle.fail("fern-edit");if(cold.delete(h))stats.invalidated++;},
+     run(allowed:boolean,solve:()=>void){
+       const apply=prepared && allowed && raw===w.colliders.raw;
+       prepared=false;
+       stats.steps++;
+-      if(!apply){stats.bypass++;stats.masked=0;return solve();}
++      if(!apply){cycle?.fail("fern-unknown-solve");stats.bypass++;stats.masked=0;return solve();}
++      cycle?.commit();
+       if(handles.length!==cold.size){
+         handles.length=0;
+         for(const h of cold.keys())handles.push(h);
+       }
+       stats.masked=handles.length;
++      if(cycle)stats.masked+=cycle.asleep();
+       stats.peak=Math.max(stats.peak,handles.length);
+       // The full-index witness only sees public mutations. This pair of
+       // writes is balanced before Rapier updates its query pipeline. There
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -180,6 +180,7 @@
+     state.last = reason;
+   }
+   function all(reason: string) {
++    regions?.cycle?.restore(reason);
+     if (!state.fallback) state.fallback = reason;
+     if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+@@ -190,6 +191,7 @@
+   let queryWindow:Bounds|undefined,candidates=cells;
+   function reach(box: Bounds | null, why: string) {
+     if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
++    regions?.cycle?.reach(box);
+     if (!overlaps(union,box)){flush();return}
+     // Queries renew live cells too. Cache only the immutable broad phase,
+     // never the hit, filter, enabled bit or lifetime. Use the original box
+@@ -230,7 +232,8 @@
+   if (!usable || !radii.has(phys.body.handle)) return;
+   const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+-    ?createSolverRegions(w,canvas,byHandle):undefined;
++    ?createSolverRegions(w,canvas,byHandle,retirement&&useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FERN_128==="1"?
++      {time:()=>elapsed,grace:graceSeconds,exit:exitMarginM,fail:all}:undefined):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. Retire only from this
+@@ -333,6 +336,7 @@
+         activate(cell,"guarded-approach");
+       }
+       if(retirement&&!state.fallback){
++        regions?.cycle?.cover(guard.coverage());
+         if(plan)protect(plan.handles,guard.coverage());
+         if(armed&&!edit)retire();
+       }
+@@ -459,7 +463,12 @@
+   let indexedChanges=-1;
+   const ordered:R.Collider[]|undefined=retirement||import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
+   const cold=ordered?[]:cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
+-  const query=w.queryPipeline, originalUpdate=query.update;
++  const query=w.queryPipeline,nativeUpdate=query.update,fern=regions?.cycle;
++  const originalUpdate:typeof nativeUpdate=fern?function(this:typeof query,...args){
++    try{fern.index(true);return nativeUpdate.apply(this,args);}
++    catch(e){fern.restore("fern-index-error");throw e;}
++    finally{fern.index(false);}
++  }:nativeUpdate;
+   function forIndex(on:boolean) {
+     if(ordered){
+       if(indexedChanges!==state.changes||ordered.length!==total-state.active){
+@@ -510,10 +519,11 @@
+         useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"?{mine:()=>dock?.queryOwner,fail:all}:undefined);
+     if(retirement){
+       wrapQueries();
++      if(fern)wrap(w.colliders,"get",a=>fern.direct(a[0]));
+       for(const k of ["projectPoint","projectPointAndGetFeature"])wrap(query,k,()=>all(k));
+       for(const k of ["getAll","forEach"])wrap(w.colliders,k,()=>all("colliders."+k));
+     }
+-    guard?.watch(all);
++    guard?.watch(all,fern?.owns);
+     if(useForge55){
+       localReady=Object.hasOwn(canvas,"__p0LocalRead");
+       if(!guard||!retirement||!localReady||!fullTree)all("dock55-preflight");
+@@ -527,6 +537,7 @@
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+   } catch (error) {
++    fern?.restore("fern-arm");
+     armed=false;
+     for (const h of byHandle.keys()) write(get(h),true);
+     update();
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -192,7 +192,7 @@
+   }
+   // Register after the stock index/dock adapters. Sealed geometry edits
+   // invalidate the entire epoch permanently, before a stale cell can be used.
+-  function watch(restore:(reason:string)=>void){
++  function watch(restore:(reason:string)=>void,extra?:(h:number)=>boolean){
+     const r:Record<string,any>=raw;
+     for(const name of ["coSetTranslation","coSetRotation","coSetShape","coSetHalfExtents","coSetRadius","coSetHalfHeight",
+       "coSetRoundRadius","coSetSensor","coSetCollisionGroups","coSetSolverGroups","coSetContactSkin","remove",
+@@ -200,7 +200,7 @@
+         "coSetTranslationWrtParent","coSetRotationWrtParent"]:[])]){
+       const prior=r[name];if(typeof prior!=="function")continue;
+       r[name]=function(...args:any[]){
+-        if(membership.has(args[0])&&epochByWorld.get(w)===epoch){
++        if((membership.has(args[0])||extra?.(args[0]))&&epochByWorld.get(w)===epoch){
+           epochByWorld.set(w,epoch+1);stats.fallbacks++;stats.reason="geometry-epoch";restore(stats.reason);
+         }
+         return prior.apply(this,args);
