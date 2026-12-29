@@ -1,0 +1,144 @@
+{
+  "source": "0a4c1ae3e7e260d57f0a45b4d92ee29644ee3963554d7179b62fa70461df8380",
+  "method": "Each sample is one callback, six solves. Median and nearest-rank P95. For 14 samples P95 equals maximum. No FPS.",
+  "A": {
+    "firstStoppedSample": 426,
+    "stopM": 5.117741737756294,
+    "maskedRange": [
+      5918,
+      6002
+    ],
+    "windows": {
+      "call": {
+        "afterStep": 48,
+        "throughStep": 408,
+        "callbacks": 60,
+        "simulatedSeconds": 6.0,
+        "queries": 92928,
+        "updates": 729,
+        "wallMs": [
+          338.9,
+          499.7
+        ],
+        "solverMs": [
+          43.95,
+          77.9
+        ],
+        "mainThreadMs": [
+          304.5715,
+          422.984
+        ]
+      },
+      "stop": {
+        "afterStep": 408,
+        "throughStep": 492,
+        "callbacks": 14,
+        "simulatedSeconds": 1.4,
+        "queries": 13994,
+        "updates": 29,
+        "wallMs": [
+          149.75,
+          370.8
+        ],
+        "solverMs": [
+          44.9,
+          94.4
+        ],
+        "mainThreadMs": [
+          145.3855,
+          344.415
+        ]
+      },
+      "hold": {
+        "afterStep": 492,
+        "throughStep": 576,
+        "callbacks": 14,
+        "simulatedSeconds": 1.4,
+        "queries": 12222,
+        "updates": 1,
+        "wallMs": [
+          131.55,
+          399.4
+        ],
+        "solverMs": [
+          33.95,
+          120.5
+        ],
+        "mainThreadMs": [
+          125.2015,
+          418.296
+        ]
+      }
+    }
+  },
+  "E": {
+    "firstStoppedSample": 426,
+    "stopM": 5.117741737756294,
+    "maskedRange": [
+      5918,
+      6002
+    ],
+    "windows": {
+      "call": {
+        "afterStep": 48,
+        "throughStep": 408,
+        "callbacks": 60,
+        "simulatedSeconds": 6.0,
+        "queries": 72354,
+        "updates": 729,
+        "wallMs": [
+          341.45,
+          520.1
+        ],
+        "solverMs": [
+          46.2,
+          76.9
+        ],
+        "mainThreadMs": [
+          333.169,
+          514.46
+        ]
+      },
+      "stop": {
+        "afterStep": 408,
+        "throughStep": 492,
+        "callbacks": 14,
+        "simulatedSeconds": 1.4,
+        "queries": 11462,
+        "updates": 29,
+        "wallMs": [
+          121.45,
+          364
+        ],
+        "solverMs": [
+          36.85,
+          43.3
+        ],
+        "mainThreadMs": [
+          112.782,
+          355.912
+        ]
+      },
+      "hold": {
+        "afterStep": 492,
+        "throughStep": 576,
+        "callbacks": 14,
+        "simulatedSeconds": 1.4,
+        "queries": 10206,
+        "updates": 1,
+        "wallMs": [
+          102.65,
+          151.6
+        ],
+        "solverMs": [
+          31.9,
+          53.9
+        ],
+        "mainThreadMs": [
+          103.04,
+          213.229
+        ]
+      }
+    }
+  }
+}
