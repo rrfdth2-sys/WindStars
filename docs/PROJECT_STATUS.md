@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 01:54 M04 风语草原「逐蜜」探索收录实测 PASS / 近景可见性 HOLD
+
+- [c29dc7d](https://github.com/rrfdth2-sys/WindStars/commit/c29dc7d1d8ef84c679fb2dc1af0d307aa476d8b3)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/c29dc7d1d8ef84c679fb2dc1af0d307aa476d8b3/checks/m04-ecology-mirror-20261230/README.zh-CN.md) blob e3b86dcb06ee24ede566d001c2175eb478a84d5b。Mirror K候选风语草原北坡，原创8丛花、1蓝蝶、复用5株CC0蕨，40m视距/低档25m，三批5564面；同出生脚点原生4595→4598绘制、6227982→6233546面、19636碰撞/627刚体不增，无新碰撞、灯、纹理、存档键、轨道，非硬件FPS。真实高画质992×600键鼠自然出生选择「沿花坡寻蓝蝶」，下坡9.76m、第294步起飞、第402步停花、返坡10.14m、第636步收录《花粉渡风》，合计19.90m，无观测到的求解回退/旁路。低角度原草遮挡金盏落蝶，近景HOLD；原版同机位两次超时、成对整帧性能、重开游记、实际设备均NOT RUN。29文件回读、独立可回退，未入已发Android包，原地图/冻结/铁路/挡架不动、新轨0m，无APK。
+- 下一阶段只针对停栖蓝蝶与原花草遮挡做轻量视觉修正，优先验证玩家普通视角清晰可见、原花草保留、实际观察和回程；避免反复跑同一已通过路线或大规模新内容。
+
 ## 2026-12-30 · 01:27 Android Mirror K 全图自由传送性能私测 APK 已交付，真机 NOT RUN
 
 - 用户00:57明确授权独立手机版诊断包，取消探索度和未发现锚点限制；[437291b补丁及b1a71eb证据](https://github.com/rrfdth2-sys/WindStars/commit/b1a71eb3829d8d108a887ed167ce4623c5388de8)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/b1a71eb3829d8d108a887ed167ce4623c5388de8/checks/k-mirror-perf-android-20261230/README.zh-CN.md) blob a46e633924eca7db35fd768c211678e2abe34ac7。应用 art.windstars.mirror127k.perf1，127K.Mirror.Perf.1 (1)，minAPI26/target35，一次性独立私测签名，不覆盖正式旧包/档。私有APK 16317323 bytes SHA256 6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723，已上传回读一致、v2/v3签名/CRC/对齐/101 assets及70旧资源逐字节通过；01:27原生附件交用户。保留全图五层、原角色/铁路/探索、原画质档位及默认高画质自适应OFF。
