@@ -90,7 +90,7 @@ report=dict(notSameBuildEndToEnd=True,trace=h.hexdigest(),closed=bool(by('closed
  inputRows=len(inp),trustedPointers=sum(e['event'].startswith('pointer') and e['trusted'] for e in inp),
  clicks=actions,nonTrustedOnStartupAndFileSelection=[[e['event'],e['button']] for e in inp if not e['trusted'] and e['doc']==1],
  importCount=1,backupPreserved=True,originalKeysAbsent=len(start[0]['old']),newProfile=True,
- beforeImportPosition=ready[0]['p'],landing=journey[0]['p'],main=stats(journey),refresh=stats(refresh) if refresh else None,
+ beforeImportPosition=ready[0]['p'],stationLanding=journey[0]['p'],main=stats(journey),refresh=stats(refresh) if refresh else None,
  driverStops=[[e['doc'],e['n'],e['step'][0],e['message'][:96]] for e in by('pause')],exportStatus=[e['status'] for e in by('export')])
 def clicked(k,doc=2):
  a=hits(k,doc)
@@ -464,6 +464,53 @@ if report['samePageCoachToMineSeat']:
   report['tide'].update(zeroWhileHeld=stopDeck['n'],liftEnabledAfterRelease=deck['n'])
   if rail('lift'):
    assert all(stopped(q,36.083308) and q['dir']==-1 and q['arm']=='brake' and not q['dy'] for q in segment(deck['n'],rail('lift')))
+# A step flag alone is inconclusive. Track the player's two real forward
+# inputs, continued loss of support, recovery input and subsequent crossing.
+legsByName={e['label']:e for e in by('leg')}
+if 'ramp-step-back' in legsByName and 'fork-plain' in legsByName:
+ crest=legsByName['descent'];retreat=legsByName['ramp-step-back'];cross=legsByName['fork-plain']
+ assert not crest['ground'] and retreat['ground'] and cross['ground'] and crest['n']<retreat['n']<cross['n']
+ def touches(a,b,k,button):
+  return [e for e in inp if e['doc']==2 and a<=e['step']<=b and e['event']==k and e['button']==button]
+ upAtLip=touches(crest['start'],crest['n'],'pointerup','stick')[-1]
+ push,back=touches(crest['n'],retreat['n'],'pointerdown','stick')[:2]
+ sprint=touches(crest['n'],back['step'],'pointerdown','run')[0]
+ released=touches(push['step'],back['step'],'pointerup','stick')[0]
+ assert released['id']==push['id'] and abs(sprint['step']-push['step'])<=6 and push['y']>300 and back['y']<254
+ hold=segment(push['step'],released['step'])
+ stalled=segment(upAtLip['step']+1,back['step'])
+ assert all(not r['ground'] and not r['busy'] and r['hp']==100 and r['cap'] for r in stalled)
+ assert released['step']-push['step']>=100 and max(r['p'][2] for r in hold)-hold[0]['p'][2]<.025
+ recovered=first(segment(back['step'],retreat['n']),lambda r:r['ground'])
+ crossed=first(segment(cross['start'],cross['n']),lambda r:r['ground'] and r['p'][2]>-120)
+ assert recovered and crossed and all(r['ground'] and r['hp']==100 for r in segment(recovered['n'],cross['n']))
+ assert not touches(crest['start'],cross['n'],'pointerdown','jump')
+ report['rampCrest']=dict(forwardAfterStop='FAIL',stoppedP=crest['p'],samplesOffGround=len(stalled),firstAir=stalled[0]['n'],
+   lastAir=stalled[-1]['n'],forward=[push['step'],released['step']],forwardProgress=round(hold[-1]['p'][2]-hold[0]['p'][2],6),
+   back=back['step'],regainedContact=recovered['n'],animation=recovered['anim'],crossedAfterBacking=crossed['n'],arrivedAtFork=cross['n'])
+if by('ore-landing'):
+ ore=by('ore-landing')[0];key=clicked('F')
+ assert len(by('ore-landing'))==len(hits('F'))==1 and ore['from']<key<ore['to']
+ ups=segment(key,ore['to']);lo=ups[0];up=ups[-1]
+ assert math.dist(up['p'],ore['p'])<.01
+ assert all(q['ground'] and not q['busy'] and q['cap'] and q['hp']==100 and stopped(q,1.8) for q in ups)
+ assert all(q['p'][1]>=l['p'][1]-.003 and math.dist(q['p'],l['p'])<.8 for l,q in zip(ups,ups[1:]))
+ rise=up['p'][1]-lo['p'][1]
+ drift=max(math.hypot(q['p'][0]-lo['p'][0],q['p'][2]-lo['p'][2]) for q in ups)
+ assert abs(rise-18.9)<.10 and drift<.05 and abs(rise-ore['rise'])<.01
+ report['footLift']=dict(tap=key,samples=len(ups),start=lo['p'],end=up['p'],rise=round(rise,6),
+   level=first(ups,lambda q:abs(q['p'][1]-up['p'][1])<.001)['n'],confirmed=up['n'],horizontalDrift=round(drift,6),
+   grounded=True,mineStayedParked=True)
+ if 'ore-on-upper' in site:report['footLift']['saveOnArrival']=site['ore-on-upper']['location']
+ if isinstance(report['standingReverse'],dict):
+  walk=report['tide']['returnWalk']
+  before=segment(walk['start'],key);after=segment(ore['to'],walk['end'])
+  walk.update(beforeLift=rounds(before),afterLift=rounds(after),walkingOnly=round(meters(before)+meters(after),6),liftExcluded=rounds(ups))
+  assert walk['largestSample']<1.4
+  assert len(hits('map'))==len(hits('wayNavigate'))==len(path)==2
+  navs=[hits('map')[1]['step'],hits('wayNavigate')[1]['step'],path[1]['step']]
+  assert key<navs[0]<=navs[1]<=navs[2]<walk['end']
+  walk.update(secondGuide=navs)
 if report['closed']:
  end=by('complete')[-1]
  assert end['imports']==1 and all(end['pages']) and end['browsers']==1

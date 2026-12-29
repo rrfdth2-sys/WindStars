@@ -1,12 +1,12 @@
 {
   "notSameBuildEndToEnd": false,
-  "trace": "dd4f0b2c54a2fde23f074cd4991a3688582496c70498911dc663d8c4979cd26b",
+  "trace": "1bb2b49255b2f753d9f2b1cc34d2d558f52db58c318bb1a7ab8dca5230550522",
   "closed": false,
   "documents": 2,
-  "samples": 5350,
-  "events": 1007,
-  "inputRows": 266,
-  "trustedPointers": 198,
+  "samples": 5560,
+  "events": 1082,
+  "inputRows": 290,
+  "trustedPointers": 215,
   "clicks": [
     [
       1,
@@ -322,6 +322,41 @@
       2,
       32239,
       "stick"
+    ],
+    [
+      2,
+      32509,
+      "stick"
+    ],
+    [
+      2,
+      32611,
+      "stick"
+    ],
+    [
+      2,
+      32683,
+      "stick"
+    ],
+    [
+      2,
+      32827,
+      "stick"
+    ],
+    [
+      2,
+      32977,
+      "stick"
+    ],
+    [
+      2,
+      33085,
+      "F"
+    ],
+    [
+      2,
+      33541,
+      "stick"
     ]
   ],
   "nonTrustedOnStartupAndFileSelection": [
@@ -355,42 +390,29 @@
     18.298063888549805,
     114.99915313720703
   ],
-  "landing": {
-    "n": 29726,
-    "p": [
-      -90.0199966430664,
-      -25.57390151977539,
-      -198.24000549316406
-    ],
-    "ground": true,
-    "busy": false,
-    "stage": "docked",
-    "seat": "walk",
-    "railText": "",
-    "s": 1.8000000000000007,
-    "v": 0,
-    "lift": "dock",
-    "side": "low",
-    "dir": -1
-  },
+  "stationLanding": [
+    -61.764251708984375,
+    31.24390090942383,
+    -202.82183837890625
+  ],
   "main": {
     "first": 229,
-    "last": 32311,
-    "count": 5350,
+    "last": 33571,
+    "count": 5560,
     "maxGap": 6,
     "solver": [
       229,
-      32311
+      33571
     ],
     "active": [
       106,
       1164
     ],
-    "stepsOtherThan106": 400,
+    "stepsOtherThan106": 575,
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 5350
+      "settings": 5560
     }
   },
   "refresh": null,
@@ -423,11 +445,11 @@
   "exportStatus": [],
   "firstClick": 325,
   "last": {
-    "n": 32311,
+    "n": 33571,
     "p": [
-      -92.07014465332031,
-      -9.687463150024413,
-      -107.57430267333984
+      -85.99958801269531,
+      9.29410041809082,
+      -87.39884948730469
     ],
     "ground": true,
     "busy": false,
@@ -441,7 +463,7 @@
     "dir": null
   },
   "coach": {
-    "samples": 5333,
+    "samples": 5543,
     "legs": [
       {
         "name": "passenger",
@@ -500,7 +522,7 @@
       [
         "docked",
         3865,
-        32311
+        33571
       ]
     ],
     "rider": [
@@ -527,7 +549,7 @@
       [
         "walk",
         3919,
-        32311
+        33571
       ]
     ],
     "stationaryMine": true,
@@ -757,6 +779,21 @@
           15.97999999998693,
           0.47199964833259855,
           0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 33409,
+      "label": "ore-on-upper",
+      "location": {
+        "region": "windstars.base.network.shaft-mouth",
+        "layer": "L-1",
+        "at": [
+          0,
+          0.08200000000000074,
+          3.450000000000003
         ],
         "yaw": 0
       },
@@ -1122,6 +1159,24 @@
     "zeroWhileHeld": 23912,
     "liftEnabledAfterRelease": 23930
   },
+  "landing": {
+    "n": 29726,
+    "p": [
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
+    ],
+    "ground": true,
+    "busy": false,
+    "stage": "docked",
+    "seat": "walk",
+    "railText": "",
+    "s": 1.8000000000000007,
+    "v": 0,
+    "lift": "dock",
+    "side": "low",
+    "dir": -1
+  },
   "diagnostics": [
     {
       "step": 12794,
@@ -1181,5 +1236,56 @@
     },
     "changedSinceRide": true,
     "backupPreserved": true
+  },
+  "rampCrest": {
+    "forwardAfterStop": "FAIL",
+    "stoppedP": [
+      -106.00272369384766,
+      -9.700295791625976,
+      -120.08711242675781
+    ],
+    "samplesOffGround": 63,
+    "firstAir": 31381,
+    "lastAir": 31753,
+    "forward": [
+      31513,
+      31633
+    ],
+    "forwardProgress": 0.001495,
+    "back": 31753,
+    "regainedContact": 31759,
+    "animation": "hard",
+    "crossedAfterBacking": 31957,
+    "arrivedAtFork": 32053
+  },
+  "footLift": {
+    "tap": 33085,
+    "samples": 55,
+    "start": [
+      -85.99996948242188,
+      -9.686000213623046,
+      -84.03811645507812
+    ],
+    "end": [
+      -85.99996948242188,
+      9.214000358581544,
+      -84.03811645507812
+    ],
+    "rise": 18.900001,
+    "level": 33373,
+    "confirmed": 33409,
+    "horizontalDrift": 0.0,
+    "grounded": true,
+    "mineStayedParked": true,
+    "saveOnArrival": {
+      "region": "windstars.base.network.shaft-mouth",
+      "layer": "L-1",
+      "at": [
+        0,
+        0.08200000000000074,
+        3.450000000000003
+      ],
+      "yaw": 0
+    }
   }
 }
