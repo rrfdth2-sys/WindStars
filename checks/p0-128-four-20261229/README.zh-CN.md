@@ -1,4 +1,21 @@
-# P0-128A · Four 固定回程结构
+# P0-128 · 在 127K Four 完整世界上分项验证
+
+基准为 [私有 Four 版本](https://github.com/rrfdth2-sys/WindStars/commit/63de75b59f15aaf1cebbc80daa60313360e010ab)。所有试验都直接从这一个基准出发，默认关闭，不能把不同试验的数字相加。没有更新正式地图、存档格式、线路、主干、签发包或 PR。
+
+| 试验 | 单独使用的差异 | 已复核 | 决策 |
+|---|---|---|---|
+| 128A，同步安装封闭回程 | [install.patch](install.patch) | 首次读取前建树 35 次 → 1 次 | 安装 CPU P95 和内存未改善，HOLD |
+| 128B，固定支件组合 | [fixed.patch](fixed.patch) | [几何与视觉输入](FIXED.zh-CN.md)相同，少 1,862 个碰撞体 | [步行与停车后尾时上升](COURSE.zh-CN.md)，HOLD |
+| 128C，潮汐矿车只读运动状态 | [signal.patch](signal.patch) | [原生短程](PAIRED.zh-CN.md)步行、乘降和跨区查询减少 21.30%、21.14%、27.26% | [跨井抵站及乘降](UPPER.zh-CN.md)动作一致。长程整步 P95 上升，整体 HOLD |
+| 128D，按原顺序读取远件句柄 | [handles.patch](handles.patch) | [独立试验](HANDLES.zh-CN.md)中建树启停的每步 CPU 从 2.59 到 1.32 毫秒 | 三条路线墙钟均延长，HOLD |
+
+[运动接口及回退](MOTION.zh-CN.md) · [原生耗时与故障复核](PAIRED.zh-CN.md)
+
+[候选网页入口和乘降](ENTRY.zh-CN.md) · [远处静态物件启停计数](SWITCHES.zh-CN.md) · [循环分段计时](LOOP-TIME.zh-CN.md) · [长程和下站选站](UPPER.zh-CN.md)
+
+下文仅说明安装试验。各个收据里的 A、B、D、E、F 是测试组标识，A 代表原版，B、D、E、F 依次为 128A、128B、128C、128D。
+
+## P0-128A · Four 固定回程结构
 
 **结论**　封闭回程结构安装时少做 34 次完整索引刷新。仅此项得到验证，保留独立开关。此轮没有改变游戏运行中每步的索引刷新逻辑。行驶和整局加载收益待实测。
 

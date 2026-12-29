@@ -1,0 +1,311 @@
+--- a/live.cjs
++++ b/live.cjs
+@@ -14,20 +14,48 @@
+ const data=json(fixture),base='windstars.save.2',slot='windstars.u01-g-m02-unified-copy-v2.'+base
+ data.position={region:'windstars.base.site.silver',layer:'L0',xyz:[49.5,19.589317319238802,-182.057755],yaw:0}
++if(mode==='rider')data.position={region:'windstars.base.network.tide-hall',layer:'L-2',xyz:[15.98,.474,.76],yaw:0}
+ const val=JSON.stringify(data),extra=JSON.stringify(json(seed)),copy=Object.fromEntries([[base,val],['wind-stars-v1','{"open":[0,1],"found":[5,20]}'],
+  ['windstars.backup.pre2','{"open":[0],"found":[5]}'],['windstars.backup.import',val],
+  ['windstars.u01-g-copy-v2.'+base,val],['windstars.u01-g-ridge-link-copy-v2.'+base,val],
+  ['windstars.m02-coach47.windstars.u01-g-m02-unified-copy-v2.'+base,extra],['windstars.u01-g-jade-mirror-copy-v2.'+base,extra]])
+-const tide=['brake','away'].includes(mode)
+-assert.equal(sha(JSON.stringify(Object.entries(copy))),'aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc')
++const tide=['brake','away','rider'].includes(mode)
++if(mode!=='rider')assert.equal(sha(JSON.stringify(Object.entries(copy))),'aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc')
+ const rec={mode,boot:sha(read(boot)),command:'node play.mjs --high',audit:sha(read(__filename)),errors:[],states:[],start:new Date().toISOString()}
+ const save=()=>write(join(out,mode+'.json'),JSON.stringify(rec,null,2)+'\n')
+ const assets=new Set()
++// Keep the production origin and its verified file handler. Chromium can
++// report a connected network adapter even during local-only interception.
++async function restrictBrowser(ctx,settings,origin,report){
++ assert(settings.offline&&settings.serviceWorkers==='block')
++ const audit=report.network={requestedOffline:true,serviceWorkersBlocked:true,checked:0,foreign:0,failures:0,sockets:0}
++ const check=req=>{
++   if(!/^https?:/i.test(req.url()))return
++   audit.checked++
++   const u=new URL(req.url())
++   if(u.origin!==new URL(origin).origin||req.method()!=='GET'||u.username||u.password||
++      (req.isNavigationRequest()&&u.href!==origin))audit.foreign++
++ }
++ const page=ctx.pages()[0]
++ ctx.on('request',check)
++ ctx.on('requestfailed',r=>{if(/^https?:/i.test(r.url()))audit.failures++})
++ page.on('websocket',()=>audit.sockets++)
++ await ctx.setOffline(true)
++ const client=await ctx.newCDPSession(page)
++ await client.send('Network.enable')
++ await client.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
++ audit.enforced=true
++}
++function assertLocal(r){
++ const a=r.network
++ assert(a.enforced&&a.checked>=70&&!a.foreign&&!a.failures&&!a.sockets,JSON.stringify(a))
++}
+ chromium.launchPersistentContext=async function(dir,opts){
+- assert.equal(dir,join(home,'.local/share/WindStars/R8-63-Unified-Rail-Private/Profile'))
++ assert.equal(dir,join(home,'.local/share/WindStars/R8-63-127K-Four-World-Private/Profile'))
+  assert.equal(exists(join(dir,'Default')),!fresh)
+  assert(opts.offline&&opts.serviceWorkers==='block'&&!opts.headless)
+  const ctx=await launch.call(this,dir,{...opts,headless:true,chromiumSandbox:false,executablePath:chrome,
+   isMobile:true,hasTouch:true,locale:'zh-CN',viewport:{width:844,height:390},deviceScaleFactor:1,
+-  args:['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
++  args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
++ await restrictBrowser(ctx,opts,entry,rec)
+  rec.engine=ctx.browser().version()
+  ctx.on('close',()=>{rec.closed=true;save()});ctx.browser().on('disconnected',()=>{rec.disconnected=true;save()})
+@@ -46,4 +74,11 @@
+  },{entry,tide,copy,slot})
+  const page=ctx.pages()[0]
++ const cdp=await ctx.newCDPSession(page),coverage=process.env.WS_COVER==='1'
++ const counters=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.filter(m=>['ThreadTime','ProcessTime','TaskDuration','ScriptDuration','JSHeapUsedSize','Timestamp'].includes(m.name)).map(m=>[m.name,m.value]))
++ if(coverage){
++   await cdp.send('Profiler.enable')
++   await cdp.send('Profiler.startPreciseCoverage',{callCount:true,detailed:true})
++ }
++ await cdp.send('Performance.enable',{timeDomain:'timeTicks'})
+  page.on('pageerror',e=>rec.errors.push(e.message.slice(0,180)))
+  page.on('crash',()=>rec.errors.push('crash'))
+@@ -55,4 +90,19 @@
+   await page.waitForURL(entry,{timeout:360000,waitUntil:'domcontentloaded'})
+   await page.waitForFunction(()=>document.body.dataset.ready==='1'&&!document.querySelector('dialog').open&&document.querySelector('#quality').selectedIndex===2,null,{timeout:600000})
++  if(coverage){
++    const cov=(await cdp.send('Profiler.takePreciseCoverage')).result
++    const target=cov.find(c=>c.url.includes('/assets/m02-return-unified-closed-'))
++    assert(target)
++    const js=read(join(root,'web',new URL(target.url).pathname),'utf8')
++    const countAt=token=>{
++      const at=js.indexOf(token)
++      if(at<0)return null
++      const ranges=target.functions.flatMap(q=>q.ranges).filter(r=>r.startOffset<=at&&r.endOffset>at).sort((a,b)=>a.endOffset-a.startOffset-b.endOffset+b.startOffset)
++      return ranges[0]?.count??null
++    }
++    rec.coverage={body:sha(js),batched:countAt('"closed-installation"'),standard:countAt(':"group");')===null?null:countAt('"group");'),flush:countAt('updateSceneQueries()')}
++    await cdp.send('Profiler.stopPreciseCoverage');await cdp.send('Profiler.disable')
++    console.log('Startup coverage',rec.coverage);save()
++  }
+   if(await page.locator('#adaptive').isChecked()){
+    await page.locator('#settings').click();await page.locator('#adaptive').uncheck();await page.locator('#close').click()
+@@ -64,5 +114,6 @@
+     const k=window.test127,slotData=JSON.parse(localStorage.getItem(slot)??'null')
+     const ok=id=>{const b=document.querySelector('#m02-rail-controls [data-m02="'+id+'"]');return b&&!b.disabled&&!!b.getClientRects().length}
+-    return {label,n:s.steps,full:s.fullIndexes,queries:s.queries,quality:document.querySelector('#quality').selectedIndex,adaptive:document.querySelector('#adaptive').checked,
++    const r=j('m02ReturnClosed'),f=c.__p0Frames55().at(-1),a=c.__p0SolverRead()
++    return {label,wall:performance.now(),serial:f?.serial,solver:a,local:c.__p0LocalRead(),colliders:f?.colliders,returning:r&&[r.physicalObjects,r.heldFixtures.length,r.seams.length,r.seams.every(v=>v.proved&&v.negativeWhenMissingMate)],n:s.steps,full:s.fullIndexes,queries:s.queries,quality:document.querySelector('#quality').selectedIndex,adaptive:document.querySelector('#adaptive').checked,
+      canvas:[c.width,c.height],graphics:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),lost:gl.isContextLost(),offline:!navigator.onLine,
+      position:h.p,rig:[h.bones,h.clips.length],inventory:[h.colliders,h.bodies],guard:[g.vehicles,g.lifts,g.owned,s.active,...s.buffers],fallback:!!(g.fallbacks||s.fallback),
+@@ -72,6 +123,6 @@
+      save:slotData&&{p:slotData.position.xyz,quality:slotData.prefs.quality,adaptive:slotData.prefs.adaptive,region:slotData.position.region}}
+    },{label,slot})
+-   rec.states.push(z);save();console.log('Observed',label,z.n,z.guard,z.inventory,z.train,z.call?.fault,z.canCall,z.free)
+-   assert.equal(z.quality,2);assert(!z.adaptive&&!z.lost&&z.closed&&z.offline&&!z.fallback)
++   z.cpu=await counters();rec.states.push(z);save();console.log('Observed',label,z.n,z.guard,z.inventory,z.train,z.call?.fault,z.canCall,z.free)
++   assert.equal(z.quality,2);assert(!z.adaptive&&!z.lost&&z.closed&&!z.fallback);assertLocal(rec)
+    assert(z.guard[0]===5&&z.guard[1]===2&&z.guard[4]&&z.guard[5]&&z.preserved===(tide?8:0))
+    return z
+@@ -88,8 +139,23 @@
+    await page.touchscreen.tap(...xy)
+   }
+-  await advance(48)
++  console.log('High preset, fixed quality, local page',rec.network);save()
++  await advance(36)
+   const start=await state('start');assert(start.free&&start.ground)
+   await page.screenshot({path:join(out,mode+'-entry.png'),timeout:90000})
+-  if(tide){
++  if(mode==='rider'){
++   assert(start.canBoard&&start.phase==='walk')
++   await tap('board')
++   await page.waitForFunction(()=>document.querySelector('#world').dataset.m02RidePhase==='ride',null,{timeout:120000})
++   const onboard=await state('seated')
++   assert(!onboard.free&&!onboard.canBoard)
++   await advance(onboard.n+12)
++   await page.screenshot({path:join(out,'onboard.png'),timeout:90000})
++   await tap('exit')
++   await page.waitForFunction(()=>{const c=document.querySelector('#world');return c.dataset.m02RidePhase==='walk'&&c.dataset.m02AvatarCollider==='true'&&c.c03ReadOnly.grounded},null,{timeout:120000})
++   const landed=await state('landed');assert(landed.ground&&landed.free)
++   await advance(landed.n+18)
++   const check=await state('ready-again')
++   assert(check.canBoard&&check.events.some(e=>e[1]==='click'&&e[2]==='board'&&e[3])&&check.events.some(e=>e[1]==='click'&&e[2]==='exit'&&e[3]))
++  }else if(tide){
+    assert(start.canCall&&!start.canBoard)
+    await tap('call')
+@@ -154,5 +220,5 @@
+   }
+   assert(['index.html','liora.glb','scenery.glb'].every(k=>assets.has(k)))
+-  rec.assetCount=assets.size;assert.deepEqual(rec.errors,[]);rec.pass=true;save()
++  rec.frames=await page.evaluate(()=>document.querySelector('#world').__p0Frames55());rec.assetCount=assets.size;assertLocal(rec);assert.deepEqual(rec.errors,[]);rec.pass=true;save()
+   await page.close({runBeforeUnload:true})
+  }
+--- a/web.mjs
++++ b/web.mjs
+@@ -10,10 +10,11 @@
+ const {WS_OUT:out,CHROMIUM_BIN:chrome,WS_INPUT:fixture,WS_SEED:seed,WS_CASE:mode}=process.env
+ const root=process.cwd(),boot=join(root,'play.mjs')
+-assert(['probe','brakeWest','emergency','full','surface'].includes(mode))
++assert(['walk','rider','tide'].includes(mode))
+ assert.equal(sha(read(chrome)),'78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121')
+ assert.equal(sha(read(seed)),'c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0')
+ assert.equal(sha(read(fixture)),'490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6')
+ const data=json(fixture),SLOT='windstars.save.2'
+-data.position={region:'windstars.base.site.silver',layer:'L0',xyz:[49.5,19.589317319238802,-182.057755],yaw:0}
++if(mode==='rider')data.position={region:'windstars.base.network.tide-hall',layer:'L-2',xyz:[15.98,.474,.76],yaw:0}
++if(mode==='tide')data.position={region:'windstars.base.site.silver',layer:'L0',xyz:[49.5,19.589317319238802,-182.057755],yaw:0}
+ const val=JSON.stringify(data),extra=JSON.stringify(json(seed)),copy=Object.fromEntries([[SLOT,val],['wind-stars-v1','{"open":[0,1],"found":[5,20]}'],
+  ['windstars.backup.pre2','{"open":[0],"found":[5]}'],['windstars.backup.import',val],
+@@ -23,5 +24,5 @@
+ const stock=game.validate()
+ assert.equal(stock.length,101)
+-assert.equal(sha(JSON.stringify(Object.entries(copy))),'aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc')
++if(mode==='tide')assert.equal(sha(JSON.stringify(Object.entries(copy))),'aefb32a4f6eceb5d4a1c2602a654a16ec7e77aed68d774a9258c15e665ae70dc')
+ process.umask(0o077)
+ const report={mode,web:game.expected,boot:sha(read(boot)),observer:sha(read(new URL(import.meta.url))),start:new Date().toISOString(),load:[loadavg()],checkpoint:sha(JSON.stringify(Object.entries(copy))),shots:{},touches:[],status:'HOLD'}
+@@ -36,5 +37,5 @@
+  window.requestAnimationFrame=fn=>{
+   if(a.loop===fn){a.pending=fn;return 2147483646}
+-  return raw(t=>{a.current=fn;a.now=t+100000;try{fn(a.now)}finally{a.current=null}})
++  return raw(t=>{a.current=fn;a.now=Math.round(t)+100000;try{fn(a.now)}finally{a.current=null}})
+  }
+  ui.addEventListener('observe',e=>{
+@@ -67,5 +68,5 @@
+     const camera=a.camera,ctrl=k=>document.querySelector('#m02-rail-controls [data-m02="'+k+'"]')
+     const active=k=>{const b=ctrl(k);return !!b&&!b.disabled&&!!b.getClientRects().length}
+-    const q={wall,reads:f.reads,readMs:f.readMs,rapier:f.rapier,masked:canvas.__p0SolverRead().masked,
++    const q={wall,absolute:performance.now(),solver:f.solver,queryStep:f.queryStep,queryOther:f.queryOther,reads:f.reads,readMs:f.readMs,rapier:f.rapier,masked:canvas.__p0SolverRead().masked,
+      lift:j('m02LiftRide'),canBoard:d.m02CanBoard==='true',dismount:j('m02ShaftDismount'),n:p.steps,frame:f.serial,fixed:f.fixed,solves:f.solverCalls,full:p.fullIndexes,queries:p.queries,local:[l.stepBuilds,l.explicit,l.demand,l.deferred],draw:f.draw,tri:f.tri,ms:[f.frame,f.sim,f.solver,f.render],
+      buffers:p.buffers,total:g.owned,active:p.active,fleet:[g.vehicles,g.lifts],fallback:p.fallback||g.fallbacks||m.revokes||m.refused||m.reason||m.revoked||c.failure||null,
+@@ -87,10 +88,37 @@
+  }))
+ }
++// Keep the production origin and its verified file handler. Chromium can
++// report a connected network adapter even during local-only interception.
++async function restrictBrowser(ctx,settings,origin,report){
++ assert(settings.offline&&settings.serviceWorkers==='block')
++ const audit=report.network={requestedOffline:true,serviceWorkersBlocked:true,checked:0,foreign:0,failures:0,sockets:0}
++ const check=req=>{
++   if(!/^https?:/i.test(req.url()))return
++   audit.checked++
++   const u=new URL(req.url())
++   if(u.origin!==new URL(origin).origin||req.method()!=='GET'||u.username||u.password||
++      (req.isNavigationRequest()&&u.href!==origin))audit.foreign++
++ }
++ const page=ctx.pages()[0]
++ ctx.on('request',check)
++ ctx.on('requestfailed',r=>{if(/^https?:/i.test(r.url()))audit.failures++})
++ page.on('websocket',()=>audit.sockets++)
++ await ctx.setOffline(true)
++ const client=await ctx.newCDPSession(page)
++ await client.send('Network.enable')
++ await client.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
++ audit.enforced=true
++}
++function assertLocal(r){
++ const a=r.network
++ assert(a.enforced&&a.checked>=70&&!a.foreign&&!a.failures&&!a.sockets,JSON.stringify(a))
++}
+ chromium.launchPersistentContext=async function(dir,options){
+  const ctx=await launch.call(this,dir,{...options,isMobile:true,hasTouch:true,locale:'zh-CN'})
++ await restrictBrowser(ctx,options,game.entry,report)
+  await ctx.addInitScript(setup,{entry:game.entry,copy})
+  return ctx
+ }
+-const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
++const args=['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ const viewport={width:844,height:390}
+ const {page,ctx,errors,seen,fresh}=await game.openWorld({high:true,test:{directory:process.env.HOME,browser:chrome,viewport,args}})
+@@ -116,5 +144,6 @@
+  })
+  console.log('READY',report.env);save()
+- assert(report.env.loop&&report.env.offline&&report.env.quality==='高')
++ assert(report.env.loop&&report.env.quality==='高')
++ assertLocal(report)
+  async function step(tag=''){
+   const before=await metric()
+@@ -141,6 +170,6 @@
+   assert.equal(q.fixed,6);assert.equal(q.solves,6)
+   assert(q.quality===2&&!q.auto&&q.shadow&&q.width===844&&q.height===390)
+-  assert.deepEqual(q.fleet,[5,2]);assert.equal(q.active,106);assert(q.total===7784||q.total===5069)
+-  if(mode==='full'&&q.tide?.fault)throw Error('unexpected recall fault '+q.tide.fault)
++  assert.deepEqual(q.fleet,[5,2]);assert.equal(q.active,106);assert(q.total===7784)
++  if(q.tide?.fault&&q.tide?.fault!=='user-stop')throw Error('unexpected recall fault '+q.tide.fault)
+   row=q;return q
+  }
+@@ -157,36 +186,50 @@
+   else await page.touchscreen.tap(xy.x,xy.y)
+  }
+- // The 63 positive reference sampled steps 48..10884 inclusive, 1807
+- // frames. Deliver genuine touchscreen events on the same gameplay clicks.
+- const full=mode==='full',emergency=mode==='emergency'
+- const first=emergency?108:150
+- const end=full?10884:emergency?2616:mode==='probe'?90:mode==='surface'?516:570
+- const photos=new Map([[48,'platform'],[first,'call'],[first+60,'departure'],[first+180,'switch'],[first+240,'west'],
+-  [2292,'deck'],[3600,'rising'],[5436,'upper'],[10020,'approach'],[10476,'high'],[10548,'boarding'],[10596,'seated'],
+-  [10722,'exiting'],[10770,'walk'],[end,'hold']])
+- if(emergency){photos.set(2400,'estop');photos.set(2454,'decel')}
+- if(mode==='brakeWest'){photos.set(420,'stop');photos.set(468,'braked')}
++ // The supplied browser harness controls presentation timestamps only.
++ // All production input, interlocks, fixed steps and rendering remain live.
++ const photos={rider:[[48,'platform'],[66,'boarding'],[102,'seat'],[144,'exit'],[180,'landed'],[204,'walk'],[228,'back']],
++   walk:[[48,'origin'],[84,'walking'],[120,'release'],[144,'rest']],
++   tide:[[48,'platform'],[72,'called'],[312,'approach'],[408,'switch'],[492,'stopped'],[576,'hold']]}
++ const frames=new Map(photos[mode])
++ const go=async n=>{
++   assert(row.n<=n)
++   while(row.n<n)await step(frames.get(row.n+6))
++   assert.equal(row.n,n)
++ }
+  await step()
+- assert(row.n<=48&&row.n%6===0,'first controlled frame '+row.n)
+- while(row.n<end){
+-  const at=row.n
+-  if(at===first&&mode!=='surface'){
+-   assert(row.controls.call&&row.ground&&row.capsule&&!row.busy&&!row.controls.board)
+-   await touch('call')
+-  }
+-  if((at===420&&mode==='brakeWest')||(at===2400&&emergency)){
+-   assert(row.controls['stop-tide']&&row.tide.calling&&!row.controls.board)
+-   if(emergency)assert(row.lift.phase==='transfer'&&row.lift.v>0)
+-   else assert(row.points.real.locked==='west'&&row.stock[2][2]>.5)
+-   await touch('stop-tide')
+-  }
+-  if(full&&at===10530){assert(row.canBoard&&row.controls.board&&row.capsule&&!row.busy);await touch('board')}
+-  if(full&&at===10704){assert(row.phase==='ride'&&row.controls.exit&&!row.capsule&&row.busy);await touch('exit')}
+-  await step(photos.get(at+6))
+- }
+- assert.equal(row.n,end)
+- if(full)assert(row.phase==='walk'&&row.capsule&&!row.busy&&row.ground&&row.canBoard&&row.dismount)
+- if(emergency||mode==='brakeWest')assert(row.tide?.fault==='user-stop'&&!row.tide.calling&&row.stock[2][2]===0)
++ assert(row.n<=42&&row.n%6===0,'first controlled frame '+row.n)
++ await go(48)
++ assert(row.ground&&row.capsule&&!row.busy)
++ const original=[...row.xyz]
++ const began=performance.now()
++ if(mode==='rider'){
++   assert(row.controls.board&&row.canBoard)
++   await touch('board');await go(102)
++   assert(row.phase==='ride'&&row.controls.exit&&!row.capsule&&row.busy)
++   await go(126);await touch('exit');await go(180)
++   assert(row.phase==='walk'&&row.capsule&&!row.busy&&row.ground&&row.dismount?.capsuleEnabled)
++   await page.keyboard.down('KeyD');await go(192);await page.keyboard.up('KeyD');await go(204)
++   const dist=()=>Math.hypot(row.xyz[0]-original[0],row.xyz[2]-original[2])
++   report.outward=dist();assert(report.outward>.06&&row.ground&&row.capsule)
++   await page.keyboard.down('KeyA');await go(216);await page.keyboard.up('KeyA');await go(228)
++   report.back=dist();assert(report.back<report.outward&&row.ground&&row.capsule&&row.canBoard)
++ }else if(mode==='tide'){
++   assert(row.controls.call&&!row.controls.board);await touch('call');await go(72)
++   assert(row.tide.calling&&!row.canBoard&&row.stock[2][2]>0)
++   await go(408);assert(row.controls['stop-tide']&&row.points.real.locked==='west'&&row.stock[2][2]>.5)
++   await touch('stop-tide');await go(492);assert(row.tide?.fault==='user-stop'&&!row.tide.calling&&row.stock[2][2]===0)
++   const halted=row.stock[2];await go(576);assert.deepEqual(row.stock[2],halted)
++ }else{
++   await page.keyboard.down('KeyS');await go(120);await page.keyboard.up('KeyS');await go(144)
++   report.walkM=Math.hypot(row.xyz[0]-original[0],row.xyz[2]-original[2])
++   assert(report.walkM>.5&&row.ground&&row.capsule&&!row.busy)
++ }
++ const duration=performance.now()-began
++ report.measure={from:48,to:row.n,simulatedSeconds:(row.n-48)/60,wallSeconds:duration/1000,
++   controlled:true,frames:(row.n-48)/6,includesScreenshots:true}
++ const taps=await page.evaluate(()=>window.audit127.input.filter(x=>x[1]==='click').map(x=>[x[2],x[3]]))
++ assert.deepEqual(taps,mode==='rider'?[['board',true],['exit',true]]:mode==='tide'?[['call',true],['stop-tide',true]]:[])
+  assert.equal(errors.length,0)
++ assertLocal(report)
+  report.status='CAPTURED'
+ }finally{

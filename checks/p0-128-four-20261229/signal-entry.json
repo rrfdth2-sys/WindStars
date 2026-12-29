@@ -1,0 +1,398 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "scope": "E only. Fresh real time contains screenshots and UI, frame meter over elapsed seconds. Rider callbacks are controlled, 6 solves each. No FPS from controlled input.",
+  "fresh": {
+    "version": "158.0.8127.0",
+    "opaqueTraceHash": "d8a725de9ef02fbec2a71870b5dfc4089438f99cb7c9320ff5596cba106da756",
+    "observer": "06d3b6436fda462e5407e4dd7f455dd5a5a5fc191333f50bd04edc74a3315938",
+    "web": "10ce27f96173b5c43021f8ad997b45dd500b57587745a45a922af16f93da3f87",
+    "launcher": "620e9287822eea4104d1ed7e611bdf6fc562f8206e3abc86a0f5010d202ab5ae",
+    "visual": {
+      "viewport": [
+        844,
+        390
+      ],
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": 2,
+      "adaptive": false,
+      "assets": 90,
+      "navigatorOffline": [
+        false,
+        false
+      ],
+      "requests": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 94,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      }
+    },
+    "durationWithLaunch": 340.702,
+    "range": [
+      "start",
+      "saved"
+    ],
+    "seconds": 149.5132,
+    "solvesByCounter": 138,
+    "simSeconds": 2.3,
+    "simPerWall": 0.015383,
+    "measuredFrames": 26,
+    "measuredFps": 0.173898,
+    "sumOfRecordedSolves": 138,
+    "ms": {
+      "raf": [
+        2274.95,
+        15166
+      ],
+      "frame": [
+        2265.35,
+        15171.3
+      ],
+      "sim": [
+        132.25,
+        178.3
+      ],
+      "solver": [
+        52.9,
+        70.2
+      ],
+      "render": [
+        2094.45,
+        15054.6
+      ],
+      "readMs": [
+        15.2,
+        27.6
+      ]
+    },
+    "cpuMeanMsPerRecordedFrame": {
+      "ThreadTime": 212.57935,
+      "ProcessTime": 468.46154,
+      "TaskDuration": 5160.86308,
+      "ScriptDuration": 5151.15085
+    },
+    "sampledHeapMiB": [
+      88.234,
+      83.7
+    ],
+    "totalColliders": [
+      19636,
+      19636
+    ],
+    "guardAtEnd": [
+      5,
+      2,
+      7784,
+      106,
+      true,
+      true
+    ],
+    "queries": 16075,
+    "fullIndexes": 4,
+    "eventTicks": [
+      [
+        180,
+        "keydown",
+        "KeyS",
+        true
+      ],
+      [
+        198,
+        "keyup",
+        "KeyS",
+        true
+      ],
+      [
+        234,
+        "keydown",
+        "Escape",
+        true
+      ],
+      [
+        234,
+        "keyup",
+        "Escape",
+        true
+      ]
+    ],
+    "events": [
+      [
+        "keydown",
+        "KeyS",
+        true
+      ],
+      [
+        "keyup",
+        "KeyS",
+        true
+      ],
+      [
+        "keydown",
+        "Escape",
+        true
+      ],
+      [
+        "keyup",
+        "Escape",
+        true
+      ]
+    ],
+    "walkM": 1.1338,
+    "stored": true,
+    "errors": 0
+  },
+  "rider": {
+    "web": "10ce27f96173b5c43021f8ad997b45dd500b57587745a45a922af16f93da3f87",
+    "launcher": "620e9287822eea4104d1ed7e611bdf6fc562f8206e3abc86a0f5010d202ab5ae",
+    "observer": "25cb2413643c8270e521d0d42000eb1b91a3af7243502f0248554a65a00c33dd",
+    "engine": "158.0.8127.0",
+    "files": 89,
+    "errors": 0,
+    "frameHash": "b84a5ab8592a6ac2da61df9cf812ee218d4456a3f7aacab95bd9fa6430076836",
+    "touches": [
+      [
+        48,
+        "click",
+        "board",
+        true
+      ],
+      [
+        126,
+        "click",
+        "exit",
+        true
+      ]
+    ],
+    "visualSnapshots": {
+      "platform": {
+        "n": 48,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6143,
+        "draw": 174,
+        "tri": 870545,
+        "full": 4,
+        "queries": 6464,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "boarding": {
+        "n": 66,
+        "ground": true,
+        "capsule": false,
+        "phase": "board",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6020,
+        "draw": 186,
+        "tri": 877151,
+        "full": 6,
+        "queries": 8779,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "seat": {
+        "n": 102,
+        "ground": true,
+        "capsule": false,
+        "phase": "ride",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 195,
+        "tri": 876746,
+        "full": 28,
+        "queries": 14770,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "exit": {
+        "n": 144,
+        "ground": true,
+        "capsule": false,
+        "phase": "exit",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 180,
+        "tri": 872731,
+        "full": 52,
+        "queries": 21637,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "landed": {
+        "n": 180,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 54,
+        "queries": 26417,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "walk": {
+        "n": 204,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 56,
+        "queries": 29682,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "back": {
+        "n": 228,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 175,
+        "tri": 870547,
+        "full": 58,
+        "queries": 32947,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      }
+    },
+    "travel": {
+      "outward": 0.7425308227539062,
+      "back": 6.866455078125e-05
+    },
+    "legacyKeys": 8,
+    "quality": 2,
+    "adaptive": false,
+    "shadows": true,
+    "screen": [
+      844,
+      390
+    ],
+    "mode": "rider",
+    "navigatorOffline": true,
+    "requests": {
+      "requestedOffline": true,
+      "serviceWorkersBlocked": true,
+      "checked": 92,
+      "foreign": 0,
+      "failures": 0,
+      "sockets": 0,
+      "enforced": true
+    },
+    "secondsWithLaunch": 60.587,
+    "secondsWithCaptures": 13.17297,
+    "simSteps": 180,
+    "simSeconds": 3.0,
+    "simPerWall": 0.227739,
+    "scheduledCallbacks": 30,
+    "fullIndexes": 54,
+    "queries": 26483,
+    "colliders": 19640,
+    "rigidBodies": 627,
+    "guard": [
+      106,
+      7784
+    ],
+    "ms": {
+      "solver": [
+        34.05,
+        46.3
+      ],
+      "queryStep": [
+        0.0,
+        0
+      ],
+      "queryOther": [
+        0.0,
+        59.7
+      ],
+      "readMs": [
+        14.35,
+        20.7
+      ],
+      "wall": [
+        143.7,
+        253.8
+      ]
+    },
+    "callbackCpuMs": {
+      "ThreadTime": [
+        169.0605,
+        262.609
+      ],
+      "ProcessTime": [
+        200.0,
+        320.0
+      ],
+      "TaskDuration": [
+        186.7585,
+        1558.74
+      ],
+      "ScriptDuration": [
+        183.807,
+        1513.692
+      ]
+    },
+    "screenshotSteps": {
+      "platform": 48,
+      "boarding": 66,
+      "seat": 102,
+      "exit": 144,
+      "landed": 180,
+      "walk": 204,
+      "back": 228
+    }
+  }
+}
