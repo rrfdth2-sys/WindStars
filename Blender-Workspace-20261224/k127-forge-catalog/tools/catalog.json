@@ -1,0 +1,313 @@
+{
+  "schema": "windstars.forge.review-catalog.1",
+  "scope": "review-only",
+  "approved": false,
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "blender": "4.3.2",
+  "nodeMajor": 24,
+  "studioG04": "7af70d50a5335db3a90c691e0fb26a9b685c16b4",
+  "e10b": "27233de691835c4131bd32ef6d3c21218dd9d98c",
+  "r4": "4cfd6b508d817cddd16d029c3b2b446082b1d26c",
+  "m03": "4330c3a6ac1646fe341ada4199673c4a4ce66bae",
+  "m03Walk": "048d112db56ea74cab9ba11acc849b240f8c7c91",
+  "transfer": "1f0e4b26ac9eb169e963983715fb946db441327c",
+  "hostFiles": {
+    "package.json": [
+      "0.4.0",
+      "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d"
+    ],
+    "package-lock.json": [
+      "0.4.0",
+      "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+    ],
+    "node_modules/three/package.json": [
+      "0.180.0",
+      "aa42494664dba4cf76d89c6975ee38321a402f09a048672e190bad6f13beec93"
+    ],
+    "node_modules/typescript/package.json": [
+      "5.9.3",
+      "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    ],
+    "node_modules/vite/package.json": [
+      "6.4.6",
+      "23a60ad52695386a9c9a32aac48c6ac5d73fd8c71bb74929619bbc454749ace0"
+    ],
+    "node_modules/@napi-rs/canvas/package.json": [
+      "0.1.100",
+      "8379e15beeaecdedc863f8ff0e2548935eed4fb7505b93a207600a212d7bc2c5"
+    ],
+    "node_modules/@dimforge/rapier3d-compat/package.json": [
+      "0.17.3",
+      "faf50a7ae7e48b44c66b21fde582891e3a3fc58104f089fbb20649af37bfa9bb"
+    ]
+  },
+  "grassBinding": {
+    "id": "ws-review:wind-grass:Grass_Windswept_01",
+    "fingerprint": "5f580405207d26ac1eb83ce5784c721f59d4f9f628d298a20f32f473615f56d5",
+    "geometrySHA256": "41f6eed0526ae2c84a6e35e2f65f3a19c468ded91462cb418cc96cf0723d7634",
+    "normalizedSHA256": "a0db025bc3aa265c852896d9becc81d99977d1322e848c18f1701765ef08046c",
+    "glbSHA256": "a14dfcfd1793ee3d2571b6e439898254e930d0b09b245e50d0fabc3967189a3a",
+    "textureSHA256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+    "triangles": 155
+  },
+  "packages": [
+    {
+      "id": "court",
+      "title": "双庭院",
+      "archive": "WindStars-127K-Four-Courtyards-Editable.zip",
+      "bytes": 8181534,
+      "sha256": "e6e0389c2819cf751809bfc531f1b9e429e9bcb01776202ae507d8c8f607ccf9",
+      "revision": "152ebe9ac41155535a87afd4f4ca31b68664ecb2",
+      "receipt": "Blender-Workspace-20261224/k127-courtyard/checks/delivery.json",
+      "receiptBlob": "592f988e54dc92623cd7507070a71bec468da543",
+      "count": 16,
+      "driver": "index",
+      "family": "G04 village_courtyard",
+      "license": "私有亭阁、局部地表。六个已登记道具或植物来自 Quaternius，CC0-1.0。",
+      "notices": [
+        "Licenses/Quaternius-Medieval_Village.txt",
+        "Licenses/Quaternius-Nature.txt"
+      ],
+      "depends": [
+        "studioG04",
+        "Four Web",
+        "G04 batch.py"
+      ],
+      "blend": [
+        "WindStars-127K-Four-Courtyards.blend"
+      ],
+      "recipe": "Forge/batch.json",
+      "native": [
+        "Forge/flower-court.recipe.json",
+        "Forge/flower-court.project.json",
+        "Forge/wagon-court.recipe.json",
+        "Forge/wagon-court.project.json"
+      ],
+      "variants": [
+        [
+          "flower-court",
+          4713
+        ],
+        [
+          "wagon-court",
+          4707
+        ]
+      ],
+      "lod": "每个场景有近、远两个视图层，未分档物件共用。"
+    },
+    {
+      "id": "copper",
+      "title": "铜矿壁",
+      "archive": "WindStars-M04B-Copper-Wall-Editable.zip",
+      "bytes": 1758386,
+      "sha256": "139fe6c2bd623793006f45902b1b8ec74507a46ed77834ca39729aeab0b0f9cd",
+      "revision": "085bc6cb4c8a71526371f3129c0fbcb1f5ad9a47",
+      "receipt": "Blender-Workspace-20261224/k127-copper-wall/checks/delivery.json",
+      "receiptBlob": "f1231cb98010b372784aa713014fea7d7e38dc1e",
+      "count": 15,
+      "driver": "index",
+      "family": "M04-B + G04 mine_corridor",
+      "license": "项目内部 Lamina、V2 矿灯及 M04-B 装配。两项待审外部素材未使用。",
+      "notices": [],
+      "depends": [
+        "Four",
+        "studioG04",
+        "field",
+        "M04-B template",
+        "Copper batch.py"
+      ],
+      "style": "95a46cc371b6d382a8535df8b5624e55a4a09f06",
+      "wall": "c4469dc6124b38c9b4e56e85e301decc37293fa9",
+      "blend": [
+        "WindStars-Copper-Wall.blend"
+      ],
+      "recipe": "Forge/seeds.json",
+      "native": [
+        "Forge/copper-amber.recipe.json",
+        "Forge/copper-amber.project.json",
+        "Forge/copper-amber.g04.json",
+        "Forge/copper-jade.recipe.json",
+        "Forge/copper-jade.project.json",
+        "Forge/copper-jade.g04.json"
+      ],
+      "variants": [
+        [
+          "copper-amber",
+          20693
+        ],
+        [
+          "copper-jade",
+          20717
+        ]
+      ],
+      "lod": "两个场景分别有近、远视图层，岩面只作参照。"
+    },
+    {
+      "id": "grass",
+      "title": "风梢草",
+      "archive": "WindStars-Forge-Grass-Editable.zip",
+      "bytes": 1381321,
+      "sha256": "cc5867728a9c6e69a396021acf87a3455d9cad6348317283db93293984280f89",
+      "revision": "085bc6cb4c8a71526371f3129c0fbcb1f5ad9a47",
+      "receipt": "Blender-Workspace-20261224/k127-copper-wall/checks/grass.json",
+      "receiptBlob": "318a389c394df651a063360390260d09944fd0c4",
+      "count": 39,
+      "driver": "index",
+      "family": "E10-B + G04 forest_trail",
+      "license": "Quaternius 短草 CC0-1.0。风梢草衍生网格只通过技术登记，未批准。",
+      "notices": [
+        "Source-CC0/License_Standard.txt"
+      ],
+      "depends": [
+        "Four",
+        "e10b",
+        "Tools/tools/grass.py"
+      ],
+      "blend": [
+        "Edit/WindStars-Grass-Edit.blend",
+        "Review/4101/WindStars-Grass-4101.blend",
+        "Review/4307/WindStars-Grass-4307.blend"
+      ],
+      "recipe": "Forge/variants.json",
+      "native": [
+        "Forge/Grass-Windswept-E10B.zip",
+        "Review/4101/native-export.json",
+        "Review/4307/native-export.json"
+      ],
+      "variants": [
+        [
+          "brook",
+          4101
+        ],
+        [
+          "glade",
+          4307
+        ]
+      ],
+      "lod": "单档 155 三角面。两个种子为 4 株和 6 株，均无独立远模。"
+    },
+    {
+      "id": "pine",
+      "title": "松岭南站",
+      "archive": "WindStars-Pine-South-Editable.zip",
+      "bytes": 1106183,
+      "sha256": "a323886b07430527ede2fdeca5ff6b467c9a55b91806c2cc7eb17fba2821c060",
+      "revision": "f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda",
+      "receipt": "Blender-Workspace-20261224/k127-pine-sign/checks/pine-delivery.json",
+      "receiptBlob": "3f1a995eb6d370f8072ba82e8abe74b9c442a1f0",
+      "count": 32,
+      "driver": "pine",
+      "family": "M02 pine.sign.overlay",
+      "license": "项目内部原站牌、R4 及 V2 构件。Noto CJK 仅用于已有字图，不分发字体。",
+      "notices": [],
+      "depends": [
+        "Four",
+        "field",
+        "r4",
+        "CJK"
+      ],
+      "blend": [
+        "WindStars-Pine-South.blend"
+      ],
+      "recipe": "Forge/pine-parameters.json",
+      "native": [
+        "Forge/ridge-tide-link.recipe.json",
+        "Forge/ridge-transfer.candidate.json"
+      ],
+      "variants": [
+        [
+          "twin",
+          2
+        ],
+        [
+          "single",
+          1
+        ]
+      ],
+      "lod": "双灯、单灯各近远两档，共四份 GLB，原站牌局部坐标。"
+    },
+    {
+      "id": "east",
+      "title": "银岭至东坡",
+      "archive": "WindStars-East-Walk-Editable.zip",
+      "bytes": 1869219,
+      "sha256": "5092d781d7bb99175fd1f037475788f9e3eb6389e3e23f5981042407d3befb59",
+      "revision": "a60aa850b9a6180521b3ebcf6d6a93550a35275a",
+      "receipt": "Blender-Workspace-20261224/k127-east-waymarks/checks/east-delivery.json",
+      "receiptBlob": "f836826a36e718b6690d89a9e5157c67d90de12d",
+      "count": 31,
+      "driver": "east",
+      "family": "M02 east-walk",
+      "license": "项目内部原路线、局部地表、M03 木构及 R4。Noto CJK 仅用于已有字图，不分发字体。",
+      "notices": [],
+      "depends": [
+        "Four",
+        "field",
+        "r4",
+        "m03",
+        "m03Walk",
+        "transfer",
+        "Four Web",
+        "CJK"
+      ],
+      "blend": [
+        "WindStars-East-Walk.blend"
+      ],
+      "recipe": "Forge/east-parameters.json",
+      "native": [
+        "Forge/ridge-tide-link.recipe.json",
+        "Forge/ridge-transfer.candidate.json"
+      ],
+      "variants": [
+        [
+          "join",
+          1.72
+        ],
+        [
+          "bend",
+          1.48
+        ]
+      ],
+      "lod": "两处共用近远两档，两份 GLB 均含双点，游戏世界坐标。"
+    },
+    {
+      "id": "preflight",
+      "title": "风梢草 Studio 预检",
+      "archive": "WindStars-Studio-Review-Preflight.zip",
+      "bytes": 71264,
+      "sha256": "d944d92cdb0a1282a2590272a753cc8a588330188daf72a8fbea676c5129cbe2",
+      "revision": "daf00b8a240e33162f7a1328d13205d8a9cc2537",
+      "receipt": "Blender-Workspace-20261224/k127-copper-wall/checks/candidate-preflight.json",
+      "receiptBlob": "cd717c0fe9aa301413f6e34ed2a3a76a35669b9a",
+      "count": 20,
+      "driver": "aux",
+      "family": "Studio grass preflight",
+      "license": "复用风梢草 CC0 来源和同一候选指纹。只作预检，图形入库仍为 HOLD。",
+      "notices": [
+        "Candidate/License_Standard.txt"
+      ],
+      "depends": [
+        "grass",
+        "studioG04",
+        "Four Web"
+      ],
+      "blend": [],
+      "recipe": null,
+      "native": [
+        "Projects/4101.start.review.json",
+        "Projects/4307.start.review.json"
+      ],
+      "variants": [
+        [
+          "brook",
+          4101
+        ],
+        [
+          "glade",
+          4307
+        ]
+      ],
+      "lod": "与草包共用单档模型。预检包无 Blender 工程。"
+    }
+  ]
+}
