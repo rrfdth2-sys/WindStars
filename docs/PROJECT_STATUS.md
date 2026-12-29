@@ -1,5 +1,15 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 21:14 Mirror K 完整大世界存档版私人交付
+
+- [组包33bedf2](https://github.com/rrfdth2-sys/WindStars/commit/33bedf29d8cfa573cf6913bc1a2f454f3f504dff) / [验收bcba724](https://github.com/rrfdth2-sys/WindStars/commit/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98/checks/k-mirror-save-preview-20261229/README.zh-CN.md) blob 0c823c4016c47979a865f6a610a12e8546d1fc1e。新包 17,961,856B，SHA256 ed2b86095ea021384b1e75c39026a236bfa10046b04ba3f6b9865bde0ef1455b；私有文件已交付，不上传完整源码/程序包/用户档。原发布入口与独立Profile、128文件、101 Web、70原资源、87源码约束、17依赖完整性验证。
+- 云端Linux Chromium158软件渲染872×520高画质，生产Play-High Node入口，草原自然出生真实键鼠W步行10.891m/186步，真实菜单导入隔离站台档恢复3星光/2观景点/1任务/设置，退出后2份不同文件名备份均664B且字节相同，九空旧键未写；召车空行3.006m、第234步急停、第240步归零并至264步保持，车门关闭/联锁无冲突。两段有菜单导入，不是同场连续联程。Windows可用RAM5.193GiB低于门槛，未启动硬件测试；完整同局联程、动态净空、Windows硬件FPS、实际旧档原地迁移、Android NOT RUN。
+- 保留完整地图、画质、角色D、旧包、双挡架、0–5.8m NO-GO、新轨0m；未改冻结、PR、主线，未发APK，性能HOLD实验均OFF。
+
+## 2026-12-29 · 22:14 持续重点开发重启
+
+- 用户指令工程不停，实查共享Work/Codex 30%（22:19 为29%）；周窗口重置时间与用户活动预期不一致，按实际余额控制。继续P0真实物理分区的逻辑ID/代次与稳定同距支撑判定，上一轮17/64反例未通过，不提前称修复。只续现有重点线，遵守≤15%冻结新增、≤8%验收打包、≤5%停止开发。
+
 ## 2026-12-29 · 20:12 Mirror K 桌面网页真实存档往返 PASS
 
 - [e6d14ae](https://github.com/rrfdth2-sys/WindStars/commit/e6d14ae996077e52f823250ecfaa22d924ce08e5) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e6d14ae996077e52f823250ecfaa22d924ce08e5/checks/k-mirror-desktop-20261229/README.zh-CN.md) blob0e124e7e1e498f453a42a04bf95df8da963d2351；[summary](https://github.com/rrfdth2-sys/WindStars/blob/e6d14ae996077e52f823250ecfaa22d924ce08e5/checks/k-mirror-desktop-20261229/summary.json) blob85c0f5597d65fb2927aa5912da8b31cdc47dc0ab。精确Mirror K底稿、桌面启动器与备份按钮二文件源码差分，首轮真实备份按钮不可见FAIL保留，经5842151重新测试。修后Linux Chromium158软件高画质872×520原CMD Node入口、两个隔离合成档、3进程、7页面、34真实鼠标点击、10份输出退出后完整读取、独占文件名/无关兄弟文件不变。A原导出807B→B真实文件选取/确认恢复，3星光/2观景点/1任务/时钟/音量0.37/关震动/高画质/位置保持；损坏校验、取消、刷新和再启动通过，当前位置差≤0.000203m，B原749B备份字节一致，A重复导出与B重启当前文件同SHA。9浏览器空旧键不写、8Node独立预置键不写。网页清单41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16，87/57/101/70/17资源验证和31程序检查，正确配对通过、交叉拒绝。2源码文件+独立启动器，原主线/地图/角色D/画质/任务/车辆/双挡架不改，新轨0m、无APK。当前为独立补丁，已交Mirror K包原样，Windows CMD/Edge、真实用户档原地迁移、Android、断电持久、长程联运/动态净空/HW FPS NOT RUN；原K坡沿接地FAIL保留。
