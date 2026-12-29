@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 11:19 P0-132 Four S43 固定盒合批，保持 HOLD
+
+- [1a693923](https://github.com/rrfdth2-sys/WindStars/commit/1a693923c3a9eaf3bf92f9d77fd80b3e23baa952) [报告](https://github.com/rrfdth2-sys/WindStars/blob/1a693923c3a9eaf3bf92f9d77fd80b3e23baa952/checks/p0-132-four-s43-20261229/README.zh-CN.md) blob c7301bb46315ed60e9206a229f850b3c538fe38f。63de75b Four隔离S43 786固定盒预组18批，192活动轨及15支承锁销仍逐件，三道岔机位绘制16377→11850（−27.64%），五组24232→19705；31帧中固定缓冲仅上传50304B一次。道岔6对渲染线程CPU P95 127.662→106.550ms、回调256.736→213.779ms，排序1.217→1.378ms，两对屏外退步。五组玩家主画面、阴影、调色逐像素相同，独立近景每组3像素最大差37/69级；倒影8像素最大2级（含未合批步行5）。中间帧仍命令等待4.142s、未证实稳定提速；默认OFF/HOLD。云端SwiftShader高档478×237计时窗口134.6613s/138求解/2.3s模拟，不是硬件帧率。7个提交、30检查文件回读，原101 Web/70资源/17运行组件关闭及撤回不变；原物理/画质策略/地图/冻结/双挡架/main/develop/PR不动，新轨0m，无APK，Windows/Android/硬件FPS NOT RUN。共享额度80%。
+
 ## 2026-12-29 · 11:06 M04 镜月湖双鲤与 Forge 矿壁/网格回传
 
 - M04 [27f8b16](https://github.com/rrfdth2-sys/WindStars/commit/27f8b162a3f680c775b34cb618b6b55fc5cbbb8a) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/27f8b162a3f680c775b34cb618b6b55fc5cbbb8a/checks/m04-mirror-four-20261229/README.zh-CN.md) blob 808335ecab14d2f3c932b60e605d940cd2155c3b。63de75b Four独立增量 a5bb727，原创「双鲤衔月」纸鲤/浮莲/观景环，992×600高画质生产Web从合成湖畔起点实际键鼠行走、看双鲤、青鲤逐浪选项、回东灯收录，23点采样折线17.14m、首尾0.69m、692步零回退/旁路/页面错误、89本地文件、旧合成键不变。西灯避开风车11m提示圈，实测12.30m。0新碰撞、灯、纹理、存档字段，3706面、原材质，单次同位置绘制+8、Web+9649B。新版朱鲤完整路线、真实用户档、完整世界自然到湖路线、移动端/Windows/Android/硬件FPS NOT RUN；原性能按钮遮挡992×600居中短提示，记录未改性能模块。28个变更回读；不等同整合新版已发布。
