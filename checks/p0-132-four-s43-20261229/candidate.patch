@@ -1,0 +1,299 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -38,6 +38,9 @@
+  }
+  function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool"){
+    const mesh=drawBeam(z,h,w,color,span);
++   if(import.meta.env.VITE_WS_PRIVATE_P0_FOUR_S43==="1" && !body &&
++      o.id==="m02.return.foothill.s43.turnout" && /^(stock|main|west)\.(-1|1)\./.test(label))
++     mesh.userData.p132FourStrip=label;
+    const d=R.ColliderDesc.cuboid(span/2,h/2,w/2);
+    if(!body)d.setTranslation(z.p.x,z.p.y,z.p.z).setRotation(z.q);
+    const c=world.createCollider(d,body);
+--- /dev/null
++++ b/src/world/p0-four-s43.ts
+@@ -0,0 +1,221 @@
++// Private Four-only visual trial. Build immutable strips in the direction
++// of the switch. Never take ownership of a collider or an animated mesh.
++import * as T from "three";
++
++type Box = T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
++type Profile = { material:T.MeshLambertMaterial; peers:Box[]; lo:number; hi:number; valid:()=>boolean };
++type Source = { object:Box; world:T.Matrix4; mark:string };
++const target = "m02.return.foothill.s43.turnout";
++const tol = 1e-6;
++
++function leaf(x:Box) {
++  const proto=T.Mesh.prototype;
++  return x.constructor===T.Mesh && x.visible && !x.children.length && x.frustumCulled &&
++    x.layers.mask===1 && x.renderOrder===0 && !x.castShadow && !x.receiveShadow &&
++    !x.morphTargetInfluences && !x.customDepthMaterial && !x.customDistanceMaterial &&
++    x.onBeforeRender===proto.onBeforeRender && x.onAfterRender===proto.onAfterRender;
++}
++function plain(m:T.MeshLambertMaterial) {
++  return m.visible && m.side===T.FrontSide && !m.transparent && m.opacity===1 &&
++    m.depthTest && m.depthWrite && m.depthFunc===T.LessEqualDepth && m.colorWrite &&
++    !m.stencilWrite && !m.polygonOffset && !m.alphaHash && !m.alphaTest && !m.vertexColors &&
++    !m.wireframe && !m.clippingPlanes && !m.normalMap && !m.bumpMap && !m.displacementMap &&
++    m.blending===T.NormalBlending && m.onBeforeRender===T.Material.prototype.onBeforeRender;
++}
++function profile(material:T.MeshLambertMaterial):Profile {
++  const compile=material.onBeforeCompile,cache=material.customProgramCacheKey,version=material.version;
++  return {material,peers:[],lo:0,hi:0,valid:()=>material.version===version &&
++    material.onBeforeCompile===compile && material.customProgramCacheKey===cache && plain(material)};
++}
++
++// Three r180 orders opaque peers of the same group, render order and material
++// by clip-space z without perspective division. All these box centres are 0.
++function depth(a:number[],p:number[]) {
++  return a[12]*p[2]+a[13]*p[6]+a[14]*p[10]+p[14];
++}
++function inside(f:T.Frustum,b:T.Box3) {
++  const a=b.min,c=b.max;
++  for(const plane of f.planes) {
++    const n=plane.normal;
++    // All original sphere centres must be strictly in this view. A clipped
++    // cluster stays entirely on Three's original per-object culling path.
++    if(!(plane.constant+Math.min(n.x*a.x,n.x*c.x)+Math.min(n.y*a.y,n.y*c.y)+
++        Math.min(n.z*a.z,n.z*c.z)>tol))return false;
++  }
++  return true;
++}
++function makeStrip(rows:Source[],group:Profile,g:T.BoxGeometry,parent:T.Group) {
++  const batch=new T.InstancedMesh(g,group.material,rows.length);
++  batch.visible=false;
++  batch.matrixAutoUpdate=false;
++  batch.name="p132-four/rail";
++  const attr=batch.instanceMatrix,arr=attr.array,version=attr.version;
++  attr.setUsage(T.StaticDrawUsage);
++  const step=new T.Box3(),v=new T.Vector3(),w=new T.Vector3();
++  for(let i=0;i<rows.length;i++) {
++    const o=rows[i].object;
++    batch.setMatrixAt(i,o.matrix);
++    if(i)step.expandByPoint(v.setFromMatrixPosition(o.matrix)
++      .sub(w.setFromMatrixPosition(rows[i-1].object.matrix)));
++  }
++  // Enclose the whole strip for any prefix length. Anchor sort z to an
++  // actual submitted row. A prefix of length zero never enters the list.
++  batch.computeBoundingSphere();
++  const sphere=batch.boundingSphere!;
++  v.setFromMatrixPosition(rows[0].world);
++  sphere.radius+=sphere.center.distanceTo(v)+1e-4;
++  sphere.center.copy(v);
++  const radius=sphere.radius,anchor=v.clone();
++  const valid=()=>batch.parent===parent && batch.geometry===g && batch.material===group.material &&
++    batch.matrixWorld.equals(parent.matrixWorld) && !batch.visible && batch.layers.mask===1 && !batch.renderOrder &&
++    batch.frustumCulled && !batch.castShadow && !batch.receiveShadow && !batch.instanceColor &&
++    !batch.morphTexture && batch.instanceMatrix===attr && attr.version===version && attr.array===arr &&
++    batch.boundingSphere===sphere && sphere.center.equals(anchor) && sphere.radius===radius;
++  function prefix(p:number[]) {
++    const a=step.min,b=step.max,x=p[2],y=p[6],z=p[10];
++    // Bound every depth increment, including a curved strip, without
++    // sorting. If the sign cannot be proved this entire view falls back.
++    const lo=Math.min(x*a.x,x*b.x)+Math.min(y*a.y,y*b.y)+Math.min(z*a.z,z*b.z);
++    const hi=Math.max(x*a.x,x*b.x)+Math.max(y*a.y,y*b.y)+Math.max(z*a.z,z*b.z);
++    if(!(lo>tol || hi< -tol))return -1;
++    const rising=lo>tol,last=depth(rows[rows.length-1].world.elements,p);
++    if(rising ? last>group.hi : last<group.lo)return -1;
++    let first=0,end=rows.length;
++    while(first<end) {
++      const i=(first+end)>>>1,d=depth(rows[i].world.elements,p);
++      if(rising ? d<group.lo : d>group.hi)first=i+1;
++      else end=i;
++    }
++    return first;
++  }
++  return {rows,group,batch,valid,prefix,n:0};
++}
++
++export function fourS43(renderer:T.WebGLRenderer,scene:T.Scene) {
++  const root=scene.children.find(o=>o.name===target);
++  if(T.REVISION!=="180" || !renderer.capabilities.isWebGL2 || renderer.capabilities.maxAttributes<7 ||
++     !(root instanceof T.Group) || root.children.length!==993 || "__p132FourS43" in renderer)return;
++  const identity=new T.Matrix4(),host=root,original=host.children.slice() as Box[];
++  host.updateWorldMatrix(true,true);
++  if(!host.matrixWorld.equals(identity))return;
++  const g=original[0].geometry;
++  if(!(g instanceof T.BoxGeometry) || !g.index || g.index.count!==36 || g.attributes.position.count!==24 ||
++    !g.attributes.normal || !g.attributes.uv || Object.keys(g.morphAttributes).length)return;
++  const pos=g.attributes.position,norm=g.attributes.normal,uv=g.attributes.uv,ix=g.index;
++  const stamp=[pos,norm,uv,ix].map(a=>(a as T.BufferAttribute).version);
++  if(!g.boundingSphere)g.computeBoundingSphere();
++  const sphere=g.boundingSphere;
++  if(!sphere || sphere.center.lengthSq()!==0 || !Number.isFinite(sphere.radius))return;
++  const radius=sphere.radius;
++  const bounds=new T.Box3(),v=new T.Vector3();
++  const profiles:Profile[]=[],parts:{group:Profile;rows:Source[]}[]=[];
++  const key=T.Material.prototype.onBeforeCompile.toString();
++  // Check all constructor marks. A matching material or an idle pose is
++  // insufficient. Placement runs in Four: 49, 42, 40 per side per profile.
++  let offset=0;
++  for(const [route,count] of [["stock",49],["main",42],["west",40]] as const) {
++    for(const hand of [-1,1])for(let k=0;k<3;k++) {
++      const rows:Source[]=[];
++      for(let i=0;i<count;i++) {
++        const object=original[offset++];
++        const mark=route+"."+hand+"."+[.121,.154,.19][k]+"."+i;
++        if(!leaf(object) || object.geometry!==g || object.parent!==host || object.userData.p132FourStrip!==mark ||
++           !(object.material instanceof T.MeshLambertMaterial) || !object.matrixWorld.equals(object.matrix) ||
++           !object.matrix.elements.every(Number.isFinite) || !(object.matrix.determinant()>0))return;
++        if(!profiles[k]) {
++          const m=object.material,cache=m.customProgramCacheKey();
++          if(!plain(m) || (cache!==key && cache!==key+"-pigment") || profiles.some(p=>p.material===m))return;
++          profiles[k]=profile(m);
++        }
++        if(object.material!==profiles[k].material)return;
++        bounds.expandByPoint(v.setFromMatrixPosition(object.matrixWorld));
++        rows.push({object,world:object.matrixWorld.clone(),mark});
++      }
++      if(route!=="stock")rows.reverse();
++      parts.push({group:profiles[k],rows});
++    }
++  }
++  if(offset!==786 || parts.length!==18)return;
++  for(let i=offset;i<original.length;i++) {
++    const peer=original[i];
++    if(!leaf(peer) || peer.geometry!==g || peer.userData.p132FourStrip!==undefined)return;
++    const p=profiles.find(t=>peer.material===t.material);
++    if(p)p.peers.push(peer);
++  }
++  if(profiles.some(p=>p.peers.length!==64))return;
++  const strips=parts.map(part=>makeStrip(part.rows,part.group,g,host));
++  for(const s of strips)host.add(s.batch);
++  const stats=()=>({packed:0,batches:0,reason:"idle"});
++  const controls={active:true,batches:strips.length,capacity:offset,main:stats(),mirror:stats()};
++  Object.defineProperty(renderer,"__p132FourS43",{value:controls,configurable:true});
++  function valid() {
++    if(host.parent!==scene || !host.visible || host.renderOrder!==0 || !host.matrixWorld.equals(identity) ||
++       host.children.length!==original.length+strips.length || !profiles.every(p=>p.valid()) ||
++       g.attributes.position!==pos || g.attributes.normal!==norm || g.attributes.uv!==uv || g.index!==ix ||
++       (pos as T.BufferAttribute).version!==stamp[0] || (norm as T.BufferAttribute).version!==stamp[1] ||
++       (uv as T.BufferAttribute).version!==stamp[2] || ix.version!==stamp[3] ||
++       g.drawRange.start!==0 || g.drawRange.count!==Infinity || !sphere || g.boundingSphere!==sphere ||
++       sphere.radius!==radius || sphere.center.lengthSq()!==0)return false;
++    for(let i=0;i<original.length;i++)if(host.children[i]!==original[i])return false;
++    for(let i=978;i<original.length;i++) {
++      const o=original[i];
++      if(o.parent!==host || o.children.length || Array.isArray(o.material) ||
++         o.material===profiles[0].material || o.material===profiles[1].material || o.material===profiles[2].material)return false;
++    }
++    for(const s of strips) {
++      if(!s.valid())return false;
++      for(const {object:o,world,mark}of s.rows) {
++        if(o.parent!==host || o.geometry!==g || o.material!==s.group.material || o.userData.p132FourStrip!==mark ||
++           !leaf(o) || !o.matrixWorld.equals(world))return false;
++      }
++    }
++    return true;
++  }
++  function select(f:T.Frustum,projection:T.Matrix4,screen:boolean,masked:T.Mesh[]) {
++    const out=screen?controls.main:controls.mirror;
++    out.batches=out.packed=0;
++    if(!controls.active){out.reason="off";return}
++    if(!inside(f,bounds)){out.reason="edge";return}
++    if(renderer.shadowMap.type===T.VSMShadowMap || renderer.localClippingEnabled || renderer.clippingPlanes.length ||
++       renderer.capabilities.logarithmicDepthBuffer || !valid()){out.reason="state";return}
++    const p=projection.elements;
++    out.reason="order";
++    if(!p.every(Number.isFinite))return;
++    for(const group of profiles) {
++      let lo=Infinity,hi=-Infinity;
++      // Keep a conservative envelope even when a live peer is off screen.
++      for(const o of group.peers) {
++        if(!leaf(o) || o.parent!==host || o.geometry!==g || o.material!==group.material)return;
++        const z=depth(o.matrixWorld.elements,p);
++        if(!Number.isFinite(z))return;
++        lo=Math.min(lo,z);hi=Math.max(hi,z);
++      }
++      group.lo=lo-tol;group.hi=hi+tol;
++    }
++    // Commit only after all 18 prefixes pass. Everything remaining in the
++    // live envelope, including fixed tips, keeps its own Three render item.
++    for(const s of strips) {
++      s.n=s.prefix(p);
++      if(s.n<0)return;
++    }
++    for(const s of strips) {
++      if(!s.n)continue;
++      for(let i=0;i<s.n;i++) {
++        const o=s.rows[i].object;
++        masked.push(o);o.visible=false;
++      }
++      s.batch.count=s.n;
++      s.batch.visible=true;
++      out.packed+=s.n;out.batches++;
++    }
++    out.reason="ok";
++  }
++  function clear() {
++    for(const s of strips)s.batch.visible=false;
++  }
++  function dispose() {
++    clear();Reflect.deleteProperty(renderer,"__p132FourS43");
++    for(const s of strips){s.batch.removeFromParent();s.batch.dispose()}
++  }
++  return {select,clear,dispose};
++}
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -4,6 +4,7 @@
+ // An unknown tile or any opening invalidates the whole 52 m square.
+ import * as T from "three";
+ import {returnBatches59} from "./p0-return59";
++import {fourS43} from "./p0-four-s43";
+ 
+ const identity = new T.Matrix4();
+ type Bounds = {x0:number;y0:number;z0:number;x1:number;y1:number;z1:number};
+@@ -198,6 +199,7 @@
+   const screen=gl.getParameter(gl.DEPTH_BITS)>=24?ground(scene):null, f=new T.Frustum(),p=new T.Matrix4();
+   const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
++  const rails=import.meta.env.VITE_WS_PRIVATE_P0_FOUR_S43==="1"?fourS43(renderer,scene):undefined;
+   const original=renderer.render;
+   let busy=false;
+   function wrapped(this:T.WebGLRenderer,s:T.Object3D,c:T.Camera){
+@@ -220,6 +222,7 @@
+       for(const pair of pools)pair[isMain?0:1].submit(f,p);
+       if(renderer.shadowMap.type!==T.VSMShadowMap)
+         for(const group of structures)group.select(f,p,isMain?0:1,masked);
++      rails?.select(f,p,isMain,masked);
+       for(const {mesh} of rows)if(mesh.visible){masked.push(mesh);mesh.visible=false;}
+     };
+     try { original.call(this,s,c); }
+@@ -227,6 +230,7 @@
+       scene.onBeforeRender=before;
+       for(const mesh of masked)mesh.visible=true;
+       masked.length=0;
++      rails?.clear();
+       for(const pair of pools)pair[isMain?0:1].pool.visible=false;
+       for(const group of structures)group.lanes[isMain?0:1].pool.visible=false;
+       busy=false;
+@@ -235,6 +239,7 @@
+   renderer.render=wrapped;
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    rails?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+     }
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_FOUR_S43==="1")active.VITE_WS_PRIVATE_P0_FOUR_S43="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -90,7 +91,9 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
+-    "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
++    "src/cartography/m02-s43-carrier.ts": "ce26e42097a0358ffb4d498cbefc591149e67e15b94dcf275f6501c6130dc988",
++    "src/world/p0-terrain59.ts": "bb80f1c29b96f01a51a2a93b8053ba99d0b88a4b48ab81a1bd35285d9da867df",
++    "src/world/p0-four-s43.ts": "20839a02ae2728bff42f9e9e74859fcc6ba749dcc594ef2313261c3a65139ad4",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
