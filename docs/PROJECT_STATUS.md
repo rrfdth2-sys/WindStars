@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:16 P0-128 真实调用用途分区收口，整局HOLD
+
+- [e7c28f9](https://github.com/rrfdth2-sys/WindStars/commit/e7c28f9ee6fa8847cad8a4ec2c70e1eabbe1a622) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e7c28f9ee6fa8847cad8a4ec2c70e1eabbe1a622/checks/p0-128-four-index-20261229/OWNED.zh-CN.md) blob3b851146347a04ff38c117f5fb6cb8101bbb60e0；a3aa5120核实原Rapier0.17.3无公开增量叶维护接口。按真实调用者/对象身份一次性许可占用/距离，法线/多命中/未知/重入/变化完整同步。每版ABBA四局120步/2s，取72召车步：完整144→73+72分区，查询23874不变，整步P50/P95 56.804/90.508→50.318/88.622ms，但反序79.411→131.734ms且共享负载变动，净尾时不稳，HOLD无生产补丁。
+- 两版171步独立故障，迟到障碍/同距法线/未登记同参射线/多命中/冷区唤醒/失锁制停通过，不能证明任意重入写入；普通步行、载人乘降、完整跨井/真实Web/硬件/旧档/Android NOT RUN。保留必要完整同步，下一阶段需要架构性变更和设备真实验证，本轮物理索引停止重复实验，所有候选不默认合入。未改正式地图/冻基线/联锁双挡架，新轨0m，无APK。
+
 ## 2026-12-29 · 16:15 P0-90 潮汐井真实硬件A/B/A材料已备，候选HOLD
 
 - [f2c5081](https://github.com/rrfdth2-sys/WindStars/commit/f2c5081d162beb5124a5bd75fd8e4c9f6a478184) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f2c5081d162beb5124a5bd75fd8e4c9f6a478184/checks/p0-four-tide-rx-aba-20261229/README.zh-CN.md) blob ea1d77cd4d8ad8d5e5e6ba13aa82b4d576a43a6c。原Four ZIP17,924,106B SHA256 57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4；私有最小delta1,015,106B SHA256 c93ce0ce466840600b77040b07060bbf59a70e945b75d481b45c0f1e928cd196，Library回读逐字节相同。两侧127路径/101Web/70静态原资源/17运行组件，8错包反例拒绝，OFF及撤回原字节。候选B清单7ab18b2b1f35b8a7f7f74cdb9fe34479c3458a085ce3b7b4d81ef07e3f56919f，3目标机位+像素诊断，独立A1/B/A2/Bpixel配置；采集模块仅语法验。未启动Windows/GPU/Web，FPS/实绘像素/推进/长尾均NOT RUN。待原真实硬件线资源条件满足才短测；未正式开启、冻结联锁双挡架不动，新轨0m，无APK。
