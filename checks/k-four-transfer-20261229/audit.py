@@ -73,7 +73,14 @@ def stats(fs):
   browserOfflineSamples=sum(r['offline'] for r in fs),allBrowserFlagsOffline=all(r['offline'] for r in fs),bad=collections.Counter(k for r in fs for k in r.get('broken',[])))
 journey=[r for r in frames if r['doc']==2]
 refresh=[r for r in frames if r['doc']==3]
-assert all(set(r.get('broken',[]))==({'settings'} if not r['offline'] else set()) for r in frames)
+requestedStop=hits('rail/stop-tide')
+def expectedFlags(r):
+ expected={'settings'} if not r['offline'] else set()
+ if r.get('fault')=='user-stop':
+  assert len(requestedStop)==1 and r['doc']==2 and r['n']>=requestedStop[0]['step']
+  expected.add('rail')
+ return expected
+assert all(set(r.get('broken',[]))==expectedFlags(r) for r in frames)
 assert len(journey)+len(refresh)==len(frames) and journey and frames==journey+refresh
 assert math.dist(journey[0]['p'],fixture['landing'])<.25
 assert journey[0]['dock'][2].endswith('.mine-store') and journey[0]['old']==[1]*6
@@ -110,7 +117,7 @@ if coach:
  assert len({str(r['coach']['mine']) for r in coach})==1
  assert all(abs(a['coach']['total']-b['coach']['total'])<.00001 or b['coach']['total']>a['coach']['total'] for a,b in zip(coach,coach[1:]))
  assert all(r['stock'][:2]==journey[0]['stock'][:2] for r in journey)
- assert all(r['coach']['pass']['capsule']==(r['seat']=='walk') for r in coach)
+ assert all(r['coach']['pass']['capsule']==(r['cap'] if r['active'] else r['seat']=='walk') for r in coach)
  assert all(r['coach']['point']=='through' and r['coach']['receiver'] for r in coach if r['stage'] in ('outbound','inbound','east'))
  assert all(r['coach']['lock'] and not r['coach']['door'] and r['seat']=='seated' and r['busy'] and not visible(r,'stand') for r in coach if r['stage'] in ('outbound','inbound','east'))
  assert all(not r['coach']['door'] and not visible(r,'deploy') for r in coach if r['coach']['v']!=0)
@@ -158,7 +165,7 @@ if refresh:
   metersToCoachLanding=round(math.dist(fixture['landing'],q['p']),6),quietNewDispatch=True)
  assert min(report['restored']['metersToPriorFoot'],report['restored']['metersToCoachLanding'])<.25
 ts=[r for r in journey if r['active']]
-report.update(samePageCoachToDispatch=False,samePageCoachToLowerDismount=False,standingReverse='NOT RUN',recalledAfterReverse='NOT RUN',webFullRoundtrip='NOT RUN',dynamicClearance='NOT RUN')
+report.update(scope='doc 2 from single imported station file through normal low stop exit',fromGrasslandWeb='NOT RUN',samePageCoachToUpperBerth=False,samePageCoachToMineSeat=False,samePageCoachToDispatch=False,samePageCoachToLowerDismount=False,standingReverse='NOT RUN',recalledAfterReverse='NOT RUN',webFullRoundtrip='NOT RUN',dynamicClearance='NOT RUN')
 if ts:
  mapTouch=clicked('map')
  navTouch=clicked('wayNavigate')
@@ -167,7 +174,7 @@ if ts:
  assert all(not q['yard'] and not q['coach']['door'] and q['coach']['legs']==3 and q['coach']['v']==0 for q in ts)
  assert all(q['busy'] or q['cap'] for q in ts)
  assert all(not visible(q,'board','rail') for q in ts if q.get('call') or q.get('v') or q.get('dy'))
- assert all(not q['fault'] for q in ts)
+ assert all(not q['fault'] or q['fault']=='user-stop' and requestedStop and q['n']>=requestedStop[0]['step'] for q in ts)
  report.update(hudNavigation=[mapTouch,navTouch,path[0]['step']],noSharedPlatformButtons=True)
  assert all(r.get('v')==0 for r in journey if r['n']<(rail('call') or 10**9))
  assert all(not r.get('call') or r['cap'] and not r['busy'] for r in ts)
@@ -234,6 +241,144 @@ if ts:
   longitudinal=round(sum(abs(a['s']-b['s']) for a,b in zip(journey,journey[1:])),6),
   liftMotion=len(moving),liftRange=[min(r['height'] for r in moving),max(r['height'] for r in moving)] if moving else None,
   lift=[[k,a,b] for k,a,b in stages(ts,lambda r:r.get('lift')) if k],hpMin=min((r['hp'] for r in ts if r.get('hp') is not None),default=None))
+ def lock(r,k):
+  p=r.get('points')
+  return p and p['proved'] and not p['moving'] and p['seated']==p['locked']==k
+ def stopped(r,x):return r['v']==0 and abs(r['s']-x)<.002
+ def road(r):return r['phase']=='walk' and r['ground'] and not r['busy'] and r['cap']
+ # Inactive service HUD values are not a live owner check. Use input, active
+ # phase, contact and capsule together at the handoff, never rider alone.
+ rise=[r for r in moving if r['dy']>0]
+ fall=[r for r in moving if r['dy']<0]
+ assert all(stopped(r,36.083308) and r['brake']=='brake' and lock(r,'west') for r in moving)
+ if rise or fall:
+  assert all(r['section']=='lift' and r['cap'] and not r['busy'] and visible(r,'stop-tide','rail') for r in rise)
+  assert all(r['dir']==-1 and not r['call'] and not visible(r,'lift','rail') for r in fall)
+  report['tide'].update(verticalIntervals=[dict(sign=d,samples=len(seq),first=seq[0]['n'],last=seq[-1]['n'],firstY=seq[0]['height'],lastY=seq[-1]['height']) for d,seq in [(1,rise),(-1,fall)] if seq])
+  report['tide'].update(shaftOwner=moving[0]['owner'],brakeAndPinsProvenAtSamples=True)
+ hi=first(ts,lambda r:road(r) and not r['call'] and visible(r,'board','rail') and r['station']=='m02.silver-ridge.a' and stopped(r,131.100346))
+ highDock=first(ts,lambda r:r.get('lift')=='dock' and r['side']=='high' and r['permit'] and r['pins'][1] and r['gate'][1] and r['aligned'][1])
+ lowDock=first(ts,lambda r:r.get('lift')=='dock' and r['side']=='low' and r['permit'] and r['pins'][0] and r['gate'][0] and r['aligned'][0])
+ if highDock and lowDock:
+  assert rise and highDock['n']>rise[-1]['n'] and lowDock['n']<rise[0]['n']
+  assert abs(highDock['height']-lowDock['height']-58.435195)<.02
+  report['tide'].update(upperDock=highDock['n'],ascent=round(highDock['height']-lowDock['height'],6))
+ if hi:
+  assert highDock and lock(hi,'west') and hi['side']=='high' and hi['arm']=='brake'
+  approach=segment(dispatch,hi['n'])
+  assert all(road(r) and abs(r['s']-1.8)<129.305 for r in approach)
+  assert all(a['s']<=b['s']+.00001 for a,b in zip(approach,approach[1:]))
+  assert abs(hi['s']-approach[0]['s']-129.300346)<.002
+  assert all(not r['call'] or r.get('fault') or visible(r,'stop-tide','rail') for r in approach)
+  report['tide'].update(firstBerth=hi['n'],incoming=round(hi['s']-approach[0]['s'],6),waitPlayerDrift=round(max(math.dist(hi['p'],r['p']) for r in approach),6))
+  report['samePageCoachToUpperBerth']=True
+ board=rail('board')
+ mounted=first(ts,lambda r:r['phase']=='ride' and r['busy'] and not r['cap'] and r.get('rider') and r['station']=='m02.silver-ridge.a')
+ if mounted:
+  assert board and hi and hi['n']<=board<mounted['n'] and stopped(mounted,131.100346)
+  report['tide'].update(board=board,seated=mounted['n'])
+  report['samePageCoachToMineSeat']=True
+  end=rail('exit') or ts[-1]['n']
+  riding=segment(mounted['n'],end)
+  assert all(r['phase']=='ride' and r['busy'] and not r['cap'] and not r['coach']['pass']['capsule'] and not r['call'] and not r['coach']['lock'] for r in riding)
+  assert all(a['s']+.00001>=b['s'] for a,b in zip(riding,riding[1:]))
+  report['tide'].update(occupiedLongitudinal=round(mounted['s']-riding[-1]['s'],6),riderSamples=len(riding))
+  if any(r['v']<0 for r in riding):assert any(e['button']=='rail/back' and e['event']=='pointerdown' and e['step']>board for e in inp)
+ if mounted:
+  deck=first(riding,lambda r:stopped(r,36.083308) and r.get('fit') and r['side']=='high' and visible(r,'lift','rail'))
+  low=first(riding,lambda r:stopped(r,36.083308) and r.get('lift')=='dock' and r['side']=='low' and r.get('permit') and r['gate'][0] and r['pins'][0] and r['aligned'][0])
+  signal=first(riding,lambda r:stopped(r,2.55) and not r['points']['occupied'] and lock(r,'west'))
+  main=first(riding,lambda r:stopped(r,2.55) and lock(r,'main'))
+  berth=first(riding,lambda r:r['station']=='m02.tide-ledge.b' and stopped(r,1.8) and r['dir']==-1 and lock(r,'main') and r['arm']=='brake')
+  if fall:
+   assert deck and rail('lift') and deck['n']<=rail('lift')<fall[0]['n']
+   assert all(not visible(r,'board','rail') and r['busy'] and not r['cap'] for r in fall)
+  if low:
+   assert fall and fall[-1]['n']<low['n'] and abs(low['height']-lowDock['height'])<.01
+   report['tide']['descent']=round(deck['height']-low['height'],6)
+  if signal:
+   assert low and low['n']<signal['n']
+  if main:
+   assert signal and signal['n']<main['n']
+  if berth:
+   assert main and main['n']<berth['n'] and rail('auto') and main['n']<=rail('auto')
+   assert len([e for e in inp if e['button']=='rail/back' and e['event']=='pointerdown'])>=3
+   assert abs(report['tide']['occupiedLongitudinal']-129.300346)<.002
+   assert visible(berth,'exit','rail')
+  landing=first(ts,lambda r:bool(rail('exit')) and r['n']>rail('exit') and road(r) and r['station']=='m02.tide-ledge.b' and visible(r,'board','rail') and stopped(r,1.8))
+  if landing:
+   assert berth and berth['n']<=rail('exit')<landing['n'] and landing['dir']==-1
+   assert all(landing['buffers'])
+   report.update(notSameBuildEndToEnd=False,samePageCoachToLowerDismount=True,landing=sample(landing))
+   report['tide']['postExitRiderDiagnostic']=bool(landing.get('rider'))
+  report['tide'].update(deck=seenAt(deck),liftPressed=rail('lift'),lowerDock=seenAt(low),signal=seenAt(signal),main=seenAt(main),berth=seenAt(berth),exit=rail('exit'),groundedLow=seenAt(landing))
+  if landing:
+   cycle=[r for r in journey if r['n']>=landing['n']]
+   idle=[r for r in cycle if r['active'] and not r['busy'] and r['cap'] and r.get('rider') and not r.get('call')]
+   report['tide']['oldRiderOnFoot']=[[a,b] for k,a,b in stages(cycle,lambda r:bool(r in idle)) if k]
+   # Locate the actual change of direction, independent of an incidental
+   # trusted click synthesized by Chromium when an old finger is lifted.
+   def callStarts(title):
+    return [e for e in inp if e['doc']==2 and e['event']=='pointerdown' and e['button']=='rail/call' and not e['disabled'] and e['step']>landing['n'] and e['label']==title]
+   turns=callStarts('原地换向')
+   later=callStarts('召唤潮汐矿车')
+   if turns:
+    assert len(turns)==1
+    turn=turns[0]
+    begin=next(e for e in hits('rail/call') if e['step']>=turn['step'] and e['id']==turn['id'] and e['label']=='原地换向')
+    tf=segment(landing['n'],turn['step'])
+    assert all(stopped(r,1.8) and not r['busy'] and r['cap'] and r['hp']==100 and r['anim']!='flight' for r in tf)
+    assert all(q['coach']['legs']==3 and not q['coach']['door'] for q in tf)
+    prompted=first(tf,lambda q:q['railText']=='原地换向' and visible(q,'call','rail'))
+    assert prompted and prompted['dir']==-1
+    liftKey=clicked('F')
+    assert liftKey and landing['n']<liftKey<turn['step']
+    waitStand=[q for q in tf if q['railText']=='等候站稳' and '站台中部' in q['guide']]
+    assert all(not visible(q,'call','rail') for q in waitStand)
+    report['tide']['returnWalk']=dict(start=tf[0]['n'],end=tf[-1]['n'],interaction=liftKey,sampled=rounds(tf),
+       hold=len(waitStand),air=[[lo,hi] for k,lo,hi in stages(tf,lambda q:q['ground']) if not k],
+       largestSample=round(max(math.dist(a['p'],b['p']) for a,b in zip(tf,tf[1:])),6))
+    aligned=first(ts,lambda q:q['n']>begin['step'] and q.get('dir')==1 and visible(q,'call','rail') and q['railText']=='召唤潮汐矿车')
+    if aligned:
+     settle=segment(begin['step'],aligned['n'])
+     assert all(road(q) and stopped(q,1.8) and lock(q,'main') and not q['points']['occupied'] and not q.get('grant') for q in settle)
+     turning=[q for q in settle if q.get('section')=='turn']
+     assert turning and all(not visible(q,'call','rail') for q in turning)
+     report.update(standingReverse=dict(press=begin['step'],firstTurning=turning[0]['n'],firstReady=aligned['n'],
+        noLongitudinalMotion=True,positiveGear=aligned['dir'],brake=aligned['arm']))
+     oldDown=[e for e in inp if e['doc']==2 and e['event']=='pointerdown' and e['button']=='rail/call' and e['disabled'] and begin['step']<e['step']<aligned['n']]
+     if oldDown:
+      finger=oldDown[0]['id']
+      oldUp=next((e for e in inp if e['doc']==2 and e['event']=='pointerup' and e['button']=='rail/call' and e['id']==finger and e['step']>=aligned['n']),None)
+      idleSnap=next((e for e in by('snapshot') if e['label']=='positive-after-release'),None)
+      if oldUp and idleSnap:
+       assert all(stopped(q,1.8) and not q['call'] and q['dir']==1 and visible(q,'call','rail') for q in segment(aligned['n'],idleSnap['n']))
+       report['standingReverse']['heldThroughEnable']=dict(press=oldDown[0]['step'],up=oldUp['step'],firstReady=aligned['n'],lastIdle=idleSnap['n'],
+        browserClick=[e['step']for e in hits('rail/call')if e.get('id')==finger],dispatched=False)
+     if later:
+      assert len(later)==1 and later[0]['step']>=aligned['n']
+      second=next(e for e in hits('rail/call') if e['id']==later[0]['id'] and e['step']>=later[0]['step'])
+      assert all(not r['call'] and not r['v'] and stopped(r,1.8) for r in segment(aligned['n'],second['step']))
+      again=first(ts,lambda q:q['n']>second['step'] and q.get('call') and q['v']>0 and q['s']>1.801)
+      if again:
+       assert again['railBody']==hi['railBody'] and road(again) and not again.get('rider') and visible(again,'stop-tide','rail')
+       report.update(recalledAfterReverse=dict(press=second['step'],firstPositive=again['n'],sameBody=True))
+       emergency=rail('stop-tide')
+       if emergency:
+        assert emergency>again['n'] and len(hits('rail/stop-tide'))==1
+        stoppedAgain=first(ts,lambda q:q['n']>emergency and q.get('fault')=='user-stop' and not q['v'] and not q['call'])
+        if stoppedAgain:
+         assert road(stoppedAgain) and all(not q.get('call') and q['v']==0 and q['s']==stoppedAgain['s'] for q in ts if q['n']>=stoppedAgain['n'])
+         report['recalledAfterReverse'].update(pressStop=emergency,stopped=stoppedAgain['n'],gear=stoppedAgain['dir'],brake=stoppedAgain.get('arm'),s=stoppedAgain['s'],
+          reCallMeters=round(stoppedAgain['s']-1.8,6),reason=stoppedAgain['fault'])
+evidence=by('baseline')
+if evidence:
+ assert not any(e.get('button','').startswith('ws-full-perf') for e in inp if isinstance(e.get('button'),str))
+ for e in evidence:
+  assert e['doc']==2 and e['run']['hit'] and e['copy']['hit'] and e['copy']['center']
+  assert e['copy']['top']=='ws-full-perf-copy' and e['copy']['w']==e['copy']['h']==46 and not e['copy']['disabled']
+  assert any(j.get('sel')=='#ws-full-perf-copy[hidden]' and e['n']-30<=j['n']<=e['n'] for j in by('point'))
+ report['diagnostics']=[dict(step=e['n'],label=e['label'],hiddenCopyReceivesInput=e['copy']['hit'],copyBox=[e['copy'][key] for key in ('x','y','w','h')],noticeCenter=(e.get('toast') or {}).get('top')) for e in evidence]
 if report['closed']:
  end=by('complete')[-1]
  assert end['imports']==1 and all(end['pages']) and end['browsers']==1

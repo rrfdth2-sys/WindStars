@@ -1,10 +1,10 @@
 {
   "notSameBuildEndToEnd": true,
-  "trace": "92f23891c2353b14e76261966dc5d1a173a2f8104a6f4fbb3327b3f5bcddf748",
+  "trace": "5f637954b5e12ae62054efd4b526bec16800e908ab9f1a36baa0c0f6dcf9fab1",
   "closed": false,
   "documents": 2,
-  "samples": 1450,
-  "events": 567,
+  "samples": 2217,
+  "events": 619,
   "inputRows": 181,
   "trustedPointers": 134,
   "clicks": [
@@ -257,12 +257,12 @@
   ],
   "main": {
     "first": 229,
-    "last": 8912,
-    "count": 1450,
+    "last": 13514,
+    "count": 2217,
     "maxGap": 6,
     "solver": [
       229,
-      8912
+      13514
     ],
     "active": [
       106,
@@ -272,7 +272,7 @@
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 1450
+      "settings": 2217
     }
   },
   "refresh": null,
@@ -293,7 +293,7 @@
   "exportStatus": [],
   "firstClick": 325,
   "last": {
-    "n": 8912,
+    "n": 13514,
     "p": [
       -94.74813842773438,
       29.068897857666016,
@@ -304,14 +304,14 @@
     "stage": "docked",
     "seat": "walk",
     "railText": "召车中",
-    "s": 10.502763024362013,
-    "v": 1.15,
+    "s": 36.561461627057525,
+    "v": 1.0349767168392496,
     "lift": "dock",
-    "side": "low",
+    "side": "high",
     "dir": 1
   },
   "coach": {
-    "samples": 1433,
+    "samples": 2200,
     "legs": [
       {
         "name": "passenger",
@@ -370,7 +370,7 @@
       [
         "docked",
         3865,
-        8912
+        13514
       ]
     ],
     "rider": [
@@ -397,7 +397,7 @@
       [
         "walk",
         3919,
-        8912
+        13514
       ]
     ],
     "stationaryMine": true,
@@ -526,8 +526,42 @@
         "yaw": 0
       },
       "backup": true
+    },
+    {
+      "n": 10400,
+      "label": "empty-rising",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.251861572265625,
+          19.589319176904816,
+          -182.34738159179688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 13514,
+      "label": "empty-upper-line",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.251861572265625,
+          19.589319176904816,
+          -182.34738159179688
+        ],
+        "yaw": 0
+      },
+      "backup": true
     }
   ],
+  "scope": "doc 2 from single imported station file through normal low stop exit",
+  "fromGrasslandWeb": "NOT RUN",
+  "samePageCoachToUpperBerth": false,
+  "samePageCoachToMineSeat": false,
   "samePageCoachToDispatch": true,
   "samePageCoachToLowerDismount": false,
   "standingReverse": "NOT RUN",
@@ -672,7 +706,7 @@
   },
   "tide": {
     "firstActive": 7838,
-    "lastActive": 8912,
+    "lastActive": 13514,
     "railBody": [
       803158892473
     ],
@@ -708,26 +742,87 @@
       [
         "lower",
         8468,
-        8912
+        10328
+      ],
+      [
+        "lift",
+        10334,
+        13454
+      ],
+      [
+        "upper",
+        13460,
+        13514
       ]
     ],
-    "occupied": 59,
+    "occupied": 67,
     "points": [
       [
         8564,
-        8912
+        8960
       ]
     ],
-    "longitudinal": 8.702763,
-    "liftMotion": 0,
-    "liftRange": null,
+    "longitudinal": 34.761462,
+    "liftMotion": 503,
+    "liftRange": [
+      0.0014444444444444444,
+      58.42743227862961
+    ],
     "lift": [
       [
         "dock",
         8270,
-        8912
+        10328
+      ],
+      [
+        "securing",
+        10334,
+        10376
+      ],
+      [
+        "transfer",
+        10382,
+        13394
+      ],
+      [
+        "landing",
+        13400,
+        13454
+      ],
+      [
+        "dock",
+        13460,
+        13514
       ]
     ],
-    "hpMin": 100
-  }
+    "hpMin": 100,
+    "verticalIntervals": [
+      {
+        "sign": 1,
+        "samples": 503,
+        "first": 10382,
+        "last": 13394,
+        "firstY": 0.0014444444444444444,
+        "lastY": 58.42743227862961
+      }
+    ],
+    "shaftOwner": "m02.ridge-tide.loaded",
+    "brakeAndPinsProvenAtSamples": true,
+    "upperDock": 13460,
+    "ascent": 58.435195
+  },
+  "diagnostics": [
+    {
+      "step": 12794,
+      "label": "empty-lift",
+      "hiddenCopyReceivesInput": true,
+      "copyBox": [
+        370,
+        133.796875,
+        46,
+        46
+      ],
+      "noticeCenter": null
+    }
+  ]
 }
