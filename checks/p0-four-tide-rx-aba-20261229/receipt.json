@@ -1,0 +1,172 @@
+{
+  "status": "HOLD / OFF",
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "candidate": "90e08fad8b34be4b3da399498d8382498b758b1d",
+  "reference": "bbaaae68a61a790ff5d524bef886a988b2d19000",
+  "originalZIP": {
+    "sha256": "57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4",
+    "bytes": 17924106,
+    "files": 127
+  },
+  "A": {
+    "files": 127,
+    "tree": "17ce6e00db7d01c10ddbd478b20f6538c348901ca53f47bf911f9ab7d041018c",
+    "members": "a77d72eb374630f67ea28bada2033cc24de24a02b37555234f5e91c3985d81df",
+    "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+    "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+    "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99"
+  },
+  "B": {
+    "files": 127,
+    "tree": "cad770b23d561da58d53801e74f15a371bb843676129a7d72e51de2da4657e71",
+    "members": "33149c40cf500041a898e6ce40ebad09beda8670a141004085ac8037159928ad",
+    "web": "7ab18b2b1f35b8a7f7f74cdb9fe34479c3458a085ce3b7b4d81ef07e3f56919f",
+    "launcher": "092080e60d561dbafbc34dd8bd49c3079eacee76adc10dca51d1fa2e885b71c0",
+    "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99"
+  },
+  "cmd": "b167ded1f322e20495853313f5f96ff5bcc02f341b4d65d6847e310fa33dcc62",
+  "webFiles": 101,
+  "unchangedWeb": 78,
+  "changedWeb": 23,
+  "jsRemoved": 22,
+  "jsAdded": 22,
+  "payloadFiles": 28,
+  "payloadBytes": 3010680,
+  "payloadTree": "0f3e1972485e66b17d47fd4755782e72e3c52fbfe99dedd60bc8848e71595438",
+  "unchangedStatic": 70,
+  "staticManifest": "b2997732e85a4262860b20f54244222073d1f97d52fcbb3eb4178c9ba604e091",
+  "runtimeFiles": 17,
+  "originalChecks": 126,
+  "offAndReverseExact": true,
+  "patch": "2806f90917318cacca132288476b0c7b4a062d46b4c1e66922cdb043b2577ee0",
+  "hardware": "NOT RUN",
+  "kit": {
+    "name": "WindStars-Four-Tide90-RX-ABA-HOLD-20261229.zip",
+    "bytes": 1015106,
+    "sha256": "c93ce0ce466840600b77040b07060bbf59a70e945b75d481b45c0f1e928cd196",
+    "files": 36,
+    "kitChecks": 35,
+    "checksSHA256": "a328376a974923ef2f96d6c64ffad13c67c2976283b430017a3ee396e08328f9",
+    "layoutSHA256": "396d5c80e23fed2c0b5504b3bfcee88341782eecf4b7e8832916603ec94916b3",
+    "entrySHA256": "8a6a1fef99da9fdb9704fb80b06cb432852c9dca8042439e08625b7e6aead778",
+    "changedWebBytes": 2971229
+  },
+  "verification": {
+    "utcStart": "2026-12-29T08:10:23+00:00",
+    "utcEnd": "2026-12-29T08:10:39+00:00",
+    "elapsedSeconds": 15.757,
+    "environment": "Linux cloud / Node 24.24.0",
+    "ZIP_CRC": "PASS",
+    "zipMembersByteIdentical": 36,
+    "stagedAExact": 127,
+    "stagedBExact": 127,
+    "launcherVerify": [
+      "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "OK 101 7ab18b2b1f35b8a7f7f74cdb9fe34479c3458a085ce3b7b4d81ef07e3f56919f"
+    ],
+    "profilePlans": 4,
+    "profilesLaunched": 0,
+    "syntaxChecked": [
+      "prepare.mjs",
+      "score.mjs",
+      "views.mjs",
+      "pixels.mjs"
+    ],
+    "negativeControls": [
+      "wrong original ZIP digest",
+      "existing output",
+      "slot reuse",
+      "unexpected slot",
+      "stale hashed chunk",
+      "truncated input",
+      "modified overlay HTML",
+      "changed overlay with recomputed kit sums"
+    ],
+    "softwareRenders": 0,
+    "hardwareRenders": 0,
+    "simulatedSeconds": 0,
+    "measuredFPS": null,
+    "measuredP95": null,
+    "measuredPixels": null,
+    "measuredDrawReduction": null,
+    "libraryByteMatch": true,
+    "librarySHA256": "c93ce0ce466840600b77040b07060bbf59a70e945b75d481b45c0f1e928cd196",
+    "libraryVersion": 0
+  },
+  "historicalControl": {
+    "source": "bbaaae68a61a790ff5d524bef886a988b2d19000",
+    "scope": "P0-139 historical stock ground windows only. No candidate measurement.",
+    "file": "checks/p0-139-four-rx7700s-20261229/surface.json",
+    "frames": 206,
+    "rafSeconds": 22.2397,
+    "wallSeconds": 22.253,
+    "steps": 1147,
+    "advanceSec": 19.1167,
+    "rafFPS": 9.2627,
+    "drawP50": 4827,
+    "rafMsP50": 100.1,
+    "rafMsP95": 150.2,
+    "renderCallMsP50": 53.8,
+    "renderCallMsP95": 78.7,
+    "offlineReplay": "PASS"
+  },
+  "plan": {
+    "slots": [
+      "A1",
+      "B",
+      "A2"
+    ],
+    "visualSlot": "B-pixel",
+    "predictedOnly": true,
+    "poses": [
+      {
+        "dx": 0,
+        "yaw": 0,
+        "pitch": -0.115,
+        "tag": "start",
+        "baselineTargetPerView": 172,
+        "expectedPackedPerView": 2,
+        "viewOrder": [
+          "mirror",
+          "main"
+        ],
+        "shadowTarget": 0
+      },
+      {
+        "dx": -75,
+        "yaw": 0.375,
+        "pitch": -0.115,
+        "tag": "visible",
+        "baselineTargetPerView": 172,
+        "expectedPackedPerView": 2,
+        "viewOrder": [
+          "mirror",
+          "main"
+        ],
+        "shadowTarget": 0
+      },
+      {
+        "dx": 115,
+        "yaw": -0.5750000000000001,
+        "pitch": -0.115,
+        "tag": "offscreen",
+        "baselineTargetPerView": 0,
+        "expectedPackedPerView": 0,
+        "viewOrder": [
+          "mirror",
+          "main"
+        ],
+        "shadowTarget": 0
+      }
+    ],
+    "width": 1912,
+    "height": 948,
+    "dpr": 1,
+    "sun": 9.1,
+    "adaptive": false,
+    "flow": false,
+    "weather": 0,
+    "shake": true,
+    "blur": false
+  }
+}
