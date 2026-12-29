@@ -1,0 +1,172 @@
+{
+  "four01": {
+    "session": "four01",
+    "verifyMs": {
+      "hardware": 39202,
+      "fixedHigh": 55764
+    },
+    "acAlways": true,
+    "idleDuringTest": true,
+    "uninterrupted": true,
+    "names": [
+      "defaultHigh",
+      "idle1",
+      "camera1",
+      "walk1",
+      "idle2",
+      "camera2",
+      "walk2",
+      "traceIdle"
+    ],
+    "n": 206,
+    "rafSeconds": 22.2397,
+    "clockSeconds": 22.253,
+    "rafFps": 9.26271,
+    "wallFps": 9.25718,
+    "steps": 1147,
+    "simSeconds": 19.116667,
+    "simPerRaf": 0.859574,
+    "simPerClock": 0.85906,
+    "p50p95": {
+      "raf": [
+        100.1,
+        150.2
+      ],
+      "frame": [
+        101.6,
+        156.5
+      ],
+      "sim": [
+        38.6,
+        58.8
+      ],
+      "solver": [
+        15.1,
+        26.8
+      ],
+      "render": [
+        53.8,
+        78.7
+      ],
+      "draw": [
+        4827,
+        5263
+      ],
+      "tri": [
+        6709601,
+        6807890
+      ]
+    },
+    "observerMs": 24.9,
+    "maxObserverMs": 0.3,
+    "stepsPerFrame": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 14,
+      "5": 55,
+      "6": 135
+    },
+    "rafOver100ms": 127,
+    "fileDigests": {
+      "events.ndjson": "4f58b42d2c05c4aa991a4164b50c872a559b6b87d8c5207fac21804d383c4f80",
+      "host.ndjson": "aaa847da69ae59f012f327d7c24c8d021bacd4214397f88ca0ab6819ee188fb6",
+      "defaultHigh.json": "bc2bb91cb311634f7661c2864924ea16800a1db1c8c1ab4de5c5610d948e31ed",
+      "idle1.json": "9fb0a74da38f4da9c335794784c676997614c8155db12181859dbe22f1b11cea",
+      "camera1.json": "74e0be066721d573869c88429efef1fe9769138a25e6615ebddd83050924f392",
+      "walk1.json": "9e797dd3e1bf426f696054c6daec7558fdd775a8ca297405e6c73f6c53059768",
+      "idle2.json": "4c24b4fcb1cfba28f0c766b5cae42effc815f3ff4ca82d1eb7acee8e48e6c6d0",
+      "camera2.json": "3a63113801d4716e2235ce723bdecb03d3301ee5ffa8ced081d6296341e922fc",
+      "walk2.json": "f2ee97fa7d4d62b470d957118504279a6cdf0b7909e4624702aa496d1f67f991",
+      "traceIdle.json": "c7829264c7ba8aa7de7bb06f3d9686ea28b6d49370994ebf86b22693d55b5c9a"
+    }
+  },
+  "four02": {
+    "session": "four02",
+    "verifyMs": {
+      "hardware": 20402
+    },
+    "acAlways": true,
+    "idleDuringTest": true,
+    "uninterrupted": true,
+    "names": [],
+    "fileDigests": {
+      "events.ndjson": "6ad112bcd83f81af1f7cd84405da050067e71ecb5c73becd0b6b519a40cd0e47",
+      "host.ndjson": "b896f084ebe832f1753ea8947176e83e2fab9c55f2b7425831753f905e025fba"
+    }
+  },
+  "four03": {
+    "session": "four03",
+    "verifyMs": {
+      "hardware": 20279,
+      "fixedHigh": 24863
+    },
+    "acAlways": true,
+    "idleDuringTest": true,
+    "uninterrupted": true,
+    "names": [
+      "reopenIdle",
+      "underground1",
+      "underground2"
+    ],
+    "n": 284,
+    "rafSeconds": 7.7247,
+    "clockSeconds": 7.726,
+    "rafFps": 36.76518,
+    "wallFps": 36.759,
+    "steps": 464,
+    "simSeconds": 7.733333,
+    "simPerRaf": 1.001118,
+    "simPerClock": 1.000949,
+    "p50p95": {
+      "raf": [
+        33.3,
+        33.5
+      ],
+      "frame": [
+        26.6,
+        33.3
+      ],
+      "sim": [
+        11.3,
+        15.3
+      ],
+      "solver": [
+        4.8,
+        6.7
+      ],
+      "render": [
+        13.4,
+        15.6
+      ],
+      "draw": [
+        1050,
+        1053
+      ],
+      "tri": [
+        2718656,
+        2719052
+      ]
+    },
+    "observerMs": 32.3,
+    "maxObserverMs": 0.3,
+    "stepsPerFrame": {
+      "0": 0,
+      "1": 108,
+      "2": 172,
+      "3": 4,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "rafOver100ms": 0,
+    "fileDigests": {
+      "events.ndjson": "d56138a034b3c9440f8bc5f59c3212a8bf2e6d98ae2768374a1b3ff7eb493125",
+      "host.ndjson": "f60b7180b000ec81b790d4c3b38d199e6d2f8cef0d1b3d7e34fa1d849039db2f",
+      "reopenIdle.json": "46fee3af513bb96a3021420c745f1598e5e9b4d6c3ed292ea8f05b20673f9b28",
+      "underground1.json": "ec02019cd464b46af5d8abb2bbd0a06a99972daa4ac6284ff1e514027ef4bc34",
+      "underground2.json": "0b9743f6fde4104c5f800e2a9145026cf746ef759a1d5fa0f691c363dc46daa2"
+    }
+  }
+}
