@@ -236,7 +236,7 @@ if ts:
     guides=list(dict.fromkeys(r['guide'] for r in fs if r.get('guide')))))
  report['tide']=dict(firstActive=ts[0]['n'],lastActive=ts[-1]['n'],railBody=sorted({r['railBody'] for r in ts if r.get('railBody')}),
   callClicks=[e['step'] for e in hits('rail/call')],firstPositive=seenAt(firstMove),guideHeld=len(guide),staleFinger=anti,
-  tracks=[[k,a,b] for k,a,b in stages(ts,lambda r:r.get('section')) if k],occupied=len(occupied),
+  emptyBlockWhileCalled=[[k,a,b] for k,a,b in stages(ts,lambda r:r.get('section') if r.get('call') else None) if k],occupied=len(occupied),
   points=[[a,b] for k,a,b in stages(ts,lambda r:bool((r.get('points') or {}).get('occupied'))) if k],
   longitudinal=round(sum(abs(a['s']-b['s']) for a,b in zip(journey,journey[1:])),6),
   liftMotion=len(moving),liftRange=[min(r['height'] for r in moving),max(r['height'] for r in moving)] if moving else None,
@@ -371,6 +371,21 @@ if ts:
          assert road(stoppedAgain) and all(not q.get('call') and q['v']==0 and q['s']==stoppedAgain['s'] for q in ts if q['n']>=stoppedAgain['n'])
          report['recalledAfterReverse'].update(pressStop=emergency,stopped=stoppedAgain['n'],gear=stoppedAgain['dir'],brake=stoppedAgain.get('arm'),s=stoppedAgain['s'],
           reCallMeters=round(stoppedAgain['s']-1.8,6),reason=stoppedAgain['fault'])
+ # Prove observed ordering with separate source samples, keeping a distinct
+ # interval between pin, opening and movement authority.
+ def docking(samples,vertical,index):
+  if not vertical:return
+  begin=vertical[-1]['n']
+  tail=[r for r in samples if r['n']>begin and r.get('pins') is not None]
+  docked=first(tail,lambda q:q['lift']=='dock' and q['permit'] and q['pins'][index] and q['gate'][index])
+  if not docked:return
+  pin=first(tail,lambda q:q['pins'][index]);gate=first(tail,lambda q:q['gate'][index])
+  assert pin['n']<gate['n']<docked['n'] and not gate['permit'] and not pin['permit']
+  assert all(stopped(q,36.083308) and not q['permit'] for q in tail if q['n']<docked['n'])
+  leave=first(tail,lambda q:q['v']!=0)
+  if leave:assert leave['n']>docked['n']
+  return dict(pin=pin['n'],gate=gate['n'],permit=docked['n'],movement=seenAt(leave))
+ report['tide'].update(highLockSequence=docking(ts,rise,1),lowLockSequence=docking(ts,fall,0))
 evidence=by('baseline')
 if evidence:
  assert not any(e.get('button','').startswith('ws-full-perf') for e in inp if isinstance(e.get('button'),str))
@@ -386,6 +401,25 @@ if 'wait-platform' in site:
  assert basePos['region'].endswith('.silver') and basePos['layer']=='L0'
  assert all(site[name]['location']==basePos for name in holdNames if name in site)
  report.update(safeHighThrough=[name for name in holdNames if name in site],unchangedHighSlot=[name for name in holdNames if name in site and site[name]['candidate']==site['wait-platform']['candidate']])
+if 'low-dismount' in site:
+ bottom=site['low-dismount']
+ assert landing and bottom['n']>=landing['n'] and bottom['candidate']!=site['low-mounted']['candidate']
+ assert bottom['location']['region']=='windstars.base.network.tide-hall' and bottom['location']['layer']=='L-2'
+ assert site['low-mounted']['candidate']==site['wait-platform']['candidate']
+ assert all(road(q) and stopped(q,1.8) and not q['call'] and q['dir']==-1 for q in segment(landing['n'],bottom['n']))
+ report.update(lowFootSlot=dict(sample=bottom['n'],grounded=landing['n'],location=bottom['location'],changedSinceRide=True,backupPreserved=True))
+ pointClick=[e for e in inp if e['doc']==2 and e['event']=='click' and e.get('label')=='← 潮汐廊原线']
+ assert len(pointClick)==2
+ releaseEvent,act=pointClick
+ pd=next(e for e in inp if e.get('id')==act['id'] and e['event']=='pointerdown' and e['doc']==2)
+ assert pd['label']==act['label'] and not pd['disabled']
+ assert any(e['event']=='pointerup' and e['button']=='rail/back' and e['id']==releaseEvent['id'] and e['doc']==2 for e in inp)
+ assert signal['n']<=releaseEvent['step']<pd['step']<=act['step']<main['n']
+ assert all(lock(q,'west') and stopped(q,2.55) for q in segment(releaseEvent['step'],pd['step']))
+ points=first(riding,lambda q:q['n']>act['step'] and q['points']['moving'])
+ assert points and points['n']<main['n']
+ assert all(not q['points']['occupied'] and stopped(q,2.55) for q in segment(releaseEvent['step'],main['n']))
+ report['tide'].update(pointControl=dict(backUpClick=releaseEvent['step'],actualDown=pd['step'],actualClick=act['step'],firstChange=points['n'],proved=main['n']))
 if report['samePageCoachToMineSeat']:
  reversePressed=[e for e in inp if e.get('button')=='rail/back' and e.get('event')=='pointerdown']
  if reversePressed:
@@ -397,6 +431,39 @@ if report['samePageCoachToMineSeat']:
    assert b['step']<=firstReverse['n']<=reversing['n'] and firstReverse['v']==0
    assert all(q['busy'] and not q['cap'] and q['rider'] for q in segment(b['step'],reversing['n']))
    report['tide'].update(gearNegative=firstReverse['n'],speedNegative=reversing['n'])
+ # Touch generates browser clicks on release even where a hold is driven
+ # exclusively by pointerdown. Preserve the target of both events.
+ spans=[]
+ for down in reversePressed:
+  after=[e for e in inp if e['doc']==2 and e.get('id')==down['id'] and e['step']>=down['step']]
+  up=next((e for e in after if e['event'] in ('pointerup','pointercancel')),None)
+  synth=next((e for e in after if e['event']=='click'),None)
+  if not up:continue
+  assert up['event']=='pointerup' and up['button']=='rail/back'
+  sp=dict(start=down['step'],end=up['step'],pointer=down['id'],releaseOn=up['button'],clickOn=synth and synth.get('button'))
+  if synth and synth.get('button')=='rail/forward':
+   assert not any(e['button']=='rail/forward' and e['event']=='pointerdown' for e in inp)
+   observed=segment(up['step'],min(ts[-1]['n'],up['step']+90))
+   assert observed and all(q['v']==0 and q['dir']==-1 and q['s']==observed[0]['s'] for q in observed)
+   sp.update(noReverseOfMotion=True,observedThrough=observed[-1]['n'])
+  spans.append(sp)
+ report['tide']['backHolds']=spans
+ if fall:
+  assert firstReverse and len(spans)>=1
+  x0,y0,z0=deck['p']
+  dy=max(abs((r['p'][1]-y0)-(r['height']-deck['height'])) for r in fall)
+  xz=max(math.hypot(r['p'][0]-x0,r['p'][2]-z0) for r in fall)
+  assert dy<.25 and xz<.25
+  report['tide'].update(mountedVerticalDeltaMax=round(dy,6),mountedHorizontalDriftMax=round(xz,6))
+ if spans and deck:
+  stopDeck=first(riding,lambda q:stopped(q,36.083308) and q['fit'] and q['side']=='high')
+  release=spans[0]['end']
+  assert stopDeck and stopDeck['n']<=release<deck['n']
+  assert all(q['arm']=='power' and not visible(q,'lift','rail') and not q['v'] for q in segment(stopDeck['n'],release))
+  assert deck['arm']==deck['brake']=='brake' and visible(deck,'lift','rail')
+  report['tide'].update(zeroWhileHeld=stopDeck['n'],liftEnabledAfterRelease=deck['n'])
+  if rail('lift'):
+   assert all(stopped(q,36.083308) and q['dir']==-1 and q['arm']=='brake' and not q['dy'] for q in segment(deck['n'],rail('lift')))
 if report['closed']:
  end=by('complete')[-1]
  assert end['imports']==1 and all(end['pages']) and end['browsers']==1

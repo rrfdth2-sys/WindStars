@@ -1,12 +1,12 @@
 {
-  "notSameBuildEndToEnd": true,
-  "trace": "32db2018be3c26d29f87da5953efc5a6f9e99721c2e0d5bba06f0da04996fb29",
+  "notSameBuildEndToEnd": false,
+  "trace": "dd4f0b2c54a2fde23f074cd4991a3688582496c70498911dc663d8c4979cd26b",
   "closed": false,
   "documents": 2,
-  "samples": 3150,
-  "events": 694,
-  "inputRows": 185,
-  "trustedPointers": 137,
+  "samples": 5350,
+  "events": 1007,
+  "inputRows": 266,
+  "trustedPointers": 198,
   "clicks": [
     [
       1,
@@ -222,6 +222,106 @@
       2,
       18662,
       "rail/board"
+    ],
+    [
+      2,
+      23924,
+      "rail/forward"
+    ],
+    [
+      2,
+      24032,
+      "rail/lift"
+    ],
+    [
+      2,
+      29186,
+      "BUTTON"
+    ],
+    [
+      2,
+      29210,
+      "BUTTON"
+    ],
+    [
+      2,
+      29276,
+      "rail/auto"
+    ],
+    [
+      2,
+      29294,
+      "BUTTON"
+    ],
+    [
+      2,
+      29504,
+      "world"
+    ],
+    [
+      2,
+      29690,
+      "rail/exit"
+    ],
+    [
+      2,
+      29996,
+      "stick"
+    ],
+    [
+      2,
+      30134,
+      "stick"
+    ],
+    [
+      2,
+      30218,
+      "stick"
+    ],
+    [
+      2,
+      30290,
+      "stick"
+    ],
+    [
+      2,
+      30674,
+      "stick"
+    ],
+    [
+      2,
+      30752,
+      "stick"
+    ],
+    [
+      2,
+      31016,
+      "stick"
+    ],
+    [
+      2,
+      31111,
+      "stick"
+    ],
+    [
+      2,
+      31375,
+      "stick"
+    ],
+    [
+      2,
+      31837,
+      "stick"
+    ],
+    [
+      2,
+      32041,
+      "stick"
+    ],
+    [
+      2,
+      32239,
+      "stick"
     ]
   ],
   "nonTrustedOnStartupAndFileSelection": [
@@ -255,29 +355,42 @@
     18.298063888549805,
     114.99915313720703
   ],
-  "landing": [
-    -61.764251708984375,
-    31.24390090942383,
-    -202.82183837890625
-  ],
+  "landing": {
+    "n": 29726,
+    "p": [
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
+    ],
+    "ground": true,
+    "busy": false,
+    "stage": "docked",
+    "seat": "walk",
+    "railText": "",
+    "s": 1.8000000000000007,
+    "v": 0,
+    "lift": "dock",
+    "side": "low",
+    "dir": -1
+  },
   "main": {
     "first": 229,
-    "last": 19112,
-    "count": 3150,
+    "last": 32311,
+    "count": 5350,
     "maxGap": 6,
     "solver": [
       229,
-      19112
+      32311
     ],
     "active": [
       106,
       1164
     ],
-    "stepsOtherThan106": 91,
+    "stepsOtherThan106": 400,
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 3150
+      "settings": 5350
     }
   },
   "refresh": null,
@@ -293,30 +406,42 @@
       8072,
       "drive",
       "guard stationary while pressed [8066,\"docked\",[-94.74813842773438,29.068897857666016,-194.347381"
+    ],
+    [
+      2,
+      31405,
+      "drive",
+      "check descent [-106.00272369384766,-9.700295791625976,-120.08711242675781]"
+    ],
+    [
+      2,
+      31633,
+      "drive",
+      "stalled [\"fork\",31621,[-106.01497650146484,-9.700829849243163,-120.08891296386719],7.08892878401"
     ]
   ],
   "exportStatus": [],
   "firstClick": 325,
   "last": {
-    "n": 19112,
+    "n": 32311,
     "p": [
-      -92.87649452128427,
-      29.597893384553778,
-      -189.03146650622503
+      -92.07014465332031,
+      -9.687463150024413,
+      -107.57430267333984
     ],
     "ground": true,
-    "busy": true,
+    "busy": false,
     "stage": "docked",
     "seat": "walk",
     "railText": "",
-    "s": 126.2592258338798,
-    "v": -1.15,
-    "lift": "dock",
-    "side": "high",
-    "dir": -1
+    "s": 1.8000000000000007,
+    "v": 0,
+    "lift": null,
+    "side": null,
+    "dir": null
   },
   "coach": {
-    "samples": 3133,
+    "samples": 5333,
     "legs": [
       {
         "name": "passenger",
@@ -375,7 +500,7 @@
       [
         "docked",
         3865,
-        19112
+        32311
       ]
     ],
     "rider": [
@@ -402,7 +527,7 @@
       [
         "walk",
         3919,
-        19112
+        32311
       ]
     ],
     "stationaryMine": true,
@@ -591,6 +716,51 @@
         "yaw": 0
       },
       "backup": true
+    },
+    {
+      "n": 24092,
+      "label": "loaded-in-shaft",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.251861572265625,
+          19.589319176904816,
+          -182.34738159179688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 29516,
+      "label": "low-mounted",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.251861572265625,
+          19.589319176904816,
+          -182.34738159179688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 29780,
+      "label": "low-dismount",
+      "location": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "at": [
+          15.97999999998693,
+          0.47199964833259855,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "backup": true
     }
   ],
   "scope": "doc 2 from single imported station file through normal low stop exit",
@@ -598,7 +768,7 @@
   "samePageCoachToUpperBerth": true,
   "samePageCoachToMineSeat": true,
   "samePageCoachToDispatch": true,
-  "samePageCoachToLowerDismount": false,
+  "samePageCoachToLowerDismount": true,
   "standingReverse": "NOT RUN",
   "recalledAfterReverse": "NOT RUN",
   "webFullRoundtrip": "NOT RUN",
@@ -741,7 +911,7 @@
   },
   "tide": {
     "firstActive": 7838,
-    "lastActive": 19112,
+    "lastActive": 29912,
     "railBody": [
       803158892473
     ],
@@ -763,10 +933,10 @@
       "samePointerThroughEnable": "NOT RUN",
       "pausedBecauseStickHeld": true
     },
-    "tracks": [
+    "emptyBlockWhileCalled": [
       [
         "signal",
-        7838,
+        8270,
         8414
       ],
       [
@@ -787,21 +957,25 @@
       [
         "upper",
         13460,
-        19112
+        18530
       ]
     ],
-    "occupied": 67,
+    "occupied": 134,
     "points": [
       [
         8564,
         8960
+      ],
+      [
+        28628,
+        29024
       ]
     ],
-    "longitudinal": 134.141466,
-    "liftMotion": 503,
+    "longitudinal": 258.600692,
+    "liftMotion": 1006,
     "liftRange": [
       0.0014444444444444444,
-      58.42743227862961
+      58.43194482333088
     ],
     "lift": [
       [
@@ -827,7 +1001,27 @@
       [
         "dock",
         13460,
-        19112
+        24032
+      ],
+      [
+        "securing",
+        24038,
+        24074
+      ],
+      [
+        "transfer",
+        24080,
+        27098
+      ],
+      [
+        "landing",
+        27104,
+        27158
+      ],
+      [
+        "dock",
+        27164,
+        29912
       ]
     ],
     "hpMin": 100,
@@ -839,6 +1033,14 @@
         "last": 13394,
         "firstY": 0.0014444444444444444,
         "lastY": 58.42743227862961
+      },
+      {
+        "sign": -1,
+        "samples": 503,
+        "first": 24086,
+        "last": 27098,
+        "firstY": 58.43194482333088,
+        "lastY": 0.001793553595783147
       }
     ],
     "shaftOwner": "m02.ridge-tide.loaded",
@@ -850,19 +1052,75 @@
     "waitPlayerDrift": 0.0,
     "board": 18662,
     "seated": 18698,
-    "occupiedLongitudinal": 4.84112,
-    "riderSamples": 70,
-    "deck": null,
-    "liftPressed": null,
-    "lowerDock": null,
-    "signal": null,
-    "main": null,
-    "berth": null,
-    "exit": null,
-    "groundedLow": null,
+    "occupiedLongitudinal": 129.300346,
+    "riderSamples": 1833,
+    "descent": 58.435195,
+    "postExitRiderDiagnostic": true,
+    "deck": 23930,
+    "liftPressed": 24032,
+    "lowerDock": 27164,
+    "signal": 29174,
+    "main": 29264,
+    "berth": 29486,
+    "exit": 29690,
+    "groundedLow": 29726,
+    "oldRiderOnFoot": [
+      [
+        29726,
+        29912
+      ]
+    ],
+    "highLockSequence": {
+      "pin": 13418,
+      "gate": 13448,
+      "permit": 13460,
+      "movement": 13466
+    },
+    "lowLockSequence": {
+      "pin": 27116,
+      "gate": 27146,
+      "permit": 27164,
+      "movement": 27200
+    },
+    "pointControl": {
+      "backUpClick": 29186,
+      "actualDown": 29210,
+      "actualClick": 29210,
+      "firstChange": 29216,
+      "proved": 29264
+    },
     "backPressed": 18812,
     "gearNegative": 18824,
-    "speedNegative": 18830
+    "speedNegative": 18830,
+    "backHolds": [
+      {
+        "start": 18812,
+        "end": 23924,
+        "pointer": 53,
+        "releaseOn": "rail/back",
+        "clickOn": "rail/forward",
+        "noReverseOfMotion": true,
+        "observedThrough": 24014
+      },
+      {
+        "start": 27188,
+        "end": 29186,
+        "pointer": 55,
+        "releaseOn": "rail/back",
+        "clickOn": "BUTTON"
+      },
+      {
+        "start": 29336,
+        "end": 29498,
+        "pointer": 59,
+        "releaseOn": "rail/back",
+        "clickOn": "world"
+      }
+    ],
+    "mountedVerticalDeltaMax": 3e-06,
+    "mountedHorizontalDriftMax": 0.0,
+    "zeroWhileHeld": 23912,
+    "liftEnabledAfterRelease": 23930
   },
   "diagnostics": [
     {
@@ -895,13 +1153,33 @@
     "empty-rising",
     "empty-upper-line",
     "high-arrival",
-    "rider-high"
+    "rider-high",
+    "loaded-in-shaft",
+    "low-mounted"
   ],
   "unchangedHighSlot": [
     "wait-platform",
     "empty-rising",
     "empty-upper-line",
     "high-arrival",
-    "rider-high"
-  ]
+    "rider-high",
+    "loaded-in-shaft",
+    "low-mounted"
+  ],
+  "lowFootSlot": {
+    "sample": 29780,
+    "grounded": 29726,
+    "location": {
+      "region": "windstars.base.network.tide-hall",
+      "layer": "L-2",
+      "at": [
+        15.97999999998693,
+        0.47199964833259855,
+        0.7599999999999909
+      ],
+      "yaw": 0
+    },
+    "changedSinceRide": true,
+    "backupPreserved": true
+  }
 }
