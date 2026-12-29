@@ -1,0 +1,266 @@
+{
+  "order": "ABBA",
+  "method": "Independent fresh native processes on CPU 8. Whole wall and RSS include observations. Wall excludes loading. Quantiles use the 72 post-call steps per arm per process. No FPS.",
+  "runs": [
+    {
+      "arm": "A",
+      "reads": null,
+      "trace": "a8b64cd4f5d16094bd42b2e27e822634d171eeb7e121283f9176900ebadb72a7",
+      "steps": 120,
+      "course": "790155b47de950ef5ffff67c91adb454a3af4c2f667a1651ce7f4a1654a803c6",
+      "wallSec": 6.91948,
+      "simSec": 2,
+      "simPerWall": 0.28904,
+      "peakRSSMiB": 894.64,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 72,
+      "full": 144,
+      "partial": 0,
+      "actualUpdates": 144,
+      "queries": 23874,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          56.495,
+          97.478
+        ],
+        "threadMs": [
+          51.641,
+          74.565
+        ],
+        "indexMs": [
+          16.35,
+          27.475
+        ],
+        "indexThreadMs": [
+          15.988,
+          23.811
+        ],
+        "solverMs": [
+          7.037,
+          13.568
+        ],
+        "solverThreadMs": [
+          7.927,
+          11.999
+        ],
+        "meanThreadMs": 54.492,
+        "meanIndexThreadMs": 16.191
+      }
+    },
+    {
+      "arm": "B",
+      "reads": {
+        "standing": 72,
+        "clearance": 72,
+        "turnout": 1728,
+        "port": 576,
+        "bearing": 288,
+        "link": 144
+      },
+      "trace": "0eaf19c5673773913c21d45db5174b57179b19798247cd027a7f02a09a0f4f85",
+      "steps": 120,
+      "course": "790155b47de950ef5ffff67c91adb454a3af4c2f667a1651ce7f4a1654a803c6",
+      "wallSec": 6.361,
+      "simSec": 2,
+      "simPerWall": 0.31442,
+      "peakRSSMiB": 865.47,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 72,
+      "full": 73,
+      "partial": 72,
+      "actualUpdates": 145,
+      "queries": 23874,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          50.484,
+          88.622
+        ],
+        "threadMs": [
+          45.95,
+          72.433
+        ],
+        "indexMs": [
+          14.29,
+          26.806
+        ],
+        "indexThreadMs": [
+          13.021,
+          20.029
+        ],
+        "solverMs": [
+          5.92,
+          12.181
+        ],
+        "solverThreadMs": [
+          5.736,
+          8.008
+        ],
+        "meanThreadMs": 49.918,
+        "meanIndexThreadMs": 14.333
+      }
+    },
+    {
+      "arm": "B",
+      "reads": {
+        "standing": 72,
+        "clearance": 72,
+        "turnout": 1728,
+        "port": 576,
+        "bearing": 288,
+        "link": 144
+      },
+      "trace": "121e041c55393fd2d3b7549dac65220c3a634d4d20d414924af4cb50b18957b8",
+      "steps": 120,
+      "course": "790155b47de950ef5ffff67c91adb454a3af4c2f667a1651ce7f4a1654a803c6",
+      "wallSec": 6.16068,
+      "simSec": 2,
+      "simPerWall": 0.32464,
+      "peakRSSMiB": 892.7,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 72,
+      "full": 73,
+      "partial": 72,
+      "actualUpdates": 145,
+      "queries": 23874,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          49.224,
+          131.734
+        ],
+        "threadMs": [
+          46.915,
+          68.1
+        ],
+        "indexMs": [
+          13.712,
+          30.002
+        ],
+        "indexThreadMs": [
+          11.997,
+          19.95
+        ],
+        "solverMs": [
+          5.614,
+          12.791
+        ],
+        "solverThreadMs": [
+          4.019,
+          8.009
+        ],
+        "meanThreadMs": 47.756,
+        "meanIndexThreadMs": 13.152
+      }
+    },
+    {
+      "arm": "A",
+      "reads": null,
+      "trace": "42b8787b1590b08daab3344ed6259efcf711e1630e8203be7d1e9f68f5fe31b1",
+      "steps": 120,
+      "course": "790155b47de950ef5ffff67c91adb454a3af4c2f667a1651ce7f4a1654a803c6",
+      "wallSec": 7.01557,
+      "simSec": 2,
+      "simPerWall": 0.28508,
+      "peakRSSMiB": 859.61,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 72,
+      "full": 144,
+      "partial": 0,
+      "actualUpdates": 144,
+      "queries": 23874,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          56.839,
+          79.411
+        ],
+        "threadMs": [
+          49.62,
+          66.052
+        ],
+        "indexMs": [
+          17.857,
+          31.618
+        ],
+        "indexThreadMs": [
+          16.0,
+          23.987
+        ],
+        "solverMs": [
+          5.508,
+          11.955
+        ],
+        "solverThreadMs": [
+          5.239,
+          8.022
+        ],
+        "meanThreadMs": 52.963,
+        "meanIndexThreadMs": 17.368
+      }
+    }
+  ],
+  "pooled": {
+    "A": {
+      "tickMs": [
+        56.804,
+        90.508
+      ],
+      "threadMs": [
+        50.546,
+        73.817
+      ],
+      "indexMs": [
+        17.587,
+        29.441
+      ],
+      "indexThreadMs": [
+        15.995,
+        23.811
+      ],
+      "solverMs": [
+        5.902,
+        13.077
+      ],
+      "solverThreadMs": [
+        7.531,
+        11.28
+      ],
+      "meanThreadMs": 53.727,
+      "meanIndexThreadMs": 16.78
+    },
+    "B": {
+      "tickMs": [
+        50.318,
+        88.622
+      ],
+      "threadMs": [
+        46.596,
+        68.1
+      ],
+      "indexMs": [
+        14.105,
+        26.806
+      ],
+      "indexThreadMs": [
+        12.017,
+        19.994
+      ],
+      "solverMs": [
+        5.684,
+        12.181
+      ],
+      "solverThreadMs": [
+        4.234,
+        8.008
+      ],
+      "meanThreadMs": 48.837,
+      "meanIndexThreadMs": 13.742
+    }
+  }
+}
