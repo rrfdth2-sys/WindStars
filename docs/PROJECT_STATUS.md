@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 10:49 C03 Four 发束与动作候选 J，保持 D
+
+- [9adbce5](https://github.com/rrfdth2-sys/WindStars/commit/9adbce582d36e129d33025afb9a532b6608da0c8) [证据](https://github.com/rrfdth2-sys/WindStars/blob/9adbce582d36e129d33025afb9a532b6608da0c8/checks/c03-four-20261229/README.zh-CN.md) blob b1b3f1acb36be784d3b99658e0a66355ceac9e4e。63de75b 已含 D，857 项源码基线及101 Web复现；J只改 src/animation/actions.ts，65骨、28动作、169202面、70资源及角色3绘制保持。真实高画质完整世界D/J各8次触控进入目标动作，错误0，首Q前46同步显示姿态袖臂接触15→4、累计发面825→34；首次Q后输入时机不一致，不作同帧因果。454、1804步独立对照接触137→47、644→232；2865对独立姿态非发63骨及位置/动作时序相同。四击106及控制时序仅静态。局部起跳664步108→109面，发束角度/落地有残留，需动态美术复核；不把单纯面数当手感或穿模深度，J保持HOLD，已发布D不替换。
+- [实际入口](https://github.com/rrfdth2-sys/WindStars/blob/9adbce582d36e129d33025afb9a532b6608da0c8/checks/c03-four-20261229/ENTRY.zh-CN.md) blob 2d8c10d190dea5079a23fbc5208dbf8b88c839f7；8次触摸各有响应，独立生产入口原生自动分辨率；真机FPS、Windows、Android、人工手感、四连实战及手柄 NOT RUN。补丁逆向恢复857项摘要。原保护不动，独立GitHub分支，新轨0m、无APK。共享额度85%。
+
 ## 2026-12-29 · 10:15 Forge/Blender G04 双庭院参数化交付
 
 - [152ebe9](https://github.com/rrfdth2-sys/WindStars/commit/152ebe9ac41155535a87afd4f4ca31b68664ecb2) [批量工法及验收](https://github.com/rrfdth2-sys/WindStars/blob/152ebe9ac41155535a87afd4f4ca31b68664ecb2/Blender-Workspace-20261224/k127-courtyard/README.md)，README blob eade2f994c78500f7501f61dd2d148dd37d44c3e。基于 63de75b Four 原始资产、已有原工坊宿主 7af70d5，隔离生成花篱庭院10登记实例、驿车庭院14实例；近/远三角面分别65957/23926及68772/29824。第三份密度0.75变体生成12实例。原生CLI、Studio V2实际导入/保存/下载/重编译、Blender 4.3.2独立进程重开及7内嵌贴图验证通过；8共享模型、23可编辑材质、无外链图片缺失。原工坊批处理 tools/batch.py，保存参数与近/远层，手工网格反向回写未验。
