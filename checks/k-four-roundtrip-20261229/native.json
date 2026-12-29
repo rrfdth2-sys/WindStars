@@ -1,10 +1,10 @@
 {
  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
- "closed": false,
- "steps": 39081,
- "trace": "00dd57a4dec6cec326ae85873f676ae45155348deb3ffcbc47bd37c60380b8d7",
- "events": 142,
- "keys": 63,
+ "closed": true,
+ "steps": 49612,
+ "trace": "95a52410c6b4f31509ed2b95f0846fb097634adad7dd62776962a90db92f54da",
+ "events": 176,
+ "keys": 68,
  "gestures": {
   "pointerdown": 55,
   "pointermove": 6726,
@@ -90,14 +90,14 @@
   true
  ],
  "bypass": 0,
- "solve": 39081,
- "restore": 39081,
+ "solve": 49612,
+ "restore": 49612,
  "peakSteps": [
   106,
   2630
  ],
- "stepsNot106": 38519,
- "observedRailM": 387.901037,
+ "stepsNot106": 49050,
+ "observedRailM": 517.201383,
  "worldHp": 100,
  "walkOffGround": [
   [
@@ -121,31 +121,35 @@
   [
    28650,
    28760
+  ],
+  [
+   49564,
+   49612
   ]
  ],
  "last": {
-  "n": 39081,
-  "phase": "wait:5",
+  "n": 49612,
+  "phase": "wait:48",
   "p": [
-   -95.97800040025616,
-   29.555799999999998,
-   -192.67759143296684
+   -90.0199966430664,
+   -25.57390151977539,
+   -198.24000549316406
   ],
-  "s": 131.10034580084422,
+  "s": 1.8000000000000007,
   "v": 0,
-  "lock": "west",
-  "station": "m02.silver-ridge.a",
-  "gear": 1,
+  "lock": "main",
+  "station": "m02.tide-ledge.b",
+  "gear": -1,
   "arm": "brake",
-  "busy": true,
-  "mounted": true,
+  "busy": false,
+  "mounted": false,
   "calling": false,
-  "side": "high",
+  "side": "low",
   "rider": true,
-  "cap": false,
+  "cap": true,
   "ground": true,
   "button": "",
-  "board": false,
+  "board": true,
   "fault": ""
  },
  "buttonGuards": [
@@ -203,6 +207,10 @@
   [
    29056,
    29458
+  ],
+  [
+   48760,
+   49162
   ]
  ],
  "liftRise": [
@@ -219,6 +227,10 @@
   [
    18566,
    21584
+  ],
+  [
+   44230,
+   47248
   ]
  ],
  "highArrivals": [
@@ -319,10 +331,41 @@
      29458
     ]
    ],
-   "upSpeed": 1.15
+   "upSpeed": 1.15,
+   "board": 39043,
+   "seated": 39076,
+   "deck": 44179,
+   "lift": 44181,
+   "down": [
+    44230,
+    47248
+   ],
+   "downSteps": 3019,
+   "dock": 47310,
+   "signal": 49306,
+   "main": 49368,
+   "target": 49370,
+   "park": 49520,
+   "exit": 49532,
+   "onFoot": 49564,
+   "rideSteps": 10444,
+   "returnRailM": 129.300346,
+   "returnTravel": -129.300346,
+   "returnLocks": [
+    [
+     48760,
+     49162
+    ]
+   ],
+   "downSpeed": -1.15,
+   "lowPoint": [
+    -90.02000000001307,
+    -25.5280003516674,
+    -198.24
+   ]
   }
  ],
- "ridesCompleted": 1,
+ "ridesCompleted": 2,
  "returnOnFoot": {
   "start": 23900,
   "end": 28725,
@@ -355,5 +398,48 @@
   ],
   "oreRiseM": 18.9,
   "oreSupportedSteps": 283
+ },
+ "settledSteps": 48,
+ "totalVerticalM": 233.740779,
+ "paired": {
+  "first": [
+   3097,
+   23948
+  ],
+  "second": [
+   28761,
+   49612
+  ],
+  "compared": 20852,
+  "fields": [
+   "s",
+   "v",
+   "lock",
+   "occupied",
+   "proved",
+   "seated",
+   "gear",
+   "arm",
+   "block",
+   "side",
+   "lift",
+   "dy",
+   "rider",
+   "busy",
+   "mounted",
+   "cap",
+   "calling",
+   "call",
+   "board",
+   "stop",
+   "station",
+   "body",
+   "parent",
+   "shell"
+  ],
+  "different": {},
+  "unpaired": 0,
+  "occupiedSteps": 1612,
+  "trackedBodySteps": 46592
  }
 }

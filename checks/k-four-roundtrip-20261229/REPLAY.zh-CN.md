@@ -481,11 +481,30 @@ if out['closed']:
  out['settledSteps']=len(rows)-out['runs'][1]['onFoot']
  out['totalVerticalM']=round(sum(abs(a.get('dy',0)) for a in rows),6)
 
+ # Compare independent observations on each trip, starting one step after the fresh tap.
+ # This comparison does not change the gameplay acceptance limits.
+ fields='s v lock occupied proved seated gear arm block side lift dy rider busy mounted cap calling call board stop station body parent shell'.split()
+ a,b=dispatch
+ path1=seg(a+1,out['runs'][0]['onFoot']+out['settledSteps'])
+ path2=seg(b+1,out['runs'][1]['onFoot']+out['settledSteps'])
+ diff=collections.Counter()
+ for r,t in zip(path1,path2):
+  for field in fields:
+   if r.get(field)!=t.get(field):diff[field]+=1
+ out['paired']=dict(first=[a+1,path1[-1]['n']],second=[b+1,path2[-1]['n']],compared=min(len(path1),len(path2)),fields=fields,
+  different=dict(diff),unpaired=abs(len(path1)-len(path2)),occupiedSteps=num(out['switchWestOccupied']),trackedBodySteps=sum(r['shell'] is not None for r in rows))
+ assert len(out['switchWestOccupied'])==4 and len(out['liftRise'])==len(out['liftDescent'])==2
+ assert all(p['s']==home and not p['v'] for p in seg(out['runs'][0]['park'],b))
+ for item in out['runs']:
+  assert abs(item['emptyRailM']-item['emptyTravel'])<1e-6 and abs(item['returnRailM']+item['returnTravel'])<1e-6
+ assert [e['label'] for e in ev if e['event']=='action']==['call','board','lift','main','auto','low','exit','call','call','board','lift','main','auto','low','exit']
+
 if out['closed']:
  end=json.loads((d/'complete.json').read_bytes())
  assert end['live'] and end['fresh'] and end['source']==out['source']
  assert end['trace']==digest and end['n']==end['solves']==len(rows)
  assert end['body']==first['shell'] and end['peer'].startswith(last['peer'])
+ assert end['controls']=='42e79c3ed5007e8c8ae8a88f96299d83f1afe310aa3cf4ccce28bad3001f9dd6'
  assert end['buffers']==[True,True] and end['batches']==len(batches)
  assert end['keys']==len(keys)+len([e for e in ev if e['event']=='action'])
  assert ev[-1]['label'].startswith('finish') and ev[-1]['event']=='done'
