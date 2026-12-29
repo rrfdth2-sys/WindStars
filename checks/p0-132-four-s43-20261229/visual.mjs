@@ -337,4 +337,10 @@ export async function run({page,cx,cy,save,metadata,opts}){
  assert(rows.every(d=>d.sides.slice(1).every(s=>s.main.audit&&s.mirror.audit)),'draw sequence audit');
  assert(rows.every(d=>d.graph.other===0),'world matrix audit');
  assert(rows.filter(d=>d.x>=196).every(d=>d.sides[1].main.stats.packed&&d.sides[1].mirror.stats.packed));
+ // The paired protocol is already saved. Auxiliary views never enter the
+ // primary totals, sample order, buffer stream or clock measurements.
+ const {inspect}=await import('./near.mjs');
+ try{await inspect(page,save)}catch(e){
+   save('aux-failure',{message:String(e.stack||e)});console.log('Four auxiliary failure',e.message);
+ }
 }

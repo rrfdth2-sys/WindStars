@@ -78,6 +78,12 @@ def source():
             if j<2:
                 n=w['measured'][2*i+j]
                 assert n==([993,207+lane['overlap']+18,786-lane['overlap'],18,'ok']if seen else [0,0,0,0,'edge'])
+    projection=d['projection']
+    assert [r['x']for r in projection]==[196,245,294]
+    for k,values in [('main',[(8.4267,2.198,15),(6.3578,1.8872,13),(5.5216,1.744,11)]),
+                     ('mirror',[(12.3308,9.2317,36),(9.5906,7.4874,30),(8.5623,6.6308,26)])]:
+        for q,expected in zip(projection,values):
+            p=q['eyes'][k];assert (p['width'],p['height'],p['union'])==expected and p['maxWidth']<1 and p['maxHeight']<1
 if __name__=='__main__':
     inputs();source()
     print("OK archive, 4 builds, source survey and guard receipts")

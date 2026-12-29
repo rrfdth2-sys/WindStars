@@ -78,7 +78,55 @@ def survey(root):
         assert f['draw']==sum(q['calls']for q in lanes.values())and f['tri']==sum(q['tri']for q in lanes.values())
         results.append(dict(x=x,serial=f['serial'],steps=f['steps'],active=f['active'],calls=f['draw'],tri=f['tri'],lanes=lanes,witness=digest(p)))
     return dict(environment=e,baseline=BASE,rootChildren=993,geometryCount=1,materialCounts=[326]*3+[5,4,4,1,1],
-        profileLengths=expected,staticTransformDigest=sha(pack(stock)),samples=results,duration=span(root,first,f['serial']))
+        profileLengths=expected,staticTransformDigest=sha(pack(stock)),projection=estimate(root),samples=results,duration=span(root,first,f['serial']))
+def estimate(folder):
+    from itertools import product
+    rows=[]
+    for x in (196,245,294):
+        d=json.loads((folder/('sample%d.json'%x)).read_bytes())
+        eyes={}
+        for eye,(w,h)in [('mirror',(768,480)),('main',(478,237))]:
+            pv=d['lanes'][eye]['pv']
+            def apply(a,x,y,z,r=1):
+                return [a[i]*x+a[4+i]*y+a[8+i]*z+a[12+i]*r for i in range(4)]
+            def project(m):
+                for corner in product([-.5,.5],repeat=3):
+                    a,b,c,t=apply(pv,*apply(m,*corner))
+                    assert t>0
+                    yield (a/t+1)*w/2,(1-b/t)*h/2
+            pixels=set();wid=[];hi=[];X=[];Y=[]
+            for o in d['objects'][:786]:
+                u,v=zip(*project(o['world']))
+                left,right,bottom,top=min(u),max(u),min(v),max(v)
+                X.extend((left,right));Y.extend((bottom,top))
+                wid.append(right-left);hi.append(top-bottom)
+                assert 0<left<right<w and 0<bottom<top<h
+                pixels.update(product(range(max(0,int(left)),min(w,math.ceil(right))),range(max(0,int(bottom)),min(h,math.ceil(top)))))
+            eyes[eye]=dict(width=round(max(X)-min(X),4),height=round(max(Y)-min(Y),4),union=len(pixels),
+                maxWidth=round(max(wid),4),maxHeight=round(max(hi),4))
+        rows.append(dict(x=x,eyes=eyes))
+    return rows
+
+def auxiliary(folder):
+    aux=read(folder/'near.json')
+    for s in ('start','end'):check_state(aux[s])
+    shots=aux['shots']
+    assert [(r['radius'],r['rise'],r['turn'])for r in shots]==[(9,6,7),(12,9,21),(4,2,7)]
+    for q in shots:
+        views=q['views'];a,b,c=views
+        assert ''.join(v['side']for v in views)=='ABA' and a['calls']==c['calls'] and len(set(v['tri']for v in views))==1
+        assert a['fixed']==b['fixed']==c['fixed']and a['submitted']==c['submitted']==0
+        assert a['stats']['reason']==c['stats']['reason']=='off'
+        assert b['stats']['batches']==b['submitted']==b['queries']
+        assert 0<=b['passed']<=b['submitted'] and b.get('unresolved',0)<=b['submitted']
+        assert a['calls']-b['calls']==b['stats']['packed']-b['submitted']
+        if q['radius']>4:assert b['fixed']==786 and b['stats']['packed']>0
+        else:assert 0<b['fixed']<786 and b['stats']['reason']=='edge'and not b['submitted']
+        for k,(s,t) in zip(('A0B1','A0A2','B1A2'),((a,b),(a,c),(b,c))):
+            assert (q['diff'][k]['count']==0)==(s['hash']==t['hash'])
+    return dict(camera='independent offscreen perspective',size=[768,480],source=digest(folder/'near.json'),
+        duration=span(folder,aux['start']['f']['serial'],aux['end']['f']['serial']),shots=shots)
+
 def visual(folder):
     env=environment(folder,'visual')
     raw=read(folder/'paired.json');stream=read(folder/'stream.json')
@@ -140,7 +188,7 @@ def visual(folder):
     assert all(a['serial']+1==b['serial'] and a['allocBytes']<=b['allocBytes'] for a,b in zip(stream,stream[1:]))
     history=[[s['serial'],s['placed']-p['placed'],s['writeBytes']-p['writeBytes'],s['allocBytes']-p['allocBytes'],s['subBytes']-p['subBytes']]
       for p,s in zip(stream,stream[1:])]
-    return dict(environment=env,baseline=BASE,duration=span(folder,rows[0]['serial'],rows[-1]['serial']),source={k:digest(folder/(k+'.json'))for k in ['paired','stream']},
+    return dict(environment=env,baseline=BASE,duration=span(folder,rows[0]['serial'],rows[-1]['serial']),auxiliary=auxiliary(folder),source={k:digest(folder/(k+'.json'))for k in ['paired','stream']},
        first=stream[0],last=stream[-1],perFrameColumns=['serial','placed','writeBytes','firstUseBytes','subBytes'],
        perFrame=history,rows=rows,summary=dict(calls=[sum(x['sides'][i]['calls'] for x in rows) for i in range(3)],
        triangles=[sum(x['sides'][i]['tri'] for x in rows)for i in range(3)],
