@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:00 M04 镜月湖+提示+M02最终HUD三项受控构建
+
+- [39f0a0d](https://github.com/rrfdth2-sys/WindStars/commit/39f0a0dfe20dc15397b52277fa28e2cfcd41496b) [报告](https://github.com/rrfdth2-sys/WindStars/blob/39f0a0dfe20dc15397b52277fa28e2cfcd41496b/checks/m04-four-triad-20261229/README.zh-CN.md) blobe7efc6e4ebbf96defd7be79ad78eac5db6996662。干净Four D精确A=27f8b16镜月湖、B=3f21849湖岸提示、C=8b673fd最终coach-toast（Git blob94f8ea6ca9081e9fad0ea55741bf773026f648e9），H仅合成CSS摘要；三合法顺序同树、三次完整回退857文件相同、24文件远端回读。原83路径保留共87，57开关、101入口、70原资源/17运行库、45组件检查合格；历史真实矩形静态核对4湖屏24/11.812/14.5/9px间隔、站前三屏hidden 0×0、普通公告仍相交。普通公告9px预计避让另独立试样未装入。组合Web游戏操作、实际行车、双鲤重跑、真实硬件/Android NOT RUN，不能当同版本联程。未叠K/CrestLand、C03或渲染/导出HOLD，原图物理存档冻结联锁双挡架保留，新增碰撞/灯/轨0，无APK。
+
 ## 2026-12-29 · 16:00 C03 四项组合真实Web实测，短坡FAIL，保持默认D
 
 - [58ac76f](https://github.com/rrfdth2-sys/WindStars/commit/58ac76f1af78845d95bfad288e6b6f74ca3bb3a7) [报告](https://github.com/rrfdth2-sys/WindStars/blob/58ac76f1af78845d95bfad288e6b6f74ca3bb3a7/checks/c03-quad-web-20261229/README.zh-CN.md) blob526f7ef91733b7a8d539b3b4cf35a17ee539ea09。独立dcc47be真实新档844×390高画质Chromium软渲染，原自适应降内部531×245，不用于同画质FPS。141显示采样/46可信触点，页面错误0，实际地面两次攻击后受击中断，未发三四击/伤害未知；蓄力取消及Q转闪避观察通过，普攻提前取消因触发到达待机未证明。短坡从推杆+36步已离地、+78下落，跳后滑翔 **FAIL**，与原D网页14个动作/接地相同、坐标差最大8.1cm；此前原生短坡PASS不代表实际Web通过，未定位Corner2失效条件。自然长帧四触点同852步送达，右闪4.4245m、前0.0043m，生成→接收约13.15s及rAF1383.3ms记录保留，非用户真实反应/硬件延迟；左Q/朝向/短推漏采仍待验。106伤害仅历史原生证据。8文件回读，未改代码、地图/物理/联锁/冻结/双挡架，新轨0m，无APK。四项组合HOLD不默认合入；真人/Windows/Android/真机FPS NOT RUN，锁已释放，阶段暂停，不重复重测。
