@@ -1,0 +1,577 @@
+{
+  "variant": "D",
+  "source": {
+    "commit": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+    "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+    "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+    "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+    "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99"
+  },
+  "driver": "15b6a4a5e2270d1f9e50a1a64b2a7dc320be06d6b0ed224adcec88786975ebca",
+  "engine": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "loaded": 90,
+  "poses": 187,
+  "stepRange": [
+    60,
+    1176
+  ],
+  "closed": true,
+  "fresh": true,
+  "quality": 2,
+  "screen": [
+    844,
+    390
+  ],
+  "pixels": [
+    [
+      [
+        844,
+        390
+      ],
+      60,
+      72,
+      3
+    ],
+    [
+      [
+        776,
+        358
+      ],
+      78,
+      108,
+      6
+    ],
+    [
+      [
+        708,
+        327
+      ],
+      114,
+      144,
+      6
+    ],
+    [
+      [
+        641,
+        296
+      ],
+      150,
+      180,
+      6
+    ],
+    [
+      [
+        573,
+        265
+      ],
+      186,
+      216,
+      6
+    ],
+    [
+      [
+        531,
+        245
+      ],
+      222,
+      1176,
+      160
+    ]
+  ],
+  "start": [
+    -0.00021614498109556735,
+    18.29810012817383,
+    114.9988784790039
+  ],
+  "end": [
+    -43.72770690917969,
+    -0.6278250968456268,
+    16.440778732299805
+  ],
+  "hurt": [],
+  "buttonDown": [
+    "stick",
+    "world",
+    "run",
+    "jump",
+    "stick",
+    "stick",
+    "attack",
+    "attack",
+    "Q"
+  ],
+  "attackDownAt": [
+    858,
+    978
+  ],
+  "hints": [],
+  "hintWithoutBox": [],
+  "animations": [
+    [
+      "idle",
+      60,
+      222,
+      28
+    ],
+    [
+      "start",
+      228,
+      228,
+      1
+    ],
+    [
+      "run",
+      234,
+      252,
+      4
+    ],
+    [
+      "air",
+      258,
+      282,
+      5
+    ],
+    [
+      "fall",
+      288,
+      300,
+      3
+    ],
+    [
+      "glide",
+      306,
+      858,
+      93
+    ],
+    [
+      "plunge",
+      864,
+      864,
+      1
+    ],
+    [
+      "swim",
+      870,
+      1176,
+      52
+    ]
+  ],
+  "charge": [],
+  "toast": [],
+  "inputs": [
+    {
+      "event": "pointerdown",
+      "control": "stick",
+      "id": 2,
+      "step": 108,
+      "anim": "idle",
+      "age": 1.733333333333332,
+      "label": "stick",
+      "xy": [
+        87,
+        303
+      ],
+      "firstLaterDisplay": [
+        114,
+        "idle",
+        ""
+      ]
+    },
+    {
+      "event": "pointermove",
+      "control": "stick",
+      "id": 2,
+      "step": 126,
+      "anim": "idle",
+      "age": 2.033333333333331,
+      "label": "stick",
+      "xy": [
+        89,
+        303
+      ],
+      "firstLaterDisplay": [
+        132,
+        "idle",
+        ""
+      ]
+    },
+    {
+      "event": "pointermove",
+      "control": "stick",
+      "id": 2,
+      "step": 162,
+      "anim": "idle",
+      "age": 2.633333333333329,
+      "label": "stick",
+      "xy": [
+        87,
+        303
+      ],
+      "firstLaterDisplay": [
+        168,
+        "idle",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "world",
+      "id": 3,
+      "step": 162,
+      "anim": "idle",
+      "age": 2.633333333333329,
+      "label": "world",
+      "xy": [
+        538,
+        146
+      ],
+      "firstLaterDisplay": [
+        168,
+        "idle",
+        ""
+      ]
+    },
+    {
+      "event": "pointermove",
+      "control": "world",
+      "id": 3,
+      "step": 174,
+      "anim": "idle",
+      "age": 2.833333333333328,
+      "label": "world",
+      "xy": [
+        453,
+        146
+      ],
+      "firstLaterDisplay": [
+        180,
+        "idle",
+        ""
+      ]
+    },
+    {
+      "event": "pointermove",
+      "control": "stick",
+      "id": 2,
+      "step": 222,
+      "anim": "idle",
+      "age": 3.6333333333333253,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        228,
+        "start",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "run",
+      "id": 4,
+      "step": 252,
+      "anim": "run",
+      "age": 0.3333333333333333,
+      "label": "run",
+      "xy": [
+        708,
+        330
+      ],
+      "firstLaterDisplay": [
+        258,
+        "air",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "jump",
+      "id": 5,
+      "step": 300,
+      "anim": "fall",
+      "age": 0.26666666666666666,
+      "label": "jump",
+      "xy": [
+        782,
+        322
+      ],
+      "firstLaterDisplay": [
+        306,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "stick",
+      "id": 2,
+      "step": 372,
+      "anim": "glide",
+      "age": 1.183333333333334,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        378,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "world",
+      "id": 3,
+      "step": 372,
+      "anim": "glide",
+      "age": 1.183333333333334,
+      "label": "world",
+      "xy": [
+        453,
+        146
+      ],
+      "firstLaterDisplay": [
+        378,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "run",
+      "id": 4,
+      "step": 372,
+      "anim": "glide",
+      "age": 1.183333333333334,
+      "label": "run",
+      "xy": [
+        708,
+        330
+      ],
+      "firstLaterDisplay": [
+        378,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "jump",
+      "id": 5,
+      "step": 372,
+      "anim": "glide",
+      "age": 1.183333333333334,
+      "label": "jump",
+      "xy": [
+        782,
+        322
+      ],
+      "firstLaterDisplay": [
+        378,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "stick",
+      "id": 6,
+      "step": 504,
+      "anim": "glide",
+      "age": 3.383333333333326,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        510,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "stick",
+      "id": 6,
+      "step": 630,
+      "anim": "glide",
+      "age": 5.483333333333319,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        636,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "stick",
+      "id": 7,
+      "step": 642,
+      "anim": "glide",
+      "age": 5.6833333333333185,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        648,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "stick",
+      "id": 7,
+      "step": 738,
+      "anim": "glide",
+      "age": 7.283333333333313,
+      "label": "stick",
+      "xy": [
+        87,
+        261
+      ],
+      "firstLaterDisplay": [
+        744,
+        "glide",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "attack",
+      "id": 8,
+      "step": 858,
+      "anim": "glide",
+      "age": 9.283333333333374,
+      "label": "银辉剑舞 · 长按蓄力",
+      "xy": [
+        761,
+        256
+      ],
+      "firstLaterDisplay": [
+        864,
+        "plunge",
+        ""
+      ]
+    },
+    {
+      "event": "pointercancel",
+      "control": "attack",
+      "id": 8,
+      "step": 930,
+      "anim": "swim",
+      "age": 1.0333333333333345,
+      "label": "银辉剑舞 · 长按蓄力",
+      "xy": [
+        761,
+        256
+      ],
+      "firstLaterDisplay": [
+        936,
+        "swim",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "attack",
+      "id": 9,
+      "step": 978,
+      "anim": "swim",
+      "age": 1.8333333333333317,
+      "label": "银辉剑舞 · 长按蓄力",
+      "xy": [
+        761,
+        256
+      ],
+      "firstLaterDisplay": [
+        984,
+        "swim",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "attack",
+      "id": 9,
+      "step": 978,
+      "anim": "swim",
+      "age": 1.8333333333333317,
+      "label": "银辉剑舞 · 长按蓄力",
+      "xy": [
+        761,
+        256
+      ],
+      "firstLaterDisplay": [
+        984,
+        "swim",
+        ""
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "control": "Q",
+      "id": 10,
+      "step": 1098,
+      "anim": "swim",
+      "age": 3.8333333333333246,
+      "label": "踏风突进",
+      "xy": [
+        743,
+        184
+      ],
+      "firstLaterDisplay": [
+        1104,
+        "swim",
+        ""
+      ]
+    },
+    {
+      "event": "pointerup",
+      "control": "Q",
+      "id": 10,
+      "step": 1098,
+      "anim": "swim",
+      "age": 3.8333333333333246,
+      "label": "踏风突进",
+      "xy": [
+        743,
+        184
+      ],
+      "firstLaterDisplay": [
+        1104,
+        "swim",
+        ""
+      ]
+    }
+  ],
+  "shots": {
+    "north": {
+      "first": 84,
+      "end": 84,
+      "sha256": "5d7f822fd68b97467578ad72398e29f1656604851bafb7823fc61d125051fedd",
+      "bytes": 12583,
+      "radar": true
+    },
+    "turned": {
+      "first": 204,
+      "end": 204,
+      "sha256": "bee53266de3d1151a40bed9a0d8862865b6a56e75d64db478e4972341b4653be",
+      "bytes": 12298,
+      "radar": true
+    }
+  },
+  "errors": [],
+  "sha256": "91368b336efd3c10adc6f6996612ad16327af1ed52cfc2143488592b4d22d17d"
+}

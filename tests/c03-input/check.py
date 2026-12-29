@@ -151,7 +151,108 @@ def validate_look():
     assert at(368)['pointers']==0 and not at(368)['keys']
     print('D native look, pinch, gait, interruption and pointer ownership agree across 368 steps.')
 
+
+def web_summary(data):
+    """Rebuild the observed HUD and event summary. Never derive opponent HP from a label."""
+    start,frames,events=data['start'],data['rows'],data['events']
+    assert data['fresh'] and not data['failure'] and not data['errors']
+    assert data['entry']=='https://appassets.androidplatform.net/index.html'
+    assert data['identity']['commit']=='63de75b59f15aaf1cebbc80daa60313360e010ab'
+    assert data['identity']['model']==load('build.json')['model']
+    assert data['identity']['runtime']==load('build.json')['runtime']
+    assert all(e['trusted'] and e['source']=='touch' for e in events)
+    assert start['quality']==2 and start['skills'] and start['bones']==65 and len(start['clips'])==28
+    assert all(p['visible'] for p in start['points'].values())
+    assert all(f['closed'] and not f['busy'] and f['quality']==2 and f['renderer']['calls']>0 for f in frames)
+    assert len(frames)>0 and all(a['ts']<b['ts'] and a['step']<=b['step'] for a,b in zip(frames,frames[1:]))
+    assert all(f['n']==i+1 for i,f in enumerate(frames))
+    assert frames[0]['hp']==100
+    def ranges(key,skip=('' ,)):
+        result=[]
+        for label,rows in groupby(frames,key=lambda f:f[key]):
+            rows=list(rows)
+            if label in skip:continue
+            result.append([label,rows[0]['step'],rows[-1]['step'],len(rows)])
+        return result
+    hurt=[[r['step'],l['hp'],r['hp'],r['anim'],r['hint']] for l,r in zip(frames,frames[1:]) if l['hp']>r['hp']]
+    inputs=[]
+    for e in events:
+        if e['type']=='lostpointercapture':continue
+        r=next((f for f in frames if f['step']>e['step']),None)
+        inputs.append(dict(event=e['type'],control=e['control'],id=e['id'],step=e['step'],
+                           anim=e['anim'],age=e['age'],label=e['label'],xy=[e['x'],e['y']],
+                           firstLaterDisplay=[r['step'],r['anim'],r['hint']] if r else None))
+    downs=[e for e in events if e['type']=='pointerdown']
+    attack=[e for e in downs if e['control']=='attack']
+    hint=ranges('hint')
+    return dict(variant=data['variant'],source=data['identity'],driver=data['driver'],engine=data['engine'],
+                loaded=data['loaded'],poses=len(frames),stepRange=[frames[0]['step'],frames[-1]['step']],
+                closed=all(f['closed'] for f in frames),fresh=data['fresh'],quality=start['quality'],
+                screen=start['screen'],pixels=ranges('px'),start=start['p'],end=frames[-1]['p'],hurt=hurt,
+                buttonDown=[e['control'] for e in downs],attackDownAt=[e['step'] for e in attack],
+                hints=hint,hintWithoutBox=[f['step'] for f in frames if f['hint'] and not f['hintBox']],
+                animations=ranges('anim'),charge=ranges('charge',(0,)),
+                toast=ranges('toast'),inputs=inputs,shots=data['shots'],errors=data['errors'])
+
+def validate_web_record(name, selected):
+    """Recompute the report from a fresh-profile log, including all unseen phases."""
+    data=readraw(name)
+    original=(out/(name+'.json.gz')).read_bytes()
+    report=web_summary(data)
+    report['sha256']=sha(gzip.decompress(original))
+    assert report==load(name+'.json'),name
+    assert report['variant']==name.rsplit('-',1)[1] and 1<=report['loaded']<=101
+    assert report['screen']==[844,390] and data['viewport']==dict(width=844,height=390)
+    assert report['engine']=='78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121'
+    assert data['start']['colliders']==19636 and data['start']['services']==3
+    assert abs(report['start'][0])<.1 and abs(report['start'][2]-115)<.1
+    if report['variant']=='D':
+        assert report['source']['web']=='c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06'
+        assert report['source']['launcher']=='647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749'
+    else:
+        assert report['variant']=='Cue'
+        assert all(report['source'][k]==load('build.json')[k] for k in ('web','launcher'))
+    for shot in selected:
+        path=out/(name+'-'+shot+'.png')
+        b=path.read_bytes()
+        record=data['shots'][shot]
+        assert len(b)==record['bytes'] and sha(b)==record['sha256']
+        assert b.startswith(b'\x89PNG\r\n\x1a\n')
+        if not record.get('radar'):
+            assert tuple(int.from_bytes(b[i:i+4],'big') for i in [16,20])==tuple(report['screen'])
+    assert data['events'] and all(ev['after']<=report['poses'] for ev in data['events'])
+    captured=set()
+    for e in data['events']:
+        if e['type']=='pointerdown':
+            assert e['id'] not in captured
+            captured.add(e['id'])
+        if e['type'] in ('pointerup','pointercancel'):
+            assert e['id'] in captured
+            captured.remove(e['id'])
+    assert not captured
+    print(name,report['poses'],'observed frames,',len(data['events']),'touch events,',len(selected),'images verified')
+    return data,report
+
+
+def validate_slope():
+    data,s=validate_web_record('web-D',['north','turned'])
+    assert data['shots']['north']['sha256']!=data['shots']['turned']['sha256']
+    assert s['poses']==187 and not s['hurt'] and not s['hints'] and not s['charge']
+    assert s['buttonDown']==['stick','world','run','jump','stick','stick','attack','attack','Q']
+    assert [e['xy'] for e in s['inputs'][:5]]==[[87,303],[89,303],[87,303],[538,146],[453,146]]
+    assert [a[0] for a in s['animations']]==['idle','start','run','air','fall','glide','plunge','swim']
+    assert all(r['stick']=='translate(0px, 0px)' and r['anim']=='idle' for r in data['rows'] if 132<=r['step']<=162)
+    jump=next(e for e in s['inputs'] if e['control']=='jump' and e['event']=='pointerdown')
+    assert jump['anim']=='fall' and jump['firstLaterDisplay'][1]=='glide'
+    assert len([e for e in s['inputs'] if e['event']=='pointerup' and e['step']==372])==4
+    assert all(not r['stick'] for r in data['rows'] if 378<=r['step']<=504)
+    assert any(e['tag']=='duel-NOT-RUN' for e in data['observations'])
+    assert all(r['hp']==100 for r in data['rows'])
+    assert not any(r['anim'].startswith(('slash','lunge')) for r in data['rows'])
+
+
 if __name__=='__main__':
     validate_native()
     validate_miss()
     validate_look()
+    validate_slope()
