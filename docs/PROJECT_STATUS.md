@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:53 P0 水面实际UV裁剪核查HOLD
+
+- [e9f2a118](https://github.com/rrfdth2-sys/WindStars/commit/e9f2a1184ebc5a609a4c3153d4b083a44faf4685) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e9f2a1184ebc5a609a4c3153d4b083a44faf4685/checks/p0-four-reflection-uv-20261229/README.zh-CN.md) blob2749f502acff38ccb6969a2d273aefe2c4181350。四原机位8527反射实绘，按真实波纹、边缘抗锯齿、uv钳制及过滤保守扩张后，包围球初筛分离144/104/1/3共252笔，普通盒79/67/0/0。忽略波纹会错误多算391笔；反射目标保护约60–62%，事后包围球不证明镜面实际绘制时点，故确认安全少0笔，不改运行时，无补丁。6文件回读，运行推进0、新Web/像素/硬件FPS NOT RUN，未占用Windows；正式地图/物理/冻结/双挡架保留，新轨0m，无APK。水面微调两方向均收口，优先真实主线程架构/无必要远处闲置模拟，而非反复裁剪。
+
 ## 2026-12-29 · 16:43 P0 整趟反射屏外剔除核查HOLD
 
 - [9beebbe](https://github.com/rrfdth2-sys/WindStars/commit/9beebbe4aeb4f6dc67a50c3f322ec41e8e6dadc9) [报告](https://github.com/rrfdth2-sys/WindStars/blob/9beebbe4aeb4f6dc67a50c3f322ec41e8e6dadc9/checks/p0-four-reflection-coverage-20261229/README.zh-CN.md) blob6649bdc54cc5acd523001f954fdda6b111446701。四原视角18152实绘、镜面8527(46.98%)，四视锥均切真实水面，528/572湖面命中采样不被地形遮挡；0/−75/+115/+288各159/186/173/10。+288湖原点在视锥外但左缘仍有水，不能按中心点或朝向停整反射，安全证明整趟可跳0。原调度仅画质/高度/半径条件且回调涉及镜面预热、天空、阴影复位，本轮不改。新Web/像素/硬件均未测，冻结/联锁双挡架、原画质地图不动，新轨0m，无APK。整趟跳过不推；可进一步有界核查可见水实际反射采样范围裁剪是否能够安全减少大批绘制，非缩减分辨率。
