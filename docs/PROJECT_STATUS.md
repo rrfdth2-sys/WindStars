@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 13:28 C03 坡面误攀爬 Corner2，独立候选 HOLD
+
+- [6e00a19](https://github.com/rrfdth2-sys/WindStars/commit/6e00a19d5a5dadd475cd70bdd94aca6d38647a99) [原始报告](https://github.com/rrfdth2-sys/WindStars/blob/6e00a19d5a5dadd475cd70bdd94aca6d38647a99/checks/c03-slope-20261229/README.zh-CN.md) blob 2e95a3e4058c1fa401e89832d2780405e1ea3df5。原 D 擦坡旁方盒误攀爬、不按跳也离地86步（1.43s），300步时脚底离地2.418m后按跳触发滑翔；Corner2 接触局部短边守卫，86步误离地消除，83/85/87像素镜头对照301步均起跳，正面/斜向攀爬、正常主动收放翼不变。9组3168对原生真实控制器求解，未改物理或角色资源。前一版斜向判据误伤/Corner相邻角度失败均保留原始记录。
+- 松岭南站13515步，至入座13417步原D逐字节一致，后98步仅Corner2单独同站下车恢复胶囊、横移0.325m，非同输入A/B。101 Web清单核验/70静态资源与17运行库不变/857源码回退核验。保持原Four D，Corner2和Cue均HOLD；共享浏览器锁忙未运行，真Web手感、实战、Windows、Android、硬件FPS NOT RUN；蓄意贴短边上墙需复查。正式地图、冻结、联锁、双挡架不动，新轨0m，无APK。
+
 ## 2026-12-29 · 12:45 C03 实战输入与命中反馈 Cue，保持 HOLD
 
 - [8f91d51](https://github.com/rrfdth2-sys/WindStars/commit/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012) [报告](https://github.com/rrfdth2-sys/WindStars/blob/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012/checks/c03-input-20261229/README.zh-CN.md) blob8eb83ef5c2d774ccf459dd17a032ca7845efa295。[原生实战](https://github.com/rrfdth2-sys/WindStars/blob/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012/checks/c03-input-20261229/NATIVE.zh-CN.md) blob851089b105d7969300b58862a12166e10798c7c1。准确Four默认D实际灵体主动攻击、四击19/24/29/34=106含末击溢出；连按清命中提示只留2步（约33ms游戏时），隔离Cue恢复20/25/29步，5组3392对真实原生求解输入边沿、位移、动作、血量、队列、取消时机逐步一致；早按窗口拒绝、下一步衔接，蓄力被击中断不误发重剑、敌人死亡/挥空清旧提示。另368步原生镜头、摇杆及取消通过，宿主模拟DOM非真实浏览器捕获。生产Web坡面187帧/31触控发生离地滑翔越过敌人未交战，地面加载时云机断连，渲染锁两次等待1050秒未取得，网页四连/取消/真实手感/Win/Android/FPS NOT RUN；Cue默认HOLD、不合入D。发现坡面多次短攀爬/离地切换，现原行为未改。5提交28文件回读，撤回857文件相同，原模型/资源/正式图/物理/铁路/双挡架/冻结主线不动、新轨0m、无APK。当前额度72%。
