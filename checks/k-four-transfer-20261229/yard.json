@@ -1,0 +1,1445 @@
+{
+  "separate": true,
+  "notSameBuildEndToEnd": true,
+  "overlay": {
+    "compiler": {
+      "esbuild": "0.25.12",
+      "prefixSha": "c212d3f9c180f93b14c5b21fe7e49d5070d2d4570356c4b2454bf67101a94547",
+      "changedSha": "4252952b25bc358b677f17f2cbed5890a155c479183bcbf17fdb80d1b01faf41",
+      "suffixSha": "92bd25efc35de9f964b1fb4331b85e7e40b28375e13fdb04c5f527c08592ab0d",
+      "suffixBytes": 13309
+    },
+    "original": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+    "isolated": "2d630d53ff26dfa9014c9b9ecd0d80ac5044a831c3d0d758c96b8661c06f4d2b",
+    "count": 101,
+    "sameWeb": 100,
+    "diff": [
+      [
+        {
+          "name": "assets/index-DK68jbE2.css",
+          "bytes": 34401,
+          "sha256": "a832c82d2eaa8364ad0a180ff58551c45503782bec0bdba83afaed13f3a8b136"
+        },
+        {
+          "name": "assets/index-DK68jbE2.css",
+          "bytes": 34837,
+          "sha256": "2731b0e22456b31d0a19474f7fcd7bd6598bddbaed4e976a30f72e6f43b2bcf8"
+        }
+      ]
+    ],
+    "beforeStyle": "bda4e5ca25061d3bd4eb61836e372a832456a3dc7643aaf1a6e099e2bc502914",
+    "afterStyle": "b0d16b726d6807d8ac44f7474782fb2dde2c618a82bf9fe1f5f90a3bc00d5408",
+    "patch": "e4c2ce4fdfa7d4294484fafd4904a05dcea4c2e93d252359f412d38598c0aff9",
+    "reversed": true,
+    "launcher": "ec60bbdbafce7d42a409619ec3c6e44c0c6cb600190f79b8a85328fcfccea3a0",
+    "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+    "note": "local test only, separate profile, original JS unchanged"
+  },
+  "fixture": "31005b8665855d0a4bf9d7e89547cf610cc737aecf7a8da782aa4c95b6576151",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "script": "a5ee9948a4aecf61f9c6d15969c766f3cd5e1ce20a8d3c762c81268e92323728",
+  "layout": [
+    {
+      "label": "station",
+      "step": 28,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.24390090942383,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        740,
+        360,
+        1
+      ],
+      "coachVisible": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        220,
+        52,
+        334,
+        104
+      ],
+      "controls": {
+        "call": {
+          "box": [
+            404,
+            56,
+            46,
+            46
+          ],
+          "label": "召唤矿车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "park": {
+          "box": [
+            454,
+            56,
+            46,
+            46
+          ],
+          "label": "退储",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stop": {
+          "box": [
+            504,
+            56,
+            46,
+            46
+          ],
+          "label": "停止",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "sit": {
+          "box": [
+            354,
+            106,
+            46,
+            46
+          ],
+          "label": "落座",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stand": {
+          "box": [
+            404,
+            106,
+            46,
+            46
+          ],
+          "label": "起身",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "deploy": {
+          "box": [
+            454,
+            106,
+            46,
+            46
+          ],
+          "label": "放下踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "retract": {
+          "box": [
+            504,
+            106,
+            46,
+            46
+          ],
+          "label": "收起踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "passenger": {
+          "box": [
+            263,
+            248,
+            120,
+            46
+          ],
+          "label": "召唤客车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          690.1199951171875,
+          14,
+          35.8800048828125,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          292,
+          3,
+          76,
+          46
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        292,
+        3,
+        156,
+        46
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          200,
+          68.390625,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "station-844",
+      "step": 121,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.24390090942383,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        844,
+        390,
+        1
+      ],
+      "coachVisible": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        324,
+        52,
+        334,
+        104
+      ],
+      "controls": {
+        "call": {
+          "box": [
+            508,
+            56,
+            46,
+            46
+          ],
+          "label": "召唤矿车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "park": {
+          "box": [
+            558,
+            56,
+            46,
+            46
+          ],
+          "label": "退储",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stop": {
+          "box": [
+            608,
+            56,
+            46,
+            46
+          ],
+          "label": "停止",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "sit": {
+          "box": [
+            458,
+            106,
+            46,
+            46
+          ],
+          "label": "落座",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stand": {
+          "box": [
+            508,
+            106,
+            46,
+            46
+          ],
+          "label": "起身",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "deploy": {
+          "box": [
+            558,
+            106,
+            46,
+            46
+          ],
+          "label": "放下踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "retract": {
+          "box": [
+            608,
+            106,
+            46,
+            46
+          ],
+          "label": "收起踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "passenger": {
+          "box": [
+            315,
+            278,
+            120,
+            46
+          ],
+          "label": "召唤客车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          794.1200561523438,
+          14,
+          35.87994384765625,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          344,
+          3,
+          76,
+          46
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        344,
+        3,
+        156,
+        46
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          252,
+          74.09375,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "station-640",
+      "step": 133,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.24390090942383,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        640,
+        360,
+        1
+      ],
+      "coachVisible": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        120,
+        52,
+        334,
+        104
+      ],
+      "controls": {
+        "call": {
+          "box": [
+            304,
+            56,
+            46,
+            46
+          ],
+          "label": "召唤矿车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "park": {
+          "box": [
+            354,
+            56,
+            46,
+            46
+          ],
+          "label": "退储",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stop": {
+          "box": [
+            404,
+            56,
+            46,
+            46
+          ],
+          "label": "停止",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "sit": {
+          "box": [
+            254,
+            106,
+            46,
+            46
+          ],
+          "label": "落座",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stand": {
+          "box": [
+            304,
+            106,
+            46,
+            46
+          ],
+          "label": "起身",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "deploy": {
+          "box": [
+            354,
+            106,
+            46,
+            46
+          ],
+          "label": "放下踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "retract": {
+          "box": [
+            404,
+            106,
+            46,
+            46
+          ],
+          "label": "收起踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "passenger": {
+          "box": [
+            213,
+            248,
+            120,
+            46
+          ],
+          "label": "召唤客车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          590.1199951171875,
+          14,
+          35.8800048828125,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          192,
+          3,
+          76,
+          46
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        192,
+        3,
+        156,
+        46
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          150,
+          68.390625,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "station-740",
+      "step": 145,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.24390090942383,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        740,
+        360,
+        1
+      ],
+      "coachVisible": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        220,
+        52,
+        334,
+        104
+      ],
+      "controls": {
+        "call": {
+          "box": [
+            404,
+            56,
+            46,
+            46
+          ],
+          "label": "召唤矿车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "park": {
+          "box": [
+            454,
+            56,
+            46,
+            46
+          ],
+          "label": "退储",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stop": {
+          "box": [
+            504,
+            56,
+            46,
+            46
+          ],
+          "label": "停止",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        },
+        "sit": {
+          "box": [
+            354,
+            106,
+            46,
+            46
+          ],
+          "label": "落座",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "stand": {
+          "box": [
+            404,
+            106,
+            46,
+            46
+          ],
+          "label": "起身",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "deploy": {
+          "box": [
+            454,
+            106,
+            46,
+            46
+          ],
+          "label": "放下踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "retract": {
+          "box": [
+            504,
+            106,
+            46,
+            46
+          ],
+          "label": "收起踏板",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": true
+        },
+        "passenger": {
+          "box": [
+            263,
+            248,
+            120,
+            46
+          ],
+          "label": "召唤客车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          690.1199951171875,
+          14,
+          35.8800048828125,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          292,
+          3,
+          76,
+          46
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        292,
+        3,
+        156,
+        46
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          200,
+          68.390625,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "coach",
+      "step": 181,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.24390090942383,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        740,
+        360,
+        1
+      ],
+      "coachVisible": true,
+      "phase": "calling",
+      "brake": "power",
+      "door": false,
+      "same": true,
+      "total": 0,
+      "carS": 0,
+      "carV": 0,
+      "locked": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        163,
+        210.40625,
+        320,
+        97.59375
+      ],
+      "controls": {
+        "stop": {
+          "box": [
+            172,
+            257,
+            302,
+            44
+          ],
+          "label": "紧急停车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          690.1199951171875,
+          14,
+          35.8800048828125,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          262,
+          3,
+          106,
+          44
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        262,
+        3,
+        216,
+        44
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          200,
+          68.390625,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "coach-moved",
+      "step": 252,
+      "kButtons": {},
+      "tideVisible": false,
+      "stock": [
+        "m02.ridge-tide",
+        1.8000000000000007,
+        0,
+        0
+      ],
+      "ground": true,
+      "p": [
+        -61.764251708984375,
+        31.243801727294922,
+        -202.82183837890625
+      ],
+      "quality": 2,
+      "adaptive": false,
+      "offline": true,
+      "viewport": [
+        740,
+        360,
+        1
+      ],
+      "coachVisible": true,
+      "phase": "calling",
+      "brake": "power",
+      "door": false,
+      "same": true,
+      "total": 0.4471576818576442,
+      "carS": 0.4471576818576442,
+      "carV": 0.8369032756975714,
+      "locked": false,
+      "buffers": [
+        true,
+        true
+      ],
+      "panel": [
+        163,
+        210.40625,
+        320,
+        97.59375
+      ],
+      "controls": {
+        "stop": {
+          "box": [
+            172,
+            257,
+            302,
+            44
+          ],
+          "label": "紧急停车",
+          "hidden": false,
+          "display": "flex",
+          "hit": true,
+          "disabled": false
+        }
+      },
+      "settings": {
+        "box": [
+          690.1199951171875,
+          14,
+          35.8800048828125,
+          35.87999725341797
+        ],
+        "label": "",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "map": {
+        "box": [
+          14,
+          14,
+          95.76000213623047,
+          95.76000213623047
+        ],
+        "label": "N\n地图",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "run": {
+        "box": [
+          262,
+          3,
+          106,
+          44
+        ],
+        "label": "性能记录 10秒",
+        "hidden": false,
+        "display": "flex",
+        "hit": true,
+        "disabled": false
+      },
+      "copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "复制诊断JSON",
+        "hidden": true,
+        "display": "none",
+        "hit": false,
+        "disabled": false
+      },
+      "toolbar": [
+        262,
+        3,
+        216,
+        44
+      ],
+      "toast": [
+        "",
+        0,
+        [
+          200,
+          68.390625,
+          340,
+          20
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "noticeFrames": [],
+  "legs": [],
+  "photos": [
+    {
+      "name": "station",
+      "digest": "90efbd3d1c53996a58f9ef3ba86a1272840d29c4313f980f8481be3e82ca30ee"
+    },
+    {
+      "name": "coach",
+      "digest": "42b1dfe30013986af9f4095fde2b6464395a598a0e308ceb49b4ece5ca71333b"
+    }
+  ],
+  "nav": [
+    true,
+    true
+  ],
+  "events": [
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "settings",
+      "device": "",
+      "trusted": false,
+      "title": "",
+      "step": 12
+    },
+    {
+      "doc": 1,
+      "type": "change",
+      "id": "quality",
+      "trusted": false,
+      "step": 12
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "close",
+      "device": "",
+      "trusted": false,
+      "title": "×",
+      "step": 12
+    },
+    {
+      "doc": 1,
+      "type": "pointerdown",
+      "id": "settings",
+      "device": "touch",
+      "trusted": true,
+      "title": "",
+      "step": 132
+    },
+    {
+      "doc": 1,
+      "type": "pointerup",
+      "id": "settings",
+      "device": "touch",
+      "trusted": true,
+      "title": "",
+      "step": 132
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "settings",
+      "device": "touch",
+      "trusted": true,
+      "title": "",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerdown",
+      "id": "content",
+      "device": "touch",
+      "trusted": true,
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerup",
+      "id": "content",
+      "device": "touch",
+      "trusted": true,
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "content",
+      "device": "touch",
+      "trusted": true,
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerdown",
+      "id": "importSave",
+      "device": "touch",
+      "trusted": true,
+      "title": "导入存档",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerup",
+      "id": "importSave",
+      "device": "touch",
+      "trusted": true,
+      "title": "导入存档",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "importSave",
+      "device": "touch",
+      "trusted": true,
+      "title": "导入存档",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "saveFile",
+      "device": "",
+      "trusted": false,
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "change",
+      "id": "saveFile",
+      "trusted": false,
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerdown",
+      "id": "previewPack",
+      "device": "touch",
+      "trusted": true,
+      "title": "恢复并重启",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "pointerup",
+      "id": "previewPack",
+      "device": "touch",
+      "trusted": true,
+      "title": "恢复并重启",
+      "step": 138
+    },
+    {
+      "doc": 1,
+      "type": "click",
+      "id": "previewPack",
+      "device": "touch",
+      "trusted": true,
+      "title": "恢复并重启",
+      "step": 138
+    },
+    {
+      "doc": 2,
+      "type": "pointerdown",
+      "id": "passenger",
+      "device": "touch",
+      "trusted": true,
+      "title": "召唤客车",
+      "step": 169
+    },
+    {
+      "doc": 2,
+      "type": "pointerup",
+      "id": "passenger",
+      "device": "touch",
+      "trusted": true,
+      "title": "召唤客车",
+      "step": 169
+    },
+    {
+      "doc": 2,
+      "type": "click",
+      "id": "passenger",
+      "device": "touch",
+      "trusted": true,
+      "title": "召唤客车",
+      "step": 175
+    }
+  ],
+  "ready": [
+    {
+      "ready": "1",
+      "high": 2,
+      "adaptive": true,
+      "offline": true,
+      "touch": [
+        true,
+        1
+      ],
+      "view": [
+        740,
+        360,
+        1
+      ],
+      "size": [
+        680,
+        331
+      ],
+      "lost": false,
+      "p": [
+        -0.00016321949078701437,
+        18.298063888549805,
+        114.99915313720703
+      ],
+      "deck": [
+        -62.4743463247186,
+        31.23189663921701,
+        -200.97354556593015
+      ],
+      "controls": false,
+      "entry": true
+    },
+    {
+      "ready": "1",
+      "high": 2,
+      "adaptive": false,
+      "offline": true,
+      "touch": [
+        true,
+        1
+      ],
+      "view": [
+        740,
+        360,
+        1
+      ],
+      "size": [
+        740,
+        360
+      ],
+      "lost": false,
+      "p": [
+        -61.764251708984375,
+        31.243801727294922,
+        -202.82183837890625
+      ],
+      "deck": [
+        -62.4743463247186,
+        31.23189663921701,
+        -200.97354556593015
+      ],
+      "controls": false,
+      "entry": true
+    }
+  ],
+  "errors": [],
+  "crashes": 0,
+  "fresh": true,
+  "end": {
+    "errors": 0,
+    "pages": 1,
+    "manifest": 101,
+    "seen": 89
+  },
+  "closed": true
+}

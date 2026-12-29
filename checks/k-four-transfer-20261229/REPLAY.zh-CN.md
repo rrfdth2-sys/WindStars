@@ -9,6 +9,7 @@ sha256sum -c --quiet SHA256SUMS
 python3 -B audit.py
 python3 -B crest_check.py
 python3 -B layout_check.py
+python3 -B yard_check.py
 ~~~
 
 `records-*.jsonl.gz` 按编号解压拼接，每个新渲染采样保留原 JSON 行和换行。事件 `touch-*.jsonl.gz` 的 num 为当时已收到的样本数，hash 是前 num 行的原始字节 SHA-256。每次复核重算这些摘要及控制事件、导航、车辆和存储条件。n 为最近一帧看到的求解步号，input.step 为事件处理时游戏直接报告的步号。界面回调之间可能有多次求解，因此终点表述为首次观察到。地图、设置对话框暂停模拟时，同一序号可以记录多个输入。
@@ -120,7 +121,22 @@ cmp "$S/pair.json" "$W/order.local.json"
 
 此目录的 coach-toast.patch 是最终单份差异，替代早期版本。重新跑早期版的三个实显提示与首次召车前的反例，须使用 [8c23e84 记录的整个证据目录](https://github.com/rrfdth2-sys/WindStars/blob/8c23e8456ae8953a479cbaf29e6e90f1c35ee067/checks/k-four-transfer-20261229/REPLAY.zh-CN.md) 与该目录的 overlay.py、coach-toast.patch、probe.mjs，单独运行其中的样式构建和横屏测试。早期 probe.mjs 只接受早期清单。当前目录的 layout_check.py 固定早期读数和脚本摘要。两个版本不可叠加。
 
-最终样式的首次召车前实测待独立验证。
+以下只验证最终样式修订。先生成 station.local.json 和 fixture.json，按上文生成 W/css-run。使用新的浏览器资料和同一份初始文件。截图和档案只保存在私有目录。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+export WS_USER_TEST="$W" WS_LAYOUT="$W/yard-result" CHROMIUM_BIN
+mkdir "$WS_LAYOUT"
+cd "$W/css-run"
+node play.mjs --verify
+flock /tmp/windstars-render-serial.lock nice -n 12 ionice -c 3 taskset -c 0-6 node --v8-pool-size=1 "$S/yard_probe.mjs"
+cp "$S"/{yard_check.py,yard_probe.mjs,fixture.json,coach-toast.patch,overlay.json} "$WS_LAYOUT/"
+python3 -B "$WS_LAYOUT/yard_check.py" "$W/css-run/web/assets/index-DK68jbE2.css"
+cd "$BOOT"
+node play.mjs --verify
+~~~
 
 ## 合并构建与回退
 
