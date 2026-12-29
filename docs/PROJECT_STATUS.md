@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:48 C03 长帧方向 TapAim 与 Forge 东坡双路标
+
+- C03 [160b371](https://github.com/rrfdth2-sys/WindStars/commit/160b371fb39fd68b9ea26e70589b71e1071c192d) [报告](https://github.com/rrfdth2-sys/WindStars/blob/160b371fb39fd68b9ea26e70589b71e1071c192d/checks/c03-longframe-20261229/README.zh-CN.md) blobac41ff6da7891c0118ecffd2b4a67ff0347c0b47。原真实控制器+调度短测11组2648步373事件，350ms右闪从误前4.43m→右4.42m；600ms左Q从误前2.83m→左0.69m，与分帧轨迹一致；375ms转镜右闪恢复右向。分帧306+边界423步逐项一致。普通76ms短推仍漏、右闪人物朝向仍前、无实际地面错向Web事件复现；真实触控/人工/Win/Android/FPS未测，TapAim独立HOLD且未与f913855组合叠加。101入口、83摘要、70资源、857回退合格，24文件读回。
+- Forge [a60aa85](https://github.com/rrfdth2-sys/WindStars/commit/a60aa850b9a6180521b3ebcf6d6a93550a35275a) [路线和使用说明](https://github.com/rrfdth2-sys/WindStars/blob/a60aa850b9a6180521b3ebcf6d6a93550a35275a/Blender-Workspace-20261224/k127-east-waymarks/EAST.md) blob8b900e36b925f78bd02fad06d83f8f79446759a2。银岭站外青牌/木凳指北、东坡北弯朱牌指西；1219实际路线段静态扣半径余量1.133/1.072m、车包络9.909/2.807m。原配方两批、109部件，近远1288/444面，22/17实例批仅离线；Blender4.3.2重开重建、两GLB字节一致。私有 WindStars-East-Walk-Editable.zip 1,869,219B SHA256 5092d781d7bb99175fd1f037475788f9e3eb6389e3e23f5981042407d3befb59，31文件/两配方/两GLB/三CPU预览；[交付](https://github.com/rrfdth2-sys/WindStars/blob/a60aa850b9a6180521b3ebcf6d6a93550a35275a/Blender-Workspace-20261224/k127-east-waymarks/checks/east-delivery.json) blobf836826a36e718b6690d89a9e5157c67d90de12d；正式接入、美术HOLD，新构件游戏/Studio/Web/设备 NOT RUN。正式地图/冻结/物理/联锁及双挡架保留，0新增轨道碰撞点灯，无APK。
+
 ## 2026-12-29 · 14:28 C03 Cue + Corner2 + WallJump 可逆组合 HOLD
 
 - [f913855](https://github.com/rrfdth2-sys/WindStars/commit/f9138553e66b0377665e6845b98558c29cbee239) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f9138553e66b0377665e6845b98558c29cbee239/checks/c03-combo-20261229/README.zh-CN.md) blob3aa269b4f6a043bcf791399753895cf717c2fc57；原game.ts攀爬重叠逻辑受控合并，五条原生2394步/156输入与对应独立候选逐步一致；四击106、提示20/25/29/29步，击散敌后普攻及踏风取消、侧坡301起跳、正面攀爬、406仍贴墙起跳/443离墙开翼保留。未测有存活敌追击取消、贴墙跳撞檐之后、乘车长程。
