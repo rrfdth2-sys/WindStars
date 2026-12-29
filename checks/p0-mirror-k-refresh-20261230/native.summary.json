@@ -1,0 +1,78 @@
+{
+  "settled": {
+    "buildsByCaller": {},
+    "requested": 2,
+    "raw": 0,
+    "sceneCalls": 0,
+    "deferred": 2,
+    "inside": 0,
+    "solves": 2,
+    "nativeReads": 502,
+    "colliderWrites": 0,
+    "changed": 0,
+    "tideNextPoseWrites": {}
+  },
+  "click": {
+    "buildsByCaller": {
+      "stand": 1,
+      "stream": 2
+    },
+    "requested": 3,
+    "raw": 3,
+    "sceneCalls": 2,
+    "deferred": 0,
+    "inside": 0,
+    "solves": 0,
+    "nativeReads": 168,
+    "colliderWrites": 0,
+    "changed": 0,
+    "tideNextPoseWrites": {}
+  },
+  "post": {
+    "buildsByCaller": {
+      "lift": 12,
+      "stream": 1,
+      "stand": 11
+    },
+    "requested": 36,
+    "raw": 24,
+    "sceneCalls": 13,
+    "deferred": 12,
+    "inside": 0,
+    "solves": 12,
+    "nativeReads": 3882,
+    "colliderWrites": 144,
+    "changed": 0,
+    "tideNextPoseWrites": {
+      "rbSetNextKinematicTranslation": 5,
+      "rbSetNextKinematicRotation": 5
+    }
+  },
+  "steady": {
+    "buildsByCaller": {
+      "stand": 11,
+      "lift": 11
+    },
+    "requested": 33,
+    "raw": 22,
+    "sceneCalls": 11,
+    "deferred": 11,
+    "inside": 0,
+    "solves": 11,
+    "nativeReads": 3566,
+    "colliderWrites": 132,
+    "changed": 0,
+    "tideNextPoseWrites": {
+      "rbSetNextKinematicTranslation": 5,
+      "rbSetNextKinematicRotation": 5
+    }
+  },
+  "fullSites": {
+    "4": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > guard (world/local-index.ts) > obj.<computed> (world/local-index.ts) > obj.<computed> [as intersectionsWithShape] (world/sealed-cells.ts) > Physics.canStand (physics.ts) > waiting (cartography/m02-world-ride.ts) > tideReady (cartography/m02-world-ride.ts) > b.onclick (cartography/m02-world-ride.ts)",
+    "6": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > Physics.stream (physics.ts) > query (cartography/m02-world-ride.ts) > Object.query (cartography/m02-shaft-entry.ts) > checked (cartography/m02-shaft-host.ts) > Object.probe (cartography/m02-shaft-turnout.ts) > Object.probe (cartography/m02-shaft-host.ts) > provedSection (cartography/m02-world-ride.ts) > b.onclick (cartography/m02-world-ride.ts)",
+    "8": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > Physics.stream (physics.ts) > provedSection (cartography/m02-world-ride.ts) > b.onclick (cartography/m02-world-ride.ts)",
+    "12": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > Object.step (cartography/m02-lift-through.ts) > Object.update (cartography/m02-shaft-host.ts) > tickTide (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-jade-mirror-entry.ts) > Object.tick (cartography/m02-dual-entry.ts)",
+    "14": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > Physics.stream (physics.ts) > query (cartography/m02-world-ride.ts) > Object.query (cartography/m02-shaft-entry.ts) > checked (cartography/m02-shaft-host.ts) > Object.probe (cartography/m02-shaft-turnout.ts) > probe (cartography/m02-shaft-host.ts) > probe (cartography/rail-cart.ts) > Object.step (cartography/rail-cart.ts) > tickTide (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-jade-mirror-entry.ts) > Object.tick (cartography/m02-dual-entry.ts)",
+    "16": "query.update (world/sealed-cells.ts) > qp.update (world/local-index.ts) > guard (world/local-index.ts) > obj.<computed> (world/local-index.ts) > obj.<computed> [as intersectionsWithShape] (world/sealed-cells.ts) > Physics.canStand (physics.ts) > waiting (cartography/m02-world-ride.ts) > tickTide (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-world-ride.ts) > Object.tick (cartography/m02-jade-mirror-entry.ts) > Object.tick (cartography/m02-dual-entry.ts)"
+  }
+}

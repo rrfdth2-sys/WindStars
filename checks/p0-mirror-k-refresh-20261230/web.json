@@ -1,0 +1,499 @@
+{
+  "base": "80375fc61d79d1e8de9d26142a532c203299f8f0",
+  "source": "976698ee878ac633fc8e02181678453b0cebbad7e6c75cb89012be0c817679d3",
+  "web": "41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16",
+  "frames": 2050,
+  "fixed": 12295,
+  "groups": {
+    "wait": {
+      "endSteps": [
+        6829,
+        6943
+      ],
+      "frames": 20,
+      "fixed": 120,
+      "other": 0,
+      "inside": 2,
+      "delta": 2,
+      "extra": 0,
+      "reads": 6660,
+      "ms": 2950.7,
+      "outsideMs": 0,
+      "insideMs": 20.8,
+      "otherPct": 0.0,
+      "hist": {
+        "0": 20
+      }
+    },
+    "signal": {
+      "endSteps": [
+        6949,
+        7093
+      ],
+      "frames": 25,
+      "fixed": 150,
+      "other": 300,
+      "inside": 0,
+      "delta": 303,
+      "extra": 3,
+      "reads": 25499,
+      "ms": 10286.3,
+      "outsideMs": 4417.5,
+      "insideMs": 0,
+      "otherPct": 42.9455,
+      "hist": {
+        "12": 25
+      }
+    },
+    "switch": {
+      "endSteps": [
+        7099,
+        7141
+      ],
+      "frames": 8,
+      "fixed": 48,
+      "other": 96,
+      "inside": 0,
+      "delta": 96,
+      "extra": 0,
+      "reads": 2540,
+      "ms": 4452.1,
+      "outsideMs": 1783.3,
+      "insideMs": 0,
+      "otherPct": 40.0553,
+      "hist": {
+        "12": 8
+      }
+    },
+    "lower": {
+      "endSteps": [
+        7147,
+        9007
+      ],
+      "frames": 311,
+      "fixed": 1866,
+      "other": 3740,
+      "inside": 0,
+      "delta": 3740,
+      "extra": 0,
+      "reads": 340359,
+      "ms": 149643.5,
+      "outsideMs": 63250.6,
+      "insideMs": 0,
+      "otherPct": 42.2675,
+      "hist": {
+        "11": 2,
+        "12": 303,
+        "13": 5,
+        "17": 1
+      }
+    },
+    "lockIn": {
+      "endSteps": [
+        9013,
+        9055
+      ],
+      "frames": 8,
+      "fixed": 48,
+      "other": 96,
+      "inside": 0,
+      "delta": 96,
+      "extra": 0,
+      "reads": 5588,
+      "ms": 3428.4,
+      "outsideMs": 1546.8,
+      "insideMs": 0,
+      "otherPct": 45.1173,
+      "hist": {
+        "12": 8
+      }
+    },
+    "rise": {
+      "endSteps": [
+        9061,
+        12073
+      ],
+      "frames": 503,
+      "fixed": 3018,
+      "other": 6036,
+      "inside": 0,
+      "delta": 6036,
+      "extra": 0,
+      "reads": 350589,
+      "ms": 233304.6,
+      "outsideMs": 102102.3,
+      "insideMs": 0,
+      "otherPct": 43.7635,
+      "hist": {
+        "12": 503
+      }
+    },
+    "landing": {
+      "endSteps": [
+        12079,
+        12133
+      ],
+      "frames": 10,
+      "fixed": 60,
+      "other": 120,
+      "inside": 0,
+      "delta": 120,
+      "extra": 0,
+      "reads": 6913,
+      "ms": 4738.6,
+      "outsideMs": 2185.1,
+      "insideMs": 0,
+      "otherPct": 46.1128,
+      "hist": {
+        "12": 10
+      }
+    },
+    "upper": {
+      "endSteps": [
+        12139,
+        12307
+      ],
+      "frames": 29,
+      "fixed": 174,
+      "other": 354,
+      "inside": 0,
+      "delta": 354,
+      "extra": 0,
+      "reads": 37631,
+      "ms": 14575.4,
+      "outsideMs": 6147.4,
+      "insideMs": 0,
+      "otherPct": 42.1765,
+      "hist": {
+        "12": 27,
+        "13": 1,
+        "17": 1
+      }
+    },
+    "postClick": {
+      "endSteps": [
+        6949,
+        12307
+      ],
+      "frames": 894,
+      "fixed": 5364,
+      "other": 10742,
+      "inside": 0,
+      "delta": 10745,
+      "extra": 3,
+      "reads": 769119,
+      "ms": 420428.9,
+      "outsideMs": 181433.0,
+      "insideMs": 0,
+      "otherPct": 43.1543,
+      "hist": {
+        "11": 2,
+        "12": 884,
+        "13": 6,
+        "17": 2
+      }
+    }
+  },
+  "labels": "frame-end samples, total measured loop milliseconds, otherPct = outsideMs/ms * 100",
+  "counterGapsAll": [
+    [
+      762,
+      1
+    ],
+    [
+      1152,
+      2
+    ],
+    [
+      1212,
+      2
+    ],
+    [
+      2334,
+      1
+    ],
+    [
+      4020,
+      1
+    ],
+    [
+      6949,
+      3
+    ]
+  ],
+  "exceptionFields": "endStep section outside inside fullDelta unmeteredDifference reads netColliderChange",
+  "exceptions": [
+    [
+      6853,
+      "signal",
+      0,
+      1,
+      1,
+      0,
+      333,
+      0
+    ],
+    [
+      6913,
+      "signal",
+      0,
+      1,
+      1,
+      0,
+      333,
+      0
+    ],
+    [
+      6949,
+      "signal",
+      12,
+      0,
+      15,
+      3,
+      931,
+      0
+    ],
+    [
+      7147,
+      "lower",
+      17,
+      0,
+      17,
+      0,
+      3257,
+      0
+    ],
+    [
+      7237,
+      "lower",
+      13,
+      0,
+      13,
+      0,
+      1171,
+      0
+    ],
+    [
+      7459,
+      "lower",
+      13,
+      0,
+      13,
+      0,
+      1171,
+      16
+    ],
+    [
+      7651,
+      "lower",
+      11,
+      0,
+      11,
+      0,
+      1171,
+      0
+    ],
+    [
+      7711,
+      "lower",
+      13,
+      0,
+      13,
+      0,
+      1069,
+      15
+    ],
+    [
+      8695,
+      "lower",
+      13,
+      0,
+      13,
+      0,
+      1075,
+      0
+    ],
+    [
+      8869,
+      "lower",
+      11,
+      0,
+      11,
+      0,
+      1027,
+      0
+    ],
+    [
+      8893,
+      "lower",
+      13,
+      0,
+      13,
+      0,
+      1005,
+      -9
+    ],
+    [
+      12139,
+      "upper",
+      17,
+      0,
+      17,
+      0,
+      7735,
+      0
+    ],
+    [
+      12235,
+      "upper",
+      13,
+      0,
+      13,
+      0,
+      1075,
+      0
+    ]
+  ],
+  "transitions": [
+    [
+      6949,
+      "dock",
+      "signal",
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      true
+    ],
+    [
+      7099,
+      "dock",
+      "points",
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      true
+    ],
+    [
+      7147,
+      "dock",
+      "lower",
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ],
+      true
+    ],
+    [
+      9013,
+      "securing",
+      "lift",
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      9043,
+      "securing",
+      "lift",
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      9061,
+      "transfer",
+      "lift",
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      12079,
+      "landing",
+      "lift",
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      12097,
+      "landing",
+      "lift",
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      12127,
+      "landing",
+      "lift",
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      false
+    ],
+    [
+      12139,
+      "dock",
+      "upper",
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      true
+    ]
+  ]
+}
