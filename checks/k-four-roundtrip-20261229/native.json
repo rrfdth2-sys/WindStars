@@ -1,16 +1,17 @@
 {
  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
  "closed": false,
- "steps": 13417,
- "trace": "86b0ee0d7040de67ecdbff82980642cb8b1011fa3713470f4a80f4eb138a499e",
- "events": 42,
- "keys": 23,
+ "steps": 30000,
+ "trace": "0267c801293dca5d4c82bb965816bf8506f43e0d1c220f7e0644ff627254a912",
+ "events": 129,
+ "keys": 62,
  "gestures": {
-  "pointerdown": 18,
-  "pointermove": 2766,
-  "pointerup": 18
+  "pointerdown": 55,
+  "pointermove": 6726,
+  "pointerup": 55
  },
- "requestedBatches": 1,
+ "lastInputNotYetStepped": false,
+ "requestedBatches": 2,
  "interruptions": [],
  "spawn": [
   -8.380952931474894e-05,
@@ -59,9 +60,12 @@
   "air": []
  },
  "dispatch": [
-  3096
+  3096,
+  28760
  ],
- "turn": [],
+ "turn": [
+  28725
+ ],
  "entity": [
   3021,
   "m02.ridge-tide",
@@ -86,44 +90,61 @@
   true
  ],
  "bypass": 0,
- "solve": 13417,
- "restore": 13417,
+ "solve": 30000,
+ "restore": 30000,
  "peakSteps": [
   106,
   2630
  ],
- "stepsNot106": 12855,
- "observedRailM": 129.300346,
+ "stepsNot106": 29438,
+ "observedRailM": 278.627691,
  "worldHp": 100,
  "walkOffGround": [
   [
    1,
    3
+  ],
+  [
+   23964,
+   23978
+  ],
+  [
+   24987,
+   24989
   ]
  ],
- "riderOffVehicle": [],
- "last": {
-  "n": 13417,
-  "phase": "wait:5",
-  "p": [
-   -95.97800040025616,
-   29.555799999999998,
-   -192.67759143296684
+ "riderOffVehicle": [
+  [
+   23900,
+   23963
   ],
-  "s": 131.10034580084422,
-  "v": 0,
+  [
+   28650,
+   28760
+  ]
+ ],
+ "last": {
+  "n": 30000,
+  "phase": "until:high",
+  "p": [
+   -94.44918060302734,
+   29.068924560546876,
+   -193.8592529296875
+  ],
+  "s": 21.82699946880659,
+  "v": 1.15,
   "lock": "west",
-  "station": "m02.silver-ridge.a",
+  "station": "",
   "gear": 1,
-  "arm": "brake",
-  "busy": true,
-  "mounted": true,
-  "calling": false,
-  "side": "high",
-  "rider": true,
-  "cap": false,
+  "arm": "power",
+  "busy": false,
+  "mounted": false,
+  "calling": true,
+  "side": "low",
+  "rider": false,
+  "cap": true,
   "ground": true,
-  "button": "",
+  "button": "召车中",
   "board": false,
   "fault": ""
  },
@@ -142,15 +163,46 @@
    "afterRelease": 3084,
    "fresh": 3096,
    "button": "召唤潮汐矿车"
+  },
+  {
+   "navigation": 28560,
+   "guide": [
+    28650,
+    28697
+   ],
+   "move": [
+    28698,
+    28702
+   ],
+   "staleDown": 28669,
+   "afterRelease": 28713,
+   "fresh": 28725,
+   "button": "原地换向"
   }
  ],
+ "turnInterlock": {
+  "start": 28725,
+  "complete": 28748,
+  "nextTap": 28760,
+  "steps": 23,
+  "brakedSteps": 12
+ },
  "firstMotion": [
-  3104
+  3104,
+  28768
  ],
  "switchWestOccupied": [
   [
    3392,
    3794
+  ],
+  [
+   23096,
+   23498
+  ],
+  [
+   29056,
+   29458
   ]
  ],
  "liftRise": [
@@ -159,7 +211,12 @@
    8229
   ]
  ],
- "liftDescent": [],
+ "liftDescent": [
+  [
+   18566,
+   21584
+  ]
+ ],
  "highArrivals": [
   13367
  ],
@@ -190,8 +247,72 @@
      3794
     ]
    ],
-   "upSpeed": 1.15
+   "upSpeed": 1.15,
+   "board": 13379,
+   "seated": 13412,
+   "deck": 18515,
+   "lift": 18517,
+   "down": [
+    18566,
+    21584
+   ],
+   "downSteps": 3019,
+   "dock": 21646,
+   "signal": 23642,
+   "main": 23704,
+   "target": 23706,
+   "park": 23856,
+   "exit": 23868,
+   "onFoot": 23900,
+   "rideSteps": 10444,
+   "returnRailM": 129.300346,
+   "returnTravel": -129.300346,
+   "returnLocks": [
+    [
+     23096,
+     23498
+    ]
+   ],
+   "downSpeed": -1.15,
+   "lowPoint": [
+    -90.02000000001307,
+    -25.5280003516674,
+    -198.24
+   ]
   }
  ],
- "ridesCompleted": 0
+ "ridesCompleted": 1,
+ "returnOnFoot": {
+  "start": 23900,
+  "end": 28725,
+  "steps": 4825,
+  "xyzMeters": 414.089598,
+  "railMeters": 0.0,
+  "fromPoint": [
+   -90.02000000001307,
+   -25.5280003516674,
+   -198.24
+  ],
+  "toPoint": [
+   -94.44918060302734,
+   29.06885208129883,
+   -193.8592529296875
+  ],
+  "air": [
+   [
+    23964,
+    23978
+   ],
+   [
+    24987,
+    24989
+   ]
+  ],
+  "ore": [
+   25580,
+   25862
+  ],
+  "oreRiseM": 18.9,
+  "oreSupportedSteps": 283
+ }
 }

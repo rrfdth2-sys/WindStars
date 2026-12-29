@@ -344,7 +344,14 @@ assert all(k[1] in ('KeyA','KeyS','KeyW','KeyD','KeyR','KeyF','Space','ShiftLeft
 assert not any(k[0]>=flight and k[1] in ('KeyR','Space') for k in keys)
 stick=list(map(json.loads,split('stick')))
 gestures=collections.Counter(a[3] for a in stick)
-assert gestures['pointerdown']==gestures['pointerup']>0 and gestures['pointermove']>0
+held=False
+for item in stick:
+ if item[3]=='pointerdown':assert not held;held=True
+ elif item[3]=='pointerup':assert held;held=False
+ else:assert item[3]=='pointermove' and held
+assert gestures['pointermove']>0 and gestures['pointerup']>0
+if held:
+ assert not (d/'complete.json').exists() and stick[-1][0]==len(rows) and stick[-1][3]=='pointerdown'
 for n,x,z,op,sx,sz in stick:
  assert 0<=n<=len(rows) and math.hypot(x,z)<1.000001 and math.hypot(sx,sz)<1.000001
  if op=='pointerup':assert sx==sz==0
@@ -362,7 +369,7 @@ turn=[e['n'] for e in calls if e['button']=='原地换向']
 assert all(at(e['n'])['call'] and at(e['n'])['gear']==e['gear'] and e['s']==home and not e['v'] and at(e['n'])['arm']=='brake' for e in calls)
 assert all(not r['calling'] and r['s']==home and not r['v'] for r in seg(1,dispatch[0]))
 out=dict(source='701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae',closed=(d/'complete.json').is_file(),steps=len(rows),trace=digest,events=len(ev),
- keys=len(keys),gestures=gestures,requestedBatches=len(batches),interruptions=[[e['n'],e['label']] for e in ev if e['event']=='not-ready'],
+ keys=len(keys),gestures=gestures,lastInputNotYetStepped=held,requestedBatches=len(batches),interruptions=[[e['n'],e['label']] for e in ev if e['event']=='not-ready'],
  spawn=at(24)['p'],flight=describe(24,flight),walkToPlatform=describe(flight,dispatch[0]),
  dispatch=dispatch,turn=turn,entity=[first['n'],first['load'],first['line'],first['shell'],first['parent']],
  peer=last['peer'],guard=[5,2],buffers=[1,1],receiver=last['receiver'],bypass=0,solve=last['solve'],restore=last['restore'],
