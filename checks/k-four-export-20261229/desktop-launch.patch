@@ -1,0 +1,82 @@
+--- a/play.mjs
++++ b/play.mjs
+@@ -2,6 +2,6 @@
+ // No listener, public server, game script injection or imported saves.
+ import assert from 'node:assert/strict';
+-import {readFileSync as read,readdirSync,lstatSync,existsSync,mkdirSync} from 'node:fs';
+-import {createHash} from 'node:crypto';
++import {readFileSync as read,readdirSync,lstatSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
++import {createHash,randomBytes} from 'node:crypto';
+ import {createRequire} from 'node:module';
+ import {homedir} from 'node:os';
+@@ -11,5 +11,5 @@
+ export const root=dirname(fileURLToPath(import.meta.url));
+ export const entry='https://appassets.androidplatform.net/index.html';
+-export const expected='c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06';
++export const expected='5d1e3b814d05ebee782bb6971aaa27b447230bf8f9f05d1ddfe09a4361f44581';
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
+@@ -55,5 +55,47 @@
+   const parent=process.platform==='win32'?(process.env.LOCALAPPDATA||join(homedir(),'AppData','Local')):
+     process.platform==='darwin'?join(homedir(),'Library','Application Support'):join(homedir(),'.local','share');
+-  return join(parent,'WindStars','R8-63-127K-Four-World-Private','Profile');
++  return join(parent,'WindStars','R8-63-127K-Four-Export-Private','Profile');
++}
++// Persist only a requested save. Playwright removes ordinary artifacts at exit.
++// The page cannot choose a directory, an existing filename, or read a local file.
++function desktopSaves(page, home) {
++  const dir=join(home,'Downloads','WindStars');
++  let pending;
++  page.on('download',async item=>{
++    const p=pending;
++    if(!p || p.started || item.suggestedFilename()!==p.name ||
++       page.url()!==entry || !item.url().startsWith('blob:'+new URL(entry).origin+'/'))return;
++    p.started=true;
++    try {
++      const path=await item.path();
++      if(!path || p!==pending || p.expired || page.url()!==entry)throw Error();
++      const info=lstatSync(path);
++      if(!info.isFile()||!info.size||info.size>1048576)throw Error();
++      const raw=read(path),save=JSON.parse(raw.toString('utf8'));
++      if(save.kind!=='windstars-save'||typeof save.payload!=='string'||hash(save.payload)!==save.sha256)throw Error();
++      mkdirSync(dir,{recursive:true,mode:0o700});
++      if(!lstatSync(dir).isDirectory())throw Error();
++      writeFileSync(join(dir,p.name),raw,{flag:'wx',mode:0o600});
++      p.finish('written');
++    } catch { p.finish('unavailable') }
++  });
++  return async value=>{
++    if(value==='WindStars-save.json'||value==='WindStars-previous.json'){
++      if(pending&&!pending.expired)return 'busy';
++      const name=value.slice(0,-5)+'-'+randomBytes(16).toString('hex')+'.json';
++      const p={name,started:false,expired:false};
++      p.result=new Promise(resolve=>{p.finish=resolve});
++      p.timer=setTimeout(()=>{p.expired=true;p.finish('unavailable')},12000);
++      p.timer.unref();pending=p;
++      return name;
++    }
++    const p=pending;
++    if(!p || p.name!==value || p.claimed)return 'unavailable';
++    p.claimed=true;
++    const status=await p.result;
++    clearTimeout(p.timer);
++    if(pending===p)pending=undefined;
++    return status;
++  };
+ }
+ export async function openWorld({high=false,test=null}={}){
+@@ -76,4 +118,5 @@
+   try{
+     const page=ctx.pages()[0]??await ctx.newPage();
++    const saveReceipt=desktopSaves(page,test?.directory??homedir());
+     const fail=message=>{errors.push(String(message).slice(0,420));console.error(errors.at(-1))};
+     page.on('pageerror',e=>fail(e.message));
+@@ -85,4 +128,8 @@
+         if(url.origin!==new URL(entry).origin||req.method()!=='GET'||url.username||url.password||
+            (req.isNavigationRequest()&&url.href!==entry))return route.abort();
++        const intent=req.headers()['x-windstars-save'];
++        if(intent && url.pathname==='/__windstars_installed_build.json' &&
++           !url.search && req.frame()===page.mainFrame() && page.url()===entry)
++          return route.fulfill({status:204,headers:{'X-WindStars-Save':await saveReceipt(intent),'Cache-Control':'no-store'}});
+         if(url.pathname==='/favicon.ico'||url.pathname==='/__windstars_installed_build.json')return route.fulfill({status:204});
+         const f=byPath.get(decodeURIComponent(url.pathname));

@@ -1,0 +1,96 @@
+--- a/src/core/files.ts
++++ b/src/core/files.ts
+@@ -32,6 +32,41 @@
+   };
+ }
+-export async function output(name: string, file: Blob) {
+-  if (android) {
++// The desktop runner and WebView have the same URL. Missing a port alone
++// never authorizes a download. Exchange only a ticket, never the save bytes.
++async function desktopReceipt(value: string) {
++  try {
++    const reply = await fetch("/__windstars_installed_build.json", {
++      headers: { "X-WindStars-Save": value }, cache: "no-store",
++      mode: "same-origin", credentials: "omit", redirect: "error",
++      signal: AbortSignal.timeout(15000),
++    });
++    if (reply.status === 204) return reply.headers.get("X-WindStars-Save");
++  } catch { /* no desktop host */ }
++  return null;
++}
++export async function output(name: string, file: Blob, click?: MouseEvent) {
++  let desktop: string | null = null;
++  if (android && !exportChannel && file.type === "application/json") {
++    const id = name === "WindStars-save.json" ? "exportSave" :
++      name === "WindStars-previous.json" ? "exportPrevious" : "";
++    if (!id || !click?.isTrusted || click.type !== "click" ||
++        click.target !== document.getElementById(id) || !navigator.userActivation?.isActive)
++      throw Error("请直接点按存档导出按钮，重新请求下载");
++    if (top !== window || !isSecureContext ||
++        location.href !== "https://appassets.androidplatform.net/index.html")
++      throw Error("当前窗口不支持存档导出，请从游戏启动器打开");
++    if (!file.size || file.size > 1024 * 1024) throw Error("导出文件为空或超过 1 MiB");
++    const offer = await desktopReceipt(name);
++    if (!exportChannel) {
++      if (!offer || !/^WindStars-(save|previous)-[a-f0-9]{32}\.json$/.test(offer) ||
++          !offer.startsWith(name.slice(0, -5) + "-"))
++        throw Error("当前窗口没有可用的存档导出通道，请从支持下载的启动器打开或稍后重试");
++      if (!navigator.userActivation?.isActive || !("download" in document.createElement("a")) ||
++          typeof URL.createObjectURL !== "function" || typeof URL.revokeObjectURL !== "function")
++        throw Error("浏览器无法下载存档，请检查下载权限并重新点按");
++      desktop = offer;
++    }
++  }
++  if (android && !desktop) {
+     if (!exportChannel) throw Error("安卓导出尚未就绪");
+     const data = await new Promise<string>((ok, no) => {
+@@ -47,8 +82,16 @@
+   }
+   const url = URL.createObjectURL(file);
+-  const link = document.createElement("a");
+-  link.href = url;
+-  link.download = name;
+-  link.click();
+-  setTimeout(() => URL.revokeObjectURL(url), 30000);
++  try {
++    const link = document.createElement("a");
++    link.href = url;
++    link.download = desktop || name;
++    link.click();
++  } finally {
++    setTimeout(() => URL.revokeObjectURL(url), 30000);
++  }
++  if (desktop) {
++    if (await desktopReceipt(desktop) !== "written")
++      throw Error("未确认文件保存，请先检查用户目录 Downloads/WindStars 和下载权限");
++    return "desktop";
++  }
+ }
+--- a/src/core/manage.ts
++++ b/src/core/manage.ts
+@@ -211,17 +211,20 @@
+       .catch(() => {});
+   function exportSave(old: boolean) {
+-    return guard(async () => {
++    return (click: MouseEvent) => guard(async () => {
+       if (!old) {
+         save();
+         if (!book.writable) throw Error("存档受保护，请先检查原文件");
+       }
+-      await output(
++      const saved = await output(
+         old ? "WindStars-previous.json" : "WindStars-save.json",
+         new Blob([await book.export(old)], { type: "application/json" }),
+-      );
+-      status.textContent = android
++        click,
++      );
++      status.textContent = saved === "desktop"
++        ? "存档已保存到用户主目录的 Downloads/WindStars 文件夹"
++        : android
+         ? "请在系统中选择保存位置"
+         : "已请求浏览器下载存档";
+-    });
++    })();
+   }
+   id("exportSave").onclick = exportSave(false);
