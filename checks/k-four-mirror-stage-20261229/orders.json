@@ -1,0 +1,203 @@
+{
+  "states": {
+    "D": {
+      "guards": 83,
+      "files": 857,
+      "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae"
+    },
+    "A": {
+      "guards": 86,
+      "files": 860,
+      "source": "705c445f257002fb47d632ab3b0a0ab7bd8dac81470d8a47cbe729ab0600b245"
+    },
+    "AB": {
+      "guards": 87,
+      "files": 860,
+      "source": "a128b714718f5424092d0b5154f5e0bf121a5c9b289ca7964d78b80cc4d884bb"
+    },
+    "ABC": {
+      "guards": 87,
+      "files": 860,
+      "source": "e2ba5f071004503e47025010d4596a477268214acf879bd7ed8dffb9a1e07e92"
+    },
+    "ABCK": {
+      "guards": 87,
+      "files": 860,
+      "source": "5673107994cd51982fa64cfd7daeb3dafd47df4c0b1cbb60e0d9be22f5451ae7"
+    },
+    "ACK": {
+      "guards": 86,
+      "files": 860,
+      "source": "48fe16345927cbfef170e9d87e462252285255cb59d60d2cba217b6182e7f021"
+    },
+    "AK": {
+      "guards": 86,
+      "files": 860,
+      "source": "06584cc1ae619ee0696f6272e2e9e5f61ec9fee8c55f10b3e9cee0dd2c4a2175"
+    },
+    "ABK": {
+      "guards": 87,
+      "files": 860,
+      "source": "2895db9ce21006fc2157ceeeac667c79d5b2db4ca85127411c3f1e3f6ce58f70"
+    },
+    "AC": {
+      "guards": 86,
+      "files": 860,
+      "source": "2b1f070eb0a266a3059b5ab9a4c1b4ade1165f105c7279dbf8e13266dff091ed"
+    },
+    "C": {
+      "guards": 83,
+      "files": 857,
+      "source": "9539ca8feb32d356523a72a0e55f8f6d1a80553ad7010186e890ba02f01c7c33"
+    },
+    "CK": {
+      "guards": 83,
+      "files": 857,
+      "source": "0621ce70ee8d2c500c4989fcb97e0e0e5c27f2c0a03899bb56f19ecffd7b3baa"
+    },
+    "K": {
+      "guards": 83,
+      "files": 857,
+      "source": "2afdf39cb8e056fee314a130e3e2528a45d4c34a35bd978bfa83f720600eeb62"
+    }
+  },
+  "legalInstallOrders": 12,
+  "legalUndoOrders": 12,
+  "restoredOriginal": 12,
+  "checkedTransitions": 96,
+  "dependency": "B requires A. H binds B+C and is removed immediately before removing either B or C. K includes its game digest.",
+  "trials": [
+    [
+      "D",
+      "A",
+      "AB",
+      "ABC",
+      "ABCK",
+      "ACK",
+      "AK",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AB",
+      "ABK",
+      "ABCK",
+      "ABC",
+      "AC",
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AC",
+      "ABC",
+      "ABCK",
+      "ACK",
+      "AC",
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AC",
+      "ACK",
+      "ABCK",
+      "ACK",
+      "CK",
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AK",
+      "ABK",
+      "ABCK",
+      "ABK",
+      "AK",
+      "K",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AK",
+      "ACK",
+      "ABCK",
+      "ACK",
+      "AK",
+      "K",
+      "D"
+    ],
+    [
+      "D",
+      "C",
+      "AC",
+      "ABC",
+      "ABCK",
+      "ACK",
+      "CK",
+      "K",
+      "D"
+    ],
+    [
+      "D",
+      "C",
+      "AC",
+      "ACK",
+      "ABCK",
+      "ABC",
+      "AB",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "C",
+      "CK",
+      "ACK",
+      "ABCK",
+      "ABK",
+      "AB",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "K",
+      "AK",
+      "ABK",
+      "ABCK",
+      "ABC",
+      "AC",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "K",
+      "AK",
+      "ACK",
+      "ABCK",
+      "ACK",
+      "AC",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "K",
+      "CK",
+      "ACK",
+      "ABCK",
+      "ABK",
+      "AK",
+      "A",
+      "D"
+    ]
+  ]
+}

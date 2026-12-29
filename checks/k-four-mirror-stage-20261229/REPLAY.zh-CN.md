@@ -12,6 +12,8 @@ umask 077
 mkdir "$WORK"
 python3 -B "$HERE/stage.py" "$FOUR" "$ENTRY" "$PUBLIC70" "$INPUTS" "$REF" "$BUILDER" "$TRIAD" "$TRIAD_CODE" "$WORK/stage"
 cmp "$HERE/stage.json" "$WORK/stage/stage.json"
+python3 -B "$HERE/orders.py" "$FOUR" "$WORK/orders.json" "$TRIAD_CODE"
+cmp "$HERE/orders.json" "$WORK/orders.json"
 mkdir "$WORK/components"
 ln -s "$WORK/stage/source/coach" "$WORK/components/coach"
 ln -s "$WORK/stage/build/runner" "$WORK/components/runner"
@@ -37,3 +39,13 @@ git apply --no-index -R "$HERE/crest.patch" "$HERE/crest-pin.patch"
 ```
 
 此时必须恢复三项源树 `e2ba5f07…`。再按上游逆序 H、C、B、A 可回到最初 Four D。保留 K 只撤交通样式时，先还原 H 再还原 C。原样式摘要和 game 摘要是两条不同的路径。完整回退的最短做法是退出本版，重新使用未动过的原入口和它自己的资料目录。
+
+## 核对站台原始数据
+
+```sh
+cd "$HERE"
+sha256sum -c SHA256SUMS
+python3 -B verify.py --station
+```
+
+`station.json.gz` 是原始观测 JSON 的无损压缩，含可信指针事件、脱敏存档摘要、位置、操作区矩形和只读显示采样。截图只留本地，证据中仅有它们的 SHA-256。原启动器首次设置高画质时合成的点击保留 `trusted=false`，不算入触控计数。原页面内菜单导入会重启，文件选择器由浏览器自动化提交使用原 SaveBook 生成的新档。未调用游戏保存或恢复内部接口。网络离线设置只在浏览器会话层应用，不能证明系统断网。
