@@ -12,11 +12,18 @@ const horiz=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const flat=(a,b)=>b.clone().sub(a).setY(0).normalize();
 const key=(x,z)=>x+'|'+z;
 const empty=()=>new T.Box3();
-function crop(tiles){
+function surveyWindow(ctx){
+ const [x,,z]=ctx.works.approach.end,turn=ctx.witness.nodes[1].stock.p;
+ const join=ctx.witness.nodes[0].stock.p;
+ return {a:Math.floor(x)-4,b:Math.ceil(join[0])+6,c:Math.floor(turn[2])-7,d:Math.ceil(z)+6};
+}
+function crop(ctx){
+ const tiles=ctx.tiles;
  // Lift actual rendered triangles and vertex colors from the native high LOD.
  // Only the two shoulders plus the narrow walk between them are retained.
  const remap=new Map(),positions=[],colors=[],normals=[],indices=[];
- const keep=(x,z)=>x>=-63&&x<=-44&&z>=-238&&z<=-196;
+ const {a,b,c,d}=surveyWindow(ctx);
+ const keep=(x,z)=>x>=a&&x<=b&&z>=c&&z<=d;
  for(const m of tiles){
    const g=m.geometry,{position:p,color:c,normal:n}=g.attributes;
    for(let i=0;i<g.index.count;i+=3){
@@ -43,7 +50,9 @@ function crop(tiles){
 
 function obstacles(ctx){
  const boxes=[],deck=[],rendered=[];
- const local=new T.Box3(new V(-65,14,-242),new V(-41,39,-192));
+ const {a,b,c,d}=surveyWindow(ctx);
+ const local=new T.Box3(new V(a-2,Math.floor(ctx.witness.nodes[1].stock.p[1])-9,c-4),
+    new V(b+3,Math.ceil(ctx.works.approach.end[1])+8,d+4));
  ctx.scenery.traverse(m=>{
     if(!m.isInstancedMesh)return;
     if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
@@ -229,7 +238,7 @@ async function survey(ctx){
  assert.deepEqual(cfg.sites.map(s=>[s.key,s.source,s.target,s.seat]),[
     ['join','clear-rise','outer-bend',true],['bend','outer-bend','north-turn',false]]);
  const {witness:w}=ctx;
- const routes=pathEdges(w),obs=obstacles(ctx),{floor,cut}=crop(ctx.tiles),traffic=await rolling(ctx);
+ const routes=pathEdges(w),obs=obstacles(ctx),{floor,cut}=crop(ctx),traffic=await rolling(ctx);
  const notes=checkedText('src/preview/m04-tour/guide.ts');
  const pair=notes.match(/home:"([^"]+) · ([^"]+)"/);
  assert.equal(pair[1],'松岭南站');assert.equal(pair[2],'东坡绕行');
