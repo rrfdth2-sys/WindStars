@@ -36,7 +36,7 @@ python3 -B Tools/candidate-session.py serve
 - GLB 字节 SHA-256 为 `a14dfcfd1793ee3d2571b6e439898254e930d0b09b245e50d0fabc3967189a3a`。该摘要与 E10-B 版本指纹用途不同。重开同时绑定几何、归一化模型和纹理摘要。候选源于 Quaternius 的 CC0 Stylized Nature MegaKit 中 Grass_Common_Short，保留原贴图。WindStars 已在 Blender 单独编辑草叶并经 E10-B 技术登记。授权原文见 Candidate/License_Standard.txt。
 - 私有包使用已核对的登记快照，registered.json 中相对文件名描述原索引，包内只提供经该索引导出的单份 GLB。源码验收可查询两个原始独立候选库及登记历史。遇到宿主、模型、版本或底图不符应停止使用并重新核验。
 - 待审文件使用 `windstars.studio.review.1` 和 `review-only`，且 `runtimeApproved` 固定为 false。允许的摆放为已测挂点序列的前若干项，没有任意场景合并、改 ID 或碰撞开关。正式 V2、运行时登记和发布链继续拒绝该候选。
-- 位于 Checks 的 contract 只覆盖原生编译与数据合约，boundaries 记录正式 CLI 与运行时拒绝结果，snapshot 记录篡改反例。只有独立 studio 图形回执同时存在时，才表示完成真实页面、图像差分和浏览器冷重开验收。图形验证不代表美术批准、正式游戏试走、真机性能或 Android 测试。
+- 位于 Checks 的 contract 只覆盖原生编译与数据合约，boundaries 记录正式 CLI 与运行时拒绝结果，snapshot 记录篡改反例，projection 仅记录离线 Three.js 解码与视锥投影。只有独立 studio 图形回执同时存在时，才表示完成真实页面、图像差分和浏览器冷重开验收。图形验证不代表美术批准、正式游戏试走、真机性能或 Android 测试。
 
 ## 从源码复验
 
@@ -48,6 +48,7 @@ node tools/candidate-contract.mjs
 node tools/candidate-boundaries.mjs
 python3 -B tools/candidate-package.py stage
 node tools/candidate-snapshot-check.mjs
+node tools/candidate-geometry.mjs
 WS_REVIEW_KIT="$WS_JOB/Candidate" node tools/candidate-static.mjs
 export WS_TEST_RUN=gui-01
 python3 -B tools/candidate-session.py check

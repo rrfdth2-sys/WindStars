@@ -91,6 +91,10 @@ snapshot=read(job/'snapshot-negative/result.json')
 assert json.loads(snapshot)['rejected']==['glb','receipt','version']
 entries={'Candidate/'+k:v for k,v in files.items()}
 entries['Checks/snapshot.json']=snapshot
+projection=read(job/'projection.json')
+assert json.loads(projection)['binding']==binding
+assert all(r['clipped']==0 for r in json.loads(projection)['outcomes'])
+entries['Checks/projection.json']=projection
 entries.update({'Checks/studio.json':report,'Checks/boundaries.json':boundary,'Checks/contract.json':contract})
 for name in ('session.py','server.mjs','kernel.mjs','ui.mjs','pins.json','static.mjs'):
     base='candidate-'+name
