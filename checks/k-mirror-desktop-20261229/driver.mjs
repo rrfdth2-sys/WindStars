@@ -14,8 +14,8 @@ const here=dirname(fileURLToPath(import.meta.url)),root=process.cwd(),boot=join(
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const build=JSON.parse(read(join(here,'build.json'))),fixtures=JSON.parse(read(join(here,'inputs-summary.json')))
 assert.equal(sha(read(boot)),build.launcher)
-assert.equal(build.launcher,'02d980ebe3b4ff77731198fbccd52eef2c1f02f9350af64dbb56a9be5fec19d0')
-assert.equal(build.manifest,'30c3e8dfbf2f4c4747b50d3c723d2ea189ead32594efc8a19855f7cb0a7a21ac')
+assert.equal(build.launcher,'80bcf02b9efc87f0c4df355cbf7ce5002bdaf1606642bf27347db712ce0dbacf')
+assert.equal(build.manifest,'41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16')
 assert.equal(sha(read(join(root,'Play-High.cmd'))),build.cmd)
 assert.equal(sha(read(browser)),'78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121')
 assert.equal(sha(read(join(base,'src/core/save.ts'))),'f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371')
@@ -40,7 +40,7 @@ const log=join(dir,mode+'.json')
 assert(!existsSync(log))
 const report={mode,profile:group,fresh,manifest:build.manifest,launcher:build.launcher,driver:sha(read(fileURLToPath(import.meta.url))),
  entry,cli:'node play.mjs --high',testArgument:false,viewport,androidBridgeInjected:false,storageWritesByDriver:0,
- events:[],boot:[],nav:[],requests:[],responses:[],exports:[],imports:[],storage:[],world:[],actions:[],status:'HOLD',errors:[],crashes:0,downloads:[],photos:[]}
+ events:[],menus:[],boot:[],nav:[],requests:[],responses:[],exports:[],imports:[],storage:[],world:[],actions:[],status:'HOLD',errors:[],crashes:0,downloads:[],photos:[]}
 let doc=0,curr='',page,ctx,done=false
 const store=()=>{write(log+'.tmp',JSON.stringify(report,null,1)+'\n');renameSync(log+'.tmp',log)}
 const step=label=>{curr=label;report.actions.push({doc,label});store();console.log('STEP',mode,doc,label)}
@@ -75,10 +75,10 @@ async function snap(label){
  return s
 }
 const unchanged=(a,b)=>{for(const k of ['current','backup','compat','old'])assert.deepEqual(a[k],b[k],k)}
-const compare=(a,b,strict=true)=>{
+const compare=(a,b)=>{
  for(const k of ['schema','prefs','clock','region','layer','yaw','fieldHash','count'])assert.deepEqual(a[k],b[k],k)
  const delta=Math.hypot(...a.xyz.map((v,i)=>v-b.xyz[i]))
- assert(delta<=(strict?.25:.4),'position drift')
+ assert(delta<=.25,'position drift')
  return delta
 }
 async function world(label){
@@ -117,6 +117,13 @@ async function menu(){
  if(!await at('#content[open]').count())await click('#content > summary')
  await at('#exportSave').waitFor({state:'visible',timeout})
  assert(await at('#importSave').isVisible())
+ const hasBackup=!!(await rawSlots()).b
+ const button=at('#exportPrevious')
+ if(hasBackup)await button.waitFor({state:'visible',timeout:30000})
+ const visible=await button.isVisible()
+ report.menus.push({doc,hasBackup,visible,open:!!await at('#content[open]').count()})
+ store()
+ assert.equal(visible,hasBackup)
 }
 const status=()=>at('#packStatus').innerText()
 const see=()=>at('#packStatus').evaluate(el=>{
@@ -196,7 +203,7 @@ async function choose(path,label,action){
  step(label)
  const chosen=sha(read(path))
  const before=await snap(label+'-before')
- const r={label,doc,action,file:chosen}
+ const r={label,doc,action,file:chosen,nameTag:fileTag(path)}
  report.imports.push(r)
  const chooser=page.waitForEvent('filechooser',{timeout})
  await click('#importSave')
@@ -303,16 +310,24 @@ async function run(){
   assert.equal(old.file,start.file)
   await choose(join(dir,'invalid.local.json'),'damaged','bad')
   await choose(path,'cancel-A','cancel')
+  assert.equal(report.imports.at(-1).nameTag,a.nameTag)
   const b=await snap('protected')
   assert.equal(b.current,before.payloadHash);assert.equal(b.backup,start.payloadHash)
   const restored=await choose(path,'restore-A','restore')
+  assert.equal(report.imports.at(-1).nameTag,a.nameTag)
   assert.equal(restored.backup,before.payloadHash)
   await menu()
   const backup=await exportClick('B-original-backup',true)
   assert.equal(backup.file,before.file)
   await capture('backup')
+  // Explicit export invokes the same save() used on pagehide, while the menu
+  // pauses simulation. Pin its latest grounded pose, not a stale load-frame pose.
+  const current=await exportClick('B-current-before-refresh')
+  compare(a.data,current.data)
   step('reload')
   const beforeRefresh=await snap('before-refresh')
+  assert.equal(beforeRefresh.current,current.payloadHash)
+  assert.equal(beforeRefresh.backup,before.payloadHash)
   await page.reload({waitUntil:'domcontentloaded',timeout:300000})
   const stable=await rerender(a,before,'refreshed')
   assert.equal(report.boot.at(-1).current,beforeRefresh.current)
@@ -362,8 +377,12 @@ function bind(p){
  p.on('crash',()=>{report.crashes++;store()})
  p.on('console',m=>{
   const text=m.text()
-  if(text.startsWith('wsSavedBoot '))report.boot.push({doc,...JSON.parse(text.slice(12))})
-  if(text.startsWith('wsSavedInput '))report.events.push({doc,...JSON.parse(text.slice(13))})
+  if(text.startsWith('wsSavedBoot ')){
+   report.boot.push({doc,...JSON.parse(text.slice(12))});store();console.log('DOCUMENT',mode,doc,curr)
+  }
+  if(text.startsWith('wsSavedInput ')){
+   report.events.push({doc,...JSON.parse(text.slice(13))});store()
+  }
   if(m.type()==='error')report.errors.push('console')
  })
  p.once('close',()=>{report.pageClosed=true;store()})

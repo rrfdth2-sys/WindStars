@@ -284,3 +284,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ## 2026-12-29 · Mirror K 桌面存档，独立构建
 
 从 e21d77a 的私有源码复核 [0c50f86 的配对差分](checks/k-mirror-desktop-20261229/REPLAY.zh-CN.md)。原启动器补丁因版本不同被拒，重制版本摘要、窗口文案和独立资料目录后可正反应用。两处源码改动，存档协议和旧键未变。101 项离线入口、70 份原资源、87 项校验、31 项 Node 用例通过。复核点在真实菜单、文件持久化和隔离恢复。未发新包，原预览保留。
+
+### 展开菜单后再读取隔离备份
+
+[fadc481](https://github.com/rrfdth2-sys/WindStars/commit/fadc481292bde6b4857bcd3ad892a3fb7658854d) 首轮真实桌面网页，A 导出两次并在启动器退出后保留文件。B 现有档备份已写入，菜单按钮却不可见，卡在 [B-start-backup](checks/k-mirror-desktop-20261229/first-B.json.gz)。另加 [可单独反向应用的菜单差分](checks/k-mirror-desktop-20261229/backup-menu.patch)，展开时再读取备份。8 个非空合成旧键和被拒激活路径在 Node 独立复核，结果见 [activation.json](checks/k-mirror-desktop-20261229/activation.json)。重新构建 41bd43c0，真菜单完整往返须在新建的两份隔离环境中重验。旧包不变。

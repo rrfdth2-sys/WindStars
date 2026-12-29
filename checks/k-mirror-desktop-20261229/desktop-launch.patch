@@ -15,7 +15,7 @@
  export const root=dirname(fileURLToPath(import.meta.url));
  export const entry='https://appassets.androidplatform.net/index.html';
 -export const expected='a2026983a823e9bb30962fb1ce716eff692b690c5c15e23a44146146e3d5ac73';
-+export const expected='30c3e8dfbf2f4c4747b50d3c723d2ea189ead32594efc8a19855f7cb0a7a21ac';
++export const expected='41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16';
  const hash=b=>createHash('sha256').update(b).digest('hex');
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
 @@ -55,5 +55,47 @@

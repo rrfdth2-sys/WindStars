@@ -1,0 +1,16 @@
+--- a/src/core/manage.ts
++++ b/src/core/manage.ts
+@@ -229,7 +229,12 @@
+   }
+   id("exportSave").onclick = exportSave(false);
+   const previous = id("exportPrevious");
+-  previous.hidden = !book.hasBackup();
++  const refreshPrevious = () => {
++    previous.hidden = !book.hasBackup();
++  };
++  refreshPrevious();
++  // Isolated saves expose their backup only after the world has been validated.
++  id("content").ontoggle = refreshPrevious;
+   previous.onclick = exportSave(true);
+   saves.onchange = guard(async () => {
+     const f = saves.files?.[0];

@@ -1,4 +1,4 @@
-"""Apply 0c50f86 to the exact private Mirror K work tree and local launcher.
+"""Apply the active-slot refresh and 0c50f86 to the exact private Mirror K work tree and local launcher.
 No in-place source changes, profile reads, release or archive creation."""
 import hashlib,json,os,subprocess,sys,shutil,runpy,difflib
 from pathlib import Path
@@ -44,10 +44,16 @@ def apply(where,diff,reverse=False,expect=True):
  if expect:subprocess.run(cmd+[diff],cwd=where,check=True)
 patch=here/'desktop-save.patch'
 apply(code,patch);apply(code,patch,expect=False)
+paired=inv(code)
+assert digest(paired)=='6884540e92e98c5f799c6729b0d4dc9000d73dbc9c820ba9a3cf064fc8082a5d'
+refresh=here/'backup-menu.patch'
+apply(code,refresh);apply(code,refresh,expect=False)
 changed=inv(code)
+assert [k for k in paired if paired[k]!=changed[k]]==['src/core/manage.ts']
+apply(code,refresh,True);assert inv(code)==paired
 assert src.keys()==changed.keys() and sorted(k for k in src if src[k]!=changed[k])==changes
 apply(code,patch,True);assert inv(code)==src
-apply(code,patch);assert inv(code)==changed
+apply(code,patch);apply(code,refresh);assert inv(code)==changed
 t['build'](base,source,inputs,public,ref,boot,dest)
 proof=read(dest/'proof.json');actual=read(dest/'observed.json')
 assert proof['sourceDelta']==sorted(changes+m['sourceDelta'])and proof['source']==digest(changed)
@@ -98,7 +104,7 @@ info=dict(base='e21d77a0cf5d27b505a34e89dc82e006e68f7d94',input='0c50f864054fcfc
  beforeSource=m['source'],beforeWeb=m['manifest'],beforeLauncher=m['launcher'],profile=profile,
  changes={k:[H(src[k]),H(changed[k])] for k in changes},unchanged={k:H(src[k])for k in keep},
  sameSource=858,sameWeb=sum(web.get(k)==v for k,v in newweb.items()),launcher=pin(runner/'play.mjs'),cmd=m['cmd'],checks=checks,
- patches={p.name:pin(p) for p in [patch,patch2]},priorLauncherPatch=pin(up/'desktop-launch.patch'),
+ pairedSource=digest(paired),reversedMenu=True,patches={p.name:pin(p) for p in [patch,refresh,patch2]},priorLauncherPatch=pin(up/'desktop-launch.patch'),
  priorRefused=True,revertedSourceFiles=860,revertedLauncher=True,reapplyIdentical=True,duplicateRejected=True,
  observer=pin(dest/'observed.json'),builder=pin(builder),replay=pin(Path(__file__)),sameFlagsAndObservations=True,
  runtimeFiles=17,reachable=actual['reachable'],types=proof['typecheck'],**{k:proof[k]for k in ['source','manifest','runtime','effective','pins','entries','sourceFiles','identicalAssets','storage','rejected']})
