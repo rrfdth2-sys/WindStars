@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 13:43 Forge Studio 待审资产绑定和私有预检包，图形 HOLD
+
+- [daf00b8](https://github.com/rrfdth2-sys/WindStars/commit/daf00b8a240e33162f7a1328d13205d8a9cc2537) [操作说明](https://github.com/rrfdth2-sys/WindStars/blob/daf00b8a240e33162f7a1328d13205d8a9cc2537/Blender-Workspace-20261224/k127-copper-wall/CANDIDATE.md) blob86b14e593ce8191abefabe14cc0a9f2958a73d58；[原生合约](https://github.com/rrfdth2-sys/WindStars/blob/daf00b8a240e33162f7a1328d13205d8a9cc2537/Blender-Workspace-20261224/k127-copper-wall/checks/candidate-contract.json) blobc01e02ce6d4122df564a1a3e17750462c76d6e83。Two hosts原编译器种子4101/4307对应4/6株、620/930三角面；同真实候选ID/几何及GLB/纹理版本指纹、各14项无效输入拒绝、正式CLI拒绝、runtimeApproved:false。46固定输入和原注册表不变。
+- 独立预检包 WindStars-Studio-Review-Preflight.zip，20文件、只含两个未摆放起始工程、授权CC0候选和工具，需原私有Studio与Four Web宿主/依赖；非独立试玩或真实浏览器已存项目。共享锁三轮累计等待140分钟，未执行Studio真实导入/放置/下载/冷重开，NOT RUN；图形和人工美术/游戏准入HOLD，Android/Windows未测。避免重排队空转，待资源可用再一次续测。冻结原图、联锁、双挡架未动，新轨0m，无APK。
+
 ## 2026-12-29 · 13:28 C03 坡面误攀爬 Corner2，独立候选 HOLD
 
 - [6e00a19](https://github.com/rrfdth2-sys/WindStars/commit/6e00a19d5a5dadd475cd70bdd94aca6d38647a99) [原始报告](https://github.com/rrfdth2-sys/WindStars/blob/6e00a19d5a5dadd475cd70bdd94aca6d38647a99/checks/c03-slope-20261229/README.zh-CN.md) blob 2e95a3e4058c1fa401e89832d2780405e1ea3df5。原 D 擦坡旁方盒误攀爬、不按跳也离地86步（1.43s），300步时脚底离地2.418m后按跳触发滑翔；Corner2 接触局部短边守卫，86步误离地消除，83/85/87像素镜头对照301步均起跳，正面/斜向攀爬、正常主动收放翼不变。9组3168对原生真实控制器求解，未改物理或角色资源。前一版斜向判据误伤/Corner相邻角度失败均保留原始记录。
