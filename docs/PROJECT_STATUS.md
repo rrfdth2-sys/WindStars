@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 13:52 C03 贴墙跳跃输入 WallJump，HOLD
+
+- [7c238e3](https://github.com/rrfdth2-sys/WindStars/commit/7c238e3078324dcdcfe99adc5b7fb45cc0154c1e) [报告](https://github.com/rrfdth2-sys/WindStars/blob/7c238e3078324dcdcfe99adc5b7fb45cc0154c1e/checks/c03-metal-20261229/README.zh-CN.md) blobc0b1c26aef50480d05fbea5bedb56b59a1ed5578。金属灵体路线真实民居连续攀爬3.257m为正常功能；原405步按跳正确、406步仍贴墙却开翼、443步脱墙后开翼。WallJump 405/406均正常起跳，离墙443开翼，间隔100ms再按开翼无二次起跳；状态与动画切换仍相差13固定步。未按跳541步逐字节一致，4条独立正常动作短对照保留。用户想主动贴墙开翼时优先起跳为取舍待验；三份姿态实验加重遮入风险均弃用，D手部抖动仍在。
+- 独立输入补丁，857项撤销后逐字节复原，角色GLB、70静态资源、17运行库不变。未合Cue/Corner2，默认D保留；共享渲染锁非阻塞检查忙，未等待，真网页实战/触控/人工手感/Win/Android/FPS NOT RUN。冻结、物理地图、联锁及双挡架不动，新轨0m，无APK。
+
 ## 2026-12-29 · 13:43 Forge Studio 待审资产绑定和私有预检包，图形 HOLD
 
 - [daf00b8](https://github.com/rrfdth2-sys/WindStars/commit/daf00b8a240e33162f7a1328d13205d8a9cc2537) [操作说明](https://github.com/rrfdth2-sys/WindStars/blob/daf00b8a240e33162f7a1328d13205d8a9cc2537/Blender-Workspace-20261224/k127-copper-wall/CANDIDATE.md) blob86b14e593ce8191abefabe14cc0a9f2958a73d58；[原生合约](https://github.com/rrfdth2-sys/WindStars/blob/daf00b8a240e33162f7a1328d13205d8a9cc2537/Blender-Workspace-20261224/k127-copper-wall/checks/candidate-contract.json) blobc01e02ce6d4122df564a1a3e17750462c76d6e83。Two hosts原编译器种子4101/4307对应4/6株、620/930三角面；同真实候选ID/几何及GLB/纹理版本指纹、各14项无效输入拒绝、正式CLI拒绝、runtimeApproved:false。46固定输入和原注册表不变。
