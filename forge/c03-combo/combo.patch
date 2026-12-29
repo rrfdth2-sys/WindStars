@@ -1,0 +1,100 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -11,3 +11,3 @@
+ import * as T from "three";
+-import type R from "@dimforge/rapier3d-compat";
++import R from "@dimforge/rapier3d-compat";
+ import { step, Physics } from "./physics";
+@@ -67,2 +67,3 @@
+   climb = false;
++  private risingOnWall = false;
+   action = "idle";
+@@ -78,3 +79,5 @@
+   private hintTime=0;
++  private comboHitCue=false;
+   private hint(text:string){
++    this.comboHitCue=false;
+     this.feedback=text;
+@@ -199,2 +202,3 @@
+     this.air = this.glide = this.fly = this.climb = this.swim = false;
++    this.risingOnWall = false;
+     this.energy = 1;
+@@ -225,2 +229,34 @@
+       this.phys.carriers.some(c => c.aboard(this.p) || c.supported(this.p));
++  }
++  // While running downhill, brushing a fixed corner can leave a wall
++  // contact for one step. Keep running if the stick points along that face.
++  private passingCorner(dir: T.Vector3) {
++    const { grounded, support, relative, controller } = this.phys;
++    if (!grounded || support || this.air || this.climb || relative.y >= 0 ||
++        (this.anim !== "run" && this.anim !== "sprint" && this.anim !== "walk") ||
++        relative.x * dir.x + relative.z * dir.z <= 0) return false;
++    const hit = controller.computedCollision(0);
++    if (!hit?.collider || hit.collider.shapeType() !== R.ShapeType.Cuboid) return false;
++    const body = hit.collider.parent();
++    if (body && !body.isFixed()) return false;
++    const { x, z } = hit.normal1;
++    const along = x * dir.z - z * dir.x;
++    if (Math.abs(along) <= Math.abs(x * dir.x + z * dir.z)) return false;
++    // Test just inside this box, one capsule radius along the contacted face.
++    // If the face continues, preserve the original climb even on a diagonal.
++    const w = hit.witness1, inset = controller.offset();
++    // The sweep can report the same contact twice. Distinct obstacles
++    // or separate contact points keep the original response.
++    for (let i = 1, n = controller.numComputedCollisions(); i < n; ++i) {
++      const next = controller.computedCollision(i);
++      if (!next || next.collider?.handle !== hit.collider.handle) return false;
++      const q = next.witness1;
++      if (Math.hypot(q.x - w.x, q.y - w.y, q.z - w.z) > inset) return false;
++    }
++    const reach = Math.sign(along) * this.phys.capsule.radius() / Math.hypot(x, z);
++    return !hit.collider.containsPoint({
++      x: w.x - inset * x - reach * z,
++      y: w.y - inset * hit.normal1.y,
++      z: w.z - inset * z + reach * x,
++    });
+   }
+@@ -306,3 +342,4 @@
+       if (this.hold < 0 && !this.swordBlocked() && !(this.action==="hit"&&this.left>0)) {
+-        this.feedback="";
++        // A tap can queue the next swing before the last contact has been shown.
++        if(!this.comboHitCue)this.feedback="";
+         this.hold = 0;
+@@ -483,3 +520,3 @@
+       this.cancelSword();
+-      if (this.swim || this.climb || !this.air || this.focus > 0) {
++      if (this.swim || this.climb || this.risingOnWall || !this.air || this.focus > 0) {
+         this.v.y = 6.82;
+@@ -640,3 +677,4 @@
+       this.hint(driveBeat(this.action)?"突刺命中":planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?charges[this.motion.power-1].title+" · 命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+-    }
++      this.comboHitCue=!!beat(this.action);
++    } else if(sword && this.comboHitCue) this.feedback="";
+     if (hit || !arc) this.shake = sword ? .055 : .14;
+@@ -848,3 +886,3 @@
+     this.swim = water && !this.fly;
+-    this.climb =
++    const climbInput =
+       !(this.left > 0 && /^plunge/.test(this.action)) &&
+@@ -853,4 +891,4 @@
+       !this.fly && !this.swim && !this.glide &&
+-      this.energy > 0.03 &&
+-      v.y < 2;
++      this.energy > 0.03;
++    this.climb = climbInput && v.y < 2 && !this.passingCorner(dir);
+     const lift =
+@@ -1078,2 +1116,7 @@
+       (this.action === "start" || this.action === "turn" || this.action === "brake");
++    // Keep jump available while climbing between vertical impulses.
++    // Start only on a climb. Drop it on contact loss, release or a new action.
++    this.risingOnWall = climbInput && (this.climb || this.risingOnWall) &&
++      this.phys.wall && this.air && this.phys.relative.y > 0 &&
++      this.left <= 0 && this.burst <= 0 && !this.glide;
+     this.anim =
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
++    "src/game.ts": "fe3342b993e9c248a1f25a5a5936d9ff87d9e61fd6d43d54a83a948818699ab6",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",

@@ -1,0 +1,90 @@
+{
+  "android": "NOT RUN",
+  "baseline": "e2358554173e7790b4d6baff8698436c92552336",
+  "entry": "829d9cb2d36e9c3c6ed9cdea3ffb9c968afa51a8ceea9a4a8beb40bdce084256",
+  "game": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "rollback": {
+    "drop-corner2": {
+      "fromMask": 7,
+      "patch": "ecac7df58e0d0ea4ab106f8da7cc564a374cf4e7680b156cd143ec0a33603429",
+      "reverse": "d14a501da1a6ae6ed8866f2bb3f6042bd2914a8ff7da2b44831810d6cef6487d",
+      "target": "d89f7faa5ee6d4c60b842b059dc706bbda42c055d2a78c4cb5ad52da9f77207a",
+      "toMask": 5
+    },
+    "drop-cue": {
+      "fromMask": 7,
+      "patch": "2262083cf69d2dff651784a96b003ed7ff6487d0c33218b3e2cb8c3b7c37f64f",
+      "reverse": "d14a501da1a6ae6ed8866f2bb3f6042bd2914a8ff7da2b44831810d6cef6487d",
+      "target": "210f68795657daa5baddcc58670315ffdb3041ea43d9eb38083930e3a6526b0c",
+      "toMask": 6
+    },
+    "drop-wall-jump": {
+      "fromMask": 7,
+      "patch": "ae1226cdc5683c2f23b7bf8effb1f70d92e54061343c1020d52b88613f5f9a08",
+      "reverse": "d14a501da1a6ae6ed8866f2bb3f6042bd2914a8ff7da2b44831810d6cef6487d",
+      "target": "31851d4a878a02a7d2fb60cb33d08942101e0527f914838ae04b85236d23e96b",
+      "toMask": 3
+    }
+  },
+  "runs": {
+    "cadence": {
+      "bindings": "42e79c3ed5007e8c8ae8a88f96299d83f1afe310aa3cf4ccce28bad3001f9dd6",
+      "events": 60,
+      "gz": "970c0ba0a76d170e9d308d2267eaf62f5f22e897472b1560526807406f720257",
+      "inputs": "cc29329c5aa732f0fc919d928adce6546a03ed7cb80371dae505e6ba2e566245",
+      "sha256": "5441a25bf3648bb96ac05e1b4823b9102d3acee997aa53b83957df1491b3d70f",
+      "steps": 897
+    },
+    "head": {
+      "bindings": "f7f958776e8f042a7dede96c17bae515aaaab3c6566cb340825b6fcf8a59b239",
+      "events": 10,
+      "gz": "87509c6153d9a54732cfadfc1ccd548a5f8aaf6dbfbe7e28b3e5c4526e668661",
+      "inputs": "ce6e97258544d278acfc2afd5ef0153be44f8603fe0df04db03ba3d4cecd82f8",
+      "sha256": "3b70faadf41a11b07da62cef965d9909b418695e5abfe202d7fb2336e7df7758",
+      "steps": 315
+    },
+    "jump406": {
+      "bindings": "42e79c3ed5007e8c8ae8a88f96299d83f1afe310aa3cf4ccce28bad3001f9dd6",
+      "events": 37,
+      "gz": "2bdc7248e2001b71b581728571824f1b5e080ac6a8c658d51d578756b81a890b",
+      "inputs": "5929a1da5cdaff73863974e63ea9ca14dda6a2a8dc36e0c022509b5020755cdd",
+      "sha256": "a13f916e47e773789e1d2e92ef06ed7f089ebd5c6115e7d22fdfa2fdd6459a1e",
+      "steps": 415
+    },
+    "jump443": {
+      "bindings": "42e79c3ed5007e8c8ae8a88f96299d83f1afe310aa3cf4ccce28bad3001f9dd6",
+      "events": 41,
+      "gz": "89b92f4240f2ff62d4a28dc01d84d78a0f75f3885f5ccfb36d96ffbd2f8fe419",
+      "inputs": "ef0131cf88729a7fe0bbf57487814ce50330d68849a234870d1fe6f5e2a6216b",
+      "sha256": "7aca35732a06cf4c60b48d9158c9b3d3a8c211c8edd47276d94992201d4b8f52",
+      "steps": 452
+    },
+    "match": {
+      "bindings": "f7f958776e8f042a7dede96c17bae515aaaab3c6566cb340825b6fcf8a59b239",
+      "events": 8,
+      "gz": "7d5d7c651c816ad50ebfb211f14f15cb212dbf87edfa5d2009e8c5ced06c58dc",
+      "inputs": "c04896fb43d4928f9d488fe4dad413e965464187eb8d779d43d50c75fc43c336",
+      "sha256": "f624d63c7de2637c732932803c345a2a95e1d6eb30f0f8c5593669375f4b160d",
+      "steps": 315
+    }
+  },
+  "sha256": {
+    "checks/c03-combo-20261229/build.json": "7d460e1bea4428a828220a5a011acb6fef7ba9bf0c9609400f757bd88d8e0ca7",
+    "checks/c03-combo-20261229/source.json": "be63fb4beb6652a5ea8eae802d8bcbf0b8e8e5c84fbc6c861506fa0d5f94f8b8",
+    "forge/c03-combo/combo.patch": "2d9d4b3ca687baaeb3e12f9340694ce45afe61f16dab25574fb440f06c993d86",
+    "forge/c03-combo/drop-corner2.patch": "ecac7df58e0d0ea4ab106f8da7cc564a374cf4e7680b156cd143ec0a33603429",
+    "forge/c03-combo/drop-cue.patch": "2262083cf69d2dff651784a96b003ed7ff6487d0c33218b3e2cb8c3b7c37f64f",
+    "forge/c03-combo/drop-wall-jump.patch": "ae1226cdc5683c2f23b7bf8effb1f70d92e54061343c1020d52b88613f5f9a08",
+    "forge/c03-combo/recipe.py": "2d3f065884717c877b4beb47e6bad88ac106b3862f3ad73fa97169cbc5425e4f",
+    "tests/c03-combo/run.py": "da765362a441f70515a5ecf01bff3aa29e3b38fe0574e7627689c42935fa3f90"
+  },
+  "source": "d14a501da1a6ae6ed8866f2bb3f6042bd2914a8ff7da2b44831810d6cef6487d",
+  "status": "HOLD",
+  "web": {
+    "at": "2026-12-29T06:25:11Z",
+    "attempts": 1,
+    "launched": 0,
+    "outcome": "HOLD shared renderer busy. Web NOT RUN."
+  },
+  "windows": "NOT RUN"
+}
