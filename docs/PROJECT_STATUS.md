@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:43 P0 整趟反射屏外剔除核查HOLD
+
+- [9beebbe](https://github.com/rrfdth2-sys/WindStars/commit/9beebbe4aeb4f6dc67a50c3f322ec41e8e6dadc9) [报告](https://github.com/rrfdth2-sys/WindStars/blob/9beebbe4aeb4f6dc67a50c3f322ec41e8e6dadc9/checks/p0-four-reflection-coverage-20261229/README.zh-CN.md) blob6649bdc54cc5acd523001f954fdda6b111446701。四原视角18152实绘、镜面8527(46.98%)，四视锥均切真实水面，528/572湖面命中采样不被地形遮挡；0/−75/+115/+288各159/186/173/10。+288湖原点在视锥外但左缘仍有水，不能按中心点或朝向停整反射，安全证明整趟可跳0。原调度仅画质/高度/半径条件且回调涉及镜面预热、天空、阴影复位，本轮不改。新Web/像素/硬件均未测，冻结/联锁双挡架、原画质地图不动，新轨0m，无APK。整趟跳过不推；可进一步有界核查可见水实际反射采样范围裁剪是否能够安全减少大批绘制，非缩减分辨率。
+
 ## 2026-12-29 · 16:40 127K Four Mirror K 完整世界私人预览交付
 
 - [e21d77a](https://github.com/rrfdth2-sys/WindStars/commit/e21d77a0cf5d27b505a34e89dc82e006e68f7d94) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/e21d77a0cf5d27b505a34e89dc82e006e68f7d94/checks/k-four-mirror-stage-20261229/README.zh-CN.md) blob113baef7ef1daa568815fc898c03e979112bdfea。Four D + 27f8镜月/3f218提示/8b673fd最终HUD（39f0a0d）+K坡沿及对应摘要，87源码/57开关/101Web/70静态资源/17运行库；12种合法装撤、96变化核全树、12回退857项原字节。排除CrestLand、C03真实FAIL候选、桌面导出/渲染物理HOLD及普通公告试样。21文件远端回读，原Four D不动，完整大世界高画质无试验场强限制。
