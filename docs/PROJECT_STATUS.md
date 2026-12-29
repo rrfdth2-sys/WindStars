@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:10 P0 回程结构源头合批核查，原有池已覆盖，HOLD
+
+- [52c93e45](https://github.com/rrfdth2-sys/WindStars/commit/52c93e45a0295ff04379e257d45812c6e15eea19) [报告](https://github.com/rrfdth2-sys/WindStars/blob/52c93e45a0295ff04379e257d45812c6e15eea19/checks/p0-four-return-pools-20261229/README.zh-CN.md) blobe864c2c23d3d0b942b455c8b1c77b6a9a987e286：24组4026件均有效独立碰撞；与S43对象/几何/材质交集0。扣1268轨头，其余2758件已在P0-59材质池，98笔生产原实绘逐笔匹配；8m拆组理论最多少214节点，却使目标可见机位非轨头27→估算163提交。48额外诊断视锥亦无可省的同材质实绘，新增实际节省0，不制作补丁，7文件回读。真实新Web/GPU/Android NOT RUN。正式地图/冻结/碰撞/联锁/双挡架不动，新轨0m，无APK。后续只转查独立潮汐升降、换乘场真实高提交类别，避免重复回程或S43。
+
 ## 2026-12-29 · 15:01 Forge 统一候选目录 / P0 矩阵重复计算试验收口
 
 - Forge [cb61095](https://github.com/rrfdth2-sys/WindStars/commit/cb61095e99ad9b611e614d86cebd01b687cfdc19) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/cb61095e99ad9b611e614d86cebd01b687cfdc19/Blender-Workspace-20261224/k127-forge-catalog/DEVELOPMENT_PROGRESS.md) blob153d2b1bcadb4a5f5feeede2cc29f696c1626bd8：五组样板7Blend+Studio预检六原包GitHub摘要核对、153成员/147摘要校验、无独立数字签名；松岭和东坡统一入口原Forge编译15文件、6GLB与纯Blender离线重建逐字节一致；17拒绝测试，其他三类仅索引、原包不改。私有工具ZIP20601B SHA256 a42e6061947fb88b191bce3911f13eeda3d1bc7f67d63ce992f6d3512f97b6df；[交付](https://github.com/rrfdth2-sys/WindStars/blob/cb61095e99ad9b611e614d86cebd01b687cfdc19/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-delivery.json) blob1ab7bb9fced09a44f8e98ab566bd6980f244036d，8成员，不含原资产、游戏、旧包；正式Studio图形/美术HOLD，游戏和真机NOT RUN。工坊本轮收口，不重复制作，待真实图形验收。
