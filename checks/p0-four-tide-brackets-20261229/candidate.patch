@@ -1,0 +1,177 @@
+diff --git a/src/cartography/rail-lift-view.ts b/src/cartography/rail-lift-view.ts
+--- a/src/cartography/rail-lift-view.ts
++++ b/src/cartography/rail-lift-view.ts
+@@ -2,4 +2,5 @@
+ import type {RailLiftSpec,RailLiftView} from "./rail-lift";
+ import {railSteels} from "./rail-volume";
++import {tideForms} from "./p0-tide-forms";
+ import type {LongShaftPlan} from "../../studio/forge/m02-long-shaft";
+ 
+@@ -38,4 +39,5 @@
+   const r=spec.deckLengthM*.5,w=spec.widthM*.5,h=spec.riseM,z=w+.36,beam=h+3.18;
+   const tower=0x58686a,base=0x4a514b,metal=0x688087,timber=0x8b6748,warning=0xebae55;
++  const tabs:T.Mesh[]=[],sleeves:T.Mesh[]=[];
+   const overlaps:{id:string;a:T.Mesh;b:T.Mesh}[]=[];
+   const tie=(id:string,a:T.Mesh,b:T.Mesh)=>overlaps.push({id,a,b});
+@@ -64,4 +66,5 @@
+         const joint=labBays[i].lowM;
+         const jacket=box(structure,[x,joint,side*z],[.238,.24,.28],0x48565c,"tower");
++        if(import.meta.env.VITE_WS_PRIVATE_P0_TIDE_FORMS==="1")sleeves.push(jacket);
+         tie("segmented-upright/lower-jacket",posts[i-1],jacket);
+         tie("segmented-upright/upper-jacket",posts[i],jacket);
+@@ -82,4 +85,5 @@
+         const bracket=box(structure,[x,yy,side*(w+.322)],[.175,.13,.166],0x789092,"tower");
+         const tab=box(structure,[x,yy,side*(w+.225)],[.050,.11,.070],0x789092,"tower");
++        if(import.meta.env.VITE_WS_PRIVATE_P0_TIDE_FORMS==="1")tabs.push(bracket,tab);
+         tie("upright/bracket",posts[index],bracket);tie("bracket/tab",bracket,tab);tie("tab/guide",tab,guides[index]);
+       }
+@@ -195,4 +199,6 @@
+       })};
+   }
++  if(import.meta.env.VITE_WS_PRIVATE_P0_TIDE_FORMS==="1"&&spec.id==="m02.ridge-tide.shaft"&&labBays?.length===8)
++    tideForms(structure,tabs,sleeves);
+   return {draw,structure,assembly};
+ }
+diff --git a/src/cartography/p0-tide-forms.ts b/src/cartography/p0-tide-forms.ts
+new file mode 100644
+--- /dev/null
++++ b/src/cartography/p0-tide-forms.ts
+@@ -0,0 +1,117 @@
++// Full-resolution Tide shaft supports. No camera/renderer hooks or live rig edits.
++import * as T from "three";
++type Box=T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>;
++const marker="__tideForms";
++
++function attributes(g:T.BufferGeometry){
++  const list=[g.attributes.position,g.attributes.normal,g.attributes.uv,g.index!] as T.BufferAttribute[];
++  const [p,n,u,i]=list,versions=list.map(a=>a.version),arrays=list.map(a=>a.array);
++  return ()=>g.attributes.position===p&&g.attributes.normal===n&&g.attributes.uv===u&&g.index===i&&
++    list.every((a,k)=>a.version===versions[k]&&a.array===arrays[k])&&
++    !g.drawRange.start&&g.drawRange.count===Infinity&&Object.keys(g.attributes).length===3&&
++    !Object.keys(g.morphAttributes).length;
++}
++function plain(m:T.MeshLambertMaterial){
++  return m.visible&&!m.transparent&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.depthFunc===T.LessEqualDepth&&
++    m.side===T.FrontSide&&!m.wireframe&&!m.map&&!m.displacementMap&&!m.normalMap&&!m.bumpMap&&
++    !m.alphaTest&&!m.alphaHash&&!m.stencilWrite&&!m.vertexColors&&!m.polygonOffset&&!m.clippingPlanes;
++}
++function leaf(o:T.Mesh){
++  return o.visible&&o.frustumCulled&&!o.renderOrder&&!o.castShadow&&!o.receiveShadow&&
++    o.layers.mask===1&&!o.children.length&&o.onBeforeRender===T.Mesh.prototype.onBeforeRender&&
++    o.onAfterRender===T.Mesh.prototype.onAfterRender&&!o.morphTargetInfluences;
++}
++function join(rows:Box[]){
++  // These are axis-aligned, positive-scale boxes with unit face normals.
++  // Preserve all 24 face vertices, 36 indices, normals, UVs and original material.
++  const g=rows[0].geometry,{position:p,normal:n,uv:u}=g.attributes;
++  const v=new Float32Array(rows.length*72),normals=new Float32Array(v.length);
++  const uv=new Float32Array(rows.length*48),indices=new Uint16Array(rows.length*36);
++  for(let a=0;a<rows.length;a++){
++    const {scale:s,position:t}=rows[a];
++    for(let j=0;j<24;j++){
++      const k=72*a+3*j;
++      v[k]=t.x+s.x*p.getX(j);v[k+1]=t.y+s.y*p.getY(j);v[k+2]=t.z+s.z*p.getZ(j);
++    }
++    normals.set(n.array,72*a);uv.set(u.array,48*a);
++    for(let j=0;j<36;j++)indices[36*a+j]=a*24+g.index!.getX(j);
++  }
++  const geo=new T.BufferGeometry();
++  geo.setAttribute("position",new T.BufferAttribute(v,3));
++  geo.setAttribute("normal",new T.BufferAttribute(normals,3));
++  geo.setAttribute("uv",new T.BufferAttribute(uv,2));
++  geo.setIndex(new T.BufferAttribute(indices,1));geo.computeBoundingSphere();
++  const mesh=new T.Mesh(geo,rows[0].material);
++  mesh.raycast=()=>{}; // Only the original objects answer ray queries.
++  return mesh;
++}
++
++export function tideForms(root:T.Group,parts:T.Mesh[],sleeves:T.Mesh[]){
++  if(T.REVISION!=="180"||Reflect.has(root,marker)||root.parent?.name!=="m02.ridge-tide"||
++     parts.length!==144||sleeves.length!==28||root.children.length!==284)return;
++  const boxes=[...parts,...sleeves] as Box[],g=boxes[0].geometry;
++  const m=boxes[0].material,n=boxes[144].material;
++  if(!(g instanceof T.BoxGeometry)||g.index?.count!==36||g.attributes.position.count!==24||
++     g.attributes.normal?.count!==24||g.attributes.uv?.count!==24||
++     !(m instanceof T.MeshLambertMaterial)||!(n instanceof T.MeshLambertMaterial)||
++     m.color.getHex()!==0x789092||n.color.getHex()!==0x48565c||!plain(m)||!plain(n))return;
++  const identity=new T.Quaternion(),members=new Set<T.Object3D>(boxes);
++  if(members.size!==172||boxes.some((o,i)=>o.parent!==root||o.geometry!==g||o.material!==(i<144?m:n)||
++    !leaf(o)||!o.quaternion.equals(identity)||!o.scale.toArray().every(x=>Number.isFinite(x)&&x>0)||
++    !o.position.toArray().every(Number.isFinite)))return;
++  let foreign=false;
++  root.traverse(o=>{if(o instanceof T.Mesh&&!members.has(o)&&(o.material===m||o.material===n))foreign=true});
++  if(foreign)return;
++  root.updateWorldMatrix(true,true);
++  const original=root.children.slice(),world=root.matrixWorld.clone(),fixed=boxes.map(o=>o.matrixWorld.clone());
++  const bounds=new T.Box3();
++  for(const o of boxes)bounds.expandByObject(o);
++  const center=bounds.getCenter(new T.Vector3()),half=bounds.getSize(new T.Vector3()).multiplyScalar(.5);
++  const old=new T.Object3D(),packed=new T.Object3D();
++  const a=join(boxes.slice(0,144)),b=join(boxes.slice(144));
++  const source=attributes(g),aa=attributes(a.geometry),bb=attributes(b.geometry);
++  const ga=a.geometry,gb=b.geometry;
++  packed.add(a,b);packed.visible=false;
++  // Use only Three's r180 local camera dispatch. No distance levels,
++  // simplification, changes to clip planes, or shared per-view decision.
++  const select=new T.LOD(),f=new T.Frustum(),pv=new T.Matrix4(),eye=new T.Vector3();
++  old.add(...boxes);select.add(old,packed);root.add(select);
++  const state={active:true,dispose};
++  Object.defineProperty(root,marker,{value:state,configurable:true});
++  function full(c:T.Camera){
++    if(!state.active||!(c instanceof T.PerspectiveCamera)||"isArrayCamera" in c||
++       c.reversedDepth||c.coordinateSystem!==T.WebGLCoordinateSystem||!c.layers.isEnabled(0)||
++       !root.matrixWorld.equals(world)||root.renderOrder||!select.matrixWorld.equals(world)||
++       !old.matrixWorld.equals(world)||!packed.matrixWorld.equals(world)||
++       !a.matrixWorld.equals(world)||!b.matrixWorld.equals(world))return false;
++    if(bounds.distanceToPoint(eye.setFromMatrixPosition(c.matrixWorld))<12)return false;
++    f.setFromProjectionMatrix(pv.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
++    for(const plane of f.planes){
++      const d=plane.normal;
++      const extent=Math.abs(d.x)*half.x+Math.abs(d.y)*half.y+Math.abs(d.z)*half.z;
++      if(!(plane.distanceToPoint(center)>extent+.001))return false;
++    }
++    // A changed original must reappear, including arbitrary direct transforms.
++    // Only eligible full views check these members. No per-leaf camera tests.
++    if(!plain(m)||!plain(n)||!source()||!aa()||!bb()||!leaf(a)||!leaf(b)||
++       a.parent!==packed||b.parent!==packed||a.geometry!==ga||b.geometry!==gb||
++       a.material!==m||b.material!==n||old.children.length!==boxes.length)return false;
++    for(let i=0;i<boxes.length;i++){
++      const o=boxes[i];
++      if(!leaf(o)||o.parent!==old||o.geometry!==g||o.material!==(i<144?m:n)||
++          !o.matrixWorld.equals(fixed[i]))return false;
++    }
++    return true;
++  }
++  select.update=c=>{const show=full(c);old.visible=!show;packed.visible=show};
++  function dispose(){
++    if(Reflect.get(root,marker)!==state)return;
++    state.active=false;select.removeFromParent();
++    for(const o of boxes)if(o.parent===old)root.add(o);
++    const live=new Set(root.children);
++    const restored=original.filter(o=>live.delete(o));
++    root.children.splice(0,root.children.length,...restored,...live);
++    ga.dispose();gb.dispose();
++    Reflect.deleteProperty(root,marker);
++  }
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -15,4 +15,10 @@
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+   const active={...proof.flags}
++  if(env.VITE_WS_PRIVATE_P0_TIDE_FORMS==="1"){
++    assert.equal(env.WS_U01_RETURN_COLD,pins.cold)
++    assert.equal(env.VITE_WS_PRIVATE_P0_TIDE_127K,"1")
++    assert.equal(env.VITE_WS_PRIVATE_P0_RAIL_127,"1")
++    active.VITE_WS_PRIVATE_P0_TIDE_FORMS="1"
++  }
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
+@@ -91,4 +97,6 @@
+   },
+   "files": {
++    "src/cartography/rail-lift-view.ts": "fba2bc4210e51b0429a5a5f4642d1120db25e2d253d16c1a7285bc1336967849",
++    "src/cartography/p0-tide-forms.ts": "715f29cf50767caa5eb59fec56d02a372e2aa64e4668ec86a6b1e4d8ff7e350d",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
