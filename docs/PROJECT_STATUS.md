@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 17:09 P0 偏远闲置车场查询HOLD
+
+- [249fab6f](https://github.com/rrfdth2-sys/WindStars/commit/249fab6f610b40566beb57f3845f8d5bdc1acf6f) [报告](https://github.com/rrfdth2-sys/WindStars/blob/249fab6f610b40566beb57f3845f8d5bdc1acf6f/checks/p0-128-four-idle-20261229/README.zh-CN.md) blob1df76c7f6e7491d33d9a2e3b151f82b6a464a1ad。原自然出生五车两井静止/无请求已不行驶，远车场每步104查询，其中79无路权用途。72步诊断未查区段保守阻塞，8784→3096查询(-64.75%)、车场P50 3.562→2.266ms，整步P50/P95 20.595/35.764→20.122/33.284，线程CPU19.562→19.459仅−0.52%，ABBA正反一慢一快，HOLD无生产改动。缺销/接近立即恢复真查询、实际障碍首次拒调度；故障另含原warp不计正常游戏。339TS零诊断/11文件回读，正常靠近、载人跨井、真实Web/设备FPS未测。19,636碰撞与画质不动，新轨0，无APK。另确见每72步guardOwner53.close计划22次重算、50复用、Forge启用集合0变化，原该函数P95 13.373ms，待查真正触发原因，不直接跳必要检查。
+
 ## 2026-12-29 · 16:53 P0 水面实际UV裁剪核查HOLD
 
 - [e9f2a118](https://github.com/rrfdth2-sys/WindStars/commit/e9f2a1184ebc5a609a4c3153d4b083a44faf4685) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e9f2a1184ebc5a609a4c3153d4b083a44faf4685/checks/p0-four-reflection-uv-20261229/README.zh-CN.md) blob2749f502acff38ccb6969a2d273aefe2c4181350。四原机位8527反射实绘，按真实波纹、边缘抗锯齿、uv钳制及过滤保守扩张后，包围球初筛分离144/104/1/3共252笔，普通盒79/67/0/0。忽略波纹会错误多算391笔；反射目标保护约60–62%，事后包围球不证明镜面实际绘制时点，故确认安全少0笔，不改运行时，无补丁。6文件回读，运行推进0、新Web/像素/硬件FPS NOT RUN，未占用Windows；正式地图/物理/冻结/双挡架保留，新轨0m，无APK。水面微调两方向均收口，优先真实主线程架构/无必要远处闲置模拟，而非反复裁剪。
