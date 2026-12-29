@@ -37,7 +37,7 @@ assert all(a['ts'] < b['ts'] and a['step'] <= b['step'] for a,b in zip(frames, f
 assert all(r['quality'] == 2 and r['closed'] and not r['busy'] and r['uploads'] == 1 for r in frames)
 assert all(r['renderer']['calls'] > 0 and r['renderer']['triangles'] >= 338404 for r in frames)
 images = meta['images']
-keep = ['jump', 'land']
+keep = ['sprint', 'jump', 'land']
 if name == 'J':
     keep += ['chase']
 for key, img in images.items():

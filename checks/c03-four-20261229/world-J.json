@@ -1,0 +1,564 @@
+{
+  "variant": "J",
+  "source": "1d94fea35d355dd3d38967e0b9e0c2433211c5b7541687a502570ded73705265",
+  "model": "cc2b0e4f5699d6973fbde738722dda8aba452e8c2ccc44f9082b25e010363826",
+  "web": "c4840c03c0e43afe4a298ccea4302c3157906522050d2d00db516d815590079f",
+  "launcher": "1eee788f6d1d772790465245208f229e8f51241d5aba0d13eacfece9c2bdadb4",
+  "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+  "engine": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "fresh": true,
+  "mode": "world",
+  "start": {
+    "points": {
+      "stick": {
+        "x": 87,
+        "y": 261,
+        "visible": true,
+        "target": "stick"
+      },
+      "jump": {
+        "x": 782,
+        "y": 322,
+        "visible": true,
+        "target": "jump"
+      },
+      "run": {
+        "x": 708,
+        "y": 330,
+        "visible": true,
+        "target": "run"
+      },
+      "Q": {
+        "x": 743,
+        "y": 184,
+        "visible": true,
+        "target": "Q"
+      },
+      "E": {
+        "x": 797,
+        "y": 196,
+        "visible": true,
+        "target": "E"
+      },
+      "attack": {
+        "x": 761,
+        "y": 256,
+        "visible": true,
+        "target": "attack"
+      },
+      "dodge": {
+        "x": 683,
+        "y": 264,
+        "visible": true,
+        "target": "dodge"
+      }
+    },
+    "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "bones": 65,
+    "clips": [
+      "idle",
+      "walk",
+      "run",
+      "sprint",
+      "start",
+      "brake",
+      "turn",
+      "jump",
+      "air",
+      "fall",
+      "land",
+      "hard",
+      "climb",
+      "swim",
+      "glide",
+      "flight",
+      "slash1",
+      "slash2",
+      "slash3",
+      "slash4",
+      "charge",
+      "heavy",
+      "plunge",
+      "wind",
+      "frost",
+      "hit",
+      "dodge",
+      "recover"
+    ],
+    "skills": true,
+    "services": 3,
+    "forgeClosed": true,
+    "colliders": 19636,
+    "bodies": 627,
+    "quality": 2,
+    "screen": [
+      844,
+      390
+    ],
+    "initial": [
+      -0.0003484717453829944,
+      18.297859802246094,
+      114.9981918334961
+    ]
+  },
+  "poseCount": 97,
+  "poseHash": "1e2e3c7d2558512e46724080eaf90f3cae407f6adef3511a20719bdb87227d4f",
+  "touch": [
+    {
+      "event": "pointerdown",
+      "id": "stick",
+      "label": "stick",
+      "source": "touch",
+      "trusted": true,
+      "after": 7,
+      "x": 87,
+      "y": 261
+    },
+    {
+      "event": "pointerdown",
+      "id": "run",
+      "label": "run",
+      "source": "touch",
+      "trusted": true,
+      "after": 15,
+      "x": 708,
+      "y": 330
+    },
+    {
+      "event": "pointerdown",
+      "id": "jump",
+      "label": "jump",
+      "source": "touch",
+      "trusted": true,
+      "after": 22,
+      "x": 782,
+      "y": 322
+    },
+    {
+      "event": "pointerup",
+      "id": "stick",
+      "label": "stick",
+      "source": "touch",
+      "trusted": true,
+      "after": 25,
+      "x": 87,
+      "y": 261
+    },
+    {
+      "event": "pointerup",
+      "id": "run",
+      "label": "run",
+      "source": "touch",
+      "trusted": true,
+      "after": 25,
+      "x": 708,
+      "y": 330
+    },
+    {
+      "event": "pointerup",
+      "id": "jump",
+      "label": "jump",
+      "source": "touch",
+      "trusted": true,
+      "after": 25,
+      "x": 782,
+      "y": 322
+    },
+    {
+      "event": "pointerdown",
+      "id": "Q",
+      "label": "踏风突进",
+      "source": "touch",
+      "trusted": true,
+      "after": 46,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerup",
+      "id": "Q",
+      "label": "踏风突进",
+      "source": "touch",
+      "trusted": true,
+      "after": 46,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerdown",
+      "id": "Q",
+      "label": "贯星直刺",
+      "source": "touch",
+      "trusted": true,
+      "after": 54,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerup",
+      "id": "Q",
+      "label": "贯星直刺",
+      "source": "touch",
+      "trusted": true,
+      "after": 54,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerdown",
+      "id": "E",
+      "label": "上挑",
+      "source": "touch",
+      "trusted": true,
+      "after": 65,
+      "x": 797,
+      "y": 196
+    },
+    {
+      "event": "pointerup",
+      "id": "E",
+      "label": "上挑",
+      "source": "touch",
+      "trusted": true,
+      "after": 65,
+      "x": 797,
+      "y": 196
+    },
+    {
+      "event": "pointerdown",
+      "id": "Q",
+      "label": "追斩",
+      "source": "touch",
+      "trusted": true,
+      "after": 72,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerup",
+      "id": "Q",
+      "label": "追斩",
+      "source": "touch",
+      "trusted": true,
+      "after": 72,
+      "x": 743,
+      "y": 184
+    },
+    {
+      "event": "pointerdown",
+      "id": "dodge",
+      "label": "闪避",
+      "source": "touch",
+      "trusted": true,
+      "after": 92,
+      "x": 683,
+      "y": 264
+    },
+    {
+      "event": "pointerup",
+      "id": "dodge",
+      "label": "闪避",
+      "source": "touch",
+      "trusted": true,
+      "after": 92,
+      "x": 683,
+      "y": 264
+    }
+  ],
+  "images": {
+    "idle": {
+      "tick": 1,
+      "step": 90,
+      "sha256": "ef51ae43701d7d2ecb27037d3ece38f00f178ebf68ac54a3b2fbda710291b820",
+      "bytes": 578138
+    },
+    "run": {
+      "tick": 10,
+      "step": 144,
+      "sha256": "4164ff7934ac032790be76813398d51fbffb02702751da8be8965aeaf83e5208",
+      "bytes": 476729
+    },
+    "sprint": {
+      "tick": 16,
+      "step": 180,
+      "sha256": "28285dccea0879ec34f94801a269f78b33f6c0916883c3820b43f33c6093d57d",
+      "bytes": 418439,
+      "original": "J-sprint.png"
+    },
+    "jump": {
+      "tick": 23,
+      "step": 222,
+      "sha256": "5b81d1b47a53c1d40dd7e9bb805104ba7fe1d094d6a5c0ab052ba0b52289e802",
+      "bytes": 306858,
+      "original": "J-jump.png"
+    },
+    "air": {
+      "tick": 26,
+      "step": 240,
+      "sha256": "617e0b56155a1ab7514a25075145ddd8d8ad3d47cae33b116b7ef0a38d34dd1e",
+      "bytes": 302239
+    },
+    "fall": {
+      "tick": 31,
+      "step": 270,
+      "sha256": "a76af08c107ae02d951846d67c14ed94b52006bb59e60970e6900d5f96600592",
+      "bytes": 299305
+    },
+    "land": {
+      "tick": 39,
+      "step": 318,
+      "sha256": "a4098ddde050246bd7a025d3a10cd10e4c7e2a11c2d2dabf49d08fa271598727",
+      "bytes": 297022,
+      "original": "J-land.png"
+    },
+    "lunge": {
+      "tick": 47,
+      "step": 366,
+      "sha256": "9a6618ad479f8a4364ed2f6b344b02c35f494e416417ca0ba9d2ade791985b95",
+      "bytes": 298886
+    },
+    "thrust": {
+      "tick": 55,
+      "step": 414,
+      "sha256": "13102614e6745f033cdb6a7de6f48e7f7f58f1f57ee7e721005621c2d8ee5fe0",
+      "bytes": 306071
+    },
+    "riser": {
+      "tick": 66,
+      "step": 480,
+      "sha256": "860ab8ba0a74413f5617c07666a9688941f1bd4729377ff2921ff4d537c8f07c",
+      "bytes": 312296
+    },
+    "chase": {
+      "tick": 73,
+      "step": 522,
+      "sha256": "7e4bcc28ffdfc1d08ce202fabf82f77d8d752f3527e5426106005902579d2e49",
+      "bytes": 308151,
+      "original": "J-chase.png"
+    },
+    "dodge": {
+      "tick": 93,
+      "step": 642,
+      "sha256": "03040dc4d7d746e2b4da6e7c1316f0a40afc4aa27b4aac713958a4d13cc7154f",
+      "bytes": 310436
+    }
+  },
+  "loaded": 90,
+  "bad": [],
+  "failure": null,
+  "errors": [],
+  "naturalClock": true,
+  "stepRange": [
+    90,
+    666
+  ],
+  "actions": [
+    {
+      "button": "stick",
+      "after": 7,
+      "anim": "run",
+      "tick": 9,
+      "step": 138
+    },
+    {
+      "button": "run",
+      "after": 15,
+      "anim": "sprint",
+      "tick": 16,
+      "step": 180
+    },
+    {
+      "button": "jump",
+      "after": 22,
+      "anim": "jump",
+      "tick": 23,
+      "step": 222
+    },
+    {
+      "button": "踏风突进",
+      "after": 46,
+      "anim": "lunge",
+      "tick": 47,
+      "step": 366
+    },
+    {
+      "button": "贯星直刺",
+      "after": 54,
+      "anim": "thrust",
+      "tick": 55,
+      "step": 414
+    },
+    {
+      "button": "上挑",
+      "after": 65,
+      "anim": "riser",
+      "tick": 66,
+      "step": 480
+    },
+    {
+      "button": "追斩",
+      "after": 72,
+      "anim": "chase",
+      "tick": 73,
+      "step": 522
+    },
+    {
+      "button": "闪避",
+      "after": 92,
+      "anim": "dodge",
+      "tick": 93,
+      "step": 642
+    }
+  ],
+  "ledger": "ef3469eb18c3c34aa4c46ef8c92be7b66d968e4aab625a1ba29ddf0fa828c870",
+  "renderAudits": [
+    {
+      "tick": 1,
+      "draws": [
+        [
+          1,
+          2,
+          338404
+        ],
+        [
+          1,
+          1,
+          169202
+        ]
+      ]
+    }
+  ],
+  "contacts": {
+    "frames": 97,
+    "contactFrames": 9,
+    "panels": {
+      "armsCuffsHands": [
+        8,
+        149,
+        35
+      ],
+      "bladeAndScabbard": [
+        1,
+        31,
+        31
+      ]
+    }
+  },
+  "byAction": {
+    "air": {
+      "frames": 7,
+      "contactFrames": 2,
+      "panels": {
+        "armsCuffsHands": [
+          2,
+          8,
+          5
+        ]
+      }
+    },
+    "chase": {
+      "frames": 4,
+      "contactFrames": 1,
+      "panels": {
+        "armsCuffsHands": [
+          1,
+          35,
+          35
+        ]
+      }
+    },
+    "dodge": {
+      "frames": 4,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "fall": {
+      "frames": 15,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "idle": {
+      "frames": 27,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "jump": {
+      "frames": 3,
+      "contactFrames": 1,
+      "panels": {
+        "armsCuffsHands": [
+          1,
+          15,
+          15
+        ]
+      }
+    },
+    "land": {
+      "frames": 6,
+      "contactFrames": 1,
+      "panels": {
+        "armsCuffsHands": [
+          1,
+          11,
+          11
+        ]
+      }
+    },
+    "lunge": {
+      "frames": 6,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "riser": {
+      "frames": 5,
+      "contactFrames": 3,
+      "panels": {
+        "armsCuffsHands": [
+          2,
+          60,
+          33
+        ],
+        "bladeAndScabbard": [
+          1,
+          31,
+          31
+        ]
+      }
+    },
+    "run": {
+      "frames": 7,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "sprint": {
+      "frames": 7,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "start": {
+      "frames": 1,
+      "contactFrames": 0,
+      "panels": {}
+    },
+    "thrust": {
+      "frames": 5,
+      "contactFrames": 1,
+      "panels": {
+        "armsCuffsHands": [
+          1,
+          20,
+          20
+        ]
+      }
+    }
+  },
+  "otherLocksTotal": 163240,
+  "inputTrace": "5e394d70d6dcba695caf265e244d4c632d64412d8d2934b505f11a93679c9dfa",
+  "bvh": "9a8b831eb4cc0df73acc32d0c9a0e7a91ec24d2a04e6d71ef4d17194dfa394db",
+  "driver": "8ac3064ddf21b100ce1c0643452b6f74367f34928514bc3e00bd04431c1053f3"
+}
