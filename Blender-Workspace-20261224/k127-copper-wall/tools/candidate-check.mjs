@@ -66,7 +66,7 @@ async function fresh(){
  await page.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#status.err'),null,{timeout:65000});
  assert.equal(await link('status').evaluate(o=>o.classList.contains('err')),false,await currentMessage());
  assert.equal(await page.locator('body').getAttribute('data-ready'),'1');
- assert.equal(await page.locator('body.forge.ws-review-only').count(),1);
+ assert.equal(await page.locator('body.forge.ws-review-only[data-ws-pending]:not([inert])').count(),1);
  assert.equal(await link('ws-armed').isChecked(),false);
  for(const name of ['save','import','export','test','ws-all','ws-load'])assert(await link(name).isDisabled(),name);
  assert.equal(await page.evaluate(()=>localStorage.length),0);
@@ -140,6 +140,8 @@ async function closed(){
 }
 try{
  const noPublic=[];
+ const gatedHTML=await (await fetch(url)).text();
+ assert(gatedHTML.includes('<body data-ws-pending inert>'));
  for(const path of ['/','/studio.html?v2=1','/index.html','/?studio=2','/dist/','/release/','/__pending/fake.glb']){
    const r=await fetch(origin+path,{redirect:'manual'});
    assert([403,404].includes(r.status),path+' must be disabled');noPublic.push(r.status);
@@ -199,7 +201,7 @@ try{
    results.push({key,seed:rec.seed,instances:n,triangles:n*input.binding.triangles,
      libraryCount:Number(baseCount),admission:'HOLD',schema:JSON.parse(downloaded).schema,reviewFileSHA256:hash(downloaded),
      bytes:downloaded.length,saveEqualsDownload:true,sourceLibraryUnchanged:true,blockedJSON:negative.length+1,
-     source:key==='brook'?'GLB file':'bound developer registry',restoredFromDraft:true,capture});
+     source:key==='brook'?'GLB file':kit?'pinned registration snapshot':'bound developer registry',restoredFromDraft:true,capture});
    important('SAVED '+key+' '+n+' visible delta '+capture.changedPixels);
  }
  assert.equal(await page.evaluate(()=>localStorage.length),2);
@@ -220,7 +222,7 @@ try{
  assert.equal(errors.length,0);assert.equal(blocked.length,0);assert(signal.transformed>0&&signal.modelRequests>=5);
  assert(requests.includes('/studio/studio.ts')&&requests.includes('/studio/forge/editor.ts')&&requests.includes('/scenery.glb'));
  const receipt={schema:'windstars.studio-pending.report.1',base:input.base,route:new URL(url).pathname+new URL(url).search,
-  browser:browser.version(),chromiumHash,nativeV2:true,sharedLock:true,temporaryContexts:3,serviceWorkers:false,
+  browser:browser.version(),chromiumHash,nativeV2:true,startupInert:true,sharedLock:true,temporaryContexts:3,serviceWorkers:false,
   sourceSHA256:digest(input),binding:input.binding,results,errors:errors.length,externalRequests:blocked.length,
   runtimeNewApproved:0,productionExport:false,blockedRoutes:noPublic.length,invalidGLBRejected:true,
   defaultStorageUnchanged:true,independentDraftKeys:2,registryLoads:signal.modelRequests,
@@ -230,7 +232,7 @@ try{
 }catch(e){
  if(page&&!page.isClosed()){
    try{
-     important('FAIL '+(await currentMessage())+' / '+JSON.stringify(await meta()));
+     important('FAIL '+(await currentMessage())+' / '+JSON.stringify(await page.evaluate(()=>document.getElementById('ws-proof')?.dataset||{})));
      write('diagnostic.png',await page.screenshot({timeout:11000}));
    }catch{}
  }

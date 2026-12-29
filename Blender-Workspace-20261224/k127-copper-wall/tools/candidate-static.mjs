@@ -1,11 +1,16 @@
-import {adaptNative,lib,study} from './candidate-server.mjs';
+import {adaptBoot,adaptNative,readSnapshot,checkHostSources,lib,study} from './candidate-server.mjs';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-const input=study(process.env.WS_JOB);
+console.log('Pinned host files',checkHostSources());
+const input=study(process.env.WS_REVIEW_KIT||process.env.WS_JOB);
+if(process.env.WS_REVIEW_KIT){
+ assert.equal(readSnapshot(process.env.WS_REVIEW_KIT).byteLength,42864);
+ console.log('PASS pinned private receipt, workspace and E10-B payload');
+}
 const file=join(process.env.WS_STUDIO,'studio/forge/editor.ts');
 const source=readFileSync(file,'utf8');
-const modified=adaptNative(source,input);
+const modified=adaptNative(source,input,!!process.env.WS_REVIEW_KIT);
 assert.throws(()=>adaptNative(source+' ',input));
 const other=structuredClone(input);other.binding.fingerprint='0'.repeat(64);
 assert.throws(()=>adaptNative(source,other));
@@ -14,5 +19,13 @@ assert(modified.includes('const ws=wsPanel')&&modified.includes('view.render(')&
 const ts=lib('typescript');
 const built=ts.transpileModule(modified,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true});
 assert.deepEqual(built.diagnostics,[]);
+const bootFile=join(process.env.WS_STUDIO,'studio/studio.ts');
+const boot=readFileSync(bootFile,'utf8');
+const isolated=adaptBoot(boot);
+assert.throws(()=>adaptBoot(boot+' '));
+assert(isolated.includes('document.body.inert=false;')&&isolated.includes('await new Resources().load(r)'));
+assert(!/localStorage|sessionStorage|window\.open|world\.json/.test(isolated));
+assert.deepEqual(ts.transpileModule(isolated,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true}).diagnostics,[]);
 assert.equal(readFileSync(file,'utf8'),source);
+assert.equal(readFileSync(bootFile,'utf8'),boot);
 console.log('PASS native editor transform and unmodified source',input.cases.map(c=>c.seed));

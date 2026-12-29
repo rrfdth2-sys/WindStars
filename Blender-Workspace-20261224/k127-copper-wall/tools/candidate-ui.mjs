@@ -1,6 +1,6 @@
 // In-memory add-on for the pinned native editor mount. Only accessible at the
 // isolated server's review route. No mutation of the production model library.
-export function reviewPanel({T,GLTFLoader,host,source,kernel,replace,current,saveFile,fmt,say}){
+export function reviewPanel({T,GLTFLoader,host,source,snapshot,kernel,replace,current,saveFile,fmt,say}){
  const $=id=>document.getElementById(id);
  const must=(value,message)=>{if(!value)throw Error(message);};
  const {binding,cases}=source;
@@ -35,7 +35,7 @@ export function reviewPanel({T,GLTFLoader,host,source,kernel,replace,current,sav
  title(body,'02   /   候选解析');
  const name=make(body,'h3',null,'风梢草');
  const state=make(body,'p','ws-state');
- const lookup=make(body,'button','ws-load','从候选库载入');
+ const lookup=make(body,'button','ws-load',snapshot?'从候选快照载入':'从候选库载入');
  const upload=make(body,'button','ws-upload','导入已登记的 GLB');
  const file=make(body,'input','ws-asset');file.type='file';file.accept='.glb';file.hidden=true;
  title(body,'03   /   挂点放置');
@@ -193,7 +193,7 @@ export function reviewPanel({T,GLTFLoader,host,source,kernel,replace,current,sav
     must(doc,'请先新建或导入待审工程');
     const staged=await decode(file);
     detach();release(model);model=staged;draw();
-    say(file?'GLB 与候选版本一致':'候选库解析成功');
+    say(file?'GLB 与候选版本一致':snapshot?'候选快照解析成功':'候选库解析成功');
  }
  function stamp(n){
     must(doc&&model,'请先载入候选');

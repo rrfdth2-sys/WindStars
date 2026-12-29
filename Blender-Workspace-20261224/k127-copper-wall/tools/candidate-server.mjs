@@ -28,7 +28,44 @@ export function study(dataDir){
  assert.equal(input.binding.glbSHA256,pins.review.asset);
  return input;
 }
-export function adaptNative(source,input){
+// The legacy shell exists while the original assets load. Do not register its
+// save, trial or export handlers, including on startup failure.
+export function adaptBoot(source){
+ assert.equal(hash(source),pins.studio['studio/studio.ts']);
+ const a=source.indexOf('function save() {'),b=source.indexOf('async function start() {',a);
+ const c=source.indexOf('    document.body.dataset.ready = "1";',b);
+ const d=source.indexOf('start().catch(',c);
+ assert(a>0&&b>a&&c>b&&d>c);
+ const result=source.slice(0,a)+source.slice(b,c)+[
+   '    if(!document.body.hasAttribute("data-ws-pending"))throw Error("缺少隔离页面");',
+   '    document.body.inert=false;',
+   '    document.body.dataset.ready="1";',
+   '    return;',
+   '  }',
+   '  throw Error("仅允许工坊待审入口");',
+   '}',''
+ ].join('\n')+source.slice(d);
+ assert(!/localStorage|sessionStorage|window\.open|world\.json/.test(result));
+ return result;
+}
+// The private kit is a sealed snapshot of the original E10-B registration.
+// It never impersonates the live E10-B catalog or admits an arbitrary file.
+export function readSnapshot(dir){
+ const input=study(dir);
+ const record=JSON.parse(check(dir,'registered.json',pins.grass['registered.json']));
+ const ref=record.candidate;
+ const b=input.binding;
+ assert.equal(record.runtimeNewApproved,0);
+ assert(ref.technicalOnly===true&&ref.reviewed===false&&record.localOnly===true);
+ assert.equal(ref.id,b.id);
+ assert.equal(ref.fingerprint,b.fingerprint);
+ assert.equal(ref.texture,b.textureSHA256);
+ assert.equal(ref.geometry,b.geometrySHA256);
+ assert.equal(ref.model,b.normalizedSHA256);
+ assert.equal(ref.triangles,b.triangles);
+ return check(dir,'From-E10B.glb',b.glbSHA256);
+}
+export function adaptNative(source,input,snapshot=false){
  assert.equal(hash(source),pins.studio['studio/forge/editor.ts']);
  assert.equal(hash(JSON.stringify(input)),inputSHA);
  const swap=(from,to)=>{
@@ -68,7 +105,7 @@ export function adaptNative(source,input){
  section('  action("before",','  level("L0");\n  switchTab("design");',
    '  action("before",()=>ws.toggle());');
  swap('  say(\n    loadWarning ||',[
-   '  const ws=wsPanel({T,GLTFLoader,host,source:wsSource,',
+   '  const ws=wsPanel({T,GLTFLoader,host,source:wsSource,snapshot:'+String(!!snapshot)+',',
    '    kernel:wsKernel(wsSource,{compile,assetById,requireApproved,makePrefab,placePrefab}),',
    '    replace,current:()=>[edits.value,built],saveFile,fmt,say});',
    '  say(\n    loadWarning ||'
@@ -82,6 +119,11 @@ export function adaptNative(source,input){
  assert(!/windstars\.studio\.project\.2|window\.open|sessionStorage|windstars\.studio\.json/.test(source));
  return pre+'\n'+source;
 }
+export function checkHostSources(){
+ for(const [name,fp] of Object.entries(pins.studio))check(root,name,fp);
+ for(const [name,fp] of Object.entries(pins.web))check(web,name,fp);
+ return {studio:Object.keys(pins.studio).length,web:Object.keys(pins.web).length};
+}
 export async function serve(job,options={}){
  if(process.platform==='linux')assert.equal(process.env.WS_RENDER_SERIAL_HELD,'1','Use candidate-session.py while holding the common lock');
  const entry=join(root,'studio/forge/editor.ts');
@@ -89,14 +131,13 @@ export async function serve(job,options={}){
  const input=study(kit??job);
  let verified;
  if(kit){
-   verified=()=>check(kit,'From-E10B.glb',pins.review.asset);
+   verified=()=>readSnapshot(kit);
  }else{
    const {verify}=await import('./candidate-source.mjs');
    verified=()=>verify().bytes;
  }
  assert.equal(hash(verified()),pins.review.asset);
- for(const [name,fp] of Object.entries(pins.studio))check(root,name,fp);
- for(const [name,fp] of Object.entries(pins.web))check(web,name,fp);
+ checkHostSources();
  const cache=join(job,'review-cache');
  for(const src of [root,web,kit].filter(Boolean))assert(job!==src&&!job.startsWith(src+'/'));
  mkdirSync(cache,{recursive:true,mode:0o700});
@@ -104,10 +145,16 @@ export async function serve(job,options={}){
  const signal={modelRequests:0,transformed:0};
  let origin='';
  const plugin={name:'windstars-pending-studio',apply:'serve',enforce:'pre',
+   transformIndexHtml:{order:'pre',handler(html){
+     assert.equal((html.match(/<body>/g)||[]).length,1);
+     return html.replace('<body>','<body data-ws-pending inert>');
+   }},
    transform(code,id){
-      if(resolve(id.split('?')[0])!==entry)return;
+      const target=resolve(id.split('?')[0]);
+      if(target===join(root,'studio/studio.ts'))return {code:adaptBoot(code),map:null};
+      if(target!==entry)return;
       signal.transformed++;
-      return {code:adaptNative(code,input),map:null};
+      return {code:adaptNative(code,input,!!kit),map:null};
    },
    configureServer(server){
       server.middlewares.use((req,res,next)=>{
@@ -141,7 +188,7 @@ export async function serve(job,options={}){
              return res.end(req.method==='GET'?bytes:undefined);
            }catch{return deny(409);}
         }
-        if(![route.split('?')[0],'/@vite/client'].includes(path)&&
+        if(![route.split('?')[0],'/@vite/client','/@vite/env'].includes(path)&&
            !['/src/','/studio/','/node_modules/','/@id/','/@fs/'].some(prefix=>path.startsWith(prefix)))return deny(404);
         next();
       });
