@@ -8,7 +8,8 @@ import {createHash} from "node:crypto"
 import {pathToFileURL} from "node:url"
 import assert from "node:assert/strict"
 const [browser,fixture,dest,mode]=process.argv.slice(2)
-assert(['trail','touch'].includes(mode))
+assert(['trail','touch','desk'].includes(mode))
+const fromTrail=mode==='trail'
 const touch=mode==='touch'
 const file=resolve('play.mjs'),m=await import(pathToFileURL(file))
 const req=createRequire(file),{chromium}=req('./runtime/index.js')
@@ -21,7 +22,7 @@ assert.equal(m.expected,'c54de172de908bce1be7aa7ba975bd047b6fdd474ea946486b98857
 const data=JSON.parse(read(fixture)),name='windstars.save.2'
 assert(!data.position&&data.prefs.quality===2&&!data.prefs.adaptive&&data.clock.hour===10.35&&!data.clock.flow)
 // Pre-launch synthetic save. L0 origin meadow (0,18.279682575,115), lake (-15,.473215356,72).
-data.position=touch?{region:'windstars.base.site.mirror',layer:'L0',xyz:[-.5,1.55,3.5],yaw:0}:
+data.position=!fromTrail?{region:'windstars.base.site.mirror',layer:'L0',xyz:[-.5,1.55,3.5],yaw:0}:
   {region:'windstars.base.site.meadow',layer:'L0',xyz:[-13,-10.7,-28.5],yaw:0}
 const value=JSON.stringify(data),origin=new URL(m.entry).origin,viewport=touch?{width:844,height:390}:{width:992,height:600}
 const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -32,13 +33,25 @@ try{await pre.setStorageState({cookies:[],origins:[{origin,localStorage:[{name,v
 const {page,ctx,errors,seen,fresh}=await m.openWorld({high:true,test:{directory,browser,viewport,args}})
 try{
   const ui=s=>page.locator(s)
-  const cdp=touch?await ctx.newCDPSession(page):null
+  const cdp=await ctx.newCDPSession(page)
+  // A secondary DevTools session may start with default network conditions.
+  // Apply the launcher's offline policy to this session too. The launcher's
+  // exact local origin, manifest and per-request checks are still in force.
+  const offline=async()=>{
+    await ctx.setOffline(true)
+    await cdp.send('Network.emulateNetworkConditions',{
+      offline:true,latency:0,downloadThroughput:0,uploadThroughput:0
+    })
+  }
+  await offline()
   if(touch){
     // Apply device capabilities before the game's own initial pointer queries.
     await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5})
+    await offline()
     await page.reload({waitUntil:'domcontentloaded',timeout:240000})
     await page.waitForFunction(()=>document.body?.dataset.ready==='1',null,{timeout:720000})
     assert.equal(page.url(),m.entry)
+    await offline()
   }
   const finger=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',
     {type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,force:.65}]})
@@ -73,13 +86,47 @@ try{
   const info={mode,manifest:m.expected,fixture:sha(read(fixture)),position:data.position,viewport,fresh,entries:entries.length,errors,states:[],input:[]}
   const snap=async label=>{const bytes=await page.screenshot({path:join(dest,label+'.jpg'),type:'jpeg',quality:93,timeout:300000})
     console.log('IMAGE',label,bytes.length,sha(bytes));info[label]=sha(bytes)}
-  const observe=async()=>{const s=await state();info.states.push(s);console.log('UI',JSON.stringify(s));assert.equal(s.quality,2);assert(!s.auto&&!s.online&&s.ready==='1');return s}
+  // Passive browser JPEG capture. The original CSS transition and all
+  // clocks are unchanged. Keep a few native frames of short-lived text.
+  const stream=cdp
+  // On touch, keep the window open through the next movement so late
+  // compositor updates are recorded even if input has already resumed.
+  let recording='',frames=[],lastTime=-1
+  const beginFrames=async name=>{
+    assert(!recording)
+    recording=name;frames=[];lastTime=-1
+    stream.on('Page.screencastFrame',recordFrame)
+    await stream.send('Page.startScreencast',{format:'jpeg',quality:93,everyNthFrame:1})
+  }
+  function recordFrame({data,sessionId,metadata}){
+    void stream.send('Page.screencastFrameAck',{sessionId}).catch(()=>{})
+    if(!recording||metadata.timestamp-lastTime<.12)return
+    const raw=Buffer.from(data,'base64'),hash=sha(raw)
+    if(frames.at(-1)?.hash===hash)return
+    lastTime=metadata.timestamp
+    frames.push({hash,raw})
+    if(frames.length>32)frames.splice(10,1)
+  }
+  const endFrames=async()=>{
+    await stream.send('Page.stopScreencast')
+    stream.off('Page.screencastFrame',recordFrame)
+    const key=recording;recording=''
+    info.frames??={}
+    info.frames[key]=frames.map(({hash,raw},i)=>{
+      write(join(dest,key+'-'+i+'.jpg'),raw);return hash
+    })
+    console.log('FRAMES',key,frames.length)
+    frames=[]
+    checkpoint()
+  }
+  const checkpoint=()=>write(join(dest,'partial.json'),JSON.stringify(info,null,1)+'\n')
+  const observe=async()=>{const s=await state();info.states.push(s);checkpoint();console.log('UI',JSON.stringify(s));assert.equal(s.quality,2);assert(!s.auto&&!s.online&&s.ready==='1');return s}
   const initial=await observe()
-  const start=touch?[-15.5,75.5]:[-13,86.5]
+  const start=!fromTrail?[-15.5,75.5]:[-13,86.5]
   assert(Math.hypot(initial.p[0]-start[0],initial.p[2]-start[1])<.36)
   assert.equal(initial.notice.coarse,touch)
   assert(!initial.hidden)
-  if(!touch)await snap('trail')
+  if(fromTrail)await snap('trail')
   page.setDefaultTimeout(240000)
   const press=async k=>{await page.keyboard.press(k);info.input.push(k)}
   const panel=ui('#wayList details[data-m04-lake="koi"]')
@@ -155,13 +202,14 @@ try{
     for(const k of ['button','map','route','stick'])assert(!overlaps(n[k]),label+' overlaps '+k)
     assert(x>=0&&y>=0&&x+w<=s.viewport[0]&&y+h<=s.viewport[1]&&Math.max(...n.overflow)<=1)
     info.notices[label]=s
-    if(photo)await snap(label)
+    if(photo)await untilSteps(s.steps+24)
+    if(photo&&!frames.length)await snap(label)
     return s
   }
   async function journey(){
     info.menus=[];info.path=[]
     info.notices={}
-    if(!touch){
+    if(fromTrail){
       await walk(75.5,2)
       await walk(-15.5)
     }
@@ -170,30 +218,44 @@ try{
     info.east=east.p
     info.approachLegs=info.path.length
     assert((await atlas()).includes('沿花岸看双鲤'))
+    await beginFrames('heading')
     await choose(/沿花岸看双鲤/)
     await waitHint('西灯')
     await notice('depart','沿花岸向西',true)
+    if(!touch)await endFrames()
     await walk(-21.35)
     await walk(73.08,2)
     await waitHint('已看清双鲤')
     const west=await observe()
     assert(Math.hypot(west.p[0]+21.35,west.p[2]-73.08)<1.08&&Math.hypot(west.p[0]+24,west.p[2]-85)>11&&!west.context?.includes('风车'))
     info.west=west.p
+    if(touch)await endFrames()
     const offer=await atlas()
     assert(offer.includes('朱鲤追霞')&&offer.includes('青鲤逐浪'))
+    await beginFrames('release')
     await choose(/朱鲤追霞/)
     await waitHint('月顶')
     const now=await notice('orbit','听湖风',!touch)
+    await untilSteps(now.steps+35)
+    if(!touch)await endFrames()
+    await untilSteps(now.steps+112)
+    if(touch)await endFrames()
+    await beginFrames('homebound')
     await waitHint('东灯收小记')
     const crown=await notice('crown','循花岸',true)
     assert(crown.steps>now.steps)
+    if(!touch)await endFrames()
     await walk(75.1,2)
+    if(touch)await endFrames()
+    await beginFrames('stamp')
     await walk(-15.5)
-    const home=await notice('return','朱鲤衔来',true)
+    const home=await notice('return','朱鲤衔来',false)
     assert(Math.hypot(home.p[0]+15.5,home.p[2]-75.5)<1.08)
+    if(!touch)await endFrames()
     const done=await atlas()
     assert(done.includes('已收录')&&done.includes('朱鲤衔来'))
-    if(!touch)await snap('journal')
+    await snap('journal')
+    if(touch)await endFrames()
     if(touch){await tap(ui('#close'));info.input.push('返回游戏')}else await press('Escape')
     await ui('dialog[open]').waitFor({state:'detached'})
     await observe()
