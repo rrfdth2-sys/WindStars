@@ -66,27 +66,32 @@ assert set(f.name for f in kit.iterdir())==set(files)
 if sys.argv[1:]==['stage']:
     print('Verified read-only snapshot',len(files),binding['fingerprint'])
     sys.exit(0)
-if sys.argv[1:]!=['pack']:
-    raise SystemExit('candidate-package.py stage | pack')
-run=os.environ['WS_TEST_RUN']
-assert re.fullmatch(r'gui-\d\d',run)
-gui=job/run
-report=read(gui/'studio-receipt.json')
-receipt=json.loads(report)
-assert receipt['nativeV2'] and receipt['sharedLock'] and receipt['startupInert']
-assert receipt['temporaryContexts']==3 and receipt['binding']==binding
-assert receipt['blockedRoutes']>=10 and receipt['deniedMethods']==['POST','PUT']
-assert receipt['independentDraftKeys']==2 and receipt['defaultStorageUnchanged']
-assert receipt['invalidGLBRejected'] and receipt['runtimeNewApproved']==receipt['externalRequests']==receipt['errors']==0
-assert not receipt['productionExport'] and len(receipt['results'])==2
-assert receipt['route']=='/studio.html?v2=1&pending=1'
+if sys.argv[1:] not in (['preflight'],['pack']):
+    raise SystemExit('candidate-package.py stage | preflight | pack')
+full=sys.argv[1:]==['pack']
+report=None
+if full:
+    run=os.environ['WS_TEST_RUN']
+    assert re.fullmatch(r'gui-\d\d',run)
+    gui=job/run
+    report=read(gui/'studio-receipt.json')
+    receipt=json.loads(report)
+    assert receipt['nativeV2'] and receipt['sharedLock'] and receipt['startupInert']
+    assert receipt['temporaryContexts']==3 and receipt['binding']==binding
+    assert receipt['blockedRoutes']>=10 and receipt['deniedMethods']==['POST','PUT']
+    assert receipt['independentDraftKeys']==2 and receipt['defaultStorageUnchanged']
+    assert receipt['invalidGLBRejected'] and receipt['runtimeNewApproved']==receipt['externalRequests']==receipt['errors']==0
+    assert not receipt['productionExport'] and len(receipt['results'])==2
+    assert receipt['route']=='/studio.html?v2=1&pending=1'
 boundary=read(job/'boundary.json')
 gate=json.loads(boundary)
 assert gate['status']=='PASS' and gate['runtimeAdmissionBlocked'] and not gate['formalCatalogContainsCandidate']
 blocked=[r for case in gate['reviewRejected'] for r in case['commands']]
 assert len(blocked)==7 and all(r['exitCode']!=0 and not r['outputWritten'] for r in blocked)
 contract=read(job/'contract.json')
-assert json.loads(contract)['inputs']==receipt['sourceSHA256']
+assert json.loads(contract)['binding']==binding
+if full:
+    assert json.loads(contract)['inputs']==receipt['sourceSHA256']
 snapshot=read(job/'snapshot-negative/result.json')
 assert json.loads(snapshot)['rejected']==['glb','receipt','version']
 entries={'Candidate/'+k:v for k,v in files.items()}
@@ -95,39 +100,60 @@ projection=read(job/'projection.json')
 assert json.loads(projection)['binding']==binding
 assert all(r['clipped']==0 for r in json.loads(projection)['outcomes'])
 entries['Checks/projection.json']=projection
-entries.update({'Checks/studio.json':report,'Checks/boundaries.json':boundary,'Checks/contract.json':contract})
+entries.update({'Checks/boundaries.json':boundary,'Checks/contract.json':contract})
+if full:
+    entries['Checks/studio.json']=report
 for name in ('session.py','server.mjs','kernel.mjs','ui.mjs','pins.json','static.mjs'):
     base='candidate-'+name
     entries['Tools/'+base]=read(here/base)
 entries['README.zh-CN.md']=read(here.parent/'CANDIDATE.md')
 summaries=[]
-for rec,r,b in zip(source['cases'],receipt['results'],gate['reviewRejected'],strict=True):
-    key=rec['key']
-    seed=rec['seed']
-    assert key==r['key'] and seed==r['seed']==b['seed'] and b['runtimeModelBlocked']
-    raw=read(gui/(key+'.review.json'),r['reviewFileSHA256'])
-    assert raw==read(job/'boundary'/(key+'.review.json'),b['sha256'])
-    assert digest(raw)==r['repeatDownloadSHA256']
-    assert r['saveEqualsDownload'] and r['restoredFromDraft'] and r['coldReopen']
-    assert r['blockedJSON']>=5 and r['sourceLibraryUnchanged']
-    start=read(job/'prep'/(key+'.start.review.json'))
-    doc=json.loads(raw)
-    assert dict(doc,poses=[])==json.loads(start)
-    assert doc['host']==rec['project'] and doc['poses']==rec['poses'] and doc['binding']==binding
-    assert len(doc['poses'])==r['instances'] and all(v['model']==binding['id'] and not v['solid'] for v in doc['poses'])
-    assert doc['scope']=='review-only' and not doc['runtimeApproved']
-    entries['Projects/'+str(seed)+'.start.review.json']=start
-    entries['Projects/'+str(seed)+'.review.json']=raw
-    image=read(gui/(key+'.studio.png'),r['capture']['fullImageSHA256'])
-    assert r['capture']['changedPixels']>120 and image.startswith(b'\x89PNG\r\n\x1a\n')
-    entries['Preview/'+str(seed)+'.studio.png']=image
-    summaries.append(dict(seed=seed,instances=r['instances'],sameBytesAsBlockedCLI=True,
-                       downloadSHA256=digest(raw),reopened=True))
+if not full:
+    # Do not substitute a CPU-built file for a download from a real browser.
+    assert not list(job.glob('gui-*/studio-receipt.json')),'A browser receipt exists, validate with pack'
+    note={'schema':'windstars.studio-pending.preflight.1','state':'HOLD',
+          'scope':'Input templates and local Studio adapter only','browser':'NOT RUN',
+          'savedDownloads':0,'coldReopens':0,'published':False}
+    entries['Checks/HOLD.json']=dump(note)
+    entries['README.zh-CN.md']=('# 预检交付 · 图形验收 HOLD\n\n本包含两个空白待审样板、一个登记快照、启动工具及独立数据检查。未验证浏览器保存和重开，未附满载工程或截图。以下为可复验步骤。\n\n'.encode()+entries['README.zh-CN.md'])
+    for rec in source['cases']:
+        key=rec['key']
+        seed=rec['seed']
+        start=read(job/'prep'/(key+'.start.review.json'))
+        doc=json.loads(start)
+        assert doc['host']==rec['project'] and doc['poses']==[] and doc['binding']==binding
+        assert doc['scope']=='review-only' and not doc['runtimeApproved'] and doc['seed']==seed
+        entries['Projects/'+str(seed)+'.start.review.json']=start
+        summaries.append(dict(seed=seed,availableSlots=len(rec['poses']),savedDownload=False,reopened=False))
+else:
+    for rec,r,b in zip(source['cases'],receipt['results'],gate['reviewRejected'],strict=True):
+        key=rec['key']
+        seed=rec['seed']
+        assert key==r['key'] and seed==r['seed']==b['seed'] and b['runtimeModelBlocked']
+        raw=read(gui/(key+'.review.json'),r['reviewFileSHA256'])
+        assert raw==read(job/'boundary'/(key+'.review.json'),b['sha256'])
+        assert digest(raw)==r['repeatDownloadSHA256']
+        assert r['saveEqualsDownload'] and r['restoredFromDraft'] and r['coldReopen']
+        assert r['blockedJSON']>=5 and r['sourceLibraryUnchanged']
+        start=read(job/'prep'/(key+'.start.review.json'))
+        doc=json.loads(raw)
+        assert dict(doc,poses=[])==json.loads(start)
+        assert doc['host']==rec['project'] and doc['poses']==rec['poses'] and doc['binding']==binding
+        assert len(doc['poses'])==r['instances'] and all(v['model']==binding['id'] and not v['solid'] for v in doc['poses'])
+        assert doc['scope']=='review-only' and not doc['runtimeApproved']
+        entries['Projects/'+str(seed)+'.start.review.json']=start
+        entries['Projects/'+str(seed)+'.review.json']=raw
+        image=read(gui/(key+'.studio.png'),r['capture']['fullImageSHA256'])
+        assert r['capture']['changedPixels']>120 and image.startswith(b'\x89PNG\r\n\x1a\n')
+        entries['Preview/'+str(seed)+'.studio.png']=image
+        summaries.append(dict(seed=seed,instances=r['instances'],sameBytesAsBlockedCLI=True,
+                           downloadSHA256=digest(raw),reopened=True))
 for name,data in entries.items():
     if name.endswith(('.json','.mjs','.py','.md')):
         assert not re.search(rb'(/(?:workspace|home|Users|mnt)/|[A-Za-z]:\\(?:Users|Documents)\\|github_[a-z]+_|-----BEGIN [^-]*KEY|libfile[_-])',data)
 entries['SHA256SUMS']=(''.join(digest(data)+'  '+name+'\n' for name,data in sorted(entries.items()))).encode()
-dest=here.parent/'delivery'/'WindStars-Studio-Review-Only.zip'
+name='WindStars-Studio-Review-Only.zip' if full else 'WindStars-Studio-Review-Preflight.zip'
+dest=here.parent/'delivery'/name
 assert dest.parent.is_dir() and dest.parent.resolve()==dest.parent and not dest.is_symlink()
 with zipfile.ZipFile(dest,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for name,data in sorted(entries.items()):
@@ -139,7 +165,8 @@ with zipfile.ZipFile(dest) as z:
 out={'schema':'windstars.studio-pending.private-archive.1','sha256':digest(read(dest)),
     'bytes':dest.stat().st_size,'filesVerified':len(entries),'candidateGLBs':1,'fullWebAssets':0,
     'runtimeNewApproved':0,'base':source['base'],'id':binding['id'],'fingerprint':binding['fingerprint'],
-    'studies':summaries,'browserReceiptSHA256':digest(report),'registrySnapshotSHA256':digest(files['registered.json']),
+    'studies':summaries,'browserReceiptSHA256':digest(report) if full else None,'registrySnapshotSHA256':digest(files['registered.json']),
     'published':False,'formalGameplay':'NOT RUN','artReview':'HOLD','device':'NOT RUN'}
-save(job/'archive.json',dump(out))
+out['graphicStatus']='PASS' if full else 'HOLD'
+save(job/('archive.json' if full else 'preflight-archive.json'),dump(out))
 print('PASS',out['sha256'],out['bytes'],len(entries))

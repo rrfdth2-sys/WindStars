@@ -54,4 +54,6 @@ export WS_TEST_RUN=gui-01
 python3 -B tools/candidate-session.py check
 ```
 
-打包前先确认图形回执通过并检查两张原图。执行 `python3 -B tools/candidate-package.py pack` 时要求存在私有 delivery 目录且目标 ZIP 尚未创建。工具逐字节对照实际浏览器下载、冷重开复下载和原 CLI 拒绝的输入，按白名单打包，再回读全部文件。私有快照、工程、模型和图片不进入 Git。
+若共享渲染资源不可用，且未运行图形验收，可先用 `python3 -B tools/candidate-package.py preflight` 生成单独标记 HOLD 的预检包。此模式只提供两个未放置的输入工程，不打包任何满载工程或图像。
+
+正式收录图形结果前先确认图形回执通过并检查两张原图。执行 `python3 -B tools/candidate-package.py pack` 时要求存在私有 delivery 目录且目标 ZIP 尚未创建。工具逐字节对照实际浏览器下载、冷重开复下载和原 CLI 拒绝的输入，按白名单打包，再回读全部文件。私有快照、工程、模型和图片不进入 Git。
