@@ -6,7 +6,7 @@ import {T,V,read,job,home,sha,file,hash,pins,save,digest,modules} from './pine-c
 import {station} from './pine-native.mjs';
 import {generate,validateRecipe} from './pine-kit.mjs';
 import {corridors,inspectPlacement} from './pine-safety.mjs';
-import {openPineStudy} from './pine-attach.mjs';
+import {openPineStudy,makeReviewBackdrop} from './pine-attach.mjs';
 const config=validateRecipe(read(process.argv[2]?resolve(process.argv[2]):join(home,'pine-recipe.json')));
 const reject=[
  r=>r.station='another.station',r=>r.collision=true,r=>r.pointLights=1,r=>r.approved=true,r=>r.variants[0].scale=.93,
@@ -60,7 +60,22 @@ async function build(ctx){
    return refs.row('existing.'+p.kind+'.'+i,box,new T.MeshLambertMaterial({color:p.color}),local.clone().multiply(trans));
  });
  const footprint={id:sign.name,station:config.station,matrix:sign.matrixWorld.elements.slice(),units:'m',gameUp:'+Y',north:'-Z'};
- const reference={anchor:footprint,parts:{sign:privatePlate,deck:deckRefs,track},
+ const {copy,release}=makeReviewBackdrop(T,sign);
+ const post=copy.children[0],joinery=[refs.row('review.post',post.geometry,post.material,post.matrix)];
+ const shot=(obj,x,y)=>{
+   const origin=new V(x,y,-1).applyMatrix4(obj.matrixWorld);
+   const dir=new V(0,0,1).transformDirection(obj.matrixWorld);
+   const hit=new T.Raycaster(origin,dir,0,2).intersectObjects(obj.children,false)[0];
+   return obj.children.indexOf(hit?.object);
+ };
+ let covered=0,readable=0;
+ for(const x of [-.055,0,.055])for(const y of [1.04,1.1,1.15,1.19]){
+   if(shot(sign,x,y)===0)covered++;
+   if(shot(copy,x,y)===2)readable++;
+ }
+ assert.equal(covered,12);assert.equal(readable,12);
+ assert.equal(shot(copy,0,.5),0);release();
+ const reference={anchor:footprint,parts:{sign:privatePlate,deck:deckRefs,track,joinery},
     geometry:refs.geometry,materials:refs.materials,textureSHA256:hash(plate.png)};
  const prepared=[];
  for(const v of config.variants){
@@ -132,7 +147,7 @@ async function build(ctx){
      source:evidence,geometrySHA256:code,referenceSHA256:sha(join(job,'pine-native-reference.json')),configSHA256:digest(config),
      exportedNativeRecipes:native,studies:report,geometryCount:Object.keys(model.geometry).length,
      failClosed:{badParameters:reject.length,invalidAttach:4,obstructedTimber:report.length},
-     extraColliders:0,newRailsM:0,addedPointLights:0,originalSignPreserved:true,productionWrite:false,approved:false,
+     extraColliders:0,newRailsM:0,addedPointLights:0,originalSignPreserved:true,displayPostOnly:{oldPostFirstHits:covered,correctedLabelFirstHits:readable,frontObstructionMM:14},productionWrite:false,approved:false,
      artReview:'HOLD',playtest:'NOT RUN',device:'NOT RUN',webGL:'NOT RUN'};
 }
 const proof=await modules(load=>station(load,build));

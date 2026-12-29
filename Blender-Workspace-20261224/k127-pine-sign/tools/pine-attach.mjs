@@ -58,3 +58,29 @@ export async function openPineStudy(T,sign,bytes,{key,lod,sha256,reviewOnly=fals
    group.clear();for(const g of geo.values())g.dispose();for(const p of paint.values())p.dispose();
  }};
 }
+
+// A separate, inspectable visual clone. In Four the post's front at -50 mm
+// covers the text at -36 mm. Only relieve the hidden upper joint in the
+// clone. Keep the base, back, plate, label and the actual host untouched.
+export function makeReviewBackdrop(T,sign){
+ check(sign.name==='m02.silver-ridge.a.station-sign'&&sign.children.length===3,'Unexpected sign');
+ const [post,board,text]=sign.children;
+ check(post.scale.equals(new T.Vector3(.12,1.2,.1))&&board.scale.equals(new T.Vector3(1.16,.35,.07))&&
+    text.position.equals(new T.Vector3(0,1.15,-.036))&&post.position.y===.60,'Changed sign dimensions');
+ sign.updateWorldMatrix(true,false);
+ const copy=sign.clone(true),child=copy.children[0];
+ copy.name='Review only / Pine sign joint';
+ copy.matrixAutoUpdate=false;copy.matrix.copy(sign.matrixWorld);
+ const low=board.position.y-board.scale.y/2;
+ const half=post.scale.z/2,top=post.scale.y;
+ const front=-board.scale.z/2+.006;
+ const profile=new T.Shape();
+ profile.moveTo(-half,0);profile.lineTo(half,0);profile.lineTo(half,top);
+ profile.lineTo(front,top);profile.lineTo(front,low);profile.lineTo(-half,low);profile.closePath();
+ const geo=new T.ExtrudeGeometry(profile,{depth:post.scale.x,bevelEnabled:false,steps:1});
+ geo.rotateY(-Math.PI/2);geo.translate(post.scale.x*.5,0,0);
+ child.geometry=geo;child.position.set(0,0,0);child.scale.set(1,1,1);
+ child.userData={reviewOnly:true,joinery:true};
+ copy.updateMatrixWorld(true);
+ return {copy,release(){copy.removeFromParent();geo.dispose();}};
+}
