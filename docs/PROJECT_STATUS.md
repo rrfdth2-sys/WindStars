@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 17:25 P0 覆盖重算收口，综合预览待真机反馈
+
+- [e0d2bbd](https://github.com/rrfdth2-sys/WindStars/commit/e0d2bbdd2064d678465d24a1b2b6788b280d256f) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e0d2bbdd2064d678465d24a1b2b6788b280d256f/checks/p0-128-four-cover-20261229/README.zh-CN.md) blob e4198142931f82ba8e573c2240c2be26f951516f。自然出生72步22次覆盖重算仅四件活动道具触发（17扩张、5收缩），每次47碰撞成员完全一致，未发现车辆、井台或角色微漂移触发；两轮键枚举608894次。候选只减少空键枚举；原生短ABBA覆盖P95 8.753→4.661ms，整步P50/P95 18.386/31.261→19.255/34.668ms，线程CPU均17.876→18.750ms，整步尾部双对回归，HOLD/OFF。跨格步行、合成站位后真实UI召车及失锁、迟到障碍回退、独立井台故障停机通过；连续乘降/跨井、Web画面/旧档/真机FPS NOT RUN。未将候选投入生产，16文件回读、两文件可撤回补丁。
+- 本轮实际共享额度41%，现有并行专项均阶段收口。完整世界Mirror K综合Web预览 e21d77a 已交付；真实Four Windows地面9.26 FPS、地下单静态位置36.77 FPS，Tide A/B/A无稳定提升；不是Mirror K或Android帧率。后续优先按实际硬件主线程瓶颈重新评估架构级分区/静态代理和渲染提交，避免重复HOLD微优化。正式冻结基线、main/develop、PR、双挡架不变，新轨0m，无APK；保留画质与玩家功能。
+
 ## 2026-12-29 · 17:09 P0 偏远闲置车场查询HOLD
 
 - [249fab6f](https://github.com/rrfdth2-sys/WindStars/commit/249fab6f610b40566beb57f3845f8d5bdc1acf6f) [报告](https://github.com/rrfdth2-sys/WindStars/blob/249fab6f610b40566beb57f3845f8d5bdc1acf6f/checks/p0-128-four-idle-20261229/README.zh-CN.md) blob1df76c7f6e7491d33d9a2e3b151f82b6a464a1ad。原自然出生五车两井静止/无请求已不行驶，远车场每步104查询，其中79无路权用途。72步诊断未查区段保守阻塞，8784→3096查询(-64.75%)、车场P50 3.562→2.266ms，整步P50/P95 20.595/35.764→20.122/33.284，线程CPU19.562→19.459仅−0.52%，ABBA正反一慢一快，HOLD无生产改动。缺销/接近立即恢复真查询、实际障碍首次拒调度；故障另含原warp不计正常游戏。339TS零诊断/11文件回读，正常靠近、载人跨井、真实Web/设备FPS未测。19,636碰撞与画质不动，新轨0，无APK。另确见每72步guardOwner53.close计划22次重算、50复用、Forge启用集合0变化，原该函数P95 13.373ms，待查真正触发原因，不直接跳必要检查。
