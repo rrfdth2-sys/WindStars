@@ -1,0 +1,1595 @@
+{
+  "observer": "8adcbd6ffce7193e2bba2f5745c67595206281dbdc4b198add1b3724cc9b5582",
+  "runs": {
+    "walkA1": {
+      "run": {
+        "case": "walkA1",
+        "nonblocking": true,
+        "diskMiB": 3339,
+        "tmpMiB": 4907,
+        "availableMiB": 9157,
+        "code": 0,
+        "elapsed": 90.65086712300035
+      },
+      "sha256": {
+        "frames.jsonl": "7bff671836a7ceea60e73d8faea17706d84552ea9b3e20aa4f46a4b35d7bc1a1",
+        "report.json": "84b3cdd97ffabf744b3aabdeab0fbbdf924cb9fa796e5e7373aad097ee5a6516"
+      },
+      "browser": "158.0.8127.0",
+      "load": [
+        [
+          0.56,
+          0.58,
+          0.47
+        ],
+        [
+          3.03,
+          1.27,
+          0.71
+        ],
+        [
+          3.43,
+          1.48,
+          0.79
+        ],
+        [
+          3.81,
+          1.62,
+          0.85
+        ],
+        [
+          4.84,
+          2,
+          0.99
+        ]
+      ],
+      "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "start": "2026-12-29T10:29:14.162Z",
+      "end": "2026-12-29T10:30:42.467Z",
+      "profile": {
+        "loop": true,
+        "cam": true,
+        "scene": true,
+        "quality": "高",
+        "offline": true,
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "touch": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "authority": "native-services-only",
+        "port": "m02.ridge-link.run.end",
+        "notPublic": true,
+        "ret": null
+      },
+      "network": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 93,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      },
+      "keys": [
+        [
+          "keydown",
+          "ShiftLeft",
+          true
+        ],
+        [
+          "keydown",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "ShiftLeft",
+          true
+        ]
+      ],
+      "mouse": [
+        [
+          "settings",
+          true
+        ],
+        [
+          "close",
+          true
+        ]
+      ],
+      "touch": [],
+      "seen": 89,
+      "count": 26,
+      "steps": [
+        12,
+        162
+      ],
+      "scriptedWindowWithReadback": {
+        "from": 48,
+        "to": 162,
+        "simulatedSeconds": 1.9,
+        "wallSeconds": 31.550741577000007,
+        "controlled": false,
+        "frames": 19,
+        "includesScreenshots": true,
+        "includesLive": true
+      },
+      "stateHash": "c86f835ba138354ced07223b4b86f4dc4282381001642f22c75b037a0c2697e9",
+      "touchOrKeys": true,
+      "savedKeysRetained": 8,
+      "errors": 0,
+      "reports": [
+        {
+          "n": 48,
+          "tag": "origin",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 78,
+          "tag": "approach",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 162,
+          "tag": "landed",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        }
+      ],
+      "distanceM": 14.242135185744218,
+      "previousControlledStamp": 28483,
+      "sentinelStamp": 68532.3,
+      "allNatural": {
+        "frames": 12,
+        "fixed": 72,
+        "wallSeconds": 2.2863,
+        "simSeconds": 1.2,
+        "simPerWall": 0.524866,
+        "rAFPerSecond": 5.248655,
+        "wallMs": {
+          "n": 12,
+          "p50": 170.15,
+          "p95": 327.4,
+          "mean": 190.525
+        },
+        "simMs": {
+          "n": 12,
+          "p50": 125.15,
+          "p95": 251.6,
+          "mean": 132.625
+        },
+        "renderMs": {
+          "n": 12,
+          "p50": 39.3,
+          "p95": 57.6,
+          "mean": 38.333
+        },
+        "solverMs": {
+          "n": 12,
+          "p50": 37.85,
+          "p95": 86.3,
+          "mean": 42.0
+        },
+        "callbackMs": {
+          "n": 12,
+          "p50": 167.55,
+          "p95": 322.6,
+          "mean": 187.05
+        }
+      },
+      "lastTen": {
+        "frames": 10,
+        "fixed": 60,
+        "wallSeconds": 1.9867,
+        "simSeconds": 1.0,
+        "simPerWall": 0.503347,
+        "rAFPerSecond": 5.033473,
+        "wallMs": {
+          "n": 10,
+          "p50": 184.65,
+          "p95": 327.4,
+          "mean": 198.67
+        },
+        "simMs": {
+          "n": 10,
+          "p50": 128.95,
+          "p95": 251.6,
+          "mean": 137.58
+        },
+        "renderMs": {
+          "n": 10,
+          "p50": 40.05,
+          "p95": 57.6,
+          "mean": 40.09
+        },
+        "solverMs": {
+          "n": 10,
+          "p50": 40.0,
+          "p95": 86.3,
+          "mean": 43.96
+        },
+        "callbackMs": {
+          "n": 10,
+          "p50": 182.0,
+          "p95": 322.6,
+          "mean": 195.04
+        }
+      },
+      "liveCpuScope": "all 12 with CDP and observer, not trimmed",
+      "liveCpu": {
+        "ThreadTime": 2219.3190000000004,
+        "ProcessTime": 2780.000000000001,
+        "TaskDuration": 2290.8989999999994,
+        "ScriptDuration": 2243.9180000000006
+      }
+    },
+    "walkB": {
+      "run": {
+        "case": "walkB",
+        "nonblocking": true,
+        "diskMiB": 3331,
+        "tmpMiB": 4907,
+        "availableMiB": 9139,
+        "code": 0,
+        "elapsed": 89.3240077530063
+      },
+      "sha256": {
+        "frames.jsonl": "2bca0b915a3cd077a3901bf1ad93a6894dd2dc0c7ad30b3460106600790f812e",
+        "report.json": "682fe464be3afb7d23746db808a8a7240f194d511de23ef183b038c3143c32d0"
+      },
+      "browser": "158.0.8127.0",
+      "load": [
+        [
+          4.84,
+          2,
+          0.99
+        ],
+        [
+          6.34,
+          2.81,
+          1.31
+        ],
+        [
+          6.31,
+          2.92,
+          1.36
+        ],
+        [
+          6.95,
+          3.17,
+          1.46
+        ],
+        [
+          7.36,
+          3.57,
+          1.64
+        ]
+      ],
+      "web": "e9041108b532e93be19017c33176cba238ac9c996b01f16af82174acbac72c09",
+      "launcher": "fd44655701439ea73c6c68a0efbeefeec6f3bb66affdafd7d6287c50ae45fda6",
+      "start": "2026-12-29T10:30:43.425Z",
+      "end": "2026-12-29T10:32:11.590Z",
+      "profile": {
+        "loop": true,
+        "cam": true,
+        "scene": true,
+        "quality": "高",
+        "offline": true,
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "touch": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "authority": "native-services-only",
+        "port": "m02.ridge-link.run.end",
+        "notPublic": true,
+        "ret": null
+      },
+      "network": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 93,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      },
+      "keys": [
+        [
+          "keydown",
+          "ShiftLeft",
+          true
+        ],
+        [
+          "keydown",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "ShiftLeft",
+          true
+        ]
+      ],
+      "mouse": [
+        [
+          "settings",
+          true
+        ],
+        [
+          "close",
+          true
+        ]
+      ],
+      "touch": [],
+      "seen": 89,
+      "count": 26,
+      "steps": [
+        12,
+        162
+      ],
+      "scriptedWindowWithReadback": {
+        "from": 48,
+        "to": 162,
+        "simulatedSeconds": 1.9,
+        "wallSeconds": 31.201025818999994,
+        "controlled": false,
+        "frames": 19,
+        "includesScreenshots": true,
+        "includesLive": true
+      },
+      "stateHash": "c86f835ba138354ced07223b4b86f4dc4282381001642f22c75b037a0c2697e9",
+      "touchOrKeys": true,
+      "savedKeysRetained": 8,
+      "errors": 0,
+      "reports": [
+        {
+          "n": 48,
+          "tag": "origin",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3413,
+            "writes": 24327,
+            "entered": 218,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 78,
+          "tag": "approach",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3413,
+            "writes": 85761,
+            "entered": 218,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 162,
+          "tag": "landed",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3412,
+            "writes": 256382,
+            "entered": 219,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        }
+      ],
+      "distanceM": 14.242135185744218,
+      "previousControlledStamp": 29049,
+      "sentinelStamp": 66589.8,
+      "allNatural": {
+        "frames": 12,
+        "fixed": 72,
+        "wallSeconds": 2.1953,
+        "simSeconds": 1.2,
+        "simPerWall": 0.546622,
+        "rAFPerSecond": 5.466223,
+        "wallMs": {
+          "n": 12,
+          "p50": 170.45,
+          "p95": 264.4,
+          "mean": 182.942
+        },
+        "simMs": {
+          "n": 12,
+          "p50": 115.95,
+          "p95": 163.2,
+          "mean": 125.6
+        },
+        "renderMs": {
+          "n": 12,
+          "p50": 35.45,
+          "p95": 43,
+          "mean": 35.875
+        },
+        "solverMs": {
+          "n": 12,
+          "p50": 38.9,
+          "p95": 63.3,
+          "mean": 42.717
+        },
+        "callbackMs": {
+          "n": 12,
+          "p50": 165.95,
+          "p95": 262,
+          "mean": 177.808
+        }
+      },
+      "lastTen": {
+        "frames": 10,
+        "fixed": 60,
+        "wallSeconds": 1.8349,
+        "simSeconds": 1.0,
+        "simPerWall": 0.544989,
+        "rAFPerSecond": 5.449888,
+        "wallMs": {
+          "n": 10,
+          "p50": 170.45,
+          "p95": 264.4,
+          "mean": 183.49
+        },
+        "simMs": {
+          "n": 10,
+          "p50": 115.95,
+          "p95": 157.4,
+          "mean": 124.83
+        },
+        "renderMs": {
+          "n": 10,
+          "p50": 35.55,
+          "p95": 43,
+          "mean": 36.38
+        },
+        "solverMs": {
+          "n": 10,
+          "p50": 39.4,
+          "p95": 63.3,
+          "mean": 43.54
+        },
+        "callbackMs": {
+          "n": 10,
+          "p50": 165.95,
+          "p95": 262,
+          "mean": 178.12
+        }
+      },
+      "liveCpuScope": "all 12 with CDP and observer, not trimmed",
+      "liveCpu": {
+        "ThreadTime": 2106.3149999999996,
+        "ProcessTime": 2570.0000000000005,
+        "TaskDuration": 2193.394999999999,
+        "ScriptDuration": 2133.146
+      }
+    },
+    "walkA2": {
+      "run": {
+        "case": "walkA2",
+        "nonblocking": true,
+        "diskMiB": 3323,
+        "tmpMiB": 4907,
+        "availableMiB": 9149,
+        "code": 0,
+        "elapsed": 121.95763215600164
+      },
+      "sha256": {
+        "frames.jsonl": "b249d4db1c1c26b7b4e766ce97ef1ae6bfd9bf1ab8744ed3e6d4d96d56e74768",
+        "report.json": "b3fcf33b09edfc70587b937b8c16080bfe0290d324ae5b51647645580adb3289"
+      },
+      "browser": "158.0.8127.0",
+      "load": [
+        [
+          7.36,
+          3.57,
+          1.64
+        ],
+        [
+          8.17,
+          4.44,
+          2.05
+        ],
+        [
+          7.5,
+          4.58,
+          2.16
+        ],
+        [
+          8.1,
+          4.81,
+          2.26
+        ],
+        [
+          8.9,
+          5.32,
+          2.52
+        ]
+      ],
+      "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "start": "2026-12-29T10:32:13.081Z",
+      "end": "2026-12-29T10:34:13.724Z",
+      "profile": {
+        "loop": true,
+        "cam": true,
+        "scene": true,
+        "quality": "高",
+        "offline": true,
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "touch": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "authority": "native-services-only",
+        "port": "m02.ridge-link.run.end",
+        "notPublic": true,
+        "ret": null
+      },
+      "network": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 93,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      },
+      "keys": [
+        [
+          "keydown",
+          "ShiftLeft",
+          true
+        ],
+        [
+          "keydown",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "KeyW",
+          true
+        ],
+        [
+          "keyup",
+          "ShiftLeft",
+          true
+        ]
+      ],
+      "mouse": [
+        [
+          "settings",
+          true
+        ],
+        [
+          "close",
+          true
+        ]
+      ],
+      "touch": [],
+      "seen": 89,
+      "count": 26,
+      "steps": [
+        12,
+        162
+      ],
+      "scriptedWindowWithReadback": {
+        "from": 48,
+        "to": 162,
+        "simulatedSeconds": 1.9,
+        "wallSeconds": 38.30767632500001,
+        "controlled": false,
+        "frames": 19,
+        "includesScreenshots": true,
+        "includesLive": true
+      },
+      "stateHash": "c86f835ba138354ced07223b4b86f4dc4282381001642f22c75b037a0c2697e9",
+      "touchOrKeys": true,
+      "savedKeysRetained": 8,
+      "errors": 0,
+      "reports": [
+        {
+          "n": 48,
+          "tag": "origin",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 78,
+          "tag": "approach",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 162,
+          "tag": "landed",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": false,
+          "sleep": null
+        }
+      ],
+      "distanceM": 14.242135185744218,
+      "previousControlledStamp": 31665,
+      "sentinelStamp": 93634.1,
+      "allNatural": {
+        "frames": 12,
+        "fixed": 72,
+        "wallSeconds": 2.4176,
+        "simSeconds": 1.2,
+        "simPerWall": 0.49636,
+        "rAFPerSecond": 4.9636,
+        "wallMs": {
+          "n": 12,
+          "p50": 190.85,
+          "p95": 292.4,
+          "mean": 201.467
+        },
+        "simMs": {
+          "n": 12,
+          "p50": 135.1,
+          "p95": 186.5,
+          "mean": 142.85
+        },
+        "renderMs": {
+          "n": 12,
+          "p50": 35.0,
+          "p95": 55.6,
+          "mean": 36.617
+        },
+        "solverMs": {
+          "n": 12,
+          "p50": 49.15,
+          "p95": 57.8,
+          "mean": 48.792
+        },
+        "callbackMs": {
+          "n": 12,
+          "p50": 187.85,
+          "p95": 288.5,
+          "mean": 196.6
+        }
+      },
+      "lastTen": {
+        "frames": 10,
+        "fixed": 60,
+        "wallSeconds": 2.1052,
+        "simSeconds": 1.0,
+        "simPerWall": 0.475014,
+        "rAFPerSecond": 4.750143,
+        "wallMs": {
+          "n": 10,
+          "p50": 197.35,
+          "p95": 292.4,
+          "mean": 210.52
+        },
+        "simMs": {
+          "n": 10,
+          "p50": 143.45,
+          "p95": 186.5,
+          "mean": 149.5
+        },
+        "renderMs": {
+          "n": 10,
+          "p50": 35.85,
+          "p95": 55.6,
+          "mean": 37.92
+        },
+        "solverMs": {
+          "n": 10,
+          "p50": 50.7,
+          "p95": 57.8,
+          "mean": 50.61
+        },
+        "callbackMs": {
+          "n": 10,
+          "p50": 194.5,
+          "p95": 288.5,
+          "mean": 205.22
+        }
+      },
+      "liveCpuScope": "all 12 with CDP and observer, not trimmed",
+      "liveCpu": {
+        "ThreadTime": 2329.758,
+        "ProcessTime": 2859.9999999999995,
+        "TaskDuration": 2419.7659999999955,
+        "ScriptDuration": 2356.7480000000032
+      }
+    },
+    "riderB": {
+      "run": {
+        "case": "riderB",
+        "nonblocking": true,
+        "diskMiB": 3315,
+        "tmpMiB": 4907,
+        "availableMiB": 9129,
+        "code": 0,
+        "elapsed": 89.75389786800224
+      },
+      "sha256": {
+        "frames.jsonl": "f1d8310cc74d04d74fb1be2bdcac6bce2f27052a57adacbdcec04eeab638474e",
+        "report.json": "594fa78048b16c7e694b1bb2d61b9649a926f68d0777f9b1f593305ce264de65"
+      },
+      "browser": "158.0.8127.0",
+      "load": [
+        [
+          8.9,
+          5.32,
+          2.52
+        ],
+        [
+          7.95,
+          5.59,
+          2.75
+        ],
+        [
+          7.96,
+          5.71,
+          2.84
+        ],
+        [
+          8.12,
+          5.78,
+          2.88
+        ],
+        [
+          8.28,
+          5.85,
+          2.92
+        ],
+        [
+          8.28,
+          5.85,
+          2.92
+        ],
+        [
+          7.69,
+          5.77,
+          2.9
+        ],
+        [
+          7.69,
+          5.77,
+          2.9
+        ],
+        [
+          7.16,
+          5.69,
+          2.89
+        ],
+        [
+          7.54,
+          5.79,
+          2.94
+        ]
+      ],
+      "web": "e9041108b532e93be19017c33176cba238ac9c996b01f16af82174acbac72c09",
+      "launcher": "fd44655701439ea73c6c68a0efbeefeec6f3bb66affdafd7d6287c50ae45fda6",
+      "start": "2026-12-29T10:34:14.888Z",
+      "end": "2026-12-29T10:35:43.404Z",
+      "profile": {
+        "loop": true,
+        "cam": true,
+        "scene": true,
+        "quality": "高",
+        "offline": true,
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "touch": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "authority": "native-services-only",
+        "port": "m02.ridge-link.run.end",
+        "notPublic": true,
+        "ret": null
+      },
+      "network": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 93,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      },
+      "keys": [
+        [
+          "keydown",
+          "KeyD",
+          true
+        ],
+        [
+          "keyup",
+          "KeyD",
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          true
+        ]
+      ],
+      "mouse": [
+        [
+          "settings",
+          true
+        ],
+        [
+          "close",
+          true
+        ]
+      ],
+      "touch": [
+        [
+          48,
+          "pointerdown",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          48,
+          "pointerup",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          48,
+          "click",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "pointerdown",
+          "exit",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "pointerup",
+          "exit",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "click",
+          "exit",
+          true,
+          "touch"
+        ]
+      ],
+      "seen": 89,
+      "count": 37,
+      "steps": [
+        12,
+        228
+      ],
+      "scriptedWindowWithReadback": {
+        "from": 48,
+        "to": 228,
+        "simulatedSeconds": 3,
+        "wallSeconds": 24.717156089000003,
+        "controlled": true,
+        "frames": 30,
+        "includesScreenshots": true,
+        "includesLive": false
+      },
+      "stateHash": "6c901befb0fb0fb38e3801c6220ba81994b48368888b7b9d79d6c753df14cc0c",
+      "touchOrKeys": true,
+      "savedKeysRetained": 8,
+      "errors": 0,
+      "reports": [
+        {
+          "n": 48,
+          "tag": "platform",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 27370,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 66,
+          "tag": "boarding",
+          "phase": "board",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 43010,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 102,
+          "tag": "seat",
+          "phase": "ride",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 215050,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 144,
+          "tag": "exit",
+          "phase": "exit",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 402730,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 180,
+          "tag": "landed",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 418370,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 204,
+          "tag": "walk",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 434010,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        },
+        {
+          "n": 228,
+          "tag": "back",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": {
+            "sleeping": 3910,
+            "writes": 449650,
+            "entered": 0,
+            "asked": 0,
+            "lookups": 0,
+            "stopped": ""
+          }
+        }
+      ],
+      "outwardM": 0.7425308227539062,
+      "backM": 6.866455078125e-05
+    },
+    "riderA": {
+      "run": {
+        "case": "riderA",
+        "nonblocking": true,
+        "diskMiB": 3302,
+        "tmpMiB": 4907,
+        "availableMiB": 9130,
+        "code": 0,
+        "elapsed": 69.33709934000217
+      },
+      "sha256": {
+        "frames.jsonl": "77849abc0ccf6917e743ea8530a10fb905506c3afd05d33648c4b043fbd7576a",
+        "report.json": "955b849fe18f96edaf711df52d1766a8cef2980a37a37b6d66e13664365ccd25"
+      },
+      "browser": "158.0.8127.0",
+      "load": [
+        [
+          7.54,
+          5.79,
+          2.94
+        ],
+        [
+          7.03,
+          5.87,
+          3.09
+        ],
+        [
+          6.94,
+          5.87,
+          3.11
+        ],
+        [
+          6.94,
+          5.87,
+          3.11
+        ],
+        [
+          6.5,
+          5.81,
+          3.11
+        ],
+        [
+          6.38,
+          5.8,
+          3.12
+        ],
+        [
+          6.38,
+          5.8,
+          3.12
+        ],
+        [
+          6.38,
+          5.8,
+          3.12
+        ],
+        [
+          6.11,
+          5.75,
+          3.12
+        ],
+        [
+          6.34,
+          5.8,
+          3.16
+        ]
+      ],
+      "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "start": "2026-12-29T10:35:44.590Z",
+      "end": "2026-12-29T10:36:52.670Z",
+      "profile": {
+        "loop": true,
+        "cam": true,
+        "scene": true,
+        "quality": "高",
+        "offline": true,
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "touch": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "authority": "native-services-only",
+        "port": "m02.ridge-link.run.end",
+        "notPublic": true,
+        "ret": null
+      },
+      "network": {
+        "requestedOffline": true,
+        "serviceWorkersBlocked": true,
+        "checked": 93,
+        "foreign": 0,
+        "failures": 0,
+        "sockets": 0,
+        "enforced": true
+      },
+      "keys": [
+        [
+          "keydown",
+          "KeyD",
+          true
+        ],
+        [
+          "keyup",
+          "KeyD",
+          true
+        ],
+        [
+          "keydown",
+          "KeyA",
+          true
+        ],
+        [
+          "keyup",
+          "KeyA",
+          true
+        ]
+      ],
+      "mouse": [
+        [
+          "settings",
+          true
+        ],
+        [
+          "close",
+          true
+        ]
+      ],
+      "touch": [
+        [
+          48,
+          "pointerdown",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          48,
+          "pointerup",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          48,
+          "click",
+          "board",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "pointerdown",
+          "exit",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "pointerup",
+          "exit",
+          true,
+          "touch"
+        ],
+        [
+          126,
+          "click",
+          "exit",
+          true,
+          "touch"
+        ]
+      ],
+      "seen": 89,
+      "count": 37,
+      "steps": [
+        12,
+        228
+      ],
+      "scriptedWindowWithReadback": {
+        "from": 48,
+        "to": 228,
+        "simulatedSeconds": 3,
+        "wallSeconds": 24.659758201000002,
+        "controlled": true,
+        "frames": 30,
+        "includesScreenshots": true,
+        "includesLive": false
+      },
+      "stateHash": "6c901befb0fb0fb38e3801c6220ba81994b48368888b7b9d79d6c753df14cc0c",
+      "touchOrKeys": true,
+      "savedKeysRetained": 8,
+      "errors": 0,
+      "reports": [
+        {
+          "n": 48,
+          "tag": "platform",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": null
+        },
+        {
+          "n": 66,
+          "tag": "boarding",
+          "phase": "board",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 102,
+          "tag": "seat",
+          "phase": "ride",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 144,
+          "tag": "exit",
+          "phase": "exit",
+          "ground": true,
+          "capsule": false,
+          "busy": true,
+          "canBoard": false,
+          "sleep": null
+        },
+        {
+          "n": 180,
+          "tag": "landed",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": null
+        },
+        {
+          "n": 204,
+          "tag": "walk",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": null
+        },
+        {
+          "n": 228,
+          "tag": "back",
+          "phase": "walk",
+          "ground": true,
+          "capsule": true,
+          "busy": false,
+          "canBoard": true,
+          "sleep": null
+        }
+      ],
+      "outwardM": 0.7425308227539062,
+      "backM": 6.866455078125e-05
+    }
+  },
+  "fields": [
+    "frame",
+    "n",
+    "fixed",
+    "solves",
+    "xyz",
+    "ground",
+    "rig",
+    "body",
+    "busy",
+    "anim",
+    "hp",
+    "phase",
+    "owner",
+    "station",
+    "revision",
+    "capsule",
+    "cart",
+    "block",
+    "motion",
+    "shape",
+    "stock",
+    "jade",
+    "tide",
+    "points",
+    "yard",
+    "controls",
+    "label",
+    "buffers",
+    "active",
+    "total",
+    "fleet",
+    "fallback",
+    "weather",
+    "quality",
+    "auto",
+    "cam",
+    "lost",
+    "width",
+    "height",
+    "shadow",
+    "draw",
+    "tri",
+    "full",
+    "queries",
+    "local",
+    "masked",
+    "preserved",
+    "canBoard",
+    "dismount",
+    "lift",
+    "reads"
+  ],
+  "compare": {
+    "walkA1_walkB": {
+      "frames": 26,
+      "differentFields": {},
+      "pixels": {
+        "origin": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "approach": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "landed": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "walkA2_walkB": {
+      "frames": 26,
+      "differentFields": {},
+      "pixels": {
+        "origin": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "approach": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "landed": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "walkA1_walkA2": {
+      "frames": 26,
+      "differentFields": {},
+      "pixels": {
+        "origin": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "approach": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "landed": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "riderA_riderB": {
+      "frames": 37,
+      "differentFields": {},
+      "pixels": {
+        "platform": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            28387,
+            187
+          ]
+        },
+        "boarding": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "seat": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "exit": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "landed": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "walk": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        },
+        "back": {
+          "rgba": [
+            0,
+            0
+          ],
+          "png": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "nonzeroBounds": {
+    "riderA_riderB_platform.png": [
+      211,
+      70,
+      633,
+      162
+    ]
+  }
+}

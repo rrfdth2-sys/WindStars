@@ -1,0 +1,829 @@
+{
+  "order": "B then A, single pair. Diagnostic only.",
+  "common": {
+    "n": 478,
+    "solves": 478,
+    "worldSteps": 482,
+    "hash": "ac261049b001073ede73b85e5a93fb1774df067499f000793c53e6573819da63",
+    "callbacks": 238
+  },
+  "sameEveryStep": [
+    "n",
+    "phase",
+    "position",
+    "ground",
+    "air",
+    "body",
+    "busy",
+    "total",
+    "masked",
+    "forge",
+    "queries",
+    "builds",
+    "clock"
+  ],
+  "builds": {
+    "pathA": "9e86ce24a54f62fbb0435b7b4ecac1eacf82caee7e2344e6e7c1f5073af6f7d9",
+    "pathB": "632436842e68396918fcb8b338a3ef8e0503f9c5cadabebb0c2b812c4b7aa447"
+  },
+  "inputs": {
+    "pathA": "4a1bb51919aadcbe85388d3cb874341c383726ba9861284ef30f90baab819fba",
+    "pathB": "67befe5a4d6a44a733ce75169066964a8bfd6d395b42cbf5e8cc988d10f15ba2"
+  },
+  "legs": [
+    {
+      "name": "bridge",
+      "walk": 110,
+      "run": true,
+      "off": 0,
+      "dist": 15.39144816334129,
+      "bins": 2,
+      "stopped": true,
+      "enabled": true
+    },
+    {
+      "name": "fern",
+      "walk": 80,
+      "run": true,
+      "off": 0,
+      "dist": 11.051087880397713,
+      "bins": 2,
+      "stopped": true,
+      "enabled": true
+    },
+    {
+      "name": "trestle",
+      "walk": 48,
+      "run": false,
+      "off": 0,
+      "dist": 3.496887344998007,
+      "bins": 1,
+      "stopped": true,
+      "enabled": true
+    }
+  ],
+  "marks": [
+    {
+      "n": 24,
+      "label": "spawn",
+      "off": 3910,
+      "reg": {
+        "sleeping": 3910,
+        "writes": 35190,
+        "entered": 0,
+        "asked": 0,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 6143,
+      "grounded": true,
+      "builds": 5,
+      "queries": 3065,
+      "steps": 24
+    },
+    {
+      "n": 24,
+      "label": "bridge-restore-query",
+      "off": 3753,
+      "reg": {
+        "sleeping": 3753,
+        "writes": 43167,
+        "entered": 0,
+        "asked": 157,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 6143,
+      "grounded": true,
+      "builds": 6,
+      "queries": 3068,
+      "steps": 24
+    },
+    {
+      "n": 24,
+      "label": "bridge-first",
+      "off": 3631,
+      "reg": {
+        "sleeping": 3631,
+        "writes": 57813,
+        "entered": 122,
+        "asked": 157,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 5682,
+      "grounded": true,
+      "builds": 8,
+      "queries": 3086,
+      "steps": 25
+    },
+    {
+      "n": 42,
+      "label": "bridge-settle",
+      "off": 3413,
+      "reg": {
+        "sleeping": 3413,
+        "writes": 58031,
+        "entered": 340,
+        "asked": 157,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 5330,
+      "grounded": true,
+      "builds": 8,
+      "queries": 5381,
+      "steps": 43
+    },
+    {
+      "n": 164,
+      "label": "bridge-stop",
+      "off": 3412,
+      "reg": {
+        "sleeping": 3412,
+        "writes": 324208,
+        "entered": 341,
+        "asked": 157,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 5324,
+      "grounded": true,
+      "builds": 47,
+      "queries": 21029,
+      "steps": 165
+    },
+    {
+      "n": 164,
+      "label": "fern-restore-query",
+      "off": 3152,
+      "reg": {
+        "sleeping": 3152,
+        "writes": 331292,
+        "entered": 341,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 5324,
+      "grounded": true,
+      "builds": 48,
+      "queries": 21032,
+      "steps": 165
+    },
+    {
+      "n": 164,
+      "label": "fern-first",
+      "off": 2891,
+      "reg": {
+        "sleeping": 2891,
+        "writes": 343117,
+        "entered": 602,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 4795,
+      "grounded": true,
+      "builds": 50,
+      "queries": 21050,
+      "steps": 166
+    },
+    {
+      "n": 182,
+      "label": "fern-settle",
+      "off": 1966,
+      "reg": {
+        "sleeping": 1966,
+        "writes": 344042,
+        "entered": 1527,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 3825,
+      "grounded": true,
+      "builds": 50,
+      "queries": 23345,
+      "steps": 184
+    },
+    {
+      "n": 274,
+      "label": "fern-stop",
+      "off": 1337,
+      "reg": {
+        "sleeping": 1337,
+        "writes": 421555,
+        "entered": 2156,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 3041,
+      "grounded": true,
+      "builds": 78,
+      "queries": 35143,
+      "steps": 276
+    },
+    {
+      "n": 274,
+      "label": "trestle-restore-query",
+      "off": 1337,
+      "reg": {
+        "sleeping": 1337,
+        "writes": 424229,
+        "entered": 2156,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 3041,
+      "grounded": true,
+      "builds": 79,
+      "queries": 35146,
+      "steps": 276
+    },
+    {
+      "n": 274,
+      "label": "trestle-first",
+      "off": 1337,
+      "reg": {
+        "sleeping": 1337,
+        "writes": 429577,
+        "entered": 2156,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 3041,
+      "grounded": true,
+      "builds": 81,
+      "queries": 35164,
+      "steps": 277
+    },
+    {
+      "n": 292,
+      "label": "trestle-settle",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 429666,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 81,
+      "queries": 37453,
+      "steps": 295
+    },
+    {
+      "n": 352,
+      "label": "trestle-stop",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 457122,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 92,
+      "queries": 45157,
+      "steps": 355
+    },
+    {
+      "n": 352,
+      "label": "home-restore-query",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 459618,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 93,
+      "queries": 45160,
+      "steps": 355
+    },
+    {
+      "n": 352,
+      "label": "home-first",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 464610,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 95,
+      "queries": 45178,
+      "steps": 356
+    },
+    {
+      "n": 370,
+      "label": "home-settle",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 464610,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 95,
+      "queries": 47467,
+      "steps": 374
+    },
+    {
+      "n": 478,
+      "label": "away",
+      "off": 1248,
+      "reg": {
+        "sleeping": 1248,
+        "writes": 469602,
+        "entered": 2245,
+        "asked": 417,
+        "lookups": 0,
+        "stopped": ""
+      },
+      "masked": 2850,
+      "grounded": true,
+      "builds": 97,
+      "queries": 61329,
+      "steps": 482
+    }
+  ],
+  "initialAirAfterEachPlacement": 3,
+  "moveAndStopOffGround": 0,
+  "restoreCount": 4,
+  "totalMovementSteps": 238,
+  "measuredDisplacementM": 29.93942338873701,
+  "writes": {
+    "A": 3669498,
+    "B_temporary": 1681226,
+    "B_retainedIncludingBuildPairs": 469602,
+    "B": 2150828,
+    "savedPct": 41.386
+  },
+  "times": {
+    "all": {
+      "A": {
+        "wall": {
+          "n": 478,
+          "sumMs": 12586.604,
+          "meanMs": 26.3318,
+          "p50Ms": 21.1155,
+          "p95Ms": 56.202
+        },
+        "thread": {
+          "n": 478,
+          "sumMs": 10578.461,
+          "meanMs": 22.1307,
+          "p50Ms": 19.923,
+          "p95Ms": 39.922
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 478,
+          "sumMs": 12158.706,
+          "meanMs": 25.4366,
+          "p50Ms": 21.2985,
+          "p95Ms": 50.786
+        },
+        "thread": {
+          "n": 478,
+          "sumMs": 10381.391,
+          "meanMs": 21.7184,
+          "p50Ms": 19.922,
+          "p95Ms": 36.486
+        }
+      }
+    },
+    "spawn": {
+      "A": {
+        "wall": {
+          "n": 24,
+          "sumMs": 1544.836,
+          "meanMs": 64.3682,
+          "p50Ms": 41.6375,
+          "p95Ms": 163.128
+        },
+        "thread": {
+          "n": 24,
+          "sumMs": 859.738,
+          "meanMs": 35.8224,
+          "p50Ms": 25.705,
+          "p95Ms": 80.817
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 24,
+          "sumMs": 1773.409,
+          "meanMs": 73.892,
+          "p50Ms": 49.2035,
+          "p95Ms": 205.413
+        },
+        "thread": {
+          "n": 24,
+          "sumMs": 1009.869,
+          "meanMs": 42.0779,
+          "p50Ms": 27.9855,
+          "p95Ms": 106.867
+        }
+      }
+    },
+    "bridge-settle": {
+      "A": {
+        "wall": {
+          "n": 18,
+          "sumMs": 733.13,
+          "meanMs": 40.7294,
+          "p50Ms": 29.6695,
+          "p95Ms": 147.009
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 466.68,
+          "meanMs": 25.9267,
+          "p50Ms": 19.7595,
+          "p95Ms": 93.159
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 18,
+          "sumMs": 664.348,
+          "meanMs": 36.9082,
+          "p50Ms": 22.458,
+          "p95Ms": 95.1
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 402.023,
+          "meanMs": 22.3346,
+          "p50Ms": 16.718,
+          "p95Ms": 52.614
+        }
+      }
+    },
+    "bridge-move": {
+      "A": {
+        "wall": {
+          "n": 110,
+          "sumMs": 2454.402,
+          "meanMs": 22.3127,
+          "p50Ms": 20.485,
+          "p95Ms": 39.895
+        },
+        "thread": {
+          "n": 110,
+          "sumMs": 2228.768,
+          "meanMs": 20.2615,
+          "p50Ms": 19.0855,
+          "p95Ms": 36.269
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 110,
+          "sumMs": 2535.22,
+          "meanMs": 23.0475,
+          "p50Ms": 21.6595,
+          "p95Ms": 37.388
+        },
+        "thread": {
+          "n": 110,
+          "sumMs": 2315.327,
+          "meanMs": 21.0484,
+          "p50Ms": 19.9555,
+          "p95Ms": 32.082
+        }
+      }
+    },
+    "bridge-stop": {
+      "A": {
+        "wall": {
+          "n": 12,
+          "sumMs": 270.813,
+          "meanMs": 22.5678,
+          "p50Ms": 17.385,
+          "p95Ms": 43.124
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 232.329,
+          "meanMs": 19.3607,
+          "p50Ms": 16.2035,
+          "p95Ms": 39.537
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 12,
+          "sumMs": 294.472,
+          "meanMs": 24.5393,
+          "p50Ms": 18.3515,
+          "p95Ms": 67.811
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 247.603,
+          "meanMs": 20.6336,
+          "p50Ms": 17.5725,
+          "p95Ms": 46.84
+        }
+      }
+    },
+    "fern-settle": {
+      "A": {
+        "wall": {
+          "n": 18,
+          "sumMs": 649.524,
+          "meanMs": 36.0847,
+          "p50Ms": 26.3025,
+          "p95Ms": 129.089
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 455.174,
+          "meanMs": 25.2874,
+          "p50Ms": 22.772,
+          "p95Ms": 76.357
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 18,
+          "sumMs": 403.055,
+          "meanMs": 22.3919,
+          "p50Ms": 16.206,
+          "p95Ms": 47.357
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 317.496,
+          "meanMs": 17.6387,
+          "p50Ms": 16.002,
+          "p95Ms": 39.499
+        }
+      }
+    },
+    "fern-move": {
+      "A": {
+        "wall": {
+          "n": 80,
+          "sumMs": 2231.422,
+          "meanMs": 27.8928,
+          "p50Ms": 20.9935,
+          "p95Ms": 75.718
+        },
+        "thread": {
+          "n": 80,
+          "sumMs": 1765.628,
+          "meanMs": 22.0703,
+          "p50Ms": 19.857,
+          "p95Ms": 46.635
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 80,
+          "sumMs": 1869.031,
+          "meanMs": 23.3629,
+          "p50Ms": 19.733,
+          "p95Ms": 46.824
+        },
+        "thread": {
+          "n": 80,
+          "sumMs": 1605.7,
+          "meanMs": 20.0712,
+          "p50Ms": 18.6955,
+          "p95Ms": 31.665
+        }
+      }
+    },
+    "fern-stop": {
+      "A": {
+        "wall": {
+          "n": 12,
+          "sumMs": 288.324,
+          "meanMs": 24.027,
+          "p50Ms": 24.939,
+          "p95Ms": 46.49
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 265.273,
+          "meanMs": 22.1061,
+          "p50Ms": 22.6595,
+          "p95Ms": 44.793
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 12,
+          "sumMs": 193.181,
+          "meanMs": 16.0984,
+          "p50Ms": 13.9815,
+          "p95Ms": 27.92
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 178.758,
+          "meanMs": 14.8965,
+          "p50Ms": 13.0445,
+          "p95Ms": 23.926
+        }
+      }
+    },
+    "trestle-settle": {
+      "A": {
+        "wall": {
+          "n": 18,
+          "sumMs": 286.645,
+          "meanMs": 15.9247,
+          "p50Ms": 14.216,
+          "p95Ms": 25.124
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 275.772,
+          "meanMs": 15.3207,
+          "p50Ms": 13.8525,
+          "p95Ms": 28.495
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 18,
+          "sumMs": 345.455,
+          "meanMs": 19.1919,
+          "p50Ms": 18.3655,
+          "p95Ms": 28.921
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 335.995,
+          "meanMs": 18.6664,
+          "p50Ms": 18.5235,
+          "p95Ms": 23.98
+        }
+      }
+    },
+    "trestle-move": {
+      "A": {
+        "wall": {
+          "n": 48,
+          "sumMs": 965.212,
+          "meanMs": 20.1086,
+          "p50Ms": 18.1845,
+          "p95Ms": 38.377
+        },
+        "thread": {
+          "n": 48,
+          "sumMs": 929.143,
+          "meanMs": 19.3571,
+          "p50Ms": 17.949,
+          "p95Ms": 39.894
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 48,
+          "sumMs": 842.238,
+          "meanMs": 17.5466,
+          "p50Ms": 15.228,
+          "p95Ms": 29.688
+        },
+        "thread": {
+          "n": 48,
+          "sumMs": 811.453,
+          "meanMs": 16.9053,
+          "p50Ms": 15.981,
+          "p95Ms": 26.261
+        }
+      }
+    },
+    "trestle-stop": {
+      "A": {
+        "wall": {
+          "n": 12,
+          "sumMs": 223.608,
+          "meanMs": 18.634,
+          "p50Ms": 15.8055,
+          "p95Ms": 32.761
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 219.393,
+          "meanMs": 18.2828,
+          "p50Ms": 15.88,
+          "p95Ms": 29.099
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 12,
+          "sumMs": 212.522,
+          "meanMs": 17.7102,
+          "p50Ms": 17.8935,
+          "p95Ms": 24.07
+        },
+        "thread": {
+          "n": 12,
+          "sumMs": 205.662,
+          "meanMs": 17.1385,
+          "p50Ms": 15.985,
+          "p95Ms": 23.781
+        }
+      }
+    },
+    "home-settle": {
+      "A": {
+        "wall": {
+          "n": 18,
+          "sumMs": 305.306,
+          "meanMs": 16.9614,
+          "p50Ms": 16.528,
+          "p95Ms": 28.642
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 302.587,
+          "meanMs": 16.8104,
+          "p50Ms": 15.9995,
+          "p95Ms": 29.342
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 18,
+          "sumMs": 308.679,
+          "meanMs": 17.1488,
+          "p50Ms": 16.294,
+          "p95Ms": 22.841
+        },
+        "thread": {
+          "n": 18,
+          "sumMs": 302.882,
+          "meanMs": 16.8268,
+          "p50Ms": 15.999,
+          "p95Ms": 22.697
+        }
+      }
+    },
+    "away": {
+      "A": {
+        "wall": {
+          "n": 108,
+          "sumMs": 2633.382,
+          "meanMs": 24.3832,
+          "p50Ms": 22.9835,
+          "p95Ms": 36.187
+        },
+        "thread": {
+          "n": 108,
+          "sumMs": 2577.976,
+          "meanMs": 23.8701,
+          "p50Ms": 22.872,
+          "p95Ms": 35.905
+        }
+      },
+      "B": {
+        "wall": {
+          "n": 108,
+          "sumMs": 2717.096,
+          "meanMs": 25.1583,
+          "p50Ms": 23.943,
+          "p95Ms": 33.878
+        },
+        "thread": {
+          "n": 108,
+          "sumMs": 2648.623,
+          "meanMs": 24.5243,
+          "p50Ms": 23.8935,
+          "p95Ms": 33.341
+        }
+      }
+    }
+  }
+}

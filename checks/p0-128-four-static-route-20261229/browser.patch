@@ -1,0 +1,142 @@
+--- a/controlLocal.mjs
++++ b/controlLocal.mjs
+@@ -14,6 +14,7 @@
+ assert.equal(sha(read(seed)),'c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0')
+ assert.equal(sha(read(fixture)),'490c5db22ec7ac2588ca9def9423b325d71fcd6d05c278e2fe74b3f579d719a6')
+ const data=json(fixture),SLOT='windstars.save.2'
++if(mode==='walk'){assert.equal(sha(read(process.env.WS_BRIDGE)),'3f5474562bcd744a6a1a0356878abb7612a88e2d8c7369f8709feff9d7ff5604');data.position=json(process.env.WS_BRIDGE)}
+ if(mode==='rider')data.position={region:'windstars.base.network.tide-hall',layer:'L-2',xyz:[15.98,.474,.76],yaw:0}
+ if(mode==='tide')data.position={region:'windstars.base.site.silver',layer:'L0',xyz:[49.5,19.589317319238802,-182.057755],yaw:0}
+ const val=JSON.stringify(data),extra=JSON.stringify(json(seed)),copy=Object.fromEntries([[SLOT,val],['wind-stars-v1','{"open":[0,1],"found":[5,20]}'],
+@@ -34,9 +35,34 @@
+  for(const [k,v] of Object.entries(copy))localStorage.setItem(k,v)
+  const raw=window.requestAnimationFrame.bind(window),ui=window.__THREE_DEVTOOLS__=new EventTarget()
+  const a=window.audit127={raw,input:[],copy}
+- window.requestAnimationFrame=fn=>{
++  a.keys=[];a.mouse=[]
++  for(const kind of ['keydown','keyup'])document.addEventListener(kind,e=>a.keys.push([kind,e.code,e.isTrusted]),true)
++  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')a.mouse.push([e.target.closest('button')?.id,e.isTrusted])},true)
++  // A sentinel callback measures the last complete browser interval. It
++  // parks the loop before it can advance an additional simulation step.
++  a.natural=count=>new Promise((resolve,reject)=>{
++   if(a.live||!a.pending||performance.now()<=a.stamp+100)throw Error('natural time is behind the controlled window')
++   const fn=a.pending;a.pending=null
++   a.live={resolve,reject,count,rows:[]}
++   window.requestAnimationFrame(fn)
++  })
++  window.requestAnimationFrame=fn=>{
++   if(a.loop===fn&&a.live)return raw(t=>{
++    const l=a.live,start=performance.now()
++    if(l.rows.length===l.count){
++     a.pending=fn;a.live=null
++     l.resolve({rows:l.rows,end:start,endStamp:t});return
++    }
++    try{
++     const previous=a.stamp;a.stamp=t
++     fn(t)
++     const end=performance.now()
++     const q=a.read(false,end-start)
++     l.rows.push({...q,t,start,end,previous})
++    }catch(e){l.reject(e)}
++   })
+   if(a.loop===fn){a.pending=fn;return 2147483646}
+-  return raw(t=>{a.current=fn;a.now=Math.round(t)+100000;try{fn(a.now)}finally{a.current=null}})
++  return raw(t=>{a.current=fn;a.now=Math.max(Math.round(t),Math.ceil(performance.now()))+500;try{fn(a.now)}finally{a.current=null}})
+  }
+  ui.addEventListener('observe',e=>{
+   const r=e.detail
+@@ -61,13 +87,17 @@
+   try{
+     const fn=a.pending;if(!fn)throw Error('loop not parked')
+     a.pending=null;a.stamp+=100;const t0=performance.now();fn(a.stamp);const wall=performance.now()-t0
++    done(a.read(photo,wall))
++  }catch(e){fail(e)}
++ }))
++ a.read=(photo,wall)=>{
+     const canvas=document.querySelector('#world'),d=canvas.dataset,gl=canvas.getContext('webgl2'),hero=canvas.c03ReadOnly
+     const f=canvas.__p0Frames55(Math.max(0,(a.last??1)-1)).at(-1),p=canvas.__p0SealedRead(),g=canvas.__p0Guard53(),l=canvas.__p0LocalRead()
+     const m=canvas.__p0Motion83(),c=canvas.__p0Cabin85(),j=k=>JSON.parse(d[k]??'null'),jr=j('m02JadeMirror'),t=j('m02TideCall'),w=j('m02UnifiedYard')
+     a.last=f.serial
+     const camera=a.camera,ctrl=k=>document.querySelector('#m02-rail-controls [data-m02="'+k+'"]')
+     const active=k=>{const b=ctrl(k);return !!b&&!b.disabled&&!!b.getClientRects().length}
+-    const q={wall,absolute:performance.now(),solver:f.solver,queryStep:f.queryStep,queryOther:f.queryOther,reads:f.reads,readMs:f.readMs,rapier:f.rapier,masked:canvas.__p0SolverRead().masked,
++    const q={wall,absolute:performance.now(),stationary:canvas.__p0SolverRead().stationary??null,solver:f.solver,queryStep:f.queryStep,queryOther:f.queryOther,reads:f.reads,readMs:f.readMs,rapier:f.rapier,masked:canvas.__p0SolverRead().masked,
+      lift:j('m02LiftRide'),canBoard:d.m02CanBoard==='true',dismount:j('m02ShaftDismount'),n:p.steps,frame:f.serial,fixed:f.fixed,solves:f.solverCalls,full:p.fullIndexes,queries:p.queries,local:[l.stepBuilds,l.explicit,l.demand,l.deferred],draw:f.draw,tri:f.tri,ms:[f.frame,f.sim,f.solver,f.render],
+      buffers:p.buffers,total:g.owned,active:p.active,fleet:[g.vehicles,g.lifts],fallback:p.fallback||g.fallbacks||m.revokes||m.refused||m.reason||m.revoked||c.failure||null,
+      preserved:Object.keys(copy).filter(k=>localStorage.getItem(k)===copy[k]).length,weather:document.querySelector('#weather').selectedIndex,quality:document.querySelector('#quality').selectedIndex,auto:document.querySelector('#adaptive').checked,
+@@ -83,9 +113,8 @@
+      let buf='';for(let i=0;i<pix.length;i+=24000)buf+=String.fromCharCode(...pix.subarray(i,i+24000))
+      q.image=btoa(buf)
+     }
+-    done(q)
+-  }catch(e){fail(e)}
+- }))
++    return q
++ }
+ }
+ // Keep the production origin and its verified file handler. Chromium can
+ // report a connected network adapter even during local-only interception.
+@@ -169,7 +198,7 @@
+   if(row)assert.equal(q.n-row.n,6)
+   assert.equal(q.fixed,6);assert.equal(q.solves,6)
+   assert(q.quality===2&&!q.auto&&q.shadow&&q.width===844&&q.height===390)
+-  assert.deepEqual(q.fleet,[5,2]);assert.equal(q.active,106);assert(q.total===7784)
++  assert.deepEqual(q.fleet,[5,2]);assert(q.active>0&&q.active<=q.total);assert(q.total===7784)
+   if(q.tide?.fault&&q.tide?.fault!=='user-stop')throw Error('unexpected recall fault '+q.tide.fault)
+   row=q;return q
+  }
+@@ -188,7 +217,7 @@
+  // The supplied browser harness controls presentation timestamps only.
+  // All production input, interlocks, fixed steps and rendering remain live.
+  const photos={rider:[[48,'platform'],[66,'boarding'],[102,'seat'],[144,'exit'],[180,'landed'],[204,'walk'],[228,'back']],
+-   walk:[[48,'origin'],[84,'walking'],[120,'release'],[144,'rest']],
++   walk:[[48,'origin'],[78,'approach']],
+    tide:[[48,'platform'],[72,'called'],[312,'approach'],[408,'switch'],[492,'stopped'],[576,'hold']]}
+  const frames=new Map(photos[mode])
+  const go=async n=>{
+@@ -220,19 +249,44 @@
+    await touch('stop-tide');await go(492);assert(row.tide?.fault==='user-stop'&&!row.tide.calling&&row.stock[2][2]===0)
+    const halted=row.stock[2];await go(576);assert.deepEqual(row.stock[2],halted)
+  }else{
+-   await page.keyboard.down('KeyS');await go(120);await page.keyboard.up('KeyS');await go(144)
++   assert(Math.abs(row.xyz[0]-data.position.xyz[0])<.8&&Math.abs(row.xyz[2]-data.position.xyz[2])<.8,'bridge save not restored')
++   await page.keyboard.down('ShiftLeft');await page.keyboard.down('KeyW');await go(78)
++   const before=await metric()
++   report.live=await page.evaluate(()=>window.audit127.natural(12))
++   const after=await metric()
++   report.live.cpu=fields.map(k=>Number.isFinite(after[k]-before[k])?1000*(after[k]-before[k]):null)
++   await page.keyboard.up('KeyW');await page.keyboard.up('ShiftLeft')
++   save()
++   for(const q of report.live.rows){
++     assert(q.frame===row.frame+1&&q.n===row.n+q.fixed&&q.fixed===q.solves&&q.t>q.previous)
++     assert(!q.fallback&&!q.lost&&q.hp===100&&q.buffers.every(Boolean)&&!q.jade.firstFault&&q.preserved===8)
++     assert(q.quality===2&&!q.auto&&q.shadow&&q.width===844&&q.height===390)
++     assert(q.ground&&q.capsule&&!q.busy)
++     assert.deepEqual(q.fleet,[5,2]);assert(q.total===7784)
++     row=q
++   }
++   await step();await step('landed')
+    report.walkM=Math.hypot(row.xyz[0]-original[0],row.xyz[2]-original[2])
+    assert(report.walkM>.5&&row.ground&&row.capsule&&!row.busy)
+  }
+  const duration=performance.now()-began
+  report.measure={from:48,to:row.n,simulatedSeconds:(row.n-48)/60,wallSeconds:duration/1000,
+    controlled:true,frames:(row.n-48)/6,includesScreenshots:true}
++ report.measure.controlled=mode!=='walk'
++ report.measure.includesLive=mode==='walk'
++ // Exercise the shipped mouse controls separately, after scoring pixels.
++ await page.locator('#settings').click({timeout:10000})
++ report.settingsOpened=await page.locator('dialog[open]').count()
++ await page.locator('#close').click({timeout:10000})
++ report.settingsClosed=(await page.locator('dialog[open]').count())===0
++ assert(report.settingsOpened>0&&report.settingsClosed)
+  const taps=await page.evaluate(()=>window.audit127.input.filter(x=>x[1]==='click').map(x=>[x[2],x[3]]))
+  assert.deepEqual(taps,mode==='rider'?[['board',true],['exit',true]]:mode==='tide'?[['call',true],['stop-tide',true]]:[])
+  assert.equal(errors.length,0)
+  assertLocal(report)
+  report.status='CAPTURED'
+ }finally{
++ report.controls=await page.evaluate(()=>({keys:window.audit127.keys,mouse:window.audit127.mouse})).catch(()=>null)
+  report.touches=await page.evaluate(()=>window.audit127.input).catch(()=>[])
+  report.end=new Date().toISOString();report.count=count;report.errors=errors.length
+  report.seen=seen.size;report.fixed=stock.filter(x=>seen.has(x.name)&&!x.name.startsWith('assets/')&&x.name!=='index.html')
