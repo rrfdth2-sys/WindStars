@@ -53,6 +53,44 @@ assert all(a['step']<=b['step'] for a,b in zip(first,first[1:]))
 assert abs(length(pts)-app['approachMetres'])<1e-6
 assert set(s['control'] for s in first)=={'sample','w','a'}
 print('meadow connection',round(length(pts),3),'m')
+# Stationary control. Same 992 x 600, east save, yaw and step as the
+# original branch's initial sample. These are render counts, not timings.
+f=read('focus')
+assert f['mode']=='focus' and f['manifest']==audit['candidateWeb'] and f['entries']==101
+assert f['position']==read('desk')['position'] and f['fixture']==read('desk')['fixture']
+assert f['ordinary']=='蕨林东口' and f['syntheticUnchanged'] and not f['fresh'] and not f['errors']
+assert f['input']==['m','步行导航','/沿花岸看双鲤/','m','步行导航','步行目标 蕨林东口']
+assert sha('focus.jpg')==f['frames']['heading'][1]
+start=f['states'][0]
+assert start['steps']==12 and start['renderer']=={'calls':4055,'triangles':5427548}
+assert start['p']==[-15.49991512298584,2.047454490661621,75.49958038330078]
+ref=root.parent/'m04-mirror-four-20261229'/'walk.json'
+if ref.exists():
+    assert hashlib.sha256(ref.read_bytes()).hexdigest()=='3ee8619fb32e4e6936e647cedd8c800fee2e8ce0074c55075b34c69ea91e21ea'
+    old=json.loads(ref.read_bytes())
+    assert old['manifest']==audit['baseWeb'] and old['position']==f['position']
+    for field in ['p','steps','renderer','bodies','colliders','canvas','viewport','quality','auto']:
+        assert start[field]==old['states'][0][field]
+for state in f['states']:
+    assert not state['busy'] and state['steps']==state['restored'] and state['fallback']==state['bypass']==0
+    assert state['quality']==2 and state['viewport']==state['canvas'] and not state['auto'] and not state['online']
+    assert state['colliders']==19623 and state['bodies']==627 and math.dist(state['p'],start['p'])<.02
+for tag,w,h,gap in [('depart',992,600,24),('width667',667,375,14.5),('width568',568,320,9),('width992',992,600,24)]:
+    state=f['notices'][tag]
+    assert state in f['states'] and state['viewport']==[w,h]
+    m=state['notice']
+    x,y,width,height=m['box']
+    assert '沿花岸向西' in m['text'] and m['marker'] and m['pointer']=='none' and max(m['overflow'])<=1
+    assert x>=0 and y>=0 and x+width<=w and y+height<=h
+    assert not m['coarse'] and bool(m['stick'])==(w<940)
+    assert all(intersect(m['box'],m[id])==0 for id in ['button','map','route','stick'])
+    assert abs(y-sum(m['button'][1::2])-gap)<.01
+    if tag=='depart':assert m['opacity']==m['target']==1
+ordinary=f['states'][-1]['notice']
+assert ordinary['text']=='已设置导航 · 蕨林东口' and not ordinary['marker']
+assert ordinary['box'][0]+ordinary['box'][2]/2==496 and ordinary['box'][1]==114
+print('Focus frame, width checks and return to ordinary placement passed')
+
 chosen=read('frames')
 
 for mode in ['desk','touch']:

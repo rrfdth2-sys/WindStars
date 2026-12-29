@@ -8,7 +8,7 @@ import {createHash} from "node:crypto"
 import {pathToFileURL} from "node:url"
 import assert from "node:assert/strict"
 const [browser,fixture,dest,mode]=process.argv.slice(2)
-assert(['trail','touch','desk'].includes(mode))
+assert(['trail','touch','desk','focus'].includes(mode))
 const fromTrail=mode==='trail'
 const touch=mode==='touch'
 const file=resolve('play.mjs'),m=await import(pathToFileURL(file))
@@ -262,7 +262,42 @@ try{
     assert(info.states.every(r=>r.colliders===19623&&r.bodies===627&&r.fallback===0&&r.steps===r.restored&&r.bypass===0&&r.busy===false))
     info.completed='朱鲤'
   }
-  await journey()
+  async function focusCheck(){
+    // A short east-lamp check. No movement. Let the browser deliver pending
+    // frames, then choose an ordinary WALKING destination from the same atlas.
+    info.menus=[];info.notices={}
+    assert((await atlas()).includes('沿花岸看双鲤'))
+    await beginFrames('heading')
+    await choose(/沿花岸看双鲤/)
+    await waitHint('西灯')
+    const start=await notice('depart','沿花岸向西',false)
+    await untilSteps(start.steps+102)
+    await endFrames()
+    // Extra geometry samples only. Reflow the SAME message after capture.
+    // No new navigation, no game field changes. Restore desktop before M.
+    for(const [width,height] of [[667,375],[568,320],[992,600]]){
+      await page.setViewportSize({width,height})
+      await page.waitForFunction(([w,h])=>{
+        const c=document.querySelector('#world')
+        return innerWidth===w&&innerHeight===h&&c.width===w&&c.height===h
+      },[width,height],{timeout:180000})
+      const r=await notice('width'+width,'沿花岸向西',false)
+      assert(!r.notice.coarse&&!!r.notice.stick===(width<=940))
+    }
+    assert((await atlas()).includes('结束双鲤指引'))
+    const ordinary=ui('#wayList button[data-way-goal][aria-label^="蕨林东口"]')
+    const label=(await ordinary.getAttribute('aria-label'))?.split(' · ')[0]
+    assert.equal(label,'蕨林东口')
+    await tap(ordinary);info.input.push('步行目标 '+label)
+    await ui('dialog[open]').waitFor({state:'detached'})
+    const world=await observe(),n=world.notice
+    assert(!n.marker&&n.text.includes('已设置导航')&&n.text.includes(label))
+    assert(Math.abs((n.box[0]+n.box[2]/2)-viewport.width/2)<1&&Math.abs(n.box[1]-.19*viewport.height)<1)
+    assert(info.states.every(r=>r.colliders===19623&&r.bodies===627&&r.fallback===0&&r.steps===r.restored&&r.bypass===0&&!r.busy))
+    info.ordinary=label
+  }
+  if(mode==='focus')await focusCheck()
+  else await journey()
   const state2=(await ctx.storageState()).origins.find(o=>o.origin===origin).localStorage
   info.syntheticUnchanged=state2.find(i=>i.name===name)?.value===value
   info.loaded=seen.size;assert(info.syntheticUnchanged&&!fresh);assert.deepEqual(errors,[])
