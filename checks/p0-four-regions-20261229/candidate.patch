@@ -1,0 +1,128 @@
+diff --git a/src/world/p0-terrain59.ts b/src/world/p0-terrain59.ts
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -5,4 +5,5 @@
+ import * as T from "three";
+ import {returnBatches59} from "./p0-return59";
++import {returnRegions} from "./p0-four-regions";
+ 
+ const identity = new T.Matrix4();
+@@ -199,4 +200,5 @@
+   const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
++  const regions=import.meta.env.VITE_WS_PRIVATE_P0_FOUR_REGIONS==="1"?returnRegions(renderer,scene):null;
+   const original=renderer.render;
+   let busy=false;
+@@ -221,4 +223,5 @@
+       if(renderer.shadowMap.type!==T.VSMShadowMap)
+         for(const group of structures)group.select(f,p,isMain?0:1,masked);
++      regions?.select(f,isMain);
+       for(const {mesh} of rows)if(mesh.visible){masked.push(mesh);mesh.visible=false;}
+     };
+@@ -226,4 +229,5 @@
+     finally {
+       scene.onBeforeRender=before;
++      regions?.restore();
+       for(const mesh of masked)mesh.visible=true;
+       masked.length=0;
+@@ -236,4 +240,5 @@
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    regions?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+diff --git a/src/world/p0-four-regions.ts b/src/world/p0-four-regions.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-four-regions.ts
+@@ -0,0 +1,74 @@
++// Narrow opt-in for mountReturnMeshes roots, after the stock P0-59 selection.
++// An outside box must include the complete *Three sphere*, not just vertices.
++import * as T from "three";
++
++export function returnRegions(renderer:T.WebGLRenderer, scene:T.Scene) {
++  const begin=performance.now(), identity=new T.Matrix4();
++  const rows:{root:T.Group;box:T.Box3;leaves:T.Mesh[]}[]=[], masked:T.Group[]=[];
++  const marker="__fourReturnRegions";
++  const stats=()=>({tested:0,checked:0,hidden:0,skipped:0,fallback:0});
++  const main=stats(),mirror=stats();
++  let capacity=0;
++  for(const root of scene.children){
++    if(root.name!=="m02.return-heavy-sample" || Object.getPrototypeOf(root)!==T.Group.prototype ||
++       !(root instanceof T.Group) || !root.children.length || root.renderOrder)continue;
++    const box=new T.Box3(),leaves:T.Mesh[]=[];
++    for(const o of root.children){
++      if(!(o instanceof T.Mesh) || Object.getPrototypeOf(o)!==T.Mesh.prototype || !o.frustumCulled || o.children.length ||
++         !o.receiveShadow || o.castShadow || o.layers.mask!==1 || o.renderOrder || "boundingSphere" in o ||
++         !(o.material instanceof T.MeshLambertMaterial) || o.material.transparent || o.material.displacementMap ||
++         o.morphTargetInfluences || !o.matrixWorld.equals(identity))break;
++      const s=o.geometry.boundingSphere;
++      if(!s || !(s.radius>=0) || ![s.radius,s.center.x,s.center.y,s.center.z].every(Number.isFinite))break;
++      box.union(s.getBoundingBox(new T.Box3()));
++      leaves.push(o);
++    }
++    if(leaves.length!==root.children.length || box.isEmpty())continue;
++    box.expandByScalar(.05);
++    rows.push({root,box,leaves});capacity+=leaves.length;
++  }
++  function valid(row:typeof rows[number],counts:typeof main) {
++    const {root,leaves,box}=row,lo=box.min,hi=box.max;
++    if(root.parent!==scene || root.children.length!==leaves.length || !root.matrixWorld.equals(identity))return false;
++    // Only revisit a root predicted wholly outside. Recheck current world
++    // transforms and sphere containment. Stale bounds must fail open.
++    for(let i=0;i<leaves.length;i++){
++      const o=leaves[i];counts.checked++;
++      if(root.children[i]!==o || o.parent!==root || o.children.length || o.castShadow ||
++         !o.frustumCulled || "boundingSphere" in o || !o.matrixWorld.equals(identity))return false;
++      const s=o.geometry.boundingSphere;
++      if(!s)return false;
++      const {x,y,z}=s.center,r=s.radius;
++      if(!(r>=0 && x-r>=lo.x && x+r<=hi.x && y-r>=lo.y && y+r<=hi.y &&
++           z-r>=lo.z && z+r<=hi.z))return false;
++    }
++    return true;
++  }
++  function select(f:T.Frustum,isMain:boolean){
++    const counts=isMain?main:mirror;
++    counts.tested=counts.checked=counts.hidden=counts.skipped=counts.fallback=0;
++    if(!api.active || renderer.shadowMap.type===T.VSMShadowMap || masked.length)return;
++    for(const p of f.planes){
++      if(!Number.isFinite(p.constant) || !(Math.abs(p.normal.lengthSq()-1)<1e-6))return;
++    }
++    for(const row of rows){
++      if(!row.root.visible)continue;
++      counts.tested++;
++      if(f.intersectsBox(row.box))continue;
++      if(!valid(row,counts)){counts.fallback++;continue}
++      masked.push(row.root);row.root.visible=false;
++      counts.hidden++;counts.skipped+=row.leaves.length;
++    }
++  }
++  function restore(){
++    for(const root of masked)root.visible=true;
++    masked.length=0;
++  }
++  function dispose(){
++    restore();rows.length=0;
++    if(Reflect.get(renderer,marker)===api)Reflect.deleteProperty(renderer,marker);
++  }
++  const api={active:true,roots:rows.length,capacity,buildMs:performance.now()-begin,main,mirror,select,restore,dispose};
++  Object.defineProperty(renderer,marker,{value:api,configurable:true});
++  return api;
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -17,4 +17,5 @@
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_FOUR_REGIONS==="1")active.VITE_WS_PRIVATE_P0_FOUR_REGIONS="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+@@ -91,4 +92,6 @@
+   },
+   "files": {
++    "src/world/p0-terrain59.ts": "882328778614ba46d816577cd662d0f0c9340a24552de837a75e82494afe2292",
++    "src/world/p0-four-regions.ts": "fcc1aa4bfe8c946784f817c83a5cb592927516673174b6424f774f2fae064fbc",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
