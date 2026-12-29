@@ -17,6 +17,8 @@ python3 -B "$BUILD" "$F/Four" "$WORK" "$F/inputs" "$F/public" "$F/ref" "$F/webA/
 node "$HERE/storage.mjs" "$WORK"
 python3 -B "$HERE/package.py" "$SDK" "$BT" "$JAR" "$WORK" "$F/public" "$OLDWEB" "$WORK/delivery"
 python3 -B "$HERE/adapter.py" "$WORK" "$ROUND" "$F/inputs" "$WORK/probe"
+python3 -B "$HERE/adapter.py" "$WORK" "$ROUND" "$F/inputs" "$WORK/menu"
+node "$HERE/meter-unit.mjs" "$WORK"
 ```
 
 `prepare.py` 验原输入、全部源码钉点、重复应用拒绝、反向恢复及第二次应用。原始工程和原包不写入。可在单独工作副本根目录执行 `git apply --no-index -R --check "$HERE/mobile.patch"`，再去掉 `--check` 还原差分。回退到上一版时请直接使用原有私包和它自己的资料。测试终端卸载本应用会删除测试档。每次重建都产生新的临时签名，无法作为同包覆盖更新，切勿使用正式密钥。
@@ -34,3 +36,9 @@ flock -n -E 73 /tmp/windstars-render-serial.lock nice -n 10 ionice -c3 node "$HE
 ```
 
 手机复验应在横屏冷启动后先打开齿轮确认画质、版本及自适应状态，再在空白进度下尝试古镇、辉晶洞窟、星泉密殿和地图任意点。用摇杆行走，在相同画质下分别静止和移动录制。点导出 JSON 后由系统文档选择器保存并重新打开核对 schema、地点与样本数。车辆运行和上下车过渡期应先提示正常停稳、离车，再允许传送。
+
+## 补充验证
+
+`menu.mjs` 通过 adapter.py 运行。仅在独立 CPU 宿主读入本次编译用的主程序菜单、地图分层、地标按钮和落脚处理，应用本版的游记暂停与清除挂点。DOM 控件、画布、设置元信息和导航显示为替代组件。角色自然出生，使用列表的原应用回调和原输入处理，不直接改坐标、车辆、速度或探索进度。这项不能验证真实触控可达性、地图绘制、跑分或 Android 窗口。诊断组件计时另用独立的单碰撞体 Rapier 世界，耗时样本不作为性能参考。
+
+`readback.py` 仅用于原交付版本。人工在私有 Library 回读至 `WORK/verify-download` 后，运行 `python3 -B "$HERE/readback.py" "$WORK" "$BT"`。脚本核对已记录的签名清单、落点记录和本次交付的字节，同时保留本次已观察到的环境状态。不会重试浏览器锁，不测试 Android 安装。云端低内存或渲染占用时保持触屏未测。

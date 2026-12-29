@@ -32,7 +32,7 @@ for k,v in [('==857','==861'),
  script=adjust(script,k,v)
 (driver/'prepare.py').write_text(script)
 (driver/'bindings.ts').write_bytes((ref/'bindings.ts').read_bytes())
-native=(ref/'native.mjs').read_text().split('const run=async')[0]+(src/'probes.mjs').read_text()
+native=(ref/'native.mjs').read_text().split('const run=async')[0]+(src/('menu.mjs' if dest.name.startswith('menu')else 'probes.mjs')).read_text()
 (driver/'native.mjs').write_text(native)
 (driver/'empty').write_bytes(b'')
 subprocess.run([sys.executable,'-B',driver/'prepare.py',coach,work/'web1/observed.json',inp,work/'web1/runner',dest,driver/'empty'],check=True)
