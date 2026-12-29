@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 12:45 C03 实战输入与命中反馈 Cue，保持 HOLD
+
+- [8f91d51](https://github.com/rrfdth2-sys/WindStars/commit/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012) [报告](https://github.com/rrfdth2-sys/WindStars/blob/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012/checks/c03-input-20261229/README.zh-CN.md) blob8eb83ef5c2d774ccf459dd17a032ca7845efa295。[原生实战](https://github.com/rrfdth2-sys/WindStars/blob/8f91d51b994ae0a86f4ccfc62b3ffdfed9b3d012/checks/c03-input-20261229/NATIVE.zh-CN.md) blob851089b105d7969300b58862a12166e10798c7c1。准确Four默认D实际灵体主动攻击、四击19/24/29/34=106含末击溢出；连按清命中提示只留2步（约33ms游戏时），隔离Cue恢复20/25/29步，5组3392对真实原生求解输入边沿、位移、动作、血量、队列、取消时机逐步一致；早按窗口拒绝、下一步衔接，蓄力被击中断不误发重剑、敌人死亡/挥空清旧提示。另368步原生镜头、摇杆及取消通过，宿主模拟DOM非真实浏览器捕获。生产Web坡面187帧/31触控发生离地滑翔越过敌人未交战，地面加载时云机断连，渲染锁两次等待1050秒未取得，网页四连/取消/真实手感/Win/Android/FPS NOT RUN；Cue默认HOLD、不合入D。发现坡面多次短攀爬/离地切换，现原行为未改。5提交28文件回读，撤回857文件相同，原模型/资源/正式图/物理/铁路/双挡架/冻结主线不动、新轨0m、无APK。当前额度72%。
+
 ## 2026-12-29 · 11:26 M02 Four 原生同局两趟完整跨井接送闭环
 
 - [18fb2ae](https://github.com/rrfdth2-sys/WindStars/commit/18fb2ae629ff6ad5d2290439dd1d649812dd09e1) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/18fb2ae629ff6ad5d2290439dd1d649812dd09e1/checks/k-four-roundtrip-20261229/README.zh-CN.md) blob c9f97e96f4e47f396f04c7d7f036d2711a5fb899。仅63de75b Four一版，空白资料从正常出生、龙翼巡游加171.840m步行至站。原生真实玩法/Rapier配合模拟DOM同一进程49612求解/176摘要事件，旁路0；第一次原车空召、乘坐跨井到下站，下车经旧路/矿梯/东坡414.089598m返站，重新换向及召回同一原车，第二次高站停稳39031步、落座39076、载人下降44230–47248、低站泊车49520、步行49564、结束49612步。4段实际纵向行车各129.300346m合计517.201383m，另计4段垂直升降合计233.740779m，非新增铁路里程；四次占西岔1612步锁定，24个车辆及联锁字段对齐20852步重复一致，车体及父刚体不变、双挡架防误触保留，无读档/传送/状态注入，生命100恢复步行。
