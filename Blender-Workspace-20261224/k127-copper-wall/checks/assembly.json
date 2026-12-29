@@ -1,0 +1,201 @@
+{
+  "runtime": {
+    "schema": 1,
+    "assemblySHA256": "6808458361ad99ce9e7fa90213d92ce84063bb1f7b662adbc66fa1f52c78e032",
+    "shellTriangles": 32046,
+    "input": "original Studio download + M04-B recipe",
+    "proof": "separate triangle contact graphs at both LODs",
+    "cases": [
+      {
+        "name": "copper-amber",
+        "seed": 20693,
+        "density": 0.76,
+        "lamps": 1,
+        "nearCrystals": 5,
+        "nearSpalls": 6,
+        "originalWallTriangles": 335,
+        "walkingBandM": 2.23,
+        "levels": [
+          {
+            "name": "near",
+            "meshes": 68,
+            "triangles": 1556,
+            "wallKeyedPosts": 2,
+            "solidComponents": 62,
+            "connected": 62,
+            "longestChain": 4,
+            "materialInlays": 7,
+            "inlayMaxErrorM": 1.0205691265841235e-07,
+            "lowestSolidM": 2.333303213119507,
+            "walkwayMarginM": 0.10330321311950685,
+            "lanterns": 1,
+            "timberAndMetal": 30,
+            "floating": 0,
+            "nativeTriangles": 1196
+          },
+          {
+            "name": "far",
+            "meshes": 19,
+            "triangles": 256,
+            "wallKeyedPosts": 2,
+            "solidComponents": 19,
+            "connected": 19,
+            "longestChain": 2,
+            "materialInlays": 0,
+            "inlayMaxErrorM": 0,
+            "lowestSolidM": 2.4014322757720947,
+            "walkwayMarginM": 0.17143227577209474,
+            "lanterns": 1,
+            "timberAndMetal": 8,
+            "floating": 0,
+            "nativeTriangles": 160
+          }
+        ],
+        "nativeTransitions": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "lightDelta": 0,
+        "collisionDelta": 0,
+        "materialRamp": [
+          84,
+          161,
+          239
+        ],
+        "repeatSHA256": "356eb09da54a295a64d483125845879cab3b0736c7bf273d95c44408940c103a"
+      },
+      {
+        "name": "copper-jade",
+        "seed": 20717,
+        "density": 1,
+        "lamps": 1,
+        "nearCrystals": 7,
+        "nearSpalls": 6,
+        "originalWallTriangles": 335,
+        "walkingBandM": 2.23,
+        "levels": [
+          {
+            "name": "near",
+            "meshes": 70,
+            "triangles": 1642,
+            "wallKeyedPosts": 2,
+            "solidComponents": 64,
+            "connected": 64,
+            "longestChain": 4,
+            "materialInlays": 7,
+            "inlayMaxErrorM": 1.070517367666011e-07,
+            "lowestSolidM": 2.339355945587158,
+            "walkwayMarginM": 0.10935594558715822,
+            "lanterns": 1,
+            "timberAndMetal": 30,
+            "floating": 0,
+            "nativeTriangles": 1282
+          },
+          {
+            "name": "far",
+            "meshes": 19,
+            "triangles": 256,
+            "wallKeyedPosts": 2,
+            "solidComponents": 19,
+            "connected": 19,
+            "longestChain": 2,
+            "materialInlays": 0,
+            "inlayMaxErrorM": 0,
+            "lowestSolidM": 2.380795478820801,
+            "walkwayMarginM": 0.1507954788208008,
+            "lanterns": 1,
+            "timberAndMetal": 8,
+            "floating": 0,
+            "nativeTriangles": 160
+          }
+        ],
+        "nativeTransitions": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "lightDelta": 0,
+        "collisionDelta": 0,
+        "materialRamp": [
+          84,
+          161,
+          239
+        ],
+        "repeatSHA256": "7ea58582f9baa4423410ab1aeee09cb1c95a591f8ab5a81b8023399ee408c1b6"
+      }
+    ],
+    "differentSeedGeometry": true,
+    "release": false
+  },
+  "blender": {
+    "schema": 1,
+    "version": "4.3.2",
+    "blendBytes": 214587,
+    "blendSHA256": "009b24f7b40be24f827ebb8408f782fcaca23ff8e8d1b15aef83682fde03ea49",
+    "reopened": true,
+    "templateVerifiedObjects": 49,
+    "sharedModelKeys": 27,
+    "linkedMeshBlocks": 27,
+    "dataBlocks": 77,
+    "materialCount": 1,
+    "assetCollections": 4,
+    "gamePointLightsAdded": 0,
+    "usesExternalAssets": false,
+    "editable": true,
+    "embeddedStudioDownloads": true,
+    "embeddedRecipes": true,
+    "metric": true,
+    "axis": "(X,Y,Z) -> (X,-Z,Y)",
+    "levels": [
+      {
+        "name": "copper-amber",
+        "level": "near",
+        "triangles": 1556,
+        "referenceTriangles": 335,
+        "meshes": 68,
+        "objectsUsingAppendedTemplate": 38,
+        "maxSpatialErrorM": 9.060087108991866e-06,
+        "maxColorError": 2.9685450542160652e-08
+      },
+      {
+        "name": "copper-amber",
+        "level": "far",
+        "triangles": 256,
+        "referenceTriangles": 335,
+        "meshes": 19,
+        "objectsUsingAppendedTemplate": 11,
+        "maxSpatialErrorM": 8.19239456006926e-06,
+        "maxColorError": 2.9685450542160652e-08
+      },
+      {
+        "name": "copper-jade",
+        "level": "near",
+        "triangles": 1642,
+        "referenceTriangles": 335,
+        "meshes": 70,
+        "objectsUsingAppendedTemplate": 24,
+        "maxSpatialErrorM": 9.060087108991866e-06,
+        "maxColorError": 2.9685450542160652e-08
+      },
+      {
+        "name": "copper-jade",
+        "level": "far",
+        "triangles": 256,
+        "referenceTriangles": 335,
+        "meshes": 19,
+        "objectsUsingAppendedTemplate": 2,
+        "maxSpatialErrorM": 8.19239456006926e-06,
+        "maxColorError": 2.9685450542160652e-08
+      }
+    ]
+  }
+}
