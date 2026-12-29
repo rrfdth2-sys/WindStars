@@ -399,6 +399,76 @@ out['switchWestOccupied']=spans(rows,lambda r:r.get('occupied') and r.get('lock'
 out['liftRise']=spans(rows,lambda r:r.get('dy',0)>1e-9)
 out['liftDescent']=spans(rows,lambda r:r.get('dy',0)<-1e-9)
 
+out['highArrivals']=marks('until:high')
+out['runs']=[]
+assert len(out['highArrivals'])<=2
+for index,hi in enumerate(out['highArrivals']):
+ dep=dispatch[index]
+ r=at(hi);run=seg(dep,hi)
+ assert r['station']==high and r['board'] and not r['v'] and not r['calling'] and r['s']==upper and r['cap'] and r['ground']
+ assert r['lock']=='west' and r['seated']=='west' and r['proved'] and not r['moving']
+ assert r['side']=='high' and r['level']>0 and r['permit'] and r['pins'][1] and r['gate'][1]
+ assert all(not t['mounted'] and not t['busy'] and not t.get('rider') and t['cap'] for t in run[1:])
+ assert all(t['calling'] and t['stop'] and not t['board'] for t in run[1:-1])
+ assert all(a['s']<=b['s'] for a,b in zip(run,run[1:]))
+ assert abs(rail(run)-(upper-home))<1e-6 and travel(run)<.25
+ up=spans(run,lambda r:r.get('dy',0)>1e-9)
+ assert len(up)==1 and any(t.get('occupied') for t in run)
+ vert=sum(t.get('dy',0) for t in run)
+ assert abs(vert-r['level'])<1e-5
+ upA,upB=up[0];assert at(upA)['s']==at(upB)['s']
+ item=dict(dispatch=dep,high=hi,outwardSteps=hi-dep,emptyRailM=round(rail(run),6),emptyTravel=round(r['travel']-at(dep)['travel'],6),
+  waitingFootM=round(travel(run),5),rise=up[0],riseSteps=num(up),verticalM=round(vert,6),highS=r['s'],deckS=at(upA)['s'],
+  stand=at(hi)['p'],upLock=spans(run,lambda p:p.get('occupied')),upSpeed=max(a['v'] for a in run))
+ out['runs'].append(item)
+ if len(marks('until:out'))<=index:continue
+ board,seated,deck,ready,lift,down,dock,signal,main,target,park,exit,leave=[marks(n,k)[index] for n,k in [
+    ('board','action'),('until:seated','done'),('reverse:deck','done'),('until:ready','done'),('lift','action'),('until:down','done'),('until:dock','done'),
+    ('reverse:signal','done'),('until:main','done'),('until:target','done'),('reverse:low','done'),('exit','action'),('until:out','done')]]
+ assert hi<=board<seated<deck<=ready<=lift<down<dock<signal<main<target<park<exit<leave
+ assert at(seated)['mounted'] and at(seated)['rider'] and not at(seated)['cap'] and at(seated)['station']==high
+ back=seg(seated,park)
+ assert all(a['mounted'] and a['rider'] and a['busy'] and not a['cap'] and not a['calling'] for a in seg(seated,exit))
+ assert all(a['s']>=b['s'] for a,b in zip(back,back[1:]))
+ assert abs(rail(back)-(upper-home))<1e-6
+ assert at(deck)['s']==at(dock)['s']==at(upA)['s'] and at(lift)['fit'] and at(lift)['ready'] and at(lift)['brake']=='brake'
+ assert at(dock)['side']=='low' and at(dock)['permit'] and at(dock)['pins'][0] and at(dock)['gate'][0] and at(dock)['aligned'][0]
+ assert at(signal)['s']==at(main)['s']==2.55 and not at(signal)['occupied'] and at(main)['lock']=='main' and at(main)['proved']
+ assert at(target)['target']==low and at(target)['mode']=='MANUAL'
+ assert at(park)['s']==home and at(park)['lock']=='main' and not at(park).get('target') and not at(park)['v']
+ assert at(exit)['gear']==-1 and at(exit)['arm']=='brake'
+ assert all(p['s']==home and p['v']==0 for p in seg(park,leave))
+ off=at(leave)
+ assert off['ground'] and off['cap'] and off['board'] and not off['busy'] and not off['mounted'] and off['station']==low
+ downRun=spans(back,lambda r:r.get('dy',0)<-1e-9)
+ assert len(downRun)==1 and num(downRun)==num(up) and downRun[0][0]==down and any(t.get('occupied') for t in back)
+ assert abs(sum(t.get('dy',0) for t in back)+vert)<1e-5
+ assert any(z==[seated+5,'KeyS',True] for z in keys)
+ assert [p for p in keys if seated<=p[0]<=park and p[1]=='KeyS' and not p[2]]==[[n,'KeyS',False] for n in [deck,signal,park]]
+ item.update(board=board,seated=seated,deck=deck,lift=lift,down=downRun[0],downSteps=num(downRun),dock=dock,signal=signal,main=main,target=target,park=park,exit=exit,
+  onFoot=leave,rideSteps=park-seated,returnRailM=round(rail(back),6),returnTravel=round(at(park)['travel']-at(seated)['travel'],6),
+  returnLocks=spans(back,lambda p:p.get('occupied')),downSpeed=min(a['v'] for a in back),lowPoint=off['p'])
+out['ridesCompleted']=len(marks('until:out'))
+if turn:
+ firstOff=out['runs'][0]['onFoot'];atTurn=turn[0];hike=seg(firstOff,atTurn)
+ assert all(r['cap'] and not r['busy'] and not r['mounted'] and not r['calling'] and not r['flight'] and not r['glide'] and not r['v'] and r['s']==home for r in hike)
+ ore=spans(hike,lambda r:r['ore'])
+ assert len(ore)==1
+ m,n=ore[0];assert any(k[:2]==[m-1,'KeyF'] for k in keys)
+ assert all(r['support'] for r in seg(m,n))
+ dz=at(n+1)['p'][1]-at(m-1)['p'][1]
+ assert abs(dz-18.9)<.07
+ assert marks('nav:east')[1]>n and at(marks('nav:east')[1])['i']==22
+ out['returnOnFoot']=describe(firstOff,atTurn)|dict(ore=ore[0],oreRiseM=round(dz,5),oreSupportedSteps=n-m+1)
+if out['closed']:
+ assert len(dispatch)==len(out['highArrivals'])==out['ridesCompleted']==2 and len(guard)==2
+ assert len(turn)==1 and not out['interruptions']
+ assert last['s']==home and not last['v'] and last['ground'] and not last['busy'] and last['cap'] and last['board'] and last['station']==low
+ assert all(r['ground'] and r['cap'] and not r['busy'] and not r['calling'] and r['s']==home for r in seg(out['runs'][1]['onFoot'],last['n']))
+ assert abs(rail(rows)-4*(upper-home))<1e-5
+ out['settledSteps']=len(rows)-out['runs'][1]['onFoot']
+ out['totalVerticalM']=round(sum(abs(a.get('dy',0)) for a in rows),6)
+
 if out['closed']:
  end=json.loads((d/'complete.json').read_bytes())
  assert end['live'] and end['fresh'] and end['source']==out['source']

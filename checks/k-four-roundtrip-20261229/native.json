@@ -1,10 +1,10 @@
 {
  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
  "closed": false,
- "steps": 3600,
- "trace": "83f642b2fd46638859187a51a4ecbd6b7a9bef922fad76730f0c9027f6915d9f",
- "events": 28,
- "keys": 22,
+ "steps": 13417,
+ "trace": "86b0ee0d7040de67ecdbff82980642cb8b1011fa3713470f4a80f4eb138a499e",
+ "events": 42,
+ "keys": 23,
  "gestures": {
   "pointerdown": 18,
   "pointermove": 2766,
@@ -86,14 +86,14 @@
   true
  ],
  "bypass": 0,
- "solve": 3600,
- "restore": 3600,
+ "solve": 13417,
+ "restore": 13417,
  "peakSteps": [
   106,
   2630
  ],
- "stepsNot106": 3038,
- "observedRailM": 5.948219,
+ "stepsNot106": 12855,
+ "observedRailM": 129.300346,
  "worldHp": 100,
  "walkOffGround": [
   [
@@ -103,27 +103,27 @@
  ],
  "riderOffVehicle": [],
  "last": {
-  "n": 3600,
-  "phase": "until:high",
+  "n": 13417,
+  "phase": "wait:5",
   "p": [
-   -94.44889831542969,
-   29.068897857666016,
-   -193.85885620117188
+   -95.97800040025616,
+   29.555799999999998,
+   -192.67759143296684
   ],
-  "s": 7.748219024362039,
-  "v": 1.15,
+  "s": 131.10034580084422,
+  "v": 0,
   "lock": "west",
-  "station": "",
+  "station": "m02.silver-ridge.a",
   "gear": 1,
-  "arm": "power",
-  "busy": false,
-  "mounted": false,
-  "calling": true,
-  "side": "low",
-  "rider": false,
-  "cap": true,
+  "arm": "brake",
+  "busy": true,
+  "mounted": true,
+  "calling": false,
+  "side": "high",
+  "rider": true,
+  "cap": false,
   "ground": true,
-  "button": "召车中",
+  "button": "",
   "board": false,
   "fault": ""
  },
@@ -150,9 +150,48 @@
  "switchWestOccupied": [
   [
    3392,
-   3600
+   3794
   ]
  ],
- "liftRise": [],
- "liftDescent": []
+ "liftRise": [
+  [
+   5211,
+   8229
+  ]
+ ],
+ "liftDescent": [],
+ "highArrivals": [
+  13367
+ ],
+ "runs": [
+  {
+   "dispatch": 3096,
+   "high": 13367,
+   "outwardSteps": 10271,
+   "emptyRailM": 129.300346,
+   "emptyTravel": 129.300346,
+   "waitingFootM": 0.0,
+   "rise": [
+    5211,
+    8229
+   ],
+   "riseSteps": 3019,
+   "verticalM": 58.435195,
+   "highS": 131.10034580084422,
+   "deckS": 36.083307585810985,
+   "stand": [
+    -94.44889831542969,
+    29.068897857666016,
+    -193.85885620117188
+   ],
+   "upLock": [
+    [
+     3392,
+     3794
+    ]
+   ],
+   "upSpeed": 1.15
+  }
+ ],
+ "ridesCompleted": 0
 }
