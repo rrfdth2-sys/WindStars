@@ -46,3 +46,31 @@ python3 -B "$W/evidence/audit.py"
 原地换向的判断需要同时检查触摸事件、求解步号、挡位和原车轨程。浏览器可能在抬指时合成 click。必须区分按钮按下时的可用性，以及抬手是否引发实际调车。只应在确认原车静止、箭头解除和换向按钮可用后发出新的按压。再召之后按急停并核对 user-stop。刷新只允许在急停已生效并完成存储读数之后进行，不能用刷新重置车位完成任何乘车或召车判据。
 
 第 18 批实点导出后刷新。网页没有安卓导出端口，不要注入通道。第 3 页同样出现浏览器离线标志异常，脚本在 ready 处暂停，第 19 批在原页面开始采样和存储摘要。若重跑时已成功启动观察，不要重复 watch。确认角色位置、接地、步行胶囊、候选槽和车辆初始泊位后，用第 20 批正常结束。第 3 页没有移动、操作或第二次导入。完整复核包括解压后逐前缀哈希、每次开页时的候选槽与备份、换向前后旧指与新指、再召实际速度、急停权限及正常退出。使用软件图形时需预留足够时间。
+
+
+## 沉星阶道候选的独立对照
+
+这套检查从风语草原空白资料开始，不用站前档，不接续网页联程，不提供真机触摸或帧率证据。上下两组都用原操作飞到银松林外侧，实走至矿梯上侧，呼梯、登梯、下行，到巡矿环线，再用同一份控制计划走坡和跳跃。控制器与求解器逐步记账，动态调节的摇杆会依实际位置和手感差异改变输入时刻。
+
+已有证据可直接执行 `python3 -B crest_check.py`。原始步记录是 crest-original 与 crest-patched 的编号分片，按编号解压后拼接，事件前缀和手柄日志的 SHA-256 均重新计算。crest-trials.json 仅为两个淘汰方案的原始事件节选与整段摘要，不算作有效修复。
+
+重跑时先按 [18fb2ae 的复核说明](../k-four-roundtrip-20261229/REPLAY.zh-CN.md) 从同一仓库的旧证据目录还原 prepare.py、native.mjs、bindings.ts 三个文件至 TOOLS。G、BOOT 仍为原版私有源树和启动器目录。OBS 指原 Four 的 observed.json，含 57 个标志，INPUTS 是 field-habitat-v1、flora.json 的共同父目录。用一个可用的云端 CPU 核 CORE。脚本把补丁正向与反向校验放在独立的 input 目录，只有 patched 组在 Vite 加载阶段以该文件代替同一路径的原始 game.ts，原游戏目录不写入。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+for kind in original patched
+do
+  nice -n 19 ionice -c 3 taskset -c "$CORE" python3 -B "$S/crest.py" "$kind" "$TOOLS" "$W/$kind" "$G" "$OBS" "$INPUTS" "$BOOT" "$S/crest-plan.jsonl" > "$W/$kind.log" 2>&1
+done
+cd "$G"
+node --v8-pool-size=1 - "$W/patched/input/src/game.ts" < "$S/crest_types.cjs" > "$W/crest-types.json"
+mkdir "$W/pair"
+cp "$W/crest-types.json" "$S/crest-trials.json" "$W/pair/"
+python3 -B "$S/crest_seal.py" "$W/original" "$W/patched" "$W/pair"
+python3 -B "$W/pair/crest_check.py" --write
+python3 -B "$W/pair/crest_check.py"
+~~~
+
+此测试不需要改动原树。若要在单独的私有候选源树采用修补，在根目录先 `git apply --check "$S/crest.patch"` 再 `git apply "$S/crest.patch"`。用 `git apply -R "$S/crest.patch"` 精确撤销。只有 127K 私有开关启用时才参与角色动作判断。

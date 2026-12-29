@@ -1,0 +1,297 @@
+{
+  "separate": true,
+  "notSameBuildEndToEnd": true,
+  "controls": "native input adapter",
+  "web": "NOT RUN on this change",
+  "android": "NOT RUN",
+  "patch": "7067dae5e7da523082b9315f0b624f8a7ec17d63fbac457bffbe34df47a3748f",
+  "original": {
+    "source": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+    "steps": 4472,
+    "trace": "76ea5bef30a60d4731ffd32eb99b363ce26cc54c59c664e906f4f37a519a6777",
+    "cases": [
+      {
+        "trial": "first",
+        "off": 3073,
+        "origin": [
+          -105.99188232421875,
+          -9.713818893432617,
+          -120.1246109008789
+        ],
+        "rest": 3205,
+        "atRest": [
+          -105.9913558959961,
+          -9.687899932861328,
+          -119.9927749633789
+        ],
+        "atRestGrounded": true,
+        "atRestAnimation": "idle",
+        "rawAir": 15,
+        "gameAir": 15,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            3073,
+            3087
+          ]
+        ],
+        "staticContactsWhileAir": 15,
+        "minimumVertical": -2.4525,
+        "pushToExit": 18,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.99724578857422
+      },
+      {
+        "trial": "brake-b",
+        "off": 3385,
+        "origin": [
+          -106.00599670410156,
+          -9.715593681335449,
+          -120.12852478027344
+        ],
+        "rest": 3517,
+        "atRest": [
+          -106.00658416748047,
+          -9.687899932861328,
+          -119.99817657470703
+        ],
+        "atRestGrounded": true,
+        "atRestAnimation": "idle",
+        "rawAir": 26,
+        "gameAir": 26,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            3385,
+            3410
+          ]
+        ],
+        "staticContactsWhileAir": 26,
+        "minimumVertical": -4.251,
+        "pushToExit": 19,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.86194610595703
+      },
+      {
+        "trial": "brake-c",
+        "off": 3701,
+        "origin": [
+          -106.0054702758789,
+          -9.71597801208496,
+          -120.12937927246094
+        ],
+        "rest": 3833,
+        "atRest": [
+          -106.0051498413086,
+          -9.701532707214355,
+          -120.09123992919922
+        ],
+        "atRestGrounded": false,
+        "atRestAnimation": "fall",
+        "rawAir": 160,
+        "gameAir": 160,
+        "atRestGameAir": true,
+        "intervals": [
+          [
+            3702,
+            3861
+          ]
+        ],
+        "staticContactsWhileAir": 160,
+        "minimumVertical": -26.16,
+        "pushToExit": 44,
+        "hardLanding": true,
+        "groundAfter": true,
+        "exitZ": -117.94581604003906
+      },
+      {
+        "trial": "brake-d",
+        "off": 4041,
+        "origin": [
+          -106.00575256347656,
+          -9.713363037109374,
+          -120.12360382080078
+        ],
+        "rest": 4173,
+        "atRest": [
+          -106.00788116455078,
+          -9.68798671722412,
+          -119.9919662475586
+        ],
+        "atRestGrounded": true,
+        "atRestAnimation": "idle",
+        "rawAir": 16,
+        "gameAir": 16,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            4041,
+            4056
+          ]
+        ],
+        "staticContactsWhileAir": 16,
+        "minimumVertical": -2.616,
+        "pushToExit": 18,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.99640655517578
+      }
+    ],
+    "fullRelease": true,
+    "jumpAir": 76,
+    "jumpPeak": -7.973807,
+    "landingY": -9.6879,
+    "singleStepAir": 2,
+    "adjusted": 0,
+    "requestRawGroundEveryStep": "FAIL",
+    "footAtRestAll": false,
+    "gameplayAtRestAll": false
+  },
+  "patched": {
+    "source": "7993754669f1a275eccccd4e6cfab22541daa711879897129121539d53218c31",
+    "steps": 4450,
+    "trace": "c0c45357cb9459f949c2635b092a818fb31d8c0950e83f6f3d26d5ba47dd7622",
+    "cases": [
+      {
+        "trial": "first",
+        "off": 3073,
+        "origin": [
+          -105.99188232421875,
+          -9.713818893432617,
+          -120.1246109008789
+        ],
+        "rest": 3205,
+        "atRest": [
+          -105.99178314208984,
+          -9.706476554870605,
+          -120.10607147216797
+        ],
+        "atRestGrounded": false,
+        "atRestAnimation": "idle",
+        "rawAir": 135,
+        "gameAir": 0,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            3073,
+            3207
+          ]
+        ],
+        "staticContactsWhileAir": 135,
+        "minimumVertical": 0,
+        "pushToExit": 19,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.97706604003906
+      },
+      {
+        "trial": "brake-b",
+        "off": 3388,
+        "origin": [
+          -106.00601959228516,
+          -9.713382110595703,
+          -120.1236572265625
+        ],
+        "rest": 3520,
+        "atRest": [
+          -106.00592041015625,
+          -9.706092224121093,
+          -120.10501098632812
+        ],
+        "atRestGrounded": false,
+        "atRestAnimation": "idle",
+        "rawAir": 135,
+        "gameAir": 0,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            3388,
+            3522
+          ]
+        ],
+        "staticContactsWhileAir": 135,
+        "minimumVertical": 0,
+        "pushToExit": 19,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.97561645507812
+      },
+      {
+        "trial": "brake-c",
+        "off": 3703,
+        "origin": [
+          -106.0054702758789,
+          -9.719975814819335,
+          -120.13822937011719
+        ],
+        "rest": 3835,
+        "atRest": [
+          -106.00538635253906,
+          -9.712710723876953,
+          -120.1219482421875
+        ],
+        "atRestGrounded": false,
+        "atRestAnimation": "idle",
+        "rawAir": 134,
+        "gameAir": 0,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            3704,
+            3837
+          ]
+        ],
+        "staticContactsWhileAir": 134,
+        "minimumVertical": 0,
+        "pushToExit": 19,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.99726104736328
+      },
+      {
+        "trial": "brake-d",
+        "off": 4018,
+        "origin": [
+          -106.006103515625,
+          -9.71926342010498,
+          -120.13663482666016
+        ],
+        "rest": 4150,
+        "atRest": [
+          -106.00611114501953,
+          -9.711972579956054,
+          -120.12019348144531
+        ],
+        "atRestGrounded": false,
+        "atRestAnimation": "idle",
+        "rawAir": 134,
+        "gameAir": 0,
+        "atRestGameAir": false,
+        "intervals": [
+          [
+            4019,
+            4152
+          ]
+        ],
+        "staticContactsWhileAir": 134,
+        "minimumVertical": 0,
+        "pushToExit": 19,
+        "hardLanding": false,
+        "groundAfter": true,
+        "exitZ": -117.99475860595703
+      }
+    ],
+    "fullRelease": true,
+    "jumpAir": 76,
+    "jumpPeak": -7.973538,
+    "landingY": -9.687999,
+    "singleStepAir": 1,
+    "adjusted": 538,
+    "requestRawGroundEveryStep": "FAIL",
+    "footAtRestAll": false,
+    "gameplayAtRestAll": true
+  },
+  "firstChangedStep": 3073
+}

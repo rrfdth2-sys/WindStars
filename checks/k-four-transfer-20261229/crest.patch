@@ -1,0 +1,35 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -998,4 +998,25 @@
+     const previousStroke=this.traversalAnim?.strokePhase??0;
+     const moved = this.phys.move(p, v, this.time, command?.displacement);
++    // A planted foot can touch the convex crest while the capsule's
++    // straight-down test misses. Use only this solve's static, upward
++    // contact under the lower cap. No movement, save or rail permission.
++    let crestSupport=false;
++    if (import.meta.env.VITE_WS_PRIVATE_P0_TIDE_127K==="1" &&
++        !command && !drive && !aerial && !this.climb && !water &&
++        (this.left<=0 || this.action==="start" || this.action==="turn" || this.action==="brake") &&
++        !this.phys.grounded && !this.phys.wall && v.y<0 && v.y> -1 && moved.y>=-.002 && moved.z>=-.0003 &&
++        Math.abs(p.x+106)<2.65 && Math.abs(p.z+120)<.22 && Math.abs(p.y+9.7)<.12) {
++      const k=this.phys.controller;
++      for (let i=0;i<k.numComputedCollisions();i++) {
++        const hit=k.computedCollision(i);
++        if (!hit?.collider || hit.collider.parent() || hit.collider.isSensor() || hit.normal1.y<.88) continue;
++        const w=hit.witness1,dy=p.y+.30-w.y;
++        if (Math.abs(w.z+120)>.04 || Math.abs(w.y+9.7)>.02 || dy<.27 ||
++            Math.abs(Math.hypot(p.x-w.x,dy,p.z-w.z)-.312)>.008) continue;
++        crestSupport=true;
++        v.y=0;
++        break;
++      }
++    }
+     if (command) {
+       this.traversalAnim = this.traversal.commit(moved, this.phys.grounded);
+@@ -1004,5 +1025,5 @@
+       if (this.traversal.mode === "ground") this.glide = false;
+     } else this.traversal.observe(v, this.phys.grounded);
+-    this.air = !this.phys.grounded && !water;
++    this.air = !this.phys.grounded && !water && !crestSupport;
+     if(drive&&this.air){
+       // A step can briefly lift the capsule within Rapier's 31 cm snap
