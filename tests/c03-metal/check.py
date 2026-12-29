@@ -172,9 +172,47 @@ def verify_visual_hold(pack):
     print('Visual changes excluded. WallJump retains D poses and the existing contact risk.')
 
 
+def verify_restore():
+    from hashlib import sha1
+    b = PATCH.read_bytes()
+    r = read(OUT / 'restore.json')
+    assert r['ref']=='9e69ed0d477693b5941b55ba9fde966f224c3d56'
+    assert r['blob']==sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+    assert r['patch']==h(b) and r['forward']==FINAL
+    assert r['parent']==r['reverse']==D and r['restoredFiles']==857 and r['duplicateRejected']
+    print('Remote patch digest and reversal receipt match all 857 source entries.')
+
+
+def verify_double(pack):
+    blob=gzip.decompress((OUT/'double.jsonl.gz').read_bytes())
+    assert h(blob)=='3e633cb8454037c4f1dab734e3c305d79f464a4944185f8d372ccdf106692385'
+    d,c=map(json.loads,blob.splitlines())
+    for q,v in ((d,'D'),(c,'WallJump')):
+        assert q['variant']==v and q['base']=='jump406-'+v
+        p=pack[q['base']]
+        assert q['shared']==412 and q['steps']==455
+        assert all(q[k]==p[k] for k in ('source','driver','bindings','fresh','baseline','start'))
+        q['rows']=p['rows'][:412]+q['rows']
+        assert len(q['rows'])==455
+        assert all(r['t']==t and r['closed'] and r['hp']==100 for t,r in enumerate(q['rows'],1))
+        taps=[e for e in q['events'] if e['control']=='jump' and e['edge']=='pointerdown']
+        assert [t['step'] for t in taps]==[406,412] and all(t['queue']==['jump'] for t in taps)
+    cmds=lambda q: [(e['step'],e['control'],e['edge'],e['args']) for e in q['events']]
+    assert cmds(d)==cmds(c)
+    a,b=d['rows'],c['rows']
+    assert a[411]['glide'] and not a[412]['glide']
+    assert b[411]['anim']=='jump' and not b[411]['glide'] and b[412]['glide']
+    assert all(r['anim']=='jump' and r['glide'] for r in b[412:425])
+    assert b[425]['anim']=='glide' and b[-1]['glide']
+    assert not any(r['v'][1]>b[411]['v'][1] for r in b[412:])
+    print('Second tap after six steps changes glide state without a second jump.')
+
+
 if __name__=='__main__':
     verify_build()
     pack=trials()
     verify_face(pack)
     verify_input(pack)
     verify_visual_hold(pack)
+    verify_double(pack)
+    verify_restore()
