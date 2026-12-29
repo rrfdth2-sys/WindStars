@@ -1,0 +1,54 @@
+diff --git a/src/preview/m04-tour/bower-forge.json b/src/preview/m04-tour/bower-forge.json
+--- a/src/preview/m04-tour/bower-forge.json
++++ b/src/preview/m04-tour/bower-forge.json
+@@ -8,6 +8,7 @@
+   "anchors": [
+     [-2.58,105.6,1.72],
+-    [2.28,105.21,1.83]
++    [1.8,106.3,2.88]
+   ],
++  "goldBedGap": [2.28,105.21],
+   "beds": [
+     [-2.63,105.63,1.08,0.92,11,1],
+diff --git a/src/preview/m04-tour/bower-art.ts b/src/preview/m04-tour/bower-art.ts
+--- a/src/preview/m04-tour/bower-art.ts
++++ b/src/preview/m04-tour/bower-art.ts
+@@ -59,4 +59,6 @@
+   ink.part("coral and gold lilies")
+   plan.anchors.forEach(([x,z,h],i)=>lily(x,z,h,.51,i+47,true,false))
++  // Keep the original gaps in the seeded beds even when a tall stem moves.
++  const gaps=[plan.anchors[0],plan.goldBedGap]
+   let seed=11
+   for(const [cx,cz,rx,rz,count,scale] of plan.beds){
+@@ -64,5 +66,5 @@
+       const t=j*2.39996+cx,rad=Math.sqrt((j+.8)/count)
+       const x=cx+rx*rad*cos(t),z=cz+rz*rad*sin(t)
+-      if(plan.anchors.some(([u,v])=>Math.hypot(x-u,z-v)<.35))continue
++      if(gaps.some(([u,v])=>Math.hypot(x-u,z-v)<.35))continue
+       const s=scale*(.63+.59*pick(seed*3))
+       lily(x,z,s*(.63+.51*pick(seed+9)),s*(.144+.136*pick(seed)),seed,false,seed%5===0)
+@@ -153,4 +155,6 @@
+   })
+   const tips=heads(floor),ink=swallowtail(),g=ink.geometry()
++  // Centre the tail on the gold cone after the final pitch and roll.
++  const settle=new V(.046,-.05,-.032)
+   const blue=new T.Mesh(g,visual.material)
+   blue.name="bower-swallowtail"
+@@ -171,4 +175,5 @@
+     blue.position.y+=.54+arc*(1.27+.21*sin(turn*t*2))
+     blue.position.z+=arc*.61
++    blue.position.addScaledVector(settle,q)
+     blue.rotation.set(-.12,.14*arc,.23-.4*q-.26*sin(turn*t))
+     const angle=.035+arc*(.4+.49*sin(turn*t*6))
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -168,6 +168,6 @@
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+     "src/preview/m04-tour/tea.ts": "3b3468bba95fe5d9f4c38c7b78e75517a4983a66d063d384ea43b0192ad00f92",
+-    "src/preview/m04-tour/bower-forge.json": "ec4754f08638343d673912c1a1ecfa5bc3ea2cef65450b73a7c439f5dbc94c58",
+-    "src/preview/m04-tour/bower-art.ts": "dc51424b7fa736e07f9f4258b14e240fe0ed1cb27e07beeff2e4e8ce66920427",
++    "src/preview/m04-tour/bower-forge.json": "6820b8f687425467779dccc31b1582d9edc2c65f64f3f2340dc8387e7ac0b801",
++    "src/preview/m04-tour/bower-art.ts": "bb90af595e73ace2e735b745299925fa8a3b7e8c54a74e19b54a5db72580b2a7",
+     "src/preview/m04-tour/bower.ts": "196396677e4c9c775e1837d8bf09d0f44461566150e1a88841a6fb1f0c72f166",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
