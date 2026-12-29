@@ -1,0 +1,227 @@
+{
+ "scope": "One fresh offline Linux Chromium session, normal mobile diagnostic Web map plus statically linked owl candidate. No Android, handset, Windows or natural long walk.",
+ "manifest": "c90398396cc702ec975c0527931674b28113baca15b254b4bf2b4b9f980cdd55",
+ "entry": "https://appassets.androidplatform.net/index.html",
+ "driver": "fa8ddaac68218412e71a389db569a641cc0a68fe953d95a0e52c021b98971036",
+ "viewport": {
+  "width": 800,
+  "height": 450
+ },
+ "images": {},
+ "stages": [
+  {
+   "name": "open",
+   "ms": 0
+  },
+  {
+   "name": "ready",
+   "ms": 134360
+  },
+  {
+   "name": "open atlas",
+   "ms": 136236
+  },
+  {
+   "name": "magnify",
+   "ms": 137277,
+   "rect": {
+    "x": 106,
+    "y": 71.5,
+    "width": 358,
+    "height": 358
+   },
+   "anchor": [
+    206,
+    239
+   ],
+   "uv": [
+    -112.54189944134077,
+    -16.382681564245814
+   ]
+  },
+  {
+   "name": "pick L0",
+   "ms": 137546,
+   "px": 206,
+   "py": 241
+  },
+  {
+   "name": "click #ws-land",
+   "ms": 147088,
+   "x": 623,
+   "y": 89,
+   "caption": "传送至 L0 · X -112.5 / Z -15.9",
+   "disabled": false
+  }
+ ],
+ "events": [
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 54
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 54
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 54
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 54
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 54
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 206,
+   "y": 241,
+   "id": "atlas",
+   "steps": 54
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 89,
+   "id": "ws-land",
+   "steps": 54
+  }
+ ],
+ "states": [
+  {
+   "label": "spawn",
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "title": "风语草原",
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "toast": "",
+   "paper": false,
+   "steps": 48,
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "quality": 2,
+   "auto": false,
+   "hour": "09:06",
+   "weather": 0,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6605367
+   },
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "stars": "0",
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false,
+   "offline": true
+  }
+ ],
+ "path": [
+  [
+   36,
+   -0.00013674615183845162,
+   18.298197402954102,
+   114.9992904663086,
+   true,
+   false,
+   "✧ 流灯茶棚 ↓ 52 m"
+  ],
+  [
+   42,
+   -0.00016321949078701437,
+   18.298063888549805,
+   114.99915313720703,
+   true,
+   false,
+   "✧ 流灯茶棚 ↓ 52 m"
+  ],
+  [
+   48,
+   -0.00018968155200127512,
+   18.298031463623047,
+   114.99901580810547,
+   true,
+   false,
+   "✧ 流灯茶棚 ↓ 52 m"
+  ],
+  [
+   54,
+   -0.00021614498109556735,
+   18.29810012817383,
+   114.9988784790039,
+   true,
+   false,
+   "✧ 流灯茶棚 ↓ 52 m"
+  ],
+  [
+   56,
+   -112.54190063476562,
+   6.238735332489013,
+   -15.907821655273438,
+   false,
+   false,
+   "✧ 流灯茶棚　182 m"
+  ],
+  [
+   62,
+   -112.54187774658203,
+   6.173909797668457,
+   -15.907758712768555,
+   true,
+   false,
+   "✧ 流灯茶棚　182 m"
+  ]
+ ],
+ "errors": [],
+ "status": "HOLD",
+ "fresh": true,
+ "browser": "158.0.8127.0",
+ "preview": "传送至 L0 · X -112.5 / Z -15.9",
+ "mapFrameIssue": "TimeoutError",
+ "failure": {
+  "phase": "click #ws-land",
+  "name": "TimeoutError",
+  "reason": "page.waitForFunction: Timeout 55000ms exceeded."
+ },
+ "loaded": 89,
+ "closed": true
+}

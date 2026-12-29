@@ -1,0 +1,80 @@
+{
+ "report": "b1a71eb3829d8d108a887ed167ce4623c5388de8",
+ "build": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+ "roost": "36b3435c700ca5bfb7595806be9aba0161608f9f",
+ "source": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+ "compiledWeb": "9c8b28240bb5d6fd607b879f7bce1aa63c57dcf2f8ad8165c42999d607e255ff",
+ "apkSHA256": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723",
+ "assetChecks": 101,
+ "overlay": "cd4d0e70330ae24f92809f6e352f677577c66376f3ccfbc70a877ec59125065f",
+ "sourceCounts": [
+  861,
+  864
+ ],
+ "sourceChecks": [
+  87,
+  90
+ ],
+ "patch": "8285cc4126e53eca02c0a0766a174d4a2ed5f48011e55c54a666a45b3f64f425",
+ "changed": [
+  "src/preview/m04-tour/tea.ts",
+  "tools/m04-69.mjs"
+ ],
+ "added": [
+  "src/preview/m04-tour/roost-art.ts",
+  "src/preview/m04-tour/roost-forge.json",
+  "src/preview/m04-tour/roost.ts"
+ ],
+ "duplicateRejected": true,
+ "reverseExact": true,
+ "reapplyExact": true,
+ "linked": {
+  "method": "Static incremental bundle, no live state changes. Original factory call wrapped exactly once. Source checks in prepare.py.",
+  "compiler": "0.25.12",
+  "sources": [
+   "src/preview/m04-tour/roost-art.ts",
+   "src/preview/m04-tour/roost-forge.json",
+   "src/preview/m04-tour/roost.ts"
+  ],
+  "dependencies": {
+   "three": [
+    "Vector3",
+    "Mesh",
+    "InstancedMesh",
+    "Object3D",
+    "Color"
+   ],
+   "../m04-d/art": [
+    "Ink",
+    "tube"
+   ],
+   "../../cartography/ravine-habitat": [
+    "terrainSurface"
+   ],
+   "../../land": [
+    "height"
+   ],
+   "../../cartography/wayfinding": [
+    "wayMarks"
+   ]
+  },
+  "sourceAsset": "3aa59758a681cef326f221303f15fd593bfdae4479bb9944243299fed61c00b5",
+  "resultAsset": "1c45316b68adcb4bfbc750c1a8ab92709197a4375291c7c3acbde997b1bfc448",
+  "addedBytes": 10292,
+  "staticModule": "a6c39e3cb7ea66ff7115072707e0cf69d854e9c0446db7d3befd5093826d083c",
+  "unchangedPrefix": "f5ed36b80ff6f13a85fbee22643d8a96264a2089d21af87840818c666eab7a3e",
+  "unchangedSuffix": "20470d89a0962b4a4dffb8ffa802c701439a84acb92894badfed3cd3e130a752",
+  "reverseSame": true,
+  "factoryCallsReplaced": 1
+ },
+ "manifest": "c90398396cc702ec975c0527931674b28113baca15b254b4bf2b4b9f980cdd55",
+ "launcher": "00e6b8851432448e5b87af0dff178124d5da3a4fa68172deb05c23adb9093392",
+ "launchChange": "expected manifest only",
+ "verified": [
+  "OK 101 9c8b28240bb5d6fd607b879f7bce1aa63c57dcf2f8ad8165c42999d607e255ff",
+  "OK 101 c90398396cc702ec975c0527931674b28113baca15b254b4bf2b4b9f980cdd55"
+ ],
+ "unchangedWeb": 100,
+ "originalReadback": true,
+ "scope": "Isolated mobile diagnostics + 36b3435. No full build. No new APK. No user profile. No Windows or device test."
+}
