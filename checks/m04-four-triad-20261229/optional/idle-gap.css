@@ -1,0 +1,7 @@
+/* Ordinary walking text only. Preserve lake, rail, hidden, modal and recorder-report layouts. */
+@media (orientation: landscape) and (min-width: 640px) and (min-height: 360px) and (max-height: 832px) {
+  body:not(.lens, .hidden):has(> #ws-full-perf > #ws-full-perf-run:not([hidden]) + #ws-full-perf-summary[hidden]):not(:has(> :is(#m02-rail-controls, #m02-unified-yard-controls):not([hidden]), > dialog[open]))
+    > #toast:not(:has(> *)) {
+    top: calc(min(18vh, 7rem) + 55px);
+  }
+}

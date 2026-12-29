@@ -1,0 +1,83 @@
+diff --git a/src/preview/m04-tour/lake.ts b/src/preview/m04-tour/lake.ts
+--- a/src/preview/m04-tour/lake.ts
++++ b/src/preview/m04-tour/lake.ts
+@@ -19,6 +19,17 @@
+ const start=(p:Foot)=>p.x>=-24&&p.x<=-11&&p.z>=71.6&&p.z<=79&&Math.abs(artFloor(p.x,p.z)-p.y)<.84
+ 
+-export function makeLake(prior:ReturnType<Prior>,layer:Args[0],toast:Args[3],
++export function makeLake(prior:ReturnType<Prior>,layer:Args[0],announce:Args[3],
+                          visual:Parameters<typeof dressLake>[0]|undefined){
++  // Keep the original timer, opacity and priority. A later world message sets
++  // textContent on the host, dropping this local marker without a second timer.
++  const toast=(text:string)=>{
++    announce(text)
++    const host=globalThis.document?.getElementById?.("toast")
++    if(!host?.replaceChildren||host.textContent!==text)return
++    const note=document.createElement("span")
++    note.className="m04-lake-note"
++    note.textContent=text
++    host.replaceChildren(note)
++  }
+   const display=visual&&dressLake(visual,artFloor)
+   const last=new Vector3(),clip=new Vector3()
+diff --git a/src/style.css b/src/style.css
+--- a/src/style.css
++++ b/src/style.css
+@@ -701,4 +701,46 @@
+   line-height: 1.6;
+   min-width: min(72vw, 340px);
++}
++
++/* Mirror Lake only. The next ordinary toast replaces the child and restores
++   the stock placement. Leave the centre of the scene and input controls free. */
++#toast:has(> .m04-lake-note) {
++  top: 178px;
++  left: max(28px, env(safe-area-inset-left));
++  transform: none;
++  width: max-content;
++  min-width: 0;
++  max-width: min(340px, 40vw);
++  padding: 8px 14px;
++  border-left: 3px solid #ffd782;
++  border-radius: 4px 12px 12px 4px;
++  background: linear-gradient(105deg, #112d43ed, #164356e8);
++  color: #fff3d5;
++  font-size: 15px;
++  line-height: 1.5;
++  letter-spacing: .04em;
++  text-align: left;
++  text-wrap: balance;
++}
++@media (pointer: coarse), (max-width: 940px) {
++  #toast:has(> .m04-lake-note) {
++    top: 128px;
++    left: max(14px, env(safe-area-inset-left));
++    max-width: min(310px, 43vw);
++    padding: 6px 10px;
++    font-size: 14px;
++  }
++}
++/* Below 601px the stock region label already lives under the minimap. */
++@media (max-width: 600px) {
++  #toast:has(> .m04-lake-note) {
++    top: calc(min(18vh, 7rem) + 55px);
++    left: 50%;
++    transform: translateX(-50%);
++    max-width: 34vw;
++    padding: 5px 8px;
++    font-size: 13px;
++    text-align: center;
++  }
+ }
+ #route {
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -163,5 +163,6 @@
+     "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
+     "src/preview/m04-tour/prism.ts": "a11e930fcc5bd087999a4acf4f02bf0e78a9b445f2c0cbe333cfc1c6ea4b052a",
+-    "src/preview/m04-tour/lake.ts": "b67046b6d2f616d97f3d8db86efa6218fa7a727bedde180a3e6d26208f223d80",
++    "src/preview/m04-tour/lake.ts": "6f1ab037c481e314f56507a862fcde724eba11a7d2a4b1376a828ab37afd06bf",
++    "src/style.css": "9524ca7fa2d876d705936619dad177a943c49d304a008f2f15adbff577976df7",
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",

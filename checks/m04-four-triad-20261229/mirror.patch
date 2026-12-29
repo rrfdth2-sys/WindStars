@@ -1,0 +1,385 @@
+diff --git a/src/preview/m04-tour/lake.ts b/src/preview/m04-tour/lake.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/lake.ts
+@@ -0,0 +1,129 @@
++// A session-only lake walk. It owns neither simulation nor navigation outside
++// this short shore. All controls are regular choices in the existing atlas.
++import {Vector3,type Camera} from "three"
++import {terrainSurface} from "../../cartography/ravine-habitat"
++import {height} from "../../land"
++import {dressLake} from "./lake-art"
++import plan from "./lake-forge.json"
++
++type Prior=typeof import("./prism").makeTour
++type Args=Parameters<Prior>
++type Foot=Parameters<Args[0]>[0]
++const {home,watch,moon,span}=plan
++const gap=(p:Foot,t:number[])=>Math.hypot(t[0]-p.x,t[2]-p.z)
++const near=(p:Foot,t:number[])=>gap(p,t)<1.08&&Math.abs(t[1]-p.y)<.69
++const bearing=(p:Foot,t:number[],yaw:number)=>Math.atan2(t[0]-p.x,p.z-t[2])-yaw
++const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(a*4/Math.PI)&7]
++const title="镜月湖 · 双鲤衔月"
++const artFloor=(x:number,z:number)=>terrainSurface(height,x,z)
++const start=(p:Foot)=>p.x>=-24&&p.x<=-11&&p.z>=71.6&&p.z<=79&&Math.abs(artFloor(p.x,p.z)-p.y)<.84
++
++export function makeLake(prior:ReturnType<Prior>,layer:Args[0],toast:Args[3],
++                         visual:Parameters<typeof dressLake>[0]|undefined){
++  const display=visual&&dressLake(visual,artFloor)
++  const last=new Vector3(),clip=new Vector3()
++  // Find the eastern lamp, frame both fish from the western lamp, release,
++  // let the selected fish reach the crown, then return for its journal line.
++  let k=0,standing=false,focused=false,seen=false,time=0,blue=false,stamp=""
++  const pause=()=>{focused=false;if(k===2)time=0;prior.pause()}
++  const stop=()=>{
++    if(k&&display)display.pose(stamp?1:0,stamp==="青鲤")
++    k=0;time=0;standing=seen=false;pause()
++  }
++  const clear=()=>{stop();prior.clear()}
++  function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
++    if(!k){prior.step(p,foot,yaw,busy);return}
++    const jump=Math.hypot(last.x-p.x,last.y-p.y,last.z-p.z)
++    if(busy||jump>.55||layer(p)!=="L0"||p.x< -27||p.x> -9||p.z<70||p.z>82){
++      stop();return
++    }
++    const still=standing&&foot&&jump<.006
++    standing=foot;last.set(p.x,p.y,p.z)
++    if(k===2){
++      focused=still&&near(p,watch)&&Math.cos(bearing(p,moon,yaw))>.83
++      if(!focused){time=0;seen=false}
++    }else if(still&&near(p,home)){
++      if(k===1){k=2;toast("沿岸向西，找另一盏莲灯")}
++      else if(k===4){
++        stamp=blue?"青鲤":"朱鲤";stop()
++        toast(blue?"小记 · 青鲤捎来一弯潮声":"小记 · 朱鲤衔来一瓣霞光")
++      }
++    }
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!k){prior.observe(camera,dt,playing);return}
++    if(!display?.seen()){
++      if(k===2){time=0;seen=false}
++      return
++    }
++    if(!playing||!(dt>0)||!Number.isFinite(dt)){
++      if(k===2)time=0
++      return
++    }
++    if(k===2&&focused&&!seen){
++      // Use the true game camera. Both lantern bodies must be in view for
++      // several displayed frames. A single physics catch-up never completes it.
++      for(const s of [-1,1]){
++        clip.set(moon[0]+s*1.015,moon[1]-s*1.008,moon[2]+.42+s*.26).project(camera)
++        if(!(Math.abs(clip.x)<.89&&Math.abs(clip.y)<.87&&Math.abs(clip.z)<=1)){time=0;return}
++      }
++      time+=Math.min(.08,dt)
++      if(time>=.24)seen=true
++    }else if(k===3){
++      time=Math.min(span,time+Math.min(dt,.1))
++      display.pose(time/span,blue)
++      if(time===span){k=4;toast("循花岸回到东灯，收下湖畔小记")}
++    }
++  }
++  function hint(p:Foot,yaw:number){
++    if(!k)return prior.hint(p,yaw)
++    if(k===3)return blue?"青鲤逐浪 · 看灯游向月顶":"朱鲤追霞 · 看灯游向月顶"
++    const dest=k===2?watch:home
++    if(near(p,dest)){
++      if(k!==2)return "松开移动 · 在东灯旁站稳"
++      if(seen)return "已看清双鲤 · 地图 → 步行导航 → 放灯"
++      const a=bearing(p,moon,yaw)
++      return Math.cos(a)>.83?"停步看湖 · 让双鲤都入画":arrow(a)+" 转身望向月环"
++    }
++    if(k===2&&Math.abs(p.x-watch[0])<1&&p.z>watch[2]+1)
++      return arrow(bearing(p,watch,yaw))+" 往湖边走两步 · 到西灯"
++    const label=k===1?"到东灯旁":k===2?"沿花岸去西灯":"回东灯收小记"
++    return arrow(bearing(p,dest,yaw))+" "+label+" · "+Math.max(1,Math.round(gap(p,dest)))+" m"
++  }
++  function menu(list:HTMLElement,p:Foot,close:()=>void){
++    prior.menu(list,p,()=>{stop();close()})
++    if(!display||layer(p)!=="L0"||prior.active()||(!k&&!start(p)))return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Lake="koi";panel.open=true
++    head.textContent=k||!stamp?title:"已收录 · 双鲤衔月 · "+stamp
++    panel.append(head)
++    function choice(mark:string,label:string,note:string,action:()=>void){
++      const b=document.createElement("button"),badge=document.createElement("span")
++      const words=document.createElement("span"),sub=document.createElement("small")
++      b.type="button";badge.className="way-code";badge.textContent=mark
++      sub.textContent=note;words.append(label,sub);b.append(badge,words)
++      b.onclick=()=>{action();close()};panel.append(b)
++    }
++    if(!k)choice("☾",stamp?"再放一回灯":"沿花岸看双鲤",stamp?
++      (stamp==="青鲤"?"青鲤捎来一弯潮声":"朱鲤衔来一瓣霞光")+" · 本次游玩留念":
++      "东灯出发，在西灯看湖。任选一鲤放灯，回东灯收小记。",()=>{
++      clear();display.pose(0);k=near(p,home)?2:1;last.set(p.x,p.y,p.z)
++      toast(k===1?"先到粉树西边的东灯":"沿花岸向西，再向湖边走到第二盏莲灯")
++    })
++    else if(k===2&&seen&&near(p,watch)){
++      for(const cold of [false,true])choice("✧",cold?"放灯 · 青鲤逐浪":"放灯 · 朱鲤追霞",
++        cold?"逆时针，青鲤登月":"顺时针，朱鲤登月",()=>{
++          blue=cold;k=3;time=0;seen=false;toast("听湖风，等纸鲤游上月环")
++        })
++    }else{
++      const note=document.createElement("small")
++      note.textContent=["","东灯在粉树西侧的花岸上。","在西灯旁停步看双鲤，再来这里放灯。",
++        "关上星图，看双鲤游向月顶。","回东灯收录小记。"][k]
++      panel.append(note)
++    }
++    if(k)choice("×","结束双鲤指引","保留已收录的小记",clear)
++    list.prepend(panel)
++  }
++  return {step,observe,hint,pause,menu,clear,active:()=>!!k||prior.active(),
++    snapshot:()=>k?{...prior.snapshot(),leg:"lake" as const,index:k,seen}:stamp?{...prior.snapshot(),koi:stamp}:prior.snapshot()}
++}
+diff --git a/src/preview/m04-tour/lake-art.ts b/src/preview/m04-tour/lake-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/lake-art.ts
+@@ -0,0 +1,186 @@
++// Mirror Lake · festival lanterns. New folded paper geometry in metres.
++// Reuse the M04 enamel, vertex fire, visibility distances and disposal.
++import * as T from "three"
++import {Ink,P,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import plan from "./lake-forge.json"
++
++type Floor=(x:number,z:number)=>number
++type Visual=ReturnType<typeof installTrail>
++const V=T.Vector3,{sin,cos,PI}=Math,tau=2*PI
++const moon=new V(...plan.moon),water=plan.water
++
++// A folded leaf, petal, fin or streamer. Each side catches the light separately.
++function fold(ink:Ink,o:T.Vector3,m:T.Vector3,q:T.Vector3,w:T.Vector3,up:T.Vector3,
++              a:number,b:number,c:number,light=.18){
++  const left=m.clone().sub(w),right=m.clone().add(w),spine=m.clone().add(up)
++  ink.tri(o,left,spine,a,light)
++  ink.tri(o,spine,right,b,light)
++  ink.tri(left,q,spine,b,light)
++  ink.tri(spine,q,right,c,light+.13)
++}
++function star(ink:Ink,o:T.Vector3,r:number,shade=P.ivory){
++  const at=(i:number)=>o.clone().add(new V(cos(i*PI/4)*.74,sin(i*PI/4),0).multiplyScalar(i%2?r*.28:r))
++  for(let i=0;i<8;i++)ink.tri(o.clone().add(new V(0,0,r*.19)),at(i),at(i+1),i%2?shade:P.gold,1.85)
++}
++
++function koi(row:number[]){
++  const ink=new Ink()
++  // Local +X is the nose. Raised gills, paired eyes, an arched dorsal fin and
++  // parted, pleated tail panels keep the two silhouettes legible on open water.
++  ink.part("Jacquard")
++  const xs=[-.94,-.74,-.46,-.14,.16,.44,.67,.86,.94]
++  const h=[.08,.16,.29,.40,.44,.407,.323,.183,.066]
++  const at=(i:number,j:number)=>new V(xs[i],.12*xs[i]**2+h[i]*sin(j*PI/6),
++                                         h[i]*.76*cos(j*PI/6)-xs[i]**2*.105)
++  for(let i=0;i<8;i++)for(let j=0;j<12;j++){
++    const f=j>=6?6-j:j
++    const dorsum=sin((j+.5)*PI/6)
++    const patch=i===4&&dorsum>0||i===1||i===6&&dorsum>.3||i===3&&f%3===0
++    const k=patch?4:dorsum<-.54?3:dorsum<-.05?2:dorsum>.87?0:1
++    ink.quad(at(i,j),at(i,j+1),at(i+1,j+1),at(i+1,j),row[k],k>=3?.74:.32)
++    if(!i)ink.tri(at(i,j+1),at(i,j),new V(-.96,.11,-.092),row[1],.32)
++    if(i===7)ink.tri(at(8,j),at(8,j+1),new V(.972,.11,-.092),P.gold,.88)
++  }
++  ink.part("Veils")
++  for(const side of [1,-1]){
++    for(let i=0;i<4;i++){
++      const fin=(j:number,t:number)=>{
++        const a=(.19+j*.275)*side
++        return new V(-.87-(.67+.33*cos(1.8*a))*t,.10+sin(a)*(.11+t*1.01),-.09+sin(t*2.72)*.18+t*side*.21+j*.027)
++      }
++      ink.quad(fin(i,0),fin(i,.6),fin(i+1,.6),fin(i+1,0),row[1+i%2],.54)
++      ink.quad(fin(i,.6),fin(i,1),fin(i+1,1),fin(i+1,.6),row[3+i%2],.95)
++    }
++    fold(ink,at(5,side===1?11:7),new V(.037,-.39,side*.55),new V(-.56,-.47,side*.84),
++      new V(.13,-.135,.02),new V(0,.04,side*.085),row[1],row[2],row[4],.56)
++    const eye=(z:number)=>new V(.624,.135,side*z-.034)
++    tube(ink,eye(.196),eye(.296),.115,.091,P.gold,10,P.ivory,.76)
++    tube(ink,eye(.294),eye(.321),.069,.062,0x162139,9)
++    tube(ink,new V(.648,.159,side*.32-.034),new V(.648,.159,side*.325-.034),.019,.019,P.ivory,5,P.ivory,1.7)
++    const whisker=[new V(.89,.06,side*.10-.08),new V(.98,-.036,side*.23-.08),new V(.89,-.21,side*.37-.08),new V(.64,-.27,side*.40-.08)]
++    for(let i=0;i<3;i++)tube(ink,whisker[i],whisker[i+1],.018,.014,P.gold,4,P.ivory,1,false)
++    for(let i=0;i<3;i++){
++      const x=-.54+i*.23,y=.067*i,z=side*(.215+.058*i)
++      star(ink,new V(x,y,z),.064+i*.01)
++    }
++  }
++  fold(ink,at(5,3),new V(-.06,.522,.02),new V(-.57,.69,-.03),new V(.12,.12,.035),
++    new V(0,.045,.07),row[0],row[2],row[3],.54)
++  return ink
++}
++
++function bloom(ink:Ink,o:T.Vector3,r:number,n:number){
++  for(let j=0;j<2;j++)for(let i=0;i<n;i++){
++    const a=tau*(i+j*.5)/n,c=cos(a),s=sin(a),l=r*(j?.51:.89)
++    const pt=(w:number,y:number)=>o.clone().add(new V(w*l*c,r*y,w*l*s))
++    fold(ink,o,pt(.54,.1+j*.22),pt(1,.52+j*.32),new V(-s*.24*r,0,c*.24*r),new V(0,.14*r,0),
++      j?0xffbeae:0xb03e78,j?0xffd7c4:0xff79a3,j?0xfff2d3:0xffbcdd,.43+j*.35)
++  }
++  tube(ink,o,o.clone().add(new V(0,.71*r,0)),r*.155,r*.12,P.gold,7,P.ivory,1.57)
++}
++
++function waterGarden(){
++  const ink=new Ink(),r=plan.radius
++  ink.part("Lotus")
++  for(const [x,z,l,bud] of plan.lotus){
++    for(let j=0;j<2;j++){
++      const o=new V(x+.52*l*j,water+.087+j*.07,z-.26*l*j)
++      const rim=(i:number)=>{
++        const a=i*tau/14+z+j,w=l*(1-.37*j)*(.92+.1*sin(i*3.5))
++        return o.clone().add(new V(cos(a)*w,l*(.035+.055*sin(i*2)),sin(a)*w*.81))
++      }
++      for(let i=0;i<13;i++)ink.tri(o,rim(i),rim(i+1),[0x238782,0x309984,0x5bac86][i%3],.14)
++    }
++    if(bud)bloom(ink,new V(x,water+.14,z),l*.67,7)
++  }
++  // The gilt ring sits on a broad flower float. The cutout centre frames
++  // the actual far shore and sky. The cold inner rim needles into a crescent.
++  ink.part("Moon")
++  bloom(ink,new V(moon.x,water+.052,moon.z),1.85,10)
++  const arc=(i:number,band:number,d:number)=>{
++    const a=tau*i/56,w=.062+.272*(.5+.5*cos(a+2.56))**2
++    const radius=r+[.085,.036,0,-w,-w-.046][band]
++    return moon.clone().add(new V(cos(a)*radius,sin(a)*radius,d))
++  }
++  for(let i=0;i<56;i++){
++    for(const [j,d,e,tone,fire] of [[0,-.08,0,P.darkGold,.13],[1,0,.052,P.gold,1.06],
++      [2,.052,0,i%4?0x276077:0x388685,.31],[3,0,.048,P.ivory,1.15]]){
++      ink.quad(arc(i,j,d),arc(i+1,j,d),arc(i+1,j+1,e),arc(i,j+1,e),tone,fire)
++    }
++    if(i%7===0)star(ink,arc(i,1,.083),i%14?.12:.239)
++  }
++  ink.part("Tassels")
++  for(const i of [3,6,10,14,18,22,25]){
++    const from=arc(i,1,-.18),len=[.62,1.13,.98][i%3]
++    const end=from.clone().add(new V(0,-len,0))
++    tube(ink,from,end,.012,.012,P.gold,4,P.ivory,.88,false)
++    star(ink,end,i===14?.422:.13,P.mint)
++  }
++  for(let i=0;i<20;i++){
++    const a=2.39996*i,w=r+.24+.43*sin(i*5)**2
++    star(ink,moon.clone().add(new V(w*cos(a),w*sin(a),.43+.5*sin(i))),.047+.069*cos(i)**2)
++  }
++  return ink
++}
++
++function bank(floor:Floor){
++  const ink=new Ink()
++  ink.part("Shore")
++  for(const [x,z,r] of plan.bank){
++    const y=floor(x,z),at=(h:number)=>new V(x,y+h*r,z)
++    tube(ink,at(-.12),at(.79),.035,.024,P.indigo,6,P.brass)
++    tube(ink,at(.49),at(.54),.078,.078,P.gold,7,P.ivory,.77)
++    bloom(ink,at(.61),r*.413,7)
++    star(ink,at(1.07),.145)
++  }
++  for(let i=0;i<21;i++){
++    const x=-22.82+i*.411,t=T.MathUtils.clamp((x-plan.watch[0])/(plan.home[0]-plan.watch[0]),0,1)
++    const z=plan.watch[2]+t*(plan.home[2]-plan.watch[2])-2.09+.34*sin(i*2.33)
++    const o=new V(x,floor(x,z)-.028,z)
++    for(let j=0;j<6;j++){
++      const a=j*2.4+i,s=.18+.19*cos(i+j)**2
++      const pt=(l:number,h:number)=>o.clone().add(new V(cos(a)*l*s,h*s,sin(a)*l*s))
++      fold(ink,o,pt(.48,.8),pt(1.08,.46+.85*sin(j)**2),new V(-sin(a)*s*.18,0,cos(a)*s*.18),
++        new V(0,s*.118,0),0x217361,0x479d71,0xb9c576,.16)
++    }
++    if(i%4===0)bloom(ink,o.clone().add(new V(0,.17,0)),.19,5)
++  }
++  return ink
++}
++
++// Also used for the optional Blender interchange. No editor code ships with the game.
++export function forgeLake(floor:Floor){
++  return [waterGarden(),bank(floor),koi(plan.vermilion),koi(plan.kingfisher)]
++}
++export function dressLake(visual:Visual,floor:Floor){
++  const meshes=forgeLake(floor).map((ink,i)=>{
++    const m=new T.Mesh(ink.geometry(),visual.material)
++    m.name=plan.name+"-"+["Moon","Bank","Cinnabar","Jade"][i]
++    return m
++  })
++  // The two paper kites share a spindle. Reverse the fins before starting
++  // the counter-clockwise pass so the fish always lead with their heads.
++  function pose(t:number,reverse=false){
++    const turn=reverse?Math.min(t*8,1):0,swim=reverse?Math.max((8*t-1)/7,0):t
++    const q=swim*swim*(3-2*swim),a=2.36+(reverse?PI-.87+tau:-tau-.87)*q
++    const tilt=a-PI/2+PI*turn*turn*(3-2*turn)
++    for(let i=0;i<2;i++){
++      const m=meshes[i+2],s=i?-1:1
++      m.position.set(moon.x+s*1.43*cos(a),moon.y+s*1.43*sin(a),moon.z+.42+s*.26*sin(a*2))
++      m.rotation.set(.13*sin(a),i?PI+.09:-.09,tilt,"ZXY")
++      m.scale.setScalar(i?.89:1)
++    }
++  }
++  pose(0)
++  meshes.forEach((m,i)=>{
++    const [x,,z]=i===1?plan.home:plan.moon
++    if(i>1){
++      // The shared visibility manager caches a world AABB once. Enclose the
++      // entire swim, including the tail. Keep its per-pose frustum sphere tight.
++      m.geometry.boundingBox!.expandByScalar(3)
++    }
++    visual.add(m,i===1?"plants":"landmarks",Math.floor(x/plan.tile)+"/"+Math.floor(z/plan.tile))
++  })
++  return {pose,seen:()=>visual.root.visible&&meshes[0].visible&&meshes[2].visible&&meshes[3].visible}
++}
+diff --git a/src/preview/m04-tour/lake-forge.json b/src/preview/m04-tour/lake-forge.json
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/lake-forge.json
+@@ -0,0 +1,26 @@
++{
++  "name": "M04/Mirror/Koi",
++  "units": "m",
++  "tile": 24,
++  "moon": [-18.2, 3.52, 64.6],
++  "radius": 2.53,
++  "water": 0,
++  "lotus": [
++    [-21.7, 66.35, 0.81, 1],
++    [-20.29, 66.85, 0.46, 0],
++    [-16.12, 66.57, 0.64, 1],
++    [-14.94, 67.02, 0.85, 0],
++    [-18.45, 67.55, 0.45, 1],
++    [-22.13, 64.23, 0.66, 0],
++    [-14.3, 64.27, 0.55, 1]
++  ],
++  "bank": [
++    [-22.86, 71.36, 1.12],
++    [-14.18, 73.96, 0.99]
++  ],
++  "home": [-15.5, 2, 75.5],
++  "watch": [-21.35, 1.72, 73.08],
++  "span": 2.6,
++  "vermilion": [9645891, 15813687, 16749642, 16766834, 16773325],
++  "kingfisher": [2441089, 2586282, 2211764, 9304804, 14876666]
++}
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -3,4 +3,5 @@
+ import {Vector3,type Object3D,type Camera} from "three"
+ import {makeTour as six} from "./prism"
++import {makeLake} from "./lake"
+ import {bridge} from "./paths"
+ import {dressQuay} from "./tea-art"
+@@ -46,5 +47,5 @@
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+   collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
+-  const original=six(layer,view,d,toast)
++  const original=makeLake(six(layer,view,d,toast),layer,toast,visual)
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -163,5 +163,8 @@
+     "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
+     "src/preview/m04-tour/prism.ts": "a11e930fcc5bd087999a4acf4f02bf0e78a9b445f2c0cbe333cfc1c6ea4b052a",
+-    "src/preview/m04-tour/tea.ts": "15966180e282229f7c73bc757a37877206395833d3e3477169d39a2d93302e70",
++    "src/preview/m04-tour/lake.ts": "b67046b6d2f616d97f3d8db86efa6218fa7a727bedde180a3e6d26208f223d80",
++    "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
++    "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
++    "src/preview/m04-tour/tea.ts": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",

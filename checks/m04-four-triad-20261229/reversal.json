@@ -1,0 +1,124 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "inputs": {
+    "A": {
+      "ref": "27f8b162a3f680c775b34cb618b6b55fc5cbbb8a",
+      "file": "mirror.patch",
+      "sha256": "c11c95703eed7687fbceca1e65ad419becf6af30b5e07640389e699551275cd3"
+    },
+    "B": {
+      "ref": "3f21849854d31a52ba3066e50abc96fc8e99fbe2",
+      "file": "lake-notice.patch",
+      "sha256": "af57954fb3b2b083ab7ece93a3a9894aa4513df96765e17ca816d80a7d35be2c"
+    },
+    "C": {
+      "ref": "8b673fd4662f97d06b3eaa0137c47b3ca45a8e85",
+      "file": "coach-toast.patch",
+      "sha256": "e4c2ce4fdfa7d4294484fafd4904a05dcea4c2e93d252359f412d38598c0aff9"
+    },
+    "H": {
+      "ref": null,
+      "file": "bind-style.patch",
+      "sha256": "f0a07217db3b387a8658d99208ddaba1eaf15ac71a6cd9ffa6472ed52181487d"
+    }
+  },
+  "states": {
+    "D": {
+      "sourceSHA256": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+      "files": 857,
+      "guards": 83,
+      "style": "bda4e5ca25061d3bd4eb61836e372a832456a3dc7643aaf1a6e099e2bc502914",
+      "builder": "4cba592dfb6ba14e076c2403d1e59ba3df5ef3128e945e6b1c6a140aab3eea13"
+    },
+    "A": {
+      "sourceSHA256": "705c445f257002fb47d632ab3b0a0ab7bd8dac81470d8a47cbe729ab0600b245",
+      "files": 860,
+      "guards": 86,
+      "style": "bda4e5ca25061d3bd4eb61836e372a832456a3dc7643aaf1a6e099e2bc502914",
+      "builder": "b1d74dcfd1d9125a2c67628a472c934406e5788e269be85950518b18f0e6a821"
+    },
+    "AB": {
+      "sourceSHA256": "a128b714718f5424092d0b5154f5e0bf121a5c9b289ca7964d78b80cc4d884bb",
+      "files": 860,
+      "guards": 87,
+      "style": "9524ca7fa2d876d705936619dad177a943c49d304a008f2f15adbff577976df7",
+      "builder": "da2f911bd0838dd659bde701dca0db434418798152029f3c1d1daf0365ae93c7"
+    },
+    "ABC": {
+      "sourceSHA256": "e2ba5f071004503e47025010d4596a477268214acf879bd7ed8dffb9a1e07e92",
+      "files": 860,
+      "guards": 87,
+      "style": "a0ba893087c92cc81b0012ecba7df693f06d5efa265c184744ac60489a2c0c9f",
+      "builder": "5b78690d90948db55be68377006f87d9ed87ac5fe96c0eb0ca9c302777b24232"
+    },
+    "AC": {
+      "sourceSHA256": "2b1f070eb0a266a3059b5ab9a4c1b4ade1165f105c7279dbf8e13266dff091ed",
+      "files": 860,
+      "guards": 86,
+      "style": "b0d16b726d6807d8ac44f7474782fb2dde2c618a82bf9fe1f5f90a3bc00d5408",
+      "builder": "b1d74dcfd1d9125a2c67628a472c934406e5788e269be85950518b18f0e6a821"
+    },
+    "C": {
+      "sourceSHA256": "9539ca8feb32d356523a72a0e55f8f6d1a80553ad7010186e890ba02f01c7c33",
+      "files": 857,
+      "guards": 83,
+      "style": "b0d16b726d6807d8ac44f7474782fb2dde2c618a82bf9fe1f5f90a3bc00d5408",
+      "builder": "4cba592dfb6ba14e076c2403d1e59ba3df5ef3128e945e6b1c6a140aab3eea13"
+    }
+  },
+  "ordersAndReversals": [
+    [
+      "D",
+      "A",
+      "AB",
+      "ABC",
+      "AC",
+      "A",
+      "D"
+    ],
+    [
+      "D",
+      "A",
+      "AC",
+      "ABC",
+      "AC",
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "C",
+      "AC",
+      "ABC",
+      "AB",
+      "A",
+      "D"
+    ]
+  ],
+  "staleBeforeBinding": [
+    "src/style.css"
+  ],
+  "duplicateCRejected": true,
+  "removeAWithBRejected": true,
+  "exactRestores": 3,
+  "changed": [
+    "src/preview/m04-tour/lake-art.ts",
+    "src/preview/m04-tour/lake-forge.json",
+    "src/preview/m04-tour/lake.ts",
+    "src/preview/m04-tour/tea.ts",
+    "src/style.css",
+    "tools/m04-69.mjs"
+  ],
+  "identicalBaseFiles": 854,
+  "retainedGuardPaths": 83,
+  "retainedGuardDigests": 82,
+  "changedGuardedOriginal": [
+    "src/preview/m04-tour/tea.ts"
+  ],
+  "newGuards": [
+    "src/preview/m04-tour/lake-art.ts",
+    "src/preview/m04-tour/lake-forge.json",
+    "src/preview/m04-tour/lake.ts",
+    "src/style.css"
+  ]
+}

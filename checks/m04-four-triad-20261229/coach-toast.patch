@@ -1,0 +1,30 @@
+--- a/src/style.css
++++ b/src/style.css
+@@ -1004,5 +1004,5 @@
+    Global label/button flex rules otherwise override the native hidden state. */
+ #m02-rail-controls > label[data-m02-speed-panel][hidden],
+-body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > button[hidden] {
++body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf > button[hidden] {
+   display: none;
+ }
+@@ -1010,5 +1010,5 @@
+   /* Leave the radar and the right-hand settings cluster in place. The report
+      and copy fallback remain accessible by scrolling inside the instrument. */
+-  body:not(.lens):has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf {
++  body:not(.lens):has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls.m02-coach-panel:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf {
+     top: max(3px, env(safe-area-inset-top)) !important;
+     left: clamp(188px, 100vw - 353px, 50vw) !important;
+@@ -1023,5 +1023,5 @@
+     touch-action: pan-y;
+   }
+-  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > button {
++  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls.m02-coach-panel:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf > button {
+     grid-row: 1;
+     width: 100%;
+@@ -1030,5 +1030,5 @@
+     padding: 2px 4px !important;
+   }
+-  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel]) #ws-full-perf > :is(pre, textarea):not([hidden]) {
++  body:has(> #m02-rail-controls:not([hidden]) > [data-m02-speed-panel], > #m02-unified-yard-controls.m02-coach-panel:not([hidden]), > #m02-rail-controls:not([hidden]) [data-m02=stop-tide]) #ws-full-perf > :is(pre, textarea):not([hidden]) {
+     grid-column: 1 / -1;
+     width: 100% !important;
