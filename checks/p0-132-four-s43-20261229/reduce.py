@@ -79,8 +79,186 @@ def survey(root):
         results.append(dict(x=x,serial=f['serial'],steps=f['steps'],active=f['active'],calls=f['draw'],tri=f['tri'],lanes=lanes,witness=digest(p)))
     return dict(environment=e,baseline=BASE,rootChildren=993,geometryCount=1,materialCounts=[326]*3+[5,4,4,1,1],
         profileLengths=expected,staticTransformDigest=sha(pack(stock)),samples=results,duration=span(root,first,f['serial']))
+def visual(folder):
+    env=environment(folder,'visual')
+    raw=read(folder/'paired.json');stream=read(folder/'stream.json')
+    assert [x['label'] for x in raw]==['turn147','turn196','turn245','turn294','walk']
+    assert env['input']==dict(down=1,move=5,up=1,key=1,release=1)
+    lanes=['mirror','main','shadow','grade']
+    rows=[]
+    for row in raw:
+        for k in ['before','after']:check_state(row[k])
+        before,after=row['before'],row['after']
+        assert before['f']['serial']+1==after['f']['serial']
+        assert row['graph']['other']==0 and row['graph']['changed']==row['graph']['sky']
+        assert row['mainOrder']==row['mirrorOrder']==[0,1,2]
+        sides=row['sides']
+        assert [x['path']for x in sides]==list('ABA')
+        assert sides[0]['calls']==sides[2]['calls'] and len(set(x['tri'] for x in sides))==1
+        for i,s in enumerate(sides):
+            assert s['main']['water']==1 and s['mirror']['water']==s['shadow']['proxy']==0
+            assert s['grade']['calls']==1 and s['grade']['tri']==2
+            assert s['calls']==sum(s[k]['calls']for k in lanes) and s['tri']==sum(s[k]['tri']for k in lanes)
+            for k,n in zip(lanes,[768*480,478*237,1536*1536,478*237]):
+                lane=s[k]
+                assert lane['pixels']==n and sum(lane['gl'])==lane['calls']
+                assert len(lane['hash'])==64 and lane['tri']==sides[0][k]['tri']
+                if k in ('mirror','main','grade'):
+                    assert lane['static']['writeBytes']==lane['static']['subBytes']==0
+                if k in ('mirror','main')and i:
+                    d=lane['audit']
+                    assert d['crossings']==0 and d['components']==16*d['packed']
+                    assert d['packed']==lane.get('stats',{}).get('packed',0)
+                    assert lane['proxy']==lane.get('stats',{}).get('batches',0)
+            s['glTotals']={k:sum(s[l].get(k,0) for l in lanes)for k in
+                'uniformMatrix3fv uniformMatrix4fv uniformBytes bufferData bufferSubData newBytes updatedBytes'.split()}
+        dist=math.dist(after['at'],raw[0]['after']['at'])
+        assert after['f']['draw']==sum(s['calls'] for s in sides) and after['f']['tri']==sum(s['tri']for s in sides)
+        rows.append(dict(label=row['label'],x=row['x'],serial=after['f']['serial'],steps=after['f']['steps'],motionM=round(dist,5),
+            inputs=after['input'],sides=sides,diff=row['results'],drift=row['drift'],buffers=after['buffers']))
+    assert rows[-1]['motionM']>.1 and [row['x'] for row in raw]==[147,196,245,294,0]
+    for row in rows:
+        seen=row['x']>=196
+        for eye in ('mirror','main'):
+            side=row['sides'][1][eye];audit=side['audit']
+            assert side['stats']['reason']==('ok'if seen else 'edge')
+            assert audit['packed']+audit['loose']==(786 if seen else 0)
+            assert audit['groups'].get('rail',[0]*4)==([993,993-audit['packed']+side['proxy'],11916,11916] if seen else [0]*4)
+            assert row['sides'][2][eye]['audit']['groups'].get('rail',[0]*4)==([993,993,11916,11916] if seen else [0]*4)
+        assert row['sides'][0]['shadow']['calls']==row['sides'][1]['shadow']['calls']==row['sides'][2]['shadow']['calls']
+        for lane in lanes:
+            for key,(s,t) in zip(('A0B1','A0A2','B1A2'),((0,1),(0,2),(1,2))):
+                delta=row['diff'][lane][key]
+                assert (delta['count']==0)==(row['sides'][s][lane]['hash']==row['sides'][t][lane]['hash'])
+                assert (delta['max']==0)==(delta['count']==0)
+    assert stream[0]['alloc']==0 and stream[-1]['alloc']==18 and stream[-1]['allocBytes']==50304
+    assert all(s['buffers']=={k:v for k,v in next(a for a in stream if a['serial']==s['serial']).items() if k!='serial'} for s in rows)
+    for s in stream:
+        assert s['placed']==s['identity']==s['rows']==786 and s['batches']==18
+        assert s['writeBytes']==2*786*64 and s['sub']==s['subBytes']==0
+        assert s['alloc']<=18 and s['allocBytes']<=786*64
+    assert all(a['serial']+1==b['serial'] and a['allocBytes']<=b['allocBytes'] for a,b in zip(stream,stream[1:]))
+    history=[[s['serial'],s['placed']-p['placed'],s['writeBytes']-p['writeBytes'],s['allocBytes']-p['allocBytes'],s['subBytes']-p['subBytes']]
+      for p,s in zip(stream,stream[1:])]
+    return dict(environment=env,baseline=BASE,duration=span(folder,rows[0]['serial'],rows[-1]['serial']),source={k:digest(folder/(k+'.json'))for k in ['paired','stream']},
+       first=stream[0],last=stream[-1],perFrameColumns=['serial','placed','writeBytes','firstUseBytes','subBytes'],
+       perFrame=history,rows=rows,summary=dict(calls=[sum(x['sides'][i]['calls'] for x in rows) for i in range(3)],
+       triangles=[sum(x['sides'][i]['tri'] for x in rows)for i in range(3)],
+       changed={k:[sum(x['diff'][k]['A0B1']['count']for x in rows),max(x['diff'][k]['A0B1']['max'] for x in rows)]for k in lanes}))
+
+def quantiles(values):
+    v=sorted(values)
+    return [statistics.median(v),v[math.ceil(len(v)*.95)-1]]
+def summary(samples):
+    # Pair the first adjacent passes for each direction with the same prior x.
+    assert len(samples)==16
+    pairs=[]
+    for offset in [0,8]:
+        for i in range(4):
+            a,b=samples[offset+i],samples[offset+i+4]
+            assert a['x']==b['x'] and a['side']!=b['side']
+            if b['side']=='A':a,b=b,a
+            pairs.append((a,b))
+    out={}
+    for label,items in [('switch',[p for p in pairs if p[0]['x']>=196]),('control',[p for p in pairs if p[0]['x']==147])]:
+        keys=['renderCPU','callbackCPU','selectCPU','projectCPU','sortCPU','shadowCPU','renderWall','waitWall','callbackWall','waitCPU','nextRAF']
+        d=out[label]=dict(n=len(items),stats={},faster={})
+        for side,i in [('A',0),('B',1)]:
+            rows=[p[i]for p in items]
+            stats=d['stats'][side]={k:quantiles([r[k]for r in rows])for k in keys}
+            stats['calls']=sum(r['draw']for r in rows)
+            stats['sorted']=sum(r['sorted']for r in rows)
+            stats['shadowCalls']=sum(r['shadow'][0]for r in rows)
+            stats['waitPct']=round(100*sum(r['waitWall']for r in rows)/sum(r['renderWall']for r in rows),4)
+            stats['spaceWall']=sum(r['spaceWall']for r in rows)
+            stats['syncWall']=sum(r['syncWall']for r in rows)
+            stats['otherWall']=sum(r['otherWall']for r in rows)
+        d['faster']={k:sum(b[k]<a[k] for a,b in items) for k in keys}
+        d['pairs']=[[a['serial'],b['serial']]for a,b in items]
+    return out
+def tail(root):
+    e=environment(root,'tail');plan=read(root/'plan.json')
+    points=read(root/'timed.json');frames=read(root/'frames.json')
+    info=read(root/'trace-info.json');trace=read(root/'trace.json')
+    assert info['lost'] is False and plan['start']==dict(sort=True,xr=False,autoReset=False)
+    assert e['input']==dict(down=1,move=18,up=1,key=0,release=0)
+    assert len(plan['plan'])==len(points)==18
+    assert [p['x']for p in points]==[294,147]+[196,245,294,147]*4
+    assert ''.join(p['side']for p in points)=='BA'+'ABBA'+'BAAB'+'BAAB'+'ABBA'
+    marks={}
+    for t in trace:
+        if t[0].startswith('four.'):
+            _,n,name=t[0].split('.',2)
+            m=marks.setdefault(int(n),{})
+            assert name not in m
+            m[name]=t
+    start=marks[points[2]['seq']]['mirror.start'];ids=[start[6],start[3]]
+    assert ids in info['main']
+    same=[t for t in trace if [t[6],t[3]]==ids and t[7]=='X' and t[5]is not None]
+    cb=[t for t in same if t[0]=='FireAnimationFrame']
+    leaves=sorted([t for t in same if t[0]=='CommandBufferProxyImpl::WaitForGetOffset'],key=lambda t:t[1])
+    entries=[t for t in same if t[0]=='CommandBufferHelper::WaitForAvailableEntries1']
+    sync=[t for t in same if t[0]=='ImplementationBase::WaitForCmd']
+    assert all(a[1]+a[5]<=b[1]for a,b in zip(leaves,leaves[1:]))
+    def inside(a,b,t):return a<=t[1] and t[1]+t[5]<=b
+    def parent(groups,t):return any(inside(x[1],x[1]+x[5],t)for x in groups)
+    recorded={r['seq']:r for r in frames}
+    meter={r['serial']:r for r in read(root/'span.json')}
+    anchor=points[0]['state']['f']['serial']-points[0]['seq']
+    rows=[]
+    for i,(p,q) in enumerate(zip(points,plan['plan'])):
+        n=p['seq'];s=p['state'];check_state(s)
+        f=meter[n+anchor]
+        assert all(p[k]==v for k,v in recorded[n].items())and all(f[k]==v for k,v in s['f'].items())
+        assert p['orderId']==i and p['x']==q['x']and p['side']==q['side']and p['trusted']and p['skip']==(i<2)
+        assert p['order']==['mirror','main','grade']and p['target']==[768,480] and p['sameWorld'] and p['grade']==[1,2]
+        assert s['input']['move']==i+1 and abs(p['yaw']+.005*p['x'])<1e-6
+        assert sum(p[name][0]for name in p['order'])==f['draw']and sum(p[name][1]for name in p['order'])==f['tri']
+        assert p['mirrorInfo']['shadow']==[0,0] and not p['mirrorInfo']['auto']and p['mainInfo']['auto']
+        assert p['mainInfo']['map']==[1536,1536] and p['mainInfo']['shadow'][0]>0
+        for eye in ['mirror','main']:
+            st=p[eye+'Stats']
+            reason='off' if p['side']=='A' else 'edge' if p['x']==147 else 'ok'
+            assert st['reason']==reason and st['batches']==(18 if reason=='ok' else 0)
+        if i<2:continue
+        m=marks[n];a=m['mirror.start'];b=m['grade.end']
+        callback,=[t for t in cb if t[1]<=a[1] and b[1]<=t[1]+t[5]]
+        assert callback[4]>0 and all([t[6],t[3]]==ids and t[2]>0 for t in m.values())
+        def elapsed(first,last):
+            a,b=m[first],m[last]
+            return [b[1]-a[1],b[2]-a[2]]
+        def duration(eye,phase):return elapsed(eye+'.'+phase,eye+'.'+phase+'End')
+        waits=dict(space=0,sync=0,other=0);cpu=count=0
+        for leaf in leaves:
+            if leaf[1]+leaf[5]<=a[1]or leaf[1]>=b[1]:continue
+            assert inside(a[1],b[1],leaf)
+            sp,sy=parent(entries,leaf),parent(sync,leaf)
+            assert not(sp and sy)
+            waits['space' if sp else 'sync' if sy else 'other']+=leaf[5]
+            cpu+=leaf[4];count+=1
+        render=elapsed('mirror.start','grade.end')
+        row=dict(serial=f['serial'],x=p['x'],side=p['side'],steps=f['steps'],draw=f['draw'],tri=f['tri'],
+            shadow=p['mainInfo']['shadow'],callbackWall=callback[5],callbackCPU=callback[4],
+            renderWall=render[0],renderCPU=render[1],waitWall=sum(waits.values()),waitCPU=cpu,waitCount=count,
+            spaceWall=waits['space'],syncWall=waits['sync'],otherWall=waits['other'],nextRAF=round(meter[n+anchor+1]['raf']*1000),
+            sorted=0,lanes={})
+        phases=('select','project','sort','shadow')
+        for eye in ('mirror','main'):
+            lane=row['lanes'][eye]=dict(draw=p[eye][0],tri=p[eye][1],stats=p[eye+'Stats'],lengths=p[eye+'Info']['list'],
+                timing=elapsed(eye+'.start',eye+'.end'),**{k:duration(eye,k)for k in phases})
+            row['sorted']+=sum(lane['lengths'])
+        for phase in phases:
+            row[phase+'CPU']=sum(l[phase][1]for l in row['lanes'].values())
+        assert 0<row['renderCPU']<=row['callbackCPU']and 0<=row['waitWall']<=row['renderWall']<=row['callbackWall']
+        rows.append(row)
+    assert len(set(r['serial']for r in rows))==len(rows)
+    return dict(environment=e,baseline=BASE,unit='us',dataLoss=info['lost'],
+        source={k:digest(root/(k+'.json'))for k in ('timed','frames','trace','trace-info','span','plan')},
+        duration=span(root,rows[0]['serial'],rows[-1]['serial']+1),samples=rows,
+        summaryColumns=['median','nearestRankP95'],summary=summary(rows))
+
 if __name__=='__main__':
     mode,raw,dest=sys.argv[1:]
-    assert mode in ('survey',)
+    assert mode in ('survey','visual','tail')
     result=globals()[mode](Path(raw));dump(Path(dest),result)
     print(mode,result['duration']['steps'],result['duration']['advanceSec'],result['duration']['wallSec'])

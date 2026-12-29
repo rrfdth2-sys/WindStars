@@ -22,7 +22,7 @@ const {chromium}=createRequire(boot)('./runtime/index.js'),launch=chromium.launc
 chromium.launchPersistentContext=async function(...a){
  assert(a[0]===join(profile,'Profile')&&a[1].offline&&a[1].serviceWorkers==='block');
  const ctx=await launch.apply(this,a);
- await ctx.addInitScript(({url})=>{
+ const initObserver=({url})=>{
   if(location.href!==url||top!==self)return;
   const w=window.__p132Four={input:{down:0,move:0,up:0,key:0,release:0},fresh:localStorage.length===0};
   for(const [name,key] of Object.entries({pointerdown:'down',pointermove:'move',pointerup:'up',keydown:'key',keyup:'release'})){
@@ -39,7 +39,11 @@ chromium.launchPersistentContext=async function(...a){
     if(o.isWebGLRenderer&&o.domElement.id==='world')w.r=o;
 
   });
- }, {url:app.entry});
+ };
+ if(mode==='visual'){
+   const {watchBuffers}=await import('./buffers.mjs');
+   await ctx.addInitScript({content:'('+initObserver.toString()+')('+JSON.stringify({url:app.entry})+');('+watchBuffers.toString()+')();'});
+ }else await ctx.addInitScript(initObserver,{url:app.entry});
  return ctx;
 };
 
@@ -52,6 +56,7 @@ try{
  const init=await page.evaluate(async()=>{
    const w=window.__p132Four;
 
+   if(w.proto){w.proto.add=w.add;w.ready132()}
    const $=id=>document.getElementById(id),next=()=>new Promise(requestAnimationFrame);
    $('settings').click();
    if(!document.querySelector('dialog').open||$('quality').selectedIndex!==2)throw Error('high menu');
