@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:59 C03 四项输入组合收口，HOLD待真触控
+
+- [dcc47be](https://github.com/rrfdth2-sys/WindStars/commit/dcc47be9d6c7a30ff1467c9febf69632a9633967) [报告](https://github.com/rrfdth2-sys/WindStars/blob/dcc47be9d6c7a30ff1467c9febf69632a9633967/checks/c03-quad-20261229/README.zh-CN.md) blob7137b42ac474f3f9cb9d6c23c2a6564686906839。Cue/Corner2/WallJump/TapAim受控四项：五局923步52事件，350ms右闪、600ms左Q与独立TapAim一致，取消/侧坡与三项版一致。四击106与墙面为旧日志复核，非四项重新实战。16种源码选择64增删方向、83清单、101入口、70资源不变、857项完全恢复。未混CrestLand/K，普通短推漏采/侧闪朝前保留；共享锁忙立即收口，真实Web/Windows/Android/手感/FPS NOT RUN，默认D。角色线停止加新候选，待浏览器/真机验收资源可用，五条其他线继续。正式图、冻结、联锁双挡架不动，新轨0m，无APK。
+
 ## 2026-12-29 · 14:50 P0 主相机静态索引，局部收益，HOLD/OFF
 
 - [53b074e8](https://github.com/rrfdth2-sys/WindStars/commit/53b074e852d405962ee2fb03b63cfb5ca5178082) [报告](https://github.com/rrfdth2-sys/WindStars/blob/53b074e852d405962ee2fb03b63cfb5ca5178082/checks/p0-four-main-20261229/README.zh-CN.md) blob73e72f76e8f9a4fbeba9093df9436ca71bc176aa。排除22封口、井口/道岔/补面后24组4026固定件建一次索引；96对区块79快，Linux原生局部CPU中位7.2→4.8ms，P95 20.000→19.997ms、约多2.1MiB，595848静态判定未漏可见对象，新实绘节省0。绕过所有者直接改变叶节点反例漏显，未启用。仍有每帧主镜8052世界矩阵更新、两次重放值不变，尚未改变传播。
