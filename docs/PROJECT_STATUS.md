@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 03:19 P0 静止井索引复用必要条件 HOLD
+
+- [4abf335](https://github.com/rrfdth2-sys/WindStars/commit/4abf335e8a99e5198bf21b05656b0efdb174abf0)，[原证据](https://github.com/rrfdth2-sys/WindStars/blob/4abf335e8a99e5198bf21b05656b0efdb174abf0/checks/p0-mirror-k-refresh-20261230/GUARD.zh-CN.md) blob 13fbd36c1ded011d28305eb3199e77327b79823b。Rapier0.17.3五个隔离小世界，各14成员：空变化通过、普通改位与同数量替换正确回退，但站立建树前/后早期引用改位两例见证序号0而漏检，完整传播并重建射线恢复1.75m。前例在站立建树后无外部写，仍有待传播父刚体变更，故不能凭12次井机构同坐标写认定可复用。未改游戏或开启旧见证，保持全部同步，6文件回读；候选A/B/CPU/整井动井/近车/长程/Web/真机 NOT RUN。停止本工法，待实际新证据；正式地图/冻结/存档/联锁/双挡架及手机包不变，新轨0m。
+
 ## 2026-12-30 · 03:14 P0 Mirror K 步外查询完整更新归因 / 只读完成，优化 HOLD
 
 - [fe8c3ec](https://github.com/rrfdth2-sys/WindStars/commit/fe8c3ecd7d78e1139288d79b70079a8129e195f5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/fe8c3ecd7d78e1139288d79b70079a8129e195f5/checks/p0-mirror-k-refresh-20261230/README.zh-CN.md) blob 1dc0a158c8e3cdf4920e493008b2c4ce9c543a0d。原80375fc6 Web 低层1866步/3740步外刷新（主循环42.27%），升井3018步/6036次（43.76%），待召120步0。原Web无逐步栈，不能由累计时间推算FPS。相同Mirror K原生合成站台短测，12步36请求/24实际全建树（站立11、井同步12、流送1），12次求解后请求全部延后，3882实际读取；第52步首棵树后40空间读，再12机构同坐标写、第2棵树后165读；144平移同坐标非全部写入可见性证明。建议只验证静止井且证明完整无查询可见写入时复用先前树，升井动件不能简单跳过同步。旧P0-121/122反例保留，12文件回读，未改游戏代码、未测提速/新Web/长联程/硬件/Android，正式地图/旧档/联锁/双挡架不动，新轨0m、无APK。
