@@ -1,0 +1,44 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -999,2 +999,29 @@
+     const moved = this.phys.move(p, v, this.time, command?.displacement);
++    // A planted foot can touch the convex crest while the capsule's
++    // straight-down test misses. Use only this solve's static, upward
++    // contact under the lower cap. No movement, save or rail permission.
++    let crestSupport=false;
++    if (import.meta.env.VITE_WS_PRIVATE_P0_TIDE_127K==="1" &&
++        !command && !drive && !aerial && !this.climb && !water &&
++        !this.phys.grounded && !this.phys.wall && !this.phys.support &&
++        v.y<0 && moved.y>=-.002 && moved.z>=-.0003 &&
++        Math.abs(p.x+106)<2.65 && Math.abs(p.z+120)<.22 && Math.abs(p.y+9.7)<.12 &&
++        // A real jump may land on this same edge. Wait for descent to stop
++        // against it. Keep the original impact speed in "fall" for land/hard.
++        (v.y> -1
++          ? this.left<=0 || this.action==="start" || this.action==="turn" || this.action==="brake" ||
++            (!was && (this.action==="land" || this.action==="hard"))
++          : was && this.action==="jump" && this.left<=0 && !this.fly && !this.glide)) {
++      const k=this.phys.controller;
++      for (let i=0;i<k.numComputedCollisions();i++) {
++        const hit=k.computedCollision(i);
++        if (!hit?.collider || hit.collider.parent() || hit.collider.isSensor() || hit.normal1.y<.88) continue;
++        const w=hit.witness1,dy=p.y+.30-w.y;
++        if (Math.abs(w.z+120)>.04 || Math.abs(w.y+9.7)>.02 || dy<.27 ||
++            Math.abs(Math.hypot(p.x-w.x,dy,p.z-w.z)-.312)>.008) continue;
++        crestSupport=true;
++        v.y=0;
++        break;
++      }
++    }
+     if (command) {
+@@ -1005,3 +1032,3 @@
+     } else this.traversal.observe(v, this.phys.grounded);
+-    this.air = !this.phys.grounded && !water;
++    this.air = !this.phys.grounded && !water && !crestSupport;
+     if(drive&&this.air){
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
++    "src/game.ts": "beca59ac50eae1d9fb1735076c52d1e81c84f553cef2c3c9ac2cc888c182b53c",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
