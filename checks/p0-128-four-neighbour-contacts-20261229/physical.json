@@ -1,0 +1,195 @@
+{
+ "marks": [
+  {
+   "label": "initial",
+   "hot": true,
+   "stop": "",
+   "n": 0,
+   "queries": 200,
+   "checks": 0,
+   "leases": 0,
+   "ready": 90,
+   "changes": 0,
+   "indexed": 555,
+   "registered": 555,
+   "order": "9e37c6b8fe8b68b198eff6d8618ca8889d346ea35332ee7ce99dec4fdb4660b6",
+   "streamedIndexed": 200,
+   "heads": 2,
+   "caps": 2,
+   "permanent": 354,
+   "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+  },
+  {
+   "label": "retired",
+   "hot": false,
+   "stop": "",
+   "n": 91,
+   "queries": 200,
+   "checks": 91,
+   "leases": 0,
+   "ready": 90,
+   "changes": 1,
+   "indexed": 355,
+   "registered": 355,
+   "order": "a235995c2e448834903d16887c67ff26177c27581ea57a0f712487787d31cea8",
+   "streamedIndexed": 0,
+   "heads": 2,
+   "caps": 2,
+   "permanent": 354,
+   "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+  },
+  {
+   "label": "ray-reload",
+   "hot": true,
+   "stop": "",
+   "n": 91,
+   "queries": 400,
+   "checks": 91,
+   "leases": 0,
+   "ready": 181,
+   "changes": 2,
+   "indexed": 555,
+   "registered": 555,
+   "order": "b5bf813e7492fc53aa4321397546e2633a4f72740d278c466eb1e16273c15b9d",
+   "streamedIndexed": 200,
+   "heads": 2,
+   "caps": 2,
+   "permanent": 354,
+   "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+  },
+  {
+   "label": "retire-again",
+   "hot": false,
+   "stop": "",
+   "n": 182,
+   "queries": 400,
+   "checks": 182,
+   "leases": 0,
+   "ready": 181,
+   "changes": 3,
+   "indexed": 355,
+   "registered": 355,
+   "order": "a235995c2e448834903d16887c67ff26177c27581ea57a0f712487787d31cea8",
+   "streamedIndexed": 0,
+   "heads": 2,
+   "caps": 2,
+   "permanent": 354,
+   "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+  },
+  {
+   "label": "pinned",
+   "hot": true,
+   "stop": "",
+   "n": 277,
+   "queries": 400,
+   "checks": 277,
+   "leases": 1,
+   "ready": 366,
+   "changes": 4,
+   "indexed": 555,
+   "registered": 555,
+   "order": "90c95218e52f032e68946c5a5e309c89b023c9f22c4225ee57aa270fc5fae3c8",
+   "streamedIndexed": 200,
+   "heads": 2,
+   "caps": 2,
+   "permanent": 354,
+   "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+  }
+ ],
+ "events": [
+  {
+   "n": 90,
+   "why": "vacant",
+   "load": false,
+   "count": 555,
+   "after": 355,
+   "editMs": 1.4778360000000248,
+   "auditAndMapMs": 2.82721599999968,
+   "rebuildMs": 0.09392200000002049,
+   "totalMs": 4.3989739999997255
+  },
+  {
+   "n": 91,
+   "why": "castRayAndGetNormal",
+   "load": true,
+   "count": 355,
+   "after": 555,
+   "editMs": 14.46440000000075,
+   "auditAndMapMs": 20.15462800000023,
+   "rebuildMs": 0.18441899999925226,
+   "totalMs": 34.80344700000023
+  },
+  {
+   "n": 181,
+   "why": "vacant",
+   "load": false,
+   "count": 555,
+   "after": 355,
+   "editMs": 0.6220009999997274,
+   "auditAndMapMs": 106.72194800000034,
+   "rebuildMs": 0.13900999999896158,
+   "totalMs": 107.48295899999903
+  },
+  {
+   "n": 182,
+   "why": "borrow",
+   "load": true,
+   "count": 355,
+   "after": 555,
+   "editMs": 8.565846999999849,
+   "auditAndMapMs": 151.67555300000095,
+   "rebuildMs": 0.16854499999863037,
+   "totalMs": 160.40994499999942
+  }
+ ],
+ "stats": {
+  "native": {
+   "castRayAndGetNormal": 600
+  },
+  "aborts": [],
+  "tickets": 955,
+  "compile": {
+   "data": {
+    "faces": 7624,
+    "boxes": 0,
+    "sharedEdges": 882,
+    "sharedFaces": 3528,
+    "insertions": 25253,
+    "ids": 554,
+    "cells": 707,
+    "links": 3256,
+    "max": 19,
+    "p50": 3,
+    "p95": 12,
+    "packedBytes": 203896,
+    "overflow": 0
+   },
+   "elapsedMs": 182.24567600000046,
+   "threadUs": 88337,
+   "before": {
+    "rss": 391176192,
+    "heapUsed": 146475648,
+    "arrayBuffers": 6916027
+   },
+   "after": {
+    "rss": 392617984,
+    "heapUsed": 178086000,
+    "arrayBuffers": 7270451
+   }
+  },
+  "local": {
+   "rays": 600,
+   "shells": 0,
+   "solo": 0,
+   "competing": 600,
+   "cells": 600,
+   "localRay": 1854,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 4,
+   "fallback": ""
+  }
+ },
+ "invalidated": 200,
+ "archive": "65176e950a2ad51e983ccf710caae6d434168143b3aff034645e1388ce0ce8c2"
+}

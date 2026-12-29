@@ -1,0 +1,279 @@
+[
+ {
+  "kind": "coverage",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "uncertain-coverage",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "uncertain-coverage"
+  },
+  "before": 356,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "unclassified",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "uncertain-coverage",
+  "stop": "uncertain-obstacle",
+  "aborts": [
+   "uncertain-obstacle"
+  ],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "uncertain-coverage"
+  },
+  "before": 355,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "extra-body",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "uncertain-coverage",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "uncertain-coverage"
+  },
+  "before": 356,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "late",
+  "decision": "blocked",
+  "alias": {
+   "rawAlias": true,
+   "rawValid": false,
+   "checked": false,
+   "old": false,
+   "copied": false,
+   "fresh": "late"
+  },
+  "guard": "uncertain-coverage",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "uncertain-coverage"
+  },
+  "before": 355,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "teleport",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "uncertain-coverage",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "uncertain-coverage"
+  },
+  "before": 356,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "protected",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "unbounded-or-protected-neighbour",
+  "stop": "uncertain-obstacle",
+  "aborts": [
+   "uncertain-obstacle"
+  ],
+  "local": {
+   "rays": 0,
+   "shells": 1,
+   "solo": 0,
+   "competing": 0,
+   "cells": 123,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "unbounded-or-protected-neighbour"
+  },
+  "before": 357,
+  "after": 557,
+  "held": 557,
+  "retired": true
+ },
+ {
+  "kind": "range",
+  "decision": "supported",
+  "alias": null,
+  "guard": "floor-domain",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "floor-domain"
+  },
+  "before": 356,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "dense",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "unbounded-or-protected-neighbour",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 1,
+   "solo": 0,
+   "competing": 0,
+   "cells": 8,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "unbounded-or-protected-neighbour"
+  },
+  "before": 380,
+  "after": 580,
+  "held": 580,
+  "retired": true
+ },
+ {
+  "kind": "multi",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "local-impact-limit",
+  "stop": "uncertain-obstacle",
+  "aborts": [
+   "uncertain-obstacle"
+  ],
+  "local": {
+   "rays": 0,
+   "shells": 1,
+   "solo": 0,
+   "competing": 1,
+   "cells": 216,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 8,
+   "peak": 8,
+   "fallback": "local-impact-limit"
+  },
+  "before": 364,
+  "after": 564,
+  "held": 564,
+  "retired": true
+ },
+ {
+  "kind": "actor",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "dynamic-coverage",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 1,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "dynamic-coverage"
+  },
+  "before": 356,
+  "after": 556,
+  "held": 556,
+  "retired": true
+ },
+ {
+  "kind": "shape",
+  "decision": "blocked",
+  "alias": null,
+  "guard": "outside-contract",
+  "stop": "neighbour-fallback",
+  "aborts": [],
+  "local": {
+   "rays": 0,
+   "shells": 0,
+   "solo": 0,
+   "competing": 0,
+   "cells": 0,
+   "localRay": 0,
+   "localCast": 0,
+   "localOverlap": 0,
+   "peak": 0,
+   "fallback": "outside-contract"
+  },
+  "before": 556,
+  "after": 556,
+  "held": 556,
+  "retired": false
+ }
+]

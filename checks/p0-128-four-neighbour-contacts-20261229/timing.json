@@ -1,0 +1,842 @@
+[
+ {
+  "tag": "A0",
+  "build": {
+   "withFixtureMs": 33.213025000000926,
+   "withFixtureUs": 26314
+  },
+  "windows": [
+   {
+    "name": "idle",
+    "n": 90,
+    "wallMs": 37.63918900000135,
+    "threadUs": 35489,
+    "before": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 0,
+     "rebuilds": 1,
+     "indexMs": 0.1682440000004135,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 11.716352000003099,
+     "calls": 24,
+     "count": 561
+    }
+   },
+   {
+    "name": "near",
+    "n": 52,
+    "wallMs": 20.04996899999969,
+    "threadUs": 15930,
+    "before": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 11.716352000003099,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 143,
+     "indexMs": 17.14907800002038,
+     "calls": 89,
+     "count": 561
+    }
+   },
+   {
+    "name": "bridge",
+    "n": 34,
+    "wallMs": 22.754648999998608,
+    "threadUs": 18434,
+    "before": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 143,
+     "indexMs": 17.14907800002038,
+     "calls": 89,
+     "count": 561
+    },
+    "after": {
+     "rss": 421437440,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 176,
+     "rebuilds": 178,
+     "indexMs": 21.644068000019615,
+     "calls": 124,
+     "count": 561
+    }
+   }
+  ],
+  "n": 176,
+  "simSec": 2.933333333333333,
+  "loopMs": 80.44380699999965,
+  "progress": 36.46437734272504,
+  "events": [],
+  "traceDigest": "2ae7a4c2473dab35d28155088cf11ca6a5ec77fba3bd6aa388f91fa0b9d0c015",
+  "marks": [
+   {
+    "label": "before",
+    "hot": true,
+    "stop": "default-off",
+    "n": 0,
+    "queries": 24,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "near",
+    "hot": true,
+    "stop": "default-off",
+    "n": 142,
+    "queries": 89,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "bridge",
+    "hot": true,
+    "stop": "default-off",
+    "n": 176,
+    "queries": 124,
+    "checks": 0,
+    "leases": 0,
+    "ready": 266,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "7bef7758495d78ee261e5d99d75f466c46358e38ce46ad126b80000c5fdd5932",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   }
+  ],
+  "stats": {
+   "native": {
+    "castRayAndGetNormal": 99,
+    "castShape": 25
+   },
+   "aborts": [],
+   "tickets": 0
+  }
+ },
+ {
+  "tag": "B0",
+  "build": {
+   "withFixtureMs": 139.12329200000022,
+   "withFixtureUs": 110129
+  },
+  "windows": [
+   {
+    "name": "idle",
+    "n": 90,
+    "wallMs": 66.45129699999961,
+    "threadUs": 63591,
+    "before": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 0,
+     "rebuilds": 1,
+     "indexMs": 0.3070740000002843,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 21.65057900001557,
+     "calls": 24,
+     "count": 561
+    }
+   },
+   {
+    "name": "near",
+    "n": 52,
+    "wallMs": 55.80432799999835,
+    "threadUs": 44424,
+    "before": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 21.65057900001557,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 144,
+     "indexMs": 33.886630000022706,
+     "calls": 89,
+     "count": 361
+    }
+   },
+   {
+    "name": "bridge",
+    "n": 34,
+    "wallMs": 80.79910899999959,
+    "threadUs": 66903,
+    "before": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 144,
+     "indexMs": 33.886630000022706,
+     "calls": 89,
+     "count": 361
+    },
+    "after": {
+     "rss": 421412864,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 176,
+     "rebuilds": 180,
+     "indexMs": 49.22161200002665,
+     "calls": 124,
+     "count": 561
+    }
+   }
+  ],
+  "n": 176,
+  "simSec": 2.933333333333333,
+  "loopMs": 203.05473399999755,
+  "progress": 14.446022880379477,
+  "events": [
+   {
+    "n": 90,
+    "why": "vacant",
+    "load": false,
+    "count": 561,
+    "after": 361,
+    "editMs": 0.5417390000002342,
+    "auditAndMapMs": 3.3801319999984116,
+    "rebuildMs": 0.16703299999790033,
+    "totalMs": 4.088903999996546
+   },
+   {
+    "n": 142,
+    "why": "castRayAndGetNormal",
+    "load": true,
+    "count": 361,
+    "after": 561,
+    "editMs": 8.325379000001703,
+    "auditAndMapMs": 13.95806299999822,
+    "rebuildMs": 0.6205480000026,
+    "totalMs": 22.903990000002523
+   }
+  ],
+  "traceDigest": "2ae7a4c2473dab35d28155088cf11ca6a5ec77fba3bd6aa388f91fa0b9d0c015",
+  "marks": [
+   {
+    "label": "before",
+    "hot": true,
+    "stop": "",
+    "n": 0,
+    "queries": 24,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "near",
+    "hot": false,
+    "stop": "",
+    "n": 142,
+    "queries": 89,
+    "checks": 142,
+    "leases": 0,
+    "ready": 90,
+    "changes": 1,
+    "indexed": 361,
+    "registered": 361,
+    "order": "163f5ab1ffdfe1b10aa7327e4c52665cafb8283a5b61a660325d208d466f8c1d",
+    "streamedIndexed": 0,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "bridge",
+    "hot": true,
+    "stop": "",
+    "n": 176,
+    "queries": 124,
+    "checks": 176,
+    "leases": 0,
+    "ready": 266,
+    "changes": 2,
+    "indexed": 561,
+    "registered": 561,
+    "order": "c5d0737e9c637c85e1bbc8daf3fc3fabf079c0727cae85fdcd839ba430f708f8",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   }
+  ],
+  "stats": {
+   "native": {
+    "castRayAndGetNormal": 99,
+    "castShape": 25
+   },
+   "aborts": [],
+   "tickets": 761,
+   "compile": {
+    "data": {
+     "faces": 7624,
+     "boxes": 6,
+     "sharedEdges": 882,
+     "sharedFaces": 3528,
+     "insertions": 25465,
+     "ids": 560,
+     "cells": 847,
+     "links": 3468,
+     "max": 19,
+     "p50": 3,
+     "p95": 12,
+     "packedBytes": 215480,
+     "overflow": 0
+    },
+    "elapsedMs": 63.58388100000229,
+    "threadUs": 60701,
+    "before": {
+     "rss": 420757504,
+     "heapUsed": 123683960,
+     "arrayBuffers": 5804243
+    },
+    "after": {
+     "rss": 421412864,
+     "heapUsed": 155745568,
+     "arrayBuffers": 6170251
+    }
+   },
+   "local": {
+    "rays": 98,
+    "shells": 25,
+    "solo": 116,
+    "competing": 7,
+    "cells": 5498,
+    "localRay": 7,
+    "localCast": 0,
+    "localOverlap": 0,
+    "peak": 1,
+    "fallback": ""
+   }
+  }
+ },
+ {
+  "tag": "B1",
+  "build": {
+   "withFixtureMs": 156.46310799999992,
+   "withFixtureUs": 136204
+  },
+  "windows": [
+   {
+    "name": "idle",
+    "n": 90,
+    "wallMs": 48.21108099999765,
+    "threadUs": 41781,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 0,
+     "rebuilds": 1,
+     "indexMs": 0.172511000000668,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 15.762850000017352,
+     "calls": 24,
+     "count": 561
+    }
+   },
+   {
+    "name": "near",
+    "n": 52,
+    "wallMs": 45.86576799999966,
+    "threadUs": 36108,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 15.762850000017352,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 144,
+     "indexMs": 23.465626000004704,
+     "calls": 89,
+     "count": 361
+    }
+   },
+   {
+    "name": "bridge",
+    "n": 34,
+    "wallMs": 37.4751589999978,
+    "threadUs": 35590,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 144,
+     "indexMs": 23.465626000004704,
+     "calls": 89,
+     "count": 361
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 176,
+     "rebuilds": 180,
+     "indexMs": 31.626295999998547,
+     "calls": 124,
+     "count": 561
+    }
+   }
+  ],
+  "n": 176,
+  "simSec": 2.933333333333333,
+  "loopMs": 131.5520079999951,
+  "progress": 22.297898587252593,
+  "events": [
+   {
+    "n": 90,
+    "why": "vacant",
+    "load": false,
+    "count": 561,
+    "after": 361,
+    "editMs": 1.3268159999970521,
+    "auditAndMapMs": 7.673634000002494,
+    "rebuildMs": 0.1363070000006701,
+    "totalMs": 9.136757000000216
+   },
+   {
+    "n": 142,
+    "why": "castRayAndGetNormal",
+    "load": true,
+    "count": 361,
+    "after": 561,
+    "editMs": 4.274033000001509,
+    "auditAndMapMs": 3.965926999997464,
+    "rebuildMs": 0.2320510000026843,
+    "totalMs": 8.472011000001658
+   }
+  ],
+  "traceDigest": "2ae7a4c2473dab35d28155088cf11ca6a5ec77fba3bd6aa388f91fa0b9d0c015",
+  "marks": [
+   {
+    "label": "before",
+    "hot": true,
+    "stop": "",
+    "n": 0,
+    "queries": 24,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "near",
+    "hot": false,
+    "stop": "",
+    "n": 142,
+    "queries": 89,
+    "checks": 142,
+    "leases": 0,
+    "ready": 90,
+    "changes": 1,
+    "indexed": 361,
+    "registered": 361,
+    "order": "163f5ab1ffdfe1b10aa7327e4c52665cafb8283a5b61a660325d208d466f8c1d",
+    "streamedIndexed": 0,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "bridge",
+    "hot": true,
+    "stop": "",
+    "n": 176,
+    "queries": 124,
+    "checks": 176,
+    "leases": 0,
+    "ready": 266,
+    "changes": 2,
+    "indexed": 561,
+    "registered": 561,
+    "order": "c5d0737e9c637c85e1bbc8daf3fc3fabf079c0727cae85fdcd839ba430f708f8",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   }
+  ],
+  "stats": {
+   "native": {
+    "castRayAndGetNormal": 99,
+    "castShape": 25
+   },
+   "aborts": [],
+   "tickets": 761,
+   "compile": {
+    "data": {
+     "faces": 7624,
+     "boxes": 6,
+     "sharedEdges": 882,
+     "sharedFaces": 3528,
+     "insertions": 25465,
+     "ids": 560,
+     "cells": 847,
+     "links": 3468,
+     "max": 19,
+     "p50": 3,
+     "p95": 12,
+     "packedBytes": 215480,
+     "overflow": 0
+    },
+    "elapsedMs": 111.69311600000219,
+    "threadUs": 93806,
+    "before": {
+     "rss": 421412864,
+     "heapUsed": 177320608,
+     "arrayBuffers": 6842091
+    },
+    "after": {
+     "rss": 421462016,
+     "heapUsed": 152979016,
+     "arrayBuffers": 6605859
+    }
+   },
+   "local": {
+    "rays": 98,
+    "shells": 25,
+    "solo": 116,
+    "competing": 7,
+    "cells": 5498,
+    "localRay": 7,
+    "localCast": 0,
+    "localOverlap": 0,
+    "peak": 1,
+    "fallback": ""
+   }
+  }
+ },
+ {
+  "tag": "A1",
+  "build": {
+   "withFixtureMs": 32.72099099999832,
+   "withFixtureUs": 30770
+  },
+  "windows": [
+   {
+    "name": "idle",
+    "n": 90,
+    "wallMs": 49.911786000000575,
+    "threadUs": 47425,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 0,
+     "rebuilds": 1,
+     "indexMs": 0.23187099999995553,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 17.86943799997971,
+     "calls": 24,
+     "count": 561
+    }
+   },
+   {
+    "name": "near",
+    "n": 52,
+    "wallMs": 25.81482700000197,
+    "threadUs": 22945,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 90,
+     "rebuilds": 91,
+     "indexMs": 17.86943799997971,
+     "calls": 24,
+     "count": 561
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 143,
+     "indexMs": 24.96215099998153,
+     "calls": 89,
+     "count": 561
+    }
+   },
+   {
+    "name": "bridge",
+    "n": 34,
+    "wallMs": 23.093391999998858,
+    "threadUs": 19485,
+    "before": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 142,
+     "rebuilds": 143,
+     "indexMs": 24.96215099998153,
+     "calls": 89,
+     "count": 561
+    },
+    "after": {
+     "rss": 421462016,
+     "load": [
+      0.64,
+      0.38,
+      0.31
+     ],
+     "n": 176,
+     "rebuilds": 178,
+     "indexMs": 32.80522099997688,
+     "calls": 124,
+     "count": 561
+    }
+   }
+  ],
+  "n": 176,
+  "simSec": 2.933333333333333,
+  "loopMs": 98.8200050000014,
+  "progress": 29.683598309201578,
+  "events": [],
+  "traceDigest": "2ae7a4c2473dab35d28155088cf11ca6a5ec77fba3bd6aa388f91fa0b9d0c015",
+  "marks": [
+   {
+    "label": "before",
+    "hot": true,
+    "stop": "default-off",
+    "n": 0,
+    "queries": 24,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "near",
+    "hot": true,
+    "stop": "default-off",
+    "n": 142,
+    "queries": 89,
+    "checks": 0,
+    "leases": 0,
+    "ready": 90,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "3df32cfdd326126ea2d867e80594b3a3d07241d111a27ff67a1066d05d3eeb81",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   },
+   {
+    "label": "bridge",
+    "hot": true,
+    "stop": "default-off",
+    "n": 176,
+    "queries": 124,
+    "checks": 0,
+    "leases": 0,
+    "ready": 266,
+    "changes": 0,
+    "indexed": 561,
+    "registered": 561,
+    "order": "7bef7758495d78ee261e5d99d75f466c46358e38ce46ad126b80000c5fdd5932",
+    "streamedIndexed": 200,
+    "heads": 2,
+    "caps": 2,
+    "permanent": 354,
+    "visual": "38a4e08f072084e90101e8a305858ded83c36f56e8aee7d478e63eec010c2471"
+   }
+  ],
+  "stats": {
+   "native": {
+    "castRayAndGetNormal": 99,
+    "castShape": 25
+   },
+   "aborts": [],
+   "tickets": 0
+  }
+ }
+]
