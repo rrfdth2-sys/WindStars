@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 02:45 M04 银月森林月耳鸮巢独立候选 / 原生局部通过，完整实景 HOLD
+
+- [36b3435](https://github.com/rrfdth2-sys/WindStars/commit/36b3435c700ca5bfb7595806be9aba0161608f9f)，[原证据及Blender同机位对照](https://github.com/rrfdth2-sys/WindStars/blob/36b3435c700ca5bfb7595806be9aba0161608f9f/checks/m04-silver-roost-20261230/README.zh-CN.md) blob 32c6ed6d7915df677ead6a2ac328adbd49f234a0。干净 Mirror K 基底，原林径双鸮/断木层菌/榛丛/金铃草，原有CC0蕨石。合成林口原生往返9.131m、219步、零触壁，29项交互检查通过；近景4批10720面，远景1批632面，0碰撞/实时灯/存档键/轨道，近远LOD，101入口/70原资源/可逆性通过，25文件回读。离线图非实际游戏；真实Web自然出生第42步，确认合成档预览后180秒未得到重载事件、780秒退出124，森林实景/键鼠/帧时/Win/Android NOT RUN，不纳入已交付APK；正式基线、双挡架、联锁不动，新轨0m。
+
 ## 2026-12-30 · 02:17 M04 蓝蝶停栖近景改善候选 / 实景验收 HOLD
 
 - [19246ae](https://github.com/rrfdth2-sys/WindStars/commit/19246ae9456f5526b9d54c1533d615f4394c260d)，[原证据](https://github.com/rrfdth2-sys/WindStars/blob/19246ae9456f5526b9d54c1533d615f4394c260d/checks/m04-perch-20261230/README.zh-CN.md) blob 0f8c1055c5939361a1d5380adb64b1878fd0a650。只调整金盏位置、花茎高度与蝶停栖偏移，原花草/蕨/路线/镜头/画质保留。原脚点48相位离线最少轮廓4.8%→98.0%，新实走脚点平均70.4%→84.5%、最低63.0%→68.2%、仍有遮挡。真实高画质Web一次9.20m下坡，自然到站稳观察点第204步因690秒上限退出124，未拍到起飞或停栖，回程收录、同机位停栖对照、配对整帧时/硬件/Android均NOT RUN。原3批/5564面/动态缓冲27792B、42/72步实测整场绘制一致，27隔离检查、101入口、70静态资源、可逆性通过，16文件回读。候选HOLD未入原包，正式地图冻结/铁路/双挡架/画质不动，新轨0m。
