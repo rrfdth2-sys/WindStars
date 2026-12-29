@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 02:59 M04 自由传送至林口实测 / 到达 PASS，观鸮 HOLD
+
+- [c647825](https://github.com/rrfdth2-sys/WindStars/commit/c64782599642c0c74239bc82e5c0f03cdf430934)，[原始证据](https://github.com/rrfdth2-sys/WindStars/blob/c64782599642c0c74239bc82e5c0f03cdf430934/checks/m04-roost-map-20261230/README.zh-CN.md) blob c75544bdb65e4a0ce61d105ca0cb105e886338bb。已交付诊断版源树+可逆鸮巢补丁，独立增量重链1脚本+10292B，100/101资源原字节，两入口101清单通过，12文件回读。高画质Web自然出生48步、7可信键鼠输入、L0点图确认第54步，第62步落地XYZ(-112.541878,6.173910,-15.907759)，距预定林口水平0.101m。地图截图9s及地图关闭等待55s超时退出1，不能断言地图仍开或传送拒绝；未重试，观鸮/往返/收录/森林实景/帧时/Android/Win NOT RUN。候选HOLD，不入原APK、不改正式地图/主干/存档/轨道/联锁/双挡架，无新APK。
+
 ## 2026-12-30 · 02:45 M04 银月森林月耳鸮巢独立候选 / 原生局部通过，完整实景 HOLD
 
 - [36b3435](https://github.com/rrfdth2-sys/WindStars/commit/36b3435c700ca5bfb7595806be9aba0161608f9f)，[原证据及Blender同机位对照](https://github.com/rrfdth2-sys/WindStars/blob/36b3435c700ca5bfb7595806be9aba0161608f9f/checks/m04-silver-roost-20261230/README.zh-CN.md) blob 32c6ed6d7915df677ead6a2ac328adbd49f234a0。干净 Mirror K 基底，原林径双鸮/断木层菌/榛丛/金铃草，原有CC0蕨石。合成林口原生往返9.131m、219步、零触壁，29项交互检查通过；近景4批10720面，远景1批632面，0碰撞/实时灯/存档键/轨道，近远LOD，101入口/70原资源/可逆性通过，25文件回读。离线图非实际游戏；真实Web自然出生第42步，确认合成档预览后180秒未得到重载事件、780秒退出124，森林实景/键鼠/帧时/Win/Android NOT RUN，不纳入已交付APK；正式基线、双挡架、联锁不动，新轨0m。
