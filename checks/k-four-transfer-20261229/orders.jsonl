@@ -8,3 +8,5 @@
 [["drive","rail",["wait","rise",2600],["wait",18],["read","empty-rising"],["store","empty-rising"],["shot","remote-lift"]]]
 [["drive","baseline","empty-lift"]]
 [["drive","journey",["steps",144],["read","empty-upper-line"],["store","empty-upper-line"]]]
+[["drive","rail",["wait","high",11300],["wait",12],["read","high-available"]],["drive","baseline","arrival"],["drive","rail",["store","high-arrival"],["shot","high-berth"],["press","board"],["wait","seated",125],["wait",12],["store","rider-high"],["read","rider-high"]]]
+[["drive","rail",["ride","deck",5750],["wait","ready",100],["read","ready-for-lift"],["shot","seat-on-lift"],["press","lift"],["wait","down",125],["store","loaded-in-shaft"],["wait","dock",3430],["wait",12],["read","lift-docked"],["ride","signal",2450],["read","signal"],["press","main"],["wait","main",115],["press","auto"],["press","low"],["wait",12],["ride","low",360],["read","parked-below"],["store","low-mounted"],["shot","parked-below"],["press","exit"],["wait","out",135],["wait",54],["store","low-dismount"],["read","low-out"],["shot","low-out"]]]

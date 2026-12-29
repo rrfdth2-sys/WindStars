@@ -379,6 +379,24 @@ if evidence:
   assert e['copy']['top']=='ws-full-perf-copy' and e['copy']['w']==e['copy']['h']==46 and not e['copy']['disabled']
   assert any(j.get('sel')=='#ws-full-perf-copy[hidden]' and e['n']-30<=j['n']<=e['n'] for j in by('point'))
  report['diagnostics']=[dict(step=e['n'],label=e['label'],hiddenCopyReceivesInput=e['copy']['hit'],copyBox=[e['copy'][key] for key in ('x','y','w','h')],noticeCenter=(e.get('toast') or {}).get('top')) for e in evidence]
+site={e['label']:e for e in stored}
+if 'wait-platform' in site:
+ holdNames=('wait-platform','empty-rising','empty-upper-line','high-arrival','rider-high','loaded-in-shaft','low-mounted')
+ basePos=site['wait-platform']['location']
+ assert basePos['region'].endswith('.silver') and basePos['layer']=='L0'
+ assert all(site[name]['location']==basePos for name in holdNames if name in site)
+ report.update(safeHighThrough=[name for name in holdNames if name in site],unchangedHighSlot=[name for name in holdNames if name in site and site[name]['candidate']==site['wait-platform']['candidate']])
+if report['samePageCoachToMineSeat']:
+ reversePressed=[e for e in inp if e.get('button')=='rail/back' and e.get('event')=='pointerdown']
+ if reversePressed:
+  b=reversePressed[0]
+  firstReverse=first(ts,lambda r:r['n']>=b['step'] and r['dir']==-1)
+  reversing=first(ts,lambda r:r['n']>=b['step'] and r['v']<0)
+  report['tide']['backPressed']=b['step']
+  if reversing and firstReverse:
+   assert b['step']<=firstReverse['n']<=reversing['n'] and firstReverse['v']==0
+   assert all(q['busy'] and not q['cap'] and q['rider'] for q in segment(b['step'],reversing['n']))
+   report['tide'].update(gearNegative=firstReverse['n'],speedNegative=reversing['n'])
 if report['closed']:
  end=by('complete')[-1]
  assert end['imports']==1 and all(end['pages']) and end['browsers']==1
