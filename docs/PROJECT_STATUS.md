@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:58 P0-139 RX7700S 真实Windows高画质性能基准
+
+- [bbaaae68](https://github.com/rrfdth2-sys/WindStars/commit/bbaaae68a61a790ff5d524bef886a988b2d19000) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/bbaaae68a61a790ff5d524bef886a988b2d19000/checks/p0-139-four-rx7700s-20261229/README.zh-CN.md) bloba601ea58d47de36bb27f4c67eeca7cd57fb71d35，原成品63de75b的Play-High.cmd，RX7700S ANGLE D3D11、1912×948固定高档/日照9.1/晴/自适应关。地面首轮7.66FPS(首次转镜P95 300.3ms)、第二10.90，合206帧9.26FPS，RAF P50/P95 100.1/150.2ms，模拟推进86%、1147步，渲染调用中位53.8ms、模拟38.6ms（求解15.1ms包含在内）、4827draw/6709601三角面；地下一处静止机位284帧36.77FPS、33.3/33.5ms、实时推进100.1%/464步，渲染13.4ms、模拟11.3ms、1050draw/2718656面。非整片地下/行车。原P0-127 7.06FPS为另一版本/时间，非同期A/B，不证明增幅。默认自适应23帧6.29下调分辨率，不计固定档。
+- 地面Chrome渲染主线程CPU约占其单线程墙钟96.5%，测试进程组系统CPU中位9.35%、整机13.46%，3D引擎地面18.41%、地下32.36%，说明主线程与并行利用值得优先，非显卡满载。独立追踪未见持续显式WaitForCmd，纯GPU帧时/设备实际呈现及驱动全部阻塞未测。冷重开日照12不一致HOLD保留，校正9.1后测。启动内存6.233/6.270/6.244GiB，最低4.547GiB；所有测试退出，未改设置/用户应用/存档，6文件回读。下一步针对地面真实高提交与首次转镜尖峰，优先90e08fad独立A/B短测，未测不得启用；Android NOT RUN，冻结原图/联锁双挡架保留，新轨0m，无APK。
+
 ## 2026-12-29 · 15:52 M02 桌面Web存档导出候选，真实菜单HOLD
 
 - [0c50f86](https://github.com/rrfdth2-sys/WindStars/commit/0c50f864054fcfc4b23830b74525ce38b7697905) [报告](https://github.com/rrfdth2-sys/WindStars/blob/0c50f864054fcfc4b23830b74525ce38b7697905/checks/k-four-export-20261229/README.zh-CN.md) blob13fd5e7ee46ec75e90dcfc2fed96219d53267d95。原本桌面/Android共用appassets域导致无原生端口时报错；候选原Android端口优先、正常用户按钮+顶层安全上下文+单次启动器授权/文件名才走原SaveBook Blob，独立写Downloads/WindStars排他新建并核对原封套/摘要，实际落盘确认后才显示已保存；无可用通道给明确提示。31 Node夹具覆盖原格式/备份/六旧键/校验/权限/错误来源/重名，83校验/57原开关/101入口/70资源保持，15/15回读与撤销恢复。仅两源码文件和独立启动器差分；未选用K/样式、K/CrestLand冲突再次确认不可叠加。
