@@ -1,0 +1,368 @@
+{
+  "upstream": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "builds": {
+    "A": {
+      "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+      "sourceFiles": 857,
+      "sourceDelta": [],
+      "flagsAdded": [],
+      "effective": 57,
+      "pins": 83,
+      "storage": 30,
+      "rejected": 6,
+      "typecheck": true,
+      "entries": 101,
+      "identicalAssets": 70,
+      "sameWeb": 101,
+      "manifest": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06"
+      ],
+      "elapsedS": 41.62,
+      "maxBuildChildKiB": 731700
+    },
+    "B": {
+      "source": "d3d721dc87936998f6fb59fa84fc3df81deda5b9db4376e92fabb10f1af8924c",
+      "sourceFiles": 857,
+      "sourceDelta": [
+        "src/cartography/m02-return-shared-mesh.ts",
+        "src/cartography/m02-return-unified-closed.ts",
+        "tools/m04-69.mjs"
+      ],
+      "flagsAdded": [
+        "VITE_WS_PRIVATE_P0_RETURN_128A"
+      ],
+      "effective": 58,
+      "pins": 85,
+      "storage": 30,
+      "rejected": 6,
+      "typecheck": true,
+      "entries": 101,
+      "identicalAssets": 70,
+      "sameWeb": 78,
+      "manifest": "c985e24d7905a7d6da17ad9202624fae92cf819f872cc1f1f65c8aea54c2e657",
+      "launcher": "38d97460fa7f9d9f6870af6848c96b893d33aff7a5e5d22613640b6777b4a37d",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 c985e24d7905a7d6da17ad9202624fae92cf819f872cc1f1f65c8aea54c2e657"
+      ],
+      "elapsedS": 34.524,
+      "maxBuildChildKiB": 719508
+    }
+  },
+  "unit": "fresh Node process, no world tick or renderer",
+  "order": "AB [controls] BABAABABBABAAB",
+  "fields": [
+    "median",
+    "p95 nearest rank, maximum at n=8"
+  ],
+  "work": "sum of resident collider counts at each query update, not native operations",
+  "stats": {
+    "A": {
+      "updates": [
+        35.0,
+        35
+      ],
+      "work": [
+        118040.0,
+        118040
+      ],
+      "queryWallMs": [
+        86.1515,
+        94.15
+      ],
+      "queryCpuMs": [
+        63.1395,
+        74.48
+      ],
+      "mountMs": [
+        605.023,
+        668.541
+      ],
+      "mountCpuMs": [
+        410.007,
+        479.775
+      ],
+      "rssBefore": [
+        306391040.0,
+        309391360
+      ],
+      "rssAfter": [
+        345057280.0,
+        359673856
+      ],
+      "maxRssKiB": [
+        336970.0,
+        351244
+      ]
+    },
+    "B": {
+      "updates": [
+        1.0,
+        1
+      ],
+      "work": [
+        6439.0,
+        6439
+      ],
+      "queryWallMs": [
+        10.6735,
+        25.759
+      ],
+      "queryCpuMs": [
+        7.249,
+        17.099
+      ],
+      "mountMs": [
+        517.8265,
+        646.134
+      ],
+      "mountCpuMs": [
+        329.549,
+        496.553
+      ],
+      "rssBefore": [
+        305768448.0,
+        310173696
+      ],
+      "rssAfter": [
+        358205440.0,
+        361553920
+      ],
+      "maxRssKiB": [
+        349810.0,
+        353080
+      ]
+    }
+  },
+  "fixed": {
+    "total": 6439,
+    "active": 6439,
+    "visible": 6439,
+    "triangles": 79908,
+    "firstReader": "castRayAndGetNormal",
+    "availableBeforeRead": 6439,
+    "groups": 35,
+    "seams": 29,
+    "jointProbes": 464,
+    "negativeControls": 29,
+    "caps": 22,
+    "queries": {
+      "castRayAndGetNormal": 1276,
+      "castRay": 1856
+    },
+    "tests": 87,
+    "failures": 0,
+    "geometry": "c5a5e8803b3353c90ab307fdbeb77873b59f3bf3524643736fe521685bf32608",
+    "visual": "02223169b1344c020d4d9ad67d23c763428fdab75a3e2529f9f8f4d4db5fa21a",
+    "safety": "a8ee1a24799c1854eca7fcf569a1a4cf0f403a0bd86c44eb5e2e755f869b6861"
+  },
+  "controls": {
+    "listener": {
+      "updates": 35,
+      "sameAsOriginal": true
+    },
+    "off": {
+      "updates": 35,
+      "sameAsOriginal": true
+    },
+    "intercept": {
+      "updates": 35,
+      "sameAsOriginal": true
+    },
+    "failure": {
+      "source": "d3d721dc87936998f6fb59fa84fc3df81deda5b9db4376e92fabb10f1af8924c",
+      "variant": "failure",
+      "sizes": [
+        177
+      ],
+      "partialNeverReturned": true
+    }
+  },
+  "rows": {
+    "A": [
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 94.15,
+        "queryCpuMs": 71.767,
+        "mountMs": 668.541,
+        "mountCpuMs": 479.775,
+        "rssBefore": 305647616,
+        "rssAfter": 343396352,
+        "maxRssKiB": 335348
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 85.441,
+        "queryCpuMs": 74.48,
+        "mountMs": 646.732,
+        "mountCpuMs": 421.125,
+        "rssBefore": 309391360,
+        "rssAfter": 348844032,
+        "maxRssKiB": 340796
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 86.862,
+        "queryCpuMs": 63.41,
+        "mountMs": 626.02,
+        "mountCpuMs": 436.477,
+        "rssBefore": 307240960,
+        "rssAfter": 344596480,
+        "maxRssKiB": 336520
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 86.954,
+        "queryCpuMs": 54.341,
+        "mountMs": 492.953,
+        "mountCpuMs": 340.564,
+        "rssBefore": 306847744,
+        "rssAfter": 345513984,
+        "maxRssKiB": 337416
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 92.497,
+        "queryCpuMs": 62.869,
+        "mountMs": 660.815,
+        "mountCpuMs": 427.935,
+        "rssBefore": 305934336,
+        "rssAfter": 344600576,
+        "maxRssKiB": 336524
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 71.484,
+        "queryCpuMs": 61.559,
+        "mountMs": 566.752,
+        "mountCpuMs": 385.388,
+        "rssBefore": 305221632,
+        "rssAfter": 349917184,
+        "maxRssKiB": 341716
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 66.975,
+        "queryCpuMs": 44.985,
+        "mountMs": 584.026,
+        "mountCpuMs": 398.889,
+        "rssBefore": 305934336,
+        "rssAfter": 343945216,
+        "maxRssKiB": 335884
+      },
+      {
+        "updates": 35,
+        "work": 118040,
+        "queryWallMs": 64.74,
+        "queryCpuMs": 73.74,
+        "mountMs": 580.779,
+        "mountCpuMs": 374.244,
+        "rssBefore": 308948992,
+        "rssAfter": 359673856,
+        "maxRssKiB": 351244
+      }
+    ],
+    "B": [
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 13.353,
+        "queryCpuMs": 10.908,
+        "mountMs": 397.671,
+        "mountCpuMs": 263.015,
+        "rssBefore": 303849472,
+        "rssAfter": 343171072,
+        "maxRssKiB": 335256
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 25.759,
+        "queryCpuMs": 17.099,
+        "mountMs": 646.134,
+        "mountCpuMs": 496.553,
+        "rssBefore": 304586752,
+        "rssAfter": 340893696,
+        "maxRssKiB": 332904
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 16.898,
+        "queryCpuMs": 14.403,
+        "mountMs": 593.999,
+        "mountCpuMs": 385.124,
+        "rssBefore": 303996928,
+        "rssAfter": 357474304,
+        "maxRssKiB": 349096
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 9.6,
+        "queryCpuMs": 4.001,
+        "mountMs": 588.689,
+        "mountCpuMs": 369.506,
+        "rssBefore": 306950144,
+        "rssAfter": 359378944,
+        "maxRssKiB": 350956
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 10.687,
+        "queryCpuMs": 8.008,
+        "mountMs": 512.727,
+        "mountCpuMs": 331.196,
+        "rssBefore": 308449280,
+        "rssAfter": 345280512,
+        "maxRssKiB": 337188
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 10.66,
+        "queryCpuMs": 6.49,
+        "mountMs": 522.926,
+        "mountCpuMs": 327.902,
+        "rssBefore": 309039104,
+        "rssAfter": 361467904,
+        "maxRssKiB": 352996
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 7.962,
+        "queryCpuMs": 4.007,
+        "mountMs": 440.883,
+        "mountCpuMs": 254.002,
+        "rssBefore": 304279552,
+        "rssAfter": 358936576,
+        "maxRssKiB": 350524
+      },
+      {
+        "updates": 1,
+        "work": 6439,
+        "queryWallMs": 9.551,
+        "queryCpuMs": 4.005,
+        "mountMs": 491.886,
+        "mountCpuMs": 313.32,
+        "rssBefore": 310173696,
+        "rssAfter": 361553920,
+        "maxRssKiB": 353080
+      }
+    ]
+  }
+}
