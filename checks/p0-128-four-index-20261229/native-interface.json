@@ -1,0 +1,101 @@
+{
+  "version": "0.17.3",
+  "esModule": "rapier.es.js",
+  "embeddedBytes": 1698091,
+  "embeddedEqualsStandalone": true,
+  "sha256": {
+    "rapier.es.js": "e0f7783dae9d3d175ec62c0cafdad84261d8c64c5f7da6ae5b24e858cf9ab759",
+    "rapier.es.js.map": "db9c8c6aa4326dbd112cdb64284b4cab0ed09dd518edee02fd67d974a5f2ec66",
+    "rapier_wasm3d_bg.wasm": "ed77ae07ee0177f8128a4c2e3b4321b31ac8f424e7d894bbec2e7acc1d546447",
+    "rapier_wasm3d.d.ts": "49347abe3048a5443e42797f1b49ffb43534bd4361b120681bc5895d559f7809",
+    "pipeline/query_pipeline.d.ts": "557996fd5a4d1b0d28f6a4d3a55d47a41923a2858701ed5e09b8c2c149d9d6f5"
+  },
+  "available": {
+    "query": [
+      "constructor",
+      "free",
+      "update",
+      "castRay",
+      "castRayAndGetNormal",
+      "intersectionsWithRay",
+      "intersectionWithShape",
+      "projectPoint",
+      "projectPointAndGetFeature",
+      "intersectionsWithPoint",
+      "castShape",
+      "intersectionsWithShape",
+      "collidersWithAabbIntersectingAabb"
+    ],
+    "rawQuery": [
+      "constructor",
+      "__destroy_into_raw",
+      "free",
+      "update",
+      "castRay",
+      "castRayAndGetNormal",
+      "intersectionsWithRay",
+      "intersectionWithShape",
+      "projectPoint",
+      "projectPointAndGetFeature",
+      "intersectionsWithPoint",
+      "castShape",
+      "intersectionsWithShape",
+      "collidersWithAabbIntersectingAabb"
+    ],
+    "broad": [
+      "constructor",
+      "free"
+    ],
+    "rawBroad": [
+      "constructor",
+      "__destroy_into_raw",
+      "free"
+    ]
+  },
+  "spatial": [
+    "__wbg_rawbroadphase_free",
+    "rawbroadphase_new",
+    "rawquerypipeline_new",
+    "rawquerypipeline_update",
+    "rawquerypipeline_castRay",
+    "rawquerypipeline_castRayAndGetNormal",
+    "rawquerypipeline_intersectionsWithRay",
+    "rawquerypipeline_intersectionWithShape",
+    "rawquerypipeline_projectPoint",
+    "rawquerypipeline_projectPointAndGetFeature",
+    "rawquerypipeline_intersectionsWithPoint",
+    "rawquerypipeline_castShape",
+    "rawquerypipeline_intersectionsWithShape",
+    "rawquerypipeline_collidersWithAabbIntersectingAabb",
+    "rawdeserializedworld_takeBroadPhase",
+    "__wbg_rawquerypipeline_free"
+  ],
+  "frames": [
+    [
+      "pipeline/world.ts",
+      289
+    ],
+    [
+      "pipeline/world.ts",
+      311
+    ],
+    [
+      "pipeline/world.ts",
+      312
+    ],
+    [
+      "pipeline/query_pipeline.ts",
+      87
+    ],
+    [
+      "rapier_wasm3d.js",
+      3736
+    ]
+  ],
+  "reposition": {
+    "first": false,
+    "direct": 1.7000000476837158,
+    "stale": false,
+    "fresh": true
+  }
+}
