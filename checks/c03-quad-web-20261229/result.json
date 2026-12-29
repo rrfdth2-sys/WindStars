@@ -1,0 +1,1306 @@
+{
+  "archivedD": {
+    "session": "D",
+    "frames": 187,
+    "events": 31,
+    "steps": [
+      60,
+      1176
+    ],
+    "pixels": [
+      [
+        [
+          844,
+          390
+        ],
+        60,
+        72,
+        3
+      ],
+      [
+        [
+          776,
+          358
+        ],
+        78,
+        108,
+        6
+      ],
+      [
+        [
+          708,
+          327
+        ],
+        114,
+        144,
+        6
+      ],
+      [
+        [
+          641,
+          296
+        ],
+        150,
+        180,
+        6
+      ],
+      [
+        [
+          573,
+          265
+        ],
+        186,
+        216,
+        6
+      ],
+      [
+        [
+          531,
+          245
+        ],
+        222,
+        1176,
+        160
+      ]
+    ],
+    "stepIntervals": [
+      6
+    ],
+    "spawn": [
+      -0.0002,
+      18.2981,
+      114.9989
+    ],
+    "drawCalls": [
+      1691,
+      4889
+    ]
+  },
+  "Quad": {
+    "session": "Quad",
+    "frames": 141,
+    "events": 46,
+    "steps": [
+      60,
+      900
+    ],
+    "pixels": [
+      [
+        [
+          844,
+          390
+        ],
+        60,
+        72,
+        3
+      ],
+      [
+        [
+          776,
+          358
+        ],
+        78,
+        108,
+        6
+      ],
+      [
+        [
+          708,
+          327
+        ],
+        114,
+        144,
+        6
+      ],
+      [
+        [
+          641,
+          296
+        ],
+        150,
+        180,
+        6
+      ],
+      [
+        [
+          573,
+          265
+        ],
+        186,
+        216,
+        6
+      ],
+      [
+        [
+          531,
+          245
+        ],
+        222,
+        900,
+        114
+      ]
+    ],
+    "stepIntervals": [
+      6
+    ],
+    "spawn": [
+      -0.0002,
+      18.2981,
+      114.9989
+    ],
+    "drawCalls": [
+      3847,
+      4889
+    ]
+  },
+  "routeD": {
+    "forward": 222,
+    "run": 252,
+    "jump": 300,
+    "firstRelease": 372,
+    "offsets": [
+      30,
+      78,
+      150
+    ],
+    "atJump": [
+      300,
+      "fall",
+      false,
+      [
+        -3.3021,
+        17.3621,
+        107.5045
+      ]
+    ],
+    "afterJump": [
+      306,
+      "glide",
+      false,
+      [
+        -3.6604,
+        16.9676,
+        106.7034
+      ]
+    ],
+    "nextGround": null,
+    "observed": [
+      [
+        "idle",
+        222,
+        222,
+        1
+      ],
+      [
+        "start",
+        228,
+        228,
+        1
+      ],
+      [
+        "run",
+        234,
+        252,
+        4
+      ],
+      [
+        "air",
+        258,
+        282,
+        5
+      ],
+      [
+        "fall",
+        288,
+        300,
+        3
+      ],
+      [
+        "glide",
+        306,
+        378,
+        13
+      ]
+    ],
+    "contacts": [
+      [
+        true,
+        222,
+        252,
+        6
+      ],
+      [
+        false,
+        258,
+        378,
+        21
+      ]
+    ]
+  },
+  "routeQuad": {
+    "forward": 234,
+    "run": 264,
+    "jump": 324,
+    "firstRelease": 384,
+    "offsets": [
+      30,
+      90,
+      150
+    ],
+    "atJump": [
+      324,
+      "fall",
+      false,
+      [
+        -4.0264,
+        16.4039,
+        105.9054
+      ]
+    ],
+    "afterJump": [
+      330,
+      "glide",
+      false,
+      [
+        -4.3896,
+        15.8405,
+        105.0858
+      ]
+    ],
+    "nextGround": [
+      474,
+      "land",
+      true,
+      [
+        -9.4627,
+        10.9411,
+        92.8132
+      ]
+    ],
+    "observed": [
+      [
+        "idle",
+        234,
+        234,
+        1
+      ],
+      [
+        "start",
+        240,
+        240,
+        1
+      ],
+      [
+        "run",
+        246,
+        264,
+        4
+      ],
+      [
+        "air",
+        270,
+        294,
+        5
+      ],
+      [
+        "fall",
+        300,
+        324,
+        5
+      ],
+      [
+        "glide",
+        330,
+        390,
+        11
+      ]
+    ],
+    "contacts": [
+      [
+        true,
+        234,
+        264,
+        6
+      ],
+      [
+        false,
+        270,
+        390,
+        21
+      ]
+    ]
+  },
+  "commonRoute": [
+    [
+      0,
+      "idle",
+      true,
+      "idle",
+      true,
+      0.0003
+    ],
+    [
+      6,
+      "start",
+      true,
+      "start",
+      true,
+      0.0003
+    ],
+    [
+      12,
+      "run",
+      true,
+      "run",
+      true,
+      0.0003
+    ],
+    [
+      18,
+      "run",
+      true,
+      "run",
+      true,
+      0.0003
+    ],
+    [
+      24,
+      "run",
+      true,
+      "run",
+      true,
+      0.0003
+    ],
+    [
+      30,
+      "run",
+      true,
+      "run",
+      true,
+      0.0003
+    ],
+    [
+      36,
+      "air",
+      false,
+      "air",
+      false,
+      0.0811
+    ],
+    [
+      42,
+      "air",
+      false,
+      "air",
+      false,
+      0.0677
+    ],
+    [
+      48,
+      "air",
+      false,
+      "air",
+      false,
+      0.0551
+    ],
+    [
+      54,
+      "air",
+      false,
+      "air",
+      false,
+      0.0441
+    ],
+    [
+      60,
+      "air",
+      false,
+      "air",
+      false,
+      0.0366
+    ],
+    [
+      66,
+      "fall",
+      false,
+      "fall",
+      false,
+      0.0354
+    ],
+    [
+      72,
+      "fall",
+      false,
+      "fall",
+      false,
+      0.041
+    ],
+    [
+      78,
+      "fall",
+      false,
+      "fall",
+      false,
+      0.0514
+    ]
+  ],
+  "historicalQuadNative": [
+    [
+      0,
+      222,
+      "idle",
+      true,
+      [
+        -0.001,
+        18.2973,
+        114.995
+      ]
+    ],
+    [
+      30,
+      252,
+      "run",
+      true,
+      [
+        -0.8267,
+        17.723,
+        113.1706
+      ]
+    ],
+    [
+      36,
+      258,
+      "sprint",
+      true,
+      [
+        -1.0039,
+        17.5045,
+        112.5731
+      ]
+    ],
+    [
+      78,
+      300,
+      "sprint",
+      true,
+      [
+        -3.4544,
+        14.8167,
+        107.1587
+      ]
+    ],
+    [
+      79,
+      301,
+      "jump",
+      false,
+      [
+        -3.5136,
+        14.9277,
+        107.0278
+      ]
+    ],
+    [
+      84,
+      306,
+      "jump",
+      false,
+      [
+        -3.8098,
+        15.4415,
+        106.3734
+      ]
+    ]
+  ],
+  "duel": {
+    "contact": 486,
+    "attackEdges": [
+      [
+        7,
+        498,
+        498,
+        "pointerup",
+        "idle",
+        0.1167,
+        true
+      ],
+      [
+        8,
+        528,
+        528,
+        "pointerup",
+        "idle",
+        0.0167,
+        true
+      ]
+    ],
+    "swings": [
+      [
+        "slash1",
+        504,
+        522,
+        4
+      ]
+    ],
+    "airborne": [],
+    "numberedCues": [],
+    "defeatedToast": []
+  },
+  "observations": {
+    "presses": [
+      [
+        "run",
+        "pointerdown",
+        264,
+        "run",
+        0.3333,
+        true,
+        [
+          270,
+          "air",
+          ""
+        ]
+      ],
+      [
+        "jump",
+        "pointerdown",
+        324,
+        "fall",
+        0.45,
+        false,
+        [
+          330,
+          "glide",
+          ""
+        ]
+      ],
+      [
+        "jump",
+        "pointerdown",
+        396,
+        "glide",
+        1.1833,
+        false,
+        [
+          402,
+          "fall",
+          ""
+        ]
+      ],
+      [
+        "attack",
+        "pointerdown",
+        498,
+        "idle",
+        0.1167,
+        true,
+        [
+          504,
+          "slash1",
+          ""
+        ]
+      ],
+      [
+        "attack",
+        "pointerdown",
+        528,
+        "idle",
+        0.0167,
+        true,
+        [
+          534,
+          "hit",
+          "受击中断"
+        ]
+      ],
+      [
+        "attack",
+        "pointerdown",
+        594,
+        "idle",
+        0.35,
+        true,
+        [
+          600,
+          "idle",
+          "蓄力"
+        ]
+      ],
+      [
+        "attack",
+        "pointercancel",
+        636,
+        "charge",
+        0.5667,
+        true,
+        [
+          642,
+          "idle",
+          "已取消"
+        ]
+      ],
+      [
+        "attack",
+        "pointerdown",
+        678,
+        "recover",
+        0.0167,
+        true,
+        [
+          684,
+          "slash1",
+          ""
+        ]
+      ],
+      [
+        "dodge",
+        "pointerdown",
+        708,
+        "idle",
+        0.0167,
+        true,
+        [
+          714,
+          "dodge",
+          ""
+        ]
+      ],
+      [
+        "Q",
+        "pointerdown",
+        750,
+        "idle",
+        0.25,
+        true,
+        [
+          756,
+          "lunge",
+          "踏风突进"
+        ]
+      ],
+      [
+        "dodge",
+        "pointerdown",
+        786,
+        "lunge",
+        0.5833,
+        true,
+        [
+          792,
+          "dodge",
+          ""
+        ]
+      ],
+      [
+        "dodge",
+        "pointerdown",
+        852,
+        "idle",
+        0.65,
+        true,
+        [
+          858,
+          "dodge",
+          ""
+        ]
+      ]
+    ],
+    "taps": [
+      {
+        "phase": "approach",
+        "control": "jump",
+        "driverObserved": 372,
+        "pointerId": 6,
+        "down": 396,
+        "release": 396,
+        "downPose": "glide",
+        "downAge": 1.1833,
+        "stampBetweenSamples": [
+          378,
+          384
+        ],
+        "stampToListenerMs": 12176.9,
+        "nextDisplay": [
+          402,
+          "fall",
+          0,
+          ""
+        ]
+      },
+      {
+        "phase": "duel",
+        "control": "attack",
+        "driverObserved": 486,
+        "pointerId": 7,
+        "down": 498,
+        "release": 498,
+        "downPose": "idle",
+        "downAge": 0.1167,
+        "stampBetweenSamples": [
+          486,
+          492
+        ],
+        "stampToListenerMs": 8533.6,
+        "nextDisplay": [
+          504,
+          "slash1",
+          0.0833,
+          ""
+        ]
+      },
+      {
+        "phase": "link-1",
+        "control": "attack",
+        "driverObserved": 510,
+        "pointerId": 8,
+        "down": 528,
+        "release": 528,
+        "downPose": "idle",
+        "downAge": 0.0167,
+        "stampBetweenSamples": [
+          510,
+          516
+        ],
+        "stampToListenerMs": 8310.8,
+        "nextDisplay": [
+          534,
+          "hit",
+          0.0333,
+          "受击中断"
+        ]
+      },
+      {
+        "phase": "cancel",
+        "control": "attack",
+        "driverObserved": 666,
+        "pointerId": 10,
+        "down": 678,
+        "release": 678,
+        "downPose": "recover",
+        "downAge": 0.0167,
+        "stampBetweenSamples": [
+          666,
+          672
+        ],
+        "stampToListenerMs": 9057.6,
+        "nextDisplay": [
+          684,
+          "slash1",
+          0.0833,
+          ""
+        ]
+      },
+      {
+        "phase": "slash-withdraw",
+        "control": "dodge",
+        "driverObserved": 696,
+        "pointerId": 11,
+        "down": 708,
+        "release": 708,
+        "downPose": "idle",
+        "downAge": 0.0167,
+        "stampBetweenSamples": [
+          696,
+          702
+        ],
+        "stampToListenerMs": 8749.1,
+        "nextDisplay": [
+          714,
+          "dodge",
+          0.0833,
+          ""
+        ]
+      },
+      {
+        "phase": "reset",
+        "control": "Q",
+        "driverObserved": 738,
+        "pointerId": 12,
+        "down": 750,
+        "release": 750,
+        "downPose": "idle",
+        "downAge": 0.25,
+        "stampBetweenSamples": [
+          738,
+          744
+        ],
+        "stampToListenerMs": 9371.5,
+        "nextDisplay": [
+          756,
+          "lunge",
+          0.0833,
+          "踏风突进"
+        ]
+      },
+      {
+        "phase": "drive-window",
+        "control": "dodge",
+        "driverObserved": 774,
+        "pointerId": 13,
+        "down": 786,
+        "release": 786,
+        "downPose": "lunge",
+        "downAge": 0.5833,
+        "stampBetweenSamples": [
+          774,
+          780
+        ],
+        "stampToListenerMs": 5263.9,
+        "nextDisplay": [
+          792,
+          "dodge",
+          0.0833,
+          ""
+        ]
+      }
+    ],
+    "animations": [
+      [
+        "idle",
+        60,
+        234,
+        30
+      ],
+      [
+        "start",
+        240,
+        240,
+        1
+      ],
+      [
+        "run",
+        246,
+        264,
+        4
+      ],
+      [
+        "air",
+        270,
+        294,
+        5
+      ],
+      [
+        "fall",
+        300,
+        324,
+        5
+      ],
+      [
+        "glide",
+        330,
+        396,
+        12
+      ],
+      [
+        "fall",
+        402,
+        402,
+        1
+      ],
+      [
+        "hit",
+        408,
+        420,
+        3
+      ],
+      [
+        "recover",
+        426,
+        444,
+        4
+      ],
+      [
+        "fall",
+        450,
+        468,
+        4
+      ],
+      [
+        "land",
+        474,
+        486,
+        3
+      ],
+      [
+        "idle",
+        492,
+        498,
+        2
+      ],
+      [
+        "slash1",
+        504,
+        522,
+        4
+      ],
+      [
+        "idle",
+        528,
+        528,
+        1
+      ],
+      [
+        "hit",
+        534,
+        546,
+        3
+      ],
+      [
+        "recover",
+        552,
+        570,
+        4
+      ],
+      [
+        "idle",
+        576,
+        600,
+        5
+      ],
+      [
+        "charge",
+        606,
+        636,
+        6
+      ],
+      [
+        "idle",
+        642,
+        654,
+        3
+      ],
+      [
+        "hit",
+        660,
+        672,
+        3
+      ],
+      [
+        "recover",
+        678,
+        678,
+        1
+      ],
+      [
+        "slash1",
+        684,
+        702,
+        4
+      ],
+      [
+        "idle",
+        708,
+        708,
+        1
+      ],
+      [
+        "dodge",
+        714,
+        732,
+        4
+      ],
+      [
+        "idle",
+        738,
+        750,
+        3
+      ],
+      [
+        "lunge",
+        756,
+        786,
+        6
+      ],
+      [
+        "dodge",
+        792,
+        810,
+        4
+      ],
+      [
+        "idle",
+        816,
+        852,
+        7
+      ],
+      [
+        "dodge",
+        858,
+        876,
+        4
+      ],
+      [
+        "idle",
+        882,
+        900,
+        4
+      ]
+    ],
+    "charge": [
+      [
+        1,
+        624,
+        636,
+        3
+      ]
+    ],
+    "visibleHints": [
+      [
+        "受击中断",
+        534,
+        558,
+        5
+      ],
+      [
+        "蓄力",
+        600,
+        618,
+        4
+      ],
+      [
+        "松开释放",
+        624,
+        636,
+        3
+      ],
+      [
+        "已取消",
+        642,
+        660,
+        4
+      ],
+      [
+        "踏风突进",
+        756,
+        774,
+        4
+      ]
+    ],
+    "hintsWithoutBox": [],
+    "visibleToasts": [],
+    "health": [
+      [
+        408,
+        100,
+        89,
+        "hit"
+      ],
+      [
+        534,
+        89,
+        78,
+        "hit"
+      ],
+      [
+        660,
+        78,
+        67,
+        "hit"
+      ]
+    ],
+    "milestones": [
+      {
+        "tag": "range-to-spawn",
+        "step": 486,
+        "phase": "brake",
+        "data": 0.5692058540268715
+      },
+      {
+        "tag": "real-contact",
+        "step": 486,
+        "phase": "brake",
+        "data": 89
+      },
+      {
+        "tag": "unseen",
+        "step": 576,
+        "phase": "link-2",
+        "data": "link-2"
+      },
+      {
+        "tag": "direction-start",
+        "step": 834,
+        "phase": "direction",
+        "data": [
+          -13.30780029296875,
+          5.992002143859863,
+          83.86332702636719
+        ]
+      },
+      {
+        "tag": "direction-end",
+        "step": 894,
+        "phase": "direction",
+        "data": [
+          -9.278663635253906,
+          4.959620132446289,
+          82.03419494628906
+        ]
+      }
+    ],
+    "shots": {
+      "north": {
+        "first": 84,
+        "end": 84,
+        "sha256": "5d7f822fd68b97467578ad72398e29f1656604851bafb7823fc61d125051fedd",
+        "bytes": 12583,
+        "radar": true
+      },
+      "turned": {
+        "first": 216,
+        "end": 216,
+        "sha256": "bee53266de3d1151a40bed9a0d8862865b6a56e75d64db478e4972341b4653be",
+        "bytes": 12298,
+        "radar": true
+      }
+    }
+  },
+  "longFrame": {
+    "status": "OBSERVED AT LISTENER",
+    "edges": [
+      [
+        "stick",
+        "pointerdown",
+        852,
+        133,
+        14,
+        129,
+        303,
+        645841.3,
+        658989.4
+      ],
+      [
+        "dodge",
+        "pointerdown",
+        852,
+        133,
+        15,
+        683,
+        264,
+        645841.3,
+        658990.1
+      ],
+      [
+        "stick",
+        "pointerup",
+        852,
+        133,
+        14,
+        129,
+        303,
+        645841.7,
+        658998.5
+      ],
+      [
+        "dodge",
+        "pointerup",
+        852,
+        133,
+        15,
+        683,
+        264,
+        645841.7,
+        658999
+      ]
+    ],
+    "stampBetweenSamples": [
+      [
+        834,
+        840
+      ],
+      [
+        834,
+        840
+      ],
+      [
+        834,
+        840
+      ],
+      [
+        834,
+        840
+      ]
+    ],
+    "stampToListenerMs": [
+      13148.1,
+      13148.8,
+      13156.8,
+      13157.3
+    ],
+    "eventStampInDeliveryFrame": false,
+    "rafGapMs": 1383.3,
+    "observerGapMs": 1369.5,
+    "observerBounds": [
+      658986,
+      660355.5
+    ],
+    "rafBounds": [
+      658724.9,
+      660108.2
+    ],
+    "dispatchSpanMs": 9.6,
+    "eventSpanMs": 0.4,
+    "cameraRadians": -0.425,
+    "before": [
+      852,
+      "idle",
+      true,
+      [
+        -13.3078,
+        5.9914,
+        83.8624
+      ]
+    ],
+    "projectedRightForward": [
+      [
+        858,
+        "dodge",
+        true,
+        1.3,
+        -0.0
+      ],
+      [
+        864,
+        "dodge",
+        true,
+        2.6,
+        -0.0
+      ],
+      [
+        870,
+        "dodge",
+        true,
+        3.9,
+        -0.0001
+      ],
+      [
+        876,
+        "dodge",
+        true,
+        4.4028,
+        -0.0001
+      ],
+      [
+        882,
+        "idle",
+        true,
+        4.4242,
+        0.0037
+      ],
+      [
+        888,
+        "idle",
+        true,
+        4.4244,
+        0.004
+      ],
+      [
+        894,
+        "idle",
+        true,
+        4.4245,
+        0.0043
+      ]
+    ]
+  }
+}
