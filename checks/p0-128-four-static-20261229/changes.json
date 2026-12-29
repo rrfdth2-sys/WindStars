@@ -1,0 +1,97 @@
+[
+  [
+    "src/cartography/m02-return-unified-closed.ts",
+    "import * as T from \"three\";",
+    "import * as T from \"three\";\nimport {registerReturnStatics128} from \"../world/solver-regions\";"
+  ],
+  [
+    "src/cartography/m02-return-unified-closed.ts",
+    " const closed=p.caps.map(id=>{",
+    " // Only the SHA-checked welded source has this roster. Keep all direct\n // wheel witnesses and every releasable barrier on the original path.\n if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC_128===\"1\"&&p.welded&&p.sha===closedReturnWeldSHA){\n   const direct=new Set([...p.caps,...p.compiled.flatMap(s=>s.heads)]);\n   if(objects.size===6439&&direct.size===1568&&[...direct].every(id=>objects.has(id)))\n     registerReturnStatics128(world,[...objects].filter(([id])=>!direct.has(id)).map(([,c])=>c));\n }\n const closed=p.caps.map(id=>{"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "// Outside that call the original colliders remain enabled for every query,\n// controller, ownership read, interlock and save. Never use the camera.",
+    "// In the stock path all pieces are live between solves. The opt-in return\n// owner below keeps distant fixtures asleep until swept or queried. Every\n// full query tree still contains the exact original colliders. No camera."
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "type Span =",
+    "const returnStatics128=new WeakMap<R.World,Set<R.Collider>>();\nexport function registerReturnStatics128(w:R.World,solids:R.Collider[]){\n  // Native object identity, not a reused handle or a position heuristic.\n  returnStatics128.set(w,returnStatics128.has(w)?new Set():new Set(solids));\n}\n\ntype Span ="
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "sealed:ReadonlyMap<number,unknown>){",
+    "sealed:ReadonlyMap<number,unknown>,allowReturn=false){"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "  const set=raw.coSetEnabled.bind(raw);",
+    "  const set=raw.coSetEnabled.bind(raw);\n  const registered=allowReturn&&import.meta.env.VITE_WS_PRIVATE_P0_STATIC_128===\"1\"?returnStatics128.get(w):undefined;\n  const candidates=new Set<number>(),sleeping=new Set<number>();"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    cold.set(c.handle,mesh);",
+    "    cold.set(c.handle,mesh);\n    if(mesh&&registered?.has(c))candidates.add(c.handle);"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "  let prepared=false,safe=false;",
+    "  let prepared=false,safe=false;\n  const retained=candidates.size===4871&&registered?.size===4871;\n  let started=false,stopped=\"\",changed=false;\n  let writes=0,entered=0,asked=0,lookups=0;\n  function promote(h:number,reason:\"sweep\"|\"query\"|\"lookup\"){\n    if(!sleeping.has(h))return;\n    set(h,true);writes++;sleeping.delete(h);changed=true;\n    if(reason===\"sweep\")entered++;else if(reason===\"query\")asked++;else lookups++;\n  }\n  function restore(reason:string){\n    if(!retained||stopped)return;\n    for(const h of sleeping){set(h,true);writes++;}\n    sleeping.clear();changed=true;stopped=reason;\n  }\n  function start(){\n    if(!retained||started||stopped)return;\n    started=true;\n    try{\n      // Use the existing three-second motion wake for every body, including\n      // the player, trains, remote movers and props. Never put a woken part\n      // back to sleep. All other cold handles keep the stock temporary mask.\n      for(const h of candidates)if(cold.has(h)){\n        sleeping.add(h);set(h,false);writes++;\n      }\n      changed=true;\n    }catch(err){restore(\"start\");throw err;}\n  }\n  function include(on:boolean){\n    // Called strictly around a native tree build. Never omit cold leaves or\n    // change equal-distance hit order, even on an explicit refresh.\n    for(const h of sleeping){set(h,on);writes++;}\n  }\n  function reach(box:{min:number[];max:number[]}){\n    if(!sleeping.size)return;\n    const span:Span=[cell(box.min[0]),cell(box.min[1]),cell(box.min[2]),\n      cell(box.max[0]),cell(box.max[1]),cell(box.max[2])];\n    if(!valid(span)){restore(\"wide-query\");return;}\n    visit(span,k=>{\n      const g=tiles.get(k);\n      if(g)for(const h of g)promote(h,\"query\");\n    });\n  }"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    for(const h of group)if(cold.delete(h))stats.activated++;",
+    "    for(const h of group)if(cold.delete(h)){\n      if(sleeping.size)promote(h,\"sweep\");\n      stats.activated++;\n    }"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "remaining:cold.size,unvisited:tiles.size",
+    "remaining:cold.size,unvisited:tiles.size,\n    ...(retained?{stationary:{sleeping:sleeping.size,writes,entered,asked,lookups,stopped}}:{})"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    begin(){prepared=false;safe=true;},",
+    "    retained,restore,include,reach,lookup:(h:number)=>promote(h,\"lookup\"),\n    begin(){prepared=false;safe=true;},"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "    edit(h:number){if(cold.delete(h))stats.invalidated++;},",
+    "    edit(h:number){\n      if(retained&&!stopped&&candidates.has(h))restore(\"static-edit\");\n      if(cold.delete(h))stats.invalidated++;\n    },"
+  ],
+  [
+    "src/world/solver-regions.ts",
+    "      if(!apply){stats.bypass++;stats.masked=0;return solve();}\n      if(handles.length!==cold.size){\n        handles.length=0;\n        for(const h of cold.keys())handles.push(h);\n      }\n      stats.masked=handles.length;",
+    "      if(!apply){restore(\"unknown-solve\");stats.bypass++;stats.masked=0;return solve();}\n      start();\n      if(changed||handles.length!==cold.size-sleeping.size){\n        handles.length=0;\n        for(const h of cold.keys())if(!sleeping.has(h))handles.push(h);\n        changed=false;\n      }\n      stats.masked=handles.length;\n      stats.masked+=sleeping.size;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    if (!state.fallback) state.fallback = reason;",
+    "    regions?.restore(reason);\n    if (!state.fallback) state.fallback = reason;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    if (!overlaps(union,box)){flush();return}",
+    "    // Return geometry lies outside the Forge union. Wake it first.\n    if(regions?.retained)regions.reach(box);\n    if (!overlaps(union,box)){flush();return}"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "?createSolverRegions(w,canvas,byHandle):undefined;",
+    "?createSolverRegions(w,canvas,byHandle,retirement&&useForge55):undefined;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "  const query=w.queryPipeline, originalUpdate=query.update;",
+    "  const query=w.queryPipeline, nativeUpdate=query.update;\n  const originalUpdate:typeof nativeUpdate=regions?.retained?function(this:typeof query,...args){\n    try{regions.include(true);return nativeUpdate.apply(this,args);}\n    finally{regions.include(false);}\n  }:nativeUpdate;"
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "      wrapQueries();\n      for(const k of [\"projectPoint\"",
+    "      wrapQueries();\n      if(regions?.retained)wrap(w.colliders,\"get\",a=>regions.lookup(a[0]));\n      for(const k of [\"projectPoint\""
+  ],
+  [
+    "src/world/sealed-cells.ts",
+    "    armed=false;\n    for (const h of byHandle.keys())",
+    "    armed=false;\n    regions?.restore(\"arm\");\n    for (const h of byHandle.keys())"
+  ]
+]

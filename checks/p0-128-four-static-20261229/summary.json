@@ -1,0 +1,539 @@
+{
+  "method": "Native fixed steps. CSV times in us. Median and nearest rank P95 in ms. Build latency only on build steps. No GPU or FPS.",
+  "censusSha256": "afa404f48d398a4f37cd7f1ff99255ba1527d4a179b62a098f004c6735c7a299",
+  "controlSha256": "9e8c58b2221797733ea8d905b9cd7b6a9faaeff26cf40257e2b259b174233ebb",
+  "trialSha256": "078f2edc3ab7c21595f8bb4b1dd399189bcf67191c2a5a963aa9131061afd4fb",
+  "receipts": [
+    {
+      "arm": "A1",
+      "sha256": "b8a63cbeb39e3e79c68e19f3e5edb950e32bc65bfbf69f0f6cbf9ac4a984d3ae",
+      "stateSha256": "477d737516a402cfdc0572445e1463a63a3f1e0b9fdc4eff239bdd06294f6025",
+      "simSeconds": 1.6,
+      "elapsedSeconds": 3.899172,
+      "simPerWall": 0.41034,
+      "peakMiB": 852.74,
+      "distanceXZ": 4.42187,
+      "enabledOriginal": [
+        11947,
+        11935,
+        11935
+      ],
+      "additional": [
+        0,
+        18,
+        12
+      ]
+    },
+    {
+      "arm": "B1",
+      "sha256": "4a5fff70aba650c1657d1700a879065492635d035c4608beed7efaefa21fe809",
+      "stateSha256": "477d737516a402cfdc0572445e1463a63a3f1e0b9fdc4eff239bdd06294f6025",
+      "simSeconds": 1.6,
+      "elapsedSeconds": 4.01977,
+      "simPerWall": 0.39803,
+      "peakMiB": 847.17,
+      "distanceXZ": 4.42187,
+      "enabledOriginal": [
+        11947,
+        8025,
+        8025
+      ],
+      "additional": [
+        0,
+        18,
+        12
+      ]
+    },
+    {
+      "arm": "B2",
+      "sha256": "2ab05cc3443506d118454075e7a48c1af3a5cde659a9555f1ddea1001832570b",
+      "stateSha256": "477d737516a402cfdc0572445e1463a63a3f1e0b9fdc4eff239bdd06294f6025",
+      "simSeconds": 1.6,
+      "elapsedSeconds": 3.675721,
+      "simPerWall": 0.43529,
+      "peakMiB": 902.39,
+      "distanceXZ": 4.42187,
+      "enabledOriginal": [
+        11947,
+        8025,
+        8025
+      ],
+      "additional": [
+        0,
+        18,
+        12
+      ]
+    },
+    {
+      "arm": "A2",
+      "sha256": "d007f106b6c7493f47fd7049d2d550e765ed6b394a76578e5f832ecd0788787c",
+      "stateSha256": "477d737516a402cfdc0572445e1463a63a3f1e0b9fdc4eff239bdd06294f6025",
+      "simSeconds": 1.6,
+      "elapsedSeconds": 3.876393,
+      "simPerWall": 0.41275,
+      "peakMiB": 891.02,
+      "distanceXZ": 4.42187,
+      "enabledOriginal": [
+        11947,
+        11935,
+        11935
+      ],
+      "additional": [
+        0,
+        18,
+        12
+      ]
+    }
+  ],
+  "stats": {
+    "A1": {
+      "ticks": 72,
+      "ms": {
+        "thread": [
+          19.983,
+          35.986
+        ],
+        "fixed": [
+          22.026,
+          42.286
+        ],
+        "solver": [
+          8.595,
+          14.224
+        ],
+        "regions": [
+          8.981,
+          14.494
+        ],
+        "guard": [
+          4.6025,
+          16.282
+        ],
+        "coverage": [
+          1.8705,
+          9.791
+        ],
+        "build": [
+          8.375,
+          24.01
+        ]
+      },
+      "meanThreadMs": 21.3014,
+      "queries": 8784,
+      "builds": 15,
+      "temporaryWrites": 884592,
+      "staticWrites": 0,
+      "allRegionWrites": 884592
+    },
+    "B1": {
+      "ticks": 72,
+      "ms": {
+        "thread": [
+          18.4475,
+          34.147
+        ],
+        "fixed": [
+          21.2365,
+          37.236
+        ],
+        "solver": [
+          7.6615,
+          14.286
+        ],
+        "regions": [
+          7.951,
+          15.215
+        ],
+        "guard": [
+          3.231,
+          13.191
+        ],
+        "coverage": [
+          1.3655,
+          9.288
+        ],
+        "build": [
+          6.675,
+          8.273
+        ]
+      },
+      "meanThreadMs": 20.5061,
+      "queries": 8784,
+      "builds": 15,
+      "temporaryWrites": 321552,
+      "staticWrites": 117300,
+      "allRegionWrites": 438852
+    },
+    "B2": {
+      "ticks": 72,
+      "ms": {
+        "thread": [
+          19.554,
+          41.803
+        ],
+        "fixed": [
+          22.254,
+          43.352
+        ],
+        "solver": [
+          7.7845,
+          11.581
+        ],
+        "regions": [
+          8.097,
+          11.873
+        ],
+        "guard": [
+          5.474,
+          23.758
+        ],
+        "coverage": [
+          1.9105,
+          19.731
+        ],
+        "build": [
+          7.864,
+          16.244
+        ]
+      },
+      "meanThreadMs": 22.5169,
+      "queries": 8784,
+      "builds": 15,
+      "temporaryWrites": 321552,
+      "staticWrites": 117300,
+      "allRegionWrites": 438852
+    },
+    "A2": {
+      "ticks": 72,
+      "ms": {
+        "thread": [
+          23.083,
+          39.08
+        ],
+        "fixed": [
+          23.537,
+          52.555
+        ],
+        "solver": [
+          7.7585,
+          12.783
+        ],
+        "regions": [
+          8.079,
+          13.194
+        ],
+        "guard": [
+          5.012,
+          20.597
+        ],
+        "coverage": [
+          1.4655,
+          17.149
+        ],
+        "build": [
+          9.477,
+          23.331
+        ]
+      },
+      "meanThreadMs": 24.1397,
+      "queries": 8784,
+      "builds": 15,
+      "temporaryWrites": 884592,
+      "staticWrites": 0,
+      "allRegionWrites": 884592
+    },
+    "A": {
+      "ticks": 144,
+      "ms": {
+        "thread": [
+          20.0905,
+          36.532
+        ],
+        "fixed": [
+          22.4995,
+          46.875
+        ],
+        "solver": [
+          8.214,
+          13.805
+        ],
+        "regions": [
+          8.5655,
+          14.046
+        ],
+        "guard": [
+          4.729,
+          18.545
+        ],
+        "coverage": [
+          1.6485,
+          15.05
+        ],
+        "build": [
+          8.6625,
+          23.331
+        ]
+      },
+      "meanThreadMs": 22.7205,
+      "queries": 17568,
+      "builds": 30,
+      "temporaryWrites": 1769184,
+      "staticWrites": 0,
+      "allRegionWrites": 1769184,
+      "withIndex": {
+        "n": 30,
+        "fixed": [
+          40.7965,
+          57.04
+        ],
+        "meanThreadMs": 33.5868
+      },
+      "noIndex": {
+        "n": 114,
+        "fixed": [
+          20.8045,
+          39.674
+        ],
+        "meanThreadMs": 19.861
+      }
+    },
+    "B": {
+      "ticks": 144,
+      "ms": {
+        "thread": [
+          19.0865,
+          39.372
+        ],
+        "fixed": [
+          22.0115,
+          42.921
+        ],
+        "solver": [
+          7.679,
+          12.521
+        ],
+        "regions": [
+          8.007,
+          13.456
+        ],
+        "guard": [
+          4.734,
+          19.793
+        ],
+        "coverage": [
+          1.6675,
+          14.721
+        ],
+        "build": [
+          6.8945,
+          15.101
+        ]
+      },
+      "meanThreadMs": 21.5115,
+      "queries": 17568,
+      "builds": 30,
+      "temporaryWrites": 643104,
+      "staticWrites": 234600,
+      "allRegionWrites": 877704,
+      "withIndex": {
+        "n": 30,
+        "fixed": [
+          30.994,
+          43.352
+        ],
+        "meanThreadMs": 29.2586
+      },
+      "noIndex": {
+        "n": 114,
+        "fixed": [
+          20.3975,
+          41.54
+        ],
+        "meanThreadMs": 19.4728
+      }
+    }
+  },
+  "matchedSafety": {
+    "observations": {
+      "n": 224,
+      "solves": 224,
+      "steps": 226,
+      "seams": 29,
+      "wheels": 4,
+      "before": 0.7758837938308716,
+      "beyond": 0.7756367325782776,
+      "firstBin": 9,
+      "lastBin": 10,
+      "grounded": 50,
+      "displacement": 3.6943657172112787,
+      "group": 35,
+      "lateObstacle": true,
+      "stood": true,
+      "boarded": true,
+      "disembarked": true,
+      "actions": [
+        [
+          116,
+          "board"
+        ],
+        [
+          170,
+          "exit"
+        ]
+      ],
+      "trace": "b5f057fea9da0dcb36f5bf2d1603180ad1d3caa24bae43b413846e2ba35b8c31"
+    },
+    "evidence": [
+      {
+        "tag": "spawn",
+        "n": 12,
+        "paused": 3910,
+        "a": {
+          "sleeping": 3910,
+          "writes": 35190,
+          "entered": 0,
+          "asked": 0,
+          "lookups": 0,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "index",
+        "n": 12,
+        "paused": 3910,
+        "a": {
+          "sleeping": 3910,
+          "writes": 43010,
+          "entered": 0,
+          "asked": 0,
+          "lookups": 0,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "query",
+        "n": 12,
+        "paused": 3632,
+        "a": {
+          "sleeping": 3632,
+          "writes": 43288,
+          "entered": 0,
+          "asked": 278,
+          "lookups": 0,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "by-id",
+        "n": 12,
+        "paused": 854,
+        "a": {
+          "sleeping": 854,
+          "writes": 46066,
+          "entered": 0,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "deck-first",
+        "n": 12,
+        "paused": 787,
+        "a": {
+          "sleeping": 787,
+          "writes": 49415,
+          "entered": 67,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "walk",
+        "n": 88,
+        "paused": 669,
+        "a": {
+          "sleeping": 669,
+          "writes": 71177,
+          "entered": 185,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "unblocked",
+        "n": 88,
+        "paused": 669,
+        "a": {
+          "sleeping": 669,
+          "writes": 73853,
+          "entered": 185,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "board",
+        "n": 170,
+        "paused": 669,
+        "a": {
+          "sleeping": 669,
+          "writes": 111317,
+          "entered": 185,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "exit",
+        "n": 224,
+        "paused": 669,
+        "a": {
+          "sleeping": 669,
+          "writes": 115331,
+          "entered": 185,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": ""
+        },
+        "active": 106,
+        "fallback": ""
+      },
+      {
+        "tag": "unknown",
+        "n": 224,
+        "paused": 0,
+        "a": {
+          "sleeping": 0,
+          "writes": 116000,
+          "entered": 185,
+          "asked": 3055,
+          "lookups": 1,
+          "stopped": "createRigidBody"
+        },
+        "active": 7784,
+        "fallback": "createRigidBody"
+      }
+    ]
+  }
+}

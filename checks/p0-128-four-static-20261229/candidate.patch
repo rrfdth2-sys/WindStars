@@ -1,0 +1,214 @@
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++import {registerReturnStatics128} from "../world/solver-regions";
+ import R from "@dimforge/rapier3d-compat";
+ import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
+ import {railFrame} from "./rail-volume";
+@@ -118,6 +119,13 @@
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
++ // Only the SHA-checked welded source has this roster. Keep all direct
++ // wheel witnesses and every releasable barrier on the original path.
++ if(import.meta.env.VITE_WS_PRIVATE_P0_STATIC_128==="1"&&p.welded&&p.sha===closedReturnWeldSHA){
++   const direct=new Set([...p.caps,...p.compiled.flatMap(s=>s.heads)]);
++   if(objects.size===6439&&direct.size===1568&&[...direct].every(id=>objects.has(id)))
++     registerReturnStatics128(world,[...objects].filter(([id])=>!direct.has(id)).map(([,c])=>c));
++ }
+  const closed=p.caps.map(id=>{
+    const q=objects.get(id);
+    if(!q||!q.isValid()||!q.isEnabled()||q.isSensor()||world.getCollider(q.handle)!==q)
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -1,7 +1,14 @@
+ // Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
+-// Outside that call the original colliders remain enabled for every query,
+-// controller, ownership read, interlock and save. Never use the camera.
++// In the stock path all pieces are live between solves. The opt-in return
++// owner below keeps distant fixtures asleep until swept or queried. Every
++// full query tree still contains the exact original colliders. No camera.
+ import R from "@dimforge/rapier3d-compat";
++
++const returnStatics128=new WeakMap<R.World,Set<R.Collider>>();
++export function registerReturnStatics128(w:R.World,solids:R.Collider[]){
++  // Native object identity, not a reused handle or a position heuristic.
++  returnStatics128.set(w,returnStatics128.has(w)?new Set():new Set(solids));
++}
+ 
+ type Span = [number,number,number,number,number,number];
+ type Band = {radius:number};
+@@ -61,10 +68,12 @@
+   return [cell(p.x-r),cell(p.y-r),cell(p.z-r),cell(p.x+r),cell(p.y+r),cell(p.z+r)];
+ }
+ 
+-export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
++export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>,allowReturn=false){
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+   const set=raw.coSetEnabled.bind(raw);
++  const registered=allowReturn&&import.meta.env.VITE_WS_PRIVATE_P0_STATIC_128==="1"?returnStatics128.get(w):undefined;
++  const candidates=new Set<number>(),sleeping=new Set<number>();
+   const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
+   const last=new WeakMap<Band,Span>();
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+@@ -76,6 +85,7 @@
+     const mesh=c.shapeType()===R.ShapeType.TriMesh;
+     if(mesh)stats.mesh++;else stats.shallow++;
+     cold.set(c.handle,mesh);
++    if(mesh&&registered?.has(c))candidates.add(c.handle);
+     visit(b,k=>{
+       const list=tiles.get(k);
+       if(list)list.push(c.handle);else tiles.set(k,[c.handle]);
+@@ -85,17 +95,63 @@
+   stats.indexed=cold.size;
+   const handles:number[]=[];
+   let prepared=false,safe=false;
++  const retained=candidates.size===4871&&registered?.size===4871;
++  let started=false,stopped="",changed=false;
++  let writes=0,entered=0,asked=0,lookups=0;
++  function promote(h:number,reason:"sweep"|"query"|"lookup"){
++    if(!sleeping.has(h))return;
++    set(h,true);writes++;sleeping.delete(h);changed=true;
++    if(reason==="sweep")entered++;else if(reason==="query")asked++;else lookups++;
++  }
++  function restore(reason:string){
++    if(!retained||stopped)return;
++    for(const h of sleeping){set(h,true);writes++;}
++    sleeping.clear();changed=true;stopped=reason;
++  }
++  function start(){
++    if(!retained||started||stopped)return;
++    started=true;
++    try{
++      // Use the existing three-second motion wake for every body, including
++      // the player, trains, remote movers and props. Never put a woken part
++      // back to sleep. All other cold handles keep the stock temporary mask.
++      for(const h of candidates)if(cold.has(h)){
++        sleeping.add(h);set(h,false);writes++;
++      }
++      changed=true;
++    }catch(err){restore("start");throw err;}
++  }
++  function include(on:boolean){
++    // Called strictly around a native tree build. Never omit cold leaves or
++    // change equal-distance hit order, even on an explicit refresh.
++    for(const h of sleeping){set(h,on);writes++;}
++  }
++  function reach(box:{min:number[];max:number[]}){
++    if(!sleeping.size)return;
++    const span:Span=[cell(box.min[0]),cell(box.min[1]),cell(box.min[2]),
++      cell(box.max[0]),cell(box.max[1]),cell(box.max[2])];
++    if(!valid(span)){restore("wide-query");return;}
++    visit(span,k=>{
++      const g=tiles.get(k);
++      if(g)for(const h of g)promote(h,"query");
++    });
++  }
+   const wake=(k:number)=>{
+     stats.visits++;
+     const group=tiles.get(k);
+     if(!group)return;
+-    for(const h of group)if(cold.delete(h))stats.activated++;
++    for(const h of group)if(cold.delete(h)){
++      if(sleeping.size)promote(h,"sweep");
++      stats.activated++;
++    }
+     // Permanent activation for the session. Reversals cannot re-suspend.
+     tiles.delete(k);
+   };
+-  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size,
++    ...(retained?{stationary:{sleeping:sleeping.size,writes,entered,asked,lookups,stopped}}:{})});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+   return {
++    retained,restore,include,reach,lookup:(h:number)=>promote(h,"lookup"),
+     begin(){prepared=false;safe=true;},
+     sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+@@ -117,17 +173,23 @@
+       }
+     },
+     end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    edit(h:number){
++      if(retained&&!stopped&&candidates.has(h))restore("static-edit");
++      if(cold.delete(h))stats.invalidated++;
++    },
+     run(allowed:boolean,solve:()=>void){
+       const apply=prepared && allowed && raw===w.colliders.raw;
+       prepared=false;
+       stats.steps++;
+-      if(!apply){stats.bypass++;stats.masked=0;return solve();}
+-      if(handles.length!==cold.size){
++      if(!apply){restore("unknown-solve");stats.bypass++;stats.masked=0;return solve();}
++      start();
++      if(changed||handles.length!==cold.size-sleeping.size){
+         handles.length=0;
+-        for(const h of cold.keys())handles.push(h);
++        for(const h of cold.keys())if(!sleeping.has(h))handles.push(h);
++        changed=false;
+       }
+       stats.masked=handles.length;
++      stats.masked+=sleeping.size;
+       stats.peak=Math.max(stats.peak,handles.length);
+       // The full-index witness only sees public mutations. This pair of
+       // writes is balanced before Rapier updates its query pipeline. There
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -180,6 +180,7 @@
+     state.last = reason;
+   }
+   function all(reason: string) {
++    regions?.restore(reason);
+     if (!state.fallback) state.fallback = reason;
+     if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+@@ -190,6 +191,8 @@
+   let queryWindow:Bounds|undefined,candidates=cells;
+   function reach(box: Bounds | null, why: string) {
+     if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
++    // Return geometry lies outside the Forge union. Wake it first.
++    if(regions?.retained)regions.reach(box);
+     if (!overlaps(union,box)){flush();return}
+     // Queries renew live cells too. Cache only the immutable broad phase,
+     // never the hit, filter, enabled bit or lifetime. Use the original box
+@@ -230,7 +233,7 @@
+   if (!usable || !radii.has(phys.body.handle)) return;
+   const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+-    ?createSolverRegions(w,canvas,byHandle):undefined;
++    ?createSolverRegions(w,canvas,byHandle,retirement&&useForge55):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. Retire only from this
+@@ -459,7 +462,11 @@
+   let indexedChanges=-1;
+   const ordered:R.Collider[]|undefined=retirement||import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
+   const cold=ordered?[]:cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
+-  const query=w.queryPipeline, originalUpdate=query.update;
++  const query=w.queryPipeline, nativeUpdate=query.update;
++  const originalUpdate:typeof nativeUpdate=regions?.retained?function(this:typeof query,...args){
++    try{regions.include(true);return nativeUpdate.apply(this,args);}
++    finally{regions.include(false);}
++  }:nativeUpdate;
+   function forIndex(on:boolean) {
+     if(ordered){
+       if(indexedChanges!==state.changes||ordered.length!==total-state.active){
+@@ -510,6 +517,7 @@
+         useForge55&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_56==="1"?{mine:()=>dock?.queryOwner,fail:all}:undefined);
+     if(retirement){
+       wrapQueries();
++      if(regions?.retained)wrap(w.colliders,"get",a=>regions.lookup(a[0]));
+       for(const k of ["projectPoint","projectPointAndGetFeature"])wrap(query,k,()=>all(k));
+       for(const k of ["getAll","forEach"])wrap(w.colliders,k,()=>all("colliders."+k));
+     }
+@@ -528,6 +536,7 @@
+     })});
+   } catch (error) {
+     armed=false;
++    regions?.restore("arm");
+     for (const h of byHandle.keys()) write(get(h),true);
+     update();
+     throw error;
