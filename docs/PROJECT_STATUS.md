@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:32 P0-90 RX7700S实机A/B/A HOLD/OFF
+
+- [9f4390b报告](https://github.com/rrfdth2-sys/WindStars/blob/9f4390baf7c79b69855297b7b817ca4cf27b6b35/checks/p0-four-tide90-rx-actual-20261229/README.zh-CN.md) blob4002a83f621e3a7505fe46af355c9b2d40187ff1。RX7700S D3D11/1912×948固定高档，A1/B/A2 871帧、RAF12.10/11.91/11.73，P50均83.4ms，P95 117.0/133.4/150.1ms，推进96.1/95.6/94.9%。B对A1−1.63%、对A2+1.46%、原A漂移3.04%；左转长尾退、不证明稳定提速。主线程CPU99.44/99.47/99.45%单线程，3D引擎22.05/21.51/20.94%。独立Bpixel三个静止机位36次像素比较差异0，前两各少340实际绘制，三角面不变，屏外不变；不证明运动画质。8文件回读、全退出、旧档及系统不改，无APK；纯GPU帧时、Android、全地下驾驶NOT RUN。保持候选OFF，下一阶段优先更大重复渲染和串行主线程负担。
+
 ## 2026-12-29 · 16:16 P0-128 真实调用用途分区收口，整局HOLD
 
 - [e7c28f9](https://github.com/rrfdth2-sys/WindStars/commit/e7c28f9ee6fa8847cad8a4ec2c70e1eabbe1a622) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e7c28f9ee6fa8847cad8a4ec2c70e1eabbe1a622/checks/p0-128-four-index-20261229/OWNED.zh-CN.md) blob3b851146347a04ff38c117f5fb6cb8101bbb60e0；a3aa5120核实原Rapier0.17.3无公开增量叶维护接口。按真实调用者/对象身份一次性许可占用/距离，法线/多命中/未知/重入/变化完整同步。每版ABBA四局120步/2s，取72召车步：完整144→73+72分区，查询23874不变，整步P50/P95 56.804/90.508→50.318/88.622ms，但反序79.411→131.734ms且共享负载变动，净尾时不稳，HOLD无生产补丁。
