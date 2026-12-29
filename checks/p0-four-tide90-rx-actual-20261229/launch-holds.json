@@ -1,0 +1,136 @@
+{
+  "source": {
+    "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+    "candidate": "90e08fad8b34be4b3da399498d8382498b758b1d",
+    "kitCommit": "f2c5081d162beb5124a5bd75fd8e4c9f6a478184",
+    "originalZIP": {
+      "sha256": "57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4",
+      "bytes": 17924106,
+      "files": 127
+    },
+    "kit": {
+      "name": "WindStars-Four-Tide90-RX-ABA-HOLD-20261229.zip",
+      "bytes": 1015106,
+      "sha256": "c93ce0ce466840600b77040b07060bbf59a70e945b75d481b45c0f1e928cd196",
+      "files": 36,
+      "kitChecks": 35,
+      "checksSHA256": "a328376a974923ef2f96d6c64ffad13c67c2976283b430017a3ee396e08328f9",
+      "layoutSHA256": "396d5c80e23fed2c0b5504b3bfcee88341782eecf4b7e8832916603ec94916b3",
+      "entrySHA256": "8a6a1fef99da9fdb9704fb80b06cb432852c9dca8042439e08625b7e6aead778",
+      "changedWebBytes": 2971229
+    }
+  },
+  "timing": false,
+  "sessions": [
+    {
+      "id": "initial",
+      "reason": "No persistent browser context returned. Guard timeout.",
+      "frames": 0,
+      "status": "HOLD",
+      "controls": {
+        "acAlways": true,
+        "idleDuringTest": true
+      },
+      "events": [
+        {
+          "t": -729,
+          "kind": "preflight",
+          "digest": "a77d72eb374630f67ea28bada2033cc24de24a02b37555234f5e91c3985d81df",
+          "observer": "a3e22f8d10007382e887a908f6333355265e8a1dc125a6eacc4ee676cf352e31",
+          "guard": "ab03a1b2acc2c5431acf1371224f0371b5065c919f7062531c53d0cd9c41f1dd",
+          "ac": 1,
+          "avail": 6.30517
+        },
+        {
+          "t": -26,
+          "kind": "check",
+          "ac": 1,
+          "avail": 6.29967,
+          "counters": 269,
+          "otherPeak": 0.0279,
+          "outside3D": 0.0279,
+          "outsideCompute": 0
+        },
+        {
+          "t": 0,
+          "kind": "started",
+          "ac": 1,
+          "avail": 6.2998
+        },
+        {
+          "t": 110191,
+          "kind": "end",
+          "ac": 1,
+          "avail": 6.3023,
+          "minGiB": 5.92809,
+          "polls": 1762,
+          "code": 47
+        },
+        {
+          "t": 111268,
+          "kind": "postcheck",
+          "packageSame": true,
+          "originalSame": true
+        }
+      ]
+    },
+    {
+      "id": "shortened",
+      "reason": "Non-default profile supplied. Browser reported local path resolution errors and did not connect.",
+      "frames": 0,
+      "status": "HOLD",
+      "controls": {
+        "acAlways": true,
+        "idleDuringTest": true
+      },
+      "events": [
+        {
+          "t": -729,
+          "kind": "preflight",
+          "digest": "a77d72eb374630f67ea28bada2033cc24de24a02b37555234f5e91c3985d81df",
+          "observer": "36917912ee0cbbf33faeee4cc9d304050870bc49e4a110f83f11b3652c7c8051",
+          "guard": "4765303b0e661a5d939743be9b386248526dff299fe8334f74d5edf660875685",
+          "ac": 1,
+          "avail": 6.45671
+        },
+        {
+          "t": -27,
+          "kind": "check",
+          "ac": 1,
+          "avail": 6.45681,
+          "counters": 269,
+          "otherPeak": 0.0542,
+          "outside3D": 0.0542,
+          "outsideCompute": 0
+        },
+        {
+          "t": 0,
+          "kind": "started",
+          "ac": 1,
+          "avail": 6.45675
+        },
+        {
+          "t": 547,
+          "kind": "launching",
+          "slot": "A1"
+        },
+        {
+          "t": 48399,
+          "kind": "end",
+          "ac": 1,
+          "avail": 6.41938,
+          "minGiB": 6.04483,
+          "polls": 774,
+          "code": 1
+        },
+        {
+          "t": 49381,
+          "kind": "postcheck",
+          "packageSame": true,
+          "originalSame": true
+        }
+      ]
+    }
+  ],
+  "resolution": "All subsequent slots used the known P0-139 method. Only LOCALAPPDATA was redirected among the standard Windows directory variables. The explicit game directory and browser profile were new, isolated and checked against claim. No system changes."
+}
