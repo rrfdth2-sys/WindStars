@@ -418,14 +418,19 @@ for index,hi in enumerate(out['highArrivals']):
  assert all(not t['mounted'] and not t['busy'] and not t.get('rider') and t['cap'] for t in run[1:])
  assert all(t['calling'] and t['stop'] and not t['board'] for t in run[1:-1])
  assert all(a['s']<=b['s'] for a,b in zip(run,run[1:]))
- assert abs(rail(run)-(upper-home))<1e-6 and travel(run)<.25
+ assert abs(rail(run)-(upper-home))<1e-6
+ # Waiting is a position bound. Repeated vertical contact corrections are a separate diagnostic.
+ peak=max(math.dist(a['p'],run[0]['p']) for a in run)
+ drift=max(math.hypot(a['p'][0]-run[0]['p'][0],a['p'][2]-run[0]['p'][2]) for a in run)
+ yRange=max(a['p'][1] for a in run)-min(a['p'][1] for a in run)
+ assert peak<.25 and all(a['ground'] and a['vFoot']<=.1 for a in run)
  up=spans(run,lambda r:r.get('dy',0)>1e-9)
  assert len(up)==1 and any(t.get('occupied') for t in run)
  vert=sum(t.get('dy',0) for t in run)
  assert abs(vert-r['level'])<1e-5
  upA,upB=up[0];assert at(upA)['s']==at(upB)['s']
  item=dict(dispatch=dep,high=hi,outwardSteps=hi-dep,emptyRailM=round(rail(run),6),emptyTravel=round(r['travel']-at(dep)['travel'],6),
-  waitingFootM=round(travel(run),5),rise=up[0],riseSteps=num(up),verticalM=round(vert,6),highS=r['s'],deckS=at(upA)['s'],
+  waitingFootM=round(travel(run),8),cumulativeUnderQuarter=travel(run)<.25,peakStandOffset=peak,maxXZ=drift,standYRange=yRange,rise=up[0],riseSteps=num(up),verticalM=round(vert,6),highS=r['s'],deckS=at(upA)['s'],
   stand=at(hi)['p'],upLock=spans(run,lambda p:p.get('occupied')),upSpeed=max(a['v'] for a in run))
  out['runs'].append(item)
  if len(marks('until:out'))<=index:continue

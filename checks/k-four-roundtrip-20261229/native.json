@@ -1,10 +1,10 @@
 {
  "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
  "closed": false,
- "steps": 30000,
- "trace": "0267c801293dca5d4c82bb965816bf8506f43e0d1c220f7e0644ff627254a912",
- "events": 129,
- "keys": 62,
+ "steps": 39081,
+ "trace": "00dd57a4dec6cec326ae85873f676ae45155348deb3ffcbc47bd37c60380b8d7",
+ "events": 142,
+ "keys": 63,
  "gestures": {
   "pointerdown": 55,
   "pointermove": 6726,
@@ -90,14 +90,14 @@
   true
  ],
  "bypass": 0,
- "solve": 30000,
- "restore": 30000,
+ "solve": 39081,
+ "restore": 39081,
  "peakSteps": [
   106,
   2630
  ],
- "stepsNot106": 29438,
- "observedRailM": 278.627691,
+ "stepsNot106": 38519,
+ "observedRailM": 387.901037,
  "worldHp": 100,
  "walkOffGround": [
   [
@@ -124,27 +124,27 @@
   ]
  ],
  "last": {
-  "n": 30000,
-  "phase": "until:high",
+  "n": 39081,
+  "phase": "wait:5",
   "p": [
-   -94.44918060302734,
-   29.068924560546876,
-   -193.8592529296875
+   -95.97800040025616,
+   29.555799999999998,
+   -192.67759143296684
   ],
-  "s": 21.82699946880659,
-  "v": 1.15,
+  "s": 131.10034580084422,
+  "v": 0,
   "lock": "west",
-  "station": "",
+  "station": "m02.silver-ridge.a",
   "gear": 1,
-  "arm": "power",
-  "busy": false,
-  "mounted": false,
-  "calling": true,
-  "side": "low",
-  "rider": false,
-  "cap": true,
+  "arm": "brake",
+  "busy": true,
+  "mounted": true,
+  "calling": false,
+  "side": "high",
+  "rider": true,
+  "cap": false,
   "ground": true,
-  "button": "召车中",
+  "button": "",
   "board": false,
   "fault": ""
  },
@@ -209,6 +209,10 @@
   [
    5211,
    8229
+  ],
+  [
+   30875,
+   33893
   ]
  ],
  "liftDescent": [
@@ -218,7 +222,8 @@
   ]
  ],
  "highArrivals": [
-  13367
+  13367,
+  39031
  ],
  "runs": [
   {
@@ -228,6 +233,10 @@
    "emptyRailM": 129.300346,
    "emptyTravel": 129.300346,
    "waitingFootM": 0.0,
+   "cumulativeUnderQuarter": true,
+   "peakStandOffset": 0.0,
+   "maxXZ": 0.0,
+   "standYRange": 0.0,
    "rise": [
     5211,
     8229
@@ -279,6 +288,38 @@
     -25.5280003516674,
     -198.24
    ]
+  },
+  {
+   "dispatch": 28760,
+   "high": 39031,
+   "outwardSteps": 10271,
+   "emptyRailM": 129.300346,
+   "emptyTravel": 129.300346,
+   "waitingFootM": 0.72875404,
+   "cumulativeUnderQuarter": false,
+   "peakStandOffset": 0.0001239776611328125,
+   "maxXZ": 0.0,
+   "standYRange": 0.000186920166015625,
+   "rise": [
+    30875,
+    33893
+   ],
+   "riseSteps": 3019,
+   "verticalM": 58.435195,
+   "highS": 131.10034580084422,
+   "deckS": 36.083307585810985,
+   "stand": [
+    -94.44918060302734,
+    29.06898750305176,
+    -193.8592529296875
+   ],
+   "upLock": [
+    [
+     29056,
+     29458
+    ]
+   ],
+   "upSpeed": 1.15
   }
  ],
  "ridesCompleted": 1,
