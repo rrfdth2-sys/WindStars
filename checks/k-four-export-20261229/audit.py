@@ -31,6 +31,7 @@ w=read('web.json')
 assert w['attempts']==1
 if w['result']=='NOT RUN':
  assert w['reason']=='exclusive browser slot busy' and w['browserStarted']==False
+ assert w['exitCode']==73 and w['nonBlocking'] and not w['profileCreated'] and not w['downloadsFolderCreated']
  print('browser NOT RUN: busy, no wait or retry');raise SystemExit
 assert w['script']==h('web_menu.mjs') and w['launcher']==b['launcher'] and w['manifest']==b['manifest']
 assert not w['bridgeInjected'] and w['entry']=='https://appassets.androidplatform.net/index.html'
