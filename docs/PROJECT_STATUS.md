@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 01:27 Android Mirror K 全图自由传送性能私测 APK 已交付，真机 NOT RUN
+
+- 用户00:57明确授权独立手机版诊断包，取消探索度和未发现锚点限制；[437291b补丁及b1a71eb证据](https://github.com/rrfdth2-sys/WindStars/commit/b1a71eb3829d8d108a887ed167ce4623c5388de8)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/b1a71eb3829d8d108a887ed167ce4623c5388de8/checks/k-mirror-perf-android-20261230/README.zh-CN.md) blob a46e633924eca7db35fd768c211678e2abe34ac7。应用 art.windstars.mirror127k.perf1，127K.Mirror.Perf.1 (1)，minAPI26/target35，一次性独立私测签名，不覆盖正式旧包/档。私有APK 16317323 bytes SHA256 6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723，已上传回读一致、v2/v3签名/CRC/对齐/101 assets及70旧资源逐字节通过；01:27原生附件交用户。保留全图五层、原角色/铁路/探索、原画质档位及默认高画质自适应OFF。
+- 自由传送：44地标真实CPU/Rapier干地探针（20/6/6/4/8），38原位6附近、3自选坐标通过、错层/越界拒绝；原菜单回调CPU宿主同会话6次到达，辉晶洞窟实走2.109m/264物理步，双挡架均有效。未开启真实浏览器触屏（锁73），Android安装/冷启动/触屏/选点/系统文件导出/真机FPS NOT RUN；诊断统计与隔离合成旧档测试通过，UI可用性尚未真机验证。10秒采样JSON含帧时、FPS、模拟/Rapier、JS估值/渲染提交、绘制及碰撞数和坐标。无正式签发、无主干合并、不动原图冻结/旧包/双挡架、新轨0m。M04生态样板继续。
+
 ## 2026-12-30 · 00:48 Mirror K 同会话客车往返、步行换乘、空矿车升井通过 / 完整联程 HOLD
 
 - [80375fc](https://github.com/rrfdth2-sys/WindStars/commit/80375fc61d79d1e8de9d26142a532c203299f8f0)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/80375fc61d79d1e8de9d26142a532c203299f8f0/checks/k-mirror-coach-20261229/README.zh-CN.md) blob 50c0cdc963a0a264dbabe48ebb1db1c434e98aa6。原发包128文件/101Web入口前后核验，同一真实生产Web会话从一次菜单导入合成银岭站台档开始，后续无注入/传送/重读档/拼接；原客车空召18.739m、乘车往返37.479m、下车收板、步行124.410m、站稳才召原矿车、低站至台面34.283m、空载升井58.435m、上层闸/销/制动放行通过，玩家始终留高站。采样204.817模拟秒，2050帧/545事件/12295实际求解，无求解回退；第6337步离地采样后恢复，严格接地FAIL。主动收口后记录器EACCES/退出码1保留，末样距高站92.363m，矿车仍在行驶。高站接客、载人返回、低站下车、正常退出、动态净空、从自然出生、真机均NOT RUN，整体HOLD，不改原包或游戏。
