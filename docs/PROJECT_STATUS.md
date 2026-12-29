@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 20:12 Mirror K 桌面网页真实存档往返 PASS
+
+- [e6d14ae](https://github.com/rrfdth2-sys/WindStars/commit/e6d14ae996077e52f823250ecfaa22d924ce08e5) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e6d14ae996077e52f823250ecfaa22d924ce08e5/checks/k-mirror-desktop-20261229/README.zh-CN.md) blob0e124e7e1e498f453a42a04bf95df8da963d2351；[summary](https://github.com/rrfdth2-sys/WindStars/blob/e6d14ae996077e52f823250ecfaa22d924ce08e5/checks/k-mirror-desktop-20261229/summary.json) blob85c0f5597d65fb2927aa5912da8b31cdc47dc0ab。精确Mirror K底稿、桌面启动器与备份按钮二文件源码差分，首轮真实备份按钮不可见FAIL保留，经5842151重新测试。修后Linux Chromium158软件高画质872×520原CMD Node入口、两个隔离合成档、3进程、7页面、34真实鼠标点击、10份输出退出后完整读取、独占文件名/无关兄弟文件不变。A原导出807B→B真实文件选取/确认恢复，3星光/2观景点/1任务/时钟/音量0.37/关震动/高画质/位置保持；损坏校验、取消、刷新和再启动通过，当前位置差≤0.000203m，B原749B备份字节一致，A重复导出与B重启当前文件同SHA。9浏览器空旧键不写、8Node独立预置键不写。网页清单41bd43c07a33c6ba583bd92fac18774ae8a87337bee21f25aa0d3a4fef0cdd16，87/57/101/70/17资源验证和31程序检查，正确配对通过、交叉拒绝。2源码文件+独立启动器，原主线/地图/角色D/画质/任务/车辆/双挡架不改，新轨0m、无APK。当前为独立补丁，已交Mirror K包原样，Windows CMD/Edge、真实用户档原地迁移、Android、断电持久、长程联运/动态净空/HW FPS NOT RUN；原K坡沿接地FAIL保留。
+- 当前共享实际35%，当日性能候选已独立归档HOLD；综合预览已交，存档迁移的实测补丁保留待下一次综合交付。不把隔离档导入当作旧玩家真实原地迁移；监控阶段收口，等待实际体验/后续工程指令。
+
 ## 2026-12-29 · 19:20 P0 真正移出 Rapier 实时索引试点归档 HOLD
 
 - [4adaf04](https://github.com/rrfdth2-sys/WindStars/commit/4adaf049359b84b98faaab2964c1a0a31e7d3df2) [报告](https://github.com/rrfdth2-sys/WindStars/blob/4adaf049359b84b98faaab2964c1a0a31e7d3df2/checks/p0-128-four-native-stream-20261229/README.zh-CN.md) blob b83ed8f42306d72c157c4e970a7a731f6c301957。独立原生蕨桥554件真实挂载，200远弦杆/斜撑件移出后实际注册与索引554→354，重入554。四窗口各64次更新索引P50/P95 161.840/4256.216→74.983/225.711μs，CPU/次224.078→112.594μs，调度噪声大，不代表整世界；移出仅占Four旧总数约1.02%，11轮校验+卸载/重建P50 7.889/14.863ms，逻辑ID/迟到障碍/占用与未知回退通过。
