@@ -302,3 +302,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 从 [e6d14ae](https://github.com/rrfdth2-sys/WindStars/commit/e6d14ae996077e52f823250ecfaa22d924ce08e5) 复用已验完整世界、菜单和独立浏览器资料目录。已复核 [128 个归档文件](checks/k-mirror-save-preview-20261229/receipt.json)，解压后 101 项网页入口和 17 项运行依赖通过，70 项原资源未变。保留 e21d77a 对应的旧包和旧资料，新增 [存档导入与回退说明](checks/k-mirror-save-preview-20261229/SAVE.zh-CN.txt)。下一步从实际新包解压目录复核自然出生、步行、存读档和车站联锁。未合并性能实验，未改地图或签发。
 
 [新包解压入口实测](checks/k-mirror-save-preview-20261229/README.zh-CN.md) 已完成。风语草原自然出生并实走 10.89 米，真实菜单导出、导入合成站台档、备份原进度并在退出后逐字节复核通过。车站召车后原车空行 3.01 米，急停后 24 步保持静止。私有 ZIP 回读一致，原包和资料未覆盖。步行段与车站段由菜单重载分隔，本轮未验全程联运、行车动态净空、Windows 硬件帧率或 Android。
+
+## 2026-12-29 · Mirror K 存档版实包触屏联程
+
+沿用 [bcba724](https://github.com/rrfdth2-sys/WindStars/commit/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98) 的 128 文件 ZIP 和同一高画质入口。首次云端触屏启动的组合离线指示为假，[原始启动记录](checks/k-mirror-coach-20261229/first-events.jsonl) 在导入前停止。后续使用新资料目录，将摇杆输入连接延后，另查页面请求、服务工作线程和在线标记。[复核方法](checks/k-mirror-coach-20261229/REPLAY.zh-CN.md) 只使用入口外部驱动与原有帧计时。未改游戏、地图、存档、画质或启动包。

@@ -1,0 +1,73 @@
+--- a/pilot.mjs
++++ b/pilot.mjs
+@@ -21,7 +21,7 @@
+ assert.equal(sha(read(station)),fixture.sha)
+ assert(!existsSync(profile)&&!existsSync(join(out,'events.jsonl'))&&homedir()===join(out,'home'))
+ const viewport={width:740,height:360}
+-let page,ctx,cdp,done=false,watching=false,closed=false
++let page,ctx,cdp,network,done=false,watching=false,closed=false
+ const errors=[],seen=new Set()
+ const args=['--disable-background-networking','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-audio-output','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ const {chromium}=createRequire(boot)('./runtime/index.js'),launch=chromium.launchPersistentContext
+@@ -76,12 +76,19 @@
+    const line=s.slice(8)+'\n',r=JSON.parse(line)
+    if(r.doc!==doc||r.n<=n){mark('stale-frame',{sample:[r.doc,r.n]});return}
+    row=r;n=r.n;samples++;rolling.update(line);append(join(out,'frames.jsonl'),line)
+-   if(samples%50===0){mark('prefix');console.log(clock(),'AT',doc,n,r.stage,r.seat,r.p.map(x=>x.toFixed(2)),r.v,r.s,r.lift,r.call,r.bad)}
++   if(samples%50===0){mark('prefix',{network:network()});console.log(clock(),'AT',doc,n,r.stage,r.seat,r.p.map(x=>x.toFixed(2)),r.v,r.s,r.lift,r.call,r.bad)}
+    for(const wake of [...listeners])wake(r)
+   }
+   if(s.startsWith('wsMonitor '))mark('monitor-failure',{message:s.slice(10,126)})
+  })
+- ctx=c;page=p;cdp=await ctx.newCDPSession(page)
++ ctx=c;page=p
++ const origin=new URL(game.entry).origin
++ const records={requests:0,responses:0,external:0,nonread:0,worker:0,websocket:0,failed:0}
++ p.on('request',r=>{records.requests++;if(new URL(r.url()).origin!==origin)records.external++;if(r.method()!=='GET'||r.postData())records.nonread++})
++ p.on('requestfailed',()=>records.failed++)
++ p.on('response',resp=>{records.responses++;if(resp.fromServiceWorker())records.worker++})
++ p.on('websocket',()=>records.websocket++)
++ network=()=>({...records})
+  p.on('pageerror',()=>errors.push('pageerror'))
+  p.on('response',r=>{if(new URL(r.url()).origin===new URL(game.entry).origin)seen.add(new URL(r.url()).pathname)})
+  c.once('close',()=>{closed=true;mark('closed',{closes,crashes,errors:errors.length,done})})
+@@ -91,7 +98,10 @@
+ }
+ process.once('exit',()=>{if(!done||!closed||crashes||errors.length||closes!==1)process.exitCode=1})
+ const at=s=>page.locator(s),timeout=450000
+-const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
++const send=async(type,touchPoints)=>{
++ if(!cdp){assert(doc===2&&type==='touchStart');cdp=await ctx.newCDPSession(page);mark('touch-session',{network:network()})}
++ return cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
++}
+ const end=async()=>{if(drag){await send('touchEnd',[]);drag=0}}
+ const markStore=async label=>{
+  const raw=await page.evaluate(({slot,backup,original})=>({s:localStorage.getItem(slot),b:localStorage.getItem(backup),
+@@ -109,13 +119,15 @@
+  const info=await page.evaluate(()=>{
+    const c=document.querySelector('#world'),j=k=>JSON.parse(c.dataset[k]??'null'),h=c.c03ReadOnly,gl=c.getContext('webgl2')
+    return {ready:document.body.dataset.ready,loading:document.querySelector('#loading')?.textContent?.slice(0,60),high:document.querySelector('#quality')?.selectedIndex,
+-    adaptive:document.querySelector('#adaptive')?.checked,offline:!navigator.onLine&&!navigator.serviceWorker?.controller,
++    adaptive:document.querySelector('#adaptive')?.checked,offline:!navigator.onLine,serviceWorker:!!navigator.serviceWorker?.controller,
+     touch:[matchMedia('(pointer:coarse)').matches,navigator.maxTouchPoints],view:[innerWidth,innerHeight,devicePixelRatio],size:[c.width,c.height],lost:gl?.isContextLost(),
+     p:h?.p,deck:j('m02UnifiedYard')?.originalStation,controls:document.querySelector('#importSave')?.hidden}
+  })
+- mark('ready',{...info,entry:page.url()===game.entry})
++ mark('ready',{...info,entry:page.url()===game.entry,network:network()})
++ assert(!info.serviceWorker&&!network().external&&!network().worker&&!network().websocket&&!network().nonread)
++ if(!info.offline)mark('browser-offline-indicator-hold')
+  assert(info.ready==='1'&&!info.loading&&info.high===2&&info.touch[0]&&info.touch[1]>0&&!info.lost&&page.url()===game.entry)
+- if(doc>1)assert(!info.adaptive);else assert(info.offline)
++ if(doc>1)assert(!info.adaptive)
+  return info
+ }
+ async function watch(){
+@@ -296,6 +308,7 @@
+   lastCommand=Date.now();mark('await',{commands})
+  }
+  await markStore('final')
+- mark('complete',{imports,pages,closes,crashes,extras,seen:seen.size,errors:errors.length,loadErrors,online:await page.evaluate(()=>navigator.onLine),manifest:sha(read('web.manifest.json')),entry:page.url()===game.entry,browsers:ctx.pages().length})
++ mark('complete',{network:network(),imports,pages,closes,crashes,extras,seen:seen.size,errors:errors.length,loadErrors,online:await page.evaluate(()=>navigator.onLine),manifest:sha(read('web.manifest.json')),entry:page.url()===game.entry,browsers:ctx.pages().length})
++ assert(!network().external&&!network().worker&&!network().websocket&&!network().nonread)
+  assert(imports===1&&pages.length===2&&pages.every(Boolean)&&doc===2&&closes===0&&!crashes&&!extras&&!errors.length&&!loadErrors.length)
+ }
