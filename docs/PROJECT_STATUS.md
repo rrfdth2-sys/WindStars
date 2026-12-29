@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 22:52 P0 原生共享边与局部碰撞候选，安全试点通过 / 性能 HOLD
+
+- [b13b735](https://github.com/rrfdth2-sys/WindStars/commit/b13b735798db5470b5ad85e0adbc63aec969df33)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/b13b735798db5470b5ad85e0adbc63aec969df33/checks/p0-128-four-neighbour-contacts-20261229/README.zh-CN.md) blob d7678175ef066ba10d2590775eb647a91ecbf3cd。蕨桥554原件、7624面、882共享边；1728次支撑判定无等距反转（0/64），200件三轮600探针、旧令牌失效、11异常保守回退；86步步行、181步制动1.334368m一致，原外观指纹不变。
+- 短程原生ABBA各352步：全局查询较上轮398降至200，与原版相同；实际索引561→361→561；P50/P95 0.314/1.470→0.395/3.163ms，线程CPU159.708→288.397ms、墙钟179.264→334.607ms；两轮编译63.584/111.693ms。两种顺序均无净收益，候选HOLD默认OFF，34项回读，停止索引微调。完整世界、真实连续乘降跨井、Web/硬件/Android/FPS均NOT RUN。
+- 下阶段转向源生成器按碰撞用途烘焙少量连续静态网格；保留轨头、挡架、独立交互及必要游戏功能，先代表性短段对照。正式地图、画质、冻结基线、主干、PR保持不动，新轨0m，不发APK。
+
 ## 2026-12-29 · 22:32 P0 原生稳定支撑与引用代次，功能隔离通过 / 性能HOLD
 
 - [e903b2f](https://github.com/rrfdth2-sys/WindStars/commit/e903b2f5995ceca866e996f3b0e794e809411ca4)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e903b2f5995ceca866e996f3b0e794e809411ca4/checks/p0-128-four-stable-hits-20261229/README.zh-CN.md) blob d62136e4ad7cfc4f00ad82d7edae5820c05d768d。真实隔离原生蕨桥554件/移200件：等距支撑反转17/64→0/64；三注册顺序、三驻留相位1728剑技判定稳定，31点选择真实承载平面；200旧代次失效、200构件探针一致、9异常完整驻留，86步受控行走接地与两拍分段轨迹一致，181步车辆制动一致（1.334m）。站台、道岔及井锁原函数受控输入，不冒充实际连续联程。
