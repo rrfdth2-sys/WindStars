@@ -74,3 +74,34 @@ python3 -B "$W/pair/crest_check.py"
 ~~~
 
 此测试不需要改动原树。若要在单独的私有候选源树采用修补，在根目录先 `git apply --check "$S/crest.patch"` 再 `git apply "$S/crest.patch"`。用 `git apply -R "$S/crest.patch"` 精确撤销。只有 127K 私有开关启用时才参与角色动作判断。
+
+## 独立横屏样式构建
+
+本段先复核文件，使用与联程相同的私有 Four 原包及源树。输出须为同一个文件系统的新私有目录，避免重复复制游戏。复用的静态资源采用硬链接，禁止编辑硬链接中的原版文件。脚本只给独立启动器写入测试清单，不覆盖旧 Profile，也不会创建发行包。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+python3 -B "$S/overlay.py" "$G" "$BOOT" "$W/css-run" "$S"
+cmp "$S/overlay.json" "$W/css-run/check.json"
+cd "$W/css-run"
+node play.mjs --verify
+cd "$BOOT"
+node play.mjs --verify
+~~~
+
+若要在单独的私有源树使用该项差异，在根目录执行 `git apply --check "$S/coach-toast.patch"`，通过后执行 `git apply "$S/coach-toast.patch"`。使用 `git apply -R "$S/coach-toast.patch"` 撤销。只触及 src/style.css。
+
+
+## 两处补丁的独立性
+
+`pair_check.py` 只读取两份原文件，分别复制到相互独立的临时目录。先按每种次序应用，再按每种次序撤销。检查四种组合的 16 次变更，任一中途状态都要和对应的原始或已核准 SHA-256 完全相同。每次操作先执行 git apply --check 或反向检查。它不启动游戏，不能据此判定两处修补已合并验证。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+python3 -B "$S/pair_check.py" "$G" "$W" > "$W/order.local.json"
+cmp "$S/pair.json" "$W/order.local.json"
+~~~
