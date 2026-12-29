@@ -1,0 +1,1084 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "method": "Single E and A, production simulation with native DOM adapter. No rendered frames. Elapsed from first tick through last observation. Millisecond pairs are median and nearest-rank P95 after 48 settle steps.",
+  "status": "HOLD",
+  "solvesEach": 11063,
+  "simulatedSecondsEach": 184.383333,
+  "details": {
+    "phases": [
+      [
+        49,
+        "signal/dock"
+      ],
+      [
+        201,
+        "points/dock"
+      ],
+      [
+        251,
+        "lower/dock"
+      ],
+      [
+        2115,
+        "lift/dock"
+      ],
+      [
+        2116,
+        "lift/securing"
+      ],
+      [
+        2162,
+        "lift/transfer"
+      ],
+      [
+        5181,
+        "lift/landing"
+      ],
+      [
+        5243,
+        "upper/dock"
+      ]
+    ],
+    "violations": [
+      "reverse and brake",
+      "returned to platform"
+    ],
+    "moving": 3019,
+    "maxMovingWithPin": 0,
+    "topM": 58.43519482333088,
+    "westRead": 10069,
+    "firstMotion": 2163,
+    "lastMotion": 5181,
+    "endCall": 10319,
+    "fromM": 1.8000000000000007,
+    "upperM": 131.10034580084422,
+    "excursionM": 3.3979475232906964,
+    "returnErrorM": 2.973367455119501
+  },
+  "order": [
+    [
+      48,
+      "call"
+    ],
+    [
+      10349,
+      "board"
+    ],
+    [
+      10403,
+      "KeyS",
+      true
+    ],
+    [
+      10553,
+      "KeyS",
+      false
+    ],
+    [
+      10643,
+      "KeyW",
+      true
+    ],
+    [
+      11003,
+      "KeyW",
+      false
+    ]
+  ],
+  "course": "31d11bd7f7d5f6250f66988fe2b78318541d02063bcaff5d4f72d4e1ba389367",
+  "interlockTrace": "17678aab53a1c7207943993b2d00ff6fece5d8011965c88984e43a1cfdd9c171",
+  "oldKeys": 8,
+  "guards": [
+    true,
+    true
+  ],
+  "vehicleCount": 5,
+  "liftCount": 2,
+  "totalRange": [
+    19640,
+    19687
+  ],
+  "activeForgeRange": [
+    106,
+    106
+  ],
+  "maskedRange": [
+    5914,
+    6139
+  ],
+  "enabledAtMarks": [
+    11956,
+    12004
+  ],
+  "extraCollidersAtMarks": 0,
+  "marks": [
+    {
+      "step": 48,
+      "label": "ready",
+      "stock": [
+        1.8000000000000007,
+        0
+      ],
+      "lock": "main",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 4,
+      "queriesA": 11679,
+      "queriesE": 8121
+    },
+    {
+      "step": 72,
+      "label": "called",
+      "stock": [
+        1.8314737666884289,
+        0.2597170468391811
+      ],
+      "lock": "main",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 55,
+      "queriesA": 19737,
+      "queriesE": 14019
+    },
+    {
+      "step": 72,
+      "label": "signal-72",
+      "stock": [
+        1.8314737666884289,
+        0.2597170468391811
+      ],
+      "lock": "main",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 55,
+      "queriesA": 19737,
+      "queriesE": 14019
+    },
+    {
+      "step": 201,
+      "label": "points-201",
+      "stock": [
+        2.55,
+        0
+      ],
+      "lock": "main",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 313,
+      "queriesA": 62383,
+      "queriesE": 45103
+    },
+    {
+      "step": 251,
+      "label": "lower-251",
+      "stock": [
+        2.55,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 418,
+      "queriesA": 72663,
+      "queriesE": 53577
+    },
+    {
+      "step": 1200,
+      "label": "lower-1200",
+      "stock": [
+        20.143667024362088,
+        1.15
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19671,
+      "enabled": 11988,
+      "full": 2318,
+      "queriesA": 402207,
+      "queriesE": 297711
+    },
+    {
+      "step": 2115,
+      "label": "lift-2115",
+      "stock": [
+        36.083307585810985,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 4149,
+      "queriesA": 710147,
+      "queriesE": 523349
+    },
+    {
+      "step": 2400,
+      "label": "lift-2400",
+      "stock": [
+        36.083307585810985,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 4719,
+      "queriesA": 789045,
+      "queriesE": 583437
+    },
+    {
+      "step": 3600,
+      "label": "lift-3600",
+      "stock": [
+        36.083307585810985,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 7119,
+      "queriesA": 1121445,
+      "queriesE": 836637
+    },
+    {
+      "step": 4800,
+      "label": "lift-4800",
+      "stock": [
+        36.083307585810985,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 9519,
+      "queriesA": 1453845,
+      "queriesE": 1089837
+    },
+    {
+      "step": 5243,
+      "label": "upper-5243",
+      "stock": [
+        36.083307585810985,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 10409,
+      "queriesA": 1583500,
+      "queriesE": 1185682
+    },
+    {
+      "step": 6000,
+      "label": "upper-6000",
+      "stock": [
+        49.97556419297304,
+        1.1395909476845514
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19687,
+      "enabled": 12004,
+      "full": 11925,
+      "queriesA": 1840074,
+      "queriesE": 1374138
+    },
+    {
+      "step": 7200,
+      "label": "upper-7200",
+      "stock": [
+        72.92316028999205,
+        1.15
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19687,
+      "enabled": 12004,
+      "full": 14325,
+      "queriesA": 2245674,
+      "queriesE": 1671738
+    },
+    {
+      "step": 8400,
+      "label": "upper-8400",
+      "stock": [
+        95.91803200030805,
+        1.15
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 16726,
+      "queriesA": 2642095,
+      "queriesE": 1960159
+    },
+    {
+      "step": 9600,
+      "label": "upper-9600",
+      "stock": [
+        118.88625550784822,
+        1.15
+      ],
+      "lock": "west",
+      "call": [
+        true,
+        ""
+      ],
+      "total": 19662,
+      "enabled": 11979,
+      "full": 19126,
+      "queriesA": 3028922,
+      "queriesE": 2238986
+    },
+    {
+      "step": 10319,
+      "label": "upper-arrival",
+      "stock": [
+        131.10034580084422,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 21062,
+      "queriesA": 3273980,
+      "queriesE": 2419352
+    },
+    {
+      "step": 10349,
+      "label": "upper-rest",
+      "stock": [
+        131.10034580084422,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11957,
+      "full": 21062,
+      "queriesA": 3280730,
+      "queriesE": 2424482
+    },
+    {
+      "step": 10403,
+      "label": "onboard",
+      "stock": [
+        131.10034580084422,
+        0
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19640,
+      "enabled": 11956,
+      "full": 21130,
+      "queriesA": 3293079,
+      "queriesE": 2434161
+    },
+    {
+      "step": 10553,
+      "label": "outbound",
+      "stock": [
+        129.12784965805105,
+        -1.15
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19646,
+      "enabled": 11962,
+      "full": 21531,
+      "queriesA": 3337971,
+      "queriesE": 2468421
+    },
+    {
+      "step": 10643,
+      "label": "outbound-brake",
+      "stock": [
+        127.70239827755353,
+        -0.7619017827434738
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19646,
+      "enabled": 11962,
+      "full": 21711,
+      "queriesA": 3366069,
+      "queriesE": 2490039
+    },
+    {
+      "step": 11063,
+      "label": "returned",
+      "stock": [
+        134.07371325596372,
+        0.8866368550588845
+      ],
+      "lock": "west",
+      "call": [
+        false,
+        ""
+      ],
+      "total": 19641,
+      "enabled": 11957,
+      "full": 22574,
+      "queriesA": 3488591,
+      "queriesE": 2582501
+    }
+  ],
+  "A": {
+    "privateTraceHash": "4ba1789435bdb7f561e080fe0bb7d1673d1ef62d2053c8874d4b1bff79a7fbd4",
+    "elapsedSeconds": 596.5182,
+    "simPerWall": 0.3091,
+    "processPeakMiB": 1373.855,
+    "rssAtReadyMiB": 814.609,
+    "postSettle": {
+      "n": 11015,
+      "solveMs": [
+        5.9907,
+        9.7152
+      ],
+      "worldStepMs": [
+        6.8921,
+        11.3214
+      ],
+      "tickMs": [
+        48.4814,
+        75.9835
+      ],
+      "solverCpuMeanMs": 6.4627,
+      "buildCpuPerTickMs": 17.9613,
+      "tickCpuMeanMs": 51.5982,
+      "tickCpuTotalMs": 568354.521,
+      "updates": 22566,
+      "queries": 3476727
+    },
+    "buildsInTicks": 22569,
+    "queriesInTicks": 3488406,
+    "buildsInLastMark": 22574,
+    "queriesInLastMark": 3488591,
+    "perPhase": {
+      "arrived": {
+        "n": 30,
+        "solveMs": [
+          4.4633,
+          12.3108
+        ],
+        "worldStepMs": [
+          5.0127,
+          12.9401
+        ],
+        "tickMs": [
+          14.0217,
+          30.4982
+        ],
+        "solverCpuMeanMs": 4.6468,
+        "buildCpuPerTickMs": 0.0,
+        "tickCpuMeanMs": 14.8983,
+        "tickCpuTotalMs": 446.948,
+        "updates": 0,
+        "queries": 6750
+      },
+      "boarding": {
+        "n": 54,
+        "solveMs": [
+          5.5126,
+          10.3502
+        ],
+        "worldStepMs": [
+          6.3575,
+          11.3243
+        ],
+        "tickMs": [
+          21.8489,
+          83.6291
+        ],
+        "solverCpuMeanMs": 6.945,
+        "buildCpuPerTickMs": 10.9803,
+        "tickCpuMeanMs": 40.1115,
+        "tickCpuTotalMs": 2166.02,
+        "updates": 67,
+        "queries": 12332
+      },
+      "call": {
+        "n": 24,
+        "solveMs": [
+          5.9383,
+          8.6129
+        ],
+        "worldStepMs": [
+          7.0476,
+          11.8147
+        ],
+        "tickMs": [
+          59.9304,
+          77.2234
+        ],
+        "solverCpuMeanMs": 5.3845,
+        "buildCpuPerTickMs": 16.2585,
+        "tickCpuMeanMs": 50.4496,
+        "tickCpuTotalMs": 1210.79,
+        "updates": 48,
+        "queries": 7890
+      },
+      "lift": {
+        "n": 3128,
+        "solveMs": [
+          5.9262,
+          7.9035
+        ],
+        "worldStepMs": [
+          6.817,
+          9.1963
+        ],
+        "tickMs": [
+          44.9775,
+          58.4079
+        ],
+        "solverCpuMeanMs": 6.2718,
+        "buildCpuPerTickMs": 17.4156,
+        "tickCpuMeanMs": 47.2266,
+        "tickCpuTotalMs": 147724.959,
+        "updates": 6260,
+        "queries": 873353
+      },
+      "lower": {
+        "n": 1864,
+        "solveMs": [
+          6.3673,
+          13.3723
+        ],
+        "worldStepMs": [
+          7.3353,
+          15.9562
+        ],
+        "tickMs": [
+          52.1131,
+          85.0417
+        ],
+        "solverCpuMeanMs": 6.8619,
+        "buildCpuPerTickMs": 17.8334,
+        "tickCpuMeanMs": 53.4188,
+        "tickCpuTotalMs": 99572.595,
+        "updates": 3731,
+        "queries": 637484
+      },
+      "passenger-back": {
+        "n": 420,
+        "solveMs": [
+          6.1175,
+          9.8398
+        ],
+        "worldStepMs": [
+          7.0296,
+          11.0668
+        ],
+        "tickMs": [
+          45.7882,
+          78.8395
+        ],
+        "solverCpuMeanMs": 6.6914,
+        "buildCpuPerTickMs": 18.5587,
+        "tickCpuMeanMs": 49.1165,
+        "tickCpuTotalMs": 20628.931,
+        "updates": 863,
+        "queries": 122522
+      },
+      "passenger-out": {
+        "n": 150,
+        "solveMs": [
+          6.9672,
+          10.6477
+        ],
+        "worldStepMs": [
+          7.9484,
+          13.14
+        ],
+        "tickMs": [
+          50.54,
+          100.8716
+        ],
+        "solverCpuMeanMs": 7.3437,
+        "buildCpuPerTickMs": 23.5897,
+        "tickCpuMeanMs": 59.5777,
+        "tickCpuTotalMs": 8936.649,
+        "updates": 401,
+        "queries": 44892
+      },
+      "passenger-stop": {
+        "n": 90,
+        "solveMs": [
+          6.7991,
+          11.4231
+        ],
+        "worldStepMs": [
+          7.845,
+          12.8695
+        ],
+        "tickMs": [
+          48.0547,
+          76.5036
+        ],
+        "solverCpuMeanMs": 6.9799,
+        "buildCpuPerTickMs": 18.2536,
+        "tickCpuMeanMs": 50.2136,
+        "tickCpuTotalMs": 4519.226,
+        "updates": 180,
+        "queries": 28098
+      },
+      "points": {
+        "n": 50,
+        "solveMs": [
+          6.5762,
+          51.1129
+        ],
+        "worldStepMs": [
+          7.6975,
+          54.7483
+        ],
+        "tickMs": [
+          56.0279,
+          277.7576
+        ],
+        "solverCpuMeanMs": 10.1496,
+        "buildCpuPerTickMs": 23.6498,
+        "tickCpuMeanMs": 75.4852,
+        "tickCpuTotalMs": 3774.261,
+        "updates": 105,
+        "queries": 10280
+      },
+      "signal": {
+        "n": 129,
+        "solveMs": [
+          6.2154,
+          15.2176
+        ],
+        "worldStepMs": [
+          7.1189,
+          16.9009
+        ],
+        "tickMs": [
+          54.5846,
+          88.927
+        ],
+        "solverCpuMeanMs": 6.2392,
+        "buildCpuPerTickMs": 17.2882,
+        "tickCpuMeanMs": 51.5497,
+        "tickCpuTotalMs": 6649.909,
+        "updates": 258,
+        "queries": 42646
+      },
+      "upper": {
+        "n": 5076,
+        "solveMs": [
+          5.9007,
+          8.9698
+        ],
+        "worldStepMs": [
+          6.7916,
+          10.358
+        ],
+        "tickMs": [
+          49.9241,
+          74.4053
+        ],
+        "solverCpuMeanMs": 6.3596,
+        "buildCpuPerTickMs": 18.2731,
+        "tickCpuMeanMs": 53.7282,
+        "tickCpuTotalMs": 272724.233,
+        "updates": 10653,
+        "queries": 1690480
+      }
+    }
+  },
+  "E": {
+    "privateTraceHash": "a9028addd9df224c33811238b538601e3aa5de20ed3abdd55eb0d5a73f32e7de",
+    "elapsedSeconds": 609.8961,
+    "simPerWall": 0.30232,
+    "processPeakMiB": 1167.637,
+    "rssAtReadyMiB": 829.586,
+    "postSettle": {
+      "n": 11015,
+      "solveMs": [
+        6.0737,
+        14.262
+      ],
+      "worldStepMs": [
+        7.0309,
+        16.0154
+      ],
+      "tickMs": [
+        50.0503,
+        80.7394
+      ],
+      "solverCpuMeanMs": 6.553,
+      "buildCpuPerTickMs": 18.2615,
+      "tickCpuMeanMs": 50.6345,
+      "tickCpuTotalMs": 557738.882,
+      "updates": 22566,
+      "queries": 2574285
+    },
+    "buildsInTicks": 22569,
+    "queriesInTicks": 2582406,
+    "buildsInLastMark": 22574,
+    "queriesInLastMark": 2582501,
+    "perPhase": {
+      "arrived": {
+        "n": 30,
+        "solveMs": [
+          4.9697,
+          9.735
+        ],
+        "worldStepMs": [
+          5.8011,
+          14.7002
+        ],
+        "tickMs": [
+          15.3183,
+          32.4763
+        ],
+        "solverCpuMeanMs": 5.1139,
+        "buildCpuPerTickMs": 0.0,
+        "tickCpuMeanMs": 15.1682,
+        "tickCpuTotalMs": 455.046,
+        "updates": 0,
+        "queries": 5130
+      },
+      "boarding": {
+        "n": 54,
+        "solveMs": [
+          5.1925,
+          8.5819
+        ],
+        "worldStepMs": [
+          6.0957,
+          9.7706
+        ],
+        "tickMs": [
+          20.361,
+          71.9908
+        ],
+        "solverCpuMeanMs": 5.7007,
+        "buildCpuPerTickMs": 9.8683,
+        "tickCpuMeanMs": 34.4959,
+        "tickCpuTotalMs": 1862.778,
+        "updates": 67,
+        "queries": 9668
+      },
+      "call": {
+        "n": 24,
+        "solveMs": [
+          6.3819,
+          20.4711
+        ],
+        "worldStepMs": [
+          7.5155,
+          21.5266
+        ],
+        "tickMs": [
+          58.1132,
+          75.6718
+        ],
+        "solverCpuMeanMs": 5.9787,
+        "buildCpuPerTickMs": 15.7175,
+        "tickCpuMeanMs": 47.7825,
+        "tickCpuTotalMs": 1146.781,
+        "updates": 48,
+        "queries": 5814
+      },
+      "lift": {
+        "n": 3128,
+        "solveMs": [
+          6.2008,
+          13.3758
+        ],
+        "worldStepMs": [
+          7.1419,
+          15.8304
+        ],
+        "tickMs": [
+          47.1834,
+          70.4808
+        ],
+        "solverCpuMeanMs": 6.6216,
+        "buildCpuPerTickMs": 17.8828,
+        "tickCpuMeanMs": 48.0362,
+        "tickCpuTotalMs": 150257.31,
+        "updates": 6260,
+        "queries": 662333
+      },
+      "lower": {
+        "n": 1864,
+        "solveMs": [
+          5.7272,
+          12.6816
+        ],
+        "worldStepMs": [
+          6.6937,
+          15.1291
+        ],
+        "tickMs": [
+          48.6518,
+          68.7612
+        ],
+        "solverCpuMeanMs": 6.141,
+        "buildCpuPerTickMs": 17.3347,
+        "tickCpuMeanMs": 47.2444,
+        "tickCpuTotalMs": 88063.536,
+        "updates": 3731,
+        "queries": 469772
+      },
+      "passenger-back": {
+        "n": 420,
+        "solveMs": [
+          5.941,
+          14.532
+        ],
+        "worldStepMs": [
+          6.8788,
+          16.0959
+        ],
+        "tickMs": [
+          43.6616,
+          107.202
+        ],
+        "solverCpuMeanMs": 7.1312,
+        "buildCpuPerTickMs": 19.6129,
+        "tickCpuMeanMs": 54.2084,
+        "tickCpuTotalMs": 22767.54,
+        "updates": 863,
+        "queries": 92462
+      },
+      "passenger-out": {
+        "n": 150,
+        "solveMs": [
+          6.5781,
+          15.5133
+        ],
+        "worldStepMs": [
+          7.8011,
+          20.2652
+        ],
+        "tickMs": [
+          54.2531,
+          103.1694
+        ],
+        "solverCpuMeanMs": 7.1126,
+        "buildCpuPerTickMs": 22.8545,
+        "tickCpuMeanMs": 56.8396,
+        "tickCpuTotalMs": 8525.94,
+        "updates": 401,
+        "queries": 34260
+      },
+      "passenger-stop": {
+        "n": 90,
+        "solveMs": [
+          5.9881,
+          12.9023
+        ],
+        "worldStepMs": [
+          6.9054,
+          15.4513
+        ],
+        "tickMs": [
+          45.7318,
+          83.3981
+        ],
+        "solverCpuMeanMs": 7.8754,
+        "buildCpuPerTickMs": 19.0663,
+        "tickCpuMeanMs": 53.3033,
+        "tickCpuTotalMs": 4797.293,
+        "updates": 180,
+        "queries": 21618
+      },
+      "points": {
+        "n": 50,
+        "solveMs": [
+          5.7441,
+          7.5332
+        ],
+        "worldStepMs": [
+          6.832,
+          11.2716
+        ],
+        "tickMs": [
+          49.7613,
+          76.193
+        ],
+        "solverCpuMeanMs": 5.5357,
+        "buildCpuPerTickMs": 17.2144,
+        "tickCpuMeanMs": 48.8879,
+        "tickCpuTotalMs": 2444.396,
+        "updates": 105,
+        "queries": 8474
+      },
+      "signal": {
+        "n": 129,
+        "solveMs": [
+          5.9362,
+          13.8716
+        ],
+        "worldStepMs": [
+          6.898,
+          15.1192
+        ],
+        "tickMs": [
+          50.3262,
+          70.9727
+        ],
+        "solverCpuMeanMs": 5.7618,
+        "buildCpuPerTickMs": 16.9086,
+        "tickCpuMeanMs": 47.8682,
+        "tickCpuTotalMs": 6174.998,
+        "updates": 258,
+        "queries": 31084
+      },
+      "upper": {
+        "n": 5076,
+        "solveMs": [
+          6.1181,
+          14.83
+        ],
+        "worldStepMs": [
+          7.0828,
+          16.3541
+        ],
+        "tickMs": [
+          52.872,
+          86.2918
+        ],
+        "solverCpuMeanMs": 6.6247,
+        "buildCpuPerTickMs": 18.8274,
+        "tickCpuMeanMs": 53.4364,
+        "tickCpuTotalMs": 271243.264,
+        "updates": 10653,
+        "queries": 1233670
+      }
+    }
+  },
+  "untilUpperArrival": {
+    "A": {
+      "n": 10319,
+      "stepQueries": 3273812,
+      "indexUpdates": 21058,
+      "simulatedSeconds": 171.983333,
+      "perTickAfterSettle": {
+        "n": 10271,
+        "solveMs": [
+          5.9779,
+          9.5682
+        ],
+        "worldStepMs": [
+          6.8806,
+          11.2364
+        ],
+        "tickMs": [
+          48.6124,
+          73.692
+        ],
+        "solverCpuMeanMs": 6.4387,
+        "buildCpuPerTickMs": 17.9413,
+        "tickCpuMeanMs": 51.7629,
+        "tickCpuTotalMs": 531656.747,
+        "updates": 21055,
+        "queries": 3262133
+      }
+    },
+    "E": {
+      "n": 10319,
+      "stepQueries": 2419268,
+      "indexUpdates": 21058,
+      "simulatedSeconds": 171.983333,
+      "perTickAfterSettle": {
+        "n": 10271,
+        "solveMs": [
+          6.0782,
+          14.1836
+        ],
+        "worldStepMs": [
+          7.0407,
+          16.0057
+        ],
+        "tickMs": [
+          50.2533,
+          79.0769
+        ],
+        "solverCpuMeanMs": 6.5183,
+        "buildCpuPerTickMs": 18.2296,
+        "tickCpuMeanMs": 50.5628,
+        "tickCpuTotalMs": 519330.285,
+        "updates": 21055,
+        "queries": 2411147
+      }
+    }
+  },
+  "upperServiceCompleted": true,
+  "riderBoardedAndMoved": true,
+  "perArmTimingCaveat": "Sequential low-priority native runs, with other jobs and different GPU load. Do not infer causal gains from elapsed time.",
+  "percentSaved": 25.9717
+}

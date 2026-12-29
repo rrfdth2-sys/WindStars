@@ -1,0 +1,346 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "note": "Lower platform. Live named stop, keyboard, UI controls and existing fixed steps in native adapter. Independent of free coasting run at the upper station. No renderer.",
+  "details": {
+    "autoChosen": true,
+    "peaks": {
+      "settle": 0,
+      "boarding": 0,
+      "depart": 0.7028382307261499,
+      "coast": 0.6278944929828851,
+      "select": 0.526345205699045,
+      "braking": 0.5197087605343317,
+      "return": 0.4924371726727536,
+      "exit": 0,
+      "rest": 0
+    },
+    "origin": 1.8000000000000007,
+    "roll": [
+      2.16795775766893,
+      0.5693617731601706
+    ],
+    "parked": 2.271317626998856,
+    "returned": 1.8000000000000007,
+    "station": "m02.tide-ledge.b",
+    "completed": true
+  },
+  "marks": [
+    {
+      "n": 48,
+      "name": "ready",
+      "speed": 0,
+      "s": 1.8000000000000007,
+      "phase": "walk",
+      "grounded": true,
+      "capsule": "true"
+    },
+    {
+      "n": 102,
+      "name": "ride",
+      "speed": 0,
+      "s": 1.8000000000000007,
+      "phase": "ride",
+      "grounded": true,
+      "capsule": "false"
+    },
+    {
+      "n": 156,
+      "name": "moving",
+      "speed": 0.631819342860985,
+      "s": 2.1094028416896697,
+      "phase": "ride",
+      "grounded": true,
+      "capsule": "false"
+    },
+    {
+      "n": 162,
+      "name": "coasting",
+      "speed": 0.5693617731601706,
+      "s": 2.16795775766893,
+      "phase": "ride",
+      "grounded": true,
+      "capsule": "false"
+    },
+    {
+      "n": 253,
+      "name": "stopped",
+      "speed": 0,
+      "s": 2.271317626998856,
+      "phase": "ride",
+      "grounded": true,
+      "capsule": "false"
+    },
+    {
+      "n": 409,
+      "name": "returned",
+      "speed": 0,
+      "s": 1.8000000000000007,
+      "phase": "ride",
+      "grounded": true,
+      "capsule": "false"
+    },
+    {
+      "n": 463,
+      "name": "landed",
+      "speed": 0,
+      "s": 1.8000000000000007,
+      "phase": "walk",
+      "grounded": true,
+      "capsule": "true"
+    },
+    {
+      "n": 499,
+      "name": "held",
+      "speed": 0,
+      "s": 1.8000000000000007,
+      "phase": "walk",
+      "grounded": true,
+      "capsule": "true"
+    }
+  ],
+  "counts": [
+    {
+      "label": "ready",
+      "n": 48,
+      "total": 19640,
+      "enabled": 11957,
+      "solverMasked": 6143,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "ride",
+      "n": 102,
+      "total": 19640,
+      "enabled": 11956,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "moving",
+      "n": 156,
+      "total": 19640,
+      "enabled": 11956,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "coasting",
+      "n": 162,
+      "total": 19640,
+      "enabled": 11956,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "stopped",
+      "n": 253,
+      "total": 19640,
+      "enabled": 11956,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "returned",
+      "n": 409,
+      "total": 19640,
+      "enabled": 11956,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "landed",
+      "n": 463,
+      "total": 19640,
+      "enabled": 11957,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    },
+    {
+      "label": "held",
+      "n": 499,
+      "total": 19640,
+      "enabled": 11957,
+      "solverMasked": 6016,
+      "forgeActive": 106,
+      "meshes": 7004,
+      "triangles": 384909
+    }
+  ],
+  "interlocks": "b8214083a085a29d01d77c647b79ccbbde1cd1fd1cd17509000b3e34bd34d8ec",
+  "A": {
+    "privateTraceHash": "82b61d02568e69f1d51b216f7bba37c8a611d5875b357edcffee14a328739ee0",
+    "elapsedSeconds": 19.7323,
+    "simPerWall": 0.42148,
+    "processPeakMiB": 980.352,
+    "rssAtReadyMiB": 815.574,
+    "postSettle": {
+      "n": 451,
+      "solveMs": [
+        5.7737,
+        9.9422
+      ],
+      "worldStepMs": [
+        6.6661,
+        12.0663
+      ],
+      "tickMs": [
+        36.1656,
+        60.2153
+      ],
+      "solverCpuMeanMs": 6.2176,
+      "buildCpuPerTickMs": 9.9296,
+      "tickCpuMeanMs": 36.2674,
+      "tickCpuTotalMs": 16356.612,
+      "updates": 523,
+      "queries": 124373
+    },
+    "fullRouteDigest": "ffead73df3fde2cad11bc2c551bb879b7126b3c8782291959cc03ea447beb08a",
+    "inputs": [
+      [
+        48,
+        "board"
+      ],
+      [
+        102,
+        "KeyW",
+        true
+      ],
+      [
+        156,
+        "KeyW",
+        false
+      ],
+      [
+        162,
+        "auto"
+      ],
+      [
+        163,
+        "manual",
+        "m02.tide-ledge.b"
+      ],
+      [
+        253,
+        "KeyS",
+        true
+      ],
+      [
+        385,
+        "KeyS",
+        false
+      ],
+      [
+        409,
+        "exit"
+      ]
+    ],
+    "solves": 499,
+    "queries": 135629,
+    "updates": 526,
+    "rebuilds": 526,
+    "simSeconds": 8.316667,
+    "queriesWithControlAndChecks": 135676,
+    "fullIndexesAtEnd": 529,
+    "oldKeys": 8,
+    "vehicles": 5,
+    "lifts": 2,
+    "heldBuffers": 2,
+    "activeForge": 106,
+    "ownedForge": 7784
+  },
+  "E": {
+    "privateTraceHash": "7950fddbc1b2d8b16c2d187c7058e97bd1fdc1d2b72b05d49e29b2e21fb0a689",
+    "elapsedSeconds": 18.8984,
+    "simPerWall": 0.44007,
+    "processPeakMiB": 960.512,
+    "rssAtReadyMiB": 849.527,
+    "postSettle": {
+      "n": 451,
+      "solveMs": [
+        5.6908,
+        8.5638
+      ],
+      "worldStepMs": [
+        6.5899,
+        9.7497
+      ],
+      "tickMs": [
+        35.1075,
+        60.0558
+      ],
+      "solverCpuMeanMs": 5.9308,
+      "buildCpuPerTickMs": 10.3888,
+      "tickCpuMeanMs": 35.2717,
+      "tickCpuTotalMs": 15907.531,
+      "updates": 523,
+      "queries": 96797
+    },
+    "fullRouteDigest": "ffead73df3fde2cad11bc2c551bb879b7126b3c8782291959cc03ea447beb08a",
+    "inputs": [
+      [
+        48,
+        "board"
+      ],
+      [
+        102,
+        "KeyW",
+        true
+      ],
+      [
+        156,
+        "KeyW",
+        false
+      ],
+      [
+        162,
+        "auto"
+      ],
+      [
+        163,
+        "manual",
+        "m02.tide-ledge.b"
+      ],
+      [
+        253,
+        "KeyS",
+        true
+      ],
+      [
+        385,
+        "KeyS",
+        false
+      ],
+      [
+        409,
+        "exit"
+      ]
+    ],
+    "solves": 499,
+    "queries": 105533,
+    "updates": 526,
+    "rebuilds": 526,
+    "simSeconds": 8.316667,
+    "queriesWithControlAndChecks": 105568,
+    "fullIndexesAtEnd": 529,
+    "oldKeys": 8,
+    "vehicles": 5,
+    "lifts": 2,
+    "heldBuffers": 2,
+    "activeForge": 106,
+    "ownedForge": 7784
+  }
+}
