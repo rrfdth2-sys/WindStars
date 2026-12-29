@@ -1,0 +1,156 @@
+--- a/src/cartography/m02-return-shared-mesh.ts
++++ b/src/cartography/m02-return-shared-mesh.ts
+@@ -2,6 +2,57 @@
+ import R from "@dimforge/rapier3d-compat";
+ 
+ export type ReturnMesh={id:string;positions:readonly number[];indices:readonly number[];color:number};
++
++// Four only. These are stationary substructure roles, never the running
++// heads, walking decks, walls, stairs, piers, stops, old mouths or cap keys.
++// A missing role, a new shape or an uncertain bound keeps its own collider.
++const bracing=new Set([
++  "rail-seat","continuous-supported-stringer","bridge-girder","embedded-side-backing",
++  "continuous-bearing-stringer","continuous-embedded-foundation","continuous-truss-bearing",
++  "underdeck-beam","long-undisturbed-fern-belt-chord","continuous-underdeck-bearing",
++  "no-pier-road-overpass-chord","visible-bearing-diagonal","outer-low-chord","outer-high-chord",
++  "outer-truss-diagonal","cross-braced-load-path","no-pier-bearing-diagonal",
++  "rock-cut-bearing-raft","solid-viaduct-cross-tie","girder-bearing-crosshead",
++  "continuous-cap-girder-contact","keyed-founding-pad","solid-embedded-spread-footing",
++]);
++type Ready=ReturnType<typeof prepareReturnMeshes>[number];
++type Member={item:Ready;lo:number[];hi:number[];points:Float32Array};
++type Set128={origin:number[];rows:Member[]};
++function groupBracing(batch:readonly Ready[],roles:readonly string[],refs?:ReturnSharedOrigins){
++  const cells=new Map<string,Set128[]>(),plans=new Map<Ready,Set128|null>();
++  for(const [i,item] of batch.entries()){
++    const role=roles[i],p=item.positions;
++    if(!bracing.has(role)||refs?.has(item.id)||p.length!==24||item.indices.length!==36)continue;
++    // Match both Float32 casts in the old descriptor, including the
++    // translation. Require the same solver-region footprint for every
++    // member and its union at the 10 cm expanded cell boundaries.
++    const center=[0,0,0],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
++    for(let n=0;n<24;n++)center[n%3]+=p[n]/8;
++    const points=p.map((x,n)=>{
++      const k=n%3,w=Math.fround(x-center[k])+Math.fround(center[k]);
++      lo[k]=Math.min(w,lo[k]);hi[k]=Math.max(w,hi[k]);return w;
++    });
++    const origin=lo.map((v,k)=>Math.floor((v+hi[k])/32)*16+8);
++    const local=points.map((x,n)=>x-origin[n%3]);
++    if(local.some((v,n)=>Math.abs(v)>12||v+origin[n%3]!==points[n]))continue;
++    const cell=(x:number)=>Math.floor(x/16);
++    const footprint=[...lo.map(v=>cell(v-.1)),...hi.map(v=>cell(v+.1))];
++    if(lo.some((v,k)=>cell(Math.fround(v)-.1)!==footprint[k]||
++        cell(Math.fround(hi[k])+.1)!==footprint[k+3]))continue;
++    const key=role+"/"+origin.join(",")+"/"+footprint.join(",");
++    let bins=cells.get(key);if(!bins)cells.set(key,bins=[]);
++    // Disconnected meshes only. Leave room for a full standing capsule
++    // between adjacent components. No internal-edge welding across members.
++    let bin=bins.find(b=>b.rows.length<12&&b.rows.every(q=>lo.some((v,k)=>
++      Math.max(v-q.hi[k],q.lo[k]-hi[k])>(k===1?1.95:.80))));
++    if(!bin){bin={origin,rows:[]};bins.push(bin);}
++    bin.rows.push({item,lo,hi,points:local});
++  }
++  for(const bins of cells.values())for(const bin of bins)if(bin.rows.length>1){
++    for(const [n,{item}] of bin.rows.entries())plans.set(item,n===0?bin:null);
++  }
++  return plans;
++}
+ 
+ /** One transformed-to-Float32 vertex stream for rendering and queries. Mount
+  * only after validating the entire batch so a late bad mesh cannot leave a
+@@ -34,7 +85,7 @@
+ 
+ export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+- rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false){
++ rebase=false,sharedOrigins?:ReturnSharedOrigins,verifiedSteelFrame=false,roles?:readonly string[]){
+   // The upstream Forge contract may name the same integer reference for
+   // different owned steel bodies meeting at a face. Do not move either world
+   // mesh; only perform its native Float32 subtraction in the shared frame.
+@@ -48,13 +99,28 @@
+   root.name="m02.return-heavy-sample";
+   const colliders=new Map<string,R.Collider>();
+   const mats=new Map<number,T.MeshLambertMaterial>();
+-  for(const {id,positions,indices,color} of batch){
++  const grouped=roles&&rebase&&verifiedSteelFrame?groupBracing(batch,roles,sharedOrigins):undefined;
++  for(const item of batch){
++    const {id,positions,indices,color}=item;
+     if(!mats.has(color))mats.set(color,new T.MeshLambertMaterial({color,side:T.DoubleSide}));
+     const geom=new T.BufferGeometry();
+     geom.setAttribute("position",new T.BufferAttribute(positions,3));
+     geom.setIndex(new T.BufferAttribute(indices,1));
+     geom.computeVertexNormals();
+     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
++    const bin=grouped?.get(item);
++    if(bin===null)continue;
++    if(bin){
++      const vertices=new Float32Array(24*bin.rows.length),faces=new Uint32Array(36*bin.rows.length);
++      for(const [i,row] of bin.rows.entries()){
++        vertices.set(row.points,i*24);
++        for(let n=0;n<36;n++)faces[i*36+n]=row.item.indices[n]+i*8;
++      }
++      const [x,y,z]=bin.origin;
++      const shape=R.ColliderDesc.trimesh(vertices,faces,R.TriMeshFlags.FIX_INTERNAL_EDGES);
++      colliders.set("m02.fixed."+id,world.createCollider(shape.setTranslation(x,y,z)));
++      continue;
++    }
+     const prescribed=sharedOrigins?.get(id),o=prescribed?[...prescribed]:[0,0,0];
+     if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+     const local=rebase||prescribed?positions.map((x,n)=>x-o[n%3]):positions;
+--- a/src/cartography/m02-return-unified-closed.ts
++++ b/src/cartography/m02-return-unified-closed.ts
+@@ -67,7 +67,10 @@
+  if(welded?j.pineWeldSHA!=="a7b98b4cf5be5c669e669e410c620f9c66cfe47f2616acf56c937dd97230c82a":!!j.pineWeldSHA)
+    block("incorrect pine steel witness identity");
+  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
+- const compiled=j.sections.map(s=>{
++ const fixed=welded&&import.meta.env.VITE_WS_PRIVATE_P0_BRACES_128B==="1"&&
++   import.meta.env.VITE_WS_PRIVATE_P0_RAIL_127==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_TIDE_127K==="1"&&
++   import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++ const compiled=j.sections.map((s,si)=>{
+    const owner=s.id,heads:string[]=[];
+    const groups=s.partGroups.map(parts=>{
+      for(const p of parts){
+@@ -88,7 +91,9 @@
+    const run:BuiltReturnRun={id:"m02.return.unified."+owner,revision:1,geometrySha256:s.root,gaugeM:1.06,mode:"ISOLATED_CONSTRUCTION",
+     ends:{start:"m02.return.unified."+owner+".start",end:"m02.return.unified."+owner+".end"},
+     edges:s.edges,limits:{grade:.16,radiusM:6,bankDeg:0}};
+-   return {owner,groups,heads,run};
++   const fixedRoles=fixed&&si>0&&si+1<j.sections.length&&s.id!=="rev3-true-shape"?
++     s.partGroups.map(parts=>parts.map(part=>part.role)):undefined;
++   return {owner,groups,heads,run,fixedRoles};
+  });
+  if(physical.size!==(welded?6439:6441)||foundCaps.size!==22||new Set(j.physicalCaps).size!==22||
+    j.physicalCaps.some(id=>!foundCaps.has(id))||[...refs.keys()].some(id=>!physical.has(id)))
+@@ -113,8 +118,8 @@
+  * a driver, a path registry, a cleared cap or a custody lease. */
+ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<ReturnType<typeof prepareUnifiedReturn>>){
+  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
+- for(const s of p.compiled)for(const group of s.groups){
+-   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
++ for(const s of p.compiled)for(const [i,group] of s.groups.entries()){
++   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded,s.fixedRoles?.[i]);
+    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
+  }
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_BRACES_128B==="1")active.VITE_WS_PRIVATE_P0_BRACES_128B="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -172,7 +173,9 @@
+     "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+     "src/exploration/wayfinding.ts": "088da9a4a59c26266481dfc5fb964b8b04bbdcc75f0289471c6126074fd0216d",
+     "vite.m02-world.config.ts": "a06e5d74ebb3ee786ea6c0efb50fe2787c25b7d2f24e455d0213769f349c5775",
+-    "src/cartography/m02-dry-step.ts": "2e8cc1ef5b3c5b629ae641b0e57fe12947c57be66a69c1536a778d50286117fe"
++    "src/cartography/m02-dry-step.ts": "2e8cc1ef5b3c5b629ae641b0e57fe12947c57be66a69c1536a778d50286117fe",
++    "src/cartography/m02-return-unified-closed.ts": "5da3dc324ee1f190d2cb0bb66862345e7a549b01694b7a816637b374fd595cd7",
++    "src/cartography/m02-return-shared-mesh.ts": "0c0b2c2cb59cb102a04b0de648d43fae4bd119152c64789d153725e439ed4c3c"
+   },
+   "plan": "cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54",
+   "sites": "17089d61919e401b4993d8bb7e2f5fe218099f75073603283bc1b203c2258352"
