@@ -142,10 +142,17 @@ try{
  const noPublic=[];
  const gatedHTML=await (await fetch(url)).text();
  assert(gatedHTML.includes('<body data-ws-pending inert>'));
- for(const path of ['/','/studio.html?v2=1','/index.html','/?studio=2','/dist/','/release/','/__pending/fake.glb']){
+ for(const path of ['/','/studio.html?v2=1','/index.html','/?studio=2','/dist/','/release/','/runtime/','/runtime/models/Grass_Windswept_01.glb','/__pending/fake.glb','/__pending/'+'0'.repeat(64)+'.glb']){
    const r=await fetch(origin+path,{redirect:'manual'});
    assert([403,404].includes(r.status),path+' must be disabled');noPublic.push(r.status);
  }
+ // A read-only handler must also reject writes to an otherwise valid URI.
+ const deniedMethods=[];
+ for(const method of ['POST','PUT']){
+   const r=await fetch(origin+'/__pending/'+input.binding.glbSHA256+'.glb',{method,redirect:'manual'});
+   assert.equal(r.status,403);deniedMethods.push(method);
+ }
+ assert.equal(signal.modelRequests,0);
  browser=await chromium.launch({headless:true,executablePath:env.WS_CHROMIUM,
    args:['--disable-background-networking','--disable-default-apps','--disable-sync','--no-first-run',
     '--renderer-process-limit=1','--mute-audio','--disable-component-update','--enable-unsafe-swiftshader',
@@ -224,7 +231,7 @@ try{
  const receipt={schema:'windstars.studio-pending.report.1',base:input.base,route:new URL(url).pathname+new URL(url).search,
   browser:browser.version(),chromiumHash,nativeV2:true,startupInert:true,sharedLock:true,temporaryContexts:3,serviceWorkers:false,
   sourceSHA256:digest(input),binding:input.binding,results,errors:errors.length,externalRequests:blocked.length,
-  runtimeNewApproved:0,productionExport:false,blockedRoutes:noPublic.length,invalidGLBRejected:true,
+  runtimeNewApproved:0,productionExport:false,blockedRoutes:noPublic.length,deniedMethods,invalidGLBRejected:true,
   defaultStorageUnchanged:true,independentDraftKeys:2,registryLoads:signal.modelRequests,
   gameplay:'NOT RUN',device:'NOT RUN',art:'HOLD',softwareFPS:'NOT RUN'};
  write('studio-receipt.json',JSON.stringify(receipt,null,2)+'\n');

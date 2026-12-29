@@ -75,6 +75,7 @@ report=read(gui/'studio-receipt.json')
 receipt=json.loads(report)
 assert receipt['nativeV2'] and receipt['sharedLock'] and receipt['startupInert']
 assert receipt['temporaryContexts']==3 and receipt['binding']==binding
+assert receipt['blockedRoutes']>=10 and receipt['deniedMethods']==['POST','PUT']
 assert receipt['independentDraftKeys']==2 and receipt['defaultStorageUnchanged']
 assert receipt['invalidGLBRejected'] and receipt['runtimeNewApproved']==receipt['externalRequests']==receipt['errors']==0
 assert not receipt['productionExport'] and len(receipt['results'])==2

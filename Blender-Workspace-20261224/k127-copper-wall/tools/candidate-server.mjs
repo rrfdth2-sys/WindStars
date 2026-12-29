@@ -161,7 +161,9 @@ export async function serve(job,options={}){
         const deny=(n=403)=>{res.writeHead(n,{'Cache-Control':'no-store'});res.end();};
         if(!origin||req.headers.host!==new URL(origin).host||
           (req.headers.origin&&req.headers.origin!==origin)||!['GET','HEAD'].includes(req.method))return deny();
-        const url=new URL(req.url,origin);
+        let url;
+        try{url=new URL(req.url,origin);}catch{return deny(400);}
+        if(url.origin!==origin)return deny();
         const path=url.pathname;
         if(path==='/'||path==='/index.html'||(path.endsWith('.html')&&req.url!==route))return deny();
         res.setHeader('Referrer-Policy','no-referrer');
