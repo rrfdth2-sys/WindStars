@@ -17,6 +17,7 @@ def environment(root,mode):
     assert end['mode']==mode and end['web']==b['web'] and end['launcher']==b['launcher']
     assert end['warm']=='complete' and not end['errors'] and not end['end']['lost'] and end['end']['error']==0
     assert wall['code']==wall['foreignBrowsers']==0
+    assert m['bodies']==627 and m['colliders']==19636
     assert m['fresh'] and m['offline'] and not m['debug'] and m['renderer'] and 'SwiftShader'in m['gpu']
     assert m['dpr']==1 and m['sample']==4 and m['depth']==24 and m['bone']==65 and m['clips']==28 and m['total']==7784
     assert m['buffers']==[True,True]and m['lifts']==2 and m['vehicles']==5 and m['prevented']and not m['routable']and m['switches']>=2
@@ -163,7 +164,8 @@ def visual(folder):
         dist=math.dist(after['at'],raw[0]['after']['at'])
         assert after['f']['draw']==sum(s['calls'] for s in sides) and after['f']['tri']==sum(s['tri']for s in sides)
         rows.append(dict(label=row['label'],x=row['x'],serial=after['f']['serial'],steps=after['f']['steps'],motionM=round(dist,5),
-            inputs=after['input'],sides=sides,diff=row['results'],drift=row['drift'],buffers=after['buffers']))
+            inputs=after['input'],meter=[after['f']['draw'],after['f']['tri']],graph={k:row['graph'][k]for k in ('nodes','changed','sky','other')},
+            sides=sides,diff=row['results'],drift=row['drift'],buffers=after['buffers']))
     assert rows[-1]['motionM']>.1 and [row['x'] for row in raw]==[147,196,245,294,0]
     for row in rows:
         seen=row['x']>=196
@@ -188,7 +190,7 @@ def visual(folder):
     assert all(a['serial']+1==b['serial'] and a['allocBytes']<=b['allocBytes'] for a,b in zip(stream,stream[1:]))
     history=[[s['serial'],s['placed']-p['placed'],s['writeBytes']-p['writeBytes'],s['allocBytes']-p['allocBytes'],s['subBytes']-p['subBytes']]
       for p,s in zip(stream,stream[1:])]
-    return dict(environment=env,baseline=BASE,duration=span(folder,rows[0]['serial'],rows[-1]['serial']),auxiliary=auxiliary(folder),source={k:digest(folder/(k+'.json'))for k in ['paired','stream']},
+    return dict(environment=env,baseline=BASE,duration=span(folder,rows[0]['serial'],rows[-1]['serial']),auxiliary=auxiliary(folder),source={k:digest(folder/(k+'.json'))for k in ['paired','stream','span','end','wall']},
        first=stream[0],last=stream[-1],perFrameColumns=['serial','placed','writeBytes','firstUseBytes','subBytes'],
        perFrame=history,rows=rows,summary=dict(calls=[sum(x['sides'][i]['calls'] for x in rows) for i in range(3)],
        triangles=[sum(x['sides'][i]['tri'] for x in rows)for i in range(3)],
@@ -301,7 +303,7 @@ def tail(root):
         rows.append(row)
     assert len(set(r['serial']for r in rows))==len(rows)
     return dict(environment=e,baseline=BASE,unit='us',dataLoss=info['lost'],
-        source={k:digest(root/(k+'.json'))for k in ('timed','frames','trace','trace-info','span','plan')},
+        source={k:digest(root/(k+'.json'))for k in ('timed','frames','trace','trace-info','span','plan','end','wall')},
         duration=span(root,rows[0]['serial'],rows[-1]['serial']+1),samples=rows,
         summaryColumns=['median','nearestRankP95'],summary=summary(rows))
 

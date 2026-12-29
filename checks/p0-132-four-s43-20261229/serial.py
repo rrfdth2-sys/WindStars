@@ -22,17 +22,43 @@ def live(root=None):
         while n and n!=root and n in parents:n=parents[n]
         return n==root
     return sum(not mine(n)for n in browsers)
-def art():return len(list(Path('/tmp').glob('playwright-artifacts-*')))
+# If a previous owner was interrupted, allow only independently
+# confirmed, old, empty markers identified by device, inode and mtime_ns.
+# Never rename or remove another task's files. All new markers still count.
+import stat
+retired=set(filter(None,os.environ.get('FOUR_S43_RETIRED','').split(',')))
+def art():
+    total=0
+    for p in Path('/tmp').glob('playwright-artifacts-*'):
+        try:
+            st=p.lstat()
+            if (retired and f'{st.st_dev}:{st.st_ino}:{st.st_mtime_ns}' in retired
+                and stat.S_ISDIR(st.st_mode) and st.st_uid==os.getuid()
+                and time.time()-st.st_mtime>180 and not any(p.iterdir())):continue
+            total+=1
+        except FileNotFoundError:continue
+    return total
+def tick():
+    a=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
+    return sum(a),a[3]
 def emit(*a):print(time.strftime('%H:%M:%S',time.gmtime()),*a,flush=True)
 cpus=sorted(os.sched_getaffinity(0));pick=cpus[:max(1,2*len(cpus)//3)]
 os.sched_setaffinity(0,pick)
 lock=open('/tmp/windstars-render-serial.lock','a')
 emit('waiting for shared slot')
 fcntl.flock(lock,fcntl.LOCK_EX)
-for i in range(4):
+idle=[];prev=tick()
+for i in range(41 if retired else 4):
     if live() or art() or mem()<5000 or space(out.parent)<512 or space('/tmp')<850:
         raise SystemExit('another browser active, or insufficient space')
-    if i!=3:time.sleep(1.5)
+    if i:
+        now=tick()
+        idle.append(round(100*(now[1]-prev[1])/max(1,now[0]-prev[0]),2))
+        prev=now
+        if (retired and i>=5 and min(idle[-5:])>=65) or (not retired and i==3):break
+    time.sleep(1.5)
+else:raise SystemExit('insufficient idle capacity after previous session')
+emit('preflight idle %',idle[-5:])
 out.mkdir()
 with tempfile.TemporaryDirectory(prefix='four-s43-') as profile:
     stamp=time.time()
@@ -57,6 +83,6 @@ with tempfile.TemporaryDirectory(prefix='four-s43-') as profile:
     last=time.time()
     with (out/'wall.json').open('x')as f:
         json.dump(dict(startUtc=utc(stamp),endUtc=utc(last),elapsedSeconds=round(last-stamp,3),code=p.returncode,foreignBrowsers=other,
-             cores=len(pick),totalCores=len(cpus),lowestAvailableMiB=low),f)
+             retiredMarkers=len(retired),preflightIdlePct=idle[-5:],cores=len(pick),totalCores=len(cpus),lowestAvailableMiB=low),f)
     emit('end',p.returncode,low,space(out),other)
     sys.exit(p.returncode)
