@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:15 P0-90 潮汐井真实硬件A/B/A材料已备，候选HOLD
+
+- [f2c5081](https://github.com/rrfdth2-sys/WindStars/commit/f2c5081d162beb5124a5bd75fd8e4c9f6a478184) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f2c5081d162beb5124a5bd75fd8e4c9f6a478184/checks/p0-four-tide-rx-aba-20261229/README.zh-CN.md) blob ea1d77cd4d8ad8d5e5e6ba13aa82b4d576a43a6c。原Four ZIP17,924,106B SHA256 57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4；私有最小delta1,015,106B SHA256 c93ce0ce466840600b77040b07060bbf59a70e945b75d481b45c0f1e928cd196，Library回读逐字节相同。两侧127路径/101Web/70静态原资源/17运行组件，8错包反例拒绝，OFF及撤回原字节。候选B清单7ab18b2b1f35b8a7f7f74cdb9fe34479c3458a085ce3b7b4d81ef07e3f56919f，3目标机位+像素诊断，独立A1/B/A2/Bpixel配置；采集模块仅语法验。未启动Windows/GPU/Web，FPS/实绘像素/推进/长尾均NOT RUN。待原真实硬件线资源条件满足才短测；未正式开启、冻结联锁双挡架不动，新轨0m，无APK。
+
 ## 2026-12-29 · 16:04 P0-128 引擎分区索引ABBA试验，局部收益整局尾时未稳
 
 - [f17e7ae](https://github.com/rrfdth2-sys/WindStars/commit/f17e7aefcfbbbf968c328309fdc94b54c3a3425e) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f17e7aefcfbbbf968c328309fdc94b54c3a3425e/checks/p0-128-four-index-20261229/README.zh-CN.md) blob8e700a4241c73cd59cc3244dffcbe781381b22b7。从干净Four独立诊断，每局312步5.2模拟秒，264召车步骤81900查询/533真实更新不变，完整533→271、262次当前启用集合树；原生ABBA索引P50/P95 15.99/26.73→12.62/23.15ms，整步52.64/89.94→48.08/84.94(−8.66/5.56%)，两轮墙钟17.338/18.227→15.868/17.161s；反序P95 94.72→99.29退步，整体HOLD未产生产品补丁。前536次调用栈实采，原长程22569其他历史数未重跑。
