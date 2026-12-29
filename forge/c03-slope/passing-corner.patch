@@ -5,7 +5,7 @@
 -import type R from "@dimforge/rapier3d-compat";
 +import R from "@dimforge/rapier3d-compat";
  import { step, Physics } from "./physics";
-@@ -226,2 +226,27 @@
+@@ -226,2 +226,34 @@
    }
 +  // While running downhill, brushing a fixed corner can leave a wall
 +  // contact for one step. Keep running if the stick points along that face.
@@ -13,8 +13,7 @@
 +    const { grounded, support, relative, controller } = this.phys;
 +    if (!grounded || support || this.air || this.climb || relative.y >= 0 ||
 +        (this.anim !== "run" && this.anim !== "sprint" && this.anim !== "walk") ||
-+        relative.x * dir.x + relative.z * dir.z <= 0 ||
-+        controller.numComputedCollisions() !== 1) return false;
++        relative.x * dir.x + relative.z * dir.z <= 0) return false;
 +    const hit = controller.computedCollision(0);
 +    if (!hit?.collider || hit.collider.shapeType() !== R.ShapeType.Cuboid) return false;
 +    const body = hit.collider.parent();
@@ -25,6 +24,14 @@
 +    // Test just inside this box, one capsule radius along the contacted face.
 +    // If the face continues, preserve the original climb even on a diagonal.
 +    const w = hit.witness1, inset = controller.offset();
++    // The sweep can report the same contact twice. Distinct obstacles
++    // or separate contact points keep the original response.
++    for (let i = 1, n = controller.numComputedCollisions(); i < n; ++i) {
++      const next = controller.computedCollision(i);
++      if (!next || next.collider?.handle !== hit.collider.handle) return false;
++      const q = next.witness1;
++      if (Math.hypot(q.x - w.x, q.y - w.y, q.z - w.z) > inset) return false;
++    }
 +    const reach = Math.sign(along) * this.phys.capsule.radius() / Math.hypot(x, z);
 +    return !hit.collider.containsPoint({
 +      x: w.x - inset * x - reach * z,
@@ -33,7 +40,7 @@
 +    });
 +  }
    private swordBlocked() {
-@@ -854,3 +879,3 @@
+@@ -854,3 +886,3 @@
        this.energy > 0.03 &&
 -      v.y < 2;
 +      v.y < 2 && !this.passingCorner(dir);
@@ -43,5 +50,5 @@
 @@ -127,3 +127,3 @@
      "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
 -    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
-+    "src/game.ts": "a246eae63998c25c75d9a7177590e2277b1beebb7d060f7df6e29da985dfcdbe",
++    "src/game.ts": "0e3127e6a444ddb0eeea931b7df459e5c62f9cf45907462cbccb11809c56758e",
      "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",

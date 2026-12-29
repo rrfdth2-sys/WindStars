@@ -1,6 +1,6 @@
 """Offline checks of recorded C03 inputs and solver outputs. No private game tree required."""
 from hashlib import sha256
-from math import cos, isclose
+from math import cos, dist, isclose
 from pathlib import Path
 import gzip
 import json
@@ -14,6 +14,7 @@ OLD = ROOT / 'checks/c03-input-20261229'
 PATCH = ROOT / 'forge/c03-slope/passing-corner.patch'
 D = '701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae'
 CORNER = '36ce0cb1a9a6ea88a592958205613dfa39874a4654f85344a9d25dd96a0911b9'
+FINAL = 'bcb0f6b1e72a7a9d3af204960bf4294fa4bcf7e66ae24fdfb7355a0d731c2a43'
 WEB_LOG = '91368b336efd3c10adc6f6996612ad16327af1ed52cfc2143488592b4d22d17d'
 KEYS = ('step', 'control', 'id', 'type', 'x', 'y')
 SIZES = {'match': 378, 'noJump': 397, 'jump-258': 312, 'jump-259': 312,
@@ -30,39 +31,43 @@ def read(path):
 
 def verify_source():
     s, b = read(OUT / 'source.json'), read(OUT / 'build.json')
-    assert s['source'] == b['source'] == CORNER and s['parent'] == s['reverse'] == D
+    assert s['source'] == b['source'] == FINAL and s['parent'] == s['reverse'] == D
     assert (s['files'], s['unchanged'], s['pins']) == (857, 855, 83)
     assert set(s['changed']) == {'src/game.ts', 'tools/m04-69.mjs'}
     assert s['rejectedDoubleApply'] and s['updatedPin'] == 'src/game.ts'
     assert s['untouched'] == read(OLD / 'source.json')['untouched']
     patch = PATCH.read_bytes()
-    assert len(patch) == s['bytes'] == 2225
-    assert digest(patch) == s['patch'] == '7b2273c3771adec949dded6eeafd40df6c516f9c60bb06a17081d275b0efa3fc'
+    assert len(patch) == s['bytes'] == 2633
+    assert digest(patch) == s['patch'] == '87ffbb2710a6b099b50d14871b448f1e2fc63d34e647839f45cbd4c253d365cb'
     assert [line[6:] for line in patch.decode().splitlines() if line.startswith('+++ b/')] == list(s['changed'])
     assert b['typecheck'] and b['webFiles'] == 101 and b['static'] == 70
     assert b['verified'] == 'OK 101 ' + b['web']
-    assert b['web'] == 'b1937cd3183a8a6432a9f331573ed51cde46b942e2e1b92c5c0e64ed92269ab3'
-    assert b['webByteDelta'] == b['bytes'] - 28257902 == 680
+    assert b['web'] == '291cf4de586a46360a7257055c8a28bfb1ec1c5bdb20369c37f86e0b6e83de41'
+    assert b['webByteDelta'] == b['bytes'] - 28257902 == 859
     assert (b['chunks'],b['reachable'],b['storage'],b['rejected']) == (29,29,30,6)
     assert b['effective'] == 57 and b['flags'] == 40
     for k in ('staticDigest','runtime','model','observed'):
         assert b[k] == read(OLD / 'build.json')[k]
-    print('Corner patch, source inventory and offline build receipts verified.')
+    print('Corner2 patch, source inventory and offline build receipts verified.')
 
 
 def load_trials(variant):
     b = gzip.decompress((OUT / (variant+'.jsonl.gz')).read_bytes())
     assert digest(b) == {
         'D':'026d4ddcd19c79cb9365f5eaf6cd7959dedf2e3a6b49ecc84f2f1987bf631b09',
+        'Corner2':'53109cc4a103737a05c0a1d0b9638de4990b29cac7b978097bc539ba30ba58ff',
         'Corner':'9d5c8db7aea8722b7e8d32d9e37d009fcffb2daed548205751df4bc60a562291'
     }[variant]
     trials = {r['name']:r for r in map(json.loads,b.splitlines())}
-    assert set(trials)==set(SIZES)
-    for k, n in SIZES.items():
+    expected = dict(SIZES)
+    if variant=='Corner2':
+        expected.update(pan83=312,pan87=312)
+    assert set(trials)==set(expected)
+    for k, n in expected.items():
         r = trials[k]
         assert r['steps'] == len(r['rows']) == n
         assert r['variant'] == variant and r['web'] == WEB_LOG
-        assert r['source'] == (D if variant == 'D' else CORNER)
+        assert r['source'] == {'D':D,'Corner':CORNER,'Corner2':FINAL}[variant]
         assert r['fresh'] and r['start'][::2] == [0,115] and r['beforeArm'] == 19630
         assert r['bindings']=='f7f958776e8f042a7dede96c17bae515aaaab3c6566cb340825b6fcf8a59b239'
         assert r['driver']=='b7a43ec8d83f418e69ef36d75b4ddd3c8ee394af6dc89ec97b6005f8d715aa97'
@@ -144,8 +149,62 @@ def verify_motion(d,c):
     print(sum(SIZES.values()),'paired solver steps. Head-on climb, oblique climb and deliberate glide unchanged.')
 
 
+def verify_geometry(d):
+    for k, expected in [('match', .1053), ('slant', .9822), ('head', 2.0474)]:
+        row = next(r for r in d[k]['rows'] if r['wall'])
+        contact = next(h for h in row['contacts'] if abs(h['normal'][1])<.56 and h['relY']>.32)
+        box = d[k]['shapes'][contact['c']]
+        assert box['kind']=='Cuboid' and box['fixed'] and not box['sensor']
+        assert isclose(contact['normal'][0],1,abs_tol=.0001)
+        distance = contact['witness'][2] - (box['at'][2] - box['half'][2])
+        assert isclose(distance,expected,abs_tol=.0001)
+        assert (distance < .30)==(k=='match')
+        assert (row['front'][1] is None)==(k=='match')
+    print('The glancing contact is 0.105 m from the box edge. Both intentional climbs have a continuing face.')
+
+
+def verify_nearby(d, c, final):
+    b = gzip.decompress((OUT / 'pan.jsonl.gz').read_bytes())
+    assert digest(b)=='764cb50f3fc27ef2900739656eb927488e6132f4bb20bdc0e93263bc18d87f38'
+    trials = {(r['name'],r['variant']):r for r in map(json.loads,b.splitlines())}
+    for k in ('pan83','pan87'):
+        old = trials[k,'D']
+        first = trials[k,'Corner']
+        v2 = final[k]
+        assert old['source']==D and first['source']==CORNER and v2['source']==FINAL
+        assert old['shapes']==first['shapes']==v2['shapes']
+        assert project(old['events'])==project(first['events'])==project(v2['events'])
+        expected = [dict(e) for e in d['match']['events'] if e['step']<312]
+        for e in expected:
+            if e['control']=='world' and e['type']=='pointermove':
+                e['x']=538-int(k[3:])
+        assert project(expected)==project(old['events'])
+        assert all(len(sample['rows'])==312 for sample in (old,first,v2))
+        assert old['rows'][300]['anim']=='glide'
+        assert all(r['grounded'] and not r['climb'] for r in v2['rows'][221:300])
+        assert v2['rows'][300]['anim']=='jump' and not v2['rows'][300]['glide']
+        if k=='pan87':
+            assert first['rows']==v2['rows']
+            continue
+        assert first['rows'][255]['climb'] and first['rows'][300]['anim']=='glide'
+        assert first['rows'][:255]==v2['rows'][:255]
+        one,two=first['rows'][254]['contacts']
+        assert one['c']==two['c']
+        assert isclose(dist(one['witness'],two['witness']),.000036,abs_tol=.000001)
+        assert dist(one['witness'],two['witness'])<.012
+        assert [e['c'] for e in d['head']['rows'][237]['contacts']]==[1,0]
+    for name in SIZES:
+        assert final[name]['events']==c[name]['events'] and final[name]['rows']==c[name]['rows']
+        assert final[name]['shapes']==c[name]['shapes']
+    print(sum(SIZES.values()) + 2*312, 'total paired solver steps.')
+    print('83, 85 and 87 px all jump on step 301. All seven earlier candidate trajectories reproduced.')
+
+
 if __name__=='__main__':
     verify_source()
     original, candidate = map(load_trials, ('D','Corner'))
     verify_web(original['match'])
-    verify_motion(original,candidate)
+    final = load_trials('Corner2')
+    verify_motion(original,final)
+    verify_geometry(original)
+    verify_nearby(original,candidate,final)
