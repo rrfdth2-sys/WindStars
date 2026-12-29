@@ -1,0 +1,155 @@
+{
+  "source": "Four D 63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "test": "Native event scheduling. Synthetic intervals. No screen timing.",
+  "native": {
+    "D-split": {
+      "raw": "4eb06903fb9d369fb079f80b1d18115840e7187625a3c439d0be3e1fff40527d",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 306,
+      "events": 47,
+      "displays": 60
+    },
+    "D-stall": {
+      "raw": "da609cc9c3c471b68b336907a14639f76abf20f60365130ac71a23f30039065b",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 306,
+      "events": 47,
+      "displays": 53
+    },
+    "D-limits": {
+      "raw": "b6ea1b5173d864fc8af50fd18bccfba0437ef91bd5910a771c5cc75902aa5f2a",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 423,
+      "events": 71,
+      "displays": 73
+    },
+    "D-q-split": {
+      "raw": "0381ed6b7668ed7dde31b0fcabb9e876c333db82e9ebd65edae1051760fede41",
+      "schedule": "c5cd525a1b13260b1493d90f4fe6bf6a0f43f4e64f2c10f5e7f5eead2c4632c6",
+      "host": "a1fcf1df6aa810a087c392e1de5f8905f1552ef842b8ed7d7246c0b2573ebd6b",
+      "steps": 114,
+      "events": 7,
+      "displays": 22
+    },
+    "D-q-stall": {
+      "raw": "8374105a084045c8d4479ce728d7cc2178ef0a7c15bd7d7bca1b4ea614a9787e",
+      "schedule": "c5cd525a1b13260b1493d90f4fe6bf6a0f43f4e64f2c10f5e7f5eead2c4632c6",
+      "host": "a1fcf1df6aa810a087c392e1de5f8905f1552ef842b8ed7d7246c0b2573ebd6b",
+      "steps": 114,
+      "events": 7,
+      "displays": 21
+    },
+    "D-steer": {
+      "raw": "c7b4cf8b6ff7d77e3a478a4a98614eece510cc17e8506c0e8d5366f533b9430a",
+      "schedule": "35dd858ebc17314116335b9c9b0236320ffe8125f280bf82b12159778e0d2962",
+      "host": "85712aa206901e44ea7391395b73213b5920fa14fad0b76d163ee94afe3e5edc",
+      "steps": 118,
+      "events": 11,
+      "displays": 22
+    },
+    "TapAim-split": {
+      "raw": "968909b257cc54c51e25b5e75e4c7b654b397b870fe7d76b20ad20e877045242",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 306,
+      "events": 47,
+      "displays": 60
+    },
+    "TapAim-stall": {
+      "raw": "579521bf7bddc4ac2a09388bffa7a10e83605029ba2cac503aef0ebd41393d6e",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 306,
+      "events": 47,
+      "displays": 53
+    },
+    "TapAim-limits": {
+      "raw": "fccd1722275ca7d7d05e3eec42feab2e07da8de047e92d529f1fc3c8aa3f0672",
+      "schedule": "b641dd70b8ea6199ec05085c17aefd49f3dae3897df3fa4be6ff5337be3514aa",
+      "host": "5b74ed9f5774369a9aeeed6093055b03a2968a5c92fa981522e3dd0cf684dbcd",
+      "steps": 423,
+      "events": 71,
+      "displays": 73
+    },
+    "TapAim-q-stall": {
+      "raw": "c93ce990be10cdb51ee99a60c08acd822778fec16955a897ea503f18f932e265",
+      "schedule": "c5cd525a1b13260b1493d90f4fe6bf6a0f43f4e64f2c10f5e7f5eead2c4632c6",
+      "host": "a1fcf1df6aa810a087c392e1de5f8905f1552ef842b8ed7d7246c0b2573ebd6b",
+      "steps": 114,
+      "events": 7,
+      "displays": 21
+    },
+    "TapAim-steer": {
+      "raw": "0c6c6acdc01c865fc8eab7fc715eefb8f49e9e4af3fee3a4038656a62eaa847e",
+      "schedule": "35dd858ebc17314116335b9c9b0236320ffe8125f280bf82b12159778e0d2962",
+      "host": "85712aa206901e44ea7391395b73213b5920fa14fad0b76d163ee94afe3e5edc",
+      "steps": 118,
+      "events": 11,
+      "displays": 22
+    }
+  },
+  "build": {
+    "failedPreflights": [
+      {
+        "exit": 1,
+        "sha256": "a035c2d2d16e36eac9fec526e0110158e9cf6318ba0a4a00d73a4954242f2685",
+        "reason": "Reversal driver only knew the previous single game.ts pin. Added exact main.ts reversal comparison."
+      },
+      {
+        "exit": 1,
+        "sha256": "42b1ce679e3084bd5aff1f16453023ca0d9ca1375bb6295eb772a1e0b70b37a9",
+        "reason": "The stock adapter inserts readTideFoot in the examined range. Compare the two edited regions separately and require the rest, including that insertion, to be identical."
+      }
+    ],
+    "warning": "Vite chunk size warning above 500 kB after minification.",
+    "log": "cf008cd945fca01fb8d6d4c7285f44af39381fd2818853936477666f2712fea2"
+  },
+  "prior": {
+    "rateRef": "5a8c65e3bb3f0176c917eca2e1eaad6a147a5b01",
+    "path": "checks/c03-r8-20261226/rates.json",
+    "blob": "0c24b8b9a7d3b81b4b202e08b123b70e0c190885",
+    "scope": "R20 cadence harness, fixed simulation at 60 Hz. No GPU timing. The 120 Hz check samples both poses in each simulation step.",
+    "n": 656,
+    "rates": [
+      [
+        10,
+        25,
+        0
+      ],
+      [
+        15,
+        38,
+        0
+      ],
+      [
+        20,
+        51,
+        0
+      ],
+      [
+        30,
+        77,
+        0
+      ],
+      [
+        60,
+        155,
+        0
+      ],
+      [
+        120,
+        310,
+        0
+      ]
+    ],
+    "contacts": [
+      14,
+      37,
+      64,
+      101
+    ]
+  }
+}
