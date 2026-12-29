@@ -30,6 +30,25 @@ flock -n -E 73 /tmp/windstars-render-serial.lock nice -n 12 ionice -c3 taskset -
 
 自然出生和站台之间有明确的菜单导入与重载。两段不能合成从草原到高站或地下的连续联程。完整档案往返依据同一运行树的旧证据，Windows 双击、Android、真实玩家旧档及车辆动态净空不在云端短测范围。
 
+## 核验原始记录和下载文件
+
+同一输入重新运行后，可用下列命令逐项检查新记录。文件名带随机值，运行步数、采样时机和导出摘要可能与留档不同。
+
+```sh
+python3 -B "$HERE/verify.py" "$TEMP/smoke"
+```
+
+仅核验本次留档时不需要完整源码或浏览器。下载后把 `DOWNLOADED` 设为实际 ZIP 的完整路径。校验器只读，不解压也不执行包内程序。
+
+```sh
+cd "$HERE"
+sha256sum --quiet -c SHA256SUMS
+python3 -B verify.py | cmp - gate.json
+python3 -B verify-download.py "$DOWNLOADED" | cmp - library-check.json
+```
+
+`release.json.gz` 解压后是本次菜单、按键、车站按钮、状态摘要和渲染帧的原始脱敏记录。每个文档分别计步，渲染帧采样不覆盖所有内部求解步。`run.json` 另存进程关闭后的文件摘要。记录只含合成测试数据的必要字段与摘要，无可直接导入的存档。
+
 ## 撤回
 
 关闭游戏和启动器，从原包的独立解压目录打开旧版。两版资料目录各自保留。不要混装新旧启动器、网页、运行依赖或复制 Profile。源码层回退按上游复核说明逆序进行，本次不改游戏代码。
