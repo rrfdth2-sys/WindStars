@@ -302,3 +302,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 从 [e6d14ae](https://github.com/rrfdth2-sys/WindStars/commit/e6d14ae996077e52f823250ecfaa22d924ce08e5) 复用已验完整世界、菜单和独立浏览器资料目录。已复核 [128 个归档文件](checks/k-mirror-save-preview-20261229/receipt.json)，解压后 101 项网页入口和 17 项运行依赖通过，70 项原资源未变。保留 e21d77a 对应的旧包和旧资料，新增 [存档导入与回退说明](checks/k-mirror-save-preview-20261229/SAVE.zh-CN.txt)。下一步从实际新包解压目录复核自然出生、步行、存读档和车站联锁。未合并性能实验，未改地图或签发。
 
 [新包解压入口实测](checks/k-mirror-save-preview-20261229/README.zh-CN.md) 已完成。风语草原自然出生并实走 10.89 米，真实菜单导出、导入合成站台档、备份原进度并在退出后逐字节复核通过。车站召车后原车空行 3.01 米，急停后 24 步保持静止。私有 ZIP 回读一致，原包和资料未覆盖。步行段与车站段由菜单重载分隔，本轮未验全程联运、行车动态净空、Windows 硬件帧率或 Android。
+
+## 2026-12-30 · M04 风语草原逐蜜候选
+
+从 [存档版 bcba724](https://github.com/rrfdth2-sys/WindStars/commit/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98) 分出 [草坡步行观察点](checks/m04-ecology-mirror-20261230/README.zh-CN.md)。复用原地形、M04 顶点色和 E09 蕨类实例。近景 3 批 5,564 三角，地下及远处隐藏。编译、101 项双入口、27 项独立组件测试和增量回退通过。新增存档键、碰撞、实时灯和轨道均为零。实景输入、同机位画面和帧阶段待核验。原交付包及冻结内容未变。
