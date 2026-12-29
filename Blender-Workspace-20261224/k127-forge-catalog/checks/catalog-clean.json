@@ -1,0 +1,90 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "catalogSHA256": "fdd5f6fa4a563e9beb8e8a6ec8c41728dbd643c8262d8bc33ce6121bc4abaf0d",
+  "scope": "review-only",
+  "audit": [
+    {
+      "id": "pine",
+      "archiveSHA256": "a323886b07430527ede2fdeca5ff6b467c9a55b91806c2cc7eb17fba2821c060",
+      "receipts": "3f1a995eb6d370f8072ba82e8abe74b9c442a1f0",
+      "members": 32,
+      "hashes": 31,
+      "digitalSignature": "NOT PROVIDED",
+      "cc0Notices": 0,
+      "blenderFiles": 1,
+      "nativeFiles": 2,
+      "driver": "pine",
+      "verified": true,
+      "release": false
+    },
+    {
+      "id": "east",
+      "archiveSHA256": "5092d781d7bb99175fd1f037475788f9e3eb6389e3e23f5981042407d3befb59",
+      "receipts": "f836826a36e718b6690d89a9e5157c67d90de12d",
+      "members": 31,
+      "hashes": 30,
+      "digitalSignature": "NOT PROVIDED",
+      "cc0Notices": 0,
+      "blenderFiles": 1,
+      "nativeFiles": 2,
+      "driver": "east",
+      "verified": true,
+      "release": false
+    }
+  ],
+  "batch": "review-clean",
+  "mode": "blender",
+  "result": [
+    {
+      "id": "pine",
+      "driverSHA256": "6d8549e6d79e68cb17597ff283c7f6eccefef3cbe1601662cc26ac100c4afd61",
+      "archiveSHA256": "a323886b07430527ede2fdeca5ff6b467c9a55b91806c2cc7eb17fba2821c060",
+      "recipeSHA256": "641d8334a86d83a246412e2373493b1136a72dae8851a20d6b57e4946f4cf53f",
+      "recipeNativeInputs": 2,
+      "originalForgeCompiled": false,
+      "nativeFilesMatched": 0,
+      "hostFilesVerified": 0,
+      "blender": "4.3.2",
+      "reopened": true,
+      "reviewLayers": 4,
+      "geometrySHA256": "9a37552a777fe3d1fcd197ccf99a3b268f8669cdce5a94af9eac741e403a5614",
+      "blendSHA256": "eb02839c4a5de1bff3bac644af905002f9f180b5941dc498b1e12dbc1665f5cc",
+      "editable": "pine/Study/WindStars-Pine-South.blend",
+      "glbSHA256": {
+        "single-near.glb": "c9528c1c6307d8cb70999881859ef625d48be5e08fbe359112048b3a884f4c61",
+        "twin-near.glb": "1bd9f251b4a4357c54f8d9f6873025f253ab7627f8aabb4f3563eac52c5fe219",
+        "single-far.glb": "c0796e2b14992d30c8dd1d95155b1fba6c4ae8984d6717e406b353896dacb25f",
+        "twin-far.glb": "ae5a4c9aacad275fc61b29dcff7d6d620d07a28d7707fb03fa4eebb5785669fb"
+      },
+      "identicalGLBs": 4,
+      "gameWrites": false
+    },
+    {
+      "id": "east",
+      "driverSHA256": "552837e47150117da845edc1fabbf84b07a80ac6989276ade8dee162054535cc",
+      "archiveSHA256": "5092d781d7bb99175fd1f037475788f9e3eb6389e3e23f5981042407d3befb59",
+      "recipeSHA256": "bf18db6d9662708807011acc6f7ab3d62e279570f348c00381d11c98fd945ea5",
+      "recipeNativeInputs": 2,
+      "originalForgeCompiled": false,
+      "nativeFilesMatched": 0,
+      "hostFilesVerified": 0,
+      "blender": "4.3.2",
+      "reopened": true,
+      "reviewLayers": 4,
+      "geometrySHA256": "e911a5f32e99f2d8685aadac9951c37ad2c1b588eb77af08db94143d92e8a781",
+      "blendSHA256": "55b7950b9e5d3b56636949909079a5b54cff5ad40308996587ad04136db5ea51",
+      "editable": "east/Study/WindStars-East-Walk.blend",
+      "glbSHA256": {
+        "waymarks-far.glb": "b4478efc426031eff3b39546bed719fb870bf14c82d3f25ae99ff873583d46b9",
+        "waymarks-near.glb": "1f29fe66016b4c5813e06ff1e86b177f7d5b5ac5955f31f0c5ae74fc9ecb0b51"
+      },
+      "identicalGLBs": 2,
+      "gameWrites": false
+    }
+  ],
+  "sourcesUnchanged": true,
+  "gamePlacement": "NOT RUN",
+  "studioImport": "HOLD",
+  "approved": false,
+  "publish": false
+}
