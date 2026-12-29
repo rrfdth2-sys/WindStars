@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 23:10 P0 北段主隧道静态碰撞源头烘焙试点 / 性能 HOLD
+
+- [dffcdbf1](https://github.com/rrfdth2-sys/WindStars/commit/dffcdbf1d46ac157630727016e589e55a9ec4a4a)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/dffcdbf1d46ac157630727016e589e55a9ec4a4a/checks/p0-128-four-bore-bake-20261229/README.zh-CN.md) blob 0b31e54bb8ee427e16ca9c75a39eb71ef4320ff8。真实20.531368m北段55侧墙/拱顶→8静态烘焙件，460→413（−10.22%），全回程6439→6392（−0.73%）；外观网格及材质摘要相同，保护独立轨头/端挡/检修口。174实体接缝扫掠两版均通过，原版6细射线漏点→0；64步约3.196m接地、碰墙/检修口/双向净空、112步行车1.675m、迟到障碍后3.565m制动轨迹一致；7拒绝回退。
+- 原生ABBA各352步、5.867模拟秒，P50/P95 1.544/9.103→5.908/21.004ms、线程CPU581.766→1394.833ms、总墙钟1178.366→2811.886ms。合并件AABB体积和96.305→153.568m³（约+59%，非已证因果），无性能净收益。33文件回读，候选HOLD默认关闭，停止扩展；完整大世界、连续乘降/跨井、Web与硬件FPS/Android NOT RUN。冻结、画质、原图、双挡架不动，新轨0m，无APK。
+- 暂停反复局部物理微调，优先当前Mirror K存档版真实同一会话连续联程验收，测量实际游戏热点以指导后续性能重点。
+
 ## 2026-12-29 · 22:52 P0 原生共享边与局部碰撞候选，安全试点通过 / 性能 HOLD
 
 - [b13b735](https://github.com/rrfdth2-sys/WindStars/commit/b13b735798db5470b5ad85e0adbc63aec969df33)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/b13b735798db5470b5ad85e0adbc63aec969df33/checks/p0-128-four-neighbour-contacts-20261229/README.zh-CN.md) blob d7678175ef066ba10d2590775eb647a91ecbf3cd。蕨桥554原件、7624面、882共享边；1728次支撑判定无等距反转（0/64），200件三轮600探针、旧令牌失效、11异常保守回退；86步步行、181步制动1.334368m一致，原外观指纹不变。
