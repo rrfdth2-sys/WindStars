@@ -1,0 +1,779 @@
+{
+  "method": "Controlled callbacks of 100 ms simulated each. Six actual solves per callback. Time includes screen capture and browser automation. No FPS.",
+  "A": {
+    "web": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+    "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+    "observer": "25cb2413643c8270e521d0d42000eb1b91a3af7243502f0248554a65a00c33dd",
+    "engine": "158.0.8127.0",
+    "files": 89,
+    "errors": 0,
+    "frameHash": "1f28e1b3bfc60ae5c876dafd62c2f0297ce8090fa640a5c17b906d3f9a9701fc",
+    "touches": [
+      [
+        48,
+        "click",
+        "board",
+        true
+      ],
+      [
+        126,
+        "click",
+        "exit",
+        true
+      ]
+    ],
+    "visualSnapshots": {
+      "platform": {
+        "n": 48,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6143,
+        "draw": 174,
+        "tri": 870545,
+        "full": 4,
+        "queries": 7424,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "boarding": {
+        "n": 66,
+        "ground": true,
+        "capsule": false,
+        "phase": "board",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6020,
+        "draw": 186,
+        "tri": 877151,
+        "full": 6,
+        "queries": 10069,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "seat": {
+        "n": 102,
+        "ground": true,
+        "capsule": false,
+        "phase": "ride",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 195,
+        "tri": 876746,
+        "full": 28,
+        "queries": 17176,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "exit": {
+        "n": 144,
+        "ground": true,
+        "capsule": false,
+        "phase": "exit",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 180,
+        "tri": 872731,
+        "full": 52,
+        "queries": 25309,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "landed": {
+        "n": 180,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 54,
+        "queries": 30785,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "walk": {
+        "n": 204,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 56,
+        "queries": 34530,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "back": {
+        "n": 228,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 175,
+        "tri": 870547,
+        "full": 58,
+        "queries": 38275,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      }
+    },
+    "travel": {
+      "outward": 0.7425308227539062,
+      "back": 6.866455078125e-05
+    },
+    "legacyKeys": 8,
+    "quality": 2,
+    "adaptive": false,
+    "shadows": true,
+    "screen": [
+      844,
+      390
+    ],
+    "mode": "rider",
+    "navigatorOffline": true,
+    "requests": {
+      "requestedOffline": true,
+      "serviceWorkersBlocked": true,
+      "checked": 92,
+      "foreign": 0,
+      "failures": 0,
+      "sockets": 0,
+      "enforced": true
+    },
+    "secondsWithLaunch": 52.749,
+    "secondsWithCaptures": 12.28473,
+    "simSteps": 180,
+    "simSeconds": 3.0,
+    "simPerWall": 0.244206,
+    "scheduledCallbacks": 30,
+    "fullIndexes": 54,
+    "queries": 30851,
+    "colliders": 19640,
+    "rigidBodies": 627,
+    "guard": [
+      106,
+      7784
+    ],
+    "ms": {
+      "solver": [
+        29.8,
+        41.2
+      ],
+      "queryStep": [
+        0.0,
+        0
+      ],
+      "queryOther": [
+        0.0,
+        57.4
+      ],
+      "readMs": [
+        14.05,
+        22.0
+      ],
+      "wall": [
+        143.9,
+        192.5
+      ]
+    },
+    "callbackCpuMs": {
+      "ThreadTime": [
+        157.7015,
+        225.028
+      ],
+      "ProcessTime": [
+        185.0,
+        310.0
+      ],
+      "TaskDuration": [
+        177.801,
+        1327.662
+      ],
+      "ScriptDuration": [
+        171.423,
+        1312.492
+      ]
+    },
+    "screenshotSteps": {
+      "platform": 48,
+      "boarding": 66,
+      "seat": 102,
+      "exit": 144,
+      "landed": 180,
+      "walk": 204,
+      "back": 228
+    }
+  },
+  "E": {
+    "web": "10ce27f96173b5c43021f8ad997b45dd500b57587745a45a922af16f93da3f87",
+    "launcher": "620e9287822eea4104d1ed7e611bdf6fc562f8206e3abc86a0f5010d202ab5ae",
+    "observer": "25cb2413643c8270e521d0d42000eb1b91a3af7243502f0248554a65a00c33dd",
+    "engine": "158.0.8127.0",
+    "files": 89,
+    "errors": 0,
+    "frameHash": "b84a5ab8592a6ac2da61df9cf812ee218d4456a3f7aacab95bd9fa6430076836",
+    "touches": [
+      [
+        48,
+        "click",
+        "board",
+        true
+      ],
+      [
+        126,
+        "click",
+        "exit",
+        true
+      ]
+    ],
+    "visualSnapshots": {
+      "platform": {
+        "n": 48,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6143,
+        "draw": 174,
+        "tri": 870545,
+        "full": 4,
+        "queries": 6464,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "boarding": {
+        "n": 66,
+        "ground": true,
+        "capsule": false,
+        "phase": "board",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6020,
+        "draw": 186,
+        "tri": 877151,
+        "full": 6,
+        "queries": 8779,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "seat": {
+        "n": 102,
+        "ground": true,
+        "capsule": false,
+        "phase": "ride",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 195,
+        "tri": 876746,
+        "full": 28,
+        "queries": 14770,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "exit": {
+        "n": 144,
+        "ground": true,
+        "capsule": false,
+        "phase": "exit",
+        "canBoard": false,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 180,
+        "tri": 872731,
+        "full": 52,
+        "queries": 21637,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "landed": {
+        "n": 180,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 54,
+        "queries": 26417,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "walk": {
+        "n": 204,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 174,
+        "tri": 870545,
+        "full": 56,
+        "queries": 29682,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      },
+      "back": {
+        "n": 228,
+        "ground": true,
+        "capsule": true,
+        "phase": "walk",
+        "canBoard": true,
+        "body": [
+          19640,
+          627
+        ],
+        "masked": 6016,
+        "draw": 175,
+        "tri": 870547,
+        "full": 58,
+        "queries": 32947,
+        "car": [
+          1.8000000000000007,
+          0
+        ]
+      }
+    },
+    "travel": {
+      "outward": 0.7425308227539062,
+      "back": 6.866455078125e-05
+    },
+    "legacyKeys": 8,
+    "quality": 2,
+    "adaptive": false,
+    "shadows": true,
+    "screen": [
+      844,
+      390
+    ],
+    "mode": "rider",
+    "navigatorOffline": true,
+    "requests": {
+      "requestedOffline": true,
+      "serviceWorkersBlocked": true,
+      "checked": 92,
+      "foreign": 0,
+      "failures": 0,
+      "sockets": 0,
+      "enforced": true
+    },
+    "secondsWithLaunch": 60.587,
+    "secondsWithCaptures": 13.17297,
+    "simSteps": 180,
+    "simSeconds": 3.0,
+    "simPerWall": 0.227739,
+    "scheduledCallbacks": 30,
+    "fullIndexes": 54,
+    "queries": 26483,
+    "colliders": 19640,
+    "rigidBodies": 627,
+    "guard": [
+      106,
+      7784
+    ],
+    "ms": {
+      "solver": [
+        34.05,
+        46.3
+      ],
+      "queryStep": [
+        0.0,
+        0
+      ],
+      "queryOther": [
+        0.0,
+        59.7
+      ],
+      "readMs": [
+        14.35,
+        20.7
+      ],
+      "wall": [
+        143.7,
+        253.8
+      ]
+    },
+    "callbackCpuMs": {
+      "ThreadTime": [
+        169.0605,
+        262.609
+      ],
+      "ProcessTime": [
+        200.0,
+        320.0
+      ],
+      "TaskDuration": [
+        186.7585,
+        1558.74
+      ],
+      "ScriptDuration": [
+        183.807,
+        1513.692
+      ]
+    },
+    "screenshotSteps": {
+      "platform": 48,
+      "boarding": 66,
+      "seat": 102,
+      "exit": 144,
+      "landed": 180,
+      "walk": 204,
+      "back": 228
+    }
+  },
+  "matchedRows": 31,
+  "differences": {
+    "n": 0,
+    "fixed": 0,
+    "solves": 0,
+    "fleet": 0,
+    "active": 0,
+    "total": 0,
+    "buffers": 0,
+    "quality": 0,
+    "auto": 0,
+    "shadow": 0,
+    "width": 0,
+    "height": 0,
+    "cam": 0,
+    "xyz": 0,
+    "ground": 0,
+    "rig": 0,
+    "body": 0,
+    "busy": 0,
+    "anim": 0,
+    "hp": 0,
+    "phase": 0,
+    "owner": 0,
+    "station": 0,
+    "revision": 0,
+    "capsule": 0,
+    "cart": 0,
+    "block": 0,
+    "motion": 0,
+    "shape": 0,
+    "stock": 0,
+    "jade": 0,
+    "tide": 0,
+    "points": 0,
+    "yard": 0,
+    "controls": 0,
+    "label": 0,
+    "canBoard": 0,
+    "dismount": 0,
+    "lift": 0,
+    "weather": 0,
+    "draw": 0,
+    "tri": 0,
+    "masked": 0,
+    "full": 0
+  },
+  "equalStates": true,
+  "allWorldPixelsEqual": true,
+  "allCompositePixelsEqual": false,
+  "images": {
+    "platform": {
+      "step": 48,
+      "rgba": {
+        "hashes": [
+          "a8072dab7b01d2facb5af96f4ce739439d5255776bac1ef3281f7dd60e68532d",
+          "a8072dab7b01d2facb5af96f4ce739439d5255776bac1ef3281f7dd60e68532d"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "eabed3c5d725ae4b3255ed0ec8112cfcb6653fc451d9e5ff06cd823040883c8d",
+          "fab5a7df156e3370bf5bfa88569cdf92055f6e95abc08601be4129a5f057001c"
+        ],
+        "n": 329160,
+        "changed": 27160,
+        "max": 84,
+        "overOne": 24053,
+        "overFour": 17530,
+        "meanMaxChannel": 0.6210444768501641,
+        "region": [
+          211,
+          70,
+          632,
+          161
+        ],
+        "colorLowerBound": 4096
+      }
+    },
+    "boarding": {
+      "step": 66,
+      "rgba": {
+        "hashes": [
+          "5c86ec050926a17bce92bf1222c80ae59f2fe1000ebfc3d02a1d2fd605069b4c",
+          "5c86ec050926a17bce92bf1222c80ae59f2fe1000ebfc3d02a1d2fd605069b4c"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "feaa8e8537343b7a423e01f4fc74dba32d17d58b7aee6e9139a5ba6c533fecc1",
+          "feaa8e8537343b7a423e01f4fc74dba32d17d58b7aee6e9139a5ba6c533fecc1"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    },
+    "seat": {
+      "step": 102,
+      "rgba": {
+        "hashes": [
+          "03a8cf2911ef5896205b14564bc0c5b94bc2689e5111efc29962dfe472192ce5",
+          "03a8cf2911ef5896205b14564bc0c5b94bc2689e5111efc29962dfe472192ce5"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "928596702831a3e545e83ab6fcce15996a458c8d06061b60afa53adc29d6d842",
+          "928596702831a3e545e83ab6fcce15996a458c8d06061b60afa53adc29d6d842"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    },
+    "exit": {
+      "step": 144,
+      "rgba": {
+        "hashes": [
+          "70054c8210d1bfa54797bd3c6596c5164d161e0a64ef8f2598cac30b44bff6a1",
+          "70054c8210d1bfa54797bd3c6596c5164d161e0a64ef8f2598cac30b44bff6a1"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "cca42ac25b755db08bc10511a8547940146314c63398ce2d028f79f755d9dec9",
+          "cca42ac25b755db08bc10511a8547940146314c63398ce2d028f79f755d9dec9"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    },
+    "landed": {
+      "step": 180,
+      "rgba": {
+        "hashes": [
+          "48f3135ccb4437ee21c0e309cca91ab28d4f883a1df974d6e71935c6f1d4caf9",
+          "48f3135ccb4437ee21c0e309cca91ab28d4f883a1df974d6e71935c6f1d4caf9"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "13c41f9135149414531fbd7ab327d3042aff8ee6ec87c733876873fe4104d3df",
+          "13c41f9135149414531fbd7ab327d3042aff8ee6ec87c733876873fe4104d3df"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    },
+    "walk": {
+      "step": 204,
+      "rgba": {
+        "hashes": [
+          "20fa69a06a3d4581a5529c392bc36cd9b77de66e3bc00ccb47b978f38f05ea1d",
+          "20fa69a06a3d4581a5529c392bc36cd9b77de66e3bc00ccb47b978f38f05ea1d"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "396670f092e1f5f3e0725edcf2c1a96511a1f8030a566e9395ae305d88eab677",
+          "396670f092e1f5f3e0725edcf2c1a96511a1f8030a566e9395ae305d88eab677"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    },
+    "back": {
+      "step": 228,
+      "rgba": {
+        "hashes": [
+          "0739bf775e71172c32d410d6d8828093e7103b9355f37e403f6f77caec58a71a",
+          "0739bf775e71172c32d410d6d8828093e7103b9355f37e403f6f77caec58a71a"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      },
+      "png": {
+        "hashes": [
+          "a3c4130211cb56b28cd230e6f71c858f43bd0d2abaf1d9f3e7d9ef0aeda1423b",
+          "a3c4130211cb56b28cd230e6f71c858f43bd0d2abaf1d9f3e7d9ef0aeda1423b"
+        ],
+        "n": 329160,
+        "changed": 0,
+        "max": 0,
+        "overOne": 0,
+        "overFour": 0,
+        "meanMaxChannel": 0,
+        "region": null,
+        "colorLowerBound": 4096
+      }
+    }
+  }
+}

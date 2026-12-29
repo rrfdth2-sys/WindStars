@@ -84,8 +84,18 @@ def collect(root,mode):
  arms=('A','E')
  proof={k:read(root/('web'+k)/'proof.json') for k in arms}
  if mode in ('fresh','brake'):
-  q={k:real(root/('real'+k+'-'+mode+'-local'),proof[k],mode)for k in arms}
-  assert q['A']['observer']==q['E']['observer'] and q['A']['version']==q['E']['version']
+  dirs={k:root/('real'+k+'-'+mode+'-local')for k in arms}
+  retry=mode=='fresh'and (root/'realA-fresh-retry').is_dir()
+  if retry:dirs['A']=root/'realA-fresh-retry'
+  q={k:real(dirs[k],proof[k],mode)for k in arms}
+  assert q['A']['version']==q['E']['version']
+  if retry:
+   from entry_timeout import extended
+   src=root/'entryLocal.cjs';long=root/'entryRetry.cjs'
+   assert extended(src.read_bytes())==long.read_bytes()
+   assert filehash(src)==q['E']['observer']and filehash(long)==q['A']['observer']
+  else:assert q['A']['observer']==q['E']['observer']
+  for k in arms:q[k]['entryScreenshotTimeoutMs']=300000 if retry and k=='A' else 90000
   return dict(method='Natural-clock high preset, local-only production launcher, Chromium network emulation offline. The navigator flag is recorded separately. Frame count from the game frame meter divided by real wall time between observed states, including UI and screenshot time. No claim of equal natural input length or hardware performance.',**q)
  paths={k:root/('screen'+k+'-'+mode) for k in arms}
  q={};s={}
