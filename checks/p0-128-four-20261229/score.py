@@ -7,7 +7,7 @@ def filehash(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def digest(o):return hashlib.sha256(json.dumps(o,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def pair(x):return [round(statistics.median(x),4),round(sorted(x)[math.ceil(len(x)*.95)-1],4)]
 def mean(x):return round(statistics.mean(x),4)
-def load(root,arm,mode,n):
+def load(root,arm,mode,n,control=None):
  p=root/('n'+arm+'-'+mode+str(n))/'samples.json'
  r=json.loads(p.read_bytes());rows=r['measurements']
  assert r['which']==mode and len(rows)==r['n']=={'walk':144,'rider':352,'tide':576}[mode]
@@ -19,7 +19,8 @@ def load(root,arm,mode,n):
   assert m['bodies']==627
  assert r['marks'][0]['full']-sum(x[12]for x in rows[:48])==1
  assert r['marks'][-1]['full']-sum(x[12]for x in rows)==(1 if mode=='walk'else 4)
- assert r['marks'][-1]['queries']-sum(x[11]for x in rows)=={'walk':0,'tide':168,'rider':72}[mode]
+ if control is None:control={'walk':0,'tide':168,'rider':72}[mode]
+ assert r['marks'][-1]['queries']-sum(x[11]for x in rows)==control
  r['sha']=filehash(p)
  return r
 def public(r):

@@ -1,0 +1,181 @@
+--- a/src/cartography/m02-shaft-entry.ts
++++ b/src/cartography/m02-shaft-entry.ts
+@@ -334,7 +334,8 @@
+    request:(side)=>{if(!junction.set(side)){denied++;return false;}return true;},
+    bind(query,vehicle,riderPresent){
+      actual=bindShaftHost({world,device,corridor,junction,ride,lead:high.heads,ridge:ridge.heads,
+-       supports:new Set([...support].map(c=>c.handle)),installed,dry:()=>dryAt(vehicle().view().s),vehicle,riderPresent,
++       supports:new Set([...support].map(c=>c.handle)),installed,
++       dry:()=>{const cart=vehicle();return dryAt((cart.motionState?.()??cart.view()).s);},vehicle,riderPresent,
+        query:(a,b,k)=>wheels(b)?query(a,b,k):{freeM:0,blockerId:"m02.shaft.missing-running-head"}});
+      return actual;
+    },publish(){
+--- a/src/cartography/m02-shaft-host.ts
++++ b/src/cartography/m02-shaft-host.ts
+@@ -87,7 +87,7 @@
+     return ride.step(h,q);
+  }
+  function layer():Layer{
+-   const v=o.vehicle().view(),lift=device.view();
++   const cart=o.vehicle(),v=cart.motionState?.()??cart.view(),lift=device.view();
+    return v.s<ride.seam-1e-7?"L-2":v.s>ride.seam+1e-7?"L0":
+       lift.phase==="dock"?(lift.side==="low"?"L-2":"L0"):"L-1";
+  }
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -527,11 +527,15 @@
+     requestedSpeedMps:riderSpeedEnabled?(s,d,maximum)=>riderSpeedSelection===null||!mounted()||import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&(trip!=="off"||stopControl.view()?.mode==="AUTO")?maximum:
+       Math.min(riderSpeedSelection,railSpeedEnvelope(lane,s,d,maximum)):undefined,
+     singleStopRead:rail127&&!!shaft,
++    motionFeed:import.meta.env.VITE_WS_PRIVATE_P0_MOTION_128C==="1"&&!!tideBody&&!!shaft,
+     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
+     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
++  // Only the private K shell provides this port. Every consumer below
++  // needs motion alone. Never supply it to a driver, stop or berth proof.
++  const readMotion=()=>vehicle.motionState?.()??vehicle.view();
+   if(useForge52)railActor53(world,lift?.line.id??o.vehicleId??spec.id+".cart",()=>{
+     if(!obstacle.isValid())throw Error("Missing mounted rail vehicle");
+-    const v=vehicle.view().v;
++    const v=readMotion().v;
+     return {point:vehicle.at(1).position,next:vehicle.at(1,v*world.timestep).position,v,extent:3};
+   });
+   const driver=createHoldDriver(vehicle,shaftRuntime?(v,sign)=>shaftRuntime.probe(v.s,v.s+sign*.12,"main").blockerId===null:sample?(v,sign)=>{
+@@ -656,7 +660,7 @@
+   const cruise=document.createElement("div");cruise.dataset.m02Cruise="1"; cruise.hidden=true; output.after(cruise);
+   const create=(title:string,fn:()=>void)=>{const b=document.createElement("button");b.type="button";b.textContent=title;
+     b.onclick=()=>{if(mounted()&&o.uiAvailable())fn();};cruise.append(b);return b;};
+-  const editable=()=>trip==="off"&&vehicle.view().v===0;
++  const editable=()=>trip==="off"&&readMotion().v===0;
+   const viaButtons=platforms.map(p=>create("途经 "+p.title,()=>{if(!editable())return;
+     via=via.includes(p.id)?via.filter(x=>x!==p.id):[...via,p.id];}));
+   const endButtons=platforms.map(p=>create("终点 "+p.title,()=>{if(editable())final=p.id;}));
+@@ -689,7 +693,7 @@
+   }
+   const floorHandles=new Map([...i.floors].map(([id,s])=>[id,new Set([...s].map(c=>c.handle))]));
+   function stationAt(){
+-    const v=vehicle.view();
++    const v=readMotion();
+     if(v.v===0&&o.lap&&Math.abs(v.s-o.lap.endM)<=stationToleranceM){
+       const existing=platforms.find(p=>p.id===o.lap!.homeId);
+       return existing?{...existing,sM:o.lap.endM}:null;
+@@ -895,7 +899,7 @@
+       v.s===west.sM&&v.prev===v.s&&v.v===0&&v.arm==="brake"&&!v.denied;
+   }
+   function parkedForCall(){
+-    const v=vehicle.view();
++    const v=readMotion();
+     return !!callSite&&!trial&&!calling()&&!scanning&&stationAt()!==callSite&&!stopControl.view()&&v.v===0&&
+       (!highCall||v.direction===1&&v.s===west.sM&&fault==="")&&
+       v.s===v.prev&&v.arm==="brake";
+@@ -941,8 +945,8 @@
+   }
+   function tideReady(){
+     if(!shaft||!highCall||!parkedForCall()||!waiting()||!localStockReady()||o.tideClear?.()!==true)return false;
+-    const t=shaft.inspectEmpty(vehicle.view().s);
+-    return t.valid&&(vehicle.view().tick===0||t.lock)&&t.side==="low"&&t.phase==="dock"&&!t.owner&&t.selected==="main"&&
++    const t=shaft.inspectEmpty(readMotion().s);
++    return t.valid&&(readMotion().tick===0||t.lock)&&t.side==="low"&&t.phase==="dock"&&!t.owner&&t.selected==="main"&&
+       !t.pending&&!t.moving&&!t.occupied&&!t.owned;
+   }
+   // Only a returned, unoccupied K wagon at the exact low berth. Recheck
+@@ -975,7 +979,7 @@
+   }
+   function tickTide(dt:number){
+     if(!shaft||!lift||!shaftRuntime||!highCall||recall!==highCall)throw Error("Invalid Tide owner");
+-    const a=vehicle.view(),seam=shaft.centerM,atSignal=a.s===shaft.signal,atDeck=a.s===seam;
++    const a=readMotion(),seam=shaft.centerM,atSignal=a.s===shaft.signal,atDeck=a.s===seam;
+     const settled=a.v===0&&a.s===a.prev&&a.arm==="brake";
+     if(stopping)revoke("cancelled");
+     if(!waiting())revoke("platform");
+@@ -1012,7 +1016,7 @@
+       vehicle.step(dt);
+     }
+     recordMotion(a.s);
+-    const v=vehicle.view();
++    const v=readMotion();
+     syncShell(railFrame(vehicle.at(1)),v.s);
+     if(v.blockedBy||v.reason==="QUERY_FAULT")revoke(v.blockedBy??"query");
+     const arrived=!stopping&&block==="upper"&&v.s===highCall.sM&&v.prev===v.s&&v.arm==="brake"&&v.v===0;
+@@ -1066,7 +1070,7 @@
+     };
+   }
+   function recordMotion(before:number){
+-    railS=vehicle.view().s;
++    railS=readMotion().s;
+     const d=Math.abs(railS-before);
+     if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
+   }
+@@ -1340,7 +1344,7 @@
+     }
+   }
+   function draw(alpha:number){
+-    const p=railFrame(vehicle.at(alpha)),inverted=p.q.clone().invert(),v=vehicle.view();
++    const p=railFrame(vehicle.at(alpha)),inverted=p.q.clone().invert(),v=readMotion();
+     model.position.copy(p.p);model.quaternion.copy(p.q);
+     for(const {x,bogie,spins} of wheelParts){
+       const f=railFrame(vehicle.at(alpha,x));
+--- a/src/cartography/rail-cart.ts
++++ b/src/cartography/rail-cart.ts
+@@ -14,8 +14,8 @@
+ const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
+ const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
+ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
+-  motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,singleStopRead=false,requestedSpeedMps}:{
+-  singleStopRead?:boolean;explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
++  motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,singleStopRead=false,motionFeed=false,requestedSpeedMps}:{
++  motionFeed?:boolean;singleStopRead?:boolean;explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
+   motion?:{[K in keyof typeof railCartPreset]: K extends "id" ? string : number};
+   endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>number;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
+ }={}) {
+@@ -129,6 +129,10 @@
+       distance<=.024?(waitingChoice?"SWITCH_WAIT":"BERTH"):arm==="brake"?"BRAKE":"RUN";
+   }
+   return { input,step,
++    // A fresh read of the cart's own integrator. It has no berth, route
++    // authority or interlock fields. view(), input() and step() still
++    // perform their normal live observations.
++    ...(motionFeed&&singleStopRead?{motionState:()=>({s,prev,v,travelM,tick,direction,arm,reason,blockedBy} as const)}:{}),
+     view:()=>{
+       // A snapshot must describe one observed berth. No value crosses a
+       // call boundary. step() and reverse input take their own observations.
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_MOTION_128C==="1")active.VITE_WS_PRIVATE_P0_MOTION_128C="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -93,7 +94,7 @@
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
+-    "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
++    "src/cartography/rail-cart.ts": "8872d2f79fd1604223ad2049e0e4b45f8640025dec36f59f6865e4258bc1d524",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+@@ -129,9 +130,9 @@
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "01a9ede630a82fa6fc8aa869f42dca68a3e9a18f0b559a76685e98ecb0ccb903",
+-    "src/cartography/m02-world-ride.ts": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
++    "src/cartography/m02-world-ride.ts": "a90b2691f5120e759c63e47908e3dd186e4277c20b3d5ccadb64754e8653b826",
+     "src/cartography/rail-hold.ts": "1676662e57d6021e03a6c23decf8381a5f434eecc2dd6e0526936fd2462fe65c",
+-    "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
++    "src/cartography/m02-shaft-entry.ts": "fdf0993702800da14a4877d24a50809156431cb84d77860900922541b1e56fff",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
+     "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
+     "src/exploration/common.ts": "e3879f8c366d73f96787e9a9aa45ab81997b371b4f0b1b008c3292904078db36",
+@@ -172,7 +173,8 @@
+     "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+     "src/exploration/wayfinding.ts": "088da9a4a59c26266481dfc5fb964b8b04bbdcc75f0289471c6126074fd0216d",
+     "vite.m02-world.config.ts": "a06e5d74ebb3ee786ea6c0efb50fe2787c25b7d2f24e455d0213769f349c5775",
+-    "src/cartography/m02-dry-step.ts": "2e8cc1ef5b3c5b629ae641b0e57fe12947c57be66a69c1536a778d50286117fe"
++    "src/cartography/m02-dry-step.ts": "2e8cc1ef5b3c5b629ae641b0e57fe12947c57be66a69c1536a778d50286117fe",
++    "src/cartography/m02-shaft-host.ts": "f2ccfcc641f02ffd2844e2c70cd65e922d355f9f37354c2e2a029e33674a7447"
+   },
+   "plan": "cdb16a24f8fc63b2d5c414e1c81296d9e0a61d9e7bb8b14240b6ce20ebff6a54",
+   "sites": "17089d61919e401b4993d8bb7e2f5fe218099f75073603283bc1b203c2258352"

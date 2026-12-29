@@ -1,0 +1,705 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "scope": "A4 and E1 on different CPUs. Counts and mechanics only.",
+  "setup": "1 solve per fixed step. Timing pairs are median and nearest-rank P95 in ms. RSS peak covers boot. Wall seconds include 48 settle steps, timing pairs omit them.",
+  "web": {
+    "A": {
+      "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+      "sourceFiles": 857,
+      "sourceDelta": [],
+      "flagsAdded": [],
+      "effective": 57,
+      "pins": 83,
+      "storage": 30,
+      "rejected": 6,
+      "typecheck": true,
+      "entries": 101,
+      "identicalAssets": 70,
+      "sameWeb": 101,
+      "manifest": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06"
+      ],
+      "elapsedS": 41.62,
+      "maxBuildChildKiB": 731700
+    },
+    "E": {
+      "source": "7d9a5c92af3a114075445b91262d07e1603696514393ff176c86c2cb1fad42b2",
+      "sourceFiles": 857,
+      "sourceDelta": [
+        "src/cartography/m02-shaft-entry.ts",
+        "src/cartography/m02-shaft-host.ts",
+        "src/cartography/m02-world-ride.ts",
+        "src/cartography/rail-cart.ts",
+        "tools/m04-69.mjs"
+      ],
+      "flagsAdded": [
+        "VITE_WS_PRIVATE_P0_MOTION_128C"
+      ],
+      "effective": 58,
+      "pins": 84,
+      "storage": 30,
+      "rejected": 6,
+      "typecheck": true,
+      "entries": 101,
+      "identicalAssets": 70,
+      "sameWeb": 86,
+      "manifest": "10ce27f96173b5c43021f8ad997b45dd500b57587745a45a922af16f93da3f87",
+      "launcher": "620e9287822eea4104d1ed7e611bdf6fc562f8206e3abc86a0f5010d202ab5ae",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 10ce27f96173b5c43021f8ad997b45dd500b57587745a45a922af16f93da3f87"
+      ],
+      "elapsedS": 36.671,
+      "maxBuildChildKiB": 741724
+    }
+  },
+  "paths": {
+    "walk": {
+      "identical": {
+        "fullRouteDigest": "487aca07ec8b0268818c676858404adf7f02ae5653e32a96bc773425383d670e",
+        "inputs": [
+          [
+            48,
+            "axes",
+            0,
+            1
+          ],
+          [
+            120,
+            "axes",
+            0,
+            0
+          ]
+        ],
+        "solves": 144,
+        "updates": 20,
+        "rebuilds": 20,
+        "simSeconds": 2.4,
+        "fullIndexesAtEnd": 21,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6143,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        },
+        {
+          "label": "forward",
+          "n": 120,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6122,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        },
+        {
+          "label": "released",
+          "n": 144,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6122,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        }
+      ],
+      "A": {
+        "runs": [
+          {
+            "privateTraceHash": "2240cda3bedef87b42dfe7b65558c246ee212acd84a1ef0786c50311c8ae7bec",
+            "elapsedSeconds": 3.2508,
+            "simPerWall": 0.73828,
+            "processPeakMiB": 841.0,
+            "rssAtReadyMiB": 827.762,
+            "postSettle": {
+              "n": 96,
+              "solveMs": [
+                4.5051,
+                8.036
+              ],
+              "worldStepMs": [
+                5.2801,
+                9.1279
+              ],
+              "tickMs": [
+                16.435,
+                34.9725
+              ],
+              "solverCpuMeanMs": 4.2147,
+              "buildCpuPerTickMs": 1.3087,
+              "tickCpuMeanMs": 16.2934,
+              "tickCpuTotalMs": 1564.169,
+              "updates": 17,
+              "queries": 16224
+            }
+          }
+        ],
+        "stepQueries": 24336,
+        "endQueries": 24336,
+        "totalUpdates": 20,
+        "postSettle": {
+          "n": 96,
+          "solveMs": [
+            4.5051,
+            8.036
+          ],
+          "worldStepMs": [
+            5.2801,
+            9.1279
+          ],
+          "tickMs": [
+            16.435,
+            34.9725
+          ],
+          "solverCpuMeanMs": 4.2147,
+          "buildCpuPerTickMs": 1.3087,
+          "tickCpuMeanMs": 16.2934,
+          "tickCpuTotalMs": 1564.169,
+          "updates": 17,
+          "queries": 16224
+        }
+      },
+      "E": {
+        "runs": [
+          {
+            "privateTraceHash": "db7b1e844d5ab151feef241fa59d0a9b33a81554a6c4d98b1403d3dcf1be1e8c",
+            "elapsedSeconds": 3.4129,
+            "simPerWall": 0.70321,
+            "processPeakMiB": 843.863,
+            "rssAtReadyMiB": 832.234,
+            "postSettle": {
+              "n": 96,
+              "solveMs": [
+                4.7836,
+                9.1859
+              ],
+              "worldStepMs": [
+                5.6456,
+                10.5142
+              ],
+              "tickMs": [
+                18.1331,
+                38.8319
+              ],
+              "solverCpuMeanMs": 4.6796,
+              "buildCpuPerTickMs": 1.425,
+              "tickCpuMeanMs": 17.3115,
+              "tickCpuTotalMs": 1661.907,
+              "updates": 17,
+              "queries": 12768
+            }
+          }
+        ],
+        "stepQueries": 19152,
+        "endQueries": 19152,
+        "totalUpdates": 20,
+        "postSettle": {
+          "n": 96,
+          "solveMs": [
+            4.7836,
+            9.1859
+          ],
+          "worldStepMs": [
+            5.6456,
+            10.5142
+          ],
+          "tickMs": [
+            18.1331,
+            38.8319
+          ],
+          "solverCpuMeanMs": 4.6796,
+          "buildCpuPerTickMs": 1.425,
+          "tickCpuMeanMs": 17.3115,
+          "tickCpuTotalMs": 1661.907,
+          "updates": 17,
+          "queries": 12768
+        }
+      },
+      "queriesSavedPerRoute": 5184,
+      "percentRemoved": 21.302
+    },
+    "rider": {
+      "identical": {
+        "fullRouteDigest": "0e49763acce4347a21ea7125c7a5c749b5b1173b3a3bf419a155534fb4e9f3d9",
+        "inputs": [
+          [
+            48,
+            "board"
+          ],
+          [
+            126,
+            "exit"
+          ],
+          [
+            180,
+            "axes",
+            1,
+            0
+          ],
+          [
+            188,
+            "axes",
+            0,
+            0
+          ],
+          [
+            200,
+            "axes",
+            -1,
+            0
+          ],
+          [
+            208,
+            "axes",
+            0,
+            0
+          ],
+          [
+            220,
+            "board"
+          ],
+          [
+            298,
+            "exit"
+          ]
+        ],
+        "solves": 352,
+        "updates": 103,
+        "rebuilds": 103,
+        "simSeconds": 5.866667,
+        "fullIndexesAtEnd": 107,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6143,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-ride",
+          "n": 102,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-seat",
+          "n": 126,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-walk",
+          "n": 180,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "out",
+          "n": 200,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "back",
+          "n": 220,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-ride",
+          "n": 274,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-seat",
+          "n": 298,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-walk",
+          "n": 352,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        }
+      ],
+      "A": {
+        "runs": [
+          {
+            "privateTraceHash": "f9f58689b6b1081012b54a2ee29bcdc7a38517418876c2b0b3253625f8fdab64",
+            "elapsedSeconds": 10.4025,
+            "simPerWall": 0.56397,
+            "processPeakMiB": 874.109,
+            "rssAtReadyMiB": 820.484,
+            "postSettle": {
+              "n": 304,
+              "solveMs": [
+                5.6669,
+                8.3987
+              ],
+              "worldStepMs": [
+                6.5213,
+                10.1944
+              ],
+              "tickMs": [
+                23.4065,
+                45.8959
+              ],
+              "solverCpuMeanMs": 5.4194,
+              "buildCpuPerTickMs": 2.8607,
+              "tickCpuMeanMs": 24.2679,
+              "tickCpuTotalMs": 7377.431,
+              "updates": 100,
+              "queries": 73773
+            }
+          }
+        ],
+        "stepQueries": 85029,
+        "endQueries": 85101,
+        "totalUpdates": 103,
+        "postSettle": {
+          "n": 304,
+          "solveMs": [
+            5.6669,
+            8.3987
+          ],
+          "worldStepMs": [
+            6.5213,
+            10.1944
+          ],
+          "tickMs": [
+            23.4065,
+            45.8959
+          ],
+          "solverCpuMeanMs": 5.4194,
+          "buildCpuPerTickMs": 2.8607,
+          "tickCpuMeanMs": 24.2679,
+          "tickCpuTotalMs": 7377.431,
+          "updates": 100,
+          "queries": 73773
+        }
+      },
+      "E": {
+        "runs": [
+          {
+            "privateTraceHash": "edbe5476f53ed77323a651012c96004349945d0e59fb0b2818927514ab08962f",
+            "elapsedSeconds": 10.5637,
+            "simPerWall": 0.55536,
+            "processPeakMiB": 857.051,
+            "rssAtReadyMiB": 826.551,
+            "postSettle": {
+              "n": 304,
+              "solveMs": [
+                5.4508,
+                11.7018
+              ],
+              "worldStepMs": [
+                6.5608,
+                14.6806
+              ],
+              "tickMs": [
+                23.1194,
+                50.6695
+              ],
+              "solverCpuMeanMs": 5.9256,
+              "buildCpuPerTickMs": 2.9398,
+              "tickCpuMeanMs": 25.2853,
+              "tickCpuTotalMs": 7686.736,
+              "updates": 100,
+              "queries": 58317
+            }
+          }
+        ],
+        "stepQueries": 67053,
+        "endQueries": 67101,
+        "totalUpdates": 103,
+        "postSettle": {
+          "n": 304,
+          "solveMs": [
+            5.4508,
+            11.7018
+          ],
+          "worldStepMs": [
+            6.5608,
+            14.6806
+          ],
+          "tickMs": [
+            23.1194,
+            50.6695
+          ],
+          "solverCpuMeanMs": 5.9256,
+          "buildCpuPerTickMs": 2.9398,
+          "tickCpuMeanMs": 25.2853,
+          "tickCpuTotalMs": 7686.736,
+          "updates": 100,
+          "queries": 58317
+        }
+      },
+      "queriesSavedPerRoute": 17976,
+      "percentRemoved": 21.141
+    },
+    "tide": {
+      "identical": {
+        "fullRouteDigest": "dd276286c48560a200591b5300ad5e337089c0959f9b14a9699209db3b00f91e",
+        "inputs": [
+          [
+            48,
+            "call"
+          ],
+          [
+            408,
+            "stop-tide"
+          ]
+        ],
+        "solves": 576,
+        "updates": 759,
+        "rebuilds": 759,
+        "simSeconds": 9.6,
+        "fullIndexesAtEnd": 763,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6002,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "called",
+          "n": 72,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5994,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "approach",
+          "n": 312,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "west",
+          "n": 408,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "stopped",
+          "n": 492,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "held",
+          "n": 576,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        }
+      ],
+      "A": {
+        "runs": [
+          {
+            "privateTraceHash": "3ebeec1c2cdf5005529cbeb243163ba31bb35f37e38a762f228749d9d80923e9",
+            "elapsedSeconds": 26.919,
+            "simPerWall": 0.35663,
+            "processPeakMiB": 1154.418,
+            "rssAtReadyMiB": 842.18,
+            "postSettle": {
+              "n": 528,
+              "solveMs": [
+                6.1902,
+                8.7716
+              ],
+              "worldStepMs": [
+                7.1544,
+                11.0803
+              ],
+              "tickMs": [
+                50.1003,
+                71.0772
+              ],
+              "solverCpuMeanMs": 6.309,
+              "buildCpuPerTickMs": 12.0781,
+              "tickCpuMeanMs": 44.0889,
+              "tickCpuTotalMs": 23278.954,
+              "updates": 756,
+              "queries": 158614
+            }
+          }
+        ],
+        "stepQueries": 170293,
+        "endQueries": 170461,
+        "totalUpdates": 759,
+        "postSettle": {
+          "n": 528,
+          "solveMs": [
+            6.1902,
+            8.7716
+          ],
+          "worldStepMs": [
+            7.1544,
+            11.0803
+          ],
+          "tickMs": [
+            50.1003,
+            71.0772
+          ],
+          "solverCpuMeanMs": 6.309,
+          "buildCpuPerTickMs": 12.0781,
+          "tickCpuMeanMs": 44.0889,
+          "tickCpuTotalMs": 23278.954,
+          "updates": 756,
+          "queries": 158614
+        }
+      },
+      "E": {
+        "runs": [
+          {
+            "privateTraceHash": "83ce5ccf51f68d7e6ea1922a34e60e6d5edcc97776cb1522bdf0b4adffeaf1c9",
+            "elapsedSeconds": 23.2849,
+            "simPerWall": 0.41228,
+            "processPeakMiB": 1010.512,
+            "rssAtReadyMiB": 821.715,
+            "postSettle": {
+              "n": 528,
+              "solveMs": [
+                5.398,
+                7.5335
+              ],
+              "worldStepMs": [
+                6.3841,
+                9.6796
+              ],
+              "tickMs": [
+                43.6155,
+                68.4275
+              ],
+              "solverCpuMeanMs": 5.4896,
+              "buildCpuPerTickMs": 11.7068,
+              "tickCpuMeanMs": 37.8638,
+              "tickCpuTotalMs": 19992.087,
+              "updates": 756,
+              "queries": 115750
+            }
+          }
+        ],
+        "stepQueries": 123871,
+        "endQueries": 123955,
+        "totalUpdates": 759,
+        "postSettle": {
+          "n": 528,
+          "solveMs": [
+            5.398,
+            7.5335
+          ],
+          "worldStepMs": [
+            6.3841,
+            9.6796
+          ],
+          "tickMs": [
+            43.6155,
+            68.4275
+          ],
+          "solverCpuMeanMs": 5.4896,
+          "buildCpuPerTickMs": 11.7068,
+          "tickCpuMeanMs": 37.8638,
+          "tickCpuTotalMs": 19992.087,
+          "updates": 756,
+          "queries": 115750
+        }
+      },
+      "queriesSavedPerRoute": 46422,
+      "percentRemoved": 27.26
+    }
+  }
+}
