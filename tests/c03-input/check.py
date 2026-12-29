@@ -251,8 +251,38 @@ def validate_slope():
     assert not any(r['anim'].startswith(('slash','lunge')) for r in data['rows'])
 
 
+def validate_stationary():
+    """After releasing the stick, rely on the actual opponent to engage."""
+    result={}
+    for variant in ('D','Cue'):
+        name='native-stationary-'+variant
+        data=readraw(name)
+        r=result[variant]=native(name)
+        assert data['scenario']['advance']==0 and r['end']=='target-dispersed'
+        assert data['steps']==588 and data['initial']['home'][::2]==[-10,93]
+        stick=[e for e in data['inputs'] if e['control']=='stick']
+        assert stick[-1]['tick']==223 and stick[-1]['edge']=='pointerup'
+        assert r['hurt']==[[319,100,89,'hit','受击中断']]
+        assert [a[:3] for a in r['attackReleased']]==[
+            [337,'recover',0],[362,'slash1',24],[387,'slash2',24],[412,'slash3',24]]
+        assert [e[0] for e in r['enemyDamage']]==[351,376,403]
+        assert [e[3] for e in r['enemyDamage']]==[36,12,-17]
+        hits=[e for e in r['cues'] if e[0].startswith('命中')]
+        assert [h[0] for h in hits]==['命中 · 1','命中 · 2','命中 · 3']
+        assert [h[3] for h in hits]==([12,12,10] if variant=='D' else [25,27,29])
+        prev,empty=data['rows'][437:439]
+        assert prev['anim']==empty['anim']=='slash4' and prev['strike']>0>=empty['strike']
+        assert not empty['visible'] and empty['enemy']==-17 and not empty['hint']
+        assert not any(r['anim']=='heavy' for r in data['rows'])
+        assert [data['rows'][t-1]['anim'] for t in [494,527,553]]==['dodge','lunge','dodge']
+    for key in ('inputsExceptHint','stateExceptHint','anim','hurt','enemyDamage'):
+        assert result['D'][key]==result['Cue'][key]
+    print('Stationary response, 588 paired steps, real interruption, three hits, empty fourth swing.')
+
+
 if __name__=='__main__':
     validate_native()
     validate_miss()
     validate_look()
     validate_slope()
+    validate_stationary()
