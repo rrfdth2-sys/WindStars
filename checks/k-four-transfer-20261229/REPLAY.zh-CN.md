@@ -10,6 +10,7 @@ python3 -B audit.py
 python3 -B crest_check.py
 python3 -B layout_check.py
 python3 -B yard_check.py
+python3 -B joint_check.py
 ~~~
 
 `records-*.jsonl.gz` 按编号解压拼接，每个新渲染采样保留原 JSON 行和换行。事件 `touch-*.jsonl.gz` 的 num 为当时已收到的样本数，hash 是前 num 行的原始字节 SHA-256。每次复核重算这些摘要及控制事件、导航、车辆和存储条件。n 为最近一帧看到的求解步号，input.step 为事件处理时游戏直接报告的步号。界面回调之间可能有多次求解，因此终点表述为首次观察到。地图、设置对话框暂停模拟时，同一序号可以记录多个输入。
@@ -155,3 +156,36 @@ node play.mjs --verify
 ~~~
 
 脚本每次应用或撤销都检查三份文件和所有 83 个固定摘要，并逐一比对完整回退后的 857 个原文件。最终构建仍须满足原有 57 个生效开关、存储检查、原资源不变以及原有运行库摘要。合并构建独立使用测试入口，不覆盖原版。
+
+## 合并构建上的独立网页复核
+
+这里不重跑整条客车及矿车联程。按上述方式准备同一份 station.local.json、fixture.json 和合并构建。start_together.py 只派生独立的浏览器记录器，指向新清单，增加动作、交互文字和隐藏按钮只读观察。原版在同一已知域下重启后的在线标记单独保留，不能将该设置标志从证据里删除。采样中的画质、求解、车辆和挡架仍须独立通过。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+export CHROMIUM_BIN WS_OUT="$W/crest-web"
+python3 -B "$S/start_together.py" "$W/crest-web-tools"
+mkdir "$WS_OUT" "$W/climb-review"
+cd "$W/combined/build/runner"
+node play.mjs --verify
+head -n 1 "$S/climb-orders.jsonl" > "$WS_OUT/orders.jsonl"
+flock /tmp/windstars-render-serial.lock nice -n 12 ionice -c 3 taskset -c 0-6 node --v8-pool-size=1 "$W/crest-web-tools/touch.mjs" > "$WS_OUT/run.log" 2>&1
+~~~
+
+首批以后的触控取决于实际画面和位置。在另一终端读取同一输出目录的 run.log、frames.jsonl 和 events.jsonl，每次等到 await 后，再从 climb-orders.jsonl 追加符合当前位置的下一行。本次第一行在文件选择前等候设置菜单超时。核实没有文件选择、没有恢复确认且仍为第 1 页，才重复第二行。两行内容相同。若第一行已成功导入并走完，不得重复第二行，直接按实际观察选择最后一行。若已导入但尚未走完，留在已打开的第 2 页，从当前位置继续剩余的行走步骤，不可再执行 load 或 confirm。若触屏延时不同，只调整当前需要行走的目标、摇杆松手时刻或静候步数。只能使用现有操作，不能改帧时钟、存储、角色、车辆或内部状态。坡顶需要观察到松杆后持续静候且底层接地仍为假，随后用新触摸推杆并按奔跑。如果已经正常过坡，不要把未停在坡沿的普通走过当作卡步复验。完成后向同一队列追加最后一行 `[["finish"]]` 关闭浏览器。
+
+~~~sh
+set -eu
+umask 077
+S="$PWD"
+cp "$S"/{fixture.json,source.json,*.mjs,*.patch,build_together.py,together.json} "$W/climb-review/"
+python3 -B "$S/joint_seal.py" "$W/crest-web" "$W/climb-review" "$W/crest-web-tools"
+python3 -B "$W/climb-review/joint_check.py" --write
+python3 -B "$W/climb-review/joint_check.py"
+cd "$BOOT"
+node play.mjs --verify
+~~~
+
+两组 Web 输入各自按前缀核对，不合并步号、触点或里程。climb-frames.jsonl.gz 保留逐屏采样，climb-events.jsonl.gz 保留事件、对应步号与前缀摘要。硬件触屏、第二次网页载人和动态净空没有从本段推断。

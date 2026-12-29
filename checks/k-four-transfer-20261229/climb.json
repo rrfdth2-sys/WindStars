@@ -1,0 +1,335 @@
+{
+  "notSameBuildEndToEnd": true,
+  "main": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "rebuiltManifest": "edbf3e0ec3b67006ddf0bb33b161d1f20184698d147fc8fbdce6489cd283e31d",
+  "mode": "independent Web touch from the same single new station file",
+  "scope": "station to ore lift to upper edge of staircase only, no coach or train trip",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "boot": "4a96b1daac0e313e05b9cb8d28e06cf4d42fd06fcdeb190ba9168c6fa292d385",
+  "engine": "158.0.8127.0",
+  "view": [
+    740,
+    360,
+    1
+  ],
+  "imports": 1,
+  "documents": 2,
+  "trace": "c83d7340cdeffbad6ef29a334a467d84e3c52919720f8533c8d14168f40e63e9",
+  "events": 360,
+  "samples": {
+    "first": 24,
+    "last": 5285,
+    "count": 878,
+    "maxGap": 6,
+    "solver": [
+      24,
+      5285
+    ],
+    "active": [
+      106,
+      1475
+    ],
+    "stepsOtherThan106": 612,
+    "browserOfflineSamples": 0,
+    "allBrowserFlagsOffline": false,
+    "bad": {
+      "settings": 878
+    }
+  },
+  "trustedPointers": 110,
+  "inputLog": {
+    "touch.mjs": "59f96d510de385a588dd03e5df65cd6fb839557d4f0791885a8393800ca4702b",
+    "driving.mjs": "622943260c0fbe5ae334eca30ab6d495950b3a52d08c7f5c241d02919683a00c",
+    "crestcontrols.mjs": "02b45b9936481749a766452e62ff2adcd07ed5d076ff7e271fc17634e07d1c2d"
+  },
+  "backupPreserved": true,
+  "sixOldKeysRemainAbsent": true,
+  "landing": [
+    -61.764251708984375,
+    31.243801727294922,
+    -202.82183837890625
+  ],
+  "walkToToeM": 203.1869029990557,
+  "largestSampleDistanceM": 1.0407542663497864,
+  "lift": [
+    {
+      "prompt": "点按 ◇  召回青铜矿梯",
+      "click": 2849,
+      "start": {
+        "n": 2837,
+        "p": [
+          -86.0002212524414,
+          9.29410041809082,
+          -87.58850860595703
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "end": {
+        "n": 3179,
+        "p": [
+          -86.0002212524414,
+          9.29410041809082,
+          -87.58850860595703
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "verticalM": 0,
+      "sampleCount": 58,
+      "motionSamples": 47,
+      "allGrounded": true,
+      "promptChanges": [
+        [
+          "点按 ◇  召回青铜矿梯",
+          2837,
+          2849
+        ],
+        [
+          "点按 ◇  青铜矿梯行驶中 · 请在站台等候",
+          2855,
+          3131
+        ],
+        [
+          "点按 ◇  青铜矿梯已靠站 · 走到甲板中间",
+          3137,
+          3179
+        ]
+      ]
+    },
+    {
+      "prompt": "点按 ◇  青铜矿梯 → 矿脉下站",
+      "click": 3389,
+      "start": {
+        "n": 3359,
+        "p": [
+          -86.00011444091797,
+          9.214000358581544,
+          -83.98941802978516
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "end": {
+        "n": 3719,
+        "p": [
+          -86.00011444091797,
+          -9.686000213623046,
+          -83.98941802978516
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "verticalM": 18.90000057220459,
+      "sampleCount": 61,
+      "motionSamples": 47,
+      "allGrounded": true,
+      "promptChanges": [
+        [
+          "点按 ◇  青铜矿梯 → 矿脉下站",
+          3359,
+          3383
+        ],
+        [
+          "点按 ◇  行驶中 → 矿脉下站",
+          3389,
+          3665
+        ],
+        [
+          "点按 ◇  青铜矿梯 → 银松林站",
+          3671,
+          3719
+        ]
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "approach": {
+        "n": 4805,
+        "p": [
+          -106.0001449584961,
+          -10.373022422790527,
+          -121.580322265625
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "release": {
+        "n": 4997,
+        "p": [
+          -105.9985580444336,
+          -9.696636543273925,
+          -120.0739517211914
+        ],
+        "anim": "walk",
+        "ground": false,
+        "hp": 100
+      },
+      "waited": 132,
+      "stopped": {
+        "n": 5129,
+        "p": [
+          -105.99853515625,
+          -9.694813117980956,
+          -120.06533813476562
+        ],
+        "anim": "idle",
+        "ground": false,
+        "hp": 100
+      },
+      "up": 4997,
+      "releasedPointer": 49,
+      "newPointers": [
+        50,
+        51
+      ],
+      "stepsBetweenTouches": 144,
+      "idleUntilTouchSamples": 24,
+      "forwardM": 4.765533447265625,
+      "samplesWhenIdle": 20,
+      "rawGroundFalseWhenIdle": 20,
+      "maxDriftM": 0.0026666454606207703,
+      "stickDown": 5141,
+      "runDown": 5141,
+      "crossed": {
+        "n": 5147,
+        "p": [
+          -105.99849700927734,
+          -9.68785701751709,
+          -119.63020324707031
+        ],
+        "anim": "start",
+        "ground": true,
+        "hp": 100
+      },
+      "toCrestGroundSteps": 6,
+      "after": {
+        "n": 5213,
+        "p": [
+          -105.99850463867188,
+          -9.687897071838378,
+          -115.2998046875
+        ],
+        "anim": "idle",
+        "ground": true,
+        "hp": 100
+      },
+      "toForwardReleaseSteps": 36,
+      "animations": [
+        [
+          "idle",
+          4805,
+          4817
+        ],
+        [
+          "start",
+          4823,
+          4823
+        ],
+        [
+          "walk",
+          4829,
+          4997
+        ],
+        [
+          "idle",
+          5003,
+          5141
+        ],
+        [
+          "start",
+          5147,
+          5147
+        ],
+        [
+          "sprint",
+          5153,
+          5177
+        ],
+        [
+          "brake",
+          5183,
+          5189
+        ],
+        [
+          "idle",
+          5195,
+          5213
+        ]
+      ]
+    }
+  ],
+  "rawGroundFalseIntervals": [
+    {
+      "first": 4769,
+      "last": 4769,
+      "samples": 1,
+      "animations": [
+        [
+          "air",
+          4769,
+          4769
+        ]
+      ]
+    },
+    {
+      "first": 4997,
+      "last": 5141,
+      "samples": 25,
+      "animations": [
+        [
+          "walk",
+          4997,
+          4997
+        ],
+        [
+          "idle",
+          5003,
+          5141
+        ]
+      ]
+    }
+  ],
+  "stockInitial": [
+    [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+    ],
+    [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+    ],
+    [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+    ]
+  ],
+  "preImportStops": [
+    "locator.waitFor: Timeout 25000ms exceeded."
+  ],
+  "pauseCount": 1,
+  "allRailsStill": true,
+  "buffers": 2,
+  "offGroundSamples": 26,
+  "strictEveryStepGrounded": "FAIL",
+  "upperEdgeResumeByTouch": "PASS",
+  "browserOfflineFlag": "HOLD",
+  "errors": 0,
+  "crashes": 0,
+  "nativeLongReplay": "NOT RUN",
+  "hardware": "NOT RUN",
+  "dynamicClearance": "NOT RUN",
+  "samePatchedBuildCoachAndMineTrip": "NOT RUN"
+}
