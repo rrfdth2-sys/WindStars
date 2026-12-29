@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:18 Forge 松岭南站木檐矿灯近远模板，候选美术 HOLD
+
+- [f2852f3](https://github.com/rrfdth2-sys/WindStars/commit/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda) [PINE](https://github.com/rrfdth2-sys/WindStars/blob/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda/Blender-Workspace-20261224/k127-pine-sign/PINE.md) blob1b6828c621651ffb4c46b72af9cddca0de57ddf0。[包证据](https://github.com/rrfdth2-sys/WindStars/blob/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda/Blender-Workspace-20261224/k127-pine-sign/checks/pine-delivery.json) blob3f1a995eb6d370f8072ba82e8abe74b9c442a1f0。原生Forge两配方原坐标及原站牌、站台承托、乘降/车/岔静态净空；V2矿灯与R4卷脊复用双暖/单青灯，近远2228/460、2084/352面；最低横件高2.247m，原牌柱14mm遮字仅展示副本修正，GLB只含上装。原站台和碰撞均保持。
+- 私有 WindStars-Pine-South-Editable.zip 1,106,183B SHA256 a323886b07430527ede2fdeca5ff6b467c9a55b91806c2cc7eb17fba2821c060，32文件校验，两份CPU预览；Blender4.3.2独立重开与离线重建4个GLB逐字节一致，改灯色/尺寸/檐宽另生成PASS。包含可编辑Blend、GLB、原生配方、工具、预览，无完整游戏。图形锁忙立即跳过GUI-04，真实游戏/Android/Win未测，人工美术与正式接入HOLD。新增碰撞/实时点灯/轨道均0，正式冻结和双挡架不动，无APK。
+
 ## 2026-12-29 · 14:16 C03 沉星阶道卡步 CrestLand，HOLD
 
 - [e235855](https://github.com/rrfdth2-sys/WindStars/commit/e2358554173e7790b4d6baff8698436c92552336) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e2358554173e7790b4d6baff8698436c92552336/checks/c03-stairs-20261229/README.zh-CN.md) blob8e3ebda945d9667c8d74bb2be14a196693be85a2；真实触屏原记录112/112动作与接地样本原生短程重现，位置最大差1.88cm。坡顶连续378步真实底部接触但未接地、垂速−32m/s、前推120步卡住。已有铁路K（661d01e）与CrestLand均第3步越顶；K跳回坡沿后45步误重落地，CrestLand普通落地。三种版本九局3708步、59指针，转身跑跳保持，一处底层仍140步未接地严格FAIL，依赖底层接地的安全落脚/引导未证，不放宽。下一处边界正常阻挡未穿过。
