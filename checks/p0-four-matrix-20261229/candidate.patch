@@ -1,0 +1,144 @@
+diff --git a/src/world/p0-terrain59.ts b/src/world/p0-terrain59.ts
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -5,4 +5,5 @@
+ import * as T from "three";
+ import {returnBatches59} from "./p0-return59";
++import {fourMatrix} from "./p0-four-matrix";
+ 
+ const identity = new T.Matrix4();
+@@ -199,4 +200,5 @@
+   const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
++  const lease=import.meta.env.VITE_WS_PRIVATE_P0_FOUR_MATRIX==="1"?fourMatrix(renderer,scene):null;
+   const original=renderer.render;
+   let busy=false;
+@@ -236,4 +238,5 @@
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    lease?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+diff --git a/src/world/p0-four-matrix.ts b/src/world/p0-four-matrix.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-four-matrix.ts
+@@ -0,0 +1,97 @@
++// Four r180 only. No culling, no flag changes and no cross-view decision.
++// Reuse an exact identity only when Three would write that same identity.
++import * as T from "three";
++
++const slots=[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,31,33,37,38,39,40,41];
++const signature="7103eb9d32a60bc8a85d3519c480020d733d5621b555c09f1a415fee2a7d4131";
++const marker="__fourMatrix";
++const proto=T.Object3D.prototype;
++const native=proto.updateMatrixWorld,local=proto.updateMatrix,own=proto.updateWorldMatrix;
++function unit(m:T.Matrix4){
++  const a=m.elements;
++  return a[0]===1&&a[5]===1&&a[10]===1&&a[15]===1&&
++    Object.is(a[1],0)&&Object.is(a[2],0)&&Object.is(a[3],0)&&Object.is(a[4],0)&&
++    Object.is(a[6],0)&&Object.is(a[7],0)&&Object.is(a[8],0)&&Object.is(a[9],0)&&
++    Object.is(a[11],0)&&Object.is(a[12],0)&&Object.is(a[13],0)&&Object.is(a[14],0);
++}
++function sameLeaf(o:T.Object3D){
++  if(o.matrixAutoUpdate!==true||o.matrixWorldAutoUpdate!==true||o.matrixWorldNeedsUpdate!==false||
++     o.children.length||o.updateMatrix!==local||o.updateMatrixWorld!==native)return false;
++  const p=o.position,q=o.quaternion,s=o.scale;
++  return Object.is(p.x,0)&&Object.is(p.y,0)&&Object.is(p.z,0)&&
++    Object.is(q.x,0)&&Object.is(q.y,0)&&Object.is(q.z,0)&&q.w===1&&s.x===1&&s.y===1&&s.z===1&&
++    unit(o.matrix)&&unit(o.matrixWorld);
++}
++
++export function fourMatrix(renderer:T.WebGLRenderer,scene:T.Scene){
++  if(T.REVISION!=="180"||Reflect.has(renderer,marker)||!globalThis.crypto?.subtle)return;
++  const source=scene.children.filter(o=>o.name==="m02.return-heavy-sample");
++  if(source.length!==44)return;
++  const rows:{root:T.Group;leaves:T.Object3D[]}[]=[];
++  for(const index of slots){
++    const root=source[index];
++    if(!(root instanceof T.Group)||Object.getPrototypeOf(root)!==T.Group.prototype||
++       root.parent!==scene||Object.hasOwn(root,"updateMatrixWorld")||
++       root.updateMatrixWorld!==native||root.updateMatrix!==local||root.updateWorldMatrix!==own||
++       root.children.some(o=>Object.getPrototypeOf(o)!==T.Mesh.prototype||o.parent!==root||o.children.length))return;
++    rows.push({root,leaves:root.children.slice()});
++  }
++  if(rows.reduce((a,r)=>a+r.leaves.length,0)!==4026)return;
++  const encoded=new TextEncoder().encode(JSON.stringify(rows.map(r=>r.leaves.map(o=>o.name))));
++  const stop:(()=>void)[]=[];
++  let disposed=false;
++  function dispose(){
++    disposed=true;api.active=api.ready=false;
++    for(const drop of stop)drop();
++    stop.length=rows.length=0;
++    if(Reflect.get(renderer,marker)===api)Reflect.deleteProperty(renderer,marker);
++  }
++  const api={active:true,ready:false,groups:0,visits:0,skipped:0,dispose};
++  Object.defineProperty(renderer,marker,{value:api,configurable:true});
++  function attach(root:T.Group,leaves:T.Object3D[]){
++    if(root.parent!==scene||root.children.length!==leaves.length||Object.hasOwn(root,"updateMatrixWorld")||
++       root.updateMatrixWorld!==native||leaves.some((o,i)=>root.children[i]!==o||o.parent!==root))return;
++    let live=true,cold=true;
++    function drop(){
++      if(!live)return;
++      live=false;api.groups--;
++      root.removeEventListener("removed",drop);
++      root.removeEventListener("childadded",drop);
++      root.removeEventListener("childremoved",drop);
++      if(root.updateMatrixWorld===update)Reflect.deleteProperty(root,"updateMatrixWorld");
++      leaves.length=0;
++    }
++    function update(this:T.Group,force?:boolean){
++      if(!live||!api.active||this!==root||root.parent!==scene||root.matrixAutoUpdate!==true||
++         root.matrixWorldAutoUpdate!==true||root.updateMatrix!==local||root.updateWorldMatrix!==own||
++         proto.updateMatrixWorld!==native||root.children.length!==leaves.length)
++        return proto.updateMatrixWorld.call(this,force);
++      if(cold){native.call(root,force);cold=false;return}
++      // r180 auto-update always marks the root dirty, then passes true.
++      // updateWorldMatrix(false,false) computes only that root. Mirror
++      // the dirty-bit reset of updateMatrixWorld before visiting children.
++      own.call(root,false,false);
++      root.matrixWorldNeedsUpdate=false;
++      const straight=unit(root.matrixWorld),children=root.children;
++      let saved=0;
++      for(let i=0,n=children.length;i<n;i++){
++        const o=children[i];
++        if(straight&&live&&o===leaves[i]&&o.parent===root&&sameLeaf(o)){saved++;continue}
++        o.updateMatrixWorld(true);
++      }
++      api.visits++;api.skipped+=saved;
++    }
++    Object.defineProperty(root,"updateMatrixWorld",{value:update,writable:true,configurable:true});
++    root.addEventListener("removed",drop);
++    root.addEventListener("childadded",drop);
++    root.addEventListener("childremoved",drop);
++    stop.push(drop);api.groups++;
++  }
++  void crypto.subtle.digest("SHA-256",encoded).then(raw=>{
++    if(disposed)return;
++    if(Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,"0")).join("")!==signature){dispose();return}
++    for(const {root,leaves} of rows)attach(root,leaves);
++    api.ready=api.groups!==0;
++  }).catch(dispose);
++  return api;
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -15,4 +15,10 @@
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+   const active={...proof.flags}
++  if(env.VITE_WS_PRIVATE_P0_FOUR_MATRIX==="1"){
++    assert.equal(env.WS_U01_RETURN_COLD,pins.cold)
++    assert.equal(env.VITE_WS_PRIVATE_P0_TIDE_127K,"1")
++    assert.equal(env.VITE_WS_PRIVATE_P0_RAIL_127,"1")
++    active.VITE_WS_PRIVATE_P0_FOUR_MATRIX="1"
++  }
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
+@@ -91,4 +97,6 @@
+   },
+   "files": {
++    "src/world/p0-terrain59.ts": "6da1026da48978f2ed1a1d8b6be80f26a85b181371f6aa00057ff08968105e74",
++    "src/world/p0-four-matrix.ts": "5ee4bc824a2c0c74edd24f3060effb472525a37b33f73414a42873ae05b90d2c",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
