@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:16 C03 沉星阶道卡步 CrestLand，HOLD
+
+- [e235855](https://github.com/rrfdth2-sys/WindStars/commit/e2358554173e7790b4d6baff8698436c92552336) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e2358554173e7790b4d6baff8698436c92552336/checks/c03-stairs-20261229/README.zh-CN.md) blob8e3ebda945d9667c8d74bb2be14a196693be85a2；真实触屏原记录112/112动作与接地样本原生短程重现，位置最大差1.88cm。坡顶连续378步真实底部接触但未接地、垂速−32m/s、前推120步卡住。已有铁路K（661d01e）与CrestLand均第3步越顶；K跳回坡沿后45步误重落地，CrestLand普通落地。三种版本九局3708步、59指针，转身跑跳保持，一处底层仍140步未接地严格FAIL，依赖底层接地的安全落脚/引导未证，不放宽。下一处边界正常阻挡未穿过。
+- 实际原生独立合成初始档，角色源码/校验摘要2项变化，101项目录校验合格，70资源不变、857项撤销还原。共享锁忙未等待，候选Web、Windows、Android、乘车胶囊动态切换和硬件FPS NOT RUN。CrestLand以K步行处理为基础，不能与K直接叠加，默认D与其余候选不变。未改正式地图、物理、铁路联锁/双挡架、存档或冻结，新轨0m，无APK。
+
 ## 2026-12-29 · 13:52 C03 贴墙跳跃输入 WallJump，HOLD
 
 - [7c238e3](https://github.com/rrfdth2-sys/WindStars/commit/7c238e3078324dcdcfe99adc5b7fb45cc0154c1e) [报告](https://github.com/rrfdth2-sys/WindStars/blob/7c238e3078324dcdcfe99adc5b7fb45cc0154c1e/checks/c03-metal-20261229/README.zh-CN.md) blobc0b1c26aef50480d05fbea5bedb56b59a1ed5578。金属灵体路线真实民居连续攀爬3.257m为正常功能；原405步按跳正确、406步仍贴墙却开翼、443步脱墙后开翼。WallJump 405/406均正常起跳，离墙443开翼，间隔100ms再按开翼无二次起跳；状态与动画切换仍相差13固定步。未按跳541步逐字节一致，4条独立正常动作短对照保留。用户想主动贴墙开翼时优先起跳为取舍待验；三份姿态实验加重遮入风险均弃用，D手部抖动仍在。
