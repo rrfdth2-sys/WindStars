@@ -1,0 +1,66 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "formalCatalogSHA256": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+  "identity": "ws-review:wind-grass:Grass_Windswept_01",
+  "formalCatalogContainsCandidate": false,
+  "runtimeAdmissionBlocked": true,
+  "reviewRejected": [
+    {
+      "seed": 4101,
+      "sha256": "39955f803c1adc65fbf2a517eafb947c1dc3f551809e03e90a4cd0c71c0da923",
+      "runtimeModelBlocked": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "exitCode": 1,
+          "reason": "unregistered project fields",
+          "outputWritten": false
+        },
+        {
+          "stage": "export",
+          "exitCode": 1,
+          "reason": "unregistered project fields",
+          "outputWritten": false
+        },
+        {
+          "stage": "pack",
+          "exitCode": 1,
+          "reason": "unsupported content document",
+          "outputWritten": false
+        },
+        {
+          "stage": "export",
+          "exitCode": 1,
+          "reason": "unapproved model",
+          "outputWritten": false
+        }
+      ]
+    },
+    {
+      "seed": 4307,
+      "sha256": "47507de1b6155f899bfc9c6bfc23e623d2003ee0f44af950265eccd5213b3afb",
+      "runtimeModelBlocked": true,
+      "commands": [
+        {
+          "stage": "generate",
+          "exitCode": 1,
+          "reason": "unregistered project fields",
+          "outputWritten": false
+        },
+        {
+          "stage": "export",
+          "exitCode": 1,
+          "reason": "unregistered project fields",
+          "outputWritten": false
+        },
+        {
+          "stage": "pack",
+          "exitCode": 1,
+          "reason": "unsupported content document",
+          "outputWritten": false
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}

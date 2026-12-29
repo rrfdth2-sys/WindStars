@@ -1,0 +1,18 @@
+import {adaptNative,lib,study} from './candidate-server.mjs';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const input=study(process.env.WS_JOB);
+const file=join(process.env.WS_STUDIO,'studio/forge/editor.ts');
+const source=readFileSync(file,'utf8');
+const modified=adaptNative(source,input);
+assert.throws(()=>adaptNative(source+' ',input));
+const other=structuredClone(input);other.binding.fingerprint='0'.repeat(64);
+assert.throws(()=>adaptNative(source,other));
+assert(!modified.includes('window.open(')&&!modified.includes('windstars.studio.project.2'));
+assert(modified.includes('const ws=wsPanel')&&modified.includes('view.render(')&&modified.includes('const next = compile(p);'));
+const ts=lib('typescript');
+const built=ts.transpileModule(modified,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true});
+assert.deepEqual(built.diagnostics,[]);
+assert.equal(readFileSync(file,'utf8'),source);
+console.log('PASS native editor transform and unmodified source',input.cases.map(c=>c.seed));
