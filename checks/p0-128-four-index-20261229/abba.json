@@ -1,0 +1,248 @@
+{
+  "order": "ABBA",
+  "method": "Independent fresh native processes on CPU 8. Whole wall and RSS include observations. Wall excludes loading. Quantiles use the 264 post-call steps per arm per process. No FPS.",
+  "runs": [
+    {
+      "arm": "A",
+      "trace": "f04f4589bea4e83e113ca7192a0745d4afb2a2788e0b43d40d8e4e582b2ae4ea",
+      "steps": 312,
+      "course": "6ae9c449a1bb54f91883fb8d9b84a305529579e0c06a32e99abadf74b83e976d",
+      "wallSec": 17.33771,
+      "simSec": 5.2,
+      "simPerWall": 0.29992,
+      "peakRSSMiB": 971.91,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 264,
+      "full": 533,
+      "partial": 0,
+      "actualUpdates": 533,
+      "queries": 81900,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          52.163,
+          84.764
+        ],
+        "threadMs": [
+          49.401,
+          74.44
+        ],
+        "indexMs": [
+          16.022,
+          26.511
+        ],
+        "indexThreadMs": [
+          15.991,
+          22.288
+        ],
+        "solverMs": [
+          6.703,
+          12.839
+        ],
+        "solverThreadMs": [
+          7.991,
+          12.041
+        ],
+        "meanThreadMs": 52.796,
+        "meanIndexThreadMs": 16.398
+      }
+    },
+    {
+      "arm": "B",
+      "trace": "8c7297bc83b313e6c7adea3a5df1a9d963bc349c38d450cb1c624959497cc369",
+      "steps": 312,
+      "course": "6ae9c449a1bb54f91883fb8d9b84a305529579e0c06a32e99abadf74b83e976d",
+      "wallSec": 15.8684,
+      "simSec": 5.2,
+      "simPerWall": 0.3277,
+      "peakRSSMiB": 938.5,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 264,
+      "full": 271,
+      "partial": 262,
+      "actualUpdates": 533,
+      "queries": 81900,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          47.567,
+          80.122
+        ],
+        "threadMs": [
+          45.21,
+          67.738
+        ],
+        "indexMs": [
+          12.556,
+          22.19
+        ],
+        "indexThreadMs": [
+          11.998,
+          17.847
+        ],
+        "solverMs": [
+          6.506,
+          11.389
+        ],
+        "solverThreadMs": [
+          7.917,
+          12.001
+        ],
+        "meanThreadMs": 47.538,
+        "meanIndexThreadMs": 12.967
+      }
+    },
+    {
+      "arm": "B",
+      "trace": "6fb8532be89bb593265fda6a8b1428f15e9820b94594f53fa2e5dc4da9b86d3c",
+      "steps": 312,
+      "course": "6ae9c449a1bb54f91883fb8d9b84a305529579e0c06a32e99abadf74b83e976d",
+      "wallSec": 17.16082,
+      "simSec": 5.2,
+      "simPerWall": 0.30302,
+      "peakRSSMiB": 948.17,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 264,
+      "full": 271,
+      "partial": 262,
+      "actualUpdates": 533,
+      "queries": 81900,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          48.538,
+          99.29
+        ],
+        "threadMs": [
+          44.993,
+          86.032
+        ],
+        "indexMs": [
+          12.649,
+          23.806
+        ],
+        "indexThreadMs": [
+          12.0,
+          20.038
+        ],
+        "solverMs": [
+          6.601,
+          13.759
+        ],
+        "solverThreadMs": [
+          7.941,
+          12.019
+        ],
+        "meanThreadMs": 50.555,
+        "meanIndexThreadMs": 13.297
+      }
+    },
+    {
+      "arm": "A",
+      "trace": "4ba3474cbb5c122b181f162ef4b610f6911b66ad2539ed3f3a0c469789877104",
+      "steps": 312,
+      "course": "6ae9c449a1bb54f91883fb8d9b84a305529579e0c06a32e99abadf74b83e976d",
+      "wallSec": 18.22669,
+      "simSec": 5.2,
+      "simPerWall": 0.2853,
+      "peakRSSMiB": 934.29,
+      "enabled": 11957,
+      "total": 19640,
+      "observedSteps": 264,
+      "full": 533,
+      "partial": 0,
+      "actualUpdates": 533,
+      "queries": 81900,
+      "forced": 0,
+      "ms": {
+        "tickMs": [
+          53.355,
+          94.72
+        ],
+        "threadMs": [
+          50.664,
+          81.178
+        ],
+        "indexMs": [
+          15.954,
+          27.857
+        ],
+        "indexThreadMs": [
+          15.983,
+          27.811
+        ],
+        "solverMs": [
+          6.846,
+          13.842
+        ],
+        "solverThreadMs": [
+          7.991,
+          12.436
+        ],
+        "meanThreadMs": 54.741,
+        "meanIndexThreadMs": 17.247
+      }
+    }
+  ],
+  "pooled": {
+    "A": {
+      "tickMs": [
+        52.643,
+        89.936
+      ],
+      "threadMs": [
+        49.987,
+        78.71
+      ],
+      "indexMs": [
+        15.987,
+        26.734
+      ],
+      "indexThreadMs": [
+        15.989,
+        25.007
+      ],
+      "solverMs": [
+        6.738,
+        13.403
+      ],
+      "solverThreadMs": [
+        7.991,
+        12.141
+      ],
+      "meanThreadMs": 53.768,
+      "meanIndexThreadMs": 16.822
+    },
+    "B": {
+      "tickMs": [
+        48.082,
+        84.94
+      ],
+      "threadMs": [
+        45.127,
+        70.53
+      ],
+      "indexMs": [
+        12.621,
+        23.151
+      ],
+      "indexThreadMs": [
+        11.999,
+        19.798
+      ],
+      "solverMs": [
+        6.538,
+        13.083
+      ],
+      "solverThreadMs": [
+        7.927,
+        12.006
+      ],
+      "meanThreadMs": 49.046,
+      "meanIndexThreadMs": 13.132
+    }
+  }
+}
