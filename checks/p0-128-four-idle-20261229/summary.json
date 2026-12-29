@@ -1,0 +1,512 @@
+{
+  "method": "Native fixed spans only. ms are median and nearest-rank P95 of rounded us. Independent 120-step processes, last 72 measured. No FPS.",
+  "inputs": {
+    "nearestMeters": [
+      187.434,
+      166.844,
+      326.981,
+      339.67,
+      339.177,
+      233.333,
+      303.004
+    ],
+    "maxFromTick49Meters": 0.001711,
+    "refMarks": [
+      {
+        "n": 0,
+        "total": 19630,
+        "unseen": 0,
+        "enabled": 11947,
+        "bodies": 627,
+        "vehicles": 5,
+        "lifts": 2,
+        "protected": [
+          true,
+          true
+        ],
+        "active": 106,
+        "owned": 7784,
+        "masked": 0,
+        "changes": 0,
+        "scans": 627,
+        "restored": 0,
+        "covered": 0,
+        "plans": 1,
+        "controllers": 0,
+        "queries": 0,
+        "builds": 1,
+        "solves": 0,
+        "steps": 0
+      },
+      {
+        "n": 48,
+        "total": 19636,
+        "unseen": 18,
+        "enabled": 11935,
+        "bodies": 627,
+        "vehicles": 5,
+        "lifts": 2,
+        "protected": [
+          true,
+          true
+        ],
+        "active": 106,
+        "owned": 7784,
+        "masked": 6143,
+        "changes": 0,
+        "scans": 12082,
+        "restored": 48,
+        "covered": 29,
+        "plans": 20,
+        "controllers": 48,
+        "queries": 6145,
+        "builds": 5,
+        "solves": 48,
+        "steps": 48
+      },
+      {
+        "n": 120,
+        "total": 19636,
+        "unseen": 18,
+        "enabled": 11935,
+        "bodies": 627,
+        "vehicles": 5,
+        "lifts": 2,
+        "protected": [
+          true,
+          true
+        ],
+        "active": 106,
+        "owned": 7784,
+        "masked": 6143,
+        "changes": 0,
+        "scans": 28858,
+        "restored": 120,
+        "covered": 79,
+        "plans": 42,
+        "controllers": 120,
+        "queries": 15385,
+        "builds": 6,
+        "solves": 120,
+        "steps": 120
+      }
+    ]
+  },
+  "arms": [
+    {
+      "arm": "A1",
+      "receipt": "cbf71c9549f7c7e57a13b9d8a102ef8114ba47cd113a3f9eae8b908c19410335",
+      "trace": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "wallSec": 3.424302,
+      "simPerWall": 0.58406,
+      "rssMiB": 905.53,
+      "allQueries": 15385,
+      "closedIdleSurveys": 0,
+      "frameRailMs": {
+        "draw": [
+          0.4101,
+          0.739
+        ],
+        "ui": [
+          1.277,
+          9.1333
+        ]
+      }
+    },
+    {
+      "arm": "B1",
+      "receipt": "e7e9b32e88873a00d66671e6d183891a8bdf07c028d3e317dc52aaf1eca74eb6",
+      "trace": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "wallSec": 4.032099,
+      "simPerWall": 0.49602,
+      "rssMiB": 900.9,
+      "allQueries": 6142,
+      "closedIdleSurveys": 117,
+      "frameRailMs": {
+        "draw": [
+          0.6446,
+          1.4201
+        ],
+        "ui": [
+          1.6973,
+          3.4233
+        ]
+      }
+    },
+    {
+      "arm": "B2",
+      "receipt": "4acb710de623a1d8ef7abbfd9c4567ecdfb8b190231a8e1bd6e6019cfb96cd1e",
+      "trace": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "wallSec": 4.509614,
+      "simPerWall": 0.4435,
+      "rssMiB": 833.43,
+      "allQueries": 6142,
+      "closedIdleSurveys": 117,
+      "frameRailMs": {
+        "draw": [
+          0.4883,
+          1.1665
+        ],
+        "ui": [
+          2.225,
+          6.1247
+        ]
+      }
+    },
+    {
+      "arm": "A2",
+      "receipt": "a26fce5ff8d8952297390bf725bc5367e2d87684c37de708bef0698361fed336",
+      "trace": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "wallSec": 4.667819,
+      "simPerWall": 0.42847,
+      "rssMiB": 860.74,
+      "allQueries": 15385,
+      "closedIdleSurveys": 0,
+      "frameRailMs": {
+        "draw": [
+          0.4513,
+          3.7431
+        ],
+        "ui": [
+          2.4826,
+          7.7449
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "A1": {
+      "ticks": 72,
+      "ms": {
+        "fixed": [
+          16.081,
+          29.984
+        ],
+        "yard": [
+          3.118,
+          5.285
+        ],
+        "snapshot": [
+          2.31,
+          4.19
+        ],
+        "solver": [
+          6.4635,
+          10.391
+        ]
+      },
+      "meanThreadMs": 17.0774,
+      "queries": 8784,
+      "yardReads": 7488,
+      "builds": 1
+    },
+    "B1": {
+      "ticks": 72,
+      "ms": {
+        "fixed": [
+          17.5695,
+          33.363
+        ],
+        "yard": [
+          2.1985,
+          5.531
+        ],
+        "snapshot": [
+          1.3055,
+          3.228
+        ],
+        "solver": [
+          7.428,
+          12.375
+        ]
+      },
+      "meanThreadMs": 18.7953,
+      "queries": 3096,
+      "yardReads": 1800,
+      "builds": 1
+    },
+    "B2": {
+      "ticks": 72,
+      "ms": {
+        "fixed": [
+          21.0465,
+          31.689
+        ],
+        "yard": [
+          2.4355,
+          6.394
+        ],
+        "snapshot": [
+          1.315,
+          4.005
+        ],
+        "solver": [
+          9.934,
+          16.102
+        ]
+      },
+      "meanThreadMs": 20.1231,
+      "queries": 3096,
+      "yardReads": 1800,
+      "builds": 1
+    },
+    "A2": {
+      "ticks": 72,
+      "ms": {
+        "fixed": [
+          23.028,
+          41.365
+        ],
+        "yard": [
+          4.6225,
+          9.458
+        ],
+        "snapshot": [
+          3.0415,
+          7.604
+        ],
+        "solver": [
+          9.3155,
+          19.383
+        ]
+      },
+      "meanThreadMs": 22.0463,
+      "queries": 8784,
+      "yardReads": 7488,
+      "builds": 1
+    },
+    "A": {
+      "ticks": 144,
+      "ms": {
+        "fixed": [
+          20.595,
+          35.764
+        ],
+        "yard": [
+          3.5615,
+          8.289
+        ],
+        "snapshot": [
+          2.6045,
+          6.749
+        ],
+        "guard": [
+          3.5865,
+          16.114
+        ],
+        "coverage": [
+          1.269,
+          13.373
+        ],
+        "solver": [
+          7.2245,
+          16.079
+        ],
+        "controller": [
+          0.145,
+          0.485
+        ],
+        "props": [
+          0.057,
+          0.15
+        ],
+        "carrier": [
+          0.054,
+          0.389
+        ],
+        "pointOccupancy": [
+          0.8285,
+          2.351
+        ],
+        "pointObserve": [
+          1.1785,
+          3.772
+        ],
+        "vehicleCheck": [
+          0.2065,
+          0.625
+        ],
+        "liftCheck": [
+          0.171,
+          0.857
+        ]
+      },
+      "meanThreadMs": 19.5618,
+      "queries": 17568,
+      "yardReads": 14976,
+      "builds": 2
+    },
+    "B": {
+      "ticks": 144,
+      "ms": {
+        "fixed": [
+          20.122,
+          33.284
+        ],
+        "yard": [
+          2.2655,
+          5.762
+        ],
+        "snapshot": [
+          1.3055,
+          3.76
+        ],
+        "guard": [
+          3.957,
+          18.327
+        ],
+        "coverage": [
+          1.5465,
+          14.422
+        ],
+        "solver": [
+          8.501,
+          15.224
+        ],
+        "controller": [
+          0.157,
+          0.707
+        ],
+        "props": [
+          0.0695,
+          0.21
+        ],
+        "carrier": [
+          0.058,
+          0.492
+        ],
+        "pointOccupancy": [
+          0.883,
+          2.37
+        ],
+        "pointObserve": [
+          1.3295,
+          3.758
+        ],
+        "vehicleCheck": [
+          0.2395,
+          0.649
+        ],
+        "liftCheck": [
+          0.189,
+          0.735
+        ]
+      },
+      "meanThreadMs": 19.4592,
+      "queries": 6192,
+      "yardReads": 3600,
+      "builds": 2
+    }
+  },
+  "diagnostic": {
+    "kind": "diagnostic",
+    "events": [
+      {
+        "tag": "remote",
+        "n": 12,
+        "asleep": true,
+        "queries": 17,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "missing-pin",
+        "n": 13,
+        "asleep": false,
+        "queries": 88,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "restored-pin",
+        "n": 14,
+        "asleep": true,
+        "queries": 17,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "intrusion-remote",
+        "n": 15,
+        "asleep": true,
+        "queries": 17,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "first-at-platform",
+        "n": 16,
+        "asleep": false,
+        "queries": 106,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": false
+      },
+      {
+        "tag": "at-button",
+        "n": 20,
+        "asleep": false,
+        "queries": 106,
+        "phase": "idle",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "request",
+        "n": 21,
+        "asleep": false,
+        "queries": 0,
+        "phase": "working",
+        "hold": null,
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "first-dispatch",
+        "n": 22,
+        "asleep": false,
+        "queries": 106,
+        "phase": "hold",
+        "hold": "route-blocked-or-storage-full",
+        "grant": false,
+        "grounded": true
+      },
+      {
+        "tag": "held",
+        "n": 26,
+        "asleep": false,
+        "queries": 106,
+        "phase": "hold",
+        "hold": "route-blocked-or-storage-full",
+        "grant": false,
+        "grounded": true
+      }
+    ],
+    "before": false,
+    "publicHit": true,
+    "solves": 26,
+    "steps": 27,
+    "warpSteps": 1,
+    "grounded": true,
+    "stopped": 2,
+    "protected": [
+      true,
+      true
+    ],
+    "receiverSolid": true
+  }
+}

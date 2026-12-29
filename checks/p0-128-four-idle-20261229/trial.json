@@ -1,0 +1,32 @@
+[
+  [
+    "m02-transfer-desk",
+    " function snapshot(tick:number):Snapshot{",
+    " // Only the closed, unclaimed yard may defer a route survey. This radius\n // encloses every sampled track position and an extra 64 m in every direction.\n const quietRadius=64+positions.reduce((r,k)=>Math.max(r,Math.hypot(\n    k.p[0]-site.deck.center[0],k.p[1]-site.deck.center[1],k.p[2]-site.deck.center[2])),0);\n function snapshot(tick:number,remote?:T.Vector3):Snapshot{"
+  ],
+  [
+    "m02-transfer-desk",
+    "   // Keep checking every zone on idle and Tide ticks too. Reject only\n   // empty broad boxes. A positive or unknown bound still tests each tile.\n   if(moving83(world)||rail127&&site.contract.hub===\"m02.ridge-tide.exchange\"&&native.receiverBuffer){",
+    "   // A parked idle desk has no consumer for a clear route. Mark all\n   // unchecked zones blocked. There is no cached free result or right of way.\n   const rest=remote&&rail127&&site.contract.hub===\"m02.ridge-tide.exchange\"&&\n     native.receiverBuffer?.isValid()&&native.receiverBuffer.isEnabled()&&!native.receiverBuffer.isSensor()&&\n     !native.openBoardingRole&&!prompt&&d.state().phase===\"idle\"&&!moving83(world)&&\n     remote.toArray().every(Number.isFinite)&&remote.distanceTo(new T.Vector3(...site.deck.center))>quietRadius&&\n     roles.every(r=>{\n       const v=vehicles[r],q=v.cart.view(),a=owners[r];\n       return a.planted&&a.stopped&&a.brake&&a.body.length===1&&a.berth===(r===\"mine\"?\"mine-store\":\"surface\")&&\n         native.travel[r].stationary&&!v.target()&&!v.dockRollActive()&&!v.coachEastState()&&\n         q.v===0&&q.arm===\"brake\"&&!q.occupied&&!q.switchContext&&!q.blockedBy&&q.reason!==\"QUERY_FAULT\";\n     })&&([points.west,points.east]).every(p=>p.valid&&!p.moving&&!p.occupied.length&&\n       p.runningHeadProved&&p.pin!==null&&p.set===p.pin&&p.blade===p.pin);\n   if(rest){\n     for(const zone of exchangeZones)obstacle[zone]=true;\n   }else if(moving83(world)||rail127&&site.contract.hub===\"m02.ridge-tide.exchange\"&&native.receiverBuffer){"
+  ],
+  [
+    "m02-transfer-desk",
+    " function step(tick:number):Command|SafePrompt|SeatRelease{",
+    " function step(tick:number,remote?:T.Vector3):Command|SafePrompt|SeatRelease{"
+  ],
+  [
+    "m02-transfer-desk",
+    "try{h=snapshot(tick);}catch{",
+    "try{h=snapshot(tick,remote);}catch{"
+  ],
+  [
+    "m02-transfer-desk",
+    "startEmptyPassengerArrival:d.startEmptyPassengerArrival,step,confirm,snapshot,",
+    "startEmptyPassengerArrival:d.startEmptyPassengerArrival,step,confirm,snapshot:(tick:number)=>snapshot(tick),"
+  ],
+  [
+    "m02-unified-yard.local",
+    "   const cmd=plate?{kind:\"door-open\"} as const:desk.step(rig.tick),mine=drives.mine;",
+    "   // A pending call returned above. A coach has its own tick. The combined\n   // host includes callers and seated riders on the other three services.\n   const remote=import.meta.env.VITE_WS_PRIVATE_P0_IDLE_YARD_128===\"1\"&&guardedCall&&\n     !coach&&!pending&&!plate&&!authorized&&!readyToDock&&!passenger.busy()&&\n     !host.busy()&&host.phys.grounded&&host.phys.capsule.isEnabled()?host.game.p:undefined;\n   const cmd=plate?{kind:\"door-open\"} as const:desk.step(rig.tick,remote),mine=drives.mine;"
+  ]
+]
