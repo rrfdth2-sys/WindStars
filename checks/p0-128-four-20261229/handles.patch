@@ -1,0 +1,57 @@
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -460,12 +460,35 @@
+   const ordered:R.Collider[]|undefined=retirement||import.meta.env.VITE_WS_PRIVATE_P0_FINE_SEALED==="1"?[]:undefined;
+   const cold=ordered?[]:cells.filter(c=>!c.live).map(cell=>({cell,solids:cell.handles.map(get)}));
+   const query=w.queryPipeline, originalUpdate=query.update;
++  // Ordered bindings only. Same raw owner, same generation-bearing
++  // handles, and both passes around every full native update. Keep the
++  // unmodified ordered objects as a fallback. No spatial data is cached.
++  const indexHandles=import.meta.env.VITE_WS_PRIVATE_P0_ORDERED_128D==="1"&&
++    import.meta.env.VITE_WS_PRIVATE_P0_TIDE_127K==="1"&&retirement&&setOwned&&ordered
++    ?new Float64Array(total):undefined;
++  let packedReady=false;
+   function forIndex(on:boolean) {
+     if(ordered){
+       if(indexedChanges!==state.changes||ordered.length!==total-state.active){
+         indexedChanges=state.changes;
+         ordered.length=0;
+         for(const [h,cell] of byHandle)if(!cell.live)ordered.push(get(h));
++        // The membership revision changes even when equal-size cells swap.
++        packedReady=false;
++        if(indexHandles&&ordered.length===total-state.active){
++          let i=0;
++          for(;i<ordered.length;i++){
++            const c=ordered[i],h=c.handle;
++            if(!Number.isFinite(h)||!c.isValid())break;
++            indexHandles[i]=h;
++            if(!Object.is(indexHandles[i],h))break;
++          }
++          packedReady=i===ordered.length;
++        }
++      }
++      if(packedReady&&indexHandles&&setOwned&&raw===w.colliders.raw&&!state.fallback){
++        for(let i=0;i<ordered.length;i++)setOwned(indexHandles[i],on);
++        return;
+       }
+       for(let i=0;i<ordered.length;i++)write(ordered[i],on);
+       return;
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -16,6 +16,7 @@
+   const active={...proof.flags}
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
++  if(env.VITE_WS_PRIVATE_P0_ORDERED_128D==="1")active.VITE_WS_PRIVATE_P0_ORDERED_128D="1"
+   for(const [key,v] of Object.entries(active))assert.equal(env[key],v,key)
+   for(const k of names)assert(k==="WS_PRIVATE_C03_MODEL"||k==="WS_M04_69"||Object.hasOwn(active,k),k)
+   for(const [file,pin] of Object.entries(proof.files))assert.equal(hash(read(file)),pin,file)
+@@ -165,7 +166,7 @@
+     "src/preview/m04-tour/tea.ts": "15966180e282229f7c73bc757a37877206395833d3e3477169d39a2d93302e70",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "a2c6450174045f12296a3a6e7db9beb75a55d9107069368fda2d5c7132832c89",
+     "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+     "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",

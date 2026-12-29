@@ -1,0 +1,1597 @@
+{
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "builds": {
+    "A": {
+      "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+      "flagsAdded": [],
+      "sourceDelta": [],
+      "storage": 30,
+      "rejected": 6,
+      "entries": 101,
+      "identicalAssets": 70,
+      "typecheck": true,
+      "launcher": "647b797d0bbc33dfe15cd4480c93fc97de7715c207150233fbe2c34b4179c749",
+      "manifest": "c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06"
+      ]
+    },
+    "F": {
+      "source": "bc5bb6dc62c5de855101de6c9a5ff8bbef1c3e28bff31f1a876a35e50893180b",
+      "flagsAdded": [
+        "VITE_WS_PRIVATE_P0_ORDERED_128D"
+      ],
+      "sourceDelta": [
+        "src/world/sealed-cells.ts",
+        "tools/m04-69.mjs"
+      ],
+      "storage": 30,
+      "rejected": 6,
+      "entries": 101,
+      "identicalAssets": 70,
+      "typecheck": true,
+      "launcher": "5f80ac78d71ed30c0ed962d8f470c739662d880d3e2f6b60ed9440edd6c58a65",
+      "manifest": "9bae48fca428786ec5d8e65399b609fa66ab78589e94cf8e5f11496ec842722d",
+      "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+      "verified": [
+        "OK 101 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06",
+        "OK 101 9bae48fca428786ec5d8e65399b609fa66ab78589e94cf8e5f11496ec842722d"
+      ]
+    }
+  },
+  "courses": {
+    "walk": {
+      "shared": {
+        "fullRouteDigest": "487aca07ec8b0268818c676858404adf7f02ae5653e32a96bc773425383d670e",
+        "inputs": [
+          [
+            48,
+            "axes",
+            0,
+            1
+          ],
+          [
+            120,
+            "axes",
+            0,
+            0
+          ]
+        ],
+        "solves": 144,
+        "queries": 24336,
+        "updates": 20,
+        "rebuilds": 20,
+        "simSeconds": 2.4,
+        "queriesWithControlAndChecks": 24336,
+        "fullIndexesAtEnd": 21,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6143,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        },
+        {
+          "label": "forward",
+          "n": 120,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6122,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        },
+        {
+          "label": "released",
+          "n": 144,
+          "total": 19631,
+          "enabled": 11948,
+          "solverMasked": 6122,
+          "forgeActive": 106,
+          "meshes": 7003,
+          "triangles": 382902
+        }
+      ],
+      "A": {
+        "privateTraceHash": "5a1e4fbff45ec3539ac6e201cb72e99778b85e40f638c47a76646a8f129f918f",
+        "elapsedSeconds": 3.8112,
+        "simPerWall": 0.62972,
+        "processPeakMiB": 842.586,
+        "rssAtReadyMiB": 827.375,
+        "postSettle": {
+          "n": 96,
+          "solveMs": [
+            4.955,
+            9.6449
+          ],
+          "worldStepMs": [
+            5.9507,
+            12.6945
+          ],
+          "tickMs": [
+            20.1591,
+            46.6473
+          ],
+          "solverCpuMeanMs": 5.112,
+          "buildCpuPerTickMs": 1.7874,
+          "tickCpuMeanMs": 20.1439,
+          "tickCpuTotalMs": 1933.817,
+          "updates": 17,
+          "queries": 16224
+        },
+        "phases": {
+          "coast": {
+            "n": 24,
+            "solveMs": [
+              4.7369,
+              5.6512
+            ],
+            "worldStepMs": [
+              5.5648,
+              6.5552
+            ],
+            "tickMs": [
+              16.8956,
+              30.6221
+            ],
+            "solverCpuMeanMs": 4.1635,
+            "buildCpuPerTickMs": 0.4147,
+            "tickCpuMeanMs": 17.1709,
+            "tickCpuTotalMs": 412.101,
+            "updates": 1,
+            "queries": 4056
+          },
+          "walk": {
+            "n": 72,
+            "solveMs": [
+              5.1589,
+              13.4616
+            ],
+            "worldStepMs": [
+              6.2492,
+              14.2793
+            ],
+            "tickMs": [
+              21.6183,
+              46.6473
+            ],
+            "solverCpuMeanMs": 5.4281,
+            "buildCpuPerTickMs": 2.245,
+            "tickCpuMeanMs": 21.1349,
+            "tickCpuTotalMs": 1521.716,
+            "updates": 16,
+            "queries": 12168
+          }
+        }
+      },
+      "F": {
+        "privateTraceHash": "b0075fcdd76865e1c083af450e563914d9de0c8b92bda49885ce2908398a2100",
+        "elapsedSeconds": 4.0252,
+        "simPerWall": 0.59625,
+        "processPeakMiB": 832.93,
+        "rssAtReadyMiB": 811.93,
+        "postSettle": {
+          "n": 96,
+          "solveMs": [
+            5.7465,
+            10.5082
+          ],
+          "worldStepMs": [
+            6.6534,
+            14.2779
+          ],
+          "tickMs": [
+            22.082,
+            38.8883
+          ],
+          "solverCpuMeanMs": 5.958,
+          "buildCpuPerTickMs": 1.6726,
+          "tickCpuMeanMs": 21.1635,
+          "tickCpuTotalMs": 2031.697,
+          "updates": 17,
+          "queries": 16224
+        },
+        "phases": {
+          "coast": {
+            "n": 24,
+            "solveMs": [
+              5.8086,
+              15.054
+            ],
+            "worldStepMs": [
+              6.6707,
+              16.0234
+            ],
+            "tickMs": [
+              19.9039,
+              37.2904
+            ],
+            "solverCpuMeanMs": 7.1621,
+            "buildCpuPerTickMs": 0.4997,
+            "tickCpuMeanMs": 21.3794,
+            "tickCpuTotalMs": 513.106,
+            "updates": 1,
+            "queries": 4056
+          },
+          "walk": {
+            "n": 72,
+            "solveMs": [
+              5.7254,
+              10.2166
+            ],
+            "worldStepMs": [
+              6.6534,
+              13.2293
+            ],
+            "tickMs": [
+              22.3784,
+              38.8883
+            ],
+            "solverCpuMeanMs": 5.5566,
+            "buildCpuPerTickMs": 2.0635,
+            "tickCpuMeanMs": 21.0915,
+            "tickCpuTotalMs": 1518.591,
+            "updates": 16,
+            "queries": 12168
+          }
+        }
+      }
+    },
+    "rider": {
+      "shared": {
+        "fullRouteDigest": "0e49763acce4347a21ea7125c7a5c749b5b1173b3a3bf419a155534fb4e9f3d9",
+        "inputs": [
+          [
+            48,
+            "board"
+          ],
+          [
+            126,
+            "exit"
+          ],
+          [
+            180,
+            "axes",
+            1,
+            0
+          ],
+          [
+            188,
+            "axes",
+            0,
+            0
+          ],
+          [
+            200,
+            "axes",
+            -1,
+            0
+          ],
+          [
+            208,
+            "axes",
+            0,
+            0
+          ],
+          [
+            220,
+            "board"
+          ],
+          [
+            298,
+            "exit"
+          ]
+        ],
+        "solves": 352,
+        "queries": 85029,
+        "updates": 103,
+        "rebuilds": 103,
+        "simSeconds": 5.866667,
+        "queriesWithControlAndChecks": 85101,
+        "fullIndexesAtEnd": 107,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6143,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-ride",
+          "n": 102,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-seat",
+          "n": 126,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "first-walk",
+          "n": 180,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "out",
+          "n": 200,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "back",
+          "n": 220,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-ride",
+          "n": 274,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-seat",
+          "n": 298,
+          "total": 19640,
+          "enabled": 11956,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "second-walk",
+          "n": 352,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6016,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        }
+      ],
+      "A": {
+        "privateTraceHash": "b42e73ad62caf042b364edb8249a5fd113c45fc0e39cea6a573bc10995fdc67c",
+        "elapsedSeconds": 12.3707,
+        "simPerWall": 0.47424,
+        "processPeakMiB": 885.859,
+        "rssAtReadyMiB": 829.484,
+        "postSettle": {
+          "n": 304,
+          "solveMs": [
+            5.6466,
+            10.68
+          ],
+          "worldStepMs": [
+            6.524,
+            13.845
+          ],
+          "tickMs": [
+            24.57,
+            56.5758
+          ],
+          "solverCpuMeanMs": 6.7457,
+          "buildCpuPerTickMs": 3.0497,
+          "tickCpuMeanMs": 31.1897,
+          "tickCpuTotalMs": 9481.656,
+          "updates": 100,
+          "queries": 73773
+        },
+        "phases": {
+          "boarding": {
+            "n": 108,
+            "solveMs": [
+              5.3859,
+              7.4871
+            ],
+            "worldStepMs": [
+              6.2723,
+              9.44
+            ],
+            "tickMs": [
+              26.4114,
+              45.2836
+            ],
+            "solverCpuMeanMs": 5.2997,
+            "buildCpuPerTickMs": 3.7371,
+            "tickCpuMeanMs": 24.9711,
+            "tickCpuTotalMs": 2696.877,
+            "updates": 46,
+            "queries": 26233
+          },
+          "exit": {
+            "n": 108,
+            "solveMs": [
+              5.4989,
+              11.1889
+            ],
+            "worldStepMs": [
+              6.3594,
+              15.9056
+            ],
+            "tickMs": [
+              21.1524,
+              60.7532
+            ],
+            "solverCpuMeanMs": 6.4507,
+            "buildCpuPerTickMs": 0.3123,
+            "tickCpuMeanMs": 29.4059,
+            "tickCpuTotalMs": 3175.837,
+            "updates": 4,
+            "queries": 24076
+          },
+          "seated": {
+            "n": 48,
+            "solveMs": [
+              6.3709,
+              17.6274
+            ],
+            "worldStepMs": [
+              7.2048,
+              19.9925
+            ],
+            "tickMs": [
+              39.2576,
+              86.1921
+            ],
+            "solverCpuMeanMs": 10.5739,
+            "buildCpuPerTickMs": 9.7889,
+            "tickCpuMeanMs": 48.4321,
+            "tickCpuTotalMs": 2324.74,
+            "updates": 48,
+            "queries": 13918
+          },
+          "walk": {
+            "n": 40,
+            "solveMs": [
+              5.9198,
+              13.7708
+            ],
+            "worldStepMs": [
+              6.8497,
+              15.6012
+            ],
+            "tickMs": [
+              22.218,
+              45.2105
+            ],
+            "solverCpuMeanMs": 6.8526,
+            "buildCpuPerTickMs": 0.4976,
+            "tickCpuMeanMs": 32.105,
+            "tickCpuTotalMs": 1284.202,
+            "updates": 2,
+            "queries": 9546
+          }
+        }
+      },
+      "F": {
+        "privateTraceHash": "05312aab4becf432352ee877c29038e94a7436ee1ab510fd98c4ccffe09e287d",
+        "elapsedSeconds": 12.5332,
+        "simPerWall": 0.46809,
+        "processPeakMiB": 866.797,
+        "rssAtReadyMiB": 836.047,
+        "postSettle": {
+          "n": 304,
+          "solveMs": [
+            6.4288,
+            15.0215
+          ],
+          "worldStepMs": [
+            7.4896,
+            16.6513
+          ],
+          "tickMs": [
+            30.4917,
+            60.7281
+          ],
+          "solverCpuMeanMs": 7.6261,
+          "buildCpuPerTickMs": 3.1513,
+          "tickCpuMeanMs": 30.9476,
+          "tickCpuTotalMs": 9408.083,
+          "updates": 100,
+          "queries": 73773
+        },
+        "phases": {
+          "boarding": {
+            "n": 108,
+            "solveMs": [
+              6.1684,
+              18.8115
+            ],
+            "worldStepMs": [
+              7.3092,
+              19.7401
+            ],
+            "tickMs": [
+              32.5413,
+              58.9617
+            ],
+            "solverCpuMeanMs": 8.2086,
+            "buildCpuPerTickMs": 4.2242,
+            "tickCpuMeanMs": 32.0968,
+            "tickCpuTotalMs": 3466.451,
+            "updates": 46,
+            "queries": 26233
+          },
+          "exit": {
+            "n": 108,
+            "solveMs": [
+              6.5191,
+              15.456
+            ],
+            "worldStepMs": [
+              7.545,
+              17.7037
+            ],
+            "tickMs": [
+              26.9138,
+              61.62
+            ],
+            "solverCpuMeanMs": 7.3533,
+            "buildCpuPerTickMs": 0.3339,
+            "tickCpuMeanMs": 29.7056,
+            "tickCpuTotalMs": 3208.201,
+            "updates": 4,
+            "queries": 24076
+          },
+          "seated": {
+            "n": 48,
+            "solveMs": [
+              6.3906,
+              14.6182
+            ],
+            "worldStepMs": [
+              7.3999,
+              15.7506
+            ],
+            "tickMs": [
+              33.6251,
+              66.9505
+            ],
+            "solverCpuMeanMs": 7.4153,
+            "buildCpuPerTickMs": 9.2858,
+            "tickCpuMeanMs": 35.0074,
+            "tickCpuTotalMs": 1680.357,
+            "updates": 48,
+            "queries": 13918
+          },
+          "walk": {
+            "n": 40,
+            "solveMs": [
+              6.8485,
+              9.3196
+            ],
+            "worldStepMs": [
+              7.848,
+              10.8665
+            ],
+            "tickMs": [
+              25.3814,
+              46.1394
+            ],
+            "solverCpuMeanMs": 7.0426,
+            "buildCpuPerTickMs": 0.4998,
+            "tickCpuMeanMs": 26.3269,
+            "tickCpuTotalMs": 1053.074,
+            "updates": 2,
+            "queries": 9546
+          }
+        }
+      }
+    },
+    "tide": {
+      "shared": {
+        "fullRouteDigest": "dd276286c48560a200591b5300ad5e337089c0959f9b14a9699209db3b00f91e",
+        "inputs": [
+          [
+            48,
+            "call"
+          ],
+          [
+            408,
+            "stop-tide"
+          ]
+        ],
+        "solves": 576,
+        "queries": 170293,
+        "updates": 759,
+        "rebuilds": 759,
+        "simSeconds": 9.6,
+        "queriesWithControlAndChecks": 170461,
+        "fullIndexesAtEnd": 763,
+        "oldKeys": 8,
+        "vehicles": 5,
+        "lifts": 2,
+        "heldBuffers": 2,
+        "activeForge": 106,
+        "ownedForge": 7784
+      },
+      "counts": [
+        {
+          "label": "ready",
+          "n": 48,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 6002,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "called",
+          "n": 72,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5994,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "approach",
+          "n": 312,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "west",
+          "n": 408,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "stopped",
+          "n": 492,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        },
+        {
+          "label": "held",
+          "n": 576,
+          "total": 19640,
+          "enabled": 11957,
+          "solverMasked": 5918,
+          "forgeActive": 106,
+          "meshes": 7004,
+          "triangles": 384909
+        }
+      ],
+      "A": {
+        "privateTraceHash": "e22bfd46fc3a06b349309a6a9e669def8bee6be72d50e45a7b1e89d8cccc7fa2",
+        "elapsedSeconds": 28.256,
+        "simPerWall": 0.33975,
+        "processPeakMiB": 1073.707,
+        "rssAtReadyMiB": 817.035,
+        "postSettle": {
+          "n": 528,
+          "solveMs": [
+            5.3779,
+            12.9368
+          ],
+          "worldStepMs": [
+            6.4962,
+            15.2707
+          ],
+          "tickMs": [
+            49.803,
+            82.5004
+          ],
+          "solverCpuMeanMs": 5.5616,
+          "buildCpuPerTickMs": 12.2566,
+          "tickCpuMeanMs": 42.8751,
+          "tickCpuTotalMs": 22638.046,
+          "updates": 756,
+          "queries": 158614
+        },
+        "phases": {
+          "approach": {
+            "n": 240,
+            "solveMs": [
+              5.5006,
+              14.0867
+            ],
+            "worldStepMs": [
+              6.6547,
+              15.2632
+            ],
+            "tickMs": [
+              54.293,
+              87.5668
+            ],
+            "solverCpuMeanMs": 5.604,
+            "buildCpuPerTickMs": 17.0887,
+            "tickCpuMeanMs": 50.7329,
+            "tickCpuTotalMs": 12175.898,
+            "updates": 485,
+            "queries": 74010
+          },
+          "braking": {
+            "n": 84,
+            "solveMs": [
+              5.1318,
+              6.3514
+            ],
+            "worldStepMs": [
+              6.3521,
+              8.8378
+            ],
+            "tickMs": [
+              21.5159,
+              60.2724
+            ],
+            "solverCpuMeanMs": 4.9292,
+            "buildCpuPerTickMs": 3.2613,
+            "tickCpuMeanMs": 27.0935,
+            "tickCpuTotalMs": 2275.853,
+            "updates": 29,
+            "queries": 22000
+          },
+          "call": {
+            "n": 24,
+            "solveMs": [
+              5.4786,
+              11.165
+            ],
+            "worldStepMs": [
+              6.6186,
+              12.9169
+            ],
+            "tickMs": [
+              57.506,
+              88.5954
+            ],
+            "solverCpuMeanMs": 5.5333,
+            "buildCpuPerTickMs": 16.6046,
+            "tickCpuMeanMs": 52.8744,
+            "tickCpuTotalMs": 1268.986,
+            "updates": 48,
+            "queries": 7890
+          },
+          "hold": {
+            "n": 84,
+            "solveMs": [
+              5.0087,
+              6.9068
+            ],
+            "worldStepMs": [
+              6.1562,
+              15.4599
+            ],
+            "tickMs": [
+              20.9834,
+              32.867
+            ],
+            "solverCpuMeanMs": 5.3297,
+            "buildCpuPerTickMs": 0.0952,
+            "tickCpuMeanMs": 20.3741,
+            "tickCpuTotalMs": 1711.423,
+            "updates": 1,
+            "queries": 20580
+          },
+          "west": {
+            "n": 96,
+            "solveMs": [
+              5.7941,
+              20.4162
+            ],
+            "worldStepMs": [
+              7.0522,
+              21.6476
+            ],
+            "tickMs": [
+              57.9727,
+              94.2963
+            ],
+            "solverCpuMeanMs": 6.2186,
+            "buildCpuPerTickMs": 17.6012,
+            "tickCpuMeanMs": 54.228,
+            "tickCpuTotalMs": 5205.886,
+            "updates": 193,
+            "queries": 34134
+          }
+        }
+      },
+      "F": {
+        "privateTraceHash": "113d0aa19c58a1a772546a266f1237e954834ace9130bc15a7bbd50aba833c06",
+        "elapsedSeconds": 28.8278,
+        "simPerWall": 0.33301,
+        "processPeakMiB": 1074.695,
+        "rssAtReadyMiB": 816.367,
+        "postSettle": {
+          "n": 528,
+          "solveMs": [
+            5.6908,
+            13.9234
+          ],
+          "worldStepMs": [
+            6.7839,
+            15.8823
+          ],
+          "tickMs": [
+            47.6935,
+            88.311
+          ],
+          "solverCpuMeanMs": 6.1542,
+          "buildCpuPerTickMs": 12.7315,
+          "tickCpuMeanMs": 43.1099,
+          "tickCpuTotalMs": 22762.046,
+          "updates": 756,
+          "queries": 158614
+        },
+        "phases": {
+          "approach": {
+            "n": 240,
+            "solveMs": [
+              5.6887,
+              11.2832
+            ],
+            "worldStepMs": [
+              6.6562,
+              14.3393
+            ],
+            "tickMs": [
+              50.0303,
+              86.455
+            ],
+            "solverCpuMeanMs": 6.2123,
+            "buildCpuPerTickMs": 16.9356,
+            "tickCpuMeanMs": 48.5594,
+            "tickCpuTotalMs": 11654.263,
+            "updates": 485,
+            "queries": 74010
+          },
+          "braking": {
+            "n": 84,
+            "solveMs": [
+              5.3728,
+              10.4451
+            ],
+            "worldStepMs": [
+              6.4987,
+              11.6177
+            ],
+            "tickMs": [
+              22.6546,
+              56.9747
+            ],
+            "solverCpuMeanMs": 5.505,
+            "buildCpuPerTickMs": 3.0814,
+            "tickCpuMeanMs": 26.0443,
+            "tickCpuTotalMs": 2187.723,
+            "updates": 29,
+            "queries": 22000
+          },
+          "call": {
+            "n": 24,
+            "solveMs": [
+              6.2411,
+              17.3613
+            ],
+            "worldStepMs": [
+              7.661,
+              19.4197
+            ],
+            "tickMs": [
+              63.2674,
+              138.2503
+            ],
+            "solverCpuMeanMs": 7.2432,
+            "buildCpuPerTickMs": 22.42,
+            "tickCpuMeanMs": 65.173,
+            "tickCpuTotalMs": 1564.151,
+            "updates": 48,
+            "queries": 7890
+          },
+          "hold": {
+            "n": 84,
+            "solveMs": [
+              5.409,
+              8.3239
+            ],
+            "worldStepMs": [
+              6.6816,
+              15.7449
+            ],
+            "tickMs": [
+              22.25,
+              33.8959
+            ],
+            "solverCpuMeanMs": 5.4471,
+            "buildCpuPerTickMs": 0.1422,
+            "tickCpuMeanMs": 21.9008,
+            "tickCpuTotalMs": 1839.669,
+            "updates": 1,
+            "queries": 20580
+          },
+          "west": {
+            "n": 96,
+            "solveMs": [
+              6.0617,
+              17.9428
+            ],
+            "worldStepMs": [
+              7.2417,
+              20.7072
+            ],
+            "tickMs": [
+              55.3534,
+              114.3729
+            ],
+            "solverCpuMeanMs": 6.9232,
+            "buildCpuPerTickMs": 19.2583,
+            "tickCpuMeanMs": 57.4608,
+            "tickCpuTotalMs": 5516.24,
+            "updates": 193,
+            "queries": 34134
+          }
+        }
+      }
+    }
+  },
+  "isolatedFaultsEqualToA": {
+    "kind": "DIAGNOSTIC ONLY",
+    "refused": true,
+    "revokedAt": 82,
+    "restoredAt": 83,
+    "proof": {
+      "direct": true,
+      "staleMiss": true,
+      "liveHit": true,
+      "priorBuilds": 1,
+      "buildsAtRead": 0
+    },
+    "standingBlocked": true,
+    "standingRecovered": true,
+    "lostPin": {
+      "fault": "interlock",
+      "speed": 0.43457112356125915,
+      "startM": 1.8850258246049378,
+      "restM": 1.9007674926452158,
+      "stoppedAfter": 60,
+      "held": 24
+    },
+    "simSteps": 167,
+    "solves": 167,
+    "activeForge": 106,
+    "protected": [
+      true,
+      true
+    ],
+    "oldKeys": 8,
+    "fullIndexes": 92,
+    "queries": 44391,
+    "states": "c8aa650dd39034f3fecc3605c922e695895f603db25d8b807287d4d2ad6c6b02"
+  },
+  "timedDiagnosticOnly": {
+    "A": {
+      "method": "Private timers bracket complete loops in the native A host via Vite. All calls unchanged. Same tick counters and three marks as uninstrumented A8. Includes instrumentation, sampling jitter and external load. Wall shares based on sums, CPU as thread means only. No speedup or FPS inferred.",
+      "privateTraceHash": "6669717b0ab6cbf58baef8f8619c89e21e541990258bca79e1e59c3b95819119",
+      "referenceHash": "e22bfd46fc3a06b349309a6a9e669def8bee6be72d50e45a7b1e89d8cccc7fa2",
+      "allSteps": 312,
+      "measurement": "Each row sums each category per tick before calculating statistics.",
+      "afterCall": {
+        "steps": 264,
+        "indexes": 533,
+        "queries": 81900,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              1.3387,
+              4.752
+            ],
+            "wallMeanMs": 1.8765,
+            "cpuMeanMs": 1.34238
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              1.3342,
+              3.3226
+            ],
+            "wallMeanMs": 1.6856,
+            "cpuMeanMs": 1.2458
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.1784,
+              0.3387
+            ],
+            "wallMeanMs": 0.2647,
+            "cpuMeanMs": 0.28823
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.1623,
+              0.3031
+            ],
+            "wallMeanMs": 0.1844,
+            "cpuMeanMs": 0.14233
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            2.6705,
+            7.6261
+          ],
+          "wallMeanMs": 3.5621,
+          "cpuMeanMs": 2.58819
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.3521,
+            0.5903
+          ],
+          "wallMeanMs": 0.4491,
+          "cpuMeanMs": 0.43057
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            3.0514,
+            8.4744
+          ],
+          "wallMeanMs": 4.0112,
+          "cpuMeanMs": 3.01875
+        },
+        "wallSharePct": {
+          "index": 5.10519,
+          "solver": 0.64371,
+          "together": 5.7489
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            18.3021,
+            39.1165
+          ],
+          "wallMeanMs": 22.2097,
+          "cpuMeanMs": 19.02567
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            6.0166,
+            16.3296
+          ],
+          "wallMeanMs": 7.7929,
+          "cpuMeanMs": 6.89698
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            58.2513,
+            135.2432
+          ],
+          "wallMeanMs": 69.7737,
+          "cpuMeanMs": 58.0502
+        }
+      },
+      "afterCallFirst24": {
+        "steps": 24,
+        "indexes": 48,
+        "queries": 7890,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              1.3937,
+              7.2522
+            ],
+            "wallMeanMs": 2.0605,
+            "cpuMeanMs": 1.23892
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              1.3756,
+              2.4406
+            ],
+            "wallMeanMs": 1.4124,
+            "cpuMeanMs": 0.98225
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.2276,
+              1.7448
+            ],
+            "wallMeanMs": 0.4838,
+            "cpuMeanMs": 0.64783
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.2036,
+              0.2843
+            ],
+            "wallMeanMs": 0.1973,
+            "cpuMeanMs": 0.0
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            2.799,
+            9.5175
+          ],
+          "wallMeanMs": 3.4729,
+          "cpuMeanMs": 2.22117
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.4574,
+            1.9961
+          ],
+          "wallMeanMs": 0.681,
+          "cpuMeanMs": 0.64783
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            3.3396,
+            9.8045
+          ],
+          "wallMeanMs": 4.1539,
+          "cpuMeanMs": 2.869
+        },
+        "wallSharePct": {
+          "index": 4.71206,
+          "solver": 0.92401,
+          "together": 5.63608
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            18.9159,
+            28.4714
+          ],
+          "wallMeanMs": 19.9704,
+          "cpuMeanMs": 17.69329
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            5.7266,
+            10.733
+          ],
+          "wallMeanMs": 6.8654,
+          "cpuMeanMs": 6.16083
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            64.6543,
+            138.0003
+          ],
+          "wallMeanMs": 73.7025,
+          "cpuMeanMs": 61.86912
+        }
+      },
+      "approach": {
+        "steps": 240,
+        "indexes": 485,
+        "queries": 74010,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              1.3355,
+              4.2638
+            ],
+            "wallMeanMs": 1.8581,
+            "cpuMeanMs": 1.35273
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              1.333,
+              3.3226
+            ],
+            "wallMeanMs": 1.7129,
+            "cpuMeanMs": 1.27216
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.1768,
+              0.2875
+            ],
+            "wallMeanMs": 0.2428,
+            "cpuMeanMs": 0.25228
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.1614,
+              0.323
+            ],
+            "wallMeanMs": 0.1831,
+            "cpuMeanMs": 0.15657
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            2.6672,
+            6.1878
+          ],
+          "wallMeanMs": 3.571,
+          "cpuMeanMs": 2.62489
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.3485,
+            0.5768
+          ],
+          "wallMeanMs": 0.426,
+          "cpuMeanMs": 0.40884
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            3.0422,
+            8.1661
+          ],
+          "wallMeanMs": 3.997,
+          "cpuMeanMs": 3.03373
+        },
+        "wallSharePct": {
+          "index": 5.14696,
+          "solver": 0.61393,
+          "together": 5.76089
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            18.2704,
+            40.0179
+          ],
+          "wallMeanMs": 22.4337,
+          "cpuMeanMs": 19.15891
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            6.0429,
+            16.3296
+          ],
+          "wallMeanMs": 7.8857,
+          "cpuMeanMs": 6.9706
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            57.8969,
+            126.4497
+          ],
+          "wallMeanMs": 69.3809,
+          "cpuMeanMs": 57.6683
+        }
+      }
+    },
+    "F": {
+      "method": "Private timers bracket complete loops in the native F host via Vite. All calls unchanged. Same tick counters and three marks as uninstrumented F1. Includes instrumentation, sampling jitter and external load. Wall shares based on sums, CPU as thread means only. No speedup or FPS inferred.",
+      "privateTraceHash": "de29b128111c3ee3f50f2a1f79cd8538d85b702c6e311f78a94e621ee4b379c7",
+      "referenceHash": "113d0aa19c58a1a772546a266f1237e954834ace9130bc15a7bbd50aba833c06",
+      "allSteps": 312,
+      "measurement": "Each row sums each category per tick before calculating statistics.",
+      "afterCall": {
+        "steps": 264,
+        "indexes": 533,
+        "queries": 81900,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              0.3749,
+              1.1576
+            ],
+            "wallMeanMs": 0.6174,
+            "cpuMeanMs": 0.47669
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              0.3475,
+              1.1052
+            ],
+            "wallMeanMs": 0.8033,
+            "cpuMeanMs": 0.84669
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.1855,
+              0.8328
+            ],
+            "wallMeanMs": 0.3428,
+            "cpuMeanMs": 0.31984
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.1751,
+              0.4578
+            ],
+            "wallMeanMs": 0.3418,
+            "cpuMeanMs": 0.30999
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            0.7452,
+            3.2087
+          ],
+          "wallMeanMs": 1.4207,
+          "cpuMeanMs": 1.32337
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.3694,
+            1.8198
+          ],
+          "wallMeanMs": 0.6845,
+          "cpuMeanMs": 0.62983
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            1.15,
+            6.0761
+          ],
+          "wallMeanMs": 2.1053,
+          "cpuMeanMs": 1.9532
+        },
+        "wallSharePct": {
+          "index": 1.60111,
+          "solver": 0.77144,
+          "together": 2.37256
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            20.355,
+            54.188
+          ],
+          "wallMeanMs": 26.7291,
+          "cpuMeanMs": 25.41811
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            6.6646,
+            28.8126
+          ],
+          "wallMeanMs": 10.0074,
+          "cpuMeanMs": 9.41609
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            60.8926,
+            252.4316
+          ],
+          "wallMeanMs": 88.7335,
+          "cpuMeanMs": 80.47619
+        }
+      },
+      "afterCallFirst24": {
+        "steps": 24,
+        "indexes": 48,
+        "queries": 7890,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              0.5363,
+              0.8606
+            ],
+            "wallMeanMs": 0.6357,
+            "cpuMeanMs": 0.40542
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              0.5188,
+              0.9023
+            ],
+            "wallMeanMs": 0.5271,
+            "cpuMeanMs": 0.58129
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.2365,
+              0.2854
+            ],
+            "wallMeanMs": 0.4001,
+            "cpuMeanMs": 0.32738
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.205,
+              0.4578
+            ],
+            "wallMeanMs": 0.3203,
+            "cpuMeanMs": 0.16717
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            1.1056,
+            1.7901
+          ],
+          "wallMeanMs": 1.1629,
+          "cpuMeanMs": 0.98671
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.4329,
+            2.9805
+          ],
+          "wallMeanMs": 0.7204,
+          "cpuMeanMs": 0.49454
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            1.5314,
+            4.1718
+          ],
+          "wallMeanMs": 1.8832,
+          "cpuMeanMs": 1.48125
+        },
+        "wallSharePct": {
+          "index": 1.30124,
+          "solver": 0.80611,
+          "together": 2.10735
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            20.4457,
+            37.8161
+          ],
+          "wallMeanMs": 25.5743,
+          "cpuMeanMs": 21.60029
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            6.4587,
+            18.0225
+          ],
+          "wallMeanMs": 7.8113,
+          "cpuMeanMs": 7.55917
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            67.1358,
+            183.548
+          ],
+          "wallMeanMs": 89.3656,
+          "cpuMeanMs": 70.70812
+        }
+      },
+      "approach": {
+        "steps": 240,
+        "indexes": 485,
+        "queries": 74010,
+        "perSide": {
+          "indexOn": {
+            "wallMedianP95Ms": [
+              0.3642,
+              1.1576
+            ],
+            "wallMeanMs": 0.6156,
+            "cpuMeanMs": 0.48381
+          },
+          "indexOff": {
+            "wallMedianP95Ms": [
+              0.3423,
+              1.1052
+            ],
+            "wallMeanMs": 0.8309,
+            "cpuMeanMs": 0.87323
+          },
+          "solverOff": {
+            "wallMedianP95Ms": [
+              0.1817,
+              0.8328
+            ],
+            "wallMeanMs": 0.337,
+            "cpuMeanMs": 0.31909
+          },
+          "solverOn": {
+            "wallMedianP95Ms": [
+              0.1723,
+              0.4561
+            ],
+            "wallMeanMs": 0.3439,
+            "cpuMeanMs": 0.32427
+          }
+        },
+        "bothIndex": {
+          "wallMedianP95Ms": [
+            0.727,
+            3.2087
+          ],
+          "wallMeanMs": 1.4465,
+          "cpuMeanMs": 1.35704
+        },
+        "bothSolver": {
+          "wallMedianP95Ms": [
+            0.366,
+            1.6767
+          ],
+          "wallMeanMs": 0.6809,
+          "cpuMeanMs": 0.64336
+        },
+        "allFour": {
+          "wallMedianP95Ms": [
+            1.1263,
+            6.2829
+          ],
+          "wallMeanMs": 2.1275,
+          "cpuMeanMs": 2.0004
+        },
+        "wallSharePct": {
+          "index": 1.63134,
+          "solver": 0.76795,
+          "together": 2.39929
+        },
+        "rawIndexInside": {
+          "wallMedianP95Ms": [
+            20.355,
+            54.188
+          ],
+          "wallMeanMs": 26.8446,
+          "cpuMeanMs": 25.79989
+        },
+        "rawSolveInside": {
+          "wallMedianP95Ms": [
+            6.7068,
+            28.8791
+          ],
+          "wallMeanMs": 10.227,
+          "cpuMeanMs": 9.60178
+        },
+        "wholeTick": {
+          "wallMedianP95Ms": [
+            60.5338,
+            252.4316
+          ],
+          "wallMeanMs": 88.6703,
+          "cpuMeanMs": 81.453
+        }
+      }
+    }
+  },
+  "method": "One uninstrumented pair per route, wall pairs are median and nearest-rank P95. Excludes 48 settle ticks for phase timings. Elapsed covers all game ticks and marks. No rendered FPS. Timers around enable/disable loops are separate diagnostic processes only."
+}
