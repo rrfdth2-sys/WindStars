@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 15:01 Forge 统一候选目录 / P0 矩阵重复计算试验收口
+
+- Forge [cb61095](https://github.com/rrfdth2-sys/WindStars/commit/cb61095e99ad9b611e614d86cebd01b687cfdc19) [原报告](https://github.com/rrfdth2-sys/WindStars/blob/cb61095e99ad9b611e614d86cebd01b687cfdc19/Blender-Workspace-20261224/k127-forge-catalog/DEVELOPMENT_PROGRESS.md) blob153d2b1bcadb4a5f5feeede2cc29f696c1626bd8：五组样板7Blend+Studio预检六原包GitHub摘要核对、153成员/147摘要校验、无独立数字签名；松岭和东坡统一入口原Forge编译15文件、6GLB与纯Blender离线重建逐字节一致；17拒绝测试，其他三类仅索引、原包不改。私有工具ZIP20601B SHA256 a42e6061947fb88b191bce3911f13eeda3d1bc7f67d63ce992f6d3512f97b6df；[交付](https://github.com/rrfdth2-sys/WindStars/blob/cb61095e99ad9b611e614d86cebd01b687cfdc19/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-delivery.json) blob1ab7bb9fced09a44f8e98ab566bd6980f244036d，8成员，不含原资产、游戏、旧包；正式Studio图形/美术HOLD，游戏和真机NOT RUN。工坊本轮收口，不重复制作，待真实图形验收。
+- P0 [4011ed64](https://github.com/rrfdth2-sys/WindStars/commit/4011ed64ea47eb107a9e47dc2ad5764ca6e09586) [报告](https://github.com/rrfdth2-sys/WindStars/blob/4011ed64ea47eb107a9e47dc2ad5764ca6e09586/checks/p0-four-matrix-20261229/README.zh-CN.md) blob024930b7ed54550781d9781c8bd2f0a0a271725f；24组4026叶两遍世界合成/乘法各8052→0，直接位移/父变换/手写/退出等55步+10反例、265716矩阵与48312视锥对照一致，但逐叶42数值检查成本导致局部线程CPU中位2.000→2.540ms(+27.02%)、P95 2.667→4.833，仅4/20快，HOLD/OFF，不推广。构建集成/真实Web/像素/硬件FPS均NOT RUN，11文件回读/补丁撤销复原。两线未动正式地图/物理/冻结/联锁双挡架，新增碰撞/灯/轨0，无APK。
+
 ## 2026-12-29 · 14:59 C03 四项输入组合收口，HOLD待真触控
 
 - [dcc47be](https://github.com/rrfdth2-sys/WindStars/commit/dcc47be9d6c7a30ff1467c9febf69632a9633967) [报告](https://github.com/rrfdth2-sys/WindStars/blob/dcc47be9d6c7a30ff1467c9febf69632a9633967/checks/c03-quad-20261229/README.zh-CN.md) blob7137b42ac474f3f9cb9d6c23c2a6564686906839。Cue/Corner2/WallJump/TapAim受控四项：五局923步52事件，350ms右闪、600ms左Q与独立TapAim一致，取消/侧坡与三项版一致。四击106与墙面为旧日志复核，非四项重新实战。16种源码选择64增删方向、83清单、101入口、70资源不变、857项完全恢复。未混CrestLand/K，普通短推漏采/侧闪朝前保留；共享锁忙立即收口，真实Web/Windows/Android/手感/FPS NOT RUN，默认D。角色线停止加新候选，待浏览器/真机验收资源可用，五条其他线继续。正式图、冻结、联锁双挡架不动，新轨0m，无APK。
