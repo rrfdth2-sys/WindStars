@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:28 C03 Cue + Corner2 + WallJump 可逆组合 HOLD
+
+- [f913855](https://github.com/rrfdth2-sys/WindStars/commit/f9138553e66b0377665e6845b98558c29cbee239) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f9138553e66b0377665e6845b98558c29cbee239/checks/c03-combo-20261229/README.zh-CN.md) blob3aa269b4f6a043bcf791399753895cf717c2fc57；原game.ts攀爬重叠逻辑受控合并，五条原生2394步/156输入与对应独立候选逐步一致；四击106、提示20/25/29/29步，击散敌后普攻及踏风取消、侧坡301起跳、正面攀爬、406仍贴墙起跳/443离墙开翼保留。未测有存活敌追击取消、贴墙跳撞檐之后、乘车长程。
+- 八种源码状态、24个单项增删方向、83校验、101入口检查、70静态资源不变；17文件回读，撤销857源码全还原。未叠加CrestLand或铁路K，默认D保持，组合真实Web/人工触控/Win/Android/FPS NOT RUN，锁忙立即跳过。正式图/物理/联锁/双挡架/冻结未动，新轨0m，无APK。
+
 ## 2026-12-29 · 14:25 P0 区域渲染试验，性能退步 HOLD/OFF
 
 - [00e3a2f9](https://github.com/rrfdth2-sys/WindStars/commit/00e3a2f9ed78a10f387011e0556c06cbc0a4ea07) [报告](https://github.com/rrfdth2-sys/WindStars/blob/00e3a2f9ed78a10f387011e0556c06cbc0a4ea07/checks/p0-four-regions-20261229/README.zh-CN.md) blob71fbc19fb889ee746082d55f98cfd496d3979378。原有14,764节点中44组6,495静态网格。三姿态访问41,507→3,642，减少25,243球检查，但实绘13,900不变、16,407,406三角面不变；8帧实际投影/判断/恢复CPU 181.822→212.785ms，渲染P95 124.185→193.234ms、仅3/8快，性能退步，严禁启用。主/阴影/调色像素一致，倒影3个像素差1级、其中2个超重复波动范围。
