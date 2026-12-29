@@ -511,6 +511,78 @@ if by('ore-landing'):
   navs=[hits('map')[1]['step'],hits('wayNavigate')[1]['step'],path[1]['step']]
   assert key<navs[0]<=navs[1]<=navs[2]<walk['end']
   walk.update(secondGuide=navs)
+if isinstance(report['standingReverse'],dict):
+ q=report['standingReverse']
+ snaps={e['label']:e for e in by('snapshot')}
+ if all(k in snaps for k in ('turn-entry-held','turn-entry-centered','turn-entry-released')):
+  held,centered,done=(snaps[k] for k in ('turn-entry-held','turn-entry-centered','turn-entry-released'))
+  disabled=[e for e in inp if e['doc']==2 and e['event']=='pointerdown' and e['button']=='rail/call' and e['disabled'] and landing['n']<e['step']<=held['n']]
+  assert len(disabled)==1
+  press=disabled[0]
+  stick=next(e for e in inp if e['event']=='pointerdown' and e['button']=='stick' and e['doc']==2 and e['step']>press['step'])
+  def releaseOf(e):
+   return next(f for f in inp if f['event']=='pointerup' and f['id']==e['id'] and f['doc']==2 and f['step']>e['step'])
+  up,free=map(releaseOf,(press,stick))
+  assert press['step']<=held['n']<stick['step']<centered['n']<=up['step']==free['step']<=done['n']<q['press']
+  assert press['id']!=stick['id'] and press['disabled'] and up['disabled']
+  window=segment(press['step'],up['step'])
+  assert window and all(not visible(o,'call','rail') and o['railText']=='等候站稳' and not o.get('call') and o['dir']==-1 and stopped(o,1.8) for o in window)
+  assert '站台中部' in window[0]['guide'] and '站台中部' not in window[-1]['guide']
+  assert math.dist(window[-1]['p'],window[0]['p'])>.45
+  active=first(ts,lambda o:o['n']>=up['step'] and visible(o,'call','rail') and o['railText']=='原地换向')
+  assert active and active['n']<=done['n'] and done['railText']=='原地换向'
+  assert all(not o.get('call') and o['dir']==-1 and stopped(o,1.8) for o in segment(press['step'],done['n']))
+  q.update(returnTwoFingers=dict(disabledDown=press['step'],stickDown=stick['step'],guideOff=first(window,lambda o:'站台中部' not in o['guide'])['n'],
+    centeredBy=centered['n'],bothUp=up['step'],firstEnabled=active['n'],idleThrough=done['n'],stillReverse=True,dispatched=False))
+if isinstance(report['recalledAfterReverse'],dict) and 'stopped' in report['recalledAfterReverse']:
+ r=report['recalledAfterReverse'];rot=report['standingReverse']
+ old=rot['heldThroughEnable'];window=rot['returnTwoFingers']
+ assert window['bothUp']<rot['press']<old['press']<old['firstReady']<old['up']<r['press']<r['pressStop']
+ events2=[e for e in inp if e['doc']==2 and e['step']>=window['disabledDown'] and e['button']=='rail/call']
+ starts=[e for e in events2 if e['event']=='pointerdown']
+ assert [x['disabled'] for x in starts]==[True,False,True,False] and len(set(x['id']for x in starts))==4
+ assert starts[2]['label']=='换向中' and starts[2]['step']==old['press'] and starts[3]['label']=='召唤潮汐矿车'
+ assert all(a['trusted'] and a['device']=='touch' for a in starts)
+ center=next(e for e in inp if e['event']=='pointermove' and e['doc']==2 and e['button']=='stick' and window['stickDown']<e['step']<window['bothUp'] and abs(e['x']-87)<.5 and abs(e['y']-273)<.5)
+ window['stickCentered']=center['step']
+ newDispatch=next(o for o in ts if o['n']>r['press'] and o.get('call'))
+ braking=next(o for o in ts if o['n']>r['pressStop'] and o.get('fault')=='user-stop')
+ assert newDispatch['grant'] and newDispatch['dir']==1 and not newDispatch.get('rider') and newDispatch['arm']=='power'
+ assert all(o['dir']==1 and o['railBody']==hi['railBody'] and road(o) and o['grant'] and o['call'] and visible(o,'stop-tide','rail') and not o['rider'] and lock(o,'main') for o in segment(newDispatch['n'],r['pressStop']))
+ assert braking['arm']=='emergency' and not braking['grant'] and not braking['permit']
+ assert all(not o['permit'] and not o['grant'] and o['fault']=='user-stop' and not o['v'] and not o['call'] and not o['rider'] and o['arm']=='brake' and road(o) for o in ts if o['n']>=r['stopped'])
+ assert all(o['coach']['legs']==3 and o['coach']['v']==0 and not o['coach']['door'] for o in segment(window['disabledDown'],journey[-1]['n']))
+ r.update(startOfDispatch=newDispatch['n'],braking=braking['n'],emptiedRider=True,tripAfterFirstSummon=True,otherCoachDocked=True,permitsClosed=True,
+       firstStopSpeed=braking['v'],pressIDs=[x['id']for x in starts],railBody=newDispatch['railBody'])
+ report.update(scope='doc 2 station import through coach, mine dismount, walk back, reverse, fresh recall and brake',samePageThroughEmergency=True)
+if refresh:
+ before=site['before-reload']
+ after=[o for o in storage if o['doc']==3 and o.get('candidate')]
+ assert len(nav)==3 and len(ready)==3 and not ready[2]['adaptive']
+ assert not any(e['doc']==3 and e['event'].startswith('pointer') for e in inp)
+ assert all(q['ground'] and q['cap'] and not q['busy'] and not q.get('call') and not q.get('coach') and stopped(q,1.8) for q in refresh)
+ assert all(q['buffers']==[1,1] and q['stock']==journey[0]['stock'] and q['sealed'] and all(q['old']) for q in refresh)
+ assert prior['before']!=fixture['payloadSha']
+ delta=report['restored']['metersToPriorFoot']
+ report['restored'].update(slotBeforeRefreshing=before['candidate'],sameSlotAtBoot=prior['before']==before['candidate'],
+     slotAfterRead=[(o['label'],o['candidate']) for o in after],
+     safePosition=before['location'],atPriorFoot=delta<=.25,unmounted=True,
+     oldKeys=all(prior['old']),emptyAtLowOnBoot=True,manualInputAfterRefresh=False)
+ assert report['restored']['sameSlotAtBoot'] and delta<=.25
+ assert len(after)>=1 and all(s['previous']==before['previous'] and s['counts']==before['counts'] for s in after)
+ def atPoint(x):
+  p=before['location'];z=x['location']
+  assert p['region']==z['region'] and p['layer']==z['layer'] and p['yaw']==z['yaw']
+  return math.dist(p['at'],z['at'])
+ assert all(atPoint(o)<.25 for o in after)
+ assert len(set(site[label]['candidate'] for label in ('positive-before-dispatch','stopped-safe','export-attempt','before-reload')))==1
+ assert all(s['phase']=='walk' and s['ground'] and not s.get('rider') and not s.get('fault') and visible(s,'call','rail') for s in refresh)
+ assert not requestedStop or all(r['railBody']==report['recalledAfterReverse']['railBody'] for r in refresh)
+ report['restored'].update(maxStoredFootChangeMeters=round(max(atPoint(v) for v in after),8),countsStable=True,
+    sameSavedSlotAfterPlay=all(o['candidate']==before['candidate'] for o in after),noSavedVehicleCarriedOver=True,sameDigestThroughExportAttempt=True)
+ if by('export'):
+  assert len(by('export'))==len(hits('exportSave'))==1 and by('export')[0]['doc']==2
+  report['exportTouch']=dict(press=clicked('exportSave'),message=by('export')[0]['status'])
 if report['closed']:
  end=by('complete')[-1]
  assert end['imports']==1 and all(end['pages']) and end['browsers']==1

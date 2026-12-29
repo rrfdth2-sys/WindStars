@@ -1,12 +1,12 @@
 {
   "notSameBuildEndToEnd": false,
-  "trace": "1bb2b49255b2f753d9f2b1cc34d2d558f52db58c318bb1a7ab8dca5230550522",
-  "closed": false,
-  "documents": 2,
-  "samples": 5560,
-  "events": 1082,
-  "inputRows": 290,
-  "trustedPointers": 215,
+  "trace": "d998109c0cdff54b9c121727cb391ad808bbfed327499b09fd682c403000e6bf",
+  "closed": true,
+  "documents": 3,
+  "samples": 6534,
+  "events": 1544,
+  "inputRows": 477,
+  "trustedPointers": 360,
   "clicks": [
     [
       1,
@@ -357,6 +357,216 @@
       2,
       33541,
       "stick"
+    ],
+    [
+      2,
+      33655,
+      "stick"
+    ],
+    [
+      2,
+      33733,
+      "stick"
+    ],
+    [
+      2,
+      33871,
+      "stick"
+    ],
+    [
+      2,
+      33955,
+      "stick"
+    ],
+    [
+      2,
+      34147,
+      "stick"
+    ],
+    [
+      2,
+      34351,
+      "stick"
+    ],
+    [
+      2,
+      34585,
+      "stick"
+    ],
+    [
+      2,
+      34777,
+      "stick"
+    ],
+    [
+      2,
+      34861,
+      "stick"
+    ],
+    [
+      2,
+      35065,
+      "stick"
+    ],
+    [
+      2,
+      35233,
+      "stick"
+    ],
+    [
+      2,
+      35461,
+      "stick"
+    ],
+    [
+      2,
+      35581,
+      "stick"
+    ],
+    [
+      2,
+      35803,
+      "stick"
+    ],
+    [
+      2,
+      36049,
+      "stick"
+    ],
+    [
+      2,
+      36229,
+      "stick"
+    ],
+    [
+      2,
+      36415,
+      "stick"
+    ],
+    [
+      2,
+      36667,
+      "stick"
+    ],
+    [
+      2,
+      36751,
+      "stick"
+    ],
+    [
+      2,
+      36859,
+      "stick"
+    ],
+    [
+      2,
+      36949,
+      "stick"
+    ],
+    [
+      2,
+      37075,
+      "stick"
+    ],
+    [
+      2,
+      37171,
+      "stick"
+    ],
+    [
+      2,
+      37561,
+      "stick"
+    ],
+    [
+      2,
+      37663,
+      "stick"
+    ],
+    [
+      2,
+      37939,
+      "stick"
+    ],
+    [
+      2,
+      38023,
+      "stick"
+    ],
+    [
+      2,
+      38131,
+      "stick"
+    ],
+    [
+      2,
+      38221,
+      "stick"
+    ],
+    [
+      2,
+      38245,
+      "map"
+    ],
+    [
+      2,
+      38245,
+      "wayNavigate"
+    ],
+    [
+      2,
+      38245,
+      "BUTTON"
+    ],
+    [
+      2,
+      38499,
+      "stick"
+    ],
+    [
+      2,
+      38565,
+      "stick"
+    ],
+    [
+      2,
+      38961,
+      "rail/call"
+    ],
+    [
+      2,
+      39009,
+      "rail/call"
+    ],
+    [
+      2,
+      39069,
+      "rail/call"
+    ],
+    [
+      2,
+      39129,
+      "rail/stop-tide"
+    ],
+    [
+      2,
+      39333,
+      "settings"
+    ],
+    [
+      2,
+      39333,
+      "content"
+    ],
+    [
+      2,
+      39333,
+      "exportSave"
+    ],
+    [
+      2,
+      39333,
+      "close"
     ]
   ],
   "nonTrustedOnStartupAndFileSelection": [
@@ -397,25 +607,45 @@
   ],
   "main": {
     "first": 229,
-    "last": 33571,
-    "count": 5560,
+    "last": 39333,
+    "count": 6521,
     "maxGap": 6,
     "solver": [
       229,
-      33571
+      39333
     ],
     "active": [
       106,
-      1164
+      1333
     ],
-    "stepsOtherThan106": 575,
+    "stepsOtherThan106": 912,
     "browserOfflineSamples": 0,
     "allBrowserFlagsOffline": false,
     "bad": {
-      "settings": 5560
+      "settings": 6521,
+      "rail": 34
     }
   },
-  "refresh": null,
+  "refresh": {
+    "first": 129,
+    "last": 201,
+    "count": 13,
+    "maxGap": 6,
+    "solver": [
+      129,
+      201
+    ],
+    "active": [
+      106,
+      106
+    ],
+    "stepsOtherThan106": 0,
+    "browserOfflineSamples": 0,
+    "allBrowserFlagsOffline": false,
+    "bad": {
+      "settings": 13
+    }
+  },
   "driverStops": [
     [
       2,
@@ -440,30 +670,38 @@
       31633,
       "drive",
       "stalled [\"fork\",31621,[-106.01497650146484,-9.700829849243163,-120.08891296386719],7.08892878401"
+    ],
+    [
+      3,
+      0,
+      "refresh",
+      "The expression evaluated to a falsy value:\n\n  assert(info.ready==='1'&&!info.loading&&info.offli"
     ]
   ],
-  "exportStatus": [],
+  "exportStatus": [
+    "操作未完成 · Error: 安卓导出尚未就绪"
+  ],
   "firstClick": 325,
   "last": {
-    "n": 33571,
+    "n": 39333,
     "p": [
-      -85.99958801269531,
-      9.29410041809082,
-      -87.39884948730469
+      -94.7505111694336,
+      29.06889976501465,
+      -194.35031127929688
     ],
     "ground": true,
     "busy": false,
     "stage": "docked",
     "seat": "walk",
-    "railText": "",
-    "s": 1.8000000000000007,
+    "railText": "召唤潮汐矿车",
+    "s": 2.1870817363893718,
     "v": 0,
-    "lift": null,
-    "side": null,
-    "dir": null
+    "lift": "dock",
+    "side": "low",
+    "dir": 1
   },
   "coach": {
-    "samples": 5543,
+    "samples": 6504,
     "legs": [
       {
         "name": "passenger",
@@ -522,7 +760,7 @@
       [
         "docked",
         3865,
-        33571
+        39333
       ]
     ],
     "rider": [
@@ -549,7 +787,7 @@
       [
         "walk",
         3919,
-        33571
+        39333
       ]
     ],
     "stationaryMine": true,
@@ -798,16 +1036,195 @@
         "yaw": 0
       },
       "backup": true
+    },
+    {
+      "n": 38589,
+      "label": "reverse-approach",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          50.47900390625,
+          19.58921999477591,
+          -180.87741088867188
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 39057,
+      "label": "positive-before-dispatch",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.249488830566406,
+          19.58932108425345,
+          -182.35031127929688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 39177,
+      "label": "stopped-safe",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.249488830566406,
+          19.58932108425345,
+          -182.35031127929688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 39333,
+      "label": "export-attempt",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.249488830566406,
+          19.58932108425345,
+          -182.35031127929688
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 39333,
+      "label": "before-reload",
+      "location": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "at": [
+          49.249488830566406,
+          19.58932108425345,
+          -182.35031127929688
+        ],
+        "yaw": 0
+      },
+      "backup": true
     }
   ],
-  "scope": "doc 2 from single imported station file through normal low stop exit",
+  "restored": {
+    "beforeDigest": "47f50cfc89b29993b5eae0ad9f642f6f49494a8b42c38e6214c104a27c534e90",
+    "backupMatches": true,
+    "grounded": [
+      -94.7505111694336,
+      29.06889976501465,
+      -194.35031127929688
+    ],
+    "observedAt": 129,
+    "previousPoint": [
+      -94.7505111694336,
+      29.06889976501465,
+      -194.35031127929688
+    ],
+    "metersToPriorFoot": 0.0,
+    "metersToCoachLanding": 34.126291,
+    "quietNewDispatch": true,
+    "slotBeforeRefreshing": "47f50cfc89b29993b5eae0ad9f642f6f49494a8b42c38e6214c104a27c534e90",
+    "sameSlotAtBoot": true,
+    "slotAfterRead": [
+      [
+        "after-reload",
+        "03ebb0225e6ca553cc9a6deaadcd1bfef34502f68982244d4b20669a475cb2ff"
+      ],
+      [
+        "final",
+        "03ebb0225e6ca553cc9a6deaadcd1bfef34502f68982244d4b20669a475cb2ff"
+      ]
+    ],
+    "safePosition": {
+      "region": "windstars.base.site.silver",
+      "layer": "L0",
+      "at": [
+        49.249488830566406,
+        19.58932108425345,
+        -182.35031127929688
+      ],
+      "yaw": 0
+    },
+    "atPriorFoot": true,
+    "unmounted": true,
+    "oldKeys": true,
+    "emptyAtLowOnBoot": true,
+    "manualInputAfterRefresh": false,
+    "maxStoredFootChangeMeters": 6.485e-05,
+    "countsStable": true,
+    "sameSavedSlotAfterPlay": false,
+    "noSavedVehicleCarriedOver": true,
+    "sameDigestThroughExportAttempt": true
+  },
+  "scope": "doc 2 station import through coach, mine dismount, walk back, reverse, fresh recall and brake",
   "fromGrasslandWeb": "NOT RUN",
   "samePageCoachToUpperBerth": true,
   "samePageCoachToMineSeat": true,
   "samePageCoachToDispatch": true,
   "samePageCoachToLowerDismount": true,
-  "standingReverse": "NOT RUN",
-  "recalledAfterReverse": "NOT RUN",
+  "standingReverse": {
+    "press": 38961,
+    "firstTurning": 38967,
+    "firstReady": 38985,
+    "noLongitudinalMotion": true,
+    "positiveGear": 1,
+    "brake": "brake",
+    "heldThroughEnable": {
+      "press": 38979,
+      "up": 39009,
+      "firstReady": 38985,
+      "lastIdle": 39033,
+      "browserClick": [
+        39009
+      ],
+      "dispatched": false
+    },
+    "returnTwoFingers": {
+      "disabledDown": 38799,
+      "stickDown": 38811,
+      "guideOff": 38853,
+      "centeredBy": 38901,
+      "bothUp": 38913,
+      "firstEnabled": 38919,
+      "idleThrough": 38931,
+      "stillReverse": true,
+      "dispatched": false,
+      "stickCentered": 38883
+    }
+  },
+  "recalledAfterReverse": {
+    "press": 39069,
+    "firstPositive": 39081,
+    "sameBody": true,
+    "pressStop": 39129,
+    "stopped": 39141,
+    "gear": 1,
+    "brake": "brake",
+    "s": 2.1870817363893718,
+    "reCallMeters": 0.387082,
+    "reason": "user-stop",
+    "startOfDispatch": 39075,
+    "braking": 39135,
+    "emptiedRider": true,
+    "tripAfterFirstSummon": true,
+    "otherCoachDocked": true,
+    "permitsClosed": true,
+    "firstStopSpeed": 0.08156615862151897,
+    "pressIDs": [
+      146,
+      148,
+      149,
+      150
+    ],
+    "railBody": 803158892473
+  },
   "webFullRoundtrip": "NOT RUN",
   "dynamicClearance": "NOT RUN",
   "hudNavigation": [
@@ -948,15 +1365,18 @@
   },
   "tide": {
     "firstActive": 7838,
-    "lastActive": 29912,
+    "lastActive": 39333,
     "railBody": [
       803158892473
     ],
     "callClicks": [
-      8264
+      8264,
+      38961,
+      39009,
+      39069
     ],
     "firstPositive": 8276,
-    "guideHeld": 24,
+    "guideHeld": 83,
     "staleFinger": {
       "down": 7922,
       "stickDown": 7940,
@@ -995,6 +1415,16 @@
         "upper",
         13460,
         18530
+      ],
+      [
+        "turn",
+        38967,
+        38979
+      ],
+      [
+        "signal",
+        39075,
+        39135
       ]
     ],
     "occupied": 134,
@@ -1008,7 +1438,7 @@
         29024
       ]
     ],
-    "longitudinal": 258.600692,
+    "longitudinal": 258.987773,
     "liftMotion": 1006,
     "liftRange": [
       0.0014444444444444444,
@@ -1058,7 +1488,7 @@
       [
         "dock",
         27164,
-        29912
+        39333
       ]
     ],
     "hpMin": 100,
@@ -1105,8 +1535,43 @@
       [
         29726,
         29912
+      ],
+      [
+        38499,
+        38961
+      ],
+      [
+        38985,
+        39069
       ]
     ],
+    "returnWalk": {
+      "start": 29726,
+      "end": 38955,
+      "interaction": 33085,
+      "sampled": 424.345593,
+      "hold": 59,
+      "air": [
+        [
+          29924,
+          29930
+        ],
+        [
+          31381,
+          31753
+        ]
+      ],
+      "largestSample": 0.91868,
+      "beforeLift": 161.690522,
+      "afterLift": 243.755071,
+      "walkingOnly": 405.445593,
+      "liftExcluded": 18.900001,
+      "secondGuide": [
+        38245,
+        38245,
+        38245
+      ]
+    },
     "highLockSequence": {
       "pin": 13418,
       "gate": 13448,
@@ -1287,5 +1752,13 @@
       ],
       "yaw": 0
     }
-  }
+  },
+  "samePageThroughEmergency": true,
+  "exportTouch": {
+    "press": 39333,
+    "message": "操作未完成 · Error: 安卓导出尚未就绪"
+  },
+  "onlineIndicatorAtClose": true,
+  "checkedAtExit": 101,
+  "assetsRequested": 89
 }
