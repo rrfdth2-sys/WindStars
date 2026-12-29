@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 14:25 P0 区域渲染试验，性能退步 HOLD/OFF
+
+- [00e3a2f9](https://github.com/rrfdth2-sys/WindStars/commit/00e3a2f9ed78a10f387011e0556c06cbc0a4ea07) [报告](https://github.com/rrfdth2-sys/WindStars/blob/00e3a2f9ed78a10f387011e0556c06cbc0a4ea07/checks/p0-four-regions-20261229/README.zh-CN.md) blob71fbc19fb889ee746082d55f98cfd496d3979378。原有14,764节点中44组6,495静态网格。三姿态访问41,507→3,642，减少25,243球检查，但实绘13,900不变、16,407,406三角面不变；8帧实际投影/判断/恢复CPU 181.822→212.785ms，渲染P95 124.185→193.234ms、仅3/8快，性能退步，严禁启用。主/阴影/调色像素一致，倒影3个像素差1级、其中2个超重复波动范围。
+- SwiftShader独占478×237高档，146.6441s推进2.4模拟秒，不是硬件FPS。默认OFF及反向撤销均复建101/101原网页文件，70资源/17运行组件不变，33证据回读。全图跨层、实机/GPU/Android未测。正式图、物理、联锁、双挡架和冻结不动，新轨0m，无APK。下一步只查静态组生成端的一次性索引与真实变化事件失效，避免逐帧全叶复核，不能证明不变性则HOLD，不复跑同一低收益候选。
+
 ## 2026-12-29 · 14:18 Forge 松岭南站木檐矿灯近远模板，候选美术 HOLD
 
 - [f2852f3](https://github.com/rrfdth2-sys/WindStars/commit/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda) [PINE](https://github.com/rrfdth2-sys/WindStars/blob/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda/Blender-Workspace-20261224/k127-pine-sign/PINE.md) blob1b6828c621651ffb4c46b72af9cddca0de57ddf0。[包证据](https://github.com/rrfdth2-sys/WindStars/blob/f2852f3dfcb4bf22a74ca3cf24a92916fb83ffda/Blender-Workspace-20261224/k127-pine-sign/checks/pine-delivery.json) blob3f1a995eb6d370f8072ba82e8abe74b9c442a1f0。原生Forge两配方原坐标及原站牌、站台承托、乘降/车/岔静态净空；V2矿灯与R4卷脊复用双暖/单青灯，近远2228/460、2084/352面；最低横件高2.247m，原牌柱14mm遮字仅展示副本修正，GLB只含上装。原站台和碰撞均保持。
