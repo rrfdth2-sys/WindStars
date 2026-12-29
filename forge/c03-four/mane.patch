@@ -1,0 +1,40 @@
+--- a/src/animation/actions.ts
++++ b/src/animation/actions.ts
+@@ -156,3 +156,3 @@
+ const lockMotion:Record<string,[number,number,number][]>={"slash1":[[0,0.217,-0.174],[0.125,0.217,-0.174],[0.285,0.064,0.064],[0.46,0.02,0.026]],"slash2":[[0,0.066,0.056],[0.133,0.135,0.103],[0.205,0.13,0.088],[0.38,0.055,0.012],[0.5,0,0]],"slash3":[[0,0.045,0],[0.2,0.06,0],[0.38,0.208,-0.056],[0.45,0.219,-0.083],[0.54,0.187,-0.065]],"slash4":[[0,0.229,-0.157],[0.054,0.23,-0.145],[0.136,0.212,-0.012],[0.235,0.173,0.027],[0.34,0.155,0.014],[0.52,0.139,-0.009],[0.641,0.17,-0.021],[0.71,0.067,-0.004]]};
+-const hairMotion:Record<string,[number,number]>={"start":[0.14,0],"run":[0.242,0],"turn":[0.22,-0.04],"brake":[0.14,0],"jump":[0.23,0.07],"air":[0.185,0],"fall":[0.14,0.02],"land":[0.218,-0.075],"charge":[0.18,0.06],"heavy":[0.21,0],"lunge":[0.22,0.09],"thrust":[0.19,-0.05],"riser":[0.23,0.1],"chase":[0.225,-0.105],"returnCut":[0.225,-0.105],"wheelCut":[0.235,-0.12],"plungePrep":[0.145,0.075],"plunge":[0.095,0.17],"plungeLand":[0.09,0.17]};
++const hairMotion:Record<string,[number,number]>={"start":[0.227,0],"run":[0.242,0],"turn":[0.22,-0.04],"brake":[0.14,0],"jump":[0.23,0.07],"air":[0.185,0],"fall":[0.14,0.02],"land":[0.25,-0.075],"charge":[0.18,0.06],"heavy":[0.21,0],"lunge":[0.22,0.09],"thrust":[0.19,-0.05],"riser":[0.23,0.1],"chase":[0.225,-0.105],"returnCut":[0.225,-0.105],"wheelCut":[0.235,-0.12],"plungePrep":[0.145,0.075],"plunge":[0.095,0.17],"plungeLand":[0.09,0.17],"sprint":[0.227,0]};
+ export class ActionPose{
+@@ -160,3 +160,4 @@
+  private motionLag=0;
+- private followMotion(action:string,dt:number){
++ private sleeveLag=0;
++ private followMotion(action:string,dt:number,m:MotionSample){
+   const target=hairMotion[action];
+@@ -167,3 +168,15 @@
+   this.motionLag=MathUtils.lerp(this.motionLag,active?target[1]:0,u);
+-  if(!active&&Math.abs(this.motionLift)+Math.abs(this.motionLag)<1e-6)this.motionLift=this.motionLag=0;
++  // Phase the locks against the sleeve. Keep the original still jump and sword draw.
++  let swing=0;
++  if(action==="run"||action==="sprint"||action==="start"){
++   const span=action==="run"?0.159:action==="sprint"?0.18:0.18*ease(m.speed/4.62);
++   swing=-span*clamp(Math.sin((2*m.phase-m.contact)*PI+(0.035))*1.34,-1,1);
++  }else if(action==="jump"||action==="air"){
++   const lag=action==="jump"?-0.176*m.jumpLead:-0.17*m.jumpLead*ease((m.vertical+2)/5.5);
++   // Carry the last planted stroke through the change of arm lead.
++   const turn=action==="jump"?ease((m.age+0.006)/0.026):1;
++   swing=(lag-target[1])*turn*ease(m.speed/1.2);
++  }
++  this.sleeveLag=MathUtils.lerp(this.sleeveLag,swing,u);
++  if(!active&&Math.abs(this.motionLift)+Math.abs(this.motionLag)<1e-6)this.motionLift=this.motionLag=this.sleeveLag=0;
+  }
+@@ -262,3 +275,3 @@
+   const t=m.age;
+-  this.followMotion(action,dt);
++  this.followMotion(action,dt,m);
+   if(!m.draw&&!this.weight){this.close=0;return;}
+@@ -291,3 +304,3 @@
+   // Character has written a fresh inertia pose. Offset the existing joint once.
+-  const lift=this.motionLift+w*this.lockLift,lag=this.motionLag+w*this.lockLag;
++  const lift=this.motionLift+w*this.lockLift,lag=this.motionLag+(1-w)*this.sleeveLag+w*this.lockLag;
+   if(lift||lag)r.get("mane").rotateX(-lift).rotateZ(lag);
