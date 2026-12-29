@@ -1,0 +1,447 @@
+{
+  "method": "Native no GPU. Fixed 60 Hz. CSV in us. Median and nearest rank P95 in ms. Subsets follow matched trace schedule.",
+  "traceSha256": "12db231a1e226a215b8f5c383bae6eacf3245a8696a5fb2ffe6fec08b3b20e02",
+  "receipts": [
+    {
+      "arm": "A1",
+      "rawSha256": "871fa2a2aa017bd3bb709a6a07fcdcc90a4d06c94d7cfdb128ba5ceb28fd2f49",
+      "sampleDigest": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "loopSeconds": 4.118363,
+      "simPerWall": 0.48563,
+      "peakRSSMiB": 850.95
+    },
+    {
+      "arm": "B1",
+      "rawSha256": "b453a77330d2050df285e8f322fdfa9fd38735ebe007998cc95f41f7203ffd0a",
+      "sampleDigest": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "loopSeconds": 3.8357,
+      "simPerWall": 0.52142,
+      "peakRSSMiB": 871.44
+    },
+    {
+      "arm": "B2",
+      "rawSha256": "14f3ead2e02af8316b10316c4ac8d725c948e8046cbb1709a93bfde901cb8991",
+      "sampleDigest": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "loopSeconds": 4.734637,
+      "simPerWall": 0.42242,
+      "peakRSSMiB": 867.02
+    },
+    {
+      "arm": "A2",
+      "rawSha256": "a52018d5296c1ae093f565983f45ddee51f8fb9f80311805402ac1f97aa6e55b",
+      "sampleDigest": "f0ca28f6af6b9880c00bea995f21469dad4515068d2e9484643e9196566d6fcb",
+      "simSec": 2,
+      "loopSeconds": 4.143774,
+      "simPerWall": 0.48265,
+      "peakRSSMiB": 861.88
+    }
+  ],
+  "stats": {
+    "A1": {
+      "ticks": 72,
+      "meanThreadMs": 17.4891,
+      "queries": 8784,
+      "builds": 1,
+      "ms": {
+        "thread": [
+          16.048,
+          27.034
+        ],
+        "fixed": [
+          18.138,
+          35.802
+        ],
+        "coverage": [
+          1.1885,
+          8.753
+        ],
+        "guard": [
+          3.7035,
+          12.328
+        ],
+        "solver": [
+          8.309,
+          14.144
+        ],
+        "yard": [
+          3.3045,
+          6.731
+        ],
+        "rail": [
+          3.3145,
+          6.74
+        ]
+      }
+    },
+    "B1": {
+      "ticks": 72,
+      "meanThreadMs": 18.2893,
+      "queries": 8784,
+      "builds": 1,
+      "ms": {
+        "thread": [
+          16.6245,
+          31.254
+        ],
+        "fixed": [
+          19.106,
+          37.393
+        ],
+        "coverage": [
+          1.3265,
+          4.763
+        ],
+        "guard": [
+          3.142,
+          8.352
+        ],
+        "solver": [
+          8.564,
+          18.193
+        ],
+        "yard": [
+          3.8335,
+          10.527
+        ],
+        "rail": [
+          3.843,
+          10.535
+        ]
+      }
+    },
+    "B2": {
+      "ticks": 72,
+      "meanThreadMs": 19.2103,
+      "queries": 8784,
+      "builds": 1,
+      "ms": {
+        "thread": [
+          18.357,
+          32.826
+        ],
+        "fixed": [
+          19.2545,
+          33.718
+        ],
+        "coverage": [
+          1.565,
+          4.661
+        ],
+        "guard": [
+          3.2055,
+          8.672
+        ],
+        "solver": [
+          9.0405,
+          18.608
+        ],
+        "yard": [
+          4.1145,
+          8.137
+        ],
+        "rail": [
+          4.1265,
+          8.147
+        ]
+      }
+    },
+    "A2": {
+      "ticks": 72,
+      "meanThreadMs": 18.2629,
+      "queries": 8784,
+      "builds": 1,
+      "ms": {
+        "thread": [
+          17.31,
+          27.939
+        ],
+        "fixed": [
+          19.465,
+          30.055
+        ],
+        "coverage": [
+          1.429,
+          9.713
+        ],
+        "guard": [
+          3.816,
+          11.177
+        ],
+        "solver": [
+          7.9655,
+          14.591
+        ],
+        "yard": [
+          3.6425,
+          9.159
+        ],
+        "rail": [
+          3.6535,
+          9.174
+        ]
+      }
+    },
+    "A": {
+      "ticks": 144,
+      "meanThreadMs": 17.876,
+      "queries": 17568,
+      "builds": 2,
+      "ms": {
+        "thread": [
+          16.712,
+          27.634
+        ],
+        "fixed": [
+          18.386,
+          31.261
+        ],
+        "coverage": [
+          1.321,
+          8.753
+        ],
+        "guard": [
+          3.816,
+          12.045
+        ],
+        "solver": [
+          8.096,
+          14.144
+        ],
+        "yard": [
+          3.4295,
+          7.726
+        ],
+        "rail": [
+          3.44,
+          7.741
+        ]
+      },
+      "replanned": {
+        "count": 44,
+        "ms": {
+          "thread": [
+            20.519,
+            31.519
+          ],
+          "fixed": [
+            22.9105,
+            36.766
+          ],
+          "coverage": [
+            6.6755,
+            11.731
+          ],
+          "guard": [
+            9.06,
+            15.315
+          ],
+          "solver": [
+            8.096,
+            11.997
+          ],
+          "yard": [
+            3.491,
+            7.726
+          ],
+          "rail": [
+            3.5045,
+            7.741
+          ]
+        },
+        "meanThreadMs": 22.1071
+      },
+      "reused": {
+        "count": 100,
+        "ms": {
+          "thread": [
+            15.7025,
+            23.713
+          ],
+          "fixed": [
+            16.7575,
+            27.68
+          ],
+          "coverage": [
+            0.994,
+            2.942
+          ],
+          "guard": [
+            2.6065,
+            7.008
+          ],
+          "solver": [
+            8.1505,
+            14.591
+          ],
+          "yard": [
+            3.4105,
+            7.511
+          ],
+          "rail": [
+            3.42,
+            7.555
+          ]
+        },
+        "meanThreadMs": 16.0143
+      }
+    },
+    "B": {
+      "ticks": 144,
+      "meanThreadMs": 18.7498,
+      "queries": 17568,
+      "builds": 2,
+      "ms": {
+        "thread": [
+          17.3225,
+          31.861
+        ],
+        "fixed": [
+          19.2545,
+          34.668
+        ],
+        "coverage": [
+          1.37,
+          4.661
+        ],
+        "guard": [
+          3.1895,
+          8.352
+        ],
+        "solver": [
+          8.754,
+          18.193
+        ],
+        "yard": [
+          3.9605,
+          8.615
+        ],
+        "rail": [
+          4.049,
+          8.622
+        ]
+      },
+      "replanned": {
+        "count": 44,
+        "ms": {
+          "thread": [
+            19.188,
+            27.394
+          ],
+          "fixed": [
+            21.164,
+            28.93
+          ],
+          "coverage": [
+            1.9865,
+            4.763
+          ],
+          "guard": [
+            4.2755,
+            8.672
+          ],
+          "solver": [
+            9.33,
+            13.669
+          ],
+          "yard": [
+            4.614,
+            7.713
+          ],
+          "rail": [
+            4.6265,
+            7.968
+          ]
+        },
+        "meanThreadMs": 19.5071
+      },
+      "reused": {
+        "count": 100,
+        "ms": {
+          "thread": [
+            16.637,
+            33.782
+          ],
+          "fixed": [
+            18.597,
+            39.158
+          ],
+          "coverage": [
+            1.015,
+            4.657
+          ],
+          "guard": [
+            2.77,
+            7.969
+          ],
+          "solver": [
+            8.6115,
+            18.959
+          ],
+          "yard": [
+            3.8085,
+            9.796
+          ],
+          "rail": [
+            3.821,
+            10.098
+          ]
+        },
+        "meanThreadMs": 18.4166
+      }
+    }
+  },
+  "safety": {
+    "kind": "diagnostic only",
+    "walk": {
+      "startBin": -1,
+      "endBin": 0,
+      "distanceM": 1.3402622059239528,
+      "ground": true,
+      "free": true,
+      "compared": 22
+    },
+    "livePlans": 28,
+    "projectedPlans": 135,
+    "scenarioChecks": 110,
+    "unknown": 8,
+    "changedGrid": "geometry-epoch",
+    "callEvidence": {
+      "standingRejectedAndRestored": true,
+      "refused": true,
+      "proof": {
+        "direct": true,
+        "staleMiss": true,
+        "liveHit": true,
+        "priorBuilds": 1,
+        "buildsAtRead": 0
+      },
+      "revokedAt": 108,
+      "restoredAt": 109,
+      "started": true,
+      "permitRestored": true
+    },
+    "lockLoss": "interlock",
+    "braked": true,
+    "motion": {
+      "k": 81,
+      "moving": 26,
+      "traveled": 0.061027777777777785,
+      "first": "fault",
+      "end": "fault",
+      "speed": 0,
+      "clearBolts": true,
+      "closedGates": true
+    },
+    "fallback": "createRigidBody",
+    "enabled": 7784,
+    "buffers": [
+      true,
+      true
+    ],
+    "solves": 169,
+    "steps": 170
+  }
+}

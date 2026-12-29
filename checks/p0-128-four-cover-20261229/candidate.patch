@@ -1,0 +1,69 @@
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -89,6 +89,7 @@
+   const capsule=use58&&player.numColliders()===1?player.collider(0):undefined;
+   let bounded=false,priorBounded=false,prior:{x:number;y:number;z:number;distance:number}|undefined;
+   const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53,
++    occupiedKeys:use58&&import.meta.env.VITE_WS_PRIVATE_P0_COVER_128==="1",
+     playerPath58:use58?()=>bounded:undefined});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+   const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -34,15 +34,17 @@
+  min:tuple(m.from.map((v,i)=>Math.min(v,m.to[i])-m.radiusM)),
+  max:tuple(m.from.map((v,i)=>Math.max(v,m.to[i])+m.radiusM))
+ });
+-function cellKeys(b:ForgeBounds,d:number){
++function cellKeys(b:ForgeBounds,d:number,occupied?:(b:ForgeBounds)=>string[]|null){
+  if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;
+  const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);
+  if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;
++ // Retain the full cell budget and domain checks, even for an empty span.
++ if(occupied)return occupied(b);
+  const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(","));
+  return keys;
+ }
+ type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
+-type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
++type Policy={occupiedKeys?:boolean;enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
+ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
+  // Domain is authoritative host/world bounds. Omitted or malformed => full
+  // fallback in guarded mode, not an invented magic world extent.
+@@ -84,6 +86,14 @@
+   const seen=new Set<string>(),motions:ForgeMotion[]=[];
+   if(active&&(!knownEpoch||frame.geometryEpoch!==epoch))return fallback("geometry-epoch");
+   if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
++  // Project onto installed grid keys only. Never carry a query answer,
++  // handle list or last frame's motion across a planning boundary.
++  const grid=policy.occupiedKeys&&usable&&bins?new Map<ForgeMotion,string[]>():undefined;
++  if(grid&&bins){
++   let i=0;
++   for(const key of cells.keys())if(key!==bins[i++]?.key)return fallback("geometry-epoch");
++   if(i!==bins.length)return fallback("geometry-epoch");
++  }
+   let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;
+   const add=(m:ForgeMotion,player=false)=>{
+    if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
+@@ -91,7 +101,11 @@
+    if(player&&bins&&policy.playerPath58?.()){
+     const keys=playerKeys(b);if(!keys)return false;
+     playerCover={motion:m,keys};
+-   }else if(!cellKeys(b,cellM))return false;
++   }else{
++    const keys=cellKeys(b,cellM,grid?playerKeys:undefined);
++    if(!keys)return false;
++    grid?.set(m,keys);
++   }
+    motions.push(m);return true;
+   };
+   for(const a of actorRows){
+@@ -115,7 +129,7 @@
+   if(!active){const p=registry.plan(motions);return {handles:p.handles,fallback:p.fallback,reason:p.fallback?"legacy-fallback":"",halos:[true,true],policy:"legacy"}}
+   const selected=new Set<number>(pins),halos=[false,false];
+   for(const m of motions){
+-   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;
++   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:grid?.get(m);
+    if(!collect(b,selected,keys))return fallback("cell-cover");
+    for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
+   }

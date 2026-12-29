@@ -1,0 +1,37 @@
+[
+  [
+    "src/world/p0-owner53.ts",
+    "    playerPath58:use58?()=>bounded:undefined});",
+    "    occupiedKeys:use58&&import.meta.env.VITE_WS_PRIVATE_P0_COVER_128===\"1\",\n    playerPath58:use58?()=>bounded:undefined});"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "function cellKeys(b:ForgeBounds,d:number){",
+    "function cellKeys(b:ForgeBounds,d:number,occupied?:(b:ForgeBounds)=>string[]|null){"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    " const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)",
+    " // Retain the full cell budget and domain checks, even for an empty span.\n if(occupied)return occupied(b);\n const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "type Policy={enabled?:boolean;",
+    "type Policy={occupiedKeys?:boolean;enabled?:boolean;"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "  let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;",
+    "  // Project onto installed grid keys only. Never carry a query answer,\n  // handle list or last frame's motion across a planning boundary.\n  const grid=policy.occupiedKeys&&usable&&bins?new Map<ForgeMotion,string[]>():undefined;\n  if(grid&&bins){\n   let i=0;\n   for(const key of cells.keys())if(key!==bins[i++]?.key)return fallback(\"geometry-epoch\");\n   if(i!==bins.length)return fallback(\"geometry-epoch\");\n  }\n  let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "   }else if(!cellKeys(b,cellM))return false;",
+    "   }else{\n    const keys=cellKeys(b,cellM,grid?playerKeys:undefined);\n    if(!keys)return false;\n    grid?.set(m,keys);\n   }"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "keys=m===playerCover?.motion?playerCover.keys:undefined;",
+    "keys=m===playerCover?.motion?playerCover.keys:grid?.get(m);"
+  ]
+]
