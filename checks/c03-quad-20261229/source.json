@@ -1,0 +1,157 @@
+{
+  "variant": "Quad",
+  "parent": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+  "source": "b57c64a137554967d80c07ec2a419f680fefb4af2967026cba1e0c0c3245e334",
+  "patch": "1a9a9ffd90d748c8a6db68852aafbade774307bcb52f401fbcf1f9d6918d16a3",
+  "patches": {
+    "quad.patch": "1a9a9ffd90d748c8a6db68852aafbade774307bcb52f401fbcf1f9d6918d16a3",
+    "drop-cue.patch": "e9a7e8cd8d4ffd8375a189f4a6e793ef715d9ce998c64d96242c2befd056f5ed",
+    "drop-corner2.patch": "19203d9ab32d1cd2537e406101c625296858aded4e2d0cad9417563c0b162203",
+    "drop-wall-jump.patch": "d845bfbdedf44253708f038e14ac86a6bce9f4c337e7d58e0fe9f04ed6023a72",
+    "drop-tap-aim.patch": "f8ea6a55dee14ab50cbcbdb23ec575d3f278683ed394a28e5a473bc64989c33a"
+  },
+  "inputHashes": {
+    "1": "18efd78e3e8230ff40a169a6dd42e4fc10d5fba6ff4c9ee3bd37279c60466375",
+    "2": "87ffbb2710a6b099b50d14871b448f1e2fc63d34e647839f45cbd4c253d365cb",
+    "4": "f5a82159b97e272b84116ddfbfda83154d096420c044061ce506913a259f009e",
+    "8": "6156632da1daa0205ac38e5668f0db414022c72ebd588a54d36cdfed07903f5e"
+  },
+  "changed": {
+    "src/main.ts": [
+      "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e"
+    ],
+    "src/game.ts": [
+      "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+      "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85"
+    ],
+    "tools/m04-69.mjs": [
+      "4cba592dfb6ba14e076c2403d1e59ba3df5ef3128e945e6b1c6a140aab3eea13",
+      "0ea2345818df55e84e9c19fd430b4dd59cda8ca3745d79ffe166233fa74d7433"
+    ]
+  },
+  "versions": {
+    "0": {
+      "name": "D",
+      "source": "701134f53f37cf41fa780dfdae29f68c993b82c45a9e05a4eceec47e783717ae",
+      "game": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "4cba592dfb6ba14e076c2403d1e59ba3df5ef3128e945e6b1c6a140aab3eea13"
+    },
+    "1": {
+      "name": "Cue",
+      "source": "1c30c9d69a3a8b4200b0ab731c7d4f6adbe4a90296d280fe5c06c0008ade0efd",
+      "game": "3552c27e90de53e2d207b6c5a3f2d042c871c8d96bb55707b0bcef2e3a833537",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "208bc9197bd1ff3a3289e5d635f8ddb53c720e77d09a9edff0528de95ac6abbf"
+    },
+    "2": {
+      "name": "Corner2",
+      "source": "bcb0f6b1e72a7a9d3af204960bf4294fa4bcf7e66ae24fdfb7355a0d731c2a43",
+      "game": "0e3127e6a444ddb0eeea931b7df459e5c62f9cf45907462cbccb11809c56758e",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "d7e071817b1943d253257d3040a19b8dcf965671f10f829dba0ee1b0f22f1eab"
+    },
+    "3": {
+      "name": "Cue+Corner2",
+      "source": "31851d4a878a02a7d2fb60cb33d08942101e0527f914838ae04b85236d23e96b",
+      "game": "dd3ad4a9b33ff6aa9879e3397ad585fd96596ba79730a006a48d97ea16d40e73",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "5e8b5163e2319a86c04d9410d5e23a7a4047a45687ec3499ef4ae635bc1881d6"
+    },
+    "4": {
+      "name": "WallJump",
+      "source": "a878c3dc5c8730425d8a8ab2593d6a55582404a726e1d9abb3e39a59018e4455",
+      "game": "efc095f0b2be14543f5a2d6e56340ee33cece67c8a52d802c5e2fae3cdd1ada4",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "f3f512f1f3fafd8cfb909df0e8ee2e070ff2d40fba60ff8ef05a4af35c5dfd3c"
+    },
+    "5": {
+      "name": "Cue+WallJump",
+      "source": "d89f7faa5ee6d4c60b842b059dc706bbda42c055d2a78c4cb5ad52da9f77207a",
+      "game": "3e6a026731e09a7f91fb87a37663240807532439f21c624c965feb1161e4da1c",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "0b0cc6bd9fe0a28efbb8fc0f9b1e9ba68c7cda61bcb7947c97021380dc60dfd2"
+    },
+    "6": {
+      "name": "Corner2+WallJump",
+      "source": "210f68795657daa5baddcc58670315ffdb3041ea43d9eb38083930e3a6526b0c",
+      "game": "a4a99ab8adbb85a450b9ccb927c9be2c4be085c744750573c4207db47c573fa0",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "367bf2d34220a97981eb223951f4770b3228615a40b15de8771740e0b5730178"
+    },
+    "7": {
+      "name": "Cue+Corner2+WallJump",
+      "source": "d14a501da1a6ae6ed8866f2bb3f6042bd2914a8ff7da2b44831810d6cef6487d",
+      "game": "fe3342b993e9c248a1f25a5a5936d9ff87d9e61fd6d43d54a83a948818699ab6",
+      "main": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+      "proof": "9aad94a4d166ac2901d6f19f47fcc11096befc098adec960c082495528f4674d"
+    },
+    "8": {
+      "name": "TapAim",
+      "source": "4b4d6c91aa8a58e07e40954b98c419afa43ede81d619cbd92213dd57706e30c1",
+      "game": "c9984158e2aacebfead613bd997bb49e50fd89af65b6faefcaaca35c67bb573f",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "3c9f5330c8576c871977b2a4093205924c0ad4f9ab3e84b4b507961f3535f88b"
+    },
+    "9": {
+      "name": "Cue+TapAim",
+      "source": "0140b8d75c040656a9908ff3b9eff97668f60e42fbf0ccefaaf512fd8e44b40a",
+      "game": "56521702685f464f3ce5b5ace9f07aea064691d41750736de38d4b346266ffc1",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "002ec8c02fce43d07fe0aa9aacc038108d6a28c86ed7cc5d2a9439b90029e378"
+    },
+    "10": {
+      "name": "Corner2+TapAim",
+      "source": "8aa01a3e41f23122e8e7cec218e54ec0350573b60151b7bc3cad0d44d413b8dd",
+      "game": "9d427d965abe5f5736a4d347f3e2888782258aaf8a30b88053579795e7bc89b6",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "372b67ba5a84a29b1ca8f8aaf9019e4c8db2672b5a7911035ec1a9d251eecd82"
+    },
+    "11": {
+      "name": "Cue+Corner2+TapAim",
+      "source": "6eb25889e7cb3f900b756bb080cf6fd80ebfb9c857686ca97a8b49b7e6a572fa",
+      "game": "f80e64a7f1a0490608965464a0a240b79840ea07be571f89c6500d33f74a423a",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "914670bd7440e78e4f14372c248e15620bf647f00067c9d2f74de253548eefd2"
+    },
+    "12": {
+      "name": "WallJump+TapAim",
+      "source": "9452e62a8738eeecbc3e092765073eaaee1d1c2ec82a4b87a724f7a4db256c04",
+      "game": "394576d06aedc7eb028370f8e8f307da3b7fbb5c35dc953132019d0ed57fb688",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "71892c470966afb1ab3b425e55cb92b5825fe1650693f33d1c0ca423b7cc0aac"
+    },
+    "13": {
+      "name": "Cue+WallJump+TapAim",
+      "source": "928112a1f6cfafc8100cdc8d77bb4a30fb4901eded45b2cd7f4c987dc93b9541",
+      "game": "518b41ba084cbf9a3f54c0cc10a5769bec486adcf86994ce90858818f9a12f95",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "4f479753d476904f438fd69f94c43953855e6f966e939e0972718975920cad5c"
+    },
+    "14": {
+      "name": "Corner2+WallJump+TapAim",
+      "source": "a9df13399f3ff74bca6c3ea046920ab5939a256dcbbb175ec2c55360825f3c2e",
+      "game": "934b8e9690e6293b72a41846b11bf40dea831a6bc7bd50270597ee2794080fd2",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "d4a898b5f04786a586bd966affec182d17844ce8bd5846e9c66e2be553cd0039"
+    },
+    "15": {
+      "name": "Cue+Corner2+WallJump+TapAim",
+      "source": "b57c64a137554967d80c07ec2a419f680fefb4af2967026cba1e0c0c3245e334",
+      "game": "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85",
+      "main": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+      "proof": "0ea2345818df55e84e9c19fd430b4dd59cda8ca3745d79ffe166233fa74d7433"
+    }
+  },
+  "files": 857,
+  "unchanged": 854,
+  "pins": 83,
+  "directedEdges": 64,
+  "gameDLines": [
+    773,
+    818,
+    830
+  ],
+  "stageVerified": true
+}

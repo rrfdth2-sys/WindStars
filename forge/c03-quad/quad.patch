@@ -1,0 +1,172 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -814,2 +814,4 @@
+   let stickId=-1,heading=0,directed=false;
++  // Only the new ground action may use a stick released before its first step.
++  let touchAim: { request: Adventure["queue"][number]; aim: T.Vector3; x: number; z: number } | undefined;
+   const held: Partial<Record<"jump" | "run", number>> = {};
+@@ -857,2 +859,3 @@
+     keys.clear();
++    touchAim=undefined;
+     up=down=directed=false;
+@@ -872,3 +875,13 @@
+       if(code==="attack")attackEdge(e.pointerId,"down");
+-      else game.press(code);
++      else {
++        const capture=e.pointerType==="touch" && stickId>=0 && !game.queue.length &&
++          (code==="Q"||code==="dodge") && game.left<=0 && !game.air && !game.fly && !game.swim && !game.climb;
++        game.press(code);
++        const request=game.queue[0];
++        if(capture && (request?.code==="drive"||request?.code==="dodge") && stickX*stickX+stickY*stickY>.03){
++          const h=directed?followHeading(heading,yaw,step):yaw;
++          const aim=new V(stickX*cos(h)+stickY*sin(h),0,stickX*sin(h)-stickY*cos(h));
++          touchAim={request,aim,x:stickX,z:stickY};
++        }
++      }
+     };
+@@ -968,2 +981,3 @@
+     if(rail?.busy()||stickId>=0||dialog.open)return;
++    touchAim=undefined;
+     stickId=e.pointerId;
+@@ -979,2 +993,3 @@
+     stickX=x*k;stickY=-y*k;
++    if(touchAim && (stickX*stickX+stickY*stickY<=.03 || stickX*touchAim.x+stickY*touchAim.z<=0))touchAim=undefined;
+     (stick.firstChild as HTMLElement).style.transform =
+@@ -984,3 +999,5 @@
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+-    if(e.pointerId===stickId)centerStick();
++    if(e.pointerId!==stickId)return;
++    if(e.type!=="pointerup")touchAim=undefined;
++    centerStick();
+   };
+@@ -1008,2 +1025,4 @@
+   function simulate(dt: number) {
++    const tap=touchAim;
++    touchAim=undefined;
+     pad.sample(!!rail?.busy(),lens);
+@@ -1038,3 +1057,4 @@
+     if (transported && !rail?.busy()) pad.clear();
+-    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
++    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading,
++      tap && stickId<0 && !directed && tap.request===game.queue[0] ? tap.aim : dir);
+     world.tick(p);
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -11,3 +11,3 @@
+ import * as T from "three";
+-import type R from "@dimforge/rapier3d-compat";
++import R from "@dimforge/rapier3d-compat";
+ import { step, Physics } from "./physics";
+@@ -67,2 +67,3 @@
+   climb = false;
++  private risingOnWall = false;
+   action = "idle";
+@@ -78,3 +79,5 @@
+   private hintTime=0;
++  private comboHitCue=false;
+   private hint(text:string){
++    this.comboHitCue=false;
+     this.feedback=text;
+@@ -199,2 +202,3 @@
+     this.air = this.glide = this.fly = this.climb = this.swim = false;
++    this.risingOnWall = false;
+     this.energy = 1;
+@@ -225,2 +229,34 @@
+       this.phys.carriers.some(c => c.aboard(this.p) || c.supported(this.p));
++  }
++  // While running downhill, brushing a fixed corner can leave a wall
++  // contact for one step. Keep running if the stick points along that face.
++  private passingCorner(dir: T.Vector3) {
++    const { grounded, support, relative, controller } = this.phys;
++    if (!grounded || support || this.air || this.climb || relative.y >= 0 ||
++        (this.anim !== "run" && this.anim !== "sprint" && this.anim !== "walk") ||
++        relative.x * dir.x + relative.z * dir.z <= 0) return false;
++    const hit = controller.computedCollision(0);
++    if (!hit?.collider || hit.collider.shapeType() !== R.ShapeType.Cuboid) return false;
++    const body = hit.collider.parent();
++    if (body && !body.isFixed()) return false;
++    const { x, z } = hit.normal1;
++    const along = x * dir.z - z * dir.x;
++    if (Math.abs(along) <= Math.abs(x * dir.x + z * dir.z)) return false;
++    // Test just inside this box, one capsule radius along the contacted face.
++    // If the face continues, preserve the original climb even on a diagonal.
++    const w = hit.witness1, inset = controller.offset();
++    // The sweep can report the same contact twice. Distinct obstacles
++    // or separate contact points keep the original response.
++    for (let i = 1, n = controller.numComputedCollisions(); i < n; ++i) {
++      const next = controller.computedCollision(i);
++      if (!next || next.collider?.handle !== hit.collider.handle) return false;
++      const q = next.witness1;
++      if (Math.hypot(q.x - w.x, q.y - w.y, q.z - w.z) > inset) return false;
++    }
++    const reach = Math.sign(along) * this.phys.capsule.radius() / Math.hypot(x, z);
++    return !hit.collider.containsPoint({
++      x: w.x - inset * x - reach * z,
++      y: w.y - inset * hit.normal1.y,
++      z: w.z - inset * z + reach * x,
++    });
+   }
+@@ -306,3 +342,4 @@
+       if (this.hold < 0 && !this.swordBlocked() && !(this.action==="hit"&&this.left>0)) {
+-        this.feedback="";
++        // A tap can queue the next swing before the last contact has been shown.
++        if(!this.comboHitCue)this.feedback="";
+         this.hold = 0;
+@@ -483,3 +520,3 @@
+       this.cancelSword();
+-      if (this.swim || this.climb || !this.air || this.focus > 0) {
++      if (this.swim || this.climb || this.risingOnWall || !this.air || this.focus > 0) {
+         this.v.y = 6.82;
+@@ -640,3 +677,4 @@
+       this.hint(driveBeat(this.action)?"突刺命中":planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?charges[this.motion.power-1].title+" · 命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+-    }
++      this.comboHitCue=!!beat(this.action);
++    } else if(sword && this.comboHitCue) this.feedback="";
+     if (hit || !arc) this.shake = sword ? .055 : .14;
+@@ -772,3 +810,3 @@
+   }
+-  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number) {
++  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number, actionDir=dir) {
+     let p = this.p,
+@@ -817,3 +855,3 @@
+     if(this.left<=0 || !swordAction.test(this.action)){
+-      if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
++      if (actionDir.lengthSq() > 0.03) this.look.copy(actionDir).normalize();
+       else this.aim(yaw);
+@@ -829,3 +867,3 @@
+     const request = this.queue[0];
+-    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir,request.level)) && this.queue[0] === request)
++    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,actionDir,request.level)) && this.queue[0] === request)
+       this.queue.shift();
+@@ -848,3 +886,3 @@
+     this.swim = water && !this.fly;
+-    this.climb =
++    const climbInput =
+       !(this.left > 0 && /^plunge/.test(this.action)) &&
+@@ -853,4 +891,4 @@
+       !this.fly && !this.swim && !this.glide &&
+-      this.energy > 0.03 &&
+-      v.y < 2;
++      this.energy > 0.03;
++    this.climb = climbInput && v.y < 2 && !this.passingCorner(dir);
+     const lift =
+@@ -1078,2 +1116,7 @@
+       (this.action === "start" || this.action === "turn" || this.action === "brake");
++    // Keep jump available while climbing between vertical impulses.
++    // Start only on a climb. Drop it on contact loss, release or a new action.
++    this.risingOnWall = climbInput && (this.climb || this.risingOnWall) &&
++      this.phys.wall && this.air && this.phys.relative.y > 0 &&
++      this.left <= 0 && this.burst <= 0 && !this.glide;
+     this.anim =
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -109,3 +109,3 @@
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
++    "src/main.ts": "48570c292624e977196f3fa72158295f4adf6c51ead722f1b31a8c1bb9b7d25e",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
++    "src/game.ts": "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",

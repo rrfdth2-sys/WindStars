@@ -1,0 +1,27 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -79,5 +79,3 @@
+   private hintTime=0;
+-  private comboHitCue=false;
+   private hint(text:string){
+-    this.comboHitCue=false;
+     this.feedback=text;
+@@ -342,4 +340,3 @@
+       if (this.hold < 0 && !this.swordBlocked() && !(this.action==="hit"&&this.left>0)) {
+-        // A tap can queue the next swing before the last contact has been shown.
+-        if(!this.comboHitCue)this.feedback="";
++        this.feedback="";
+         this.hold = 0;
+@@ -677,4 +674,3 @@
+       this.hint(driveBeat(this.action)?"突刺命中":planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?charges[this.motion.power-1].title+" · 命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+-      this.comboHitCue=!!beat(this.action);
+-    } else if(sword && this.comboHitCue) this.feedback="";
++    }
+     if (hit || !arc) this.shake = sword ? .055 : .14;
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85",
++    "src/game.ts": "934b8e9690e6293b72a41846b11bf40dea831a6bc7bd50270597ee2794080fd2",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",

@@ -1,0 +1,42 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -67,3 +67,2 @@
+   climb = false;
+-  private risingOnWall = false;
+   action = "idle";
+@@ -202,3 +201,2 @@
+     this.air = this.glide = this.fly = this.climb = this.swim = false;
+-    this.risingOnWall = false;
+     this.energy = 1;
+@@ -520,3 +518,3 @@
+       this.cancelSword();
+-      if (this.swim || this.climb || this.risingOnWall || !this.air || this.focus > 0) {
++      if (this.swim || this.climb || !this.air || this.focus > 0) {
+         this.v.y = 6.82;
+@@ -886,3 +884,3 @@
+     this.swim = water && !this.fly;
+-    const climbInput =
++    this.climb =
+       !(this.left > 0 && /^plunge/.test(this.action)) &&
+@@ -891,4 +889,4 @@
+       !this.fly && !this.swim && !this.glide &&
+-      this.energy > 0.03;
+-    this.climb = climbInput && v.y < 2 && !this.passingCorner(dir);
++      this.energy > 0.03 &&
++      v.y < 2 && !this.passingCorner(dir);
+     const lift =
+@@ -1116,7 +1114,2 @@
+       (this.action === "start" || this.action === "turn" || this.action === "brake");
+-    // Keep jump available while climbing between vertical impulses.
+-    // Start only on a climb. Drop it on contact loss, release or a new action.
+-    this.risingOnWall = climbInput && (this.climb || this.risingOnWall) &&
+-      this.phys.wall && this.air && this.phys.relative.y > 0 &&
+-      this.left <= 0 && this.burst <= 0 && !this.glide;
+     this.anim =
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85",
++    "src/game.ts": "f80e64a7f1a0490608965464a0a240b79840ea07be571f89c6500d33f74a423a",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",

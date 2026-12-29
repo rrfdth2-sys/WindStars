@@ -1,0 +1,54 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -11,3 +11,3 @@
+ import * as T from "three";
+-import R from "@dimforge/rapier3d-compat";
++import type R from "@dimforge/rapier3d-compat";
+ import { step, Physics } from "./physics";
+@@ -230,34 +230,2 @@
+   }
+-  // While running downhill, brushing a fixed corner can leave a wall
+-  // contact for one step. Keep running if the stick points along that face.
+-  private passingCorner(dir: T.Vector3) {
+-    const { grounded, support, relative, controller } = this.phys;
+-    if (!grounded || support || this.air || this.climb || relative.y >= 0 ||
+-        (this.anim !== "run" && this.anim !== "sprint" && this.anim !== "walk") ||
+-        relative.x * dir.x + relative.z * dir.z <= 0) return false;
+-    const hit = controller.computedCollision(0);
+-    if (!hit?.collider || hit.collider.shapeType() !== R.ShapeType.Cuboid) return false;
+-    const body = hit.collider.parent();
+-    if (body && !body.isFixed()) return false;
+-    const { x, z } = hit.normal1;
+-    const along = x * dir.z - z * dir.x;
+-    if (Math.abs(along) <= Math.abs(x * dir.x + z * dir.z)) return false;
+-    // Test just inside this box, one capsule radius along the contacted face.
+-    // If the face continues, preserve the original climb even on a diagonal.
+-    const w = hit.witness1, inset = controller.offset();
+-    // The sweep can report the same contact twice. Distinct obstacles
+-    // or separate contact points keep the original response.
+-    for (let i = 1, n = controller.numComputedCollisions(); i < n; ++i) {
+-      const next = controller.computedCollision(i);
+-      if (!next || next.collider?.handle !== hit.collider.handle) return false;
+-      const q = next.witness1;
+-      if (Math.hypot(q.x - w.x, q.y - w.y, q.z - w.z) > inset) return false;
+-    }
+-    const reach = Math.sign(along) * this.phys.capsule.radius() / Math.hypot(x, z);
+-    return !hit.collider.containsPoint({
+-      x: w.x - inset * x - reach * z,
+-      y: w.y - inset * hit.normal1.y,
+-      z: w.z - inset * z + reach * x,
+-    });
+-  }
+   private swordBlocked() {
+@@ -892,3 +860,3 @@
+       this.energy > 0.03;
+-    this.climb = climbInput && v.y < 2 && !this.passingCorner(dir);
++    this.climb = climbInput && v.y < 2;
+     const lift =
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -127,3 +127,3 @@
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "f289c5f7005d692880fa31dfa3941749d567a1ff4013e0c3cb5d44ac0177eb85",
++    "src/game.ts": "518b41ba084cbf9a3f54c0cc10a5769bec486adcf86994ce90858818f9a12f95",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
