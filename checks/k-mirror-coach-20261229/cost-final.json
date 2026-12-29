@@ -1,0 +1,904 @@
+{
+  "phase": "final",
+  "trace": "f34d8b2c5e7c1fbbb22dffda48c5ddfab25d4ca1102b8de9efa12da6302646d3",
+  "unit": "[first step, last step, rows] or [p50,p95] by nearest rank, elapsed ms or counts",
+  "sameBody": 803158892473,
+  "guideInhibit": [
+    6721,
+    6793,
+    13
+  ],
+  "stillMoving": [
+    6799,
+    6811,
+    3
+  ],
+  "callReady": [
+    6817,
+    6943,
+    22
+  ],
+  "uiDispatcher": [
+    6949,
+    12307,
+    894
+  ],
+  "emergencyAvailableThroughout": true,
+  "grantDuringCall": true,
+  "stationaryPlayerMaxDelta": 0.0,
+  "callPoints": [
+    [
+      "main",
+      6949,
+      7093
+    ],
+    [
+      "moving",
+      7099,
+      7141
+    ],
+    [
+      "west",
+      7147,
+      12307
+    ]
+  ],
+  "physicalIntervals": [
+    [
+      "empty",
+      9061,
+      12073
+    ]
+  ],
+  "blockedBoardRows": 894,
+  "observeOnly": "No new timers. queryOther is outside World.step and can fall inside any measured frame interval. It is not additive to frame, sim or reads.",
+  "intervals": {
+    "waiting-at-call": {
+      "samples": [
+        6829,
+        6943,
+        20
+      ],
+      "p50p95": {
+        "raf": [
+          2533.2,
+          4866.5
+        ],
+        "frame": [
+          131.9,
+          195.5
+        ],
+        "sim": [
+          98.2,
+          150.5
+        ],
+        "rapier": [
+          58.2,
+          88.6
+        ],
+        "solver": [
+          52.1,
+          78.4
+        ],
+        "simOutsideStep": [
+          34.0,
+          61.9
+        ],
+        "betweenSimAndRender": [
+          9.5,
+          38.9
+        ],
+        "mainOutsideStepAndRender": [
+          43.1,
+          79.7
+        ],
+        "render": [
+          27,
+          59.7
+        ],
+        "queryOther": [
+          0,
+          0
+        ],
+        "queryOtherCalls": [
+          0,
+          0
+        ],
+        "queryStep": [
+          0,
+          9.7
+        ],
+        "queryStepCalls": [
+          0,
+          1
+        ],
+        "indexDelta": [
+          0,
+          1
+        ],
+        "reads": [
+          333,
+          333
+        ],
+        "readMs": [
+          9.8,
+          26.0
+        ],
+        "draw": [
+          286,
+          287
+        ],
+        "tri": [
+          1642784,
+          1642820
+        ],
+        "colliders": [
+          19640,
+          19640
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 2950.7,
+        "sim": 2059.3,
+        "rapier": 1287.1,
+        "render": 600.7,
+        "solver": 1136.9,
+        "simOutsideStep": 772.2,
+        "betweenSimAndRender": 290.7,
+        "queryStep": 20.8,
+        "queryOther": 0,
+        "queryOtherCalls": 0,
+        "queryStepCalls": 2,
+        "indexDelta": 2,
+        "fixed": 120,
+        "solverCalls": 120,
+        "reads": 6660,
+        "readMs": 250.0
+      },
+      "queryOtherPctOfFrame": 0.0,
+      "queryOtherCallsPerStep": 0.0,
+      "timesTwoFixed": 0,
+      "deltaEqualsBothCounters": 20,
+      "observedCalls": {
+        "0": 20
+      },
+      "sixFixed": 20,
+      "cameraMoveRows": 0
+    },
+    "call-signal": {
+      "samples": [
+        6949,
+        7093,
+        25
+      ],
+      "p50p95": {
+        "raf": [
+          2449.9,
+          4983.1
+        ],
+        "frame": [
+          391.6,
+          523.8
+        ],
+        "sim": [
+          341,
+          496.6
+        ],
+        "rapier": [
+          66.2,
+          135.1
+        ],
+        "solver": [
+          60.6,
+          119.5
+        ],
+        "simOutsideStep": [
+          285.4,
+          411.9
+        ],
+        "betweenSimAndRender": [
+          9.3,
+          18.1
+        ],
+        "mainOutsideStepAndRender": [
+          293.7,
+          428.6
+        ],
+        "render": [
+          27.5,
+          65.7
+        ],
+        "queryOther": [
+          170.6,
+          221.9
+        ],
+        "queryOtherCalls": [
+          12,
+          12
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          12
+        ],
+        "reads": [
+          1015,
+          1039
+        ],
+        "readMs": [
+          24.6,
+          32.8
+        ],
+        "draw": [
+          287,
+          287
+        ],
+        "tri": [
+          1642820,
+          1642892
+        ],
+        "colliders": [
+          19640,
+          19640
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 10286.3,
+        "sim": 9244.3,
+        "rapier": 1818.4,
+        "render": 772.6,
+        "solver": 1655.8,
+        "simOutsideStep": 7425.9,
+        "betweenSimAndRender": 269.4,
+        "queryStep": 0,
+        "queryOther": 4417.5,
+        "queryOtherCalls": 300,
+        "queryStepCalls": 0,
+        "indexDelta": 303,
+        "fixed": 150,
+        "solverCalls": 150,
+        "reads": 25499,
+        "readMs": 614.7
+      },
+      "queryOtherPctOfFrame": 42.945,
+      "queryOtherCallsPerStep": 2.0,
+      "timesTwoFixed": 25,
+      "deltaEqualsBothCounters": 24,
+      "observedCalls": {
+        "12": 25
+      },
+      "sixFixed": 25,
+      "cameraMoveRows": 0
+    },
+    "call-points": {
+      "samples": [
+        7099,
+        7141,
+        8
+      ],
+      "p50p95": {
+        "raf": [
+          2499.8,
+          4199.8
+        ],
+        "frame": [
+          489.6,
+          903.9
+        ],
+        "sim": [
+          449.8,
+          782.2
+        ],
+        "rapier": [
+          88.7,
+          167.7
+        ],
+        "solver": [
+          82.3,
+          149
+        ],
+        "simOutsideStep": [
+          357.3,
+          614.5
+        ],
+        "betweenSimAndRender": [
+          7.5,
+          35.8
+        ],
+        "mainOutsideStepAndRender": [
+          368.1,
+          650.3
+        ],
+        "render": [
+          28.3,
+          85.9
+        ],
+        "queryOther": [
+          209.9,
+          321.8
+        ],
+        "queryOtherCalls": [
+          12,
+          12
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          12
+        ],
+        "reads": [
+          277,
+          601
+        ],
+        "readMs": [
+          14.4,
+          35.5
+        ],
+        "draw": [
+          286,
+          287
+        ],
+        "tri": [
+          1642892,
+          1642962
+        ],
+        "colliders": [
+          19640,
+          19640
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 4452.1,
+        "sim": 4003.1,
+        "rapier": 833.3,
+        "render": 352.2,
+        "solver": 765.4,
+        "simOutsideStep": 3169.8,
+        "betweenSimAndRender": 96.8,
+        "queryStep": 0,
+        "queryOther": 1783.3,
+        "queryOtherCalls": 96,
+        "queryStepCalls": 0,
+        "indexDelta": 96,
+        "fixed": 48,
+        "solverCalls": 48,
+        "reads": 2540,
+        "readMs": 158.0
+      },
+      "queryOtherPctOfFrame": 40.055,
+      "queryOtherCallsPerStep": 2.0,
+      "timesTwoFixed": 8,
+      "deltaEqualsBothCounters": 8,
+      "observedCalls": {
+        "12": 8
+      },
+      "sixFixed": 8,
+      "cameraMoveRows": 0
+    },
+    "call-lower": {
+      "samples": [
+        7147,
+        9007,
+        311
+      ],
+      "p50p95": {
+        "raf": [
+          2499.9,
+          5183.1
+        ],
+        "frame": [
+          439.1,
+          857.3
+        ],
+        "sim": [
+          385.8,
+          757.2
+        ],
+        "rapier": [
+          73.1,
+          161.6
+        ],
+        "solver": [
+          66.6,
+          146.4
+        ],
+        "simOutsideStep": [
+          310.5,
+          599
+        ],
+        "betweenSimAndRender": [
+          15.7,
+          49.1
+        ],
+        "mainOutsideStepAndRender": [
+          327.5,
+          633.1
+        ],
+        "render": [
+          26.1,
+          80.5
+        ],
+        "queryOther": [
+          185.4,
+          344.4
+        ],
+        "queryOtherCalls": [
+          12,
+          12
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          12
+        ],
+        "reads": [
+          1063,
+          1171
+        ],
+        "readMs": [
+          26.9,
+          65.1
+        ],
+        "draw": [
+          287,
+          289
+        ],
+        "tri": [
+          1642854,
+          1642932
+        ],
+        "colliders": [
+          19671,
+          19671
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 149643.5,
+        "sim": 132989.6,
+        "rapier": 26372.1,
+        "render": 10821.1,
+        "solver": 24052.2,
+        "simOutsideStep": 106617.5,
+        "betweenSimAndRender": 5832.8,
+        "queryStep": 0,
+        "queryOther": 63250.6,
+        "queryOtherCalls": 3740,
+        "queryStepCalls": 0,
+        "indexDelta": 3740,
+        "fixed": 1866,
+        "solverCalls": 1866,
+        "reads": 340359,
+        "readMs": 10131.1
+      },
+      "queryOtherPctOfFrame": 42.268,
+      "queryOtherCallsPerStep": 2.00429,
+      "timesTwoFixed": 303,
+      "deltaEqualsBothCounters": 311,
+      "observedCalls": {
+        "11": 2,
+        "12": 303,
+        "13": 5,
+        "17": 1
+      },
+      "sixFixed": 311,
+      "cameraMoveRows": 0
+    },
+    "call-lift": {
+      "samples": [
+        9013,
+        12133,
+        18
+      ],
+      "p50p95": {
+        "raf": [
+          2249.9,
+          4266.5
+        ],
+        "frame": [
+          489.6,
+          580.7
+        ],
+        "sim": [
+          405.4,
+          516.4
+        ],
+        "rapier": [
+          72.8,
+          166.6
+        ],
+        "solver": [
+          68.4,
+          138.0
+        ],
+        "simOutsideStep": [
+          308.5,
+          426.4
+        ],
+        "betweenSimAndRender": [
+          7.6,
+          23.9
+        ],
+        "mainOutsideStepAndRender": [
+          315.2,
+          434.9
+        ],
+        "render": [
+          25.4,
+          61.6
+        ],
+        "queryOther": [
+          191.4,
+          327.7
+        ],
+        "queryOtherCalls": [
+          12,
+          12
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          12
+        ],
+        "reads": [
+          691,
+          751
+        ],
+        "readMs": [
+          22.1,
+          32.4
+        ],
+        "draw": [
+          288,
+          289
+        ],
+        "tri": [
+          1642930,
+          1642966
+        ],
+        "colliders": [
+          19662,
+          19662
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 8167.0,
+        "sim": 7430.8,
+        "rapier": 1542.2,
+        "render": 542.8,
+        "solver": 1354.8,
+        "simOutsideStep": 5888.6,
+        "betweenSimAndRender": 193.4,
+        "queryStep": 0,
+        "queryOther": 3731.9,
+        "queryOtherCalls": 216,
+        "queryStepCalls": 0,
+        "indexDelta": 216,
+        "fixed": 108,
+        "solverCalls": 108,
+        "reads": 12501,
+        "readMs": 411.4
+      },
+      "queryOtherPctOfFrame": 45.695,
+      "queryOtherCallsPerStep": 2.0,
+      "timesTwoFixed": 18,
+      "deltaEqualsBothCounters": 18,
+      "observedCalls": {
+        "12": 18
+      },
+      "sixFixed": 18,
+      "cameraMoveRows": 0
+    },
+    "rise": {
+      "samples": [
+        9061,
+        12073,
+        503
+      ],
+      "p50p95": {
+        "raf": [
+          2666.6,
+          5483.1
+        ],
+        "frame": [
+          422.5,
+          757.1
+        ],
+        "sim": [
+          378.3,
+          664.6
+        ],
+        "rapier": [
+          77,
+          150.1
+        ],
+        "solver": [
+          70.5,
+          137.4
+        ],
+        "simOutsideStep": [
+          297.7,
+          526.4
+        ],
+        "betweenSimAndRender": [
+          8.8,
+          35.1
+        ],
+        "mainOutsideStepAndRender": [
+          313.1,
+          551.0
+        ],
+        "render": [
+          27.9,
+          89.4
+        ],
+        "queryOther": [
+          182.5,
+          331.4
+        ],
+        "queryOtherCalls": [
+          12,
+          12
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          12
+        ],
+        "reads": [
+          697,
+          697
+        ],
+        "readMs": [
+          21.2,
+          45.4
+        ],
+        "draw": [
+          288,
+          289
+        ],
+        "tri": [
+          1642860,
+          1642968
+        ],
+        "colliders": [
+          19662,
+          19662
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 233304.6,
+        "sim": 207502.0,
+        "rapier": 42678.1,
+        "render": 18976.9,
+        "solver": 38963.5,
+        "simOutsideStep": 164823.9,
+        "betweenSimAndRender": 6825.7,
+        "queryStep": 0,
+        "queryOther": 102102.3,
+        "queryOtherCalls": 6036,
+        "queryStepCalls": 0,
+        "indexDelta": 6036,
+        "fixed": 3018,
+        "solverCalls": 3018,
+        "reads": 350589,
+        "readMs": 12398.7
+      },
+      "queryOtherPctOfFrame": 43.764,
+      "queryOtherCallsPerStep": 2.0,
+      "timesTwoFixed": 503,
+      "deltaEqualsBothCounters": 503,
+      "observedCalls": {
+        "12": 503
+      },
+      "sixFixed": 503,
+      "cameraMoveRows": 0
+    },
+    "call-upper": {
+      "samples": [
+        12139,
+        12307,
+        29
+      ],
+      "p50p95": {
+        "raf": [
+          2749.9,
+          4299.8
+        ],
+        "frame": [
+          463.5,
+          828.4
+        ],
+        "sim": [
+          420.7,
+          585.3
+        ],
+        "rapier": [
+          76.0,
+          101.2
+        ],
+        "solver": [
+          68.5,
+          93.2
+        ],
+        "simOutsideStep": [
+          340.0,
+          495.6
+        ],
+        "betweenSimAndRender": [
+          18.1,
+          59.2
+        ],
+        "mainOutsideStepAndRender": [
+          352.1,
+          502.8
+        ],
+        "render": [
+          25.4,
+          94.8
+        ],
+        "queryOther": [
+          196.5,
+          329.9
+        ],
+        "queryOtherCalls": [
+          12,
+          13
+        ],
+        "queryStep": [
+          0,
+          0
+        ],
+        "queryStepCalls": [
+          0,
+          0
+        ],
+        "indexDelta": [
+          12,
+          13
+        ],
+        "reads": [
+          1075,
+          1099
+        ],
+        "readMs": [
+          30.9,
+          66.1
+        ],
+        "draw": [
+          288,
+          288
+        ],
+        "tri": [
+          1642786,
+          1642822
+        ],
+        "colliders": [
+          19662,
+          19662
+        ],
+        "active": [
+          106,
+          106
+        ],
+        "fixed": [
+          6,
+          6
+        ]
+      },
+      "totals": {
+        "frame": 14575.4,
+        "sim": 12792.9,
+        "rapier": 2251.1,
+        "render": 1201.4,
+        "solver": 2045.6,
+        "simOutsideStep": 10541.8,
+        "betweenSimAndRender": 581.1,
+        "queryStep": 0,
+        "queryOther": 6147.4,
+        "queryOtherCalls": 354,
+        "queryStepCalls": 0,
+        "indexDelta": 354,
+        "fixed": 174,
+        "solverCalls": 174,
+        "reads": 37631,
+        "readMs": 1201.0
+      },
+      "queryOtherPctOfFrame": 42.177,
+      "queryOtherCallsPerStep": 2.03448,
+      "timesTwoFixed": 27,
+      "deltaEqualsBothCounters": 29,
+      "observedCalls": {
+        "12": 27,
+        "13": 1,
+        "17": 1
+      },
+      "sixFixed": 29,
+      "cameraMoveRows": 0
+    }
+  },
+  "allSteps": 12295,
+  "allSolverCalls": 12295
+}
