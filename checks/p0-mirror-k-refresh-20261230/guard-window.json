@@ -1,0 +1,342 @@
+{
+  "binding": "0.17.3",
+  "node": "v24.24.0",
+  "flagsSeen": {
+    "P0_SOLVER_REGIONS": "1",
+    "P0_SEALED_CELLS": "1",
+    "P0_FORGE_54": "1",
+    "P0_LOCAL_INDEX": "1",
+    "SHAFT_QUERY_WITNESS": null
+  },
+  "traceWindows": 11,
+  "tests": [
+    {
+      "kind": "quiet",
+      "standHits": 0,
+      "start": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "stood": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "before": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "seen": {
+        "dirty": false,
+        "sequenceDelta": 0,
+        "unchanged": 12,
+        "changed": 0,
+        "sameMethods": true,
+        "visibleMutations": {}
+      },
+      "skip": 1,
+      "afterHelper": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "propagated": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "full": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "dirtyOrPropagationMembers": [
+        "propagateModifiedBodyPositionsToColliders"
+      ],
+      "witnessOwnsEnable": true
+    },
+    {
+      "kind": "ordinaryBody",
+      "standHits": 0,
+      "start": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "stood": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "before": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "seen": {
+        "dirty": true,
+        "sequenceDelta": 1,
+        "unchanged": 12,
+        "changed": 0,
+        "sameMethods": true,
+        "visibleMutations": {
+          "body:rbSetTranslation": 1
+        }
+      },
+      "skip": 0,
+      "afterHelper": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": {
+          "obstacle": true,
+          "toi": 1.75
+        },
+        "overlap": true
+      },
+      "propagated": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": {
+          "obstacle": true,
+          "toi": 1.75
+        },
+        "overlap": true
+      },
+      "full": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": {
+          "obstacle": true,
+          "toi": 1.75
+        },
+        "overlap": true
+      },
+      "dirtyOrPropagationMembers": [
+        "propagateModifiedBodyPositionsToColliders"
+      ],
+      "witnessOwnsEnable": true
+    },
+    {
+      "kind": "sameCountReplacement",
+      "standHits": 0,
+      "start": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "stood": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "before": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "seen": {
+        "dirty": true,
+        "sequenceDelta": 2,
+        "unchanged": 12,
+        "changed": 0,
+        "sameMethods": true,
+        "visibleMutations": {
+          "collider:remove": 1,
+          "collider:createCollider": 1
+        }
+      },
+      "skip": 0,
+      "afterHelper": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": {
+          "obstacle": false,
+          "toi": 1.75
+        },
+        "overlap": false
+      },
+      "propagated": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": {
+          "obstacle": false,
+          "toi": 1.75
+        },
+        "overlap": false
+      },
+      "full": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": {
+          "obstacle": false,
+          "toi": 1.75
+        },
+        "overlap": false
+      },
+      "dirtyOrPropagationMembers": [
+        "propagateModifiedBodyPositionsToColliders"
+      ],
+      "witnessOwnsEnable": true
+    },
+    {
+      "kind": "pendingBeforeStand",
+      "standHits": 0,
+      "start": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "stood": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "before": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "seen": {
+        "dirty": false,
+        "sequenceDelta": 0,
+        "unchanged": 12,
+        "changed": 0,
+        "sameMethods": true,
+        "visibleMutations": {}
+      },
+      "skip": 1,
+      "afterHelper": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "propagated": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": null,
+        "overlap": true
+      },
+      "full": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": {
+          "obstacle": true,
+          "toi": 1.75
+        },
+        "overlap": true
+      },
+      "dirtyOrPropagationMembers": [
+        "propagateModifiedBodyPositionsToColliders"
+      ],
+      "witnessOwnsEnable": true
+    },
+    {
+      "kind": "aliasAfterStand",
+      "standHits": 0,
+      "start": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "stood": {
+        "parentX": 40,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "before": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "seen": {
+        "dirty": false,
+        "sequenceDelta": 0,
+        "unchanged": 12,
+        "changed": 0,
+        "sameMethods": true,
+        "visibleMutations": {}
+      },
+      "skip": 1,
+      "afterHelper": {
+        "parentX": 4,
+        "colliderX": 40,
+        "members": 14,
+        "block": null,
+        "overlap": false
+      },
+      "propagated": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": null,
+        "overlap": true
+      },
+      "full": {
+        "parentX": 4,
+        "colliderX": 4,
+        "members": 14,
+        "block": {
+          "obstacle": true,
+          "toi": 1.75
+        },
+        "overlap": true
+      },
+      "dirtyOrPropagationMembers": [
+        "propagateModifiedBodyPositionsToColliders"
+      ],
+      "witnessOwnsEnable": true
+    }
+  ],
+  "missed": [
+    "pendingBeforeStand",
+    "aliasAfterStand"
+  ]
+}
