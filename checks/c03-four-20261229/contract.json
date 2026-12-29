@@ -1,0 +1,126 @@
+{
+  "scope": "D/J source only. No combat or manual feel result.",
+  "kept": {
+    "src/main.ts": "95f0230173cc990f558b3af24f7fdd143d7f13860d090be018577afee9b47d89",
+    "src/game.ts": "ac84fd6d0e41acd43db457ca6394be0f934a5b9b1d683659b950ac512fa2b71c",
+    "src/controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+    "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+    "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+    "src/animation/beats.ts": "1c4a1fa4449c0983eebe823f9820ec689fd2884be8616b897f5961675b1f8b76",
+    "src/animation/motion.ts": "66bec64a1a9c4a33de28a62a3632eb5f8ac1e19dd01104c6845f4ab81dc9ebb2",
+    "src/animation/powerGrip.ts": "f51fe74cbed91f419de53cd443f3cd1074a371929b52d47ba53c95b911e0d974",
+    "src/animation/sword.ts": "3c09aa6d63d7aab30e3bed1d69b91c7ce94087465a16f586af31c49b639d6c58",
+    "src/animation/swordSteps.ts": "7a76208685feb0bc29b8cc23613da19363cbcd7352df2d9901d099b523809407",
+    "src/animation/expression.ts": "c64eb34075be913959f0116288a4498f338f26063d7ca72f818becd55d3ccce4",
+    "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71"
+  },
+  "cutTables": "72d5172d61f55707aff79667692010c2fcf7b72df13fe58ccac3133700285983",
+  "otherActionCode": "a29e7f03ad087f184d704b2a6f7363faa2078c77c07f92e708abf85c26bbdee2",
+  "combo": [
+    {
+      "number": 1,
+      "duration": 0.46,
+      "contact": 0.217,
+      "dodge": 0.283,
+      "link": 0.333,
+      "buffer": 0.225,
+      "damage": 19
+    },
+    {
+      "number": 2,
+      "duration": 0.5,
+      "contact": 0.217,
+      "dodge": 0.3,
+      "link": 0.367,
+      "buffer": 0.233,
+      "damage": 24
+    },
+    {
+      "number": 3,
+      "duration": 0.54,
+      "contact": 0.25,
+      "dodge": 0.333,
+      "link": 0.417,
+      "buffer": 0.245,
+      "damage": 29
+    },
+    {
+      "number": 4,
+      "duration": 0.71,
+      "contact": 0.417,
+      "dodge": 0.5,
+      "link": 0.6,
+      "buffer": 0.25,
+      "damage": 34
+    }
+  ],
+  "fullContactDamage": 106,
+  "drives": {
+    "lunge": {
+      "duration": 0.67,
+      "delay": 0.112,
+      "pulse": 0.237,
+      "contact": 0.36,
+      "link": 0.431,
+      "reach": 5.45,
+      "stop": 1.32,
+      "damage": 32,
+      "title": "踏风突进"
+    },
+    "thrust": {
+      "duration": 0.57,
+      "delay": 0.053,
+      "pulse": 0.145,
+      "contact": 0.217,
+      "link": 0.337,
+      "reach": 1.85,
+      "stop": 1.06,
+      "damage": 46,
+      "title": "贯星直刺"
+    }
+  },
+  "launchSpeed": 7.9,
+  "aerial": {
+    "riser": {
+      "duration": 0.53,
+      "contact": 0.2,
+      "link": 0.3,
+      "delay": 0.054,
+      "pulse": 0.258,
+      "peak": 10.6,
+      "title": "踏风上挑"
+    },
+    "chase": {
+      "duration": 0.46,
+      "contact": 0.18,
+      "link": 0.266,
+      "delay": 0,
+      "pulse": 0.255,
+      "peak": 11.5,
+      "title": "一式 · 斜切"
+    },
+    "returnCut": {
+      "duration": 0.47,
+      "contact": 0.167,
+      "link": 0.266,
+      "delay": 0,
+      "pulse": 0.263,
+      "peak": 10.8,
+      "title": "二式 · 反挑"
+    },
+    "wheelCut": {
+      "duration": 0.54,
+      "contact": 0.267,
+      "link": 0.35,
+      "delay": 0.012,
+      "pulse": 0.318,
+      "peak": 10.5,
+      "title": "三式 · 回旋"
+    }
+  },
+  "pursuits": [
+    "chase",
+    "returnCut",
+    "wheelCut"
+  ]
+}
