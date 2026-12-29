@@ -1,0 +1,4 @@
+[["load"],["confirm"],["until","passenger",120],["shot","station"],["yard","passenger"],["until","deploy",1500],["yard","deploy"],["steps",12],["read","door"]]
+[["watch"],["store","imported"],["read","imported"],["shot","station"],["read","after-shot"]]
+[["tap","#m02-unified-yard-controls [data-yard=\"passenger\"]"],["read","passenger-tap"]]
+[["drive","journey",["until","deploy",1200],["yard","deploy"],["steps",12],["read","door"],["drive","walk",["cross-plate","aisle",null,0.065],["aisle-seat","stand",null,0.115,"seat"]],["until","sit",66],["yard","sit"],["until","depart",100],["steps",18],["store","seated"],["shot","coach-seat"],["yard","depart"],["until","return",1650],["steps",12],["read","east-locked"],["store","east-locked"],["shot","east"],["yard","return"],["until","stand",1650],["steps",12],["read","west-docked"],["store","back-seated"]]]

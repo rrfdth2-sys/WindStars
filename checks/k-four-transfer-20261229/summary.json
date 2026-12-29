@@ -1,0 +1,257 @@
+{
+  "notSameBuildEndToEnd": true,
+  "trace": "cfd1547a1e9171041a1941d3269e87a8cff5cf6ffd293dcfa8a3524b7f59d312",
+  "closed": false,
+  "documents": 2,
+  "samples": 225,
+  "events": 156,
+  "inputRows": 48,
+  "trustedPointers": 31,
+  "clicks": [
+    [
+      1,
+      132,
+      "settings"
+    ],
+    [
+      1,
+      132,
+      "content"
+    ],
+    [
+      1,
+      132,
+      "importSave"
+    ],
+    [
+      1,
+      132,
+      "previewPack"
+    ],
+    [
+      2,
+      325,
+      "yard/passenger"
+    ],
+    [
+      2,
+      1033,
+      "yard/deploy"
+    ],
+    [
+      2,
+      1183,
+      "stick"
+    ],
+    [
+      2,
+      1261,
+      "stick"
+    ],
+    [
+      2,
+      1321,
+      "stick"
+    ],
+    [
+      2,
+      1405,
+      "stick"
+    ],
+    [
+      2,
+      1429,
+      "yard/sit"
+    ],
+    [
+      2,
+      1567,
+      "yard/depart"
+    ]
+  ],
+  "nonTrustedOnStartupAndFileSelection": [
+    [
+      "click",
+      "settings"
+    ],
+    [
+      "change",
+      "quality"
+    ],
+    [
+      "click",
+      "close"
+    ],
+    [
+      "click",
+      "saveFile"
+    ],
+    [
+      "change",
+      "saveFile"
+    ]
+  ],
+  "importCount": 1,
+  "backupPreserved": true,
+  "originalKeysAbsent": 6,
+  "newProfile": true,
+  "beforeImportPosition": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+  ],
+  "landing": [
+    -61.764251708984375,
+    31.24390090942383,
+    -202.82183837890625
+  ],
+  "main": {
+    "first": 229,
+    "last": 1573,
+    "count": 225,
+    "maxGap": 6,
+    "solver": [
+      229,
+      1573
+    ],
+    "active": [
+      106,
+      106
+    ],
+    "stepsOtherThan106": 0,
+    "browserOfflineSamples": 0,
+    "allBrowserFlagsOffline": false,
+    "bad": {
+      "settings": 225
+    }
+  },
+  "refresh": null,
+  "driverStops": [
+    [
+      2,
+      0,
+      "confirm",
+      "The expression evaluated to a falsy value:\n\n  assert(info.ready==='1'&&!info.loading&&info.offli"
+    ]
+  ],
+  "exportStatus": [],
+  "firstClick": 325,
+  "last": {
+    "n": 1573,
+    "p": [
+      -63.49381568181574,
+      31.28389663921701,
+      -204.62168277733136
+    ],
+    "ground": true,
+    "busy": true,
+    "stage": "outbound",
+    "seat": "seated",
+    "railText": "",
+    "s": 1.8000000000000007,
+    "v": 0,
+    "lift": null,
+    "side": null,
+    "dir": null
+  },
+  "coach": {
+    "samples": 208,
+    "legs": [
+      {
+        "name": "passenger",
+        "tap": 325,
+        "firstParkedSample": 1021,
+        "observedSpan": 696,
+        "meters": 18.73929,
+        "totalM": 18.73928984933547,
+        "maxSpeed": 2.4
+      }
+    ],
+    "motion": [
+      [
+        "calling",
+        331,
+        1015
+      ],
+      [
+        "docked",
+        1021,
+        1567
+      ],
+      [
+        "outbound",
+        1573,
+        1573
+      ]
+    ],
+    "rider": [
+      [
+        "walk",
+        331,
+        1429
+      ],
+      [
+        "sit",
+        1435,
+        1453
+      ],
+      [
+        "seated",
+        1459,
+        1573
+      ]
+    ],
+    "stationaryMine": true,
+    "sameBodySet": true,
+    "pointLockedInService": true,
+    "timing": {
+      "arrived": 1021,
+      "seated": 1459,
+      "east": null,
+      "returned": null,
+      "stood": null,
+      "off": null,
+      "retracted": null
+    },
+    "occupiedMeters": 0,
+    "footing": []
+  },
+  "saveObservations": [
+    {
+      "n": 229,
+      "label": "imported",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764251708984375,
+          31.243599548339844,
+          -202.82183837890625
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    },
+    {
+      "n": 1477,
+      "label": "seated",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L+1",
+        "at": [
+          -61.764250117424474,
+          31.24689663921701,
+          -202.82183217151555
+        ],
+        "yaw": 0
+      },
+      "backup": true
+    }
+  ],
+  "samePageCoachToDispatch": false,
+  "samePageCoachToLowerDismount": false,
+  "standingReverse": "NOT RUN",
+  "recalledAfterReverse": "NOT RUN",
+  "webFullRoundtrip": "NOT RUN",
+  "dynamicClearance": "NOT RUN"
+}
