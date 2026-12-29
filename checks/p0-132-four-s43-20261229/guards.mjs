@@ -152,6 +152,59 @@ for(let j=0;j<16;j++){
  run(main,'on');tipRuns++;
 }
 orig[799].matrix.copy(initial);
+// Optional arithmetic diagnostic. Reuse the checked production selector and
+// the two auxiliary angles. This is neither a shader run nor a frame timer.
+if(process.argv[5]==='rounding'){
+ const project=(sumOrder,objects,c)=>{
+   const f=Math.fround,words=m=>new Float32Array(m.elements);
+   function mv(a,v){
+     const z=[];
+     for(let i=0;i<4;i++){
+       let t=0;
+       for(let j=0;j<4;j++){
+         const prod=a[i+4*j]*v[j];
+         t=sumOrder==='perOp'?f(t+f(prod)):t+prod;
+       }
+       z.push(f(t));
+     }
+     return z;
+   }
+   const view=words(c.matrixWorldInverse),p=words(c.projectionMatrix);
+   let corners=0,changedXY=0,changedZ=0,maxPx=0,maxZ=0;
+   const ndcZ=clip=>Math.round((clip[2]/clip[3]*.5+.5)*16777215);
+   for(const o of objects){
+     const world=words(o.matrix),modelView=words(new T.Matrix4().multiplyMatrices(c.matrixWorldInverse,o.matrixWorld));
+     for(let j=0;j<8;j++){
+       const pos=[j&1?.5:-.5,j&2?.5:-.5,j&4?.5:-.5,1];
+       const a=mv(p,mv(modelView,pos)),b=mv(p,mv(view,mv(world,pos)));
+       assert(a[3]>0&&b[3]>0);
+       const px=Math.hypot(384*(a[0]/a[3]-b[0]/b[3]),240*(a[1]/a[3]-b[1]/b[3]));
+       const dz=Math.abs(ndcZ(a)-ndcZ(b));
+       corners++;if(px)changedXY++;if(dz)changedZ++;
+       maxPx=Math.max(maxPx,px);maxZ=Math.max(maxZ,dz);
+     }
+   }
+   return {corners,changedXY,changedZ,maxPx:+maxPx.toFixed(8),maxZ};
+ };
+ const report={projection:[53,478/237,.07,950],viewport:[768,480],poses:[]};
+ const c=mirror;[c.fov,c.aspect,c.near,c.far]=report.projection;c.updateProjectionMatrix();
+ for(const [radius,rise,turn]of [[9,6,7],[12,9,21]]){
+   const a=turn*Math.PI/12;
+   c.position.copy(center).add(new T.Vector3(radius*Math.cos(a),rise,radius*Math.sin(a)));
+   c.lookAt(center);run(c,'on');
+   const stats=renderer.__p132FourS43.mirror;
+   assert.equal(stats.batches,18);
+   const objects=new Set();
+   for(const o of groups)for(let j=0;j<o.count;j++){
+     const src=keys.get(key(o.instanceMatrix.array.subarray(16*j,16*j+16)));assert(src);objects.add(src);
+   }
+   assert.equal(objects.size,stats.packed);
+   report.poses.push({radius,rise,turn,packed:objects.size,perOp:project('perOp',objects,c),perDot:project('perDot',objects,c)});
+ }
+ dispose();
+ await new Promise(resolve=>process.stdout.write(JSON.stringify(report)+'\n',resolve));
+ process.exit(0);
+}
 for(let j=0;j<96;j++)for(let i=0;i<2;i++){
  const c=i?main:mirror,angle=j*Math.PI/48,rad=[4,24,120][j%3];
  c.fov=[37,55,69][(j+1)%3];c.updateProjectionMatrix();

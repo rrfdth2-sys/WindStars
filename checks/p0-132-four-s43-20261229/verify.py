@@ -163,6 +163,17 @@ def visual(d):
         if q['radius']>4:assert b['fixed']==786 and b['submitted']>0 and b['stats']['reason']=='ok'
         else:assert 0<b['fixed']<786 and b['stats']['reason']=='edge' and not b['submitted']
 
+def rounding(v):
+    d=data('rounding');assert d['projection']==[53,478/237,.07,950]and d['viewport']==[768,480]
+    assert len(d['poses'])==2
+    for row,aux in zip(d['poses'],v['auxiliary']['shots']):
+        assert all(row[k]==aux[k]for k in ('radius','rise','turn'))
+        assert row['packed']==aux['views'][1]['stats']['packed']
+        for key in ('perOp','perDot'):
+            p=row[key]
+            assert p['corners']==8*row['packed']and 0<p['changedZ']<p['changedXY']<=p['corners']
+            assert 0<p['maxPx']<.003 and p['maxZ']in (1,2)
+
 def timing(d):
     intervals=environment(d,'tail')
     assert d['dataLoss']is False and d['unit']=='us' and d['summaryColumns']==['median','nearestRankP95']
@@ -211,5 +222,5 @@ def timing(d):
                 assert item['faster'][k]==sum(b[k]<a[k]for a,b in pairs)
 
 if __name__=='__main__':
-    inputs();source();visual(data('visual'))
-    print("OK archive, 4 builds, survey, guards, 5 same-frame sets and 3 auxiliary views")
+    inputs();source();v=data('visual');visual(v);rounding(v)
+    print("OK archive, 4 builds, survey, guards, 5 same-frame sets and 3 auxiliary views, arithmetic")
