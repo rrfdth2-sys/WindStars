@@ -40,6 +40,9 @@ def verify_source():
     assert len(patch) == s['bytes'] == 2633
     assert digest(patch) == s['patch'] == '87ffbb2710a6b099b50d14871b448f1e2fc63d34e647839f45cbd4c253d365cb'
     assert [line[6:] for line in patch.decode().splitlines() if line.startswith('+++ b/')] == list(s['changed'])
+    stock = read(OLD / 'web-D.json')['source']
+    assert stock['commit']=='63de75b59f15aaf1cebbc80daa60313360e010ab'
+    assert b['model']==stock['model'] and b['runtime']==stock['runtime']
     assert b['typecheck'] and b['webFiles'] == 101 and b['static'] == 70
     assert b['verified'] == 'OK 101 ' + b['web']
     assert b['web'] == '291cf4de586a46360a7257055c8a28bfb1ec1c5bdb20369c37f86e0b6e83de41'
@@ -120,8 +123,14 @@ def verify_motion(d,c):
     assert a[254]['climb'] and a[254]['v'][1]==3.28 and a[255]['anim']=='air'
     assert not b[254]['climb'] and b[254]['anim']=='sprint'
     assert all(a[t-1]['wall'] and b[t-1]['wall'] for t in (254,255,256))
+    assert isclose(a[253]['focus'],.09)
+    assert isclose(a[258]['focus'],.09-5/60) and isclose(a[259]['focus'],.09-6/60)
+    assert all(isclose(r['focus'],.09) for r in b[253:300])
     assert a[299]['anim']=='fall' and a[300]['anim']=='glide'
     assert b[299]['grounded'] and b[300]['anim']=='jump'
+    assert b[349]['anim']==b[-1]['anim']=='fall'
+    assert not any(r['glide'] for r in b[300:])
+    assert c['noJump']['rows'][-1]['anim']=='idle'
     assert 2.41<a[299]['base']['distance']-.18<2.43 and .06<b[299]['base']['distance']-.18<.063
     assert all(f['grounded'] for f in b[221:300])
     assert [f['t'] for f in d['noJump']['rows'][221:] if f['air']]==list(range(255,341))
@@ -200,6 +209,135 @@ def verify_nearby(d, c, final):
     print('83, 85 and 87 px all jump on step 301. All seven earlier candidate trajectories reproduced.')
 
 
+def compare_builds(stock_dir, test_dir):
+    """Read only web/, runtime/ and play.mjs from two optional private review directories."""
+    import re
+    from struct import unpack_from
+
+    def tree(root):
+        assert root.is_dir() and not root.is_symlink()
+        files = {}
+        for path in sorted(root.rglob('*')):
+            assert not path.is_symlink()
+            if path.is_file():
+                files[path.relative_to(root).as_posix()] = path
+        return files
+
+    def fingerprint(files):
+        entries = [{'name':k, 'bytes':p.stat().st_size, 'sha256':digest(p.read_bytes())}
+                   for k,p in sorted(files.items())]
+        return digest(json.dumps(entries, ensure_ascii=False, separators=(',',':')).encode())
+
+    stock = read(OLD / 'web-D.json')['source']
+    test = read(OUT / 'build.json')
+    wa, wb = tree(stock_dir / 'web'), tree(test_dir / 'web')
+    ra, rb = tree(stock_dir / 'runtime'), tree(test_dir / 'runtime')
+    assert len(wa)==len(wb)==101 and len(ra)==len(rb)==17
+    assert fingerprint(wa)==stock['web'] and fingerprint(wb)==test['web']
+    assert fingerprint(ra)==stock['runtime']==fingerprint(rb)==test['runtime']
+    assert ra.keys()==rb.keys() and all(ra[k].read_bytes()==rb[k].read_bytes() for k in ra)
+    la, lb = [(d / 'play.mjs').read_bytes() for d in (stock_dir,test_dir)]
+    assert digest(la)==stock['launcher'] and digest(lb)==test['launcher']
+    isolated = la.replace(stock['web'].encode(),test['web'].encode())
+    assert isolated.replace(b"Four-World-Private'",b"Four-World-Private-C03Corner2'")==lb
+
+    def aliases(files):
+        return {re.sub(r'-[\w-]{8}\.js$', '.js', name):name for name in files}
+
+    left, right = aliases(wa), aliases(wb)
+    assert len(left)==len(right)==101 and left.keys()==right.keys()
+    renames = [(Path(left[k]).name.encode(), Path(right[k]).name.encode())
+               for k in left if left[k]!=right[k]]
+    exact, links, edits = 0, 0, []
+    for k in sorted(left):
+        before, after = wa[left[k]].read_bytes(), wb[right[k]].read_bytes()
+        if left[k]==right[k] and before==after:
+            exact += 1
+            continue
+        for old,new in renames:
+            before = before.replace(old,new)
+        if before==after:
+            links += 1
+        else:
+            edits.append([k,len(after)-len(before)])
+    assert (exact,links,len(renames),edits)==(86,14,14,[['assets/index.js',859]])
+    model = wb['liora.glb'].read_bytes()
+    assert model==wa['liora.glb'].read_bytes() and digest(model)==stock['model']==test['model']
+    magic,version,size,n,section = unpack_from('<4sIII4s',model)
+    assert (magic,version,size,section)==(b'glTF',2,len(model),b'JSON')
+    gltf = json.loads(model[20:20+n])
+    prims = [p for mesh in gltf['meshes'] for p in mesh['primitives']]
+    assert len(prims)==len(gltf['materials'])==len(gltf['skins'])==1
+    assert prims[0].get('mode',4)==4
+    count = lambda ix: gltf['accessors'][ix]['count']
+    assert count(prims[0]['attributes']['POSITION'])==91612 and count(prims[0]['indices'])==3*169202
+    assert len(gltf['skins'][0]['joints'])==65 and len(gltf['animations'])==28
+    print('Private builds match recorded manifests. 86 identical, 14 filename-only, entry +859 bytes.')
+    print('Launcher changes limited to expected digest and isolated profile. Model and 17 runtime files identical.')
+
+
+def verify_restore():
+    from hashlib import sha1
+    b = PATCH.read_bytes()
+    r = read(OUT / 'restore.json')
+    assert r['ref']=='f429e8c104d22a8511e0442d8d8bf0d267750c1f'
+    assert r['blob']==sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+    assert r['patch']==digest(b) and r['forward']==FINAL
+    assert r['parent']==r['reverse']==D and r['restoredFiles']==857 and r['duplicateRejected']
+    print('Remote patch digest and reversal receipt match all 857 source entries.')
+
+
+def verify_station():
+    """Check the whitelisted motion trace and shared-prefix receipts, not the private game."""
+    q = read(OUT / 'station.json')
+    assert q['original']==D and q['previous']==CORNER and q['candidate']==FINAL
+    assert q['fresh'] and q['spawn'][::2]==[0,115] and q['colliders']==19630
+    assert q['controls']=='42e79c3ed5007e8c8ae8a88f96299d83f1afe310aa3cf4ccce28bad3001f9dd6'
+    assert q['hostD']=='7386dff08ce1465813623c8e22da3d4571174fefc6ebefe30fae23a4aaf848a5'
+    assert q['hostCorner2']=='1146b4b0a4e6aa5301158f959d568c04853cb77515f47d221443d9d58dca1d19'
+    assert q['inputScript']=='c44ace2b21fff15508b28212231f6c532bbbf0f8b42e05c6d95448bce99be109'
+    assert q['matchingInputs']=={
+        'keys':[22,'82ca9738cbb819af962b235accab0f5233a7a1dd6736a10f1b69f872326cfe6c'],
+        'stick':[2802,'973872250a820432a43e4af10638f344a7f6b44ca98a74eb77e6ba6bcb9ec87d']}
+    assert q['matchingEvents']==42 and q['compared']==13417
+    assert q['Dtrace']=='95a52410c6b4f31509ed2b95f0846fb097634adad7dd62776962a90db92f54da'
+    assert q['rawPrefixD']==q['rawPrefixCorner2']=='86b0ee0d7040de67ecdbff82980642cb8b1011fa3713470f4a80f4eb138a499e'
+    assert q['candidateTrace']==q['previousTrace']=='a629ae611d836dfd1cc6565bbe15443c65084d17bfa0e63b17dcbafc27df3238'
+    actions = [(e['n'],e['label']) for e in q['events'] if e['event']=='action']
+    assert actions==[(3096,'call'),(13379,'board'),(13417,'exit')]
+    assert not any(e['event']=='not-ready' for e in q['events'])
+    done = {(e['n'],e['label']):e['hash'] for e in q['events'] if e['event']=='done'}
+    assert (3040,'disabled:touch') in done and (3084,'release:stale') in done
+    assert done[13417,'wait:5']==q['rawPrefixD'] and done[13515,'finish']==q['candidateTrace']
+    blob = gzip.decompress((OUT / 'station.jsonl.gz').read_bytes())
+    assert digest(blob)==q['stationProjection']=='44ada61a05b952ff00c3231b861a05466abb9050b0c057234dea9cccc797d3fd'
+    rows = [None] + list(map(json.loads,blob.splitlines()))
+    assert len(rows)-1==q['recorded']==13515
+    for t,r in enumerate(rows[1:],1):
+        assert t==r['n']==r['solve']==r['restore']
+        assert r['identity'] and not (r['donor'] or r['bypass'] or r['wall'])
+        assert r['buffers']==[1,1] and r['receiver']==[True]*5 and r['guard']==[5,2]
+        assert r['hp']==100 and r['flight']==(25<=t<952) and r['glide']==(952<=t<974)
+        assert r['ground']==(4<=t<25 or t>=974) and r['air']!=r['ground']
+        assert r['call']==(3074<=t<=3096)
+        assert r['calling']==(3097<=t<13367)
+        assert r['board']==(13367<=t<13380 or t>=13449)
+        assert r['busy']==(13380<=t<13449) and r['cap']!=r['busy']
+        assert r['mounted']==(13411<=t<13418)
+        if 13367<=t:
+            assert r['station']=='m02.silver-ridge.a' and r['v']==0
+            assert r['s']==rows[13367]['s']
+            expected = ('walk' if t<13380 else 'board' if t<13411 else
+                        'ride' if t<13418 else 'exit' if t<13449 else 'walk')
+            assert r['riding']==expected
+        if t>13417:
+            assert r['keys']==(['KeyD'] if 13498<=t<=13503 else [])
+    assert rows[13498]['foot']=='move' and rows[13510]['foot']=='ready'
+    assert rows[13515]['anim']=='idle'
+    assert isclose(rows[13515]['p'][0]-rows[13497]['p'][0],.3249,abs_tol=.0001)
+    print('13,417 shared D steps. High-station exit, walking and both barriers checked to step 13,515.')
+
+
 if __name__=='__main__':
     verify_source()
     original, candidate = map(load_trials, ('D','Corner'))
@@ -208,3 +346,10 @@ if __name__=='__main__':
     verify_motion(original,final)
     verify_geometry(original)
     verify_nearby(original,candidate,final)
+    verify_restore()
+    verify_station()
+    import sys
+    if len(sys.argv)>1:
+        if len(sys.argv)!=4 or sys.argv[1]!='--builds':
+            raise SystemExit('Usage: check.py [--builds D_REVIEW CORNER2_REVIEW]')
+        compare_builds(Path(sys.argv[2]),Path(sys.argv[3]))
