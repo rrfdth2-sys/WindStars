@@ -24,9 +24,30 @@
 | betweenSimAndRender | frame 减去 sim 和 render，含相机、世界与 UI 更新等 |
 | mainOutsideStepAndRender | frame 减去 rapier 与 render，用于定位主线程上的剩余逻辑，不能解释成纯 JS CPU 时间 |
 | render | 反射、场景、调色等同步提交区间，可包含阻塞，无法直接解释成 GPU 耗时 |
+| queryOther、queryOtherCalls | 在 World.step 之外实际进入 QueryPipeline.update 计时器的耗时与次数。可落在模拟、其他逻辑或提交区间内，不能额外叠加 |
+| fullIndexes、indexDelta | 原封闭区域管理器已完成的完整查询索引更新累计计数与相邻样本的计数差。计数差覆盖两次取样之间的窗口，包含主循环计时器以外的工作 |
 | reads、readMs | 已插桩的查询读取次数和时间，与阶段区间有交叠，只作辅助诊断 |
 | draw、tri、colliders、active | 每帧绘制调用、三角面、世界注册碰撞体、原封闭区域管理中的活跃数量。后二者口径不同 |
 
 原包已含既有查询更新机制。查阅 `src/world/local-index.ts` 可见符合条件时允许延后完整刷新，故 `queryStepCalls` 可以少于固定步数。`queryCountsDiffer` 仅统计次数不同的帧，不能当成跳过物理解算。应另核对 `solverCalls`、`steps`、`fixed` 以及 `restore`、`bypass` 和回退标记。对应源码与依赖版本的摘要见 [meter.json](meter.json)。
 
 云端 SwiftShader 仅供诊断。帧间隔与主循环计时之间的大差值无法单独归因给 GPU、Rapier 或 JS。观察和逐帧写入也有成本。没有硬件帧率、独立 CPU 采样或因果性能结论。未启用新的性能实验。
+
+
+## 同站位分段
+
+在本目录执行以下命令可复算分段报告。脚本先执行 `audit.py` 并检查原始帧、事件、输入与哈希链，然后才按状态归类。脚本本身不接入运行中的游戏。
+
+```sh
+set -eu
+for profile in cost-*.json
+do
+    phase=${profile#cost-}
+    phase=${phase%.json}
+    python3 -B windows.py "$phase" | cmp - "$profile"
+done
+```
+
+- `waiting-at-call` 为召车前同站位（与点击处距离小于 0.002 米）、待机、按钮已可用的所有样本。`call-signal`、`call-points`、`call-lower`、`call-lift`、`call-upper` 取原控制器的区段字段。升降中有垂直位移的样本单独归为 `rise` 或 `fall`。
+- 载人状态下按升降机所在侧和纵向车速为负，区分上下层实际逆向行驶。剩余停靠、步行与转场另列。各组用于比较，不足以直接证明某个函数的独立成本。时钟、观察器、场景可见性、天气、角色和软件图形排队都可能影响读数。
+- `timesTwoFixed` 统计步进外刷新次数恰为该帧固定步数两倍的样本，`deltaEqualsBothCounters` 统计完整索引更新增量等于两类刷新次数之和的样本。事件发生在主循环外或计时暂停时，这两种口径可能不同，分段数据不做补齐。
