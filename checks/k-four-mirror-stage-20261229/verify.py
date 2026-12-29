@@ -126,6 +126,13 @@ def check(mode):
   assert all(w in d['menus'][2] for w in ['已收录','朱鲤衔来','双鲤衔月'])
   assert len(d['path'])==4 and any(x.get('id')=='stick' for x in touch)
   assert ids.count('map')==ids.count('wayNavigate')==3
+  keys=[e for e in clicks if e['doc']==2 and e.get('id')!='stick']
+  assert [e['id'] for e in keys]==['map','wayNavigate','','map','wayNavigate','','map','wayNavigate','close']
+  assert '沿花岸看双鲤'in keys[2]['title'] and '朱鲤追霞'in keys[5]['title']
+  assert any('已看清双鲤'in s['route']and s['grounded']for s in d['states'])
+  assert d['states'][-1]['steps']>keys[-1]['step']and d['states'][-1]['grounded']and not d['states'][-1]['busy']
+  assert all(f['ground'] and not f['busy']for f in rows)
+  assert len(d['photos'])==1 and d['photos'][0]['name']=='journal' and len(d['photos'][0]['digest'])==64
   margins={}
   for k,w in zip(['depart','orbit','crown','return'],['沿花岸向西','听湖风','循花岸','朱鲤衔来']):
    s=d['notices'][k];q=s['notice']
@@ -149,4 +156,10 @@ if __name__=='__main__':
   (here/'gate.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
  else:
   assert not sys.argv[1:] and result==load('gate.json')
+  assert result['station']==load('station-summary.json')
+  if (here/'receipt.json').is_file():
+   receipt=load('receipt.json')
+   assert receipt['sanitizedGate']==pin(here/'gate.json') and receipt['gate']==result['status']
+   assert all(receipt[k]==stage[k]for k in ['manifest','launcher','runtime','cmd','profile'])
+   assert receipt['entryVerifiedAfterExtract']and receipt['originalVerifiedAgain']and receipt['memberCount']==127
  print(result['status'],result['manifest'])
