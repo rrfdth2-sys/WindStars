@@ -1,0 +1,27 @@
+[
+ [
+  "src/physics.ts",
+  "import {previewFootDelta}",
+  "import {activeContacts} from \"./world/stable-hits128\";\nimport {previewFootDelta}"
+ ],
+ [
+  "src/physics.ts",
+  "    const hit=this.world.castRayAndGetNormal(",
+  "    const book=activeContacts(this.world);\n    if(book){\n      const selected=book.floor(new R.Ray(from,new V(0,-1,0)),max,this.capsule);\n      if(selected!==undefined){\n        if(selected)normal.copy(selected.normal);\n        return selected?.supports?from.y-selected.distance:undefined;\n      }\n    }\n    const hit=this.world.castRayAndGetNormal("
+ ],
+ [
+  "src/cartography/m02-world-ride.ts",
+  "import {rail127,tideBodies127}",
+  "import {shellCast,shellOverlap} from \"../world/stable-hits128\";\nimport {rail127,tideBodies127}"
+ ],
+ [
+  "src/cartography/m02-world-ride.ts",
+  "      const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,\n       undefined,undefined,undefined,undefined,empty?emptySolid:solid);",
+  "      const hit=shellCast(world,start,prev.q,to.clone().sub(start),bodyShape,empty?emptySolid:solid);"
+ ],
+ [
+  "src/cartography/m02-world-ride.ts",
+  "      const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,empty?emptySolid:solid);",
+  "      const overlap=shellOverlap(world,to,f.q,bodyShape,empty?emptySolid:solid);"
+ ]
+]
