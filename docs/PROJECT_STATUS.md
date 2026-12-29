@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 22:32 P0 原生稳定支撑与引用代次，功能隔离通过 / 性能HOLD
+
+- [e903b2f](https://github.com/rrfdth2-sys/WindStars/commit/e903b2f5995ceca866e996f3b0e794e809411ca4)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e903b2f5995ceca866e996f3b0e794e809411ca4/checks/p0-128-four-stable-hits-20261229/README.zh-CN.md) blob d62136e4ad7cfc4f00ad82d7edae5820c05d768d。真实隔离原生蕨桥554件/移200件：等距支撑反转17/64→0/64；三注册顺序、三驻留相位1728剑技判定稳定，31点选择真实承载平面；200旧代次失效、200构件探针一致、9异常完整驻留，86步受控行走接地与两拍分段轨迹一致，181步车辆制动一致（1.334m）。站台、道岔及井锁原函数受控输入，不冒充实际连续联程。
+- 短原生ABBA各版352步，P50/P95 0.304/1.105→0.351/4.459ms，线程CPU141.657→219.655ms，查询200→398；含重入的墙钟162.660→356.501ms，调度噪声明显，不宣称FPS。额外全局同距候选查询无净收益，HOLD默认OFF；未修改生产游戏，33文件回读一致。完整原生世界/Web、连续真实乘降跨井、画面及硬件/Android NOT RUN，冻结、地图、挡架不动、新轨0m、无APK。
+- 下次只评估编译时预存共享边与邻接固定支撑面，限制二次检查为有证明的少量局部候选；动态、未归类依然原判断/回退。当前额度29%。
+
 ## 2026-12-29 · 21:14 Mirror K 完整大世界存档版私人交付
 
 - [组包33bedf2](https://github.com/rrfdth2-sys/WindStars/commit/33bedf29d8cfa573cf6913bc1a2f454f3f504dff) / [验收bcba724](https://github.com/rrfdth2-sys/WindStars/commit/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/bcba724f03f2086ca8ba4e57c21dbc6bdd364c98/checks/k-mirror-save-preview-20261229/README.zh-CN.md) blob 0c823c4016c47979a865f6a610a12e8546d1fc1e。新包 17,961,856B，SHA256 ed2b86095ea021384b1e75c39026a236bfa10046b04ba3f6b9865bde0ef1455b；私有文件已交付，不上传完整源码/程序包/用户档。原发布入口与独立Profile、128文件、101 Web、70原资源、87源码约束、17依赖完整性验证。
