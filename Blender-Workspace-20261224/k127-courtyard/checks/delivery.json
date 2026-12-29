@@ -1,0 +1,133 @@
+{
+  "archive": {
+    "packageSHA256": "e6e0389c2819cf751809bfc531f1b9e429e9bcb01776202ae507d8c8f607ccf9",
+    "packageBytes": 8181534,
+    "archiveMembers": 16,
+    "crcAndBytes": true,
+    "scenes": [
+      {
+        "name": "flower-court",
+        "recipeSHA256": "8dfcb84bfde21dc85500429cf167b68a20dbb0dfff81b6bc2d7d20eb2f43a094",
+        "editorSHA256": "b7c0a133771c068b705d89f126cc4228baf399960a8011a12d61e99350f2c02a",
+        "districtSHA256": "02f3d90d70c95f5c55bfaafba26f364de33024c5503c7a28009a80c72e71914e",
+        "nativeGate": "NEEDS_GAME",
+        "releaseReady": false,
+        "art": [
+          "ART_REVIEW"
+        ],
+        "placed": 10,
+        "triangles": {
+          "near": 65957,
+          "far": 23926
+        },
+        "stillSHA256": "aab529d953749c5743a995c793c1bbe166de6b5b0a0dec2d025ac63a0ac0ea72"
+      },
+      {
+        "name": "wagon-court",
+        "recipeSHA256": "9cb745fd64794455bc6f2f6a25b43cfc19e1f99e94f19a75ccedc056854e7a95",
+        "editorSHA256": "d729443854be934d8b77ba6ad1925cc1b82722029c5fcc6ccd58b7823375fd81",
+        "districtSHA256": "d5ab26b1d55d4229e4f26e7241a75613fef0d54837276279093837a7ed464bae",
+        "nativeGate": "NEEDS_GAME",
+        "releaseReady": false,
+        "art": [
+          "ART_REVIEW"
+        ],
+        "placed": 14,
+        "triangles": {
+          "near": 68772,
+          "far": 29824
+        },
+        "stillSHA256": "d40b2eb3a826800eb60124ec71d4d7f06fb8e680edd3988075889694f90db06e"
+      }
+    ]
+  },
+  "plans": [
+    {
+      "name": "flower-court",
+      "nativeScenePlan": true,
+      "sourceUnchanged": true,
+      "errors": 0,
+      "gate": "NEEDS_GAME",
+      "held": 0,
+      "recipeSHA256": "8dfcb84bfde21dc85500429cf167b68a20dbb0dfff81b6bc2d7d20eb2f43a094",
+      "districtSHA256": "02f3d90d70c95f5c55bfaafba26f364de33024c5503c7a28009a80c72e71914e",
+      "groupMembers": 10
+    },
+    {
+      "name": "wagon-court",
+      "nativeScenePlan": true,
+      "sourceUnchanged": true,
+      "errors": 0,
+      "gate": "NEEDS_GAME",
+      "held": 0,
+      "recipeSHA256": "9cb745fd64794455bc6f2f6a25b43cfc19e1f99e94f19a75ccedc056854e7a95",
+      "districtSHA256": "d5ab26b1d55d4229e4f26e7241a75613fef0d54837276279093837a7ed464bae",
+      "groupMembers": 14
+    }
+  ],
+  "tools": {
+    "launch": "tools/batch.py",
+    "existingJobRefused": true,
+    "pinnedInputsUnchanged": true
+  },
+  "isolatedDensityTest": {
+    "density": 0.75,
+    "CLI": {
+      "name": "test-density",
+      "nativeScenePlan": true,
+      "sourceUnchanged": true,
+      "errors": 0,
+      "gate": "NEEDS_GAME",
+      "held": 0,
+      "recipeSHA256": "e63e2b89bac22f94f236b3c36c319c4e62cab73163fc6908327f728e8f9d1d3e",
+      "districtSHA256": "6f74cf011179b40c6900b6c62c799ffcbe9f645f92b3b4d124338bc8aa62c81b",
+      "groupMembers": 12
+    },
+    "studioDownload": true,
+    "layerReview": {
+      "name": "test-density",
+      "sourceInstances": 12,
+      "maxMatrixError": 1.1920928955078125e-07,
+      "maxAABBErrorM": 6.255516666442418e-06,
+      "maxSurfaceErrorM": 3.783340403629154e-06,
+      "maxColorError": 0,
+      "triangles": {
+        "near": 72452,
+        "far": 27338
+      },
+      "verifiedPavilions": {
+        "near": {
+          "unusedSourceVertices": 32,
+          "exactIndexedTopology": true,
+          "exactFloatColors": true,
+          "poolVsIndexedExtremaM": 0.0
+        },
+        "far": {
+          "unusedSourceVertices": 19741,
+          "exactIndexedTopology": true,
+          "exactFloatColors": true,
+          "poolVsIndexedExtremaM": 0.07500105264892909
+        }
+      },
+      "visibleMeshes": {
+        "near": 31,
+        "far": 31
+      },
+      "separateViewLayers": true,
+      "editable": true,
+      "embeddedProjectAndRecipe": true
+    },
+    "reopened": true,
+    "archiveVerified": true,
+    "shipped": false
+  },
+  "unchanged": {
+    "officialMap": true,
+    "sourceAssets": true,
+    "routeMetersAdded": 0
+  },
+  "gameTrial": "NOT RUN",
+  "deviceFPS": "NOT RUN",
+  "windowsBlender": "NOT RUN",
+  "artReview": "HOLD"
+}

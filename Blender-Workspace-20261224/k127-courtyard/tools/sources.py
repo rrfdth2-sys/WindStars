@@ -40,10 +40,12 @@ def check():
                  if x.is_file() and x.suffix in ('.ts','.js','.json','.mjs','.css','.mts','.html'))
     inv={p.relative_to(SOURCE).as_posix():digest(p) for p in paths}
     for k in ['studio.html','package-lock.json']:inv[k]=digest(SOURCE/k)
+    tree=sha256(json.dumps(inv,sort_keys=True).encode()).hexdigest()
+    assert tree=='4db3ace532b21819d1c3e85197ae2e3311abf6d88a3b1a37ac2802a5b35de19c','Use the pinned Studio host'
     return {'base':'63de75b59f15aaf1cebbc80daa60313360e010ab','webPackageSHA256':h,
       'previous':'088a9354f4f7632decec0664436c6e36489f220b','webAssets':FILES,
       'authoringSource':'7af70d50a5335db3a90c691e0fb26a9b685c16b4','authoringInputs':PIN,
-      'sourceFilesChecked':len(inv),'authoringTreeSHA256':sha256(json.dumps(inv,sort_keys=True).encode()).hexdigest()}
+      'sourceFilesChecked':len(inv),'authoringTreeSHA256':tree}
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
     proof=check();target=OUT/'sources.json'
