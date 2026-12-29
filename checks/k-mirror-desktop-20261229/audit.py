@@ -48,6 +48,10 @@ assert [t['revealedOnExpand']for t in life['results']]==[False,True]
 for t in life['results']:
  assert t['legacyBefore']==t['legacyAfter']and len(t['legacyBefore'])==8 and t['legacyWrites']==t['writesOnToggleOrRead']==0
  assert t['emptyHidden']and t['stagingHidden']and t['rejectedHidden']and t['availableAfterActivation']and t['originalSha']==t['previousSha']
+pair=read('pairing.json')
+assert pair['script']==pin('pairing.py')and pair['archive']=='39697d2d3624c8f0bbdd238d9260e4890ea58979e1729708b1086bc9bafdd65f'
+assert pair['entryFilesCompared']==120 and pair['identicalAssets']==70 and pair['cmd']==build['cmd']
+assert [t['exit']for t in pair['matrix']]==[0,1,1,0] and not pair['nativeRun']and not pair['bridgeInjected']
 s=read('sessions.json',work)
 assert s['status']=='PASS'and s['nonblocking']and not s['oldSaveDataRead']
 assert s['manifest']==build['manifest']and s['verify']==build['checks'][-1]
@@ -149,20 +153,45 @@ assert b['boot'][2]['current']==main['payloadHash']
 assert b['boot'][3]['current']==out(b,'B-current-before-refresh')['payloadHash']
 assert c['boot'][0]['current']==b['exitSlot']==out(b,'B-before-restart')['payloadHash']and c['restart']['exactAtExit']
 assert out(b,'B-original-backup')['file']==out(c,'restart-backup')['file']==prior['file']
-assert all(t['backup']==prior['payloadHash']for t in b['storage']+c['storage']if t['doc']>=3 or t in c['storage'])
-for x in (b,c):
- for z in x['world']:
-  if x is b and z['doc']<3:continue
-  same_actor(x,z['doc'],main['data'])
+assert all(t['backup']==prior['payloadHash']for t in b['storage']if t['doc']>=3)
+assert all(t['backup']==prior['payloadHash']for t in c['storage'])
 state=[slot(b,k)for k in ['restore-A-live','B-current-before-refresh','refreshed','B-before-restart']]+[slot(c,k)for k in ['initial','restart-current']]
 deltas=[compare(main['data'],z['data'])for z in state]
 actors=[same_actor(x,i,main['data'])for x,i in [(b,3),(b,4),(c,1)]]
 assert len(set(x['engine'] for x in logs))==1
+# The first pair demonstrably failed before the fix. Do not mix its observations
+# with this run, even when the two exports happen to contain identical bytes.
+f0=read('first-sessions.json');fa,fb=[read('first-'+x+'.json')for x in 'AB']
+assert f0['status']=='HOLD'and [z['exit']for z in f0['runs']]==[0,1]
+assert f0['runs'][0]['evidence']==pin('first-A.json')
+assert f0['manifest']==fa['manifest']==fb['manifest']=='30c3e8dfbf2f4c4747b50d3c723d2ea189ead32594efc8a19855f7cb0a7a21ac'
+assert f0['driver']==fa['driver']==fb['driver']=='1a370501323c174fb9a95ca6b07652ba901372de9812ad7a5fd54e4858d3fdf8'
+assert fa['status']=='CLOSED'and fb['status']=='HOLD'and fb['failure']['phase']=='B-start-backup'
+assert slot(fb,'B-before')['backup']==out(fb,'B-start')['payloadHash']and fb['contextClosed']and not fb['errors']
+# Independently validate identities encoded by the old, unchanged SaveBook.
+def ids(values):return h(json.dumps(values,separators=(',',':')).encode())
+for q,place,stars,quest in [(main,'silver',[4,12,22],'dawn'),(prior,'mirror',[9],'dusk')]:
+ fields=q['data']['fieldHash']
+ assert fields['stars']==ids(['windstars.base.star.%03d'%n for n in stars])
+ assert fields['quests']==ids(['windstars.cloud-harbor.'+quest+'.beacon'])
+ assert fields['unlocked']==ids(['windstars.base.site.'+z for z in ['meadow',place]])
+if work==here:
+ disk=read('disk.json')
+else:
+ import subprocess
+ disk=json.loads(subprocess.check_output([sys.executable,'-B',str(here/'postcheck.py'),str(work)]))
+assert disk['script']==pin('postcheck.py')and disk['sessions']==pin('sessions.json',work)
+assert disk['sameRepeatBytes']and disk['sameOldBackupBytes']and disk['sameProgressPreferencesAndClock']and disk['unrelatedSiblingPreserved']
+assert len(disk['verifiedAfterAllExits'])==exportCount
+for x in logs:
+ for e in x['exports']:
+  d=by(disk['verifiedAfterAllExits'],e['label'])
+  assert d['file']==e['file']and d['bytes']==e['bytes']and d['content']==e['payloadHash']and d['group']==x['profile']
 print(json.dumps(dict(
  scope='isolated desktop Web, synthetic files, offline Linux Chromium software graphics',
  status='PASS',source=build['source'],manifest=build['manifest'],launcher=build['launcher'],
  profiles=2,processes=3,documents=len(steps),engine=a['engine'],stepsAtChecks=steps,mouseClicks=controls,
- exports=exportCount,uniqueOutputNames=len(names),existingSiblingIntact=True,exits=[len(r['afterExit']) for r in s['runs']],
+ exports=exportCount,filesDecodedAfterAllExits=len(disk['verifiedAfterAllExits']),uniqueOutputNames=len(names),existingSiblingIntact=True,exits=[len(r['afterExit']) for r in s['runs']],
  Afile=main['file'],Abytes=main['bytes'],Acontent=main['payloadHash'],Aimport=imp(b,'restore-A')['file'],
  Bfile=prior['file'],Bbackup=out(c,'restart-backup')['file'],BbackupContent=prior['payloadHash'],
  invalidUnchanged=True,cancelUnchanged=True,firstRestoreExact=True,reloadExact=True,restartExact=True,
