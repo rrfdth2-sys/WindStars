@@ -1,0 +1,220 @@
+diff --git a/src/world/p0-terrain59.ts b/src/world/p0-terrain59.ts
+--- a/src/world/p0-terrain59.ts
++++ b/src/world/p0-terrain59.ts
+@@ -5,4 +5,5 @@
+ import * as T from "three";
+ import {returnBatches59} from "./p0-return59";
++import {mainOwner} from "./p0-four-main";
+ 
+ const identity = new T.Matrix4();
+@@ -114,4 +115,11 @@
+     return false;
+   }
++  if(import.meta.env.VITE_WS_PRIVATE_P0_FOUR_MAIN==="1")return {
++    hidden,ready:(c:T.Camera)=>valid.every(test=>test(c)),
++    ordinary:(c:T.PerspectiveCamera)=>{
++      const {x,y,z}=c.position;
++      return range(x-8,z-8,x+8,z+8)&&y>ceiling+.35;
++    }
++  };
+   return {hidden,ready:(c:T.Camera)=>valid.every(test=>test(c))};
+ }
+@@ -199,4 +207,5 @@
+   const pools=[...bins.values()].map(bin=>[lane(bin,root),lane(bin,root)]);
+   const masked:T.Mesh[]=[],structures=returnBatches59(scene);
++  const owners=import.meta.env.VITE_WS_PRIVATE_P0_FOUR_MAIN==="1"?mainOwner(renderer,scene,main):null;
+   const original=renderer.render;
+   let busy=false;
+@@ -221,4 +230,6 @@
+       if(renderer.shadowMap.type!==T.VSMShadowMap)
+         for(const group of structures)group.select(f,p,isMain?0:1,masked);
++      if(import.meta.env.VITE_WS_PRIVATE_P0_FOUR_MAIN==="1"&&isMain&&canHide&&screen?.ordinary)
++        owners?.select(f,c,screen.ordinary);
+       for(const {mesh} of rows)if(mesh.visible){masked.push(mesh);mesh.visible=false;}
+     };
+@@ -226,4 +237,5 @@
+     finally {
+       scene.onBeforeRender=before;
++      if(isMain)owners?.end();
+       for(const mesh of masked)mesh.visible=true;
+       masked.length=0;
+@@ -236,4 +248,5 @@
+   return ()=>{
+     if(renderer.render===wrapped)renderer.render=original;
++    owners?.dispose();
+     for(const group of structures)for(const {pool} of group.lanes){
+       pool.removeFromParent();pool.geometry.dispose();
+diff --git a/src/world/p0-four-main.ts b/src/world/p0-four-main.ts
+new file mode 100644
+--- /dev/null
++++ b/src/world/p0-four-main.ts
+@@ -0,0 +1,118 @@
++// Only the audited Four welded source, only the 24 groups without closures.
++// This owner has no runtime transform/bounds writers. New writers must
++// invalidate BEFORE any unobservable direct change, and require a new pin.
++import * as T from "three";
++
++const slots=[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,31,33,37,38,39,40,41];
++const key="7103eb9d32a60bc8a85d3519c480020d733d5621b555c09f1a415fee2a7d4131";
++const marker="__fourMainOwner";
++type Entry={root:T.Group;bounds:T.Box3;n:number};
++type List=ReturnType<T.WebGLRenderer["renderLists"]["get"]>;
++type Cover=(c:T.PerspectiveCamera)=>boolean;
++
++export function mainOwner(r:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera) {
++  if(T.REVISION!=="180"||Reflect.has(r,marker)||!globalThis.crypto?.subtle)return;
++  const start=performance.now(),unit=new T.Matrix4(),scratch=new T.Box3();
++  const source=scene.children.filter(o=>o.name==="m02.return-heavy-sample");
++  if(source.length!==44)return;
++  const rows:Entry[]=[],masked:T.Group[]=[],materials=new Set<T.Material>();
++  const members:T.Mesh[]=[],geometries:T.BufferGeometry[]=[];
++  for(const i of slots){
++    const root=source[i],bounds=new T.Box3();
++    if(!(root instanceof T.Group)||Object.getPrototypeOf(root)!==T.Group.prototype||
++       !root.visible||root.renderOrder||root.layers.mask!==1||root.parent!==scene||
++       !root.children.length||!root.matrixWorld.equals(unit)||!root.matrix.equals(unit))return;
++    for(const o of root.children){
++      if(!(o instanceof T.Mesh)||Object.getPrototypeOf(o)!==T.Mesh.prototype||
++         o.parent!==root||o.children.length||!o.visible||!o.frustumCulled||"boundingSphere" in o||
++         o.castShadow||!o.receiveShadow||o.renderOrder||o.layers.mask!==1||o.morphTargetInfluences||
++         !o.matrixWorld.equals(unit)||!o.matrix.equals(unit)||!o.matrixAutoUpdate||!o.matrixWorldAutoUpdate||
++         o.position.lengthSq()||o.scale.x!==1||o.scale.y!==1||o.scale.z!==1||
++         o.quaternion.x||o.quaternion.y||o.quaternion.z||o.quaternion.w!==1||
++         o.onBeforeRender!==T.Mesh.prototype.onBeforeRender||o.onAfterRender!==T.Mesh.prototype.onAfterRender||
++         o.onBeforeShadow!==T.Mesh.prototype.onBeforeShadow||o.onAfterShadow!==T.Mesh.prototype.onAfterShadow)return;
++      const g=o.geometry,m=o.material,s=g.boundingSphere;
++      if(Object.getPrototypeOf(g)!==T.BufferGeometry.prototype||Object.keys(g.morphAttributes).length||
++         !(m instanceof T.MeshLambertMaterial)||Object.getPrototypeOf(m)!==T.MeshLambertMaterial.prototype||
++         m.transparent||m.displacementMap||m.wireframe||m.side!==T.DoubleSide||
++         !s||s.radius<0||![s.center.x,s.center.y,s.center.z,s.radius].every(Number.isFinite))return;
++      bounds.union(s.getBoundingBox(scratch));
++      members.push(o);geometries.push(g);materials.add(m);
++    }
++    rows.push({root,bounds:bounds.expandByScalar(2),n:root.children.length});
++  }
++  if(members.length!==4026||materials.size!==48||new Set(geometries).size!==members.length)return;
++  const ids=new TextEncoder().encode(JSON.stringify(rows.map(x=>x.root.children.map(o=>o.name))));
++  let allowed=false,ready=false,dead=false,owner:List|undefined,finish:List["finish"]|undefined;
++  function restore(){
++    for(const root of masked)root.visible=true;
++    masked.length=0;
++    if(owner&&finish&&owner.finish===closeList)owner.finish=finish;
++    owner=undefined;finish=undefined;
++  }
++  function closeList(){
++    const current=owner,original=finish!;
++    restore();original.call(current);
++  }
++  function invalidate(){
++    if(dead)return;
++    dead=true;ready=allowed=false;
++    restore();
++    for(const {root} of rows){
++      root.removeEventListener("removed",invalidate);
++      root.removeEventListener("childadded",invalidate);
++      root.removeEventListener("childremoved",invalidate);
++    }
++    for(const o of members)o.removeEventListener("childadded",invalidate);
++    for(const g of geometries)g.removeEventListener("dispose",invalidate);
++    for(const m of materials)m.removeEventListener("dispose",invalidate);
++    rows.length=members.length=geometries.length=0;materials.clear();
++  }
++  function dispose(){
++    invalidate();
++    if(Reflect.get(r,marker)===api)Reflect.deleteProperty(r,marker);
++  }
++  function permit(ordinary:boolean){allowed=ordinary&&ready&&!dead&&api.active;}
++  function select(f:T.Frustum,c:T.Camera,cover:Cover){
++    const ok=allowed;allowed=false;api.groups=api.leaves=0;
++    if(!ok||!ready||dead||!api.active||owner||c!==camera||camera.parent||camera.view?.enabled||
++       camera.layers.mask!==3||camera.zoom!==1||Math.abs(camera.rotation.x)>.65||Math.abs(camera.rotation.z)>.01||
++       !r.sortObjects||r.xr.enabled||!r.shadowMap.autoUpdate||r.shadowMap.type!==T.PCFSoftShadowMap||
++       r.getRenderTarget()!==null||scene.overrideMaterial||!scene.matrixWorld.equals(unit)||!cover(camera))return;
++    for(const p of f.planes)if(!Number.isFinite(p.constant)||!(Math.abs(p.normal.lengthSq()-1)<1e-6))return;
++    for(const row of rows){
++      const root=row.root;
++      if(root.parent!==scene||root.children.length!==row.n||!root.matrixWorld.equals(unit)){
++        invalidate();api.groups=api.leaves=0;return;
++      }
++      if(!root.visible||f.intersectsBox(row.bounds))continue;
++      masked.push(root);api.leaves+=row.n;
++    }
++    if(!masked.length)return;
++    // r180 ends projectObject with list.finish(), before sort, shadows,
++    // draw callbacks and any transmission pass. No change to the shadow view.
++    owner=r.renderLists.get(scene,0);finish=owner.finish;
++    owner.finish=closeList;
++    for(const root of masked)root.visible=false;
++    api.groups=masked.length;
++  }
++  function end(){allowed=false;restore();}
++  const api={active:true,permit,select,end,dispose,invalidate,groups:0,leaves:0,
++    get ready(){return ready},get dead(){return dead},setupMs:0,readyMs:0};
++  for(const {root} of rows){
++    root.addEventListener("removed",invalidate);
++    root.addEventListener("childadded",invalidate);
++    root.addEventListener("childremoved",invalidate);
++  }
++  for(const o of members)o.addEventListener("childadded",invalidate);
++  for(const g of geometries)g.addEventListener("dispose",invalidate);
++  for(const m of materials)m.addEventListener("dispose",invalidate);
++  Object.defineProperty(r,marker,{value:api,configurable:true});
++  void crypto.subtle.digest("SHA-256",ids).then(b=>{
++    const sha=Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
++    if(sha!==key){invalidate();return}
++    if(!dead){ready=true;api.readyMs=performance.now()-start}
++  }).catch(invalidate);
++  api.setupMs=performance.now()-start;
++  return api;
++}
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -1,5 +1,5 @@
+ // Private build-only adapter. attachRidge is taken verbatim from the pinned M04-06 plugin by stage.mjs.
+ import assert from "node:assert/strict"
+-import {readFileSync as read} from "node:fs"
++import {readFileSync as read,readdirSync} from "node:fs"
+ import {resolve} from "node:path"
+ import {hash,digest,json,pins} from "./m04-a/pins.mjs"
+@@ -15,4 +15,21 @@
+   const names=Object.keys(env).filter(k=>/^(VITE_)?WS_(M04|PRIVATE_)/.test(k))
+   const active={...proof.flags}
++  const owner=env.VITE_WS_PRIVATE_P0_FOUR_MAIN==="1"
++  if(owner){
++    assert.equal(env.WS_U01_RETURN_COLD,pins.cold)
++    assert.equal(env.VITE_WS_PRIVATE_P0_TIDE_127K,"1")
++    assert.equal(env.VITE_WS_PRIVATE_P0_RAIL_127,"1")
++    const sources=[]
++    function collect(dir){
++      for(const p of readdirSync(dir,{withFileTypes:true})){
++        const name=dir+"/"+p.name
++        if(p.isDirectory())collect(name)
++        else if(name!=="tools/m04-69.mjs"){assert(p.isFile());sources.push(name)}
++      }
++    }
++    for(const path of ["src","studio","tools"])collect(path)
++    assert.equal(digest(sources.sort().map(p=>[p,hash(read(p))])),"c56028b9812de4b8de3d94b6eb1c9c7514c269a7bd1ee5e1927795570210a873","review static owner writes")
++    active.VITE_WS_PRIVATE_P0_FOUR_MAIN="1"
++  }
+   if(env.VITE_WS_PRIVATE_P0_RAIL_127==="1")active.VITE_WS_PRIVATE_P0_RAIL_127="1"
+   if(env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")active.VITE_WS_PRIVATE_P0_TIDE_127K="1"
+@@ -43,4 +60,11 @@
+       code='import {mountRelief as mountM04B} from "./cartography/m04b-lamina.local";\n'+
+            'import {mountHabitat} from "./cartography/m04-a-surface";\n'+code
++      if(owner){
++        const anchor="    renderer.render(scene, camera);"
++        assert.equal(code.split(anchor).length,2,anchor)
++        const ordinary="quality===2&&!lens&&!underground&&!indoor&&aboveWater&&!game.fly&&!game.swim&&!rail?.mounted()"
++        const signal='    Reflect.get(renderer,"__fourMainOwner")?.permit('+ordinary+');\n'
++        code=code.replace(anchor,()=>signal+anchor)
++      }
+       return attachRidge(code,true,env.VITE_WS_PRIVATE_P0_TIDE_127K==="1")
+     },
+@@ -91,4 +115,6 @@
+   },
+   "files": {
++    "src/world/p0-terrain59.ts": "acce64513327d81375a9fe59d94236af90e50f583249454dba8f8d030e4eb22a",
++    "src/world/p0-four-main.ts": "e1afc7e3eef2406ff6b1b76a1ad6f8d7e99b932f1036960f8916fae20fea0b51",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
