@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 16:04 P0-128 引擎分区索引ABBA试验，局部收益整局尾时未稳
+
+- [f17e7ae](https://github.com/rrfdth2-sys/WindStars/commit/f17e7aefcfbbbf968c328309fdc94b54c3a3425e) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f17e7aefcfbbbf968c328309fdc94b54c3a3425e/checks/p0-128-four-index-20261229/README.zh-CN.md) blob8e700a4241c73cd59cc3244dffcbe781381b22b7。从干净Four独立诊断，每局312步5.2模拟秒，264召车步骤81900查询/533真实更新不变，完整533→271、262次当前启用集合树；原生ABBA索引P50/P95 15.99/26.73→12.62/23.15ms，整步52.64/89.94→48.08/84.94(−8.66/5.56%)，两轮墙钟17.338/18.227→15.868/17.161s；反序P95 94.72→99.29退步，整体HOLD未产生产品补丁。前536次调用栈实采，原长程22569其他历史数未重跑。
+- 两版169步故障诊断、45062查询：迟到井障碍旧树漏报、实际查询及时建树撤许可；同距法线恢复完整树；冷区106→532唤醒命中，真人站立阻挡与失锁制停无漂移。样本边界不证明任意多命中/重入/同参调用，早期冷区样本选错保留失败。Web真实游戏/正常步行乘降/完整升降/硬件/Android NOT RUN，未重复长程。3提交17文件回读，正式图/冻结/联锁双挡架不动、新轨0m，无APK。优先真实查询入口按用途区分、若原引擎支持安全增量再原生验证，不推老树。
+
 ## 2026-12-29 · 16:00 M04 镜月湖+提示+M02最终HUD三项受控构建
 
 - [39f0a0d](https://github.com/rrfdth2-sys/WindStars/commit/39f0a0dfe20dc15397b52277fa28e2cfcd41496b) [报告](https://github.com/rrfdth2-sys/WindStars/blob/39f0a0dfe20dc15397b52277fa28e2cfcd41496b/checks/m04-four-triad-20261229/README.zh-CN.md) blobe7efc6e4ebbf96defd7be79ad78eac5db6996662。干净Four D精确A=27f8b16镜月湖、B=3f21849湖岸提示、C=8b673fd最终coach-toast（Git blob94f8ea6ca9081e9fad0ea55741bf773026f648e9），H仅合成CSS摘要；三合法顺序同树、三次完整回退857文件相同、24文件远端回读。原83路径保留共87，57开关、101入口、70原资源/17运行库、45组件检查合格；历史真实矩形静态核对4湖屏24/11.812/14.5/9px间隔、站前三屏hidden 0×0、普通公告仍相交。普通公告9px预计避让另独立试样未装入。组合Web游戏操作、实际行车、双鲤重跑、真实硬件/Android NOT RUN，不能当同版本联程。未叠K/CrestLand、C03或渲染/导出HOLD，原图物理存档冻结联锁双挡架保留，新增碰撞/灯/轨0，无APK。
