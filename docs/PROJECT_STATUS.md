@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-29 · 10:15 Forge/Blender G04 双庭院参数化交付
+
+- [152ebe9](https://github.com/rrfdth2-sys/WindStars/commit/152ebe9ac41155535a87afd4f4ca31b68664ecb2) [批量工法及验收](https://github.com/rrfdth2-sys/WindStars/blob/152ebe9ac41155535a87afd4f4ca31b68664ecb2/Blender-Workspace-20261224/k127-courtyard/README.md)，README blob eade2f994c78500f7501f61dd2d148dd37d44c3e。基于 63de75b Four 原始资产、已有原工坊宿主 7af70d5，隔离生成花篱庭院10登记实例、驿车庭院14实例；近/远三角面分别65957/23926及68772/29824。第三份密度0.75变体生成12实例。原生CLI、Studio V2实际导入/保存/下载/重编译、Blender 4.3.2独立进程重开及7内嵌贴图验证通过；8共享模型、23可编辑材质、无外链图片缺失。原工坊批处理 tools/batch.py，保存参数与近/远层，手工网格反向回写未验。
+- [交付核验](https://github.com/rrfdth2-sys/WindStars/blob/152ebe9ac41155535a87afd4f4ca31b68664ecb2/Blender-Workspace-20261224/k127-courtyard/checks/delivery.json) blob 592f988e54dc92623cd7507070a71bec468da543；私有 ZIP 8,181,534B，SHA256 e6e0389c2819cf751809bfc531f1b9e429e9bcb01776202ae507d8c8f607ccf9，16成员CRC/逐字节通过。两变体均保留 ART_REVIEW/NEEDS_GAME，完整游戏试走、Windows Blender5.3、真机FPS及Android NOT RUN；未改正式地图、原资源、主线或冻结G/B25、PR1–6、NO-GO双挡架，新轨0m，无APK。独立成果不得当成游戏已合入。10:15 共享额度90%，其余五条开发线继续。
+- 09:40 Windows测试预检：接交流电，距用户输入5秒，可用内存2.29GiB<6GiB，立即停止。A/K Four/A帧率、GPU与DrawCall均NOT RUN；未启动、未关程序、未更改设置或读取用户真实存档。
+
 ## 2026-12-28 · 20:00 综合 127K Four 独立完整世界 Web 待验包
 
 - [63de75b](https://github.com/rrfdth2-sys/WindStars/commit/63de75b59f15aaf1cebbc80daa60313360e010ab) [原始验收报告](https://github.com/rrfdth2-sys/WindStars/blob/63de75b59f15aaf1cebbc80daa60313360e010ab/checks/k-127-four-20261228/README.zh-CN.md)（blob fbf643dfe0e732c9b7b25aa88d10abb8c470c2cd）。自 f95b5e8 依次整合 397ac4d、b91cbdd、089b3fc、f91586a，34 次应用与重复拒绝、20 次选择性回退、83 构建器校验通过。101 Web 清单、70 原资源保持字节一致（原资源；镇北默认摆位改变，不称与旧 K 默认构建全部字节一致）；120 个重建文件一致。
