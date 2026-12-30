@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:06 M04 浮光观星岛云环逐隼 / 原生 PASS，Web NOT RUN
+
+- [3e3a3cb](https://github.com/rrfdth2-sys/WindStars/commit/3e3a3cbfe775e255db6a07cf15bcccc152d05ec1)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3e3a3cbfe775e255db6a07cf15bcccc152d05ec1/checks/m04-aerie-20261230/README.zh-CN.md) blob 310ef8e8b7e11b820ac671afd9e1d5bd77ef5a75，29文件回读。原437291b L+2浮光港实际原菜单，W/S往返11.01481m/571收录、答错重看/答对回港、重访退出；63步后接地，93支撑点，9射线通视、144姿态128中心入画（尾16出画12遇原物），新增静物离散翼身最小间隔下界0.078m非连续。原创风蚀岩环白花穗金隼近飞2批1325面远1批364面，202680B属性，13距离/分区检验；原刚体碰撞灯不增、0存档键/轨，101 Web资源静态校验，真实Web锁忙NOT RUN。云环境断开后重连成功但原工作目录缺失；14项先上传Git对象，其他记录按断线前实际输出转录，缺完整逐姿态间隔表和私有网格，未重建重测；离线图非游戏，Android/硬件帧率/旧档/联合未测。原地图画质/冻结联锁双挡架/主干存档不改，新轨0m，无APK。
+
 ## 2026-12-30 · 21:59 C03/M02 联合客车窗座步行控件隐藏 / 真实 Web PASS
 
 - [454818c](https://github.com/rrfdth2-sys/WindStars/commit/454818caa96824c0c59aec3b028368fb83e77920)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/454818caa96824c0c59aec3b028368fb83e77920/checks/k-mirror-coach-ui-20261230/README.zh-CN.md) blob f5ebcd4cd94498df6e3e31ec0b14c5614672fda8，15文件回读。原e9b6591在座9步行控件可见且九点可命中，四真触点命中stick/attack/Q/dodge但原联锁拒误动作；候选仅客车present两行及校验摘要，按rider.busy隐藏步行和技能，起身完成恢复，站台踏板过道保持。两局软件Chromium各353采样/189与192可信事件，候选落座4/坐稳36/起身4共44样本控件隐藏，四真触点world；踏板约60.5%、过道、窗座实际设置齿轮各可点，关闭漂移0m，观景切回、下车实际4.37m回站台收板；空召18.739m，116组16项车辆联锁值相同。870源868原字节、101入口70原资源96校验57配置30存储6拒绝、撤回通过。源码3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024，Web029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917。载客长程、急停、矿车回归、竖屏、Android及硬件FPS未测；隔离候选不发布，正式地图物理联锁存档冻结双挡架不改，0新轨无APK。
