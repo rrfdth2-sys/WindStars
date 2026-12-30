@@ -1,6 +1,10 @@
 # WindStars 工坊候选目录
 
-这是供授权开发环境使用的离线入口。六组作品使用私有输入包，附带一份风梢草预检记录。索引不含角色、地图、存档、图像、模型或字体。用它选择已有配方无需下载新素材，也无需打开 Studio。正式图形入库仍为 HOLD。
+这是供授权开发环境使用的离线入口。七组作品使用私有输入包，附带一份风梢草预检记录。索引不含角色、地图、存档、图像、模型或字体。用它选择已有配方无需下载新素材，也无需打开 Studio。正式图形入库仍为 HOLD。
+
+## 溪风涧 · 芦汀见鹿
+
+[鹿模板说明](STAG.md)含饮水、抬首、近远档及原生复核方法。在鹿的私有包根目录执行 `python3 -I -B tools/catalog.py build --source inputs --mode blender --batch review-creek stag`。选择姿态时加入 `--stag-variants tools/stag-example.json` 并使用新的批次号。候选包只携带本种类所需的文件。
 
 ## 云环逐隼
 
@@ -22,7 +26,7 @@
 
 把本工具解压到单独的可写目录。在该目录打开终端。把下方 `KITS` 改为原压缩包所在目录。保留原文件名和 ZIP，不要解开重打。原包分开放时，可在同一命令重复写 `--source "另一个目录"`，同一个包只能命中一次。
 
-以下命令用 Linux Bash、Python 3.11 以上标准库。查看目录无需原包。核验时可只列出已有 ID，省略 ID 则查七包。
+以下命令用 Linux Bash、Python 3.11 以上标准库。查看目录无需原包。核验时可只列出已有 ID，省略 ID 则查八包。
 
 ```bash
 KITS="$HOME/WindStars-Kits"
@@ -46,13 +50,14 @@ python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch rev
 | --- | --- | --- |
 | pine | `pine/Study/WindStars-Pine-South.blend` | 松岭南站双灯和单灯两种设计，各有近远档。GLB 使用原站牌局部坐标，只选一份。 |
 | east | `east/Study/WindStars-East-Walk.blend` | 银岭站外和东坡北弯在同一工程。每档 GLB 已包含两个位置，使用游戏世界坐标，禁止重复应用挂点。 |
+| stag | `stag/WindStars-Stag.blend` 与 `stag/Recipes/batch.json` | 近景 626 三角形，原远景 250 三角形固定饮水。颈首 114 帧。重跑原绘制函数及 GLTFLoader 需 G04 的已有 Node 依赖。 |
 | kestrel | `kestrel/WindStars-Kestrel.blend` 与 `kestrel/Recipes/batch.json` | 原版 194 面，远模研究稿 154 面，144 个原滑翔姿态。原绘制函数读回需 G04 已有 Node 依赖。 |
 | court | `court/WindStars-127K-Four-Courtyards.blend`、`court/Recipes/batch.json` | 花篱与驿车两案。近远两层，有些道具共用。原 G04 的 scene-plan 读取各自的 recipe，编辑器导入 project。新建需原 G04 宿主和 Four Web。 |
 | copper | `copper/WindStars-Copper-Wall.blend`、`copper/Recipes/seeds.json` | 琥珀与青玉两案，各有近远层。原 M04-B 读取 recipe，原 scene-plan 读取 g04。重建还需地层和原壁面模板。两件待审外部模型未启用。 |
 | grass | `grass/Edit/WindStars-Grass-种子.blend` | 原包单株 155 面。统一入口保留近景并另生成每株 80 面的远景，两档共享原材质。默认 4101 和 4307，示例 4102 和 4119。E10-B 单件候选未获正式准入。 |
 | preflight | 原包 `Checks/HOLD.json` | 同一草样的 Studio 预检材料，无 Blender 工程，无正式导入证明。 |
 
-六类场景、道具或动物均已接入重建入口。配套预检附件只核对摘要，不会启动。完整包名、编译源、版本、原生配方、许可文件、工程路径和交付回执位置见 [catalog.json](tools/catalog.json)。其中 variants 的第二列分别是种子、pine 的灯数、east 的杆高参数（米）或 kestrel 的采样帧。
+七类场景、道具或动物均已接入重建入口。配套预检附件只核对摘要，不会启动。完整包名、编译源、版本、原生配方、许可文件、工程路径和交付回执位置见 [catalog.json](tools/catalog.json)。其中 variants 的第二列分别是种子、pine 的灯数、east 的杆高参数（米）或 kestrel、stag 的采样帧。
 
 ## 松岭与东坡原生编译
 
