@@ -1,5 +1,13 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:31 C03 三项操控联合候选原生收口 / HOLD
+
+- [5655991](https://github.com/rrfdth2-sys/WindStars/commit/565599186a1b75037be3faf873f7b1851856444c)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/565599186a1b75037be3faf873f7b1851856444c/checks/c03-mirror-joint-20261230/README.zh-CN.md) blob a8cb5cdf3afc511179d9c7902e11b4d43cc5752f，11文件回读。仅独立组合 e417e2e、ba728a6、62e1ebd；直接叠三序冲突拒绝，统一带动作类型单次暂存、队首匹配、实时轴优先及原清理。实际一次近敌546步与Q单项同，499锁0号520同32伤害0.002m；左右闪4.4217/4.3927m各一次、模型±45.62649°控制0°，与旧246步同；119ms短推14.44cm一次、134ms无移动；Q/闪避互斥和原前闪边界保持，0/1/5步去重；停站带Q上车立即清空，446次求解/398更新/208事件对应状态同。整组及4条分项撤回路径通过，861源实退，87指纹通过；只撤显示转身的中间树仅类型未单测。无Web/Android/人工/设备帧率，原交付/冻结4f11028/地图/物理/存档联锁双挡架未动，0新轨、无APK，C03暂收口待实机。
+
+## 2026-12-30 · 13:31 P0 铁路绘制逐面及遍历归因 / HOLD 保留原版
+
+- [bb8a2b78](https://github.com/rrfdth2-sys/WindStars/commit/bb8a2b78e3d31fe11d8badd59020ed6e8c16fc7f)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/bb8a2b78e3d31fe11d8badd59020ed6e8c16fc7f/checks/p0-mobile-visible-rail-20261230/README.zh-CN.md) blob 7c3e28325b70bc852abf66e2fd321632e75c1c6f，16文件回读。四地同源6机位11736铁路直接记录除新增逐面数外完全同，主/镜各978绘302174面、阴影0绘；单视图升降363（含托臂/接片各72共144）、桥构218、固定轨143/241748面、车辆113、站台78、地基23、道岔22等。可安全整件裁出的对象/实例0；10件长联络线两路82654出界面1.33%全帧但各有入镜面，不能整件关闭。回程44组6495网格中主6475镜6474球拒绝，原重复遍历替代已有风险，不重复；铁路节点9405，两路矩阵更新18810，计数非时耗。未制作试件，保留原版、无真实Web/像素/Android帧率，画质地图物理存档联锁双挡架保持，0新轨无APK。
+
 ## 2026-12-30 · 13:26 M02/M04 地下落点与三游记隔离联合 / 原生兼容 PASS
 
 - [3771d1c](https://github.com/rrfdth2-sys/WindStars/commit/3771d1c9562b010e76c44aed9769e1072a7faaa5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3771d1c9562b010e76c44aed9769e1072a7faaa5/checks/k-mirror-three-landing-20261230/README.zh-CN.md) blob 4696c4a4d5f40d9e1fececcd72a2d4e325b446b7、16文件回读。[联合补丁](https://github.com/rrfdth2-sys/WindStars/blob/3771d1c9562b010e76c44aed9769e1072a7faaa5/checks/k-mirror-three-landing-20261230/joint.patch) 49112B SHA256 c65cc1ea494de239843e120786968a0e6a8fd3f6a764ecea0d0d3447129f1494。干净437291b仅8f747dd落点+ c064f338三游记，无共享指纹冲突，857/861原文件同，4改9增合870。原资源101/70只读、438 TS/JSON输入无输出检查，15次实际应用单项整组撤回/重加及1次重复拒绝。一次新档CPU第441步，8成功地图及2拒不推进，三处入口正常、原8导览及44地标检查，错层拒绝，L-1(-144,-98)Y−9.688、低站(-90.02,-198.24)Y−25.574，低站在座菌檐传送拒绝、正常下车后首次/再次菌檐(-106,-160)Y−25.988同。三次传送各3连续短离地恢复，末16步接地；原627刚体19511碰撞、223分区/28菜单同三地版，0旁路、旧键不变。未组Web/完整往返/持久档/Android/HW，联合实景HOLD。其余C03/诊断/性能/蓝蝶均未混入；原APK/冻结/地图/物理/联锁双挡架不动、0新轨，无签发。
