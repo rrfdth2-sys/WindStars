@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:54 Windows 联合候选备份有限只读复核 / HOLD
+
+- 22:53:43 原ASUS实际连接、交流电、最近输入16分15秒、可用RAM3.1655GiB，低内存受限检查。只查既有WindStars本地项目已知candidates/inputs及下载目录WindStars名称，原Four成品web.manifest.json共15597B SHA256 c1c06468ed700c272cf44f0e40394842025030c29c1a4ad5dbe8eb8e4fd59e06 与旧Four资料一致，不是454818c目标或完整源码。有限范围内未见4个受支持源码、目标Web或Four编译输入；不能断言其他位置无备份。原始本机任务回执已核，未扩大扫描、不启动游戏软件、不下载重建、不改系统/用户档或操作用户AI应用、无新包、硬件FPS NOT RUN。恢复增量587f3c4仍有效，云完整编译输入缺失，HOLD待精确备份。
+
 ## 2026-12-30 · 22:50 454818c 联合候选恢复增量封存 / 完整可玩包 HOLD
 
 - [587f3c4](https://github.com/rrfdth2-sys/WindStars/commit/587f3c4ca896aa012b403160c7f3939d42f577bc)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/587f3c4ca896aa012b403160c7f3939d42f577bc/checks/k-mirror-coach-recovery-20261230/README.zh-CN.md) blob 3a235c46f08f4cbd2fd0347cedf1c45aec4c25b4，9文件回读。断线后缺454818c原启动/完整coach及Four输入，现存旧APK不能代替目标。原APK16317323B、101内置网页、70静态资源22782773B逐字提取回读；3原补丁摘要/目标路径同，独立9增文件实应用、重复拒绝、逆撤恢复空目录。私有恢复ZIP41186B SHA256 d31bc797e7a27c3400b99688c434b01d98f08c2baa578142b0f8281015b8f8a4，仅差分恢复工具和说明，非游戏不能运行；完整源码合入/编译/入口/Android及FPS未测。可检验4个精确源基线437291b/3771d1c/e9b6591/454818c，目标源3a2fafd3…/Web029368e6…；未拼不同版，不混P0 HOLD/新动物。不改正式地图/冻结/主干/联锁双挡架/用户档，0新轨无APK。
