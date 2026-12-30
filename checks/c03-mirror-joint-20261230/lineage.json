@@ -1,0 +1,68 @@
+{
+  "shipping": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+  "base": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+  "refs": {
+    "pair": [
+      "e417e2e298539c78d870186a54143f01e964be64",
+      "pair/pair.patch",
+      "5d2ec0f0fe9ce2d70cb9da776d47e72bdf7ceee1a20917a5bf25ba7de16f9915",
+      "50897dcd62dc144f2762177c7328c0abec6b6f3885b46f9d9226c77717e34749"
+    ],
+    "face": [
+      "ba728a654a172a0c2c15115c61b28642613644b4",
+      "facing/facing.patch",
+      "f4a54615d987c47dabcb1fa9cbe7d8bcd8115e587dab93d758c2b2f68e4a3d09",
+      "8b7396bb30e449b3fdefc0d3b15ec060dfff3b54a83808c0c7313fdd9ae982b5"
+    ],
+    "q": [
+      "62e1ebdea6c5658a0cf27707de6947680fc47e37",
+      "q/q.patch",
+      "4822c1c5a8797ab358451f0933872e7914cd0e85ff37a5386779c39779f132bd",
+      "86ae3cff35b6c26a4f16b5cb49ae979581ffa5125e37f29e6c56f4ada0594ec1"
+    ]
+  },
+  "rejectedDirect": [
+    "pair on q",
+    "q on pair",
+    "q on face"
+  ],
+  "source": "8354f1e8f747af016adcd8c65d4dffc983b5fa04811f6dc31db964d99054a2d8",
+  "files": 861,
+  "pins": 87,
+  "changed": {
+    "src/main.ts": [
+      "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
+      "cea858a0da826a25b71532f7718adedf972cd089bb744ca5f5be9a30b9120742"
+    ],
+    "src/game.ts": [
+      "7993754669f1a275eccccd4e6cfab22541daa711879897129121539d53218c31",
+      "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5"
+    ],
+    "tools/m04-69.mjs": [
+      "94a9e017330aad5e6aa34ef42c9d4483ed843c3e00b5b095631753a091283c4f",
+      "be4334115562adcbf6b1ff5e3a05c0aa918144a07521ce8b0a0d641c2dc5471f"
+    ]
+  },
+  "patch": "eb325f700a478515ede10929d83bae1818ae3b74da041b9d83434ee2303aa39d",
+  "sameGameAsQ": true,
+  "duplicateRejected": true,
+  "restore": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+  "verifiedRemovalAndReturn": {
+    "drop-q": {
+      "patch": "c0de02ca6dc15b2249a716b0dc421920f4bf28aba522f1c9310f27d3999e8c55",
+      "tree": "8b7396bb30e449b3fdefc0d3b15ec060dfff3b54a83808c0c7313fdd9ae982b5"
+    },
+    "drop-facing": {
+      "patch": "7d02725a125ac00add2b94ed552e48185b608a092833b611e6d24ed55ede448a",
+      "tree": "3500b1efd1bfe743015aa11328babda2770cecf33b3ce0b7de6d5cd4e0f2534a"
+    },
+    "drop-pair-and-facing": {
+      "patch": "e7e17b506f23a6dc6bd07bb1b9d1202aaea2a6f740b828564dd6414890016df4",
+      "tree": "86ae3cff35b6c26a4f16b5cb49ae979581ffa5125e37f29e6c56f4ada0594ec1"
+    },
+    "keep-pair": {
+      "patch": "de57b3b436e385442c986084e9712887ff1b326426856cdb254eb3f02fe4bb09",
+      "tree": "50897dcd62dc144f2762177c7328c0abec6b6f3885b46f9d9226c77717e34749"
+    }
+  }
+}
