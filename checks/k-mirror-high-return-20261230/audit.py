@@ -82,6 +82,22 @@ for n,b in enumerate(series(),1):
  prev=r;data.append(r)
 assert len(data)==events[-1]['n'] and dig.hexdigest()==events[-1]['hash']
 assert len(peers)==len(body)==len(order)==1
+def gateSequence(boarded,movement,cleared,origin):
+ i=origin;j=1-i
+ a=next(t['n']for t in interval(boarded,movement[0])if not t['permit'])
+ before=interval(a,movement[0])
+ shut=next(t['n']for t in before if not any(t['gate']))
+ unpin=next(t['n']for t in before if not any(t['pins']))
+ after=interval(movement[1],cleared)
+ latched=next(t['n']for t in after if t['pins'][j])
+ opened=next(t['n']for t in after if t['gate'][j])
+ assert pin(at(a-1),i) and a<shut<unpin<movement[0]<movement[1]<latched<opened<cleared
+ assert all(braked(t) and t['s']==deck and not t['permit'] for t in interval(a,cleared-1))
+ assert all(not any(t['gate'])for t in interval(shut,opened-1))
+ assert all(not any(t['pins'])for t in interval(unpin,latched-1))
+ assert all(t['aligned'][j]and t['pins'][j]for t in interval(latched,cleared))
+ assert pin(at(cleared),j)
+ return dict(hold=a,closed=shut,retracted=unpin,locked=latched,opened=opened,cleared=cleared)
 initial=read('initial.json');assert initial['fresh']and initial['source']==source
 selection=one(initial['selections']);assert selection['accepted']and [selection['before'],selection['after']]==[24,25]
 assert mark('meadow','initial')==24 and dry(at(24))and math.hypot(at(24)['p'][0],at(24)['p'][2]-115)<.02
@@ -95,15 +111,39 @@ stick=lines('stick.jsonl');assert all(entry<=s[0]<request and s[3]in('pointerdow
 assert [e['label'] for e in events if e['event']=='walk']==['lip','ramp','approach','center']
 assert all(e['note']['ok']for e in events if e['event']=='walk')
 assert read('platform-summary.json')['position']==at(request)['p']
-edge=[json.loads(b)for b in lzma.decompress((d/'edge-approach.jsonl.xz').read_bytes()).splitlines()]
+def checkGestures(stick,rows):
+ held=False;counts=collections.Counter()
+ for n,x,z,op,sx,sz in stick:
+  counts[op]+=1
+  assert math.hypot(x,z)<1.000001 and math.hypot(sx,sz)<1.000001
+  if op=='pointerdown':assert not held;held=True
+  elif op=='pointerup':assert held and sx==sz==0;held=False
+  else:assert op=='pointermove' and held
+  assert rows[n]['n']==n+1 and rows[n]['stick']==[sx,sz]
+ assert not held
+ return dict(counts)
+gestures=checkGestures(stick,data)
+assert gestures['pointerdown']==gestures['pointerup']==4 and gestures['pointermove']>0
+assert all(r['stick']==[0,0]for r in interval(request,len(data)))
+edgeRaw=lzma.decompress((d/'edge-approach.jsonl.xz').read_bytes())
+edge=[json.loads(b)for b in edgeRaw.splitlines()]
+edgeEvents=lines('edge-events.jsonl')
+assert sha(edgeRaw)=='c4b163484354849963a3d1022dc98d0e7989f1b86355fc3537d1af924dcce575'
+for e in edgeEvents:
+ assert sha(b''.join(edgeRaw.splitlines(keepends=True)[:e['n']]))==e['hash']
+assert edgeEvents[0]['hash']==next(e['hash']for e in events if e['event']=='initial')
+assert [e['label']for e in edgeEvents]==['meadow','selected']and one(edgeEvents[-1]['note'])['accepted']
+assert checkGestures(lines('edge-stick.jsonl'),edge)==dict(pointerdown=1,pointerup=1)
+assert all(r['n']==r['solve']==r['restore']==n and not r['bypass']for n,r in enumerate(edge,1))
 assert len(edge)==88 and all(r['s']==home and r['v']==0 and not r['calling']for r in edge)
 assert edge[-1]['ground'] and not edge[-1]['call']and edge[-1]['p'][1]<at(request)['p'][1]-.6
 foot=interval(entry,request)
 summary=dict(scope='CPU host, independent test, one diagnostic map jump and no further jump/reload. No hardware FPS.',
  source=source,solves=len(data),sha256=dig.hexdigest(),bodyParent=list(one(list(body))),peer=one(list(peers)),order=one(list(order)),
  identityVerifiedEveryStep=True,guardsEveryStep=[5,2],buffersEveryStep=[1,1],closedReceiverEveryStep=True,solverBypasses=0,
- edgeOnly=dict(steps=len(edge),last=edge[-1]['p'],callEnabled=edge[-1]['call'],separateRun=True),
- approach=dict(map=selection,walkM=round(travel(foot,'p'),6),walkXZ=round(travel(foot,'p',True),6),air=spans(foot,lambda r:not r['ground']),inputSamples=len(stick),request=request,stand=at(request)['p']),
+ firstVehicleSample=next(r['n']for r in data if r.get('shell')),diagnosticWarpRailVeto=spans(data,lambda r:not r['barrierClear']),
+ edgeOnly=dict(rawSha256=sha(edgeRaw),steps=len(edge),last=edge[-1]['p'],callEnabled=edge[-1]['call'],separateRun=True),
+ approach=dict(map=selection,walkM=round(travel(foot,'p'),6),walkXZ=round(travel(foot,'p',True),6),air=spans(foot,lambda r:not r['ground']),inputSamples=len(stick),gestures=gestures,request=request,stand=at(request)['p']),
  stops=[dict(n=e['n'],event=e['event'],name=e['label'],s=e['s'])for e in events if e['event'] in('action','done')],
  airborneWalkingStrictPass=all(r['ground']for r in foot),
  staleRiderOnFoot=spans(data,lambda r:r.get('rider')and not r['busy'] and not r['mounted']))
@@ -120,7 +160,7 @@ if len(data)>=6000:
  crossed=next(r for r in waiting if r['s']>38.737)
  assert released['s']==deck and braked(released)and pin(released,1)and released['level']>58 and released['n']<crossed['n']
  assert ascent[1]<released['n'] and all(r['s']==deck for r in interval(*ascent))
- summary['release']=dict(rise=ascent,upSteps=ascent[1]-ascent[0]+1,verticalM=round(released['level'],7),released=released['n'],position=deck,crossedOldReference=crossed['n'],arm=released['arm'],gate=released['gate'],pins=released['pins'],aligned=released['aligned'])
+ summary['release']=dict(interlocks=gateSequence(next(t['n'] for t in waiting if t['s']==deck and braked(t)),ascent,released['n'],0),rise=ascent,upSteps=ascent[1]-ascent[0]+1,verticalM=round(released['level'],7),released=released['n'],position=deck,crossedOldReference=crossed['n'],arm=released['arm'],gate=released['gate'],pins=released['pins'],aligned=released['aligned'])
 if last:
  hi=one(last);a=at(hi)
  assert a['station']==high and a['board'] and dry(a) and braked(a) and a['s']==maximum and not a['calling']
@@ -155,7 +195,9 @@ if marks('finish:end'):
  assert at(dock)['side']=='low' and pin(at(dock),0)and braked(at(dock))
  assert at(signal)['s']==at(main)['s']==2.55 and not at(signal)['occupied']and sw(at(main),'main')
  assert at(target)['target']==low and at(target)['mode']=='MANUAL'
- assert at(park)['s']==home and at(park)['gear']==-1 and braked(at(park))and not at(park)['target']and sw(at(park),'main')
+ # The UI removes target and mode from dataset on arrival. JSON omits undefined values.
+ assert at(park)['reason']=='BERTH' and not at(park).get('mode')
+ assert at(park)['s']==home and at(park)['gear']==-1 and braked(at(park))and not at(park).get('target') and sw(at(park),'main')
  down=one(spans(back,lambda r:r.get('dy',0)<-1e-9))
  assert down[0]==descend and down[1]-down[0]==up[1]-up[0] and any(r.get('occupied') for r in back)
  assert abs(sum(r.get('dy',0) for r in back)+a['level'])<1e-5
@@ -175,12 +217,16 @@ if marks('finish:end'):
  assert [n for n,k,pressed in keys if not pressed]==[startDeck,signal,park]
  assert [n for n,k,pressed in keys if pressed]==[seat+5,dock+12,target]
  finish=read('complete.json')
+ assert finish['keys']==len(keys)+sum(e['event']=='action'for e in events)==15
+ assert finish['body']==at(seat)['shell']and finish['buffers']==[True,True]and finish['peer'].startswith(summary['peer'])
+ assert all(r['barrierClear'] and pin(r,0)for r in interval(out1,again)+interval(out2,len(data)))
+ assert all(r['barrierClear']==(not r['busy'] and not r['calling']) for r in interval(request,len(data)))
  assert finish['solves']==finish['n']==len(data)and finish['live']and finish['trace']==dig.hexdigest()and finish['source']==source and finish['batches']==1
- summary['return']=dict(start=seat,deck=startDeck,ready=ready,liftPressed=take,down=down,downSteps=down[1]+1-down[0],dock=dock,pins=at(dock)['pins'],gate=at(dock)['gate'],
+ summary['return']=dict(interlocks=gateSequence(take,down,dock,1),start=seat,deck=startDeck,ready=ready,liftPressed=take,down=down,downSteps=down[1]+1-down[0],dock=dock,pins=at(dock)['pins'],gate=at(dock)['gate'],
     signal=signal,main=main,target=target,park=park,seatedToParkSteps=park-seat,railM=round(travel(back,'s'),6),verticalM=round(-sum(r.get('dy',0)for r in back),6),
     railUpperM=round(maximum-deck,6),railLowerM=round(deck-home,6),occupied=spans(back,lambda r:r.get('occupied')),seatHeightSpreadM=round(max(delta)-min(delta),7),
     peakCarSpeedMps=round(max(abs(r['v'])for r in back),6),bodyTravel3DM=round(travel(back,'body'),6),signedMeterDelta=round(at(park)['travel']-at(seat)['travel'],6))
- summary['lowStation']=dict(id=low,firstExit=leave1,firstOff=out1,reboard=again,seated=seat2,secondExit=leave2,secondOff=out2,stayedOnFoot=len(data)-out2,
+ summary['lowStation']=dict(id=low,firstExit=leave1,firstOff=out1,reboard=again,seated=seat2,secondExit=leave2,secondOff=out2,stayedOnFoot=len(data)-out2,stableWait1=again-out1,stableWait2=len(data)-out2,firstSettle=at(again)['p'],lastSettle=end['p'],
     point1=at(out1)['p'],point2=at(out2)['p'],sameCart=at(seat2)['shell']==a['shell'],readyAgain=off(end),direction=at(park)['gear'],braked=True)
 bundle=(json.dumps(summary,ensure_ascii=False,indent=2)+'\n').encode()
 if '--record' in sys.argv:report.write_bytes(bundle)
