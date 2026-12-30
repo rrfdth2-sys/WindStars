@@ -1,0 +1,665 @@
+{
+  "interface": {
+    "base": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+    "candidate": "fe7479456a8e97e961947caf752cf60c0a7a95b7",
+    "paths": [
+      "v01f/grass-roots/window.wsrc",
+      "v01f/grass-roots/check.js"
+    ],
+    "apk": {
+      "digest": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723",
+      "assets": 101,
+      "present": [
+        false,
+        false
+      ],
+      "missing": 404,
+      "js": "application/javascript",
+      "binary": "application/octet-stream",
+      "noStore": true,
+      "cleartext": false,
+      "fileAccess": false,
+      "contentAccess": false
+    },
+    "desktop": {
+      "count": 101,
+      "expected": "9c8b28240bb5d6fd607b879f7bce1aa63c57dcf2f8ad8165c42999d607e255ff",
+      "origin": "https://appassets.androidplatform.net",
+      "paths": [
+        false,
+        false
+      ],
+      "unknown": "abort",
+      "blockServiceWorkers": true,
+      "offline": true,
+      "cspInHtml": false
+    },
+    "entry": "UNAVAILABLE_MISSING_INVENTORY",
+    "androidWorker": "NOT RUN",
+    "webView": "NOT RUN",
+    "apkEntryCompression": "ABSENT",
+    "bytes": 698880,
+    "sha": "9eebdbdcc081be3344d144dacfedd91f2e75dcd6ed1bebd6db643b32ed91fe5f",
+    "n": 56,
+    "roots": 84272,
+    "released": false,
+    "production": "OFF",
+    "modifiedAssets": 0,
+    "gameStarts": 0
+  },
+  "build": {
+    "compiler": "5.9.3",
+    "source": "567d0ca8e1019834f2cd4fc48fb8c1299047ec4a327de2d0585e2a0b3158de36",
+    "parser": "5aa601ae4c95169a38a8c23b1db2321f356aa73520feffbc00a50e65dcd2255e",
+    "validation": "e3f254240cc9f037c910a8d1295ba940ca643229cbfaca33732cf9b0ea8edc94",
+    "main": "f8bd9fc0afe74a0965e0458bbf1ad4b14edbaf701f3310fba2b2333cfda18476",
+    "worker": "8aebbb8447d26698c82cee91448302c7b93b12aa5c93954ed9edf6de16dc82e7",
+    "originalRead": "670bf27393bd076c571aa114c74b73e1f1f03e2eccd0d07e81132d6100d64f03"
+  },
+  "web": {
+    "attempts": 1,
+    "browser": "HOLD",
+    "origin": "isolated offline HTTPS",
+    "records": [],
+    "sandboxRequested": true,
+    "stage": "security",
+    "reason": "unavailable"
+  },
+  "start": "2026-12-30T07:37:30Z",
+  "end": "2026-12-30T07:37:31Z",
+  "exit": 0,
+  "nonblockingAttempts": 1,
+  "scriptHash": "3e3c2049fc9011b8de61ee51305a94c83a8f3ec8e853e3867b2827104fdacae4",
+  "trueWebTimings": "NOT RUN",
+  "workload": "Isolated Node adapter only",
+  "status": "HOLD_OFF",
+  "worker": "Node worker_threads. New thread per request.",
+  "samples": [
+    {
+      "sample": "main-first",
+      "phase": "first",
+      "io": {
+        "requests": 1,
+        "opened": 1,
+        "finished": 1,
+        "fsBytes": 698880,
+        "reads": 12,
+        "aborted": 0
+      },
+      "timed": {
+        "ms": 42.32922000000001,
+        "procMs": 53.608,
+        "threadMs": 40.779
+      },
+      "outside": {
+        "ms": 3.6407060000000087,
+        "procMs": 7.812,
+        "threadMs": 3.491
+      },
+      "proof": {
+        "views": 112,
+        "bytes": 698880,
+        "roots": 84272,
+        "digest": "9eebdbdcc081be3344d144dacfedd91f2e75dcd6ed1bebd6db643b32ed91fe5f",
+        "singleBuffer": true,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "main",
+      "prepareMs": 41.637012,
+      "read": 698880,
+      "chunks": 11,
+      "through128KiB": 6.449272999999991,
+      "received": 16.09257699999999,
+      "mainHashMs": 10.389522,
+      "mainParseMs": 14.964976000000007,
+      "held": 698880,
+      "peak": 698880,
+      "checks": 56,
+      "ready": true,
+      "fallBack": false,
+      "error": "",
+      "reason": "",
+      "asyncHook": {
+        "tasks": 116,
+        "maxStart": 26.83616500000001,
+        "maxMs": 15.200762999999995
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 16.288072,
+        "ticks": 4
+      },
+      "baseline": {
+        "ms": 82.248831,
+        "proc": 91662,
+        "thread": 76853,
+        "rss": 39514112,
+        "heap": 8241792,
+        "arrays": 146935,
+        "hwm": 39514112,
+        "invol": 5,
+        "vol": 39,
+        "fsRead": 0
+      },
+      "end": {
+        "ms": 124.578051,
+        "proc": 145270,
+        "thread": 117632,
+        "rss": 48558080,
+        "heap": 8940456,
+        "arrays": 845815,
+        "hwm": 48558080,
+        "invol": 5,
+        "vol": 93,
+        "fsRead": 144
+      },
+      "drained": {
+        "ms": 128.218757,
+        "proc": 153082,
+        "thread": 121123,
+        "rss": 50024448,
+        "heap": 8985960,
+        "arrays": 845815,
+        "hwm": 51179520,
+        "invol": 5,
+        "vol": 96,
+        "fsRead": 144
+      }
+    },
+    {
+      "sample": "main-second",
+      "phase": "second",
+      "io": {
+        "requests": 1,
+        "opened": 1,
+        "finished": 1,
+        "fsBytes": 698880,
+        "reads": 12,
+        "aborted": 0
+      },
+      "timed": {
+        "ms": 11.456721999999985,
+        "procMs": 13.591,
+        "threadMs": 9.775
+      },
+      "outside": {
+        "ms": 2.6450200000000166,
+        "procMs": 8.272,
+        "threadMs": 2.073
+      },
+      "proof": {
+        "views": 112,
+        "bytes": 698880,
+        "roots": 84272,
+        "digest": "9eebdbdcc081be3344d144dacfedd91f2e75dcd6ed1bebd6db643b32ed91fe5f",
+        "singleBuffer": true,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "main",
+      "prepareMs": 11.267674999999997,
+      "read": 698880,
+      "chunks": 11,
+      "through128KiB": 1.6652330000000006,
+      "received": 4.044101000000012,
+      "mainHashMs": 0.931067999999982,
+      "mainParseMs": 6.197452999999996,
+      "held": 698880,
+      "peak": 698880,
+      "checks": 56,
+      "ready": true,
+      "fallBack": false,
+      "error": "",
+      "reason": "",
+      "asyncHook": {
+        "tasks": 113,
+        "maxStart": 5.0544590000000085,
+        "maxMs": 6.232686000000001
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 8.910745999999989,
+        "ticks": 1
+      },
+      "baseline": {
+        "ms": 139.851539,
+        "proc": 155557,
+        "thread": 123525,
+        "rss": 49360896,
+        "heap": 9053408,
+        "arrays": 845815,
+        "hwm": 51179520,
+        "invol": 5,
+        "vol": 100,
+        "fsRead": 144
+      },
+      "end": {
+        "ms": 151.308261,
+        "proc": 169148,
+        "thread": 133300,
+        "rss": 51458048,
+        "heap": 8831536,
+        "arrays": 2331271,
+        "hwm": 51458048,
+        "invol": 6,
+        "vol": 139,
+        "fsRead": 144
+      },
+      "drained": {
+        "ms": 153.953281,
+        "proc": 177420,
+        "thread": 135373,
+        "rss": 52375552,
+        "heap": 8858712,
+        "arrays": 1544695,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 142,
+        "fsRead": 144
+      }
+    },
+    {
+      "sample": "main-cancel",
+      "phase": "cancel",
+      "io": {
+        "requests": 1,
+        "opened": 1,
+        "finished": 1,
+        "fsBytes": 65536,
+        "reads": 1,
+        "aborted": 1
+      },
+      "timed": {
+        "ms": 5.069367,
+        "procMs": 3.785,
+        "threadMs": 3.019
+      },
+      "outside": {
+        "ms": 0.10176400000000285,
+        "procMs": 0.102,
+        "threadMs": 0.101
+      },
+      "proof": {
+        "views": 0,
+        "bytes": 0,
+        "roots": 0,
+        "digest": null,
+        "singleBuffer": false,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "cancel",
+      "prepareMs": 4.873601000000008,
+      "read": 65536,
+      "chunks": 1,
+      "through128KiB": null,
+      "received": null,
+      "mainHashMs": null,
+      "mainParseMs": null,
+      "held": 0,
+      "peak": 698880,
+      "checks": 0,
+      "ready": false,
+      "fallBack": true,
+      "error": "",
+      "reason": "cancel",
+      "asyncHook": {
+        "tasks": 38,
+        "maxStart": 2.799518000000006,
+        "maxMs": 0.5150490000000048
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 3.2186480000000017,
+        "ticks": 1
+      },
+      "baseline": {
+        "ms": 165.327227,
+        "proc": 178571,
+        "thread": 136524,
+        "rss": 51134464,
+        "heap": 8878992,
+        "arrays": 1544695,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 145,
+        "fsRead": 144
+      },
+      "end": {
+        "ms": 170.396594,
+        "proc": 182356,
+        "thread": 139543,
+        "rss": 51265536,
+        "heap": 8988960,
+        "arrays": 2309255,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 158,
+        "fsRead": 144
+      },
+      "drained": {
+        "ms": 170.498358,
+        "proc": 182458,
+        "thread": 139644,
+        "rss": 51265536,
+        "heap": 9403272,
+        "arrays": 2309255,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 158,
+        "fsRead": 144
+      }
+    },
+    {
+      "sample": "main-missing",
+      "phase": "missing",
+      "io": {
+        "requests": 0,
+        "opened": 0,
+        "finished": 0,
+        "fsBytes": 0,
+        "reads": 0,
+        "aborted": 0
+      },
+      "timed": {
+        "ms": 1.0218950000000007,
+        "procMs": 1.013,
+        "threadMs": 1.012
+      },
+      "outside": {
+        "ms": 0.17696800000001645,
+        "procMs": 0.426,
+        "threadMs": 0.179
+      },
+      "proof": {
+        "views": 0,
+        "bytes": 0,
+        "roots": 0,
+        "digest": null,
+        "singleBuffer": false,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "missing",
+      "prepareMs": 0.7721570000000213,
+      "read": 0,
+      "chunks": 0,
+      "through128KiB": null,
+      "received": null,
+      "mainHashMs": null,
+      "mainParseMs": null,
+      "held": 0,
+      "peak": 0,
+      "checks": 0,
+      "ready": false,
+      "fallBack": true,
+      "error": "response",
+      "reason": "",
+      "asyncHook": {
+        "tasks": 8,
+        "maxStart": 0.4500600000000077,
+        "maxMs": 0.12249600000001237
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 1.0518100000000175,
+        "ticks": 0
+      },
+      "baseline": {
+        "ms": 181.679477,
+        "proc": 183883,
+        "thread": 140557,
+        "rss": 51265536,
+        "heap": 9012416,
+        "arrays": 2309255,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 163,
+        "fsRead": 144
+      },
+      "end": {
+        "ms": 182.701372,
+        "proc": 184896,
+        "thread": 141569,
+        "rss": 51265536,
+        "heap": 9537360,
+        "arrays": 2309255,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 163,
+        "fsRead": 144
+      },
+      "drained": {
+        "ms": 182.87834,
+        "proc": 185322,
+        "thread": 141748,
+        "rss": 51265536,
+        "heap": 9056064,
+        "arrays": 2309255,
+        "hwm": 52375552,
+        "invol": 6,
+        "vol": 164,
+        "fsRead": 144
+      }
+    },
+    {
+      "sample": "transfer-first",
+      "phase": "first",
+      "io": {
+        "requests": 1,
+        "opened": 1,
+        "finished": 1,
+        "fsBytes": 698880,
+        "reads": 12,
+        "aborted": 0
+      },
+      "timed": {
+        "ms": 169.08696099999997,
+        "procMs": 191.506,
+        "threadMs": 24.277
+      },
+      "outside": {
+        "ms": 22.064538000000027,
+        "procMs": 22.772,
+        "threadMs": 12.767
+      },
+      "proof": {
+        "views": 112,
+        "bytes": 698880,
+        "roots": 84272,
+        "digest": "9eebdbdcc081be3344d144dacfedd91f2e75dcd6ed1bebd6db643b32ed91fe5f",
+        "singleBuffer": true,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "transfer",
+      "sent": 14.197491,
+      "sendDetached": true,
+      "workerHashMs": 13.773260000000022,
+      "workerParseMs": 10.178637999999978,
+      "receivedBack": 167.48754299999996,
+      "returnDetached": true,
+      "prepareMs": 168.158748,
+      "read": 698880,
+      "chunks": 11,
+      "through128KiB": 8.269205999999997,
+      "received": 14.129837999999992,
+      "mainHashMs": null,
+      "mainParseMs": null,
+      "held": 698880,
+      "peak": 698880,
+      "checks": 56,
+      "ready": true,
+      "fallBack": false,
+      "error": "",
+      "reason": "",
+      "asyncHook": {
+        "tasks": 158,
+        "maxStart": 12.865245000000002,
+        "maxMs": 4.3574199999999905
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 6.460581000000019,
+        "ticks": 38
+      },
+      "baseline": {
+        "ms": 104.635282,
+        "proc": 113186,
+        "thread": 95200,
+        "rss": 39526400,
+        "heap": 8246664,
+        "arrays": 146935,
+        "hwm": 39526400,
+        "invol": 7,
+        "vol": 40,
+        "fsRead": 0
+      },
+      "end": {
+        "ms": 273.722243,
+        "proc": 304692,
+        "thread": 119477,
+        "rss": 67284992,
+        "heap": 9319888,
+        "arrays": 1632391,
+        "hwm": 67706880,
+        "invol": 74,
+        "vol": 204,
+        "fsRead": 0
+      },
+      "drained": {
+        "ms": 295.786781,
+        "proc": 327464,
+        "thread": 132244,
+        "rss": 64720896,
+        "heap": 8698552,
+        "arrays": 845815,
+        "hwm": 69644288,
+        "invol": 82,
+        "vol": 212,
+        "fsRead": 0
+      }
+    },
+    {
+      "sample": "transfer-second",
+      "phase": "second",
+      "io": {
+        "requests": 1,
+        "opened": 1,
+        "finished": 1,
+        "fsBytes": 698880,
+        "reads": 12,
+        "aborted": 0
+      },
+      "timed": {
+        "ms": 120.16976900000003,
+        "procMs": 138.112,
+        "threadMs": 10.048
+      },
+      "outside": {
+        "ms": 6.037690999999995,
+        "procMs": 6.602,
+        "threadMs": 3.099
+      },
+      "proof": {
+        "views": 112,
+        "bytes": 698880,
+        "roots": 84272,
+        "digest": "9eebdbdcc081be3344d144dacfedd91f2e75dcd6ed1bebd6db643b32ed91fe5f",
+        "singleBuffer": true,
+        "after": 0,
+        "inflight": 0
+      },
+      "mode": "transfer",
+      "sent": 4.543181000000004,
+      "sendDetached": true,
+      "workerHashMs": 15.727269999999976,
+      "workerParseMs": 5.224661000000026,
+      "receivedBack": 119.609982,
+      "returnDetached": true,
+      "prepareMs": 119.91938000000005,
+      "read": 698880,
+      "chunks": 11,
+      "through128KiB": 2.980307000000039,
+      "received": 4.541919000000007,
+      "mainHashMs": null,
+      "mainParseMs": null,
+      "held": 698880,
+      "peak": 698880,
+      "checks": 56,
+      "ready": true,
+      "fallBack": false,
+      "error": "",
+      "reason": "",
+      "asyncHook": {
+        "tasks": 147,
+        "maxStart": 4.694680000000005,
+        "maxMs": 0.983698000000004
+      },
+      "timer": {
+        "period": 4,
+        "maxMs": 5.783271000000013,
+        "ticks": 27
+      },
+      "baseline": {
+        "ms": 307.446625,
+        "proc": 329988,
+        "thread": 134594,
+        "rss": 64720896,
+        "heap": 8756064,
+        "arrays": 845815,
+        "hwm": 69644288,
+        "invol": 82,
+        "vol": 215,
+        "fsRead": 0
+      },
+      "end": {
+        "ms": 427.616394,
+        "proc": 468100,
+        "thread": 144642,
+        "rss": 73502720,
+        "heap": 9197144,
+        "arrays": 2331271,
+        "hwm": 73502720,
+        "invol": 100,
+        "vol": 334,
+        "fsRead": 0
+      },
+      "drained": {
+        "ms": 433.654085,
+        "proc": 474702,
+        "thread": 147741,
+        "rss": 68243456,
+        "heap": 9236304,
+        "arrays": 2331271,
+        "hwm": 74158080,
+        "invol": 102,
+        "vol": 343,
+        "fsRead": 0
+      }
+    }
+  ],
+  "hosts": {
+    "main": {
+      "node": "v24.24.0",
+      "sha": "c939bc45fc5648faeeb8d56d54c2aa8c2a8ce0af00f4ed954900ca780758f39a",
+      "start": "2026-12-30T07:38:54Z",
+      "end": "2026-12-30T07:38:54Z",
+      "load1m": [
+        0.37,
+        0.37
+      ]
+    },
+    "transfer": {
+      "node": "v24.24.0",
+      "sha": "32a99c3a40ef2e2471305e36fa5a99cf44e3ea511c16c4b94d068ac5d3205de6",
+      "start": "2026-12-30T07:38:54Z",
+      "end": "2026-12-30T07:38:55Z",
+      "load1m": [
+        0.37,
+        0.37
+      ]
+    }
+  }
+}
