@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:57 M04 风栖坡 Web 往返 PASS / 四地覆盖汇总
+
+- [c72fcb2](https://github.com/rrfdth2-sys/WindStars/commit/c72fcb2b51ddd3ec7cbb3a11f10572823bf6ab79)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/c72fcb2b51ddd3ec7cbb3a11f10572823bf6ab79/checks/m04-four-windward-20261230/README.zh-CN.md) blob d73a76ccd15652c78dce57d8d9e077d869117a6a。e37e882同一高画质Web构建的独立新配置，实际正常地图至星落山峰，20可信键鼠事件，错选金穗→重看→正确冰蓝花→S返回，5.343+5.340=10.683m，第335步收录，距圆心0.003m，48路径采样、62安全读数无旁路回退/放行、传送50短离地56恢复。收录后截图24s超时、退出0，肉眼颜色/真机未验。整场1766–1843绘制3145539–3194657面，局部原生近1批3544、远1批187、118m/地下0。四地独立实际记录：鸮巢9.237m收录PASS、菌檐17.414m收录PASS、风栖坡10.683m收录PASS、逐蜜8.119m只到点HOLD；不能称四地全通过或同一局互通。14文件回读，873源99摘要101入口一致，无游戏差异；原画质地图/冻结/联锁双挡架不动，0新碰撞灯轨键，无APK，Android/硬件/旧档NOT RUN。
+
 ## 2026-12-30 · 12:48 P0 主动传送全程诊断候选 / HOLD
 
 - [ac1ba9a](https://github.com/rrfdth2-sys/WindStars/commit/ac1ba9a4a4dde76fe621b6e6202b7032c91151b3)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/ac1ba9a4a4dde76fe621b6e6202b7032c91151b3/checks/p0-mirror-arrival-20261230/README.zh-CN.md) blob 7eb162b708c4bf52c818e3939b55863040ce5312；20文件分支/提交逐项回读。仅主动准备记录，原始地图确认一次、基准历史/暂停时间、确认同步及首RAF至10秒。完整高画质WorldCore CPU宿主实际草原→辉晶洞窟，确认外包围123.267ms含1求解32查询增量，确认后首计量器0.795ms，首行工作1359.177ms/线程CPU1270.868ms，下一行间隔1360.495ms（非手机或GPU）；154行518步后续求解与外部一致，站立判据1756.348ms。528普通回调计数及四普通报告/历史逐字节一致，无新常驻逐帧采样，52合成+5原生新旧解析通过、16坏样本拒绝、上限2400行927410B<2MiB。关图/迟到事件/后台/在座/取消/重选守门；真实Web锁忙73，未重试，Android/触控/系统选择器/HW未测。现APK仍不能跨传送记录，未应用候选或发包；画质/正式地图/存档/联锁不变，双挡架保留，新轨0m。
