@@ -1,0 +1,315 @@
+{
+ "scope": "Geometric estimates only. No Web frame, no new gameplay, no claim that the butterfly actually took flight or landed.",
+ "input": {
+  "cache": "555439a15704aaa20d4b783587dc35ef3bf2597396986e58c44279f5742318fc",
+  "web": "d75ae3c82d9b9f61ede31bb043cba29fc6da40769ba884f5a254c7c4346ba7fa",
+  "native": "6d830153c99a8da8de1c09ac66fe55e04ea783f6b97f566b21a093943d7fe19a",
+  "oldLow": "724628c106098c0b72b5f7c1ae7feecdd847ccabae3cabf986c1bd7405f944c9",
+  "mounted": "3bf9b2fea0f7726e023cb3e655aa5e2608c98f45ee6e4c8f4a18016c57158aac",
+  "matchingSources": {
+   "src/nature.ts": "5ce21918696aca8422e0d498dc2676e6870dda8907fb4727cb5fea0c511c7e86",
+   "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+   "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+   "src/cartography/ravine-habitat.ts": "8eb81db04da00004257a88748c352e2e6856d6a853c124e0f171c0c6b38ba18a",
+   "src/preview/m04-tour/bower-art.ts": "bb90af595e73ace2e735b745299925fa8a3b7e8c54a74e19b54a5db72580b2a7",
+   "src/preview/m04-tour/bower-forge.json": "6820b8f687425467779dccc31b1582d9edc2c65f64f3f2340dc8387e7ac0b801",
+   "src/preview/m04-d/art.ts": "0d7ecfac75ce69558bff451a989dda75f43fcd05ccb66db7cc050794a2f8ef44",
+   "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518"
+  }
+ },
+ "timing": {
+  "ordered": [
+   "simulate",
+   "follow",
+   "m04tour.hint",
+   "renderer.render",
+   "m04tour.observe"
+  ],
+  "fixedHz": 60,
+  "capSeconds": 0.1,
+  "maxHeldPerObserve": 0.08,
+  "needHeld": 0.32,
+  "minEligibleObservations": 4,
+  "hintBeforeObserve": true,
+  "postReleaseRows": [
+   166,
+   172,
+   178,
+   184
+  ]
+ },
+ "assumptions": "Estimate the boom from the first sampled terrain intersection with 0.22 m clearance. No other blockers, shoulder, shake, interpolated foot, dynamic FOV, UI, fern, flower or atmospheric effects. Camera yaw 0, FOV 53 degrees. No visibility from other mesh types inferred.",
+ "method": "Double-sided meadow sway triangles only, no gust. Project the settled butterfly silhouette and compare reciprocal depths at pixel centres over 48 phases sampled over 4*pi seconds. Discard triangles that cross the near plane. On-screen counts exclude clipped pixels.",
+ "control": {
+  "nativeFoot": [
+   0.002526177791878581,
+   14.205187454223633,
+   107.02754211425781
+  ],
+  "nativeBoom": 2.575722484588623,
+  "terrainEstimate": 2.575721993148327,
+  "lowFootDeltaMetres": 0.0004384568704207234,
+  "lowReplay": {
+   "foot": [
+    0.00033553948742337525,
+    14.104706420898438,
+    106.88008880615234
+   ],
+   "pitch": 0.363,
+   "range": 6.25,
+   "viewport": [
+    992,
+    600
+   ],
+   "eye": [
+    0,
+    17.784,
+    112.723
+   ],
+   "heads": [
+    {
+     "xyz": [
+      -2.58,
+      15.417,
+      105.6
+     ],
+     "pixel": [
+      288.964,
+      274.629
+     ],
+     "ndc": [
+      -0.417,
+      0.085
+     ],
+     "within": true
+    },
+    {
+     "xyz": [
+      1.8,
+      16.042,
+      106.3
+     ],
+     "pixel": [
+      659.505,
+      240.757
+     ],
+     "ndc": [
+      0.33,
+      0.197
+     ],
+     "within": true
+    }
+   ],
+   "sceneTriangles": 3010,
+   "perch": {
+    "onScreen": 4336,
+    "minOnScreen": 0.682,
+    "meanOnScreen": 0.845,
+    "xyz": [
+     1.846,
+     16.532,
+     106.268
+    ],
+    "pixel": [
+     667.413,
+     195.842
+    ],
+    "bounds": [
+     [
+      624.666,
+      740.05
+     ],
+     [
+      149.541,
+      239.072
+     ]
+    ],
+    "silhouette": 4336,
+    "min": 0.682,
+    "mean": 0.845,
+    "clearCentre": 35,
+    "fractions": [
+     0.966,
+     0.839,
+     0.696,
+     0.745,
+     0.836,
+     0.846,
+     0.788,
+     0.717,
+     0.697,
+     0.727,
+     0.767,
+     0.793,
+     0.805,
+     0.807,
+     0.801,
+     0.765,
+     0.697,
+     0.706,
+     0.819,
+     0.892,
+     0.895,
+     0.822,
+     0.682,
+     0.806,
+     0.95,
+     0.997,
+     0.983,
+     0.847,
+     0.716,
+     0.901,
+     1,
+     1,
+     0.92,
+     0.69,
+     0.814,
+     0.999,
+     1,
+     1,
+     0.882,
+     0.716,
+     0.9,
+     0.993,
+     0.988,
+     0.889,
+     0.686,
+     0.807,
+     0.958,
+     0.996
+    ]
+   }
+  }
+ },
+ "estimate": {
+  "foot": [
+   0.000533534272108227,
+   14.104977264404297,
+   106.88037109375
+  ],
+  "pitch": 0.115,
+  "range": 2.565769393444061,
+  "viewport": [
+   800,
+   450
+  ],
+  "eye": [
+   0.001,
+   15.859,
+   109.429
+  ],
+  "heads": [
+   {
+    "xyz": [
+     -2.58,
+     15.417,
+     105.6
+    ],
+    "pixel": [
+     97.889,
+     225.04
+    ],
+    "ndc": [
+     -0.755,
+     0
+    ],
+    "within": true
+   },
+   {
+    "xyz": [
+     1.8,
+     16.042,
+     106.3
+    ],
+    "pixel": [
+     663.01,
+     146.02
+    ],
+    "ndc": [
+     0.658,
+     0.351
+    ],
+    "within": true
+   }
+  ],
+  "sceneTriangles": 1919,
+  "perch": {
+   "onScreen": 10972,
+   "minOnScreen": 0.98,
+   "meanOnScreen": 0.98,
+   "xyz": [
+    1.846,
+    16.532,
+    106.268
+   ],
+   "pixel": [
+    671.885,
+    73.137
+   ],
+   "bounds": [
+    [
+     608.964,
+     799.724
+    ],
+    [
+     -16.269,
+     133.512
+    ]
+   ],
+   "silhouette": 11195,
+   "min": 1,
+   "mean": 1,
+   "clearCentre": 48,
+   "fractions": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

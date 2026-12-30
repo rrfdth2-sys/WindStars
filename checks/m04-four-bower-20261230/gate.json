@@ -1,0 +1,58 @@
+{
+ "base": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "driver": "71f5a19e14237036f979060b17b01228d91de45233b03332f612814ad339ce2e",
+ "attempts": 1,
+ "code": 1,
+ "raw": "d75ae3c82d9b9f61ede31bb043cba29fc6da40769ba884f5a254c7c4346ba7fa",
+ "guard": "flock -n -E 73 -o plus active renderer check",
+ "trusted": 10,
+ "quality": 2,
+ "adaptive": false,
+ "canvas": [
+  800,
+  450
+ ],
+ "samples": 27,
+ "walkSamples": 24,
+ "sampledPlanarMetres": 8.118694082740456,
+ "start": [
+  -0.00018968155200127512,
+  18.298031463623047,
+  114.99901580810547
+ ],
+ "end": [
+  0.000533534272108227,
+  14.104977264404297,
+  106.88037109375
+ ],
+ "watchDistanceXZ": 0.11963009600176204,
+ "verticalDelta": -0.015022735595701775,
+ "released": 160,
+ "afterRelease": [
+  166,
+  172,
+  178,
+  184
+ ],
+ "fixedStepSeconds": 0.4,
+ "timeoutMs": 67000,
+ "atEnd": {
+  "calls": 4460,
+  "triangles": 6192380
+ },
+ "exit": {
+  "phase": "watch",
+  "name": "Error",
+  "reason": "No qualifying telemetry: takeoff"
+ },
+ "result": {
+  "approach": "PASS",
+  "takeoff": "HOLD",
+  "landing": "NOT RUN",
+  "returnS": "NOT RUN",
+  "journal": "NOT RUN",
+  "image": "NOT RUN"
+ },
+ "receipt": "Partial Web evidence only. The optional height amendment was neither installed in the Web entry nor shown to solve this timeout."
+}

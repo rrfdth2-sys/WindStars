@@ -1,0 +1,1257 @@
+{
+ "scope": "One fresh offline Linux Chromium session, normal mobile diagnostic Web map plus the four joined previews. Only the gold-perch butterfly walk at default spawn is exercised. No teleport or view input. No Android, handset, Windows or natural long walk.",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "entry": "https://appassets.androidplatform.net/index.html",
+ "driver": "71f5a19e14237036f979060b17b01228d91de45233b03332f612814ad339ce2e",
+ "viewport": {
+  "width": 800,
+  "height": 450
+ },
+ "images": {},
+ "stages": [
+  {
+   "name": "open",
+   "ms": 1
+  },
+  {
+   "name": "ready",
+   "ms": 57302
+  },
+  {
+   "name": "natural spawn guide",
+   "ms": 57486
+  },
+  {
+   "name": "click #wayNavigate",
+   "ms": 58043,
+   "x": 56,
+   "y": 36,
+   "caption": "步行导航",
+   "disabled": false
+  },
+  {
+   "name": "click #wayList details[data-m04-bower=\"swallowtail\"] button",
+   "ms": 58191,
+   "x": 623,
+   "y": 262,
+   "caption": "◇\n沿花坡寻蓝蝶\n向北下坡八米，停步望向两朵高花。看完蓝蝶，回坡顶收下小记。",
+   "disabled": false
+  },
+  {
+   "name": "outbound",
+   "ms": 58283,
+   "limit": 107.83
+  },
+  {
+   "name": "watch",
+   "ms": 122860
+  }
+ ],
+ "events": [
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 48
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 48
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "x": 56,
+   "y": 36,
+   "id": "wayNavigate",
+   "steps": 48
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "x": 56,
+   "y": 36,
+   "id": "wayNavigate",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 56,
+   "y": 36,
+   "id": "wayNavigate",
+   "steps": 48
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "x": 623,
+   "y": 262,
+   "id": "",
+   "bower": "swallowtail",
+   "steps": 48
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "x": 623,
+   "y": 262,
+   "id": "",
+   "bower": "swallowtail",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 262,
+   "id": "",
+   "bower": "swallowtail",
+   "steps": 48
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyW",
+   "steps": 52
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyW",
+   "steps": 160
+  }
+ ],
+ "states": [
+  {
+   "label": "spawn",
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "approach",
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 8 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4687,
+    "triangles": 6610917
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "watch",
+   "steps": 160,
+   "p": [
+    -0.0002073236828437075,
+    14.180501594543458,
+    106.9909439086914
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 160,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4463,
+    "triangles": 6209712
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "path": [
+  {
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": true,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 8 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4687,
+    "triangles": 6610917
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 52,
+   "p": [
+    -0.0002073236828437075,
+    18.29801239013672,
+    114.9989242553711
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 8 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 52,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4687,
+    "triangles": 6610725
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 58,
+   "p": [
+    -0.0002073236828437075,
+    18.23652328491211,
+    114.75342559814453
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 8 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 58,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4674,
+    "triangles": 6587870
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 64,
+   "p": [
+    -0.0002073236828437075,
+    18.129559173583985,
+    114.3554916381836
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 7 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 64,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4663,
+    "triangles": 6600119
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 70,
+   "p": [
+    -0.0002073236828437075,
+    18.01044143676758,
+    113.91278076171875
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 7 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 70,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4653,
+    "triangles": 6589355
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 76,
+   "p": [
+    -0.0002073236828437075,
+    17.851700439453126,
+    113.45658874511719
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 6 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 76,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4654,
+    "triangles": 6607898
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 82,
+   "p": [
+    -0.0002073236828437075,
+    17.69106544494629,
+    112.99633026123047
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 6 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 82,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4647,
+    "triangles": 6608576
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 88,
+   "p": [
+    -0.0002073236828437075,
+    17.49966682434082,
+    112.53485107421875
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 6 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 88,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4639,
+    "triangles": 6584584
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 94,
+   "p": [
+    -0.0002073236828437075,
+    17.29848731994629,
+    112.07300567626953
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 5 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 94,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4639,
+    "triangles": 6625404
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 100,
+   "p": [
+    -0.0002073236828437075,
+    17.07581771850586,
+    111.61105346679688
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 5 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 100,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4631,
+    "triangles": 6615228
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 106,
+   "p": [
+    -0.0002073236828437075,
+    16.835571899414063,
+    111.14907836914062
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 4 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 106,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4620,
+    "triangles": 6582494
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 112,
+   "p": [
+    -0.0002073236828437075,
+    16.583859100341797,
+    110.68710327148438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 4 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 112,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4616,
+    "triangles": 6574728
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 118,
+   "p": [
+    -0.0002073236828437075,
+    16.309740676879883,
+    110.22509002685547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 3 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 118,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4579,
+    "triangles": 6480686
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 124,
+   "p": [
+    -0.0002073236828437075,
+    16.032539978027344,
+    109.76306915283203
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 3 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 124,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4528,
+    "triangles": 6382288
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 130,
+   "p": [
+    -0.0002073236828437075,
+    15.733353271484376,
+    109.3010482788086
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 2 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 130,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4518,
+    "triangles": 6372548
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 136,
+   "p": [
+    -0.0002073236828437075,
+    15.435263290405274,
+    108.83902740478516
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 2 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 136,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4508,
+    "triangles": 6355049
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 142,
+   "p": [
+    -0.0002073236828437075,
+    15.122676506042481,
+    108.37700653076172
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 走到两丛花之间 · 1 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 142,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4494,
+    "triangles": 6316824
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 148,
+   "p": [
+    -0.0002073236828437075,
+    14.809599533081055,
+    107.91498565673828
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 148,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4481,
+    "triangles": 6261052
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 154,
+   "p": [
+    -0.0002073236828437075,
+    14.49604476928711,
+    107.45296478271484
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 154,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4459,
+    "triangles": 6248819
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 160,
+   "p": [
+    -0.0002073236828437075,
+    14.180501594543458,
+    106.9909439086914
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 160,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4463,
+    "triangles": 6209712
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 166,
+   "p": [
+    -0.00012835374218411744,
+    14.10870517730713,
+    106.88581848144531
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 166,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4459,
+    "triangles": 6201464
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 172,
+   "p": [
+    0.0003610724816098809,
+    14.10553134918213,
+    106.88101196289062
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 172,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4459,
+    "triangles": 6192392
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19630,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 178,
+   "p": [
+    0.0004467283724807203,
+    14.105099334716797,
+    106.88069152832031
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 178,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4459,
+    "triangles": 6192392
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19630,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 184,
+   "p": [
+    0.000533534272108227,
+    14.104977264404297,
+    106.88037109375
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 184,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4460,
+    "triangles": 6192380
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19630,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "errors": [],
+ "status": "HOLD",
+ "fresh": true,
+ "browser": "158.0.8127.0",
+ "offer": "风语草原 · 逐蜜 ◇ 沿花坡寻蓝蝶 向北下坡八米，停步望向两朵高花。看完蓝蝶，回坡顶收下小记。",
+ "failure": {
+  "phase": "watch",
+  "name": "Error",
+  "reason": "No qualifying telemetry: takeoff"
+ },
+ "loaded": 89,
+ "closed": true
+}

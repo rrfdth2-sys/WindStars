@@ -1,0 +1,24 @@
+diff --git a/src/preview/m04-tour/bower-art.ts b/src/preview/m04-tour/bower-art.ts
+--- a/src/preview/m04-tour/bower-art.ts
++++ b/src/preview/m04-tour/bower-art.ts
+@@ -172,7 +172,7 @@
+   function pose(t:number){
+     const q=t*t*(3-2*t),arc=sin(PI*t)
+     blue.position.lerpVectors(tips[0],tips[1],q)
+-    blue.position.y+=.54+arc*(1.27+.21*sin(turn*t*2))
++    blue.position.y+=.54+arc*(.22+(1.05+.21*sin(turn*t*2))*((1-q)**3+q*(1-arc)**3))
+     blue.position.z+=arc*.61
+     blue.position.addScaledVector(settle,q)
+     blue.rotation.set(-.12,.14*arc,.23-.4*q-.26*sin(turn*t))
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -166,7 +166,7 @@
+     "src/style.css": "a0ba893087c92cc81b0012ecba7df693f06d5efa265c184744ac60489a2c0c9f",
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+-    "src/preview/m04-tour/bower-art.ts": "bb90af595e73ace2e735b745299925fa8a3b7e8c54a74e19b54a5db72580b2a7",
++    "src/preview/m04-tour/bower-art.ts": "48f7155b28e372c2ea22b558ac5aaba95e4155ce2992341a28b1f2b7f314d207",
+     "src/preview/m04-tour/bower-forge.json": "6820b8f687425467779dccc31b1582d9edc2c65f64f3f2340dc8387e7ac0b801",
+     "src/preview/m04-tour/bower.ts": "313ef89b9784f68cece21f08f201acbbef1e7454dfdacbb760d2aa0bad9cde43",
+     "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
