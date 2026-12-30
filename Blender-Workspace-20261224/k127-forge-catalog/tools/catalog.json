@@ -105,7 +105,7 @@
       "receipt": "Blender-Workspace-20261224/k127-copper-wall/checks/delivery.json",
       "receiptBlob": "f1231cb98010b372784aa713014fea7d7e38dc1e",
       "count": 15,
-      "driver": "index",
+      "driver": "copper",
       "family": "M04-B + G04 mine_corridor",
       "license": "项目内部 Lamina、V2 矿灯及 M04-B 装配。两项待审外部素材未使用。",
       "notices": [],
@@ -114,7 +114,7 @@
         "studioG04",
         "field",
         "M04-B template",
-        "Copper batch.py"
+        "original 085bc6c tools"
       ],
       "style": "95a46cc371b6d382a8535df8b5624e55a4a09f06",
       "wall": "c4469dc6124b38c9b4e56e85e301decc37293fa9",
@@ -140,7 +140,19 @@
           20717
         ]
       ],
-      "lod": "两个场景分别有近、远视图层，岩面只作参照。"
+      "lod": "原矿壁两种子，近景和远景独立层。保留 11 / 25 米阈值。岩面只作参照。",
+      "upstream": {
+        "assemble.mjs": "b315435d259a6f31b5b78a61950019ca313d24e6df7d3cdc4a2d3064cff87303",
+        "context.mjs": "2ba5bd407a3fd66fbd7b4d2e73fa9ee28c82badf1fe0fa11f59389d271655bac",
+        "forge.mjs": "8908ca4c0f6d9f678e2ae792b9b00006892db971d2ed101d51ed6d6d216a8dfe",
+        "pins.py": "fa72ff8c3469bf3d072bb13907f0f3e4c02637b67555adbd687f84d4b2652d68",
+        "wall.mjs": "5c13d2fa6b42612901494107371f579f9a8c599e4a691195d167f3662a09c584",
+        "workshop.py": "5dab4ebf89c2510c2cedce3a6e11c2ffbe413accbfb28c59fa552cbfa913c2d5"
+      },
+      "drivers": {
+        "copper.py": "9ca01829f482fd2e9ab8d55be5ea628ab3be519f5dff068a115a3b3f8edf8587",
+        "copper-edit.py": "e49a1d2f77a8b9d7c739148156a70d14739c45fa01d64dba0e9badf5b6a23412"
+      }
     },
     {
       "id": "grass",
