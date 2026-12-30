@@ -1,0 +1,134 @@
+ const sleep=ms=>new Promise(res=>setTimeout(res,ms))
+ const button=()=>el('journey').children.find(x=>x.id==='mapPanel').children.find(x=>x.id==='ws-arrival')
+ const selectDest=(layer,id)=>{
+   /* SELECT */
+   return selected
+ }
+ const raw=el('ws-full-perf-raw'),runButton=el('ws-full-perf-run'),summary=el('ws-full-perf-summary')
+ const clickRun=()=>runButton.dispatchEvent(new Event('click'))
+ const saveReport=name=>{const r=JSON.parse(raw.value);write(local(name+'.json'),raw.value);return r}
+ const worldTick=async()=>{
+   const wait=last+48-performance.now()
+   if(wait>0)await sleep(wait)
+   const stamp=performance.now()
+   const row=timed(stamp)
+   return {stamp,...row}
+ }
+ const pause=async(n=1)=>{
+   for(let i=0;i<n;i++){
+     await sleep(17)
+     const s=sealed(),clock=performance.now()
+     assert(dialog.open&&dialog.classList.contains('atlas-dialog'))
+     render(clock)
+     assert.equal(sealed().steps,s.steps);assert.equal(clock,last)
+   }
+ }
+ const show=async()=>{
+   el('map').click()
+   assert(dialog.open&&el('title').textContent.startsWith('自由传送'))
+   await pause()
+   assert(button()?.onclick)
+ }
+ rail.updateUI()
+ last=performance.now()
+ for(let i=0;i<12;i++)await worldTick()
+ assert(phys.grounded&&place().region==='风语草原')
+ const normal={begin:frameMeter.begin,end:frameMeter.end,reset:frameMeter.reset}
+ const restored=()=>{for(const n of ['begin','end','reset'])assert.equal(frameMeter[n],normal[n])}
+ clickRun()
+ for(let i=0;i<4;i++)await worldTick()
+ await show()
+ const prior=saveReport('ordinary')
+ assert(!prior.mode&&!prior.arrival&&prior.status==='interrupted'&&prior.frames.length===3)
+ const initial=canvas.__p0Frames55().length
+ button().click();assert(button().textContent.includes('已准备'))
+ await pause(3)
+ const dest=selectDest('L-1','windstars.base.strata.crystal')
+ assert(button().textContent.includes('已准备'))
+ await pause(5)
+ const anchor=last,before=sealed(),t0=performance.now()
+ dest.click()
+ const t1=performance.now(),after=sealed()
+ assert(!dialog.open&&world.layer(p)==='L-1')
+ assert.equal(after.steps-before.steps,1)
+ dest.click()
+ assert.equal(after.steps,sealed().steps)
+ assert.equal(canvas.__p0Frames55().length,initial)
+ const frames=[]
+ while(runButton.textContent==='停止记录'){
+   frames.push(await worldTick())
+   assert(frames.length<=300)
+ }
+ restored()
+ const r=saveReport('complete'),a=r.arrival
+ assert(r.mode==='arrival'&&a.schema==='windstars.arrival.v1')
+ assert.equal(r.status,'complete')
+ assert.equal(r.first.region,'风语草原');assert.equal(r.last.region,'辉晶洞窟')
+ assert.equal(r.first.quality,2);assert.equal(r.last.quality,2)
+ assert.equal(a.confirm.layer,'L-1');assert.equal(a.confirm.kind,'marker')
+ assert.equal(a.confirm.outcome,'accepted')
+ assert.equal(a.confirm.ownerDelta,1);assert.equal(a.confirm.steps,1);assert.equal(a.confirm.solverCalls,1)
+ assert(a.confirm.start>=t0&&a.confirm.end<=t1&&a.confirm.ms>0)
+ assert.equal(a.confirm.queryDelta,after.queries-before.queries)
+ assert(a.paused.length===6&&a.paused.at(-1).rafAt===anchor&&a.anchorRaf===anchor&&a.priorWorld.length===4)
+ assert(a.firstRAF.index===0&&a.firstRAF.rafAt===frames[0].stamp)
+ assert(a.firstRAF.afterConfirmMs>=0&&a.firstRAF.enteredAt>=a.confirm.end)
+ assert(a.settled&&a.settled.observedAt-a.settled.fromAt>=250&&a.reason==='window-complete')
+ assert.equal(frames.length,r.frames.length)
+ for(let i=0;i<frames.length;i++){
+   const v=frames[i],f=r.frames[i],priorStamp=i?frames[i-1].stamp:anchor
+   assert.equal(f.raf,v.stamp-priorStamp)
+   assert.equal(f.fixed,v.count);assert.equal(f.steps,v.solves);assert.equal(f.solverCalls,v.solves)
+   assert.equal(f.rafAt,v.stamp);assert.equal(f.active,v.active)
+   assert(f.enteredAt>=v.beginUs/1000-.002&&f.frameAt>=f.enteredAt&&f.renderAt>=f.frameAt&&f.frame<=v.wallUs/1000+.002)
+   assert.equal(f.tri,0);assert.equal(f.draw,0)
+ }
+ assert(phys.grounded&&summary.textContent.includes('已观测落稳'))
+ const stable=raw.value
+ let clip
+ Object.defineProperty(navigator,'clipboard',{value:{async writeText(s){clip=s}},configurable:true})
+ el('ws-full-perf-copy').dispatchEvent(new Event('click'));await next()
+ assert.equal(clip,stable)
+ el('ws-perf-hide').click();assert(summary.hidden);el('ws-perf-hide').click();assert(!summary.hidden)
+ const recorded=canvas.__p0Frames55().length
+ for(let i=0;i<2;i++)await worldTick()
+ assert.equal(canvas.__p0Frames55().length,recorded+2)
+ assert.equal(raw.value,stable)
+ const check={node:process.version,mode:'native-cpu',meter:cfg.meter,source:cfg.source,body:cfg.body,quality,step,registered:frames[0].registered,ready:true,
+   guards:true,priorInterrupted:prior.frames.length,priorHistory:initial,historyAfter:recorded,afterTwo:canvas.__p0Frames55().length,
+   confirmOuterMs:t1-t0,before:before.steps,after:after.steps,twiceNoExtra:true,fold:true,copy:true,frames,restored:true}
+ flush('private.json',check)
+ console.log('complete',frames.length,a.confirm.ms,a.firstRAF.afterConfirmMs,a.settled.through)
+ await show()
+ button().click();await pause(2)
+ const n=sealed().steps
+ el('close').click();restored()
+ const cancel=saveReport('cancel')
+ assert(cancel.status==='cancelled'&&cancel.arrival.reason==='map-closed'&&n===sealed().steps&&!cancel.frames.length)
+ await show()
+ const fresh=selectDest('L0','site-0')
+ button().click();await pause(3)
+ const v0=sealed().steps
+ fresh.click()
+ assert(!dialog.open&&world.layer(p)==='L0'&&sealed().steps===v0+1)
+ const returned=[]
+ for(let i=0;i<9;i++)returned.push(await worldTick())
+ await show();restored()
+ const back=saveReport('reopened')
+ assert(back.status==='interrupted'&&back.arrival.reason==='map-reopened'&&back.frames.length===9)
+ assert(back.arrival.confirm.kind==='site'&&back.arrival.confirm.steps===1)
+ assert.equal(back.last.region,'风语草原')
+ assert.equal(back.frames[0].rafAt,returned[0].stamp)
+ button().click();await pause()
+ document.hidden=true;document.dispatchEvent(new Event('visibilitychange'))
+ restored()
+ const hidden=saveReport('hidden')
+ assert(hidden.status==='interrupted'&&hidden.arrival.reason==='hidden'&&!hidden.frames.length)
+ document.hidden=false;document.dispatchEvent(new Event('visibilitychange'))
+ el('close').click()
+ guard(sealed());assert(!book.data.position)
+ check.cleanReturn=true;check.siteOnce=true;check.hidden=true;check.ok=true;check.cancelNoStep=true
+ flush('private.json',check)
+ console.log('guards passed',check.ok)
+}
+await withHost(null,null,run,'tour')

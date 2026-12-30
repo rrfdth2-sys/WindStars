@@ -1,0 +1,318 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -155,5 +155,6 @@
+   await loadingPacks;
+   const phys = new Physics();
+-  const frameMeter=import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"?createFullWorldPerf(phys.world,renderer,()=>({region:world.label(p)||sites[area(p.x,p.z,p.y)][0],layer:shaftLayer()??world.layer(p),xyz:p.toArray().map(v=>+v.toFixed(2)),quality,adaptive:input("adaptive").checked})):import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null;
++  const fullMeter=import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"?createFullWorldPerf(phys.world,renderer,()=>({region:world.label(p)||sites[area(p.x,p.z,p.y)][0],layer:shaftLayer()??world.layer(p),xyz:p.toArray().map(v=>+v.toFixed(2)),quality,adaptive:input("adaptive").checked})):null;
++  const frameMeter=fullMeter??(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null);
+   if(import.meta.env.VITE_WS_PRIVATE_SHAFT_QUERY_WITNESS==="1"&&androidPreviewScope==="shaft"&&import.meta.env.VITE_WS_M02_SHAFT_PIN)
+     registerPrivateShaftQueryWitness(phys.world,frameMeter?phys.world.step:null,canvas);
+@@ -475,4 +476,6 @@
+     }else toast(text);
+   }
++  const tripRecorder=fullMeter?.arrival(dialog,()=>last,()=>
++    phys.grounded&&!game.air&&!game.fly&&!game.swim&&!game.glide&&!game.climb&&!rail?.busy()&&hypot(game.v.x,game.v.z)<=.1)??null;
+   dialog.addEventListener("close",()=>document.getElementById("ws-travel-note")?.remove());
+   function jump(spot:Spot,look=0,tilt=.115){
+@@ -528,4 +531,5 @@
+   function showMap(mode:"navigate"|"travel"|"index" = "travel", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
+     if(androidPreviewScope){previewDenied();return;}
++    tripRecorder?.opening(mode);
+     if(rail?.busy())rail.pauseManual();
+     releaseControls();
+@@ -611,4 +615,5 @@
+       const list = document.createElement("div");
+       list.id = "destinations";
++      const record=(kind:string,run:()=>void)=>tripRecorder?.wrap(layer,kind,run)??run;
+       const target=document.createElement("button");
+       target.type="button";target.id="ws-land";target.disabled=true;
+@@ -619,5 +624,5 @@
+         target.disabled=false;
+         target.textContent="传送至 "+layer+" · X "+x.toFixed(1)+" / Z "+z.toFixed(1);
+-        target.onclick=()=>jump({name:"地图选点",x,z,layer});
++        target.onclick = record("pin",()=>jump({name:"地图选点",x,z,layer}));
+         target.scrollIntoView({block:"nearest"});
+         target.focus({preventScroll:true});
+@@ -625,4 +630,5 @@
+       const chart=atlas(p.x,p.z,points,open,route,layer,world,current,undefined,undefined,choose);
+       el("journey").replaceChildren(chart,list);
++      tripRecorder?.control(el("journey"),list);
+       list.append(target);
+       sites.forEach(([name, x, z], i) => {
+@@ -638,6 +644,6 @@
+           Math.round(hypot(p.x - x, p.z - z)) +
+           " m</span>";
+-        b.onclick = () => jump({name,x,z,y:i===2?36:ground(x,z),layer},
+-          i===2||i===5?0:i?Math.atan2(-x,z):0,i===3?.43:i===2?-.08:i?.26:.115);
++        b.onclick = record("site",() => jump({name,x,z,y:i===2?36:ground(x,z),layer},
++          i===2||i===5?0:i?Math.atan2(-x,z):0,i===3?.43:i===2?-.08:i?.26:.115));
+         list.append(b);
+       });
+@@ -665,5 +671,5 @@
+           " · " + (site?"水深 "+site.depth.toFixed(1):Math.round(marker.at.y)) + " m";
+         b.append(name, status);
+-        b.onclick = () => jump({name:marker.title,x:marker.at.x,y:marker.at.y,z:marker.at.z,layer});
++        b.onclick = record("marker",() => jump({name:marker.title,x:marker.at.x,y:marker.at.y,z:marker.at.z,layer}));
+         if (stop)
+           list.insertBefore(b, list.querySelector("button:not(.station):not(#ws-land)"));
+@@ -681,5 +687,5 @@
+         b.id = point.id;
+         b.textContent = "✦　" + point.title + "　" + point.layer;
+-        b.onclick = () => travel(point);
++        b.onclick = record("point",() => travel(point));
+         list.append(b);
+       }
+@@ -716,5 +722,5 @@
+         b.id = "toCourt";
+         b.textContent = "传送至天弦星庭　L+2";
+-        b.onclick = () => jump({name:"天弦星庭",x:arrival.x,y:arrival.y,z:arrival.z+3,layer},0,.065);
++        b.onclick = record("court",() => jump({name:"天弦星庭",x:arrival.x,y:arrival.y,z:arrival.z+3,layer},0,.065));
+         list.append(b);
+       }
+diff --git a/src/cartography/m02-full-world-perf.local.ts b/src/cartography/m02-full-world-perf.local.ts
+--- a/src/cartography/m02-full-world-perf.local.ts
++++ b/src/cartography/m02-full-world-perf.local.ts
+@@ -36,4 +36,21 @@
+  const precision=(n:number)=>Math.round(n*100)/100;
+  type Place=ReturnType<typeof locate>;
++ // Arrival metadata is allocated only on explicit arm. All times use the page time origin.
++ type View={resolution:number[];dpr:number;renderScale:number};
++ type RowMark={index:number|null;rafAt:number;enteredAt:number;frameStart:number;renderStart:number;workEnd:number};
++ type Trip={
++   schema:"windstars.arrival.v1";clock:string;rule:string;reason:string;armedAt:number;
++   origin:Place;view:View;priorWorld:unknown[];paused:{rafAt:number;observedAt:number}[];
++   changes:{index:number;place:Place;view:View}[];anchorRaf?:number;
++   confirm?:{kind:string;layer:string;start:number;end:number;ms:number;outcome:string;detail?:string;
++             ownerDelta?:number;queryDelta?:number;steps:number;rapier:number;solver:number;solverCalls:number;
++             queryStep:number;queryStepCalls:number;queryOther:number;queryOtherCalls:number};
++   accepted?:Place;firstRAF?:RowMark & {afterConfirmMs:number;place:Place};
++   unpaired?:{mark:RowMark;row:Omit<Sample,"raf">&{raf:null};place:Place}[];
++   settled?:{from:number;through:number;fromAt:number;observedAt:number;place:Place};
++   endedAt?:number;
++ };
++ let trip:Trip|undefined;
++ let cleanup=()=>{},onArrivalRow:(s:Sample,now:number,place:Place)=>boolean=()=>false;
+  let first:Place|undefined,lastPoint:Place|undefined;
+  const fmt=(n:number|null)=>n===null?"—":n.toFixed(1);
+@@ -62,4 +79,11 @@
+  for(const name of ["pointerup","pointercancel","lostpointercapture"] as const)document.addEventListener(name,e=>{held.delete((e as PointerEvent).pointerId);},{passive:true});
+  const finish=(status:string)=>{
++   const extra=trip;
++   if(extra){
++     extra.endedAt=performance.now();
++     extra.reason||=status==="complete"?(extra.settled?"window-complete":"settling-not-observed"):
++       status==="cancelled"?"stopped":document.hidden?"hidden":"map-reopened";
++     trip=undefined;cleanup();
++   }
+    active=false;sample=null;const q=(key:keyof Sample)=>{const n=frames.map(x=>Number(x[key]));return {p50:p(n,.5),p95:p(n,.95)};};
+    const camera=frames.filter(f=>f.cameraHeld&&f.cameraMoves>0),stats={n:frames.length,elapsedMs:performance.now()-start,fps:frames.length?1000*frames.length/frames.reduce((s,x)=>s+x.raf,0):null,raf:q("raf"),sim:q("sim"),rapier:q("rapier"),solver:q("solver"),queryStep:q("queryStep"),queryOther:q("queryOther"),solverCalls:q("solverCalls"),queryStepCalls:q("queryStepCalls"),queryOtherCalls:q("queryOtherCalls"),render:q("render"),frame:q("frame"),draw:q("draw"),tri:q("tri"),active:q("active"),jsEstimate:q("jsEstimate"),colliders:q("colliders"),cameraFrames:camera.length,cameraRaf:{p50:p(camera.map(x=>x.raf),.5),p95:p(camera.map(x=>x.raf),.95)}};
+@@ -68,5 +92,6 @@
+      jsEstimate:"main frame minus World.step, other timed pipeline updates and synchronous render, includes unmetered native calls; not pure JS CPU",
+      collisionCounts:"active sealed-cell colliders / registered world colliders",
+-     first,last:lastPoint,resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio(),stats,frames};
++     first,last:lastPoint,resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio(),stats,frames,
++     ...(extra?{mode:"arrival",arrival:extra}:{})};
+    raw.value=JSON.stringify(report);raw.style.display="none";raw.hidden=true;
+    copy.hidden=download.hidden=collapse.hidden=false;summary.hidden=false;
+@@ -79,7 +104,16 @@
+      "碰撞 活跃 / 总数 "+fmt(stats.active.p50)+" / "+fmt(stats.colliders.p50)+" · 查询刷新 "+fmt(stats.queryOther.p50)+" ms"
+    ].join("\n");
++   if(extra){
++     copy.textContent="复制 JSON";collapse.textContent="收起";
++     const outcome=extra.reason==="rejected"?"未传送":extra.reason==="wrong-layer"?"图层不一致":
++       status==="cancelled"?"已取消":status==="interrupted"?"已中断":extra.settled?"已观测落稳":"未观测落稳";
++     const cost=extra.confirm?" · 确认 "+fmt(extra.confirm.ms)+" ms":"";
++     summary.textContent="此趟"+outcome+cost+" · "+stats.n+" 帧\n"+(lastPoint?line(lastPoint):"");
++     hint.textContent="请立即导出本份 JSON，下次记录会替换";
++   }
+    run.textContent="再测 10秒";
+  };
+  run.addEventListener("click",()=>{
++   if(trip&&!active)return;
+    if(active){finish("cancelled");return;}
+    active=true;frames=[];sample=null;start=performance.now();lastRaf=0;priorSequence=sequence;lastPublish=0;
+@@ -101,6 +135,6 @@
+  const reset=()=>{if(active)finish("interrupted");lastRaf=0;sample=null;held.clear();};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();});
+- return {
+-  reset,
++ const api={
++  reset,arrival,
+   begin(now:number){if(!active&&!trace)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
+   simBegin(){if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){if(sample)sample.sim=performance.now()-simStart;},renderBegin(){if(sample)renderStart=performance.now();},
+@@ -114,4 +148,5 @@
+     s.jsEstimate=precision(Math.max(0,s.frame-s.rapier-s.queryOther-s.render));
+     frames.push(s);lastPoint=locate();
++    if(trip&&onArrivalRow(s,now,lastPoint))return;
+     const elapsed=performance.now()-start;
+     if(elapsed>=10000||frames.length>=2400){finish("complete");return;}
+@@ -128,3 +163,167 @@
+   }
+  };
++ return api;
++ function arrival(dialog:HTMLDialogElement,stamp:()=>number,standing:()=>boolean){
++   const normalReset=api.reset,normalBegin=api.begin,normalEnd=api.end;
++   const view=():View=>({resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio()});
++   const owner=()=> (canvas as HTMLCanvasElement&{__p0SealedRead?:()=>{steps:number;queries:number}}).__p0SealedRead?.();
++   const empty=():Sample=>({active:-1,jsEstimate:0,raf:0,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:0,cameraHeld:false});
++   let button:HTMLButtonElement|undefined,phase:"idle"|"armed"|"confirm"|"post"="idle";
++   const label=(note="")=>{
++     if(!button)return;
++     button.setAttribute("aria-pressed",String(phase==="armed"));
++     button.textContent=phase==="armed"?"已准备 · 选目的地，再点这里取消":
++       note|| (raw.value?"记录此趟 · 先导出上份，下一份会替换":"记录此趟 · 到达后 10 秒");
++   };
++   const stop=(reason:string,cancel=false)=>{
++     const a=trip;if(!a)return;
++     a.reason=reason;
++     if(phase!=="confirm")finish(cancel?"cancelled":"interrupted");
++   };
++   const close=()=>{if(phase==="armed"&&!dialog.open)stop("map-closed",true)};
++   const hide=()=>{if(document.hidden)stop("hidden")};
++   const blur=()=>stop("blur"),pagehide=()=>stop("pagehide");
++   const arm=()=>{
++     if(phase==="armed"){stop("disarmed",true);return;}
++     if(active&&!trip){label("原测试收尾中 · 请稍后再点准备");return;}
++     if(active||trip||!dialog.open||document.hidden)return;
++     const at=performance.now();
++     // The old private history may end before the map opens. Keep it distinct from paused rAFs.
++     const priorWorld=(canvas as HTMLCanvasElement&{__p0Frames55?:()=>unknown[]}).__p0Frames55?.().slice(-4)??[];
++     const origin=locate();
++     const a:Trip={schema:"windstars.arrival.v1",clock:"ms since page time origin. rafAt is a scheduler timestamp. enteredAt precedes meter.begin. No GPU timer.",
++       rule:"First grounded interval spanning >=250ms with at least 3 stepped callbacks on requested layer, horizontal speed <=0.1 m/s and no ride or traversal. Undefined if not observed.",
++       reason:"",armedAt:at,origin,view:view(),priorWorld,paused:[],changes:[]};
++     trip=a;phase="armed";frames=[];sample=null;first=lastPoint=origin;start=at;
++     api.reset=()=>{
++       normalReset();
++       if(trip!==a||phase!=="armed")return;
++       if(!dialog.open){close();return;}
++       a.paused.push({rafAt:stamp(),observedAt:performance.now()});
++       if(a.paused.length>6)a.paused.shift();
++     };
++     dialog.addEventListener("close",close);
++     document.addEventListener("visibilitychange",hide);
++     window.addEventListener("blur",blur);
++     window.addEventListener("pagehide",pagehide);
++     cleanup=()=>{
++       api.reset=normalReset;api.begin=normalBegin;api.end=normalEnd;
++       dialog.removeEventListener("close",close);
++       document.removeEventListener("visibilitychange",hide);
++       window.removeEventListener("blur",blur);
++       window.removeEventListener("pagehide",pagehide);
++       phase="idle";onArrivalRow=()=>false;cleanup=()=>{};
++       label("此趟已结束 · 关图后请先导出，点此重录");
++     };
++     label();
++   };
++   function post(a:Trip,layer:string){
++     phase="post";active=true;start=a.confirm!.end;
++     lastRaf=a.anchorRaf??0;priorSequence=sequence;lastPublish=0;
++     api.reset=normalReset;
++     let entered=0,runStart=-1,runAt=0,observations=0;
++     let prior=a.view,previous=a.origin;
++     const mark=(index:number|null,now:number,s:Sample):RowMark=>({index,rafAt:now,enteredAt:entered,frameStart,renderStart,workEnd:frameStart+s.frame});
++     const remember=(m:RowMark,here:Place)=>{
++       a.firstRAF??={...m,afterConfirmMs:m.enteredAt-a.confirm!.end,place:here};
++     };
++     api.begin=(now:number)=>{
++       entered=performance.now();
++       normalBegin(now);
++       if(trip!==a||!active||sample)return;
++       // A missing/nonpositive predecessor has no valid v2 interval. Preserve its work separately.
++       frameStart=performance.now();
++       const loose=empty();sample=loose;
++       loose.cameraHeld=held.size>0;loose.cameraMoves=sequence-priorSequence;priorSequence=sequence;
++       api.end=(stamp:number)=>{
++         api.end=normalEnd;
++         if(trip!==a||!active||sample!==loose)return;
++         sample=null;loose.render=performance.now()-renderStart;loose.frame=performance.now()-frameStart;
++         loose.draw=renderer.info.render.calls;loose.tri=renderer.info.render.triangles;
++         loose.colliders=world.colliders.len();loose.programs=renderer.info.programs?.length??0;
++         loose.active=counts();loose.jsEstimate=precision(Math.max(0,loose.frame-loose.rapier-loose.queryOther-loose.render));
++         const here=lastPoint=locate(),m=mark(null,stamp,loose);
++         remember(m,here);runStart=-1;
++         (a.unpaired??=[]).push({mark:m,place:here,row:{...loose,raf:null}});
++         if(here.layer!==layer)stop("wrong-layer");
++         else if(a.unpaired.length>=4||performance.now()-start>=10000)stop("missing-interval");
++       };
++     };
++     onArrivalRow=(s,now,here)=>{
++       const i=frames.length-1,m=mark(i,now,s);
++       remember(m,here);
++       const grounded=standing();
++       Object.assign(s,{rafAt:now,enteredAt:entered,frameAt:frameStart,renderAt:renderStart,xyz:here.xyz,standing:grounded});
++       if(here.quality!==previous.quality||here.adaptive!==previous.adaptive||here.region!==previous.region||
++          here.layer!==previous.layer||prior.dpr!==devicePixelRatio||prior.renderScale!==renderer.getPixelRatio()||
++          prior.resolution[0]!==canvas.width||prior.resolution[1]!==canvas.height){
++         prior=view();previous=here;a.changes.push({index:i,place:here,view:prior});
++         if(a.changes.length>=64){stop("metadata-cap");return true;}
++       }
++       if(here.layer!==layer){stop("wrong-layer");return true;}
++       if(!grounded)runStart=-1;
++       else if(s.steps){
++         if(runStart<0){runStart=i;runAt=m.workEnd;observations=0;}
++         observations++;
++         if(!a.settled&&observations>=3&&m.workEnd-runAt>=250)
++           a.settled={from:runStart,through:i,fromAt:runAt,observedAt:m.workEnd,place:here};
++       }
++       return false;
++     };
++     copy.hidden=download.hidden=collapse.hidden=raw.hidden=true;
++     collapse.textContent="收起";hint.textContent="";copy.textContent="复制 JSON";
++     raw.style.display="none";run.textContent="停止记录";summary.hidden=false;
++     summary.textContent="此趟到达记录中 · 结束后请立即导出";
++   }
++   function measure(layer:string,kind:string,action:()=>void){
++     if(phase==="confirm"||phase==="post")return;
++     if(!trip||phase!=="armed"){action();return;}
++     const a=trip;
++     if(!dialog.open){close();return;}
++     phase="confirm";a.anchorRaf=stamp();
++     const before=owner(),traceWork=empty();
++     sample=traceWork;
++     let completed=false;
++     const t0=performance.now();
++     try{action();completed=true;}
++     finally{
++       const t1=performance.now();sample=null;
++       const after=owner(),declined=dialog.open;
++       const {steps,rapier,solver,solverCalls,queryStep,queryStepCalls,queryOther,queryOtherCalls}=traceWork;
++       a.confirm={kind,layer,start:t0,end:t1,ms:t1-t0,outcome:!completed?"error":declined?"rejected":"accepted",
++         detail:declined?document.getElementById("ws-travel-note")?.textContent?.slice(0,100):undefined,
++         steps,rapier,solver,solverCalls,queryStep,queryStepCalls,queryOther,queryOtherCalls,
++         ownerDelta:before&&after?after.steps-before.steps:undefined,queryDelta:before&&after?after.queries-before.queries:undefined};
++       phase="post";
++       if(!completed||declined||a.reason||document.hidden)stop(a.reason||(!completed?"handler-error":declined?"rejected":"hidden"));
++       else{
++         a.accepted=lastPoint=locate();
++         if(lastPoint.layer!==layer)stop("wrong-layer");
++         else post(a,layer);
++       }
++     }
++   }
++   return {
++     opening(mode:string){
++       if(phase==="post")stop("map-reopened");
++       else if(phase==="armed"&&!dialog.open)close();
++       else if(phase==="armed"&&mode!=="travel")stop("left-travel",true);
++     },
++     control(journey:HTMLElement,list:HTMLElement){
++       const b=document.createElement("button");
++       button=b;b.id="ws-arrival";b.type="button";b.setAttribute("aria-live","polite");
++       b.style.cssText="min-height:44px;width:100%;margin:0 0 5px;touch-action:manipulation;font-size:13px;border-color:#75d9cc";
++       b.onclick=arm;label();journey.insertBefore(b,list);
++     },
++     wrap(layer:string,kind:string,action:()=>void){
++       let consumed=false;
++       return ()=>{
++         if(consumed)return;
++         const armed=phase==="armed";
++         try{measure(layer,kind,action);}
++         finally{if(armed&&!dialog.open)consumed=true;}
++       };
++     }
++   };
++ }
+ }

@@ -1,0 +1,541 @@
+{
+  "scope": "deterministic clock + shipped RAF boundaries, travelBlock, jump and travel. Stub landing, renderer, solver, channel and clipboard.",
+  "apk": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723",
+  "meter": "430d81ed19a67b008772c19c79afabcc489742554c747d9f2c02abf0bd50679c",
+  "jump": "5cda67bed487009ad356153b5f081130bdbd5c8e4f50a00b613920f5ec1290f2",
+  "block": "8bc838f9f0d2f0e774a46a4e375a97fc03b8fdb9e8fcfe3b1dee368f268fe2f3",
+  "legacy": {
+    "reports": [
+      "75ace7f607b41a4c76585420ac4e0d7e7dc53cb43ae7f440c8b1570c74ac5842",
+      "b55dfb6ec648cfc073123aa9fb0f18281853d798ffaa0beb61c41fa4d57e3927",
+      "3dc212ffd7bcd9c036ada734916ca039ceb260ba253d85837a866106a5007715",
+      "c05d21b82d4bf7e555a6306bc249bc411f5d3997ea33053a086e890ec560c42e"
+    ],
+    "trace": "182e9a24ea0ff91d438f6bdc0b1f8324375390fcf352bd2c5e364999cbe2f325",
+    "idle": {
+      "clock": 30294,
+      "world": 3129,
+      "solver": 3129,
+      "update": 3657,
+      "rays": 3657,
+      "sealed": 527,
+      "dock": 527,
+      "locate": 0,
+      "render": 528,
+      "reflect": 528,
+      "grade": 528,
+      "step": 3129,
+      "post": 528,
+      "save": 0,
+      "look": 0,
+      "colliderRead": 579
+    },
+    "total": {
+      "clock": 37277,
+      "world": 3739,
+      "solver": 3739,
+      "update": 4473,
+      "rays": 4472,
+      "sealed": 925,
+      "dock": 726,
+      "locate": 203,
+      "render": 733,
+      "reflect": 733,
+      "grade": 733,
+      "step": 3738,
+      "post": 733,
+      "save": 1,
+      "look": 0,
+      "colliderRead": 789
+    },
+    "state": {
+      "a8": 8.333333333333456e-05,
+      "H4": 16.75,
+      "bt": 63505,
+      "Al": 62.30174999999993,
+      "gn": 0,
+      "f2": 0,
+      "M1": 6.25,
+      "Rl": 0.245,
+      "u1": 0,
+      "w0": -1,
+      "contacts": 0,
+      "res": 1
+    },
+    "byteEqual": true
+  },
+  "legacyExportBytes": 1513,
+  "inputs": {
+    "callbacks": 29,
+    "steps": 31,
+    "warps": 1,
+    "yaw": 0.245,
+    "contacts": 0
+  },
+  "adaptiveChanges": [
+    [
+      0,
+      1519,
+      702
+    ],
+    [
+      12,
+      1012,
+      468
+    ],
+    [
+      18,
+      1397,
+      645
+    ],
+    [
+      37,
+      1276,
+      589
+    ],
+    [
+      56,
+      1154,
+      533
+    ],
+    [
+      75,
+      1033,
+      477
+    ],
+    [
+      94,
+      957,
+      442
+    ]
+  ],
+  "arrivalExportBytes": 85679,
+  "capExportBytes": 927410,
+  "columns": [
+    "status",
+    "reason",
+    "pairedRows",
+    "confirmInvocationsAtArchive",
+    "warpsAtArchive"
+  ],
+  "results": {
+    "oldComplete": [
+      "complete",
+      "legacy",
+      196,
+      0,
+      0
+    ],
+    "oldCancelled": [
+      "cancelled",
+      "legacy",
+      1,
+      0,
+      0
+    ],
+    "oldMap": [
+      "interrupted",
+      "legacy",
+      1,
+      0,
+      0
+    ],
+    "oldHidden": [
+      "interrupted",
+      "legacy",
+      1,
+      1,
+      1
+    ],
+    "settled": [
+      "complete",
+      "window-complete",
+      203,
+      1,
+      1
+    ],
+    "oldAfterTrip": [
+      "cancelled",
+      "legacy",
+      1,
+      1,
+      1
+    ],
+    "seated": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "busy": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "carrier": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "aboard": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "supported": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "disabled": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "busy-yard": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "pending": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "unloaded": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "wet": [
+      "interrupted",
+      "rejected",
+      0,
+      1,
+      0
+    ],
+    "armed-blur": [
+      "interrupted",
+      "blur",
+      0,
+      0,
+      0
+    ],
+    "armed-hidden": [
+      "interrupted",
+      "hidden",
+      0,
+      0,
+      0
+    ],
+    "armed-pagehide": [
+      "interrupted",
+      "pagehide",
+      0,
+      0,
+      0
+    ],
+    "armed-manual": [
+      "cancelled",
+      "disarmed",
+      0,
+      0,
+      0
+    ],
+    "armed-map": [
+      "cancelled",
+      "map-closed",
+      0,
+      0,
+      0
+    ],
+    "armed-leave": [
+      "cancelled",
+      "left-travel",
+      0,
+      0,
+      0
+    ],
+    "post-blur": [
+      "interrupted",
+      "blur",
+      1,
+      1,
+      1
+    ],
+    "post-hidden": [
+      "interrupted",
+      "hidden",
+      1,
+      1,
+      1
+    ],
+    "post-pagehide": [
+      "interrupted",
+      "pagehide",
+      1,
+      1,
+      1
+    ],
+    "post-manual": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "post-map": [
+      "interrupted",
+      "map-reopened",
+      1,
+      1,
+      1
+    ],
+    "post-leave": [
+      "interrupted",
+      "map-reopened",
+      1,
+      1,
+      1
+    ],
+    "throw": [
+      "interrupted",
+      "handler-error",
+      0,
+      1,
+      0
+    ],
+    "wrong": [
+      "interrupted",
+      "wrong-layer",
+      0,
+      1,
+      1
+    ],
+    "wrong-late": [
+      "interrupted",
+      "wrong-layer",
+      2,
+      1,
+      1
+    ],
+    "reenter": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "during-blur": [
+      "interrupted",
+      "blur",
+      0,
+      1,
+      1
+    ],
+    "during-hide": [
+      "interrupted",
+      "hidden",
+      0,
+      1,
+      1
+    ],
+    "pin-twice": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "site-twice": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "point-twice": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "court-twice": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "marker-twice": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "missingAnchor": [
+      "cancelled",
+      "stopped",
+      2,
+      1,
+      1
+    ],
+    "noStanding": [
+      "complete",
+      "settling-not-observed",
+      201,
+      1,
+      1
+    ],
+    "metaBound": [
+      "interrupted",
+      "metadata-cap",
+      64,
+      1,
+      1
+    ],
+    "rowsBound": [
+      "complete",
+      "window-complete",
+      2400,
+      1,
+      1
+    ],
+    "delayedClose": [
+      "cancelled",
+      "map-closed",
+      0,
+      0,
+      0
+    ],
+    "afterDelayedClose": [
+      "cancelled",
+      "stopped",
+      1,
+      1,
+      1
+    ],
+    "earlyOld": [
+      "interrupted",
+      "legacy",
+      1,
+      0,
+      0
+    ],
+    "wrongTwice": [
+      "interrupted",
+      "wrong-layer",
+      0,
+      1,
+      1
+    ],
+    "beforeMapTick": [
+      "cancelled",
+      "stopped",
+      2,
+      1,
+      1
+    ],
+    "slowConfirm": [
+      "complete",
+      "window-complete",
+      201,
+      1,
+      1
+    ],
+    "slowFirst": [
+      "complete",
+      "settling-not-observed",
+      1,
+      1,
+      1
+    ],
+    "noPositiveInterval": [
+      "interrupted",
+      "missing-interval",
+      0,
+      1,
+      1
+    ],
+    "zeroFirst": [
+      "cancelled",
+      "stopped",
+      2,
+      1,
+      1
+    ]
+  },
+  "hashes": {
+    "oldComplete": "75ace7f607b41a4c76585420ac4e0d7e7dc53cb43ae7f440c8b1570c74ac5842",
+    "oldCancelled": "b55dfb6ec648cfc073123aa9fb0f18281853d798ffaa0beb61c41fa4d57e3927",
+    "oldMap": "3dc212ffd7bcd9c036ada734916ca039ceb260ba253d85837a866106a5007715",
+    "oldHidden": "c05d21b82d4bf7e555a6306bc249bc411f5d3997ea33053a086e890ec560c42e",
+    "settled": "2b3a853cfaf745bdcc34e38864460246a2dad6a17fd2761c6389bab7f8d0d6b1",
+    "oldAfterTrip": "ae076ad708e8c29d18fe67052c542b96dbf41c12f5a54ee9792b4f8160cfc03f",
+    "seated": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "busy": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "carrier": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "aboard": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "supported": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "disabled": "c79040819d0b96e243cd951f5aa51517892af565e61186faed5bba34f23fb747",
+    "busy-yard": "cb600d785093a2d8d99caa8536f8ee7080a24a670126d049c5d8079edda370c8",
+    "pending": "cb600d785093a2d8d99caa8536f8ee7080a24a670126d049c5d8079edda370c8",
+    "unloaded": "7a0264d7f1c6eb8315659279d57aeefa2acc2fb7d8a17e4e84865c899732c50f",
+    "wet": "5cf22b5fa76543a9a1534206c81f27207934fccf9e0d2ad624ffae61a4598d43",
+    "armed-blur": "7c22719bcf70925407bbc4c7c63ef0c6a9fa695dddb5e88d1539f5a1e6a1d0d2",
+    "armed-hidden": "9437b5c9fb7aaed70a62264b51ae45b18a0fc64265d03e83904b995ce6f359f6",
+    "armed-pagehide": "d1f93b12de63854703fb889ff8ba4d4f364a26d8b93aa01c3a6af13a32244779",
+    "armed-manual": "a1c74371e134f416725fce339a87e995c73c0d04a12a7fbf75b567216ffb2596",
+    "armed-map": "b06a053d5c0e203a9046dca2dc216bf0eb404a8851281ea8832b64d86ffc3a11",
+    "armed-leave": "0636f38b2cf18bff8e0ccc58c973926ae66140ac39382cd6d2640201a8d2390e",
+    "post-blur": "9c3464a1cc8a3ca62e326a63539c552f05aea958b3e3536ef14067c8f7243ee5",
+    "post-hidden": "ca51586f1861767c754be316f4c65cd429680504d3687aa99d08d54afd09abd3",
+    "post-pagehide": "1a912e7194241680cf8ff98cf13d3184b1bfb4a2d775914cf9647ce5544abfda",
+    "post-manual": "20582525f9382b1c75f473a6ac529349d0734ac3610d109472625ca0ca6ecc5c",
+    "post-map": "849aa87ba7812a6294d79ccddf13e7d6b27f78e187c034144deb1ec6fe66f904",
+    "post-leave": "849aa87ba7812a6294d79ccddf13e7d6b27f78e187c034144deb1ec6fe66f904",
+    "throw": "a2fd986e6b62be788d658ee2c9ae6868107b40ab39b816e589212bee3b251321",
+    "wrong": "2396dc3c98c96ce118d7840580ed5206cca687f1fafb5167885a9412084e16c7",
+    "wrong-late": "04dc3e11a775c65c2aee35566f7703ff09394cae5db889b4e79adbd7aea143f4",
+    "reenter": "20582525f9382b1c75f473a6ac529349d0734ac3610d109472625ca0ca6ecc5c",
+    "during-blur": "fafeb42621e805ac2a155cdbf795f4bafcd81c9e933d729e5fe21eef912bdb35",
+    "during-hide": "808a17a3cf24326122e91a4f98c75d55a604654d496e969e52fb276765db8464",
+    "pin-twice": "c547933d4248d5fa1dae2c2d12cd0583f0f60c071e837e0341505cd8b84470ce",
+    "site-twice": "a3bec04662891652c42b6f6da69507fec113e7a387c00df2fdc99f3efd3b2860",
+    "point-twice": "e0a08b950bd38164b38ab10237e91fdca3da1510aaf286bc9decbb3ae2aa3315",
+    "court-twice": "6bebf67466a99a142ddcc19bd56e466ecf094d0502e1e32bbe72982342eef643",
+    "marker-twice": "20582525f9382b1c75f473a6ac529349d0734ac3610d109472625ca0ca6ecc5c",
+    "missingAnchor": "eab1ac65c09539f496afd9bb497892ecbaa495c65c121b3e959dd0be96b72c5c",
+    "noStanding": "312f0696593a02ed84f44449301409ef7bab8662c64c023c35c8ed4b37a853a1",
+    "metaBound": "9f44cf82a4b362b9b9dc79f6001b46d3db1bfe082bcaeaff8d49d0f9083caf74",
+    "rowsBound": "68b119dc89b53fbd32b9d34ea6d44e4a907f5f843cf9ab2bf4456b29d3ef625c",
+    "delayedClose": "b06a053d5c0e203a9046dca2dc216bf0eb404a8851281ea8832b64d86ffc3a11",
+    "afterDelayedClose": "e183ee860f6fd3d03aa4e4e95f7d81fe46e5d3bf74cff8c817defca83e4ee7f1",
+    "earlyOld": "4dacce20af311ed571bcae3cfdda904aa81e8f9fe175038f5f09edb210ace888",
+    "wrongTwice": "8c18b5067451704ca3cad445ce4708cccb0242a27d5cb6f2cbdfc906546e872b",
+    "beforeMapTick": "544efa3d23a15313816dae9a9cb03f8e20108d1b9d857e2c8f88e7fc63a81b37",
+    "slowConfirm": "8a99073a0167860dccaee0e3ea7b9cf93740214a81f437a605c79896872e743e",
+    "slowFirst": "5edcfbf4a3c0d4dbf5dcf80237042101a410d406b0bf0513aa696b5713101d2c",
+    "noPositiveInterval": "8bfa1bc3933f642eb291d7d77ce0a6162cf62d2f55a057f263f0239d4be2be0e",
+    "zeroFirst": "6792949a8c4468e15cc2100472c4ede61b4884876d67046bd2ea8d3101edd2de"
+  }
+}

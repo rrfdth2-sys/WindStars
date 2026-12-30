@@ -1,0 +1,55 @@
+{
+  "scope": "Mirror K · opt-in arrival diagnostics",
+  "state": "ISOLATED_OFF",
+  "source": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+  "release": "b1a71eb3829d8d108a887ed167ce4623c5388de8",
+  "evidenceBase": "6e4ed43c04053c27e7fd8759f5c5b1878f5ee835",
+  "patch": "arrival.patch",
+  "defaults": {
+    "armed": false,
+    "ordinaryCaptureMs": 10000,
+    "qaHistory": "original",
+    "steadyAdditionalRAF": 0,
+    "steadyAdditionalPolls": 0,
+    "extraSteadySamples": 0
+  },
+  "arrival": {
+    "priorHistoryLimit": 4,
+    "pausedStampLimit": 6,
+    "windowMsFromConfirmEnd": 10000,
+    "rowLimit": 2400,
+    "unpairedLimit": 4,
+    "changeLimit": 64,
+    "standingSpanMs": 250,
+    "steppedCallbacks": 3,
+    "exportImmediately": true
+  },
+  "checks": {
+    "staticOverlay": "PASS",
+    "synthetic": "PASS",
+    "nativeAdapter": "PASS",
+    "cloudWeb": "HOLD_BUSY",
+    "androidWebView": "UNTESTED",
+    "hardware": "UNTESTED",
+    "userJSON": false
+  },
+  "releaseDecision": "HOLD",
+  "performanceClaim": false,
+  "packageCreated": false,
+  "signed": false,
+  "deployed": false,
+  "changes": {
+    "productionMap": false,
+    "productionSource": false,
+    "quality": false,
+    "resolution": false,
+    "gameClock": false,
+    "simulation": false,
+    "landingRules": false,
+    "railInterlocks": false,
+    "bothStops": false,
+    "tracksAddedMeters": 0,
+    "saves": false,
+    "priorHoldApplied": false
+  }
+}
