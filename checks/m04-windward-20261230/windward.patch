@@ -1,0 +1,298 @@
+diff --git a/src/preview/m04-tour/windward-art.ts b/src/preview/m04-tour/windward-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/windward-art.ts
+@@ -0,0 +1,141 @@
++// Wind-pruned alpine pine. E09 is loaded by the original scene (Quaternius,
++// Stylized Nature MegaKit FREE, CC0). Bake local copies into one opaque batch.
++// The stock source, colours, transforms and world random sequence stay intact.
++import * as T from "three"
++import {Ink,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import {terrainSurface} from "../../cartography/ravine-habitat"
++import {height} from "../../land"
++import plan from "./windward-forge.json"
++
++type Visual=ReturnType<typeof installTrail>
++type V=T.Vector3
++const V=T.Vector3,{PI,cos,sin}=Math
++const [x,y,z]=plan.origin
++// Default viewing direction of the actual L+1 summit button.
++export const bearing=Math.atan2(-x,z)
++const forward=new V(sin(bearing),0,-cos(bearing)),right=new V(cos(bearing),0,sin(bearing))
++export const home=new V(x,y,z),watch=home.clone().addScaledVector(forward,plan.walk)
++const shifted=(o:V,r:number,h:number,d=0)=>o.clone().addScaledVector(right,r)
++  .addScaledVector(forward,d).add(new V(0,h,0))
++function root(d:number,r:number){
++  const p=shifted(home,r,0,d)
++  p.y=terrainSurface(height,p.x,p.z)
++  return p
++}
++
++export function mountWindward(visual:Visual,assets:T.Object3D){
++  const pine=assets.getObjectByName("Pine_5"),rock=assets.getObjectByName("Rock_Medium_1")
++  if(!pine||!rock)return
++  const near=new Ink(),far=new Ink(),[lean,tall]=plan.crown
++  const stump=root(plan.pine[0],plan.pine[1]),slab=root(plan.slab[0],plan.slab[1])
++  const crown=shifted(stump,lean+.22,tall-.25)
++  const shade=[0x113f47,0x175757,0x226d62,0x429776,0x73b995,0xacdfc9]
++  const axis=(t:number)=>lean*t**1.42
++  const trunk=(t:number)=>shifted(stump,axis(t)+.18*t,t*tall-.062)
++  // A shared non-linear bend keeps bark and needle bases on the same trunk.
++  // No wind uniform, per-instance clock or second material is needed.
++  function bake(model:T.Object3D,tree:boolean){
++    model.traverse(m=>{
++      if(!(m instanceof T.Mesh))return
++      const g:T.BufferGeometry=m.geometry,a=g.attributes.position
++      const leaves=tree&&m.material.name==="Leaves_Pine"
++      const points:V[]=[]
++      for(let j=0;j<a.count;j++){
++        const u=a.getX(j),v=a.getY(j),w=a.getZ(j),t=Math.max(0,v/7.46)
++        points.push(tree?shifted(stump,axis(t)+.47*u,tall*v/7.46-.062,.35*(w+1.16*t))
++          :shifted(slab,.47*u,.46*v-.19,.39*w))
++      }
++      const idx=(j:number)=>g.index?g.index.getX(j):j
++      for(let i=0;i<(g.index?.count??a.count);i+=3){
++        const j=idx(i),p=points[j],q=points[idx(i+2)],s=points[idx(i+1)]
++        const normal=new T.Vector3().crossVectors(q.clone().sub(p),s.clone().sub(p)).normalize()
++        const sun=.57*normal.y-.19*normal.dot(right)+.24*normal.dot(forward)
++        const u=(p.y-stump.y)/tall
++        const tone=leaves?shade[T.MathUtils.clamp(Math.floor(1.42+2.3*u+sun*2.1),0,5)]:
++          tree?(g.attributes.color.getX(j)<.45?0x473037:sun>.22?0xb56e49:0x734138):
++          sun>.39?0xabbac1:sun>0?0x657d8a:0x3d5361
++        near.tri(p,q,s,tone)
++      }
++    })
++  }
++  bake(pine,true);bake(rock,false)
++  // The distant silhouette follows the same bent spine and taper.
++  for(let i=0;i<6;i++){
++    const t=i/6
++    tube(far,trunk(t),trunk(t+1/6),.102-.06*t,.092-.06*t,0x694237,4,0x996342,0,false)
++    const c=trunk(.24+.13*i),scale=1.27-i*.146
++    for(let j=0;j<8;j++){
++      const rim=(n:number)=>{
++        const a=n*PI/4+i*.52
++        return shifted(c,scale*(.12+cos(a)),n%2?-.19:-.04,scale*.83*sin(a))
++      }
++      far.tri(rim(j),rim(j+1),trunk(.44+i*.112),shade[2+(i+j)%2])
++      far.tri(rim(j+1),rim(j),shifted(c,0,-.16),shade[0])
++    }
++  }
++
++  function leaf(a:Ink,o:V,t:number,r:number,h:number,w:number,light:number,dark:number,gloss=0,tilt=0){
++    // The alpine rosette opens down the flagged spur. A shallow cup keeps the
++    // outer lobes distinct from the small white meadow flowers at eye level.
++    const b=shifted(o,r*cos(t),h+tilt*r*sin(t),r*sin(t)*Math.sqrt(1-tilt*tilt))
++    const mid=o.clone().lerp(b,.52)
++    const l=shifted(mid,-w*sin(t),.046,w*cos(t)),k=shifted(mid,w*sin(t),.046,-w*cos(t))
++    a.tri(o,l,b,light,gloss);a.tri(o,b,k,dark,gloss)
++  }
++  const bloom=(d:number,r:number,s:number)=>shifted(root(d,r),.09*s,.82*s,-.08)
++  for(const [d,r,s] of plan.ice){
++    const o=root(d,r),heart=bloom(d,r,s)
++    tube(near,shifted(o,0,-.062),heart,.033*s,.022*s,0x3c8273,4,0x64a07c,0,false)
++    const base=shifted(o,0,.048*s)
++    for(let i=0;i<7;i++){
++      const t=i*2*PI/7+2.3*r
++      leaf(near,base,t,.28*s,(.21+.047*cos(3*t))*s,.082*s,0x60a590,0x23656c)
++      const rim=shifted(heart,.03*cos(t),0,.03*sin(t))
++      leaf(near,rim,t,.346*s,.085*s,.121*s,0x2093ff,0x3432c8,.27,.67)
++      leaf(near,heart,t+.44,.201*s,.126*s,.074*s,0x74fbff,0x367fee,.36,.74)
++      if(s>.78)far.tri(heart,shifted(heart,.24*s*cos(t),.12*s,.24*s*sin(t)),
++        shifted(heart,.24*s*cos(t+.9),.12*s,.24*s*sin(t+.9)),0x339fff,.27)
++    }
++    tube(near,heart,shifted(heart,0,.123*s,-.059*s),.09*s,.065*s,0xff9b30,6,0xffe186,.36)
++  }
++  for(const [d,r,s,n] of plan.gold){
++    const o=root(d,r)
++    for(let j=0;j<n;j++){
++      const p=shifted(o,.164*sin(j*2.4),-.063,.15*cos(j*2.4))
++      const k=s*(.83+.24*cos(j*3.81+r))
++      const top=shifted(p,k*(.24+.13*sin(j)),k*1.28,.16*cos(j))
++      const neck=p.clone().lerp(top,.68)
++      tube(near,p,neck,.022,.013,0x698741,3,0x9cab56,0,false)
++      const mid=neck.clone().lerp(top,.49)
++      tube(near,neck,mid,.022,k*.108,0xcb5017,4,0xeb9d18,.21,false)
++      tube(near,mid,top,k*.108,0,0xff9816,4,0xffda72,.32,false)
++      leaf(near,p,1.7*j,.24,k*.49,.05,0x9ca84e,0x658646)
++      if(j%2===0)far.tri(p,shifted(top,-.07,0),shifted(top,.07,0),0xffba38,.34)
++    }
++  }
++  for(const [d,r,s] of plan.scree){
++    const o=root(d,r),t=2.5*r
++    for(let i=0;i<8;i++){
++      const a=i*PI/4+t
++      const rim=(h:number)=>shifted(o,.53*s*cos(h),.18*s,.39*s*sin(h))
++      const p=rim(a),q=rim(a+PI/4)
++      near.tri(p,q,shifted(o,.09*s,.35*s),i%3?0x678474:0xa3b281)
++      near.tri(q,p,shifted(o,0,-.21),0x465861)
++      leaf(near,shifted(o,0,.19*s),a,.43*s,.25*s,.059*s,0x77b48a,0x377468)
++    }
++  }
++  const key=Math.floor(stump.x/plan.tile)+"/"+Math.floor(stump.z/plan.tile)
++  const pair=[near,far].map((ink,lod)=>{
++    const mesh=new T.Mesh(ink.geometry(),visual.material)
++    mesh.name=lod?"windward-spine":"windward-pine"
++    visual.add(mesh,"wings",key,lod)
++    mesh.receiveShadow=false
++    return visual.items[visual.items.length-1]
++  })
++  const bounds=pair[0].box.clone().union(pair[1].box)
++  for(const it of pair)it.box.copy(bounds)
++  const [a,b,s]=plan.ice[0],[d,r]=plan.gold[2]
++  return {points:[crown,bloom(a,b,s),shifted(root(d,r),.21,.88)],
++    seen:()=>visual.root.visible&&pair[0].mesh.visible}
++}
+diff --git a/src/preview/m04-tour/windward-forge.json b/src/preview/m04-tour/windward-forge.json
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/windward-forge.json
+@@ -0,0 +1,12 @@
++{
++  "units": "m",
++  "origin": [130,78.312,-142],
++  "tile": 24,
++  "walk": 5.34,
++  "pine": [9.95,0.65],
++  "crown": [1.78,3.44],
++  "slab": [9.25,1.25],
++  "ice": [[8.68,2.49,1.31],[9.31,3.16,0.99],[9.05,1.94,0.78],[8.32,2.02,0.7],[8.43,3.07,0.93],[8.05,3.6,0.73],[9.65,3.8,0.64],[9.0,4.28,1.05],[8.6,4.39,0.6],[10.05,3.42,0.54]],
++  "gold": [[8.68,0.33,0.75,5],[9.19,-0.19,0.88,4],[8.45,-3.98,1.22,6],[7.96,-4.32,0.79,4],[9.86,-5.28,0.89,5],[9.01,-4.63,0.75,4]],
++  "scree": [[8.8,-4.25,0.9],[9.35,-4.92,0.62],[9.9,-5.6,0.45],[9.45,0.14,0.68],[9.6,3.76,0.82],[8.7,4.77,0.74],[9.3,5.19,0.66],[10.7,4.84,0.6]]
++}
+diff --git a/src/preview/m04-tour/windward.ts b/src/preview/m04-tour/windward.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/windward.ts
+@@ -0,0 +1,100 @@
++// Optional summit observation. All motion, camera and travel remain game-owned.
++import {Vector3,type Camera,type Object3D} from "three"
++import {wayMarks} from "../../cartography/wayfinding"
++import {mountWindward,bearing,home,watch} from "./windward-art"
++
++type Prior=ReturnType<typeof import("./lake").makeLake>
++type Foot=Parameters<Prior["step"]>[0]
++const dist=(p:Foot,q:Vector3)=>Math.hypot(p.x-q.x,p.z-q.z)
++const terrace=(p:Foot)=>Math.abs(p.y-home.y)<.45&&dist(p,home)<7.35
++const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(a*4/Math.PI)&7]
++const stamp="已收录 · 风写在松梢"
++
++export function makeWindward(prior:Prior,layer:(p:Foot)=>string,
++    visual:Parameters<typeof mountWindward>[0]|undefined,assets:Object3D){
++  const built=visual&&mountWindward(visual,assets)
++  if(!built)return prior
++  const grove=built
++  const last=new Vector3(),clip=new Vector3()
++  let stage=0,held=0,ground=false,focus=false,recorded=false,retry=false
++  const pause=()=>{
++    focus=ground=false
++    if(stage===1)held=0
++    prior.pause()
++  }
++  const drop=()=>{stage=held=0;retry=false;pause()}
++  const clear=()=>{drop();prior.clear()}
++  function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
++    if(!stage){prior.step(p,foot,yaw,busy);return}
++    const delta=Math.hypot(last.x-p.x,last.y-p.y,last.z-p.z)
++    if(busy||delta>.55||!terrace(p)||layer(p)!=="L+1"){drop();return}
++    const still=foot&&ground&&delta<.006
++    ground=foot;last.set(p.x,p.y,p.z)
++    if(stage<=2){
++      const ready=still&&dist(p,watch)<.96&&Math.cos(yaw-bearing)>.963
++      if(!ready){stage=1;held=0}
++      focus=ready
++    }else if(stage===3&&still&&dist(p,home)<1.08){
++      recorded=true;stage=4;held=0
++    }
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!stage){prior.observe(camera,dt,playing);return}
++    if(!playing||!Number.isFinite(dt)||dt<=0){pause();return}
++    if(stage===4){held+=Math.min(.1,dt);if(held>=2.7)drop();return}
++    if(stage>2||!focus)return
++    if(!grove.seen()){stage=1;held=0;return}
++    for(const pt of grove.points){
++      clip.copy(pt).project(camera)
++      if(!(Math.abs(clip.x)<.94&&Math.abs(clip.y)<.9&&Math.abs(clip.z)<=1)){
++        stage=1;held=0;return
++      }
++    }
++    held+=Math.min(.08,dt)
++    if(held>=.62)stage=2
++  }
++  function hint(p:Foot,yaw:number){
++    if(!stage)return prior.hint(p,yaw)
++    if(stage===4)return stamp
++    if(stage===2)return "打开地图 · 步行导航里答题"
++    const out=stage===1,q=out?watch:home
++    if(dist(p,q)<(out ? .96 : 1.08)){
++      if(!out)return "在圆台中心站稳收录"
++      if(Math.cos(yaw-bearing)<=.963)return arrow(bearing-yaw)+" 向西南看偃松"
++      return retry?"再看看树梢向哪簇花偏":"站稳看松梢 · 让两色花入画"
++    }
++    const way=arrow(Math.atan2(q.x-p.x,p.z-q.z)-yaw)
++    return way+(out?" 向西南穿过金环":" 顺原路回圆心")+" · "+Math.max(1,Math.round(dist(p,q)))+" m"
++  }
++  function menu(list:HTMLElement,p:Foot,close:()=>void){
++    prior.menu(list,p,()=>{drop();close()})
++    if(prior.active()||layer(p)!=="L+1"||!terrace(p)||(!stage&&dist(p,home)>1.8))return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Windward="pine";panel.open=true
++    head.textContent=stage===2?"松梢向哪一簇花偏？":recorded&&!stage?stamp:"星落山峰 · 风栖坡"
++    panel.append(head)
++    const choice=(word:string,note:string,act:()=>void,icon:string=wayMarks.side.glyph)=>{
++      const b=document.createElement("button"),symbol=document.createElement("span")
++      const label=document.createElement("span"),small=document.createElement("small")
++      b.type="button";symbol.className="way-code";symbol.textContent=icon
++      small.textContent=note;label.append(word,small);b.append(symbol,label)
++      b.onclick=()=>{act();close()};panel.append(b)
++    }
++    if(!stage)choice(recorded?"重访风栖坡":"沿金环看偃松",
++      recorded?"风从金穗一侧掠过，松梢朝着蓝花低下了头。":"向西南走五米，留在石台上看松梢。再开步行导航答题，走回圆心。",
++      ()=>{clear();stage=1;last.set(p.x,p.y,p.z)})
++    else if(stage===2){
++      choice("金色长穗","",()=>{retry=true;stage=1;pause()},"?")
++      choice("冰蓝星花","",()=>{stage=3;held=0;pause()},"?")
++    }else{
++      const note=document.createElement("small")
++      note.textContent=stage===1?"在石台上看清树梢，再开步行导航答题。":stage===3?"松梢指向蓝花。回到金环圆心收录。":stamp
++      panel.append(note)
++    }
++    if(stage)choice("结束风栖坡指引","保留本局已收录的小记",clear,"×")
++    list.prepend(panel)
++  }
++  return {step,observe,hint,pause,clear,menu,active:()=>!!stage||prior.active(),
++    snapshot:()=>stage?{...prior.snapshot(),leg:"windward" as const,index:stage,recorded}:
++      recorded?{...prior.snapshot(),windward:true}:prior.snapshot()}
++}
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -4,4 +4,5 @@
+ import {makeTour as six} from "./prism"
+ import {makeLake} from "./lake"
++import {makeWindward} from "./windward"
+ import {bridge} from "./paths"
+ import {dressQuay} from "./tea-art"
+@@ -47,5 +48,6 @@
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+   collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
+-  const original=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const lake=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const original=makeWindward(lake,layer,visual,collection)
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -167,5 +167,8 @@
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+-    "src/preview/m04-tour/tea.ts": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
++    "src/preview/m04-tour/tea.ts": "5847389504b19c4a138aecfe1c4b9d660d7d7c0965c090f0643ed8c3fd4a510e",
++    "src/preview/m04-tour/windward-art.ts": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17",
++    "src/preview/m04-tour/windward-forge.json": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d",
++    "src/preview/m04-tour/windward.ts": "1e27fc93bb5f53610617d88961e1c1179437c0b10eb82bb784693a8d81fd1b3a",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
