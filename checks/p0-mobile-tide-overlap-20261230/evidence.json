@@ -1,0 +1,370 @@
+{
+ "decision": "HOLD",
+ "current": "bb8a2b78e3d31fe11d8badd59020ed6e8c16fc7f",
+ "sources": {
+  "p129": {
+   "ref": "ada39e68bec4483f47605fc520a4ce9323850833",
+   "dir": "checks/p0-129-draw-20261228/",
+   "blobs": {
+    "README.zh-CN.md": "a2caeeb456dbbc25a6414314c207b2fa26b62904",
+    "candidate.patch": "4ea3728943f3a2af890355f758c9a4a44b8ae91c"
+   }
+  },
+  "p132": {
+   "ref": "c831ac0cfa147f57bfc2d316d2b5451156d64a7e",
+   "dir": "checks/p0-132-static-20261228/",
+   "blobs": {
+    "candidate.patch": "35fafcbaf2c30c931c894dfb114aa48833102e56",
+    "SOURCE.zh-CN.md": "8d29dbbc7bfc53a8492e44261ea047874908fd13",
+    "pixels.json": "7adc87deaf0ce1c5fa18ff05103e9c5061b063e0"
+   }
+  },
+  "p90": {
+   "ref": "90e08fad8b34be4b3da399498d8382498b758b1d",
+   "dir": "checks/p0-four-tide-brackets-20261229/",
+   "blobs": {
+    "candidate.patch": "dcccd85e5824a71ff0754e4cf6e5efbda19d5fa5",
+    "fixture.mjs": "a2dd3148697d9e9b7d3837b5d026d92420967008",
+    "fixture.json": "72b89a7ed10492f53bcfb2a223f8d7b88ccc17b4",
+    "native.json": "a86a533a3eb8863d207fe209840bfc6dfbfe579a"
+   }
+  },
+  "rxact": {
+   "ref": "9f4390baf7c79b69855297b7b817ca4cf27b6b35",
+   "dir": "checks/p0-four-tide90-rx-actual-20261229/",
+   "blobs": {
+    "groups.json": "b129d0087d6893968240624b03e50c817b2b809e",
+    "B-pixel.json": "d550381d31071106d39468a682f8a6237841446e",
+    "README.zh-CN.md": "4002a83f621e3a7505fe46af355c9b2d40187ff1"
+   }
+  }
+ },
+ "factory": "5ed031e188f07499fe62cb00804bdf2022168a84efc059db36bf1ef15dae839c",
+ "previous": {
+  "bays": 8,
+  "fixed": 274,
+  "pair": 144,
+  "jackets": 28,
+  "unchanged": 860,
+  "inputs": 325,
+  "changes": 213,
+  "contacts": 356,
+  "states": 5,
+  "movingAtMid": 8
+ },
+ "p132": {
+  "towerPerView": [
+   {
+    "pose": "spawn",
+    "main": [
+     364,
+     182,
+     4368,
+     4368
+    ],
+    "mirror": [
+     364,
+     182,
+     4368,
+     4368
+    ]
+   },
+   {
+    "pose": "yaw",
+    "main": [
+     364,
+     182,
+     4368,
+     4368
+    ],
+    "mirror": [
+     364,
+     182,
+     4368,
+     4368
+    ]
+   },
+   {
+    "pose": "east",
+    "main": [
+     145,
+     108,
+     1740,
+     1740
+    ],
+    "mirror": [
+     145,
+     108,
+     1740,
+     1740
+    ]
+   },
+   {
+    "pose": "walk",
+    "main": [
+     364,
+     182,
+     4368,
+     4368
+    ],
+    "mirror": [
+     364,
+     182,
+     4368,
+     4368
+    ]
+   }
+  ],
+  "wholeExperiment": {
+   "calls": [
+    20104,
+    17248,
+    20104
+   ],
+   "triangles": [
+    23715510,
+    23715510,
+    23715510
+   ],
+   "changed": {
+    "mirror": [
+     5,
+     1
+    ],
+    "main": [
+     1,
+     1
+    ],
+    "shadow": [
+     0,
+     0
+    ],
+    "grade": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "rx": {
+  "perPose": {
+   "center1": {
+    "x": 0,
+    "main": [
+     [
+      172,
+      0,
+      2064
+     ],
+     [
+      0,
+      2,
+      2064
+     ],
+     [
+      172,
+      0,
+      2064
+     ]
+    ],
+    "mirror": [
+     [
+      172,
+      0,
+      2064
+     ],
+     [
+      0,
+      2,
+      2064
+     ],
+     [
+      172,
+      0,
+      2064
+     ]
+    ],
+    "shadow": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "unchangedComparisons": 12
+   },
+   "left1": {
+    "x": -75,
+    "main": [
+     [
+      172,
+      0,
+      2064
+     ],
+     [
+      0,
+      2,
+      2064
+     ],
+     [
+      172,
+      0,
+      2064
+     ]
+    ],
+    "mirror": [
+     [
+      172,
+      0,
+      2064
+     ],
+     [
+      0,
+      2,
+      2064
+     ],
+     [
+      172,
+      0,
+      2064
+     ]
+    ],
+    "shadow": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "unchangedComparisons": 12
+   },
+   "out1": {
+    "x": 115,
+    "main": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "mirror": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "shadow": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "unchangedComparisons": 12
+   }
+  },
+  "order": [
+   "A1",
+   "B",
+   "A2"
+  ],
+  "summary": {
+   "A1": {
+    "n": 295,
+    "wallMs": 24304,
+    "rafMs": 24375.4,
+    "simulationSeconds": 23.366667,
+    "advancePerWall": 0.961433,
+    "steps": 1402,
+    "rafFPS": 12.102365,
+    "rafP50": 83.4,
+    "rafP95": 117,
+    "renderP50": 48.1,
+    "renderP95": 68.9,
+    "visibleFps": 11.323007,
+    "revisitRenderP95": 61.2
+   },
+   "B": {
+    "n": 289,
+    "wallMs": 24211,
+    "rafMs": 24274.7,
+    "simulationSeconds": 23.15,
+    "advancePerWall": 0.956177,
+    "steps": 1389,
+    "rafFPS": 11.905399,
+    "rafP50": 83.4,
+    "rafP95": 133.4,
+    "renderP50": 47.7,
+    "renderP95": 68.1,
+    "visibleFps": 11.138393,
+    "revisitRenderP95": 64.7
+   },
+   "A2": {
+    "n": 287,
+    "wallMs": 24279,
+    "rafMs": 24458.1,
+    "simulationSeconds": 23.033333,
+    "advancePerWall": 0.948694,
+    "steps": 1382,
+    "rafFPS": 11.734354,
+    "rafP50": 83.4,
+    "rafP95": 150.1,
+    "renderP50": 47.7,
+    "renderP95": 71.3,
+    "visibleFps": 11.03171,
+    "revisitRenderP95": 62.2
+   }
+  }
+ }
+}
