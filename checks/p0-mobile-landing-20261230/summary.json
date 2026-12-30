@@ -1,0 +1,1768 @@
+{
+ "units": "ms, Q = [median, nearest-rank p95, max]. Stage totals are inclusive. Never add waits and GC as disjoint causes.",
+ "runs": {
+  "A1": {
+   "routeS": 7.043716,
+   "threadS": 5.357724,
+   "simulatedSeconds": 3.55,
+   "simPerWall": 0.503995,
+   "peakRSSMiB": 858.88,
+   "preTravel": {
+    "n": 84,
+    "thread": 1637.066,
+    "wall": 2012.192,
+    "threadQ": [
+     16.799,
+     34.912,
+     118.839
+    ],
+    "wallQ": [
+     20.4085,
+     40.204,
+     140.765
+    ],
+    "ready": 232.346,
+    "gc": 32.953,
+    "rail": 438.714,
+    "planner": 186.736,
+    "newKeys": 794918
+   },
+   "normal": {
+    "n": 180,
+    "thread": 2786.79,
+    "wall": 3597.974,
+    "threadQ": [
+     12.6815,
+     29.397,
+     118.839
+    ],
+    "wallQ": [
+     15.683,
+     37.764,
+     199.42
+    ],
+    "ready": 510.604,
+    "gc": 69.631,
+    "rail": 745.705,
+    "planner": 441.024,
+    "newKeys": 1301590
+   },
+   "allTravel": {
+    "n": 99,
+    "thread": 1354.323,
+    "wall": 1917.119,
+    "threadQ": [
+     9.645,
+     46.606,
+     101.379
+    ],
+    "wallQ": [
+     11.688,
+     62.473,
+     199.42
+    ],
+    "ready": 399.949,
+    "gc": 40.82,
+    "rail": 306.991,
+    "planner": 298.754,
+    "newKeys": 581060
+   },
+   "landingOnly": {
+    "n": 96,
+    "thread": 1149.724,
+    "wall": 1585.782,
+    "threadQ": [
+     9.534,
+     18.249,
+     101.379
+    ],
+    "wallQ": [
+     11.639,
+     26.258,
+     199.42
+    ],
+    "ready": 278.258,
+    "gc": 36.678,
+    "rail": 306.991,
+    "planner": 254.288,
+    "newKeys": 506672
+   },
+   "cold": {
+    "clickMs": [
+     98.474,
+     197.836
+    ],
+    "land": {
+     "n": 32,
+     "thread": 434.839,
+     "wall": 685.968,
+     "threadQ": [
+      9.997,
+      19.646,
+      101.379
+     ],
+     "wallQ": [
+      14.548,
+      31.058,
+      199.42
+     ],
+     "ready": 201.762,
+     "gc": 25.585,
+     "rail": 112.149,
+     "planner": 182.896,
+     "newKeys": 107470
+    },
+    "total": {
+     "n": 33,
+     "thread": 533.313,
+     "wall": 883.804,
+     "threadQ": [
+      10.067,
+      98.474,
+      101.379
+     ],
+     "wallQ": [
+      14.885,
+      197.836,
+      199.42
+     ],
+     "ready": 299.64,
+     "gc": 26.523,
+     "rail": 112.149,
+     "planner": 218.983,
+     "newKeys": 138138
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 128.253,
+     "wall": 258.632,
+     "threadQ": [
+      13.959,
+      101.379,
+      101.379
+     ],
+     "wallQ": [
+      31.058,
+      199.42,
+      199.42
+     ],
+     "ready": 122.639,
+     "gc": 18.621,
+     "rail": 20.316,
+     "planner": 168.201,
+     "newKeys": 42988
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 306.586,
+     "wall": 427.336,
+     "threadQ": [
+      9.256,
+      17.862,
+      19.646
+     ],
+     "wallQ": [
+      11.745,
+      26.17,
+      26.258
+     ],
+     "ready": 79.123,
+     "gc": 6.964,
+     "rail": 91.833,
+     "planner": 14.695,
+     "newKeys": 64482
+    },
+    "peakStep": 116,
+    "endToEndMs": 1008.193,
+    "stealPercent": 13.86,
+    "gcCount": 4,
+    "major": [
+     {
+      "us": 18621,
+      "at": [
+       [
+        116,
+        "closeGuard"
+       ],
+       [
+        116,
+        "outer"
+       ],
+       [
+        116,
+        "game"
+       ]
+      ]
+     }
+    ],
+    "heapMiB": [
+     245.35,
+     272.16,
+     215.8
+    ]
+   },
+   "surfaceReturn": {
+    "clickMs": [
+     46.606,
+     71.028
+    ],
+    "land": {
+     "n": 32,
+     "thread": 439.317,
+     "wall": 549.061,
+     "threadQ": [
+      10.404,
+      18.506,
+      88.987
+     ],
+     "wallQ": [
+      13.6405,
+      23.769,
+      104.827
+     ],
+     "ready": 52.681,
+     "gc": 9.068,
+     "rail": 105.052,
+     "planner": 53.951,
+     "newKeys": 292032
+    },
+    "total": {
+     "n": 33,
+     "thread": 485.923,
+     "wall": 620.089,
+     "threadQ": [
+      10.512,
+      46.606,
+      88.987
+     ],
+     "wallQ": [
+      13.707,
+      71.028,
+      104.827
+     ],
+     "ready": 73.629,
+     "gc": 9.068,
+     "rail": 105.052,
+     "planner": 57.287,
+     "newKeys": 313826
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 34.999,
+     "wall": 42.891,
+     "threadQ": [
+      12.782,
+      13.955,
+      13.955
+     ],
+     "wallQ": [
+      17.013,
+      17.225,
+      17.225
+     ],
+     "ready": 3.439,
+     "gc": 3.285,
+     "rail": 7.359,
+     "planner": 11.454,
+     "newKeys": 43434
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 404.318,
+     "wall": 506.17,
+     "threadQ": [
+      10.296,
+      18.506,
+      88.987
+     ],
+     "wallQ": [
+      13.574,
+      23.769,
+      104.827
+     ],
+     "ready": 49.242,
+     "gc": 5.783,
+     "rail": 97.693,
+     "planner": 42.497,
+     "newKeys": 248598
+    },
+    "peakStep": 161,
+    "endToEndMs": 727.372,
+    "stealPercent": 9.59,
+    "gcCount": 3,
+    "major": [],
+    "heapMiB": [
+     220.45,
+     259.71,
+     258.18
+    ]
+   },
+   "warm": {
+    "clickMs": [
+     59.519,
+     62.473
+    ],
+    "land": {
+     "n": 32,
+     "thread": 275.568,
+     "wall": 350.753,
+     "threadQ": [
+      8.689,
+      12.103,
+      13.541
+     ],
+     "wallQ": [
+      10.593,
+      16.397,
+      18.019
+     ],
+     "ready": 23.815,
+     "gc": 2.025,
+     "rail": 89.79,
+     "planner": 17.441,
+     "newKeys": 107170
+    },
+    "total": {
+     "n": 33,
+     "thread": 335.087,
+     "wall": 413.226,
+     "threadQ": [
+      8.708,
+      13.541,
+      59.519
+     ],
+     "wallQ": [
+      10.765,
+      18.019,
+      62.473
+     ],
+     "ready": 26.68,
+     "gc": 5.229,
+     "rail": 89.79,
+     "planner": 22.484,
+     "newKeys": 129096
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 25.668,
+     "wall": 34.767,
+     "threadQ": [
+      8.551,
+      9.296,
+      9.296
+     ],
+     "wallQ": [
+      11.15,
+      12.655,
+      12.655
+     ],
+     "ready": 2.432,
+     "gc": 0.0,
+     "rail": 7.085,
+     "planner": 5.867,
+     "newKeys": 42868
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 249.9,
+     "wall": 315.986,
+     "threadQ": [
+      8.708,
+      12.103,
+      13.541
+     ],
+     "wallQ": [
+      10.187,
+      16.397,
+      18.019
+     ],
+     "ready": 21.383,
+     "gc": 2.025,
+     "rail": 82.705,
+     "planner": 11.574,
+     "newKeys": 64302
+    },
+    "peakStep": 213,
+    "endToEndMs": 497.264,
+    "stealPercent": 10.0,
+    "gcCount": 3,
+    "major": [],
+    "heapMiB": [
+     262.58,
+     272.51,
+     230.04
+    ]
+   }
+  },
+  "B1": {
+   "routeS": 7.268398,
+   "threadS": 5.426734,
+   "simulatedSeconds": 3.55,
+   "simPerWall": 0.488416,
+   "peakRSSMiB": 852.46,
+   "preTravel": {
+    "n": 84,
+    "thread": 1422.634,
+    "wall": 1780.936,
+    "threadQ": [
+     15.3295,
+     28.358,
+     46.399
+    ],
+    "wallQ": [
+     19.583,
+     35.236,
+     46.896
+    ],
+    "ready": 203.226,
+    "gc": 27.492,
+    "rail": 430.322,
+    "planner": 64.076,
+    "newKeys": 92628
+   },
+   "normal": {
+    "n": 180,
+    "thread": 2680.554,
+    "wall": 3446.13,
+    "threadQ": [
+     13.6845,
+     28.358,
+     47.133
+    ],
+    "wallQ": [
+     16.807,
+     37.864,
+     73.879
+    ],
+    "ready": 467.28,
+    "gc": 86.525,
+    "rail": 836.346,
+    "planner": 122.442,
+    "newKeys": 103022
+   },
+   "allTravel": {
+    "n": 99,
+    "thread": 1482.403,
+    "wall": 2022.532,
+    "threadQ": [
+     11.162,
+     37.165,
+     124.304
+    ],
+    "wallQ": [
+     13.191,
+     50.423,
+     231.141
+    ],
+    "ready": 390.717,
+    "gc": 73.029,
+    "rail": 406.024,
+    "planner": 75.508,
+    "newKeys": 18568
+   },
+   "landingOnly": {
+    "n": 96,
+    "thread": 1257.92,
+    "wall": 1665.194,
+    "threadQ": [
+     11.0115,
+     28.359,
+     47.133
+    ],
+    "wallQ": [
+     13.053,
+     41.47,
+     73.879
+    ],
+    "ready": 264.054,
+    "gc": 59.033,
+    "rail": 406.024,
+    "planner": 58.366,
+    "newKeys": 10394
+   },
+   "cold": {
+    "clickMs": [
+     124.304,
+     231.141
+    ],
+    "land": {
+     "n": 32,
+     "thread": 496.852,
+     "wall": 714.997,
+     "threadQ": [
+      12.122,
+      37.165,
+      47.133
+     ],
+     "wallQ": [
+      16.3605,
+      56.256,
+      73.879
+     ],
+     "ready": 177.119,
+     "gc": 40.15,
+     "rail": 171.819,
+     "planner": 23.707,
+     "newKeys": 690
+    },
+    "total": {
+     "n": 33,
+     "thread": 621.156,
+     "wall": 946.138,
+     "threadQ": [
+      12.135,
+      47.133,
+      124.304
+     ],
+     "wallQ": [
+      16.956,
+      73.879,
+      231.141
+     ],
+     "ready": 280.197,
+     "gc": 45.604,
+     "rail": 171.819,
+     "planner": 37.949,
+     "newKeys": 8168
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 92.277,
+     "wall": 171.605,
+     "threadQ": [
+      27.383,
+      47.133,
+      47.133
+     ],
+     "wallQ": [
+      56.256,
+      73.879,
+      73.879
+     ],
+     "ready": 72.758,
+     "gc": 25.78,
+     "rail": 30.188,
+     "planner": 17.66,
+     "newKeys": 690
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 404.575,
+     "wall": 543.392,
+     "threadQ": [
+      10.979,
+      36.062,
+      37.165
+     ],
+     "wallQ": [
+      13.897,
+      41.776,
+      45.683
+     ],
+     "ready": 104.361,
+     "gc": 14.37,
+     "rail": 141.631,
+     "planner": 6.047,
+     "newKeys": 0
+    },
+    "peakStep": 117,
+    "endToEndMs": 1204.204,
+    "stealPercent": 7.5,
+    "gcCount": 3,
+    "major": [
+     {
+      "us": 25780,
+      "at": [
+       [
+        117,
+        "includingMask"
+       ],
+       [
+        117,
+        "inner"
+       ],
+       [
+        117,
+        "outer"
+       ],
+       [
+        117,
+        "game"
+       ]
+      ]
+     }
+    ],
+    "heapMiB": [
+     246.64,
+     274.84,
+     247.8
+    ]
+   },
+   "surfaceReturn": {
+    "clickMs": [
+     50.104,
+     75.774
+    ],
+    "land": {
+     "n": 32,
+     "thread": 426.041,
+     "wall": 525.756,
+     "threadQ": [
+      11.79,
+      28.359,
+      31.334
+     ],
+     "wallQ": [
+      14.332,
+      28.63,
+      32.218
+     ],
+     "ready": 55.716,
+     "gc": 8.54,
+     "rail": 117.615,
+     "planner": 21.427,
+     "newKeys": 9554
+    },
+    "total": {
+     "n": 33,
+     "thread": 476.145,
+     "wall": 601.53,
+     "threadQ": [
+      11.856,
+      31.334,
+      50.104
+     ],
+     "wallQ": [
+      14.5,
+      32.218,
+      75.774
+     ],
+     "ready": 79.009,
+     "gc": 17.082,
+     "rail": 117.615,
+     "planner": 23.04,
+     "newKeys": 9704
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 27.875,
+     "wall": 34.386,
+     "threadQ": [
+      9.72,
+      10.514,
+      10.514
+     ],
+     "wallQ": [
+      10.853,
+      15.115,
+      15.115
+     ],
+     "ready": 3.227,
+     "gc": 0.0,
+     "rail": 7.616,
+     "planner": 3.056,
+     "newKeys": 1158
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 398.166,
+     "wall": 491.37,
+     "threadQ": [
+      11.967,
+      28.359,
+      31.334
+     ],
+     "wallQ": [
+      14.5,
+      28.63,
+      32.218
+     ],
+     "ready": 52.489,
+     "gc": 8.54,
+     "rail": 109.999,
+     "planner": 18.371,
+     "newKeys": 8396
+    },
+    "peakStep": 178,
+    "endToEndMs": 708.895,
+    "stealPercent": 11.43,
+    "gcCount": 3,
+    "major": [],
+    "heapMiB": [
+     252.24,
+     257.51,
+     228.39
+    ]
+   },
+   "warm": {
+    "clickMs": [
+     50.075,
+     50.423
+    ],
+    "land": {
+     "n": 32,
+     "thread": 335.027,
+     "wall": 424.441,
+     "threadQ": [
+      10.207,
+      14.545,
+      17.974
+     ],
+     "wallQ": [
+      11.805,
+      19.784,
+      22.521
+     ],
+     "ready": 31.219,
+     "gc": 10.343,
+     "rail": 116.59,
+     "planner": 13.232,
+     "newKeys": 150
+    },
+    "total": {
+     "n": 33,
+     "thread": 385.102,
+     "wall": 474.864,
+     "threadQ": [
+      10.417,
+      17.974,
+      50.075
+     ],
+     "wallQ": [
+      11.857,
+      22.521,
+      50.423
+     ],
+     "ready": 31.511,
+     "gc": 10.343,
+     "rail": 116.59,
+     "planner": 14.519,
+     "newKeys": 696
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 39.065,
+     "wall": 50.52,
+     "threadQ": [
+      12.185,
+      17.974,
+      17.974
+     ],
+     "wallQ": [
+      14.954,
+      22.521,
+      22.521
+     ],
+     "ready": 5.636,
+     "gc": 5.611,
+     "rail": 8.037,
+     "planner": 9.664,
+     "newKeys": 150
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 295.962,
+     "wall": 373.921,
+     "threadQ": [
+      9.997,
+      12.749,
+      14.545
+     ],
+     "wallQ": [
+      11.693,
+      19.273,
+      19.784
+     ],
+     "ready": 25.583,
+     "gc": 4.732,
+     "rail": 108.553,
+     "planner": 3.568,
+     "newKeys": 0
+    },
+    "peakStep": 184,
+    "endToEndMs": 573.728,
+    "stealPercent": 3.45,
+    "gcCount": 2,
+    "major": [],
+    "heapMiB": [
+     232.76,
+     267.24,
+     237.67
+    ]
+   }
+  },
+  "B2": {
+   "routeS": 5.932407,
+   "threadS": 4.357455,
+   "simulatedSeconds": 3.55,
+   "simPerWall": 0.598408,
+   "peakRSSMiB": 866.79,
+   "preTravel": {
+    "n": 84,
+    "thread": 1135.66,
+    "wall": 1466.08,
+    "threadQ": [
+     12.1065,
+     20.612,
+     65.757
+    ],
+    "wallQ": [
+     15.4545,
+     27.565,
+     76.105
+    ],
+    "ready": 188.269,
+    "gc": 57.216,
+    "rail": 388.685,
+    "planner": 70.072,
+    "newKeys": 92628
+   },
+   "normal": {
+    "n": 180,
+    "thread": 2050.443,
+    "wall": 2788.098,
+    "threadQ": [
+     10.609,
+     19.29,
+     65.757
+    ],
+    "wallQ": [
+     13.872,
+     28.014,
+     76.105
+    ],
+    "ready": 433.9,
+    "gc": 72.245,
+    "rail": 714.287,
+    "planner": 112.755,
+    "newKeys": 103022
+   },
+   "allTravel": {
+    "n": 99,
+    "thread": 1069.714,
+    "wall": 1548.669,
+    "threadQ": [
+     8.959,
+     20.511,
+     62.723
+    ],
+    "wallQ": [
+     11.708,
+     41.735,
+     116.874
+    ],
+    "ready": 315.746,
+    "gc": 24.701,
+    "rail": 325.602,
+    "planner": 53.854,
+    "newKeys": 18568
+   },
+   "landingOnly": {
+    "n": 96,
+    "thread": 914.783,
+    "wall": 1322.018,
+    "threadQ": [
+     8.7935,
+     18.823,
+     24.025
+    ],
+    "wallQ": [
+     11.158,
+     30.794,
+     43.997
+    ],
+    "ready": 245.631,
+    "gc": 15.029,
+    "rail": 325.602,
+    "planner": 42.683,
+    "newKeys": 10394
+   },
+   "cold": {
+    "clickMs": [
+     62.723,
+     116.874
+    ],
+    "land": {
+     "n": 32,
+     "thread": 330.198,
+     "wall": 551.412,
+     "threadQ": [
+      8.967,
+      20.193,
+      24.025
+     ],
+     "wallQ": [
+      12.096,
+      41.735,
+      43.997
+     ],
+     "ready": 170.851,
+     "gc": 0.0,
+     "rail": 131.88,
+     "planner": 17.64,
+     "newKeys": 690
+    },
+    "total": {
+     "n": 33,
+     "thread": 392.921,
+     "wall": 668.286,
+     "threadQ": [
+      9.203,
+      24.025,
+      62.723
+     ],
+     "wallQ": [
+      12.381,
+      43.997,
+      116.874
+     ],
+     "ready": 224.467,
+     "gc": 5.899,
+     "rail": 131.88,
+     "planner": 26.441,
+     "newKeys": 8168
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 48.227,
+     "wall": 108.832,
+     "threadQ": [
+      18.823,
+      19.09,
+      19.09
+     ],
+     "wallQ": [
+      40.191,
+      43.997,
+      43.997
+     ],
+     "ready": 54.035,
+     "gc": 0.0,
+     "rail": 27.502,
+     "planner": 14.484,
+     "newKeys": 690
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 281.971,
+     "wall": 442.58,
+     "threadQ": [
+      8.626,
+      20.193,
+      24.025
+     ],
+     "wallQ": [
+      11.708,
+      30.794,
+      41.735
+     ],
+     "ready": 116.816,
+     "gc": 0.0,
+     "rail": 104.378,
+     "planner": 3.156,
+     "newKeys": 0
+    },
+    "peakStep": 118,
+    "endToEndMs": 834.097,
+    "stealPercent": 4.82,
+    "gcCount": 3,
+    "major": [
+     {
+      "us": 23104,
+      "at": []
+     }
+    ],
+    "heapMiB": [
+     243.87,
+     281.8,
+     240.07
+    ]
+   },
+   "surfaceReturn": {
+    "clickMs": [
+     51.426,
+     67.397
+    ],
+    "land": {
+     "n": 32,
+     "thread": 348.149,
+     "wall": 451.947,
+     "threadQ": [
+      11.23,
+      15.489,
+      20.511
+     ],
+     "wallQ": [
+      13.8615,
+      24.169,
+      31.606
+     ],
+     "ready": 48.895,
+     "gc": 8.118,
+     "rail": 105.054,
+     "planner": 20.509,
+     "newKeys": 9554
+    },
+    "total": {
+     "n": 33,
+     "thread": 399.575,
+     "wall": 519.344,
+     "threadQ": [
+      11.504,
+      20.511,
+      51.426
+     ],
+     "wallQ": [
+      13.995,
+      31.606,
+      67.397
+     ],
+     "ready": 64.776,
+     "gc": 11.891,
+     "rail": 105.054,
+     "planner": 21.911,
+     "newKeys": 9704
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 20.989,
+     "wall": 33.522,
+     "threadQ": [
+      6.312,
+      9.587,
+      9.587
+     ],
+     "wallQ": [
+      10.225,
+      14.299,
+      14.299
+     ],
+     "ready": 2.159,
+     "gc": 0.0,
+     "rail": 6.975,
+     "planner": 1.956,
+     "newKeys": 1158
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 327.16,
+     "wall": 418.425,
+     "threadQ": [
+      11.649,
+      15.489,
+      20.511
+     ],
+     "wallQ": [
+      13.995,
+      24.169,
+      31.606
+     ],
+     "ready": 46.736,
+     "gc": 8.118,
+     "rail": 98.079,
+     "planner": 18.553,
+     "newKeys": 8396
+    },
+    "peakStep": 169,
+    "endToEndMs": 623.057,
+    "stealPercent": 8.2,
+    "gcCount": 3,
+    "major": [],
+    "heapMiB": [
+     244.15,
+     261.61,
+     219.61
+    ]
+   },
+   "warm": {
+    "clickMs": [
+     40.782,
+     42.38
+    ],
+    "land": {
+     "n": 32,
+     "thread": 236.436,
+     "wall": 318.659,
+     "threadQ": [
+      7.4555,
+      10.773,
+      10.913
+     ],
+     "wallQ": [
+      9.2,
+      15.654,
+      19.918
+     ],
+     "ready": 25.885,
+     "gc": 6.911,
+     "rail": 88.668,
+     "planner": 4.534,
+     "newKeys": 150
+    },
+    "total": {
+     "n": 33,
+     "thread": 277.218,
+     "wall": 361.039,
+     "threadQ": [
+      7.632,
+      10.913,
+      40.782
+     ],
+     "wallQ": [
+      9.309,
+      19.918,
+      42.38
+     ],
+     "ready": 26.503,
+     "gc": 6.911,
+     "rail": 88.668,
+     "planner": 5.502,
+     "newKeys": 696
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 27.374,
+     "wall": 30.936,
+     "threadQ": [
+      8.959,
+      10.773,
+      10.773
+     ],
+     "wallQ": [
+      10.807,
+      10.82,
+      10.82
+     ],
+     "ready": 2.276,
+     "gc": 0.0,
+     "rail": 6.669,
+     "planner": 1.817,
+     "newKeys": 150
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 209.062,
+     "wall": 287.723,
+     "threadQ": [
+      7.163,
+      10.202,
+      10.913
+     ],
+     "wallQ": [
+      8.726,
+      15.654,
+      19.918
+     ],
+     "ready": 23.609,
+     "gc": 6.911,
+     "rail": 81.999,
+     "planner": 2.717,
+     "newKeys": 0
+    },
+    "peakStep": 213,
+    "endToEndMs": 444.733,
+    "stealPercent": 6.67,
+    "gcCount": 2,
+    "major": [],
+    "heapMiB": [
+     224.59,
+     271.66,
+     229.93
+    ]
+   }
+  },
+  "A2": {
+   "routeS": 6.056817,
+   "threadS": 4.598378,
+   "simulatedSeconds": 3.55,
+   "simPerWall": 0.586116,
+   "peakRSSMiB": 950.19,
+   "preTravel": {
+    "n": 84,
+    "thread": 1390.919,
+    "wall": 1725.976,
+    "threadQ": [
+     13.6335,
+     26.588,
+     32.878
+    ],
+    "wallQ": [
+     17.8475,
+     33.969,
+     49.863
+    ],
+    "ready": 179.746,
+    "gc": 25.97,
+    "rail": 351.652,
+    "planner": 352.183,
+    "newKeys": 794918
+   },
+   "normal": {
+    "n": 180,
+    "thread": 2288.568,
+    "wall": 2931.348,
+    "threadQ": [
+     11.321,
+     24.065,
+     32.878
+    ],
+    "wallQ": [
+     14.092,
+     31.392,
+     49.863
+    ],
+    "ready": 335.652,
+    "gc": 49.408,
+    "rail": 626.512,
+    "planner": 455.55,
+    "newKeys": 1301590
+   },
+   "allTravel": {
+    "n": 99,
+    "thread": 1151.242,
+    "wall": 1602.799,
+    "threadQ": [
+     8.75,
+     17.149,
+     148.78
+    ],
+    "wallQ": [
+     11.495,
+     22.306,
+     275.959
+    ],
+    "ready": 296.379,
+    "gc": 45.863,
+    "rail": 274.86,
+    "planner": 202.249,
+    "newKeys": 581060
+   },
+   "landingOnly": {
+    "n": 96,
+    "thread": 897.649,
+    "wall": 1205.372,
+    "threadQ": [
+     8.608,
+     15.464,
+     17.159
+    ],
+    "wallQ": [
+     11.0715,
+     20.532,
+     36.335
+    ],
+    "ready": 155.906,
+    "gc": 23.438,
+    "rail": 274.86,
+    "planner": 103.367,
+    "newKeys": 506672
+   },
+   "cold": {
+    "clickMs": [
+     148.78,
+     275.959
+    ],
+    "land": {
+     "n": 32,
+     "thread": 294.647,
+     "wall": 436.125,
+     "threadQ": [
+      8.829,
+      15.748,
+      17.159
+     ],
+     "wallQ": [
+      10.901,
+      22.16,
+      36.335
+     ],
+     "ready": 94.594,
+     "gc": 7.513,
+     "rail": 100.988,
+     "planner": 30.162,
+     "newKeys": 107470
+    },
+    "total": {
+     "n": 33,
+     "thread": 443.427,
+     "wall": 712.084,
+     "threadQ": [
+      8.908,
+      17.159,
+      148.78
+     ],
+     "wallQ": [
+      11.194,
+      36.335,
+      275.959
+     ],
+     "ready": 219.342,
+     "gc": 29.938,
+     "rail": 100.988,
+     "planner": 123.292,
+     "newKeys": 138138
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 42.36,
+     "wall": 68.357,
+     "threadQ": [
+      15.748,
+      17.159,
+      17.159
+     ],
+     "wallQ": [
+      18.71,
+      36.335,
+      36.335
+     ],
+     "ready": 21.606,
+     "gc": 0.0,
+     "rail": 16.061,
+     "planner": 10.512,
+     "newKeys": 42988
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 252.287,
+     "wall": 367.768,
+     "threadQ": [
+      8.482,
+      13.058,
+      13.407
+     ],
+     "wallQ": [
+      10.57,
+      21.381,
+      22.16
+     ],
+     "ready": 72.988,
+     "gc": 7.513,
+     "rail": 84.927,
+     "planner": 19.65,
+     "newKeys": 64482
+    },
+    "peakStep": 116,
+    "endToEndMs": 799.637,
+    "stealPercent": 10.0,
+    "gcCount": 4,
+    "major": [
+     {
+      "us": 16578,
+      "at": [
+       [
+        115,
+        "closeGuard"
+       ],
+       [
+        115,
+        "outer"
+       ],
+       [
+        115,
+        "warp"
+       ],
+       [
+        115,
+        "jump"
+       ]
+      ]
+     }
+    ],
+    "heapMiB": [
+     323.88,
+     323.88,
+     222.23
+    ]
+   },
+   "surfaceReturn": {
+    "clickMs": [
+     56.115,
+     71.634
+    ],
+    "land": {
+     "n": 32,
+     "thread": 342.857,
+     "wall": 435.859,
+     "threadQ": [
+      10.721,
+      16.616,
+      17.149
+     ],
+     "wallQ": [
+      13.2685,
+      20.532,
+      22.306
+     ],
+     "ready": 40.022,
+     "gc": 9.626,
+     "rail": 89.447,
+     "planner": 53.462,
+     "newKeys": 292032
+    },
+    "total": {
+     "n": 33,
+     "thread": 398.972,
+     "wall": 507.493,
+     "threadQ": [
+      11.076,
+      17.149,
+      56.115
+     ],
+     "wallQ": [
+      13.463,
+      22.306,
+      71.634
+     ],
+     "ready": 55.334,
+     "gc": 9.626,
+     "rail": 89.447,
+     "planner": 56.293,
+     "newKeys": 313826
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 44.121,
+     "wall": 51.943,
+     "threadQ": [
+      13.824,
+      17.149,
+      17.149
+     ],
+     "wallQ": [
+      18.343,
+      19.708,
+      19.708
+     ],
+     "ready": 4.298,
+     "gc": 3.221,
+     "rail": 8.189,
+     "planner": 11.149,
+     "newKeys": 43434
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 298.736,
+     "wall": 383.916,
+     "threadQ": [
+      9.926,
+      15.464,
+      16.616
+     ],
+     "wallQ": [
+      12.906,
+      20.532,
+      22.306
+     ],
+     "ready": 35.724,
+     "gc": 6.405,
+     "rail": 81.258,
+     "planner": 42.313,
+     "newKeys": 248598
+    },
+    "peakStep": 169,
+    "endToEndMs": 601.725,
+    "stealPercent": 8.47,
+    "gcCount": 3,
+    "major": [],
+    "heapMiB": [
+     226.27,
+     286.77,
+     260.45
+    ]
+   },
+   "warm": {
+    "clickMs": [
+     48.698,
+     49.834
+    ],
+    "land": {
+     "n": 32,
+     "thread": 260.145,
+     "wall": 333.388,
+     "threadQ": [
+      7.599,
+      13.759,
+      15.455
+     ],
+     "wallQ": [
+      9.0945,
+      17.416,
+      17.665
+     ],
+     "ready": 21.29,
+     "gc": 6.299,
+     "rail": 84.425,
+     "planner": 19.743,
+     "newKeys": 107170
+    },
+    "total": {
+     "n": 33,
+     "thread": 308.843,
+     "wall": 383.222,
+     "threadQ": [
+      7.599,
+      15.455,
+      48.698
+     ],
+     "wallQ": [
+      9.175,
+      17.665,
+      49.834
+     ],
+     "ready": 21.703,
+     "gc": 6.299,
+     "rail": 84.425,
+     "planner": 22.664,
+     "newKeys": 129096
+    },
+    "firstThree": {
+     "n": 3,
+     "thread": 34.275,
+     "wall": 42.401,
+     "threadQ": [
+      12.772,
+      12.899,
+      12.899
+     ],
+     "wallQ": [
+      13.041,
+      17.665,
+      17.665
+     ],
+     "ready": 4.409,
+     "gc": 3.685,
+     "rail": 7.029,
+     "planner": 10.355,
+     "newKeys": 42868
+    },
+    "remaining": {
+     "n": 29,
+     "thread": 225.87,
+     "wall": 290.987,
+     "threadQ": [
+      7.32,
+      13.759,
+      15.455
+     ],
+     "wallQ": [
+      8.904,
+      16.972,
+      17.416
+     ],
+     "ready": 16.881,
+     "gc": 2.614,
+     "rail": 77.396,
+     "planner": 9.388,
+     "newKeys": 64302
+    },
+    "peakStep": 182,
+    "endToEndMs": 458.913,
+    "stealPercent": 8.7,
+    "gcCount": 2,
+    "major": [],
+    "heapMiB": [
+     265.2,
+     303.45,
+     290.49
+    ]
+   }
+  }
+ },
+ "paired": {
+  "cold": {
+   "B1_vs_A1": {
+    "thread": 14.261,
+    "wall": 4.232,
+    "planner": -87.038,
+    "newKeys": -99.358,
+    "threadP50": 21.256,
+    "threadP95": 89.173,
+    "threadMax": -53.508,
+    "wallP50": 12.459,
+    "wallP95": 81.132,
+    "wallMax": -62.953,
+    "inclClickThread": 16.471,
+    "inclClickWall": 7.053
+   },
+   "B2_vs_A2": {
+    "thread": 12.066,
+    "wall": 26.434,
+    "planner": -41.516,
+    "newKeys": -99.358,
+    "threadP50": 1.563,
+    "threadP95": 28.226,
+    "threadMax": 40.014,
+    "wallP50": 10.962,
+    "wallP95": 88.335,
+    "wallMax": 21.087,
+    "inclClickThread": -11.39,
+    "inclClickWall": -6.151
+   }
+  },
+  "warm": {
+   "B1_vs_A1": {
+    "thread": 21.577,
+    "wall": 21.009,
+    "planner": -24.133,
+    "newKeys": -99.86,
+    "threadP50": 17.47,
+    "threadP95": 20.177,
+    "threadMax": 32.738,
+    "wallP50": 11.442,
+    "wallP95": 20.656,
+    "wallMax": 24.985,
+    "inclClickThread": 14.926,
+    "inclClickWall": 14.916
+   },
+   "B2_vs_A2": {
+    "thread": -9.114,
+    "wall": -4.418,
+    "planner": -77.035,
+    "newKeys": -99.86,
+    "threadP50": -1.888,
+    "threadP95": -21.702,
+    "threadMax": -29.389,
+    "wallP50": 1.16,
+    "wallP95": -10.117,
+    "wallMax": 12.754,
+    "inclClickThread": -10.24,
+    "inclClickWall": -5.789
+   }
+  },
+  "surfaceReturn": {
+   "B1_vs_A1": {
+    "thread": -3.022,
+    "wall": -4.245,
+    "planner": -60.284,
+    "newKeys": -96.728,
+    "threadP50": 13.322,
+    "threadP95": 53.242,
+    "threadMax": -64.788,
+    "wallP50": 5.069,
+    "wallP95": 20.451,
+    "wallMax": -69.266,
+    "inclClickThread": -2.012,
+    "inclClickWall": -2.993
+   },
+   "B2_vs_A2": {
+    "thread": 1.544,
+    "wall": 3.691,
+    "planner": -61.638,
+    "newKeys": -96.728,
+    "threadP50": 4.748,
+    "threadP95": -6.783,
+    "threadMax": 19.605,
+    "wallP50": 4.469,
+    "wallP95": 17.714,
+    "wallMax": 41.693,
+    "inclClickThread": 0.151,
+    "inclClickWall": 2.335
+   }
+  },
+  "normal": {
+   "B1_vs_A1": {
+    "thread": -3.812,
+    "wall": -4.22,
+    "planner": -72.237,
+    "newKeys": -92.085,
+    "threadP50": 7.909,
+    "threadP95": -3.534,
+    "threadMax": -60.339,
+    "wallP50": 7.167,
+    "wallP95": 0.265,
+    "wallMax": -62.953
+   },
+   "B2_vs_A2": {
+    "thread": -10.405,
+    "wall": -4.887,
+    "planner": -75.249,
+    "newKeys": -92.085,
+    "threadP50": -6.289,
+    "threadP95": -19.842,
+    "threadMax": 100.003,
+    "wallP50": -1.561,
+    "wallP95": -10.761,
+    "wallMax": 52.628
+   }
+  },
+  "allTravel": {
+   "B1_vs_A1": {
+    "thread": 9.457,
+    "wall": 5.499,
+    "planner": -74.726,
+    "newKeys": -96.804,
+    "threadP50": 15.728,
+    "threadP95": -20.257,
+    "threadMax": 22.613,
+    "wallP50": 12.859,
+    "wallP95": -19.288,
+    "wallMax": 15.907
+   },
+   "B2_vs_A2": {
+    "thread": -7.082,
+    "wall": -3.377,
+    "planner": -73.372,
+    "newKeys": -96.804,
+    "threadP50": 2.389,
+    "threadP95": 19.605,
+    "threadMax": -57.842,
+    "wallP50": 1.853,
+    "wallP95": 87.102,
+    "wallMax": -57.648
+   }
+  },
+  "landingOnly": {
+   "B1_vs_A1": {
+    "thread": 9.411,
+    "wall": 5.008,
+    "planner": -77.047,
+    "newKeys": -97.949,
+    "threadP50": 15.497,
+    "threadP95": 55.4,
+    "threadMax": -53.508,
+    "wallP50": 12.149,
+    "wallP95": 57.933,
+    "wallMax": -62.953
+   },
+   "B2_vs_A2": {
+    "thread": 1.909,
+    "wall": 9.677,
+    "planner": -58.707,
+    "newKeys": -97.949,
+    "threadP50": 2.155,
+    "threadP95": 21.721,
+    "threadMax": 40.014,
+    "wallP50": 0.781,
+    "wallP95": 49.981,
+    "wallMax": 21.087
+   }
+  },
+  "preTravel": {
+   "B1_vs_A1": {
+    "thread": -13.099,
+    "wall": -11.493,
+    "planner": -65.686,
+    "newKeys": -88.347,
+    "threadP50": -8.748,
+    "threadP95": -18.773,
+    "threadMax": -60.956,
+    "wallP50": -4.045,
+    "wallP95": -12.357,
+    "wallMax": -66.685
+   },
+   "B2_vs_A2": {
+    "thread": -18.352,
+    "wall": -15.058,
+    "planner": -80.104,
+    "newKeys": -88.347,
+    "threadP50": -11.2,
+    "threadP95": -22.476,
+    "threadMax": 100.003,
+    "wallP50": -13.408,
+    "wallP95": -18.852,
+    "wallMax": 52.628
+   }
+  }
+ }
+}
