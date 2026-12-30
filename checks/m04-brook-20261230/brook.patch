@@ -1,0 +1,389 @@
+diff --git a/src/preview/m04-tour/brook-art.ts b/src/preview/m04-tour/brook-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/brook-art.ts
+@@ -0,0 +1,202 @@
++// Original cut-paper forest stag. Metres, Y up. One bank, two joint pivots,
++// one distant silhouette. Only the active guide can move the two pivots.
++import {Vector3 as V, Mesh} from "three"
++import {Ink,P,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import site from "./brook-forge.json"
++
++const {cos,sin,PI}=Math,turn=PI*2
++const {shoulder:[X,Y,Z],heading:h}=site,C=cos(h),S=sin(h)
++const at=(x:number,y:number,z:number)=>new V(X+C*x+S*z,Y+y,Z-S*x+C*z)
++const ochre=0xc76b34,toast=0x94462e,sun=0xe69349,velvet=0x583237,hoof=0x30222a
++type Floor=(x:number,z:number)=>number
++type MapPoint=(x:number,y:number,z:number)=>V
++
++// Elliptical loft along the spine, haunch or cheek. Vary facets on top and belly.
++function hide(ink:Ink,point:MapPoint,rows:number[][],n:number,back:number,side:number,bib:number){
++  const edge=([x,y,ry,rz]:number[],a:number)=>point(x,y+ry*cos(a),rz*sin(a))
++  for(let j=1;j<rows.length;j++){
++    const a=rows[j-1],b=rows[j]
++    for(let k=0;k<n;k++){
++      const u=turn*k/n,v=turn*(k+1)/n,d=cos((u+v)/2)
++      const color=d>.58?back:d<-.72?bib:side
++      if(!a[2])ink.tri(edge(a,u),edge(b,v),edge(b,u),color)
++      else if(!b[2])ink.tri(edge(a,u),edge(a,v),edge(b,u),color)
++      else ink.quad(edge(a,u),edge(a,v),edge(b,v),edge(b,u),color)
++    }
++  }
++}
++function stone(ink:Ink,q:V,rx:number,ry:number,rz:number,a:number,b:number,n=6){
++  const ring=(i:number,k:number)=>q.clone().add(new V(rx*cos(i*turn/n)*k,0,rz*sin(i*turn/n)*k))
++  const top=q.clone();top.y+=ry
++  const foot=q.clone();foot.y-=ry*.87
++  for(let j=0;j<n;j++){
++    const l=ring(j,1),r=ring(j+1,1)
++    ink.tri(l,top,r,j%3===0?b:a)
++    ink.tri(l,r,foot,b)
++  }
++}
++function body(ink:Ink,floor:Floor,far:boolean){
++  const rows=[[-.19,.016,0,0],[.01,.014,.298,.204],[.24,-.012,.31,.217],
++    [.66,.005,.258,.192],[.9,.01,.304,.235],[1.11,.021,.236,.166],[1.18,.02,0,0]]
++  hide(ink,at,rows,far?5:10,toast,ochre,P.ivory)
++  const tail=at(1.28,-.093,0)
++  tube(ink,at(1.055,.17,0),tail,.086,.029,P.ivory,far?3:6,sun,0,false)
++  for(const s of [-1,1]){
++    const reach=s*.085,w=s*.12
++    for(const hind of [false,true]){
++      const hip=at(hind ? .93:.05,-.058,w)
++      const knee=at(hind ? .78:.02+reach,-.357,w)
++      const joint=at(hind?1.047-reach:.008+reach,-.593,w*1.22)
++      const foot=at(hind ? .975-reach*1.8:-.061+reach*1.65,0,w*1.34)
++      foot.y=floor(foot.x,foot.z)-.018
++      const ankle=foot.clone().add(new V(.018,.116,0))
++      const n=far?3:6
++      tube(ink,hip,knee,hind ? .141:.116,hind ? .081:.052,ochre,n,sun,0,false)
++      tube(ink,knee,joint,hind ? .083:.051,.042,toast,n,ochre,0,false)
++      tube(ink,joint,ankle,.042,.032,velvet,n,toast,0,false)
++      tube(ink,ankle,foot,.04,.056,hoof,n,velvet,0,!far)
++    }
++    if(far)continue
++    // Painted diamonds follow the side of the hide on both flanks.
++    for(const [x,y]of [[.18,.105],[.27,.02],[.35,.123],[.47,.054],[.57,.127],[.67,.074],[.79,.149],[.89,.062],[.999,.123]]){
++      const j=rows.findIndex(r=>r[0]>=x),a=rows[j-1],b=rows[j]
++      const spot=(dx:number,dy:number)=>{
++        const lerp=(m:number)=>a[m]+(b[m]-a[m])*(x+dx-a[0])/(b[0]-a[0])
++        return at(x+dx,y+dy,s*(.005+lerp(3)*Math.sqrt(1-((y+dy-lerp(1))/lerp(2))**2)))
++      }
++      ink.quad(spot(-.044,0),spot(0,.031),spot(.044,0),spot(0,-.024),P.ivory,.11)
++    }
++  }
++}
++function crest(ink:Ink,point:MapPoint,far:boolean){
++  hide(ink,point,[[-.566,-.19,0,0],[-.462,-.164,.068,.077],[-.243,-.037,.115,.119],
++    [-.113,.02,.148,.138],[.053,.016,.087,.107],[.091,.008,0,0]],far?5:8,sun,ochre,P.ivory)
++  stone(ink,point(-.538,-.183,0),.083,.076,.072,hoof,velvet,far?4:7)
++  for(const s of [-1,1]){
++    const base=point(-.049,.071,.064*s),tip=point(.148,.282,.212*s)
++    const l=point(-.06,.216,.151*s),r=point(.092,.108,.165*s)
++    ink.quad(base,l,tip,r,toast)
++    if(!far){
++      ink.tri(point(-.032,.128,.138*s),tip,point(.038,.209,.199*s),0xf3ab88)
++      stone(ink,point(-.218,.015,.12*s),.036,.031,.018,hoof,hoof,6)
++      stone(ink,point(-.233,.023,.137*s),.009,.01,.007,0xffffff,0xfff6dc,4)
++    }
++    const a=point(-.118,.104,.07*s),b=point(-.137,.297,.109*s)
++    const c=point(.04,.465,.214*s),d=point(.156,.672,.208*s)
++    const branch=(f:V,t:V,w:number,r:number)=>
++      tube(ink,f,t,w,r,r?P.brass:P.ivory,far?3:5,P.gold,.17,false)
++    branch(a,b,.042,.035);branch(b,c,.038,.025);branch(c,d,.026,0)
++    branch(b,point(-.284,.446,.175*s),.026,0)
++    if(!far){
++      branch(c,point(-.062,.652,.261*s),.024,0)
++      branch(c.clone().lerp(d,.4),point(.259,.62,.319*s),.016,0)
++    }
++  }
++}
++const drop=1.325,nod=.82
++const poll=(a:number)=>at(-.49*cos(a)-.61*sin(a),-.49*sin(a)+.61*cos(a),0)
++function throat(ink:Ink,p:V,q:V,far:boolean){
++  tube(ink,p,q,.246,.126,ochre,far?5:10,sun,0,false)
++  if(!far){
++    const side=new V(-.147,-.119,0)
++    tube(ink,p.clone().add(side),q.clone().addScaledVector(side,.52),.08,.052,P.ivory,7,P.gold,0,false)
++  }
++}
++
++// Clumps point upstream in irregular fans. Stems, petals and ripples are static.
++function bank(ink:Ink,floor:Floor,far:boolean){
++  const radial=(a:number,r:number,y:number)=>new V(cos(a)*r,y,sin(a)*r)
++  site.rock.forEach(([x,z,r],j)=>{
++    const v=new V(x,floor(x,z)+r*.1,z)
++    stone(ink,v,r,r*.6,r*.78,j%2?0x71968b:0x738f96,0x465669,far?4:7)
++    if(!far)stone(ink,v.add(radial(j,r*.68,-.017)),r*.46,r*.34,r*.39,0x85a88d,P.moss,6)
++  })
++  site.bank.forEach(([x,z,r],j)=>{
++    const centre=new V(x,floor(x,z)-.05,z)
++    for(let k=0;k<(far?5:13);k++){
++      const a=j*3.22+k*2.399,scale=r*(.69+.16*cos(a))
++      const root=centre.clone().add(radial(a,.12*r,0))
++      const mid=root.clone().add(radial(a,.2*scale,.55*scale))
++      const tip=root.clone().add(radial(a,(k%3 ? .38:.67)*scale,(k%3?1.14:.72)*scale))
++      tip.x+=.11*r
++      const w=radial(a+1.57,far ? .087:.04,0)
++      const l=mid.clone().sub(w),u=mid.clone().add(w)
++      if(far)ink.tri(root.clone().sub(w),root.clone().add(w),tip,j%2?0x5a9870:0x729960)
++      else{
++        ink.tri(root,l,u,k%2?0x307264:0x408567)
++        ink.tri(l,tip,u,k%2?0x84b96e:0xadcb72)
++      }
++      if(k<(far?1:4)){
++        const end=root.clone().add(radial(a,r*.19,r*(1.03+.21*sin(a))))
++        const plume=end.clone().add(radial(a,.08*r,r*.255));plume.x+=.096*r
++        const breath=radial(a+1.65,.029,0)
++        ink.tri(root,end.clone().sub(breath),end.clone().add(breath),0xb8a765)
++        tube(ink,end,plume,far ? .06:.047,0,j%3?P.gold:0xf7d99f,far?3:5,P.ivory,.08,false)
++      }
++    }
++  })
++  if(far)return
++  for(const [x,z,r]of site.iris){
++    const root=new V(x,floor(x,z),z),stem=root.clone();stem.y+=r
++    tube(ink,root,stem,.015,.011,P.jade,4,P.pear,0,false)
++    for(let j=0;j<6;j++){
++      const a=turn*j/6+x,p=stem.clone().add(radial(a,.085,.06))
++      const l=p.clone().add(radial(a+1.57,.047,0)),u=p.clone().add(radial(a-1.57,.047,0))
++      const tip=stem.clone().add(radial(a,j%2 ? .147:.072,j%2 ? .018:.164))
++      ink.tri(stem,l,u,0x876acc,.13);ink.tri(l,tip,u,j%2?0xb79df1:0xdad0ff,.16)
++    }
++    stone(ink,stem.add(new V(0,.056,0)),.041,.05,.041,P.gold,P.ivory,5)
++  }
++  const [x,y,z]=site.glint
++  const ripple=(a:number,r:number)=>{
++    const u=r*cos(a),v=r*sin(a)
++    return new V(x+u,y+.037*u+.018*v,z+v)
++  }
++  for(let j=0;j<4;j++){
++    const a=-2.59+(j%2)*1.19+(j>1 ? .19:0),r=.161+.059*j
++    for(let i=0;i<6;i++){
++      const k=a+i*.16
++      ink.quad(ripple(k,r),ripple(k+.16,r),ripple(k+.16,r+.023),ripple(k,r+.023),j%2?P.mint:P.ivory,.36)
++    }
++  }
++}
++
++export function dressBrook(visual:ReturnType<typeof installTrail>,floor:Floor){
++  const first=visual.items.length,bucket=Math.floor(X/site.tile)+"/"+Math.floor(Z/site.tile)
++  function plate(name:string,ink:Ink){
++    const mesh=new Mesh(ink.geometry(),visual.material);mesh.name="brook-"+name
++    return mesh
++  }
++  const close=new Ink(),distant=new Ink(),neckArt=new Ink(),headArt=new Ink()
++  bank(close,floor,false);body(close,floor,false)
++  throat(neckArt,new V(),new V(-.49,.61,0),false)
++  crest(headArt,(x,y,z)=>new V(x,y,z),false)
++  bank(distant,floor,true);body(distant,floor,true)
++  const base=poll(drop)
++  throat(distant,at(0,0,0),base,true)
++  crest(distant,(x,y,z)=>{
++    const u=x*cos(nod)-y*sin(nod)
++    return base.clone().add(new V(C*u+S*z,x*sin(nod)+y*cos(nod),-S*u+C*z))
++  },true)
++  const closeup=plate("bank",close),neck=plate("neck",neckArt),head=plate("head",headArt)
++  neck.position.set(X,Y,Z)
++  let previous=-1
++  function pose(lift:number){
++    if(lift===previous)return
++    previous=lift
++    const a=drop*(1-lift),u=-.49*cos(a)-.61*sin(a)
++    neck.rotation.set(0,h,a,"YXZ")
++    head.position.set(X+C*u,Y-.49*sin(a)+.61*cos(a),Z-S*u)
++    head.rotation.set(0,h,nod*(1-lift),"YXZ")
++  }
++  pose(0)
++  for(const part of [closeup,neck,head])visual.add(part,"wings",bucket)
++  visual.add(plate("far",distant),"wings",bucket,1)
++  // All parts must change LOD together even when the head is raised.
++  const group=visual.items.slice(first),box=group[0].box.clone()
++  for(const item of group)box.union(item.box)
++  box.expandByPoint(new V(X, Y+1.38, Z)).expandByScalar(.06)
++  for(const item of group)item.box.copy(box)
++  return {pose,visible:()=>visual.root.visible&&closeup.visible&&neck.visible&&head.visible}
++}
+diff --git a/src/preview/m04-tour/brook-forge.json b/src/preview/m04-tour/brook-forge.json
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/brook-forge.json
+@@ -0,0 +1,32 @@
++{
++ "title":"溪风涧 · 芦汀见鹿",
++ "way":"cw-east",
++ "body":"creekwind-brook",
++ "tile":24,
++ "home":[341.464,18.6173,84.848],
++ "watch":[341.469,16.618,76.961],
++ "shoulder":[344.965,16.356,73.45],
++ "heading":-0.453,
++ "bank":[[339.38,71.75,1],
++        [340.02,72.34,0.81],
++        [340.38,71.35,0.67],
++        [338.96,72.36,0.72],
++        [338.31,71.14,1.18],
++        [346.77,75.09,0.88],
++        [347.24,75.48,0.62],
++        [347.1,74.53,0.72],
++        [338.87,75.31,0.69]],
++ "rock":[[339.7,71.61,0.65],
++        [340.49,72.53,0.32],
++        [338.63,71.69,0.75],
++        [346.85,75.17,0.45],
++        [347.43,75.41,0.34],
++        [338.89,75.49,0.36]],
++ "iris":[[339.63,72.37,0.67],
++        [339.98,71.94,0.82],
++        [340.39,72.06,0.52],
++        [346.57,75.33,0.62],
++        [346.97,75.24,0.73],
++        [338.84,75.47,0.62]],
++ "glint":[344.116,15.446,73.037]
++}
+diff --git a/src/preview/m04-tour/brook.ts b/src/preview/m04-tour/brook.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/brook.ts
+@@ -0,0 +1,111 @@
++// The existing atlas owns navigation, input, pause and dismissal.
++// A sighting is earned only after watching from dry ground and walking back.
++import {Vector3,type Camera} from "three"
++import {terrainSurface} from "../../cartography/ravine-habitat"
++import {height} from "../../land"
++import {dressBrook} from "./brook-art"
++import site from "./brook-forge.json"
++
++type Former=typeof import("./lake").makeLake
++type Layer=Parameters<Former>[1]
++type Foot=Parameters<Layer>[0]
++const roof=(x:number,z:number)=>terrainSurface(height,x,z)
++const {home,watch,shoulder}=site
++const gap=(p:Foot,at:number[])=>Math.hypot(at[0]-p.x,at[2]-p.z)
++const atHome=(p:Foot)=>gap(p,home)<2.05&&Math.abs(p.y-home[1])<.86
++const atBank=(p:Foot)=>gap(p,watch)<1.22&&Math.abs(p.y-watch[1])<.62
++const direction=(p:Foot,at:number[],yaw:number)=>
++  "↑↗→↘↓↙←↖"[Math.round((Math.atan2(at[0]-p.x,p.z-at[2])-yaw)*4/Math.PI)&7]
++
++export function makeBrook(prior:ReturnType<Former>,layer:Layer,toast:Parameters<Former>[2],
++                          visual:Parameters<Former>[3]){
++  const deer=visual&&dressBrook(visual,roof)
++  const last=new Vector3(),clip=new Vector3()
++  let phase=0,footing=false,quiet=false,elapsed=0,recorded=false
++  function reset(){
++    if(elapsed)deer?.pose(0)
++    quiet=false;elapsed=0
++  }
++  function pause(){
++    if(phase===1)reset()
++    footing=false
++    prior.pause()
++  }
++  function stop(){
++    if(phase){reset();phase=0;footing=false}
++  }
++  function clear(){stop();prior.clear()}
++  function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
++    if(!phase){prior.step(p,foot,yaw,busy);return}
++    const moved=Math.hypot(p.x-last.x,p.y-last.y,p.z-last.z)
++    if(busy||moved>.55||layer(p)!=="L0"||gap(p,home)>17){stop();return}
++    const still=foot&&footing&&moved<.006
++    last.set(p.x,p.y,p.z);footing=foot
++    if(phase===1){
++      quiet=still&&atBank(p)
++      if(!quiet&&elapsed)reset()
++    }else if(still&&atHome(p)&&gap(p,home)<1.32){
++      recorded=true;stop()
++      toast("已收录 · 芦汀见鹿")
++    }
++  }
++  function inView(camera:Camera,x:number,y:number,z:number){
++    clip.set(x,y,z).project(camera)
++    return Math.abs(clip.x)<.9&&Math.abs(clip.y)<.86&&Math.abs(clip.z)<1
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!phase){prior.observe(camera,dt,playing);return}
++    if(!deer||!playing||!(dt>0)||!Number.isFinite(dt)){if(phase===1)reset();return}
++    if(phase===2){
++      // Ease back to drinking with the visitor's retreat, no idle animation.
++      const t=Math.min(1,Math.max(0,(last.z-watch[2]-1.4)/4.5))
++      deer.pose(1-t*t*(3-2*t));return
++    }
++    if(!quiet||!deer.visible()||!inView(camera,344.116,15.511,73.037)||!inView(camera,344.574,17.638,73.491)){
++      if(elapsed)reset()
++      return
++    }
++    elapsed+=Math.min(dt,.08)
++    const t=Math.min(1,Math.max(0,(elapsed-.38)/1.14))
++    deer.pose(t*t*(3-2*t))
++    if(elapsed>=1.88){
++      phase=2;toast("鹿角映水 · 沿原路退回小道")
++    }
++  }
++  function hint(p:Foot,yaw:number){
++    if(!phase)return prior.hint(p,yaw)
++    if(phase===2&&gap(p,home)<1.32)return "在渡口小道站稳 · 收录小记"
++    if(phase===1&&atBank(p)){
++      if(!quiet)return "留在干坡 · 松开脚步"
++      if(elapsed>0)return elapsed>.38?"水鹿抬头 · 再静候片刻":"溪声渐静 · 别惊动它"
++      return direction(p,shoulder,yaw)+" 看向苇间的水鹿"
++    }
++    const dest=phase===1?watch:home
++    return direction(p,dest,yaw)+(phase===1?" 下坡到苇湾 · 勿入水 ":" 回上溪渡口小道 ")+Math.ceil(gap(p,dest))+" m"
++  }
++  function menu(list:HTMLElement,p:Foot,close:()=>void){
++    prior.menu(list,p,()=>{stop();close()})
++    if(!deer||prior.active()||layer(p)!=="L0"||(!phase&&!atHome(p)))return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Brook="creekwind-brook";panel.open=true
++    head.textContent=phase?site.title+(phase===1?" · 望溪":" · 归途"):recorded?"已收录 · 芦汀见鹿":site.title
++    panel.append(head)
++    const b=document.createElement("button"),mark=document.createElement("span")
++    const group=document.createElement("span"),note=document.createElement("small")
++    b.type="button";mark.className="way-code";mark.textContent=phase?"×":"↟"
++    note.textContent=phase===2?"循原路返回小道，停步收录。":"从桥西沿干坡向北，站定看鹿饮水，等它抬头再退回。"
++    group.append(phase?"结束观鹿指引":recorded?"重访芦汀":"去溪边观鹿",note)
++    b.append(mark,group)
++    b.onclick=()=>{
++      const start=!phase;clear()
++      if(start&&atHome(p)&&layer(p)==="L0"){
++        phase=1;last.set(p.x,p.y,p.z)
++        toast("桥西向北 · 水鹿藏在芦苇间")
++      }
++      close()
++    }
++    panel.append(b);list.prepend(panel)
++  }
++  return {step,observe,pause,hint,menu,clear,active:()=>!!phase||prior.active(),
++    snapshot:()=>phase?{...prior.snapshot(),leg:"brook" as const,index:phase,recorded}:recorded?{...prior.snapshot(),brook:true}:prior.snapshot()}
++}
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -4,4 +4,5 @@
+ import {makeTour as six} from "./prism"
+ import {makeLake} from "./lake"
++import {makeBrook} from "./brook"
+ import {bridge} from "./paths"
+ import {dressQuay} from "./tea-art"
+@@ -47,5 +48,5 @@
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+   collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
+-  const original=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const original=makeBrook(makeLake(six(layer,view,d,toast),layer,toast,visual),layer,toast,visual)
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -167,5 +167,8 @@
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+-    "src/preview/m04-tour/tea.ts": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
++    "src/preview/m04-tour/brook.ts": "f390013fc6406464291e2491c13ffec8a104f11c41c91149940e6edfa9b8a66b",
++    "src/preview/m04-tour/brook-art.ts": "cc7ce328e25c6532a28959fa81e90c7093c0d49db7f796806cf2d3609b97c994",
++    "src/preview/m04-tour/brook-forge.json": "8f369cc8f386590d226f0ecd2ff6a98c50017993a76bfb300eb0b811a6bcbc4e",
++    "src/preview/m04-tour/tea.ts": "eba7534462809c2f5720e969071cca4bd53b65accc8b85cc35ec2d2b214d14a0",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
