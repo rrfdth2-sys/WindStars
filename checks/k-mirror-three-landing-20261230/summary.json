@@ -1,0 +1,375 @@
+{
+  "scope": "One fresh CPU session with DOM substitutes and production map, guide and rail callbacks. No browser, Android, driving, collection or player saves.",
+  "source": "b781b2a6ecd3a2f1db5b09544203d6b61aa6696642e02d270b4b4b7bb7c545d7",
+  "patch": "c65cc1ea494de239843e120786968a0e6a8fd3f6a764ecea0d0d3447129f1494",
+  "rawSha256": {
+    "passage": "4e2a1b256b98989f04a9ee0d0eeff1627eb5e083fbf78eaa0a756f2506519f96",
+    "boundary": "bfaf359b3731a17570a31ab210c56468fd038ad4b2f1fb49189197502e44b82d"
+  },
+  "normalizedPassage": "d888344be8459da04792c012551a97c2adc8a69dbfc8f5fc4a98236cf9638fe6",
+  "steps": {
+    "warmup": 10,
+    "tourSamples": 223,
+    "additionalSamples": 200,
+    "acceptedMapSteps": [
+      44,
+      87,
+      127,
+      167,
+      203,
+      239,
+      272,
+      409
+    ],
+    "end": 441
+  },
+  "scene": {
+    "steps": 223,
+    "gate": {
+      "L0/empty": 68,
+      "L-2/cascade": 42,
+      "L0/roost": 39,
+      "L+1/windward": 39,
+      "L-1/empty": 35
+    },
+    "cross": 0,
+    "underAbove": 0,
+    "aboveUnder": 0
+  },
+  "contracts": [
+    "东坡绕行",
+    "风梳双岩",
+    "归燕隘",
+    "巡矿环线",
+    "去晒染坡",
+    "岩台晒染坡",
+    "回潮汐廊",
+    "返回风语草原"
+  ],
+  "hiddenCases": 3,
+  "originalMenuOwners": [
+    "tea",
+    "meadow",
+    "pass",
+    "mines",
+    "return",
+    "lake",
+    "prism"
+  ],
+  "arrivals": [
+    {
+      "id": "arrive-fork",
+      "layer": "L-2",
+      "steps": 76,
+      "p": [
+        -106,
+        -25.987899169921874,
+        -160
+      ],
+      "ground": true
+    },
+    {
+      "id": "arrive-roost",
+      "layer": "L0",
+      "steps": 119,
+      "p": [
+        -112.54168701171875,
+        6.173873558044433,
+        -15.907232284545898
+      ],
+      "ground": true
+    },
+    {
+      "id": "arrive-windward",
+      "layer": "L+1",
+      "steps": 159,
+      "p": [
+        130,
+        78.31181396484375,
+        -142
+      ],
+      "ground": true
+    },
+    {
+      "id": "arrive-lake",
+      "layer": "L0",
+      "steps": 199,
+      "p": [
+        -15.499763488769531,
+        2.0471047306060792,
+        75.49881744384766
+      ],
+      "ground": true
+    },
+    {
+      "id": "arrive-prism",
+      "layer": "L-1",
+      "steps": 235,
+      "p": [
+        -113.80000305175781,
+        -9.68784080505371,
+        -93.19999694824219
+      ],
+      "ground": true
+    }
+  ],
+  "layers": {
+    "L0": 20,
+    "L+1": 4,
+    "L+2": 8,
+    "L-1": 6,
+    "L-2": 6
+  },
+  "phases": {
+    "board": 305,
+    "ride": 336,
+    "exit": 353,
+    "walk": 384
+  },
+  "ungroundedFollowupSteps": [
+    240,
+    241,
+    242,
+    273,
+    274,
+    275,
+    410,
+    411,
+    412
+  ],
+  "checks": [
+    {
+      "id": "after-prism",
+      "n": 238,
+      "p": [
+        -113.80000305175781,
+        -9.687893257141113,
+        -93.19999694824219
+      ],
+      "layer": "L-1",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false
+    },
+    {
+      "id": "crystal",
+      "n": 239,
+      "p": [
+        -144,
+        -9.641999868869782,
+        -98
+      ],
+      "layer": "L-1",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false,
+      "accepted": true,
+      "dn": 1,
+      "notice": "地图选点 · L-1"
+    },
+    {
+      "id": "crystal-stable",
+      "n": 271,
+      "p": [
+        -144,
+        -9.687899932861328,
+        -98
+      ],
+      "layer": "L-1",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false,
+      "dry": true,
+      "standing": true
+    },
+    {
+      "id": "wrong-layer",
+      "n": 271,
+      "p": [
+        -144,
+        -9.687899932861328,
+        -98
+      ],
+      "layer": "L-1",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false,
+      "accepted": false,
+      "dn": 0,
+      "notice": "附近没有本层可站立的干地，请放大地图重选或使用其他地标"
+    },
+    {
+      "id": "low",
+      "n": 272,
+      "p": [
+        -90.02,
+        -25.528000442504883,
+        -198.24
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false,
+      "accepted": true,
+      "dn": 1,
+      "notice": "地图选点 · L-2"
+    },
+    {
+      "id": "low-stable",
+      "n": 304,
+      "p": [
+        -90.0199966430664,
+        -25.57390151977539,
+        -198.24000549316406
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": true,
+      "exit": false,
+      "dry": true,
+      "standing": true
+    },
+    {
+      "id": "seated",
+      "n": 352,
+      "p": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "ground": true,
+      "cap": false,
+      "board": false,
+      "exit": true
+    },
+    {
+      "id": "seated-cascade",
+      "n": 352,
+      "p": [
+        -89.84000000001306,
+        -24.937,
+        -196.22
+      ],
+      "layer": "L-2",
+      "phase": "ride",
+      "ground": true,
+      "cap": false,
+      "board": false,
+      "exit": true,
+      "accepted": false,
+      "dn": 0,
+      "notice": "请先停靠，正常下车并走回站台"
+    },
+    {
+      "id": "dismounted",
+      "n": 408,
+      "p": [
+        -90.0199966430664,
+        -25.57390151977539,
+        -198.24000549316406
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": true,
+      "exit": false
+    },
+    {
+      "id": "free-cascade",
+      "n": 409,
+      "p": [
+        -106,
+        -25.942,
+        -160
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": true,
+      "exit": false,
+      "accepted": true,
+      "dn": 1,
+      "notice": "地图选点 · L-2"
+    },
+    {
+      "id": "free-cascade-stable",
+      "n": 441,
+      "p": [
+        -106,
+        -25.987899169921874,
+        -160
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false,
+      "dry": true,
+      "standing": true
+    },
+    {
+      "id": "revisit",
+      "n": 441,
+      "p": [
+        -106,
+        -25.987899169921874,
+        -160
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false
+    },
+    {
+      "id": "guide-cleared",
+      "n": 441,
+      "p": [
+        -106,
+        -25.987899169921874,
+        -160
+      ],
+      "layer": "L-2",
+      "phase": "walk",
+      "ground": true,
+      "cap": true,
+      "board": false,
+      "exit": false
+    }
+  ],
+  "afterSeatGuide": {
+    "leg": "cascade",
+    "hint": "→ 沿干路找幼菌 · 6 m",
+    "step": 441
+  },
+  "station": "m02.tide-ledge.b",
+  "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0
+  ],
+  "postSeatPanels": [
+    "m04Cascade",
+    "m04Tour"
+  ],
+  "web": "HOLD / NOT RUN",
+  "android": "HOLD / NOT RUN"
+}

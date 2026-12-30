@@ -1,0 +1,190 @@
+{
+  "crystal": {
+    "name": "crystal-blank",
+    "layer": "L-1",
+    "x": -144,
+    "z": -98,
+    "before": 563,
+    "ok": true,
+    "point": [
+      -144,
+      -9.641999868869782,
+      -98
+    ],
+    "solverOnTap": 1,
+    "foot": [
+      -144,
+      -9.687899932861328,
+      -98
+    ],
+    "grounded": 16,
+    "drift": 9.5367431640625e-07,
+    "stand": true,
+    "capsule": true,
+    "health": 100,
+    "actual": "L-1",
+    "dry": true,
+    "end": 612,
+    "bypass": 0,
+    "restored": 612,
+    "board": false,
+    "station": "m02.jade-west-return.bank",
+    "usable": true
+  },
+  "wrong": {
+    "name": "wrong-deck",
+    "layer": "L-2",
+    "x": -70,
+    "z": -126,
+    "before": 612,
+    "ok": false,
+    "point": [
+      -144,
+      -9.687899932861328,
+      -98
+    ],
+    "solverOnTap": 0,
+    "note": "附近没有本层可站立的干地，请放大地图重选或使用其他地标",
+    "usable": false
+  },
+  "low": {
+    "id": "platform",
+    "layer": "L-2",
+    "ground": true,
+    "swim": false,
+    "steps": 57,
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "fallback": "",
+    "rider": false,
+    "carrier": false,
+    "railClear": true,
+    "block": "",
+    "p": [
+      -90.0199966430664,
+      -25.57390151977539,
+      -198.24000549316406
+    ],
+    "phase": "walk",
+    "station": "m02.tide-ledge.b",
+    "gear": 0,
+    "car": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0
+    ],
+    "board": true,
+    "exit": false,
+    "mounted": false,
+    "busy": false,
+    "capsule": true,
+    "lastRider": null,
+    "hp": 100,
+    "bypass": 0,
+    "restored": 57,
+    "standing": true
+  },
+  "seated": {
+    "id": "rejected-seated",
+    "layer": "L-2",
+    "ground": true,
+    "swim": false,
+    "steps": 225,
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+      true,
+      true
+    ],
+    "fallback": "",
+    "rider": true,
+    "carrier": false,
+    "railClear": false,
+    "block": "请先停靠，正常下车并走回站台",
+    "p": [
+      -89.84000000001306,
+      -24.937,
+      -196.22
+    ],
+    "note": "请先停靠，正常下车并走回站台",
+    "phase": "ride",
+    "station": "m02.tide-ledge.b",
+    "gear": 0,
+    "car": [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0
+    ],
+    "board": false,
+    "exit": true,
+    "mounted": true,
+    "busy": true,
+    "capsule": false,
+    "lastRider": true,
+    "hp": 100,
+    "bypass": 0,
+    "restored": 225,
+    "standing": true
+  },
+  "landmarksByLayer": {
+    "L0": 20,
+    "L+2": 8,
+    "L+1": 4,
+    "L-1": 6,
+    "L-2": 6
+  },
+  "blockCases": [
+    {
+      "rider": true,
+      "carrier": true,
+      "railClear": true,
+      "blocked": true
+    },
+    {
+      "rider": true,
+      "carrier": true,
+      "railClear": false,
+      "blocked": true
+    },
+    {
+      "rider": true,
+      "carrier": false,
+      "railClear": true,
+      "blocked": true
+    },
+    {
+      "rider": true,
+      "carrier": false,
+      "railClear": false,
+      "blocked": true
+    },
+    {
+      "rider": false,
+      "carrier": true,
+      "railClear": true,
+      "blocked": true
+    },
+    {
+      "rider": false,
+      "carrier": true,
+      "railClear": false,
+      "blocked": true
+    },
+    {
+      "rider": false,
+      "carrier": false,
+      "railClear": true,
+      "blocked": false
+    },
+    {
+      "rider": false,
+      "carrier": false,
+      "railClear": false,
+      "blocked": true
+    }
+  ]
+}

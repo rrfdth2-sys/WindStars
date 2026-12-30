@@ -1,0 +1,255 @@
+{
+  "stockCommit": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+  "landingCommit": "8f747ddfe7af4159ceeac52366982175184fffa7",
+  "journalsCommit": "c064f338fa7ba96cd6de078b6e772d16e3fac2c5",
+  "hashes": {
+    "stock": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+    "landing": "2922a1726a93b953ae36c0bb5405dcc22dc75a86f597f551da5016b95c39c4d2",
+    "journals": "cf1e56844e417cde01d3a2fd5c8a0c20c04d07c63681e8c188fbae345a613995",
+    "joint": "b781b2a6ecd3a2f1db5b09544203d6b61aa6696642e02d270b4b4b7bb7c545d7"
+  },
+  "sourceFiles": [
+    861,
+    870
+  ],
+  "preserved": 857,
+  "landingPatch": "ade820f5846aa2daa62121760c80c5c52fd513972a3e10a6470bb82e2b127920",
+  "journalsPatch": "4afb206555ff192539e406b44df3dee19e3807a0c8db4194d4d1deec2ab14cce",
+  "jointPatch": "c65cc1ea494de239843e120786968a0e6a8fd3f6a764ecea0d0d3447129f1494",
+  "bytes": 49112,
+  "overlap": [],
+  "sourcePins": [
+    87,
+    96
+  ],
+  "history": [
+    {
+      "patch": "landing.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "landing",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "journals.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "joint.patch",
+      "options": [],
+      "check": 1,
+      "applied": false,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "landing.patch",
+      "options": [
+        "-R"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "journals",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "journals.patch",
+      "options": [
+        "-R"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "stock",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "journals.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "journals",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "landing.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "journals.patch",
+      "options": [
+        "-R"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "landing",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "landing.patch",
+      "options": [
+        "-R"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "stock",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "joint.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "joint.patch",
+      "options": [
+        "-R",
+        "--include=src/perf-travel.ts"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "journals",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "joint.patch",
+      "options": [
+        "--include=src/perf-travel.ts"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "joint.patch",
+      "options": [
+        "-R",
+        "--exclude=src/perf-travel.ts"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "landing",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "joint.patch",
+      "options": [
+        "--exclude=src/perf-travel.ts"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    },
+    {
+      "patch": "joint.patch",
+      "options": [
+        "-R"
+      ],
+      "check": 0,
+      "applied": true,
+      "tree": "stock",
+      "pins": 87,
+      "files": 861
+    },
+    {
+      "patch": "joint.patch",
+      "options": [],
+      "check": 0,
+      "applied": true,
+      "tree": "joint",
+      "pins": 96,
+      "files": 870
+    }
+  ],
+  "changed": {
+    "src/perf-travel.ts": {
+      "before": "e119de0a71b59954c24ea056f5b153d1cfcc078de9c63e2867c567fefbba873c",
+      "after": "fd99de5f0670c0cf439074a00d2404fdbf644d1a1c59e66e95b17bca17a18d92"
+    },
+    "src/preview/m04-d/ridge.ts": {
+      "before": "acac639bbbe86294a7ff8e384c214d860379d9d3775789baa019e1bac1d01cee",
+      "after": "dfcebdde1dff9b9c35e007350dd7236a525f36bdae44cb2069f97b62302a9bb4"
+    },
+    "src/preview/m04-tour/cascade-art.ts": {
+      "before": null,
+      "after": "b1b252f14a6a04d1c56e74d202f7203db49fcabd121ae6f25c55039c48742d49"
+    },
+    "src/preview/m04-tour/cascade-forge.json": {
+      "before": null,
+      "after": "91b816ce6cde2162ac7f21b83c9fe73ec247d5b497285408dc614543227c02ed"
+    },
+    "src/preview/m04-tour/cascade.ts": {
+      "before": null,
+      "after": "2de1dac0977d401ad79ce0908a808ee41b11c9fe3930e6f60c43714a69ecce63"
+    },
+    "src/preview/m04-tour/roost-art.ts": {
+      "before": null,
+      "after": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70"
+    },
+    "src/preview/m04-tour/roost-forge.json": {
+      "before": null,
+      "after": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f"
+    },
+    "src/preview/m04-tour/roost.ts": {
+      "before": null,
+      "after": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c"
+    },
+    "src/preview/m04-tour/tea.ts": {
+      "before": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
+      "after": "28a09efd2b62c939e2c18ff42b4a408a776cec9c316c096cc72924220c792e99"
+    },
+    "src/preview/m04-tour/windward-art.ts": {
+      "before": null,
+      "after": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17"
+    },
+    "src/preview/m04-tour/windward-forge.json": {
+      "before": null,
+      "after": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d"
+    },
+    "src/preview/m04-tour/windward.ts": {
+      "before": null,
+      "after": "e7c21a890e90a2aac05d58ea71b5e2fcfdc70b38b6506ac9eacb8f438115bba4"
+    },
+    "tools/m04-69.mjs": {
+      "before": "94a9e017330aad5e6aa34ef42c9d4483ed843c3e00b5b095631753a091283c4f",
+      "after": "17dc3b29416cd638ef1e5b0d5033d66b17de9698484cdaa043b1726dbaf49aab"
+    }
+  },
+  "baselineOnly": {
+    "web": "9c8b28240bb5d6fd607b879f7bce1aa63c57dcf2f8ad8165c42999d607e255ff",
+    "flags": 57,
+    "manifestFiles": 101,
+    "assets": 70,
+    "apkSha256": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723"
+  },
+  "jointWeb": "NOT RUN",
+  "android": "NOT RUN",
+  "addedTrackM": 0
+}
