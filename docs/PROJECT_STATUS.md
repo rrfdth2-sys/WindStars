@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:59 Forge 风梢草统一批量配方技术 PASS
+
+- [28b0799](https://github.com/rrfdth2-sys/WindStars/commit/28b0799cb836d5d9ba436aa4b02a7f548b407480)，[交付核验](https://github.com/rrfdth2-sys/WindStars/blob/28b0799cb836d5d9ba436aa4b02a7f548b407480/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-grass-delivery.json) blob beb1148524b659e5d629e55fa88cbd72777a2c3b。原Quaternius CC0资产、原工坊合法依赖；默认4101/4307四/六株，变化4102/4119二/三株，4新双档.blend独立重开/8内存编辑还原、8 GLB，近155→远80面（-48.4%），根部/材质/嵌入贴图、8方向轮廓IoU平均0.92134/最低0.87022，默认4 GLB回退与原生逐字节一致；原授权环境27拒绝检查/独立26。私有ZIP 1553825B、33成员32摘要，SHA256 7a59eeb8983fd937a803517d1003197ea89b84862362e8b64dc4d8f8acfb8de5；不上传私有模型地图，正式Studio/美术批准HOLD，游戏/真机NOT RUN，未注册运行态，不动正式图冻结联锁双挡架，0碰撞0实时灯0新轨无APK。
+
 ## 2026-12-30 · 11:57 M04 L-2 悬瀑望台菌檐垂露独立原生 PASS
 
 - [d5b99ca](https://github.com/rrfdth2-sys/WindStars/commit/d5b99cace724539bbe1f9451c22c676541c0974f)，[报告及同机位离线图](https://github.com/rrfdth2-sys/WindStars/blob/d5b99cace724539bbe1f9451c22c676541c0974f/checks/m04-cascade-shelf-20261230/README.zh-CN.md) blob 9c85e19a300d69b9e34a52b433358dced81d9ea3。原L-2干路北壁苔/层菌/蕨/观察时露滴，正常地图(-106,-160)落稳，18.263924m步行往返、误差0.184609m、第475收录/631重开可读，失焦开图需重看，逐步双挡架无回退。近真实视点水滴中心26/26通视、外缘188/192，近2批3996面、远1批304面、区外0，网格属性约516000B，0新增碰撞/实时灯/存档键/轨道；14门控、同版本可逆入口核对通过。26文件回读，锁忙73未启Web、真机帧时与实际画面/旧档NOT RUN，前后图仅Blender近似，未叠前3候选或原APK。不改正式图/冻结主干PR/旧档/联锁双挡架，新轨0m。
