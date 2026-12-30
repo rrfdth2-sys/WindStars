@@ -1,0 +1,26 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1169,8 +1169,12 @@
+       released?.kind==="drive" ? released : undefined);
+     if(transported || directed || stickId>=0 || game.anim!=="dodge")dodgeTurn=0;
+-    else if(released?.kind==="dodge" && Math.abs(released.x)>Math.abs(released.y) && game.motion.age===0 &&
++    else if(released?.kind==="dodge" && game.motion.age===0 &&
+         phys.grounded && !phys.support && !game.climb && hypot(game.v.x,game.v.z)>.15){
+       const a=Math.atan2(-game.v.x,-game.v.z)-game.yaw;
+-      dodgeTurn=clamp(Math.atan2(sin(a),cos(a)),-Math.PI/2,Math.PI/2);
++      // After a crosswise strike, camera-forward can still be sideways to the actor.
++      const across=sin(a),along=cos(a);
++      if(Math.abs(released.x)>Math.abs(released.y) ||
++         (released.y>Math.abs(released.x) && Math.abs(across)>Math.abs(along)))
++        dodgeTurn=clamp(Math.atan2(across,along),-Math.PI/2,Math.PI/2);
+     }
+     world.tick(p);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "cea858a0da826a25b71532f7718adedf972cd089bb744ca5f5be9a30b9120742",
++    "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
