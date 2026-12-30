@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:21 Forge 云环逐隼原创金隼离线参数化套件 / PASS，正式入库 HOLD
+
+- [36bc653](https://github.com/rrfdth2-sys/WindStars/commit/36bc6531811af1e70918d9677c2c8313f27fac96)、[68ed20e](https://github.com/rrfdth2-sys/WindStars/commit/68ed20e1fc77ba4d7a06f709977a024b699b2b48)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/68ed20e1fc77ba4d7a06f709977a024b699b2b48/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-kestrel-delivery.json) blob 5a065c4986a665ebe45e4f2c157bce1732b52306。3e3a3cb原创几何与原绘制函数，四组float32逐字节同、144姿态矩阵最大差5.69e−14，近194面/可选远154面（原游戏远处仍隐藏），翼展2.708m，原色发光权重保留，通用GLB不能直接显示动态发光。默认/双姿态2可编辑BLEND、6GLB读回、默认逐字回退与10拒绝，独立解压25成员摘要、无原宿主重开/近远输出逐字同。私有ZIP499415B SHA256 659f63c1121a8a3efbdea8d74ff9c509e86caee0a7d3cba65f19274fa4181997，已交付用户。美术/正式工坊注册HOLD，游戏/手机/Web未测，0碰撞灯轨，不改正式地图/冻结/主线/双挡架、无APK。
+
 ## 2026-12-30 · 22:06 M04 浮光观星岛云环逐隼 / 原生 PASS，Web NOT RUN
 
 - [3e3a3cb](https://github.com/rrfdth2-sys/WindStars/commit/3e3a3cbfe775e255db6a07cf15bcccc152d05ec1)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3e3a3cbfe775e255db6a07cf15bcccc152d05ec1/checks/m04-aerie-20261230/README.zh-CN.md) blob 310ef8e8b7e11b820ac671afd9e1d5bd77ef5a75，29文件回读。原437291b L+2浮光港实际原菜单，W/S往返11.01481m/571收录、答错重看/答对回港、重访退出；63步后接地，93支撑点，9射线通视、144姿态128中心入画（尾16出画12遇原物），新增静物离散翼身最小间隔下界0.078m非连续。原创风蚀岩环白花穗金隼近飞2批1325面远1批364面，202680B属性，13距离/分区检验；原刚体碰撞灯不增、0存档键/轨，101 Web资源静态校验，真实Web锁忙NOT RUN。云环境断开后重连成功但原工作目录缺失；14项先上传Git对象，其他记录按断线前实际输出转录，缺完整逐姿态间隔表和私有网格，未重建重测；离线图非游戏，Android/硬件帧率/旧档/联合未测。原地图画质/冻结联锁双挡架/主干存档不改，新轨0m，无APK。
