@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:44 M04 悬瀑望台菌檐垂露 Web 往返 PASS
+
+- [8bb2114](https://github.com/rrfdth2-sys/WindStars/commit/8bb211419f245a60a81589462c29102e3232ac9f)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/8bb211419f245a60a81589462c29102e3232ac9f/checks/m04-four-cascade-20261230/README.zh-CN.md) blob 14a9b1ed31420c4bfeac515705a02a8d867cb51b、[归来收录原图](https://github.com/rrfdth2-sys/WindStars/blob/8bb211419f245a60a81589462c29102e3232ac9f/checks/m04-four-cascade-20261230/return.jpg)。e37e882原四地同高画质真实软件Web，自然出生经正常自由地图至(-106,-160)，18可信事件，观察两菌檐、东8.839m西返8.575m/合17.414m、第446步HUD已收录；66沿路全接地，传送第50步短离地56恢复，86采样0旁路/回退/放行，结束距起点0.265m。整场步行454–477绘制、1227778–1352107面；原出生点4685绘制6610655面；局部已有原生近2批3996、远1批304、区外0，516000B属性数组不代表显存。收录先完成再截图，露滴近景/跨会话/Android/真机帧率未测。15文件回读，873源码及99摘要101入口相同，蓝蝶方案仍HOLD，无游戏差异，不发APK，0新轨、挡架/画质/地图/冻结基线不动。
+
 ## 2026-12-30 · 12:43 Forge 双庭院批量审阅 / 离线 PASS
 
 - [工具 c9342f8](https://github.com/rrfdth2-sys/WindStars/commit/c9342f8fe80570e054144c7c2b658abfd0df14cd)，[交付 d00f0f9](https://github.com/rrfdth2-sys/WindStars/commit/d00f0f98910135dbc65d35cd76758cda556d0385)，[回执](https://github.com/rrfdth2-sys/WindStars/blob/d00f0f98910135dbc65d35cd76758cda556d0385/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-court-delivery.json) blob f3f186de91667d08369abd3636ce8e77c3ac6d7e。原152ebe9双庭院及208宿主/16原ZIP成员核对。花篱3.00m、驿车3.15m步道，原生生成/审核/独立Blender重开，3.35m CROSS_SLOPE失败保留不交付；34铺装网格真实改宽、原模型材质地形/摆放不变；5原生JSON默认恢复逐字节相同、14预检、7内嵌贴图0外链。近远档65957→23926、68772→29824面。13工具文件回读。私有ZIP 6631696B SHA256 e5bcffd4b618890be999e10766584460f4adc5307a2930481822da854ea11c02，27成员26摘要及CRC/重开源一致；不上传私有素材。艺术/正式准入HOLD、图形Studio/游戏/手机NOT RUN；0新增碰撞/灯/轨、无APK，不修改正式地图/注册表/冻结基线/双挡架。四组既有配方不重复重建。
