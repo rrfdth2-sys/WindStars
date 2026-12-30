@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 10:54 M02 Mirror K 高站接客跨井返程分段 PASS
+
+- [1135789](https://github.com/rrfdth2-sys/WindStars/commit/113578980028c24b0a10e1214f1dd4f575d213e0)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/113578980028c24b0a10e1214f1dd4f575d213e0/checks/k-mirror-high-return-20261230/README.zh-CN.md) blob eb277402f0e591982dd93c72bf9e040755396a72。同版独立CPU新局实际正常地图一次传送东坡、步行15.039m（第81步短离地82恢复，严格逐步贴地FAIL），原车空驶129.300m并升58.435m，高站登车33步，载人沿轨129.300m+下降58.435m，潮汐廊站两次下车、中间原车重登通过；21328真实求解/还原、0旁路、血100。两次下车角色步行及胶囊恢复、自由传送许可重新开放，但m02LiftRide.rider诊断位仍真，需分类是否影响实际游戏。独立真实Web触屏导入合成站台档、召车急停，移动0.197m停24步；仅短触控，非完整Web联运。861源码/101 APK资源及原APK摘要一致，4验收提交44文件回读。完整同局Web、Android/HW/动态净空NOT RUN，不拼接原80375fc6为全程。原制动进路销闸及双挡架保留，正式地图/冻结/主干/旧档不动，新轨0m，无APK。
+
 ## 2026-12-30 · 10:53 P0 Mirror K 草地非阻塞预读试验 / HOLD
 
 - [90ccaa8](https://github.com/rrfdth2-sys/WindStars/commit/90ccaa86d1f27ed7077ed4dc2593fc093ed9dd92)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/90ccaa86d1f27ed7077ed4dc2593fc093ed9dd92/checks/p0-mirror-tiles-20261230/README.zh-CN.md) blob 6e156cfa62ccad5000e65713d35651c32a4363fc。原六次转镜跨格生成循环占草地CPU91.97%、挂接0.071%，采样高程40.30%、顶点展开36.09%。异步预读走动四次命中21/28，快回摆0/42；每组600真实物理步27.530m，182回调一致，140对几何与12对草地离屏RGBA零差、26守门通过。热态宿主CPU P95 157.255→131.844ms、最长232.250→259.567ms，RSS峰值961.90→1188.17MiB，单次AB非因果，仍HOLD/OFF。22/22文件回读，浏览器占锁不等待，完整Web/手机/GPU/实机FPS NOT RUN，不改现有交付/画质/正式图/存档/碰撞/联锁双挡架，新轨0m，无APK。
