@@ -4,7 +4,7 @@
 
 ## 风梢草批次
 
-原风梢草 ZIP 直接作为输入，保留原文件名。用 `python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch review-grass grass` 可在新目录重建两处原记录。用 native 模式调整参数，需要 WS_FOUR、WS_E10、WS_NATURE 三个授权原件路径，分别指向原 Four/coach、E10-B 源目录和原 Nature CC0 素材 ZIP。另加 `--grass-variants tools/grass-example.json` 试用另一组参数。不加该选项可在新批次恢复原始配方。详见 tools/catalog.json 的 grass 条目。原生状态始终只供技术审阅。
+先读[风梢草操作说明](GRASS.md)。私有包的 `Examples/4101/` 可直接打开双档工程，其他三个种子用于调整密度和对照。重建原配方时只需要原风梢草 ZIP 和锁定版本的 Blender。改种子、株数或尺度时需要原工坊重新测地。
 
 ## 第一次使用
 
@@ -18,9 +18,9 @@ python3 -I -B tools/catalog.py list
 python3 -I -B tools/catalog.py verify --source "$KITS" pine east
 ```
 
-## 直接重建两份工程
+## 松岭与东坡双配方
 
-安装过 Blender 4.3.2 的离线环境可执行以下命令。程序按顺序在后台运行，每次一个 Blender 进程、一个线程，禁用内嵌自动执行。构建时只提取所选小型脚本和必要输入，随包的 .blend 与 GLB 只用于核对，绝不复制为新结果。
+安装过 Blender 4.3.2 的离线环境可执行以下命令。程序按顺序在后台运行，每次一个 Blender 进程、一个线程，禁用内嵌自动执行。构建时只提取所选小型脚本和必要输入，这两份配方随包的 .blend 与 GLB 只用于核对。
 
 ```bash
 python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch review-001 pine east
@@ -36,12 +36,12 @@ python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch rev
 | east | `east/Study/WindStars-East-Walk.blend` | 银岭站外和东坡北弯在同一工程。每档 GLB 已包含两个位置，使用游戏世界坐标，禁止重复应用挂点。 |
 | court | 原包 `WindStars-127K-Four-Courtyards.blend`、`Forge/batch.json` | 花篱与驿车两案。近远两层，有些道具共用。原 G04 的 scene-plan 读取各自的 recipe，编辑器导入 project。新建需原 G04 宿主和 Four Web。 |
 | copper | 原包 `WindStars-Copper-Wall.blend`、`Forge/seeds.json` | 琥珀与青玉两案，各有近远层。原 M04-B 读取 recipe，原 scene-plan 读取 g04。重建还需地层和原壁面模板。两件待审外部模型未启用。 |
-| grass | 原包 `Edit/WindStars-Grass-Edit.blend` 及 `Review` 内两份工程 | 风梢草仅一个 155 三角面的网格，4101 和 4307 是 4 株与 6 株两种摆放。原 E10-B 只收单件候选包，审阅摆放记录没有发布权限。 |
+| grass | `grass/Edit/WindStars-Grass-种子.blend` | 原包单株 155 面。统一入口保留近景并另生成每株 80 面的远景，两档共享原材质。默认 4101 和 4307，示例 4102 和 4119。E10-B 单件候选未获正式准入。 |
 | preflight | 原包 `Checks/HOLD.json` | 同一草样的 Studio 预检材料，无 Blender 工程，无正式导入证明。 |
 
 庭院和矿壁只做目录检查和原入口定位。配套预检附件不会启动。完整包名、编译源、版本、原生配方、许可文件、工程路径和交付回执位置见 [catalog.json](tools/catalog.json)。其中 variants 的第二列分别是种子、pine 的灯数或 east 的杆高参数（米）。
 
-## 重新调用现有工坊编译器
+## 松岭与东坡原生编译
 
 有原授权开发环境时，用 `native` 替换 `blender`。这个模式先调用包内原脚本，使用原 Four 的 M02 编译器和参数层重建。程序逐字节比较所有生成的 Forge 输入，验证通过后才会在新进程构建 Blender、重开和导出。任何不匹配均停止，不能退回随包几何绕过检查。两种模式都不调用浏览器。
 
@@ -70,7 +70,9 @@ python3 -I -B tools/catalog.py build --source "$KITS" --mode native --batch revi
 
 核验结果不授予游戏发布、正式 Studio 入库或联锁通行权限。新增轨道、碰撞、点光源为零。原 G、B25、main、develop、PR 1–6 与双挡架保持冻结，无 APK。新构件的正式试走、真机测试未执行，美术与准入仍待审核。
 
-## 对照此次记录
+## 松岭与东坡的历史记录
+
+下面三份回执来自 cb61095，保留旧目录摘要。风梢草版本新增了独立回执及[测试说明](GRASS.md)，未重复执行本节两个配方。
 
 [原包审计](checks/catalog-audit.json)覆盖五个资产包和一个预检包。[双配方原工坊重建](checks/catalog-native.json)记录了 15 份原编译结果的逐字节核验及 6 个 GLB 的摘要。[拒绝测试](checks/catalog-rejections.json)记录了 17 项拦截。新工程的 Blender 文件本身带保存元数据，不要求与旧 .blend 的二进制内容相同。核验采用独立重开后的部件、材质、层级、接地、坐标和导出内容。
 

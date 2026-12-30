@@ -16,7 +16,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = 'dd04155f5dc755c8a62a88d763cd1b15b56f775d0f0c8a42d451b8548c660831'
+LOCK = '38e321c7b88f42597bb3eccae52a965c05149d60b103b6e261865578f7c7055a'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
 DRIVERS = ('pine', 'east', 'grass')
@@ -353,7 +353,8 @@ def grass_edit(job, groups, tools, c, invoke):
                 png = raw(target/f'{stem}-{lod}.png')
                 need(png.startswith(b'\x89PNG\r\n\x1a\n'),'grass-preview')
                 info['previewSHA256'] = sha(png)
-        row.update(editable='grass/Edit/'+blend.name, blendSHA256=meta['editedSHA256'],
+        need(all(meta['openingView'][k] for k in ('focused','ortho','textureView','visibilityControls')), 'grass-view')
+        row.update(editable='grass/Edit/'+blend.name, blendSHA256=meta['editedSHA256'], openingView=meta['openingView'],
                    levels=meta['output'], roundtrip=check['checks'], identicalGLBs=2)
     return budget
 

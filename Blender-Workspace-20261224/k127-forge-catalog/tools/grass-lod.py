@@ -53,7 +53,7 @@ def close(a,b,epsilon=1e-5):
     return len(a)==len(b) and max(abs(u-v) for u,v in zip(a,b))<epsilon
 def open_file(p):
     assert p.resolve(strict=True)==p and p.is_file()
-    assert 'FINISHED' in bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=False,use_scripts=False)
+    assert 'FINISHED' in bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=True,use_scripts=False)
     bpy.context.preferences.filepaths.save_version=0
     return bpy.context.scene
 
@@ -137,6 +137,35 @@ def mesh_check(mesh,level):
         assert Vector(normal[j]).normalized().dot(mesh.corner_normals[loop.index].vector)>.999
     material(mesh)
 
+def view_check(sc, configure=False):
+    # Work only with the freshly generated project. Preserve its authoring view on save,
+    # otherwise a headless Blender can reset the opening view to a distant world origin.
+    points=[o.matrix_world@v.co for o in roles(sc)['candidate'].objects for v in o.data.vertices]
+    low=Vector(min(p[j] for p in points) for j in range(3))
+    high=Vector(max(p[j] for p in points) for j in range(3))
+    aim=(low+high)*.5
+    cam=sc.camera
+    assert cam.data.type=='ORTHO'
+    active=bpy.context.screen
+    assert active is not None
+    views=[a.spaces.active for a in active.areas if a.type=='VIEW_3D']
+    lists=[a.spaces.active for a in active.areas if a.type=='OUTLINER' and a.spaces.active.display_mode=='VIEW_LAYER']
+    assert views and lists
+    for panel in lists:
+        if configure:
+            panel.show_restrict_column_viewport=True
+            panel.show_restrict_column_render=True
+        assert panel.show_restrict_column_viewport and panel.show_restrict_column_render
+    for space in views:
+        region=space.region_3d
+        assert region.view_perspective=='ORTHO'
+        assert space.shading.type=='SOLID' and space.shading.color_type=='TEXTURE'
+        assert (region.view_location-aim).length<.0001
+        assert abs(region.view_distance-cam.data.ortho_scale*1.08)<.0001
+        assert abs(region.view_rotation.dot(cam.rotation_euler.to_quaternion()))>.99999
+        assert all((p-aim).length<region.view_distance for p in points)
+    return dict(focused=True, ortho=True, textureView=True, visibilityControls=True)
+
 def build():
     assert not edited.exists() and not edited.is_symlink()
     sc=open_file(staged)
@@ -199,6 +228,7 @@ def build():
         '02 是测绘地面参照。两档导出均排除参照面和相机。修改前先另存。\n')
     select_level(sc,'near')
     bpy.ops.object.select_all(action='DESELECT')
+    view_check(sc,configure=True)
     assert len(bpy.data.lights)==0 and not sc.rigidbody_world
     assert 'FINISHED' in bpy.ops.wm.save_as_mainfile(filepath=str(edited),compress=True)
     print('EDITABLE',label,len(near.objects),len(far.objects),budget,flush=True)
@@ -310,7 +340,7 @@ def audit():
     assert sha(edited.read_bytes())==before
     record(out/(prefix+'.json'),dict(seed=seed,entry=label,blender=bpy.app.version_string,
         sourceGLB=doc['modelSHA256'],sourceFingerprint=source['fingerprint'],packedTexture=source['texture'],
-        editedSHA256=before,budget=budget,output=details,sharedMaterial=True,sharedMeshPerLevel=True,
+        editedSHA256=before,budget=budget,output=details,openingView=view_check(sc),sharedMaterial=True,sharedMeshPerLevel=True,
         gameLights=0,collision=0,surveyExport=False,art='HOLD',studio='HOLD'))
     print('AUDIT',label,[(d['lod'],d['trianglesSubmitted'],d['rootHits']) for d in details],flush=True)
 
@@ -390,6 +420,7 @@ def readback():
     before=sha(edited.read_bytes())
     assert before==result['editedSHA256']
     scene=open_file(edited)
+    assert view_check(scene)==result['openingView']
     # Repeat export in another process, from the on-disk file, before testing actual GLB import.
     cache=folder/'export-check'
     cache.mkdir(exist_ok=False)
