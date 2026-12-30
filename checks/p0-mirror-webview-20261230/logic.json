@@ -1,0 +1,629 @@
+{
+  "scope": "Deterministic callback fixture only. No device timing, physics solve, GPU or real browser events.",
+  "apk": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723",
+  "patch": "a7979251adc77e6381297bdecd3853c46267d608bb144fe0e7948aa2d6034f5b",
+  "candidate": "7018c249b3fb94f686009812721e53f1a632d9ff74e8d3e44d90eab7b77e58e8",
+  "sourceFile": "2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e",
+  "reverseChecked": true,
+  "duplicateRejected": true,
+  "installed": false,
+  "chunks": {
+    "clamp": "f6376241ffe5b56465a44bd6cb2b76682232ec1a71c6e65aabd0b714db863921",
+    "gain": "852471f6432791c9269da250b327845131adf9181965df67b679cdd2251c23cd",
+    "fixed": "8934fd7f6a3ccadfa80cc9f262325943f9968632d674a76d96d8edd7b0259215",
+    "size": "b4390fe4ce0fb71303bf120218a0c15a124a50eeee23048ab196b61a5a3d9277",
+    "stickReset": "e1cad9eb06d03784d11e507bb9e54b7321c7e4b2e2aad0e26baa7598f8aad568",
+    "inputs": "90d894b726a45fbe0fd3165bd58545f22574082905f97f28f9171716b2c1a403",
+    "background": "5d0c20d239c7086fafafc464baccdf15d5fce7c727ac31b069dfb08450262971",
+    "begin": "2a38b934764a226f95827f6efbd4cfd22873f82cbad6369679e873d026d8b8ca",
+    "finish": "1d1704644ba28498a1dc34988630dc54a83e2b0b334064ea9f234d054204e9c0"
+  },
+  "observed": {
+    "apk": {
+      "idle": {
+        "clock": 30102,
+        "world": 3120,
+        "solver": 3120,
+        "update": 3640,
+        "rays": 3640,
+        "sealed": 519,
+        "dock": 519,
+        "locate": 0,
+        "render": 520,
+        "reflect": 520,
+        "grade": 520,
+        "step": 3120,
+        "post": 520,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 571,
+        "retained": 512,
+        "raf": 520,
+        "tail": "3cbd93bdae9078b824c600453101d9b4c5dbbfb3390b21b5da78e70cb5cd859a"
+      },
+      "active": {
+        "clock": 6156,
+        "world": 564,
+        "solver": 564,
+        "update": 715,
+        "rays": 715,
+        "sealed": 300,
+        "dock": 150,
+        "locate": 151,
+        "render": 151,
+        "reflect": 151,
+        "grade": 151,
+        "step": 564,
+        "post": 151,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 161
+      },
+      "activeTraceRows": 150,
+      "publicJSON": {
+        "rows": 150,
+        "hash": "b0d439ddec87562395c9d6f9c2a7fc0e115c553a7a7f4fc7f4c7212e54e33ead",
+        "fpsFormulaMatched": true,
+        "quantilesMatched": true,
+        "cameraFrames": 1,
+        "moveRows": 2,
+        "initialThree": [
+          {
+            "active": 2,
+            "jsEstimate": 0.25,
+            "raf": 17,
+            "frame": 162.25,
+            "sim": 0.5,
+            "rapier": 0.375,
+            "solver": 0.25,
+            "queryStep": 0.125,
+            "queryOther": 0.125,
+            "solverCalls": 1,
+            "queryStepCalls": 1,
+            "queryOtherCalls": 1,
+            "render": 161.5,
+            "fixed": 1,
+            "steps": 1,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": true
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.88,
+            "raf": 220,
+            "frame": 4.75,
+            "sim": 3,
+            "rapier": 2.25,
+            "solver": 1.5,
+            "queryStep": 0.75,
+            "queryOther": 0.125,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": false
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.38,
+            "raf": 33,
+            "frame": 2.75,
+            "sim": 1,
+            "rapier": 0.75,
+            "solver": 0.5,
+            "queryStep": 0.25,
+            "queryOther": 0.125,
+            "solverCalls": 2,
+            "queryStepCalls": 2,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 2,
+            "steps": 2,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          }
+        ]
+      },
+      "tests": {
+        "ceilingRows": 2400,
+        "ceilingBeforeTenSeconds": true,
+        "oneCallbackRows": 0,
+        "cancelled": "cancelled",
+        "atlas": "interrupted",
+        "background": "interrupted",
+        "backgroundReset": true,
+        "otherDialogAdvances": false,
+        "pinch": true,
+        "stickReset": true,
+        "quality": [
+          [
+            0.86,
+            725,
+            335,
+            false
+          ],
+          [
+            1.25,
+            1055,
+            487,
+            true
+          ],
+          [
+            1.8,
+            1519,
+            702,
+            true
+          ],
+          [
+            2,
+            1688,
+            780,
+            true
+          ]
+        ],
+        "adaptiveScaleAfterSlowWindow": 0.92,
+        "sequence": [
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            50,
+            3
+          ],
+          [
+            100,
+            6
+          ],
+          [
+            120,
+            6
+          ],
+          [
+            250,
+            6
+          ],
+          [
+            500,
+            6
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            17,
+            1
+          ]
+        ]
+      }
+    },
+    "original": {
+      "idle": {
+        "clock": 30102,
+        "world": 3120,
+        "solver": 3120,
+        "update": 3640,
+        "rays": 3640,
+        "sealed": 519,
+        "dock": 519,
+        "locate": 0,
+        "render": 520,
+        "reflect": 520,
+        "grade": 520,
+        "step": 3120,
+        "post": 520,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 571,
+        "retained": 512,
+        "raf": 520,
+        "tail": "3cbd93bdae9078b824c600453101d9b4c5dbbfb3390b21b5da78e70cb5cd859a"
+      },
+      "active": {
+        "clock": 6156,
+        "world": 564,
+        "solver": 564,
+        "update": 715,
+        "rays": 715,
+        "sealed": 300,
+        "dock": 150,
+        "locate": 151,
+        "render": 151,
+        "reflect": 151,
+        "grade": 151,
+        "step": 564,
+        "post": 151,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 161
+      },
+      "activeTraceRows": 150,
+      "publicJSON": {
+        "rows": 150,
+        "hash": "b0d439ddec87562395c9d6f9c2a7fc0e115c553a7a7f4fc7f4c7212e54e33ead",
+        "fpsFormulaMatched": true,
+        "quantilesMatched": true,
+        "cameraFrames": 1,
+        "moveRows": 2,
+        "initialThree": [
+          {
+            "active": 2,
+            "jsEstimate": 0.25,
+            "raf": 17,
+            "frame": 162.25,
+            "sim": 0.5,
+            "rapier": 0.375,
+            "solver": 0.25,
+            "queryStep": 0.125,
+            "queryOther": 0.125,
+            "solverCalls": 1,
+            "queryStepCalls": 1,
+            "queryOtherCalls": 1,
+            "render": 161.5,
+            "fixed": 1,
+            "steps": 1,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": true
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.88,
+            "raf": 220,
+            "frame": 4.75,
+            "sim": 3,
+            "rapier": 2.25,
+            "solver": 1.5,
+            "queryStep": 0.75,
+            "queryOther": 0.125,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": false
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.38,
+            "raf": 33,
+            "frame": 2.75,
+            "sim": 1,
+            "rapier": 0.75,
+            "solver": 0.5,
+            "queryStep": 0.25,
+            "queryOther": 0.125,
+            "solverCalls": 2,
+            "queryStepCalls": 2,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 2,
+            "steps": 2,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          }
+        ]
+      },
+      "tests": {
+        "ceilingRows": 2400,
+        "ceilingBeforeTenSeconds": true,
+        "oneCallbackRows": 0,
+        "cancelled": "cancelled",
+        "atlas": "interrupted",
+        "background": "interrupted",
+        "backgroundReset": true,
+        "otherDialogAdvances": false,
+        "pinch": true,
+        "stickReset": true,
+        "quality": [
+          [
+            0.86,
+            725,
+            335,
+            false
+          ],
+          [
+            1.25,
+            1055,
+            487,
+            true
+          ],
+          [
+            1.8,
+            1519,
+            702,
+            true
+          ],
+          [
+            2,
+            1688,
+            780,
+            true
+          ]
+        ],
+        "adaptiveScaleAfterSlowWindow": 0.92,
+        "sequence": [
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            50,
+            3
+          ],
+          [
+            100,
+            6
+          ],
+          [
+            120,
+            6
+          ],
+          [
+            250,
+            6
+          ],
+          [
+            500,
+            6
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            17,
+            1
+          ]
+        ]
+      }
+    },
+    "candidate": {
+      "idle": {
+        "clock": 0,
+        "world": 3120,
+        "solver": 3120,
+        "update": 3640,
+        "rays": 3640,
+        "sealed": 0,
+        "dock": 0,
+        "locate": 0,
+        "render": 520,
+        "reflect": 520,
+        "grade": 520,
+        "step": 3120,
+        "post": 520,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 52,
+        "retained": 0,
+        "raf": 520,
+        "tail": "3cbd93bdae9078b824c600453101d9b4c5dbbfb3390b21b5da78e70cb5cd859a"
+      },
+      "active": {
+        "clock": 6156,
+        "world": 564,
+        "solver": 564,
+        "update": 715,
+        "rays": 715,
+        "sealed": 300,
+        "dock": 150,
+        "locate": 151,
+        "render": 151,
+        "reflect": 151,
+        "grade": 151,
+        "step": 564,
+        "post": 151,
+        "save": 0,
+        "look": 0,
+        "colliderRead": 161
+      },
+      "activeTraceRows": 150,
+      "publicJSON": {
+        "rows": 150,
+        "hash": "b0d439ddec87562395c9d6f9c2a7fc0e115c553a7a7f4fc7f4c7212e54e33ead",
+        "fpsFormulaMatched": true,
+        "quantilesMatched": true,
+        "cameraFrames": 1,
+        "moveRows": 2,
+        "initialThree": [
+          {
+            "active": 2,
+            "jsEstimate": 0.25,
+            "raf": 17,
+            "frame": 162.25,
+            "sim": 0.5,
+            "rapier": 0.375,
+            "solver": 0.25,
+            "queryStep": 0.125,
+            "queryOther": 0.125,
+            "solverCalls": 1,
+            "queryStepCalls": 1,
+            "queryOtherCalls": 1,
+            "render": 161.5,
+            "fixed": 1,
+            "steps": 1,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": true
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.88,
+            "raf": 220,
+            "frame": 4.75,
+            "sim": 3,
+            "rapier": 2.25,
+            "solver": 1.5,
+            "queryStep": 0.75,
+            "queryOther": 0.125,
+            "solverCalls": 6,
+            "queryStepCalls": 6,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 6,
+            "steps": 6,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 1,
+            "cameraHeld": false
+          },
+          {
+            "active": 2,
+            "jsEstimate": 0.38,
+            "raf": 33,
+            "frame": 2.75,
+            "sim": 1,
+            "rapier": 0.75,
+            "solver": 0.5,
+            "queryStep": 0.25,
+            "queryOther": 0.125,
+            "solverCalls": 2,
+            "queryStepCalls": 2,
+            "queryOtherCalls": 1,
+            "render": 1.5,
+            "fixed": 2,
+            "steps": 2,
+            "draw": 13,
+            "tri": 71,
+            "colliders": 2,
+            "programs": 1,
+            "cameraMoves": 0,
+            "cameraHeld": false
+          }
+        ]
+      },
+      "tests": {
+        "ceilingRows": 2400,
+        "ceilingBeforeTenSeconds": true,
+        "oneCallbackRows": 0,
+        "cancelled": "cancelled",
+        "atlas": "interrupted",
+        "background": "interrupted",
+        "backgroundReset": true,
+        "otherDialogAdvances": false,
+        "pinch": true,
+        "stickReset": true,
+        "quality": [
+          [
+            0.86,
+            725,
+            335,
+            false
+          ],
+          [
+            1.25,
+            1055,
+            487,
+            true
+          ],
+          [
+            1.8,
+            1519,
+            702,
+            true
+          ],
+          [
+            2,
+            1688,
+            780,
+            true
+          ]
+        ],
+        "adaptiveScaleAfterSlowWindow": 0.92,
+        "sequence": [
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            50,
+            3
+          ],
+          [
+            100,
+            6
+          ],
+          [
+            120,
+            6
+          ],
+          [
+            250,
+            6
+          ],
+          [
+            500,
+            6
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            17,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

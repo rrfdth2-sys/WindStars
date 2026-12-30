@@ -1,0 +1,8 @@
+diff --git a/src/cartography/m02-full-world-perf.local.ts b/src/cartography/m02-full-world-perf.local.ts
+--- a/src/cartography/m02-full-world-perf.local.ts
++++ b/src/cartography/m02-full-world-perf.local.ts
+@@ -104,3 +104,3 @@
+   reset,
+-  begin(now:number){if(!active&&!trace)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
++  begin(now:number){if(!active)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
+   simBegin(){if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){if(sample)sample.sim=performance.now()-simStart;},renderBegin(){if(sample)renderStart=performance.now();},
