@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 10:53 P0 Mirror K 草地非阻塞预读试验 / HOLD
+
+- [90ccaa8](https://github.com/rrfdth2-sys/WindStars/commit/90ccaa86d1f27ed7077ed4dc2593fc093ed9dd92)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/90ccaa86d1f27ed7077ed4dc2593fc093ed9dd92/checks/p0-mirror-tiles-20261230/README.zh-CN.md) blob 6e156cfa62ccad5000e65713d35651c32a4363fc。原六次转镜跨格生成循环占草地CPU91.97%、挂接0.071%，采样高程40.30%、顶点展开36.09%。异步预读走动四次命中21/28，快回摆0/42；每组600真实物理步27.530m，182回调一致，140对几何与12对草地离屏RGBA零差、26守门通过。热态宿主CPU P95 157.255→131.844ms、最长232.250→259.567ms，RSS峰值961.90→1188.17MiB，单次AB非因果，仍HOLD/OFF。22/22文件回读，浏览器占锁不等待，完整Web/手机/GPU/实机FPS NOT RUN，不改现有交付/画质/正式图/存档/碰撞/联锁双挡架，新轨0m，无APK。
+
 ## 2026-12-30 · 10:49 P0 手机诊断版固定步覆盖地址复用 / 原生有收益，传送尾部 HOLD
 
 - [850c597](https://github.com/rrfdth2-sys/WindStars/commit/850c5978c57c86572fcd4d6283799b20c3d670d5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/850c5978c57c86572fcd4d6283799b20c3d670d5/checks/p0-mobile-fixed-20261230/README.zh-CN.md) blob edafdd01240d411e415afe368f2c665957b9f01e。同版手机诊断源，独立开关22增5删，复用六边界完全相同的网格地址而非命中/实体/索引，保留每次成员读取、范围校验及实时变化回退。A1/B/A2各203步、65覆盖计划实际一致、52边界及15控制器测试通过；172步常规新建地址1181810→93318（-92.10%），线程CPU 3599.048/2682.529/3179.359ms，对更快A2下降15.63%，墙钟P95 48.321/34.373/38.522ms。落地32步P95 35.818/68.018/27.153ms，第116/117步68.018/80.608ms（规划仅3.330/0ms），保留传送尾部风险，生产HOLD不打开。23文件回读，Web/硬件/手机/实车联程/像素NOT RUN。未改正式地图、画质、存档、双挡架/主干/PR，新增轨0m、无APK。
