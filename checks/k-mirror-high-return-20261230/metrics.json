@@ -1,8 +1,8 @@
 {
   "scope": "CPU host, independent test, one diagnostic map jump and no further jump/reload. No hardware FPS.",
   "source": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
-  "solves": 6000,
-  "sha256": "b475c92cfc47d49d6b161fe8a528c579adc5f3ea9aad20f63bf62c21c2d7a339",
+  "solves": 10676,
+  "sha256": "e9a60873071051e51508fb8df0bfb6f975f6ba45eaa1b3c9cef829c61d1efabf",
   "bodyParent": [
     803158892473,
     337
@@ -68,35 +68,71 @@
       "event": "done",
       "name": "click:call",
       "s": 1.8000000000000007
+    },
+    {
+      "n": 10626,
+      "event": "done",
+      "name": "until:high",
+      "s": 131.10034580084422
+    },
+    {
+      "n": 10638,
+      "event": "done",
+      "name": "wait:12",
+      "s": 131.10034580084422
+    },
+    {
+      "n": 10638,
+      "event": "action",
+      "name": "board",
+      "s": 131.10034580084422
+    },
+    {
+      "n": 10638,
+      "event": "done",
+      "name": "click:board",
+      "s": 131.10034580084422
+    },
+    {
+      "n": 10671,
+      "event": "done",
+      "name": "until:seated",
+      "s": 131.10034580084422
+    },
+    {
+      "n": 10676,
+      "event": "done",
+      "name": "wait:5",
+      "s": 131.10034580084422
     }
   ],
   "airborneWalkingStrictPass": false,
   "staleRiderOnFoot": [],
   "last": {
-    "n": 6000,
-    "phase": "until:high",
+    "n": 10676,
+    "phase": "wait:5",
     "p": [
-      -94.51355743408203,
-      29.06889976501465,
-      -194.06378173828125
+      -95.97800040025616,
+      29.555799999999998,
+      -192.67759143296684
     ],
-    "s": 44.11258526039849,
-    "v": 1.15,
+    "s": 131.10034580084422,
+    "v": 0,
     "ground": true,
-    "cap": true,
-    "busy": false,
-    "mounted": false,
-    "station": "",
-    "arm": "power",
+    "cap": false,
+    "busy": true,
+    "mounted": true,
+    "station": "m02.silver-ridge.a",
+    "arm": "brake",
     "gear": 1,
     "call": false,
     "board": false,
-    "rider": false,
-    "riding": "walk",
+    "rider": true,
+    "riding": "ride",
     "fault": ""
   },
   "waiting": {
-    "railM": 42.312585,
+    "railM": 129.300346,
     "peakStandOffsetM": 0.0,
     "occupied": [
       [
@@ -104,7 +140,7 @@
         1053
       ]
     ],
-    "samples": 5646
+    "samples": 10272
   },
   "release": {
     "rise": [
@@ -129,5 +165,42 @@
       false,
       true
     ]
+  },
+  "pickup": {
+    "high": 10626,
+    "station": "m02.silver-ridge.a",
+    "waitingSteps": 10271,
+    "boardPressed": 10638,
+    "seated": 10671,
+    "boardingSteps": 33,
+    "emptyTravelM": 129.300346,
+    "highS": 131.10034580084422,
+    "deckS": 36.083307585810985,
+    "rise": [
+      2470,
+      5488
+    ],
+    "riseSteps": 3019,
+    "verticalM": 58.435195,
+    "lock": "west",
+    "pins": [
+      false,
+      true
+    ],
+    "gate": [
+      false,
+      true
+    ],
+    "firstBody": [
+      -96.0946273803711,
+      29.186800003051758,
+      -192.814697265625
+    ],
+    "position": [
+      -95.97800040025616,
+      29.555799999999998,
+      -192.67759143296684
+    ],
+    "reason": "BERTH"
   }
 }
