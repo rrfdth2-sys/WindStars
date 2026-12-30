@@ -1,0 +1,57 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -236,4 +236,5 @@
+     configurable:false,get:()=>({action:game.action,anim:game.anim,pose:hero.poseState,
+       p:game.p.toArray(),grounded:phys.grounded,age:game.motion.age,courtSkills:game.courtSkills,
++    modelYaw:hero.root.rotation.y,controlYaw:game.yaw,
+       charge:game.chargeStage,actor:hero.actor.name,bones:(hero.actor.getObjectByName("Liora") as T.SkinnedMesh).skeleton.bones.length,
+       clips:[...hero.clips.keys()],tail:!!hero.actor.getObjectByName("tail1"),
+@@ -823,4 +824,11 @@
+   // A new ground dodge can outlive its stick until the next fixed step.
+   let dodgeTap:{request:Adventure["queue"][number];button:number;angle:number;x:number;y:number}|undefined;
++  // Visual only. Match up to three normal steering steps, then blend out in recovery.
++  let dodgeTurn=0;
++  function modelYaw(){
++    if(!dodgeTurn || game.anim!=="dodge" || rail?.busy())return game.yaw;
++    const turns=Math.min(3,1+game.motion.age/step);
++    return game.yaw+dodgeTurn*(1-.79**turns)*T.MathUtils.smoothstep(game.left,0,.2);
++  }
+   const held: Partial<Record<"jump" | "run", number>> = {};
+   // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+@@ -867,4 +875,5 @@
+     keys.clear();
+     dodgeTap=undefined;
++    dodgeTurn=0;
+     forgetNudge();
+     up=down=directed=false;
+@@ -1137,6 +1146,12 @@
+     if (transported && !rail?.busy()) pad.clear();
+     // Supply only the fallback look for this request. Never replay movement or change camera heading.
+-    const look=tap && stickId<0 && !directed && tap.request===game.queue[0] ? tap.angle : heading;
+-    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), look);
++    const released=tap && stickId<0 && !directed && tap.request===game.queue[0] ? tap : undefined;
++    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), released?.angle ?? heading);
++    if(transported || directed || stickId>=0 || game.anim!=="dodge")dodgeTurn=0;
++    else if(released && Math.abs(released.x)>Math.abs(released.y) && game.motion.age===0 &&
++        phys.grounded && !phys.support && !game.climb && hypot(game.v.x,game.v.z)>.15){
++      const a=Math.atan2(-game.v.x,-game.v.z)-game.yaw;
++      dodgeTurn=clamp(Math.atan2(sin(a),cos(a)),-Math.PI/2,Math.PI/2);
++    }
+     world.tick(p);
+     school.tick(dt,p,quality);
+@@ -1341,5 +1356,5 @@
+       air = game.air;
+     hero.root.position.lerpVectors(game.prev, p, acc / step);
+-    hero.root.rotation.y = game.yaw;
++    hero.root.rotation.y = modelYaw();
+     phys.draw(acc / step);
+     follow(dt);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "1009861454ba2904c4bcf2bf92d0ce6aca605e9c2398eb578c5143b6d96c7ef0",
++    "src/main.ts": "c8b096fa4def5449b439c8c753873d80576be7b113f99da31b3ede2b3c6ec1cc",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
