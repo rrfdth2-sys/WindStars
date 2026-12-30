@@ -1,0 +1,76 @@
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -89,6 +89,7 @@
+   const capsule=use58&&player.numColliders()===1?player.collider(0):undefined;
+   let bounded=false,priorBounded=false,prior:{x:number;y:number;z:number;distance:number}|undefined;
+   const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53,
++    streamCells:import.meta.env.VITE_WS_PRIVATE_P0_CELL_STREAM==="1",
+     playerPath58:use58?()=>bounded:undefined});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+   const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -34,15 +34,20 @@
+  min:tuple(m.from.map((v,i)=>Math.min(v,m.to[i])-m.radiusM)),
+  max:tuple(m.from.map((v,i)=>Math.max(v,m.to[i])+m.radiusM))
+ });
+-function cellKeys(b:ForgeBounds,d:number){
++function cellRange(b:ForgeBounds,d:number){
+  if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;
+  const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);
+  if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;
++ return {lo,hi};
++}
++function cellKeys(b:ForgeBounds,d:number){
++ const range=cellRange(b,d);if(!range)return null;
++ const {lo,hi}=range;
+  const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(","));
+  return keys;
+ }
+ type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
+-type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
++type Policy={enabled?:boolean;streamCells?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
+ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
+  // Domain is authoritative host/world bounds. Omitted or malformed => full
+  // fallback in guarded mode, not an invented magic world extent.
+@@ -68,7 +73,30 @@
+   }
+   return keys;
+  }
+- function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");if(intersects(a,b))s.add(h)}return true}
++ const stream=active&&policy.streamCells===true;
++ function include(key:string,a:ForgeBounds,s:Set<number>){
++  const members=cells.get(key);
++  if(members==null)return;
++  for(const h of members){
++   const b=byHandle.get(h);if(!b)throw Error("Guarded Forge stale cell");
++   if(intersects(a,b))s.add(h);
++  }
++ }
++ function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){
++  if(stream&&cover===undefined){
++   // Recheck the live box at collection. Read every address in the original order.
++   const range=cellRange(a,cellM);if(!range)return false;
++   const {lo,hi}=range;
++   for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++){
++    const prefix=i+","+j+",";
++    for(let k=lo[2];k<=hi[2];k++)include(prefix+k,a,s);
++   }
++  }else{
++   const ks=cover??cellKeys(a,cellM);if(!ks)return false;
++   for(const k of ks)include(k,a,s);
++  }
++  return true;
++ }
+  const haloHandles=pinHalos.map(a=>{const s=new Set<number>();if(!collect(a,s))throw Error("Guarded Forge pin halo");return [...s]});
+  const fallback=(reason:string):Result=>({handles:[...owned],fallback:true,reason,halos:[true,true],policy:active?"guarded":"legacy"});
+  function evaluate(frame:ForgeGuardFrame):Result{
+@@ -91,7 +119,7 @@
+    if(player&&bins&&policy.playerPath58?.()){
+     const keys=playerKeys(b);if(!keys)return false;
+     playerCover={motion:m,keys};
+-   }else if(!cellKeys(b,cellM))return false;
++   }else if(!(stream?cellRange(b,cellM):cellKeys(b,cellM)))return false;
+    motions.push(m);return true;
+   };
+   for(const a of actorRows){

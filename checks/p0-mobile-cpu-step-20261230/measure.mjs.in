@@ -1,0 +1,115 @@
+import {PerformanceObserver} from 'node:perf_hooks'
+const stampCPU=globalThis.stampCPU=()=>{const c=process.threadCpuUsage();return c.user+c.system}
+let pending=null
+const plans=[],frames=[],samples=[],marks=[],stateLog=[],gc=[]
+const gcProbe=new PerformanceObserver(list=>{
+ for(const e of list.getEntries())gc.push([e.startTime,e.duration,e.detail.kind])
+})
+globalThis.seePlan=(cpu,ms,f,plan,bounded,cellM)=>{
+ if(!pending)return
+ pending.planCPU+=cpu;pending.planWall+=Math.round(ms*1000)
+ plans.push([pending.step,f.actors.slice(),plan,bounded,cellM])
+}
+function tap(o,k,name){
+ const fn=o[k];assert.equal(typeof fn,'function')
+ o[k]=function(...args){
+   const a=pending;if(!a)return fn.apply(this,args)
+   const t=performance.now(),c=stampCPU()
+   try{return fn.apply(this,args)}finally{
+     const w=name+'Wall',n=name+'N'
+     a[name]=(a[name]??0)+stampCPU()-c
+     a[w]=(a[w]??0)+Math.round((performance.now()-t)*1000)
+     a[n]=(a[n]??0)+1
+   }
+ }
+}
+function beforeInstall(w){
+ tap(w.physicsPipeline,'step','solve')
+ tap(w.queryPipeline,'update','index')
+ tap(w,'step','native')
+}
+function startSeries(phys,rail,game,world,canvas){
+ const w=phys.world,d=canvas.dataset
+ tap(w,'step','wrapped')
+ tap(rail,'tick','rail')
+ const sealed=()=>canvas.__p0SealedRead()
+ const readout=()=>{
+  const h=sealed(),m=canvas.__p0SolverRead(),g=canvas.__p0Guard53(),l=canvas.__p0LocalRead()
+  assert(!h.fallback&&h.buffers.length===2&&h.buffers.every(Boolean)&&g.vehicles===5&&g.lifts===2&&!g.fallbacks)
+  return {step:h.steps,count:w.colliders.len(),forge:h.active,total:h.total,masked:m.masked,queries:h.queries,
+   plans:g.plans,full:h.fullIndexes,changes:h.changes,scans:m.scans,activations:m.activated,restored:m.restored,
+   deferred:l.deferred,controllers:h.controllers,visits:m.visits,guards:g.checks}
+ }
+ function mark(tag){
+  const st=readout()
+  const tick={tag,...st,layer:world.layer(game.p),p:game.p.toArray(),ground:phys.grounded,hp:game.health,swim:game.swim,
+   props:phys.props.length,carriers:phys.carriers.length,bodies:w.bodies.len(),buffers:sealed().buffers}
+  assert.deepEqual(st,readout())
+  marks.push(tick)
+ }
+ function recordFrame(phase,action,menu=false,present){
+  const f={id:frames.length+1,phase,first:samples.length+1}
+  const start=performance.now(),cpu=stampCPU(),heap=process.memoryUsage().heapUsed
+  for(let n=0;n<(menu?1:6);n++){
+   const a=readout(),before=plans.length
+   const row={frame:f.id,phase,step:a.step+1,planCPU:0,planWall:0}
+   const begin=performance.now(),c=stampCPU()
+   pending=row
+   try{action()}finally{pending=null}
+   const end=performance.now()
+   row.cpu=stampCPU()-c;row.wall=Math.round((end-begin)*1000)
+   const b=readout()
+   assert.equal(b.step,row.step)
+   for(const k of ['queries','plans','full','changes','scans','activations','restored','deferred','controllers','visits','guards'])
+     row[k]=b[k]-a[k]
+   assert.equal(row.plans,plans.length-before)
+   assert.equal(row.full,row.indexN??0)
+   assert.equal(row.solveN,1);assert.equal(row.nativeN,1);assert.equal(row.wrappedN,1)
+   row.guard=row.wrapped-row.native;row.guardWall=row.wrappedWall-row.nativeWall
+   row.count=b.count;row.forge=b.forge;row.masked=b.masked;row.hp=game.health;row.ground=+phys.grounded
+   row.start=begin;row.end=end
+   samples.push(row)
+   stateLog.push([row.step,game.p.toArray(),game.v.toArray(),game.anim,game.health,phys.grounded,game.swim,
+    phys.capsule.isEnabled(),game.air,d.m02TideSwitch,d.m02TideCall,b])
+  }
+  const s=sealed().queries,begin=performance.now(),before=stampCPU()
+  if(present)present()
+  const end=performance.now()
+  f.presentCPU=stampCPU()-before;f.presentWall=Math.round((end-begin)*1000)
+  f.cpu=stampCPU()-cpu;f.wall=Math.round((end-start)*1000)
+  f.start=start;f.end=end;f.presentQ=sealed().queries-s
+  f.heapDelta=process.memoryUsage().heapUsed-heap
+  f.ending=samples.length;f.heap=process.memoryUsage().heapUsed
+  stateLog.push([f.id,d.m02DualTrains,d.m02TideShaft,d.m02UnifiedYard,f.presentQ])
+  frames.push(f)
+ }
+ async function finish(){
+   const end=performance.now(),spent=stampCPU()-cpu,peak=process.resourceUsage().maxRSS
+   await new Promise(setImmediate);await new Promise(setImmediate)
+   gcProbe.disconnect()
+   const overlap=({start,end})=>gc.reduce((a,[t,n])=>a+Math.max(0,Math.min(t+n,end)-Math.max(t,start)),0)
+   for(const x of [...samples,...frames]){
+    x.gc=Math.round(1000*overlap(x))
+    delete x.start;delete x.end
+   }
+   for(const [i,actors,p,bounded,d]of plans){
+    assert(!p.fallback&&p.handles.length>=2&&d===6)
+    const s=samples[i-1]
+    for(const a of actors){
+     assert(!a.itinerary)
+     if(bounded&&a.role==='player'){assert(a.at===a.next);continue}
+     const cells=a.at.reduce((u,x,k)=>u*(1+Math.floor((Math.max(x,a.next[k])+a.radiusM)/d)-Math.floor((Math.min(x,a.next[k])-a.radiusM)/d)),1)
+     assert(cells>=1&&cells<=8192)
+     s.cells=(s.cells??0)+cells;s.boxes=(s.boxes??0)+1
+    }
+   }
+   const data={frames,samples,marks,planCount:plans.length,actorHash:sha(JSON.stringify(plans)),
+     stateHash:sha(JSON.stringify(stateLog)),wallMs:end-begin,cpuUs:spent,maxRSSKiB:peak,
+     gcEvents:gc.length,gcMs:gc.reduce((s,[,n])=>s+n,0),version:process.version}
+   flush('native.json',data)
+   console.log('series',samples.length,frames.length,plans.length,data.stateHash,data.wallMs)
+ }
+ gcProbe.observe({entryTypes:['gc']})
+ const begin=performance.now(),cpu=stampCPU()
+ return {mark,recordFrame,finish}
+}

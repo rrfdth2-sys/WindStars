@@ -1,0 +1,33 @@
+import {Session as Sampler} from 'node:inspector'
+import {promisify} from 'node:util'
+const run=async({canvas,game,phys,world,handle:rail,hero,io,zone})=>{
+ const samp=new Sampler();samp.connect()
+ const api=promisify(samp.post.bind(samp))
+ await api('Profiler.enable');await api('Profiler.setSamplingInterval',{interval:150})
+ function display(){
+  hero.root.position.copy(game.p);hero.root.rotation.y=game.yaw;phys.draw(0)
+  rail.restoreHero()
+  hero.update(.1,game.time,game.anim,Math.hypot(game.v.x,game.v.z),phys,!game.air,game.traversalAnim,game.motion,0)
+  rail.draw(0);rail.updateUI();zone.tick(game.time,.1)
+ }
+ const chunks=[]
+ function sampleFixed(phase,n){
+  const wall=performance.now(),cpu=process.threadCpuUsage()
+  for(let i=0;i<n;++i){
+   for(let j=0;j<6;j++)io.simulate(1/60)
+   display()
+  }
+  const c=process.threadCpuUsage(cpu),ms=performance.now()-wall
+  const h=canvas.__p0SealedRead()
+  assert(!h.fallback&&h.buffers.length===2&&h.buffers.every(Boolean)&&!rail.busy()&&phys.grounded)
+  chunks.push({phase,steps:6*n,cpu:(c.user+c.system)/1000,ms,elapsed:h.steps,queries:h.queries,total:phys.world.colliders.len(),forge:h.active,plans:canvas.__p0Guard53().plans})
+ }
+ rail.updateUI();sampleFixed("warm",6)
+ await api("Profiler.start")
+ sampleFixed("still",5);io.key("KeyW",true);sampleFixed("walk",9);io.key("KeyW",false);sampleFixed("release",4)
+ const {profile}=await api("Profiler.stop");samp.disconnect()
+ flush('raw.private.json',profile);flush('windows.json',chunks)
+ assert.equal(canvas.__p0SealedRead().steps,144)
+ console.log('native-profile',profile.samples.length,chunks.at(-1).elapsed)
+}
+await withHost(null,null,run,'tour')

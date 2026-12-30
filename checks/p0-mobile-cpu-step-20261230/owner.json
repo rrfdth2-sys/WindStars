@@ -1,0 +1,242 @@
+{
+ "version": "0.17.3",
+ "esbuild": "0.25.12",
+ "modes": [
+  "original",
+  "off",
+  "on"
+ ],
+ "states": [
+  {
+   "tag": "initial",
+   "selected": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "bounded",
+   "selected": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "covered",
+   "selected": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "plan": false,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "brakingLookahead",
+   "selected": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "longerLookahead",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "oppositeApproach",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "stopAndShrink",
+   "selected": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "platformAtTop",
+   "selected": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ],
+   "plan": false,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "unknownSpeed",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "invalid-actor",
+   "reads": 1,
+   "epoch": 1
+  },
+  {
+   "tag": "lostService",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "incomplete-roster",
+   "reads": 0,
+   "epoch": 1
+  },
+  {
+   "tag": "lostLift",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "invalid-actor",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "missingPlayer",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "incomplete-roster",
+   "reads": 0,
+   "epoch": 1
+  },
+  {
+   "tag": "validAgain",
+   "selected": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "plan": true,
+   "reason": "",
+   "reads": 5,
+   "epoch": 1
+  },
+  {
+   "tag": "lateSealedEdit",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "geometry-epoch",
+   "reads": 0,
+   "epoch": 2
+  },
+  {
+   "tag": "epochStillInvalid",
+   "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "plan": true,
+   "reason": "geometry-epoch",
+   "reads": 0,
+   "epoch": 2
+  }
+ ],
+ "restored": [
+  "geometry-epoch"
+ ],
+ "lateHit": 1.75
+}

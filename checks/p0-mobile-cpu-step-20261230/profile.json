@@ -1,0 +1,84 @@
+{
+ "windows": [
+  {
+   "phase": "warm",
+   "steps": 36,
+   "cpu": 1216.182,
+   "ms": 1982.7378529999987,
+   "elapsed": 36,
+   "queries": 4691,
+   "total": 19636,
+   "forge": 106,
+   "plans": 17
+  },
+  {
+   "phase": "still",
+   "steps": 30,
+   "cpu": 616.271,
+   "ms": 813.284255999999,
+   "elapsed": 66,
+   "queries": 8586,
+   "total": 19636,
+   "forge": 106,
+   "plans": 25
+  },
+  {
+   "phase": "walk",
+   "steps": 54,
+   "cpu": 1575.681,
+   "ms": 1960.4566209999975,
+   "elapsed": 120,
+   "queries": 15597,
+   "total": 19636,
+   "forge": 106,
+   "plans": 47
+  },
+  {
+   "phase": "release",
+   "steps": 24,
+   "cpu": 616.935,
+   "ms": 796.6041630000036,
+   "elapsed": 144,
+   "queries": 18714,
+   "total": 19636,
+   "forge": 106,
+   "plans": 56
+  }
+ ],
+ "wallUs": 3998188,
+ "targetIntervalUs": 150,
+ "samples": 10850,
+ "medianDeltaUs": 223.0,
+ "inclusive": {
+  "simulate": 10313,
+  "sealedStep": 7486,
+  "beforeStep": 2903,
+  "guardClose": 2144,
+  "evaluate": 1586,
+  "collect": 886,
+  "yard": 2419,
+  "snapshot": 1381,
+  "wasm27": 4066,
+  "gc": 229,
+  "keysInEvaluate": 881,
+  "keysInCollect": 272,
+  "keysInAdd": 609
+ },
+ "system": {
+  "before": [
+   0.05078125,
+   0.0224609375,
+   0.00146484375
+  ],
+  "after": [
+   0.9306640625,
+   0.25634765625,
+   0.08203125
+  ],
+  "elapsedS": 42.36437288399611,
+  "affinity": [
+   8
+  ],
+  "arm": "profile"
+ }
+}

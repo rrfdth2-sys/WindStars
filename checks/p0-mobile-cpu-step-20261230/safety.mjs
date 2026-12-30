@@ -1,0 +1,195 @@
+// Original binding, numerical boundary checks and an isolated real wake. No gameplay owner mutation.
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+import {readFileSync} from 'node:fs'
+import {resolve,join} from 'node:path'
+import {createHash} from 'node:crypto'
+import {pathToFileURL} from 'node:url'
+const root=resolve(process.argv[2]),lib=createRequire(join(root,'package.json')),ts=lib('typescript')
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const source=p=>readFileSync(join(root,p),'utf8')
+const es=join(root,'node_modules/@dimforge/rapier3d-compat/rapier.es.js')
+assert.equal(hash(readFileSync(es)),'e0f7783dae9d3d175ec62c0cafdad84261d8c64c5f7da6ae5b24e858cf9ab759')
+const R=(await import(pathToFileURL(es))).default
+await R.init();assert.equal(R.version(),'0.17.3')
+const name='studio/forge/p0-playable-guarded.ts',reg='studio/forge/p0-playable-registry.ts'
+assert.equal(hash(source(name)),'e1ec48e3ac1f2f34811368d5a5fc350fedc4fb02d0e678f1328e93a57ddf1a1e')
+assert.equal(hash(source(reg)),'5eee83179ee492188447ae8b1e36108896645f02a12fdda3f8cdcf320b234df5')
+function compile(s){
+ const c=ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},reportDiagnostics:true})
+ assert.equal(c.diagnostics.length,0)
+ const e={}
+ new Function('exports','require',c.outputText)(e,p=>p==='@dimforge/rapier3d-compat'?{default:R}:lib(p))
+ return e
+}
+let trial=source(name)
+for(const [p,a,b] of JSON.parse(readFileSync(new URL('changes.json',import.meta.url))))if(p===name){
+ assert.equal(trial.split(a).length,2);trial=trial.replace(a,b)
+}
+const A=compile(source(name)).createGuardedForgePlanner,B=compile(trial).createGuardedForgePlanner
+const {createForgeOverlapRegistry:makeRegistry,forgeSolidBounds}=compile(source(reg))
+const result={version:R.version(),source:hash(source(name)),trial:hash(trial),deviceFPS:null}
+const world=new R.World({x:0,y:0,z:0}),v=x=>[x,1,1],vec=x=>({x,y:1,z:1})
+function fixed(x){return world.createCollider(R.ColliderDesc.cuboid(.16,.18,.16).setTranslation(x,1,1))}
+const cols=[-60,60,-58,58,-6.05,3.2,33,45].map(fixed),pins=cols.slice(0,2).map(c=>c.handle)
+const roster=cols.map(c=>c.handle),registry=makeRegistry(world,roster,pins,new Map())
+const opts={enabled:true,geometryEpoch:3,domain:{min:[-2048,-2048,-2048],max:[2048,2048,2048]},playerPath58:()=>true}
+const original=A(world,registry,roster,opts)
+const off=B(world,registry,roster,opts)
+const on=B(world,registry,roster,{...opts,streamCells:true})
+const actor=(id,role,x,radiusM)=>{const at=v(x);return {id,role,at,next:at,radiusM}}
+const frame=(p,t,l,other=[])=>{
+ const actors=[actor('player','player',p,1.2),actor('cart','vehicle',t,2.7),actor('platform','lift',l,3),...other]
+ return {actors,expected:actors.map(({id,role})=>({id,role})),complete:true,geometryEpoch:3}
+}
+let compared=0
+const counts={}
+function check(tag,f,reason){
+ const a=original.planFrame(f),b=on.planFrame(f),d=off.planFrame(f)
+ assert.deepEqual(b,a,tag);assert.deepEqual(d,a,tag)
+ assert.equal(b.reason,reason??'',tag)
+ if(reason){assert(b.fallback&&b.halos.every(Boolean));assert.deepEqual(b.handles,roster)}
+ else assert(!b.fallback&&b.handles.includes(pins[0])&&b.handles.includes(pins[1]))
+ counts[tag]=(counts[tag]??0)+1;compared++
+ return b
+}
+const far=()=>frame(100,100,100)
+const idle=frame(100,100,100,[actor('prop','dynamic',1,.25)])
+assert(!check('sameCellBefore',idle).handles.includes(cols[5].handle))
+idle.actors[3]=actor('prop','dynamic',3,.25)
+assert(check('sameCellContact',idle).handles.includes(cols[5].handle))
+idle.actors[3]=actor('prop','dynamic',1,.25)
+assert(!check('sameCellAfter',idle).handles.includes(cols[5].handle))
+for(const n of [-12,-6,0,6,12])for(const eps of [-1e-7,0,1e-7]){
+ const f=frame(100,n+2.7+eps,n-3-eps)
+ check('closedBoundary',f)
+ f.actors.reverse();check('reordered',f)
+}
+const low=check('leftBuffer',frame(100,-50,100)),high=check('rightBuffer',frame(100,100,50))
+assert.deepEqual(low.halos,[true,false]);assert.deepEqual(high.halos,[false,true])
+assert(low.handles.includes(cols[2].handle)&&high.handles.includes(cols[3].handle))
+const rail=far()
+rail.actors[1].itinerary=[{from:v(-12),to:v(-10),radiusM:2.7}]
+assert(check('approachBridge',rail).handles.includes(cols[4].handle))
+const wide=far()
+wide.actors[1].radiusM=36
+assert(!check('uncachedLargeCover',wide).fallback)
+check('moreThan64Motions',frame(100,100,100,Array.from({length:70},(_,i)=>actor('p'+i,'dynamic',i*.31,.26))))
+const lift=far();lift.actors[2].next=v(-10)
+assert(check('platformSweep',lift).handles.includes(cols[4].handle))
+// Empty formerly read cell then new live membership. The registry object is
+// a disposable test fixture, never the real sealed-world owner.
+const f=frame(100,100,100,[actor('stationary','dynamic',15,.2)])
+assert(!check('empty',f).handles.includes(cols[6].handle))
+const old=cols[6],newcomer=cols[7]
+function relocate(c,x){
+ c.setTranslation(vec(x))
+ world.updateSceneQueries()
+ const box=forgeSolidBounds(c)
+ registry.byHandle.set(c.handle,{...box,handle:c.handle})
+ for(const [k,g] of registry.cells){
+  const i=g.indexOf(c.handle);if(i!==-1){g.splice(i,1);if(!g.length)registry.cells.delete(k)}
+ }
+ const key=Math.floor(x/6)+',0,0'
+ assert(!registry.cells.has(key));registry.cells.set(key,[c.handle])
+}
+const size=registry.cells.size
+relocate(old,15)
+assert.equal(size,registry.cells.size)
+assert(check('lateArrival',f).handles.includes(old.handle))
+relocate(old,33);relocate(newcomer,15)
+const swap=check('equalCountSwap',f)
+assert(!swap.handles.includes(old.handle)&&swap.handles.includes(newcomer.handle))
+newcomer.setEnabled(false);world.updateSceneQueries()
+const ray=()=>world.castRay(new R.Ray(vec(13),{x:1,y:0,z:0}),4,true)
+assert.equal(ray(),null)
+const wake=on.wakeFrame(f),hit=ray()
+assert.equal(wake.changes,1);assert.equal(hit.collider,newcomer)
+result.wake={changed:wake.changes,hit:hit.timeOfImpact,pins:pins.map(h=>world.getCollider(h).isEnabled()),count:world.colliders.len()}
+assert(result.wake.pins.every(Boolean))
+const bad=(tag,change,reason)=>{let f=far();change(f);check(tag,f,reason)}
+bad('unknown',f=>f.complete=false,'incomplete-roster')
+bad('epoch',f=>f.geometryEpoch++,'geometry-epoch')
+bad('roster',f=>f.actors.pop(),'incomplete-roster')
+bad('duplicate',f=>f.expected[0].id='cart','invalid-expected')
+bad('invalidPosition',f=>f.actors[2].next=[0,NaN,0],'invalid-actor')
+bad('radius',f=>f.actors[1].radiusM=1,'invalid-actor')
+bad('limit',f=>f.actors[1].radiusM=65,'out-of-domain-or-motion')
+bad('domain',f=>f.actors[1].next=v(2300),'out-of-domain-or-motion')
+bad('badItinerary',f=>f.actors[1].itinerary=[{from:v(10),to:v(11),radiusM:NaN}],'invalid-itinerary')
+check('resume',f)
+const atLimit=far()
+atLimit.actors[1].at=[2.7,2.7,2.7]
+atLimit.actors[1].next=[765,45,45] // 128 * 8 * 8 cells
+check('exact8192',atLimit)
+atLimit.actors[1].next[0]=766
+check('over8192',atLimit,'out-of-domain-or-motion')
+// Deliberate input change between validation and collection. The next actor's
+// bounds getter moves a prior motion, which must be measured again at collection.
+function latePose(planner,target){
+ const changed=far(),cart=changed.actors[1]
+ cart.at=cart.next=v(100)
+ Object.defineProperty(changed.actors[2],'at',{get(){cart.at[0]=target;return v(100)}})
+ return planner.planFrame(changed)
+}
+for(const target of [-6,105]){
+ const a=latePose(original,target)
+ assert.deepEqual(latePose(on,target),a)
+ assert.deepEqual(latePose(off,target),a)
+ assert.equal(a.handles.includes(cols[4].handle),target===-6)
+}
+function oddInputs(planner){
+ const f=far(),cart=f.actors[1];cart.at=cart.next=v(100)
+ Object.defineProperty(f.actors[2],'at',{get(){cart.at[0]=NaN;return v(100)}})
+ return planner.planFrame(f)
+}
+const corrupted=oddInputs(original)
+assert(corrupted.fallback&&corrupted.reason==='cell-cover')
+assert.deepEqual(oddInputs(on),corrupted);assert.deepEqual(oddInputs(off),corrupted)
+// A stale owner must still throw before reporting a valid plan.
+const row=registry.byHandle.get(newcomer.handle)
+registry.byHandle.delete(newcomer.handle)
+for(const trial of [original,on,off])assert.throws(()=>trial.planFrame(f),/Guarded Forge stale cell/)
+registry.byHandle.set(newcomer.handle,row)
+check('afterStaleRestored',f)
+result.adversarial={readAgain:true,staleThrows:true,invalidAfterCheck:corrupted.reason}
+result.fixture={compared,counts}
+world.free()
+if(process.argv[3]){
+ const z=JSON.parse(readFileSync(process.argv[3]))
+ const registry={...z,cells:new Map(z.cells),byHandle:new Map(z.byHandle)}
+ let allowed=false,keys=[],reads=[]
+ const opts={enabled:true,domain:z.domain,geometryEpoch:z.covers[0].frame.geometryEpoch,playerPath58:()=>allowed}
+ const base=A(null,registry,z.owned,opts),trial=B(null,registry,z.owned,{...opts,streamCells:true}),disabled=B(null,registry,z.owned,opts)
+ assert.deepEqual(base.haloSizes,trial.haloSizes)
+ const get=registry.cells.get.bind(registry.cells),byHandle=registry.byHandle.get.bind(registry.byHandle)
+ registry.cells.get=k=>{keys.push(k);return get(k)}
+ registry.byHandle.get=k=>{reads.push(k);return byHandle(k)}
+ function inspect(plan,frame){
+  keys=[];reads=[];const p=plan.planFrame(frame)
+  return {p,keys,reads}
+ }
+ let total=0,handles=0,largest=0,addresses=0,spans=0
+ const orders=createHash('sha256'),outputs=[]
+ for(const {frame,p,bounded}of z.covers){
+  allowed=bounded
+  const player=frame.actors.find(a=>a.role==='player')
+  assert.deepEqual(player.at,player.next);player.next=player.at
+  const a=inspect(base,frame)
+  assert.deepEqual(a.p,p);assert(!p.fallback)
+  assert.deepEqual(inspect(disabled,frame),a)
+  assert.deepEqual(inspect(trial,frame),a)
+  orders.update(JSON.stringify([a.keys,a.reads]))
+  total+=a.keys.length;handles+=a.reads.length;largest=Math.max(largest,a.keys.length)
+  for(const actor of frame.actors){
+   assert(!actor.itinerary)
+   if(actor===player&&allowed)continue
+   const amount=actor.at.reduce((v,x,k)=>v*(1+Math.floor((Math.max(x,actor.next[k])+actor.radiusM)/z.cellM)-Math.floor((Math.min(x,actor.next[k])-actor.radiusM)/z.cellM)),1)
+   assert(amount>=1&&amount<=8192);spans++;addresses+=amount
+  }
+  outputs.push(a.p)
+ }
+ result.replay={plans:outputs.length,registered:z.owned.length,cells:z.cells.length,actors:z.covers[0].frame.actors.length,
+  addressReads:total,ownerReads:handles,largest,spans,addresses,orderHash:orders.digest('hex'),plansHash:hash(JSON.stringify(outputs))}
+}
+console.log(JSON.stringify(result,null,1))

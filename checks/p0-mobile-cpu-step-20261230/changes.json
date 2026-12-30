@@ -1,0 +1,27 @@
+[
+ [
+  "src/world/p0-owner53.ts",
+  "    playerPath58:use58?()=>bounded:undefined});",
+  "    streamCells:import.meta.env.VITE_WS_PRIVATE_P0_CELL_STREAM===\"1\",\n    playerPath58:use58?()=>bounded:undefined});"
+ ],
+ [
+  "studio/forge/p0-playable-guarded.ts",
+  "function cellKeys(b:ForgeBounds,d:number){\n if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;\n const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);\n if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;",
+  "function cellRange(b:ForgeBounds,d:number){\n if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;\n const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);\n if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;\n return {lo,hi};\n}\nfunction cellKeys(b:ForgeBounds,d:number){\n const range=cellRange(b,d);if(!range)return null;\n const {lo,hi}=range;"
+ ],
+ [
+  "studio/forge/p0-playable-guarded.ts",
+  "type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};",
+  "type Policy={enabled?:boolean;streamCells?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};"
+ ],
+ [
+  "studio/forge/p0-playable-guarded.ts",
+  " function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){const ks=cover??cellKeys(a,cellM);if(!ks)return false;for(const k of ks)for(const h of cells.get(k)??[]){const b=byHandle.get(h);if(!b)throw Error(\"Guarded Forge stale cell\");if(intersects(a,b))s.add(h)}return true}",
+  " const stream=active&&policy.streamCells===true;\n function include(key:string,a:ForgeBounds,s:Set<number>){\n  const members=cells.get(key);\n  if(members==null)return;\n  for(const h of members){\n   const b=byHandle.get(h);if(!b)throw Error(\"Guarded Forge stale cell\");\n   if(intersects(a,b))s.add(h);\n  }\n }\n function collect(a:ForgeBounds,s:Set<number>,cover?:string[]){\n  if(stream&&cover===undefined){\n   // Recheck the live box at collection. Read every address in the original order.\n   const range=cellRange(a,cellM);if(!range)return false;\n   const {lo,hi}=range;\n   for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++){\n    const prefix=i+\",\"+j+\",\";\n    for(let k=lo[2];k<=hi[2];k++)include(prefix+k,a,s);\n   }\n  }else{\n   const ks=cover??cellKeys(a,cellM);if(!ks)return false;\n   for(const k of ks)include(k,a,s);\n  }\n  return true;\n }"
+ ],
+ [
+  "studio/forge/p0-playable-guarded.ts",
+  "   }else if(!cellKeys(b,cellM))return false;",
+  "   }else if(!(stream?cellRange(b,cellM):cellKeys(b,cellM)))return false;"
+ ]
+]

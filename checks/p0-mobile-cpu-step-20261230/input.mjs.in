@@ -1,0 +1,12 @@
+ const {mark,recordFrame,finish}=startSeries(phys,rail,game,world,canvas)
+ let phase='warm'
+ const tick=n=>{
+   assert(n%6===0)
+   for(let frame=0;frame<n/6;frame++)recordFrame(phase,()=>io.simulate(1/60),false,()=>{
+     hero.root.position.copy(game.p);hero.root.rotation.y=game.yaw;phys.draw(0)
+     rail.restoreHero()
+     hero.update(.1,game.time,game.anim,Math.hypot(game.v.x,game.v.z),phys,!game.air,game.traversalAnim,game.motion,0)
+     rail.draw(0);rail.updateUI();zone.tick(game.time,.1)
+   })
+ }
+ rail.updateUI();tick(12)
