@@ -1,0 +1,80 @@
+{
+  "decision": "OFF / HOLD",
+  "reasons": [
+    "Different natural fixed-step and active-owner counts on arrival",
+    "Hot grass and combined totals fall between the two original runs, on both clocks",
+    "All three worst grass samples are at the same zero-savings crossing"
+  ],
+  "samples": {
+    "A1": {
+      "landingFixed": 5,
+      "landingQueries": 648,
+      "landingActive": 106,
+      "landingGrassWallNs": 538752728,
+      "landingGrassThreadNs": 534370803,
+      "landingHostWallNs": 787378328,
+      "landingHostThreadNs": 782928018,
+      "skipHeight": 0,
+      "skipPath": 0,
+      "maxGrassAt": 6,
+      "maxGrassThreadAt": 6,
+      "grassWallSumNs": 706360137,
+      "grassThreadSumNs": 705061340,
+      "bothWallSumNs": 713254202,
+      "bothThreadSumNs": 712014945
+    },
+    "B": {
+      "landingFixed": 6,
+      "landingQueries": 770,
+      "landingActive": 132,
+      "landingGrassWallNs": 507164128,
+      "landingGrassThreadNs": 507016735,
+      "landingHostWallNs": 781435987,
+      "landingHostThreadNs": 780855313,
+      "skipHeight": 11467,
+      "skipPath": 11896,
+      "maxGrassAt": 6,
+      "maxGrassThreadAt": 6,
+      "grassWallSumNs": 717779527,
+      "grassThreadSumNs": 715767751,
+      "bothWallSumNs": 728437504,
+      "bothThreadSumNs": 726454353
+    },
+    "A2": {
+      "landingFixed": 5,
+      "landingQueries": 648,
+      "landingActive": 106,
+      "landingGrassWallNs": 714770521,
+      "landingGrassThreadNs": 713137912,
+      "landingHostWallNs": 961563107,
+      "landingHostThreadNs": 959900243,
+      "skipHeight": 0,
+      "skipPath": 0,
+      "maxGrassAt": 6,
+      "maxGrassThreadAt": 6,
+      "grassWallSumNs": 827170542,
+      "grassThreadSumNs": 822535158,
+      "bothWallSumNs": 838895883,
+      "bothThreadSumNs": 834300170
+    }
+  },
+  "hotFasterThanBothOriginals": {
+    "grassWallNs": [
+      6,
+      12,
+      123,
+      167
+    ],
+    "grassThreadNs": [
+      6,
+      12,
+      123,
+      167
+    ]
+  },
+  "nearestRank": true,
+  "noTimingDiscarded": true,
+  "repeatArms": 0,
+  "realDevice": false,
+  "fullWeb": false
+}
