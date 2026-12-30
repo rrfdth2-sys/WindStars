@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:22 Forge 铜矿壁统一工坊批量 / 离线技术 PASS
+
+- [f2a4f4b](https://github.com/rrfdth2-sys/WindStars/commit/f2a4f4b51ebd9cfd0829ae4f895f5388e0129983)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/f2a4f4b51ebd9cfd0829ae4f895f5388e0129983/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-copper-delivery.json) blob 3c7d13760c61be0d608042a1bee31c72fdc17a35。四种子 20693/20717/20694/20718 对应近景 1556/1642/1596/1508 面、远景均256面，原6份原生数据与4份默认GLB逐字节恢复；12次独立导出及导回、33项拒绝、174实例重开、4处共享网格编辑及材质编辑恢复。最小通行余量0.1033m为离线模型检查，不代表游戏通行；离线CPU轮廓IoU最低0.9999984。私有可编辑包874390B SHA256 13cb20d7112792bae98a23793e039794f662a707acfb924e1697c9b3104f4a72，35成员哈希复核，未提交私有素材。正式Studio与人工美术HOLD、游戏/真机NOT RUN。0新增碰撞/实时灯/轨，不发APK，不改地图/冻结主干/双挡架。
+
 ## 2026-12-30 · 12:19 P0 按需诊断采样真实原生对照 / HOLD
 
 - [6e4ed43](https://github.com/rrfdth2-sys/WindStars/commit/6e4ed43c04053c27e7fd8759f5c5b1878f5ee835)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/6e4ed43c04053c27e7fd8759f5c5b1878f5ee835/checks/p0-mirror-meter-20261230/README.zh-CN.md) blob 6b4437e91a21912f5523e53013279379e717f523。同版高档两地各576步、128测量回调，实际状态完整摘要一致，未录制历史323/0/323，计时外层AB回切：草原转镜CPU P95 96.123/195.989/99.376ms，洞窟93.513/79.860/85.714ms，整段CPU虽-4.16%/-8.14%但草原转镜回退，额外反向复核B最长599.387ms不定因，仍HOLD不晋级。12份录制/取消/地图后台中断/再次开始及模拟复制通过，B完整177行580求解；QA独立显式67行，不混计时。24文件回读，10反例拒绝，锁忙73未真实Web/Android/GPU，保持原APK/画质/物理/联锁/双挡架/冻结；地图会中断现版诊断，跨传送需独立测量入口。新轨0m、无APK。
