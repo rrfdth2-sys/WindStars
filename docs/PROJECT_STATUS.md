@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:37 C03 Mirror K 长帧触控侧闪方向修复独立候选 HOLD
+
+- [cdbf718](https://github.com/rrfdth2-sys/WindStars/commit/cdbf71862b871d317a930a8564447bc178daccb5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/cdbf71862b871d317a930a8564447bc178daccb5/checks/c03-mirror-touch-20261230/README.zh-CN.md) blob ce1901e272487f796417bbba4ea861c14a8a6a98。确认437291b实际原D模型/65骨28动作169202面，未合待验四组合。原触控点闪避后松杆、长350ms后固定步读取零向量错误前冲4.42551m；最小独立记录本次有效触控闪避方向、取消/换指/反向/失焦清除，候选右移4.42170m，分帧4.42172m无变化，不改步率时窗动作/技能/物理。每版1779步/305外更新/212事件，1420非方向样本一致，自然受击取消通过。独立真实高画质Web15可信触事件、0错误，同步松手右移4.42143m；该次RAF差183.3ms，真自然200–600ms长帧未测，不宣称设备手指延迟或FPS。普通76ms短推200ms后更新漏采、侧闪身体朝向/坡起跳/Q风险仍HOLD。18文件回读，可逆861源码原摘要，70静态资源原字节、候选+683B，Web独占锁已释放；Android/HW/完整联程/真人手感 NOT RUN，不改已发包/正式图/冻结/旧档/联锁双挡架，新增轨0，无APK。
+
 ## 2026-12-30 · 11:34 P0 草地直接写尖峰短窗复核 / HOLD
 
 - [4385125](https://github.com/rrfdth2-sys/WindStars/commit/4385125c25222288927e8aa61233edb9028bf016)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/4385125c25222288927e8aa61233edb9028bf016/checks/p0-mirror-tail-20261230/README.zh-CN.md) blob 9b8b8eac0319bcf93e629fd90568dc21cfa89c6a。20短窗420单格，普通热态序54 P95 12.876→8.603ms、七格98.339→55.532ms（各4热态样本），旧320.913ms未复现且旧自然GC不重叠，冷态work.data反优化在49格非54，不能定因；4独立对照完整释放1,441,440B工作区/几何不变，旧55回调无新格但RSS+60MiB非单一草地分配解释。两条62格分段数据标记混入后续对照，修复脚本但保留总计时。22文件回读、不再改算法或复跑完整世界，仍HOLD/OFF，待真实设备证据，完整Web/GPU/真机NOT RUN。旧包/正式图/画质/碰撞/冻结/联锁双挡架不动，0新轨、无APK。
