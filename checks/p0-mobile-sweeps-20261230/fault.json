@@ -1,0 +1,293 @@
+{
+ "binding": "0.17.3",
+ "modes": [
+  "original",
+  "off",
+  "on"
+ ],
+ "cases": {
+  "target": [
+   {
+    "ids": [
+     0
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "swept-body-0",
+     "confirmed",
+     "close",
+     "retire",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 1,
+    "reason": "",
+    "hit": 15.75
+   },
+   {
+    "ids": [
+     0,
+     2
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "swept-body-2",
+     "confirmed",
+     "close",
+     "retire",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 2,
+    "reason": "",
+    "hit": 15.75
+   },
+   {
+    "ids": [
+     0,
+     1,
+     2
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "swept-body-1",
+     "confirmed",
+     "close",
+     "retire",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 3,
+    "reason": "",
+    "hit": 15.75
+   }
+  ],
+  "speed": [
+   {
+    "ids": [
+     0,
+     1,
+     2
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "confirmed",
+     "observe",
+     "sweep",
+     "swept-body-0",
+     "swept-body-1",
+     "swept-body-2",
+     "confirmed",
+     "close",
+     "retire",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 3,
+    "nearby": 0,
+    "reason": "",
+    "hit": 15.75
+   }
+  ],
+  "late": [
+   {
+    "ids": [
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "swept-body-3",
+     "confirmed",
+     "close",
+     "retire",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 1,
+    "reason": "",
+    "hit": 6.75
+   }
+  ],
+  "unknown-body": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "confirmed",
+     "fallback-unknown-body",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "unknown-body",
+    "hit": 15.75
+   }
+  ],
+  "invalid-motion": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "fallback-invalid-motion",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "invalid-motion",
+    "hit": 15.75
+   }
+  ],
+  "changed-player": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "confirmed",
+     "fallback-changed-player",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "changed-player",
+    "hit": 15.75
+   }
+  ],
+  "invalid-step": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "fallback-invalid-step",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "invalid-step",
+    "hit": 15.75
+   }
+  ],
+  "geometry-epoch": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "confirmed",
+     "close",
+     "fallback-geometry-epoch",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "geometry-epoch",
+    "hit": 15.75
+   }
+  ],
+  "incomplete-roster": [
+   {
+    "ids": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "events": [
+     "begin-region",
+     "begin-owner",
+     "observe",
+     "sweep",
+     "confirmed",
+     "close",
+     "fallback-incomplete-roster",
+     "full-0",
+     "full-1",
+     "full-2",
+     "full-3",
+     "flush",
+     "end-region"
+    ],
+    "predicted": 0,
+    "nearby": 0,
+    "reason": "incomplete-roster",
+    "hit": 15.75
+   }
+  ]
+ }
+}

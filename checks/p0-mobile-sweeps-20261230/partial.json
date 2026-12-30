@@ -1,0 +1,68 @@
+{
+ "source": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+ "target": "fbc9bbc7549afd57454240441471e96589fd673450e343f33899c7a3e1f96e4a",
+ "tapeHash": "5c9fdb534c19abe3a7cffa3c348f0827f6f9318462bfda2e422349cdc3c0d611",
+ "natural": {
+  "tests": 3543,
+  "pairs": 1867161,
+  "measuredRanges": 3015,
+  "livePatterns": 7
+ },
+ "extraChecks": 4755,
+ "positive": 3162,
+ "reentrant": [
+  1,
+  12,
+  2
+ ],
+ "blocks": [
+  {
+   "tag": "A1",
+   "thread": 91904,
+   "times": [
+    18453,
+    17833,
+    18160,
+    18099,
+    17559
+   ],
+   "meanThreadUs": 106.86511627906977
+  },
+  {
+   "tag": "B1",
+   "thread": 51901,
+   "times": [
+    9548,
+    10733,
+    11037,
+    10787,
+    10037
+   ],
+   "meanThreadUs": 60.35
+  },
+  {
+   "tag": "B2",
+   "thread": 52002,
+   "times": [
+    9584,
+    10054,
+    10711,
+    11478,
+    9347
+   ],
+   "meanThreadUs": 60.467441860465115
+  },
+  {
+   "tag": "A2",
+   "thread": 87934,
+   "times": [
+    18344,
+    17016,
+    17979,
+    19008,
+    17611
+   ],
+   "meanThreadUs": 102.24883720930232
+  }
+ ]
+}

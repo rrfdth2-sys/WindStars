@@ -1,0 +1,28 @@
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -284,6 +284,7 @@
+     state.retireBatches++;state.last="far-exit";
+   }
+   let reuse:ReturnType<typeof dockSweep>;
++  const partialSweep=import.meta.env.VITE_WS_PRIVATE_P0_SWEEP_PARTIAL==="1";
+   function beforeStep(edit=false) {
+     if (armed && (state.fallback || (!retirement && state.active===total))) return;
+     if(dock&&!dock.validate())return;
+@@ -313,10 +314,16 @@
+       for (const cell of cells) {
+         if (cell.live) continue;
+         const a=Math.max(cell.min[0]-X,x-cell.max[0],0);
++        // All remaining squared distances are nonnegative. Strict >
++        // preserves equality, the original rounding order and rr padding.
++        const xx=a*a;
++        if(partialSweep&&xx>rr)continue;
+         const b=Math.max(cell.min[1]-Y,y-cell.max[1],0);
++        const xy=xx+b*b;
++        if(partialSweep&&xy>rr)continue;
+         const c=Math.max(cell.min[2]-Z,z-cell.max[2],0);
+         // Lower bound on distance from the swept segment, even on diagonals.
+-        if (a*a+b*b+c*c<=rr) {
++        if (xy+c*c<=rr) {
+           if (speed>1) state.predicted++; else state.nearby++;
+           activate(cell,"swept-body");
+         }

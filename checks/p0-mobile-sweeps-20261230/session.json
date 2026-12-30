@@ -1,0 +1,111 @@
+{
+ "traces": {
+  "A1": {
+   "beforeFirstStepMs": 26534.582137,
+   "routeMs": 6582.365518999995,
+   "routeCPU": 4931243,
+   "maxRSSKiB": 871448,
+   "system": {
+    "before": [
+     2.60546875,
+     5.880859375,
+     4.89501953125
+    ],
+    "after": [
+     2.224609375,
+     5.4189453125,
+     4.77587890625
+    ],
+    "elapsedS": 33.54570353300369,
+    "affinity": [
+     8
+    ],
+    "arm": "A"
+   },
+   "partial": false
+  },
+  "B1": {
+   "beforeFirstStepMs": 26935.64493,
+   "routeMs": 6804.129250000002,
+   "routeCPU": 5280449,
+   "maxRSSKiB": 949032,
+   "system": {
+    "before": [
+     2.224609375,
+     5.4189453125,
+     4.77587890625
+    ],
+    "after": [
+     1.986328125,
+     5.00732421875,
+     4.6611328125
+    ],
+    "elapsedS": 34.007774392011925,
+    "affinity": [
+     8
+    ],
+    "arm": "B"
+   },
+   "partial": true
+  },
+  "B2": {
+   "beforeFirstStepMs": 26112.686585,
+   "routeMs": 5565.800264000001,
+   "routeCPU": 4174878,
+   "maxRSSKiB": 890832,
+   "system": {
+    "before": [
+     1.986328125,
+     5.00732421875,
+     4.6611328125
+    ],
+    "after": [
+     2.017578125,
+     4.73291015625,
+     4.580078125
+    ],
+    "elapsedS": 31.933747686009156,
+    "affinity": [
+     8
+    ],
+    "arm": "B"
+   },
+   "partial": true
+  },
+  "A2": {
+   "beforeFirstStepMs": 24229.304233,
+   "routeMs": 5207.973988000002,
+   "routeCPU": 3853590,
+   "maxRSSKiB": 886436,
+   "system": {
+    "before": [
+     2.017578125,
+     4.73291015625,
+     4.580078125
+    ],
+    "after": [
+     2.056640625,
+     4.4736328125,
+     4.4970703125
+    ],
+    "elapsedS": 29.63078253499407,
+    "affinity": [
+     8
+    ],
+    "arm": "A"
+   },
+   "partial": false
+  }
+ },
+ "sameAsPrevious": {
+  "routeHash": "dbcc83e4f869df50220681803faeadccb4c50ce8c744c32a02df27b4607de4f1",
+  "coverageHash": "e5aad72b0752da44706910d8291d9bbdaf0a0a1b65a77c5f795da847a9674ff9",
+  "frameFile": "97e99d82006af03dd728599d072b8f0fedc1f5cb02635487608ae6316dba8887",
+  "cells": 932,
+  "registered": 7784,
+  "plans": 65,
+  "step": 0.016666666666666666,
+  "version": "v24.24.0"
+ },
+ "coordinateDigest": "c6b67e1fda503943844e7dd645de1eb78c6830b4da2d01b7140f06b5ced7425a"
+}
