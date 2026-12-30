@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:41 Windows RX7700S 原机预检 / HOLD
+
+- [7c30a6a](https://github.com/rrfdth2-sys/WindStars/commit/7c30a6a9d02d45e7eb005e76b7648a7963f0bdc8)，[预检](https://github.com/rrfdth2-sys/WindStars/blob/7c30a6a9d02d45e7eb005e76b7648a7963f0bdc8/checks/mirror-k-rx7700s-preflight-20261230-02/preflight.json) blob f003a0a4fd13efdca098505bf0b080d3cc34a558。原目标电脑已确认连接、交流电、空闲约3h58m，本次唯一测量可用RAM4736462848B=4.411GiB<安全门槛6442450944B=6GiB，较10:28更少，立即停止。未继续检查其他任务/GPU负载/项目空间/本机源码身份；未启动/下载/关闭应用，草原及L−1均NOT RUN、0帧、FPS为空。待明确内存或设备条件变化才复核，不关闭用户AI/DeepSeek或修改系统/用户档。
+
 ## 2026-12-30 · 13:38 M02/M04 联合 Web 触屏入口 PASS / 结束提示待验
 
 - [6ee8f25](https://github.com/rrfdth2-sys/WindStars/commit/6ee8f25c9a061b41ef7041d14ee451209ad7d524)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/6ee8f25c9a061b41ef7041d14ee451209ad7d524/checks/k-mirror-three-web-20261230/README.zh-CN.md) blob 70f7bb0417363f1c6c8fdb54a7824ed75c4d291e，13文件回读。仅3771d1c两项联合，实际构建101清单 SHA256 6f503293547fe43bd1b439de5099b6e87ea327bef9f55bd8579c61c6c1c9677f，96源码57配置29分块、30存储6读前拒绝、70原资源同。真实软件Web新档13触摸39可信事件，从草原正常L-2空白点，145/163步落稳(-106.037,-25.988,-159.986)，11地下显示样本接地，176/182/188步「沿干路找幼菌·6m」并重开地图，结束后同188步脚本过早读旧提示，complete=false/退出1，保留原始失败及仅测试驱动未来修正，未重跑。89实际资源、0页面/缺失错误。结束下一帧、三处完整收录、持久档、车辆/Android/硬件帧率未测。地图/画质/联锁/冻结/物理/用户档/双挡架不变，新轨0m，无APK，集成暂收口。
