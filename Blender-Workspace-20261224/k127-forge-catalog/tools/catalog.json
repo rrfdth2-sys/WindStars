@@ -371,6 +371,63 @@
         ]
       ],
       "lod": "与草包共用单档模型。预检包无 Blender 工程。"
+    },
+    {
+      "id": "kestrel",
+      "title": "云环逐隼 · 金隼",
+      "archive": "WindStars-Kestrel-Source.zip",
+      "bytes": 29587,
+      "sha256": "7b247da420d91a95b56dc74151ee140e444751ae67d6d6cc01bfc23c25ba3b18",
+      "count": 7,
+      "pins": {
+        "source/ref.json": "57072cf1327da88e592dc0ac2d0dd90c063c023c0892023c0315a1e4e232445c",
+        "source/art.ts": "0d7ecfac75ce69558bff451a989dda75f43fcd05ccb66db7cc050794a2f8ef44",
+        "source/aerie-art.ts": "2dd31cb628ee8c423e4be0edcb22a8ca059f04e8a0da8be22b04645062551b28",
+        "source/aerie-forge.json": "b01be2b1eabfd2a2a86724d2f2f627f185c0f3361daaac5f58396e223083146b",
+        "Forge/kestrel.json": "1c3169b47149269cabc10ad78152179b1b821903730ad8f4f212da390dc72a68",
+        "source/geometry.bin": "929902de442a8b2cf077176c1ebe6188e49c36e2ab20321415c8f4eea5dad560"
+      },
+      "revision": "3e3a3cbfe775e255db6a07cf15bcccc152d05ec1",
+      "receipt": "checks/m04-aerie-20261230/native.json",
+      "receiptBlob": "c5ef4e4549b0b33d8c75c5f9599259dd99e57dd4",
+      "driver": "kestrel",
+      "family": "M04 dressAerie / fly",
+      "license": "WindStars 私有原创 M04-D 与云环逐隼。未使用第三方模型或图片。",
+      "notices": [],
+      "depends": [
+        "Blender 4.3.2",
+        "native 另需 Node 24、原 Three 和 TypeScript 依赖"
+      ],
+      "blend": [],
+      "output": "WindStars-Kestrel.blend",
+      "recipe": "Forge/kestrel.json",
+      "native": [
+        "source/aerie-art.ts",
+        "source/aerie-forge.json",
+        "source/art.ts"
+      ],
+      "variants": [
+        [
+          "cross",
+          51
+        ]
+      ],
+      "lod": "近景 194 面。原游戏远处隐藏金隼，154 面远模仅供工坊审阅。",
+      "host": {
+        "node_modules/three/build/three.cjs": "2980c5831824f46d79a39a93feb70dd851538ce5b5480a6463883b319022c51f",
+        "node_modules/typescript/lib/typescript.js": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+        "node_modules/three/build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+        "node_modules/three/build/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+        "node_modules/three/examples/jsm/loaders/GLTFLoader.js": "67ac5551fdafa6e349bd80c8f8e5e39c136d6b2fb1ad647db9abb21dc86f9e4a",
+        "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+        "node_modules/three/package.json": "aa42494664dba4cf76d89c6975ee38321a402f09a048672e190bad6f13beec93",
+        "node_modules/typescript/package.json": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+      },
+      "drivers": {
+        "kestrel.py": "a96f78a8ed15b2295eac94979ce20d33f7360568c4f85349103f9107baeb21d5",
+        "kestrel-native.mjs": "b6dc797b13287ff2fbe618dd1dead9f7ea4b1aea887cb84d0abd863b48254597",
+        "kestrel-blender.py": "b31aa7f0f1c28769aaee978d32b0f1a126b012eb9906cf8f5058fca66c726ab6"
+      }
     }
   ]
 }

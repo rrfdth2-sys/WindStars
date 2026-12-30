@@ -17,10 +17,10 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = '1717e250dcd76933cfecf450fd93a2594748238be232db826f9935c4c4c05b7b'
+LOCK = '39541929852331d2177a67f144ced620ea3636ef5d703ea63cf1798ebd0a9f49'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
-DRIVERS = ('pine', 'east', 'grass', 'copper', 'court')
+DRIVERS = ('pine', 'east', 'grass', 'copper', 'court', 'kestrel')
 
 
 class Reject(ValueError):
@@ -67,7 +67,7 @@ def catalog():
     rows = c['packages']
     for k in ('id', 'archive', 'sha256'):
         need(len({v[k].casefold() for v in rows}) == len(rows), 'duplicate-'+k)
-    need({v['id'] for v in rows} == {'court','copper','grass','pine','east','preflight'}, 'index')
+    need({v['id'] for v in rows} == {'court','copper','grass','pine','east','preflight','kestrel'}, 'index')
     for v in rows:
         need(len({x[0] for x in v['variants']}) == len(v['variants']), 'duplicate-variant')
         need(v['driver'] == v['id'] if v['id'] in DRIVERS else v['driver'] in ('aux','index'), 'driver')
@@ -115,7 +115,13 @@ def audit(p, item, c):
         check(b'CC0 1.0 Universal' in m[license_file])
     check(set(item['notices']) == {n for n in m if 'licens' in n.lower()})
     params = get(item['recipe']) if item['recipe'] else None
-    if k in ('court','copper'):
+    if k=='kestrel':
+        ref=get('source/ref.json')
+        check(hashes==item['pins'] and ref['evidenceBlob']==item['receiptBlob']
+              and ref['patchCommit']==item['revision'] and ref['triangles']==194 and len(ref['matrices'])==144)
+        check(params['scope']==SCOPE and params['schema']=='windstars.forge.kestrel.1'
+              and params['template']=='aerie-kestrel' and [[v['id'],v['frame']] for v in params['variants']]==item['variants'])
+    elif k in ('court','copper'):
         is_court = k == 'court'
         q = get('Metadata/checks.json' if is_court else 'Checks/verification.json')
         src = get('Metadata/registry.json') if is_court else q['sources']
@@ -459,7 +465,7 @@ def run_job(k, item, data, job, mode, tools, host, c):
         if name.startswith('tools/') and (name == f'tools/{k}-blender.py' or
                 native and name.endswith(('.mjs','.json'))):
             put(driver/Path(name).name,b)
-        if k not in ('grass','copper','court') and name.startswith('Forge/') and (not native or name==item['recipe']):
+        if k not in ('grass','copper','court','kestrel') and name.startswith('Forge/') and (not native or name==item['recipe']):
             put(inputs/Path(name).name,b)
 
     def invoke(label, argv):
@@ -469,7 +475,7 @@ def run_job(k, item, data, job, mode, tools, host, c):
                                     stderr=subprocess.STDOUT, timeout=150, check=False)
         need(status.returncode == 0, k+'/'+label+'.log')
 
-    if k in ('copper','court'):
+    if k in ('copper','court','kestrel'):
         return tools[k]['build'](job,item,data,native,tools,host,c,env,invoke)
     if k == 'grass':
         for script, digest in item['tools'].items():
@@ -520,9 +526,9 @@ def run(args, c, index, paths, payload, report):
     require_capacity(ROOT)
     plans = grass_options(args,c,payload['grass']) if 'grass' in args.ids else None
     hosts = {k:host_inputs(k,c,payload[k]) if args.mode=='native' else ({},0)
-             for k in args.ids if k not in ('copper','court')}
+             for k in args.ids if k not in ('copper','court','kestrel')}
     tools = {'blender':executable('blender'),'grass':plans,'previews':args.grass_preview}
-    for kind in ('copper','court'):
+    for kind in ('copper','court','kestrel'):
         if kind not in args.ids:
             continue
         item = index[kind]
@@ -561,7 +567,7 @@ def run(args, c, index, paths, payload, report):
 def main():
     os.umask(0o077)
     c, index = catalog()
-    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭、东坡、风梢草、铜矿壁和双庭院。')
+    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭、东坡、风梢草、铜矿壁、双庭院和金隼。')
     ap.add_argument('action', choices=['list','verify','build'])
     ap.add_argument('ids', nargs='*', help='精确的候选 ID，省略时列出或检查所有条目')
     ap.add_argument('--source', action='append', default=[], help='原包目录，可重复指定')
@@ -573,7 +579,9 @@ def main():
     ap.add_argument('--grass-preview', action='store_true', help='另用单线程 CPU 渲染近远对照图')
     ap.add_argument('--copper-variants', help='矿壁种子与密度 JSON，改变原配方需要 native 模式')
     ap.add_argument('--court-variants', help='双庭院批量配方 JSON，修改参数需要 native 模式')
+    ap.add_argument('--kestrel-variants',help='金隼的采样帧与侧倾角 JSON')
     args = ap.parse_intermixed_args()
+    need(args.kestrel_variants is None or (args.action=='build' and 'kestrel' in args.ids),'kestrel-options')
     need(args.court_variants is None or (args.action=='build' and 'court' in args.ids),'court-options')
     need(args.copper_variants is None or (args.action=='build' and 'copper' in args.ids),'copper-options')
     need(not (args.grass_variants or args.grass_preview) or (args.action=='build' and 'grass' in args.ids),'grass-options')
@@ -591,7 +599,7 @@ def main():
         for k in ids:
             item = index[k]
             print(k, item['title'], item['driver'], item['archive'], sep=' | ')
-            print('  配方', item['recipe'] or '无', '  工程', '、'.join(item['blend']) or '无')
+            print('  配方', item['recipe'] or '无', '  工程', '、'.join(item['blend']) or item.get('output','无'))
             print('  '+item['lod'], item['license'])
         return
     roots = [Path(os.path.abspath(s)) for s in args.source]
