@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:34 P0 草地直接写尖峰短窗复核 / HOLD
+
+- [4385125](https://github.com/rrfdth2-sys/WindStars/commit/4385125c25222288927e8aa61233edb9028bf016)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/4385125c25222288927e8aa61233edb9028bf016/checks/p0-mirror-tail-20261230/README.zh-CN.md) blob 9b8b8eac0319bcf93e629fd90568dc21cfa89c6a。20短窗420单格，普通热态序54 P95 12.876→8.603ms、七格98.339→55.532ms（各4热态样本），旧320.913ms未复现且旧自然GC不重叠，冷态work.data反优化在49格非54，不能定因；4独立对照完整释放1,441,440B工作区/几何不变，旧55回调无新格但RSS+60MiB非单一草地分配解释。两条62格分段数据标记混入后续对照，修复脚本但保留总计时。22文件回读、不再改算法或复跑完整世界，仍HOLD/OFF，待真实设备证据，完整Web/GPU/真机NOT RUN。旧包/正式图/画质/碰撞/冻结/联锁双挡架不动，0新轨、无APK。
+
 ## 2026-12-30 · 11:34 M02 地下自由选点13点边界复核 / CPU通过，Web HOLD
 
 - [b68cb9c](https://github.com/rrfdth2-sys/WindStars/commit/b68cb9c17f5ca062873faccd51811989c66a3c4a)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/b68cb9c17f5ca062873faccd51811989c66a3c4a/checks/k-mirror-rider-audit-20261230/LANDING-WEB.zh-CN.md) blob 21658b45fa16547e25bd4810b2f515f262f77acd。同原五行补丁未再改，原/候各612真实步，13空白点4原稳定保持坐标、8异常恢复稳定（最后16步16/16，原0/16）、1错层拒绝保持；低站Y−16.545→−25.574可上车，样本窄廊/坡边/跨层/高站无新增误拒。Web构建101入口、70原资源字节相同、30存储/6读前拒绝等通过，只有文件验证；共享锁非阻塞退出73 started=false，真实触控/短走/乘降未运行，不晋级。13文件回读；APK原摘要保持、未签发或发包，冻结/正式图/联锁/双挡架不动，新轨0m。
