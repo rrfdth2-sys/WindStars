@@ -1,0 +1,430 @@
+{
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "sources": {
+  "solo": {
+   "commit": "afcb6c253f4a732b90945cb4c970393e92ce93de",
+   "path": "checks/m04-windward-20261230/windward.json",
+   "blob": "98dda3dc2dd1bedf74136bb0c8f66399f604b4de",
+   "sha256": "8721fd2a2694c4a8e2747a52d271ea34c96dcede5ceb28d8d65fc53ef5f93f2c"
+  },
+  "native": {
+   "commit": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+   "path": "checks/m04-four-atlas-20261230/native.json",
+   "blob": "b10e18056ddb309edf750830f6bd0df331298a01",
+   "sha256": "6fcc2359169ba1224ab675bbb76e3c0c01d4b02b6124b05b8311d3ae398dfe04"
+  },
+  "owl": {
+   "commit": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+   "path": "checks/m04-four-atlas-20261230/web.json",
+   "blob": "266cbb89e5d9330a9ec01ee244c3d2ef16cebfbc",
+   "sha256": "a8f43f5171404ec4b365891388507ab3d6768e638375118ddc2a0ecdcf3122f8"
+  },
+  "bower": {
+   "commit": "81642c5766a745a6dbb7f625ded18d2b7402d369",
+   "path": "checks/m04-four-bower-20261230/web.json",
+   "blob": "d179461539d141a3a9c2a3913c0ed481b39e53f5",
+   "sha256": "d75ae3c82d9b9f61ede31bb043cba29fc6da40769ba884f5a254c7c4346ba7fa"
+  },
+  "cascade": {
+   "commit": "8bb211419f245a60a81589462c29102e3232ac9f",
+   "path": "checks/m04-four-cascade-20261230/web.json",
+   "blob": "d777f3e4c99a6c9fd827bac728e97229b48be308",
+   "sha256": "7946da7771c8da34ce8cc84ccb34071ee26280497972c7d6aa1f6300212fd8b4"
+  },
+  "windward": {
+   "commit": "this",
+   "path": "checks/m04-four-windward-20261230/web.json",
+   "blob": "2abad23d63ba9ec46d821ed05c4df6e576d463a7",
+   "sha256": "ba5fde6eaf39c237c008b3dc3d0e9ca28db1ed8281a72e8fc25e831f3f3d3793"
+  }
+ },
+ "scope": "Four separate high-quality Web sessions. Travel excluded. Non-menu samples through first observed stamp or final HOLD sample. Scene counters in min, median, max order. LOD and solo checkpoints from archived CPU runs only.",
+ "web": {
+  "owl": {
+   "status": "COMPLETE",
+   "failure": null,
+   "driver": "de5f5597b34a4af76dd3313cafdb55af9f6c772607691342c58d08f9f016db30",
+   "events": 15,
+   "keys": "MMWS",
+   "first": 65,
+   "last": 281,
+   "route": "已收录 · 月耳菌上的夜哨",
+   "samples": 37,
+   "metresXZ": 9.237414285785606,
+   "wholeScene": {
+    "calls": [
+     3261,
+     3271,
+     3303
+    ],
+    "triangles": [
+     5857987,
+     5944689,
+     6056010
+    ]
+   },
+   "lastRenderer": {
+    "calls": 3295,
+    "triangles": 6054960
+   },
+   "afterStampImage": "TimeoutError"
+  },
+  "bower": {
+   "status": "HOLD",
+   "failure": {
+    "phase": "watch",
+    "name": "Error",
+    "reason": "No qualifying telemetry: takeoff"
+   },
+   "driver": "71f5a19e14237036f979060b17b01228d91de45233b03332f612814ad339ce2e",
+   "events": 10,
+   "keys": "MW",
+   "first": 48,
+   "last": 184,
+   "route": "站稳看花 · 让红黄两朵花入画",
+   "samples": 24,
+   "metresXZ": 8.118694082740456,
+   "wholeScene": {
+    "calls": [
+     4459,
+     4597.5,
+     4687
+    ],
+    "triangles": [
+     6192380,
+     6527707.0,
+     6625404
+    ]
+   },
+   "lastRenderer": {
+    "calls": 4460,
+    "triangles": 6192380
+   },
+   "afterStampImage": "NOT RUN"
+  },
+  "cascade": {
+   "status": "COMPLETE",
+   "failure": null,
+   "driver": "4a0e97d6a71f3d774b7fd1aa232158bf653b4f0f0f9908e853e7318c739600ab",
+   "events": 18,
+   "keys": "MMDDA",
+   "first": 56,
+   "last": 446,
+   "route": "已收录 · 一滴过双檐",
+   "samples": 66,
+   "metresXZ": 17.413978576660156,
+   "wholeScene": {
+    "calls": [
+     454,
+     471.0,
+     477
+    ],
+    "triangles": [
+     1227778,
+     1261502.0,
+     1352107
+    ]
+   },
+   "lastRenderer": {
+    "calls": 461,
+    "triangles": 1352107
+   },
+   "afterStampImage": {
+    "bytes": 89222,
+    "sha256": "e7091052faf61ad79fb0233d667f156c90f8b8e05eaa87a46c2b60ff7e200521",
+    "steps": [
+     446,
+     530
+    ]
+   }
+  },
+  "windward": {
+   "status": "COMPLETE",
+   "failure": null,
+   "driver": "d2edddb7acd58cfdaaf4049bdf7cf10c11640bc0a8edac9830f261371e526af2",
+   "events": 20,
+   "keys": "MMWMMS",
+   "first": 62,
+   "last": 335,
+   "route": "已收录 · 风写在松梢",
+   "samples": 48,
+   "metresXZ": 10.683133362543517,
+   "wholeScene": {
+    "calls": [
+     1766,
+     1770.0,
+     1843
+    ],
+    "triangles": [
+     3145539,
+     3189915.0,
+     3194657
+    ]
+   },
+   "lastRenderer": {
+    "calls": 1843,
+    "triangles": 3148907
+   },
+   "afterStampImage": "TimeoutError"
+  }
+ },
+ "localHigh": {
+  "roost": [
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": false,
+    "batches": 4,
+    "triangles": 10720
+   },
+   {
+    "metres": 38,
+    "quality": 2,
+    "underground": false,
+    "batches": 4,
+    "triangles": 10720
+   },
+   {
+    "metres": 41,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 632
+   },
+   {
+    "metres": 60,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 632
+   },
+   {
+    "metres": 118,
+    "quality": 2,
+    "underground": false,
+    "batches": 0,
+    "triangles": 0
+   },
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": true,
+    "batches": 0,
+    "triangles": 0
+   }
+  ],
+  "bower": [
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": false,
+    "batches": 3,
+    "triangles": 5564
+   },
+   {
+    "metres": 38,
+    "quality": 2,
+    "underground": false,
+    "batches": 2,
+    "triangles": 5178
+   },
+   {
+    "metres": 41,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 3738
+   },
+   {
+    "metres": 60,
+    "quality": 2,
+    "underground": false,
+    "batches": 0,
+    "triangles": 0
+   },
+   {
+    "metres": 118,
+    "quality": 2,
+    "underground": false,
+    "batches": 0,
+    "triangles": 0
+   },
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": true,
+    "batches": 0,
+    "triangles": 0
+   }
+  ],
+  "windward": [
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 3544
+   },
+   {
+    "metres": 38,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 3544
+   },
+   {
+    "metres": 41,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 187
+   },
+   {
+    "metres": 60,
+    "quality": 2,
+    "underground": false,
+    "batches": 1,
+    "triangles": 187
+   },
+   {
+    "metres": 118,
+    "quality": 2,
+    "underground": false,
+    "batches": 0,
+    "triangles": 0
+   },
+   {
+    "metres": 0,
+    "quality": 2,
+    "underground": true,
+    "batches": 0,
+    "triangles": 0
+   }
+  ],
+  "cascade": {
+   "shelf": [
+    2,
+    3996
+   ],
+   "young": [
+    2,
+    3996
+   ],
+   "fork": [
+    1,
+    304
+   ],
+   "wrong-mode": [
+    0,
+    0
+   ],
+   "surface": [
+    0,
+    0
+   ],
+   "prism": [
+    0,
+    0
+   ],
+   "other-level": [
+    0,
+    0
+   ],
+   "river": [
+    0,
+    0
+   ],
+   "gallery": [
+    0,
+    0
+   ],
+   "behind-wall": [
+    0,
+    0
+   ],
+   "south": [
+    0,
+    0
+   ]
+  }
+ },
+ "resources": [
+  {
+   "key": "windward",
+   "name": "m04d/ridge-dye/5/-6/wings/windward-pine/LOD0",
+   "material": "m04d/indigo-enamel",
+   "faces": 3544,
+   "instances": 1,
+   "bytes": 425280
+  },
+  {
+   "key": "windward",
+   "name": "m04d/ridge-dye/5/-6/wings/windward-spine/LOD1",
+   "material": "m04d/indigo-enamel",
+   "faces": 187,
+   "instances": 1,
+   "bytes": 22440
+  }
+ ],
+ "bytes": 447720,
+ "solo": {
+  "stamp": 301,
+  "metres": 10.455153397229966,
+  "checkpoints": {
+   "guide": {
+    "steps": 49,
+    "p": [
+     130,
+     78.31181396484375,
+     -142
+    ],
+    "route": "↑ 向西南穿过金环 · 5 m"
+   },
+   "view": {
+    "steps": 145,
+    "p": [
+     126.39185333251953,
+     78.31166900634766,
+     -138.05929565429688
+    ],
+    "route": "站稳看松梢 · 让两色花入画"
+   },
+   "retry": {
+    "steps": 186,
+    "p": [
+     126.39185333251953,
+     78.31176818847656,
+     -138.05929565429688
+    ],
+    "route": "再看看树梢向哪簇花偏"
+   },
+   "solve": {
+    "steps": 227,
+    "p": [
+     126.39185333251953,
+     78.31166900634766,
+     -138.05929565429688
+    ],
+    "route": "↓ 顺原路回圆心 · 5 m"
+   },
+   "back": {
+    "steps": 328,
+    "p": [
+     129.84384155273438,
+     78.31181396484375,
+     -141.82992553710938
+    ],
+    "route": "已收录 · 风写在松梢"
+   },
+   "reopen": {
+    "steps": 494,
+    "p": [
+     129.84384155273438,
+     78.31181396484375,
+     -141.82992553710938
+    ],
+    "route": ""
+   }
+  }
+ }
+}

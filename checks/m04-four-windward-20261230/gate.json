@@ -1,0 +1,196 @@
+{
+ "scope": "One fresh offline diagnostic Web session at the summit only. Screenshot timeout after the stamp. No handset or visual sign-off.",
+ "base": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "raw": "ba5fde6eaf39c237c008b3dc3d0e9ca28db1ed8281a72e8fc25e831f3f3d3793",
+ "driver": "d2edddb7acd58cfdaaf4049bdf7cf10c11640bc0a8edac9830f261371e526af2",
+ "guard": "flock -n plus active renderer check",
+ "attempts": 1,
+ "exit": 0,
+ "status": "COMPLETE",
+ "trustedInputs": 20,
+ "samples": 62,
+ "ungroundedSamples": [
+  50
+ ],
+ "quality": 2,
+ "adaptive": false,
+ "canvas": [
+  800,
+  450
+ ],
+ "guards": "Both buffers and closed receiver at every sample. No fallback or bypass.",
+ "route": {
+  "first": 62,
+  "stamp": 335,
+  "firstMenu": 191,
+  "retry": 192,
+  "secondMenu": 251,
+  "walkSamples": 48,
+  "maxStepGap": 6,
+  "toLookXZ": 5.343021536946918,
+  "backXZ": 5.3401118255965985,
+  "totalXZ": 10.683133362543517,
+  "finalGapXZ": 0.002936395277620803,
+  "maxSampleCrossTrackXZ": 0.00046508681855073064,
+  "target": [
+   126.39414328120881,
+   78.312,
+   -138.061294968705
+  ],
+  "watchGapXZ": 0.003039921561828987,
+  "walkBodies": 627,
+  "walkColliderCounts": [
+   19613,
+   19622
+  ]
+ },
+ "wholeSceneMinMedianMax": {
+  "calls": [
+   1766,
+   1770.0,
+   1843
+  ],
+  "triangles": [
+   3145539,
+   3189915.0,
+   3194657
+  ]
+ },
+ "states": [
+  {
+   "label": "spawn",
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   }
+  },
+  {
+   "label": "summit",
+   "steps": 56,
+   "p": [
+    130,
+    78.31181396484375,
+    -142
+   ],
+   "route": "✧ 流灯茶棚 ↓ 256 m",
+   "renderer": {
+    "calls": 1840,
+    "triangles": 3146637
+   }
+  },
+  {
+   "label": "guide",
+   "steps": 62,
+   "p": [
+    130,
+    78.31181396484375,
+    -142
+   ],
+   "route": "↑ 向西南穿过金环 · 5 m",
+   "renderer": {
+    "calls": 1840,
+    "triangles": 3146637
+   }
+  },
+  {
+   "label": "watch",
+   "steps": 131,
+   "p": [
+    126.77656555175781,
+    78.31167663574219,
+    -138.4794464111328
+   ],
+   "route": "站稳看松梢 · 让两色花入画",
+   "renderer": {
+    "calls": 1771,
+    "triangles": 3194387
+   }
+  },
+  {
+   "label": "question",
+   "steps": 191,
+   "p": [
+    126.39185333251953,
+    78.31166900634766,
+    -138.05929565429688
+   ],
+   "route": "打开地图 · 步行导航里答题",
+   "renderer": {
+    "calls": 1767,
+    "triangles": 3190715
+   }
+  },
+  {
+   "label": "look again",
+   "steps": 192,
+   "p": [
+    126.39185333251953,
+    78.31176818847656,
+    -138.05929565429688
+   ],
+   "route": "再看看树梢向哪簇花偏",
+   "renderer": {
+    "calls": 1767,
+    "triangles": 3190715
+   }
+  },
+  {
+   "label": "second question",
+   "steps": 245,
+   "p": [
+    126.39185333251953,
+    78.31166900634766,
+    -138.05929565429688
+   ],
+   "route": "打开地图 · 步行导航里答题",
+   "renderer": {
+    "calls": 1766,
+    "triangles": 3190467
+   }
+  },
+  {
+   "label": "return instruction",
+   "steps": 257,
+   "p": [
+    126.39185333251953,
+    78.31166900634766,
+    -138.05929565429688
+   ],
+   "route": "↓ 顺原路回圆心 · 5 m",
+   "renderer": {
+    "calls": 1766,
+    "triangles": 3190539
+   }
+  },
+  {
+   "label": "returned",
+   "steps": 335,
+   "p": [
+    129.99774169921875,
+    78.31182159423828,
+    -141.9981231689453
+   ],
+   "route": "已收录 · 风写在松梢",
+   "renderer": {
+    "calls": 1843,
+    "triangles": 3148907
+   }
+  }
+ ],
+ "cpuSoloPositionDifferencesXYZ": {
+  "guide": 0.0,
+  "question": 0.0,
+  "look again": 0.0,
+  "return instruction": 0.0,
+  "returned": 0.22798179423220907
+ },
+ "postStampShot": "TimeoutError"
+}

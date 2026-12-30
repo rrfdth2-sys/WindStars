@@ -1,0 +1,37 @@
+step {"name":"open","ms":0}
+WindStars R8-63 127K Four World Private · 正在加载本地世界。请保持此窗口打开。
+Opening the production entry
+Game ready. Local files loaded 89
+世界已就绪。按 Esc 打开设置，按 M 查看星图。退出时先关闭游戏窗口。
+step {"name":"ready","ms":45998}
+mark spawn 42 [ -0.00016321949078701437, 18.298063888549805, 114.99915313720703 ] true false ✧ 流灯茶棚 ↓ 52 m { calls: 4685, triangles: 6610655 }
+step {"name":"summit landmark","ms":46179}
+step {"name":"click #layerNav [data-layer=\"L+1\"]","ms":46747,"x":62,"y":282,"caption":"L+1 云巅","disabled":false}
+step {"name":"click #destinations #site-3","ms":46839,"x":623,"y":291,"caption":"✧　星落山峰\n传送 · 288 m","disabled":false}
+step {"name":"summit","ms":46912}
+mark summit 56 [ 130, 78.31181396484375, -142 ] true false ✧ 流灯茶棚 ↓ 256 m { calls: 1840, triangles: 3146637 }
+step {"name":"start","ms":47995}
+step {"name":"click #wayNavigate","ms":48176,"x":56,"y":36,"caption":"步行导航","disabled":false}
+step {"name":"click #wayList details[data-m04-windward=\"pine\"] button:has-text(\"沿金环看偃松\")","ms":48294,"x":623,"y":190,"caption":"◇\n沿金环看偃松\n向西南走五米，留在石台上看松梢。再开步行导航答题，走回圆心。","disabled":false}
+mark guide 62 [ 130, 78.31181396484375, -142 ] true false ↑ 向西南穿过金环 · 5 m { calls: 1840, triangles: 3146637 }
+step {"name":"southwest","ms":48346,"key":"w","limit":4.91}
+step {"name":"watch","ms":99048}
+mark watch 131 [ 126.77656555175781, 78.31167663574219, -138.4794464111328 ] true false 站稳看松梢 · 让两色花入画 { calls: 1771, triangles: 3194387 }
+step {"name":"question","ms":99054}
+mark question 191 [ 126.39185333251953, 78.31166900634766, -138.05929565429688 ] true false 打开地图 · 步行导航里答题 { calls: 1767, triangles: 3190715 }
+step {"name":"first answer","ms":116471}
+step {"name":"click #wayNavigate","ms":123738,"x":56,"y":36,"caption":"步行导航","disabled":false}
+step {"name":"click #wayList details[data-m04-windward=\"pine\"] button:has-text(\"金色长穗\")","ms":127496,"x":623,"y":184,"caption":"?\n金色长穗","disabled":false}
+step {"name":"look again","ms":127501}
+mark look again 192 [ 126.39185333251953, 78.31176818847656, -138.05929565429688 ] true false 再看看树梢向哪簇花偏 { calls: 1767, triangles: 3190715 }
+step {"name":"second question","ms":127592}
+mark second question 245 [ 126.39185333251953, 78.31166900634766, -138.05929565429688 ] true false 打开地图 · 步行导航里答题 { calls: 1766, triangles: 3190467 }
+step {"name":"second answer","ms":157996}
+step {"name":"click #wayNavigate","ms":164803,"x":56,"y":36,"caption":"步行导航","disabled":false}
+step {"name":"click #wayList details[data-m04-windward=\"pine\"] button:has-text(\"冰蓝星花\")","ms":168146,"x":623,"y":240,"caption":"?\n冰蓝星花","disabled":false}
+step {"name":"return instruction","ms":168155}
+mark return instruction 257 [ 126.39185333251953, 78.31166900634766, -138.05929565429688 ] true false ↓ 顺原路回圆心 · 5 m { calls: 1766, triangles: 3190539 }
+step {"name":"return to centre","ms":171709,"key":"s","limit":0.56}
+step {"name":"stop for journal","ms":207231}
+mark returned 335 [ 129.99774169921875, 78.31182159423828, -141.9981231689453 ] true false 已收录 · 风写在松梢 { calls: 1843, triangles: 3148907 }
+step {"name":"complete","ms":211530}
