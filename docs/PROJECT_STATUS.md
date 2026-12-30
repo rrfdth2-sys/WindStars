@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:34 M02 地下自由选点13点边界复核 / CPU通过，Web HOLD
+
+- [b68cb9c](https://github.com/rrfdth2-sys/WindStars/commit/b68cb9c17f5ca062873faccd51811989c66a3c4a)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/b68cb9c17f5ca062873faccd51811989c66a3c4a/checks/k-mirror-rider-audit-20261230/LANDING-WEB.zh-CN.md) blob 21658b45fa16547e25bd4810b2f515f262f77acd。同原五行补丁未再改，原/候各612真实步，13空白点4原稳定保持坐标、8异常恢复稳定（最后16步16/16，原0/16）、1错层拒绝保持；低站Y−16.545→−25.574可上车，样本窄廊/坡边/跨层/高站无新增误拒。Web构建101入口、70原资源字节相同、30存储/6读前拒绝等通过，只有文件验证；共享锁非阻塞退出73 started=false，真实触控/短走/乘降未运行，不晋级。13文件回读；APK原摘要保持、未签发或发包，冻结/正式图/联锁/双挡架不动，新轨0m。
+
 ## 2026-12-30 · 11:24 M04 三地游记合流隔离原生 PASS，联合Web待验
 
 - [0d26d83](https://github.com/rrfdth2-sys/WindStars/commit/0d26d83de70310542ef9a4c152cb5dd303017bb2)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/0d26d83de70310542ef9a4c152cb5dd303017bb2/checks/m04-joined-atlas-20261230/README.zh-CN.md) blob f4c9efe0d55b99a5521ab149c06081eb9d583cc0。独立共同入口解决tea.ts/tools摘要冲突，原生新档同一进程正常传送分别鸮巢8.245m、风栖坡10.455m、逐蜜15.742m，总34.442m至1702步，观察/收录/复访、39边界、27LOD、原茶棚/六境/双鲤/矿厅入口切换、失焦/取消通过，旧游记完整路线未重测。三样板合计1,934,460B(1.845MiB)，不重复几何、不新增循环、0碰撞/实时灯/存档键/轨道，35检查点未同时挂出两组新景，地表多9距离判断；非GPU测值。20文件回读、101资源核对、独立重链1脚本+27438B/100项原字节、可逆。图形锁忙退出73未启浏览器；鸮巢Web回程/蓝蝶低机位HOLD、联合Web/Android/HW NOT RUN，不入已发APK，不动正式图/冻结/旧档/联锁双挡架、主干PR，新轨0m。
