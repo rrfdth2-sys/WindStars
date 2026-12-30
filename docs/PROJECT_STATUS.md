@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:40 P0 小地图绘制归因与像素复核 / HOLD 原版
+
+- [b8b7b29](https://github.com/rrfdth2-sys/WindStars/commit/b8b7b2924386d14c66b4933d1260438c0a91466c)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/b8b7b2924386d14c66b4933d1260438c0a91466c/checks/p0-mobile-map-20261230/README.zh-CN.md) blob dc43e5926feb80e0c317132bad2e787fce89cd59，14文件回读。原APK101项校验，三组各176步、16地表窗口，A1/B计数/A2小地图CPU P50 2.768/1.928/2.324ms、P95 3.701/3.654/5.811ms，占整回调2.020/1.988/2.004%。106段1006点投影出界但整段仅0.174/0.215%，87同帧服务读数相同但即时车辆/路由无安全代次，占0.5%，不制作产品补丁。29帧280×280 RGBA及状态/查询碰撞计数逐帧同，站立步行转向拖图回中L0/L+2往返均接地；额外B只有计数不算产品A/B。旧Web引用非本轮新测试，手机/动态列车路由/地下/触控/旧档未测。原画质地图联锁冻结双挡架主干档不改，0新轨，无APK。停止该微优化方向。
+
 ## 2026-12-30 · 22:36 Forge 溪风涧鹿参数化可编辑套件 / 离线 PASS，正式入库 HOLD
 
 - [0b9b486](https://github.com/rrfdth2-sys/WindStars/commit/0b9b4865551b6b4bb0b3e42e33e62db7957d78d2)、[8588dfa](https://github.com/rrfdth2-sys/WindStars/commit/8588dfabe811ea871dfebf58a1ef71e6fb65ce3e)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/8588dfabe811ea871dfebf58a1ef71e6fb65ce3e/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-stag-delivery.json) blob b05c71c060c8c936ff344f815e0c7bd1771ea973。复用ae73cb9的dressBrook/pose，16原属性摘要/4原生姿态一致、四蹄最大误差0.014mm；分离近626面、原远250面静态饮水，114颈首姿态矩阵误差<3.58e−7，两BLEND独立重开、6GLB读回、默认回退10拒绝，25摘要/单配方无原宿主重建，两档输出逐字一致。GLB静态帧、离线着色非原动态光照。私有635148B ZIP SHA256 8b88b8b3e4eade292a8439c649e9a03b928aad966ebb1853b8d0610bd9a5b44e 已发用户。美术/正式入库HOLD，游戏/Web/手机NOT RUN，0碰撞灯轨，无APK，不改正式地图、主干、冻结/双挡架。
