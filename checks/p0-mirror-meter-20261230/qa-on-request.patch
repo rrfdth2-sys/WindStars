@@ -1,0 +1,13 @@
+diff --git a/src/cartography/m02-full-world-perf.local.ts b/src/cartography/m02-full-world-perf.local.ts
+--- a/src/cartography/m02-full-world-perf.local.ts
++++ b/src/cartography/m02-full-world-perf.local.ts
+@@ -95,2 +95,4 @@
+  const trace=import.meta.env.VITE_WS_PRIVATE_P0_BENCH55==="1"?traceFrames55(world,canvas,()=>!!sample):null;
++ const qaHistory55=!!trace&&Reflect.get(globalThis,"__WS_QA_HISTORY55")===true;
++ if(trace)Object.defineProperty(canvas,"__p0HistoryMode55",{value:qaHistory55?"continuous":"record-only"});
+  // Rapier v0.17.3 World.step calls PhysicsPipeline.step then
+@@ -104,3 +106,3 @@
+   reset,
+-  begin(now:number){if(!active)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
++  begin(now:number){if(!active&&!qaHistory55)return;trace?.begin();if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={active:-1,jsEstimate:0,raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
+   simBegin(){if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){if(sample)sample.sim=performance.now()-simStart;},renderBegin(){if(sample)renderStart=performance.now();},

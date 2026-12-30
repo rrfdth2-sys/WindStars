@@ -1,0 +1,89 @@
+{
+  "status": "HOLD",
+  "promoteForDevice": false,
+  "enabled": false,
+  "appliedToDeliveredSource": false,
+  "apkChanged": false,
+  "base": "a082852088247c18d9cf7d9d7055d4b1348b5c4e",
+  "baselinePatch": "../p0-mirror-webview-20261230/capture-only.patch",
+  "additionalQAOption": "qa-on-request.patch",
+  "additionalQAInTimedB": false,
+  "comparison": "same high-quality WorldCore with original fixed-step loop, CPU adapter, independent per-thread timing and wall timing",
+  "scenes": [
+    "风语草原",
+    "辉晶洞窟"
+  ],
+  "observedOrder": [
+    "a1",
+    "b",
+    "a2"
+  ],
+  "turnCpuP95Ms": {
+    "plain": [
+      96.123,
+      195.989,
+      99.376
+    ],
+    "cave": [
+      93.513,
+      79.86,
+      85.714
+    ]
+  },
+  "checks": {
+    "idleHistory": [
+      323,
+      0,
+      323
+    ],
+    "matchedStatesAndInputs": true,
+    "stepsPerRegion": 576,
+    "callbacksPerRegion": 128,
+    "formalSessions": 12,
+    "bRecordRows": 177,
+    "bRecordSteps": 580,
+    "optionalQaExplicitHistory": 67,
+    "qaPreflightRequired": true
+  },
+  "countercheck": {
+    "area": "plain",
+    "order": [
+      "b1",
+      "a3",
+      "b2"
+    ],
+    "p95Ms": [
+      134.197,
+      120.081,
+      99.886
+    ],
+    "maxMs": [
+      291.794,
+      438.483,
+      599.387
+    ],
+    "gcOverlapAtPeaksMs": [
+      0,
+      0,
+      0
+    ]
+  },
+  "reason": "The primary grassland camera sequence regressed at P95 and both locations had worse maximum CPU times. The separate grassland check did not show consistent gains. Cause of individual stalls is unresolved.",
+  "web": {
+    "nonblockingAttempts": 1,
+    "exit": 73,
+    "launched": false
+  },
+  "unverified": [
+    "WebGL output and timing",
+    "trusted browser touch and Android lifecycle",
+    "Android clipboard and system picker",
+    "phone, Windows and GPU utilization"
+  ],
+  "gameplayChanges": false,
+  "qualityOrResolutionChanges": false,
+  "simulationPolicyChanges": false,
+  "railMetersAdded": 0,
+  "interlockOrBufferChanges": false,
+  "disabledByDefault": true
+}

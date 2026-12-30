@@ -1,0 +1,38 @@
+// Insert only in the separate QA compatibility run, after installing the real controls and map.
+if(cfg.mode==='Q'){
+ assert.equal(canvas.__p0HistoryMode55,'continuous')
+ rail.updateUI()
+ for(let j=0;j<6;j++){tick();await next()}
+ const read=after=>canvas.__p0Frames55(after)
+ const first=read(0)
+ assert.equal(first.length,5)
+ assert.equal(first.at(-1).ownerSteps,sealed().steps)
+ first.at(-1).steps=-1
+ assert.equal(read(4)[0].steps,3)
+ globalThis.__WS_QA_HISTORY55=false
+ const proof=[]
+ for(const [region,layer,id]of [['plain','L0','site-0'],['cave','L-1','windstars.base.strata.crystal']]){
+   const prev=read(0).at(-1).serial
+   travel(layer,id)
+   drag(0,'pointerdown')
+   for(let i=0;i<32;i++){
+     drag(i<8?(i+1)*2:16)
+     const r=tick(i%2===0?3:6)
+     output.boot.push({region,i,...r,state:signature()})
+     await next()
+   }
+   drag(16,'pointerup')
+   ready(region)
+   const rows=read(prev)
+   assert.equal(rows.length,31)
+   assert.equal(rows.at(-1).ownerSteps,sealed().steps)
+   assert(rows.every((f,i)=>f.pins&&!f.fallback&&f.reads>0&&f.serial===prev+i+1&&f.fixed===f.steps&&f.steps===f.solverCalls))
+   assert.equal(read(rows.at(-1).serial).length,0)
+   proof.push({region,n:rows.length,first:rows[0].serial,last:rows.at(-1).serial,rootSteps:rows.at(-1).ownerSteps,
+      reads:rows.reduce((n,r)=>n+r.reads,0),fixed:rows.reduce((n,r)=>n+r.fixed,0)})
+ }
+ const history={mode:canvas.__p0HistoryMode55,preRead:first.length,count:read(0).length,proof,defensiveCopy:true,noLateToggle:true}
+ flush('qa.json',{...cfg,history})
+ console.log('verified explicit QA',history.count)
+ return
+}

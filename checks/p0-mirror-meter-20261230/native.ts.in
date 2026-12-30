@@ -1,0 +1,259 @@
+// The assembly script inserts anchored, hash-checked original main-loop and map slices locally.
+// This file contains only the clock, adapter, procedural input and assertions.
+const cfg=/* CONFIG */
+const cpu=require('./clock.node'),wall=()=>performance.now()*1e3,fix=n=>+n.toFixed(3)
+let replacements=0
+const probe={name:'only-meter',enforce:'pre',transform(source,id){
+ if(!id.endsWith('/src/cartography/m02-full-world-perf.local.ts'))return null
+ assert.equal(sha(source),'2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e')
+ const code=here('src/cartography/m02-full-world-perf.local.ts')
+ assert.equal(sha(code),cfg.meter)
+ assert.equal(++replacements,1)
+ return {code,map:null}
+}}
+if(cfg.mode==='Q')globalThis.__WS_QA_HISTORY55=true
+const run=async({mod,canvas,game,phys,world,handle:rail,hero,io,waters,zone,book,land,m04tour,frameMeter,place,renderer,camera,lod,eco,grass,scene,sky,school,range,landmarks,court,cascades,optics})=>{
+ const {travelBlock,chooseLanding}=await mod('perf-travel')
+ const {ground,sites,area,rand,PI,clamp,hypot}=land
+ assert.equal(replacements,1)
+ const {step}=await mod('physics'),{depthRegion}=await mod('world/strata')
+ const {mesh,V,blur}=await mod('art'),{day}=await mod('sky')
+ assert.equal(step,1/60);assert(!book.data.position&&!book.data.quests.length)
+ const sealed=()=>canvas.__p0SealedRead()
+ assert.equal(sealed().total,7784)
+ /* MENU */
+ const quality=2,input=el,select=el,p=game.p,lens=false,free=new V()
+ const shaftLayer=()=>rail.liveLayer?.()??null
+ const starting=false,resizing=false,requestAnimationFrame=()=>{},animate=()=>{},resize=()=>assert.fail('resize')
+ const releaseControls=io.releaseControls,save=()=>{}
+ let last=0,ms=0,t=0,hour=book.data.clock.hour,acc=0,fixed=0,measured={}
+ const follow=io.advance,simulate=dt=>{fixed++;io.simulate(dt)}
+ input('flow').checked=book.data.clock.flow
+ input('adaptive').checked=false;input('shake').checked=true
+ select('weather').selectedIndex=book.data.clock.mode
+ /* DETAILS */
+ /* CLOUDS */
+ /* VIS */
+ /* RENDER */
+ const guard=s=>{
+   assert.equal(s.total,7784)
+   assert(!s.fallback&&s.buffers.length===2&&s.buffers.every(Boolean))
+   assert(!rail.busy()&&!rail.mounted()&&phys.capsule.isEnabled())
+ }
+ const openMap=()=>{
+   el('map').click()
+   assert(dialog.open&&dialog.classList.contains('atlas-dialog')&&el('title').textContent.startsWith('自由传送'))
+   const before=sealed().steps
+   render(last+50)
+   assert.equal(sealed().steps,before)
+ }
+ const travel=(layer,id)=>{
+   openMap()
+   /* SELECT */
+   selected.click()
+   assert(!dialog.open,'map refused '+id)
+   assert.equal(world.layer(p),layer)
+ }
+ const drag=(x,type='pointermove')=>canvas['on'+type]({clientX:320+x,clientY:165,pointerId:21,pointerType:'touch',button:0,type})
+ const next=()=>new Promise(res=>setImmediate(res))
+ const output={...cfg,node:process.version,three:T.REVISION,quality,step,boot:[],rows:[],proof:[],checks:[]}
+ const timed=(stamp)=>{
+   const before=sealed(),startFixed=fixed
+   guard(before)
+   measured={}
+   const w=wall(),a=cpu()
+   render(stamp)
+   const b=cpu(),finish=wall()
+   const after=sealed(),solves=after.steps-before.steps,count=fixed-startFixed
+   guard(after)
+   assert.equal(count,solves)
+   return {beginUs:w,wallUs:fix(finish-w),threadUs:fix(b-a),simUs:fix(measured.sim-measured.sim0),preUs:fix(measured.sim0-a),postUs:fix(b-measured.sim),
+      dt:measured.dt,step0:before.steps,step1:after.steps,count,solves,active:after.active,registered:phys.world.colliders.len(),
+      queries:after.queries-before.queries,updates:after.updates-before.updates,pins:after.buffers.every(Boolean),fallback:!!after.fallback}
+ }
+ const signature=()=>sha(JSON.stringify([game.p.toArray(),game.v.toArray(),game.yaw,game.time,phys.grounded,game.motion.age,
+  camera.position.toArray(),camera.quaternion.toArray(),camera.projectionMatrix.elements,io.read().yaw,acc,t,hour,world.layer(p),sealed().active]))
+ const tick=(n=3)=>{
+   assert(n===6||n===3)
+   const r=timed(last+(n===3?50:100))
+   assert.equal(r.count,n)
+   assert.equal(r.dt,n/60)
+   assert(acc>=0&&acc<1e-9)
+   return r
+ }
+ const ready=(key)=>{
+   const at=place()
+   assert.equal(at.layer,key==='plain'?'L0':'L-1')
+   assert.equal(at.region,key==='plain'?'风语草原':'辉晶洞窟')
+   assert(phys.grounded&&!game.swim&&!game.air&&!game.fly)
+   assert(Math.hypot(game.v.x,game.v.z)<.01)
+   assert.equal(at.quality,2);assert.equal(at.adaptive,false)
+ }
+ rail.updateUI()
+ for(let j=0;j<6;j++){tick();await next()}
+ el('settings').click();assert(dialog.open&&el('title').textContent==='世界设置')
+ el('close').click();assert(!dialog.open)
+ for(const [region,layer,id]of [['plain','L0','site-0'],['cave','L-1','windstars.base.strata.crystal']]){
+   travel(layer,id)
+   drag(0,'pointerdown')
+   for(let i=0;i<32;i++){
+     const x=i<8?(i+1)*2:16
+     drag(x)
+     const r=tick(i%2===0?3:6)
+     output.boot.push({region,i,...r,state:signature()})
+     await next()
+   }
+   ready(region)
+   const anchor=p.clone(),initial=camera.quaternion.clone()
+   let extent=0,maxTravel=0
+   const first=sealed().steps
+   const begin=process.memoryUsage()
+   for(let block=0;block<2;block++)for(const n of [3,6])for(const pan of [false,true])for(let i=0;i<16;i++){
+     const x=16+(pan?6*Math.min(i+1,15-i):0)
+     if(pan)drag(x)
+     const r=tick(n)
+     const state=signature()
+     extent=Math.max(extent,initial.angleTo(camera.quaternion))
+     maxTravel=Math.max(maxTravel,p.distanceTo(anchor))
+     output.rows.push({region,block,n,pan,i,x,...r,state})
+     await next()
+   }
+   drag(16,'pointerup')
+   ready(region)
+   assert(extent>.15&&maxTravel<.02)
+   assert.equal(sealed().steps-first,576)
+   output.proof.push({region,extent,maxTravel,first,last:sealed().steps,begin,end:process.memoryUsage(),highWaterKiB:process.resourceUsage().maxRSS})
+   flush('run.json',output)
+   console.log(cfg.mode,region,'complete',sealed().steps,fix(performance.now()/1e3))
+ }
+ // History is first consulted *after* both unrecorded comparisons. No unrecorded cost uses its rows.
+ const hist=(after=0)=>canvas.__p0Frames55(after)
+ const idle=hist()
+ output.history={count:idle.length,mode:canvas.__p0HistoryMode55??null}
+ if(cfg.mode==='B')assert.equal(idle.length,0)
+ else{
+   assert.equal(idle.length,6-1+2*(32-1+128))
+   let valid=0
+   for(const f of idle){
+     assert(f.pins&&!f.fallback&&f.reads>0)
+     assert.equal(f.fixed,f.steps);assert.equal(f.steps,f.solverCalls)
+     if(f.fixed===6)valid++
+   }
+   assert(valid>0)
+   const tail=idle.at(-1).serial
+   assert.equal(hist(tail-2).length,2)
+   idle.at(-1).steps=-1
+   assert(hist(tail-1)[0].steps>0)
+   output.history.queryReads=idle.reduce((a,r)=>a+r.reads,0)
+   output.history.six=valid
+   output.history.lastOwner=idle.at(-1).ownerSteps
+   assert.equal(output.history.lastOwner,sealed().steps)
+ }
+ flush('run.json',output)
+ await validateRecording({output,el,openMap,dialog,place,timed,hist,ready,sealed,drag,resetClock:()=>{last=performance.now()},step})
+ assert(!book.data.position)
+ output.highWaterKiB=process.resourceUsage().maxRSS
+ output.ok=true
+ flush('run.json',output)
+ console.log('ok',cfg.mode,output.rows.length,output.history.count,output.checks.map(c=>[c.status,c.n]))
+}
+
+async function validateRecording({output,el,openMap,dialog,place,timed,hist,ready,sealed,drag,resetClock,step}){
+ const btn=el('ws-full-perf-run'),raw=el('ws-full-perf-raw'),summary=el('ws-full-perf-summary'),copy=el('ws-full-perf-copy')
+ const click=b=>b.dispatchEvent(new Event('click'))
+ let clipboard,selected=false,denied=false
+ Object.defineProperty(navigator,'clipboard',{value:{async writeText(s){if(denied)throw Error('denied');clipboard=s}},configurable:true})
+ raw.select=()=>{selected=true}
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ const tick=async previous=>{
+    const wait=previous+50-performance.now()
+    if(wait>0)await delay(wait)
+    const stamp=performance.now()
+    return {stamp,...timed(stamp)}
+ }
+ const lastSerial=()=>hist().at(-1)?.serial||0
+ let previousRaw
+ for(const [name,status]of [['stop','cancelled'],['map','interrupted'],['hidden','interrupted'],['restart','complete']]){
+   ready('cave')
+   const from=lastSerial()
+   resetClock()
+   click(btn)
+   assert.equal(btn.textContent,'停止记录')
+   assert(copy.hidden&&!summary.hidden&&raw.hidden)
+   const rows=[]
+   let at=performance.now(),preview=false
+   drag(16,'pointerdown')
+   while(btn.textContent==='停止记录'){
+     const j=rows.length
+     drag(16+2*Math.min(j%16,16-(j%16)))
+     const v=await tick(at);at=v.stamp;rows.push(v)
+     if(summary.textContent.includes('采样 '))preview=true
+     if(j===4&&name!=='restart'){
+       if(name==='stop')click(btn)
+       if(name==='map'){
+          openMap();assert(dialog.open)
+          assert.equal(btn.textContent,'再测 10秒')
+          el('close').click();assert(!dialog.open)
+       }
+       if(name==='hidden'){
+          document.hidden=true;document.dispatchEvent(new Event('visibilitychange'))
+          assert.equal(btn.textContent,'再测 10秒')
+          document.hidden=false;document.dispatchEvent(new Event('visibilitychange'))
+       }
+     }
+     assert(rows.length<400)
+   }
+   drag(16,'pointerup')
+   assert.equal(btn.textContent,'再测 10秒')
+   assert(!summary.hidden&&!copy.hidden&&raw.hidden&&previousRaw!==raw.value)
+   const q=JSON.parse(raw.value),s=q.stats
+   assert.equal(q.schema,'windstars.full-world-perf.v2')
+   assert.equal(q.build,'MK127K-Android-Perf-1')
+   assert.equal(q.status,status)
+   assert.deepEqual(q.first,place());assert.deepEqual(q.last,place())
+   assert.equal(s.n,rows.length-1);assert.equal(s.n,q.frames.length)
+   assert(summary.textContent.startsWith((status==='complete'?'记录完成':'未完成')+' · '+s.n+' 帧'))
+   assert(summary.textContent.includes('辉晶洞窟 L-1')&&summary.textContent.includes('高 固定'))
+   assert(summary.textContent.includes(s.raf.p50.toFixed(1)+' / '+s.raf.p95.toFixed(1)))
+   for(const key of ['sim','rapier','jsEstimate','render','draw','active','colliders'])assert(summary.textContent.includes(s[key].p50.toFixed(1)))
+   if(status==='complete')assert(preview&&s.n>=20&&s.elapsedMs>=10000)
+   const serial=lastSerial()
+   assert.equal(serial-from,s.n)
+   const trace=hist(from)
+   assert.equal(trace.length,s.n)
+   let solves=0,solver=0,queries=0,reads=0
+   for(let k=0;k<s.n;k++){
+     const f=q.frames[k],v=rows[k+1],tr=trace[k]
+     assert.equal(f.raf,v.stamp-rows[k].stamp)
+     assert.equal(v.dt,Math.min(.1,f.raf/1000))
+     assert.equal(f.fixed,v.count);assert.equal(f.steps,v.solves)
+     assert.equal(f.solverCalls,v.solves)
+     assert.equal(f.active,v.active);assert.equal(f.colliders,v.registered)
+     assert.equal(tr.ownerSteps,v.step1)
+     assert.equal(f.raf,tr.raf);assert.equal(f.frame,tr.frame);assert.equal(f.fixed,tr.fixed)
+     assert.equal(f.draw,0);assert.equal(f.tri,0)
+     solves+=v.solves;solver+=f.solverCalls;queries+=f.queryStepCalls;reads+=tr.reads
+   }
+   assert(reads>0&&solves>0)
+   clipboard=null;denied=false;click(copy);await delay(0)
+   assert.equal(clipboard,raw.value);assert.equal(copy.textContent,'已复制')
+   denied=true;selected=false;click(copy);await delay(0)
+   assert(selected&&!raw.hidden&&copy.textContent==='已选中，长按复制')
+   el('ws-perf-hide').click();assert(summary.hidden&&copy.hidden)
+   el('ws-perf-hide').click();assert(!summary.hidden&&!copy.hidden)
+   previousRaw=raw.value
+   write(local(name+'.json'),raw.value)
+   flush(name+'-outside.json',rows)
+   resetClock()
+   let stamp=performance.now()
+   for(let n=0;n<3;n++){const v=await tick(stamp);stamp=v.stamp}
+   const resumed=lastSerial()-serial
+   assert.equal(resumed,cfg.mode==='B'?0:(name==='map'||name==='hidden'?2:3))
+   assert.equal(previousRaw,raw.value)
+   output.checks.push({name,status,n:s.n,wallMs:fix(s.elapsedMs),solves,solver,queries,reads,serial,from,resumed,chars:raw.value.length,
+     firstExcluded:rows[0].solves,gt100:q.frames.filter(f=>f.raf>100).length,
+     traceMatched:true,summaryMatched:true,preview,clipboardSame:true,manualFallback:true,fold:true})
+   flush('run.json',output)
+ }
+}
+await withHost(null,null,run,'tour')
