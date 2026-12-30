@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:15 P0 Mirror K 草地顶点直接写入 / 原生收益，尖峰HOLD
+
+- [e7999c8](https://github.com/rrfdth2-sys/WindStars/commit/e7999c886a87a3f28a755b05dec79f1fb83e5a70)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e7999c886a87a3f28a755b05dec79f1fb83e5a70/checks/p0-mirror-write-20261230/README.zh-CN.md) blob bd6f627ceb0c86bd8f576cacc1c4b36093e9f4fa。原生3组A/B/A共1638回调/5400步，70格各有/无动态遮罩140对几何精确、随机/地形/可见窗一致，55,709,136B对照、12离屏RGBA零差；单窗口临时Float32缓冲最多1,441,440B，遮罩原路径回退。首次草地CPU P50/P95 795.014/1247.244→401.270/579.957ms，热态跨格100.538/172.260→51.159/86.288ms，宿主整体58.934/179.949→57.711/134.113ms。独立七格97.020/127.219→57.634/153.135ms，第三轮B序54单格320.913ms（前两B约9.29/11.06ms），GC记录14.1ms不足解释，候选内存第三轮回升。累计分配−72.5%，RSS峰中位1133.1→1081.4MiB、堆517.3→449.9MiB（不代表手机），仍HOLD/OFF。29文件回读，Web/全画面/GPU上传/真机FPS NOT RUN，不改旧包、地图、画质、碰撞、联锁双挡架和冻结、新轨0m。
+
 ## 2026-12-30 · 11:02 M04 鸮巢真实观察与风栖坡新样板 / 隔离验收
 
 - [6903cd0](https://github.com/rrfdth2-sys/WindStars/commit/6903cd0fdaef742473b39b3b8855ed3688954d46)，[实际游戏图及证据](https://github.com/rrfdth2-sys/WindStars/blob/6903cd0fdaef742473b39b3b8855ed3688954d46/checks/m04-silver-step-20261230/README.zh-CN.md) blob 5eca2dce464b4caaababd952560ec08c8caebe4d。真实高画质Web自然出生→正常地图到林口→真实W走4.365m，第194步双鸮回头/近景截图；截图读取后S按下松开均194步，No qualifying telemetry:s退出1，回程收录HOLD。31状态无旁路/回退，末帧3265绘制5918749面（整场非增量/软件）。独立原生鸮巢8.249m往返收录，金盏蓝蝶15.748m收录；低机位遮挡旧HOLD保留，3候选共用tea.ts/tools/m04-69.mjs冲突，未合并。
