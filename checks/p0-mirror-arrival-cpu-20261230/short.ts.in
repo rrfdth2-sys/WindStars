@@ -1,0 +1,84 @@
+ const sleep=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms))
+ const rows=[]
+ const raw=el('ws-full-perf-raw'),runButton=el('ws-full-perf-run')
+ function selectDest(layer,id){
+   /* SELECT */
+   return selected
+ }
+ const worldTick=async()=>{
+   const wait=last+48-performance.now()
+   if(wait>0)await sleep(wait)
+   const prev=last,n=rows.length
+   assert(n<total)
+   offset=n*stride
+   const stamp=performance.now()
+   const row=timed(stamp)
+   offset=-1
+   // A few scalar reads after the original outer clock has stopped. No physics or scene query here.
+   const observer=wall()
+   const x=camera.position,actor=game.p
+   rows.push({stamp,gap:stamp-prev,...row,cam:[x.x,x.y,x.z],actor:[actor.x,actor.y,actor.z],
+      grounded:phys.grounded,simTime:game.time,acc,children:scene.children.length})
+   rows[n].snapshotUs=wall()-observer
+ }
+ let paused=0
+ async function pause(n){
+   for(let i=0;i<n;i++){
+     await sleep(17)
+     const s=sealed(),clock=performance.now()
+     assert(dialog.open&&dialog.classList.contains('atlas-dialog'))
+     render(clock)
+     assert.equal(sealed().steps,s.steps);assert.equal(clock,last)
+     paused++
+   }
+ }
+ rail.updateUI()
+ last=performance.now()
+ for(let i=0;i<12;i++)await worldTick()
+ assert(phys.grounded&&place().region==='风语草原')
+ runButton.dispatchEvent(new Event('click'))
+ for(let i=0;i<4;i++)await worldTick()
+ el('map').click()
+ assert(dialog.open&&el('title').textContent.startsWith('自由传送'))
+ await pause(4)
+ const original=JSON.parse(raw.value)
+ assert(!original.mode&&!original.arrival&&original.status==='interrupted'&&original.frames.length===3)
+ const dest=selectDest('L-1','windstars.base.strata.crystal')
+ await pause(5)
+ const initial=canvas.__p0Frames55().length
+ const anchor=last,before=sealed(),clock=wall(),beginCpu=cpu()
+ dest.click()
+ const endCpu=cpu(),done=wall(),after=sealed()
+ assert(!dialog.open&&world.layer(p)==='L-1')
+ assert.equal(after.steps-before.steps,1)
+ await worldTick()
+ await worldTick()
+ const check=sealed()
+ const cal=calibration()
+ const final=place(),history=canvas.__p0Frames55(),post=history.slice(initial)
+ const summary={cfg,quality,step,node:process.version,three:T.REVISION,paused,initial,ordinary:original.status,
+   interruptedRows:original.frames.length,deltaHistory:post.length,traceTail:post.map(s=>({fixed:s.fixed,solves:s.steps,queries:s.reads,owner:s.ownerSteps})),
+   origin:original.first.region==='风语草原',dest:final.region==='辉晶洞窟',layer:final.layer==='L-1',
+   mount:rail.busy()||rail.mounted(),capsule:phys.capsule.isEnabled(),total:check.total,grounded:phys.grounded,
+   saved:!!book.data.position,adaptive:input('adaptive').checked,confirm:{wall:done-clock,thread:endCpu-beginCpu,
+     steps:after.steps-before.steps,queries:after.queries-before.queries,startStep:before.steps,finishStep:after.steps,
+     fromAnchorUs:clock-1000*anchor,afterToStampUs:rows[16].stamp*1000-done},labels:probeStageNames,cal}
+ for(let i=0;i<rows.length;i++){
+   rows[i].wall=Array.from(tw.slice(i*stride,(i+1)*stride))
+   rows[i].thread=Array.from(tc.slice(i*stride,(i+1)*stride))
+ }
+ flush('raw.json',{summary,rows})
+ assert.equal(rows.length,total);guard(check)
+ assert(summary.origin&&summary.dest&&summary.layer&&summary.grounded&&!summary.mount&&summary.capsule)
+ assert(!summary.saved&&!summary.adaptive&&quality===2)
+ assert(rows[16].step0===after.steps&&rows[16].step1===rows[17].step0)
+ assert(post.length===1&&post[0].ownerSteps===rows[17].step1)
+ assert(rows.every(x=>x.count===x.solves&&x.pins&&!x.fallback))
+ for(const n of [0,15,16,17]){
+   const x=rows[n],parts=probeStageNames.slice(1).map((k,i)=>[k,+((x.wall[i+1]-x.wall[i])/1e3).toFixed(3),+((x.thread[i+1]-x.thread[i])/1e3).toFixed(3)])
+   const order=parts.sort((a,b)=>Number(b[1])-Number(a[1]))
+   console.log(n,x.count,x.queries,'wall/CPU ms',JSON.stringify(order.slice(0,5)))
+ }
+ console.log('pass',summary.initial,summary.deltaHistory,summary.paused)
+}
+await withHost(null,null,run,'tour')

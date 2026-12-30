@@ -1,0 +1,413 @@
+{
+  "source": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+  "programTree": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+  "sourceFiles": 861,
+  "priorGapUs": 1109910,
+  "noGameEdits": true,
+  "scope": "CPU host with original map confirmation. Only outer boundaries added.",
+  "originalMeter": true,
+  "priorArrivalOverlayApplied": false,
+  "quality": 2,
+  "adaptive": false,
+  "fixedHz": 60,
+  "freshProcesses": 2,
+  "transfersPerProcess": 1,
+  "callbacksAfterTransfer": 2,
+  "windowCounts": "derived from camera and source, no constructor counter",
+  "gpu": "unmeasured",
+  "device": false,
+  "apk": false,
+  "trackAddedM": 0,
+  "release": "HOLD",
+  "optimizationApplied": false,
+  "runs": {
+    "wide": {
+      "node": "v24.24.0",
+      "three": "180",
+      "paused": 9,
+      "initial": 14,
+      "ordinary": "interrupted",
+      "interruptedRows": 3,
+      "deltaHistory": 1,
+      "traceTail": [
+        {
+          "fixed": 6,
+          "solves": 6,
+          "queries": 785,
+          "owner": 105
+        }
+      ],
+      "origin": true,
+      "dest": true,
+      "layer": true,
+      "mount": false,
+      "capsule": true,
+      "total": 7784,
+      "grounded": true,
+      "saved": false,
+      "originalRender": "69262ef605da5bd65637c1a404bd8af5b4f01b6b01c5b91ab4547b553c7c3bb2",
+      "timedRender": "36b37e460a6bfd439c177ca5a5688ab2acc17157f62ad5cdd9383586b4bd3e07",
+      "restored": true,
+      "preparedDriver": "dbccc3ebaee3a7e5abec07c6be5ebd96baa64f9a3f05b277e873e19ac0e00da5",
+      "bindings": "e0c75c4e2073d37857e3726fc6420da639f329f105ce23016ec4cfde49b44900",
+      "sourcePins": {
+        "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
+        "src/cartography/m02-full-world-perf.local.ts": "2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e",
+        "src/eco.ts": "1d28d433fb2a6cb27328d5bee877c16f45e47a5f626b7cdd6fb379b482ab0c62",
+        "src/nature.ts": "5ce21918696aca8422e0d498dc2676e6870dda8907fb4727cb5fea0c511c7e86",
+        "src/perf-travel.ts": "e119de0a71b59954c24ea056f5b153d1cfcc078de9c63e2867c567fefbba873c",
+        "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+        "src/scatter-trial.ts": "4e3d5609c4ebe8425f160bbfc5b9c9e0a810b378abd71ae9790d77fd9cb79aee"
+      },
+      "privateDigest": "24301828c25210ac73c0bfbc329283eecc5163a71abca94aecca51bff8eb6d66",
+      "shortSource": "1f18ee0709b790982096ad5e5bf650c0e274ab3c682d190a7529a65dafd3dc0c",
+      "marks": 38,
+      "order": "wall then CPU",
+      "confirm": {
+        "wall": 153776.651,
+        "thread": 143170.623,
+        "steps": 1,
+        "queries": 32,
+        "startStep": 92,
+        "finishStep": 93,
+        "fromAnchorUs": 401.817,
+        "afterToStampUs": 107.112
+      },
+      "start": "2026-12-30T05:03:43Z",
+      "end": "2026-12-30T05:04:15Z",
+      "hostLoad1m": [
+        3.05,
+        5.99
+      ],
+      "clockNs": {
+        "wall": {
+          "p50": 16795,
+          "p95": 21142,
+          "maximum": 5010187
+        },
+        "thread": {
+          "p50": 16354,
+          "p95": 19248,
+          "maximum": 5007959
+        }
+      },
+      "frames": {
+        "0": {
+          "outsideSimNs": 1407877871,
+          "outsideSimCpuNs": 1406337282,
+          "simulationNs": 167126827,
+          "preSimBridgeNs": 11047,
+          "postSimBridgeNs": 132941,
+          "strictlyPostSimNs": 1407733883,
+          "includingBothOuterMeterCallsNs": 1408095450,
+          "grassNs": 1203974820,
+          "grassCpuNs": 1202572597,
+          "ecoNs": 136653614,
+          "ecoCpuNs": 136658437,
+          "otherNs": 67249437,
+          "otherCpuNs": 67106248,
+          "grassPct": 85.51699,
+          "ecoPct": 9.70635,
+          "combinedPct": 95.22335,
+          "combinedCpuPct": 95.2283,
+          "projectedNewCells": [
+            49,
+            25
+          ],
+          "projectedLoopIterations": [
+            76440,
+            2150
+          ]
+        },
+        "15": {
+          "outsideSimNs": 6088348,
+          "outsideSimCpuNs": 5089621,
+          "simulationNs": 103329936,
+          "preSimBridgeNs": 901,
+          "postSimBridgeNs": 18188,
+          "strictlyPostSimNs": 6069259,
+          "includingBothOuterMeterCallsNs": 6099485,
+          "grassNs": 211540,
+          "grassCpuNs": 212155,
+          "ecoNs": 43466,
+          "ecoCpuNs": 43444,
+          "otherNs": 5833342,
+          "otherCpuNs": 4834022,
+          "grassPct": 3.47451,
+          "ecoPct": 0.71392,
+          "combinedPct": 4.18843,
+          "combinedCpuPct": 5.02197,
+          "projectedNewCells": [
+            0,
+            0
+          ],
+          "projectedLoopIterations": [
+            0,
+            0
+          ]
+        },
+        "16": {
+          "outsideSimNs": 1141987538,
+          "outsideSimCpuNs": 1129414157,
+          "simulationNs": 211733680,
+          "preSimBridgeNs": 1522,
+          "postSimBridgeNs": 14612,
+          "strictlyPostSimNs": 1141971404,
+          "includingBothOuterMeterCallsNs": 1142006808,
+          "grassNs": 1008886327,
+          "grassCpuNs": 996645094,
+          "ecoNs": 124283856,
+          "ecoCpuNs": 123961427,
+          "otherNs": 8817355,
+          "otherCpuNs": 8807636,
+          "grassPct": 88.34478,
+          "ecoPct": 10.88312,
+          "combinedPct": 99.22789,
+          "combinedCpuPct": 99.22016,
+          "projectedNewCells": [
+            49,
+            25
+          ],
+          "projectedLoopIterations": [
+            76440,
+            2150
+          ]
+        },
+        "17": {
+          "outsideSimNs": 5803287,
+          "outsideSimCpuNs": 5792864,
+          "simulationNs": 121499195,
+          "preSimBridgeNs": 2113,
+          "postSimBridgeNs": 19910,
+          "strictlyPostSimNs": 5781264,
+          "includingBothOuterMeterCallsNs": 5906784,
+          "grassNs": 107453,
+          "grassCpuNs": 107530,
+          "ecoNs": 29534,
+          "ecoCpuNs": 29544,
+          "otherNs": 5666300,
+          "otherCpuNs": 5655790,
+          "grassPct": 1.85159,
+          "ecoPct": 0.50892,
+          "combinedPct": 2.36051,
+          "combinedCpuPct": 2.36626,
+          "projectedNewCells": [
+            0,
+            0
+          ],
+          "projectedLoopIterations": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "check": {
+      "node": "v24.24.0",
+      "three": "180",
+      "paused": 9,
+      "initial": 14,
+      "ordinary": "interrupted",
+      "interruptedRows": 3,
+      "deltaHistory": 1,
+      "traceTail": [
+        {
+          "fixed": 6,
+          "solves": 6,
+          "queries": 785,
+          "owner": 105
+        }
+      ],
+      "origin": true,
+      "dest": true,
+      "layer": true,
+      "mount": false,
+      "capsule": true,
+      "total": 7784,
+      "grounded": true,
+      "saved": false,
+      "originalRender": "69262ef605da5bd65637c1a404bd8af5b4f01b6b01c5b91ab4547b553c7c3bb2",
+      "timedRender": "c6dfd1aed630299d407c4e27cda97a67cce9c2aa5a9a92bda4074e315a2f3f6f",
+      "restored": true,
+      "preparedDriver": "dbccc3ebaee3a7e5abec07c6be5ebd96baa64f9a3f05b277e873e19ac0e00da5",
+      "bindings": "e0c75c4e2073d37857e3726fc6420da639f329f105ce23016ec4cfde49b44900",
+      "sourcePins": {
+        "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
+        "src/cartography/m02-full-world-perf.local.ts": "2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e",
+        "src/eco.ts": "1d28d433fb2a6cb27328d5bee877c16f45e47a5f626b7cdd6fb379b482ab0c62",
+        "src/nature.ts": "5ce21918696aca8422e0d498dc2676e6870dda8907fb4727cb5fea0c511c7e86",
+        "src/perf-travel.ts": "e119de0a71b59954c24ea056f5b153d1cfcc078de9c63e2867c567fefbba873c",
+        "src/land.ts": "f8a98615b28009610fc03a70e105aae80eb41cbf70577022dd59fc798ade3914",
+        "src/scatter-trial.ts": "4e3d5609c4ebe8425f160bbfc5b9c9e0a810b378abd71ae9790d77fd9cb79aee"
+      },
+      "privateDigest": "f3bfcbdc716a5cb1299c1d683b7ca10188297149d5b8a65a5b718976920e3734",
+      "shortSource": "dbecf24adb6c5664614d46751191e0bfafc88950f11b918a9ea40f64121d7d29",
+      "marks": 11,
+      "order": "CPU then wall",
+      "confirm": {
+        "wall": 161514.104,
+        "thread": 135534.893,
+        "steps": 1,
+        "queries": 32,
+        "startStep": 92,
+        "finishStep": 93,
+        "fromAnchorUs": 315.067,
+        "afterToStampUs": 108.424
+      },
+      "start": "2026-12-30T05:04:38Z",
+      "end": "2026-12-30T05:05:17Z",
+      "hostLoad1m": [
+        7.24,
+        9.48
+      ],
+      "clockNs": {
+        "wall": {
+          "p50": 6119,
+          "p95": 6680,
+          "maximum": 31818
+        },
+        "thread": {
+          "p50": 5668,
+          "p95": 6140,
+          "maximum": 31367
+        }
+      },
+      "frames": {
+        "0": {
+          "outsideSimNs": 1829248616,
+          "outsideSimCpuNs": 1786166844,
+          "simulationNs": 150325603,
+          "preSimBridgeNs": 11317,
+          "postSimBridgeNs": 98800,
+          "strictlyPostSimNs": 1829138499,
+          "includingBothOuterMeterCallsNs": 1829476080,
+          "grassNs": 1646800751,
+          "grassCpuNs": 1605172666,
+          "ecoNs": 116927071,
+          "ecoCpuNs": 116906797,
+          "otherNs": 65520794,
+          "otherCpuNs": 64087381,
+          "grassPct": 90.02608,
+          "ecoPct": 6.39208,
+          "combinedPct": 96.41816,
+          "combinedCpuPct": 96.41202,
+          "projectedNewCells": [
+            49,
+            25
+          ],
+          "projectedLoopIterations": [
+            76440,
+            2150
+          ]
+        },
+        "15": {
+          "outsideSimNs": 5451255,
+          "outsideSimCpuNs": 5459439,
+          "simulationNs": 159475813,
+          "preSimBridgeNs": 1373,
+          "postSimBridgeNs": 5669,
+          "strictlyPostSimNs": 5444213,
+          "includingBothOuterMeterCallsNs": 5464324,
+          "grassNs": 198069,
+          "grassCpuNs": 197393,
+          "ecoNs": 76436,
+          "ecoCpuNs": 82052,
+          "otherNs": 5176750,
+          "otherCpuNs": 5179994,
+          "grassPct": 3.63346,
+          "ecoPct": 1.40217,
+          "combinedPct": 5.03563,
+          "combinedCpuPct": 5.11857,
+          "projectedNewCells": [
+            0,
+            0
+          ],
+          "projectedLoopIterations": [
+            0,
+            0
+          ]
+        },
+        "16": {
+          "outsideSimNs": 1018120147,
+          "outsideSimCpuNs": 995785994,
+          "simulationNs": 326235761,
+          "preSimBridgeNs": 1423,
+          "postSimBridgeNs": 3816,
+          "strictlyPostSimNs": 1018114908,
+          "includingBothOuterMeterCallsNs": 1018130933,
+          "grassNs": 848780496,
+          "grassCpuNs": 826451663,
+          "ecoNs": 162201715,
+          "ecoCpuNs": 162193488,
+          "otherNs": 7137936,
+          "otherCpuNs": 7140843,
+          "grassPct": 83.36742,
+          "ecoPct": 15.93149,
+          "combinedPct": 99.29891,
+          "combinedCpuPct": 99.28289,
+          "projectedNewCells": [
+            49,
+            25
+          ],
+          "projectedLoopIterations": [
+            76440,
+            2150
+          ]
+        },
+        "17": {
+          "outsideSimNs": 5936238,
+          "outsideSimCpuNs": 5940784,
+          "simulationNs": 76651949,
+          "preSimBridgeNs": 1012,
+          "postSimBridgeNs": 4607,
+          "strictlyPostSimNs": 5930619,
+          "includingBothOuterMeterCallsNs": 5952342,
+          "grassNs": 138419,
+          "grassCpuNs": 137655,
+          "ecoNs": 30647,
+          "ecoCpuNs": 34110,
+          "otherNs": 5767172,
+          "otherCpuNs": 5769019,
+          "grassPct": 2.33176,
+          "ecoPct": 0.51627,
+          "combinedPct": 2.84803,
+          "combinedCpuPct": 2.89129,
+          "projectedNewCells": [
+            0,
+            0
+          ],
+          "projectedLoopIterations": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "matching": {
+    "equalFields": [
+      "count",
+      "solves",
+      "queries",
+      "updates",
+      "active",
+      "registered",
+      "step0",
+      "step1",
+      "actor",
+      "simTime",
+      "grounded",
+      "pins",
+      "fallback"
+    ],
+    "all18WindowsEqual": true,
+    "priorFirstTwoCountsMatched": true,
+    "maximumCameraDeltaM": 9.907374218087739e-05,
+    "firstLandingDeltaM": 5.2016314810998665e-08,
+    "secondLandingDeltaM": 0.0,
+    "firstAccumulatorMs": [
+      14.529794666667977,
+      14.226777666665962
+    ]
+  }
+}

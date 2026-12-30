@@ -1,0 +1,22 @@
+ const probeStageNames=/* LABELS */
+ const stride=probeStageNames.length,total=18
+ const tw=new Float64Array((total+1)*stride),tc=new Float64Array(tw.length)
+ let offset=-1
+ function cut(i:number){
+   if(offset<0)return
+   const j=offset+i
+   /* CLOCK_ORDER */
+ }
+ // Run only after capturing both landing callbacks. No correction is subtracted.
+ function calibration(){
+   offset=stride*total
+   const work=[]
+   for(let i=0;i<257;i++){
+     const start=wall(),before=cpu()
+     for(let k=0;k<stride;k++)cut(k)
+     const after=cpu(),end=wall()
+     work.push([end-start,after-before])
+   }
+   offset=-1
+   return work
+ }
