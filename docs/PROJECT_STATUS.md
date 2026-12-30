@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:02 M04 鸮巢真实观察与风栖坡新样板 / 隔离验收
+
+- [6903cd0](https://github.com/rrfdth2-sys/WindStars/commit/6903cd0fdaef742473b39b3b8855ed3688954d46)，[实际游戏图及证据](https://github.com/rrfdth2-sys/WindStars/blob/6903cd0fdaef742473b39b3b8855ed3688954d46/checks/m04-silver-step-20261230/README.zh-CN.md) blob 5eca2dce464b4caaababd952560ec08c8caebe4d。真实高画质Web自然出生→正常地图到林口→真实W走4.365m，第194步双鸮回头/近景截图；截图读取后S按下松开均194步，No qualifying telemetry:s退出1，回程收录HOLD。31状态无旁路/回退，末帧3265绘制5918749面（整场非增量/软件）。独立原生鸮巢8.249m往返收录，金盏蓝蝶15.748m收录；低机位遮挡旧HOLD保留，3候选共用tea.ts/tools/m04-69.mjs冲突，未合并。
+- [afcb6c2](https://github.com/rrfdth2-sys/WindStars/commit/afcb6c253f4a732b90945cb4c970393e92ce93de)，[风栖坡报告与离线图](https://github.com/rrfdth2-sys/WindStars/blob/afcb6c253f4a732b90945cb4c970393e92ce93de/checks/m04-windward-20261230/README.zh-CN.md) blob 2a33c9d7323bd15febbce8be719db6754fa3706b。星落山峰L+1原生正常地图落地，往返10.455m，观察辨色答错重看/答对返回收录，141移动步同干净树坐标、接地一致。CC0松/岩及原创花草1批3544面、远1批187面，LOD118m或地下0，0新增碰撞灯存档键轨道；Blender离线同机位画面非真实Web。两阶段31文件回读，各隔离可逆不合入旧APK；风栖坡真实Web/触控/Android/HW NOT RUN，正式地图冻结主干PR及联锁双挡架不动，无新轨/新APK。
+
 ## 2026-12-30 · 11:00 P0 传送落地长帧 ABBA / 固定步地址候选继续 HOLD
 
 - [e4e75d7](https://github.com/rrfdth2-sys/WindStars/commit/e4e75d722a9203a3d07abb503f90ad6204273c46)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e4e75d722a9203a3d07abb503f90ad6204273c46/checks/p0-mobile-landing-20261230/README.zh-CN.md) blob 5ba3bdb13e6a373f0e99a812d783804aadea75de。4组ABBA、852真实步、12菜单传送，72覆盖顺序/位置/关键调用量一致；地表CPU -13.10/-18.35%，首次落地CPU+14.26/+12.07%，墙钟P95 A1/B1/B2/A2 31.058/56.256/41.735/22.160ms，再次16.397/19.784/15.654/17.416ms。索引3次/碰撞74增48删均在点击，落地无重复建树；B1第117步73.879ms，规划0，GC重叠25.780ms、排队24.821ms（可能重叠，非唯一因果）。未发现可安全删除/延后铁路调度或预热，23文件回读，候选OFF/HOLD，不追加运行补丁。真实手机/Web/载客全程/硬件NOT RUN，正式图/冻结/旧档/画质/联锁双挡架不动、新轨0m。
