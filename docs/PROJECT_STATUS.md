@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:36 Forge 溪风涧鹿参数化可编辑套件 / 离线 PASS，正式入库 HOLD
+
+- [0b9b486](https://github.com/rrfdth2-sys/WindStars/commit/0b9b4865551b6b4bb0b3e42e33e62db7957d78d2)、[8588dfa](https://github.com/rrfdth2-sys/WindStars/commit/8588dfabe811ea871dfebf58a1ef71e6fb65ce3e)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/8588dfabe811ea871dfebf58a1ef71e6fb65ce3e/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-stag-delivery.json) blob b05c71c060c8c936ff344f815e0c7bd1771ea973。复用ae73cb9的dressBrook/pose，16原属性摘要/4原生姿态一致、四蹄最大误差0.014mm；分离近626面、原远250面静态饮水，114颈首姿态矩阵误差<3.58e−7，两BLEND独立重开、6GLB读回、默认回退10拒绝，25摘要/单配方无原宿主重建，两档输出逐字一致。GLB静态帧、离线着色非原动态光照。私有635148B ZIP SHA256 8b88b8b3e4eade292a8439c649e9a03b928aad966ebb1853b8d0610bd9a5b44e 已发用户。美术/正式入库HOLD，游戏/Web/手机NOT RUN，0碰撞灯轨，无APK，不改正式地图、主干、冻结/双挡架。
+
 ## 2026-12-30 · 22:29 P0 静止表现更新逐段归因 / HOLD 保留原版
 
 - [aac67d8](https://github.com/rrfdth2-sys/WindStars/commit/aac67d80b9b4e3bb91247b0b53e72f7543282415)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/aac67d80b9b4e3bb91247b0b53e72f7543282415/checks/p0-mobile-present-20261230/README.zh-CN.md) blob e98c41443edffe44c9ddf6db24503fc6697ca9f2，26文件回读。断线后从已发原APK437291b提取内置101项资源校验一致，原生三轮144步、真实高档软件Web 21回调。第54步原七表现段线程CPU T1/T2 2.439/3.831ms、Web墙3.200ms，旧102.839ms尖峰未复现；七项P95 8.705/9.406/4.300ms。Web 140/152同值属性记录，但两面板同步总仅0.173%不做补丁。步行后第四窗口地被更新108.517/84.136ms CPU、Web85.400ms墙钟（非旧七项，未细分生成器）；另T2小地图18窗口71.085ms CPU，第54步Web6.900ms。常规13176模拟查询1171表现查询12全量更新，五车两井双挡架0回退，状态同。真实键盘走1.652m、2秒模拟18.4493秒软件墙钟非手机；未触控乘降/长联运/安卓/硬件/像素，未改运行时、地图画质联锁冻结主干档，0新轨无APK。
