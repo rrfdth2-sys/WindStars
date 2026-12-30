@@ -1,0 +1,2158 @@
+{
+ "scope": "One fresh offline Linux Chromium session, normal mobile diagnostic Web map plus the four joined previews. Only the owl route is exercised. No Android, handset, Windows or natural long walk.",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "entry": "https://appassets.androidplatform.net/index.html",
+ "driver": "de5f5597b34a4af76dd3313cafdb55af9f6c772607691342c58d08f9f016db30",
+ "viewport": {
+  "width": 800,
+  "height": 450
+ },
+ "images": {},
+ "stages": [
+  {
+   "name": "open",
+   "ms": 0
+  },
+  {
+   "name": "ready",
+   "ms": 44704
+  },
+  {
+   "name": "open atlas",
+   "ms": 44868
+  },
+  {
+   "name": "magnify",
+   "ms": 45251,
+   "rect": {
+    "x": 106,
+    "y": 71.5,
+    "width": 358,
+    "height": 358
+   },
+   "anchor": [
+    206,
+    239
+   ],
+   "uv": [
+    -112.54189944134077,
+    -16.382681564245814
+   ]
+  },
+  {
+   "name": "pick L0",
+   "ms": 45430,
+   "px": 206,
+   "py": 241
+  },
+  {
+   "name": "click #ws-land",
+   "ms": 45516,
+   "x": 623,
+   "y": 89,
+   "caption": "传送至 L0 · X -112.5 / Z -15.9",
+   "disabled": false
+  },
+  {
+   "name": "entrance",
+   "ms": 45600
+  },
+  {
+   "name": "open walking guide",
+   "ms": 47059
+  },
+  {
+   "name": "click #wayNavigate",
+   "ms": 47333,
+   "x": 56,
+   "y": 36,
+   "caption": "步行导航",
+   "disabled": false
+  },
+  {
+   "name": "click #wayList details[data-m04-roost=\"silver\"] button",
+   "ms": 54032,
+   "x": 623,
+   "y": 190,
+   "caption": "◇\n沿林径看双鸮\n在两丛金铃草之间朝北看断木。等大鸮回头，再回到南侧林口。",
+   "disabled": false
+  },
+  {
+   "name": "outbound",
+   "ms": 54225,
+   "limit": -19.84
+  },
+  {
+   "name": "watch",
+   "ms": 121028
+  },
+  {
+   "name": "inbound",
+   "ms": 211556,
+   "limit": -16.57
+  },
+  {
+   "name": "return checkpoint",
+   "ms": 298985
+  },
+  {
+   "name": "complete",
+   "ms": 306795
+  }
+ ],
+ "events": [
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 48
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 206,
+   "y": 239,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 206,
+   "y": 241,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 89,
+   "id": "ws-land",
+   "steps": 48
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 62
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 62
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 56,
+   "y": 36,
+   "id": "wayNavigate",
+   "steps": 62
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 190,
+   "id": "",
+   "owl": "silver",
+   "steps": 62
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyW",
+   "steps": 65
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyW",
+   "steps": 131
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyS",
+   "steps": 215
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyS",
+   "steps": 275
+  }
+ ],
+ "states": [
+  {
+   "label": "spawn",
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "forest",
+   "steps": 56,
+   "p": [
+    -112.54187774658203,
+    6.173909797668457,
+    -15.907758712768555
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚　182 m",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 56,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966349
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "approach",
+   "steps": 65,
+   "p": [
+    -112.54180908203125,
+    6.173987522125244,
+    -15.907569885253906
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 65,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966421
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "watch",
+   "steps": 131,
+   "p": [
+    -112.5053939819336,
+    6.441309585571289,
+    -20.624874114990234
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 131,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3266,
+    "triangles": 5947065
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "turned",
+   "steps": 215,
+   "p": [
+    -112.50492095947266,
+    6.43335355758667,
+    -20.734302520751953
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 215,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "returned",
+   "steps": 281,
+   "p": [
+    -112.49910736083984,
+    6.2426611328125,
+    -16.323896408081055
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 月耳菌上的夜哨",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 281,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3295,
+    "triangles": 6054960
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "path": [
+  {
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": true,
+   "title": "风语草原",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 50,
+   "p": [
+    -112.54190063476562,
+    6.238735332489013,
+    -15.907821655273438
+   ],
+   "ground": false,
+   "busy": false,
+   "route": "✧ 流灯茶棚　182 m",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 50,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3289,
+    "triangles": 5966495
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 56,
+   "p": [
+    -112.54187774658203,
+    6.173909797668457,
+    -15.907758712768555
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚　182 m",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 56,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966349
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 62,
+   "p": [
+    -112.54183197021484,
+    6.1740547561645505,
+    -15.907632827758789
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚　182 m",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 62,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966421
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 62,
+   "p": [
+    -112.54183197021484,
+    6.1740547561645505,
+    -15.907632827758789
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚　182 m",
+   "paper": true,
+   "title": "银月森林",
+   "restored": 62,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966421
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 65,
+   "p": [
+    -112.54180908203125,
+    6.173987522125244,
+    -15.907569885253906
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 65,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3288,
+    "triangles": 5966421
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 71,
+   "p": [
+    -112.53632354736328,
+    6.215269222259521,
+    -16.14253044128418
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 71,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3285,
+    "triangles": 5964617
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 77,
+   "p": [
+    -112.5289535522461,
+    6.278795375823974,
+    -16.527084350585938
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 77,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3303,
+    "triangles": 6056010
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 83,
+   "p": [
+    -112.52204132080078,
+    6.346377029418945,
+    -16.956466674804688
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 83,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3302,
+    "triangles": 6046730
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 89,
+   "p": [
+    -112.51653289794922,
+    6.396974697113037,
+    -17.40480613708496
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 89,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3296,
+    "triangles": 6044500
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 95,
+   "p": [
+    -112.51213836669922,
+    6.4416963005065915,
+    -17.858749389648438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 95,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3296,
+    "triangles": 6024076
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 101,
+   "p": [
+    -112.50909423828125,
+    6.470855846405029,
+    -18.316904067993164
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 101,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3297,
+    "triangles": 6015245
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 107,
+   "p": [
+    -112.50713348388672,
+    6.490031852722168,
+    -18.777292251586914
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 107,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3296,
+    "triangles": 6008919
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 113,
+   "p": [
+    -112.50598907470703,
+    6.4958349609375,
+    -19.238676071166992
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↑ 顺着金铃草找左侧鸮巢",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 113,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3291,
+    "triangles": 5955173
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 119,
+   "p": [
+    -112.50557708740234,
+    6.489106311798095,
+    -19.700780868530273
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 119,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3278,
+    "triangles": 5910989
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 125,
+   "p": [
+    -112.5053939819336,
+    6.472632541656494,
+    -20.16287612915039
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 125,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3271,
+    "triangles": 5944689
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 131,
+   "p": [
+    -112.5053939819336,
+    6.441309585571289,
+    -20.624874114990234
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 131,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3266,
+    "triangles": 5947065
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 137,
+   "p": [
+    -112.50508880615234,
+    6.433544292449951,
+    -20.730405807495117
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 137,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3263,
+    "triangles": 5933355
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 143,
+   "p": [
+    -112.50492095947266,
+    6.433460369110107,
+    -20.733753204345703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 143,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 149,
+   "p": [
+    -112.50492095947266,
+    6.433463230133056,
+    -20.73379898071289
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 149,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932899
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 155,
+   "p": [
+    -112.50492095947266,
+    6.433387413024902,
+    -20.733844757080078
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 155,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 161,
+   "p": [
+    -112.50492095947266,
+    6.433483257293701,
+    -20.733890533447266
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 161,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 167,
+   "p": [
+    -112.50492095947266,
+    6.433336391448974,
+    -20.733936309814453
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 167,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5933043
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 173,
+   "p": [
+    -112.50492095947266,
+    6.4334284210205075,
+    -20.73398208618164
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 173,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 179,
+   "p": [
+    -112.50492095947266,
+    6.4332734489440915,
+    -20.734027862548828
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 179,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 185,
+   "p": [
+    -112.50492095947266,
+    6.433270111083984,
+    -20.734073638916016
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 185,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932899
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 191,
+   "p": [
+    -112.50492095947266,
+    6.433294906616211,
+    -20.734119415283203
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 191,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 197,
+   "p": [
+    -112.50492095947266,
+    6.433263435363769,
+    -20.73416519165039
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 197,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 203,
+   "p": [
+    -112.50492095947266,
+    6.433260097503662,
+    -20.734210968017578
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 203,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 209,
+   "p": [
+    -112.50492095947266,
+    6.433405532836914,
+    -20.734256744384766
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北偏西的断木 · 等大鸮回头",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 209,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 215,
+   "p": [
+    -112.50492095947266,
+    6.43335355758667,
+    -20.734302520751953
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 215,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3261,
+    "triangles": 5932971
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 221,
+   "p": [
+    -112.50384521484375,
+    6.451503410339355,
+    -20.491336822509766
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 221,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3264,
+    "triangles": 5946465
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 227,
+   "p": [
+    -112.5022201538086,
+    6.476950778961181,
+    -20.096139907836914
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 227,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3262,
+    "triangles": 5857987
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 233,
+   "p": [
+    -112.5010757446289,
+    6.489983692169189,
+    -19.65474510192871
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 233,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3269,
+    "triangles": 5909189
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 239,
+   "p": [
+    -112.50019836425781,
+    6.496019020080566,
+    -19.19902801513672
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 239,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3272,
+    "triangles": 5914699
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 245,
+   "p": [
+    -112.49964904785156,
+    6.488105907440185,
+    -18.738876342773438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 245,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3286,
+    "triangles": 5976911
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 251,
+   "p": [
+    -112.4996109008789,
+    6.468057765960693,
+    -18.277395248413086
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 251,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3287,
+    "triangles": 6013337
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 257,
+   "p": [
+    -112.4996109008789,
+    6.436483039855957,
+    -17.815555572509766
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 257,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3287,
+    "triangles": 6015797
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 263,
+   "p": [
+    -112.4996109008789,
+    6.389646186828613,
+    -17.353601455688477
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "↓ 两只林鸮 · 沿原路回林口",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 263,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3287,
+    "triangles": 6041290
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 269,
+   "p": [
+    -112.4996109008789,
+    6.3340937042236325,
+    -16.891616821289062
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "在南侧林口停步收录",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 269,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3293,
+    "triangles": 6045744
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 275,
+   "p": [
+    -112.4996109008789,
+    6.2609077835083005,
+    -16.42961883544922
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "在南侧林口停步收录",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 275,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3294,
+    "triangles": 6055024
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 281,
+   "p": [
+    -112.49910736083984,
+    6.2426611328125,
+    -16.323896408081055
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 月耳菌上的夜哨",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 281,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3295,
+    "triangles": 6054960
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 287,
+   "p": [
+    -112.49861145019531,
+    6.2420598411560055,
+    -16.320072174072266
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 月耳菌上的夜哨",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 287,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3295,
+    "triangles": 6054960
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "steps": 293,
+   "p": [
+    -112.49856567382812,
+    6.24203742980957,
+    -16.319969177246094
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 月耳菌上的夜哨",
+   "paper": false,
+   "title": "银月森林",
+   "restored": 293,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 3294,
+    "triangles": 6054768
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19645,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "errors": [],
+ "status": "COMPLETE",
+ "fresh": true,
+ "browser": "158.0.8127.0",
+ "preview": "传送至 L0 · X -112.5 / Z -15.9",
+ "offer": "银月森林 · 月耳鸮巢 ◇ 沿林径看双鸮 在两丛金铃草之间朝北看断木。等大鸮回头，再回到南侧林口。",
+ "frameError": "TimeoutError",
+ "loaded": 89,
+ "closed": true
+}
