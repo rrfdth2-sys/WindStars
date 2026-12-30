@@ -1,0 +1,456 @@
+{
+ "scope": "One sequential A1 / B / A2 native CPU pass per process with full WorldCore and original menu handler. No forced GC, GPU, WebView or device.",
+ "outcome": "HOLD",
+ "reason": [
+  "Single first and five-cell samples per build",
+  "Incremental cave RSS rise higher",
+  "No-new-cell CPU and wall tail spike",
+  "Cave whole callback slower than A2"
+ ],
+ "geometryBytes": 8634272,
+ "grids": 55,
+ "buffers": 220,
+ "overlap": 0,
+ "checks": [
+  "actor",
+  "simSeconds",
+  "step0",
+  "step1",
+  "count",
+  "solves",
+  "queries",
+  "updates",
+  "active",
+  "registered",
+  "fallback",
+  "pins",
+  "grounded",
+  "xzCell",
+  "grid",
+  "newKeys",
+  "reserveCalls",
+  "reserveHits",
+  "maskCount",
+  "masks",
+  "bytes",
+  "vertices",
+  "indices"
+ ],
+ "byProcess": {
+  "A1": {
+   "focus": {
+    "0": {
+     "ecoMs": 240.654335,
+     "ecoCpuMs": 240.617447,
+     "callbackMs": 1618.371834,
+     "callbackCpuMs": 1599.64355,
+     "ecoPeakMiB": 903.5312,
+     "ecoRiseMiB": 2.8203,
+     "ecoSamples": 71,
+     "callbackPeakMiB": 955.6094,
+     "callbackRiseMiB": 63.2734,
+     "heapMiB": [
+      192.2241,
+      221.6602,
+      207.198,
+      259.7374
+     ],
+     "rssMiB": [
+      892.3359,
+      900.7109,
+      903.2109,
+      942.1172
+     ],
+     "lastNaturalEndObjectMiB": 208.2034,
+     "ecoGC": [
+      {
+       "kind": "mc",
+       "pauseMs": 51.6,
+       "endObjectMiB": 198.3474
+      }
+     ]
+    },
+    "1": {
+     "ecoMs": 15.703951,
+     "ecoCpuMs": 15.693541,
+     "callbackMs": 536.720267,
+     "callbackCpuMs": 534.075901,
+     "ecoPeakMiB": 925.7617,
+     "ecoRiseMiB": 0.4844,
+     "ecoSamples": 4,
+     "callbackPeakMiB": 954.0898,
+     "callbackRiseMiB": 11.9727,
+     "heapMiB": [
+      259.9688,
+      251.0058,
+      261.5677,
+      260.1788
+     ],
+     "rssMiB": [
+      942.1172,
+      925.2773,
+      925.4023,
+      954.0898
+     ],
+     "lastNaturalEndObjectMiB": 202.265,
+     "ecoGC": []
+    },
+    "16": {
+     "ecoMs": 153.285318,
+     "ecoCpuMs": 152.344396,
+     "callbackMs": 1422.515783,
+     "callbackCpuMs": 1418.000386,
+     "ecoPeakMiB": 950.293,
+     "ecoRiseMiB": 22.6133,
+     "ecoSamples": 45,
+     "callbackPeakMiB": 988.8438,
+     "callbackRiseMiB": 51.6641,
+     "heapMiB": [
+      297.2517,
+      227.405,
+      238.9013,
+      285.524
+     ],
+     "rssMiB": [
+      937.1797,
+      927.6797,
+      942.457,
+      988.4219
+     ],
+     "lastNaturalEndObjectMiB": 192.0636,
+     "ecoGC": [
+      {
+       "kind": "s",
+       "pauseMs": 3.1,
+       "endObjectMiB": 183.3178
+      },
+      {
+       "kind": "s",
+       "pauseMs": 7.1,
+       "endObjectMiB": 183.509
+      }
+     ]
+    },
+    "17": {
+     "ecoMs": 0.032189,
+     "ecoCpuMs": 0.036675,
+     "callbackMs": 134.778703,
+     "callbackCpuMs": 134.770115,
+     "ecoPeakMiB": 958.6406,
+     "ecoRiseMiB": 0.0,
+     "ecoSamples": 0,
+     "callbackPeakMiB": 988.7539,
+     "callbackRiseMiB": 0.332,
+     "heapMiB": [
+      285.695,
+      216.9272,
+      216.9378,
+      216.9625
+     ],
+     "rssMiB": [
+      988.4219,
+      958.6406,
+      958.6406,
+      958.6406
+     ],
+     "lastNaturalEndObjectMiB": 193.2384,
+     "ecoGC": []
+    }
+   },
+   "processObservedPeakMiB": 988.8438,
+   "maxCallbackObservedMiB": 988.8438,
+   "medianProbeGapMs": 3.3101909999999997,
+   "largestProbeGapMs": 20.965,
+   "quietWall": {
+    "n": 15,
+    "medianMs": 0.034672,
+    "p95Ms": 0.144949,
+    "maxMs": 0.144949
+   },
+   "quietCpu": {
+    "n": 15,
+    "medianMs": 0.036003,
+    "p95Ms": 0.145596,
+    "maxMs": 0.145596
+   },
+   "quietWorstFrame": 11,
+   "quietWorstGc": [],
+   "fixed": 104,
+   "queries": 13603,
+   "confirmationSteps": 1,
+   "confirmationQueries": 32,
+   "maxAuditMs": 23.871614
+  },
+  "B": {
+   "focus": {
+    "0": {
+     "ecoMs": 89.111244,
+     "ecoCpuMs": 89.105665,
+     "callbackMs": 1291.904577,
+     "callbackCpuMs": 1287.168895,
+     "ecoPeakMiB": 891.2773,
+     "ecoRiseMiB": 4.5625,
+     "ecoSamples": 23,
+     "callbackPeakMiB": 926.082,
+     "callbackRiseMiB": 60.8672,
+     "heapMiB": [
+      191.8922,
+      221.4205,
+      253.9309,
+      228.1499
+     ],
+     "rssMiB": [
+      865.2148,
+      886.7148,
+      891.0898,
+      903.8516
+     ],
+     "lastNaturalEndObjectMiB": 210.4333,
+     "ecoGC": []
+    },
+    "1": {
+     "ecoMs": 9.757508,
+     "ecoCpuMs": 9.742863,
+     "callbackMs": 420.465337,
+     "callbackCpuMs": 420.434599,
+     "ecoPeakMiB": 904.7383,
+     "ecoRiseMiB": 0.3867,
+     "ecoSamples": 3,
+     "callbackPeakMiB": 939.7656,
+     "callbackRiseMiB": 35.9141,
+     "heapMiB": [
+      228.3816,
+      302.8808,
+      309.4102,
+      251.1177
+     ],
+     "rssMiB": [
+      903.8516,
+      904.3516,
+      904.3516,
+      939.4219
+     ],
+     "lastNaturalEndObjectMiB": 207.541,
+     "ecoGC": []
+    },
+    "16": {
+     "ecoMs": 89.204031,
+     "ecoCpuMs": 89.001855,
+     "callbackMs": 1187.878038,
+     "callbackCpuMs": 1182.247118,
+     "ecoPeakMiB": 944.918,
+     "ecoRiseMiB": 29.0078,
+     "ecoSamples": 26,
+     "callbackPeakMiB": 975.9062,
+     "callbackRiseMiB": 47.3164,
+     "heapMiB": [
+      284.1804,
+      231.5922,
+      248.9218,
+      282.7393
+     ],
+     "rssMiB": [
+      928.5898,
+      915.9102,
+      944.918,
+      975.9062
+     ],
+     "lastNaturalEndObjectMiB": 197.5088,
+     "ecoGC": [
+      {
+       "kind": "s",
+       "pauseMs": 3.7,
+       "endObjectMiB": 186.7087
+      }
+     ]
+    },
+    "17": {
+     "ecoMs": 0.023616,
+     "ecoCpuMs": 0.025058,
+     "callbackMs": 117.02328,
+     "callbackCpuMs": 116.991603,
+     "ecoPeakMiB": 948.1797,
+     "ecoRiseMiB": 0.0,
+     "ecoSamples": 0,
+     "callbackPeakMiB": 976.3203,
+     "callbackRiseMiB": 0.4141,
+     "heapMiB": [
+      282.9013,
+      224.7352,
+      224.7458,
+      224.7705
+     ],
+     "rssMiB": [
+      975.9062,
+      948.1797,
+      948.1797,
+      948.1797
+     ],
+     "lastNaturalEndObjectMiB": 198.7164,
+     "ecoGC": []
+    }
+   },
+   "processObservedPeakMiB": 976.3203,
+   "maxCallbackObservedMiB": 976.3203,
+   "medianProbeGapMs": 3.346617,
+   "largestProbeGapMs": 8.019,
+   "quietWall": {
+    "n": 15,
+    "medianMs": 0.037697,
+    "p95Ms": 1.744408,
+    "maxMs": 1.744408
+   },
+   "quietCpu": {
+    "n": 15,
+    "medianMs": 0.03992,
+    "p95Ms": 1.741874,
+    "maxMs": 1.741874
+   },
+   "quietWorstFrame": 3,
+   "quietWorstGc": [],
+   "fixed": 104,
+   "queries": 13603,
+   "confirmationSteps": 1,
+   "confirmationQueries": 32,
+   "maxAuditMs": 21.424364
+  },
+  "A2": {
+   "focus": {
+    "0": {
+     "ecoMs": 136.782795,
+     "ecoCpuMs": 136.772527,
+     "callbackMs": 1437.514477,
+     "callbackCpuMs": 1432.567842,
+     "ecoPeakMiB": 893.3164,
+     "ecoRiseMiB": 7.9414,
+     "ecoSamples": 40,
+     "callbackPeakMiB": 948.207,
+     "callbackRiseMiB": 83.707,
+     "heapMiB": [
+      192.0213,
+      221.5248,
+      270.7486,
+      221.546
+     ],
+     "rssMiB": [
+      864.5,
+      885.375,
+      893.125,
+      916.625
+     ],
+     "lastNaturalEndObjectMiB": 220.2122,
+     "ecoGC": []
+    },
+    "1": {
+     "ecoMs": 15.38578,
+     "ecoCpuMs": 15.372705,
+     "callbackMs": 424.564322,
+     "callbackCpuMs": 424.368974,
+     "ecoPeakMiB": 917.5586,
+     "ecoRiseMiB": 0.1836,
+     "ecoSamples": 4,
+     "callbackPeakMiB": 953.0117,
+     "callbackRiseMiB": 36.2617,
+     "heapMiB": [
+      221.7771,
+      296.8463,
+      307.1542,
+      246.9342
+     ],
+     "rssMiB": [
+      916.75,
+      917.375,
+      917.375,
+      953.0117
+     ],
+     "lastNaturalEndObjectMiB": 212.8407,
+     "ecoGC": []
+    },
+    "16": {
+     "ecoMs": 118.341708,
+     "ecoCpuMs": 118.144678,
+     "callbackMs": 1064.851416,
+     "callbackCpuMs": 1063.789106,
+     "ecoPeakMiB": 952.2188,
+     "ecoRiseMiB": 22.4023,
+     "ecoSamples": 34,
+     "callbackPeakMiB": 990.1211,
+     "callbackRiseMiB": 45.8164,
+     "heapMiB": [
+      297.9301,
+      233.7301,
+      248.7051,
+      245.9017
+     ],
+     "rssMiB": [
+      944.3047,
+      929.8164,
+      946.75,
+      977.332
+     ],
+     "lastNaturalEndObjectMiB": 196.7619,
+     "ecoGC": [
+      {
+       "kind": "s",
+       "pauseMs": 2.3,
+       "endObjectMiB": 186.8033
+      },
+      {
+       "kind": "s",
+       "pauseMs": 3.8,
+       "endObjectMiB": 187.338
+      }
+     ]
+    },
+    "17": {
+     "ecoMs": 0.035544,
+     "ecoCpuMs": 0.036494,
+     "callbackMs": 105.315493,
+     "callbackCpuMs": 105.30737,
+     "ecoPeakMiB": 961.457,
+     "ecoRiseMiB": 0.0,
+     "ecoSamples": 0,
+     "callbackPeakMiB": 977.4297,
+     "callbackRiseMiB": 0.0977,
+     "heapMiB": [
+      246.0728,
+      203.9906,
+      204.0012,
+      204.0258
+     ],
+     "rssMiB": [
+      977.332,
+      961.457,
+      961.457,
+      961.457
+     ],
+     "lastNaturalEndObjectMiB": 198.4748,
+     "ecoGC": []
+    }
+   },
+   "processObservedPeakMiB": 990.1211,
+   "maxCallbackObservedMiB": 990.1211,
+   "medianProbeGapMs": 3.302044,
+   "largestProbeGapMs": 11.478,
+   "quietWall": {
+    "n": 15,
+    "medianMs": 0.036345,
+    "p95Ms": 0.045318,
+    "maxMs": 0.045318
+   },
+   "quietCpu": {
+    "n": 15,
+    "medianMs": 0.037736,
+    "p95Ms": 0.04728,
+    "maxMs": 0.04728
+   },
+   "quietWorstFrame": 14,
+   "quietWorstGc": [],
+   "fixed": 104,
+   "queries": 13603,
+   "confirmationSteps": 1,
+   "confirmationQueries": 32,
+   "maxAuditMs": 19.080067
+  }
+ }
+}

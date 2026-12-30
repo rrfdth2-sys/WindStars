@@ -1,0 +1,34 @@
+// CPU host only. The observed predicate returns exactly the original boolean.
+// No counter in the grass loop, and no second call to land.reserved().
+import {openSync,writeSync,closeSync} from "node:fs"
+const receipt=JSON.parse(here("run-config.json"))
+const edits:Record<string,string>={}
+function observeFile(source:string,id:string){
+ const instrument=(key:string,addition:string,needle:string,observed:string)=>{
+  assert.equal(sha(source),receipt.pins[key])
+  assert.equal(source.split(needle).length,2)
+  const code=source.replace(needle,observed)+addition
+  assert.equal(code.slice(0,-addition.length).replace(observed,needle),source)
+  assert(!(key in edits))
+  edits[key]=sha(code)
+  return {code,map:null}
+ }
+ if(id.endsWith("/src/eco.ts"))return instrument("src/eco.ts",`
+export const __wsQueryCounts={calls:0,hit:0}
+function __wsCount(v:boolean){__wsQueryCounts.calls++;if(v)__wsQueryCounts.hit++;return v}
+`, "reserved(x, z) ||","__wsCount(reserved(x, z)) ||")
+ if(id.endsWith("/src/scatter-trial.ts")){
+  const line="  const cuts=new WeakMap<T.BufferGeometry,Data>();"
+  return instrument("src/scatter-trial.ts",`
+export const __wsActive=new WeakMap<T.Scene,any>();
+`,line,line+'\n  if(layer==="undergrowth")__wsActive.set(scene,{tiles,cuts,masks})')
+ }
+ return null
+}
+const mem=[]
+function edge(phase:string,n:number){
+ const mono=Number(process.hrtime.bigint()),now=wall()
+ writeSync(1,"WS_ECO_"+phase+"_"+n+"\n")
+ const v=process.memoryUsage()
+ mem.push({n,phase,mono,now,...v,maxRSS:process.resourceUsage().maxRSS})
+}

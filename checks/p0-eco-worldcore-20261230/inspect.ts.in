@@ -1,0 +1,54 @@
+ // Track the already active undergrowth map and its real scatter cuts.
+ const counter=(await mod("eco")).__wsQueryCounts
+ const state=(await mod("scatter-trial")).__wsActive.get(scene)
+ assert(state&&state.tiles.size===0&&counter)
+ assert.equal(Object.keys(edits).length,2)
+ const fd=openSync(local("geometry.bin"),"wx",0o600)
+ const seen=new WeakMap(),segments=[],windows=[]
+ let head=0,lastCalls=0,lastHits=0,material
+ const asBytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
+ function inspectGrid(n:number){
+  const start=wall()
+  const {masks,tiles,cuts}=state
+  const bounds=Array.from(masks,m=>m.bounds)
+  const order=[],newIds=[]
+  for(const [key,m]of tiles){
+   assert(m.isMesh&&m.parent===scene)
+   if(!seen.has(m)){
+    material??=m.material
+    assert.equal(material,m.material)
+    const g=m.geometry
+    const attrs=Object.keys(g.attributes)
+    assert.deepEqual(attrs,["position","shade","softness"])
+    const [i,j]=key.split(",").map(Number)
+    const overlap=bounds.filter(([x,z,u,v])=>u>=i*16&&x<(i+1)*16&&v>=j*16&&z<(j+1)*16).length
+    const receipt=cuts.get(g)?.receipt
+    assert.equal(!!receipt,overlap>0)
+    if(receipt)assert.equal(receipt.key,key)
+    const item={id:segments.length,n,key,overlap,cut:receipt?{...receipt}:null,offset:head,fields:[],
+     flags:[m.visible,m.castShadow,m.receiveShadow,m.frustumCulled,m.renderOrder,m.layers.mask,m.material.side,
+      m.material.visible,g.drawRange.start,String(g.drawRange.count)]}
+    for(const name of [...attrs,"index"]){
+     const a=name==="index"?g.index:g.attributes[name],bytes=asBytes(a.array)
+     let copied=0
+     while(copied<bytes.length){
+      const wrote=writeSync(fd,bytes,copied,bytes.length-copied)
+      assert(wrote>0);copied+=wrote
+     }
+     item.fields.push([name,a.array.constructor.name,a.itemSize,a.count,a.normalized,bytes.length])
+     head+=bytes.length
+    }
+    seen.set(m,item.id);segments.push(item);newIds.push(item.id)
+   }
+   order.push(seen.get(m))
+  }
+  windows.push({n,order,newIds,maskCount:bounds.length,boundsHash:sha(JSON.stringify(bounds)),
+   reserveCalls:counter.calls-lastCalls,reserveHits:counter.hit-lastHits,auditUs:wall()-start})
+  lastHits=counter.hit;lastCalls=counter.calls
+ }
+ function finishInspection(){
+  closeSync(fd)
+  const shader={vertex:sha(material.vertexShader),fragment:sha(material.fragmentShader),
+    uniforms:Object.keys(material.uniforms).sort(),side:material.side,visible:material.visible}
+  flush("inspection.json",{edits,windows,segments,mem,shader,head})
+ }
