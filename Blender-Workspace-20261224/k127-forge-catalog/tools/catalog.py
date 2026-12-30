@@ -17,7 +17,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = 'a1495c19738f87a860788e4665438f0561b0955931d926792b45577bd789e9f6'
+LOCK = '1cc48c81d618207e433a4d4089f21f21bbe74a4be2fdd78a50df4bb0f8c7bfa3'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
 DRIVERS = ('pine', 'east', 'grass', 'copper')

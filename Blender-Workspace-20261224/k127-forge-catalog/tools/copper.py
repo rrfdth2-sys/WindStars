@@ -189,12 +189,29 @@ def build(job,item,data,native,tools,verified,c,env,invoke):
             need(level['meshes']==s['meshes'] and level['triangles']==s['triangles']
                  and level['referenceTriangles']==335 and level['maxSpatialErrorM']<.00003
                  and level['maxColorError']<.000002, 'copper-editable')
+    for step in ('export','readback'):
+        invoke('glb-'+step,[tools['blender'],'-b','--factory-startup','--disable-autoexec','--offline-mode',
+               '-t','1','--python-exit-code','47','--python',str(job/'tools/copper-glb.py'),'--',step])
+    proof = parse(raw(job/'GLB/readback.json'))
+    need(proof['identicalGLBs']==proof['actualImports']==len(proof['levels'])==len(groups)*2, 'copper-repeats')
+    for v in groups:
+        v['exports'] = []
+        for s in v['levels']:
+            name,level = v['name'],s['name']
+            entry, = [q for q in proof['levels'] if q['name']==name and q['level']==level]
+            b = raw(job/'GLB'/f'{name}-{level}.glb')
+            need(entry['seed']==v['seed'] and entry['triangles']==s['triangles'] and entry['nodes']==s['meshes']
+                 and entry['independentImport'] and entry['cornerDataPreserved'] and entry['originalRampRecorded']
+                 and entry['externalFiles']==entry['referenceFaces']==0 and entry['sha256']==sha(b)
+                 and entry['bytes']==len(b), 'copper-readback')
+            v['exports'].append(entry)
     if native:
         need(host(c,data,options['root'])==verified,'copper-host-drift')
     return dict(id='copper', originalForgeCompiled=native, hostFilesVerified=verified[1],
         nativeCommands=['compileRelief','forgeRelief','validate','generate','scene-plan'] if native else [],
         custom=options['custom'], paramsSHA256=sha(raw(sourcefile)), assemblySHA256=assembly,
-        verifiedAnchor=True, groups=groups, editable='copper/'+blend.name, reopened=True,
+        verifiedAnchor=True, groups=groups, identicalGLBs=proof['identicalGLBs'],
+        editable='copper/'+blend.name, reopened=True,
         blender=edit['version'], blendSHA256=edit['blendSHA256'], sharedMaterials=edit['materialCount'],
         sharedModelKeys=edit['sharedModelKeys'], layerChecks=edit['levels'], collisionDelta=0, newTrackM=0,
         realTimeLightDelta=0, gameWrites=False, studioBrowser='NOT RUN', productionApproval=False, art='HOLD')
