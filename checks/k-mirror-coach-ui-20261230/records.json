@@ -1,0 +1,78 @@
+{
+  "scope": "Two independent local profiles, no combined route.",
+  "runs": {
+    "base": {
+      "lease": {
+        "input": "534901f6afc0e6538972a02b05fb947496c3819838c35da4fef7bb969942d10c",
+        "original": true,
+        "driver": "f30da212acbc0020c06a6a00cbf048f84607b664be93313c476cb3a182edb14e",
+        "walk": "09e0e6edd22ab7d89bea70b92f0ffca21e183de12a3687d4f097d099f1f55d8a",
+        "browser": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+        "exclusive": true,
+        "attempts": 1,
+        "started": true,
+        "exit": 0,
+        "elapsedS": 675.429,
+        "result": "One touch session completed, see receipt"
+      },
+      "leaseSHA256": "5b1e5b0c350d251ce20e96d4694cc0eefb4cd648457e3cbb7ce2eff6b0742193",
+      "streams": {
+        "base-receipt.json.xz": {
+          "size": 230885,
+          "sha256": "0ac9b0ae931f6c8e4ffdf5cc181d5fdb87922baa12545fd851f1ad30d3b7ab90",
+          "packed": 14792,
+          "packedSHA256": "c12ef9ccad9c5fc93d9d25e48b4653282e28a9b64003baa30132cd7925caadf0"
+        },
+        "base-frames.jsonl.xz": {
+          "size": 598582,
+          "sha256": "27e9bc98d88323f74b85700af88d3f45b323e42c20557f40db36f3e7ffa22e71",
+          "packed": 19356,
+          "packedSHA256": "179d1a2293a2e78da6ef2cced93d056e3d0ef7b8c1872587593466757593e1f5"
+        }
+      }
+    },
+    "fixed": {
+      "lease": {
+        "input": "029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917",
+        "original": false,
+        "driver": "f30da212acbc0020c06a6a00cbf048f84607b664be93313c476cb3a182edb14e",
+        "walk": "09e0e6edd22ab7d89bea70b92f0ffca21e183de12a3687d4f097d099f1f55d8a",
+        "browser": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+        "exclusive": true,
+        "attempts": 1,
+        "started": true,
+        "exit": 0,
+        "elapsedS": 609.293,
+        "result": "One touch session completed, see receipt"
+      },
+      "leaseSHA256": "20e737e96623a3e0ce9029c68f85f99997222d2b4a0c4812ad5b66864a710b04",
+      "streams": {
+        "fixed-receipt.json.xz": {
+          "size": 231050,
+          "sha256": "830245260511b42fff77fc713ce7fba7407ecc8199802f7c1bf6e22c7c383a02",
+          "packed": 14704,
+          "packedSHA256": "fc74e61502c24b8d4c8641741de911494110e0b5ae6e812ffd0fdc87d1eab453"
+        },
+        "fixed-frames.jsonl.xz": {
+          "size": 599097,
+          "sha256": "a3d49b64466d9d0d79ed003a7339a7977008dc205a65e2753a2d33f08c12c272",
+          "packed": 19424,
+          "packedSHA256": "f2fb35b0c16f59d04090bd59edd0bb723e11e314d32d1dccc48faac5076bc8cd"
+        }
+      }
+    }
+  },
+  "priorBusy": {
+    "input": "534901f6afc0e6538972a02b05fb947496c3819838c35da4fef7bb969942d10c",
+    "original": true,
+    "driver": "ef6b8074c0190daa715eef800a6e719d55124c74dee77825d296d5496ee4bb95",
+    "walk": "09e0e6edd22ab7d89bea70b92f0ffca21e183de12a3687d4f097d099f1f55d8a",
+    "browser": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "exclusive": false,
+    "attempts": 0,
+    "started": false,
+    "exit": 73,
+    "result": "HOLD / renderer busy, NOT RUN"
+  },
+  "priorBusyHash": "11eb25eb8b2c91d7be79306a18723fec9403a9b4bfdf180431906d2792fbef55"
+}

@@ -1,0 +1,17 @@
+--- a/src/cartography/m02-coach-service.local.ts
++++ b/src/cartography/m02-coach-service.local.ts
+@@ -48,2 +48,3 @@
+  style.textContent=[
++  "body:has(> #m02-unified-yard-controls.m02-coach-occupied) :is(#touch,#skills){display:none!important}",
+   "#m02-unified-yard-controls{position:fixed;left:calc(50% - 47px);bottom:max(66px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:clamp(160px,calc(100vw - 394px),320px);padding:8px 11px 10px;background:#142d30f2;color:#f5f0da;box-shadow:0 4px 16px #0005;border:1px solid #cfbb8c88;border-radius:12px;font:13px/1.4 system-ui,sans-serif;letter-spacing:.02em}",
+@@ -265,2 +266,3 @@
+    const inside=bench(),canSit=readySeat();
++   ui.classList.toggle("m02-coach-occupied",rider.busy());
+    ui.hidden=host.busy()||!host.uiAvailable()||(!rider.busy()&&game.p.distanceTo(anchor)>10);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -182,3 +182,3 @@
+     "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+-    "src/cartography/m02-coach-service.local.ts": "50ce9216aafc33624c726af785ca808b9bda8c1e195c1568fbc77f68ce1ad1cb",
++    "src/cartography/m02-coach-service.local.ts": "d8dc375845a1af6403bc10be667bda3494c7978d65a51b799ee7874763effb4b",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
