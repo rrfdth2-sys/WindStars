@@ -1,0 +1,60 @@
+{
+  "order": [
+    "original-1",
+    "raw-1",
+    "gzip-1",
+    "br-1",
+    "br-2",
+    "gzip-2",
+    "raw-2",
+    "original-2"
+  ],
+  "rows": 400,
+  "rounds": 80,
+  "clockPairs": 808,
+  "sourceHashes": {
+    "cave": "bfe8ecd3c8f2fee1a82417baeba903ef287f2d36ea51625c0ab8e5d1c0f5ab73",
+    "bend": "a5b7865a4f90cb4ab234555b57155e712851ede5ffe56fa0cdda51c90d99c8c5",
+    "surface": "205320f44bf9db4e839e9928a1d4dd8d282872e7eab93e913f1981aa71e8132c",
+    "plots": "08f89897d485fef803e6dcf6aadfa4cecea8a6530e7ca915b658b0ffe0d607f6",
+    "bank": "1de8ff1253d25d3aafd96337e01e510da04ae4bdffbd77856e191b8cb5d4a0d2",
+    "bankMasked": "2708754c8d0ef2c65c146f78f00b566ba320312c83f57523792daf497207acfd"
+  },
+  "linkBytes": {
+    "cave": 597660,
+    "bend": 441168,
+    "surface": 600600,
+    "plots": 379932,
+    "bank": 592368,
+    "bankMasked": 48804
+  },
+  "pairedWarm": {
+    "original": {
+      "n": 16,
+      "cpuWins": 0,
+      "wallWins": 0
+    },
+    "raw": {
+      "n": 16,
+      "cpuWins": 16,
+      "wallWins": 16
+    },
+    "gzip": {
+      "n": 16,
+      "cpuWins": 14,
+      "wallWins": 14
+    },
+    "br": {
+      "n": 16,
+      "cpuWins": 14,
+      "wallWins": 14
+    }
+  },
+  "mode": "Linux local field-only procedure. One main thread clock, wall clock and memory snapshots. No explicit GC, no cache flush.",
+  "status": "HOLD full-map, five-cell feasibility only",
+  "candidateOff": true,
+  "android": false,
+  "web": false,
+  "apkProduced": false,
+  "coreChanged": false
+}
