@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:49 P0 林下植被单格颜色复用 / HOLD
+
+- [c479194](https://github.com/rrfdth2-sys/WindStars/commit/c4791946a10eaebb098d7aa89183cf081d9ccff2)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/c4791946a10eaebb098d7aa89183cf081d9ccff2/checks/p0-eco-cells-20261230/README.zh-CN.md) blob b4fd7cdf65d76821fbe6aac7cd2e0e1fc0c782c8，24文件回读。单eco.ts隔离实地形宿主，25洞窟格2150根候选/2086通过39899叶；每格局部颜色复用39900量级→100转换（实39899→100）、79798克隆及199495临时toArray调用去除，原Float32舍入和随机同。三25格A1/B/A2各30热态循环，墙钟P50 66.278/45.501/81.023ms、CPU64.754/42.984/79.292、P95墙117.799/66.347/255.629；首次127.043/84.612/80.233（候选未胜快A），5格P95 6.416/9.854/8.604ms退化，计时RSS峰476.89/492.52/469.86MiB上升；独立GC诊断分配估155.26→93.96MiB非实际RSS。516缓冲23031012B逐字节同/45274随机、129新网格、6边界掩码释放及原861源回退通过。当前仅隔离场景非完整地图或真机，不宣称FPS，首次/尾部/峰值风险HOLD；不动nature.ts/画质地图物理存档联锁双挡架/冻结，0新轨无APK。
+
 ## 2026-12-30 · 13:41 Windows RX7700S 原机预检 / HOLD
 
 - [7c30a6a](https://github.com/rrfdth2-sys/WindStars/commit/7c30a6a9d02d45e7eb005e76b7648a7963f0bdc8)，[预检](https://github.com/rrfdth2-sys/WindStars/blob/7c30a6a9d02d45e7eb005e76b7648a7963f0bdc8/checks/mirror-k-rx7700s-preflight-20261230-02/preflight.json) blob f003a0a4fd13efdca098505bf0b080d3cc34a558。原目标电脑已确认连接、交流电、空闲约3h58m，本次唯一测量可用RAM4736462848B=4.411GiB<安全门槛6442450944B=6GiB，较10:28更少，立即停止。未继续检查其他任务/GPU负载/项目空间/本机源码身份；未启动/下载/关闭应用，草原及L−1均NOT RUN、0帧、FPS为空。待明确内存或设备条件变化才复核，不关闭用户AI/DeepSeek或修改系统/用户档。
