@@ -1,0 +1,70 @@
+{
+ "patch": "97989a01ed98b8f4a164bd3845a805cda9727b452e0a3f70890f5e6c9c1b4f90",
+ "previews": {
+  "roost": {
+   "inputHashes": [
+    "8285cc4126e53eca02c0a0766a174d4a2ed5f48011e55c54a666a45b3f64f425"
+   ],
+   "original": {
+    "src/preview/m04-tour/roost.ts": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c",
+    "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
+    "src/preview/m04-tour/roost-forge.json": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f"
+   },
+   "predecessor": "lake",
+   "onlyTypeChange": false,
+   "runtimePreserved": true,
+   "reverseExact": true
+  },
+  "bower": {
+   "inputHashes": [
+    "fdea4f43f1c0d40f805cf1110b16f81f8acb92e1ec2bde99131dcaabbc06e4e3",
+    "01fec6cb0aaee40a45a1c31ffdc95d0ae354218e4573fb7536109655e3c23731"
+   ],
+   "original": {
+    "src/preview/m04-tour/bower.ts": "196396677e4c9c775e1837d8bf09d0f44461566150e1a88841a6fb1f0c72f166",
+    "src/preview/m04-tour/bower-art.ts": "bb90af595e73ace2e735b745299925fa8a3b7e8c54a74e19b54a5db72580b2a7",
+    "src/preview/m04-tour/bower-forge.json": "6820b8f687425467779dccc31b1582d9edc2c65f64f3f2340dc8387e7ac0b801"
+   },
+   "predecessor": "roost",
+   "onlyTypeChange": true,
+   "runtimePreserved": true,
+   "reverseExact": true
+  },
+  "windward": {
+   "inputHashes": [
+    "32757a81dce8c216fc7eacf2ad596726e7ddd1f51ee6676699a47ae2ac13df87"
+   ],
+   "original": {
+    "src/preview/m04-tour/windward.ts": "1e27fc93bb5f53610617d88961e1c1179437c0b10eb82bb784693a8d81fd1b3a",
+    "src/preview/m04-tour/windward-art.ts": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17",
+    "src/preview/m04-tour/windward-forge.json": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d"
+   },
+   "predecessor": "bower",
+   "onlyTypeChange": true,
+   "runtimePreserved": true,
+   "reverseExact": true
+  }
+ },
+ "sites": [
+  "src/preview/m04-tour/tea.ts",
+  "tools/m04-69.mjs"
+ ],
+ "routeFactory": "  const lake=makeLake(six(layer,view,d,toast),layer,toast,visual)\n  const forest=makeRoost(lake,layer,visual,collection)\n  const meadow=makeBower(forest,layer,visual,collection)\n  const original=makeWindward(meadow,layer,visual,collection)",
+ "guardFiles": [
+  87,
+  96
+ ],
+ "sharedOutputs": [
+  "src/preview/m04-tour/bower-art.ts",
+  "src/preview/m04-tour/bower-forge.json",
+  "src/preview/m04-tour/bower.ts",
+  "src/preview/m04-tour/roost-art.ts",
+  "src/preview/m04-tour/roost-forge.json",
+  "src/preview/m04-tour/roost.ts",
+  "src/preview/m04-tour/tea.ts",
+  "src/preview/m04-tour/windward-art.ts",
+  "src/preview/m04-tour/windward-forge.json",
+  "src/preview/m04-tour/windward.ts",
+  "tools/m04-69.mjs"
+ ]
+}
