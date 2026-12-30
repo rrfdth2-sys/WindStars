@@ -1,0 +1,85 @@
+--- a/host.mjs
++++ b/host.mjs
+@@ -19,18 +19,15 @@
+  assert.equal(src.split(tag).length,2,tag.slice(0,65));return src.replace(tag,()=>value)
+ }
+ import {insert,names,subset} from './taps.mjs'
+-import {fine,railParts,railFile} from './fine.mjs'
+-globalThis.fineMark=globalThis.timerMark=()=>{}
+-const railPath=join(root,railFile),useFine=mode==='detail'||mode==='writes'
++globalThis.timerMark=()=>{}
+ const f=pathToFileURL(entry).href
+ const entryTap=(src)=>{
+  src=replace(src,'a=new Ui({canvas:i,','a=new globalThis.CPUOnly({canvas:i,')
+  src=replace(src,'async function Q5(n){','async function Q5(n){globalThis.failBoot=n;')
+  src=replace(src,'requestAnimationFrame(h3)}_p().catch(Q5);',`globalThis.auditRead=()=>({canvas:i,game:P,quality:h,pos:F,hero:O,phys:k,world:A,rail:E,zone:C,scene:d,t:bt,dt:m1,elapsed:Al,acc:a8});requestAnimationFrame(h3)}globalThis.actualBoot=_p();`)
+- return insert(useFine?fine(src,replace):src,replace)
++ return insert(src,replace)
+ }
+ registerHooks({load(url,context,next){
+- if(useFine&&url===pathToFileURL(railPath).href)return {source:railParts(readFileSync(railPath,'utf8'),replace),format:'module',shortCircuit:true}
+  if(url===f)return {source:entryTap(readFileSync(entry,'utf8')),format:'module',shortCircuit:true}
+  return next(url,context)
+ }})
+--- a/measure.mjs
++++ b/measure.mjs
+@@ -23,13 +23,7 @@
+  const rows=[],marks=[],state=[],durations=[],garbage=[],writes=new Map()
+  const observer=new PerformanceObserver(list=>{for(const event of list.getEntries())garbage.push([event.startTime*1000,event.duration*1000,event.detail.kind])})
+  observer.observe({entryTypes:['gc']})
+- let stage=-1,count=0,nowFrame=0
+- const cuts=[],parts=[]
+- globalThis.fineMark=label=>{
+-  const position=cpu(),time=us()
+-  if(stage<0)return
+-  cuts.push({stage,label,position,time})
+- }
++ let stage=-1,count=0
+  const wall=new Float64Array(20),thread=new Float64Array(20),reads=new Float64Array(20)
+  globalThis.timerMark=i=>{
+   const t=cpu(),w=us()
+@@ -39,7 +33,6 @@
+  }
+  if(detail)env.monitor((el,key,v,prev)=>{
+   if(stage<0||stage>=names.length)return
+-  if(nowFrame<=6)return
+   const type=key.startsWith('data.')?'dataset':key.startsWith('style.')?'style':key.startsWith('attr.')?'attribute':key.startsWith('class.')?'class':key
+   const bucket=[names[stage],type].join('/')
+   const x=writes.get(bucket)??{stage:names[stage],type,total:0,same:0,bytes:0,sameBytes:0}
+@@ -65,18 +58,10 @@
+   if(frame===14)onkeydown(new KeyboardEvent('keydown',{code:'KeyW'}))
+   if(frame===22)onkeyup(new KeyboardEvent('keyup',{code:'KeyW'}))
+   const h=store()
+-  stage=-1;count=0;nowFrame=frame;cuts.length=0
++  stage=-1;count=0
+   ts=Math.ceil(ts)+100
+   env.raf(ts)
+   assert.equal(stage,19)
+-  if(mode==='detail'||mode==='writes'){
+-   const sub=(stage,first)=>{
+-    const v=[{label:first,position:thread[stage],time:wall[stage]},...cuts.filter(c=>c.stage===stage),{position:thread[stage+1],time:wall[stage+1]}]
+-    assert(v.length>2,stage+' markers')
+-    for(let i=0;i<v.length-1;i++)parts.push({frame,phase,parent:names[stage],name:v[i].label,cpu:Math.round(v[i+1].position-v[i].position),wall:Math.round(v[i+1].time-v[i].time),from:v[i].time,to:v[i+1].time})
+-   }
+-   sub(11,'dispatch');sub(14,'I+mill');sub(15,'labels')
+-  }
+   const b=store()
+   assert.equal(b.steps,frame*6);assert.equal(b.quality,2);assert.equal(b.health,100)
+   assert(!rail.busy()&&!game.swim&&!adaptive.checked)
+@@ -97,7 +82,7 @@
+  globalThis.timerMark=()=>{};env.monitor(null)
+  await turn();await turn()
+  observer.disconnect()
+- for(const s of [...durations,...parts]){
++ for(const s of durations){
+   s.gc=Math.round(garbage.reduce((c,[w,d])=>c+Math.max(0,Math.min(s.to,w+d)-Math.max(s.from,w)),0))
+   delete s.from;delete s.to
+  }
+@@ -106,6 +91,6 @@
+  const source={initial,marks,stateHash:hash(state),dist,mode,wallUs,threadUs,control:control.user+control.system,
+   maxRSS:process.resourceUsage().maxRSS,beforeLoad,afterLoad,priority:getPriority(),gcCount:garbage.length,
+   version:process.version,loaded:env.loaded.size,missed:env.errors.length,quality:read().quality,defaultAdaptive,adaptive:adaptive.checked}
+- writeFileSync(join(job,'record.json'),JSON.stringify({source,rows,durations,parts,writes:[...writes.values()]})+'\n')
++ writeFileSync(join(job,'record.json'),JSON.stringify({source,rows,durations,writes:[...writes.values()]})+'\n')
+  console.log('done',mode,source.stateHash,dist.toFixed(4),threadUs,wallUs,rows[8].previous_cpu,rows[8].previous_wall)
+ }
