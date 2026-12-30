@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:53 P0 已发Android容器与诊断常驻开销审计 / 隔离一行候选HOLD
+
+- [a082852](https://github.com/rrfdth2-sys/WindStars/commit/a082852088247c18d9cf7d9d7055d4b1348b5c4e)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/a082852088247c18d9cf7d9d7055d4b1348b5c4e/checks/p0-mirror-webview-20261230/README.zh-CN.md) blob 6d3bc6cccbeaa014630d89fd5c5824a258c0409c。已发APK签名/101资源/861源/57开关同版本回读，声明硬件加速、请求WebGL2，未见显式前台限帧；实际设备GPU后端/温控/刷新未测。原RAF 0–100ms累计/1/60s固定步，120/250/500ms均6步、不改时序。未录制时因trace存在仍常驻采样，隔离改begin条件520合成回调额外读钟30102→0、封存/停车状态各519→0、原物理3120/查询3640/渲染520不变；录制中3版150行JSON逐字节一致，代价是外部自动化未录制历史不再增长。仅逻辑试验非实际性能，保持OFF；图形/Android/Windows NOT RUN。两相邻行工具确认raf间隔截止开始、sim/render随后计时，不用同一行直接归因/GPU。实际地图会中断录制，现版无法在确认前持续捕获到达长帧；站定10s只能测稳定状态。16文件逐项回读，旧APK、正式图/冻结/联锁双挡架不动，新轨0m，无APK。
+
 ## 2026-12-30 · 11:47 M02 地下自由传送真实Web触控 PASS / 独立待真机候选
 
 - [8f747dd](https://github.com/rrfdth2-sys/WindStars/commit/8f747ddfe7af4159ceeac52366982175184fffa7)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/8f747ddfe7af4159ceeac52366982175184fffa7/checks/k-mirror-rider-audit-20261230/TOUCH.zh-CN.md) blob 83b4b6667bf1a8dd697bbaa6c206d9ebb29f7ac9。复用已核Web构建与五行补丁，真实800×400高画质单页新局755求解/还原、78可信触控/47观测；L-2空白原错点距0.18m落Y−25.574、站稳后摇杆0.354m，原车上车/在座传送拒绝/普通下车复位成功；错误层拒绝；L-1空白点Y−9.688、接地步行0.821m。8详细采样0旁路、双挡架与联锁有效，未宣称逐步接地/全程载客。89资源加载无异常、70静态资源原字节、8文件回读、浏览器锁释放。晋级独立待真机候选，原APK摘要不变，未签发或发包，Android/HW/完整联运动态净空NOT RUN；正式图冻结主干PR/旧档不变、0新轨。
