@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:50 454818c 联合候选恢复增量封存 / 完整可玩包 HOLD
+
+- [587f3c4](https://github.com/rrfdth2-sys/WindStars/commit/587f3c4ca896aa012b403160c7f3939d42f577bc)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/587f3c4ca896aa012b403160c7f3939d42f577bc/checks/k-mirror-coach-recovery-20261230/README.zh-CN.md) blob 3a235c46f08f4cbd2fd0347cedf1c45aec4c25b4，9文件回读。断线后缺454818c原启动/完整coach及Four输入，现存旧APK不能代替目标。原APK16317323B、101内置网页、70静态资源22782773B逐字提取回读；3原补丁摘要/目标路径同，独立9增文件实应用、重复拒绝、逆撤恢复空目录。私有恢复ZIP41186B SHA256 d31bc797e7a27c3400b99688c434b01d98f08c2baa578142b0f8281015b8f8a4，仅差分恢复工具和说明，非游戏不能运行；完整源码合入/编译/入口/Android及FPS未测。可检验4个精确源基线437291b/3771d1c/e9b6591/454818c，目标源3a2fafd3…/Web029368e6…；未拼不同版，不混P0 HOLD/新动物。不改正式地图/冻结/主干/联锁双挡架/用户档，0新轨无APK。
+
 ## 2026-12-30 · 22:46 C03 交付版实际 Web 原地跳接下落攻击 / 限定通过，发布 HOLD
 
 - [3cb8ea5](https://github.com/rrfdth2-sys/WindStars/commit/3cb8ea5c2bb3cbad42126a9c14cc224785af3cd8)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3cb8ea5c2bb3cbad42126a9c14cc224785af3cd8/checks/c03-plunge-20261230/README.zh-CN.md) blob 6a79dc34b883f60790e66e0d9463cdef55909f64，11文件回读。原私有源缺失，已交付437291b APK核101资源、真实软件Chromium844×390高档新档6可信事件28画面，60步跳、102最高样本+2.313m，126轻击下降+1.477m，132准备/138下刺/144首次落地/180和186接地待机，末高度差0.35mm。原65骨28动作，plunge19通道，低空仅1帧下刺采样，推算可能只一固定步；角色和模型阶段同，动作感知/倒置角度未逐骨验证。软件触点排队高达26299.2ms不代表真机；高空、落地新输入、取消重复、敌人命中、联合候选、Android未测。未见可定位需改缺陷，不改游戏/冻基/主线/画质地图物理联锁档/双挡架，0新轨无APK。
