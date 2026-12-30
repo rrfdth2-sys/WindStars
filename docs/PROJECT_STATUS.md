@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:22 M02 下车快照复核 / 原版通行通过，地下空白选点BUG候选
+
+- [6dc30a0](https://github.com/rrfdth2-sys/WindStars/commit/6dc30a02e737ae45415414ec050b288a805c1da4)、[45c1663](https://github.com/rrfdth2-sys/WindStars/commit/45c1663b7d0f4c51f37aa988a1643d9d4139b4cc)、[11e6b59](https://github.com/rrfdth2-sys/WindStars/commit/11e6b593b174e4e95df228f6388fe721494b7a3c)，[原版报告](https://github.com/rrfdth2-sys/WindStars/blob/11e6b593b174e4e95df228f6388fe721494b7a3c/checks/k-mirror-rider-audit-20261230/README.zh-CN.md) blob bf3c77ecac963b3b78294f583f9bacf6d000e45f。rider快照仅上次井步观察，现乘降、存档、自由传送及联锁不消费此位；CPU原版6269步同局原车两次乘降、离车往返、经矿梯步行返高站414.237m、换向再召下一步rider刷新无人、0.119m急停，0旁路，步行期间无诊断写。独立真实Web原版触控上下车、实际落脚存档与离车后地标自由传送通过；原第81步短离地次步恢复、无通行障碍。未重跑全井。
+- 新发现原版L-2空白点(-90.02,-198.24)落于Y−16.543、比站台高约9.03m，257步未接地；[五行独立落点修复候选](https://github.com/rrfdth2-sys/WindStars/blob/11e6b593b174e4e95df228f6388fe721494b7a3c/checks/k-mirror-rider-audit-20261230/LANDING.zh-CN.md) blob c630b3f3443aafcf22e4071a9387b519e18dd558，L-1/L-2无高度空白点用原1.72m胶囊头/脚同层守卫继续向下探测，保留其他检查；候选第57/177步Y−25.574站稳，418步乘降与在座拒绝、363步三处行走3.160/3.187/3.189m通过，44地标坐标无变、错误层/越界仍拒。51文件回读，补丁版真实Web/Android/整井/硬件NOT RUN，未进入已交付APK。原包临时可选L-2潮汐祭场、向东步行到台边普通跳上平台。不改正式图/冻结/存档/联锁双挡架，0新轨，无APK。
+
 ## 2026-12-30 · 11:16 P0 固定步扫掠/封闭格纯算术候选 HOLD
 
 - [70bc4de](https://github.com/rrfdth2-sys/WindStars/commit/70bc4de6fc68a69f3a2016163b234786fcdf311b)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/70bc4de6fc68a69f3a2016163b234786fcdf311b/checks/p0-mobile-sweeps-20261230/README.zh-CN.md) blob 82fe30c470356b65b01550e88964f82e19bf4b26。每步627区域检测含233封闭格常规、1093 Rapier向量转换。临时向量复用小试虽少分配CPU+19.70%/+10.09%；分轴实包络172步1534617未启用格判断，折算算术仅省0.04–0.05ms。完整ABBA各203步/总812步、关键状态与覆盖一致，172常规步CPU 2888.330/3016.090/2438.591/2192.792ms（候选两对+4.42%/+11.21%），P95 27.930/33.149/23.825/20.045；迟到障碍6.75m/反向接近/重入/异常回退通过，两候选均OFF/HOLD，31文件回读。没有真机/手机JSON/真实Web/载人全程，停止重复物理微调至实际新证据；旧包、画质、碰撞、正式图、冻结/旧档/联锁双挡架不动，新轨0m。
