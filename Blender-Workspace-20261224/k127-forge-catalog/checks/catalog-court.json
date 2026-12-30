@@ -1,0 +1,303 @@
+{
+  "archive": {
+    "id": "court",
+    "archiveSHA256": "e6e0389c2819cf751809bfc531f1b9e429e9bcb01776202ae507d8c8f607ccf9",
+    "receipts": "592f988e54dc92623cd7507070a71bec468da543",
+    "members": 16,
+    "hashes": 15,
+    "digitalSignature": "NOT PROVIDED",
+    "cc0Notices": 2,
+    "blenderFiles": 1,
+    "nativeFiles": 4,
+    "driver": "court",
+    "verified": true,
+    "release": false
+  },
+  "base": "63de75b59f15aaf1cebbc80daa60313360e010ab",
+  "studioG04": "7af70d50a5335db3a90c691e0fb26a9b685c16b4",
+  "verifiedSourceTree": "4db3ace532b21819d1c3e85197ae2e3311abf6d88a3b1a37ac2802a5b35de19c",
+  "jobs": [
+    {
+      "mode": "native",
+      "catalogSHA256": "701d66511b6dcbe259468d794708b1557f3719b7659204bf6fbc2c863b12bb35",
+      "paramsSHA256": "b914c923a2a0a8ce78abf42280807e198ade1eb50cf4f93ea4d6ee320b5556b5",
+      "blendSHA256": "9c21449e1382f1899fade26c25cc073b845ece2d7f6e6163218d1677976aaa39",
+      "inspectionToolSHA256": "257ab31c964f3a242dc752687e64f235234ff851f0604083d4c53bac48b857cb",
+      "custom": false,
+      "hostFiles": 208,
+      "reopened": true
+    },
+    {
+      "mode": "native",
+      "catalogSHA256": "701d66511b6dcbe259468d794708b1557f3719b7659204bf6fbc2c863b12bb35",
+      "paramsSHA256": "111491432ca5674934d843f38a907a4d02e583d83210b5424703a6e4c216546c",
+      "blendSHA256": "d1112f96a949b54d5e8e19b1d0098716a7cdb42466acf822a62ae44169ed3499",
+      "inspectionToolSHA256": "257ab31c964f3a242dc752687e64f235234ff851f0604083d4c53bac48b857cb",
+      "custom": true,
+      "hostFiles": 208,
+      "reopened": true
+    },
+    {
+      "mode": "blender",
+      "catalogSHA256": "1717e250dcd76933cfecf450fd93a2594748238be232db826f9935c4c4c05b7b",
+      "paramsSHA256": "b914c923a2a0a8ce78abf42280807e198ade1eb50cf4f93ea4d6ee320b5556b5",
+      "blendSHA256": "3dca8f6a3541b620388a1b7f94d815d9c5ae2e7436b2033bf262f386a579f68f",
+      "inspectionToolSHA256": "6bb7af2e566925a8555d814a3ccc78ac9e62c544b7f7fc3d34b115326d84e7c3",
+      "custom": false,
+      "hostFiles": 0,
+      "reopened": true
+    }
+  ],
+  "nativeCommands": [
+    "applySceneBatch",
+    "makePrefab",
+    "placePrefab",
+    "validate",
+    "generate",
+    "scene-plan"
+  ],
+  "sameNativeInspectionCode": true,
+  "shared": {
+    "blender": "4.3.2",
+    "reopened": true,
+    "editable": true,
+    "scope": "review-only",
+    "missing": 0,
+    "reviewOnlyLighting": true,
+    "packedImages": 7,
+    "textureSetSHA256": "2a1152c0975c5b9d68926eb0d29f91fe0534b61fbb20378e7cb37869a0b7cf73",
+    "sharedModels": 8,
+    "meshDataBlocks": 43,
+    "materials": 23,
+    "stockBackups": 9,
+    "sourceModelSetSHA256": "60aa659686522fbfd0064252a868d4e30fb116e34ad653162f073fff501ed9d8",
+    "vertexAndSocketUndo": true,
+    "externalLibraries": 0
+  },
+  "cases": [
+    {
+      "name": "flower-court",
+      "original": {
+        "name": "flower-court",
+        "seed": 4713,
+        "density": 0.625,
+        "width": 3.15,
+        "margin": 0.7,
+        "projectSHA256": "b7c0a133771c068b705d89f126cc4228baf399960a8011a12d61e99350f2c02a",
+        "recipeSHA256": "8dfcb84bfde21dc85500429cf167b68a20dbb0dfff81b6bc2d7d20eb2f43a094",
+        "districtSHA256": "02f3d90d70c95f5c55bfaafba26f364de33024c5503c7a28009a80c72e71914e",
+        "geometrySHA256": "019303f0a318c159fadba4c47ca4be8e1f251d5c3c850801913223409388c531",
+        "instances": 10,
+        "prefabReused": true,
+        "handEditsProtected": true,
+        "restampMaxDeltaM": 0,
+        "minimumSampledRoadGapM": 1.3902401375637348,
+        "gate": "NEEDS_GAME",
+        "ground": {
+          "physicalGroundRays": 91,
+          "foundationSamples": 81,
+          "minimumFoundationEmbedM": 1.1363128449896576,
+          "minimumDeckAboveGroundM": 0.018335394050971843,
+          "groundMeshDeltaM": 6.996073702580929e-7,
+          "featurePointSurfaceDeltaM": 0.00042230967604606207,
+          "pathRays": 29,
+          "pathMaxDeltaM": 8.675995926132885e-7,
+          "nearHallTriangles": 40204,
+          "farHallTriangles": 7422,
+          "treeLODTransitions": 96
+        },
+        "triangles": {
+          "near": 65957,
+          "far": 23926
+        },
+        "meshPlacementSHA256": "b4d092cef87b82de44dcf7f6b2865584daee1d46ba738b6b4aca3fbba0c98ba9",
+        "maxMatrixError": 1.043081283569336e-7,
+        "separateLayers": true
+      },
+      "adjusted": {
+        "name": "flower-court",
+        "seed": 4713,
+        "density": 0.625,
+        "width": 3,
+        "margin": 0.7,
+        "projectSHA256": "6cdf57b6a007d974a26b59f639782d1e74b42241f1033808b01412f714f3e913",
+        "recipeSHA256": "da7ec5859af093b43676c3bc90bc911401449edf540df1ef42c2127b98dec785",
+        "districtSHA256": "6b07f432c289ba4e8e8e7c262a1d4dc7196e29467fc229a1bc996ee089abccae",
+        "geometrySHA256": "d41e58ba60d91d958dc89eb77b939d3310b560cef1ab0478203d79ba874e4cbc",
+        "instances": 10,
+        "prefabReused": true,
+        "handEditsProtected": true,
+        "restampMaxDeltaM": 0,
+        "minimumSampledRoadGapM": 1.4652401375637347,
+        "gate": "NEEDS_GAME",
+        "ground": {
+          "physicalGroundRays": 91,
+          "foundationSamples": 81,
+          "minimumFoundationEmbedM": 1.1363128449896576,
+          "minimumDeckAboveGroundM": 0.018335394050971843,
+          "groundMeshDeltaM": 6.996073702580929e-7,
+          "featurePointSurfaceDeltaM": 0.00042230967604606207,
+          "pathRays": 29,
+          "pathMaxDeltaM": 7.480796355707753e-7,
+          "nearHallTriangles": 40204,
+          "farHallTriangles": 7422,
+          "treeLODTransitions": 96
+        },
+        "triangles": {
+          "near": 65957,
+          "far": 23926
+        },
+        "meshPlacementSHA256": "a4aa1f472b030bcbd0f561f8faee08c6690b6d1057108eddf02d9baa38944717",
+        "maxMatrixError": 1.043081283569336e-7,
+        "separateLayers": true
+      },
+      "changedPavingMeshes": 17,
+      "roadCenterlineUnchanged": true,
+      "existingColliderCount": 89,
+      "assetsAndTerrainUnchanged": true,
+      "restoredMeshPlacementSHA256": "b4d092cef87b82de44dcf7f6b2865584daee1d46ba738b6b4aca3fbba0c98ba9"
+    },
+    {
+      "name": "wagon-court",
+      "original": {
+        "name": "wagon-court",
+        "seed": 4707,
+        "density": 0.875,
+        "width": 3.1,
+        "margin": 0.75,
+        "projectSHA256": "d729443854be934d8b77ba6ad1925cc1b82722029c5fcc6ccd58b7823375fd81",
+        "recipeSHA256": "9cb745fd64794455bc6f2f6a25b43cfc19e1f99e94f19a75ccedc056854e7a95",
+        "districtSHA256": "d5ab26b1d55d4229e4f26e7241a75613fef0d54837276279093837a7ed464bae",
+        "geometrySHA256": "6dcd05601cea3ded8a0fb1a8f248ed5bcf24ba7b096a28c4437c2cf8acc51b05",
+        "instances": 14,
+        "prefabReused": true,
+        "handEditsProtected": true,
+        "restampMaxDeltaM": 0,
+        "minimumSampledRoadGapM": 2.0687476103367004,
+        "gate": "NEEDS_GAME",
+        "ground": {
+          "physicalGroundRays": 95,
+          "foundationSamples": 81,
+          "minimumFoundationEmbedM": 1.1363128449896576,
+          "minimumDeckAboveGroundM": 0.018335394050971843,
+          "groundMeshDeltaM": 9.652578811802925e-7,
+          "featurePointSurfaceDeltaM": 0.0004775508439558429,
+          "pathRays": 29,
+          "pathMaxDeltaM": 8.212227151638274e-7,
+          "nearHallTriangles": 40204,
+          "farHallTriangles": 7422,
+          "treeLODTransitions": 64
+        },
+        "triangles": {
+          "near": 68772,
+          "far": 29824
+        },
+        "meshPlacementSHA256": "494d579889b66ac38614ed172d0ce2edd0708161127342bca7f71699fbf690f2",
+        "maxMatrixError": 1.341104507446289e-7,
+        "separateLayers": true
+      },
+      "adjusted": {
+        "name": "wagon-court",
+        "seed": 4707,
+        "density": 0.875,
+        "width": 3.15,
+        "margin": 0.75,
+        "projectSHA256": "4d6f6a1244292dfbfffb838b853b26dcdb7c88e826661b708d8c0a369bda7c8d",
+        "recipeSHA256": "0183d1ce60a78f0fdd73d77dda511f5a1ca2badab7e3f5e571e3760aa9b12d72",
+        "districtSHA256": "ab48e9603525d912d6b69ec02c7db5e69611de1dd1656f82560a8a50909334ad",
+        "geometrySHA256": "9f10c8b475825c5e416432e9a862421889d2e755ecd7a4b0770c303038017b8a",
+        "instances": 14,
+        "prefabReused": true,
+        "handEditsProtected": true,
+        "restampMaxDeltaM": 0,
+        "minimumSampledRoadGapM": 2.043747610336701,
+        "gate": "NEEDS_GAME",
+        "ground": {
+          "physicalGroundRays": 95,
+          "foundationSamples": 81,
+          "minimumFoundationEmbedM": 1.1363128449896576,
+          "minimumDeckAboveGroundM": 0.018335394050971843,
+          "groundMeshDeltaM": 9.652578811802925e-7,
+          "featurePointSurfaceDeltaM": 0.0004775508439558429,
+          "pathRays": 29,
+          "pathMaxDeltaM": 8.675995926132885e-7,
+          "nearHallTriangles": 40204,
+          "farHallTriangles": 7422,
+          "treeLODTransitions": 64
+        },
+        "triangles": {
+          "near": 68772,
+          "far": 29824
+        },
+        "meshPlacementSHA256": "dc7038696b73eb972e9660a237c0e3c926260abc8342dfa0dc1bfe74b92361a2",
+        "maxMatrixError": 1.341104507446289e-7,
+        "separateLayers": true
+      },
+      "changedPavingMeshes": 17,
+      "roadCenterlineUnchanged": true,
+      "existingColliderCount": 90,
+      "assetsAndTerrainUnchanged": true,
+      "restoredMeshPlacementSHA256": "494d579889b66ac38614ed172d0ce2edd0708161127342bca7f71699fbf690f2"
+    }
+  ],
+  "originalFilesRecoveredExactly": 5,
+  "zipUnchanged": true,
+  "scope": "review-only",
+  "studioAdmission": "HOLD",
+  "art": "HOLD",
+  "studioBrowser": "NOT RUN",
+  "game": "NOT RUN",
+  "device": "NOT RUN",
+  "newTrackM": 0,
+  "realTimeLightDelta": 0,
+  "collisionDelta": 0,
+  "gameWrites": false,
+  "apk": false,
+  "guards": {
+    "rejected": [
+      "wrong-version",
+      "release-disabled",
+      "index-only",
+      "duplicate-id",
+      "batch-exists",
+      "batch-id",
+      "court-requires-survey",
+      "court-width",
+      "court-density",
+      "court-margin",
+      "court-duplicate-seed",
+      "court-name",
+      "court-props",
+      "court-fields"
+    ],
+    "count": 14,
+    "existingUnchanged": true,
+    "newBatchCreated": false,
+    "nativeStarted": false,
+    "blenderStarted": false
+  },
+  "holds": [
+    {
+      "check": "composition",
+      "case": "flower-court",
+      "widthM": 3.35,
+      "reason": "CROSS_SLOPE",
+      "receiptCreated": false,
+      "logSHA256": "187a22e3193431a9921c36693acac4536aff39b7bf83d9686c77babb7afdfb4a",
+      "included": false
+    },
+    {
+      "check": "archive restoration",
+      "reason": "Blender append retained absolute weak donor references",
+      "fix": "open verified work copy, rebuild and save to fresh output",
+      "passAfterFix": true
+    }
+  ],
+  "revisions": {
+    "catalogParent": "f2a4f4b51ebd9cfd0829ae4f895f5388e0129983",
+    "original": "152ebe9ac41155535a87afd4f4ca31b68664ecb2",
+    "oldCatalogMatchesFinalExceptRestoreDriverPin": true,
+    "nativeLogicUnchangedAfterRestoreFix": true,
+    "otherFamiliesRebuilt": 0
+  }
+}

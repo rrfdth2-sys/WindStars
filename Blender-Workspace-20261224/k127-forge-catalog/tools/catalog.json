@@ -61,7 +61,7 @@
       "receipt": "Blender-Workspace-20261224/k127-courtyard/checks/delivery.json",
       "receiptBlob": "592f988e54dc92623cd7507070a71bec468da543",
       "count": 16,
-      "driver": "index",
+      "driver": "court",
       "family": "G04 village_courtyard",
       "license": "私有亭阁、局部地表。六个已登记道具或植物来自 Quaternius，CC0-1.0。",
       "notices": [
@@ -69,9 +69,8 @@
         "Licenses/Quaternius-Nature.txt"
       ],
       "depends": [
-        "studioG04",
-        "Four Web",
-        "G04 batch.py"
+        "仅恢复默认需原 ZIP 与 G04 Blender 工具",
+        "修改参数另需 studioG04、Four Web 和原 Four ZIP"
       ],
       "blend": [
         "WindStars-127K-Four-Courtyards.blend"
@@ -93,7 +92,37 @@
           4707
         ]
       ],
-      "lod": "每个场景有近、远两个视图层，未分档物件共用。"
+      "lod": "每个场景有近、远两个视图层，未分档物件共用。",
+      "upstream": {
+        "bridge.mjs": "ffaccba51fde40e63e40a628ee5ee91f202b815e1ba2eb7aabce32a4ff64eaaa",
+        "capture.mjs": "8ccc0f22b025ff53d8726fe61131146d486ec214a8c85776082b5ea8806806f6",
+        "compose.mjs": "25f3d7e17bc8e2a0f1661180ef2a371f5c9c66ac336057e803b3c593a68bcc21",
+        "courtyard.py": "063d770f1dc1d9acc8d9d78504abc40e3ce83ec413030045175dee2727ae185d",
+        "native-cli.mjs": "c0f7bfd402af2fa6876fc098bb84899c73ce3a61862234198928b00b7d8c9f67",
+        "pigments.py": "244ff43c3fca66999d6ee3fbe9011dae1dc1b0685d628aeac9619e6f89f5e15d",
+        "review.mjs": "8f83d89ad54637618647d9cec3411d13f4684ebad80e331073250061ccd7561f",
+        "sources.py": "1110bf552182f1f6d590b646ec33ae4068a25246a8dae779459a6f83f35129da",
+        "survey.mjs": "ff6e9e97719712bdc86b8ead3d6ea745eea2a475cbf677c87c4e43af9a872a3e"
+      },
+      "fourArchiveSHA256": "57ea5f16fb6283ec742c7835789a96ab4fd03ee663e4c52723421d16511c5ec4",
+      "ranges": {
+        "density": [
+          0.5,
+          1
+        ],
+        "width": [
+          2.8,
+          3.5
+        ],
+        "margin": [
+          0.6,
+          1.2
+        ]
+      },
+      "drivers": {
+        "court.py": "59cf92e36bb39ac2f07b5eed6446a843d73c298a48199da187b6a0fcbc8fc951",
+        "court-study.py": "6bb7af2e566925a8555d814a3ccc78ac9e62c544b7f7fc3d34b115326d84e7c3"
+      }
     },
     {
       "id": "copper",

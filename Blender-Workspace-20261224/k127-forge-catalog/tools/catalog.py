@@ -17,10 +17,10 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = '1cc48c81d618207e433a4d4089f21f21bbe74a4be2fdd78a50df4bb0f8c7bfa3'
+LOCK = '1717e250dcd76933cfecf450fd93a2594748238be232db826f9935c4c4c05b7b'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
-DRIVERS = ('pine', 'east', 'grass', 'copper')
+DRIVERS = ('pine', 'east', 'grass', 'copper', 'court')
 
 
 class Reject(ValueError):
@@ -459,7 +459,7 @@ def run_job(k, item, data, job, mode, tools, host, c):
         if name.startswith('tools/') and (name == f'tools/{k}-blender.py' or
                 native and name.endswith(('.mjs','.json'))):
             put(driver/Path(name).name,b)
-        if k not in ('grass','copper') and name.startswith('Forge/') and (not native or name==item['recipe']):
+        if k not in ('grass','copper','court') and name.startswith('Forge/') and (not native or name==item['recipe']):
             put(inputs/Path(name).name,b)
 
     def invoke(label, argv):
@@ -469,8 +469,8 @@ def run_job(k, item, data, job, mode, tools, host, c):
                                     stderr=subprocess.STDOUT, timeout=150, check=False)
         need(status.returncode == 0, k+'/'+label+'.log')
 
-    if k == 'copper':
-        return tools['copper']['build'](job,item,data,native,tools,host,c,env,invoke)
+    if k in ('copper','court'):
+        return tools[k]['build'](job,item,data,native,tools,host,c,env,invoke)
     if k == 'grass':
         for script, digest in item['tools'].items():
             b = raw(ROOT/'tools'/script)
@@ -520,16 +520,18 @@ def run(args, c, index, paths, payload, report):
     require_capacity(ROOT)
     plans = grass_options(args,c,payload['grass']) if 'grass' in args.ids else None
     hosts = {k:host_inputs(k,c,payload[k]) if args.mode=='native' else ({},0)
-             for k in args.ids if k!='copper'}
+             for k in args.ids if k not in ('copper','court')}
     tools = {'blender':executable('blender'),'grass':plans,'previews':args.grass_preview}
-    if 'copper' in args.ids:
-        item = index['copper']
-        entry = ROOT/'tools/copper.py'
-        need(sha(raw(entry))==item['drivers']['copper.py'], 'copper-driver-hash')
+    for kind in ('copper','court'):
+        if kind not in args.ids:
+            continue
+        item = index[kind]
+        entry = ROOT/'tools'/(kind+'.py')
+        need(sha(raw(entry))==item['drivers'][entry.name], kind+'-driver-hash')
         adapter = runpy.run_path(str(entry),init_globals={'api':sys.modules[__name__]})
-        options = adapter['plan'](args,c,item,payload['copper'])
-        hosts['copper'] = options['host']
-        tools['copper'] = dict(options,build=adapter['build'])
+        options = adapter['plan'](args,c,item,payload[kind])
+        hosts[kind] = options['host']
+        tools[kind] = dict(options,build=adapter['build'])
     if args.mode=='native':
         tools['node'] = executable('node')
     # Only create a fresh batch after every source has passed preflight.
@@ -559,7 +561,7 @@ def run(args, c, index, paths, payload, report):
 def main():
     os.umask(0o077)
     c, index = catalog()
-    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭、东坡、风梢草和铜矿壁。')
+    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭、东坡、风梢草、铜矿壁和双庭院。')
     ap.add_argument('action', choices=['list','verify','build'])
     ap.add_argument('ids', nargs='*', help='精确的候选 ID，省略时列出或检查所有条目')
     ap.add_argument('--source', action='append', default=[], help='原包目录，可重复指定')
@@ -570,7 +572,9 @@ def main():
     ap.add_argument('--grass-variants', help='风梢草双配方 JSON 副本，修改落点参数需要 native 模式')
     ap.add_argument('--grass-preview', action='store_true', help='另用单线程 CPU 渲染近远对照图')
     ap.add_argument('--copper-variants', help='矿壁种子与密度 JSON，改变原配方需要 native 模式')
+    ap.add_argument('--court-variants', help='双庭院批量配方 JSON，修改参数需要 native 模式')
     args = ap.parse_intermixed_args()
+    need(args.court_variants is None or (args.action=='build' and 'court' in args.ids),'court-options')
     need(args.copper_variants is None or (args.action=='build' and 'copper' in args.ids),'copper-options')
     need(not (args.grass_variants or args.grass_preview) or (args.action=='build' and 'grass' in args.ids),'grass-options')
     need(args.scope == SCOPE, 'release-disabled')
