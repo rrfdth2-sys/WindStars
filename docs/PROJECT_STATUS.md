@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:43 Forge 双庭院批量审阅 / 离线 PASS
+
+- [工具 c9342f8](https://github.com/rrfdth2-sys/WindStars/commit/c9342f8fe80570e054144c7c2b658abfd0df14cd)，[交付 d00f0f9](https://github.com/rrfdth2-sys/WindStars/commit/d00f0f98910135dbc65d35cd76758cda556d0385)，[回执](https://github.com/rrfdth2-sys/WindStars/blob/d00f0f98910135dbc65d35cd76758cda556d0385/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-court-delivery.json) blob f3f186de91667d08369abd3636ce8e77c3ac6d7e。原152ebe9双庭院及208宿主/16原ZIP成员核对。花篱3.00m、驿车3.15m步道，原生生成/审核/独立Blender重开，3.35m CROSS_SLOPE失败保留不交付；34铺装网格真实改宽、原模型材质地形/摆放不变；5原生JSON默认恢复逐字节相同、14预检、7内嵌贴图0外链。近远档65957→23926、68772→29824面。13工具文件回读。私有ZIP 6631696B SHA256 e5bcffd4b618890be999e10766584460f4adc5307a2930481822da854ea11c02，27成员26摘要及CRC/重开源一致；不上传私有素材。艺术/正式准入HOLD、图形Studio/游戏/手机NOT RUN；0新增碰撞/灯/轨、无APK，不修改正式地图/注册表/冻结基线/双挡架。四组既有配方不重复重建。
+
 ## 2026-12-30 · 12:41 C03 长帧侧闪显示朝向 / HOLD
 
 - [ba728a6](https://github.com/rrfdth2-sys/WindStars/commit/ba728a654a172a0c2c15115c61b28642613644b4)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/ba728a654a172a0c2c15115c61b28642613644b4/checks/c03-mirror-facing-20261230/README.zh-CN.md) blob f94cca9ed99441d1922df7686fe059c8829b103a，21文件逐项回读。原模型仅0.4s前倾闪避，正常分帧身体转至45.63°，迟到松杆原保持0°。独立显示候选左右转±45.63°并在最后0.2s平滑归控制方向；原生A/B各603步44非身体字段完全同、左右位移+4.42170/-4.39267m，换指、取消、技能、乘降445固定步+1次落点一致。高画质软件Web7可信事件，松手迟到804.4ms，右闪4.42163m、模型转身控制器0°，原始闪避/待机图；取图相邻84.60/15.51s，非流畅度证据。正常分帧收招后方向可能保留，长帧显示回原方向为取舍，真实人手感/新命中/Android/Windows/行驶乘车NOT RUN。本候选只显示修正，动作/伤害/技能/物理/镜头/角色资源/冻结基线不改，实退861源码至e417e2e。原APK不变，无新轨，双挡架保留。
