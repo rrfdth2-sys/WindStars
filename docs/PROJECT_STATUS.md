@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:26 M02/M04 地下落点与三游记隔离联合 / 原生兼容 PASS
+
+- [3771d1c](https://github.com/rrfdth2-sys/WindStars/commit/3771d1c9562b010e76c44aed9769e1072a7faaa5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/3771d1c9562b010e76c44aed9769e1072a7faaa5/checks/k-mirror-three-landing-20261230/README.zh-CN.md) blob 4696c4a4d5f40d9e1fececcd72a2d4e325b446b7、16文件回读。[联合补丁](https://github.com/rrfdth2-sys/WindStars/blob/3771d1c9562b010e76c44aed9769e1072a7faaa5/checks/k-mirror-three-landing-20261230/joint.patch) 49112B SHA256 c65cc1ea494de239843e120786968a0e6a8fd3f6a764ecea0d0d3447129f1494。干净437291b仅8f747dd落点+ c064f338三游记，无共享指纹冲突，857/861原文件同，4改9增合870。原资源101/70只读、438 TS/JSON输入无输出检查，15次实际应用单项整组撤回/重加及1次重复拒绝。一次新档CPU第441步，8成功地图及2拒不推进，三处入口正常、原8导览及44地标检查，错层拒绝，L-1(-144,-98)Y−9.688、低站(-90.02,-198.24)Y−25.574，低站在座菌檐传送拒绝、正常下车后首次/再次菌檐(-106,-160)Y−25.988同。三次传送各3连续短离地恢复，末16步接地；原627刚体19511碰撞、223分区/28菜单同三地版，0旁路、旧键不变。未组Web/完整往返/持久档/Android/HW，联合实景HOLD。其余C03/诊断/性能/蓝蝶均未混入；原APK/冻结/地图/物理/联锁双挡架不动、0新轨，无签发。
+
 ## 2026-12-30 · 13:20 C03 地面Q长帧方向丢失复现及独立修复 / HOLD
 
 - [62e1ebd](https://github.com/rrfdth2-sys/WindStars/commit/62e1ebdea6c5658a0cf27707de6947680fc47e37)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/62e1ebdea6c5658a0cf27707de6947680fc47e37/checks/c03-mirror-q-20261230/README.zh-CN.md) blob 9a5cb9d83ce58ea6455acb69128db4e8f794bf6c，13文件按提交/分支回读。原437291b新局实际近敌，76ms推杆+一次Q，正常50+50ms锁0号、第520步敌HP55→23、水平0.0020m；350ms延迟原无锁、55→55、向旧方向2.8313m；独立候选延迟恢复同目标、同32伤害及0.0020m。皆第499步发动、第540待机，其他五敌及玩家HP89不变。仅保存原已准首段地面Q方向一次，不回填摇杆或续期，原锁敌/技能/伤害/动作/固定步不变；原正常两版546步完全同，十组取消/接管/无杆/切模式543步逐字段同，原树861文件实退。仅原生CPU，真实Web/安卓/人工手感/乘车/空中/多人或其他候选叠加NOT RUN，未出APK、未动正式地图/联锁双挡架/冻结基线，0新轨。
