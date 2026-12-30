@@ -35,3 +35,5 @@ node ./node_modules/typescript/bin/tsc --pretty false --noEmit -p tsconfig.json
 ```
 
 [重放脚本](landing.py) 使用 [原站台操作](landing.mjs) 和 [步行操作](landing-walk.mjs)，再运行[独立复核](landing-audit.py)。回读严格比较相同依赖环境下的 JSON 摘要，不同平台的浮点差异需另行核对。撤回只需不用这份独立差异。也可在已校验的隔离副本中执行 `git apply --no-index --reverse "$HERE/landing.patch"`，再与原输入逐文件比较。
+
+后续 [同一差异的边界对照与 Web 状态](LANDING-WEB.zh-CN.md) 记录独立 Web 构建、原版与补丁版各 612 步的 CPU 结果。渲染锁忙，浏览器未启动，仍为 HOLD。
