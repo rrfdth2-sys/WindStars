@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:47 M02 地下自由传送真实Web触控 PASS / 独立待真机候选
+
+- [8f747dd](https://github.com/rrfdth2-sys/WindStars/commit/8f747ddfe7af4159ceeac52366982175184fffa7)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/8f747ddfe7af4159ceeac52366982175184fffa7/checks/k-mirror-rider-audit-20261230/TOUCH.zh-CN.md) blob 83b4b6667bf1a8dd697bbaa6c206d9ebb29f7ac9。复用已核Web构建与五行补丁，真实800×400高画质单页新局755求解/还原、78可信触控/47观测；L-2空白原错点距0.18m落Y−25.574、站稳后摇杆0.354m，原车上车/在座传送拒绝/普通下车复位成功；错误层拒绝；L-1空白点Y−9.688、接地步行0.821m。8详细采样0旁路、双挡架与联锁有效，未宣称逐步接地/全程载客。89资源加载无异常、70静态资源原字节、8文件回读、浏览器锁释放。晋级独立待真机候选，原APK摘要不变，未签发或发包，Android/HW/完整联运动态净空NOT RUN；正式图冻结主干PR/旧档不变、0新轨。
+
 ## 2026-12-30 · 11:37 C03 Mirror K 长帧触控侧闪方向修复独立候选 HOLD
 
 - [cdbf718](https://github.com/rrfdth2-sys/WindStars/commit/cdbf71862b871d317a930a8564447bc178daccb5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/cdbf71862b871d317a930a8564447bc178daccb5/checks/c03-mirror-touch-20261230/README.zh-CN.md) blob ce1901e272487f796417bbba4ea861c14a8a6a98。确认437291b实际原D模型/65骨28动作169202面，未合待验四组合。原触控点闪避后松杆、长350ms后固定步读取零向量错误前冲4.42551m；最小独立记录本次有效触控闪避方向、取消/换指/反向/失焦清除，候选右移4.42170m，分帧4.42172m无变化，不改步率时窗动作/技能/物理。每版1779步/305外更新/212事件，1420非方向样本一致，自然受击取消通过。独立真实高画质Web15可信触事件、0错误，同步松手右移4.42143m；该次RAF差183.3ms，真自然200–600ms长帧未测，不宣称设备手指延迟或FPS。普通76ms短推200ms后更新漏采、侧闪身体朝向/坡起跳/Q风险仍HOLD。18文件回读，可逆861源码原摘要，70静态资源原字节、候选+683B，Web独占锁已释放；Android/HW/完整联程/真人手感 NOT RUN，不改已发包/正式图/冻结/旧档/联锁双挡架，新增轨0，无APK。
