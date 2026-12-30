@@ -1,0 +1,86 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -821,6 +821,4 @@
+   };
+   let stickId=-1,heading=0,directed=false;
+-  // A new ground dodge can outlive its stick until the next fixed step.
+-  let dodgeTap:{request:Adventure["queue"][number];button:number;angle:number;x:number;y:number}|undefined;
+   const held: Partial<Record<"jump" | "run", number>> = {};
+   // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+@@ -866,5 +864,4 @@
+   function releaseControls(){
+     keys.clear();
+-    dodgeTap=undefined;
+     forgetNudge();
+     up=down=directed=false;
+@@ -883,17 +880,5 @@
+       b.setPointerCapture(e.pointerId);
+       if(code==="attack")attackEdge(e.pointerId,"down");
+-      else if(code==="dodge" && e.pointerType==="touch" && stickId>=0 && !game.queue.length &&
+-          phys.grounded && !phys.support && !game.air && !game.fly && !game.swim && !game.climb &&
+-          (game.left<=0 || /^(start|turn|brake)$/.test(game.action)) && stickX*stickX+stickY*stickY>.03){
+-        game.press(code);
+-        const request=game.queue[0];
+-        if(request?.code==="dodge" && game.energy>.16){
+-          const h=directed?followHeading(heading,yaw,step):yaw;
+-          dodgeTap={request,button:e.pointerId,angle:h+Math.atan2(stickX,stickY),x:stickX,y:stickY};
+-        }
+-      }else game.press(code);
+-    };
+-    if(code==="dodge")b.onpointercancel=e=>{
+-      if(dodgeTap?.button===e.pointerId)dodgeTap=undefined;
++      else game.press(code);
+     };
+     if (code === "attack") {
+@@ -1030,5 +1015,4 @@
+   stick.onpointerdown = (e) => {
+     if(rail?.busy()||stickId>=0||dialog.open)return;
+-    dodgeTap=undefined;
+     stickId=e.pointerId;
+     stick.setPointerCapture(e.pointerId);
+@@ -1042,5 +1026,4 @@
+     const k=gain(x,y,.12);
+     stickX=x*k;stickY=-y*k;
+-    if(dodgeTap && (stickX*stickX+stickY*stickY<=.03 || stickX*dodgeTap.x+stickY*dodgeTap.y<=0))dodgeTap=undefined;
+     if(e.type==="pointerdown"){
+       if(e.pointerType==="touch" && e.isPrimary && x*x+y*y<=.25 && atRest() && plainGround())
+@@ -1063,5 +1046,4 @@
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+     if(e.pointerId!==stickId)return;
+-    if(e.type!=="pointerup" || e.pointerType!=="touch")dodgeTap=undefined;
+     const s=nudge;
+     if(s){
+@@ -1098,6 +1080,4 @@
+   let shoulder = 0, swimDrop = 0;
+   function simulate(dt: number) {
+-    const tap=dodgeTap;
+-    dodgeTap=undefined;
+     pad.sample(!!rail?.busy(),lens);
+     yaw+=pad.look*dt*2.7;
+@@ -1107,7 +1087,5 @@
+     heading=directed?followHeading(heading,yaw,dt):yaw;
+     directed=!!(x||z);
+-    // A queued dodge owns this gesture, even if it falls back to live input.
+-    if(tap)forgetNudge();
+-    else if(nudge){
++    if(nudge){
+       const sample=readNudge(dt);
+       if(sample && !directed){x=sample.x;z=sample.y;}
+@@ -1136,7 +1114,5 @@
+     // An axis pressed during stand-up must pass through neutral before walking.
+     if (transported && !rail?.busy()) pad.clear();
+-    // Supply only the fallback look for this request. Never replay movement or change camera heading.
+-    const look=tap && stickId<0 && !directed && tap.request===game.queue[0] ? tap.angle : heading;
+-    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), look);
++    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
+     world.tick(p);
+     school.tick(dt,p,quality);
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "1009861454ba2904c4bcf2bf92d0ce6aca605e9c2398eb578c5143b6d96c7ef0",
++    "src/main.ts": "32b604274bc14c88c9547dcc0adda911522de3faac8c7a3a0748dc03f284af4d",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",

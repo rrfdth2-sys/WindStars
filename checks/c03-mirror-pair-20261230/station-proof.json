@@ -1,0 +1,48 @@
+{
+  "sourceSHA256": {
+    "stick.jsonl": "6fd36f557137e7eda302acf9e45b83e18d128a3013f814c9ab6a8947f4af9869",
+    "steps.jsonl": "638c4b3cddb893a0b1155b430e515b450db91d91ed1cd5779de11fe8ed638bd4"
+  },
+  "axes": "135476fbbb8903536e15a7201bbf7ad6e05799cda789e84bdaa76420aaa3c7e6",
+  "fields": [
+    "p",
+    "busy",
+    "cap",
+    "mounted",
+    "ground",
+    "anim",
+    "hp",
+    "air"
+  ],
+  "segments": [
+    {
+      "prior": [
+        1,
+        351
+      ],
+      "pair": [
+        1,
+        351
+      ],
+      "digest": "a016cbfa86c094db1ee6fc3a58d39cdd3172accba4d41d5ec166a531989332d5"
+    },
+    {
+      "prior": [
+        686,
+        741
+      ],
+      "pair": [
+        370,
+        425
+      ],
+      "digest": "17769a5c45e46e38a0c0ad580eaa26d26b8b904c12b02bea9a05b330ec464055"
+    }
+  ],
+  "failedAdapter": [
+    "meadow 24 [ -0.00008380952931474894, 18.29824317932129, 114.99956512451172 ] false false false false true []",
+    "tide 67 [ -97, -25.987899169921874, -201 ] false false false false true []",
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "77 !== 76"
+  ],
+  "recovery": "Integer animation callback timestamps in station.mjs. No scheduler or game changes."
+}
