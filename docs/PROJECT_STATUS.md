@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:12 M04 三地可逆候选收口 / 组合入口 PASS
+
+- [c064f338](https://github.com/rrfdth2-sys/WindStars/commit/c064f338fa7ba96cd6de078b6e772d16e3fac2c5)，[交接](https://github.com/rrfdth2-sys/WindStars/blob/c064f338fa7ba96cd6de078b6e772d16e3fac2c5/checks/m04-three-journals-20261230/README.zh-CN.md) blob 1aa96c3cf651811869e96e4b8a103edc673b1782，[单补丁](https://github.com/rrfdth2-sys/WindStars/blob/c064f338fa7ba96cd6de078b6e772d16e3fac2c5/checks/m04-three-journals-20261230/journals.patch) 48386B SHA256 4afb206555ff192539e406b44df3dee19e3807a0c8db4194d4d1deec2ab14cce。干净437291b仅纳入鸮、菌檐、风栖三个已在四地版真实收录的样板，逐蜜候选不叠，原世界景物全部留存。858/861原文件字节同、新9文件，870树实际还原861；重复应用和错误树拒绝。5正常地图、28菜单样本/23检查点/223分区、32LOD，原8导览独立启停及3隐藏、三处入口结束再接/跨区清除通过；实际坐标/朝向/提示及627刚体19511碰撞体与父同，无回退/联锁异常。局部参数/美术与四地已测部分同，三处属性数组1955200B少495260B，未压缩JS估算+27844B比四地少9077B。19文件回读；本组合未生成Web或实际重复往返，实景/跨会话/真机/最终整合HOLD。0新增碰撞、灯、存档键、轨，无APK，原地图/冻结/联锁双挡架不动。
+
 ## 2026-12-30 · 13:02 M02 镜月北岸短程乘降同局 CPU PASS
 
 - [e1b5b924](https://github.com/rrfdth2-sys/WindStars/commit/e1b5b924bb022a98bcb695d1f0e7140e3835a8e0)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e1b5b924bb022a98bcb695d1f0e7140e3835a8e0/checks/k-mirror-exit-20261230/README.zh-CN.md) blob 1ef71598a6b22433960c68124d33440693b5336c。8f747dd副本，L0铁路同437291b，自然新档正常地图一次到北岸，初始3步离地29步接地。原车空驶82.764m、第1890制动放行，载人倒行6.317m，1.139m/s误按下车明确拒绝/保持座位/原车制动，原车恢复驾驶后1.234m/s主动制动0.394m至80.047376m安全非站位置。62步下车动作、走出2.946返2.889=5.835m，距出发0.055m，原车再次登乘及下车，通过2745真实求解、2720逐步同还原、0旁路、407载人运动步全在座、1824空驶运动步召车占权、原车体身份保持、另4车状态不变。20文件回读，861输入仅地下落点差异、101入口70原资源一致。真Web锁忙73，Android/视效穿模/全线动态净空/HW未测；无需修改游戏，无APK，地图/画质/正式分支/联锁与双挡架保留，新轨0m。
