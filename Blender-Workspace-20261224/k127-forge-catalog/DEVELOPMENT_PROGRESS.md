@@ -21,3 +21,11 @@
 原工坊入口已回读 92b19ff。私有压缩包为 20601 字节，内含入口、索引、中文操作说明、测试及脱敏回执，不含原始美术文件、地图或任何既有 ZIP。交付摘要见 [catalog-delivery.json](checks/catalog-delivery.json)。
 
 从新目录解包后清除游戏输入，执行 `--mode blender` 复核。两个工程均通过重开，与原工坊模式直接逐字节对照的六份 GLB 全部相同。此模式的 originalForgeCompiled 明确为 false。详见 [catalog-clean.json](checks/catalog-clean.json)。交付后再次检查全部六个原始压缩包，内容不变。正式图形入库仍为 HOLD。
+
+## 风梢草接入统一入口
+
+2026-12-30。目录基于 cb61095。复用原草包，保留原 G04 宿主与 E10-B 工具。云端核对包内 38 条文件摘要、Quaternius 的 CC0 正文和 Nature 原包摘要、10 项 Four 源码、7 项 E10-B 工具与 7 项依赖清单。未修改外部资产目录。未重跑松岭和东坡。
+
+原目录的 build 现在接受 grass。原包中 Edit 下的单株文件和已有 GLB 作为原候选输入，只在新批次里运行原登记器。两个新建的临时审阅索引读回同一技术指纹，不写正式注册表。通过原 forest_trail 以及原生预制组工具按参数生成并复算。正式编译器继续拒绝未准入的候选。默认 4101 和 4307 的摆放与两份原始审阅记录一致。在 Blender 4.3.2 独立打开两份重建文件，4 株与 6 株共 90 组叶根通过地表检查。[首批回执](checks/catalog-grass-intake.json)只记录技术审阅状态。
+
+保留用户原始文件和旧回执。图形 Studio 入库与美术审核为 HOLD。没有启动游戏、Windows、浏览器或 Android 构建。

@@ -152,7 +152,7 @@
       "receipt": "Blender-Workspace-20261224/k127-copper-wall/checks/grass.json",
       "receiptBlob": "318a389c394df651a063360390260d09944fd0c4",
       "count": 39,
-      "driver": "index",
+      "driver": "grass",
       "family": "E10-B + G04 forest_trail",
       "license": "Quaternius 短草 CC0-1.0。风梢草衍生网格只通过技术登记，未批准。",
       "notices": [
@@ -161,6 +161,7 @@
       "depends": [
         "Four",
         "e10b",
+        "Nature CC0",
         "Tools/tools/grass.py"
       ],
       "blend": [
@@ -184,7 +185,22 @@
           4307
         ]
       ],
-      "lod": "单档 155 三角面。两个种子为 4 株和 6 株，均无独立远模。"
+      "lod": "原包单株 155 个三角面。两份林径配方共用同一技术候选，近档保留原网格。",
+      "limits": {
+        "seed": [
+          1,
+          2147483646
+        ],
+        "count": [
+          2,
+          7
+        ],
+        "scale": [
+          0.45,
+          0.77
+        ],
+        "near": 155
+      }
     },
     {
       "id": "pine",

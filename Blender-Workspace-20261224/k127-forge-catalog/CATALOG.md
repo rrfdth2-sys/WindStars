@@ -2,6 +2,10 @@
 
 这是供授权开发环境使用的离线入口。五组作品使用既有私有包，附带一份风梢草预检记录。索引不含角色、地图、存档、图像、模型或字体。用它选择已有配方无需下载新素材，也无需打开 Studio。正式图形入库仍为 HOLD。
 
+## 风梢草批次
+
+原风梢草 ZIP 直接作为输入，保留原文件名。用 `python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch review-grass grass` 可在新目录重建两处原记录。用 native 模式调整参数，需要 WS_FOUR、WS_E10、WS_NATURE 三个授权原件路径，分别指向原 Four/coach、E10-B 源目录和原 Nature CC0 素材 ZIP。另加 `--grass-variants tools/grass-example.json` 试用另一组参数。不加该选项可在新批次恢复原始配方。详见 tools/catalog.json 的 grass 条目。原生状态始终只供技术审阅。
+
 ## 第一次使用
 
 把本工具解压到单独的可写目录。在该目录打开终端。把下方 `KITS` 改为原压缩包所在目录。保留原文件名和 ZIP，不要解开重打。原包分开放时，可在同一命令重复写 `--source "另一个目录"`，同一个包只能命中一次。
@@ -35,7 +39,7 @@ python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch rev
 | grass | 原包 `Edit/WindStars-Grass-Edit.blend` 及 `Review` 内两份工程 | 风梢草仅一个 155 三角面的网格，4101 和 4307 是 4 株与 6 株两种摆放。原 E10-B 只收单件候选包，审阅摆放记录没有发布权限。 |
 | preflight | 原包 `Checks/HOLD.json` | 同一草样的 Studio 预检材料，无 Blender 工程，无正式导入证明。 |
 
-后三类美术样板只做目录检查和原入口定位。配套预检附件不会启动。完整包名、编译源、版本、原生配方、许可文件、工程路径和交付回执位置见 [catalog.json](tools/catalog.json)。其中 variants 的第二列分别是种子、pine 的灯数或 east 的杆高参数（米）。
+庭院和矿壁只做目录检查和原入口定位。配套预检附件不会启动。完整包名、编译源、版本、原生配方、许可文件、工程路径和交付回执位置见 [catalog.json](tools/catalog.json)。其中 variants 的第二列分别是种子、pine 的灯数或 east 的杆高参数（米）。
 
 ## 重新调用现有工坊编译器
 

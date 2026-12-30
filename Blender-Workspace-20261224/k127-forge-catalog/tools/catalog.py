@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -15,10 +16,10 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = 'fdd5f6fa4a563e9beb8e8a6ec8c41728dbd643c8262d8bc33ce6121bc4abaf0d'
+LOCK = 'cab3a4f2ebc0b7605041c429b28e3690d1e51bdb0d3cd89cc06bf9352343ee78'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
-DRIVERS = ('pine', 'east')
+DRIVERS = ('pine', 'east', 'grass')
 
 
 class Reject(ValueError):
@@ -231,6 +232,8 @@ def executable(name):
 
 
 def host_inputs(k, c, data):
+    if k=='grass':
+        return verify_host_files(grass_sources(c,data),c)
     pins = parse(data['tools/'+k+'-pins.json'])
     font = parse(data['Forge/'+k+'-build.json'])
     font = font['fontSHA256'] if k=='east' else font['source']['canvasFontSHA256']
@@ -239,6 +242,10 @@ def host_inputs(k, c, data):
     if k == 'east':
         groups.update(WS_WEB=pins['web'], WS_M03=pins['walk'], WS_K=pins['transfer'],
                       WS_TRAIL={'':pins['trail']})
+    return verify_host_files(groups,c)
+
+
+def verify_host_files(groups,c):
     env, count = {}, 0
     for key, checks in groups.items():
         default = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc' if key=='WS_CJK' else ''
@@ -272,6 +279,118 @@ def require_capacity(directory):
         need(int(line.split()[1]) > 2100000, 'available-ram')
 
 
+def grass_options(args, c, data):
+    original = parse(data['Forge/variants.json'])
+    need(original == parse(data['Forge/review-inputs.json'])['variants'], 'grass-defaults')
+    rows = original
+    if args.grass_variants:
+        custom = Path(args.grass_variants).absolute()
+        rows = parse(raw(custom,8192))
+    need(isinstance(rows,list) and len(rows)==2, 'grass-count')
+    need(all(isinstance(x,dict) and set(x)=={'name','count','seed','scale'} for x in rows), 'grass-fields')
+    need([x['name'] for x in rows] == ['brook','glade'], 'grass-names')
+    limits = next(v['limits'] for v in c['packages'] if v['id']=='grass')
+    for v in rows:
+        for field in ('seed','count','scale'):
+            t = (int,float) if field=='scale' else (int,)
+            lo,hi = limits[field]
+            need(type(v[field]) in t and lo<=v[field]<=hi, 'grass-'+field)
+    need(rows[0]['seed'] != rows[1]['seed'], 'grass-duplicate-seed')
+    need(rows == original or args.mode == 'native', 'grass-requires-new-survey')
+    return rows
+
+
+def grass_sources(c, data):
+    # Read the original locked host file list as data without importing the build script.
+    tree = ast.parse(data['Tools/tools/grass.py'])
+    node, = [v for v in tree.body if isinstance(v,ast.Assign) and getattr(v.targets[0],'id','')=='PINS']
+    pins = ast.literal_eval(node.value)
+    need(len(pins['four'])==10 and len(pins['intake'])==7, 'grass-input-set')
+    src = parse(data['Checks/source.json'])
+    return {'WS_FOUR':{**pins['four'],**{p:h for p,(_,h) in c['hostFiles'].items()}},
+            'WS_E10':pins['intake'],'WS_NATURE':{'':src['sourceArchive']}}
+
+
+def run_grass(job, data, native, tools, host, c, env, invoke):
+    """Reuse the original E10-B, Four and Blender scripts. Keep each candidate index private."""
+    base, driver = job/'study', job/'tools'
+    plans = tools['grass']
+    custom = plans != parse(data['Forge/variants.json'])
+    request = job/'input/variants.json'
+    put(request, (json.dumps(plans, indent=2, sort_keys=True)+'\n').encode())
+    env.update(WS_GRASS=str(base), WS_GRASS_VARIANTS=str(request), WS_BLENDER=tools['blender'])
+    for n,b in data.items():
+        if n.startswith('Tools/tools/') and (native or n.endswith(('grass-blender.py','grass-scenes.py'))):
+            put(driver/Path(n).name,b)
+    if native:
+        env['WS_NODE'] = tools['node']
+        def stage(name):
+            invoke(name,[sys.executable,'-I','-B','tools/grass.py',name])
+        stage('source')
+        # Reuse the actual saved artist input and matching export as registration evidence only.
+        # The two cluster scenes and their meshes are rebuilt below.
+        for src in ('Edit/WindStars-Grass-Edit.blend','Export/Grass_Windswept_01.glb',
+                    'Checks/edit.json','Checks/reopen.json','Forge/Grass-Windswept-E10B.zip'):
+            put(base/Path(src).name,data[src])
+        stage('register')
+        got = parse(raw(base/'registered.json'))
+        need(got['candidate'] == parse(data['Checks/registered.json'])['candidate']
+             and got['runtimeNewApproved']==0 and got['localOnly'], 'grass-intake-binding')
+        stage('review')
+        stage('verify')
+    else:
+        # Replay only the two measured, pinned configurations on machines without the Forge host.
+        base.mkdir()
+        (base/'original').mkdir()
+        put(base/'original/License_Standard.txt',data['Source-CC0/License_Standard.txt'])
+        for name in ('edit','registered'):
+            put(base/(name+'.json'),data['Checks/'+name+'.json'])
+        for v in plans:
+            label,seed = v['name'],v['seed']
+            place = base/label
+            place.mkdir()
+            put(place/'from-e10b.glb',data['Export/From-E10B.glb'])
+            put(place/'review-only.json',data[f'Review/{seed}/review-only.json'])
+            for mode in ('build','audit'):
+                opened = [str(place/f'WindStars-Grass-{seed}.blend')] if mode=='audit' else []
+                invoke(label+'-'+mode, [tools['blender'],'-b','--factory-startup','--disable-autoexec',
+                    '--offline-mode','-t','1',*opened,'--python-exit-code','54',
+                    '--python',str(driver/'grass-scenes.py'),'--',mode,label])
+
+    bind = c['grassBinding']
+    groups = []
+    for spec in plans:
+        label,seed,n = spec['name'],spec['seed'],spec['count']
+        folder = base/label
+        doc = parse(raw(folder/'review-only.json'))
+        study = parse(raw(folder/'reopened.json'))
+        need(doc['entry']==label and doc['hostSeed']==seed and doc['technicalOnly'] and not doc['gameExport']
+             and doc['productionRegistryBlocked'] and doc['unmodifiedNativeProject'], 'grass-scope')
+        need(doc['source']==bind['id']==study['id'] and doc['fingerprint']==bind['fingerprint']==study['fingerprint']
+             and doc['geometrySHA256']==bind['geometrySHA256']==study['geometrySHA256'], 'grass-version')
+        need(sha(raw(folder/'from-e10b.glb'))==doc['modelSHA256']==bind['glbSHA256']
+             and study['texture']==bind['textureSHA256'], 'grass-model')
+        poses = doc['placements']
+        need(len({p['id'] for p in poses})==len(poses)==n==study['instanceCount']
+             and all(p['model']==bind['id'] and not p['solid'] for p in poses), 'grass-placement')
+        need(study['independentReopen'] and not study['runtimeApproved'] and study['approval']=='HOLD'
+             and study['linkedMeshes']==study['sharedMaterials']==1 and not study['floatingIslands']
+             and study['rootIntersections']==9*n and study['submittedTriangles']==155*n,'grass-reopen')
+        if not custom:
+            need(doc==parse(data[f'Review/{seed}/review-only.json']), 'grass-default-drift')
+        need(study['blendSHA256']==sha(raw(folder/f'WindStars-Grass-{seed}.blend')), 'grass-editable')
+        groups.append(dict(**spec, placementSHA256=sha(raw(folder/'review-only.json')),
+            recoveredSourceSHA256=doc['modelSHA256'], districtSHA256=doc['districtHash'],
+            nearTriangles=study['submittedTriangles'], roots=study['rootIntersections'],
+            reopened=True, floating=0, instances=n, stageSHA256=study['blendSHA256']))
+    if native:
+        need(host_inputs('grass',c,data)==host, 'grass-host-drift')
+    return dict(id='grass', originalForgeCompiled=native, nativeRegistry='isolated' if native else 'NOT RUN',
+                hostFilesVerified=host[1], paramsSHA256=sha(raw(request)), custom=custom,
+                version=bind['fingerprint'], groups=groups, collisionDelta=0, realTimeLightDelta=0,
+                newTrackM=0, gameWrites=False, studio='HOLD', registeredForRuntime=False)
+
+
 def run_job(k, item, data, job, mode, tools, host, c):
     """Call only the previous package's pinned build entry points in fresh directories."""
     job.mkdir(mode=0o700)
@@ -284,12 +403,12 @@ def run_job(k, item, data, job, mode, tools, host, c):
                WS_JOB=str(job))
     env.update(host[0])
     native = mode == 'native'
-    # Copy only the tiny inputs and drivers used in this invocation. Never extract shipped models.
+    # Copy only the selected review inputs. Shipped models are never accepted as generated output.
     for name,b in data.items():
         if name.startswith('tools/') and (name == f'tools/{k}-blender.py' or
                 native and name.endswith(('.mjs','.json'))):
             put(driver/Path(name).name,b)
-        if name.startswith('Forge/') and (not native or name==item['recipe']):
+        if k!='grass' and name.startswith('Forge/') and (not native or name==item['recipe']):
             put(inputs/Path(name).name,b)
 
     def invoke(label, argv):
@@ -299,6 +418,8 @@ def run_job(k, item, data, job, mode, tools, host, c):
                                     stderr=subprocess.STDOUT, timeout=150, check=False)
         need(status.returncode == 0, k+'/'+label+'.log')
 
+    if k == 'grass':
+        return run_grass(job,data,native,tools,host,c,env,invoke)
     if native:
         node = [tools['node'],'--max-old-space-size=600','--v8-pool-size=1']
         if k=='east':
@@ -340,8 +461,9 @@ def run(args, c, index, paths, payload, report):
     need(args.mode in ('native','blender'), 'select-mode')
     path = fresh_parent(args.batch)
     require_capacity(ROOT)
+    plans = grass_options(args,c,payload['grass']) if 'grass' in args.ids else None
     hosts = {k:host_inputs(k,c,payload[k]) if args.mode=='native' else ({},0) for k in args.ids}
-    tools = {'blender':executable('blender')}
+    tools = {'blender':executable('blender'),'grass':plans}
     if args.mode=='native':
         tools['node'] = executable('node')
     # Only create a fresh batch after every source has passed preflight.
@@ -371,7 +493,7 @@ def run(args, c, index, paths, payload, report):
 def main():
     os.umask(0o077)
     c, index = catalog()
-    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭与东坡。')
+    ap = argparse.ArgumentParser(allow_abbrev=False, description='核对 WindStars 工坊候选包，在独立目录重建松岭、东坡和风梢草。')
     ap.add_argument('action', choices=['list','verify','build'])
     ap.add_argument('ids', nargs='*', help='精确的候选 ID，省略时列出或检查所有条目')
     ap.add_argument('--source', action='append', default=[], help='原包目录，可重复指定')
@@ -379,7 +501,9 @@ def main():
     ap.add_argument('--scope', default=SCOPE)
     ap.add_argument('--batch', help='新批次号，如 review-001')
     ap.add_argument('--mode', choices=['native','blender'], help='有授权原宿主时使用 native，只有包时使用 blender')
+    ap.add_argument('--grass-variants', help='风梢草双配方 JSON 副本，修改落点参数需要 native 模式')
     args = ap.parse_intermixed_args()
+    need(not args.grass_variants or (args.action=='build' and 'grass' in args.ids),'grass-options')
     need(args.scope == SCOPE, 'release-disabled')
     need(args.base == BASE, 'wrong-version')
     if args.action != 'build':
@@ -397,7 +521,7 @@ def main():
             print('  配方', item['recipe'] or '无', '  工程', '、'.join(item['blend']) or '无')
             print('  '+item['lod'], item['license'])
         return
-    roots = [Path(s).absolute() for s in args.source]
+    roots = [Path(os.path.abspath(s)) for s in args.source]
     need(roots and all(p.is_dir() and p.resolve(strict=True)==p for p in roots), 'invalid-source')
     rows, paths, payload = [], {}, {}
     for k in ids:
