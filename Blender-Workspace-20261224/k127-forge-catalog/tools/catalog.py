@@ -16,7 +16,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve(strict=True).parent.parent
-LOCK = 'cab3a4f2ebc0b7605041c429b28e3690d1e51bdb0d3cd89cc06bf9352343ee78'
+LOCK = 'dd04155f5dc755c8a62a88d763cd1b15b56f775d0f0c8a42d451b8548c660831'
 BASE = '63de75b59f15aaf1cebbc80daa60313360e010ab'
 SCOPE = 'review-only'
 DRIVERS = ('pine', 'east', 'grass')
@@ -157,6 +157,8 @@ def audit(p, item, c):
         check(a['model'] == bind['normalizedSHA256'] and a['texture'] == bind['textureSHA256'])
         check(hashes[('Export/' if grass else folder)+'From-E10B.glb'] == bind['glbSHA256'])
         if grass:
+            for script, digest in item['tools'].items():
+                need(sha(raw(ROOT/'tools'/script))==digest, 'grass-tool-version')
             check(all(hashes['Source-CC0/'+n] == h for n,h in source['sourceFiles'].items()))
             check([[v['name'],v['seed']] for v in params] == item['variants'])
             z = members(m['Forge/Grass-Windswept-E10B.zip'], 4)
@@ -311,6 +313,51 @@ def grass_sources(c, data):
             'WS_E10':pins['intake'],'WS_NATURE':{'':src['sourceArchive']}}
 
 
+def grass_edit(job, groups, tools, c, invoke):
+    target = job/'Edit'
+    target.mkdir()
+    bind = c['grassBinding']
+    item = next(v for v in c['packages'] if v['id']=='grass')
+    limits, budget = item['limits'], None
+    script = job/'tools/grass-lod.py'
+    stages = ('build','audit','readback') + (('previews',) if tools['previews'] else ())
+    for row in groups:
+        label, seed, n = row['name'], row['seed'], row['count']
+        for step in stages:
+            invoke('lod-'+label+'-'+step, [tools['blender'],'-b','--factory-startup',
+                '--disable-autoexec','--offline-mode','--threads','1','--python-exit-code','54',
+                '--python',str(script),'--',step,label])
+        stem = f'grass-{seed}'
+        blend = target/f'WindStars-Grass-{seed}.blend'
+        meta = parse(raw(target/(stem+'.json')))
+        check = parse(raw(target/(stem+'-readback.json')))
+        need(meta['seed']==check['seed']==seed and meta['entry']==label
+             and meta['blender']==c['blender'] and meta['sourceGLB']==bind['glbSHA256']
+             and meta['sourceFingerprint']==bind['fingerprint'] and meta['packedTexture']==bind['textureSHA256']
+             and meta['editedSHA256']==sha(raw(blend)), 'grass-edit')
+        need(meta['sharedMaterial'] and meta['sharedMeshPerLevel'] and meta['gameLights']==meta['collision']==0
+             and not meta['surveyExport'] and meta['art']==meta['studio']=='HOLD', 'grass-scope')
+        budget = budget or meta['budget']
+        need(budget==meta['budget'] and budget['triangles']==limits['far']
+             and check['identicalRepeatExports']==2, 'grass-repeat')
+        for lod, info, test in zip(('near','far'), meta['output'], check['checks'], strict=True):
+            glb = raw(target/f'{stem}-{lod}.glb')
+            need(lod==info['lod']==test['lod'] and info['glbSHA256']==sha(glb)
+                 and info['glbBytes']==len(glb) and info['triangles']==limits[lod]
+                 and info['instances']==n and info['rootHits']==9*n
+                 and info['trianglesSubmitted']==test['triangles']==n*limits[lod], 'grass-level')
+            need(test['independentImport'] and test['oneGeometry'] and test['oneTexture']
+                 and test['vertexColorsExact'] and test['triangleOrderExact'] and test['onlyCandidate']
+                 and not test['externalFiles'] and test['maxWorldErrorM']<.000035, 'grass-import')
+            if tools['previews']:
+                png = raw(target/f'{stem}-{lod}.png')
+                need(png.startswith(b'\x89PNG\r\n\x1a\n'),'grass-preview')
+                info['previewSHA256'] = sha(png)
+        row.update(editable='grass/Edit/'+blend.name, blendSHA256=meta['editedSHA256'],
+                   levels=meta['output'], roundtrip=check['checks'], identicalGLBs=2)
+    return budget
+
+
 def run_grass(job, data, native, tools, host, c, env, invoke):
     """Reuse the original E10-B, Four and Blender scripts. Keep each candidate index private."""
     base, driver = job/'study', job/'tools'
@@ -383,11 +430,13 @@ def run_grass(job, data, native, tools, host, c, env, invoke):
             recoveredSourceSHA256=doc['modelSHA256'], districtSHA256=doc['districtHash'],
             nearTriangles=study['submittedTriangles'], roots=study['rootIntersections'],
             reopened=True, floating=0, instances=n, stageSHA256=study['blendSHA256']))
+    budget = grass_edit(job,groups,tools,c,invoke)
     if native:
         need(host_inputs('grass',c,data)==host, 'grass-host-drift')
     return dict(id='grass', originalForgeCompiled=native, nativeRegistry='isolated' if native else 'NOT RUN',
                 hostFilesVerified=host[1], paramsSHA256=sha(raw(request)), custom=custom,
-                version=bind['fingerprint'], groups=groups, collisionDelta=0, realTimeLightDelta=0,
+                version=bind['fingerprint'], groups=groups, budget=budget, identicalGLBs=4,
+                art='HOLD', farRegistered=False, collisionDelta=0, realTimeLightDelta=0,
                 newTrackM=0, gameWrites=False, studio='HOLD', registeredForRuntime=False)
 
 
@@ -419,6 +468,10 @@ def run_job(k, item, data, job, mode, tools, host, c):
         need(status.returncode == 0, k+'/'+label+'.log')
 
     if k == 'grass':
+        for script, digest in item['tools'].items():
+            b = raw(ROOT/'tools'/script)
+            need(sha(b)==digest, 'grass-tool-version')
+            put(driver/script,b)
         return run_grass(job,data,native,tools,host,c,env,invoke)
     if native:
         node = [tools['node'],'--max-old-space-size=600','--v8-pool-size=1']
@@ -463,7 +516,7 @@ def run(args, c, index, paths, payload, report):
     require_capacity(ROOT)
     plans = grass_options(args,c,payload['grass']) if 'grass' in args.ids else None
     hosts = {k:host_inputs(k,c,payload[k]) if args.mode=='native' else ({},0) for k in args.ids}
-    tools = {'blender':executable('blender'),'grass':plans}
+    tools = {'blender':executable('blender'),'grass':plans,'previews':args.grass_preview}
     if args.mode=='native':
         tools['node'] = executable('node')
     # Only create a fresh batch after every source has passed preflight.
@@ -502,8 +555,9 @@ def main():
     ap.add_argument('--batch', help='新批次号，如 review-001')
     ap.add_argument('--mode', choices=['native','blender'], help='有授权原宿主时使用 native，只有包时使用 blender')
     ap.add_argument('--grass-variants', help='风梢草双配方 JSON 副本，修改落点参数需要 native 模式')
+    ap.add_argument('--grass-preview', action='store_true', help='另用单线程 CPU 渲染近远对照图')
     args = ap.parse_intermixed_args()
-    need(not args.grass_variants or (args.action=='build' and 'grass' in args.ids),'grass-options')
+    need(not (args.grass_variants or args.grass_preview) or (args.action=='build' and 'grass' in args.ids),'grass-options')
     need(args.scope == SCOPE, 'release-disabled')
     need(args.base == BASE, 'wrong-version')
     if args.action != 'build':
