@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:24 M04 三地游记合流隔离原生 PASS，联合Web待验
+
+- [0d26d83](https://github.com/rrfdth2-sys/WindStars/commit/0d26d83de70310542ef9a4c152cb5dd303017bb2)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/0d26d83de70310542ef9a4c152cb5dd303017bb2/checks/m04-joined-atlas-20261230/README.zh-CN.md) blob f4c9efe0d55b99a5521ab149c06081eb9d583cc0。独立共同入口解决tea.ts/tools摘要冲突，原生新档同一进程正常传送分别鸮巢8.245m、风栖坡10.455m、逐蜜15.742m，总34.442m至1702步，观察/收录/复访、39边界、27LOD、原茶棚/六境/双鲤/矿厅入口切换、失焦/取消通过，旧游记完整路线未重测。三样板合计1,934,460B(1.845MiB)，不重复几何、不新增循环、0碰撞/实时灯/存档键/轨道，35检查点未同时挂出两组新景，地表多9距离判断；非GPU测值。20文件回读、101资源核对、独立重链1脚本+27438B/100项原字节、可逆。图形锁忙退出73未启浏览器；鸮巢Web回程/蓝蝶低机位HOLD、联合Web/Android/HW NOT RUN，不入已发APK，不动正式图/冻结/旧档/联锁双挡架、主干PR，新轨0m。
+
 ## 2026-12-30 · 11:22 M02 下车快照复核 / 原版通行通过，地下空白选点BUG候选
 
 - [6dc30a0](https://github.com/rrfdth2-sys/WindStars/commit/6dc30a02e737ae45415414ec050b288a805c1da4)、[45c1663](https://github.com/rrfdth2-sys/WindStars/commit/45c1663b7d0f4c51f37aa988a1643d9d4139b4cc)、[11e6b59](https://github.com/rrfdth2-sys/WindStars/commit/11e6b593b174e4e95df228f6388fe721494b7a3c)，[原版报告](https://github.com/rrfdth2-sys/WindStars/blob/11e6b593b174e4e95df228f6388fe721494b7a3c/checks/k-mirror-rider-audit-20261230/README.zh-CN.md) blob bf3c77ecac963b3b78294f583f9bacf6d000e45f。rider快照仅上次井步观察，现乘降、存档、自由传送及联锁不消费此位；CPU原版6269步同局原车两次乘降、离车往返、经矿梯步行返高站414.237m、换向再召下一步rider刷新无人、0.119m急停，0旁路，步行期间无诊断写。独立真实Web原版触控上下车、实际落脚存档与离车后地标自由传送通过；原第81步短离地次步恢复、无通行障碍。未重跑全井。
