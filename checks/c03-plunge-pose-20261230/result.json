@@ -1,0 +1,243 @@
+{
+  "release": "HOLD",
+  "webEnd": "timeout",
+  "trace": "7220e8df08db7595fd98308de39bc3cbb0038fd958351e8e6cabcf279adf16b0",
+  "contacts": [
+    {
+      "button": "R",
+      "kind": "pointerdown",
+      "step": 60,
+      "queueMs": 1040.6,
+      "heightAboveSpawn": -0.0002,
+      "grounded": true,
+      "anim": "idle"
+    },
+    {
+      "button": "R",
+      "kind": "pointerup",
+      "step": 60,
+      "queueMs": 1046.1,
+      "heightAboveSpawn": -0.0002,
+      "grounded": true,
+      "anim": "idle"
+    },
+    {
+      "button": "jump",
+      "kind": "pointerdown",
+      "step": 78,
+      "queueMs": 652.5,
+      "heightAboveSpawn": 1.8357,
+      "grounded": false,
+      "anim": "flight"
+    },
+    {
+      "button": "jump",
+      "kind": "pointerup",
+      "step": 168,
+      "queueMs": 7015.2,
+      "heightAboveSpawn": 16.8377,
+      "grounded": false,
+      "anim": "flight"
+    },
+    {
+      "button": "attack",
+      "kind": "pointerdown",
+      "step": 180,
+      "queueMs": 10375.2,
+      "heightAboveSpawn": 18.6661,
+      "grounded": false,
+      "anim": "flight"
+    },
+    {
+      "button": "attack",
+      "kind": "pointerup",
+      "step": 192,
+      "queueMs": 27374.5,
+      "heightAboveSpawn": 15.3536,
+      "grounded": false,
+      "anim": "plunge"
+    },
+    {
+      "button": "attack",
+      "kind": "pointerdown",
+      "step": 306,
+      "queueMs": 12913.9,
+      "heightAboveSpawn": 0.0066,
+      "grounded": true,
+      "anim": "idle"
+    },
+    {
+      "button": "attack",
+      "kind": "pointerup",
+      "step": 306,
+      "queueMs": 12845.1,
+      "heightAboveSpawn": 0.0066,
+      "grounded": true,
+      "anim": "idle"
+    }
+  ],
+  "stages": [
+    {
+      "state": [
+        "idle",
+        "idle",
+        true
+      ],
+      "steps": [
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60
+      ]
+    },
+    {
+      "state": [
+        "flight",
+        "takeoff",
+        false
+      ],
+      "steps": [
+        66,
+        72
+      ]
+    },
+    {
+      "state": [
+        "flight",
+        "pull-up",
+        false
+      ],
+      "steps": [
+        78,
+        84,
+        90,
+        96,
+        102,
+        108,
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180
+      ]
+    },
+    {
+      "state": [
+        "plunge",
+        "swordFlip",
+        false
+      ],
+      "steps": [
+        186,
+        192
+      ]
+    },
+    {
+      "state": [
+        "plunge",
+        "swordSpiral",
+        false
+      ],
+      "steps": [
+        198,
+        204,
+        210,
+        216,
+        222,
+        228
+      ]
+    },
+    {
+      "state": [
+        "plunge",
+        "swordPlant",
+        false
+      ],
+      "steps": [
+        234,
+        240,
+        246
+      ]
+    },
+    {
+      "state": [
+        "plungeLand",
+        "swordPlant",
+        true
+      ],
+      "steps": [
+        252,
+        258,
+        264,
+        270
+      ]
+    },
+    {
+      "state": [
+        "plungeLand",
+        "plungeLand",
+        true
+      ],
+      "steps": [
+        276,
+        282
+      ]
+    },
+    {
+      "state": [
+        "idle",
+        "idle",
+        true
+      ],
+      "steps": [
+        288,
+        294,
+        300,
+        306
+      ]
+    }
+  ],
+  "maxDrift": 0.21279,
+  "airbornePlunge": [
+    186,
+    192,
+    198,
+    204,
+    210,
+    216,
+    222,
+    228,
+    234,
+    240,
+    246
+  ],
+  "spiral": [
+    198,
+    204,
+    210,
+    216,
+    222,
+    228
+  ],
+  "firstGrounded": 252,
+  "idleAfter": [
+    288,
+    294,
+    300,
+    306
+  ],
+  "newSword": [],
+  "feedback": [
+    "旋身坠剑"
+  ]
+}
