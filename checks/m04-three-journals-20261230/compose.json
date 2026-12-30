@@ -1,0 +1,79 @@
+{
+ "stock": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+ "candidate": "cf1e56844e417cde01d3a2fd5c8a0c20c04d07c63681e8c188fbae345a613995",
+ "base": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+ "four": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+ "patch": "4afb206555ff192539e406b44df3dee19e3807a0c8db4194d4d1deec2ab14cce",
+ "donors": {
+  "roost": {
+   "patch": "8285cc4126e53eca02c0a0766a174d4a2ed5f48011e55c54a666a45b3f64f425",
+   "prior": "lake",
+   "files": {
+    "src/preview/m04-tour/roost.ts": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c",
+    "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
+    "src/preview/m04-tour/roost-forge.json": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f"
+   }
+  },
+  "windward": {
+   "patch": "32757a81dce8c216fc7eacf2ad596726e7ddd1f51ee6676699a47ae2ac13df87",
+   "prior": "roost",
+   "files": {
+    "src/preview/m04-tour/windward.ts": "1e27fc93bb5f53610617d88961e1c1179437c0b10eb82bb784693a8d81fd1b3a",
+    "src/preview/m04-tour/windward-art.ts": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17",
+    "src/preview/m04-tour/windward-forge.json": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d"
+   }
+  },
+  "cascade": {
+   "patch": "476f4b6bce0fa8fa40203432733d22a83c0a9cd0420265546cc42e4ae2093406",
+   "prior": "windward",
+   "files": {
+    "src/preview/m04-tour/cascade.ts": "f1333abf0328700b4f81c1e582b051fd9bda799fcab09bbb582de92596c6f23b",
+    "src/preview/m04-tour/cascade-art.ts": "b1b252f14a6a04d1c56e74d202f7203db49fcabd121ae6f25c55039c48742d49",
+    "src/preview/m04-tour/cascade-forge.json": "91b816ce6cde2162ac7f21b83c9fe73ec247d5b497285408dc614543227c02ed"
+   }
+  }
+ },
+ "sameAsFour": [
+  "src/preview/m04-tour/roost.ts",
+  "src/preview/m04-tour/roost-art.ts",
+  "src/preview/m04-tour/roost-forge.json",
+  "src/preview/m04-tour/windward-art.ts",
+  "src/preview/m04-tour/windward-forge.json",
+  "src/preview/m04-tour/cascade.ts",
+  "src/preview/m04-tour/cascade-art.ts",
+  "src/preview/m04-tour/cascade-forge.json",
+  "src/preview/m04-d/ridge.ts"
+ ],
+ "onlyTypeAgainstFour": "src/preview/m04-tour/windward.ts",
+ "commonTea": "  const lake=makeLake(six(layer,view,d,toast),layer,toast,visual)\n  const forest=makeRoost(lake,layer,visual,collection)\n  const original=makeCascade(makeWindward(forest,layer,visual,collection),layer,visual)",
+ "removedFromFourOnly": [
+  "src/preview/m04-tour/bower.ts",
+  "src/preview/m04-tour/bower-art.ts",
+  "src/preview/m04-tour/bower-forge.json"
+ ],
+ "pins": [
+  87,
+  96
+ ],
+ "fileCounts": [
+  861,
+  870
+ ],
+ "outputs": {
+  "src/preview/m04-d/ridge.ts": "dfcebdde1dff9b9c35e007350dd7236a525f36bdae44cb2069f97b62302a9bb4",
+  "src/preview/m04-tour/cascade-art.ts": "b1b252f14a6a04d1c56e74d202f7203db49fcabd121ae6f25c55039c48742d49",
+  "src/preview/m04-tour/cascade-forge.json": "91b816ce6cde2162ac7f21b83c9fe73ec247d5b497285408dc614543227c02ed",
+  "src/preview/m04-tour/cascade.ts": "2de1dac0977d401ad79ce0908a808ee41b11c9fe3930e6f60c43714a69ecce63",
+  "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
+  "src/preview/m04-tour/roost-forge.json": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f",
+  "src/preview/m04-tour/roost.ts": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c",
+  "src/preview/m04-tour/tea.ts": "28a09efd2b62c939e2c18ff42b4a408a776cec9c316c096cc72924220c792e99",
+  "src/preview/m04-tour/windward-art.ts": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17",
+  "src/preview/m04-tour/windward-forge.json": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d",
+  "src/preview/m04-tour/windward.ts": "e7c21a890e90a2aac05d58ea71b5e2fcfdc70b38b6506ac9eacb8f438115bba4",
+  "tools/m04-69.mjs": "17dc3b29416cd638ef1e5b0d5033d66b17de9698484cdaa043b1726dbaf49aab"
+ },
+ "duplicateRejected": true,
+ "reverseExact": true,
+ "reapplyExact": true
+}
