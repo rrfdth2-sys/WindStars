@@ -1,0 +1,110 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -821,4 +821,6 @@
+   };
+   let stickId=-1,heading=0,directed=false;
++  // Only a fresh ground Q can carry a released touch direction into the next step.
++  let driveTap:{request:Adventure["queue"][number];button:number;x:number;z:number;aim:T.Vector3}|undefined;
+   const held: Partial<Record<"jump" | "run", number>> = {};
+   // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+@@ -864,4 +866,5 @@
+   function releaseControls(){
+     keys.clear();
++    driveTap=undefined;
+     up=down=directed=false;
+     held.jump = held.run = undefined;
+@@ -879,5 +882,22 @@
+       b.setPointerCapture(e.pointerId);
+       if(code==="attack")attackEdge(e.pointerId,"down");
+-      else game.press(code);
++      else if(code==="Q" && e.pointerType==="touch" && stickId>=0 && !game.queue.length &&
++          game.courtSkills && !game.airButton && !game.canThrust && game.hold<0 &&
++          phys.grounded && !phys.support && !game.fly && !game.glide && !game.swim && !game.climb &&
++          (game.left<=0 || /^(start|turn|brake)$/.test(game.action)) && stickX*stickX+stickY*stickY>.03){
++        game.press(code);
++        const request=game.queue[0];
++        if(request?.code==="drive"){
++          const h=directed?followHeading(heading,yaw,step):yaw;
++          const x=stickX,z=stickY;
++          const aim=new V(x*cos(h)+z*sin(h),0,x*sin(h)-z*cos(h)).clampLength(0,1);
++          driveTap={request,button:e.pointerId,x,z,aim};
++        }
++      }else game.press(code);
++    };
++    if(code==="Q")b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
++      if(driveTap?.button!==e.pointerId)return;
++      if(e.type==="pointerup")driveTap.button=-1;
++      else driveTap=undefined;
+     };
+     if (code === "attack") {
+@@ -975,4 +995,5 @@
+   stick.onpointerdown = (e) => {
+     if(rail?.busy()||stickId>=0||dialog.open)return;
++    driveTap=undefined;
+     stickId=e.pointerId;
+     stick.setPointerCapture(e.pointerId);
+@@ -986,4 +1007,5 @@
+     const k=gain(x,y,.12);
+     stickX=x*k;stickY=-y*k;
++    if(driveTap && (stickX*stickX+stickY*stickY<=.03 || stickX*driveTap.x+stickY*driveTap.z<=0))driveTap=undefined;
+     (stick.firstChild as HTMLElement).style.transform =
+       "translate(" + stickX * 39 + "px," + -stickY * 39 + "px)";
+@@ -991,5 +1013,7 @@
+   stick.onpointermove = moveStick;
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+-    if(e.pointerId===stickId)centerStick();
++    if(e.pointerId!==stickId)return;
++    if(e.type!=="pointerup" || e.pointerType!=="touch")driveTap=undefined;
++    centerStick();
+   };
+   for (const code of ["jump", "run"] as const) {
+@@ -1015,4 +1039,6 @@
+   let shoulder = 0, swimDrop = 0;
+   function simulate(dt: number) {
++    const tap=driveTap;
++    driveTap=undefined;
+     pad.sample(!!rail?.busy(),lens);
+     yaw+=pad.look*dt*2.7;
+@@ -1045,5 +1071,6 @@
+     // An axis pressed during stand-up must pass through neutral before walking.
+     if (transported && !rail?.busy()) pad.clear();
+-    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
++    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading,
++      tap && stickId<0 && !directed ? tap : undefined);
+     world.tick(p);
+     school.tick(dt,p,quality);
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -771,5 +771,6 @@
+     }
+   }
+-  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number) {
++  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number,
++       releasedDrive?: {request:Adventure["queue"][number];aim:T.Vector3}) {
+     let p = this.p,
+       v = this.v,
+@@ -828,5 +829,7 @@
+     }
+     const request = this.queue[0];
+-    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir,request.level)) && this.queue[0] === request)
++    // Check identity after hit processing. Never feed this fallback to locomotion or later requests.
++    const actionDir=request?.code==="drive" && releasedDrive?.request===request ? releasedDrive.aim : dir;
++    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,actionDir,request.level)) && this.queue[0] === request)
+       this.queue.shift();
+     const drive=this.left>0?driveBeat(this.action):undefined;
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
++    "src/main.ts": "d2cc6f6b74d8ca77645e5b78c5d5ef3213e826429003955aaa6b8cb787b4547e",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+@@ -126,5 +126,5 @@
+     "vite.config.ts": "53796671fa79f0a621ff1e042763583a2082415bc75900dc112d1ac16a61829e",
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "7993754669f1a275eccccd4e6cfab22541daa711879897129121539d53218c31",
++    "src/game.ts": "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
