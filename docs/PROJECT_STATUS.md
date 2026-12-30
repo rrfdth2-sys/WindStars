@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 10:49 P0 手机诊断版固定步覆盖地址复用 / 原生有收益，传送尾部 HOLD
+
+- [850c597](https://github.com/rrfdth2-sys/WindStars/commit/850c5978c57c86572fcd4d6283799b20c3d670d5)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/850c5978c57c86572fcd4d6283799b20c3d670d5/checks/p0-mobile-fixed-20261230/README.zh-CN.md) blob edafdd01240d411e415afe368f2c665957b9f01e。同版手机诊断源，独立开关22增5删，复用六边界完全相同的网格地址而非命中/实体/索引，保留每次成员读取、范围校验及实时变化回退。A1/B/A2各203步、65覆盖计划实际一致、52边界及15控制器测试通过；172步常规新建地址1181810→93318（-92.10%），线程CPU 3599.048/2682.529/3179.359ms，对更快A2下降15.63%，墙钟P95 48.321/34.373/38.522ms。落地32步P95 35.818/68.018/27.153ms，第116/117步68.018/80.608ms（规划仅3.330/0ms），保留传送尾部风险，生产HOLD不打开。23文件回读，Web/硬件/手机/实车联程/像素NOT RUN。未改正式地图、画质、存档、双挡架/主干/PR，新增轨0m、无APK。
+
 ## 2026-12-30 · 10:28 P0 Mirror K RX7700S 实机一次预检 / HOLD
 
 - [66d0be3](https://github.com/rrfdth2-sys/WindStars/commit/66d0be37f77900540b08fd5757531047910893cb)，[原证据](https://github.com/rrfdth2-sys/WindStars/blob/66d0be37f77900540b08fd5757531047910893cb/checks/mirror-k-rx7700s-preflight-20261230-01/README.zh-CN.md) blob a29ce0c5bca053f77ea545ba3efe8857bec6a127。实际Windows已连接、交流电、闲置>20min，可用RAM 5.426GiB<6GiB，立即停止；未启动/下载/访问旧档、关应用、改设置，实际两区域FPS及硬件/分辨率均NOT RUN。2文件逐项回读。用户10:27定性反馈手机版较前流畅但仍明显卡，实际FPS/JSON未收到，勿将旧Four测值当作此版手机数据。
