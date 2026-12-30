@@ -1,0 +1,57 @@
+diff --git a/src/nature.ts b/src/nature.ts
+--- a/src/nature.ts
++++ b/src/nature.ts
+@@ -29,3 +29,8 @@
+   const trial=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trialScatter(scene,"meadow",10,tiles,tile):undefined;
+-  function tile(a: number, b: number) {
++  // One lazy workspace per synchronous window update. No reference survives the call.
++  type Work = { data?: Float32Array | null };
++  const packed = __WS_PRIVATE_CREEK__ && !import.meta.env.DEV &&
++    import.meta.env.VITE_WS_PRIVATE_K_POINT === "1";
++  const capacity = 1560 * (4 * 3 + 6 * 3 + 3);
++  function tile(a: number, b: number, work?: Work): T.Mesh {
+     let seed = (a * 51421 + b * 7331) ^ 431;
+@@ -37,2 +42,9 @@
+     const groups=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trial!.capture(a,b,pos,cols,sway):undefined;
++    // Dynamic masks truncate the source arrays by whole roots. Preserve that path.
++    if(work && !groups && work.data === undefined){
++      try { work.data = new Float32Array(capacity * 7); }
++      catch (e) { if(!(e instanceof RangeError)) throw e; work.data = null; }
++    }
++    const data = !groups && work?.data;
++    let used = 0;
+     function point(
+@@ -45,2 +57,9 @@
+     ) {
++      if(data){
++        const v = used++, p = v * 3, t = capacity * 3 + p;
++        data[p] = x; data[p+1] = y; data[p+2] = z;
++        data[t] = c[0] * l; data[t+1] = c[1] * l; data[t+2] = c[2] * l;
++        data[capacity * 6 + v] = f;
++        return;
++      }
+       pos.push(x, y, z);
+@@ -108,2 +127,4 @@
+     }
++    // The exact worst case is 33 vertices per root. Fail back if the shape changes.
++    if(data && used > capacity) return tile(a,b);
+     let g = new T.BufferGeometry();
+@@ -111,5 +132,6 @@
+     for (let [key, arr, n] of [
+-      ["position", pos, 3],
+-      ["tint", cols, 3],
+-      ["sway", sway, 1],
++      // Three r180 copies the subarray into an independent, exact-sized attribute.
++      ["position", data ? data.subarray(0, used * 3) : pos, 3],
++      ["tint", data ? data.subarray(capacity * 3, capacity * 3 + used * 3) : cols, 3],
++      ["sway", data ? data.subarray(capacity * 6, capacity * 6 + used) : sway, 1],
+     ] as const)
+@@ -125,2 +147,3 @@
+     crag?.(x,z,q,y,zoom);
++    let work: Work | undefined;
+     let radius = Math.min(4, q + 1),
+@@ -133,3 +156,3 @@
+         keys.add(key);
+-        if (!tiles.has(key)) tiles.set(key, tile(a, b));
++        if (!tiles.has(key)) tiles.set(key, tile(a, b, packed ? (work ??= {}) : undefined));
+         let g = tiles.get(key)!.geometry;
