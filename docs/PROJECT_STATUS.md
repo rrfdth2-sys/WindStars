@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 11:57 M04 L-2 悬瀑望台菌檐垂露独立原生 PASS
+
+- [d5b99ca](https://github.com/rrfdth2-sys/WindStars/commit/d5b99cace724539bbe1f9451c22c676541c0974f)，[报告及同机位离线图](https://github.com/rrfdth2-sys/WindStars/blob/d5b99cace724539bbe1f9451c22c676541c0974f/checks/m04-cascade-shelf-20261230/README.zh-CN.md) blob 9c85e19a300d69b9e34a52b433358dced81d9ea3。原L-2干路北壁苔/层菌/蕨/观察时露滴，正常地图(-106,-160)落稳，18.263924m步行往返、误差0.184609m、第475收录/631重开可读，失焦开图需重看，逐步双挡架无回退。近真实视点水滴中心26/26通视、外缘188/192，近2批3996面、远1批304面、区外0，网格属性约516000B，0新增碰撞/实时灯/存档键/轨道；14门控、同版本可逆入口核对通过。26文件回读，锁忙73未启Web、真机帧时与实际画面/旧档NOT RUN，前后图仅Blender近似，未叠前3候选或原APK。不改正式图/冻结主干PR/旧档/联锁双挡架，新轨0m。
+
 ## 2026-12-30 · 11:53 P0 已发Android容器与诊断常驻开销审计 / 隔离一行候选HOLD
 
 - [a082852](https://github.com/rrfdth2-sys/WindStars/commit/a082852088247c18d9cf7d9d7055d4b1348b5c4e)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/a082852088247c18d9cf7d9d7055d4b1348b5c4e/checks/p0-mirror-webview-20261230/README.zh-CN.md) blob 6d3bc6cccbeaa014630d89fd5c5824a258c0409c。已发APK签名/101资源/861源/57开关同版本回读，声明硬件加速、请求WebGL2，未见显式前台限帧；实际设备GPU后端/温控/刷新未测。原RAF 0–100ms累计/1/60s固定步，120/250/500ms均6步、不改时序。未录制时因trace存在仍常驻采样，隔离改begin条件520合成回调额外读钟30102→0、封存/停车状态各519→0、原物理3120/查询3640/渲染520不变；录制中3版150行JSON逐字节一致，代价是外部自动化未录制历史不再增长。仅逻辑试验非实际性能，保持OFF；图形/Android/Windows NOT RUN。两相邻行工具确认raf间隔截止开始、sim/render随后计时，不用同一行直接归因/GPU。实际地图会中断录制，现版无法在确认前持续捕获到达长帧；站定10s只能测稳定状态。16文件逐项回读，旧APK、正式图/冻结/联锁双挡架不动，新轨0m，无APK。
