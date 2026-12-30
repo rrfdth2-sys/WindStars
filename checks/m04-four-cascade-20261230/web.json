@@ -1,0 +1,4003 @@
+{
+ "scope": "One fresh offline Linux Chromium session, normal mobile diagnostic Web map plus the four joined previews. Only the L-2 dry balcony guide is exercised. Map travel to fork only, then keyboard D, D, A. No Android, handset, Windows or natural long walk.",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "entry": "https://appassets.androidplatform.net/index.html",
+ "driver": "4a0e97d6a71f3d774b7fd1aa232158bf653b4f0f0f9908e853e7318c739600ab",
+ "viewport": {
+  "width": 800,
+  "height": 450
+ },
+ "images": {
+  "return": {
+   "bytes": 89222,
+   "sha256": "e7091052faf61ad79fb0233d667f156c90f8b8e05eaa87a46c2b60ff7e200521",
+   "steps": [
+    446,
+    530
+   ]
+  }
+ },
+ "stages": [
+  {
+   "name": "open",
+   "ms": 1
+  },
+  {
+   "name": "ready",
+   "ms": 47100
+  },
+  {
+   "name": "open atlas",
+   "ms": 47289
+  },
+  {
+   "name": "click #layerNav [data-layer=\"L-2\"]",
+   "ms": 48047,
+   "x": 62,
+   "y": 94,
+   "caption": "L-2 地湖",
+   "disabled": false
+  },
+  {
+   "name": "magnify",
+   "ms": 48097,
+   "rect": {
+    "x": 106,
+    "y": 71.5,
+    "width": 358,
+    "height": 358
+   },
+   "anchor": [
+    316,
+    276
+   ],
+   "uv": [
+    -105.90081885666183,
+    -160.04744776918957
+   ]
+  },
+  {
+   "name": "pick L-2",
+   "ms": 48209,
+   "px": 315,
+   "py": 276
+  },
+  {
+   "name": "click #ws-land",
+   "ms": 48284,
+   "x": 623,
+   "y": 89,
+   "caption": "传送至 L-2 · X -106.0 / Z -160.0",
+   "disabled": false
+  },
+  {
+   "name": "entrance",
+   "ms": 48360
+  },
+  {
+   "name": "open walking guide",
+   "ms": 49068
+  },
+  {
+   "name": "click #wayNavigate",
+   "ms": 49162,
+   "x": 56,
+   "y": 36,
+   "caption": "步行导航",
+   "disabled": false
+  },
+  {
+   "name": "click #wayList details[data-m04-cascade=\"dew\"] button",
+   "ms": 49265,
+   "x": 623,
+   "y": 190,
+   "caption": "◇\n沿北壁寻露\n沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。",
+   "disabled": false
+  },
+  {
+   "name": "east to first fan",
+   "ms": 49524,
+   "key": "d",
+   "limit": -100.7
+  },
+  {
+   "name": "first",
+   "ms": 100699
+  },
+  {
+   "name": "east",
+   "ms": 100701
+  },
+  {
+   "name": "east to second shelf",
+   "ms": 106922,
+   "key": "d",
+   "limit": -97.28
+  },
+  {
+   "name": "second",
+   "ms": 111622
+  },
+  {
+   "name": "falling",
+   "ms": 111623
+  },
+  {
+   "name": "observed",
+   "ms": 118138
+  },
+  {
+   "name": "west to fork",
+   "ms": 127015,
+   "key": "a",
+   "limit": -105.41
+  },
+  {
+   "name": "returned",
+   "ms": 141280
+  },
+  {
+   "name": "complete",
+   "ms": 141964
+  }
+ ],
+ "events": [
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 48
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 62,
+   "y": 94,
+   "id": "",
+   "layer": "L-2",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 316,
+   "y": 276,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 316,
+   "y": 276,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "wheel",
+   "trusted": true,
+   "x": 316,
+   "y": 276,
+   "delta": -250,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 315,
+   "y": 276,
+   "id": "atlas",
+   "steps": 48
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 89,
+   "id": "ws-land",
+   "steps": 48
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyM",
+   "steps": 49
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyM",
+   "id": "close",
+   "steps": 49
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 56,
+   "y": 36,
+   "id": "wayNavigate",
+   "steps": 49
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "x": 623,
+   "y": 190,
+   "id": "",
+   "guide": "dew",
+   "steps": 49
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyD",
+   "steps": 62
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyD",
+   "steps": 140
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyD",
+   "steps": 188
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyD",
+   "steps": 230
+  },
+  {
+   "type": "keydown",
+   "trusted": true,
+   "key": "KeyA",
+   "steps": 326
+  },
+  {
+   "type": "keyup",
+   "trusted": true,
+   "key": "KeyA",
+   "steps": 440
+  }
+ ],
+ "states": [
+  {
+   "label": "spawn",
+   "arrivalMs": 47275,
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "level": "L0  ·  18 m",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "fork",
+   "arrivalMs": 49067,
+   "steps": 49,
+   "p": [
+    -105.99839289814034,
+    -25.942,
+    -160.04744776918957
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 49,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 453,
+    "triangles": 1314679
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "guide",
+   "arrivalMs": 49522,
+   "steps": 56,
+   "p": [
+    -105.9983901977539,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 56,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 454,
+    "triangles": 1316263
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 225,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "first",
+   "arrivalMs": 100693,
+   "steps": 140,
+   "p": [
+    -100.30048370361328,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 140,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 474,
+    "triangles": 1266016
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "east",
+   "arrivalMs": 106920,
+   "steps": 188,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 4 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 188,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "second",
+   "arrivalMs": 111619,
+   "steps": 230,
+   "p": [
+    -97.26686096191406,
+    -25.987981185913085,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 230,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "falling",
+   "arrivalMs": 118136,
+   "steps": 266,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 266,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1230418
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "observed",
+   "arrivalMs": 127007,
+   "steps": 326,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 9 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 326,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "label": "returned",
+   "arrivalMs": 141960,
+   "steps": 446,
+   "p": [
+    -105.73385620117188,
+    -25.98782096862793,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 446,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352107
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "path": [
+  {
+   "arrivalMs": 47275,
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "level": "L0  ·  18 m",
+   "restored": 42,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 47734,
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": false,
+   "title": "风语草原",
+   "level": "L0  ·  18 m",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 47883,
+   "steps": 48,
+   "p": [
+    -0.00018968155200127512,
+    18.298031463623047,
+    114.99901580810547
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "paper": true,
+   "title": "风语草原",
+   "level": "L0  ·  18 m",
+   "restored": 48,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 4688,
+    "triangles": 6610931
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19636,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 49067,
+   "steps": 49,
+   "p": [
+    -105.99839289814034,
+    -25.942,
+    -160.04744776918957
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 49,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 453,
+    "triangles": 1314679
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 49081,
+   "steps": 49,
+   "p": [
+    -105.99839289814034,
+    -25.942,
+    -160.04744776918957
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "",
+   "paper": true,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 49,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 453,
+    "triangles": 1314679
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 49397,
+   "steps": 50,
+   "p": [
+    -105.9983901977539,
+    -25.914725646972656,
+    -160.04745483398438
+   ],
+   "ground": false,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 50,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 455,
+    "triangles": 1316275
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 106,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 49522,
+   "steps": 56,
+   "p": [
+    -105.9983901977539,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 56,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 454,
+    "triangles": 1316263
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 225,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:06",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 49892,
+   "steps": 62,
+   "p": [
+    -105.9983901977539,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 62,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 454,
+    "triangles": 1316263
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 225,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 57749,
+   "steps": 68,
+   "p": [
+    -105.75286865234375,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 68,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 459,
+    "triangles": 1316601
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 225,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 65611,
+   "steps": 74,
+   "p": [
+    -105.35493469238281,
+    -25.987853393554687,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 74,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 463,
+    "triangles": 1310797
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 278,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 72145,
+   "steps": 80,
+   "p": [
+    -104.91222381591797,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 5 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 80,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 459,
+    "triangles": 1304667
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 307,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 78978,
+   "steps": 86,
+   "p": [
+    -104.4560317993164,
+    -25.98799835205078,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 5 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 86,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 459,
+    "triangles": 1270089
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 307,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 89920,
+   "steps": 92,
+   "p": [
+    -103.99577331542969,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 4 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 92,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 460,
+    "triangles": 1263669
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 96235,
+   "steps": 98,
+   "p": [
+    -103.53429412841797,
+    -25.98781524658203,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 4 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 98,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 459,
+    "triangles": 1259771
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 96967,
+   "steps": 104,
+   "p": [
+    -103.07243347167969,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 3 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 104,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 465,
+    "triangles": 1258153
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 97344,
+   "steps": 110,
+   "p": [
+    -102.61048126220703,
+    -25.98788963317871,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 3 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 110,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 470,
+    "triangles": 1258431
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 99352,
+   "steps": 116,
+   "p": [
+    -102.14850616455078,
+    -25.987983093261718,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 2 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 116,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1259143
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:07",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 99758,
+   "steps": 122,
+   "p": [
+    -101.68653106689453,
+    -25.987996444702148,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 2 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 122,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1259180
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 100118,
+   "steps": 128,
+   "p": [
+    -101.22452545166016,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 沿干路找幼菌 · 2 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 128,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 473,
+    "triangles": 1259732
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 100520,
+   "steps": 134,
+   "p": [
+    -100.76250457763672,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 134,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 475,
+    "triangles": 1267040
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 100693,
+   "steps": 140,
+   "p": [
+    -100.30048370361328,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 140,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 474,
+    "triangles": 1266016
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 101504,
+   "steps": 146,
+   "p": [
+    -100.19566345214844,
+    -25.987967834472656,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 146,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 102301,
+   "steps": 152,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 152,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 102403,
+   "steps": 158,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 158,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 103218,
+   "steps": 164,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 164,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 104240,
+   "steps": 170,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 170,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 105053,
+   "steps": 176,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 176,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:08",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 106083,
+   "steps": 182,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 找到小扇菌",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 182,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 106920,
+   "steps": 188,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 4 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 188,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 107876,
+   "steps": 194,
+   "p": [
+    -99.9472427368164,
+    -25.98789535522461,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 4 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 194,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 473,
+    "triangles": 1262364
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 108007,
+   "steps": 200,
+   "p": [
+    -99.54930877685547,
+    -25.987933502197265,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 3 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 200,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1260108
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 109794,
+   "steps": 206,
+   "p": [
+    -99.10659790039062,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 3 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 206,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 474,
+    "triangles": 1262373
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 109928,
+   "steps": 212,
+   "p": [
+    -98.65040588378906,
+    -25.98783622741699,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 2 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 212,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1261501
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 110084,
+   "steps": 218,
+   "p": [
+    -98.19014739990234,
+    -25.987983093261718,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 2 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 218,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1260831
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 111438,
+   "steps": 224,
+   "p": [
+    -97.72866821289062,
+    -25.987981185913085,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "→ 顺着菌群找双檐 · 1 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 224,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 111619,
+   "steps": 230,
+   "p": [
+    -97.26686096191406,
+    -25.987981185913085,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 230,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 112919,
+   "steps": 236,
+   "p": [
+    -97.16205596923828,
+    -25.987935409545898,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 236,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:09",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 113710,
+   "steps": 242,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 242,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 114714,
+   "steps": 248,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 248,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 115656,
+   "steps": 254,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 254,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 117398,
+   "steps": 260,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 260,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 118136,
+   "steps": 266,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 266,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1230418
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 118967,
+   "steps": 272,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 272,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 119833,
+   "steps": 278,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 278,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 120553,
+   "steps": 284,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 284,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 121496,
+   "steps": 290,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 290,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 122302,
+   "steps": 296,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 296,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:10",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 123298,
+   "steps": 302,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 302,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 123421,
+   "steps": 308,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 308,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 125290,
+   "steps": 314,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 314,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 125396,
+   "steps": 320,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "看水珠落到下一层菌盖",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 320,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 470,
+    "triangles": 1227778
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 127007,
+   "steps": 326,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 9 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 326,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 127848,
+   "steps": 332,
+   "p": [
+    -97.40462493896484,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 9 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 332,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 128021,
+   "steps": 338,
+   "p": [
+    -97.80252075195312,
+    -25.98799072265625,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 9 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 338,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1230418
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 128706,
+   "steps": 344,
+   "p": [
+    -98.24523162841797,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 8 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 344,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 473,
+    "triangles": 1261503
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 128837,
+   "steps": 350,
+   "p": [
+    -98.70142364501953,
+    -25.98789535522461,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 8 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 350,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 473,
+    "triangles": 1261503
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 129493,
+   "steps": 356,
+   "p": [
+    -99.16168212890625,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 7 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 356,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 477,
+    "triangles": 1262953
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:11",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 130836,
+   "steps": 362,
+   "p": [
+    -99.62315368652344,
+    -25.98760353088379,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 7 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 362,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 474,
+    "triangles": 1260688
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 295,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 131189,
+   "steps": 368,
+   "p": [
+    -100.08502197265625,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 6 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 368,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 474,
+    "triangles": 1262088
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 132226,
+   "steps": 374,
+   "p": [
+    -100.54698181152344,
+    -25.98789726257324,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 6 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 374,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 477,
+    "triangles": 1266022
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 132982,
+   "steps": 380,
+   "p": [
+    -101.00895690917969,
+    -25.988000259399413,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 5 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 380,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 477,
+    "triangles": 1267044
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 133764,
+   "steps": 386,
+   "p": [
+    -101.47093200683594,
+    -25.987904891967773,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 5 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 386,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 476,
+    "triangles": 1263118
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 134551,
+   "steps": 392,
+   "p": [
+    -101.93294525146484,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 5 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 392,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 475,
+    "triangles": 1262801
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 135248,
+   "steps": 398,
+   "p": [
+    -102.39495086669922,
+    -25.988000259399413,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 4 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 398,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 472,
+    "triangles": 1258435
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 135422,
+   "steps": 404,
+   "p": [
+    -102.85694885253906,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 4 m",
+   "paper": false,
+   "title": "悬瀑望台",
+   "level": "L-2  ·  -26 m",
+   "restored": 404,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 467,
+    "triangles": 1258127
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 137036,
+   "steps": 410,
+   "p": [
+    -103.31896209716797,
+    -25.987853393554687,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 3 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 410,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1258115
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 137232,
+   "steps": 416,
+   "p": [
+    -103.78097534179688,
+    -25.988000259399413,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 3 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 416,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 460,
+    "triangles": 1296125
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 297,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:12",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 137987,
+   "steps": 422,
+   "p": [
+    -104.24301147460938,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 2 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 422,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1303099
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 139468,
+   "steps": 428,
+   "p": [
+    -104.70501708984375,
+    -25.9878018951416,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "← 沿干路回岔口 · 2 m",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 428,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 458,
+    "triangles": 1304845
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 140260,
+   "steps": 434,
+   "p": [
+    -105.16703796386719,
+    -25.98789535522461,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "在岔口停步收录",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 434,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 459,
+    "triangles": 1304253
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 141273,
+   "steps": 440,
+   "p": [
+    -105.62902069091797,
+    -25.987967834472656,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "在岔口停步收录",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 440,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 460,
+    "triangles": 1346381
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 141960,
+   "steps": 446,
+   "p": [
+    -105.73385620117188,
+    -25.98782096862793,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 446,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352107
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 142074,
+   "steps": 452,
+   "p": [
+    -105.73677825927734,
+    -25.98782096862793,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 452,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352107
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 143324,
+   "steps": 458,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 458,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352107
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 143407,
+   "steps": 464,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 464,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 144727,
+   "steps": 470,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 470,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 146067,
+   "steps": 476,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 476,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:13",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 147640,
+   "steps": 482,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 482,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 148347,
+   "steps": 488,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 488,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 149108,
+   "steps": 494,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 494,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 150572,
+   "steps": 500,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 500,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 151384,
+   "steps": 506,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 506,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 152894,
+   "steps": 512,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 512,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 153629,
+   "steps": 518,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 518,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 155298,
+   "steps": 524,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 524,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  },
+  {
+   "arrivalMs": 156299,
+   "steps": 530,
+   "p": [
+    -105.73677825927734,
+    -25.987819061279296,
+    -160.04745483398438
+   ],
+   "ground": true,
+   "busy": false,
+   "route": "已收录 · 一滴过双檐",
+   "paper": false,
+   "title": "沉星阶道",
+   "level": "L-2  ·  -26 m",
+   "restored": 530,
+   "bypass": 0,
+   "fallback": false,
+   "buffers": [
+    1,
+    1
+   ],
+   "locked": true,
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352459
+   },
+   "quality": 2,
+   "auto": false,
+   "active": 326,
+   "colliders": 19643,
+   "bodies": 627,
+   "hour": "09:14",
+   "weather": 0,
+   "canvas": [
+    800,
+    450
+   ],
+   "lost": false
+  }
+ ],
+ "errors": [],
+ "status": "COMPLETE",
+ "fresh": true,
+ "browser": "158.0.8127.0",
+ "preview": "传送至 L-2 · X -106.0 / Z -160.0",
+ "offer": "悬瀑望台 · 菌檐垂露 ◇ 沿北壁寻露 沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。",
+ "loaded": 89,
+ "closed": true
+}

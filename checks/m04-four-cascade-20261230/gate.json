@@ -1,0 +1,244 @@
+{
+ "scope": "Single offline diagnostic Web session. Travel to L-2 fork only. Measured real input with HUD state changes. No screenshot of the falling drop, no device performance, save or Android claim.",
+ "base": "e37e8827227d66160aa8c371456c0f81b2f62a51",
+ "manifest": "5f0af37a578a319171bc7a455ab38154b28ad043f61f6c61ea5f0ef3ad197011",
+ "driver": "4a0e97d6a71f3d774b7fd1aa232158bf653b4f0f0f9908e853e7318c739600ab",
+ "raw": "7946da7771c8da34ce8cc84ccb34071ee26280497972c7d6aa1f6300212fd8b4",
+ "exit": 0,
+ "attempts": 1,
+ "guard": "non-blocking flock -n -E 73 -o plus active renderer check",
+ "status": "COMPLETE",
+ "events": 18,
+ "allTrusted": true,
+ "quality": 2,
+ "adaptive": false,
+ "canvas": [
+  800,
+  450
+ ],
+ "preview": "传送至 L-2 · X -106.0 / Z -160.0",
+ "guards": 86,
+ "ungroundedSamples": [
+  50
+ ],
+ "walk": {
+  "start": 56,
+  "turn": 326,
+  "stamp": 446,
+  "rangeSamples": 66,
+  "stride": 6,
+  "walkUngrounded": 0,
+  "walkBodies": 627,
+  "walkColliders": 19643,
+  "eastXZ": 8.839256286621094,
+  "westXZ": 8.574722290039062,
+  "sumXZ": 17.413978576660156,
+  "z": -160.04745483398438,
+  "driftXYZ": 0.2645340065112679,
+  "toTargetXZ": 0.2703414191779537
+ },
+ "sceneRanges": {
+  "calls": {
+   "min": 454,
+   "median": 471.0,
+   "max": 477
+  },
+  "triangles": {
+   "min": 1227778,
+   "median": 1261502.0,
+   "max": 1352107
+  }
+ },
+ "stationaryWindow": [
+  {
+   "steps": 314,
+   "route": "看水珠落到下一层菌盖",
+   "calls": 471,
+   "triangles": 1227826
+  },
+  {
+   "steps": 320,
+   "route": "看水珠落到下一层菌盖",
+   "calls": 470,
+   "triangles": 1227778
+  },
+  {
+   "steps": 326,
+   "route": "← 沿干路回岔口 · 9 m",
+   "calls": 471,
+   "triangles": 1227826
+  }
+ ],
+ "observedWholeSceneDelta": [
+  1,
+  48
+ ],
+ "interpretation": "Matches one bead mesh in size. No per-mesh GPU attribution.",
+ "states": [
+  {
+   "label": "spawn",
+   "steps": 42,
+   "p": [
+    -0.00016321949078701437,
+    18.298063888549805,
+    114.99915313720703
+   ],
+   "title": "风语草原",
+   "route": "✧ 流灯茶棚 ↓ 52 m",
+   "renderer": {
+    "calls": 4685,
+    "triangles": 6610655
+   }
+  },
+  {
+   "label": "fork",
+   "steps": 49,
+   "p": [
+    -105.99839289814034,
+    -25.942,
+    -160.04744776918957
+   ],
+   "title": "沉星阶道",
+   "route": "",
+   "renderer": {
+    "calls": 453,
+    "triangles": 1314679
+   }
+  },
+  {
+   "label": "guide",
+   "steps": 56,
+   "p": [
+    -105.9983901977539,
+    -25.987893447875976,
+    -160.04745483398438
+   ],
+   "title": "沉星阶道",
+   "route": "→ 沿干路找幼菌 · 6 m",
+   "renderer": {
+    "calls": 454,
+    "triangles": 1316263
+   }
+  },
+  {
+   "label": "first",
+   "steps": 140,
+   "p": [
+    -100.30048370361328,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "title": "悬瀑望台",
+   "route": "站稳看北壁 · 找到小扇菌",
+   "renderer": {
+    "calls": 474,
+    "triangles": 1266016
+   }
+  },
+  {
+   "label": "east",
+   "steps": 188,
+   "p": [
+    -100.19274139404297,
+    -25.987901077270507,
+    -160.04745483398438
+   ],
+   "title": "悬瀑望台",
+   "route": "→ 顺着菌群找双檐 · 4 m",
+   "renderer": {
+    "calls": 472,
+    "triangles": 1263716
+   }
+  },
+  {
+   "label": "second",
+   "steps": 230,
+   "p": [
+    -97.26686096191406,
+    -25.987981185913085,
+    -160.04745483398438
+   ],
+   "title": "悬瀑望台",
+   "route": "站稳看北壁 · 等菌檐凝露",
+   "renderer": {
+    "calls": 471,
+    "triangles": 1230416
+   }
+  },
+  {
+   "label": "falling",
+   "steps": 266,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "title": "悬瀑望台",
+   "route": "看水珠落到下一层菌盖",
+   "renderer": {
+    "calls": 472,
+    "triangles": 1230418
+   }
+  },
+  {
+   "label": "observed",
+   "steps": 326,
+   "p": [
+    -97.15913391113281,
+    -25.987899169921874,
+    -160.04745483398438
+   ],
+   "title": "悬瀑望台",
+   "route": "← 沿干路回岔口 · 9 m",
+   "renderer": {
+    "calls": 471,
+    "triangles": 1227826
+   }
+  },
+  {
+   "label": "returned",
+   "steps": 446,
+   "p": [
+    -105.73385620117188,
+    -25.98782096862793,
+    -160.04745483398438
+   ],
+   "title": "沉星阶道",
+   "route": "已收录 · 一滴过双檐",
+   "renderer": {
+    "calls": 461,
+    "triangles": 1352107
+   }
+  }
+ ],
+ "nativeReferenceDeltas": {
+  "guide": {
+   "metres": 0.047482131002072034,
+   "cpuStep": 79,
+   "webStep": 56
+  },
+  "east": {
+   "metres": 0.0890787396748939,
+   "cpuStep": 212,
+   "webStep": 188
+  },
+  "falling": {
+   "metres": 0.3863368880959102,
+   "cpuStep": 330,
+   "webStep": 266
+  },
+  "returned": {
+   "metres": 0.09450129240745113,
+   "cpuStep": 505,
+   "webStep": 446
+  }
+ },
+ "shot": {
+  "bytes": 89222,
+  "sha256": "e7091052faf61ad79fb0233d667f156c90f8b8e05eaa87a46c2b60ff7e200521",
+  "steps": [
+   446,
+   530
+  ]
+ }
+}
