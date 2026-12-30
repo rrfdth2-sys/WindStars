@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:48 P0 主动传送全程诊断候选 / HOLD
+
+- [ac1ba9a](https://github.com/rrfdth2-sys/WindStars/commit/ac1ba9a4a4dde76fe621b6e6202b7032c91151b3)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/ac1ba9a4a4dde76fe621b6e6202b7032c91151b3/checks/p0-mirror-arrival-20261230/README.zh-CN.md) blob 7eb162b708c4bf52c818e3939b55863040ce5312；20文件分支/提交逐项回读。仅主动准备记录，原始地图确认一次、基准历史/暂停时间、确认同步及首RAF至10秒。完整高画质WorldCore CPU宿主实际草原→辉晶洞窟，确认外包围123.267ms含1求解32查询增量，确认后首计量器0.795ms，首行工作1359.177ms/线程CPU1270.868ms，下一行间隔1360.495ms（非手机或GPU）；154行518步后续求解与外部一致，站立判据1756.348ms。528普通回调计数及四普通报告/历史逐字节一致，无新常驻逐帧采样，52合成+5原生新旧解析通过、16坏样本拒绝、上限2400行927410B<2MiB。关图/迟到事件/后台/在座/取消/重选守门；真实Web锁忙73，未重试，Android/触控/系统选择器/HW未测。现APK仍不能跨传送记录，未应用候选或发包；画质/正式地图/存档/联锁不变，双挡架保留，新轨0m。
+
 ## 2026-12-30 · 12:44 M04 悬瀑望台菌檐垂露 Web 往返 PASS
 
 - [8bb2114](https://github.com/rrfdth2-sys/WindStars/commit/8bb211419f245a60a81589462c29102e3232ac9f)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/8bb211419f245a60a81589462c29102e3232ac9f/checks/m04-four-cascade-20261230/README.zh-CN.md) blob 14a9b1ed31420c4bfeac515705a02a8d867cb51b、[归来收录原图](https://github.com/rrfdth2-sys/WindStars/blob/8bb211419f245a60a81589462c29102e3232ac9f/checks/m04-four-cascade-20261230/return.jpg)。e37e882原四地同高画质真实软件Web，自然出生经正常自由地图至(-106,-160)，18可信事件，观察两菌檐、东8.839m西返8.575m/合17.414m、第446步HUD已收录；66沿路全接地，传送第50步短离地56恢复，86采样0旁路/回退/放行，结束距起点0.265m。整场步行454–477绘制、1227778–1352107面；原出生点4685绘制6610655面；局部已有原生近2批3996、远1批304、区外0，516000B属性数组不代表显存。收录先完成再截图，露滴近景/跨会话/Android/真机帧率未测。15文件回读，873源码及99摘要101入口相同，蓝蝶方案仍HOLD，无游戏差异，不发APK，0新轨、挡架/画质/地图/冻结基线不动。
