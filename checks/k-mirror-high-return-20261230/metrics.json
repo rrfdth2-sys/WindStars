@@ -1,0 +1,133 @@
+{
+  "scope": "CPU host, independent test, one diagnostic map jump and no further jump/reload. No hardware FPS.",
+  "source": "5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49",
+  "solves": 6000,
+  "sha256": "b475c92cfc47d49d6b161fe8a528c579adc5f3ea9aad20f63bf62c21c2d7a339",
+  "bodyParent": [
+    803158892473,
+    337
+  ],
+  "peer": "da02a6416f1fe279",
+  "order": "61b85c6ee1cbd910",
+  "identityVerifiedEveryStep": true,
+  "guardsEveryStep": [
+    5,
+    2
+  ],
+  "buffersEveryStep": [
+    1,
+    1
+  ],
+  "closedReceiverEveryStep": true,
+  "solverBypasses": 0,
+  "edgeOnly": {
+    "steps": 88,
+    "last": [
+      -93.33271026611328,
+      28.338793411254883,
+      -194.13955688476562
+    ],
+    "callEnabled": false,
+    "separateRun": true
+  },
+  "approach": {
+    "map": {
+      "x": -84.525,
+      "z": -182.91,
+      "label": "传送至 L0 · X -84.5 / Z -182.9",
+      "accepted": true,
+      "before": 24,
+      "after": 25,
+      "notice": "地图选点 · L0"
+    },
+    "walkM": 15.039461,
+    "walkXZ": 14.999495,
+    "air": [
+      [
+        81,
+        81
+      ]
+    ],
+    "inputSamples": 236,
+    "request": 355,
+    "stand": [
+      -94.51355743408203,
+      29.06889976501465,
+      -194.06378173828125
+    ]
+  },
+  "stops": [
+    {
+      "n": 355,
+      "event": "action",
+      "name": "call",
+      "s": 1.8000000000000007
+    },
+    {
+      "n": 355,
+      "event": "done",
+      "name": "click:call",
+      "s": 1.8000000000000007
+    }
+  ],
+  "airborneWalkingStrictPass": false,
+  "staleRiderOnFoot": [],
+  "last": {
+    "n": 6000,
+    "phase": "until:high",
+    "p": [
+      -94.51355743408203,
+      29.06889976501465,
+      -194.06378173828125
+    ],
+    "s": 44.11258526039849,
+    "v": 1.15,
+    "ground": true,
+    "cap": true,
+    "busy": false,
+    "mounted": false,
+    "station": "",
+    "arm": "power",
+    "gear": 1,
+    "call": false,
+    "board": false,
+    "rider": false,
+    "riding": "walk",
+    "fault": ""
+  },
+  "waiting": {
+    "railM": 42.312585,
+    "peakStandOffsetM": 0.0,
+    "occupied": [
+      [
+        651,
+        1053
+      ]
+    ],
+    "samples": 5646
+  },
+  "release": {
+    "rise": [
+      2470,
+      5488
+    ],
+    "upSteps": 3019,
+    "verticalM": 58.4351948,
+    "released": 5550,
+    "position": 36.083307585810985,
+    "crossedOldReference": 5719,
+    "arm": "brake",
+    "gate": [
+      false,
+      true
+    ],
+    "pins": [
+      false,
+      true
+    ],
+    "aligned": [
+      false,
+      true
+    ]
+  }
+}
