@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 22:29 P0 静止表现更新逐段归因 / HOLD 保留原版
+
+- [aac67d8](https://github.com/rrfdth2-sys/WindStars/commit/aac67d80b9b4e3bb91247b0b53e72f7543282415)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/aac67d80b9b4e3bb91247b0b53e72f7543282415/checks/p0-mobile-present-20261230/README.zh-CN.md) blob e98c41443edffe44c9ddf6db24503fc6697ca9f2，26文件回读。断线后从已发原APK437291b提取内置101项资源校验一致，原生三轮144步、真实高档软件Web 21回调。第54步原七表现段线程CPU T1/T2 2.439/3.831ms、Web墙3.200ms，旧102.839ms尖峰未复现；七项P95 8.705/9.406/4.300ms。Web 140/152同值属性记录，但两面板同步总仅0.173%不做补丁。步行后第四窗口地被更新108.517/84.136ms CPU、Web85.400ms墙钟（非旧七项，未细分生成器）；另T2小地图18窗口71.085ms CPU，第54步Web6.900ms。常规13176模拟查询1171表现查询12全量更新，五车两井双挡架0回退，状态同。真实键盘走1.652m、2秒模拟18.4493秒软件墙钟非手机；未触控乘降/长联运/安卓/硬件/像素，未改运行时、地图画质联锁冻结主干档，0新轨无APK。
+
 ## 2026-12-30 · 22:21 Forge 云环逐隼原创金隼离线参数化套件 / PASS，正式入库 HOLD
 
 - [36bc653](https://github.com/rrfdth2-sys/WindStars/commit/36bc6531811af1e70918d9677c2c8313f27fac96)、[68ed20e](https://github.com/rrfdth2-sys/WindStars/commit/68ed20e1fc77ba4d7a06f709977a024b699b2b48)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/68ed20e1fc77ba4d7a06f709977a024b699b2b48/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-kestrel-delivery.json) blob 5a065c4986a665ebe45e4f2c157bce1732b52306。3e3a3cb原创几何与原绘制函数，四组float32逐字节同、144姿态矩阵最大差5.69e−14，近194面/可选远154面（原游戏远处仍隐藏），翼展2.708m，原色发光权重保留，通用GLB不能直接显示动态发光。默认/双姿态2可编辑BLEND、6GLB读回、默认逐字回退与10拒绝，独立解压25成员摘要、无原宿主重开/近远输出逐字同。私有ZIP499415B SHA256 659f63c1121a8a3efbdea8d74ff9c509e86caee0a7d3cba65f19274fa4181997，已交付用户。美术/正式工坊注册HOLD，游戏/手机/Web未测，0碰撞灯轨，不改正式地图/冻结/主线/双挡架、无APK。
