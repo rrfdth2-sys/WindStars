@@ -1,0 +1,203 @@
+
+import {WebGLShadowMap} from "three/src/renderers/webgl/WebGLShadowMap.js"
+import {WebGLInfo} from "three/src/renderers/webgl/WebGLInfo.js"
+import {WebGLRenderList} from "three/src/renderers/webgl/WebGLRenderLists.js"
+const owners=new WeakMap()
+let at='boot'
+const phase=k=>at=k
+const add=T.Object3D.prototype.add
+T.Object3D.prototype.add=function(...xs){
+ for(const x of xs)if(x&&!owners.has(x))owners.set(x,at)
+ return add.apply(this,xs)
+}
+const source=main.split('\n'),partOf=(a,b)=>source.slice(a-1,b).join('\n')+'\n'
+function fromTS(names,values,body){
+ const out=ts.transpileModule(body,{reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}})
+ assert.equal(out.diagnostics?.length??0,0)
+ return Function(...names,out.outputText)(...values)
+}
+function detailsAtBoot(scene){
+ return fromTS(['scene','V','T'],[scene,T.Vector3,T],partOf(211,223)+'return details;')
+}
+async function addExtras(scene,mod,land,book){
+ const {AmbientDrift}=await mod('world/ambient-drift'),{found}=(await mod('core/save')).legacyView(book.data)
+ const args={scene,T,found,phase,AmbientDrift,...land,...await mod('art')}
+ assert.equal(found.length,0)
+ return fromTS(Object.keys(args),Object.values(args),[
+   "phase('contact');",partOf(267,278),"phase('clouds');",partOf(279,292),
+   "phase('stars');",partOf(329,367),"phase('drift');",partOf(368,368),"phase('weather');",partOf(369,412),
+   "return {contact,clouds,stars,points,ambientDrift,streaks}"].join('\n'))
+}
+function makeFrame(ctx){
+ const args={...ctx,...ctx.extras,phase,V:T.Vector3}
+ return fromTS(Object.keys(args),Object.values(args),[
+  'const p=game.p,distance=6.25,quality=2,paused=false,lens=false,step=1/60,acc=.5*step,free=null;',
+  'const shaftLayer=()=>rail.liveLayer?.()??null,select=()=>({selectedIndex:0}),input=()=>({checked:true});',
+  'let swimDrop=0,shoulder=0,hour=book.data.clock.hour,t=0,yaw=0,pitch=.115;',
+  partOf(1114,1115),partOf(1138,1203),
+  'return function route(dt:number){ t+=dt; hour+=dt/60;({yaw,pitch}=io.read());phase("runtime")',
+  partOf(1267,1315),partOf(1320,1320),partOf(1330,1354),
+  'phase("eco");',partOf(1355,1355),'phase("grass");',partOf(1356,1356),
+  'phase("runtime");',partOf(1357,1382),
+  'wayfinding.update(p,world.layer(p),game.swim,false);',
+  partOf(1493,1506),'}'
+ ].join('\n'))
+}
+const three=read(require.resolve('three/src/renderers/WebGLRenderer.js'),'utf8')
+function renderLists(world,mainCamera,layer){
+ const geometry=spatialStage(world,mainCamera,layer)
+ const THREE_GL={TRIANGLES:4,POINTS:0,LINES:1,LINE_LOOP:2,LINE_STRIP:3,DEPTH_BITS:3414,
+   getParameter:k=>{assert.equal(k,3414);return 24}}
+ const info=WebGLInfo(THREE_GL);info.autoReset=false
+ const layers={},objects={update:obj=>{_this.auditor?.update(obj);return obj.geometry}}
+ const noop=()=>{}
+ const _this={info,capabilities:{maxTextureSize:8192,logarithmicDepthBuffer:false},getContext:()=>THREE_GL,
+   domElement:{width:800,height:450},sortObjects:true,xr:{enabled:false},clippingPlanes:[],localClippingEnabled:false,
+   getActiveCubeFace:()=>0,getActiveMipmapLevel:()=>0,getRenderTarget:()=>target,setRenderTarget:x=>target=x,
+   state:{setBlending:noop,setScissorTest:noop,viewport:noop,buffers:{depth:{getReversed:()=>false,setTest:noop},color:{setClear:noop}}},
+   copyFramebufferToTexture:noop,clear:noop}
+ _this.shadowMap=new WebGLShadowMap(_this,objects,_this.capabilities)
+ Object.assign(_this.shadowMap,{enabled:true,type:T.PCFSoftShadowMap})
+ let target=null, view='', frame, step, rows,track
+ const api=Function('T','objects','_this','WebGLRenderList',[
+   'const {FrontSide,BackSide,DoubleSide}=T, _vector4=new T.Vector4();',
+   'let currentRenderList,currentRenderState,_frustum,_projScreenMatrix;',
+   slice(three,'function projectObject( ','function renderScene( '),
+   slice(three,'function renderObjects( ','function getProgram( '),
+   'function count(geometry,material,object,group){',slice(three,'let index = geometry.index;','bindingStates.setup( object, material, program, geometry, index );'),
+   'return [drawStart,drawCount]}',
+   'return {count,project(scene,camera,state,fr,pv){currentRenderState=state;_frustum=fr;_projScreenMatrix=pv;',
+   'currentRenderList=new WebGLRenderList();currentRenderList.init();projectObject(scene,camera,0,true);',
+   'currentRenderList.finish();currentRenderList.sort(null,null);return currentRenderList},renderObjects}'
+ ].join('\n'))(T,objects,_this,WebGLRenderList)
+ const watchFrustum=(cam,pass,base)=>{
+   const pv=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
+   const f=base?base.clone():new T.Frustum().setFromProjectionMatrix(pv)
+   const data=frame.cull[pass]={tested:0,rejected:0}
+   for(const method of ['intersectsObject','intersectsSprite']){
+     const fn=f[method]
+     f[method]=function(o){data.tested++;const hit=fn.call(this,o);if(!hit)data.rejected++;return hit}
+   }
+   return {pv,f}
+ }
+ _this.render=function(scene,camera){
+   view=scene!==world?'grade':camera===mainCamera?'main':'mirror'
+   if(scene.matrixWorldAutoUpdate)scene.updateMatrixWorld()
+   if(!camera.parent&&camera.matrixWorldAutoUpdate)camera.updateMatrixWorld()
+   if(scene.isScene)scene.onBeforeRender(_this,scene,camera,target)
+   const {pv,f}=watchFrustum(camera,view)
+   const lights=[]
+   const list=api.project(scene,camera,{pushLight:noop,pushShadow:x=>lights.push(x)},f,pv)
+   _this.auditor?.advance();assert.equal(list.transmissive.length,0)
+   assert(!scene.background||scene.background.isColor)
+   const save=view
+   if(lights.length&&_this.shadowMap.autoUpdate){
+     assert(lights.length===1&&lights[0].isDirectionalLight&&save==='main')
+     view='shadow'
+     const shadow=lights[0].shadow
+     const get=shadow.getFrustum
+     shadow.getFrustum=()=>watchFrustum(shadow.camera,'shadow',get.call(shadow)).f
+     try{_this.shadowMap.render(lights,scene,camera)}finally{shadow.getFrustum=get}
+     view=save
+   }else _this.shadowMap.render(lights,scene,camera)
+   api.renderObjects(list.opaque,scene,camera)
+   api.renderObjects(list.transparent,scene,camera)
+   if(scene.isScene)scene.onAfterRender(_this,scene,camera)
+ }
+ _this.renderBufferDirect=function(cam,scene,g,m,o,group){
+   assert(!o.isBatchedMesh&&!g.isInstancedBufferGeometry&&!m.wireframe)
+   const range=api.count(g,m,o,group)
+   if(!range)return
+   const [start,n]=range,k=o.isInstancedMesh?o.count:1
+   if(o.isInstancedMesh&&!k)return
+   const mode=o.isMesh||o.isSprite?4:o.isPoints?0:o.isLineSegments?1:o.isLineLoop?2:o.isLine?3:-1
+   assert(mode>=0)
+   info.update(n,mode,k);_this.auditor?.draw(view,o,g,view==='shadow'?(Array.isArray(o.material)?o.material[group.materialIndex]:o.material):m,k,n,start,cam)
+   const src=Array.isArray(o.material)?o.material[group.materialIndex]:o.material
+   const row={pass:view,owner:view==='grade'?'grade':owners.get(o)||'?',name:o.name,parent:o.parent?.name||'',
+     id:o.id,kind:o.isSprite?'sprite':o.isInstancedMesh?'instanced':o.isSkinnedMesh?'skin':o.type,
+     geometry:g.type,material:src.type,transparent:+!!src.transparent,double:+(src.transparent&&src.side===2&&!src.forceSinglePass),
+     instances:k,triangles:mode===4?n*k/3:0,start,n,mode}
+   if(!frame.passes[view])frame.passes[view]=[0,0]
+   const v=frame.passes[view];v[0]++;v[1]+=row.triangles
+   if(track&&[42,118,148,160,178,184].includes(step)){
+     geometry.inspect(row,o,g,src,cam);rows.push(row)
+   }
+ }
+ _this.begin=(n,on)=>{geometry.begin();step=n;track=on;info.reset();rows=[];frame={passes:{},cull:{}}}
+ _this.finish=()=>{
+   if(rows.length){flush('rows-'+step+'.json',rows);flush('vp-'+step+'.json',geometry.end())}
+   return {...frame,counts:{...info.render}}
+ }
+ _this.index=()=>step
+ _this.saveA=()=>{const snapshot={frame,track,rows,counts:{...info.render}};frame={passes:{},cull:{}};rows=[];track=false;info.reset();return snapshot}
+ _this.restoreA=s=>{frame=s.frame;rows=s.rows;track=s.track;Object.assign(info.render,s.counts)}
+ return _this
+}
+function spatialStage(scene,mainCamera,layer){
+ const doc=read('src/world/p0-terrain59.ts','utf8')
+ assert.equal(sha(doc),'8b8e7aefc05ee2e77f5eab2d01e2d22530afce4ab5bc273298ed5e547a789a63')
+ const ground=fromTS(['T','scene'],[T,scene],slice(doc,'const identity =','// Adapted from P0-02')+'return ground(scene)')
+ assert(ground)
+ const local=new T.Box3(),global=new T.Box3(),part=new T.Box3(),pivot=new T.Vector3(),eye=new T.Vector3()
+ const mat=new T.Matrix4(),f=new T.Frustum(),pv=new T.Matrix4()
+ let pass,checked
+ function concealed(b){
+  if(!checked)return false
+  const {min:l,max:h}=b
+  return ground.hidden(mainCamera,{x0:l.x,y0:l.y,z0:l.z,x1:h.x,y1:h.y,z1:h.z})
+ }
+ function inspect(row,o,g,m,cam){
+   if(row.pass==='grade'){row.layer='screen';row.d=-1;row.y='screen';return}
+   if(cam!==pass){
+     pass=cam
+     f.setFromProjectionMatrix(pv.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
+     checked=cam===mainCamera&&cam.near>=.06&&cam.near<=.2&&cam.far<=1000&&cam.projectionMatrix.elements[11]===-1&&ground.ready(cam)
+     if(cam===mainCamera)assert(checked)
+     renderCameras[row.pass]={eye:cam.position.toArray(),pv:pv.toArray()}
+   }
+   row.mat=m.name
+   row.casts=!!o.castShadow
+   row.frustum=!!o.frustumCulled
+   row.branch=[]
+   for(let p=o.parent;p&&p!==scene;p=p.parent)if(p.name)row.branch.push(p.name)
+   if(row.name.startsWith('p0-59/m02.forge.'))row.owner='forge59'
+   if(row.name.startsWith('p0-59/')&&row.owner==='runtime')row.owner='returns59'
+   if(row.name.includes('/plants/bower-'))row.owner='bower'
+   if(o.isSprite||o.isSkinnedMesh||!g.attributes.position?.count){
+     global.setFromCenterAndSize(pivot.setFromMatrixPosition(o.matrixWorld),new T.Vector3())
+     row.test='origin'
+   }else{
+     local.setFromBufferAttribute(g.attributes.position)
+     if(o.isInstancedMesh&&row.owner==='scenery'&&/Leaves|Flowers|Vine/.test(m.name)){
+       const dx=.018*Math.max(0,local.max.y)
+       local.expandByVector(pivot.set(dx,0,dx*.31))
+     }
+     global.makeEmpty()
+     const detail=o.isInstancedMesh&&['scenery','bloom','world','rail'].includes(row.owner)
+     let miss=0,cover=0
+     for(let i=0;i<row.instances;++i){
+       if(o.isInstancedMesh){o.getMatrixAt(i,mat);mat.premultiply(o.matrixWorld)}
+       else mat.copy(o.matrixWorld)
+       part.copy(local).applyMatrix4(mat).expandByScalar(.10)
+       global.union(part)
+       if(detail){
+         if(!f.intersectsBox(part))miss++
+         else if(concealed(part))cover++
+       }
+     }
+     if(detail)row.units={miss,cover}
+     row.test='raw'
+     row.out=+!f.intersectsBox(global)
+     row.below=+concealed(global)
+   }
+   row.bbox=[...global.min.toArray(),...global.max.toArray()]
+   global.getCenter(pivot)
+   row.d=pivot.distanceTo(mainCamera.position)
+   row.y=global.max.y<0?'below':global.min.y>=0?'above':'span'
+   row.layer=layer(pivot)
+   row.flags=[+!!m.isShaderMaterial,+!!m.displacementMap,+!!m.transparent,+!!o.isSkinnedMesh,+!!Object.keys(g.morphAttributes||{}).length]
+ }
+ let renderCameras={}
+ return {inspect,begin(){pass=null;renderCameras={}},end:()=>renderCameras}
+}

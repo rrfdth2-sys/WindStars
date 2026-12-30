@@ -1,0 +1,42 @@
+
+ const event=(action,extra={})=>actions.push({action,...fn(),...extra})
+ const camera=new T.PerspectiveCamera(56,800/450,.07,950)
+ camera.layers.enable(1)
+ const renderer=renderLists(scene,camera,p=>world.layer(p))
+ const undo=(await mod("world/p0-terrain59")).installTerrain59(renderer,scene,camera)
+ assert(typeof undo==="function")
+ const {depthRegion}=await mod("world/strata")
+ const {day}=await mod("sky"),grade=new (await mod('render')).Grade()
+ const ctx={T,scene,camera,canvas,world,phys,rail,school,sky,grade,renderer,m04d,m04tour,wayfinding,zone,hero,game,meadow04,lod,range,eco,grass,court,cascades,optics,landmarks,details,extras,day,depthRegion,io,book,...land}
+ const advance=makeFrame(ctx)
+ const finishPair=comparisons(scene,renderer,camera,ctx)
+ const refs=JSON.parse(here('refs.json')),frames=[]
+ let n=0
+ rail.updateUI()
+ for(const next of [6,12,18,24,30,36,...Object.keys(refs).map(Number)]){
+   const dt=(next-n)/60
+   assert(dt>0&&dt<=.1)
+   for(;n<next;n++)io.simulate(1/60)
+   const st=runState()
+   assert(st.steps===n&&!st.fallback&&st.buffers.length===2&&st.buffers.every(Boolean)&&!st.rider&&!st.carrier)
+   const track=!!refs[next]
+   renderer.begin(next,track)
+   assert.equal(io.read().yaw,0)
+   assert(!dialog.open&&!game.swim&&!game.fly)
+   advance(dt)
+   const frame=renderer.finish()
+   if(track){
+      const ref=refs[next]
+      const dev=game.p.distanceTo(new T.Vector3(...ref.p))
+      console.log(n,dev.toFixed(6),frame.counts.calls-ref.calls,frame.counts.triangles-ref.triangles)
+      frames.push({n,ref,...frame,dev,p:game.p.toArray(),eye:camera.position.toArray(),fov:camera.fov,pose:io.read().pitch,
+        ground:phys.grounded,active:st.active,total:st.total,route:prompt()})
+   }
+   if(n===48)choice(openGuide(),"m04Bower","沿花坡寻蓝蝶","bower")
+   if(n===52)io.key('KeyW',true)
+   if(n===160)io.key('KeyW',false)
+ }
+ assert(n===184&&phys.grounded&&game.p.distanceTo(new T.Vector3(...refs[n].p))<.02)
+ flush('frames.json',frames)
+ finishPair()
+ undo()

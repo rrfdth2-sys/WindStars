@@ -1,0 +1,264 @@
+
+import {WebGLObjects} from 'three/src/renderers/webgl/WebGLObjects.js'
+import {WebGLAttributes} from 'three/src/renderers/webgl/WebGLAttributes.js'
+import {makeFarTreeView} from './tree.mjs'
+const farName=o=>o.name.startsWith('cc0/CommonTree_5/CommonTree_1/')
+const stamp=()=>Number(process.hrtime.bigint())/1e6
+function watchUploads(){
+ const info={render:{frame:0}}
+ let traffic=0,buffer
+ const gl={FLOAT:5126,ARRAY_BUFFER:34962,createBuffer:()=>({}),bindBuffer:(t,b)=>buffer=b,
+   bufferData(t,a){traffic+=a.byteLength;buffer.words=a.slice()},
+   bufferSubData(t,start,a){assert.equal(start,0);traffic+=a.byteLength;buffer.words.set(a)},
+   deleteBuffer(){}}
+ const attrs=WebGLAttributes(gl)
+ const gpu=WebGLObjects(gl,{get:(o,g)=>g,update(){}},attrs,info)
+ return {step(){info.render.frame++},bytes(){return traffic},see(o){gpu.update(o)},
+   check(o){for(const a of [o.instanceMatrix,o.instanceColor])if(a){
+     const vs=attrs.get(a).buffer.words
+     for(let i=0;i<o.count*a.itemSize;i++)assert(Object.is(vs[i],a.array[i]))
+   }}}
+}
+// Independent clip proof. For each omitted instance take all source vertices,
+// including unused ones. Evaluate each normalized clip half-space at BOTH
+// extrema of the actual local sway; one plane must separate the complete tree part.
+function certify(o,index,cam){
+ const pv=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
+ const model=new T.Matrix4(),v=new T.Vector3()
+ o.getMatrixAt(index,model);model.premultiply(o.matrixWorld)
+ const p=o.geometry.getAttribute('position'),leaf=o.material.name==='Leaves_NormalTree'
+ assert(p.count===(leaf?2600:2273)&&!o.castShadow)
+ const q=pv.elements,eps=.085
+ for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+   const nx=q[3]+sign*q[axis],ny=q[7]+sign*q[4+axis],nz=q[11]+sign*q[8+axis],d=q[15]+sign*q[12+axis]
+   const norm=Math.hypot(nx,ny,nz)
+   let best=-Infinity
+   for(let i=0;i<p.count&&best< -eps;i++){
+     const y=p.getY(i),amp=leaf ? .018*Math.max(0,y):0
+     for(const z of [-amp,amp]){
+       v.set(p.getX(i)+z,y,p.getZ(i)+.31*z).applyMatrix4(model)
+       best=Math.max(best,(nx*v.x+ny*v.y+nz*v.z+d)/norm)
+     }
+   }
+   if(best< -eps)return -best
+ }
+ throw Error('unconfirmed clip exclusion')
+}
+function comparisons(scene,r,mainCamera,ctx){
+ const start=stamp()
+ const view=makeFarTreeView(scene)
+ assert(view,'expected eligible far instances')
+ const init=stamp()-start, fixtures=[],results=[]
+ const base=scene.children.filter(farName)
+ const states=base.map(o=>({o,n:o.count,m:o.instanceMatrix.array,c:o.instanceColor?.array,
+   geom:o.geometry,mat:o.material,tex:o.material.map,root:o.parent,cast:o.castShadow}))
+ // A never sees B's needsUpdate version bumps. Its GPU mirror uses immutable
+ // baseline attributes. Check source arrays against those immutable snapshots.
+ const stable=new Map(base.map(o=>[o,o.clone(false)]))
+ const uploadObject=o=>phase?o:stable.get(o)
+ const traffic=[watchUploads(),watchUploads()]
+ let phase=0,active=false,seq=[[],[]]
+ const old=r.render
+ r.auditor={update(o){if(farName(o))traffic[phase].see(uploadObject(o))},advance(){traffic[phase].step()},
+  draw(pass,o,g,m,k,n,start,cam){
+   if(!active)return
+   const far=farName(o)
+   if(far){assert(pass!=='shadow');traffic[phase].check(uploadObject(o))}
+   const item=[pass,o.id,g.id,m.id,start,n,k,m.side]
+   if(far)item.push(Array.from(o.instanceMatrix.array.slice(0,k*16)),o.instanceColor?Array.from(o.instanceColor.array.slice(0,k*3)):null)
+   seq[phase].push(item)
+  }}
+ const check=()=>{for(const s of states){
+    const o=s.o
+    assert(o.count===s.n&&o.instanceMatrix.array===s.m&&o.instanceColor?.array===s.c&&o.geometry===s.geom&&
+      o.material===s.mat&&o.parent===s.root&&o.material.map===s.tex&&o.castShadow===s.cast)
+ }}
+ const qa=()=>sha(JSON.stringify(states.map(s=>[s.o.name,s.o.count,...s.o.instanceMatrix.array,...s.o.instanceColor?.array||[]])))
+ const seed=qa()
+ const farMap=new Map(base.map(o=>[o.id,o]))
+ const paired=[42,118,148,160,178,184]
+ r.render=function(s,cam){
+   if(s!==scene){
+     const result=old.call(this,s,cam);traffic[1].step();return result
+   }
+   const n=r.index()
+   const before=traffic.map(q=>q.bytes())
+   active=paired.includes(n)
+   const lane=cam===mainCamera?'main':'mirror'
+   seq=[[],[]]
+   old.call(this,s,cam)
+   const mem=r.saveA()
+   phase=1
+   const call=()=>old.call(this,s,cam)
+   try{view(r,cam,call)}finally{phase=0;r.restoreA(mem)}
+   if(!active)return
+   check()
+   assert.equal(qa(),seed)
+   const [A,B]=seq,kept=[],detail=[]
+   let all=0,hits=0,removed=0,minGap=Infinity,z=0
+   for(const a of A){
+     const o=farMap.get(a[1])
+     if(!o){assert.deepEqual(B[z],a);kept.push(a);z++;continue}
+     const b=B[z]?.[1]===a[1]?B[z++]:null
+     if(b){assert.deepEqual(a.slice(0,6),b.slice(0,6));assert.equal(a[7],b[7]);assert.equal(!!a[9],!!b[9])}
+     const indexes=[]
+     let j=0
+     for(let i=0;i<a[6];i++){
+       const matrix=a[8].slice(i*16,i*16+16)
+       all++
+       if(b&&j<b[6]&&matrix.every((x,l)=>Object.is(x,b[8][j*16+l]))){
+         if(a[9])assert.deepEqual(a[9].slice(i*3,i*3+3),b[9].slice(j*3,j*3+3))
+         indexes.push(i);j++;hits++
+       }else{
+         minGap=Math.min(minGap,certify(o,i,cam))
+         removed+=a[5]/3
+       }
+     }
+     assert.equal(j,b?.[6]??0)
+     detail.push([o.name,o.material.name,a[5]/3,a[6],indexes])
+   }
+   assert.equal(z,B.length)
+   const total=ar=>ar.reduce((v,i)=>v+(farMap.has(i[1])?i[5]*i[6]/3:0),0)
+   assert.equal(total(A)-total(B),removed)
+   const aCalls=A.length,bCalls=B.length,shadow=A.filter(x=>x[0]==='shadow').length
+   results.push({n,lane,aCalls,bCalls,shadow,unchanged:kept.length,source:total(A),target:total(B),removed,all,hits,minGap,
+     bytes:traffic.map((q,i)=>q.bytes()-before[i]),restored:qa()===seed,detail:sha(JSON.stringify(detail))})
+   if(n===184)flush('order-'+lane+'.json',detail)
+   if(n===184)fixtures.push(cam.clone())
+ }
+ return ()=>{check();assert.equal(qa(),seed)
+   flush('paired.json',{init,base:base.length,instances:base.reduce((a,b)=>a+b.count,0),seed,results,uploads:traffic.map(t=>t.bytes())})
+   robustness(scene,r,view,fixtures,base,check,qa,ctx)
+   r.render=old
+ }
+}
+
+// Post-route, detached camera/clone cases only. Never move the player.
+function robustness(scene,r,view,fixtures,base,check,qa,ctx){
+ assert.equal(fixtures.length,2)
+ const camera=fixtures[1],fixed=qa()
+ const counts=base.map(o=>o.count)
+ function call(cam,cb){
+   view(r,cam,()=>{scene.onBeforeRender(r,scene,cam,null);cb?.()})
+ }
+ let chosen,negative=false
+ const sweeps=[]
+ for(const angle of [0,.35,-.45,1.45,-1.7,Math.PI,.005,0]){
+   const test=camera.clone()
+   test.rotation.y+=angle;test.updateMatrixWorld(true)
+   let rejected=0,full=0
+   const proof=[]
+   call(test,()=>base.forEach((o,k)=>{
+     if(o.count===counts[k]){full++;return}
+     if(!chosen&&o.count>0&&o.instanceColor)chosen=o
+     const packed=o.instanceMatrix.array.slice(0,o.count*16)
+     proof.push([o,k,packed])
+   }))
+   check()
+   for(const [o,k,packed] of proof){
+     let j=0
+     for(let i=0;i<counts[k];i++){
+       const src=o.instanceMatrix.array.subarray(i*16,i*16+16)
+       if(src.every((x,q)=>Object.is(x,packed[j*16+q]))){j++;continue}
+       certify(o,i,test);rejected++
+     }
+     assert.equal(j*16,packed.length)
+   }
+   sweeps.push({angle,full,rejected})
+ }
+ assert(chosen&&sweeps[0].rejected>0&&sweeps[0].rejected===sweeps.at(-1).rejected)
+ for(const o of base)if(o.visible&&!negative)for(let j=0;j<o.count;j++){
+   try{certify(o,j,camera)}catch(e){
+     assert.equal(e.message,'unconfirmed clip exclusion');negative=true;break
+   }
+ }
+ assert(negative)
+ const flag=scene.onBeforeRender,own=Object.hasOwn(scene,'onBeforeRender')
+ assert.throws(()=>call(camera,()=>{throw Error('abort frame')}),/abort frame/)
+ check()
+ assert(scene.onBeforeRender===flag&&Object.hasOwn(scene,'onBeforeRender')===own&&qa()===fixed)
+ const detached=new T.Scene(),sun=new T.DirectionalLight(),m=chosen.clone(false)
+ m.geometry=chosen.geometry.clone()
+ m.material=chosen.material.clone()
+ m.material.customProgramCacheKey=chosen.material.customProgramCacheKey
+ m.material.onBeforeCompile=chosen.material.onBeforeCompile
+ sun.castShadow=true
+ detached.add(sun,m);detached.updateMatrixWorld(true)
+ const filter=makeFarTreeView(detached),raw=m.count,guards=[]
+ assert(filter)
+ const run=(cam=camera)=>{
+   let count
+   filter(r,cam,()=>{detached.onBeforeRender(r,detached,cam,null);count=m.count})
+   assert.equal(m.count,raw)
+   return count
+ }
+ const reduced=run()
+ assert(reduced>0&&reduced<raw)
+ function fallback(label,owner,key,bad){
+   const val=owner[key],own=Object.hasOwn(owner,key)
+   try{owner[key]=bad;assert.equal(run(),raw);guards.push(label)}
+   finally{if(own)owner[key]=val;else Reflect.deleteProperty(owner,key)}
+   assert.equal(run(),reduced)
+ }
+ fallback('new caster',m,'castShadow',true)
+ fallback('shader changed',m.material,'onBeforeCompile',()=>{})
+ fallback('material texture changed',m.material,'map',new T.Texture())
+ fallback('transparency',m.material,'transparent',true)
+ fallback('transform changed',m,'matrixWorld',new T.Matrix4().makeTranslation(2,0,0))
+ fallback('matrix write without version',m.instanceMatrix.array,12,m.instanceMatrix.array[12]+.125)
+ fallback('instance buffer',m,'instanceMatrix',m.instanceMatrix.clone())
+ fallback('color replacement',m,'instanceColor',m.instanceColor.clone())
+ fallback('extra visitor',m,'onBeforeRender',()=>{})
+ fallback('VSM',r.shadowMap,'type',T.VSMShadowMap)
+ fallback('XR',r.xr,'enabled',true)
+ fallback('clip',r,'localClippingEnabled',true)
+ fallback('override',detached,'overrideMaterial',new T.MeshBasicMaterial())
+ assert.equal(run(new T.OrthographicCamera()),raw)
+ const bad=camera.clone()
+ bad.projectionMatrix.elements[0]=NaN
+ assert.equal(run(bad),raw)
+ m.geometry.attributes.position.needsUpdate=true
+ assert.equal(run(),raw)
+ guards.push('orthographic','invalid matrix','geometry version')
+ const mid=new T.Vector3(),matrix=new T.Matrix4()
+ chosen.getMatrixAt(0,matrix);mid.setFromMatrixPosition(matrix)
+ const sibling=scene.children.find(o=>o.name===chosen.name.replace('/CommonTree_5/','/CommonTree_1/')&&o.material.name===chosen.material.name)
+ assert(sibling?.castShadow)
+ const lod=[]
+ try{
+  for(const x of [105.9,106.1,105.9,106.1]){
+    const probe=camera.clone()
+    probe.position.copy(mid);probe.position.z+=x;probe.lookAt(mid);probe.updateMatrixWorld(true)
+    ctx.lod(probe,2,false)
+    assert.equal(chosen.visible,x>106)
+    assert.equal(sibling.visible,x<106)
+    call(probe,()=>{assert.equal(chosen.visible,x>106);assert.equal(sibling.visible,x<106)})
+    lod.push([x,+sibling.visible,+chosen.visible])
+    check()
+  }
+ }finally{ctx.lod(ctx.camera,2,false)}
+ assert.equal(qa(),fixed)
+ // CPU cost of the two synchronous list filters and restoration only.
+ // No fake frame rate and no WebGL work in this timed region.
+ function one(b){
+   for(const c of fixtures){
+     if(b)call(c)
+     else scene.onBeforeRender(r,scene,c,null)
+   }
+ }
+ for(let i=0;i<32;i++){one(true);one(false)}
+ const timings=[]
+ for(const b of [false,true,true,false]){
+   const raw=[]
+   for(let i=0;i<24;i++){
+     const start=process.threadCpuUsage(),wall=stamp()
+     for(let q=0;q<8;q++)one(b)
+     const ms=stamp()-wall, cpu=process.threadCpuUsage(start)
+     raw.push([Math.round(ms*1000),cpu.user+cpu.system])
+   }
+   timings.push({leg:b?'B':'A',block:8,us:raw})
+ }
+ check()
+ assert.equal(qa(),fixed)
+ flush('guards.json',{sweeps,negative,abortRestored:true,detached:[raw,reduced],guards,lod,timings})
+}

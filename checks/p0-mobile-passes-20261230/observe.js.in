@@ -1,0 +1,97 @@
+// Test context only. No global renderer handle or changes to game assets.
+const channel=new EventTarget()
+window.__THREE_DEVTOOLS__=channel
+let renderer
+channel.addEventListener("observe",({detail:d})=>{
+ if(d.isWebGLRenderer&&d.domElement?.id==="world")renderer=d
+})
+window.__wsTreePair=function(){
+ delete window.__wsTreePair
+ const r=renderer
+ if(!r)throw Error("renderer observer absent")
+ const c=r.domElement,gl=r.getContext(),old=r.render,orig=r.renderBufferDirect
+ const report={scope:"Three r180, same-event redraw A B A. No timing interpretation.",passes:[]}
+ let release=Infinity,active=false,done=false,tree,world,sun
+ const key=e=>{if(e.isTrusted&&e.code==="KeyW")release=c.__p0SealedRead().steps}
+ document.addEventListener("keyup",key,true)
+ const send=(k,x)=>console.log("treeProbe "+JSON.stringify({k,x}))
+ const assert=(b,why)=>{if(!b)throw Error(why)}
+ const info=()=>[r.info.render.calls,r.info.render.triangles]
+ const minus=(a,b)=>[a[0]-b[0],a[1]-b[1]]
+ const add=(a,b)=>{a[0]+=b[0];a[1]+=b[1]}
+ const read=(t)=>{
+   const width=t?t.width:c.width,height=t?t.height:c.height,raw=new Uint8Array(width*height*4)
+   if(t)r.readRenderTargetPixels(t,0,0,width,height,raw)
+   else{
+     assert(gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)===null,"framebuffer")
+     gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,raw)
+   }
+   const u=new Uint32Array(raw.buffer)
+   let hash=2166136261,mixed=0
+   for(let i=0;i<u.length;i++){hash=Math.imul(hash^u[i],16777619);if(u[i]!==u[0])mixed++}
+   return {width,height,tag:hash>>>0,mixed,u}
+ }
+ const compare=(a,b)=>{
+   assert(a.u.length===b.u.length,"length")
+   let n=0
+   for(let i=0;i<a.u.length;i++)if(a.u[i]!==b.u[i])n++
+   const {width,height,tag,mixed}=b
+   return {width,height,tag,mixed,different:n}
+ }
+ const draw=(s,cam,lane,leg)=>{
+   const tally={all:[0,0],shadow:[0,0],far:[0,0],bower:[0,0],allExceptFar:[0,0]}
+   const ids=[]
+   r.renderBufferDirect=function(view,sc,geo,mat,o,...rest){
+      const start=info()
+      const val=orig.call(this,view,sc,geo,mat,o,...rest)
+      const delta=minus(info(),start)
+      add(tally.all,delta)
+      if(view!==cam)add(tally.shadow,delta)
+      if(o.name.startsWith('cc0/CommonTree_5/CommonTree_1/'))add(tally.far,delta)
+      else{add(tally.allExceptFar,delta);ids.push([o.id,geo.id,delta[0],delta[1]])}
+      if(o.name.includes('/plants/bower-'))add(tally.bower,delta)
+      return val
+   }
+   try{
+     const start=info()
+     if(leg==='B'&&lane!=='grade')tree(r,cam,()=>old.call(r,s,cam))
+     else old.call(r,s,cam)
+     assert(String(minus(info(),start))===String(tally.all),'draw accounting')
+   }finally{r.renderBufferDirect=orig}
+   return {tally,ids:JSON.stringify(ids),data:read(r.getRenderTarget()),depth:lane==='main'?read(sun.shadow.map):null}
+ }
+ const stop=()=>{done=true;document.removeEventListener("keyup",key,true);r.render=old;r.renderBufferDirect=orig}
+ r.render=function(s,cam){
+   if(done||release===Infinity)return old.call(this,s,cam)
+   const n=c.__p0SealedRead().steps,target=r.getRenderTarget()
+   if(!active&&(!(n>=release+12)||!target||!cam.isPerspectiveCamera))return old.call(this,s,cam)
+   try{
+     if(!active){
+       world=s;sun=s.children.find(o=>o.isDirectionalLight&&o.castShadow)
+       tree=makeFarTreeView(world)
+       assert(tree&&sun?.shadow?.map&&c.width===800&&c.height===450,"binding")
+       const t=c.c03ReadOnly
+       report.anchor={release,n,p:t.p,ground:t.grounded,quality:document.getElementById('quality').selectedIndex,
+         adaptive:document.getElementById('adaptive').checked}
+       active=true;send("anchor",report.anchor)
+     }
+     const lane=s!==world?"grade":target?"mirror":"main"
+     assert(["mirror","main","grade"][report.passes.length]===lane,'order')
+     const a=draw(s,cam,lane,'A'),b=draw(s,cam,lane,'B'),back=draw(s,cam,lane,'A2')
+     const passes=[a,b,back]
+     const record={lane,eye:cam.position.toArray(),fov:cam.fov,tallies:passes.map(p=>p.tally),
+       pixels:passes.map(p=>compare(a.data,p.data)),shadowPixels:a.depth?passes.map(p=>compare(a.depth,p.depth)):null,
+       sameOther:passes.every(p=>p.ids===a.ids),lost:gl.isContextLost()}
+     report.passes.push(record);send('pass',record)
+     if(lane==='grade'){
+       report.after=c.__p0SealedRead().steps
+       stop()
+       send('end',{after:report.after,unwrapped:r.render===old&&r.renderBufferDirect===orig})
+     }
+   }catch(e){
+     stop();send('error',{why:String(e).slice(0,145)})
+     throw e
+   }
+ }
+ return true
+}

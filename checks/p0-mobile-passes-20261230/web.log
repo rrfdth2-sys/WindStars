@@ -1,0 +1,16 @@
+step {"name":"open","ms":284}
+WindStars R8-63 127K Four World Private · 正在加载本地世界。请保持此窗口打开。
+Opening the production entry
+Game ready. Local files loaded 89
+世界已就绪。按 Esc 打开设置，按 M 查看星图。退出时先关闭游戏窗口。
+step {"name":"ready","ms":59054}
+mark spawn 48 [ -0.00018968155200127512, 18.298031463623047, 114.99901580810547 ] true false ✧ 流灯茶棚 ↓ 52 m { calls: 4688, triangles: 6610931 }
+step {"name":"natural spawn guide","ms":59317}
+step {"name":"click #wayNavigate","ms":60064,"x":56,"y":36,"caption":"步行导航","disabled":false}
+step {"name":"click #wayList details[data-m04-bower=\"swallowtail\"] button","ms":60406,"x":623,"y":262,"caption":"◇\n沿花坡寻蓝蝶\n向北下坡八米，停步望向两朵高花。看完蓝蝶，回坡顶收下小记。","disabled":false}
+mark approach 55 [ -0.00022055669978726655, 18.298103942871094, 114.99885559082031 ] true false ↑ 走到两丛花之间 · 8 m { calls: 4688, triangles: 6610845 }
+step {"name":"outbound","ms":60527,"limit":107.83}
+step {"name":"watch","ms":164728}
+mark watch 169 [ -0.00024702883092686534, 14.180374755859376, 106.99073028564453 ] true false 站稳看花 · 让红黄两朵花入画 { calls: 4462, triangles: 6210510 }
+probe anchor 
+STOP {"phase":"watch","name":"Error","reason":"pair timeout"}
