@@ -1,6 +1,6 @@
 # 地下空白选点与低站乘降
 
-**隔离 CPU 候选，未打包。** 原版在低站水平位置会选中隧道顶部附近的支撑面，站台位于下方约 9.03 米。这个问题在首次乘车之前就能出现，和下车后残留的升降机记录无关。[原版复核](README.zh-CN.md) 保持在 `45c1663b7d0f4c51f37aa988a1643d9d4139b4cc`。
+**历史 CPU 验收，未打包。** 后续 [Web 实测通过，待真机](TOUCH.zh-CN.md)。 原版在低站水平位置会选中隧道顶部附近的支撑面，站台位于下方约 9.03 米。这个问题在首次乘车之前就能出现，和下车后残留的升降机记录无关。[原版复核](README.zh-CN.md) 保持在 `45c1663b7d0f4c51f37aa988a1643d9d4139b4cc`。
 
 ## 唯一差异
 
@@ -36,4 +36,4 @@ node ./node_modules/typescript/bin/tsc --pretty false --noEmit -p tsconfig.json
 
 [重放脚本](landing.py) 使用 [原站台操作](landing.mjs) 和 [步行操作](landing-walk.mjs)，再运行[独立复核](landing-audit.py)。回读严格比较相同依赖环境下的 JSON 摘要，不同平台的浮点差异需另行核对。撤回只需不用这份独立差异。也可在已校验的隔离副本中执行 `git apply --no-index --reverse "$HERE/landing.patch"`，再与原输入逐文件比较。
 
-后续 [同一差异的边界对照与 Web 状态](LANDING-WEB.zh-CN.md) 记录独立 Web 构建、原版与补丁版各 612 步的 CPU 结果。渲染锁忙，浏览器未启动，仍为 HOLD。
+后续 [同一差异的边界对照与 Web 状态](LANDING-WEB.zh-CN.md) 记录独立 Web 构建、原版与补丁版各 612 步的 CPU 结果。首次尝试锁忙后，已在新授权窗口[完成触控实测](TOUCH.zh-CN.md)。
