@@ -1,0 +1,118 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -864,4 +864,5 @@
+   function releaseControls(){
+     keys.clear();
++    forgetNudge();
+     up=down=directed=false;
+     held.jump = held.run = undefined;
+@@ -889,4 +890,5 @@
+   }
+   onkeydown = (e) => {
++    forgetNudge();
+     start();
+     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
+@@ -972,4 +974,42 @@
+     pointers.delete(e.pointerId);
+   };
++  // A single unsampled thumb drag, never a queue of walks.
++  type Nudge = {down:number; fromX:number; fromY:number; since:number; x:number; y:number;
++    furthest:number; released:number; ticks:number; radius:number; cx:number; cy:number};
++  let nudge:Nudge|undefined;
++  const forgetNudge=()=>{nudge=undefined;};
++  window.addEventListener("pointerdown",forgetNudge,true);
++  function plainGround(){
++    return !lens && !dialog.open && !document.hidden && !document.body.classList.contains("hidden") &&
++      !androidPreviewScope && !rail?.busy() && !rail?.mounted() && phys.grounded && !phys.wall && !phys.support &&
++      !game.air && !game.fly && !game.glide && !game.climb && !game.swim && !game.lift &&
++      !keys.size && !pointers.size && !up && !down && !pad.x && !pad.z && !pad.look && !pad.tilt &&
++      !pad.up && !pad.run && !game.queue.length && game.hold<0 && game.burst<=0;
++  }
++  const atRest=()=>game.anim==="idle" && game.left<=0 && !game.v.x && !game.v.z;
++  function outward(s:Nudge,x:number,y:number){
++    const dot=x*s.x+y*s.y, r2=x*x+y*y;
++    if(r2>1 || dot<.75*s.furthest || dot*dot<.64*r2*(s.x*s.x+s.y*s.y))return false;
++    s.furthest=Math.max(s.furthest,dot);
++    return true;
++  }
++  function readNudge(dt:number){
++    const s=nudge!;
++    // A real axis sample already belongs to the normal path, even if held for just one tick.
++    if(stickId>=0){
++      if(stickX || stickY || !atRest() || !plainGround())forgetNudge();
++      return;
++    }
++    if(!s.ticks || !plainGround() || !(atRest() || game.anim==="start") ||
++       // Enemies act at the top of tick(). Never supply a deferred axis in their contact range.
++       game.foes.some(f=>!f.practice && f.hp>0 && f.root.position.distanceToSquared(game.p)<1.78**2)){
++      forgetNudge();return;
++    }
++    const age=performance.now()-s.released;
++    if(!(age>=0 && age<=8*dt*1000)){forgetNudge();return;}
++    // Leave a neutral tick where possible. No remainder can enter another frame.
++    if(--s.ticks===0 || acc<3*dt)forgetNudge();
++    return s;
++  }
+   let stick = el("stick");
+   stick.onpointerdown = (e) => {
+@@ -986,4 +1026,18 @@
+     const k=gain(x,y,.12);
+     stickX=x*k;stickY=-y*k;
++    if(e.type==="pointerdown"){
++      if(e.pointerType==="touch" && e.isPrimary && x*x+y*y<=.25 && atRest() && plainGround())
++        nudge={down:e.timeStamp,fromX:x,fromY:y,since:-1,x:0,y:0,furthest:0,released:0,ticks:0,
++          radius:rect.width*.5,cx:rect.left+rect.width*.5,cy:rect.top+rect.height*.5};
++    }else if(nudge){
++      const s=nudge, r2=stickX*stickX+stickY*stickY;
++      if((x*x+y*y)*.71**2>1 || e.timeStamp<s.down || e.timeStamp-s.down>100)forgetNudge();
++      else if(s.since<0){
++        if(r2>.03 && (x-s.fromX)**2+(y-s.fromY)**2>=.35**2){
++          if(s.fromX*s.fromX+s.fromY*s.fromY>.09 && x*s.fromX+y*s.fromY<=0)forgetNudge();
++          else {s.since=e.timeStamp;s.x=stickX;s.y=stickY;outward(s,x*.71,-y*.71);}
++        }
++      }else if(r2<=.03 || !outward(s,x*.71,-y*.71))forgetNudge();
++    }
+     (stick.firstChild as HTMLElement).style.transform =
+       "translate(" + stickX * 39 + "px," + -stickY * 39 + "px)";
+@@ -991,5 +1045,16 @@
+   stick.onpointermove = moveStick;
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+-    if(e.pointerId===stickId)centerStick();
++    if(e.pointerId!==stickId)return;
++    const s=nudge;
++    if(s){
++      const x=(e.clientX-s.cx)/s.radius,y=(s.cy-e.clientY)/s.radius;
++      const ticks=Math.floor((e.timeStamp-s.since)/(1000*step));
++      if(e.type==="pointerup" && e.pointerType==="touch" && s.since>=0 && ticks>=2 && e.timeStamp-s.down<=100 &&
++         outward(s,x,y) && stick.hasPointerCapture(e.pointerId)){
++        s.ticks=Math.min(3,ticks);
++        s.released=e.timeStamp;
++      }else forgetNudge();
++    }
++    centerStick();
+   };
+   for (const code of ["jump", "run"] as const) {
+@@ -1018,8 +1083,12 @@
+     yaw+=pad.look*dt*2.7;
+     pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
+-    const x=key("KeyD")-key("KeyA")+stickX+pad.x;
+-    const z=key("KeyW")-key("KeyS")+stickY+pad.z;
++    let x=key("KeyD")-key("KeyA")+stickX+pad.x;
++    let z=key("KeyW")-key("KeyS")+stickY+pad.z;
+     heading=directed?followHeading(heading,yaw,dt):yaw;
+     directed=!!(x||z);
++    if(nudge){
++      const sample=readNudge(dt);
++      if(sample && !directed){x=sample.x;z=sample.y;}
++    }
+     dir.set(x*cos(heading)+z*sin(heading),0,x*sin(heading)-z*cos(heading)).clampLength(0,1);
+     const run=!!(down||pad.run||key("ShiftLeft")||key("ShiftRight"));
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
++    "src/main.ts": "32b604274bc14c88c9547dcc0adda911522de3faac8c7a3a0748dc03f284af4d",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
