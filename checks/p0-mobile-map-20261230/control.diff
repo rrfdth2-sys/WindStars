@@ -1,0 +1,84 @@
+--- a/runner.mjs
++++ b/runner.mjs
+@@ -8,8 +8,6 @@
+ globalThis.mapTap=instrument
+ globalThis.railTap=rail
+ globalThis.radarStep=globalThis.radarRail=globalThis.radarState=()=>{}
+-globalThis.radarArea=globalThis.radarSnapshot=()=>{}
+-globalThis.radarCheck=u=>u.live()
+ registerHooks({load(url,ctx,next){
+  if(url!==prev.href)return next(url,ctx)
+  let s=readFileSync(prev,'utf8')
+--- a/probe.mjs
++++ b/probe.mjs
+@@ -2,7 +2,7 @@
+ export function instrument(s,one,mode){
+  s=one(s,'function Sd(n,l,t,e,u,o,i,a,s){','function Sd(n,l,t,e,u,o,i,a,s){globalThis.radarStep("setup");')
+  s=one(s,'q5=()=>Cd(n,l,t,e,u,o,i,a,s),q5()}','q5=()=>Cd(n,l,t,e,u,o,i,a,s),q5(),globalThis.radarStep("end"),globalThis.radarState(n,l,t,i,Z0,s0,J8,B1,s)}')
+- if(mode==='profile'||mode==='audit'){
++ if(mode==='profile'){
+   for(const [k,x]of [
+    ['bo(Hl,i,a)','base'],['s?.line.length&&j5(Hl','path'],['E4?.(Hl,i','rail'],['e.forEach(L=>L&&go(L)','icons'],
+    ['Hl.translate(p*x,g*x)','heading']
+@@ -10,20 +10,11 @@
+   s=one(s,'if(l==="L0"&&l1){n.save()','globalThis.radarStep("settlements");if(l==="L0"&&l1){n.save()')
+   s=one(s,'for(const e of p0){if(!e.points.some','globalThis.radarStep("transit");for(const e of p0){if(!e.points.some')
+  }
+- if(mode==='audit'){
+-  s=one(s,'u&&(n.save(),n.clip(u.mask));','globalThis.radarArea(e,u),u&&(n.save(),n.clip(u.mask));')
+-  s=one(s,'u&&dd(n,t,e),u&&n.restore()','u&&(globalThis.radarStep("foundations"),dd(n,t,e),globalThis.radarStep("settlements")),u&&n.restore()')
+-  s=one(s,'u.area!==t||!u.live()','u.area!==t||!globalThis.radarCheck(u)')
+- }
+  return s
+ }
+ export function rail(s,one,mode){
+- if(mode!=='profile'&&mode!=='audit')return s
++ if(mode!=='profile')return s
+  s=one(s,'const k=w.map(),u=fr(k.atlas,v,k.dynamic);ur(l,u,v,!1),',
+  'globalThis.radarStep("atlas");const k=w.map();globalThis.radarStep("project");const u=fr(k.atlas,v,k.dynamic);globalThis.radarStep("stroke");ur(l,u,v,!1),globalThis.radarStep("count"),globalThis.radarRail(k,u,v),')
+- if(mode==='audit'){
+-  s=one(s,'const y=i.map(),e=i.state();return[y.atlas.id','const y=i.map(),e=i.state();globalThis.radarSnapshot(i,y);return[y.atlas.id')
+-  s=one(s,'globalThis.radarRail(k,u,v)','globalThis.radarRail(k,u,v,w)')
+- }
+  return s
+ }
+--- a/trace.mjs
++++ b/trace.mjs
+@@ -1,4 +1,3 @@
+-import {audit} from './audit.mjs'
+ import {createHash} from 'node:crypto'
+ import {writeFileSync} from 'node:fs'
+ import assert from 'node:assert/strict'
+@@ -15,14 +14,13 @@
+  const adaptive=env.id('adaptive');if(adaptive.checked)adaptive.click()
+  const beforeLoad=loadavg(),results=[],events=[]
+  let active=false,frame,info,marks,atlases
+- const detail=mode==='audit'?audit(cpu,()=>active):null
+  const timers=[0,0,0,0],round=Math.round
+  globalThis.timerMark=i=>{
+   if(active&&i===0){timers[0]=cpu();timers[1]=time()}
+   if(active&&i===19){timers[2]=cpu();timers[3]=time()}
+  }
+  globalThis.radarStep=k=>{if(active)marks.push([k,cpu(),time()])}
+- globalThis.radarRail=(k,u,v,w)=>{if(active)atlases.push([k,u,v,w])}
++ globalThis.radarRail=(k,u,v)=>{if(active)atlases.push([k,u,v])}
+  globalThis.radarState=(x,z,yaw,layer,view,detached,pins,target,route)=>{
+   if(active)info={x,z,yaw,layer,view:detached??view,detached:!!detached,pins:pins.length,selected:!!target,path:route?.line?.length??0}
+  }
+@@ -66,7 +64,7 @@
+   if(frame===23)trip('L+2',2)
+   if(frame===27)trip('L0',0)
+   const pre=readSealed()
+-  marks=[];info=null;atlases=[];detail?.reset();active=true
++  marks=[];info=null;atlases=[];active=true
+   ts=Math.ceil(ts)+100;env.raf(ts);active=false
+   assert(info,'no radar '+frame)
+   assert.equal(marks[0][0],'setup');assert.equal(marks.at(-1)[0],'end')
+@@ -98,7 +96,6 @@
+    steps:h.steps,delta:h.steps-pre.steps,queries:h.queries-pre.queries,indexes:h.fullIndexes-pre.fullIndexes,
+    active:h.active,forge:h.total,registered:phys.world.colliders.len(),ground:phys.grounded,position:game.p.toArray(),
+    state:digest(input),pixels:pixel(),segments,counts}
+-  if(detail)row.checks=detail.finish(info,atlases)
+   results.push(row)
+   if([1,9,14,20,23,27,29].includes(frame))console.log(frame,phase,row.layer,info.yaw,row.steps,JSON.stringify(segments),JSON.stringify(counts))
+  }
