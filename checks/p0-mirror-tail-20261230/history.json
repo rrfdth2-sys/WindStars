@@ -1,0 +1,574 @@
+{
+  "parent": "e7999c886a87a3f28a755b05dec79f1fb83e5a70",
+  "original": "437291b92faa19561ae6b32c5e95fe442f11acd1",
+  "approved": "b1a71eb3829d8d108a887ed167ce4623c5388de8",
+  "patch": "52766214e3c699f674245fc4a82807f3b8848490fd7c5483f70f92a8c24fe8d2",
+  "camera": "e0f31be143a0b5cca6d75a3f597927f1dd3e3fc366bdaee44037d43e0cd2de9d",
+  "sameOrderRows": [
+    114
+  ],
+  "originalGCLog": "eaa492e1f7f46757d6452bcbd5a9002ec7a265d4d3a682f75a656e74f6e7098f",
+  "memoryFields": [
+    "rss",
+    "heapUsed",
+    "external",
+    "arrayBuffers"
+  ],
+  "isolated": {
+    "u1B": {
+      "group": 7,
+      "sevenCPUus": 86829.117,
+      "sevenWallUs": 92996.125,
+      "gridUs": [
+        8526.799,
+        7905.228,
+        22607.718,
+        20224.782,
+        9269.181,
+        9289.6,
+        8894.044
+      ],
+      "memDelta": [
+        0,
+        24570192,
+        5533164,
+        5533164
+      ],
+      "naturalGCms": [
+        {
+          "end": 186,
+          "pause": 4.2,
+          "mutator": 181.8,
+          "kind": "s"
+        },
+        {
+          "end": 354,
+          "pause": 3.8,
+          "mutator": 163.9,
+          "kind": "s"
+        },
+        {
+          "end": 607,
+          "pause": 7.9,
+          "mutator": 245.4,
+          "kind": "s"
+        }
+      ],
+      "forcedAfterMs": {
+        "end": 830,
+        "pause": 124.7,
+        "mutator": 97.8,
+        "kind": "mc"
+      },
+      "windowMs": 705.3,
+      "batchedWallMs": 677.509547,
+      "startLowerMs": 401.333876,
+      "endUpperMs": 525.120454,
+      "gc2EndUpperMs": 357,
+      "gc3StartLowerMs": 596.1,
+      "noGCOverlap": true,
+      "groupWallMinusCPUms": 6.167008
+    },
+    "u2B": {
+      "group": 7,
+      "sevenCPUus": 120359.692,
+      "sevenWallUs": 121306.861,
+      "gridUs": [
+        38048.365,
+        20726.658,
+        14459.669,
+        14549.261,
+        11703.42,
+        11060.669,
+        9433.85
+      ],
+      "memDelta": [
+        0,
+        24569560,
+        5533164,
+        5533164
+      ],
+      "naturalGCms": [
+        {
+          "end": 250,
+          "pause": 4.4,
+          "mutator": 245.6,
+          "kind": "s"
+        },
+        {
+          "end": 422,
+          "pause": 3.5,
+          "mutator": 169.1,
+          "kind": "s"
+        },
+        {
+          "end": 795,
+          "pause": 7.4,
+          "mutator": 365.7,
+          "kind": "s"
+        }
+      ],
+      "forcedAfterMs": {
+        "end": 930,
+        "pause": 56.5,
+        "mutator": 78.0,
+        "kind": "mc"
+      },
+      "windowMs": 873.5,
+      "batchedWallMs": 828.938507,
+      "startLowerMs": 568.420547,
+      "endUpperMs": 737.288901,
+      "gc2EndUpperMs": 425,
+      "gc3StartLowerMs": 784.6,
+      "noGCOverlap": true,
+      "groupWallMinusCPUms": 0.947169
+    },
+    "u3B": {
+      "group": 7,
+      "sevenCPUus": 454535.741,
+      "sevenWallUs": 465959.99,
+      "gridUs": [
+        8268.846,
+        7949.373,
+        7849.134,
+        15191.231,
+        59455.318,
+        320912.951,
+        32096.825
+      ],
+      "memDelta": [
+        0,
+        24567936,
+        5533164,
+        5533164
+      ],
+      "naturalGCms": [
+        {
+          "end": 197,
+          "pause": 4.1,
+          "mutator": 192.3,
+          "kind": "s"
+        },
+        {
+          "end": 363,
+          "pause": 4.2,
+          "mutator": 162.1,
+          "kind": "s"
+        },
+        {
+          "end": 995,
+          "pause": 5.8,
+          "mutator": 626.4,
+          "kind": "s"
+        }
+      ],
+      "forcedAfterMs": {
+        "end": 1147,
+        "pause": 70.5,
+        "mutator": 81.4,
+        "kind": "mc"
+      },
+      "windowMs": 1076.5,
+      "batchedWallMs": 1047.13937,
+      "startLowerMs": 449.613247,
+      "endUpperMs": 947.933867,
+      "gc2EndUpperMs": 366,
+      "gc3StartLowerMs": 986.2,
+      "noGCOverlap": true,
+      "groupWallMinusCPUms": 11.424249
+    }
+  },
+  "p95AndMaximum": [
+    {
+      "window": "u2B",
+      "group": 6,
+      "sevenCPUus": 153134.901,
+      "slowestIndex": 48,
+      "cpuUs": 83298.328
+    },
+    {
+      "window": "u3B",
+      "group": 7,
+      "sevenCPUus": 454535.741,
+      "slowestIndex": 54,
+      "cpuUs": 320912.951
+    }
+  ],
+  "route": {
+    "r3A": {
+      "start": [
+        890056704,
+        178458464,
+        251484642,
+        121526376
+      ],
+      "end": [
+        961323008,
+        182639176,
+        293820286,
+        160503523
+      ],
+      "rssHighBytes": 962666496,
+      "sampledRSSPeak": {
+        "row": 181,
+        "memory": [
+          962666496,
+          278019376,
+          293820286,
+          160503523
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "sampledHeapPeak": {
+        "row": 180,
+        "memory": [
+          961880064,
+          333013000,
+          293821354,
+          160503523
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "allocations": 0,
+      "allScratchPayload": 0,
+      "intervals": [
+        {
+          "after": 14,
+          "through": 57,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            -26730496,
+            -4976408,
+            -6107360,
+            -6108428
+          ]
+        },
+        {
+          "after": 58,
+          "through": 113,
+          "n": 55,
+          "newGrass": 0,
+          "newOther": 0,
+          "workspaces": 0,
+          "change": [
+            -24461312,
+            -58899032,
+            -3460156,
+            -3460156
+          ]
+        },
+        {
+          "after": 123,
+          "through": 162,
+          "n": 39,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            6160384,
+            68903224,
+            174580,
+            174580
+          ]
+        },
+        {
+          "after": 123,
+          "through": 166,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            9437184,
+            55413736,
+            174580,
+            173512
+          ]
+        },
+        {
+          "after": 166,
+          "through": 167,
+          "n": 1,
+          "newGrass": 7,
+          "newOther": 0,
+          "workspaces": 0,
+          "change": [
+            9981952,
+            -5152168,
+            2169072,
+            2170140
+          ]
+        },
+        {
+          "after": 0,
+          "through": 181,
+          "n": 181,
+          "newGrass": 77,
+          "newOther": 20,
+          "workspaces": 0,
+          "change": [
+            51400704,
+            77224488,
+            12128648,
+            11129044
+          ]
+        }
+      ]
+    },
+    "r3B": {
+      "start": [
+        883474432,
+        179190888,
+        250406367,
+        121447302
+      ],
+      "end": [
+        1210793984,
+        182953400,
+        284733968,
+        151417205
+      ],
+      "rssHighBytes": 1211105280,
+      "sampledRSSPeak": {
+        "row": 176,
+        "memory": [
+          1211105280,
+          263928216,
+          286176476,
+          151417205
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "sampledHeapPeak": {
+        "row": 162,
+        "memory": [
+          1203503104,
+          561172512,
+          301670356,
+          168353593
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "allocations": 12,
+      "allScratchPayload": 17297280,
+      "intervals": [
+        {
+          "after": 14,
+          "through": 57,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            94441472,
+            152037392,
+            -891464,
+            -892532
+          ]
+        },
+        {
+          "after": 58,
+          "through": 113,
+          "n": 55,
+          "newGrass": 0,
+          "newOther": 0,
+          "workspaces": 0,
+          "change": [
+            62914560,
+            83745552,
+            -1440372,
+            -1440372
+          ]
+        },
+        {
+          "after": 123,
+          "through": 162,
+          "n": 39,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            68550656,
+            82059320,
+            -1266860,
+            -1266860
+          ]
+        },
+        {
+          "after": 123,
+          "through": 166,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            74973184,
+            68168256,
+            -1266860,
+            -1267928
+          ]
+        },
+        {
+          "after": 166,
+          "through": 167,
+          "n": 1,
+          "newGrass": 7,
+          "newOther": 0,
+          "workspaces": 1,
+          "change": [
+            917504,
+            -334964520,
+            -15494948,
+            -15493880
+          ]
+        },
+        {
+          "after": 0,
+          "through": 181,
+          "n": 181,
+          "newGrass": 77,
+          "newOther": 20,
+          "workspaces": 11,
+          "change": [
+            287379456,
+            -23911088,
+            1728304,
+            728700
+          ]
+        }
+      ]
+    },
+    "r3C": {
+      "start": [
+        871579648,
+        178460136,
+        251638286,
+        123854592
+      ],
+      "end": [
+        1166770176,
+        182880664,
+        297280442,
+        163950611
+      ],
+      "rssHighBytes": 1169862656,
+      "sampledRSSPeak": {
+        "row": 181,
+        "memory": [
+          1169600512,
+          526636000,
+          297281510,
+          163964747
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "sampledHeapPeak": {
+        "row": 181,
+        "memory": [
+          1169600512,
+          526636000,
+          297281510,
+          163964747
+        ],
+        "newGrass": 0,
+        "alloc": 0
+      },
+      "allocations": 0,
+      "allScratchPayload": 0,
+      "intervals": [
+        {
+          "after": 14,
+          "through": 57,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            28282880,
+            21933480,
+            -23163440,
+            -23164508
+          ]
+        },
+        {
+          "after": 58,
+          "through": 113,
+          "n": 55,
+          "newGrass": 0,
+          "newOther": 0,
+          "workspaces": 0,
+          "change": [
+            28160000,
+            77475864,
+            0,
+            0
+          ]
+        },
+        {
+          "after": 123,
+          "through": 162,
+          "n": 39,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            52600832,
+            69167504,
+            174580,
+            173512
+          ]
+        },
+        {
+          "after": 123,
+          "through": 166,
+          "n": 43,
+          "newGrass": 0,
+          "newOther": 5,
+          "workspaces": 0,
+          "change": [
+            59154432,
+            62584400,
+            174580,
+            174580
+          ]
+        },
+        {
+          "after": 166,
+          "through": 167,
+          "n": 1,
+          "newGrass": 7,
+          "newOther": 0,
+          "workspaces": 0,
+          "change": [
+            8167424,
+            -7563072,
+            2169072,
+            2169072
+          ]
+        },
+        {
+          "after": 0,
+          "through": 181,
+          "n": 181,
+          "newGrass": 77,
+          "newOther": 20,
+          "workspaces": 0,
+          "change": [
+            261619712,
+            281366624,
+            15589872,
+            14590268
+          ]
+        }
+      ]
+    }
+  }
+}
