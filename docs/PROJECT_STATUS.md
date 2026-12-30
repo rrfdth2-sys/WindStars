@@ -1,5 +1,13 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 13:38 M02/M04 联合 Web 触屏入口 PASS / 结束提示待验
+
+- [6ee8f25](https://github.com/rrfdth2-sys/WindStars/commit/6ee8f25c9a061b41ef7041d14ee451209ad7d524)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/6ee8f25c9a061b41ef7041d14ee451209ad7d524/checks/k-mirror-three-web-20261230/README.zh-CN.md) blob 70f7bb0417363f1c6c8fdb54a7824ed75c4d291e，13文件回读。仅3771d1c两项联合，实际构建101清单 SHA256 6f503293547fe43bd1b439de5099b6e87ea327bef9f55bd8579c61c6c1c9677f，96源码57配置29分块、30存储6读前拒绝、70原资源同。真实软件Web新档13触摸39可信事件，从草原正常L-2空白点，145/163步落稳(-106.037,-25.988,-159.986)，11地下显示样本接地，176/182/188步「沿干路找幼菌·6m」并重开地图，结束后同188步脚本过早读旧提示，complete=false/退出1，保留原始失败及仅测试驱动未来修正，未重跑。89实际资源、0页面/缺失错误。结束下一帧、三处完整收录、持久档、车辆/Android/硬件帧率未测。地图/画质/联锁/冻结/物理/用户档/双挡架不变，新轨0m，无APK，集成暂收口。
+
+## 2026-12-30 · 13:38 P0 井架重复托臂接片已覆盖历史试验 / HOLD
+
+- [ba144bf6](https://github.com/rrfdth2-sys/WindStars/commit/ba144bf605e3e63cde7fa57629c8e4c31e6ee55e)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/ba144bf605e3e63cde7fa57629c8e4c31e6ee55e/checks/p0-mobile-tide-overlap-20261230/README.zh-CN.md) blob 63ab675ba7b0eab9576db7bbc7b391eac7374850，5文件回读。144件井架固定结构在P0-132通用实例覆盖，同对象又由90e08fad与28接套专门烘焙，旧RX7700S高档1912×948 A/B/A每帧少340绘且36静止比较0差，但RAF 12.10/11.91/11.73 FPS，复访渲染P95 61.2/64.7/62.2ms，无稳定收益，非本轮新帧率。实际载人全程及仅144件净收益/安卓未单测。原结构与联锁/模型不变，本轮不重复候选、无浏览器/实机/发包。
+
 ## 2026-12-30 · 13:36 P0 草地高程路径拒绝顺序试验 / OFF HOLD
 
 - [63eadc3](https://github.com/rrfdth2-sys/WindStars/commit/63eadc3fb9169efa7d822174d474b95ac0bbec77)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/63eadc3fb9169efa7d822174d474b95ac0bbec77/checks/p0-mirror-reject-20261230/README.zh-CN.md) blob 6f6c733e1fb86058695a843932b63327d7488dd4，28文件回读。139不同格+10边界，延后原高程/路径省洞窟首各3.01/4.04%，十次跨格10.50/10.89%，5,758,408随机值/114,245,544属性字节同，12草地图层软件离屏像素0差，动态遮罩/异常回退同。真实A1/B/A2首回调草地538.753/507.164/714.771ms、自然固定步5/6/5导致整帧不可比；热态十次墙钟706.360/717.780/827.171、P95 197.379/149.193/162.444，最慢三次均同七格0查询节省，候选四次双指标快于两侧；RSS峰1013.125/1013.930/1011.426MiB，净收益未证实，OFF不重复。实测草地初建49格/林下25格，但两视锥分别仅相交7格，不能直接当遮挡/删除证明。原861/101资源、画质地图物理联锁双挡架保持，未Web/设备/签发，0新轨。
