@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 10:28 P0 Mirror K RX7700S 实机一次预检 / HOLD
+
+- [66d0be3](https://github.com/rrfdth2-sys/WindStars/commit/66d0be37f77900540b08fd5757531047910893cb)，[原证据](https://github.com/rrfdth2-sys/WindStars/blob/66d0be37f77900540b08fd5757531047910893cb/checks/mirror-k-rx7700s-preflight-20261230-01/README.zh-CN.md) blob a29ce0c5bca053f77ea545ba3efe8857bec6a127。实际Windows已连接、交流电、闲置>20min，可用RAM 5.426GiB<6GiB，立即停止；未启动/下载/访问旧档、关应用、改设置，实际两区域FPS及硬件/分辨率均NOT RUN。2文件逐项回读。用户10:27定性反馈手机版较前流畅但仍明显卡，实际FPS/JSON未收到，勿将旧Four测值当作此版手机数据。
+
 ## 2026-12-30 · 03:19 P0 静止井索引复用必要条件 HOLD
 
 - [4abf335](https://github.com/rrfdth2-sys/WindStars/commit/4abf335e8a99e5198bf21b05656b0efdb174abf0)，[原证据](https://github.com/rrfdth2-sys/WindStars/blob/4abf335e8a99e5198bf21b05656b0efdb174abf0/checks/p0-mirror-k-refresh-20261230/GUARD.zh-CN.md) blob 13fbd36c1ded011d28305eb3199e77327b79823b。Rapier0.17.3五个隔离小世界，各14成员：空变化通过、普通改位与同数量替换正确回退，但站立建树前/后早期引用改位两例见证序号0而漏检，完整传播并重建射线恢复1.75m。前例在站立建树后无外部写，仍有待传播父刚体变更，故不能凭12次井机构同坐标写认定可复用。未改游戏或开启旧见证，保持全部同步，6文件回读；候选A/B/CPU/整井动井/近车/长程/Web/真机 NOT RUN。停止本工法，待实际新证据；正式地图/冻结/存档/联锁/双挡架及手机包不变，新轨0m。
