@@ -1,0 +1,49 @@
+{
+  "kind": "offline recovery verification",
+  "audit": "OK / 3 pinned patches, 70 asset hashes. No runnable game included.",
+  "patches": [
+    {
+      "stage": "3771d1c",
+      "files": 13,
+      "adds": 960,
+      "deletes": 5,
+      "sha256": "c65cc1ea494de239843e120786968a0e6a8fd3f6a764ecea0d0d3447129f1494"
+    },
+    {
+      "stage": "e9b6591",
+      "files": 3,
+      "adds": 145,
+      "deletes": 10,
+      "sha256": "c3fc64743c87f0c642e1be98e5314698ec96ae4c35b0b12a2ae8a2e66a6b67e9"
+    },
+    {
+      "stage": "454818c",
+      "files": 2,
+      "adds": 3,
+      "deletes": 1,
+      "sha256": "19097e39f8717def96e567d018fc7e09a54a7e1b0e4f4f1d3eeda23a6a3583f9"
+    }
+  ],
+  "rejected": [
+    "unrecognized complete source tree",
+    "not the pinned original APK",
+    "destination exists",
+    "need the original coach source root",
+    "wrong Web build"
+  ],
+  "newFiles": 9,
+  "newHashes": "verified",
+  "newDuplicate": "rejected",
+  "newRollback": "exact",
+  "originalAPK": "ORIGINAL APK / 101 files, entry references ['assets/index-hryKSARD.js', 'assets/three-Bm3G5O4Q.js', 'assets/rapier-wasm-DtoftTa9.js', 'assets/index-7VF0IE2q.css'] / 70 exact static assets. Not the target build.",
+  "extract": "ORIGINAL APK / 101 files, entry references ['assets/index-hryKSARD.js', 'assets/three-Bm3G5O4Q.js', 'assets/rapier-wasm-DtoftTa9.js', 'assets/index-7VF0IE2q.css'] / 70 exact static assets. Not the target build.\nSTATIC ONLY / 70 files read back. No game entry.",
+  "originalAPKHash": "6a990be8405edff03d64217997953863407b9178d3220b8c54fb6941e0e1f723",
+  "originalWebHash": "9c8b28240bb5d6fd607b879f7bce1aa63c57dcf2f8ad8165c42999d607e255ff",
+  "assetCount": 70,
+  "assetBytes": 22782773,
+  "assetCatalog": "b2997732e85a4262860b20f54244222073d1f97d52fcbb3eb4178c9ba604e091",
+  "fullSourceApply": "NOT RUN / original source unavailable",
+  "build": "NOT RUN",
+  "targetEntry": "NOT RUN",
+  "android": "NOT RUN"
+}
