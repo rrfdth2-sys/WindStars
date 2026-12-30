@@ -1,0 +1,12 @@
+--- a/src/perf-travel.ts
++++ b/src/perf-travel.ts
+@@ -29,4 +29,9 @@
+     if(cy< -34||cy>150.9||world.layer(a)!==layer||!dry(a))return null;
+     const raised=a.clone();raised.y+=standingSpawnClearanceM;
++    // A tunnel roof may still be inside the layer at foot height. Keep looking below it.
++    if(y===undefined&&(layer==="L-1"||layer==="L-2")){
++      const height=2*(phys.capsule.halfHeight()+phys.capsule.radius());
++      if(world.layer(new V(cx,raised.y+height,cz))!==layer)return null;
++    }
+     if(world.layer(raised)!==layer||!dry(raised)||!phys.canStand(a)||!phys.canStand(raised))return null;
+     for(const [dx,dz] of [[.28,0],[-.28,0],[0,.28],[0,-.28]]){
