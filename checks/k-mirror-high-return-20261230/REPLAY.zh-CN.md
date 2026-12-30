@@ -26,6 +26,27 @@ python3 -B "$HERE/high.py" "$MOBILE" "$PERF" "$FOUR" "$INPUTS" "$OUT/rise"
 
 第一次试走直接选择站台中心，记录在 edge 文件。它只说明该落点靠近台阶，直接向西的一次尝试未进入召车区。然后以新空档选择东坡步行入口。两次数据隔离，主计数从正式试走的出生点开始。已发布的记录由 `seal.py` 在私有工作区筛去文件、存档与环境信息后封存。主记录不含首次试走的任何物理步。
 
+如果要还原先前站台中央的独立 88 步试走，在私有 `$OUT` 中另建输入目录。这个负例应在召车按钮可用性断言处停止。原测试程序的 SHA-256 为 e45260c410d7ec0511c272fb6b44ad6072b78b89e149e53efe8060372a6d5b41。东坡主测试的相应 SHA-256 为 1f5f3219566a9885499a2d711f00a210bf061ce4832f0de79216c04182a2f7f6。两者均指临时组合出的 `*-driver/native.mjs`。主测试无需重跑此负例。
+
+```sh
+mkdir "$OUT/edge-source"
+cp "$HERE/high.py" "$HERE/inputs.jsonl" "$OUT/edge-source/"
+python3 -B - "$HERE" "$OUT/edge-source" <<'PY'
+from pathlib import Path
+import sys
+d=Path(sys.argv[1])
+s=(d/'start.mjs').read_text()
+s=s.replace('[[-84.525,-182.91],[-84.2,-183.65],[-84.5,-184.75]]','[[-94.56,-194.12],[-93.87,-193.285],[-92.7,-192.15],[-89.55,-188.24]]')
+i=s.index('for(const [name,x,z]');j=s.index('const beforeCall=',i)
+s=s[:i]+'if(!offered76("call")){phase76="approach";move76(-94.56,-194.12,false,.14,440);tick(18)}\n'+s[j:]
+s=s.replace('!beforeCall.mounted','!beforeCall.railBusy')
+(Path(sys.argv[2])/'start.mjs').write_text(s)
+PY
+python3 -B "$OUT/edge-source/high.py" "$MOBILE" "$PERF" "$FOUR" "$INPUTS" "$OUT/run"
+```
+
+复验时请使用输出副本。已归档的原始记录不会自动改写。若需另存整套证据，把 `seal.py`、`audit.py`、`inputs.jsonl` 复制到新目录，在其中使用 `python3 -B seal.py "$OUT/rise" complete`，再执行 `python3 -B audit.py --record`。此步需要上面两个独立会话的原始输出。
+
 ## 可选的短 Web 复核
 
 在原有 Chromium 和资源充足、独占锁空闲时执行一次。脚本不等待锁。返回 72 表示资源不足，73 表示锁占用。若运行，使用独立空目录、原署名 APK 内逐字节校验的资源和移动横屏模式。从齿轮导入上述单个合成站台档，再点击真实的召车和紧急停车。该段仅确认触屏行为，不重演漫长的行车，也不会证明 CPU 路线在浏览器或手机上全程通过。
@@ -33,5 +54,7 @@ python3 -B "$HERE/high.py" "$MOBILE" "$PERF" "$FOUR" "$INPUTS" "$OUT/rise"
 ```sh
 python3 -B "$HERE/web.py" "$MOBILE" "$PERF" "$OUT/rise" "$CHROMIUM" "$OUT/browser"
 ```
+
+浏览器命令退出码为零后，原始观测保存在 `$OUT/browser/touch.json`。只读复核已归档的这次结果可直接运行 `python3 -B audit-web.py`。该脚本读取 `web.json`、`platform-summary.json` 与 `initial.json`，只核对可信触摸、起点、车辆、急停和静止保持。文件控件的内部 click 由游戏按钮发起，真实输入证据使用导入按钮的触控和文件控件的 change。不要将重跑生成的另一份合成存档放到本次摘要下。
 
 测试从未调用正式签发，未改变 main、develop、PR 1–6、G、B25、旧 APK 或玩家存档。可移除本独立检查分支的改动进行回退，游戏本体不需回滚。
