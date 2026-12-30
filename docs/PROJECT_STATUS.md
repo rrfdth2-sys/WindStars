@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:04 C03 Mirror K 短摇杆漏采候选 / 原生有效，Web及时触控HOLD
+
+- [171350f](https://github.com/rrfdth2-sys/WindStars/commit/171350ff95565aea9689d24f15426d5d536fb430)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/171350ff95565aea9689d24f15426d5d536fb430/checks/c03-mirror-nudge-20261230/README.zh-CN.md) blob e15a990102dcbe3862a5b69d78480e22975fbd3d。76ms触控右推原分帧50+50ms 14.39cm/近60Hz 19.97cm不变，200ms后首次更新原0、候14.39cm。有效方向/未过期133ms、只消费本更新已有最多3步，无新增固定步或后续帧待消费方向；取消/换指/失焦/模式/受击等清除。每版2722真实求解/511外更新/462事件、1709步正常等完全一致、动态乘降未测。唯一真实高画质Web76.8ms拖动松手事件迟到786.8ms，正确丢弃0幽灵位移；及时真实Web短推未运行，真人手感/手机/HW NOT RUN。18文件回读、补丁撤回861源摘要、70静态资源原字节；与cdbf718共同清理/摘要冲突，未直接叠。独立HOLD不进交付，原模型/画质/速度/地图/物理/冻结/联锁双挡架保持，新轨0m、无APK。
+
 ## 2026-12-30 · 11:59 Forge 风梢草统一批量配方技术 PASS
 
 - [28b0799](https://github.com/rrfdth2-sys/WindStars/commit/28b0799cb836d5d9ba436aa4b02a7f548b407480)，[交付核验](https://github.com/rrfdth2-sys/WindStars/blob/28b0799cb836d5d9ba436aa4b02a7f548b407480/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-grass-delivery.json) blob beb1148524b659e5d629e55fa88cbd72777a2c3b。原Quaternius CC0资产、原工坊合法依赖；默认4101/4307四/六株，变化4102/4119二/三株，4新双档.blend独立重开/8内存编辑还原、8 GLB，近155→远80面（-48.4%），根部/材质/嵌入贴图、8方向轮廓IoU平均0.92134/最低0.87022，默认4 GLB回退与原生逐字节一致；原授权环境27拒绝检查/独立26。私有ZIP 1553825B、33成员32摘要，SHA256 7a59eeb8983fd937a803517d1003197ea89b84862362e8b64dc4d8f8acfb8de5；不上传私有模型地图，正式Studio/美术批准HOLD，游戏/真机NOT RUN，未注册运行态，不动正式图冻结联锁双挡架，0碰撞0实时灯0新轨无APK。
