@@ -1,0 +1,191 @@
+[
+  {
+    "run": "north01",
+    "reason": "unbounded collider enumeration in observer activated fallback before call",
+    "partialRows": 32,
+    "sha256": "ff135513a04eb5dea724e37ae8e783c1f009f07ccca70ed174b1f5bce1bf765a",
+    "lastEvent": {
+      "n": 57,
+      "leg": "land",
+      "p": [
+        39.836021423339844,
+        3.740900173187256,
+        -62.48054122924805
+      ],
+      "layer": "L0",
+      "g": true,
+      "cap": true,
+      "air": false,
+      "wet": false,
+      "wall": false,
+      "hp": 100,
+      "actor": [
+        false,
+        false,
+        false
+      ],
+      "phase": "walk",
+      "station": "m02.silver-foothills.foot",
+      "active": "m02.silver-foothills",
+      "car": [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ],
+      "motion": [
+        0,
+        0,
+        "brake",
+        "BRAKE",
+        0
+      ],
+      "gear": null,
+      "cmd": null,
+      "rev": 0,
+      "rail": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "body": null,
+      "buttons": [
+        "call"
+      ],
+      "output": "镜月北岸站 · 点按请求召车 · 将核验站位与线路",
+      "blocker": "",
+      "target": "",
+      "stick": [
+        0,
+        0
+      ],
+      "peer": "c2f01ec85fa1cb34",
+      "guard": [
+        7784,
+        5,
+        2,
+        0,
+        219,
+        true,
+        true
+      ],
+      "closed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "solve": [
+        57,
+        57,
+        0
+      ],
+      "id": "approach",
+      "block": "",
+      "canStand": true,
+      "footDry": true
+    },
+    "replayedPrefixEqual": true,
+    "usedInMetrics": false
+  },
+  {
+    "run": "north02",
+    "reason": "240-step restart observation limit reached before manual brake",
+    "partialRows": 2265,
+    "sha256": "a8955ab6af07c61cd02abc30ff9306bf491bad6ddbb580506e45da58332d2e1d",
+    "lastEvent": {
+      "n": 2290,
+      "leg": "restart",
+      "p": [
+        34.44185129331475,
+        4.227772823873081,
+        -64.1617932976509
+      ],
+      "layer": "L0",
+      "g": true,
+      "cap": false,
+      "air": false,
+      "wet": false,
+      "wall": false,
+      "hp": 100,
+      "actor": [
+        false,
+        true,
+        true
+      ],
+      "phase": "ride",
+      "station": "",
+      "active": "m02.silver-foothills",
+      "car": [
+        "m02.silver-foothills",
+        81.26720468569575,
+        -1.235691527668152,
+        0
+      ],
+      "motion": [
+        2201,
+        77.66720468569595,
+        "power",
+        "RUN",
+        0
+      ],
+      "gear": -1,
+      "cmd": "DRIVE",
+      "rev": 1,
+      "rail": [
+        34.58319,
+        3.22877,
+        -64.05033
+      ],
+      "body": [
+        253403070768,
+        34.599361419677734,
+        3.8587727546691895,
+        -64.03758239746094
+      ],
+      "buttons": [
+        "back",
+        "brake",
+        "exit"
+      ],
+      "output": "1.24 m/s · 前方试停 · 请减速",
+      "blocker": "",
+      "target": "",
+      "stick": [
+        0,
+        0
+      ],
+      "peer": "c2f01ec85fa1cb34",
+      "guard": [
+        7784,
+        5,
+        2,
+        0,
+        249,
+        true,
+        true
+      ],
+      "closed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "solve": [
+        2290,
+        2290,
+        0
+      ],
+      "id": "bound-restart",
+      "block": "请先停靠，正常下车并走回站台",
+      "canStand": false,
+      "footDry": true
+    },
+    "replayedPrefixEqual": true,
+    "usedInMetrics": false
+  }
+]
