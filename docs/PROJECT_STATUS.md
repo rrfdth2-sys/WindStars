@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 21:59 C03/M02 联合客车窗座步行控件隐藏 / 真实 Web PASS
+
+- [454818c](https://github.com/rrfdth2-sys/WindStars/commit/454818caa96824c0c59aec3b028368fb83e77920)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/454818caa96824c0c59aec3b028368fb83e77920/checks/k-mirror-coach-ui-20261230/README.zh-CN.md) blob f5ebcd4cd94498df6e3e31ec0b14c5614672fda8，15文件回读。原e9b6591在座9步行控件可见且九点可命中，四真触点命中stick/attack/Q/dodge但原联锁拒误动作；候选仅客车present两行及校验摘要，按rider.busy隐藏步行和技能，起身完成恢复，站台踏板过道保持。两局软件Chromium各353采样/189与192可信事件，候选落座4/坐稳36/起身4共44样本控件隐藏，四真触点world；踏板约60.5%、过道、窗座实际设置齿轮各可点，关闭漂移0m，观景切回、下车实际4.37m回站台收板；空召18.739m，116组16项车辆联锁值相同。870源868原字节、101入口70原资源96校验57配置30存储6拒绝、撤回通过。源码3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024，Web029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917。载客长程、急停、矿车回归、竖屏、Android及硬件FPS未测；隔离候选不发布，正式地图物理联锁存档冻结双挡架不改，0新轨无APK。
+
 ## 2026-12-30 · 21:40 M04 溪风涧芦汀见鹿 / 原生 PASS，Web HOLD
 
 - [ae73cb9](https://github.com/rrfdth2-sys/WindStars/commit/ae73cb925b5cd0c2e5e703b0fea268302253aac9)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/ae73cb925b5cd0c2e5e703b0fea268302253aac9/checks/m04-brook-20261230/README.zh-CN.md) blob 101b33f4b1bfcbc9d7a82a727979985b6ca8c266，34文件逐字回读。原437291b独立溪风村上溪渡口小道(341.464,18.617,84.848)，原生往返15.549m第420步收录，暂停、失焦、重访退出；岸坡鼻尖遮挡仅调整新景，最终9视线测点通过，原草花不删。近3批1460面、远1批379面、区外0，220680B顶点属性，原627刚体19511碰撞保持，0新增碰撞灯键轨。真实Web 24可信事件选图落稳、接游记、W6.47m至154步，94秒超时，距观察范围差0.115m，退出1，观察/返回未测，HOLD不合。原场图337–387绘1203690–1288774面不是真机帧时；同机位Blender离线非游戏原图，Android未测。独立补丁可回退，正式图/冻基/主线/联锁双挡架/用户档不动，0新轨无APK。
