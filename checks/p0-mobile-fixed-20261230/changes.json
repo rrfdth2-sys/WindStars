@@ -1,0 +1,42 @@
+[
+  [
+    "src/world/p0-owner53.ts",
+    "    playerPath58:use58?()=>bounded:undefined});",
+    "    reuseGridAddresses:use58&&import.meta.env.VITE_WS_PRIVATE_P0_MOTION_ADDRESSES===\"1\",\n    playerPath58:use58?()=>bounded:undefined});"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "function cellKeys(b:ForgeBounds,d:number){",
+    "// Slot order is a locality hint only. The six integer limits and cell size\n// determine the entire closed x/y/z sequence, including currently empty cells.\n// Never keep a handle, a hit, a plan, a pose, or an actor between evaluations.\ntype AddressSlot={lo:number[];hi:number[];cellM:number;keys:string[]};\nconst slotCount=64,keysPerSlot=1024;\nfunction cellKeys(b:ForgeBounds,d:number,slots?:AddressSlot[],slot=0){"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    " const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(\",\"));\n return keys;",
+    " const keep=slots&&slot<slotCount&&n<=keysPerSlot;\n const old=keep?slots[slot]:undefined;\n if(old&&old.cellM===d&&old.lo.every((v,i)=>v===lo[i])&&old.hi.every((v,i)=>v===hi[i]))return old.keys;\n const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(\",\"));\n if(keep)slots[slot]={lo,hi,cellM:d,keys};\n return keys;"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "type Policy={enabled?:boolean;",
+    "type Policy={reuseGridAddresses?:boolean;enabled?:boolean;"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    " const sort=(s:Set<number>)=>",
+    " const addresses:AddressSlot[]|undefined=active&&policy.reuseGridAddresses&&cellM===6?[]:undefined;\n const sort=(s:Set<number>)=>"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "  let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;",
+    "  const checkedKeys:string[][]|undefined=addresses?[]:undefined;\n  let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "   }else if(!cellKeys(b,cellM))return false;",
+    "   }else{\n    const slot=motions.length,keys=cellKeys(b,cellM,addresses,slot);\n    if(!keys)return false;\n    // Keep this call's validated sequence, even during a reentrant plan.\n    if(checkedKeys&&slot<slotCount&&keys.length<=keysPerSlot)checkedKeys[slot]=keys;\n   }"
+  ],
+  [
+    "studio/forge/p0-playable-guarded.ts",
+    "  for(const m of motions){\n   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;",
+    "  for(let i=0;i<motions.length;i++){\n   const m=motions[i],b=box(m),keys=m===playerCover?.motion?playerCover.keys:checkedKeys?.[i];"
+  ]
+]

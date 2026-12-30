@@ -1,0 +1,1513 @@
+{
+ "units": "[mean, median, nearest rank p95] in ms. CPU = user+system of JS thread, wall = elapsed. Nested times overlap.",
+ "runs": {
+  "A1": {
+   "solves": 203,
+   "simulatedSeconds": 3.383333,
+   "routeSeconds": 9.177856,
+   "simSecondsPerWallSecond": 0.368641,
+   "routeThreadMs": 6507.354,
+   "peakMiB": 847.238,
+   "counts": {
+    "queries": 20969,
+    "railQueries": 17873,
+    "presentReads": 8057,
+    "full": 13,
+    "indexN": 13,
+    "qrequestN": 184,
+    "plans": 48,
+    "changes": 13,
+    "scans": 107844,
+    "preflight": 40076,
+    "visits": 2500,
+    "activated": 0,
+    "invalidated": 0,
+    "bypass": 0,
+    "deferred": 171,
+    "restored": 172,
+    "newKeys": 1181810,
+    "buildLists": 4224,
+    "reuseKeys": 0,
+    "hits": 0,
+    "lookups": 591015
+   },
+   "totalThreadMs": 3599.048,
+   "totalWallMs": 4379.041,
+   "withPresentationThreadMs": 4247.12,
+   "withPresentationWallMs": 5229.207,
+   "normal": {
+    "cpu": [
+     20.9247,
+     19.0925,
+     35.859
+    ],
+    "wall": [
+     25.4595,
+     21.4555,
+     48.321
+    ],
+    "guard": [
+     5.5096,
+     4.001,
+     12.105
+    ],
+    "guardWall": [
+     7.01,
+     3.835,
+     18.025
+    ],
+    "planWall": [
+     2.392,
+     0.0,
+     11.035
+    ],
+    "maskCPU": [
+     0.4237,
+     0.0,
+     4.0
+    ],
+    "maskWall": [
+     0.5306,
+     0.4155,
+     0.887
+    ],
+    "rail": [
+     5.5455,
+     4.001,
+     13.962
+    ],
+    "railWall": [
+     6.5504,
+     4.3645,
+     17.85
+    ],
+    "props": [
+     0.0978,
+     0.0,
+     0.0
+    ],
+    "propsWall": [
+     0.0943,
+     0.065,
+     0.161
+    ],
+    "traffic": [
+     0.091,
+     0.0,
+     0.0
+    ],
+    "trafficWall": [
+     0.0872,
+     0.058,
+     0.221
+    ],
+    "solve": [
+     7.2981,
+     7.9425,
+     12.001
+    ],
+    "solveWall": [
+     8.9429,
+     7.706,
+     18.608
+    ],
+    "index": [
+     0.707,
+     0.0,
+     7.999
+    ],
+    "indexWall": [
+     0.7737,
+     0.0,
+     8.368
+    ],
+    "present": [
+     3.7679,
+     3.998,
+     7.049
+    ],
+    "presentWall": [
+     4.9428,
+     3.6035,
+     12.679
+    ]
+   },
+   "segments": {
+    "settle": {
+     "n": 30,
+     "sumCpuMs": 1516.654,
+     "sumWallMs": 2536.278,
+     "plans": 15,
+     "full": 1,
+     "newKeys": 349176,
+     "reuseKeys": 0,
+     "lookups": 174588,
+     "changes": 0,
+     "queries": 3645,
+     "cpu": [
+      50.5551,
+      34.911,
+      116.922
+     ],
+     "wall": [
+      84.5426,
+      58.3105,
+      272.196
+     ],
+     "guard": [
+      21.2217,
+      11.965,
+      62.795
+     ],
+     "planWall": [
+      19.2624,
+      2.6155,
+      84.604
+     ]
+    },
+    "surfaceStill": {
+     "n": 36,
+     "sumCpuMs": 798.074,
+     "sumWallMs": 996.167,
+     "plans": 10,
+     "full": 1,
+     "newKeys": 248082,
+     "reuseKeys": 0,
+     "lookups": 124041,
+     "changes": 0,
+     "queries": 4392,
+     "cpu": [
+      22.1687,
+      19.949,
+      35.124
+     ],
+     "wall": [
+      27.6713,
+      25.877,
+      45.681
+     ],
+     "guard": [
+      5.468,
+      4.6485,
+      11.956
+     ],
+     "planWall": [
+      2.155,
+      0.0,
+      12.58
+     ]
+    },
+    "surfaceWalk": {
+     "n": 48,
+     "sumCpuMs": 1194.406,
+     "sumWallMs": 1338.204,
+     "plans": 20,
+     "full": 6,
+     "newKeys": 546836,
+     "reuseKeys": 0,
+     "lookups": 273418,
+     "changes": 0,
+     "queries": 5856,
+     "cpu": [
+      24.8835,
+      23.173,
+      51.002
+     ],
+     "wall": [
+      27.8792,
+      24.7725,
+      58.789
+     ],
+     "guard": [
+      6.7419,
+      4.0295,
+      14.062
+     ],
+     "planWall": [
+      3.488,
+      0.0,
+      9.775
+     ]
+    },
+    "landing": {
+     "n": 32,
+     "sumCpuMs": 574.971,
+     "sumWallMs": 728.792,
+     "plans": 5,
+     "full": 0,
+     "newKeys": 107470,
+     "reuseKeys": 0,
+     "lookups": 53739,
+     "changes": 3,
+     "queries": 3889,
+     "cpu": [
+      17.9678,
+      17.505,
+      26.004
+     ],
+     "wall": [
+      22.7748,
+      20.378,
+      35.818
+     ],
+     "guard": [
+      4.4639,
+      4.0,
+      10.556
+     ],
+     "planWall": [
+      1.5238,
+      0.0,
+      11.035
+     ]
+    },
+    "caveWalk": {
+     "n": 56,
+     "sumCpuMs": 1031.597,
+     "sumWallMs": 1315.878,
+     "plans": 13,
+     "full": 6,
+     "newKeys": 279422,
+     "reuseKeys": 0,
+     "lookups": 139817,
+     "changes": 10,
+     "queries": 6832,
+     "cpu": [
+      18.4214,
+      14.525,
+      35.859
+     ],
+     "wall": [
+      23.4978,
+      17.3045,
+      53.117
+     ],
+     "guard": [
+      5.0777,
+      4.001,
+      15.823
+     ],
+     "planWall": [
+      2.1012,
+      0.0,
+      16.135
+     ]
+    },
+    "menu": {
+     "n": 1,
+     "sumCpuMs": 196.25,
+     "sumWallMs": 403.277,
+     "plans": 1,
+     "full": 3,
+     "newKeys": 30668,
+     "reuseKeys": 0,
+     "lookups": 15334,
+     "changes": 0,
+     "queries": 32,
+     "cpu": [
+      196.25,
+      196.25,
+      196.25
+     ],
+     "wall": [
+      403.277,
+      403.277,
+      403.277
+     ],
+     "guard": [
+      101.523,
+      101.523,
+      101.523
+     ],
+     "planWall": [
+      58.298,
+      58.298,
+      58.298
+     ]
+    },
+    "withPlan": {
+     "n": 48,
+     "sumCpuMs": 1394.709,
+     "sumWallMs": 1716.914,
+     "plans": 48,
+     "full": 5,
+     "newKeys": 1181810,
+     "reuseKeys": 0,
+     "lookups": 591015,
+     "changes": 13,
+     "queries": 5851,
+     "cpu": [
+      29.0564,
+      25.927,
+      54.501
+     ],
+     "wall": [
+      35.769,
+      31.376,
+      62.776
+     ],
+     "guard": [
+      10.9779,
+      10.362,
+      18.259
+     ],
+     "planWall": [
+      8.5714,
+      6.3445,
+      19.004
+     ]
+    },
+    "noPlan": {
+     "n": 124,
+     "sumCpuMs": 2204.339,
+     "sumWallMs": 2662.127,
+     "plans": 0,
+     "full": 8,
+     "newKeys": 0,
+     "reuseKeys": 0,
+     "lookups": 0,
+     "changes": 0,
+     "queries": 15118,
+     "cpu": [
+      17.7769,
+      16.02,
+      30.943
+     ],
+     "wall": [
+      21.4688,
+      18.669,
+      38.575
+     ],
+     "guard": [
+      3.3929,
+      3.9935,
+      6.574
+     ],
+     "planWall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "surface": {
+     "n": 84,
+     "sumCpuMs": 1992.48,
+     "sumWallMs": 2334.371,
+     "plans": 30,
+     "full": 7,
+     "newKeys": 794918,
+     "reuseKeys": 0,
+     "lookups": 397459,
+     "changes": 0,
+     "queries": 10248,
+     "cpu": [
+      23.72,
+      20.81,
+      39.573
+     ],
+     "wall": [
+      27.7901,
+      25.335,
+      48.321
+     ],
+     "guard": [
+      6.196,
+      4.377,
+      13.197
+     ],
+     "planWall": [
+      2.9167,
+      0.0,
+      10.217
+     ]
+    },
+    "clickAndLanding": {
+     "n": 33,
+     "sumCpuMs": 771.221,
+     "sumWallMs": 1132.069,
+     "plans": 6,
+     "full": 3,
+     "newKeys": 138138,
+     "reuseKeys": 0,
+     "lookups": 69073,
+     "changes": 3,
+     "queries": 3921,
+     "cpu": [
+      23.3703,
+      17.572,
+      27.206
+     ],
+     "wall": [
+      34.3051,
+      21.192,
+      44.716
+     ],
+     "guard": [
+      7.4051,
+      4.0,
+      10.898
+     ],
+     "planWall": [
+      3.2442,
+      0.0,
+      19.004
+     ]
+    },
+    "firstThreeAfter": {
+     "n": 3,
+     "sumCpuMs": 64.535,
+     "sumWallMs": 95.79,
+     "plans": 2,
+     "full": 0,
+     "newKeys": 42988,
+     "reuseKeys": 0,
+     "lookups": 21494,
+     "changes": 0,
+     "queries": 356,
+     "cpu": [
+      21.5117,
+      26.004,
+      27.206
+     ],
+     "wall": [
+      31.93,
+      35.742,
+      44.716
+     ],
+     "guard": [
+      7.9283,
+      9.528,
+      10.898
+     ],
+     "planWall": [
+      8.4427,
+      6.324,
+      19.004
+     ]
+    }
+   }
+  },
+  "B": {
+   "solves": 203,
+   "simulatedSeconds": 3.383333,
+   "routeSeconds": 5.93042,
+   "simSecondsPerWallSecond": 0.570505,
+   "routeThreadMs": 4505.632,
+   "peakMiB": 848.363,
+   "counts": {
+    "queries": 20969,
+    "railQueries": 17873,
+    "presentReads": 8057,
+    "full": 13,
+    "indexN": 13,
+    "qrequestN": 184,
+    "plans": 48,
+    "changes": 13,
+    "scans": 107844,
+    "preflight": 40076,
+    "visits": 2500,
+    "activated": 0,
+    "invalidated": 0,
+    "bypass": 0,
+    "deferred": 171,
+    "restored": 172,
+    "newKeys": 93318,
+    "buildLists": 92,
+    "reuseKeys": 529509,
+    "hits": 2042,
+    "lookups": 591015
+   },
+   "totalThreadMs": 2682.529,
+   "totalWallMs": 3250.842,
+   "withPresentationThreadMs": 3244.193,
+   "withPresentationWallMs": 3868.481,
+   "normal": {
+    "cpu": [
+     15.5961,
+     14.5805,
+     27.272
+    ],
+    "wall": [
+     18.9002,
+     15.9595,
+     34.373
+    ],
+    "guard": [
+     3.594,
+     3.9965,
+     7.577
+    ],
+    "guardWall": [
+     4.6176,
+     2.952,
+     10.135
+    ],
+    "planWall": [
+     0.7005,
+     0.0,
+     3.629
+    ],
+    "maskCPU": [
+     0.2686,
+     0.0,
+     3.843
+    ],
+    "maskWall": [
+     0.5014,
+     0.3675,
+     0.531
+    ],
+    "rail": [
+     4.2008,
+     3.9975,
+     13.21
+    ],
+    "railWall": [
+     5.0472,
+     3.2825,
+     15.251
+    ],
+    "props": [
+     0.0332,
+     0.0,
+     0.0
+    ],
+    "propsWall": [
+     0.0774,
+     0.0575,
+     0.11
+    ],
+    "traffic": [
+     0.1078,
+     0.0,
+     0.0
+    ],
+    "trafficWall": [
+     0.1077,
+     0.06,
+     0.124
+    ],
+    "solve": [
+     6.0936,
+     6.8015,
+     8.984
+    ],
+    "solveWall": [
+     6.9789,
+     7.1895,
+     12.332
+    ],
+    "index": [
+     0.6836,
+     0.0,
+     7.946
+    ],
+    "indexWall": [
+     0.7427,
+     0.0,
+     8.654
+    ],
+    "present": [
+     3.2655,
+     3.9915,
+     5.651
+    ],
+    "presentWall": [
+     3.5909,
+     2.7875,
+     7.106
+    ]
+   },
+   "segments": {
+    "settle": {
+     "n": 30,
+     "sumCpuMs": 804.96,
+     "sumWallMs": 1341.957,
+     "plans": 15,
+     "full": 1,
+     "newKeys": 15997,
+     "reuseKeys": 158591,
+     "lookups": 174588,
+     "changes": 0,
+     "queries": 3645,
+     "cpu": [
+      26.832,
+      18.109,
+      100.309
+     ],
+     "wall": [
+      44.7319,
+      24.6915,
+      194.306
+     ],
+     "guard": [
+      7.6674,
+      4.006,
+      15.991
+     ],
+     "planWall": [
+      2.0275,
+      0.5045,
+      9.171
+     ]
+    },
+    "surfaceStill": {
+     "n": 36,
+     "sumCpuMs": 585.72,
+     "sumWallMs": 730.87,
+     "plans": 10,
+     "full": 1,
+     "newKeys": 12899,
+     "reuseKeys": 111142,
+     "lookups": 124041,
+     "changes": 0,
+     "queries": 4392,
+     "cpu": [
+      16.27,
+      15.907,
+      27.991
+     ],
+     "wall": [
+      20.3019,
+      17.9995,
+      36.35
+     ],
+     "guard": [
+      3.4837,
+      3.905,
+      7.862
+     ],
+     "planWall": [
+      0.3684,
+      0.0,
+      1.501
+     ]
+    },
+    "surfaceWalk": {
+     "n": 48,
+     "sumCpuMs": 851.121,
+     "sumWallMs": 983.295,
+     "plans": 20,
+     "full": 6,
+     "newKeys": 79729,
+     "reuseKeys": 225611,
+     "lookups": 273418,
+     "changes": 0,
+     "queries": 5856,
+     "cpu": [
+      17.7317,
+      15.9985,
+      27.272
+     ],
+     "wall": [
+      20.4853,
+      18.4635,
+      31.291
+     ],
+     "guard": [
+      4.0191,
+      3.9985,
+      7.577
+     ],
+     "planWall": [
+      1.4274,
+      0.0,
+      6.044
+     ]
+    },
+    "landing": {
+     "n": 32,
+     "sumCpuMs": 417.888,
+     "sumWallMs": 594.778,
+     "plans": 5,
+     "full": 0,
+     "newKeys": 690,
+     "reuseKeys": 53045,
+     "lookups": 53739,
+     "changes": 3,
+     "queries": 3889,
+     "cpu": [
+      13.059,
+      11.7625,
+      34.072
+     ],
+     "wall": [
+      18.5868,
+      12.6305,
+      68.018
+     ],
+     "guard": [
+      3.3588,
+      3.992,
+      11.999
+     ],
+     "planWall": [
+      0.5632,
+      0.0,
+      5.172
+     ]
+    },
+    "caveWalk": {
+     "n": 56,
+     "sumCpuMs": 827.8,
+     "sumWallMs": 941.899,
+     "plans": 13,
+     "full": 6,
+     "newKeys": 0,
+     "reuseKeys": 139711,
+     "lookups": 139817,
+     "changes": 10,
+     "queries": 6832,
+     "cpu": [
+      14.7821,
+      13.403,
+      27.116
+     ],
+     "wall": [
+      16.8196,
+      13.5465,
+      34.373
+     ],
+     "guard": [
+      3.4349,
+      3.998,
+      6.749
+     ],
+     "planWall": [
+      0.3693,
+      0.0,
+      1.324
+     ]
+    },
+    "menu": {
+     "n": 1,
+     "sumCpuMs": 90.792,
+     "sumWallMs": 165.845,
+     "plans": 1,
+     "full": 3,
+     "newKeys": 7478,
+     "reuseKeys": 11505,
+     "lookups": 15334,
+     "changes": 0,
+     "queries": 32,
+     "cpu": [
+      90.792,
+      90.792,
+      90.792
+     ],
+     "wall": [
+      165.845,
+      165.845,
+      165.845
+     ],
+     "guard": [
+      27.889,
+      27.889,
+      27.889
+     ],
+     "planWall": [
+      17.445,
+      17.445,
+      17.445
+     ]
+    },
+    "withPlan": {
+     "n": 48,
+     "sumCpuMs": 886.183,
+     "sumWallMs": 1125.76,
+     "plans": 48,
+     "full": 5,
+     "newKeys": 93318,
+     "reuseKeys": 529509,
+     "lookups": 591015,
+     "changes": 13,
+     "queries": 5851,
+     "cpu": [
+      18.4621,
+      17.5185,
+      28.174
+     ],
+     "wall": [
+      23.4533,
+      21.2225,
+      41.35
+     ],
+     "guard": [
+      5.0971,
+      4.004,
+      9.753
+     ],
+     "planWall": [
+      2.51,
+      1.7015,
+      6.207
+     ]
+    },
+    "noPlan": {
+     "n": 124,
+     "sumCpuMs": 1796.346,
+     "sumWallMs": 2125.082,
+     "plans": 0,
+     "full": 8,
+     "newKeys": 0,
+     "reuseKeys": 0,
+     "lookups": 0,
+     "changes": 0,
+     "queries": 15118,
+     "cpu": [
+      14.4867,
+      12.927,
+      24.577
+     ],
+     "wall": [
+      17.1378,
+      14.8955,
+      28.04
+     ],
+     "guard": [
+      3.0121,
+      3.8875,
+      5.474
+     ],
+     "planWall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "surface": {
+     "n": 84,
+     "sumCpuMs": 1436.841,
+     "sumWallMs": 1714.165,
+     "plans": 30,
+     "full": 7,
+     "newKeys": 92628,
+     "reuseKeys": 336753,
+     "lookups": 397459,
+     "changes": 0,
+     "queries": 10248,
+     "cpu": [
+      17.1053,
+      15.9975,
+      27.272
+     ],
+     "wall": [
+      20.4067,
+      18.3965,
+      33.492
+     ],
+     "guard": [
+      3.7896,
+      3.9915,
+      7.577
+     ],
+     "planWall": [
+      0.9735,
+      0.0,
+      5.054
+     ]
+    },
+    "clickAndLanding": {
+     "n": 33,
+     "sumCpuMs": 508.68,
+     "sumWallMs": 760.623,
+     "plans": 6,
+     "full": 3,
+     "newKeys": 8168,
+     "reuseKeys": 64550,
+     "lookups": 69073,
+     "changes": 3,
+     "queries": 3921,
+     "cpu": [
+      15.4145,
+      11.793,
+      44.054
+     ],
+     "wall": [
+      23.0492,
+      12.747,
+      80.608
+     ],
+     "guard": [
+      4.1022,
+      3.996,
+      20.025
+     ],
+     "planWall": [
+      1.0748,
+      0.0,
+      6.207
+     ]
+    },
+    "firstThreeAfter": {
+     "n": 3,
+     "sumCpuMs": 90.142,
+     "sumWallMs": 176.827,
+     "plans": 2,
+     "full": 0,
+     "newKeys": 690,
+     "reuseKeys": 20804,
+     "lookups": 21494,
+     "changes": 0,
+     "queries": 356,
+     "cpu": [
+      30.0473,
+      34.072,
+      44.054
+     ],
+     "wall": [
+      58.9423,
+      68.018,
+      80.608
+     ],
+     "guard": [
+      12.0093,
+      11.999,
+      20.025
+     ],
+     "planWall": [
+      2.834,
+      3.33,
+      5.172
+     ]
+    }
+   }
+  },
+  "A2": {
+   "solves": 203,
+   "simulatedSeconds": 3.383333,
+   "routeSeconds": 6.672254,
+   "simSecondsPerWallSecond": 0.507075,
+   "routeThreadMs": 5179.57,
+   "peakMiB": 914.914,
+   "counts": {
+    "queries": 20969,
+    "railQueries": 17873,
+    "presentReads": 8057,
+    "full": 13,
+    "indexN": 13,
+    "qrequestN": 184,
+    "plans": 48,
+    "changes": 13,
+    "scans": 107844,
+    "preflight": 40076,
+    "visits": 2500,
+    "activated": 0,
+    "invalidated": 0,
+    "bypass": 0,
+    "deferred": 171,
+    "restored": 172,
+    "newKeys": 1181810,
+    "buildLists": 4224,
+    "reuseKeys": 0,
+    "hits": 0,
+    "lookups": 591015
+   },
+   "totalThreadMs": 3179.359,
+   "totalWallMs": 3590.436,
+   "withPresentationThreadMs": 3709.837,
+   "withPresentationWallMs": 4195.269,
+   "normal": {
+    "cpu": [
+     18.4846,
+     15.972,
+     34.905
+    ],
+    "wall": [
+     20.8746,
+     17.8745,
+     38.522
+    ],
+    "guard": [
+     5.5046,
+     3.999,
+     17.876
+    ],
+    "guardWall": [
+     6.4126,
+     3.3045,
+     19.186
+    ],
+    "planWall": [
+     2.8454,
+     0.0,
+     13.99
+    ],
+    "maskCPU": [
+     0.2866,
+     0.0,
+     3.998
+    ],
+    "maskWall": [
+     0.4455,
+     0.378,
+     0.704
+    ],
+    "rail": [
+     4.4732,
+     3.998,
+     14.77
+    ],
+    "railWall": [
+     5.4258,
+     3.505,
+     16.544
+    ],
+    "props": [
+     0.0657,
+     0.0,
+     0.0
+    ],
+    "propsWall": [
+     0.1071,
+     0.07,
+     0.132
+    ],
+    "traffic": [
+     0.1722,
+     0.0,
+     0.647
+    ],
+    "trafficWall": [
+     0.0921,
+     0.0615,
+     0.143
+    ],
+    "solve": [
+     6.2476,
+     7.1935,
+     10.732
+    ],
+    "solveWall": [
+     6.6591,
+     6.493,
+     11.17
+    ],
+    "index": [
+     0.6888,
+     0.0,
+     7.998
+    ],
+    "indexWall": [
+     0.745,
+     0.0,
+     8.587
+    ],
+    "present": [
+     3.0842,
+     3.93,
+     5.621
+    ],
+    "presentWall": [
+     3.5165,
+     3.074,
+     6.286
+    ]
+   },
+   "segments": {
+    "settle": {
+     "n": 30,
+     "sumCpuMs": 904.27,
+     "sumWallMs": 1492.234,
+     "plans": 15,
+     "full": 1,
+     "newKeys": 349176,
+     "reuseKeys": 0,
+     "lookups": 174588,
+     "changes": 0,
+     "queries": 3645,
+     "cpu": [
+      30.1423,
+      19.7595,
+      88.496
+     ],
+     "wall": [
+      49.7411,
+      30.0855,
+      175.705
+     ],
+     "guard": [
+      9.6911,
+      7.951,
+      30.422
+     ],
+     "planWall": [
+      6.6844,
+      2.1915,
+      27.052
+     ]
+    },
+    "surfaceStill": {
+     "n": 36,
+     "sumCpuMs": 699.286,
+     "sumWallMs": 828.059,
+     "plans": 10,
+     "full": 1,
+     "newKeys": 248082,
+     "reuseKeys": 0,
+     "lookups": 124041,
+     "changes": 0,
+     "queries": 4392,
+     "cpu": [
+      19.4246,
+      16.3915,
+      31.488
+     ],
+     "wall": [
+      23.0016,
+      20.2465,
+      39.274
+     ],
+     "guard": [
+      5.5359,
+      3.9805,
+      15.997
+     ],
+     "planWall": [
+      2.9214,
+      0.0,
+      12.368
+     ]
+    },
+    "surfaceWalk": {
+     "n": 48,
+     "sumCpuMs": 1184.135,
+     "sumWallMs": 1270.755,
+     "plans": 20,
+     "full": 6,
+     "newKeys": 546836,
+     "reuseKeys": 0,
+     "lookups": 273418,
+     "changes": 0,
+     "queries": 5856,
+     "cpu": [
+      24.6695,
+      20.4155,
+      45.483
+     ],
+     "wall": [
+      26.4741,
+      23.4055,
+      45.286
+     ],
+     "guard": [
+      8.4352,
+      4.004,
+      19.998
+     ],
+     "planWall": [
+      5.641,
+      0.0,
+      16.049
+     ]
+    },
+    "landing": {
+     "n": 32,
+     "sumCpuMs": 421.136,
+     "sumWallMs": 511.066,
+     "plans": 5,
+     "full": 0,
+     "newKeys": 107470,
+     "reuseKeys": 0,
+     "lookups": 53739,
+     "changes": 3,
+     "queries": 3889,
+     "cpu": [
+      13.1605,
+      12.011,
+      20.811
+     ],
+     "wall": [
+      15.9708,
+      14.535,
+      27.153
+     ],
+     "guard": [
+      3.4148,
+      3.1475,
+      10.451
+     ],
+     "planWall": [
+      1.0748,
+      0.0,
+      6.843
+     ]
+    },
+    "caveWalk": {
+     "n": 56,
+     "sumCpuMs": 874.802,
+     "sumWallMs": 980.556,
+     "plans": 13,
+     "full": 6,
+     "newKeys": 279422,
+     "reuseKeys": 0,
+     "lookups": 139817,
+     "changes": 10,
+     "queries": 6832,
+     "cpu": [
+      15.6215,
+      13.6395,
+      27.913
+     ],
+     "wall": [
+      17.5099,
+      14.159,
+      38.196
+     ],
+     "guard": [
+      4.1666,
+      3.9995,
+      9.362
+     ],
+     "planWall": [
+      1.4123,
+      0.0,
+      7.111
+     ]
+    },
+    "menu": {
+     "n": 1,
+     "sumCpuMs": 185.355,
+     "sumWallMs": 350.333,
+     "plans": 1,
+     "full": 3,
+     "newKeys": 30668,
+     "reuseKeys": 0,
+     "lookups": 15334,
+     "changes": 0,
+     "queries": 32,
+     "cpu": [
+      185.355,
+      185.355,
+      185.355
+     ],
+     "wall": [
+      350.333,
+      350.333,
+      350.333
+     ],
+     "guard": [
+      96.081,
+      96.081,
+      96.081
+     ],
+     "planWall": [
+      15.68,
+      15.68,
+      15.68
+     ]
+    },
+    "withPlan": {
+     "n": 48,
+     "sumCpuMs": 1282.972,
+     "sumWallMs": 1423.329,
+     "plans": 48,
+     "full": 5,
+     "newKeys": 1181810,
+     "reuseKeys": 0,
+     "lookups": 591015,
+     "changes": 13,
+     "queries": 5851,
+     "cpu": [
+      26.7286,
+      27.4145,
+      38.49
+     ],
+     "wall": [
+      29.6527,
+      30.5455,
+      45.286
+     ],
+     "guard": [
+      12.8083,
+      12.6815,
+      19.998
+     ],
+     "planWall": [
+      10.1962,
+      10.953,
+      16.049
+     ]
+    },
+    "noPlan": {
+     "n": 124,
+     "sumCpuMs": 1896.387,
+     "sumWallMs": 2167.107,
+     "plans": 0,
+     "full": 8,
+     "newKeys": 0,
+     "reuseKeys": 0,
+     "lookups": 0,
+     "changes": 0,
+     "queries": 15118,
+     "cpu": [
+      15.2934,
+      14.704,
+      24.837
+     ],
+     "wall": [
+      17.4767,
+      16.0605,
+      31.49
+     ],
+     "guard": [
+      2.6773,
+      3.384,
+      5.081
+     ],
+     "planWall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "surface": {
+     "n": 84,
+     "sumCpuMs": 1883.421,
+     "sumWallMs": 2098.814,
+     "plans": 30,
+     "full": 7,
+     "newKeys": 794918,
+     "reuseKeys": 0,
+     "lookups": 397459,
+     "changes": 0,
+     "queries": 10248,
+     "cpu": [
+      22.4217,
+      19.5045,
+      36.985
+     ],
+     "wall": [
+      24.9859,
+      21.5295,
+      41.547
+     ],
+     "guard": [
+      7.1926,
+      4.0015,
+      19.692
+     ],
+     "planWall": [
+      4.4754,
+      0.0,
+      15.389
+     ]
+    },
+    "clickAndLanding": {
+     "n": 33,
+     "sumCpuMs": 606.491,
+     "sumWallMs": 861.399,
+     "plans": 6,
+     "full": 3,
+     "newKeys": 138138,
+     "reuseKeys": 0,
+     "lookups": 69073,
+     "changes": 3,
+     "queries": 3921,
+     "cpu": [
+      18.3785,
+      12.019,
+      23.932
+     ],
+     "wall": [
+      26.103,
+      14.635,
+      36.392
+     ],
+     "guard": [
+      6.2229,
+      3.935,
+      14.945
+     ],
+     "planWall": [
+      1.5173,
+      0.0,
+      10.941
+     ]
+    },
+    "firstThreeAfter": {
+     "n": 3,
+     "sumCpuMs": 56.405,
+     "sumWallMs": 71.428,
+     "plans": 2,
+     "full": 0,
+     "newKeys": 42988,
+     "reuseKeys": 0,
+     "lookups": 21494,
+     "changes": 0,
+     "queries": 356,
+     "cpu": [
+      18.8017,
+      19.161,
+      23.932
+     ],
+     "wall": [
+      23.8093,
+      20.401,
+      36.392
+     ],
+     "guard": [
+      7.2567,
+      6.825,
+      14.945
+     ],
+     "planWall": [
+      5.3847,
+      5.213,
+      10.941
+     ]
+    }
+   }
+  }
+ },
+ "B_relative_percent": {
+  "A1": {
+   "totalThreadMs": -25.466,
+   "totalWallMs": -25.764,
+   "routeThreadMs": -30.761,
+   "routeSeconds": -35.383,
+   "withPresentationThreadMs": -23.614,
+   "withPresentationWallMs": -26.022,
+   "cpu_mean": -25.466,
+   "cpu_p50": -23.632,
+   "cpu_p95": -23.947,
+   "wall_mean": -25.764,
+   "wall_p50": -25.616,
+   "wall_p95": -28.865,
+   "newKeys": -92.104,
+   "planWallMean": -70.717
+  },
+  "A2": {
+   "totalThreadMs": -15.627,
+   "totalWallMs": -9.458,
+   "routeThreadMs": -13.011,
+   "routeSeconds": -11.118,
+   "withPresentationThreadMs": -12.552,
+   "withPresentationWallMs": -7.789,
+   "cpu_mean": -15.627,
+   "cpu_p50": -8.712,
+   "cpu_p95": -21.868,
+   "wall_mean": -9.458,
+   "wall_p50": -10.714,
+   "wall_p95": -10.77,
+   "newKeys": -92.104,
+   "planWallMean": -75.383
+  },
+  "meanA": {
+   "totalThreadMs": -20.851,
+   "totalWallMs": -18.418,
+   "routeThreadMs": -22.894,
+   "routeSeconds": -25.169,
+   "withPresentationThreadMs": -18.456,
+   "withPresentationWallMs": -17.906,
+   "cpu_mean": -20.851,
+   "cpu_p50": -16.836,
+   "cpu_p95": -22.921,
+   "wall_mean": -18.418,
+   "wall_p50": -18.843,
+   "wall_p95": -20.839,
+   "newKeys": -92.104,
+   "planWallMean": -73.252
+  }
+ }
+}

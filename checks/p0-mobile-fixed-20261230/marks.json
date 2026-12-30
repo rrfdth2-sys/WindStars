@@ -1,0 +1,557 @@
+{
+ "runs": {
+  "A1": {
+   "routeMs": 9177.855553999994,
+   "routeCPU": 6507354,
+   "maxRSSKiB": 867572,
+   "beforeFirstStepMs": 43116.45036,
+   "system": {
+    "before": [
+     10.60888671875,
+     6.15478515625,
+     2.62939453125
+    ],
+    "after": [
+     11.35888671875,
+     7.0185546875,
+     3.1083984375
+    ],
+    "elapsedS": 52.58680952100258,
+    "affinity": [
+     8
+    ],
+    "arm": "A"
+   }
+  },
+  "B": {
+   "routeMs": 5930.419863000003,
+   "routeCPU": 4505632,
+   "maxRSSKiB": 868724,
+   "beforeFirstStepMs": 30717.823393,
+   "system": {
+    "before": [
+     4.873046875,
+     6.4658203125,
+     3.576171875
+    ],
+    "after": [
+     3.8603515625,
+     6.0341796875,
+     3.537109375
+    ],
+    "elapsedS": 37.08306751999771,
+    "affinity": [
+     8
+    ],
+    "arm": "B"
+   }
+  },
+  "A2": {
+   "routeMs": 6672.254397999997,
+   "routeCPU": 5179570,
+   "maxRSSKiB": 936872,
+   "beforeFirstStepMs": 29354.96278,
+   "system": {
+    "before": [
+     3.8603515625,
+     6.0341796875,
+     3.537109375
+    ],
+    "after": [
+     3.50634765625,
+     5.6982421875,
+     3.51708984375
+    ],
+    "elapsedS": 36.28711349499645,
+    "affinity": [
+     8
+    ],
+    "arm": "A"
+   }
+  }
+ },
+ "scout": {
+  "steps": 172,
+  "calls": {
+   "full": 13,
+   "plans": 48,
+   "queries": 20969,
+   "railQueries": 17873
+  },
+  "meanThreadUs": {
+   "rail": 4790.47,
+   "guard": 4610.68,
+   "maskCPU": 394.37,
+   "solve": 6764.62,
+   "props": 33.63,
+   "traffic": 73.87,
+   "world": 182.27,
+   "school": 52.13
+  },
+  "outerMinusInnerUs": {
+   "replan": 8790.48,
+   "noPlan": 2992.69
+  }
+ },
+ "common": {
+  "marks": [
+   {
+    "n": 30,
+    "all": 19636,
+    "bodies": 627,
+    "forge": 106,
+    "forgeAll": 7784,
+    "full": 5,
+    "queries": 5060,
+    "mask": 6143,
+    "activated": 2063,
+    "invalidated": 0,
+    "remaining": 6143,
+    "scans": 19437,
+    "visits": 11946,
+    "preflight": 7888,
+    "changes": 0,
+    "deferred": 30,
+    "plans": 16,
+    "vehicles": 5,
+    "lifts": 2,
+    "protected": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "bypass": 0,
+    "restored": 30,
+    "tag": "spawn",
+    "pose": [
+     -0.00011028018343495205,
+     18.298214569091797,
+     114.99942779541016
+    ],
+    "registered": 19618,
+    "knownEnabled": 11935,
+    "addedOrUnknown": 18,
+    "awakeProps": 6,
+    "awakeFar": 0,
+    "visibleProps": 12,
+    "sceneObjects": 14302,
+    "service": [
+     [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+     ],
+     [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+     ],
+     [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ]
+    ],
+    "ground": true,
+    "health": 100
+   },
+   {
+    "n": 66,
+    "all": 19636,
+    "bodies": 627,
+    "forge": 106,
+    "forgeAll": 7784,
+    "full": 6,
+    "queries": 11144,
+    "mask": 6143,
+    "activated": 2063,
+    "invalidated": 0,
+    "remaining": 6143,
+    "scans": 42009,
+    "visits": 12466,
+    "preflight": 16276,
+    "changes": 0,
+    "deferred": 65,
+    "plans": 26,
+    "vehicles": 5,
+    "lifts": 2,
+    "protected": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "bypass": 0,
+    "restored": 66,
+    "tag": "rest",
+    "pose": [
+     -0.00026908080326393247,
+     18.29804100036621,
+     114.99860382080078
+    ],
+    "registered": 19618,
+    "knownEnabled": 11935,
+    "addedOrUnknown": 18,
+    "awakeProps": 6,
+    "awakeFar": 0,
+    "visibleProps": 12,
+    "sceneObjects": 14302,
+    "service": [
+     [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+     ],
+     [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+     ],
+     [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ]
+    ],
+    "ground": true,
+    "health": 100
+   },
+   {
+    "n": 114,
+    "all": 19636,
+    "bodies": 627,
+    "forge": 106,
+    "forgeAll": 7784,
+    "full": 12,
+    "queries": 19256,
+    "mask": 6143,
+    "activated": 2063,
+    "invalidated": 0,
+    "remaining": 6143,
+    "scans": 72105,
+    "visits": 13963,
+    "preflight": 27460,
+    "changes": 0,
+    "deferred": 113,
+    "plans": 46,
+    "vehicles": 5,
+    "lifts": 2,
+    "protected": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "bypass": 0,
+    "restored": 114,
+    "tag": "surfaceEnd",
+    "pose": [
+     -0.00026074922061525285,
+     17.652235641479493,
+     112.88578033447266
+    ],
+    "registered": 19618,
+    "knownEnabled": 11935,
+    "addedOrUnknown": 18,
+    "awakeProps": 6,
+    "awakeFar": 0,
+    "visibleProps": 12,
+    "sceneObjects": 14302,
+    "service": [
+     [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+     ],
+     [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+     ],
+     [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ]
+    ],
+    "ground": true,
+    "health": 100
+   },
+   {
+    "n": 147,
+    "all": 19662,
+    "bodies": 627,
+    "forge": 132,
+    "forgeAll": 7784,
+    "full": 15,
+    "queries": 24654,
+    "mask": 6140,
+    "activated": 2066,
+    "invalidated": 0,
+    "remaining": 6140,
+    "scans": 92796,
+    "visits": 14234,
+    "preflight": 35149,
+    "changes": 3,
+    "deferred": 145,
+    "plans": 52,
+    "vehicles": 5,
+    "lifts": 2,
+    "protected": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "bypass": 0,
+    "restored": 147,
+    "tag": "crystal",
+    "pose": [
+     -144,
+     -9.687899932861328,
+     -90
+    ],
+    "registered": 19588,
+    "knownEnabled": 11931,
+    "addedOrUnknown": 74,
+    "awakeProps": 0,
+    "awakeFar": 0,
+    "visibleProps": 0,
+    "sceneObjects": 14302,
+    "service": [
+     [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+     ],
+     [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+     ],
+     [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ]
+    ],
+    "ground": true,
+    "health": 100
+   },
+   {
+    "n": 203,
+    "all": 19662,
+    "bodies": 627,
+    "forge": 201,
+    "forgeAll": 7784,
+    "full": 21,
+    "queries": 34118,
+    "mask": 6140,
+    "activated": 2066,
+    "invalidated": 0,
+    "remaining": 6140,
+    "scans": 127908,
+    "visits": 14564,
+    "preflight": 48197,
+    "changes": 13,
+    "deferred": 201,
+    "plans": 65,
+    "vehicles": 5,
+    "lifts": 2,
+    "protected": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "bypass": 0,
+    "restored": 203,
+    "tag": "caveEnd",
+    "pose": [
+     -143.99996948242188,
+     -9.687899932861328,
+     -92.10923767089844
+    ],
+    "registered": 19588,
+    "knownEnabled": 12000,
+    "addedOrUnknown": 74,
+    "awakeProps": 0,
+    "awakeFar": 0,
+    "visibleProps": 0,
+    "sceneObjects": 14302,
+    "service": [
+     [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+     ],
+     [
+      "m02.jade-mirror.intertie.passage",
+      372.6372808898723,
+      0,
+      0
+     ],
+     [
+      "m02.ridge-tide",
+      1.8000000000000007,
+      0,
+      0
+     ]
+    ],
+    "ground": true,
+    "health": 100
+   }
+  ],
+  "coverageHash": "e5aad72b0752da44706910d8291d9bbdaf0a0a1b65a77c5f795da847a9674ff9",
+  "cells": 932,
+  "registered": 7784,
+  "plans": 65,
+  "actorCounts": {
+   "dynamic": 18,
+   "fixed": 0,
+   "kinematic": 609,
+   "sleeping": 0,
+   "carriers": 6,
+   "props": 18
+  },
+  "routeHash": "dbcc83e4f869df50220681803faeadccb4c50ce8c744c32a02df27b4607de4f1",
+  "step": 0.016666666666666666,
+  "version": "v24.24.0",
+  "menu": {
+   "scope": "CPU host / real production map and gear handlers, list actions and unmodified actor physics. UI stand-ins, no atlas paint, no save hooks, no browser, Android or hardware claims.",
+   "before": {
+    "steps": 10,
+    "total": 7784,
+    "active": 106,
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": "",
+    "rider": false,
+    "carrier": false,
+    "railClear": true,
+    "block": "",
+    "p": [
+     -2.2054864530218765e-05,
+     18.298227920532227,
+     114.99988555908203
+    ]
+   },
+   "open": [
+    0
+   ],
+   "bodySha": "588b50bbde03deb3e150b572b72216b8b8397e920da1d8ed37b439612048ad58",
+   "events": [
+    {
+     "id": "gear",
+     "layer": "L0",
+     "ground": true,
+     "swim": false,
+     "steps": 10,
+     "total": 7784,
+     "active": 106,
+     "buffers": [
+      true,
+      true
+     ],
+     "fallback": "",
+     "rider": false,
+     "carrier": false,
+     "railClear": true,
+     "block": "",
+     "p": [
+      -2.2054864530218765e-05,
+      18.298227920532227,
+      114.99988555908203
+     ]
+    },
+    {
+     "id": "windstars.base.strata.crystal",
+     "layer": "L-1",
+     "ground": true,
+     "swim": false,
+     "steps": 147,
+     "total": 7784,
+     "active": 132,
+     "buffers": [
+      true,
+      true
+     ],
+     "fallback": "",
+     "rider": false,
+     "carrier": false,
+     "railClear": true,
+     "block": "",
+     "p": [
+      -144,
+      -9.687899932861328,
+      -90
+     ],
+     "buttons": 6,
+     "disabled": 0,
+     "toast": "辉晶洞窟 · L-1",
+     "changed": true,
+     "advanced": 33
+    },
+    {
+     "id": "walk",
+     "layer": "L-1",
+     "ground": true,
+     "swim": false,
+     "steps": 203,
+     "total": 7784,
+     "active": 201,
+     "buffers": [
+      true,
+      true
+     ],
+     "fallback": "",
+     "rider": false,
+     "carrier": false,
+     "railClear": true,
+     "block": "",
+     "p": [
+      -143.99996948242188,
+      -9.687899932861328,
+      -92.10923767089844
+     ],
+     "metres": 2.10923767111921
+    },
+    {
+     "id": "done",
+     "layer": "L-1",
+     "ground": true,
+     "swim": false,
+     "steps": 203,
+     "total": 7784,
+     "active": 201,
+     "buffers": [
+      true,
+      true
+     ],
+     "fallback": "",
+     "rider": false,
+     "carrier": false,
+     "railClear": true,
+     "block": "",
+     "p": [
+      -143.99996948242188,
+      -9.687899932861328,
+      -92.10923767089844
+     ]
+    }
+   ]
+  },
+  "frameFile": "97e99d82006af03dd728599d072b8f0fedc1f5cb02635487608ae6316dba8887"
+ }
+}

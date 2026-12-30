@@ -1,0 +1,80 @@
+--- a/src/world/p0-owner53.ts
++++ b/src/world/p0-owner53.ts
+@@ -89,6 +89,7 @@
+   const capsule=use58&&player.numColliders()===1?player.collider(0):undefined;
+   let bounded=false,priorBounded=false,prior:{x:number;y:number;z:number;distance:number}|undefined;
+   const planner=createGuardedForgePlanner(w,registry,owned,{enabled:true,geometryEpoch:epoch,domain:solverDomain53,
++    reuseGridAddresses:use58&&import.meta.env.VITE_WS_PRIVATE_P0_MOTION_ADDRESSES==="1",
+     playerPath58:use58?()=>bounded:undefined});
+   const zones=new Map<string,Zone>(),rosterBodies=new Map<number,BodyRow>();
+   const deviceIds=roster.rows.map(a=>a.id),fleet=[...roster.services,...roster.yard];
+--- a/studio/forge/p0-playable-guarded.ts
++++ b/studio/forge/p0-playable-guarded.ts
+@@ -34,15 +34,24 @@
+  min:tuple(m.from.map((v,i)=>Math.min(v,m.to[i])-m.radiusM)),
+  max:tuple(m.from.map((v,i)=>Math.max(v,m.to[i])+m.radiusM))
+ });
+-function cellKeys(b:ForgeBounds,d:number){
++// Slot order is a locality hint only. The six integer limits and cell size
++// determine the entire closed x/y/z sequence, including currently empty cells.
++// Never keep a handle, a hit, a plan, a pose, or an actor between evaluations.
++type AddressSlot={lo:number[];hi:number[];cellM:number;keys:string[]};
++const slotCount=64,keysPerSlot=1024;
++function cellKeys(b:ForgeBounds,d:number,slots?:AddressSlot[],slot=0){
+  if(!validBox(b)||!Number.isSafeInteger(d)||d<=0)return null;
+  const lo=b.min.map(v=>Math.floor(v/d)),hi=b.max.map(v=>Math.floor(v/d)),n=lo.reduce((s,v,i)=>s*(hi[i]-v+1),1);
+  if(!lo.every(Number.isSafeInteger)||!hi.every(Number.isSafeInteger)||!Number.isFinite(n)||n>maxCells)return null;
++ const keep=slots&&slot<slotCount&&n<=keysPerSlot;
++ const old=keep?slots[slot]:undefined;
++ if(old&&old.cellM===d&&old.lo.every((v,i)=>v===lo[i])&&old.hi.every((v,i)=>v===hi[i]))return old.keys;
+  const keys:string[]=[];for(let i=lo[0];i<=hi[0];i++)for(let j=lo[1];j<=hi[1];j++)for(let k=lo[2];k<=hi[2];k++)keys.push([i,j,k].join(","));
++ if(keep)slots[slot]={lo,hi,cellM:d,keys};
+  return keys;
+ }
+ type Result={handles:number[];fallback:boolean;reason:string;halos:boolean[];policy:"guarded"|"legacy"};
+-type Policy={enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
++type Policy={reuseGridAddresses?:boolean;enabled?:boolean;domain?:ForgeBounds;geometryEpoch?:string|number;playerPath58?:()=>boolean};
+ export function createGuardedForgePlanner(world:R.World,registry:Registry,owned:readonly number[],policy:Policy={}){
+  // Domain is authoritative host/world bounds. Omitted or malformed => full
+  // fallback in guarded mode, not an invented magic world extent.
+@@ -51,6 +60,7 @@
+  const {pins,pinHalos,byHandle,cells,cellM}=registry,ordinal=new Map(owned.map((h,i)=>[h,i]));
+  if(pins.length!==2||pinHalos.length!==2||new Set(owned).size!==owned.length||owned.length!==byHandle.size||
+     owned.some(h=>!byHandle.has(h))||pins.some(h=>!ordinal.has(h)))throw Error("Guarded Forge ownership");
++ const addresses:AddressSlot[]|undefined=active&&policy.reuseGridAddresses&&cellM===6?[]:undefined;
+  const sort=(s:Set<number>)=>[...s].sort((a,b)=>ordinal.get(a)!-ordinal.get(b)!);
+  // Intersect the *unchanged* swept box with the union of occupied 6 m
+  // cells. Each registered solid occurs in every cell its padded box touches.
+@@ -84,6 +94,7 @@
+   const seen=new Set<string>(),motions:ForgeMotion[]=[];
+   if(active&&(!knownEpoch||frame.geometryEpoch!==epoch))return fallback("geometry-epoch");
+   if(active&&(!domain||!validBox(domain)))return fallback("unknown-domain");
++  const checkedKeys:string[][]|undefined=addresses?[]:undefined;
+   let playerCover:{motion:ForgeMotion;keys:string[]}|undefined;
+   const add=(m:ForgeMotion,player=false)=>{
+    if(!valid(m.from)||!valid(m.to)||!Number.isFinite(m.radiusM)||m.radiusM<0||motions.length>=maxMotions)return false;
+@@ -91,7 +102,12 @@
+    if(player&&bins&&policy.playerPath58?.()){
+     const keys=playerKeys(b);if(!keys)return false;
+     playerCover={motion:m,keys};
+-   }else if(!cellKeys(b,cellM))return false;
++   }else{
++    const slot=motions.length,keys=cellKeys(b,cellM,addresses,slot);
++    if(!keys)return false;
++    // Keep this call's validated sequence, even during a reentrant plan.
++    if(checkedKeys&&slot<slotCount&&keys.length<=keysPerSlot)checkedKeys[slot]=keys;
++   }
+    motions.push(m);return true;
+   };
+   for(const a of actorRows){
+@@ -114,8 +130,8 @@
+   if(seen.size!==expected.size)return fallback("missing-actor");
+   if(!active){const p=registry.plan(motions);return {handles:p.handles,fallback:p.fallback,reason:p.fallback?"legacy-fallback":"",halos:[true,true],policy:"legacy"}}
+   const selected=new Set<number>(pins),halos=[false,false];
+-  for(const m of motions){
+-   const b=box(m),keys=m===playerCover?.motion?playerCover.keys:undefined;
++  for(let i=0;i<motions.length;i++){
++   const m=motions[i],b=box(m),keys=m===playerCover?.motion?playerCover.keys:checkedKeys?.[i];
+    if(!collect(b,selected,keys))return fallback("cell-cover");
+    for(let i=0;i<2;i++)if(!halos[i]&&intersects(b,pinHalos[i])){halos[i]=true;for(const h of haloHandles[i])selected.add(h)}
+   }
