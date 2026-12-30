@@ -1,0 +1,135 @@
+
+let fixSite,railSample,observedView
+const firstSites=new WeakMap(),siteCache=new Map(),meta={},layersToNode=new WeakMap()
+const byRail=o=>owners.get(o)==='rail'
+function observeFirst(o){
+ // Record only provenance at original first add, even for meshes with no name. Never edit userData.
+ const e=new Error(),sig=e.stack
+ if(!siteCache.has(sig)){
+   fixSite(e)
+   siteCache.set(sig,e.stack.split('\n').filter(l=>/\/(cartography|forge)\//.test(l))
+      .map(l=>l.trim().replace(/.*\/(cartography|forge)\//,'').replace(/\).*$/,'')).slice(0,6))
+ }
+ firstSites.set(o,siteCache.get(sig))
+}
+function installObservers(scene){
+ const layersTest=T.Layers.prototype.test,update=T.Object3D.prototype.updateMatrixWorld
+ T.Layers.prototype.test=function(other){
+   const hit=layersTest.call(this,other)
+   if(observedView){
+     const o=layersToNode.get(this)
+     if(o)observedView.layers.push([o.id,+hit])
+   }
+   return hit
+ }
+ T.Object3D.prototype.updateMatrixWorld=function(force){
+   if(railSample&&byRail(this))railSample.matrix.push([this.id,+this.matrixAutoUpdate,+this.matrixWorldAutoUpdate,+(!!force||this.matrixWorldNeedsUpdate||this.matrixAutoUpdate)])
+   return update.call(this,force)
+ }
+}
+function startRail(n,world){
+ railSample=null;observedView=null
+ if(![42,118,148,160,178,184].includes(n))return
+ const pool=[]
+ world.traverse(o=>{
+    if(!byRail(o))return
+    layersToNode.set(o.layers,o)
+    let root=o,visible=true
+    for(let a=o;a&&a!==world;a=a.parent){
+      visible=visible&&a.visible
+      if(a.name)root=a
+    }
+    pool.push([o.id,root.name,o.type,+visible,+!!o.isMesh,+o.castShadow,+o.frustumCulled,+o.matrixAutoUpdate,+o.matrixWorldAutoUpdate])
+ })
+ railSample={n,pool,views:{},matrix:[]}
+}
+function openPass(view){
+ if(!railSample)return
+ assert(!observedView&&!railSample.views[view])
+ observedView=railSample.views[view]={layers:[],tests:[]}
+}
+function closePass(){observedView=null}
+function observeCull(o,pass,hit){
+ if(railSample&&byRail(o)){
+    assert(observedView&&observedView===railSample.views[pass])
+    observedView.tests.push([o.id,+hit])
+ }
+}
+function saveRail(n){
+ assert.equal(n,railSample.n)
+ flush('scene-'+n+'.json',railSample)
+ railSample=null
+}
+function finishRail(){flush('sites.json',meta)}
+const frameVP=new T.Matrix4(),planesRail=new T.Frustum(),modelRail=new T.Matrix4()
+const tempPos=new T.Vector3(),tempQuat=new T.Quaternion(),tempScale=new T.Vector3()
+function inspectRail(row,o,g,m,cam){
+ assert(railSample&&row.mode===4&&row.n%3===0&&o.isMesh&&!o.isSkinnedMesh&&!o.isBatchedMesh)
+ assert(!g.morphAttributes.position?.length&&!g.isInstancedBufferGeometry)
+ const getMeta=!meta[o.id],sizes={}
+ const col=m.color.getHexString()
+ const pos=g.attributes.position,idx=g.index
+ const code=new Uint8Array(pos.count),points=[],limit=row.start+row.n
+ let min=Infinity,inside=0,edge=0,out=0,miss=0,cut=0
+ const planes=planesRail.setFromProjectionMatrix(frameVP.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)).planes
+ // Signed distances in world metres to each of the six true planes, indexed draw range only.
+ // Use exact convex clipping only for mixed cases. Entirely inside is the fast path.
+ for(let u=0;u<row.instances;u++){
+   if(o.isInstancedMesh){
+     o.getMatrixAt(u,modelRail)
+     if(getMeta){
+       modelRail.decompose(tempPos,tempQuat,tempScale)
+       const size=tempScale.toArray().map(x=>x.toFixed(4)).join('x')
+       sizes[size]=(sizes[size]||0)+1
+     }
+     modelRail.premultiply(o.matrixWorld)
+   }else modelRail.copy(o.matrixWorld)
+   code.fill(255)
+   const before=out
+   let minimum=Infinity,unitCut=false
+   for(let t=row.start;t<limit;t++){
+     const j=idx?idx.getX(t):t
+     if(code[j]!==255)continue
+     const v=(points[j]??=new T.Vector3()).fromBufferAttribute(pos,j).applyMatrix4(modelRail)
+     let mask=0
+     for(let a=0;a<6;a++){
+       const dist=planes[a].distanceToPoint(v)
+       if(dist<0)mask|=1<<a
+       if(dist<minimum)minimum=dist
+     }
+     code[j]=mask
+   }
+   assert(Number.isFinite(minimum))
+   min=Math.min(min,minimum)
+   if(minimum>=0){inside+=row.n/3;continue}
+   for(let t=row.start;t<limit;t+=3){
+     const a=idx?idx.getX(t):t,b=idx?idx.getX(t+1):t+1,c=idx?idx.getX(t+2):t+2
+     const x=code[a],y=code[b],z=code[c]
+     if(!(x|y|z)){inside++;continue}
+     if(x&y&z){out++;continue}
+     let poly=[points[a],points[b],points[c]]
+     for(const p of planes){
+       const next=[]
+       for(let j=0;j<poly.length;j++){
+         const k=poly[j],l=poly[(j+1)%poly.length],a=p.distanceToPoint(k),b=p.distanceToPoint(l)
+         if(a>=0)next.push(k)
+         if((a<0)!==(b<0))next.push(k.clone().lerp(l,a/(a-b)))
+       }
+       poly=next
+     }
+     if(poly.length){edge++;unitCut=true}else out++
+   }
+   if(out-before===row.n/3)miss++
+   else if(out>before||unitCut)cut++
+ }
+ assert.equal(inside+edge+out,row.triangles)
+ row.railTest={inside,edge,out,miss,cut,min}
+ if(getMeta){
+   const primitive=g.parameters||{}
+   const dims=['width','height','depth','radius','radiusTop','radiusBottom','tubularSegments'].map(k=>primitive[k]??null)
+   const path=[]
+   for(let a=o;a?.parent;a=a.parent)path.push(a.parent.children.indexOf(a))
+   meta[o.id]={site:firstSites.get(o),col,sizes,dims,path,keys:Object.keys(o.userData),onBefore:m.onBeforeCompile===T.Material.prototype.onBeforeCompile,
+     scale:o.scale.toArray(),instCol:!!o.instanceColor}
+ }
+}
