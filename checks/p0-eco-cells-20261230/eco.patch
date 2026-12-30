@@ -1,0 +1,35 @@
+diff --git a/src/eco.ts b/src/eco.ts
+--- a/src/eco.ts
++++ b/src/eco.ts
+@@ -30,7 +30,9 @@
+       w: number[] = [],
+       indices: number[] = [];
+-    function pt(x: number, y: number, z: number, t: T.Color, f: number = 0) {
++    // Per-tile palette. Keep the source color intact when shading a vertex.
++    const tones = new Map<number, T.Color>();
++    function pt(x: number, y: number, z: number, t: T.Color, f = 0, gain = 1) {
+       p.push(x, y, z);
+-      c.push(...t.toArray());
++      c.push(t.r * gain, t.g * gain, t.b * gain);
+       w.push(f);
+     }
+@@ -50,11 +52,15 @@
+         dz = sin(a),
+         u = x + dx * len * 0.47,
+-        v = z + dz * len * 0.47,
++        v = z + dz * len * 0.47;
++      let col = tones.get(tone);
++      if (!col) {
+         col = new T.Color(tone).convertLinearToSRGB();
+-      pt(x, y, z, col.clone().multiplyScalar(0.58));
++        tones.set(tone, col);
++      }
++      pt(x, y, z, col, 0, 0.58);
+       pt(u + width * dz, y + rise * 0.66, v - width * dx, col, soft * 0.63);
+-      pt(u, y + rise * 0.71, v, col.clone().multiplyScalar(0.92), soft * 0.63);
++      pt(u, y + rise * 0.71, v, col, soft * 0.63, 0.92);
+       pt(u - width * dz, y + rise * 0.66, v + width * dx, col, soft * 0.63);
+-      pt(x + dx * len, y + rise, z + dz * len, col.multiplyScalar(1.18), soft);
++      pt(x + dx * len, y + rise, z + dz * len, col, soft, 1.18);
+       indices.push(
+         q,
