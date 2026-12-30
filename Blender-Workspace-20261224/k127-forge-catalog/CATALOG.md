@@ -4,7 +4,7 @@
 
 ## 铜矿壁批次
 
-铜矿壁已经接入统一入口。将原 085bc6c 中 k127-copper-wall/tools 的绝对路径设为 `WS_COPPER_TOOLS`，或使用私有交付包中的 upstream 目录。保留原 `WindStars-M04B-Copper-Wall-Editable.zip`。使用 `python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch review-cu copper` 重建 20693、20717 两种子。设置 Four、Studio 源、原 Web、地层和矿洞模板路径后，可在 native 模式增加 `--copper-variants tools/copper-example.json` 重测新组合。原编译器在命令行运行，图形 Studio 未启动。
+[铜矿壁使用指南](COPPER.md)含原包回退、新种子、材质导出和验收命令。将原 085bc6c 中 k127-copper-wall/tools 的绝对路径设为 `WS_COPPER_TOOLS`，或使用私有交付包中的 upstream 目录。保留原 `WindStars-M04B-Copper-Wall-Editable.zip`。使用 `python3 -I -B tools/catalog.py build --source "$KITS" --mode blender --batch review-cu copper` 重建 20693、20717 两种子。设置 Four、Studio 源、原 Web、地层和矿洞模板路径后，可在 native 模式增加 `--copper-variants tools/copper-example.json` 重测新组合。原编译器在命令行运行，图形 Studio 未启动。
 
 ## 风梢草批次
 

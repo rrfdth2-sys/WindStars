@@ -1,0 +1,49 @@
+{
+  "blender": "4.3.2",
+  "mode": "CPU",
+  "threads": 1,
+  "resolution": [
+    512,
+    256
+  ],
+  "samples": 32,
+  "contextSamples": 32,
+  "originalCamera": true,
+  "referenceExcludedFromComparison": true,
+  "levels": [
+    {
+      "seed": 20694,
+      "level": "near",
+      "alphaIoU": 1.0,
+      "meanLinearRGBDifference": 0.0070623,
+      "maxChannelBias": 0.0001041
+    },
+    {
+      "seed": 20694,
+      "level": "far",
+      "alphaIoU": 0.9999984,
+      "meanLinearRGBDifference": 0.0062045,
+      "maxChannelBias": 7.29e-05
+    },
+    {
+      "seed": 20718,
+      "level": "near",
+      "alphaIoU": 1.0,
+      "meanLinearRGBDifference": 0.0073146,
+      "maxChannelBias": 7.96e-05
+    },
+    {
+      "seed": 20718,
+      "level": "far",
+      "alphaIoU": 0.9999985,
+      "meanLinearRGBDifference": 0.0061883,
+      "maxChannelBias": 0.0001018
+    }
+  ],
+  "reviewImages": {
+    "copper-sun.png": "8324da62a64117b9fdb288dd411fc134c7594f717d2cb57cc7fb83fc63661d5d",
+    "copper-moss.png": "b5c4dc1480cbcd308316aa079d89a1f6b8fa7b98750bfb76f82b62fe7d67fad8"
+  },
+  "game": "NOT RUN",
+  "art": "HOLD"
+}
