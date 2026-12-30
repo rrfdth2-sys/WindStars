@@ -1,0 +1,21 @@
+--- a/touch.mjs
++++ b/touch.mjs
+@@ -124,7 +124,7 @@
+  const info=await page.evaluate(()=>{
+   const c=document.getElementById('world')
+   for(const kind of ['pointerdown','pointerup','click'])document.addEventListener(kind,e=>{
+-   const t=e.target.closest?.('button,canvas,input,summary')||e.target
++   const t=e.target.closest?.('button,input,summary')||e.target.closest?.('canvas')||e.target
+    console.log('WS_touch '+JSON.stringify({kind,key:t?.id||t?.dataset?.layer||t?.closest?.('[data-m04-cascade]')?.dataset.m04Cascade||t?.tagName,
+     trusted:e.isTrusted,pointer:e.pointerType,off:!!t.disabled,x:e.clientX,y:e.clientY,n:c.__p0SealedRead().steps}))
+   },{passive:true,capture:true})
+@@ -183,7 +183,8 @@
+  const b=await walking()
+  assert(b.panel.includes('结束寻露指引'))
+  await tap(dew)
+- await settled(start.n,6)
++ const endedAt=await page.evaluate(()=>document.getElementById('world').__p0SealedRead().steps)
++ await settled(endedAt,6)
+  const off=await state('guide-ended')
+  assert(near(off)&&!off.route.includes('沿干路找幼菌'))
+  await tap('#map')
