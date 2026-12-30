@@ -1,0 +1,247 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -236,4 +236,5 @@
+     configurable:false,get:()=>({action:game.action,anim:game.anim,pose:hero.poseState,
+       p:game.p.toArray(),grounded:phys.grounded,age:game.motion.age,courtSkills:game.courtSkills,
++    modelYaw:hero.root.rotation.y,controlYaw:game.yaw,
+       charge:game.chargeStage,actor:hero.actor.name,bones:(hero.actor.getObjectByName("Liora") as T.SkinnedMesh).skeleton.bones.length,
+       clips:[...hero.clips.keys()],tail:!!hero.actor.getObjectByName("tail1"),
+@@ -821,4 +822,15 @@
+   };
+   let stickId=-1,heading=0,directed=false;
++  // A released gesture can supply one queued action for one fixed step.
++  type ActionTap={request:Adventure["queue"][number];button:number;x:number;y:number} &
++    ({kind:"dodge";angle:number}|{kind:"drive";aim:T.Vector3});
++  let actionTap:ActionTap|undefined;
++  // Visual only. Match up to three normal steering steps, then blend out in recovery.
++  let dodgeTurn=0;
++  function modelYaw(){
++    if(!dodgeTurn || game.anim!=="dodge" || rail?.busy())return game.yaw;
++    const turns=Math.min(3,1+game.motion.age/step);
++    return game.yaw+dodgeTurn*(1-.79**turns)*T.MathUtils.smoothstep(game.left,0,.2);
++  }
+   const held: Partial<Record<"jump" | "run", number>> = {};
+   // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+@@ -864,4 +876,7 @@
+   function releaseControls(){
+     keys.clear();
++    actionTap=undefined;
++    dodgeTurn=0;
++    forgetNudge();
+     up=down=directed=false;
+     held.jump = held.run = undefined;
+@@ -879,5 +894,34 @@
+       b.setPointerCapture(e.pointerId);
+       if(code==="attack")attackEdge(e.pointerId,"down");
+-      else game.press(code);
++      else if(code==="dodge" && e.pointerType==="touch" && stickId>=0 && !game.queue.length &&
++          phys.grounded && !phys.support && !game.air && !game.fly && !game.swim && !game.climb &&
++          (game.left<=0 || /^(start|turn|brake)$/.test(game.action)) && stickX*stickX+stickY*stickY>.03){
++        game.press(code);
++        const request=game.queue[0];
++        if(request?.code==="dodge" && game.energy>.16){
++          const h=directed?followHeading(heading,yaw,step):yaw;
++          actionTap={kind:"dodge",request,button:e.pointerId,angle:h+Math.atan2(stickX,stickY),x:stickX,y:stickY};
++        }
++      }else if(code==="Q" && e.pointerType==="touch" && stickId>=0 && !game.queue.length &&
++          game.courtSkills && !game.airButton && !game.canThrust && game.hold<0 &&
++          phys.grounded && !phys.support && !game.fly && !game.glide && !game.swim && !game.climb &&
++          (game.left<=0 || /^(start|turn|brake)$/.test(game.action)) && stickX*stickX+stickY*stickY>.03){
++        game.press(code);
++        const request=game.queue[0];
++        if(request?.code==="drive"){
++          const h=directed?followHeading(heading,yaw,step):yaw;
++          const x=stickX,z=stickY;
++          const aim=new V(x*cos(h)+z*sin(h),0,x*sin(h)-z*cos(h)).clampLength(0,1);
++          actionTap={kind:"drive",request,button:e.pointerId,x,y:z,aim};
++        }
++      }else game.press(code);
++    };
++    if(code==="Q")b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
++      if(actionTap?.kind!=="drive" || actionTap.button!==e.pointerId)return;
++      if(e.type==="pointerup")actionTap.button=-1;
++      else actionTap=undefined;
++    };
++    if(code==="dodge")b.onpointercancel=e=>{
++      if(actionTap?.kind==="dodge" && actionTap.button===e.pointerId)actionTap=undefined;
+     };
+     if (code === "attack") {
+@@ -889,4 +933,5 @@
+   }
+   onkeydown = (e) => {
++    forgetNudge();
+     start();
+     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
+@@ -972,7 +1017,46 @@
+     pointers.delete(e.pointerId);
+   };
++  // A single unsampled thumb drag, never a queue of walks.
++  type Nudge = {down:number; fromX:number; fromY:number; since:number; x:number; y:number;
++    furthest:number; released:number; ticks:number; radius:number; cx:number; cy:number};
++  let nudge:Nudge|undefined;
++  const forgetNudge=()=>{nudge=undefined;};
++  window.addEventListener("pointerdown",forgetNudge,true);
++  function plainGround(){
++    return !lens && !dialog.open && !document.hidden && !document.body.classList.contains("hidden") &&
++      !androidPreviewScope && !rail?.busy() && !rail?.mounted() && phys.grounded && !phys.wall && !phys.support &&
++      !game.air && !game.fly && !game.glide && !game.climb && !game.swim && !game.lift &&
++      !keys.size && !pointers.size && !up && !down && !pad.x && !pad.z && !pad.look && !pad.tilt &&
++      !pad.up && !pad.run && !game.queue.length && game.hold<0 && game.burst<=0;
++  }
++  const atRest=()=>game.anim==="idle" && game.left<=0 && !game.v.x && !game.v.z;
++  function outward(s:Nudge,x:number,y:number){
++    const dot=x*s.x+y*s.y, r2=x*x+y*y;
++    if(r2>1 || dot<.75*s.furthest || dot*dot<.64*r2*(s.x*s.x+s.y*s.y))return false;
++    s.furthest=Math.max(s.furthest,dot);
++    return true;
++  }
++  function readNudge(dt:number){
++    const s=nudge!;
++    // A real axis sample already belongs to the normal path, even if held for just one tick.
++    if(stickId>=0){
++      if(stickX || stickY || !atRest() || !plainGround())forgetNudge();
++      return;
++    }
++    if(!s.ticks || !plainGround() || !(atRest() || game.anim==="start") ||
++       // Enemies act at the top of tick(). Never supply a deferred axis in their contact range.
++       game.foes.some(f=>!f.practice && f.hp>0 && f.root.position.distanceToSquared(game.p)<1.78**2)){
++      forgetNudge();return;
++    }
++    const age=performance.now()-s.released;
++    if(!(age>=0 && age<=8*dt*1000)){forgetNudge();return;}
++    // Leave a neutral tick where possible. No remainder can enter another frame.
++    if(--s.ticks===0 || acc<3*dt)forgetNudge();
++    return s;
++  }
+   let stick = el("stick");
+   stick.onpointerdown = (e) => {
+     if(rail?.busy()||stickId>=0||dialog.open)return;
++    actionTap=undefined;
+     stickId=e.pointerId;
+     stick.setPointerCapture(e.pointerId);
+@@ -986,4 +1070,19 @@
+     const k=gain(x,y,.12);
+     stickX=x*k;stickY=-y*k;
++    if(actionTap && (stickX*stickX+stickY*stickY<=.03 || stickX*actionTap.x+stickY*actionTap.y<=0))actionTap=undefined;
++    if(e.type==="pointerdown"){
++      if(e.pointerType==="touch" && e.isPrimary && x*x+y*y<=.25 && atRest() && plainGround())
++        nudge={down:e.timeStamp,fromX:x,fromY:y,since:-1,x:0,y:0,furthest:0,released:0,ticks:0,
++          radius:rect.width*.5,cx:rect.left+rect.width*.5,cy:rect.top+rect.height*.5};
++    }else if(nudge){
++      const s=nudge, r2=stickX*stickX+stickY*stickY;
++      if((x*x+y*y)*.71**2>1 || e.timeStamp<s.down || e.timeStamp-s.down>100)forgetNudge();
++      else if(s.since<0){
++        if(r2>.03 && (x-s.fromX)**2+(y-s.fromY)**2>=.35**2){
++          if(s.fromX*s.fromX+s.fromY*s.fromY>.09 && x*s.fromX+y*s.fromY<=0)forgetNudge();
++          else {s.since=e.timeStamp;s.x=stickX;s.y=stickY;outward(s,x*.71,-y*.71);}
++        }
++      }else if(r2<=.03 || !outward(s,x*.71,-y*.71))forgetNudge();
++    }
+     (stick.firstChild as HTMLElement).style.transform =
+       "translate(" + stickX * 39 + "px," + -stickY * 39 + "px)";
+@@ -991,5 +1090,17 @@
+   stick.onpointermove = moveStick;
+   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+-    if(e.pointerId===stickId)centerStick();
++    if(e.pointerId!==stickId)return;
++    if(e.type!=="pointerup" || e.pointerType!=="touch")actionTap=undefined;
++    const s=nudge;
++    if(s){
++      const x=(e.clientX-s.cx)/s.radius,y=(s.cy-e.clientY)/s.radius;
++      const ticks=Math.floor((e.timeStamp-s.since)/(1000*step));
++      if(e.type==="pointerup" && e.pointerType==="touch" && s.since>=0 && ticks>=2 && e.timeStamp-s.down<=100 &&
++         outward(s,x,y) && stick.hasPointerCapture(e.pointerId)){
++        s.ticks=Math.min(3,ticks);
++        s.released=e.timeStamp;
++      }else forgetNudge();
++    }
++    centerStick();
+   };
+   for (const code of ["jump", "run"] as const) {
+@@ -1015,11 +1126,19 @@
+   let shoulder = 0, swimDrop = 0;
+   function simulate(dt: number) {
++    const tap=actionTap;
++    actionTap=undefined;
+     pad.sample(!!rail?.busy(),lens);
+     yaw+=pad.look*dt*2.7;
+     pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
+-    const x=key("KeyD")-key("KeyA")+stickX+pad.x;
+-    const z=key("KeyW")-key("KeyS")+stickY+pad.z;
++    let x=key("KeyD")-key("KeyA")+stickX+pad.x;
++    let z=key("KeyW")-key("KeyS")+stickY+pad.z;
+     heading=directed?followHeading(heading,yaw,dt):yaw;
+     directed=!!(x||z);
++    // A queued action owns this gesture, even if it falls back to live input.
++    if(tap)forgetNudge();
++    else if(nudge){
++      const sample=readNudge(dt);
++      if(sample && !directed){x=sample.x;z=sample.y;}
++    }
+     dir.set(x*cos(heading)+z*sin(heading),0,x*sin(heading)-z*cos(heading)).clampLength(0,1);
+     const run=!!(down||pad.run||key("ShiftLeft")||key("ShiftRight"));
+@@ -1045,5 +1164,18 @@
+     // An axis pressed during stand-up must pass through neutral before walking.
+     if (transported && !rail?.busy()) pad.clear();
+-    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
++    const released=tap && stickId<0 && !directed && tap.request===game.queue[0] ? tap : undefined;
++    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"),
++      released?.kind==="dodge" ? released.angle : heading,
++      released?.kind==="drive" ? released : undefined);
++    if(transported || directed || stickId>=0 || game.anim!=="dodge")dodgeTurn=0;
++    else if(released?.kind==="dodge" && game.motion.age===0 &&
++        phys.grounded && !phys.support && !game.climb && hypot(game.v.x,game.v.z)>.15){
++      const a=Math.atan2(-game.v.x,-game.v.z)-game.yaw;
++      // After a crosswise strike, camera-forward can still be sideways to the actor.
++      const across=sin(a),along=cos(a);
++      if(Math.abs(released.x)>Math.abs(released.y) ||
++         (released.y>Math.abs(released.x) && Math.abs(across)>Math.abs(along)))
++        dodgeTurn=clamp(Math.atan2(across,along),-Math.PI/2,Math.PI/2);
++    }
+     world.tick(p);
+     school.tick(dt,p,quality);
+@@ -1248,5 +1380,5 @@
+       air = game.air;
+     hero.root.position.lerpVectors(game.prev, p, acc / step);
+-    hero.root.rotation.y = game.yaw;
++    hero.root.rotation.y = modelYaw();
+     phys.draw(acc / step);
+     follow(dt);
+diff --git a/src/game.ts b/src/game.ts
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -771,5 +771,6 @@
+     }
+   }
+-  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number) {
++  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number,
++       releasedDrive?: {request:Adventure["queue"][number];aim:T.Vector3}) {
+     let p = this.p,
+       v = this.v,
+@@ -828,5 +829,7 @@
+     }
+     const request = this.queue[0];
+-    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir,request.level)) && this.queue[0] === request)
++    // Check identity after hit processing. Never feed this fallback to locomotion or later requests.
++    const actionDir=request?.code==="drive" && releasedDrive?.request===request ? releasedDrive.aim : dir;
++    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,actionDir,request.level)) && this.queue[0] === request)
+       this.queue.shift();
+     const drive=this.left>0?driveBeat(this.action):undefined;
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -108,5 +108,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "ef7cc22ccd2dd6a3885212f5bb96ba856edc47e78fba57d2c23f6963b4dda517",
++    "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+@@ -126,5 +126,5 @@
+     "vite.config.ts": "53796671fa79f0a621ff1e042763583a2082415bc75900dc112d1ac16a61829e",
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "7993754669f1a275eccccd4e6cfab22541daa711879897129121539d53218c31",
++    "src/game.ts": "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",

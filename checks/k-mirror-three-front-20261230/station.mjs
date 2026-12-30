@@ -1,0 +1,56 @@
+ // The old contacts remain physically down during a parked boarding and exit.
+ // Retain browser-like capture until UP. It must confer no gameplay ownership.
+ const empty=x=>x.stick===-1&&!x.stickX&&!x.stickY&&!x.attack&&x.hold<0&&!x.keys.length&&!x.directed&&!x.turn&&!x.thumb&&!x.pending&&!x.queue.length
+ const foot=x=>idle(x)&&!x.forward&&!x.back&&x.rideClass===false&&!x.exit
+ const edge=(ms,id,type,x,k='stick')=>[runState().steps,ms,k,id,'pointer'+type,x,k==='stick'?303:256,'touch',id!==32]
+ const release=(ms,id,x,k)=>[edge(ms,id,'up',x,k),[...edge(ms,id,'up',x,k).slice(0,4),'lostpointercapture',...edge(ms,id,'up',x,k).slice(5)]]
+ try{
+  frames(4);mark('meadow')
+  const low=go('low',-90.02,-198.24,true)
+  assert(foot(low)&&empty(low)&&low.board&&low.station==='m02.tide-ledge.b'&&low.train==='m02.ridge-tide')
+  fire([edge(0,31,'down',87),edge(12,31,'move',117),edge(22,32,'down',761,'attack')],'held-on-foot')
+  const active=mark('two-contacts')
+  assert(active.stick===31&&active.stickX>.3&&active.attack===32&&active.hold>=0&&active.held.every(Boolean))
+  assert(available('board'));button('board').click()
+  const accepted=mark('accepted')
+  frames(1);mark('boarding')
+  frames(7)
+  const seat=mark('seated')
+  assert(seat.mounted&&seat.exit&&seat.busy&&!seat.cap&&seat.block)
+  fire([edge(11,31,'move',50)],'stale-drag-aboard')
+  frames(1);const held=mark('held-aboard')
+  assert(available('exit'));button('exit').click()
+  frames(1);mark('leaving');frames(9)
+  const out=mark('exited',{standing:phys.canStand(game.p),dry:!waters.sample(game.p,game.time,.04)})
+  assert(idle(out)&&out.standing&&out.dry&&out.board)
+  fire([edge(0,31,'move',125),...release(21,32,761,'attack'),...release(40,31,125,'stick')],'stale-release-ashore')
+  frames(2)
+  const cleared=mark('released')
+  fire([edge(0,41,'down',87),edge(12,41,'move',71)],'new-stick')
+  frames(1)
+  const walking=mark('walking')
+  fire(release(8,41,71,'stick'),'new-stick-up')
+  frames(5)
+  const still=mark('stopped')
+  fire(baseAction(180),'new-attack')
+  mark('new-strike-request')
+  frames(1);const sword=mark('new-strike')
+  frames(6)
+  const end=mark('done',{standing:phys.canStand(game.p),dry:!waters.sample(game.p,game.time,.04)})
+  const all=evidence.rows.filter(x=>x.n>low.n),old=all.filter(x=>x.n<=cleared.n)
+  assert(accepted.busy&&!accepted.cap&&empty(accepted))
+  assert(old.every(x=>empty(x)&&x.anim==='idle'))
+  assert(all.every(x=>x.rideClass===x.busy&&x.forward===x.mounted&&x.back===x.mounted))
+  assert(held.held.every(Boolean)&&out.held.every(Boolean)&&!cleared.held.some(Boolean))
+  assert(held.mounted&&held.rideClass&&held.forward&&held.back&&!held.vista&&held.exit)
+  assert(foot(out)&&foot(cleared)&&Math.hypot(...cleared.p.map((a,i)=>a-out.p[i]))<.035)
+  assert(foot(walking)&&walking.stick===41&&walking.stickX<-.1&&walking.p[0]<cleared.p[0]-.015)
+  assert(foot(still)&&empty(still)&&sword.anim==='slash1')
+  assert(foot(end)&&empty(end)&&end.standing&&end.dry&&end.anim==='idle')
+  assert(all.every(x=>!['lunge','dodge'].includes(x.anim)&&x.car.every((a,i)=>a===low.car[i])))
+  assert.equal(all.filter((x,i)=>x.anim.startsWith('slash')&&!all[i-1]?.anim.startsWith('slash')).length,1)
+  evidence.complete=true;evidence.controlledSteps=count;evidence.suppressedSaves=suppressedSaves
+  saveEvidence()
+ }catch(e){evidence.failure=e.message.split('\n')[0].slice(0,160);saveEvidence();throw e}
+}
+await withHost(null,null,run,'tour')
