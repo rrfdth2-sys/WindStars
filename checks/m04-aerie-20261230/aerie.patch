@@ -1,0 +1,374 @@
+diff --git a/src/preview/m04-tour/aerie-art.ts b/src/preview/m04-tour/aerie-art.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/aerie-art.ts
+@@ -0,0 +1,197 @@
++// Cloud window over the east rim. All dimensions are in metres, Y up.
++// Reuses M04-D's single vertex-colour material, tile culling and disposal.
++import {Mesh,Vector3 as V} from "three"
++import {Ink,P,tube} from "../m04-d/art"
++import type {installTrail} from "../m04-d/visual"
++import site from "./aerie-forge.json"
++
++const {cos,sin,PI}=Math,turn=2*PI
++const {centre:[X,Y,Z],bearing:h,radius:[rx,ry]}=site
++const C=cos(h),S=sin(h)
++const at=(x:number,y:number,z:number)=>new V(X+x*C+z*S,Y+y,Z-x*S+z*C)
++const ice=0xd4eced,slate=0x4f637c,blue=0x445878,ink=0x29395a,peach=0xe9b574
++const radial=(p:V,a:number,r:number,y:number)=>new V(p.x+r*cos(a),p.y+y,p.z+r*sin(a))
++
++// Wind-polished inner wall, pale calcite lip and fractured outer mantle.
++function eye(g:Ink,far:boolean){
++  const n=far?12:24
++  function point(i:number,k:number){
++    const a=turn*i/n,c=cos(a),s=sin(a)
++    const lobe=.092*sin(3*a+.2)+.046*cos(7*a)
++    const edge=k<2 ? .04:k===2 ? .16:k===3 ? .41:1
++    const w=1+lobe*edge
++    const scale=[1.03,1,1.09,1.22,1.72,1.81,1.57][k]
++    const z=[-.48,.42,.61,.72,.53,-.04,-.49][k]+edge*.21*sin(5*a+1.3)
++    return at(rx*c*w*scale+.14*s*scale,ry*s*w*scale+.075*c+.11*edge*sin(2*a),z)
++  }
++  const sections=far?[0,1,3,5,6]:[0,1,2,3,4,5,6]
++  for(let i=0;i<n;i++){
++    const a=turn*(i+.5)/n,t=sin(a)
++    const chalk=t>.25?0xc8ded9:t>-.35?0x81999e:slate
++    const face=i%3===0?ice:0x98b4bd
++    const colors=[t>.28?ink:0x597b91,t<-.2?P.mint:0x87cfce,t>.05?peach:P.gold,
++                  chalk,t>.15?face:blue,t>.18?slate:ink,blue]
++    for(let j=0;j<sections.length;j++){
++      const k=sections[j],l=sections[(j+1)%sections.length]
++      g.quad(point(i,k),point(i+1,k),point(i+1,l),point(i,l),colors[k],k===1 ? .34:k===2 ? .16:.015)
++    }
++  }
++  // Fracture planes taper downwards. No playable ledge or proxy surface.
++  for(const [x,y,r]of site.scree){
++    const root=at(x,y+.38,-.08)
++    const tip=at(x-.28*r,y-1.44*r,-.12)
++    const sides=far?4:6
++    for(let k=0;k<sides;k++){
++      const rim=(j:number)=>radial(root,turn*j/sides,.63*r,.13*cos(j*2.74))
++      const a=rim(k),b=rim(k+1)
++      g.tri(a,b,tip,k%2?blue:slate);g.tri(root,b,a,P.moss)
++    }
++    if(!far){
++      tube(g,at(x+.16,y-.53*r,.11),at(x-.22,y-1.22*r,.02),.106*r,0,P.enamel,5,P.mint,.36,false)
++    }
++  }
++}
++// Flattened, asymmetric foliage pads grow downwind.
++function crown(g:Ink,p:V,r:number,far:boolean){
++  const n=far?5:8,u=p.clone().add(new V(.07*r,.33*r,0))
++  const d=p.clone().add(new V(-.06*r,-.176*r,0))
++  const edge=(j:number)=>{
++    const a=j*turn/n
++    return p.clone().add(new V(cos(a)*r,.08*r*sin(3*a),sin(a)*r*.54))
++  }
++  for(let j=0;j<n;j++){
++    g.tri(edge(j),u,edge(j+1),j%3?0x57ae99:P.pear)
++    g.tri(edge(j+1),d,edge(j),j%2?P.pine:0x256879)
++  }
++}
++function windtree(g:Ink,far:boolean){
++  const root=at(-.86,2.28,0),knee=at(-.69,2.88,.18),fork=at(.14,3.21,.08)
++  const high=at(.79,3.55,.2),low=at(-1.26,3.04,-.05)
++  const limb=(a:V,b:V,r:number,s:number)=>tube(g,a,b,r,s,0x653f4a,far?3:6,0x976751,0,false)
++  limb(root,knee,.18,.13);limb(knee,fork,.127,.106);limb(fork,high,.104,.045)
++  limb(knee,low,.098,.051)
++  const out=at(1.45,3.15,-.05)
++  limb(fork,out,.081,.04)
++  for(const [p,r]of [[high,.95],[low,.83],[out,.75]]as const)crown(g,p,r,far)
++  if(!far){
++    const side=at(-.19,3.49,-.04)
++    limb(fork,side,.082,.031);crown(g,side,.67,false)
++    for(const [x,y,r]of [[-1.65,2.03,.67],[.14,2.4,.65],[2.44,1.28,.58],[2.86,.78,.41]]){
++      crown(g,at(x,y,.05),r,false)
++    }
++  }
++}
++function hanging(g:Ink){
++  for(const [x,y,len]of [[-2.63,.94,1.58],[-2.42,.5,1.88],[2.47,1.38,1.87],[2.74,.82,2.42],[1.71,-1.68,1.19]]){
++    const p=(t:number)=>at(x+.14*sin(4*t)+.34*t*t,y-len*t,.51+.27*sin(t*2.1))
++    for(let j=0;j<6;j++){
++      const r=p(j/6),s=p((j+1)/6)
++      const a=j%2?-1:1
++      const w=new V(a*.22,.04,-.015)
++      g.tri(r,s,r.clone().add(new V(.042,0,.016)),P.pine)
++      g.tri(r.clone().lerp(s,.22),s.clone().add(w),s,j%2?P.enamel:P.jade)
++    }
++    const seed=p(1)
++    tube(g,seed,seed.clone().add(new V(.04,-.31,0)),.093,0,P.gold,5,P.ivory,.41)
++  }
++}
++function flowers(g:Ink,far:boolean){
++  for(const [x,z,r]of site.lilies){
++    const p=new V(x,site.island[1]-.02,z)
++    const b=p.clone().add(new V(r*.17,r*.85,.05))
++    for(let j=0;j<(far?4:8);j++){
++      const a=x+j*2.4
++      const middle=radial(p,a,r*.16,r*.39),w=new V(.051*cos(a+1.57),0,.051*sin(a+1.57))
++      const end=radial(p,a,r*.43,r*(.61+.12*sin(a)));end.x+=.16*r
++      if(far)g.tri(p.clone().sub(w),p.clone().add(w),end,P.enamel)
++      else{
++        g.tri(p,middle.clone().sub(w),middle.clone().add(w),j%2?P.pine:0x38756e)
++        g.tri(middle.clone().sub(w),middle.clone().add(w),end,j%2?P.enamel:P.pear)
++      }
++    }
++    tube(g,p,b,.022,.012,P.jade,far?3:5,P.pear,0,false)
++    for(let j=0;j<(far?4:7);j++){
++      const a=j*turn/(far?4:7),ring=radial(b,a,.153*r,.12*r)
++      const tip=radial(b,a,.259*r,r*(.27+.086*cos(a*3)));tip.x+=.11*r
++      const width=new V(.1*r*cos(a+1.57),0,.1*r*sin(a+1.57))
++      g.quad(b,ring.clone().sub(width),tip,ring.clone().add(width),j%2?0xfff9de:0xb0f7e4,.22)
++    }
++    if(!far)tube(g,b,radial(b,0,.076*r,.29*r),.086,0,P.gold,5,peach,.29)
++  }
++}
++
++// A sunlit kestrel in a banking glide, modelled along +Z. Primaries fan
++// backwards, separating the dark tips from the cream secondary feathers.
++function kestrel(g:Ink){
++  const chest=0xc06630,black=0x271f37,red=0xaf3e21
++  const trunk=new V(0,0,.12)
++  tube(g,new V(0,-.015,-.39),trunk,.063,.127,chest,8,P.gold,.09,false)
++  tube(g,trunk,new V(0,.031,.308),.126,.087,P.ivory,8,chest,.09,false)
++  tube(g,new V(0,.042,.22),new V(0,.047,.39),.106,.067,ink,8,0x773429,.02)
++  tube(g,new V(0,.05,.382),new V(0,.016,.475),.046,.026,P.gold,6,peach,.18)
++  tube(g,new V(0,.016,.475),new V(0,-.024,.464),.027,0,black,5,ink)
++  for(const side of [-1,1]){
++    const v=(x:number,y:number,z:number)=>new V(x*side,y,z)
++    const root=v(.069,.024,.182),elbow=v(.51,.112,.119)
++    const wrist=v(.922,.157,.176),tip=v(1.34,.05,-.122)
++    const tail=v(.077,-.013,-.304),a=v(.58,.048,-.332),b=v(.925,.09,-.21)
++    g.quad(root,elbow,a,tail,chest,.16)
++    g.quad(elbow,wrist,b,a,P.gold,.21)
++    g.tri(wrist,tip,b,black)
++    g.quad(root,elbow,v(.51,.127,.043),v(.065,.051,.074),P.ivory,.22)
++    g.quad(elbow,wrist,v(.946,.168,.099),v(.51,.127,.043),red,.22)
++    for(let j=0;j<5;j++){
++      const f=j/5,s=(j+1)/5
++      const from=(u:number)=>v(.12+.762*u,.038+u*.086,-.116+.025*u)
++      const end=v(.216+f*.844,.006+.084*f,-.419+.083*f)
++      g.tri(from(f),from(s),end,j%2?P.ivory:P.gold,.18)
++      g.tri(end,from(s),end.clone().add(v(.089,-.006,.028)),ink)
++      const k=v(.96+.083*j,.118-j*.018,.125-.055*j)
++      g.tri(v(.81,.122,.012),k,v(1.11+.061*j,.076-j*.038,-.39+.043*j),j%2?ink:black)
++    }
++    g.quad(v(0,0,-.23),tail,v(.224,.015,-.746),v(0,.028,-.706),red,.16)
++    g.quad(v(0,.028,-.706),v(.224,.015,-.746),v(.23,0,-.86),v(0,.014,-.8),P.ivory,.22)
++    const eye=v(.094,.068,.326)
++    tube(g,eye,v(.1,.068,.326),.019,.018,P.gold,5,black,.31)
++  }
++}
++
++export function dressAerie(visual:ReturnType<typeof installTrail>){
++  const start=visual.items.length
++  const tile=Math.floor(X/site.tile)+"/"+Math.floor(Z/site.tile)
++  function make(name:string,g:Ink){
++    const mesh=new Mesh(g.geometry(),visual.material)
++    mesh.name="aerie-"+name;return mesh
++  }
++  function crag(far:boolean){
++    const g=new Ink()
++    eye(g,far);windtree(g,far);flowers(g,far)
++    if(!far)hanging(g)
++    return make(far?"far":"crag",g)
++  }
++  const near=crag(false),far=crag(true),bird=new Ink()
++  kestrel(bird)
++  const wing=make("kestrel",bird)
++  wing.position.set(X,Y,Z);wing.layers.disableAll()
++  visual.add(near,"wings",tile)
++  visual.add(wing,"wings",tile)
++  visual.add(far,"wings",tile,1)
++  const items=visual.items.slice(start),bounds=items[0].box.clone()
++  for(const i of items)bounds.union(i.box)
++  for(const i of items)i.box.copy(bounds)
++  // One continuous local curve through the aperture, then out towards
++  // open sky. Update only from the guide's observation callback.
++  function fly(t:number){
++    if(t<0){wing.layers.disableAll();return}
++    const s=14.8*(t-.35),u=Math.max(0,s)/5.05
++    const x=s<0?-.115*s*s:5.05*(1-cos(u))
++    const z=s<0?s:5.05*sin(u)
++    const y=.12*s+(s<0?-.058:.021)*s*s
++    const yaw=s<0?Math.atan(-.23*s):u
++    const rise=s<0?(.12-.116*s)/Math.hypot(1,.23*s):.12+.042*s
++    wing.position.set(X+x*C+z*S,Y+y,Z-x*S+z*C)
++    wing.rotation.set(-Math.atan(rise),h+yaw,-.71*Math.sin(t*PI)+.5*Math.cos(t*PI),"YXZ")
++    wing.layers.enable(0)
++  }
++  return {fly,near:()=>visual.root.visible&&near.visible&&wing.visible}
++}
+diff --git a/src/preview/m04-tour/aerie-forge.json b/src/preview/m04-tour/aerie-forge.json
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/aerie-forge.json
+@@ -0,0 +1,17 @@
++{
++ "title":"浮光观星岛 · 云环逐隼",
++ "station":"windstars.base.network.constellation-1",
++ "island":[207,122,-180,10],
++ "home":[207,122.094,-170.55],
++ "watch":[207,122.012,-176.20],
++ "centre":[216.37,126.05,-191.76],
++ "bearing":-0.405,
++ "radius":[1.76,1.41],
++ "tile":24,
++ "delay":0.36, "glide":2.4,
++ "lilies":[[204.22,-178.22,0.79],[203.57,-178.66,1.03],[203.45,-177.97,0.58],
++            [210.16,-179.38,0.85],[210.7,-179.69,1.04],[210.73,-178.93,0.65],
++            [211.81,-181.32,0.9],[211.05,-181.1,0.69]],
++ "scree":[[-2.18,-2.12,0.74],[-0.81,-2.82,1.17],[0.43,-2.79,0.86],
++           [1.41,-2.53,0.76],[2.49,-1.5,0.49]]
++}
+diff --git a/src/preview/m04-tour/aerie.ts b/src/preview/m04-tour/aerie.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview/m04-tour/aerie.ts
+@@ -0,0 +1,116 @@
++// A local entry on the established island. No player, camera, input or save setters.
++import {Vector3,type Camera} from "three"
++import {dressAerie} from "./aerie-art"
++import site from "./aerie-forge.json"
++
++type Base=typeof import("./lake").makeLake
++type Layer=Parameters<Base>[1]
++type Feet=Parameters<Layer>[0]
++const {home,watch,centre}=site
++const gap=(p:Feet,q:number[])=>Math.hypot(p.x-q[0],p.z-q[2])
++const level=(p:Feet,q:number[])=>Math.abs(p.y-q[1])<.42
++const pier=(p:Feet)=>level(p,home)&&gap(p,home)<=1.28&&p.z<-169.74
++const overlook=(p:Feet)=>level(p,watch)&&gap(p,watch)<1.02
++const direction=(p:Feet,q:number[],yaw:number)=>
++ "↑↗→↘↓↙←↖"[Math.round((Math.atan2(q[0]-p.x,p.z-q[2])-yaw)*4/Math.PI)&7]
++
++export function makeAerie(prior:ReturnType<Base>,layer:Layer,toast:Parameters<Base>[2],
++                          visual:Parameters<Base>[3]){
++  const scene=visual&&dressAerie(visual),last=new Vector3(),v=new Vector3()
++  // 1 approach and watch, 2 identify the turn, 3 walk back across the sill.
++  let stage=0,footing=false,still=false,stamped=false,time=0
++  function rest(){
++    if(time)scene?.fly(-1)
++    time=0;still=false
++  }
++  function stop(){if(stage){rest();stage=0;footing=false}}
++  function clear(){stop();prior.clear()}
++  function pause(){
++    if(stage===1)rest()
++    footing=false;prior.pause()
++  }
++  function step(p:Feet,foot:boolean,yaw:number,busy:boolean){
++    if(!stage){prior.step(p,foot,yaw,busy);return}
++    const drift=Math.hypot(p.x-last.x,p.y-last.y,p.z-last.z)
++    if(busy||layer(p)!=="L+2"||drift>.55||!level(p,watch)||Math.abs(p.x-207)>4.1||
++       p.z> -169.60||p.z< -182.1){stop();return}
++    const steady=foot&&footing&&drift<.006
++    last.set(p.x,p.y,p.z);footing=foot
++    if(stage===1){
++      still=steady&&overlook(p)
++      if(!still&&time)rest()
++    }
++    if(stage===3&&steady&&pier(p)&&gap(p,home)<.88){
++      stamped=true;stop();toast("已收录 · 云环逐隼")
++    }
++  }
++  function framed(camera:Camera,dx:number,dy:number,dz:number){
++    v.set(centre[0]+dx,centre[1]+dy,centre[2]+dz).project(camera)
++    return Math.abs(v.x)<.91&&Math.abs(v.y)<.91&&Math.abs(v.z)<1
++  }
++  function observe(camera:Camera,dt:number,playing:boolean){
++    if(!stage){prior.observe(camera,dt,playing);return}
++    if(stage!==1)return
++    if(!playing||!still||!scene?.near()||!(dt>0)||!Number.isFinite(dt)||
++       !framed(camera,-1.3,-.8,-.54)||!framed(camera,1.35,.8,.58)){
++      if(time)rest()
++      return
++    }
++    time+=Math.min(.08,dt)
++    if(time<=site.delay)return
++    const t=(time-site.delay)/site.glide
++    if(t<1){scene.fly(t);return}
++    rest();stage=2;toast("穿环之后 · 打开步行导航记下去向")
++  }
++  function hint(p:Feet,yaw:number){
++    if(!stage)return prior.hint(p,yaw)
++    if(stage===2&&overlook(p))return "金隼飞向哪里？打开地图 → 步行导航"
++    if(stage===3&&gap(p,home)<.88)return "在木板上站稳 · 不必登舟"
++    if(stage===1&&overlook(p)){
++      if(!still)return "站在花穗之间 · 松开脚步"
++      if(!time)return direction(p,centre,yaw)+" 看向亭子右边的石环"
++      return time<site.delay?"风从石眼来 · 看向环心":"金隼穿环 · 留意它转向哪一边"
++    }
++    const target=stage===3?home:watch
++    return direction(p,target,yaw)+(stage===3?" 原路回浮光港木板 ":" 沿岛心到白花穗旁 ")+Math.ceil(gap(p,target))+" m"
++  }
++  function menu(list:HTMLElement,p:Feet,close:()=>void){
++    prior.menu(list,p,()=>{stop();close()})
++    if(!scene||prior.active()||layer(p)!=="L+2"||(!stage&&!pier(p)))return
++    const panel=document.createElement("details"),head=document.createElement("summary")
++    panel.dataset.m04Aerie="spire";panel.open=true
++    const quiz=stage===2&&overlook(p)
++    head.textContent=quiz?"穿过石环后，金隼飞向哪边？":stage?site.title+(stage===3?" · 归港":" · 望云"):
++      stamped?"已收录 · 云环逐隼":site.title
++    panel.append(head)
++    function choice(glyph:string,label:string,help:string,action:()=>void){
++      const b=document.createElement("button"),badge=document.createElement("span")
++      const words=document.createElement("span"),small=document.createElement("small")
++      b.type="button";badge.className="way-code";badge.textContent=glyph
++      small.textContent=help;words.append(label,small);b.append(badge,words)
++      b.onclick=()=>{action();close()};panel.append(b)
++    }
++    if(!stage){
++      choice("◇",stamped?"重访云环":"看金隼穿环","向北走到白色花穗之间，看亭子右边的风蚀石环。",()=>{
++        clear()
++        if(layer(p)!=="L+2"||!pier(p))return
++        stage=1;last.set(p.x,p.y,p.z)
++        toast("走向青瓦亭 · 在白花穗之间停步")
++      })
++    }else{
++      if(quiz){
++        choice("↖","转向岛上的亭子","",()=>{
++          stage=1;rest();toast("再看一次 · 留意穿环后的转弯")
++        })
++        choice("↗","转向外侧云海","",()=>{
++          stage=3;toast("它借上升气流飞向云海 · 回港收录")
++        })
++      }
++      choice("×","结束观隼指引","沿原路可步行回浮光港。",clear)
++    }
++    list.prepend(panel)
++  }
++  return {step,observe,pause,hint,menu,clear,active:()=>!!stage||prior.active(),
++    snapshot:()=>stage?{...prior.snapshot(),leg:"aerie" as const,index:stage}:
++      stamped?{...prior.snapshot(),aerie:true}:prior.snapshot()}
++}
+diff --git a/src/preview/m04-tour/tea.ts b/src/preview/m04-tour/tea.ts
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -4,4 +4,5 @@
+ import {makeTour as six} from "./prism"
+ import {makeLake} from "./lake"
++import {makeAerie} from "./aerie"
+ import {bridge} from "./paths"
+ import {dressQuay} from "./tea-art"
+@@ -47,5 +48,5 @@
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+   collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
+-  const original=makeLake(six(layer,view,d,toast),layer,toast,visual)
++  const original=makeAerie(makeLake(six(layer,view,d,toast),layer,toast,visual),layer,toast,visual)
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+diff --git a/tools/m04-69.mjs b/tools/m04-69.mjs
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -167,5 +167,8 @@
+     "src/preview/m04-tour/lake-art.ts": "9a54521bd6a5fd7a12a2eeec1b84a503e3d7d266a4a41fe499f4885a2ac73b4c",
+     "src/preview/m04-tour/lake-forge.json": "b2e8f0a3b7c0d90d9a5db858c4486a670ca75413157c9ed74fc4cddfb5093f9a",
+-    "src/preview/m04-tour/tea.ts": "299985936b0ab853012c90f54d3d254c111d0c3241b1ab5b1b0934ad3964828e",
++    "src/preview/m04-tour/aerie.ts": "6c58d364891c6dfbe4e0c14244ada97e53184d803f8a576402b0bc7db2ffa325",
++    "src/preview/m04-tour/aerie-art.ts": "2dd31cb628ee8c423e4be0edcb22a8ca059f04e8a0da8be22b04645062551b28",
++    "src/preview/m04-tour/aerie-forge.json": "b01be2b1eabfd2a2a86724d2f2f627f185c0f3361daaac5f58396e223083146b",
++    "src/preview/m04-tour/tea.ts": "3bc4cafe97f64fbb71d9f5048a84d7ae0dfd3a0fddecf2e54ca0dc17203c335d",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
