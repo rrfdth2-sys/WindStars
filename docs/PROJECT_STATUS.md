@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-30 · 12:24 C03 短推侧闪联合候选 / HOLD
+
+- [e417e2e](https://github.com/rrfdth2-sys/WindStars/commit/e417e2e298539c78d870186a54143f01e964be64)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/e417e2e298539c78d870186a54143f01e964be64/checks/c03-mirror-pair-20261230/README.zh-CN.md) blob 2c6e6e974f080c33f9ff343d3aed9b14de3473ec。76ms右推在200ms更新恢复0.14392m；同手势短推+侧闪仅右闪一次4.42170m，过期134ms维持待机，常态及取消/换指/自然受击回归。1851步行固定步+445真实停站乘降步及一次菜单求解，初次适配器时间戳越步失败保留；修适配器后27车内/过渡输入全部拦截，下车24步无补走，左推恢复。实际高画质软件Web 7可信触点、松手事件迟到877.7ms、右闪4.42173m后停，及时短推未测、长帧人物朝向及取消后原队列前闪仍HOLD。22文件回读，861源码仅2差异，双单项及完整还原通过。原角色资源/画质/物理/联锁/地图/冻结基线不动；Android/Windows真机/行驶乘车NOT RUN，不发APK，新轨0m。
+
 ## 2026-12-30 · 12:22 Forge 铜矿壁统一工坊批量 / 离线技术 PASS
 
 - [f2a4f4b](https://github.com/rrfdth2-sys/WindStars/commit/f2a4f4b51ebd9cfd0829ae4f895f5388e0129983)，[交付回执](https://github.com/rrfdth2-sys/WindStars/blob/f2a4f4b51ebd9cfd0829ae4f895f5388e0129983/Blender-Workspace-20261224/k127-forge-catalog/checks/catalog-copper-delivery.json) blob 3c7d13760c61be0d608042a1bee31c72fdc17a35。四种子 20693/20717/20694/20718 对应近景 1556/1642/1596/1508 面、远景均256面，原6份原生数据与4份默认GLB逐字节恢复；12次独立导出及导回、33项拒绝、174实例重开、4处共享网格编辑及材质编辑恢复。最小通行余量0.1033m为离线模型检查，不代表游戏通行；离线CPU轮廓IoU最低0.9999984。私有可编辑包874390B SHA256 13cb20d7112792bae98a23793e039794f662a707acfb924e1697c9b3104f4a72，35成员哈希复核，未提交私有素材。正式Studio与人工美术HOLD、游戏/真机NOT RUN。0新增碰撞/实时灯/轨，不发APK，不改地图/冻结主干/双挡架。
