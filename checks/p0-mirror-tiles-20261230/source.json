@@ -1,0 +1,516 @@
+{
+  "node": "v24.24.0",
+  "three": "180",
+  "inputs": "78404b17825549aa22a6283bfb7ee2a7baa39d41904b9515a4c34978dbfa9dd7",
+  "rows": 120,
+  "moved": 14.143,
+  "steps": 414,
+  "swingSampleUs": {
+    "count": 4092,
+    "hit": 3258,
+    "height": 18103.349,
+    "path": 5020.379,
+    "filter": 5586.831,
+    "emit": 16209.836
+  },
+  "swing": {
+    "count": 6,
+    "grassNew": 42,
+    "hits": 0,
+    "worstHostRow": 8,
+    "ms": {
+      "sim": {
+        "sum": 880.113,
+        "median": 135.748,
+        "p95": 215.437,
+        "maximum": 215.437
+      },
+      "follow": {
+        "sum": 27.116,
+        "median": 4.333,
+        "p95": 6.305,
+        "maximum": 6.305
+      },
+      "eco": {
+        "sum": 0.378,
+        "median": 0.053,
+        "p95": 0.111,
+        "maximum": 0.111
+      },
+      "grass": {
+        "sum": 747.233,
+        "median": 132.946,
+        "p95": 161.606,
+        "maximum": 161.606
+      },
+      "host": {
+        "sum": 1654.841,
+        "median": 287.333,
+        "p95": 354.158,
+        "maximum": 354.158
+      },
+      "hostWall": {
+        "sum": 1788.058,
+        "median": 305.159,
+        "p95": 388.032,
+        "maximum": 388.032
+      },
+      "tileWall": {
+        "sum": 821.558,
+        "median": 144.886,
+        "p95": 171.55,
+        "maximum": 171.55
+      },
+      "build": {
+        "sum": 675.929,
+        "median": 120.745,
+        "p95": 145.159,
+        "maximum": 145.159
+      },
+      "copy": {
+        "sum": 63.233,
+        "median": 10.328,
+        "p95": 15.637,
+        "maximum": 15.637
+      },
+      "attach": {
+        "sum": 0.343,
+        "median": 0.057,
+        "p95": 0.064,
+        "maximum": 0.064
+      },
+      "release": {
+        "sum": 0.169,
+        "median": 0.025,
+        "p95": 0.047,
+        "maximum": 0.047
+      }
+    },
+    "grassPhasePct": {
+      "build": 90.458,
+      "copy": 8.462,
+      "attach": 0.046,
+      "release": 0.023
+    }
+  },
+  "events": [
+    {
+      "i": 0,
+      "phase": "cold",
+      "px": 0,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "moved": 0,
+      "steps": 6,
+      "g": {
+        "make": 49,
+        "build": 1047341.798,
+        "copy": 53223.865,
+        "attach": 445.26,
+        "drop": 0,
+        "release": 0,
+        "bytes": 26836404
+      },
+      "u": {
+        "make": 25,
+        "build": 121044.817,
+        "copy": 26506.621,
+        "attach": 168.26,
+        "drop": 0,
+        "release": 0,
+        "bytes": 1691988
+      },
+      "sampled": {
+        "count": 4777,
+        "hit": 4378,
+        "height": 23562.235,
+        "path": 3041.017,
+        "filter": 6675.694,
+        "emit": 168170.783
+      }
+    },
+    {
+      "i": 1,
+      "phase": "settle",
+      "px": 0,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "moved": 0,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 114377.023,
+        "copy": 9121.823,
+        "attach": 56.773,
+        "drop": 7,
+        "release": 48.302,
+        "bytes": 4171860
+      },
+      "u": {
+        "make": 5,
+        "build": 9387.827,
+        "copy": 1004.792,
+        "attach": 34.29,
+        "drop": 5,
+        "release": 45.147,
+        "bytes": 398848
+      },
+      "sampled": {
+        "count": 683,
+        "hit": 683,
+        "height": 2801.267,
+        "path": 379.28,
+        "filter": 797.748,
+        "emit": 3648.463
+      }
+    },
+    {
+      "i": 4,
+      "phase": "swing",
+      "px": 147,
+      "delta": [
+        -4.164,
+        0,
+        -1.603
+      ],
+      "moved": 0.001,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 85830.626,
+        "copy": 8921.454,
+        "attach": 57.545,
+        "drop": 7,
+        "release": 26.359,
+        "bytes": 2622480
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 433,
+        "height": 2496.275,
+        "path": 369.742,
+        "filter": 777.246,
+        "emit": 1979.574
+      }
+    },
+    {
+      "i": 6,
+      "phase": "swing",
+      "px": 49,
+      "delta": [
+        -1.506,
+        0,
+        -0.186
+      ],
+      "moved": 0.001,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 129001.919,
+        "copy": 14366.283,
+        "attach": 64.143,
+        "drop": 7,
+        "release": 26.519,
+        "bytes": 4034856
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 653,
+        "height": 3216.866,
+        "path": 447.793,
+        "filter": 935.869,
+        "emit": 3011.867
+      }
+    },
+    {
+      "i": 8,
+      "phase": "swing",
+      "px": 147,
+      "delta": [
+        -4.164,
+        0,
+        -1.604
+      ],
+      "moved": 0.001,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 126041.302,
+        "copy": 7361.471,
+        "attach": 55.302,
+        "drop": 7,
+        "release": 23.244,
+        "bytes": 2622480
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 433,
+        "height": 3956.596,
+        "path": 449.705,
+        "filter": 1038.386,
+        "emit": 2475.052
+      }
+    },
+    {
+      "i": 10,
+      "phase": "swing",
+      "px": 49,
+      "delta": [
+        -1.506,
+        0,
+        -0.187
+      ],
+      "moved": 0.001,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 145158.891,
+        "copy": 11735.019,
+        "attach": 50.423,
+        "drop": 7,
+        "release": 47.38,
+        "bytes": 4034856
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 653,
+        "height": 3340.721,
+        "path": 2361.175,
+        "filter": 1161.858,
+        "emit": 4055.794
+      }
+    },
+    {
+      "i": 12,
+      "phase": "swing",
+      "px": 147,
+      "delta": [
+        -4.164,
+        0,
+        -1.605
+      ],
+      "moved": 0.002,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 74447.911,
+        "copy": 5211.643,
+        "attach": 56.873,
+        "drop": 7,
+        "release": 21.161,
+        "bytes": 2622480
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 433,
+        "height": 2408.49,
+        "path": 703.948,
+        "filter": 707.106,
+        "emit": 1714.303
+      }
+    },
+    {
+      "i": 14,
+      "phase": "swing",
+      "px": 49,
+      "delta": [
+        -1.506,
+        0,
+        -0.187
+      ],
+      "moved": 0.002,
+      "steps": 6,
+      "g": {
+        "make": 7,
+        "build": 115448.254,
+        "copy": 15636.945,
+        "attach": 59.178,
+        "drop": 7,
+        "release": 24.496,
+        "bytes": 4034856
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 653,
+        "height": 2684.401,
+        "path": 688.016,
+        "filter": 966.366,
+        "emit": 2973.246
+      }
+    },
+    {
+      "i": 49,
+      "phase": "walk",
+      "px": 0,
+      "delta": [
+        -0.053,
+        0.549,
+        6.902
+      ],
+      "moved": 6.984,
+      "steps": 3,
+      "g": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "u": {
+        "make": 5,
+        "build": 15072.799,
+        "copy": 2003.362,
+        "attach": 49.895,
+        "drop": 5,
+        "release": 63.495,
+        "bytes": 548908
+      },
+      "sampled": {
+        "count": 0,
+        "hit": 0,
+        "height": 0,
+        "path": 0,
+        "filter": 0,
+        "emit": 0
+      }
+    },
+    {
+      "i": 58,
+      "phase": "walk",
+      "px": 0,
+      "delta": [
+        -0.053,
+        0.361,
+        8.981
+      ],
+      "moved": 9.063,
+      "steps": 3,
+      "g": {
+        "make": 7,
+        "build": 398648.002,
+        "copy": 87190.874,
+        "attach": 501.013,
+        "drop": 7,
+        "release": 28.414,
+        "bytes": 3937416
+      },
+      "u": {
+        "make": 0,
+        "build": 0,
+        "copy": 0,
+        "attach": 0,
+        "drop": 0,
+        "release": 0,
+        "bytes": 0
+      },
+      "sampled": {
+        "count": 683,
+        "hit": 648,
+        "height": 14289.119,
+        "path": 546.433,
+        "filter": 1211.595,
+        "emit": 4977.551
+      }
+    },
+    {
+      "i": 114,
+      "phase": "back",
+      "px": 0,
+      "delta": [
+        0.003,
+        0.16,
+        10.125
+      ],
+      "moved": 13.376,
+      "steps": 3,
+      "g": {
+        "make": 7,
+        "build": 341875.615,
+        "copy": 42169.495,
+        "attach": 194.487,
+        "drop": 7,
+        "release": 210.893,
+        "bytes": 4091724
+      },
+      "u": {
+        "make": 5,
+        "build": 11224.861,
+        "copy": 979.782,
+        "attach": 31.468,
+        "drop": 5,
+        "release": 23.925,
+        "bytes": 387368
+      },
+      "sampled": {
+        "count": 682,
+        "hit": 665,
+        "height": 13199.404,
+        "path": 488.523,
+        "filter": 1819.521,
+        "emit": 11315.646
+      }
+    }
+  ]
+}

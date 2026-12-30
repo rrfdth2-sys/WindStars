@@ -1,0 +1,120 @@
+diff --git a/src/nature.ts b/src/nature.ts
+--- a/src/nature.ts
++++ b/src/nature.ts
+@@ -1 +1,2 @@
++import { nearRoots } from "./k-root-preview";
+ import {trialScatter} from "./scatter-trial";
+@@ -27,2 +28,3 @@
+   });
++  const stage=nearRoots();
+   const tiles = new Map<string, T.Mesh>();
+@@ -30,2 +32,3 @@
+   function tile(a: number, b: number) {
++    const packet=stage?.take(a,b);
+     let seed = (a * 51421 + b * 7331) ^ 431;
+@@ -49,8 +52,12 @@
+     }
+-    for (let i = 0; i < 1560; i++) {
++    const count=packet ? packet.byteLength/12 : 1560;
++    for (let i = 0; i < count; i++) {
++      if(packet)seed=packet.getUint32(i*12,true);
+       let x = (a + rand()) * 10,
+         z = (b + rand()) * 10,
+-        y = height(x, z),
+-        p = path(x, z);
+-      if (
++        y = packet ? packet.getFloat64(i*12+4,true) : height(x, z),
++        p = packet ? 0 : path(x, z);
++      // Eligible roots consumed one random path threshold before the original shape draws.
++      if(packet)rand();
++      else if (
+         reserved(x, z) || riverPass?.cliff(x,z) ||
+@@ -125,2 +132,3 @@
+     crag?.(x,z,q,y,zoom);
++    if(q!==2)stage?.hint(x,z,q);
+     let radius = Math.min(4, q + 1),
+@@ -151,2 +159,3 @@
+       }
++    stage?.hint(x,z,q);
+   };
+diff --git a/src/k-root-preview.ts b/src/k-root-preview.ts
+new file mode 100644
+--- /dev/null
++++ b/src/k-root-preview.ts
+@@ -0,0 +1,76 @@
++// Isolated K experiment. No published manifest, storage, worker, retained mesh or scene owner.
++type Book = Readonly<{source:string;env:string;cells:Readonly<Record<string,readonly [string,number]>>}>;
++type Job = {hash:string;size:number;started:boolean;io?:AbortController;packet?:DataView};
++const build="5e555ce4340155d08b940ce6112091f95efc8b890721011e19605da052fc4d49";
++const flags="ce58fb639873a53c7ebdc5670906234263a0ed8d9cb401a3faecfc830c25f7a8";
++declare const __PRIVATE_K_ROOTS__:Book|undefined;
++export function nearRoots(){
++  if(!__WS_PRIVATE_CREEK__ || import.meta.env.DEV || import.meta.env.VITE_WS_PRIVATE_K_ROOTS!=="1" ||
++     typeof __PRIVATE_K_ROOTS__==="undefined" || !__PRIVATE_K_ROOTS__ ||
++     __PRIVATE_K_ROOTS__.source!==build || __PRIVATE_K_ROOTS__.env!==flags ||
++     !__PRIVATE_K_ROOTS__.cells ||
++     typeof location==="undefined" || location.href!=="https://appassets.androidplatform.net/index.html" ||
++     typeof fetch!=="function" || typeof AbortController==="undefined" || !globalThis.crypto?.subtle)return;
++  const cells=__PRIVATE_K_ROOTS__.cells;
++  const todo=new Map<string,Job>();
++  let active=0,last="";
++  function discard(key:string){
++    const job=todo.get(key);
++    todo.delete(key);
++    job?.io?.abort();
++  }
++  async function load(key:string,job:Job){
++    try{
++      job.io=new AbortController();
++      const res=await fetch(new URL("./k-roots/"+job.hash+".bin",location.href),{
++        signal:job.io.signal,redirect:"error",mode:"same-origin",cache:"no-store",credentials:"omit"});
++      if(res.status!==200 || res.headers.get("content-length")!==String(job.size) || todo.get(key)!==job)return;
++      const data=await res.arrayBuffer();
++      if(data.byteLength!==job.size || todo.get(key)!==job)return;
++      const digest=await crypto.subtle.digest("SHA-256",data);
++      if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")!==job.hash)return;
++      if(todo.get(key)===job)job.packet=new DataView(data);
++    }catch{
++      // A miss follows the unmodified eligibility tests during the original update.
++    }finally{
++      job.io=undefined;
++      active--;
++      pump();
++    }
++  }
++  function pump(){
++    for(const [key,job]of todo){
++      if(active>=4)return;
++      if(!job.started){job.started=true;active++;void load(key,job);}
++    }
++  }
++  const edge=(v:number)=>v<2?-4:v>8?4:0;
++  return {
++    take(a:number,b:number){
++      const key=a+","+b,packet=todo.get(key)?.packet;
++      discard(key);
++      return packet;
++    },
++    hint(x:number,z:number,q:number){
++      const a=Math.floor(x/10),b=Math.floor(z/10);
++      const dx=q===2?edge(x-10*a):0,dz=q===2?edge(z-10*b):0;
++      const tag=[a,b,dx,dz].join(",");
++      if(tag===last)return;
++      last=tag;
++      const next=new Set<string>();
++      for(let j=-3;j<=3;j++){
++        if(dx)next.add((a+dx)+","+(b+j));
++        if(dz)next.add((a+j)+","+(b+dz));
++      }
++      for(const key of todo.keys())if(!next.has(key))discard(key);
++      for(const key of next){
++        const spec=cells[key];
++        if(todo.has(key)||!Array.isArray(spec)||spec.length!==2)continue;
++        const [hash,size]=spec;
++        if(!/^[0-9a-f]{64}$/.test(hash)||!Number.isInteger(size)||size<0||size>18720||size%12)continue;
++        todo.set(key,{hash,size,started:false});
++      }
++      pump();
++    },
++  };
++}
