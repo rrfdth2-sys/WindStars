@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 23:34 876独立 Android 逐帧诊断源码 / OFF、DEVICE HOLD
+
+- [2b13ed3](https://github.com/rrfdth2-sys/WindStars/commit/2b13ed35da114268ecc9b569a229fe8566586240)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/2b13ed35da114268ecc9b569a229fe8566586240/checks/p0-cloudbrook-876-mobile-trace-20261231/README.zh-CN.md) blob be4b3976ed1349581eea67b29bafb525e2887f34，2次提交34项回读。采用已有授权原生宿主源/原补丁恢复，不从APK反推；独立包名 art.windstars.cloudbrook876.trace1，原生产876高档完整地图及自由传送，独立localStorage/IndexedDB/停车/寻路键，路径27读、9写或删，旧键访问0，合成4哨兵保留。Java ECJ/API35编译16类、101 Web/70静态资源校验。无APK。
+- 默认OFF，10秒/传送落地记录、查看/导出JSON、后台停止、无桥复制提示；无自动上传。原生CPU无光栅受控回调草原10.054s/72回调432步、晶洞10.043s/82回调492步，154行15字段原计量对齐，83316/95252B JSON经Node MessageChannel和真实Java传输类逐字匹配；28 DOM模拟、19 JVM模拟系统回调检查PASS。受控时间不表示手机帧率。真实WebView消息、可信手机触控、Android文件选择器/再打开及荣耀GT Pro性能未验。
+- 私有可逆增量131481B / SHA256 922c891a845f636218adb0ea1cc31f4186557b7c935e7e02b9e240e2fc715c4f、48项独立回读重建；沿用550da8e底包，尚未合入正在回归的独立地湖小修。未构建/签发/安装APK，不碰真实用户档、地图、原画质、冻结、主干、联锁及挡架，0新轨。70分不变，实际额度22%。下次需明确批准独立包，然后真机导出同ID/逐字回读、取消和切后台。没有硬件样本不反复猜测性能。
+
 ## 2026-12-31 · 23:25 876五层44地标清查，修复2处地下悬空 / 隔离候选
 
 - [1e9443c](https://github.com/rrfdth2-sys/WindStars/commit/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b)，[逐点](https://github.com/rrfdth2-sys/WindStars/blob/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b/checks/k-876-regions-20261231/README.zh-CN.md) blob8e84c3f599444ac8ee3410c0c5b58ddd030dde30、[修复](https://github.com/rrfdth2-sys/WindStars/blob/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b/checks/k-876-regions-20261231/DIVE.zh-CN.md) blob010b2f2e489c5be8c99157335f8a8b62cbbd9a4d，82项回读。原876两局独立CPU真实原地图按钮覆盖44点：L−2 4/6、L−1 6/6、L0 20/20、L+1 4/4、L+2 8/8，总42 PASS、2 HOLD（蓝萤庭/回光密道各80步离地），无未测；通过42点短走最小0.3867m、回差最大0.1954m，四个空白点含2拒绝，真正靠近时正常到访，主档未访问真实用户。原版高档真实Web实点地表与天弦星庭2处并回草原，地湖空白点实际画布拒绝，其余只读列表。
