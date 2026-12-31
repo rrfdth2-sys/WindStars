@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 02:53（UTC+8）｜湖岸渲染主负担归因及夜间阶段收尾
+
+- [0eadafd](https://github.com/rrfdth2-sys/WindStars/commit/0eadafdedcc826d8ef4812a2efeda0bbbf2a1fde) [只读报告](https://github.com/rrfdth2-sys/WindStars/blob/0eadafdedcc826d8ef4812a2efeda0bbbf2a1fde/checks/p0-876-drybank-lake-submit-20261231/README.zh-CN.md)：原DryBank高档泳步307，主1775笔/2137472面、镜面2102笔/2344638面、阴影54笔/510659面、调色1笔/2面；总3932笔/4992771面。ridge-tide与exchange.physical-lab两组铁路合1600笔/310568面，占40.69% draw；CommonTree_5 112笔/1027786面；Forge镜面453132面/主62064；既有不同投影或阴影重复对象不等于可删。三个视角单通道对象ID及排除蒙皮/实例后精确重复键均0。CPU清单与旧实绘63共同步号提交/面/角色/碰撞同，累计查询差64–65次；非硬件耗时。
+- 唯一空地被格试件50/74/74笔减少、最多1.88%，三角面不减，独立启动排序与粒子盒差，像素等效/净耗时未证，HOLD/OFF，不进入交付。不再为零面笔数微调；W01实机沿同路线分别采镜面/主场景、铁路小件、求解阶段与墙钟P95，在设备支持时核GPU计时有效性。完整地图/画质保持；无真实FPS结论。
+- 截止02:53两既有工作线均完成隔离证据。7项历史档回读、W01双入口验证、星泉105.866m及铜轨216.043m往返、上浮提示真实触控零错位等已归档；正式综合预览仍是原交付692fa1d，固定72.5/100（11PASS、7PARTIAL、2未达标）。实际共享额度6%，不再派重复测试，待实机记录或可用额度后继续高价值缺陷。主干/PR/冻基/正式地图/画质/原玩家档/联锁/双挡架保持，0新轨，无APK、无Android及Windows硬件帧率声称。
+
 ## 2027-01-01 02:50（UTC+8）｜454818c → DryBank 自然生成隔离测试档兼容
 
 - [9cc2c4a](https://github.com/rrfdth2-sys/WindStars/commit/9cc2c4a4658514df8e7fb764433e12d898ab9dfc) [原始报告](https://github.com/rrfdth2-sys/WindStars/blob/9cc2c4a4658514df8e7fb764433e12d898ab9dfc/checks/k-876-drybank-save-upgrade-20270101/README.zh-CN.md)：独立旧454818c CPU原控件生成新档，第220步获得1星光，246正常退出；原自然档设只读、全部键值原样复制至新目录，新876按相同原键恢复，首次自动保存前493B主档11字段/24B兼容摘要同，1/30星光、28步站稳差1.5mm，续走1.287m不重复奖励，79步接地，最终仅位置变且兼容档零重写。旧路线保留87离地及22墙标志，退出站稳，合计325求解无旁路。未读取或修改任何用户旧档。
