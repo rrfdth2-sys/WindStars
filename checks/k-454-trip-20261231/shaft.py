@@ -47,13 +47,30 @@ def liftTrip(rows,section,kind):
   assert abs(r['car'][1]-deck)<.001 and brake(r) and l['brake']=='brake'
   if kind=='occupied':assert ride(r) and l['rider'] and not r['call']
   else:assert foot(r) and r['call'] and not l['rider'] and l['emptyGrant'] and l['empty']
+ remote={}
+ if kind=='empty':
+  # Empty-service diagnostics expose the additional direct end switches.
+  # No inferred transition order for edges first observed together.
+  clamped=next(r['n'] for r in before if r['lift']['clamped'])
+  shutProof=next(r['n'] for r in before if all(r['lift']['closed']))
+  clear=next(r['n'] for r in before if r['lift']['boltsClear'])
+  assert shut<=shutProof<=clear<=first['n'] and withdraw<=clamped<=first['n']
+  assert all(all(r['lift']['closed']) and r['lift']['boltsClear'] and r['lift']['clamped'] and not r['lift']['free'] for r in travel)
+  remote=dict(firstBothGatesProvenClosed=shutProof,firstBoltsProvenClear=clear,firstClampProven=clamped,
+         simultaneousSample=clear==first['n'],allMotionSamplesSecured=True)
+ # movingSteps is a separate cumulative fixed-step readback; do not equate
+ # the number of observed rendered frames to the number of physical steps.
+ assert end['lift']['movingWithPin']==start['lift']['movingWithPin']==0
+ stepCount=end['lift']['movingSteps']-start['lift']['movingSteps']
+ assert stepCount>=len(travel)
+ assert all(abs(r['lift']['delta'])<.025 for r in travel)
  distance=abs(end['lift']['y']-start['lift']['y'])
  assert abs(distance-rows[0]['limit'][3])<.01
  return dict(kind=kind,direction='up'if up else 'down',verticalM=distance,deckS=deck,observedMovingFrames=len(travel),
      interlockSteps=dict(lastRoutePermission=start['n'],withdrawn=withdraw,closed=shut,pinsOut=unpin,
                          firstMovement=first['n'],lastMovement=last['n'],pinsIn=latched,open=opened,release=end['n']),
      coalescedObservedEdges=withdraw==shut or shut==unpin or latched==opened or opened==end['n'],
-     shaftOwner=line,noUnpinnedTraction=True)
+     shaftOwner=line,noUnpinnedTraction=True,observedAdditionalEmptyChecks=remote,reportedMotionSteps=stepCount,reportedMotionWithPin=0)
 def check(rows,steps,touch,events):
  by={r['n']:r for r in rows}
  def segment(a,b):return [r for r in rows if a<=r['n']<=b]
@@ -100,4 +117,88 @@ def check(rows,steps,touch,events):
   part=list(things);kind='occupied' if ride(part[0]) else 'empty'
   allTrips.append(liftTrip(active,part,kind))
  result['lifts']=allTrips
+ startRows=segment(start,end)
+ assert active==startRows and all(r['closed']==[True]*6 for r in startRows)
+ assert all(r['tide']['live'] and r['guard']==[7784,5,2] for r in startRows)
+ assert all(r['buffers']==[True,True]and r['sealed']and not r['unsafe'] for r in startRows)
+ callStep=button('rail/call',start,steps['high-call'])
+ approach=segment(callStep,steps['empty-rise'])
+ assert all(foot(r) and r['ground'] and not r['axis'] and not r['busy'] and not r['yard']for r in approach)
+ assert all(math.dist(r['p'],by[callStep]['p'])<.07 for r in approach)
+ assert all(r['call'] and enabled(r,'stop-tide') and not enabled(r,'board') for r in approach[1:])
+ assert [k for k,_ in itertools.groupby(r['tide']['block'] for r in approach)] in (['signal','points','lower','lift'],['signal','points','lower','lift','upper'])
+ assert locked(approach[0],'main') and locked(approach[-1],'west')
+ changes=[r for r in approach if r['turnout']['real']['moving']]
+ assert changes and all(brake(r) and abs(r['car'][1]-signal)<.005 and not r['turnout']['real']['occupied'] for r in changes)
+ clear=next(r for r in approach if r['n']>changes[-1]['n'] and locked(r,'west'))
+ through=[r for r in approach if r['turnout']['real']['occupied']]
+ assert through and all(locked(r,'west') and r['n']>=clear['n'] for r in through)
+ assert all(a['car'][1]<=b['car'][1]+.0001 for a,b in zip(approach,approach[1:]))
+ assert all(r['car'][1]<=signal+.001 for r in approach if r['n']<clear['n'])
+ onDeck=next(r for r in approach if brake(r) and abs(r['car'][1]-deck)<.001 and r['lift']['deckFit'])
+ assert onDeck['n']>through[-1]['n']
+ result['emptyApproach']=dict(signalS=signal,fromCall=callStep,firstObservedBrakeAtSignal=changes[0]['n'],lastMovingSwitch=changes[-1]['n'],provedWest=clear['n'],
+   observedTurnoutOccupation=[through[0]['n'],through[-1]['n']],observedAtRestOnDeck=onDeck['n'],firstRailM=deck-home,
+   maxWaitDriftM=max(math.dist(r['p'],by[callStep]['p'])for r in approach))
+ result['maxSampledSpeedMps']=max(abs(r['car'][2]) for r in active)
+ result['sixDirectChecksEverySample']=True
+ result['bodySamples']=len({r['tide']['body'] for r in active})
+ result['maxObservedPhysicsStepDelta']=max(b['n']-a['n'] for a,b in zip(active,active[1:]))
+ if 'high-deck'in steps:
+  start=steps['passenger-in-mine'];docked=steps['high-deck']
+  ride1=segment(start,docked)
+  assert ride1 and all(ride(r) and same(r) and not r['call'] for r in ride1)
+  assert all(b['car'][1]<=a['car'][1]+.00001 for a,b in zip(ride1,ride1[1:]))
+  assert abs(ride1[0]['car'][1]-high)<.02 and abs(ride1[-1]['car'][1]-deck)<.001
+  assert enabled(ride1[-1],'lift') and ride1[-1]['lift']['ready'] and brake(ride1[-1])
+  result['upperBack']=dict(start=start,end=docked,railM=ride1[0]['car'][1]-ride1[-1]['car'][1],brake=ride1[-1]['tide']['arm'],readyForLift=True)
+ if 'loaded-descent'in steps:
+  down=steps['loaded-descent'];command=button('rail/lift',steps['high-deck'],down)
+  assert enabled(by[command],'lift') and brake(by[command]) and by[command]['lift']['ready'] and by[command]['lift']['side']=='high'
+  assert all(ride(r) and brake(r) for r in segment(steps['high-deck'],down))
+  assert by[down]['lift']['side']=='low' and by[down]['lift']['permit'] and by[down]['lift']['pins'][0] and by[down]['lift']['gate'][0]
+  assert len(allTrips)>=2 and allTrips[0]['kind']=='empty' and allTrips[0]['direction']=='up'
+  assert allTrips[1]['kind']=='occupied' and allTrips[1]['direction']=='down'
+  result['downButton']=command
+ if 'loaded-rise' in steps:
+  for i,(a0,b0,fromSide,toSide) in enumerate([('loaded-descent','loaded-rise','low','high'),('loaded-rise','loaded-return','high','low')],start=2):
+   if b0 not in steps:continue
+   beg=steps[a0];fin=steps[b0];cmd=button('rail/lift',beg,fin);q=by[cmd];dest=by[fin]
+   assert all(ride(r) and same(r) and not r['call'] and brake(r) and abs(r['car'][1]-deck)<.001 for r in segment(beg,fin))
+   assert q['lift']['side']==fromSide and enabled(q,'lift') and q['lift']['ready'] and q['lift']['permit']
+   j=0 if toSide=='low' else 1
+   assert dest['lift']['side']==toSide and dest['lift']['permit'] and dest['lift']['pins'][j] and dest['lift']['gate'][j]
+   assert len(allTrips)>i and allTrips[i]['kind']=='occupied' and allTrips[i]['direction']==('up'if j else 'down')
+   result[b0]=dict(pressed=cmd,firstBoundary=beg,verified=fin,fromSide=fromSide,toSide=toSide,scope='Occupied deck only, no second upper-platform visit')
+  assert all(ride(r) for r in segment(steps['passenger-in-mine'],steps.get('loaded-return',steps['loaded-rise'])))
+ if 'low-signal' in steps:
+  lowstep=steps['low-signal'];a=by[lowstep]
+  assert ride(a) and brake(a) and abs(a['car'][1]-signal)<.05 and enabled(a,'main')
+  assert all(ride(r) and same(r) for r in segment(steps['passenger-in-mine'],lowstep))
+  result['lowSignal']=dict(step=lowstep,side=a['turnout']['selected'],s=a['car'][1],locked=locked(a,'west'))
+ if 'low-stop'in steps:
+  endstep=steps['low-stop']
+  main=button('switch/main',lowstep,endstep)
+  manual=button('rail/auto',main,endstep)
+  choice=button('station/'+lo,manual,endstep)
+  assert enabled(by[main],'main') and locked(by[manual],'main') and brake(by[manual])
+  assert enabled(by[choice],lo) and main<manual<choice
+  parked=by[endstep]
+  assert locked(parked,'main') and brake(parked) and parked['station']==lo and abs(parked['car'][1]-home)<.03 and ride(parked)
+  assert any(r.get('target')==lo and r.get('stopMode')=='MANUAL' for r in segment(choice,endstep))
+  held=segment(steps['passenger-in-mine'],endstep)
+  assert all(ride(r) and same(r) and not r['call'] and not r['board'] for r in held)
+  assert all(abs(a['car'][1]-b['car'][1])<=.116 for a,b in zip(held,held[1:]))
+  result['lowBerth']=dict(points=main,manual=manual,destination=choice,at=endstep,s=parked['car'][1],station=lo,
+   body=parked['tide']['body'],direction=parked['tide']['direction'],brake=parked['tide']['arm'],loadedNetRailM=held[0]['car'][1]-held[-1]['car'][1],
+   sampledRailM=sum(abs(a['car'][1]-b['car'][1])for a,b in zip(held,held[1:])))
+ if 'safe-dismount'in steps:
+  done=steps['safe-dismount'];departure=button('rail/exit',endstep,done);q=by[done]
+  assert brake(by[departure]) and ride(by[departure]) and enabled(by[departure],'exit')
+  assert brake(q) and q['ground'] and foot(q) and q['board'] and enabled(q,'board') and q['station']==lo
+  assert q['dismount']==[lo,True] and same(q)
+  exitStep=next(r['n']for r in segment(departure,done) if foot(r) and r['ground'])
+  assert all(brake(r) and same(r) and abs(r['car'][1]-home)<.03 for r in segment(departure,done))
+  result['safeExit']=dict(exitButton=departure,firstObservedFoot=exitStep,settled=done,foot=q['p'],station=lo,stick=q['stick'],
+     capsule=q['cap'],readyToBoard=q['board'],diagnosticRiderAfterExit=q['lift']['rider'])
  return result
