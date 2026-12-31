@@ -1,0 +1,57 @@
+{
+ "sanitized": true,
+ "atStart": "2026-12-31 13:42:07 UTC",
+ "selection": "Matched exact online target ID. Different offline desktop left untouched.",
+ "observed": {
+  "atUtc": "2026-12-31T13:43:05Z",
+  "os": "Microsoft Windows 11",
+  "build": "26300",
+  "make": "ASUSTeK COMPUTER INC.",
+  "model": "ASUS TUF Gaming A16 FA617NT_FA617NT",
+  "video": [
+   {
+    "Name": "AMD Radeon RX 7700S",
+    "DriverVersion": "32.0.32029.2010",
+    "CurrentHorizontalResolution": 1920,
+    "CurrentVerticalResolution": 1200,
+    "CurrentRefreshRate": 165,
+    "Status": "OK"
+   },
+   {
+    "Name": "AMD Radeon(TM) Graphics",
+    "DriverVersion": "32.0.11036.4002",
+    "CurrentHorizontalResolution": 1920,
+    "CurrentVerticalResolution": 1200,
+    "CurrentRefreshRate": 165,
+    "Status": "Error"
+   }
+  ],
+  "availableGiB": 3.496,
+  "availableMiB": 3164,
+  "memoryGiB": 15.245,
+  "powerLine": "Online",
+  "powerOnline": [
+   true
+  ],
+  "cpuPercent": 40,
+  "maxGpuEnginePercent": 37,
+  "sessionState": "unknown",
+  "idleDisplay": "unknown",
+  "edition": "Omitted. Console encoding ambiguous."
+ },
+ "requirements": {
+  "minGiB": 6,
+  "pluggedIn": true,
+  "idle": true,
+  "hardwareAccelerated": true
+ },
+ "decision": "HOLD: insufficient available physical memory in both OS readings. Session idle and in-app renderer unproved.",
+ "desktopFilesTransferred": 0,
+ "desktopGameStarts": 0,
+ "profileReads": 0,
+ "userAppsClosed": 0,
+ "cleanup": false,
+ "usbOperations": 0,
+ "gateResult": "WINDOWS_NOT_RUN_LOW_AVAILABLE_RAM",
+ "method": "Win32_OperatingSystem.FreePhysicalMemory in KiB then Win32_PerfFormattedData_PerfOS_Memory.AvailableMBytes. Read-only gate. No browser or OS edition inferred from display name."
+}
