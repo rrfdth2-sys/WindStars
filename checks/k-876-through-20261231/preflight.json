@@ -1,0 +1,159 @@
+{
+  "reason": "Initial CPU DOM adapter created a detached fallback on data-yard lookup, separate from the appended button. Stopped at the assertion before dispatch. Fix returns actual appended child. No disabled flag or permission overridden.",
+  "notJoined": true,
+  "steps": 57,
+  "sha256": "c137b65193caf00e929bd1da0ac1dd901321a0de8346973adafc2035c2732354",
+  "source": "9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3",
+  "lastSample": {
+    "n": 57,
+    "phase": "map",
+    "p": [
+      -61.76424026489258,
+      31.243702545166016,
+      -202.82183837890625
+    ],
+    "vFoot": 0,
+    "ground": true,
+    "air": false,
+    "wall": false,
+    "wet": false,
+    "cap": true,
+    "layer": "L+1",
+    "hp": 100,
+    "busy": false,
+    "mounted": false,
+    "calling": false,
+    "r": false,
+    "nav": "",
+    "i": 0,
+    "cue": "",
+    "foot": "ready",
+    "keys": [],
+    "stick": [
+      0,
+      0
+    ],
+    "gap": 34.0002004594737,
+    "call": false,
+    "stop": false,
+    "board": false,
+    "button": "",
+    "hint": "",
+    "station": "",
+    "riding": "",
+    "s": 1.8000000000000007,
+    "v": 0,
+    "body": null,
+    "shell": null,
+    "parent": null,
+    "load": "m02.ridge-tide",
+    "peer": "6f534d96dbc97b4f",
+    "coach": null,
+    "yard": [],
+    "weather": 0,
+    "noPublic": true,
+    "target": "",
+    "mode": "",
+    "receiver": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ore": false,
+    "support": false,
+    "solve": 57,
+    "restore": 57,
+    "bypass": 0,
+    "active": 106,
+    "wake": 0,
+    "retire": 0,
+    "buffers": [
+      1,
+      1
+    ],
+    "saves": 0,
+    "guideActive": false,
+    "flight": false,
+    "glide": false,
+    "anim": "idle",
+    "exit": false,
+    "upDown": false,
+    "forward": false,
+    "reverse": false,
+    "barrierClear": true,
+    "revision": 0,
+    "stamped": false,
+    "swim": false,
+    "identity": true,
+    "donor": false,
+    "guard": [
+      5,
+      2
+    ],
+    "telemetry": false
+  },
+  "events": [
+    {
+      "event": "initial",
+      "label": "meadow",
+      "n": 24,
+      "p": [
+        -8.380952931474894e-05,
+        18.29824317932129,
+        114.99956512451172
+      ],
+      "s": 1.8000000000000007,
+      "v": 0,
+      "button": "",
+      "call": false,
+      "stop": false,
+      "board": false,
+      "foot": "ready",
+      "overlay": "",
+      "leg": 0,
+      "goal": "",
+      "ride": "",
+      "hash": "035a10b4a2ca8c80a96d7d7075e8cb892a974790c9e7117ccb42f402f278f0f0",
+      "note": null
+    },
+    {
+      "event": "arrival",
+      "label": "selected",
+      "n": 57,
+      "p": [
+        -61.76424026489258,
+        31.243702545166016,
+        -202.82183837890625
+      ],
+      "s": 1.8000000000000007,
+      "v": 0,
+      "button": "",
+      "call": false,
+      "stop": false,
+      "board": false,
+      "foot": "ready",
+      "overlay": "",
+      "leg": 0,
+      "goal": "",
+      "ride": "",
+      "hash": "c137b65193caf00e929bd1da0ac1dd901321a0de8346973adafc2035c2732354",
+      "note": [
+        {
+          "x": -61.76424076676976,
+          "z": -202.82183217151558,
+          "label": "传送至 L+1 · X -61.8 / Z -202.8",
+          "accepted": true,
+          "before": 24,
+          "after": 25,
+          "notice": "地图选点 · L+1"
+        }
+      ]
+    }
+  ],
+  "sameBindings": true,
+  "restartYardOptionsAtSamePosition": [
+    "passenger"
+  ]
+}
