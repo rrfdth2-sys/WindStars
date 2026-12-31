@@ -1,0 +1,86 @@
+--- a/src/cartography/props.ts
++++ b/src/cartography/props.ts
+@@ -1,9 +1,69 @@
+ import { instanced } from "./active";
+ import * as T from "three";
++import R from "@dimforge/rapier3d-compat";
+ import { layout, type Feature } from "./layout";
+ import type { Physics } from "../physics";
+ import { terrace } from "../world/terrace";
+ import { glow, cyl, mesh, group } from "../art";
++
++// One surveyed solid for the two-tier rock at the start of the meadow.
++// Each spoke gives degrees, foot radius, shoulder height/radius, rim height/radius
++// and cap radius in millimetres. Equal shoulder and rim radii form upright faces.
++function meadowLedge(phys: Physics, x: number, y: number, z: number) {
++  const spokes = [
++    [-180,1175,670,1185,940,958,439],
++    [-165,1072,670,1058,940,901,613],
++    [-150,952,670,950,940,847,617],
++    [-135,846,670,835,940,786,630],
++    [-120,932,670,868,940,800,692],
++    [-105,924,670,890,940,817,703],
++    [-90,834,670,839,940,816,698],
++    [-75,758,670,732,940,779,734],
++    [-60,778,670,838,940,852,800],
++    [-45,973,670,967,940,917,863],
++    [-30,1135,670,989,940,953,786],
++    [-15,1057,670,948,940,919,758],
++    [0,1049,670,977,940,950,784],
++    [15,1125,670,1089,940,1058,873],
++    [30,1274,670,1222,940,1149,1007],
++    [45,1393,670,1338,940,1167,1052],
++    [52.5,1505,670,1274,940,1038,986],
++    [60,1437,640,908,1100,908,831],
++    [67.5,1256,610,808,1100,808,734],
++    [75,1137,580,735,1100,735,667],
++    [90,994,490,650,1100,650,491],
++    [105,824,460,617,1100,617,395],
++    [120,805,470,633,1100,633,314],
++    [135,831,510,794,940,754,276],
++    [150,981,670,934,940,810,276],
++    [165,1193,670,1175,940,1097,310],
++  ];
++  const xyz: number[] = [], cells: number[] = [];
++  for (const [degrees, foot, a, shoulder, h, rim, top] of spokes) {
++    const theta = degrees * Math.PI / 180;
++    const dx = Math.cos(theta) / 1000, dz = Math.sin(theta) / 1000;
++    const vertex = (r: number, level: number) => xyz.push(.12 + r * dx, level / 1000, .30 + r * dz);
++    vertex(foot, -180);
++    vertex(foot, 390);
++    vertex(shoulder, a);
++    vertex(rim, h);
++    vertex(top, 1280);
++  }
++  const hub = xyz.length / 3;
++  xyz.push(.12, -.18, .30, .12, 1365 / 1000, .30);
++  for (let i = 0; i < hub; i += 5) {
++    const next = (i + 5) % hub;
++    for (let b = 0; b < 4; b++) {
++      const m = i + b, n = next + b;
++      cells.push(m, m + 1, n, n, m + 1, n + 1);
++    }
++    cells.push(i, next, hub, i + 4, hub + 1, next + 4);
++  }
++  const solid = R.ColliderDesc.trimesh(
++    new Float32Array(xyz), new Uint32Array(cells), R.TriMeshFlags.FIX_INTERNAL_EDGES,
++  );
++  phys.world.createCollider(solid.setTranslation(x, y, z));
++}
+ 
+ export function prefab(source: T.Object3D, f: Feature) {
+   const obj = source.getObjectByName(f.model!)!.clone();
+@@ -47,6 +107,13 @@
+       model.position.set(x, y, z);
+       scene.add(model);
+       if (f.solid) {
++        if (f.id === "meadow-stone" && f.model === "Rock_Medium_3" &&
++            f.scale === .72 && f.yaw === 24 && x === -3 && y === 17.761 && z === 114 &&
++            model instanceof T.Mesh && model.children.length === 0 &&
++            model.geometry.index?.count === 1566 && model.geometry.getAttribute("position")?.count === 531) {
++          meadowLedge(phys, x, y, z);
++          continue;
++        }
+         const size = new T.Vector3(),
+           center = new T.Vector3();
+         const b = new T.Box3().setFromObject(model);

@@ -1,0 +1,209 @@
+{
+ "prior": "d68acd7b9765813b485b30948a6749c22c82d9a3",
+ "priorVerified": 31,
+ "stock": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+ "D": "6d216453c11fc514327e0903eaa03cfe4e886a64887c1c096c25eac0c361ff6a",
+ "DOnly": [
+  "src/cartography/props.ts"
+ ],
+ "identical": 875,
+ "pins": 102,
+ "frozen": {
+  "src/game.ts": "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5",
+  "src/character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+  "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+  "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
+  "src/controls.ts": "56e8d933ff9721ad736b9739b2ffc1e73bb9e213beffbc5bc889fa4594c651f2",
+  "src/animation/ground.ts": "eba64217a69163bce47b17c8c3e0b954681d31ff19bfe22558c43f088140bb71",
+  "src/animation/motion.ts": "66bec64a1a9c4a33de28a62a3632eb5f8ac1e19dd01104c6845f4ab81dc9ebb2",
+  "src/cartography/world.json": "1d1a555e5e3470e30f849f63c75c312d689146e6111be237b9433456cb768eb7",
+  "src/perf-travel.ts": "b59f9e34d01a99b5dae8d2bf9181a7105fb18b01527f4177d7e2d4c7a28b1d1c",
+  "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+ },
+ "assets": 70,
+ "runtime": 17,
+ "runs": {
+  "A": {
+   "hash": "a9734e1e42bfeee79c2601d6d0a2a8ccc7cf9df36829b189f3ee7d631720aab9",
+   "rows": 260,
+   "common": [
+    127,
+    164,
+    0.00059,
+    -7e-05,
+    0.00016
+   ],
+   "window": [
+    84,
+    164,
+    0.00134,
+    -0.00022,
+    0.00017
+   ],
+   "jumpAt30": [
+    "air",
+    "air"
+   ],
+   "next": [
+    "glide",
+    "glide"
+   ],
+   "land": 63
+  },
+  "C": {
+   "hash": "1b805ba92bf3f8da85d1950feb5d9b473ad60848559e6b2dfdb0ace96e635f95",
+   "rows": 260,
+   "common": [
+    127,
+    164,
+    0.031989,
+    -0.10135,
+    0.00277
+   ],
+   "window": [
+    127,
+    164,
+    0.031989,
+    -0.10135,
+    0.00277
+   ],
+   "jumpAt30": [
+    "sprint",
+    "sprint"
+   ],
+   "next": [
+    "jump",
+    "jump"
+   ],
+   "land": 106
+  },
+  "C_no_input": {
+   "hash": "d8907f98baf045032e1bab38289e061ad3790c0a0f62c66fb613853a53baa306",
+   "rows": 300,
+   "common": [
+    127,
+    164,
+    0.031989,
+    -0.10135,
+    0.00277
+   ],
+   "window": [
+    127,
+    300,
+    0.111571,
+    -0.541,
+    0.00418
+   ],
+   "jumpAt30": [
+    "sprint",
+    "sprint"
+   ],
+   "next": [
+    "jump",
+    "jump"
+   ],
+   "land": 106
+  },
+  "D": {
+   "hash": "266f741b7975333c2ccb6b9e95300f5924ea3ef198ab4d951d816c017f26ca2b",
+   "rows": 396,
+   "common": [
+    127,
+    164,
+    0.032438,
+    -0.10223,
+    0.00284
+   ],
+   "window": [
+    127,
+    300,
+    0.077325,
+    -0.61187,
+    0.31212
+   ],
+   "jumpAt30": [
+    "sprint",
+    "sprint"
+   ],
+   "next": [
+    "jump",
+    "jump"
+   ],
+   "land": 106
+  }
+ },
+ "inputs": [
+  [
+   12,
+   "pointerdown",
+   "stick",
+   31,
+   -1.0243277848911652,
+   0
+  ],
+  [
+   12,
+   "pointerdown",
+   "run",
+   32,
+   0,
+   0
+  ],
+  [
+   30,
+   "pointerdown",
+   "jump",
+   33,
+   0,
+   0
+  ],
+  [
+   30,
+   "pointerup",
+   "stick",
+   31,
+   -1.0243277848911652,
+   0
+  ],
+  [
+   30,
+   "lostpointercapture",
+   "stick",
+   31,
+   -1.0243277848911652,
+   0
+  ],
+  [
+   30,
+   "pointerup",
+   "run",
+   32,
+   0,
+   0
+  ],
+  [
+   30,
+   "lostpointercapture",
+   "run",
+   32,
+   0,
+   0
+  ],
+  [
+   30,
+   "pointerup",
+   "jump",
+   33,
+   0,
+   0
+  ],
+  [
+   30,
+   "lostpointercapture",
+   "jump",
+   33,
+   0,
+   0
+  ]
+ ]
+}
