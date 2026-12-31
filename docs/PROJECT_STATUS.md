@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 23:09 P0 固定钢轨同帧提交试验 / HOLD、OFF
+
+- [64c7d37](https://github.com/rrfdth2-sys/WindStars/commit/64c7d37493441a7d11ac158b21a82a3bbdc3ee15)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/64c7d37493441a7d11ac158b21a82a3bbdc3ee15/checks/p0-cloudbrook-876-static-draw-20261231/README.zh-CN.md) blob 39caf1858dd6e96e0ef22aae3131ea890807cbd5，22项回读。876高档8机位无光栅命令对照：S43右转5356→4451（−16.90%），边缘4595→3985（−13.28%），出生4837不变，八机位三角面保持一致，23,861分发入口及89,216矩阵标量核对一致。JS同帧复放而非实际Web/GPU。
+- 右转九组A/B/A主画面及倒影JS分发P50配对差+0.912/+1.340ms，23个独立边界夹具21通过、2例自发光/雾效不更新材质版本号导致旧状态。未证明净改善或与原画质像素一致，不入生产、停止重复调批大小；实绘锁忙后立即退出，Web像素、GPU驱动、Windows/Android NOT RUN。私有998,168B 38项回读与8份公开记录复算；原画质、物理、地图、冻结、档案、联锁、双挡架保持，0新轨、无APK。70/100不增、实查24%。
+
 ## 2026-12-31 · 22:46 CloudBrook 876 同一新档双车连续联程 / 原生生产逻辑 PASS
 
 - [376d23f](https://github.com/rrfdth2-sys/WindStars/commit/376d23f31c83a1836eea0f8ceb28fadf7486090d)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/376d23f31c83a1836eea0f8ceb28fadf7486090d/checks/k-876-through-20261231/README.zh-CN.md)（blob a16979dda1261e4d0ced89c8e785287272a0749d，9 次隔离提交，81 项回读）。同一新档、仅第25步起点地图选点，27,086连续物理解算步、451.43模拟秒、91真实生产输入指令（CPU DOM适配，非浏览器触屏）；无再次传送、重启、车辆状态注入、跨进程接续、求解旁路或回退。
