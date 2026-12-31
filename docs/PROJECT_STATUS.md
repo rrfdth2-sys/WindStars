@@ -1,5 +1,12 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 01:20（UTC+8）｜DryBank 既有任务与水陆动作补验
+
+- 完整可玩预览固定 20 门仍为 **72.5/100**（11 PASS、7 PARTIAL、2 未达标），未提升真机性能门。交付源仍为 692fa1d，原画质、正式地图、原玩家存档、冻结基线、联锁及双挡架保持。
+- [听风楼 Web / 银月门原生](https://github.com/rrfdth2-sys/WindStars/blob/92d2975072b51261d7ae57630e7278f96e2d44e2/checks/k-876-drybank-letter-web-20261231/README.zh-CN.md)（92d2975）：真实高档 Chromium 开门、上木梯 3.600m，14.462m 步行，127/127 采样接地；等待松杆超时，距书桌 6.117m，领取/重读/浏览器重启 NOT RUN，HOLD。仅测试驱动候选等待 200→300 秒，语法及反向恢复通过，尚未复测。另新档银月门原生 359+254 步开门北行 8.601m、完全重启同档南行 5.684m，开门标记仅一条；非同局联程、非 Web 持久化。
+- [水陆转接原生](https://github.com/rrfdth2-sys/WindStars/blob/eb32e3b5beea57182e6972207f1be81ff3b766b8/checks/c03-drybank-shore-20261231/README.zh-CN.md)（eb32e3b）：两局 744+680 求解，339/317 游泳步，1.562/1.797m 潜深，正常上浮、上岸、普攻，第二局滑翔收翼落地再跑。1398 个复算位置无地形胶囊相交，危险深水传送拒绝、档不误写；拒绝后短走末步 brake，未观察到 idle。6 步潜深显示超过水深（连续函数与碰撞网格差），保留缺陷，不声称画面贴合。共享实绘锁忙，真实浏览器触控/Android/Windows NOT RUN。
+- 两项仅新增隔离验收证据，游戏内容未变；无 APK、无主干合流、无 PR 关闭、禁接段挡架保留、新轨 0m。当前高价值缺口为真实 Web 水陆控制及非空奖励重启，避免两线争抢单一实绘锁。
+
 ## 2027-01-01 · 00:55 DryBank听风楼永久任务与奖励ID一次性 / 原生CPU PASS
 
 - [a7a0a28](https://github.com/rrfdth2-sys/WindStars/commit/a7a0a282a2f36b32ae55f7d11dce6ecdd350f8f8) [报告](https://github.com/rrfdth2-sys/WindStars/blob/a7a0a282a2f36b32ae55f7d11dce6ecdd350f8f8/checks/k-876-drybank-letter-20261231/README.zh-CN.md) bloba2b7d0b4d010a079123f349da39781ba9b9d41b7，3次隔离提交回读。最新DryBank原生产逻辑正常新档一次合法地图→开木门→上楼→书桌。第474步距桌6.186m交互拒绝档同，第580步1.864m提示，第581真实F领取“旅人的信”一次写入任务 windstars.base.hearth.beacon、道具 windstars.base.hearth.beacon.reward。首760步及同隔离文件重启59步，共819步，605移动步全部接地、23.994m步行、楼梯3.600m净升，HP100，早期传送/重启各3离地步随后恢复。离桌再回730重读、重启29再读不重复发奖，不用传送绕楼。
