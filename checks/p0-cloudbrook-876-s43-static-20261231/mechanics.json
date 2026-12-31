@@ -1,0 +1,299 @@
+{
+ "source": "9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3",
+ "raw": "df1be56ee50f45b8656c6f781482c472be0a85fb7af144b202ec68acb158e72e",
+ "observed": "94e00d210b6f69542a9e5753d2136f0f8b9413cc5039f52973ac70507a9de333",
+ "pilotInBoot": true,
+ "isolatedPilot": false,
+ "protected": 469,
+ "protectedSha": "cdeba516049d016ebbb642ec517be1804fe0fac3611aeacb4da020b1fdcaccda",
+ "baseVisual": "894e8711b336d02e4f8656b0552dd5a58856df05eb9b9d70107c7b51b3248815",
+ "nameCounts": [
+  993,
+  657
+ ],
+ "geometry": {
+  "counts": {
+   "stock": {
+    "original": 196,
+    "shared": 176,
+    "kept": 20,
+    "proxies": 44
+   },
+   "main": {
+    "original": 168,
+    "shared": 144,
+    "kept": 24,
+    "proxies": 36
+   },
+   "west": {
+    "original": 160,
+    "shared": 128,
+    "kept": 32,
+    "proxies": 32
+   }
+  },
+  "inside": 3584,
+  "clearance": 4.429231394217914e-05,
+  "growth": [
+   0.0010546952671871002,
+   0.0004918687045574188,
+   0.0012947171926498413
+  ],
+  "sha": "f40271cf9e3718926453c744d1e453bc459692608bd0af7505582ed433771330",
+  "unchanged": 76
+ },
+ "faces": {
+  "audit": {
+   "camera": {
+    "tests": 1048,
+    "originalHits": 1048,
+    "trialHits": 1048,
+    "lost": 0,
+    "gained": 0,
+    "drift": 0,
+    "maxMetres": 0.0015554454922676042
+   },
+   "capsuleSide": {
+    "tests": 1048,
+    "originalHits": 1048,
+    "trialHits": 1048,
+    "lost": 0,
+    "gained": 0,
+    "drift": 1,
+    "maxMetres": 0.25450241565704346
+   },
+   "sword": {
+    "tests": 3144,
+    "originalHits": 3039,
+    "trialHits": 3039,
+    "lost": 0,
+    "gained": 0,
+    "drift": 0,
+    "maxMetres": 0.00042365118861198425
+   },
+   "stand": {
+    "tests": 1048,
+    "originalHits": 952,
+    "trialHits": 952,
+    "lost": 0,
+    "gained": 0,
+    "drift": 0,
+    "maxMetres": 0
+   },
+   "capsuleDown": {
+    "tests": 1048,
+    "originalHits": 1048,
+    "trialHits": 1048,
+    "lost": 0,
+    "gained": 0,
+    "drift": 0,
+    "maxMetres": 0
+   }
+  },
+  "firstLower": 768,
+  "directCamera": 367,
+  "errors": [
+   [
+    "capsuleSide",
+    "west.-1.0.154.5:-1",
+    0.25450241565704346,
+    0
+   ]
+  ],
+  "checks": 7336,
+  "sha": "5148f503f593099c252d7fd76cca96ec5082fcde1f373e417377a166b993623f"
+ },
+ "mechanics": [
+  {
+   "route": [
+    {
+     "tests": 1490,
+     "supported": 1490,
+     "maxDrop": 4.942594468593589e-05,
+     "other": 434,
+     "flangeHit": 68,
+     "sha": "17df7b017de2e3b83453d2c731a593977c29d81b5906c68b97b299aaac3d8825"
+    },
+    {
+     "tests": 1486,
+     "supported": 1486,
+     "maxDrop": 3.932761400938026e-05,
+     "other": 318,
+     "flangeHit": 0,
+     "sha": "3fc8188fb7e1e848abff05ff9af01ee826fb9b5b95998adcc04a37522faa170f"
+    }
+   ],
+   "stage": [
+    "dock",
+    "unlock",
+    "move",
+    "lock",
+    "dock",
+    "unlock",
+    "move",
+    "lock",
+    "dock"
+   ],
+   "journal": [
+    [
+     "occupied-at-dock",
+     5
+    ],
+    [
+     "occupied-frozen",
+     24,
+     3
+    ],
+    [
+     "west",
+     60,
+     "west",
+     {
+      "freeM": 2.6500000000000057,
+      "blockerId": null
+     }
+    ],
+    [
+     "late-created",
+     60,
+     {
+      "blockerId": "late",
+      "freeM": 1.1848937175490664
+     }
+    ],
+    [
+     "late-closer",
+     60,
+     {
+      "blockerId": "late",
+      "freeM": 0.5971034651452857
+     }
+    ],
+    [
+     "pin-out",
+     60,
+     {
+      "freeM": 0.45000000000001705,
+      "blockerId": "s43.native-pin-or-support"
+     }
+    ],
+    [
+     "steel-out",
+     62,
+     {
+      "freeM": 0.45000000000001705,
+      "blockerId": "s43.native-pin-or-support"
+     }
+    ],
+    [
+     "main",
+     115,
+     "main"
+    ]
+   ],
+   "ticks": 115,
+   "contacts": 0,
+   "contactsSha": "99143dbabe5eae3d1fad93b5243027433c8d1e7540c4037fb95dc09083d9b708",
+   "commandsSha": "9bdb990ed5b61deb14ba26dc34fa32b2a9a7464881746cc4b90aa82f2faea60f",
+   "motionMeshSha": "0eeb8d3117745597c87faa03ab4571c7725a47658c8c81e3d47f808b4e51acec",
+   "nativeRows": 192,
+   "pin": true
+  },
+  {
+   "route": [
+    {
+     "tests": 1490,
+     "supported": 1490,
+     "maxDrop": 4.942594468593589e-05,
+     "other": 412,
+     "flangeHit": 68,
+     "sha": "d6122bba7b2a672bda432cb49a55e4ffdc57a8c4d5134f4aec87a92ea175df1e"
+    },
+    {
+     "tests": 1486,
+     "supported": 1486,
+     "maxDrop": 3.932761400938026e-05,
+     "other": 318,
+     "flangeHit": 0,
+     "sha": "3fc8188fb7e1e848abff05ff9af01ee826fb9b5b95998adcc04a37522faa170f"
+    }
+   ],
+   "stage": [
+    "dock",
+    "unlock",
+    "move",
+    "lock",
+    "dock",
+    "unlock",
+    "move",
+    "lock",
+    "dock"
+   ],
+   "journal": [
+    [
+     "occupied-at-dock",
+     5
+    ],
+    [
+     "occupied-frozen",
+     24,
+     3
+    ],
+    [
+     "west",
+     60,
+     "west",
+     {
+      "freeM": 2.6500000000000057,
+      "blockerId": null
+     }
+    ],
+    [
+     "late-created",
+     60,
+     {
+      "blockerId": "late",
+      "freeM": 1.1848937175490664
+     }
+    ],
+    [
+     "late-closer",
+     60,
+     {
+      "blockerId": "late",
+      "freeM": 0.5971034651452857
+     }
+    ],
+    [
+     "pin-out",
+     60,
+     {
+      "freeM": 0.45000000000001705,
+      "blockerId": "s43.native-pin-or-support"
+     }
+    ],
+    [
+     "steel-out",
+     62,
+     {
+      "freeM": 0.45000000000001705,
+      "blockerId": "s43.native-pin-or-support"
+     }
+    ],
+    [
+     "main",
+     115,
+     "main"
+    ]
+   ],
+   "ticks": 115,
+   "contacts": 0,
+   "contactsSha": "99143dbabe5eae3d1fad93b5243027433c8d1e7540c4037fb95dc09083d9b708",
+   "commandsSha": "9bdb990ed5b61deb14ba26dc34fa32b2a9a7464881746cc4b90aa82f2faea60f",
+   "motionMeshSha": "0eeb8d3117745597c87faa03ab4571c7725a47658c8c81e3d47f808b4e51acec",
+   "nativeRows": 192,
+   "pin": true
+  }
+ ],
+ "equivalent": false
+}
