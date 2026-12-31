@@ -1,0 +1,27 @@
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -171,7 +171,23 @@
+    drives.mine.current().zone==="platform"&&!drives.mine.target()&&drives.mine.cart.view().v===0&&
+    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
++  // Only the distant, idle landing readback. The filter below already
++  // rejects the actor. Name that exact live exclusion for the local index.
++  // Keep the original call for anchors, transfers and the whole station.
++  const decks=[...rig.physical].filter(([,v])=>v.group==="deck");
++  const deck=decks.length===1?host.phys.world.colliders.get(decks[0][0]):null;
++  const landingExclude=(p:T.Vector3)=>{
++    const a=host.phys.capsule,w=host.phys.world;
++    if(!guardedCall||p!==host.game.p||plate||pending||authorized||host.busy()||
++       desk.state().phase!=="idle"||drives.mine.target()||drives.passenger.target()||
++       !a?.isValid()||w.colliders.get(a.handle)!==a||rig.physical.has(a.handle)||
++       !deck?.isValid()||w.colliders.get(deck.handle)!==deck||rig.physical.get(deck.handle)?.group!=="deck"||
++       deck.parent()||deck.shapeType()!==R.ShapeType.Cuboid||deck.isSensor()||!deck.isEnabled())return;
++    const c=deck.translation(),h=deck.halfExtents(),r=Math.hypot(h.x,h.y,h.z);
++    const distance=Math.hypot(p.x-c.x,p.y-c.y,p.z-c.z);
++    return Number.isFinite(distance)&&distance>r+32?a:undefined;
++  };
+   const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+-    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
++    undefined,undefined,landingExclude(p),undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+   const floorWitness=(p:T.Vector3)=>{
+     const h=deckRead(p);
