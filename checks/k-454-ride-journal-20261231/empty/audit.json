@@ -1,0 +1,126 @@
+{
+  "chain": "65d5fdda32b551acb614335b2f7d08f9d559e5aa9c0cc45af4f5710508f7e280",
+  "parts": [
+    [
+      "dispatch",
+      1,
+      3600,
+      "2af8d8cf784dba9038c26c6f202391814c239767cdd14776e879199e4d16a780"
+    ],
+    [
+      "empty",
+      3601,
+      6000,
+      "65d5fdda32b551acb614335b2f7d08f9d559e5aa9c0cc45af4f5710508f7e280"
+    ]
+  ],
+  "solves": 6000,
+  "simSeconds": 100.0,
+  "web": "029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917",
+  "source": "3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024",
+  "mode": "CPU host with production callbacks, one fresh game, never joined to any earlier Web run",
+  "map": {
+    "x": -84.525,
+    "z": -182.91,
+    "label": "传送至 L0 · X -84.5 / Z -182.9",
+    "accepted": true,
+    "before": 24,
+    "after": 25,
+    "notice": "地图选点 · L0"
+  },
+  "approach": {
+    "from": 57,
+    "to": 321,
+    "pos0": [
+      -84.5247955,
+      29.6208254,
+      -182.9100037
+    ],
+    "pos1": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "xzM": 13.8290257,
+    "dry": 265,
+    "solves": 265,
+    "ground": 264,
+    "air": [
+      [
+        81,
+        81
+      ]
+    ],
+    "contacts": [],
+    "max3DStepM": 0.0779283
+  },
+  "station": {
+    "n": 321,
+    "p": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "gapFromWebXZ": 0.0434749
+  },
+  "events": 13,
+  "keys": 0,
+  "stickEvents": 213,
+  "peer": "da02a6416f1fe279",
+  "body": 803158892473,
+  "parent": 337,
+  "sameObject": true,
+  "allSolves": true,
+  "bufferPairEnabled": 6000,
+  "fallbackOrBypass": 0,
+  "health": [
+    100,
+    100
+  ],
+  "colliders": {
+    "owned": 7784,
+    "activeRange": [
+      106,
+      106
+    ],
+    "peakWakes": 0,
+    "retire": 0
+  },
+  "cartMaxAdjacentStep3DM": 0.0200005,
+  "lifts": [
+    {
+      "loaded": false,
+      "from": 2436,
+      "to": 5454,
+      "movingSolves": 3019,
+      "dyM": 58.4351948,
+      "cartDyM": 58.4351959,
+      "riderDyM": 0.0,
+      "railS": 36.0833076,
+      "targetSide": "high",
+      "permitStep": 5516,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -93.7660217,
+        29.0688864,
+        -193.162796
+      ]
+    }
+  ],
+  "actions": [
+    [
+      321,
+      "call",
+      "召唤潮汐矿车"
+    ]
+  ],
+  "notReady": [],
+  "waiting": {
+    "first": 322,
+    "last": 6000,
+    "grounded": 5679,
+    "maxFootDriftM": 0.0
+  }
+}
