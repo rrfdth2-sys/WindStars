@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:20 DryBank独立安卓逐帧诊断源合流完成 / DEVICE HOLD
+
+- [1774c9e](https://github.com/rrfdth2-sys/WindStars/commit/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3)，[交付](https://github.com/rrfdth2-sys/WindStars/blob/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3/checks/k-876-drybank-trace-20261231/DELIVERY.zh-CN.md) blob a2b9b981fdf3109d29f14594193d52210d128609、[实测](https://github.com/rrfdth2-sys/WindStars/blob/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3/checks/k-876-drybank-trace-20261231/README.zh-CN.md) blob 23699435a07eee859c92cfff84e6945b1e53fc7d，4次隔离提交回读。只用最新DryBank基线34267cc…/574e2a40…与已验2b13ed3/daf8788诊断工具，独立应用 art.windstars.drybank876.trace1，默认记录/GPU OFF，独立玩家及诊断通道、无自动上传。107项工程摘要ef45d275c070f5664989a77ab46bea5090596f837c84bb0543fefb0e45cae064，101诊断Web清单cc236e9da085a8a5bcd39548bcda4fb121fad839e137cb1a6c6618355f1df717、70资源与原版同。Java16类编译、28DOM/19系统模拟通过。
+- 原生218步同局地图蓝萤庭/回光密道正常干地，30个受控回调450字段一致，28057/9568B两个部分记录经真实JS→Java传输类逐字一致，13模拟旧键0访问，记录身份/错源/错误ID拒绝，不能推算真机FPS。私有增量226920B、43项，SHA256 e501ddf15b647c86055567bd56bb24957b9be76aeb1b41c4a56fd9879d9a7170；独立下载42内部摘要及107工程文件复建逐字相同，配套已交DryBank底包；可按README单命令准备源件。Android封装/安装共存/WebView真实触控/系统文件写入再读/硬件FPS NOT RUN，尚无APK。正式地图/画质/冻基/主干/PR/存档/联锁双挡架保留，新轨0m。72.5/100不增，实查18%。之后须明确用户批准时才发独立包并实机采样。
+
 ## 2027-01-01 · 00:05 C03 最新876原角色实际触控与界石误攀 / 原版功能实证、候选HOLD
 
 - [99e1b9a](https://github.com/rrfdth2-sys/WindStars/commit/99e1b9acfade01f7d25c18e7eaf350fb7794eef1) [报告](https://github.com/rrfdth2-sys/WindStars/blob/99e1b9acfade01f7d25c18e7eaf350fb7794eef1/checks/c03-cloudbrook-876-controls-20261231/README.zh-CN.md) blob0b04940996cfc7f804b96baa1a7dc2a21468b33d、38项回读。原550da8e角色65骨28动画169202面，高档Chromium 38实绘观察12可信触摸事件，84跳、162下刺168落地、204待机216持杆228走、246第二指攻击252–270挥剑276/282恢复，持杆位移0.471m，无报错。原生跑跳/闪避/普攻/技能Q切换/蓄力取消/失焦和恢复输入通过。原空地678步控制记录同，44,070组骨变换最大旋转差1.19e-12rad。
