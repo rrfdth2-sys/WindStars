@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 02:50（UTC+8）｜454818c → DryBank 自然生成隔离测试档兼容
+
+- [9cc2c4a](https://github.com/rrfdth2-sys/WindStars/commit/9cc2c4a4658514df8e7fb764433e12d898ab9dfc) [原始报告](https://github.com/rrfdth2-sys/WindStars/blob/9cc2c4a4658514df8e7fb764433e12d898ab9dfc/checks/k-876-drybank-save-upgrade-20270101/README.zh-CN.md)：独立旧454818c CPU原控件生成新档，第220步获得1星光，246正常退出；原自然档设只读、全部键值原样复制至新目录，新876按相同原键恢复，首次自动保存前493B主档11字段/24B兼容摘要同，1/30星光、28步站稳差1.5mm，续走1.287m不重复奖励，79步接地，最终仅位置变且兼容档零重写。旧路线保留87离地及22墙标志，退出站稳，合计325求解无旁路。未读取或修改任何用户旧档。
+- 两版本游戏存档前缀实际相同，但两个Windows启动器各自独立Profile，不会直接继承。设置虽有导入入口，源码检查两原包桌面导出缺X-WindStars-Save凭据，未实测浏览器迁移；诊断JSON不能作存档。保留旧包与原Profile，不手工改键、复制浏览器目录或覆盖玩家档。当前仅CPU隔离原键读回PASS；真实浏览器跨包/Android/实际旧玩家档/其他旧版NOT RUN，交付门仍PARTIAL，固定72.5/100不变。主干/PR/正式图/画质/冻基/联锁双挡架保持，0新轨无APK。
+
 ## 2027-01-01 02:39（UTC+8）｜最新 DryBank Windows/Web 性能诊断 W01 独立交付
 
 - [dfd1295](https://github.com/rrfdth2-sys/WindStars/commit/dfd1295131ab4c693566f73e273e95f1a090b45b) [报告](https://github.com/rrfdth2-sys/WindStars/blob/dfd1295131ab4c693566f73e273e95f1a090b45b/checks/k-876-drybank-windows-trace-20270101/README.zh-CN.md)：最新DryBank 876原包、1774c9e诊断Web和daf8788独立桌面入口复用，清洁Web逐字节相同，诊断Web仅入口导出适配/版本/独立前缀与停车键两模块，99/101未动、70美术资源同、逆向恢复诊断101项；W01源码摘要34267cc…、清洁574e2a40…、诊断b4f00f4b…，记录默认关、GPU计时默认关。私有ZIP 19,835,058B、SHA ab3f017068bf1bbd0a067d23b1dd5db04d3dbf1d9d7694d9959d13dc2bc88b51，独立下载字节同、155清单、双101项启动校验与cmd静态核对通过，已交用户。
