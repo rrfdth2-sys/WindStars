@@ -1,0 +1,625 @@
+{
+ "status": "HOLD / OFF",
+ "reason": "C resolves the measured early mantle. Neutral short-jump landing stays in grounded idle while sliding down the side with a visible-support risk.",
+ "browser": "Chromium CDP touch, SwiftShader, fresh profiles. No hardware or Android measurements.",
+ "webStartOffset": 0.0001894,
+ "web": {
+  "A": {
+   "frames": 21,
+   "events": 9,
+   "stepInterval": 6,
+   "first": 84,
+   "jump": 120,
+   "delayFromSprint": 36,
+   "onJump": [
+    "air",
+    "mantle",
+    false,
+    [
+     -2.3405613899230957,
+     19.427185668945313,
+     114.99797821044922
+    ]
+   ],
+   "afterJump": "glide",
+   "limit": [
+    180
+   ],
+   "transitions": [
+    [
+     60,
+     "idle",
+     "idle"
+    ],
+    [
+     90,
+     "start",
+     "start"
+    ],
+    [
+     96,
+     "air",
+     "air"
+    ],
+    [
+     114,
+     "air",
+     "mantle"
+    ],
+    [
+     126,
+     "glide",
+     "glide"
+    ],
+    [
+     180,
+     "glide",
+     "approach"
+    ]
+   ],
+   "wallMsIncludingLaunchAndShots": 141693,
+   "end": "safety gate",
+   "shots": []
+  },
+  "C": {
+   "frames": 65,
+   "events": 20,
+   "stepInterval": 6,
+   "first": 78,
+   "jump": 114,
+   "delayFromSprint": 36,
+   "onJump": [
+    "sprint",
+    "step-over",
+    true,
+    [
+     -3.31351375579834,
+     17.999338760375977,
+     115.4695816040039
+    ]
+   ],
+   "afterJump": "jump",
+   "limit": [],
+   "transitions": [
+    [
+     54,
+     "idle",
+     "idle"
+    ],
+    [
+     84,
+     "start",
+     "start"
+    ],
+    [
+     90,
+     "sprint",
+     "sprint"
+    ],
+    [
+     108,
+     "sprint",
+     "step-over"
+    ],
+    [
+     120,
+     "jump",
+     "jump"
+    ],
+    [
+     138,
+     "air",
+     "air"
+    ],
+    [
+     168,
+     "fall",
+     "fall"
+    ],
+    [
+     198,
+     "land",
+     "land"
+    ],
+    [
+     222,
+     "idle",
+     "idle"
+    ],
+    [
+     378,
+     "start",
+     "start"
+    ],
+    [
+     384,
+     "walk",
+     "walk"
+    ],
+    [
+     408,
+     "slash1",
+     "slash1"
+    ],
+    [
+     432,
+     "idle",
+     "idle"
+    ]
+   ],
+   "wallMsIncludingLaunchAndShots": 350510,
+   "end": "recovered",
+   "shots": [
+    {
+     "kind": "capture",
+     "label": "settle",
+     "begin": 234,
+     "end": 264,
+     "elapsed": 93853,
+     "sha256": "6fcfaf714d361ed5275500c93dc81b22912439e735bf5bcb1e62eaae306cb7bc",
+     "bytes": 188021
+    },
+    {
+     "kind": "capture",
+     "label": "angle",
+     "begin": 300,
+     "end": 354,
+     "elapsed": 48803,
+     "sha256": "df59ba6c802eacaa17eddc016c95ac0a2703b657d50ca07fd56f932d8b145114",
+     "bytes": 203609
+    }
+   ],
+   "idleTurnXZ": 0.002672,
+   "postOrbitWalkXZ": 0.478953
+  }
+ },
+ "native": {
+  "A": {
+   "fixed": 260,
+   "registered": [
+    19630,
+    19636
+   ],
+   "active": 106,
+   "queriesBeforeProbes": 48040,
+   "walkDuringInputXZ": 0.179971,
+   "events": 24,
+   "transitions": [
+    [
+     1,
+     "air",
+     "air"
+    ],
+    [
+     4,
+     "idle",
+     "idle"
+    ],
+    [
+     13,
+     "start",
+     "start"
+    ],
+    [
+     22,
+     "sprint",
+     "sprint"
+    ],
+    [
+     23,
+     "climb",
+     "climb"
+    ],
+    [
+     24,
+     "air",
+     "air"
+    ],
+    [
+     31,
+     "glide",
+     "glide"
+    ],
+    [
+     48,
+     "glide",
+     "approach"
+    ],
+    [
+     63,
+     "land",
+     "land"
+    ],
+    [
+     84,
+     "idle",
+     "idle"
+    ],
+    [
+     195,
+     "start",
+     "start"
+    ],
+    [
+     204,
+     "walk",
+     "walk"
+    ],
+    [
+     208,
+     "brake",
+     "brake"
+    ],
+    [
+     210,
+     "slash1",
+     "slash1"
+    ],
+    [
+     238,
+     "idle",
+     "idle"
+    ]
+   ],
+   "cameraReadings": 86,
+   "terminalQueries": 30,
+   "bladeTopSeatCount": 5
+  },
+  "C": {
+   "fixed": 260,
+   "registered": [
+    19630,
+    19636
+   ],
+   "active": 106,
+   "queriesBeforeProbes": 46740,
+   "walkDuringInputXZ": 0.041042,
+   "events": 24,
+   "transitions": [
+    [
+     1,
+     "air",
+     "air"
+    ],
+    [
+     4,
+     "idle",
+     "idle"
+    ],
+    [
+     13,
+     "start",
+     "start"
+    ],
+    [
+     22,
+     "sprint",
+     "sprint"
+    ],
+    [
+     31,
+     "jump",
+     "jump"
+    ],
+    [
+     50,
+     "air",
+     "air"
+    ],
+    [
+     80,
+     "fall",
+     "fall"
+    ],
+    [
+     106,
+     "land",
+     "land"
+    ],
+    [
+     127,
+     "idle",
+     "idle"
+    ],
+    [
+     195,
+     "start",
+     "start"
+    ],
+    [
+     204,
+     "walk",
+     "walk"
+    ],
+    [
+     208,
+     "brake",
+     "brake"
+    ],
+    [
+     210,
+     "slash1",
+     "slash1"
+    ],
+    [
+     238,
+     "idle",
+     "idle"
+    ]
+   ],
+   "cameraReadings": 87,
+   "terminalQueries": 30,
+   "bladeTopSeatCount": 3
+  }
+ },
+ "neutral": {
+  "inputReleasedAt": 30,
+  "matchedThrough": 164,
+  "idleFrom": 127,
+  "idleTo": 300,
+  "seconds": 2.88333,
+  "xz": 0.111571,
+  "dy": -0.541,
+  "probes": [
+   {
+    "tick": 108,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.29382,
+       0.39319,
+       0.87124
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.25726,
+      "terrainGap": 0.8361,
+      "overlap": 1125,
+      "underBoot": 0.59433
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.11449,
+      "terrainGap": 0.8593,
+      "overlap": 1414,
+      "underBoot": 0.60737
+     }
+    ]
+   },
+   {
+    "tick": 132,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.28267,
+       0.30128,
+       0.91067
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.24438,
+      "terrainGap": 0.77138,
+      "overlap": 1170,
+      "underBoot": 0.52953
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.0896,
+      "terrainGap": 0.79462,
+      "overlap": 1414,
+      "underBoot": 0.54242
+     }
+    ]
+   },
+   {
+    "tick": 162,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.28368,
+       0.30089,
+       0.91049
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.22587,
+      "terrainGap": 0.68943,
+      "overlap": 1282,
+      "underBoot": 0.44748
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.06939,
+      "terrainGap": 0.71245,
+      "overlap": 1414,
+      "underBoot": 0.45998
+     }
+    ]
+   },
+   {
+    "tick": 192,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.28376,
+       0.30097,
+       0.91044
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.21285,
+      "terrainGap": 0.4587,
+      "overlap": 1070,
+      "underBoot": 0.2183
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.0606,
+      "terrainGap": 0.47809,
+      "overlap": 1414,
+      "underBoot": 0.2306
+     }
+    ]
+   },
+   {
+    "tick": 228,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.26591,
+       0.21246,
+       0.94029
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.09283,
+      "terrainGap": 0.33611,
+      "overlap": 1140,
+      "underBoot": 0.09488
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.04029,
+      "terrainGap": 0.35576,
+      "overlap": 1414,
+      "underBoot": 0.10707
+     }
+    ]
+   },
+   {
+    "tick": 264,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.16578,
+       0.07893,
+       0.983
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 0.00013,
+      "terrainGap": 0.21814,
+      "overlap": 1414,
+      "underBoot": -0.0246
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 3e-05,
+      "terrainGap": 0.24254,
+      "overlap": 1414,
+      "underBoot": -0.00835
+     }
+    ]
+   },
+   {
+    "tick": 300,
+    "contacts": [
+     [
+      true,
+      6,
+      [
+       -3,
+       17.761,
+       114
+      ],
+      [
+       -0.2721,
+       0.95739,
+       0.09682
+      ]
+     ]
+    ],
+    "boots": [
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 8e-05,
+      "terrainGap": 0.21857,
+      "overlap": 1414,
+      "underBoot": -0.02426
+     },
+     {
+      "count": 1416,
+      "distinct": 1414,
+      "rockDist": 5e-05,
+      "terrainGap": 0.24257,
+      "overlap": 1414,
+      "underBoot": -0.00853
+     }
+    ]
+   }
+  ]
+ }
+}
