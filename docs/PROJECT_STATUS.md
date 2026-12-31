@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 21:50 在线ASUS真机准入 HOLD / 876诊断真实Web可信录制导出PASS
+
+- [536a1ff](https://github.com/rrfdth2-sys/WindStars/commit/536a1ff46ff466a75f8948d0ba66e7153f4f6538)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/536a1ff46ff466a75f8948d0ba66e7153f4f6538/checks/p0-cloudbrook-876-device-gate-20261231/README.zh-CN.md) bloba9eb9ee69bef5726e3a6ec6f2202486557d1aace，13项回读。指定在线桌面连接成功，ASUS TUF A16 FA617NT Win11/RX7700S状态OK，1920×1200/165Hz、接电；两次可用内存3.496GiB/3164MiB（约3.09GiB）均低于6GiB，CPU单点40%/最忙GPU引擎37%，会话空闲未确定，另集显状态Error但游戏选卡未证。Windows硬件测试HOLD，不传包、不启动、不关闭/清理任何软件、不碰驱动、用户档或手机。云端单次独占测试247.644s高档800×450 SwiftShader，合成点击拒绝/真实点击记录导出，草原11.839s2回调12步，晶洞落地32.378s1回调6步，三条记录与BENCH55步号与计时<0.002ms差，原文与JSON3471/2504B逐字回读，GPU未获得有效值、GC不支持null，样本不足且软件排队极慢，不能估帧率或迁移到设备。共享锁释放；实际Windows选卡、硬件FPS、Android、连续行走/落座NOT RUN。无代码或正式地图、画质、档案、冻结基线、主线/PR、联锁、双挡架修改，0新轨无APK。70/100不增，实查33%。以后只有内存≥6GiB且闲置/接电/无重负载再实测，避免重复重试；性能可继续非必要物理根源分析，但不强行删必要碰撞。
+
 ## 2026-12-31 · 21:41 P0 云溪876同帧停顿诊断独立预览 / 原生接口PASS，真实设备待验
 
 - [daf8788](https://github.com/rrfdth2-sys/WindStars/commit/daf878889d3f5b1e05b7306fe8511be6045c13df)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/daf878889d3f5b1e05b7306fe8511be6045c13df/checks/p0-cloudbrook-frame-876-20261231/README.zh-CN.md) blobc0b8ce53fb41c4460b1ae6a6f8713c4be775d280，28项回读。原876基础复用FULL_PERF/BENCH55、4源码变换，Play-Clean原101项逐字同、无新增钩，Play-Trace默认不录有分支不能称绝对零开销。原生10003.326ms记录48回调/276固定步、46游戏样本对齐2星图暂停，独立A/B/A状态/碰撞/求解均同；记录组较A2线程CPU−0.749%墙钟+0.418%，A1负载偏高，非硬件性能或因果。512行记账额外CPU行组间P50/P95 17.000/52.254µs，25接口/16写盘测试，GPU/浏览器事件替身，真实记录与时序校验通过；支持才记录GPU/GC/长任务，无支持null，不把CPU提交当GPU。私有19,899,271B SHA256 e965463cd50487c1c73fbcef39905921e80d28ab0b6191618b542e983fb55994，168项独立回读、31项诊断输出重编逐字同。原游戏画质/模型/地图/碰撞/存档/冻基/主干/PR/联锁双挡架原样，0新轨无APK。共享渲染锁忙未开启实际浏览器，Windows真实启动/可信导出/GPU/Android设备FPS NOT RUN，70/100不增加。实查34%。下一步唯一高价值是实际设备原64/高画质同条件测量；新版独立工具可用、先查设备与RAM保护不关用户应用。
