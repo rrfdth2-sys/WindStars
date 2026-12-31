@@ -50,7 +50,22 @@ def qa(label):
  assert warp==button('atlas')==button('L+1') and warp<yard['n']
  assert len(picked('ws-land'))==1
  assert all(r['high'] and r['screen']==[800,400] and r['hp']==100 and not r['unsafe'] for r in rows)
- assert all(r['sealed'] and r['closed'] and all(r['closed']) and r['buffers']==[True,True] and
+ # The first run stopped because the driver equated coach service availability
+ # with the two physical buffers. Retain and check that exact failing frame.
+ held=label=='closed' and p.get('hold')=='guard advance 6 7493'
+ if held:
+  assert status['exit']==1 and not p['complete'] and not p.get('restart')
+  req=button('rail/call')
+  q=rows[-1];before=by[req]
+  assert req==7487 and enabled(before,'call','rail') and not before['call']
+  assert q['n']==7493 and q['closed']==[False,True,True] and q['call'] and q['tide']['calling']
+  assert q['tide']['live'] and q['tide']['body']==before['tide']['body'] and not q['tide']['fault']
+  assert enabled(q,'stop-tide','rail') and not enabled(q,'call','rail') and not q['yard']
+  assert q['coach']['same'] and not q['coach']['receiver'] and not q['coach']['donor'] and not q['coach']['shaft']
+  assert not q['coach']['v'] and q['coach']['brake']=='brake' and q['ground'] and not q['busy']
+  assert q['p']==before['p'] and q['car'][1:3]==before['car'][1:3]
+ assert all(r['closed'] and all(r['closed']) for r in (rows[:-1] if held else rows))
+ assert all(r['sealed'] and r['buffers']==[True,True] and
    r['guard']==[7784,5,2] and r['solver']==[r['n'],r['n'],0] for r in rows)
  assert all(r['car'][0]=='m02.ridge-tide' for r in rows)
  pairs=list(zip(rows,rows[1:]))
@@ -150,6 +165,9 @@ def qa(label):
   from shaft import check
   out['tideCart']=check(rows,steps,touch,ev)
  if label=='closed':
+  if held:
+   out['callAttempt']=dict(requestStep=req,acceptedStep=q['n'],button=before['rail'],reply=q['rail'],hostCoachReceiver=q['coach']['receiver'],
+      buffers=q['buffers'],sealed=q['sealed'],cartS=q['car'][1],cartV=q['car'][2],travelClaimed=False,appError=p['errors'],reason='HOLD: original observer required coach availability even while other dispatcher had priority')
   done=event('complete') if p.get('complete') else None
   if done: assert done['n']==rows[-1]['n'] and done['documents']==1
   out['runExit']=dict(exit=status['exit'],wallS=status.get('elapsedS'),hold=p.get('hold'),closedNormally=bool(done)and not p.get('hold') and status['exit']==0)
