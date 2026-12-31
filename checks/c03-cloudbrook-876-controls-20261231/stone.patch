@@ -1,0 +1,14 @@
+--- a/src/cartography/props.ts
++++ b/src/cartography/props.ts
+@@ -49,7 +49,10 @@
+       if (f.solid) {
+         const size = new T.Vector3(),
+           center = new T.Vector3();
+-        const b = new T.Box3().setFromObject(model);
++        // The rotated spawn stone has empty corners in its transformed local box.
++        // Enclose its actual vertices while retaining a single solid box.
++        const exactStone = f.id === "meadow-stone" && f.model === "Rock_Medium_3";
++        const b = new T.Box3().setFromObject(model, exactStone);
+         b.getSize(size);
+         b.getCenter(center);
+         if (/Tree|Pine/.test(f.model!))

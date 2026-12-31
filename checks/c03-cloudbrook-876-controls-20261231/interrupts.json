@@ -1,0 +1,29 @@
+[
+ {
+  "key": "edge-B",
+  "driver": "b1fd9a7d681e5125c9dbdfda9259a28d79d9a3d32257dd883e5f4aa79aedb98e",
+  "hash": "7430973031e9e1828ea873c680e8126f6784f00b1b83b6628210b7537fd25507",
+  "error": "error back-out Error: no 8-step grounded idle:",
+  "guard": "8 consecutive grounded idle steps within 65 after the return stick release"
+ },
+ {
+  "key": "first",
+  "driver": "33119ba60ce49954facb0e85c05b02510c20900b8b571c175636db05fe4ce6dd",
+  "hash": "55e5f2209121c0250f57e1dc4c6133ff1c796cb425d4b9e3dc76d48aede09fb0",
+  "error": "error running-land AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+  "guard": "assert(feet()&&game.hold<0&&!game.queue.length)"
+ },
+ {
+  "key": "census-in-route",
+  "driver": "df190b52c3fd47c73d2bb0e3d88b3ec9dc56b7f9bd565684eb25fa3b18cb65a2",
+  "hash": "28bc570955ba84bb546156c862aca2e3df083cb60c6ee9788ba5ae12e622adc5",
+  "error": "error west AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+  "guard": "assert(pins&&!a.busy&&!rail.mounted()&&phys.capsule.isEnabled()&&!canvas.__p0SolverRead().bypass)"
+ },
+ {
+  "key": "candidate-dom-before-boot",
+  "driver": "115c6a7bb85bbc067e0629c2b0b08bd64e354029e7bc5e5b6dc7eabf71b5937b",
+  "error": "candidate DOM hash differs only in the Vite script filename, checked and pinned in matched.mjs",
+  "steps": 0
+ }
+]
