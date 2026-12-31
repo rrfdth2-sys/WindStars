@@ -438,3 +438,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ## 2026-12-31 · P0 云溪 876 Android 帧记录源码（OFF / DEVICE HOLD）
 
 [隔离证据与复建](checks/p0-cloudbrook-876-mobile-trace-20261231/README.zh-CN.md) · 复原 437291b 的独立宿主，与 b1a71eb 的输入、增量、输出摘要相同。在 550da8e 的 876 份源码及 57 项原配置上复用 daf8788 记录器，补独立包名、存储与逐块导出回执。记录默认关闭。云端 Java API 35 类检查、31 + 70 份 Web 资源核验、无光栅地表及 L-1 菜单落地两段 10 秒、154 个回调 924 个帧内固定步、15 项对齐、2 份 Node → JVM 逐字节回读、28 项交互与 19 项模拟回调验证完成。真实荣耀 GT Pro、WebView、Android 选择器和设备文件重开均 NOT RUN。没有构建或签发 APK，没有帧率结论。独立私有源码增量 131,481 B，48 项，回读复建核验，SHA-256 `922c891a845f636218adb0ea1cc31f4186557b7c935e7e02b9e240e2fc715c4f`。完整底包沿用 550da8e。未更改正式地图、主干、存档、联锁或双挡架，新增轨道 0 米。
+
+### 云溪 876 Android 诊断的独立回读和编译后交互补证
+
+在 [4cdadf2](https://github.com/rrfdth2-sys/WindStars/commit/4cdadf251d00362e8ba355225743a4c4ea10b756) 同一分支追加验证。私有增量从 Library 取回后与原件逐字节相同，另起目录复建宿主和观察器、重编 Java、重放两份原文及 28 项交互、19 项模拟回调，见 [回读结果](checks/p0-cloudbrook-876-mobile-trace-20261231/private-readback.json)。[最终 Web 函数验证](checks/p0-cloudbrook-876-mobile-trace-20261231/compiled.json) 从清单对应的编译入口按哈希锁定原端口及记录器函数，同一套 28 项事件检查结果一致。额外核对普通 Web 的入口提示与本地无桥的复制提示。仅模拟 DOM，不占用实绘锁。首次夹具中两个模拟窗口共用了同一个模块实例，已分开模块缓存后重新核验，候选本身没有修改。按本阶段 REPLAY 中的 H，在分支目录运行 `sha256sum -c SUPPLEMENT.sha256` 及 `node compiled.mjs "$H/mobile/build/web" | cmp - compiled.json`。设备、安装及实际文档仍为 NOT RUN。
