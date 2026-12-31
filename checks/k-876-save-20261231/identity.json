@@ -1,0 +1,105 @@
+{
+  "upstream": "550da8eead73fc0ace95384998b4fa855514892f",
+  "trees": [
+    {
+      "source": "3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024",
+      "count": 870,
+      "pins": 96,
+      "builderOutsideProof": "393f649094686155846353d215ee55cd08b8cb33a69708b7af8b3be25ad445f6",
+      "otherProof": "5a2a5a21ce59e4f9b6b4fca102aea40d452842641f2bca07b23e0c2afc1042cf"
+    },
+    {
+      "source": "902e587e3fdfc8a4634d057416172047e6e58839bb5813b293103299413f971d",
+      "count": 873,
+      "pins": 99,
+      "builderOutsideProof": "393f649094686155846353d215ee55cd08b8cb33a69708b7af8b3be25ad445f6",
+      "otherProof": "5a2a5a21ce59e4f9b6b4fca102aea40d452842641f2bca07b23e0c2afc1042cf"
+    },
+    {
+      "source": "9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3",
+      "count": 876,
+      "pins": 102,
+      "builderOutsideProof": "393f649094686155846353d215ee55cd08b8cb33a69708b7af8b3be25ad445f6",
+      "otherProof": "5a2a5a21ce59e4f9b6b4fca102aea40d452842641f2bca07b23e0c2afc1042cf"
+    }
+  ],
+  "delta": [
+    {
+      "new": [
+        "src/preview/m04-tour/aerie-art.ts",
+        "src/preview/m04-tour/aerie-forge.json",
+        "src/preview/m04-tour/aerie.ts"
+      ],
+      "changed": [
+        "src/preview/m04-tour/tea.ts",
+        "tools/m04-69.mjs"
+      ],
+      "unchanged": 868
+    },
+    {
+      "new": [
+        "src/preview/m04-tour/brook-art.ts",
+        "src/preview/m04-tour/brook-forge.json",
+        "src/preview/m04-tour/brook.ts"
+      ],
+      "changed": [
+        "src/preview/m04-tour/tea.ts",
+        "tools/m04-69.mjs"
+      ],
+      "unchanged": 871
+    }
+  ],
+  "subtrees": {
+    "src/cartography/": {
+      "count": 160,
+      "hash": "e58f501c0fadcbbe23ff595ce20839b5028dad6aa3ef7c5031909527a5def8a7"
+    },
+    "src/core/": {
+      "count": 9,
+      "hash": "7e2b3d121426e04e0d6e0d2811b4246b5bba902e8bc4fffbd5dacb37aa511561"
+    },
+    "src/world/": {
+      "count": 30,
+      "hash": "08db47f07c1565553faf017616fea167016311ba665e04d4ebdaafc0855caa0c"
+    },
+    "src/physics": {
+      "count": 1,
+      "hash": "0f8ef03bec7f4d22aae8dec2f9f673ac94d9e83b8e4331ac19e3e8ed4a2c8594"
+    }
+  },
+  "filesMatch": {
+    "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
+    "src/game.ts": "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5",
+    "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+    "src/core/m02-save-scope.ts": "4a56a093bff470525b0577de36cd799d0e1598c1d78fc8bb05d04d6cb5cfffc9",
+    "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
+    "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+    "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
+    "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
+    "src/cartography/m02-lift-through.ts": "e977c6e5241b733ef2bb6e69232e6f9f691c7dddd082dc8b7a9ede68dba9f1f5",
+    "src/cartography/m02-world-ride.ts": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
+    "src/cartography/m02-coach-service.local.ts": "d8dc375845a1af6403bc10be667bda3494c7978d65a51b799ee7874763effb4b",
+    "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+    "src/cartography/m02-unified-yard.local.ts": "30408afb01a40b44629715ae99fceeb3eb805e52258f0df6c09ca2d5838a9779",
+    "src/cartography/rail-lift.ts": "0e1a6c1f28f89c8279f7670f4fd76931dd07e83e03cc82f81424ea30c46b1502",
+    "src/perf-travel.ts": "fd99de5f0670c0cf439074a00d2404fdbf644d1a1c59e66e95b17bca17a18d92"
+  },
+  "runtimeReadsAndWrites": {
+    "src/cartography/m02-lift-through.ts": [
+      97
+    ],
+    "src/preview/m04-tour/guide.ts": [
+      90
+    ]
+  },
+  "flags": 57,
+  "zipBytes": 100073354,
+  "zipHash": "f7d3949eae1bb9028b2b41117a4ec4445441afe2aacf1a4b9f28a4b57454fae3",
+  "playFilesMatched": 120,
+  "web": "df1be56ee50f45b8656c6f781482c472be0a85fb7af144b202ec68acb158e72e",
+  "webFiles": 101,
+  "staticMatched": 70,
+  "launcher": "9b253ca6be0a06f9103151fb4a3fd347fc44bd819c2a81d2ce52f1fc73577974",
+  "cmd": "b167ded1f322e20495853313f5f96ff5bcc02f341b4d65d6847e310fa33dcc62",
+  "chromium": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121"
+}
