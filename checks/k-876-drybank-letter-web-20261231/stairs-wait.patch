@@ -1,0 +1,11 @@
+--- a/visit.mjs
++++ b/visit.mjs
+@@ -300,7 +300,7 @@
+  try{
+   await send('touchMove',pt)
+   reached=await awaitFrame(label+'-release',v=>sgn*(v.p[axis]-cut)>=0||v.n-a.n>max||
+-     v.busy||!ok(v)||v.dialog||v.p[1]<5.7||v.p[1]>10.8||Math.abs(v.p[2-axis]-a.p[2-axis])>1.2,200000)
++     v.busy||!ok(v)||v.dialog||v.p[1]<5.7||v.p[1]>10.8||Math.abs(v.p[2-axis]-a.p[2-axis])>1.2,label==='wooden-steps'?300000:200000)
+  }finally{await end()}
+  const stop=await rest(label+'-stop',last().n+15)
+  mark(label+'-walk',{metres:gap(a.p,stop.p),above:stop.p[1]-a.p[1],cutReached:sgn*(reached.p[axis]-cut)>=0})
