@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 23:56 DryBank 地湖修复完整候选 / 五层44地标原生PASS、独立私包交付
+
+- [692fa1d](https://github.com/rrfdth2-sys/WindStars/commit/692fa1d6ac7d09ae0341f8dae4adf3def902e9fe) [完整交付回执](https://github.com/rrfdth2-sys/WindStars/blob/692fa1d6ac7d09ae0341f8dae4adf3def902e9fe/checks/k-876-drybank-20261231/DELIVERY.zh-CN.md) blob4d9bf95763daceb9499bde671fe4752a8a870fa3、4次隔离提交回读。唯一修复1e9443c、无新增源变动。修复树34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145，101Web清单574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee。私有ZIP 104604866B、SHA256 45ecc5a4fc16d823e3a4f71c67a9f10356fd06cd56e97d6656484553a489b7ef，129外层文件，独立下载逐字一致且两版各120启动文件离线重建同，原70资源/17runtime、102锁57旗保持，原876私包完整留存，Play-High.cmd Node22/24 Chrome/Edge。Windows实际运行NOT RUN。
+- 同一修复源两局独立空档去重覆盖44/44地标（此前5+新增39，L−2 6、L−1 6、L0 20、L+1 4、L+2 8）；新增3802解算步、1551摇杆事件、41地图记录，短走回走40.912m，最短0.3945m、最大回差0.1954m，站稳后无离地/涉水/换层/扣血。2非法点拒绝位置主档兼容镜像同，33到访仍保留。下载后独立254步矿车在座第119步传送明确拒绝，正常下车走0.6043m后同一目标获准落草原。原有该修复树真实高档Chromium只蓝萤庭/回光密道2点PASS，42 NOT RUN，不混原版成绩；锁忙未重跑。无旧档实测、长联程重新跑、Windows/Android/hardware FPS。
+- 固定20门首个完整可玩预览**72.5/100（11 PASS、7 PARTIAL、2未达标）**：地图第3门由2.5→5，依据同一候选五层完整具名地标落脚/短探索/回走及跨层守卫原生闭环、两个实际Web修复点；不等于地图每坐标或逐点Web真机验收，完整生态奖励、路线探索和长程Web分别仍有欠口。地图15/15、铁路15/20、角色12.5/15、景观15/20、性能7.5/20、交付7.5/10。其余门不变。实际额度20%。原画质/正式地图/冻结/主干/PR/档案/联锁双挡架保留，新轨0m，无APK。
+
 ## 2026-12-31 · 23:34 876独立 Android 逐帧诊断源码 / OFF、DEVICE HOLD
 
 - [2b13ed3](https://github.com/rrfdth2-sys/WindStars/commit/2b13ed35da114268ecc9b569a229fe8566586240)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/2b13ed35da114268ecc9b569a229fe8566586240/checks/p0-cloudbrook-876-mobile-trace-20261231/README.zh-CN.md) blob be4b3976ed1349581eea67b29bafb525e2887f34，2次提交34项回读。采用已有授权原生宿主源/原补丁恢复，不从APK反推；独立包名 art.windstars.cloudbrook876.trace1，原生产876高档完整地图及自由传送，独立localStorage/IndexedDB/停车/寻路键，路径27读、9写或删，旧键访问0，合成4哨兵保留。Java ECJ/API35编译16类、101 Web/70静态资源校验。无APK。
