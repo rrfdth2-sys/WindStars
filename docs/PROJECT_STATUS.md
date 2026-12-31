@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:38 DryBank云环逐隼高画质触屏与重启 / 限定PASS
+
+- [b383125](https://github.com/rrfdth2-sys/WindStars/commit/b3831250d566e46ea0535f391ee1bcdf44bddbec) [报告](https://github.com/rrfdth2-sys/WindStars/blob/b3831250d566e46ea0535f391ee1bcdf44bddbec/checks/k-876-drybank-aerie-20261231/README.zh-CN.md) blob508f717d4147450bcc3659dedfe70110ee92dfc6，3次隔离提交回读。最新DryBank源34267cc…/Web574e2a40…，原包原高档，136世界采样、115可信触摸相关事件、21点击、2完整摇杆手势。首次新档地图合法浮光港，步行观察/答题/回港 11.504m，97/97步行样本接地，传送后第146一离地样本下一采样落稳。742收录、766导航确认重访，点击重访主动结束、795仍显示已收录，第二圈未完成。重开浏览器同临时档位置XZ差0，浮光港visits=1保留，游记恢复首次入口为既有会话内设计，非永久印记。星光道具任务扩展0，解锁始终1，无重复奖励，主档退出与重启后仅clock不同、兼容镜像同。
+- 五处游记静态均页面内布尔状态、v2档无这些标记、未直接奖励。此前原版月耳鸮/菌檐/风栖坡/溪风涧旧证据版本分开；当前新版本仅云环1处真实Web触控，其余4处本轮NOT RUN，不拼合。原120启动/101Web/70原资源、57开关/102锁，独占锁释放、退出全包同；不改源码、不变画质地图/冻结档案/双挡架联锁、主干新轨0m，无APK，Android/Windows及硬件FPS NOT RUN。72.5/100维持，实际额度16%。
+
 ## 2027-01-01 · 00:31 DryBank界石C真实实绘正例及陡坡反例 / HOLD、OFF
 
 - [d68acd7](https://github.com/rrfdth2-sys/WindStars/commit/d68acd7b9765813b485b30948a6749c22c82d9a3)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/d68acd7b9765813b485b30948a6749c22c82d9a3/checks/c03-drybank-stone-20261231/README.zh-CN.md) blob 0aab993e5db2279d2cdf7cb59faf673f1ca2a3fc，33项回读。DryBank原A与C高档真实Chromium受信触屏，两局各29指针事件、首9相对输入一致；A左冲后误攀、120步空中按跳126滑翔；C起跳120、198落地222待机、转镜及384行走408挥剑432/438待机，多点释放、原画质/627刚体19636注册体、双挡架同。未验证早跳陡面实绘。
