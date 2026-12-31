@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 02:08（UTC+8）｜真实水中 HUD 缺陷最小修复候选
+
+- [75c7ebc](https://github.com/rrfdth2-sys/WindStars/commit/75c7ebc5287ab21aa3183af4047254e2600cb9e3) [完整报告](https://github.com/rrfdth2-sys/WindStars/blob/75c7ebc5287ab21aa3183af4047254e2600cb9e3/checks/c03-drybank-rise-hint-20261231/README.zh-CN.md)：最小 `src/main.ts` HUD 逻辑，仅在原按钮判定为升时提示上浮；浅水提示下潜、回浅撤提示。原已实绘63游样本同源投影错位52→0，原控制回调 A/B 各314步的144游泳步错位82→0、正确上浮提示均62，19输入/313状态/6档观察一致，18只读边界覆盖。完整未舍入骨骼摘要存在差异，独立前147步最大旋转差6.16e-13rad，后147步未逐分量校核，不宣称全程逐位相同。
+- 两次离线构建101文件清单一致、70美术资源逐字节同，原876文件源树可精确回退；14,502B私有差分10项异目录回读并正反复建。候选实绘/可信触摸/排版/硬件尚 NOT RUN，生产 HOLD/OFF，未替换用户交付包。原正式地图、冻结角色、存档、轨道联锁、双挡架保持，无主干合流、无APK、0m新轨。固定完整预览72.5/100；仅候选通过本地验证，未升级验收门。
+
 ## 2027-01-01 02:02（UTC+8）｜听风楼真实 Web 最终补测 HOLD，转设备
 
 - [3c3dea4](https://github.com/rrfdth2-sys/WindStars/commit/3c3dea41cd1faf0c021a8b547949c44b8b789148) [设备复测入口与实录](https://github.com/rrfdth2-sys/WindStars/blob/3c3dea41cd1faf0c021a8b547949c44b8b789148/checks/k-876-drybank-letter-reopen-20270101/README.zh-CN.md)：同一 DryBank 正常新档高画质可信触控到听风楼，门前站稳后成功开门（20个可信事件、34个采样）。开门等待要求42步，67.102s内仅12步，停在第253步；同段软件渲染较上一轮每步0.619s→1.789s，2.89倍，提前结束并释放锁。无游戏拒绝证据；未进入楼梯、领取、重读、完整重启均 NOT RUN。a7a0a28 原生奖励及同档重启去重 PASS 与92d2975实际Web二层保持分立，不拼接宣称全程。
