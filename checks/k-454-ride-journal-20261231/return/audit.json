@@ -1,0 +1,263 @@
+{
+  "chain": "6acbf969ed4ccd25fb629227b11faddf6964538a2a67d7b83130ca7b2c162154",
+  "parts": [
+    [
+      "dispatch",
+      1,
+      3600,
+      "2af8d8cf784dba9038c26c6f202391814c239767cdd14776e879199e4d16a780"
+    ],
+    [
+      "empty",
+      3601,
+      6000,
+      "65d5fdda32b551acb614335b2f7d08f9d559e5aa9c0cc45af4f5710508f7e280"
+    ],
+    [
+      "pickup",
+      6001,
+      10642,
+      "632406d9b5e1aa13ebaed1789565fb886f84660c02208fca944b8ae8c6d6de4e"
+    ],
+    [
+      "deck",
+      10643,
+      15742,
+      "14d8500b875fc1faae5a71585f8091348d9a305dc0433b63ea58b07ea4aaee33"
+    ],
+    [
+      "return",
+      15743,
+      22012,
+      "6acbf969ed4ccd25fb629227b11faddf6964538a2a67d7b83130ca7b2c162154"
+    ]
+  ],
+  "solves": 22012,
+  "simSeconds": 366.8666667,
+  "web": "029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917",
+  "source": "3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024",
+  "mode": "CPU host with production callbacks, one fresh game, never joined to any earlier Web run",
+  "map": {
+    "x": -84.525,
+    "z": -182.91,
+    "label": "传送至 L0 · X -84.5 / Z -182.9",
+    "accepted": true,
+    "before": 24,
+    "after": 25,
+    "notice": "地图选点 · L0"
+  },
+  "approach": {
+    "from": 57,
+    "to": 321,
+    "pos0": [
+      -84.5247955,
+      29.6208254,
+      -182.9100037
+    ],
+    "pos1": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "xzM": 13.8290257,
+    "dry": 265,
+    "solves": 265,
+    "ground": 264,
+    "air": [
+      [
+        81,
+        81
+      ]
+    ],
+    "contacts": [],
+    "max3DStepM": 0.0779283
+  },
+  "station": {
+    "n": 321,
+    "p": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "gapFromWebXZ": 0.0434749
+  },
+  "events": 44,
+  "keys": 2,
+  "stickEvents": 213,
+  "peer": "da02a6416f1fe279",
+  "body": 803158892473,
+  "parent": 337,
+  "sameObject": true,
+  "allSolves": true,
+  "bufferPairEnabled": 22012,
+  "fallbackOrBypass": 0,
+  "health": [
+    100,
+    100
+  ],
+  "colliders": {
+    "owned": 7784,
+    "activeRange": [
+      106,
+      106
+    ],
+    "peakWakes": 0,
+    "retire": 0
+  },
+  "cartMaxAdjacentStep3DM": 0.0200005,
+  "lifts": [
+    {
+      "loaded": false,
+      "from": 2436,
+      "to": 5454,
+      "movingSolves": 3019,
+      "dyM": 58.4351948,
+      "cartDyM": 58.4351959,
+      "riderDyM": 0.0,
+      "railS": 36.0833076,
+      "targetSide": "high",
+      "permitStep": 5516,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -93.7660217,
+        29.0688864,
+        -193.162796
+      ]
+    },
+    {
+      "loaded": true,
+      "from": 15791,
+      "to": 18809,
+      "movingSolves": 3019,
+      "dyM": -58.4351948,
+      "cartDyM": -58.4351959,
+      "riderDyM": -58.4351959,
+      "railS": 36.0833076,
+      "targetSide": "low",
+      "permitStep": 18871,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -95.9029531,
+        -24.9369999,
+        -169.1934679
+      ]
+    },
+    {
+      "loaded": true,
+      "from": 18932,
+      "to": 21950,
+      "movingSolves": 3019,
+      "dyM": 58.4351948,
+      "cartDyM": 58.4351959,
+      "riderDyM": 58.4351959,
+      "railS": 36.0833076,
+      "targetSide": "high",
+      "permitStep": 22012,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -95.9029531,
+        33.498196,
+        -169.1934679
+      ]
+    }
+  ],
+  "actions": [
+    [
+      321,
+      "call",
+      "召唤潮汐矿车"
+    ],
+    [
+      10604,
+      "board",
+      null
+    ],
+    [
+      15742,
+      "lift",
+      "启动升降机"
+    ],
+    [
+      18883,
+      "lift",
+      "启动升降机"
+    ]
+  ],
+  "notReady": [],
+  "waiting": {
+    "first": 322,
+    "last": 10591,
+    "grounded": 10270,
+    "maxFootDriftM": 0.0
+  },
+  "pickup": {
+    "arrived": 10592,
+    "tapped": 10604,
+    "seated": 10637,
+    "boardingSolves": 33,
+    "v": 0,
+    "origin": "m02.tide-ledge.b",
+    "station": "m02.silver-ridge.a",
+    "p": [
+      -95.9780004,
+      29.5558,
+      -192.6775914
+    ],
+    "prompt": "",
+    "firstMounted": 10636,
+    "lastMounted": 22012,
+    "continuousMounted": 11377,
+    "exitVisibleWhileRolling": 5083,
+    "empty": {
+      "start": 321,
+      "end": 10592,
+      "s": [
+        1.8,
+        131.1003458
+      ],
+      "railM": 129.3003458,
+      "body3DM": 187.7363568,
+      "maxAbsSpeed": 1.15
+    }
+  },
+  "loadedRoundTrip": {
+    "firstLow": 18871,
+    "backHigh": 22012,
+    "verticalM": 116.8703896,
+    "atDeck": 36.0833076,
+    "highToDeckRailM": 95.0170382
+  },
+  "rider": {
+    "seatOccupancySolves": 11377,
+    "footCapsuleDisabled": 11377,
+    "driverControlsPresent": 11377,
+    "riderFlagLagAtBoardSolves": 1,
+    "avatarToBody3DM": [
+      0.4105568,
+      0.4105676
+    ],
+    "largestAdjacent3DM": 0.0200005,
+    "stationaryStick": true,
+    "mode": "ride",
+    "movingExitVisibilityIsNotPermission": true
+  },
+  "driverSections": {
+    "deck": {
+      "start": 10642,
+      "end": 15740,
+      "s": [
+        131.1003458,
+        36.0833076
+      ],
+      "railM": 95.0170382,
+      "body3DM": 95.0178557,
+      "maxAbsSpeed": 1.15
+    }
+  }
+}
