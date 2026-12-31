@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 23:25 876五层44地标清查，修复2处地下悬空 / 隔离候选
+
+- [1e9443c](https://github.com/rrfdth2-sys/WindStars/commit/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b)，[逐点](https://github.com/rrfdth2-sys/WindStars/blob/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b/checks/k-876-regions-20261231/README.zh-CN.md) blob8e84c3f599444ac8ee3410c0c5b58ddd030dde30、[修复](https://github.com/rrfdth2-sys/WindStars/blob/1e9443c0cd71ecdfabccd6f46a0b95cfc9e7e00b/checks/k-876-regions-20261231/DIVE.zh-CN.md) blob010b2f2e489c5be8c99157335f8a8b62cbbd9a4d，82项回读。原876两局独立CPU真实原地图按钮覆盖44点：L−2 4/6、L−1 6/6、L0 20/20、L+1 4/4、L+2 8/8，总42 PASS、2 HOLD（蓝萤庭/回光密道各80步离地），无未测；通过42点短走最小0.3867m、回差最大0.1954m，四个空白点含2拒绝，真正靠近时正常到访，主档未访问真实用户。原版高档真实Web实点地表与天弦星庭2处并回草原，地湖空白点实际画布拒绝，其余只读列表。
+- 两行差异仅改 `src/perf-travel.ts`，地下带高度的潜水地标执行既有角色站高检查，保留同层/载具保护/支撑/原搜索半径，无碰撞或地图变更。蓝萤庭、回光密道改落附近20/15m合法干地；候选原生610解算步，5具名地标、2空白点含拒绝，前两点均走0.604m回差0.133m。候选同一高档真实Chromium触控40事件、49接地观测帧，两地分别走0.391m，主档仅位置与时钟变化、23B兼容镜像同、零旁路、双挡架。两局独立不可当原版44通过；实际用户旧档/改后全44、真机、完整Web长联程未验。
+- 候选源 34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145，Web构建574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee，120启动文件/101 Web/70原资源、17 runtime、102锁57有效旗。反撤与重应用、TS通过。旧私有交付包不替换，正式地图/画质/冻结/存档/联锁/主干/PR双挡架不变，0新轨，无APK。70分不提前增加，待候选全点及代表性相关回归；实际额度23%。
+
 ## 2026-12-31 · 23:09 P0 固定钢轨同帧提交试验 / HOLD、OFF
 
 - [64c7d37](https://github.com/rrfdth2-sys/WindStars/commit/64c7d37493441a7d11ac158b21a82a3bbdc3ee15)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/64c7d37493441a7d11ac158b21a82a3bbdc3ee15/checks/p0-cloudbrook-876-static-draw-20261231/README.zh-CN.md) blob 39caf1858dd6e96e0ef22aae3131ea890807cbd5，22项回读。876高档8机位无光栅命令对照：S43右转5356→4451（−16.90%），边缘4595→3985（−13.28%），出生4837不变，八机位三角面保持一致，23,861分发入口及89,216矩阵标量核对一致。JS同帧复放而非实际Web/GPU。
