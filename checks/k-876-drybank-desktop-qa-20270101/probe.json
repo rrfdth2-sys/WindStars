@@ -1,0 +1,141 @@
+{
+ "result": "PASS DOM ONLY",
+ "scope": "Isolated Chromium DOMs, real SaveBook/manager/files modules, synthetic single star, no game boot or WebGL. Separate test profiles. Import preview and cancel only.",
+ "runs": [
+  {
+   "side": "Seat",
+   "launcher": "0d1915bdf5490643d64681a647782e808db8b6e406201d5c1fbb4e3a5c4c6f15",
+   "fixture": "da90340e3642a4239d1824f72a8ca851ce952f3b641c7a1a9fd15596db43ab50",
+   "adapter": "11e0c1af3be38ceec40507dfc4b601b99ca5ed52dfdd6948369f7ec250e8e91c",
+   "stockHTML": "ef4b8ed02033fac7173226d7d38e5d30a9baaeaa8d185012aa3b44ce5de41db9",
+   "http": [
+    "request",
+    "other",
+    "request",
+    "receipt",
+    "receipt",
+    "request",
+    "request",
+    "receipt"
+   ],
+   "exportEvents": 2,
+   "unexpectedRequests": 0,
+   "version": "158.0.8127.0",
+   "before": [
+    {
+     "role": "mirror",
+     "size": 24,
+     "sha256": "d2d523f4e85929d6d6531a4987942bcd3e1ace12e4de71dbeadc3bd671083375"
+    },
+    {
+     "role": "main",
+     "size": 372,
+     "sha256": "014f28cf897b2ed4045a16d2b2bcf41049bac8ade4ee13292ade12743f4378df"
+    }
+   ],
+   "unrequested": "unavailable",
+   "diagnostic": "unavailable",
+   "scriptClick": "操作未完成 · Error: 请直接点按存档导出按钮，重新请求下载",
+   "saved": "存档已保存到用户主目录的 Downloads/WindStars 文件夹",
+   "consumed": "unavailable",
+   "reuseClick": "unavailable",
+   "collision": "操作未完成 · Error: 未确认文件保存，请先检查用户目录 Downloads/WindStars 和下载权限",
+   "noClobber": true,
+   "after": [
+    {
+     "role": "mirror",
+     "size": 24,
+     "sha256": "d2d523f4e85929d6d6531a4987942bcd3e1ace12e4de71dbeadc3bd671083375"
+    },
+    {
+     "role": "main",
+     "size": 372,
+     "sha256": "014f28cf897b2ed4045a16d2b2bcf41049bac8ade4ee13292ade12743f4378df"
+    }
+   ],
+   "events": [
+    [
+     "SUMMARY",
+     true
+    ],
+    [
+     "exportSave",
+     false
+    ],
+    [
+     "exportSave",
+     true
+    ],
+    [
+     "exportSave",
+     true
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "side": "DryBank",
+   "launcher": "6ddfc62f6c6e9b8497e5e3d2475dacabcde6d1577904795826e6393102fef0cd",
+   "fixture": "88492c0da5c86a24c10bb54627eb8555953af294dae8c3dd2e1f8ff050566041",
+   "adapter": "7d6d62b54697ccdf8dd597979f450a81dfad3ec405d00feca67063f0f14689f4",
+   "stockHTML": "6ca1ad73bee729e4fa5fa372889ecdd9125a32bfd9b88ad4854a9ed52a067e99",
+   "http": [],
+   "exportEvents": 0,
+   "unexpectedRequests": 0,
+   "version": "158.0.8127.0",
+   "before": [
+    {
+     "role": "mirror",
+     "size": 23,
+     "sha256": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6"
+    },
+    {
+     "role": "main",
+     "size": 347,
+     "sha256": "e014132234fc5dcb335d70b9799911fbdeb42ed37248ab2dacb0410dd9f2b10c"
+    }
+   ],
+   "confirmLabel": "恢复并重启",
+   "preview": "导入存档 · 1 个观景点 / 1 枚星光。当前进度将先备份。",
+   "cancel": "未变更",
+   "after": [
+    {
+     "role": "mirror",
+     "size": 23,
+     "sha256": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6"
+    },
+    {
+     "role": "main",
+     "size": 347,
+     "sha256": "e014132234fc5dcb335d70b9799911fbdeb42ed37248ab2dacb0410dd9f2b10c"
+    }
+   ],
+   "events": [
+    [
+     "SUMMARY",
+     true
+    ],
+    [
+     "importSave",
+     true
+    ],
+    [
+     "cancel",
+     true
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "download": {
+  "bytes": 542,
+  "sha256": "7c985a5aa382b7afb32bba446821dae95f98f8881ec2ff8323bc0c689770ec97",
+  "payloadSha256": "014f28cf897b2ed4045a16d2b2bcf41049bac8ade4ee13292ade12743f4378df",
+  "kind": "windstars-save",
+  "schema": 2,
+  "stars": 1,
+  "unlocked": 1
+ },
+ "survivedClose": true,
+ "restore": "NOT RUN by scope: preview and cancel only"
+}
