@@ -1,0 +1,85 @@
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -1,4 +1,4 @@
+ /** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
+-import {motion83,moving83,pure83,rail127} from "../world/p0-motion83";
++import {motion83,moving83,pure83,rail127,armTrial,bindArm} from "../world/p0-motion83";
+ import {railPredicate56} from "../world/p0-query56";
+ import R from "@dimforge/rapier3d-compat";
+@@ -251,4 +251,34 @@
+    }
+    if(entries.length===2)islands83.set(id,entries);
++ }
++ // Only prove a negative for an existing broad arm box. Re-enumerate the
++ // actual filter domain on every call, including unexpected registrations.
++ // No pose, membership, occupancy or permission survives this query.
++ if(armTrial&&occupScoped&&occupMode==="1"&&islands83.size===2){
++   const arms=[...islands83.values()].flat().map(x=>x.bound);
++   bindArm(world,occupFilter,(p,q,s)=>{
++     if(board||points.west.stage!=="dock"||points.east.stage!=="dock"||
++        !arms.some(x=>x.shape===s&&x.rot===q&&x.p===p)||q.x||q.y||q.z||q.w!==1)return false;
++     const mine=travel.mine,coach=travel.passenger;
++     if(!mine?.stationary||!coach?.stationary||mine.c.length+coach.c.length!==3)return false;
++     const H=s.halfExtents,r=Math.hypot(H.x,H.y,H.z);
++     if(!(r>0&&r<16&&H.x>0&&H.y>0&&H.z>0&&Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<2048))return false;
++     let count=0,clear=true;
++     physical.forEach((tag,h)=>{
++       if(tag.group!=="vehicle"||!clear)return;
++       const c=world.colliders.get(h),b=c?.parent();
++       if(!c||c.handle!==h||!c.isValid()||!c.isEnabled()||c.isSensor()||
++          !b?.isValid()||!b.isEnabled()||!b.isKinematic()||world.bodies.get(b.handle)!==b||
++          c.shapeType()!==R.ShapeType.Cuboid||!mine.c.includes(c)&&!coach.c.includes(c)){
++         clear=false;return;
++       }
++       const x=c.translation(),d=c.halfExtents(),v=Math.hypot(d.x,d.y,d.z);
++       // Require both conservative separation and an actual native narrow miss.
++       if(!(v>0&&v<16&&d.x>0&&d.y>0&&d.z>0&&Math.max(Math.abs(x.x),Math.abs(x.y),Math.abs(x.z))<2048&&
++          Math.hypot(p.x-x.x,p.y-x.y,p.z-x.z)>v+r+.25)||c.intersectsShape(s,p,q))clear=false;
++       count++;
++     });
++     return clear&&count===3;
++   });
+  }
+  const occupied=(id:Key)=>{
+--- a/src/world/p0-motion83.ts
++++ b/src/world/p0-motion83.ts
+@@ -25,4 +25,16 @@
+ export function pure83<T extends Test>(f:T):T{if(motion83)pure.add(f);return f}
+ export const plain83:Test=()=>true;
++// Only this closed yard's vehicle-only predicate. Do not label it pure83 or
++// change the motion lease. Bind the real adapter closure to its exact owner.
++export const armTrial=rail127&&import.meta.env.VITE_WS_PRIVATE_P0_ARM_MISS==="1";
++type ArmCheck=(p:V,q:Q,s:R.Cuboid)=>boolean;
++const armOwners=new WeakMap<Function,{w:R.World;check:ArmCheck}>();
++export function bindArm(w:R.World,f:Test,check:ArmCheck){if(armTrial)armOwners.set(f,{w,check})}
++export function vacantArm(w:R.World,a:any[]){
++ const owner=armOwners.get(a[9]);
++ if(!owner||owner.w!==w||a.length!==10||a[0]!==w.bodies||a[1]!==w.colliders||
++    a[5]!=null||a[6]!=null||a[7]!=null||a[8]!=null)return false;
++ try{return owner.check(a[2],a[3],a[4])===true}catch{return false}
++}
+ export function filters83(w:R.World){
+  const set=w.colliders,prev=set.castClosure,map=new WeakMap<Function,Test>();
+@@ -30,4 +42,5 @@
+    const out=prev.call(this,f) as (h:number)=>T|undefined;
+    if(this===set){
++     if(armTrial&&f){const arm=armOwners.get(f);if(arm?.w===w)armOwners.set(out,arm)}
+      if(!f)map.set(out,plain83);
+      else if(pure.has(f as Test))map.set(out,f as Test);
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -7,5 +7,5 @@
+ // Never substitute
+ // a JS contact, remove a candidate, change a filter or run a second solver.
+-import {motion83,bind83,filters83,misses83,ray83,clearWalker83} from "./p0-motion83";
++import {motion83,bind83,filters83,misses83,ray83,clearWalker83,armTrial,vacantArm} from "./p0-motion83";
+ import {proof56,type Proof56,type QueryScope56} from "./p0-query56";
+ import type R from "@dimforge/rapier3d-compat";
+@@ -313,4 +313,7 @@
+           name==="castRay" && playerRay && a[2]===playerRay && a[7]===phys.capsule.handle ? 8 : 4));
+       guard(name,bounded?envelope(name,a.slice(2)):null,a[name==="castShape"?11:7],ray?a[2]:undefined,a);
++      // The cell wake and original query guard, including demand refresh, ran above.
++      if(armTrial&&bounded&&name==="intersectionWithShape"&&!run83&&!finish85&&!invalid&&!rebuilding&&
++         enabled()&&w.bodies.raw===bset&&w.colliders.raw===cset&&vacantArm(w,a))return null;
+       const result=prior.apply(this,a);
+       if(run83&&!revoked83&&name==="castRay"){
