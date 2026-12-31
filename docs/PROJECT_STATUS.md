@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:55 DryBank听风楼永久任务与奖励ID一次性 / 原生CPU PASS
+
+- [a7a0a28](https://github.com/rrfdth2-sys/WindStars/commit/a7a0a282a2f36b32ae55f7d11dce6ecdd350f8f8) [报告](https://github.com/rrfdth2-sys/WindStars/blob/a7a0a282a2f36b32ae55f7d11dce6ecdd350f8f8/checks/k-876-drybank-letter-20261231/README.zh-CN.md) bloba2b7d0b4d010a079123f349da39781ba9b9d41b7，3次隔离提交回读。最新DryBank原生产逻辑正常新档一次合法地图→开木门→上楼→书桌。第474步距桌6.186m交互拒绝档同，第580步1.864m提示，第581真实F领取“旅人的信”一次写入任务 windstars.base.hearth.beacon、道具 windstars.base.hearth.beacon.reward。首760步及同隔离文件重启59步，共819步，605移动步全部接地、23.994m步行、楼梯3.600m净升，HP100，早期传送/重启各3离地步随后恢复。离桌再回730重读、重启29再读不重复发奖，不用传送绕楼。
+- CPU宿主真实存储setItem→隔离文件，新进程读取同文件，结束及交接时SHA均一致，主档621B SHA9a226485…、兼容23B SHA8ff43eb2…，重启位置同，初始化位置短暂改后关图保存同摘要。仅任务和道具ID存在，未找到该奖励背包展示/使用入口，不称已验证实际可用。星光0、解锁维持1、三访问领取前已发生。渲染锁忙未启动浏览器，真实Web触屏/浏览器重启、Android、Windows、旧档/硬件FPS NOT RUN。无源码或包变化、正式地图/碰撞/联锁双挡架、冻结/主干/玩家档原样、新轨0m、无APK。72.5/100保持，实查15%。
+
 ## 2027-01-01 · 00:54 DryBank界石D最后局部代理 / HOLD、OFF，停止此方向
 
 - [9b7de1b](https://github.com/rrfdth2-sys/WindStars/commit/9b7de1bb5b8dd1b10b5eb5859a48f716b4fff503)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/9b7de1bb5b8dd1b10b5eb5859a48f716b4fff503/checks/c03-drybank-ledge-d-20261231/README.zh-CN.md) blob30f60922ad6f920751e1434698c458cc22024821，31项回读。D从原A独立构建，只匹配该石形状、位置、旋转生成132顶点260三角面单一固定代理，未叠B/C。+36原生跳/落/回走普攻正常，+18站姿无输入仍2.883s下移61.19cm、单步31.21cm；真实高档Chromium 14可信触摸、51实绘样本，198→354站姿下滑60cm，前后无输入仍下滑，镜头不是根因。鞋采样最深8.59cm入原石、陡面剑技承托一处误准。原原版误攀仍已知问题。
