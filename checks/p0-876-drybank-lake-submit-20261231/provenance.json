@@ -1,0 +1,225 @@
+{
+ "build": {
+  "before": {
+   "mode": "stock",
+   "source": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+   "raw": "574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee",
+   "observed": "42fb21e8c92f15e023248c3151ecbd667f4f5478672e839b62752490dc49158b",
+   "files": 101,
+   "fixed": 70,
+   "flags": 57,
+   "proof": "93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2"
+  },
+  "candidate": {
+   "mode": "stock",
+   "source": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+   "raw": "574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee",
+   "observed": "fb9cb6130120029ffc6c50fcf9345e73640094c3b7c482bd004882effe058037",
+   "files": 101,
+   "fixed": 70,
+   "flags": 57,
+   "proof": "93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2"
+  },
+  "originalDOM": "8eaa0f4a3757def19ce2765f142e0bc034b0d5a44de855d8df55ef3c0a7a141a",
+  "testDOM": "817ae447211a9e2be6c61846e6771e50bce19a35fc12cd941cfe10b06b9c8b79",
+  "onlyChangedDOM": [
+   "./assets/index-GP0WrtUG.js",
+   "./assets/index-BIMpTRxM.js"
+  ],
+  "overlay": "fa5fd499587633e9ecb025b82bf3e3273e8603f9809b0c8cd0c43e319f60b9ed"
+ },
+ "node": "v24.24.0",
+ "three": {
+  "WebGLRenderer.js": "35cea4871231c3fddc3517dcd03fc876bdb8f9e73f1a77042b35e3de0498c4cd",
+  "webgl/WebGLShadowMap.js": "7c157a05d05d1f3f4d1090dbb923a6f14f0f03e799d64680d278d2a55f915041",
+  "webgl/WebGLRenderLists.js": "60355cfaded59c50e2a846eb30702b80bf1b84ae201300685a0889411b032f73",
+  "webgl/WebGLInfo.js": "e6c56a02eaed28924ce31b76a67d7cebc717818f1ab5b87bc07320f975debddd",
+  "webgl/WebGLBufferRenderer.js": "e0f4a6f1edc8f72b901a2fe179548946eb11de54c6cef58a0aba59a32376fbd8",
+  "webgl/WebGLIndexedBufferRenderer.js": "35667f433fdeb02106ad4474489e59819ab14dff91f43eeabc42e7ed52a89776"
+ },
+ "source": {
+  "main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
+  "nature.ts": "5ce21918696aca8422e0d498dc2676e6870dda8907fb4727cb5fea0c511c7e86",
+  "eco.ts": "1d28d433fb2a6cb27328d5bee877c16f45e47a5f626b7cdd6fb379b482ab0c62",
+  "batch.ts": "ae5dcf828c3693474a885d741848cc82ecf130cb076d03ad616e94efb6bf5b06",
+  "render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+  "sky.ts": "4b4aab74586bf083159450a168c5635e299c6121a5e0722d27eec441768c6165",
+  "character.ts": "7ac2bd2be618e8d22632826a5e4d98090398b3be6777a9a92e0994ee1d02ff14",
+  "effects.ts": "182d73547dc8d1dadd141793827a1940f4523dc92dbf995dc3e35612c7ebee15",
+  "world/caverns.ts": "4e47a542d2f8e93d5a81522cab6ffe29aa31eb63f8024e3a248f2dcd3b3ce2ac",
+  "world/p0-terrain59.ts": "8b8e7aefc05ee2e77f5eab2d01e2d22530afce4ab5bc273298ed5e547a789a63",
+  "world/strata.ts": "4e8a854417b327efaf5c09f23b1c51d8fd1597436c5c3bc1fd81ce780cb8955f",
+  "world/cliff-tufts.ts": "e4d82226dca797afaac9caec3b044502725a2dab9300b0d5debdcf429b51c887"
+ },
+ "kit": "9f52f0d2337e5ae5964b4e8d75533c1f8a7f1e8c351f82379d77c3d1c1132d9a",
+ "lock": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f",
+ "launcher": "24ac29280b68077f01d4e621daecaa17e1d00527f40514b65349ecbab313cb50",
+ "input": {
+  "source": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+  "manifest": "574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee",
+  "qa": "42fb21e8c92f15e023248c3151ecbd667f4f5478672e839b62752490dc49158b",
+  "host": "c9c969f15770e06e2796fc2e3625630e3409960736014bae02dce0bb5d932086",
+  "actor": "",
+  "bones": 65,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "sprint",
+   "start",
+   "brake",
+   "turn",
+   "jump",
+   "air",
+   "fall",
+   "land",
+   "hard",
+   "climb",
+   "swim",
+   "glide",
+   "flight",
+   "slash1",
+   "slash2",
+   "slash3",
+   "slash4",
+   "charge",
+   "heavy",
+   "plunge",
+   "wind",
+   "frost",
+   "hit",
+   "dodge",
+   "recover"
+  ],
+  "tail": false,
+  "spawn": [
+   0,
+   18.337682575062146,
+   115
+  ],
+  "vehicles": 5,
+  "lifts": 2
+ },
+ "events": [
+  {
+   "type": "pointerdown",
+   "id": "stick",
+   "p": 31,
+   "x": 0,
+   "y": 0.6914212548015365,
+   "step": 157
+  },
+  {
+   "type": "pointermove",
+   "id": "stick",
+   "p": 31,
+   "x": 0,
+   "y": 0.9987195902688861,
+   "step": 319
+  },
+  {
+   "type": "pointerup",
+   "id": "stick",
+   "p": 31,
+   "x": 0,
+   "y": 0.9987195902688861,
+   "step": 397
+  },
+  {
+   "type": "lostpointercapture",
+   "id": "stick",
+   "p": 31,
+   "x": 0,
+   "y": 0.9987195902688861,
+   "step": 397
+  },
+  {
+   "type": "pointerdown",
+   "id": "run",
+   "p": 32,
+   "x": 0,
+   "y": 0,
+   "step": 415
+  },
+  {
+   "type": "pointerup",
+   "id": "run",
+   "p": 32,
+   "x": 0,
+   "y": 0,
+   "step": 427
+  },
+  {
+   "type": "lostpointercapture",
+   "id": "run",
+   "p": 32,
+   "x": 0,
+   "y": 0,
+   "step": 427
+  }
+ ],
+ "initialProfile": "empty memory",
+ "driver": "51d6145fc40229c0f838c5caaf46ccac1e5736bd2047edcc3229109839cfe372",
+ "observer": "b091daf3583e6bc716e4b61bce075f84b8f61c0b08bb7c69295a5009b95ee887",
+ "rawSha256": {
+  "preflight": "a641f5d7dc86150c9fd7439cf552c2aa1a3a59d4a08516ec34ce3c71aff6d527",
+  "stock": "aee4e3c13e21c9451f33a7fea05d9a4bf94270f30636c012ae05e94642627086",
+  "candidate": "94efec9e86b305f2509cb822c6beca9915c906c0be47eca3d89f676bae2c09c1"
+ },
+ "preflight": {
+  "excluded": true,
+  "reason": "Host pointer Y used width instead of height. Repaired the test adapter, retained original movement handler.",
+  "wrongDriver": "bacd4c7a6a782c5014a69d13a6847cf96913a2b8215331015ca78e8dd851b6dd",
+  "hostBox": {
+   "x": 0,
+   "y": 0,
+   "left": 0,
+   "top": 0,
+   "width": 300,
+   "height": 150,
+   "right": 300,
+   "bottom": 150
+  },
+  "webBox": [
+   110,
+   110
+  ],
+  "examples": [
+   [
+    157,
+    [
+     22.363296508789062,
+     0.784645094871521,
+     59.36296463012695
+    ],
+    4032,
+    5198158
+   ],
+   [
+    307,
+    [
+     22.38074493408203,
+     -0.6577652251720428,
+     49.3038215637207
+    ],
+    3890,
+    4989142
+   ],
+   [
+    427,
+    [
+     22.483049392700195,
+     -1.0664377814531325,
+     42.685523986816406
+    ],
+    3829,
+    5010759
+   ]
+  ]
+ },
+ "notices": [
+  "Two Three instances (bundled game + source r180 observer)",
+  "Deprecated initialization parameters",
+  "First identical DOM assertion rejected the changed module URL. validation.py compares exact bytes for every other field."
+ ]
+}
