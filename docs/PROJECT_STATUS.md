@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 03:03（UTC+8）｜独立桌面存档导出→新版原菜单预览 PASS，夜间检查点
+
+- [183cd3c](https://github.com/rrfdth2-sys/WindStars/commit/183cd3cf487f1e68be0a8d4cdc9b72bb32d75670) [报告](https://github.com/rrfdth2-sys/WindStars/blob/183cd3cf487f1e68be0a8d4cdc9b72bb32d75670/checks/k-876-drybank-desktop-qa-20270101/README.zh-CN.md)：原454818c和DryBank 876启动器独立QA只新增3个文件，原各120运行/101Web/70资源保留。受信主页面原可见按钮主动点击门控、一次性随机凭据、同源原封装校验、固定本地新文件/防覆盖/回读成功才确认，无网络上传、与W01诊断独立。禁WebGL隔离Chromium合成夹具旧版原菜单真点击导出542B，关闭后文件完整；新版原文件选择→预览1观景点1星光→取消，347B主档与23B兼容档不变，未授权/复用/重名拒绝。15,282B私有八项增量独立回读，未重打大包。
+- 未点确认恢复并重启、未测真实游戏/玩家档或Windows/Android实机，不拼接上轮原生旧档当完整迁移，无正式部署。保留原Profile，诊断JSON不是存档。原图/画质/游戏代码/存档协议键/冻基/联锁双挡架/主干PR不动，0m新轨，无APK。固定完整预览72.5/100；两既有工作线均已收口，额度实查6%，剩余关键为真实设备采样、实机存档/联程，不再重复同质云端试验。后续等设备记录或有额度且明确高价值工作时接续。
+
 ## 2027-01-01 02:53（UTC+8）｜湖岸渲染主负担归因及夜间阶段收尾
 
 - [0eadafd](https://github.com/rrfdth2-sys/WindStars/commit/0eadafdedcc826d8ef4812a2efeda0bbbf2a1fde) [只读报告](https://github.com/rrfdth2-sys/WindStars/blob/0eadafdedcc826d8ef4812a2efeda0bbbf2a1fde/checks/p0-876-drybank-lake-submit-20261231/README.zh-CN.md)：原DryBank高档泳步307，主1775笔/2137472面、镜面2102笔/2344638面、阴影54笔/510659面、调色1笔/2面；总3932笔/4992771面。ridge-tide与exchange.physical-lab两组铁路合1600笔/310568面，占40.69% draw；CommonTree_5 112笔/1027786面；Forge镜面453132面/主62064；既有不同投影或阴影重复对象不等于可删。三个视角单通道对象ID及排除蒙皮/实例后精确重复键均0。CPU清单与旧实绘63共同步号提交/面/角色/碰撞同，累计查询差64–65次；非硬件耗时。
