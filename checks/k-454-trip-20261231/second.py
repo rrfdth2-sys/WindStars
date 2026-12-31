@@ -73,7 +73,7 @@ def qa(label):
   prior=n
  steps={e['k']:e['n']for e in milestones}
  if label!='second-end':assert steps[label]==rows[-1]['n']
- else:assert status['exit'] is not None
+ else:assert status['exit'] is None
  anchor=steps['station-start']
  assert not jumps and not picked('ws-land') and not picked('atlas') and not picked('L+1')
  assert enabled(by[anchor],'call') and foot(by[anchor]) and by[anchor]['ground'] and not by[anchor]['axis']
@@ -93,22 +93,31 @@ def qa(label):
   out['dispatch']=dict(tap=called,firstAccepted=reply['n'],panel=reply['rail'],vehicle=reply['tide']['id'],body=reply['tide']['body'],initialS=by[called]['car'][1])
  if 'empty-rise' in steps:out['tideCart']=check(rows,steps,touch,ev)
  if label=='second-end':
-  done=event('complete') if p.get('complete') else None
-  if done:
-   assert done['documents']==1 and done['n']<=rows[-1]['n']
-   assert all(math.dist(r['p'],by[done['n']]['p'])<.03 and foot(r) and r['ground'] and not r['axis'] for r in rows if r['n']>=done['n'])
-   assert not any(t['n']>done['n']for t in touch)
-  out['runExit']=dict(exit=status['exit'],wallS=status.get('elapsedS'),hold=p.get('hold'),closedNormally=bool(done)and not p.get('hold') and status['exit']==0)
-  if p.get('restart'):
-   x=p['restart'];r=x['read'];n=p['lastN']
-   assert x['existing'] and x['highEntry'] and x['errors']==0 and r['ground'] and r['cap'] and r['stick'] and not r['busy'] and r['high']
-   assert r['guard']==[7784,5,2] and r['buffers']==[True,True] and r['solver']==[r['n'],r['n'],0]
-   assert p['lastAt']==by[n]['p'] and r['n']<n
-   result=compare(p['last'],x['stored'],p['lastAt'],r['position'])
-   result.update(internalStep=[n,r['n']],sessionJournalPersistence='NOT CLAIMED',newEntry=True,testProfileOnly=True,
-      beforeAndAfterPositionEqual=math.dist(p['lastAt'],r['position'])<.05)
-   out['isolatedRestart']=result
-  else:out['isolatedRestart']='NOT RUN'
+  notice=read(here/'operator-stop.json')
+  assert not p.get('complete') and not p.get('restart') and not p.get('hold') and not p['errors'] and not p['missing']
+  assert status['exit'] is None and notice['observerExitFromLauncher']is None and notice['toolReportedExit']==130
+  assert sha(b''.join(data['rawFrames']))==notice['rawFrameSHA256'] and rows[-1]['n']==notice['lastRawStep']==9396 and len(rows)==notice['rawSampleCount']
+  assert ev[-1]['k']==notice['lastCompletedMilestone']=='empty-rise' and not picked('rail/board')
+  assert [e['key'] for e in keys]==['rail/call']
+  tide=out['tideCart'];up=seg(steps['empty-rise'],rows[-1]['n']);last=up[-1];h=last['car'][1]
+  # Replayed frames prove physical movement only up to the external cutoff.
+  assert all(foot(r) and r['ground'] and not r['axis'] and not r['yard'] and not r['board'] and r['call'] and
+     enabled(r,'stop-tide') and not enabled(r,'board') and not enabled(r,'call') and r['car'][2]>=0 and
+     r['lift']['side']=='high' and r['lift']['permit'] and r['lift']['pins'][1] and r['lift']['gate'][1] and
+     r['lift']['align'][1] and not r['lift']['dy'] and not r['lift']['movingWithPin'] for r in up)
+  assert all(a['car'][1]<=b['car'][1]+.0001 for a,b in zip(up,up[1:]))
+  assert all(math.dist(r['p'],by[anchor]['p'])<.07 for r in rows if r['n']>=anchor)
+  assert last['tide']['arm']=='power' and last['tide']['block']=='upper' and last['car'][2]>1 and h<tide['upper']
+  assert abs(last['tide']['travel']-(h-tide['home']))<.025
+  out['upperPartial']=dict(firstReleased=up[0]['n'],lastObserved=last['n'],observations=len(up),
+     nominalHighS=tide['upper'],lastS=h,railAfterLiftM=h-tide['deck'],overallEmptyRailM=h-tide['home'],
+     vehicleTravelCounterM=last['tide']['travel'],remainingRailM=tide['upper']-h,speedAtCutMps=last['car'][2],
+     status=last['tide']['block'],lastPanel=last['rail'],station=last['station'],lastPosition=last['tide']['position'],
+     maxWaitDriftM=max(math.dist(r['p'],by[anchor]['p'])for r in rows if r['n']>=anchor),
+     requestToCutGameS=(last['n']-button('rail/call'))/60,requestToCutWallS=(last['at']-by[button('rail/call')]['at'])/1000,
+     upperStop='NOT RUN',pickup='NOT RUN',occupiedMotion='NOT RUN',walkAfterMine='NOT RUN')
+  out['runExit']=dict(exit=status['exit'],externalExit=notice['toolReportedExit'],closedNormally=False,nonzeroIsOperatorInterruption=True,
+       independentlyObservedLockRelease=notice['postExitLockProbe'],noInGameStopClaim=True)
  return out
 if __name__=='__main__':
  if len(sys.argv)<2:raise SystemExit('python3 -B second.py <phase> [--write]')

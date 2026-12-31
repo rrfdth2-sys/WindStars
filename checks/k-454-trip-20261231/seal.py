@@ -45,7 +45,13 @@ def checkpoint(work,label,previous=None):
     orders=(work/'orders.jsonl').read_bytes().splitlines(True)
     assert once['exclusive'] and once['attempts']==1 and once['started']
     if label in ('closed','second-end','map-hold'):
-        assert once['exit'] is not None
+        if label=='second-end':
+            # Operator interruption is separate from launcher status. Do not rewrite it.
+            note=read(here/'operator-stop.json')
+            assert once['exit'] is None and not p.get('complete') and note['toolReportedExit']==130
+            assert len(raw)==note['rawSampleCount'] and sha(b''.join(raw))==note['rawFrameSHA256']
+            assert events[-1]['name']=='milestone'and events[-1]['k']==note['lastCompletedMilestone']
+        else:assert once['exit'] is not None
     else:
         end=next(k for k,e in enumerate(events)if e['name']=='milestone'and e['k']==label)
         events=events[:end+1];e=events[-1];raw=raw[:e['frames']];touches=touches[:e['touches']]
