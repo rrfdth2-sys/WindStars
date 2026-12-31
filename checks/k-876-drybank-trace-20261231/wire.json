@@ -1,0 +1,74 @@
+{
+ "scope": "Node port and JVM only. Picker messages simulated; document provider NOT RUN.",
+ "results": [
+  {
+   "name": "night-recess",
+   "bytes": 28057,
+   "sha": "c2fe167c9370c5a20c1d248a48bf2a9a5f8436ec89f9f9be4cc5ebe5bdde22b8",
+   "commands": [
+    [
+     "begin",
+     85
+    ],
+    [
+     "chunk",
+     32813
+    ],
+    [
+     "chunk",
+     4689
+    ]
+   ],
+   "replies": [
+    "next",
+    "next",
+    "picker",
+    "written"
+   ],
+   "statuses": [
+    "正在传送本机记录，请稍候…",
+    "请选择保存位置，等待系统写入回执…",
+    "已写入所选 JSON 文档。"
+   ],
+   "javaByteEqual": true,
+   "streamFailuresChecked": [
+    "null",
+    "write",
+    "flush",
+    "close"
+   ]
+  },
+  {
+   "name": "east-channel",
+   "bytes": 9568,
+   "sha": "6b31404413dd71888fa13e19a113bdc1a1273d057b959e040414e155e753a355",
+   "commands": [
+    [
+     "begin",
+     84
+    ],
+    [
+     "chunk",
+     12805
+    ]
+   ],
+   "replies": [
+    "next",
+    "picker",
+    "written"
+   ],
+   "statuses": [
+    "正在传送本机记录，请稍候…",
+    "请选择保存位置，等待系统写入回执…",
+    "已写入所选 JSON 文档。"
+   ],
+   "javaByteEqual": true,
+   "streamFailuresChecked": [
+    "null",
+    "write",
+    "flush",
+    "close"
+   ]
+  }
+ ]
+}

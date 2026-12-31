@@ -1,0 +1,39 @@
+{
+ "scope": "simulated DOM, port notices and flags, no device or trusted touch",
+ "tests": [
+  "idle default off",
+  "reject synthetic or child",
+  "reject subframe or unexpected entry",
+  "one button complete",
+  "view JSON",
+  "no native port reveals JSON without false receipt or browser download",
+  "clipboard failure selects text",
+  "wrong source, origin, trust, legacy port and missing port rejected",
+  "export activation required",
+  "duplicate click and stale acknowledgement ignored",
+  "no success before picker",
+  "out of order rejected",
+  "open picker preserves transfer",
+  "cancel preserves record",
+  "busy restores controls",
+  "failed restores controls",
+  "timeout distinct from success",
+  "late picker signal then written",
+  "8 MiB limit",
+  "landing armed only",
+  "background clears armed landing",
+  "no warp no recording",
+  "actual land hook starts first row in test double",
+  "native pause stops and resume stays idle",
+  "visibility stops and resume stays idle",
+  "freeze stops and resume stays idle",
+  "pagehide stops and resume stays idle",
+  "empty manual not exportable"
+ ],
+ "notices": {
+  "noBridge": "当前没有安卓诊断导出通道，请查看或复制 JSON。",
+  "cancelled": "已取消保存，记录仍可查看或复制。",
+  "timeout": "没有收到保存回执，请先检查目标文件或复制 JSON。",
+  "written": "已写入所选 JSON 文档。"
+ }
+}
