@@ -200,4 +200,185 @@ r['coach']={'id':allcoach[0]['id'],'handles':allcoach[0]['handles'],'empty':tr(s
  'seatedAt':sat0,'outbound':tr(depart,far),'return':tr(back,home),'atWindowUntil':stand,'stoodAt':stood,
  'peakGapM':max(c['peakGap']for c in allcoach),'passengerRailM':train(home)['total']-train(depart)['total'],'crossOut':walkPlate(done('cabin:aisle',1),done('cabin:foot'),-1),
  'ashore':ashore,'totalM':train(ashore)['total'],'buttons':[[e['n'],e['note']['text']]for e in events if e['event']=='coach']}
+if log('done','checkpoint:high'):
+ call=action('call')
+ assert len(log('action','call'))==1 and done('checkpoint:high')==call==done('until:atSouth')
+ assert cart and cart[0]['n']<=call and norm(rec(call)['p'],rec(done('walk:station-center'))['p'])<.05
+ assert rec(call)['call'] and rec(call)['foot']=='ready' and rec(call)['button']==event('action','call')['note']
+ assert abs(rec(call)['s']-1.8)<1e-6 and rec(call)['v']==0 and rec(call)['cap'] and rec(call)['ground'] and not rec(call)['busy']
+ assert all(q['s']==rec(call)['s'] and not q['calling'] and not(q['mounted'] and q['r']) for q in records[:call])
+ way=single(log('menu','east'))
+ assert way['note']['leg']=='home' and way['note']['active'] and '松岭南站' in way['note']['text'] and '东坡绕行' in way['note']['text']
+ assert way['n']==done('guide:east') and ashore<way['n']<call
+ leg=rowsOf(ashore,call)
+ assert all(q['cap'] and not q['busy'] and not q['mounted'] and not q['wall'] and not q['swim'] and not q['wet'] for q in leg)
+ assert all(norm(a['p'],b['p'])<.2 for a,b in zip(leg,leg[1:]))
+ nav=single(clusters(leg,lambda q:q['guideActive']))
+ assert all(q['nav']=='home' and q['foot']=='guide' and not q['call'] for q in nav)
+ seen=[k for k,_ in groupby([way['note']['index']]+[q['i'] for q in nav])]
+ assert seen==list(range(11,23))
+ first=next(q for q in leg if q['call'])
+ assert not rec(call)['guideActive'] and rec(call)['gap']<.5 and nav[-1]['n']<first['n']<=call
+ assert all(q['cap'] and q['ground'] and q['foot']=='ready' and not q['guideActive'] for q in leg if q['call'])
+ w=walking(leg)
+ w.update({'spatialM':integral(leg,'p'),'firstNav':way['n'],'lastNav':nav[-1]['n'],'choice':way['note']['text'],'indices':seen,
+  'waypoints':[[q['label'],q['n'],q['p']]for q in events if q['event']=='done' and q['label'].startswith('walk:') and ashore<q['n']<call],
+  'firstTideUI':cart[0]['n'],'firstCallEnabled':first['n'],'arrivalGap':rec(call)['gap'],'stationHint':rec(call)['hint'],'call':call,'button':rec(call)['button'],
+  'carSBeforeCall':rec(call)['s'],'shell':rec(call)['shell'],'priorCarStillParked':True,'strideObservation':[]})
+ for lo,hi in w['air']:
+  assert hi==lo and rec(lo-1)['ground'] and rec(hi+1)['ground']
+  w['strideObservation'].append([[q['n'],q['p'],q['air'],q['ground'],q['wet'],q['wall']] for q in rowsOf(lo-1,hi+1)])
+ r['eastWalk']=w
+if log('done','checkpoint:high') and len(records)>call:
+ waiting=single(clusters(records,lambda q:q['calling']))
+ assert waiting[0]['n']==call+1 and all(norm(q['p'],rec(call)['p'])<.01 for q in waiting)
+ assert all(q['ground'] and not q['busy'] and q['cap'] and not q['barrierClear'] for q in waiting)
+ r['waiting']={'first':waiting[0]['n'],'last':waiting[-1]['n'],'grounded':len(waiting),'maxFootDriftM':max(norm(q['p'],rec(call)['p']) for q in waiting)}
+ if log('done','until:seated'):
+  arrive=done('until:high')
+  board=action('board')
+  sat=done('until:seated')
+  assert call<arrive<board<sat
+  assert len(log('action','board'))==1 and waiting[-1]['n']<arrive
+  assert all(gate(rec(n),'high') and rec(n)['board'] and not rec(n)['busy'] and rec(n)['v']==0 and rec(n)['station']=='m02.silver-ridge.a' for n in (arrive,board))
+  assert all(rec(n)['lock']==rec(n)['seated']=='west' and rec(n)['proved'] and not rec(n)['moving'] for n in (arrive,board))
+  assert rec(sat)['mounted'] and rec(sat)['rider'] and rec(sat)['station']=='m02.silver-ridge.a'
+  assert trips and trips[0]['loaded']==False and trips[0]['permitStep']<arrive
+  assert abs(trips[0]['dyM']-58.435)<.01
+  active=single(clusters(records[call:],lambda q:q['mounted']))
+  assert active[0]['n']>board and active[0]['n']<=sat
+  assert all(not q['barrierClear'] for q in active)
+  r['pickup']={'arrived':arrive,'tapped':board,'seated':sat,'boardingSolves':sat-board,'v':rec(board)['v'],
+     'origin':rec(call)['station'],'station':rec(board)['station'],'p':rec(sat)['p'],'prompt':rec(board)['hint'],
+     'firstMounted':active[0]['n'],'lastMounted':active[-1]['n'],'continuousMounted':len(active),'exitVisibleWhileRolling':sum(q['exit']and not q['cap']and abs(q['v'])>0 for q in active),
+     'empty':traceTravel(records[call-1:arrive])}
+  lifts=log('action','lift')
+  for i,a in enumerate(lifts):
+   q=rec(a['n'])
+   assert q['mounted'] and q['rider'] and q['upDown'] and q['ready'] and q['arm']=='brake' and q['v']==0 and q['fit']
+   assert gate(q,'high' if i%2==0 else 'low')
+   if len(trips)>i+1:assert a['n']<trips[i+1]['from'] and trips[i+1]['loaded']
+  if log('done','until:dock'):
+   down=done('until:dock')
+   assert gate(rec(down),'low') and trips[1]['permitStep']==down and trips[1]['loaded'] and len(lifts)==1 and len(trips)==2
+   assert abs(trips[0]['dyM']+trips[1]['dyM'])<.01 and sat<lifts[0]['n']<down and rec(down)['mounted'] and rec(down)['rider']
+   r['oneDescent']={'atLow':down,'verticalM':abs(trips[1]['dyM']),'atDeck':rec(down)['s'],'highToDeckRailM':traceTravel(records[sat-1:done('reverse:deck')])['railM']}
+  if log('done','until:out'):
+   dock=done('until:dock')
+   stationLow=done('reverse:low')
+   stop=action('exit')
+   out=done('until:out')
+   assert len(trips)==2 and len(lifts)==1 and gate(rec(dock),'low') and trips[1]['permitStep']==dock
+   assert trips[1]['dyM']<0
+   assert sat<lifts[0]['n']<dock<done('reverse:signal')<action('main')<done('until:main')<=action('auto')<action('low')<stationLow<stop<out
+   for q in (rec(stationLow),rec(stop),rec(out)):
+    assert q['station']=='m02.tide-ledge.b' and q['v']==0 and math.isclose(q['s'],rec(call)['s'],abs_tol=.0001)
+    assert q['lock']==q['seated']=='main' and q['proved'] and not q['moving']
+   assert rec(stop)['exit'] and rec(stop)['mounted'] and rec(stop)['arm']=='brake'
+   q=rec(out)
+   assert not q['mounted'] and not q['busy'] and q['board'] and q['cap'] and q['ground'] and not q['wet'] and q['layer']=='L-2'
+   assert len(log('action','exit'))==1
+   r['low']={'firstLowDock':dock,'arrival':stationLow,'exitTap':stop,'standing':out,'p':q['p'],'layer':q['layer'],'station':q['station'],'speed':q['v'],
+    'arm':rec(stop)['arm'],'immediateRiderBit':q.get('rider'),'cap':q['cap'],'board':q['board'],'freeToTravelByRailGuard':q['barrierClear'],
+    'mountedRail':traceTravel(records[sat-1:stationLow]),'loadedVerticalM':sum(abs(t['dyM'])for t in trips[1:]),
+    'railAndLiftsM':traceTravel(records[sat-1:stationLow])['railM']+sum(abs(t['dyM'])for t in trips[1:])}
+   rest=records[out-1:]
+   assert all(not q['mounted'] and not q['busy'] and q['cap'] and not q['calling'] and q['v']==0 and abs(q['s']-rest[0]['s'])<.0001 for q in rest)
+   r['afterExit']=walking(rest)
+   r['afterExit']['sameCarDriftM']=max(norm(q['body'],rest[0]['body']) for q in rest)
+   r['afterExit']['staleRiderTrueSolves']=sum(q.get('rider') is True for q in rest)
+   r['afterExit']['guardClearSolves']=sum(q['barrierClear'] for q in rest)
+   r['afterExit']['stickApplied']=sum(q['stick']!=[0,0]for q in rest)
+ 
+ if log('done','until:seated'):
+  seated=single(clusters(records[call:],lambda q:q['mounted']))
+  assert all(q['riding']=='ride' and q['live'] and q['telemetry'] and q['forward'] and q['reverse']
+     and not q['barrierClear'] and q['busy'] and not q['cap'] and q['stick']==[0,0] and not q['keys'] for q in seated)
+  offsets=[norm(q['p'],q['body']) for q in seated]
+  assert max(offsets)<1 and max(offsets)-min(offsets)<.05
+  assert all(q.get('rider')for q in seated if q['n']>=sat)
+  assert all(norm(a['p'],b['p'])<.18 for a,b in zip(seated,seated[1:]))
+  r['rider']={'seatOccupancySolves':len(seated),'footCapsuleDisabled':len(seated),'driverControlsPresent':len(seated),
+    'riderFlagLagAtBoardSolves':sum(not q.get('rider') for q in seated),
+    'avatarToBody3DM':metrics(offsets),'largestAdjacent3DM':max(norm(a['p'],b['p'])for a,b in zip(seated,seated[1:])),
+    'stationaryStick':True,'mode':'ride','movingExitVisibilityIsNotPermission':True}
+  def linear(prefix,direction):
+   span=[q for q in records if q['phase']==prefix]
+   if not span:return
+   first=span[0];prev=rec(first['n']-1)
+   assert all(q['mounted'] and q.get('rider') and q['v']*direction>=-1e-6 for q in span)
+   assert all((b['s']-a['s'])*direction>=-.001 for a,b in zip([prev]+span,span))
+   assert first['n']>sat
+   return traceTravel([prev]+span)
+  r['driverSections']={label:linear('reverse:'+label,-1)for label in ['deck','signal','low'] if log('done','reverse:'+label)}
+  if log('done','until:out'):
+   assert not any(q['busy'] or q['forward'] or q['reverse'] or q['mounted'] for q in rest)
+   assert all(q['cap'] and q['identity'] for q in rest)
+   assert r['afterExit']['sameCarDriftM']<.05
+   r['rider']['exitSwitch']={'lastMounted':seated[-1]['n'],'standing':out,'footMode':rest[0]['foot'],
+    'rawRiderWhenGrounded':rest[0].get('rider'),'settledRailClear':rest[-1]['barrierClear']}
+ 
+ if log('done','journal:verify'):
+  assert len(log('journal','start'))==len(log('journal','verify'))==1
+  start=done('journal:start');finish=done('journal:verify')
+  before=event('journal','start');after=event('journal','verify')
+  assert start==before['n'] and finish==after['n'] and start<finish
+  for j in (before,after):assert j['note']['level']=='L-2' and not j['note']['active']
+  assert before['note']['title']=='悬瀑望台 · 菌檐垂露' and '沿北壁寻露' in before['note']['option'] and not before['note']['stamped']
+  assert after['note']['title']=='已收录 · 一滴过双檐' and '再访双檐' in after['note']['option'] and after['note']['stamped']
+  assert all(not q['stamped'] for q in records[:start])
+  steps=records[start:finish]
+  flow=[(q['nav'],q['i'])for q in steps if q['nav']=='cascade']
+  assert [k for k,_ in groupby(flow)]==[('cascade',i) for i in [1,2,3,4]]
+  assert not any(q['nav'] and q['nav']!='cascade' for q in steps)
+  stages=[]
+  for i,landmark in enumerate(['young','watch','fork','stamp'],1):
+   seg=single(clusters(steps,lambda q:q['nav']=='cascade' and q['i']==i))
+   assert all(q['guideActive'] and q['layer']=='L-2' and q['cap'] and not q['wet'] and not q['swim'] for q in seg)
+   stages.append({'goal':landmark,'from':seg[0]['n'],'to':seg[-1]['n'],'p':seg[-1]['p'],
+     'stoppedGrounded':sum(q['ground'] and q['vFoot']<.1 and q['foot']=='ready' for q in seg),
+     'messages':list(dict.fromkeys(q['cue']for q in seg if q['cue'] and not q['cue'].endswith(" m")))})
+  assert '站稳看北壁 · 找到小扇菌' in stages[0]['messages']
+  assert '看水珠落到下一层菌盖' in stages[1]['messages']
+  assert '已收录 · 一滴过双檐' in stages[3]['messages']
+  check=stages[-1]['from']
+  assert check==next(q['n']for q in records if q['stamped']) and check<=done('until:collected')<finish
+  assert stages[3]['to']<finish
+  assert all(q['stamped'] and q['cap'] and not q['busy']for q in records[check-1:])
+  assert all(not q['guideActive'] and q['nav']=='' and q['stamped']for q in records[stages[3]['to']:])
+  assert rec(finish)['ground'] and rec(finish)['foot']=='ready'
+  assert all(q['layer']=='L-2' and not q['wet'] and not q['swim']for q in rest)
+  assert all(norm(a['p'],b['p'])<.20 for a,b in zip(rest,rest[1:]))
+  assert abs(steps[0]['p'][1]+26)<.46 and xz(rec(check)['p'],[-106,-26,-160])<1.18
+  actual={p['label']:p for p in events if p['event']=='done' and p['label'].startswith('walk:') and p['n']>out}
+  waypoints=[{'n':p['n'],'phase':k,'p':p['p'],'ground':rec(p['n'])['ground'],'layer':rec(p['n'])['layer']}for k,p in actual.items()]
+  r['journal']={'scope':'this session only','select':before['note'],'menuStep':start,'enteredAgain':finish,
+     'menuAfter':after['note'],'collectStep':check,'stages':stages,'menuWhileRiding':False,
+     'afterPrompt':rec(finish)['cue'],'walkToFork':walking(records[out-1:start]),'loop':walking(records[start-1:finish]),'waypoints':waypoints}
+ if log('done','finish:end'):
+  assert log('done','journal:verify') and events[-1]['n']==len(records) and events[-1]['hash']==chain.hexdigest()
+  assert records[-1]['ground'] and not records[-1]['wall'] and records[-1]['hp']==100 and not records[-1]['keys']
+  assert records[-1]['stick']==[0,0] and records[-1]['layer']=='L-2'
+  assert not records[-1]['guideActive'] and records[-1]['stamped'] and records[-1]['barrierClear']
+  assert not records[-1]['busy'] and records[-1]['cap'] and records[-1]['vFoot']<.1
+  assert not any(q['wet'] or q['swim']for q in records[call-1:] if not q['busy'])
+  assert not any(q['hp']<100 for q in records)
+  assert records[-1]['solve']==records[-1]['restore']==len(records)
+  sprint=[q for q in keys if q[1]=='ShiftLeft']
+  assert all(not rec(n)['busy'] and ashore<n<call for n,k,b in sprint)
+  assert [v[2] for v in sprint]==[True,False]*(len(sprint)//2)
+  assert all(code in ['ShiftLeft','KeyS'] for _,code,down in keys)
+  drive=[q for q in keys if q[1]=='KeyS']
+  assert [v[2] for v in drive]==[True,False]*3
+  assert all(q['mounted'] for q in records[drive[0][0]-1:drive[-1][0]])
+  assert all(not rec(when)['busy'] for when,*_ in sticks)
+  captured=False
+  for when,x,y,op,sx,sy in sticks:
+   if op=='pointerdown':assert not captured;captured=True
+   elif op=='pointerup':assert captured and not sx and not sy;captured=False
+   else:assert op=='pointermove' and captured
+  assert not captured
+  r['end']={'n':records[-1]['n'],'p':records[-1]['p'],'hint':records[-1]['cue'],'hullId':records[-1]['shell'],
+   'stamped':records[-1]['stamped'],'grounded':records[-1]['ground'],'buttonsReleased':True,
+   'rawKeyS':drive,'footSprint':sprint,'thumbGestures':sum(1 for e in sticks if e[3]=='pointerdown')}
 print(json.dumps(rounded(r),indent=2,ensure_ascii=False))
