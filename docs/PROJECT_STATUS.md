@@ -1,5 +1,11 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 02:39（UTC+8）｜最新 DryBank Windows/Web 性能诊断 W01 独立交付
+
+- [dfd1295](https://github.com/rrfdth2-sys/WindStars/commit/dfd1295131ab4c693566f73e273e95f1a090b45b) [报告](https://github.com/rrfdth2-sys/WindStars/blob/dfd1295131ab4c693566f73e273e95f1a090b45b/checks/k-876-drybank-windows-trace-20270101/README.zh-CN.md)：最新DryBank 876原包、1774c9e诊断Web和daf8788独立桌面入口复用，清洁Web逐字节相同，诊断Web仅入口导出适配/版本/独立前缀与停车键两模块，99/101未动、70美术资源同、逆向恢复诊断101项；W01源码摘要34267cc…、清洁574e2a40…、诊断b4f00f4b…，记录默认关、GPU计时默认关。私有ZIP 19,835,058B、SHA ab3f017068bf1bbd0a067d23b1dd5db04d3dbf1d9d7694d9959d13dc2bc88b51，独立下载字节同、155清单、双101项启动校验与cmd静态核对通过，已交用户。
+- 原编译HTML/CSS与记录器在禁WebGL独立Chromium真实10次点击、自然10s、显示/Blob下载、防重名覆盖、失败回显；测试页模拟地图观测/落地，不是真实游戏帧率。14合成旧键值未变、旧值访问0、15读取/写入皆新前缀。清洁/记录独立新Profile，原包保留。实际Windows双击/高画质全场/硬件FPS/Android真机NOT RUN。
+- 操作：新目录解压，Node22/24和Edge/Chrome，Play-Trace.cmd，地表/地下各10秒站立3s、走2s退2s、转镜3s，导出JSON至Downloads/WindStars/DryBank-876-W01供分析。未混水中HOLD补丁，无APK、无主干合流、无关闭PR、原图/画质/冻结/存档/联锁双挡架原样，0新轨。完整可玩预览72.5/100，硬件性能门不加分。
+
 ## 2027-01-01 02:28（UTC+8）｜水中 HUD 修复候选真实触控/排版分项 PASS
 
 - [4473524](https://github.com/rrfdth2-sys/WindStars/commit/44735246957a4b26cf371bdaa83662d76fd0fc05) [报告](https://github.com/rrfdth2-sys/WindStars/blob/44735246957a4b26cf371bdaa83662d76fd0fc05/checks/c03-drybank-rise-display-20261231/README.zh-CN.md)：75c7ebc 同一候选高档844×390 Chromium实际出生→织藻浅滩→泳潜升返浅，42泳样本27跃/15升、提示与控件错位0；338步升与提示同步出现、428步同步撤下，21可信触摸均释放。三原图核验及12文字范围无所测溢出/重叠，提示字号小真机可读性待验；344、356两样本潜深比标示水柱0.1m高，原公式未改、未检查水底接触，不能判为穿模。实际游泳画面提交3889–3938、三角面4952210–5019942；仅软件渲染/高档场景计数，非硬件帧率。
