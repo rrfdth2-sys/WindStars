@@ -1,0 +1,16 @@
+{
+  "status": "Stopped at first save in CPU harness before input",
+  "reason": "ReferenceError: copy is not defined",
+  "steps": 0,
+  "attempts": 0,
+  "gameEdit": false,
+  "logDigest": "ec5f73759beb24e7c9a8453d59708f6e2a15d1aa9ecd5c57698b19bce1e4fae7",
+  "origin": "9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3",
+  "inputs": {
+    "native.py": "dee1a7d1bccfd1c3c1a7ab3b26b5fb021d52698cbf5097f6343bbe5cdbabeaf5",
+    "mount.ts": "cc5806ba15e2f0ce75e996ab0b2759e259e91dab3c0037a30dd0c3721cb8480a",
+    "context.js": "65b135fc0fceda619ee72b7ad564e46a1f2a88bf3cc4a44b58b8113f3af6baeb",
+    "regions.js": "441a526ecc4fea4114a846ef54af2fb160787e6cab5677f791916688219801d6"
+  },
+  "remedy": "Pass prepareV2Copy's own object into the test binding. Use a separate blank profile."
+}
