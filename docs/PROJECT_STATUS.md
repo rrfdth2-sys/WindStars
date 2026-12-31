@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 02:02（UTC+8）｜听风楼真实 Web 最终补测 HOLD，转设备
+
+- [3c3dea4](https://github.com/rrfdth2-sys/WindStars/commit/3c3dea41cd1faf0c021a8b547949c44b8b789148) [设备复测入口与实录](https://github.com/rrfdth2-sys/WindStars/blob/3c3dea41cd1faf0c021a8b547949c44b8b789148/checks/k-876-drybank-letter-reopen-20270101/README.zh-CN.md)：同一 DryBank 正常新档高画质可信触控到听风楼，门前站稳后成功开门（20个可信事件、34个采样）。开门等待要求42步，67.102s内仅12步，停在第253步；同段软件渲染较上一轮每步0.619s→1.789s，2.89倍，提前结束并释放锁。无游戏拒绝证据；未进入楼梯、领取、重读、完整重启均 NOT RUN。a7a0a28 原生奖励及同档重启去重 PASS 与92d2975实际Web二层保持分立，不拼接宣称全程。
+- 留下独立测试账户、原 Play-High.cmd、实地操作与任务/物品0→1→1→1核验说明；不清理任何玩家 Profile。结束云端同路径反复实绘，待硬件条件满足。无生产源码改动，保持原画质、正式地图、玩家档和冻结基线、铁路联锁双挡架、0m新轨、无APK。固定完整预览72.5/100，Windows/Android真实帧率未测。
+
 ## 2027-01-01 01:45（UTC+8）｜真实高画质 Web 水陆触控补验
 
 - [d1c3662](https://github.com/rrfdth2-sys/WindStars/commit/d1c3662d4ce9423d95e098c406f0881d143a9af9) [实录](https://github.com/rrfdth2-sys/WindStars/blob/d1c3662d4ce9423d95e098c406f0881d143a9af9/checks/c03-drybank-shore-web-20261231/README.zh-CN.md)：原 DryBank 同场可信触控，正常出生→织藻浅滩干地→步行涉水→游泳→下潜约1.80m→上浮→返岸→步行→松杆待机。第685步返岸姿态、691步接地、727步普通步行、781步待机，返程9.205m。123画面样本、26输入事件。63个游泳样本中52个提示“升”但键仍“跃”，确认文案与实际控件有时间差；未观测潜深超过水深。会话操作时限后新手势未收到可信按下，独立再起步/普攻/像素贴脚 NOT RUN，整段 HOLD，不能归因产品卡控。关闭API超时后进程和临时目录清理，锁释放。
