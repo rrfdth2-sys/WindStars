@@ -1,0 +1,80 @@
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -7,5 +7,13 @@
+ type Band = {radius:number};
+ const key=(x:number,y:number,z:number)=>(x*4096+y)*4096+z;
+-const cell=(n:number)=>Math.floor(n/16);
++// Keep the 16 m directory, domains and large-sweep checks. Test actual
++// members on a nested 2 m grid. Both span endpoints are inclusive.
++const cell=(n:number)=>Math.floor(n/2);
++const coarse=([x,y,z,X,Y,Z]:Span):Span=>[
++  Math.floor(x/8),Math.floor(y/8),Math.floor(z/8),
++  Math.floor(X/8),Math.floor(Y/8),Math.floor(Z/8)];
++function touches(a:Span,b:Span){
++  return a[0]<=b[3]&&a[3]>=b[0]&&a[1]<=b[4]&&a[4]>=b[1]&&a[2]<=b[5]&&a[5]>=b[2];
++}
+  // Same signed 12-bit cell domain as valid() and the full query index.
+  // Physics addressing only. This never authorizes movement or changes a map.
+@@ -66,5 +74,5 @@
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+   const set=raw.coSetEnabled.bind(raw);
+-  const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
++  const tiles=new Map<number,number[]>(),cold=new Map<number,Span>();
+   const last=new WeakMap<Band,Span>();
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+@@ -73,9 +81,11 @@
+     if(sealed.has(c.handle))return;
+     const b=bounds(c);
+-    if(!b || !valid(b))return;
++    if(!b)return;
++    const outer=coarse(b);
++    if(!valid(outer))return;
+     const mesh=c.shapeType()===R.ShapeType.TriMesh;
+     if(mesh)stats.mesh++;else stats.shallow++;
+-    cold.set(c.handle,mesh);
+-    visit(b,k=>{
++    cold.set(c.handle,b);
++    visit(outer,k=>{
+       const list=tiles.get(k);
+       if(list)list.push(c.handle);else tiles.set(k,[c.handle]);
+@@ -86,11 +96,19 @@
+   const handles:number[]=[];
+   let prepared=false,safe=false;
+-  const wake=(k:number)=>{
++  const wake=(k:number,sweep:Span)=>{
+     stats.visits++;
+     const group=tiles.get(k);
+     if(!group)return;
+-    for(const h of group)if(cold.delete(h))stats.activated++;
+-    // Permanent activation for the session. Reversals cannot re-suspend.
+-    tiles.delete(k);
++    // Once activated or edited, a handle cannot become cold again.
++    // Keep the rest in the same order for a later approach inside this cell.
++    let keep=0;
++    for(const h of group){
++      const member=cold.get(h);
++      if(!member)continue;
++      if(touches(sweep,member)){cold.delete(h);stats.activated++;}
++      else group[keep++]=h;
++    }
++    if(keep)group.length=keep;
++    else tiles.delete(k);
+   };
+   const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
+@@ -108,10 +126,12 @@
+       const old=last.get(band);
+       if(old && old[0]===a && old[1]===b && old[2]===c && old[3]===A && old[4]===B && old[5]===C)return;
+-      const now:Span=[a,b,c,A,B,C];
+-      if(valid(now)){visit(now,wake);last.set(band,now);}
++      // Store only a checked fine span. A change inside a 16 m cell must
++      // re-examine its remaining members before this solver runs.
++      const now:Span=[a,b,c,A,B,C],outer=coarse(now);
++      if(valid(outer)){visit(outer,k=>wake(k,now));last.set(band,now);}
+       else{
+-        const hits=player58?playerTiles58(now,tiles):null;
++        const hits=player58?playerTiles58(outer,tiles):null;
+         if(!hits){safe=false;return;}
+-        for(const k of hits)wake(k);
++        for(const k of hits)wake(k,now);
+         last.delete(band); // A later unverified step cannot reuse this exception.
+       }

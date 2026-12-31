@@ -1,0 +1,455 @@
+{
+ "rapier": "0.17.3",
+ "tests": [
+  {
+   "mode": "A",
+   "proof": [
+    {
+     "label": "initial",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 1
+    },
+    {
+     "label": "positive same coarse span",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 2
+    },
+    {
+     "label": "negative same coarse span",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 3
+    },
+    {
+     "label": "rising platform",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 4
+    },
+    {
+     "label": "reverse Z",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 5
+    },
+    {
+     "label": "three second prediction",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody"
+     ],
+     "count": 5,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 6
+    },
+    {
+     "label": "second body",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 4,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 7
+    },
+    {
+     "label": "diagonal next pose",
+     "masked": [
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 3,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 8
+    },
+    {
+     "label": "return",
+     "masked": [
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 3,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 9
+    },
+    {
+     "label": "public editor",
+     "masked": [
+      "far",
+      "old"
+     ],
+     "count": 2,
+     "invalidated": 1,
+     "bypass": 0,
+     "restored": 10
+    },
+    {
+     "label": "replacement",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 0,
+     "restored": 11
+    },
+    {
+     "label": "missing bound",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 1,
+     "restored": 11
+    },
+    {
+     "label": "out of domain",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 2,
+     "restored": 11
+    },
+    {
+     "label": "unverified large sweep",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 11
+    },
+    {
+     "label": "verified large sweep",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 12
+    },
+    {
+     "label": "throw after mask",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 41
+    }
+   ],
+   "direct": 0.949999988079071,
+   "late": 0.14999999105930328,
+   "actor": {
+    "x": 0,
+    "y": 0.24872399866580963,
+    "z": 0
+   },
+   "final": {
+    "indexed": 13,
+    "mesh": 1,
+    "shallow": 12,
+    "tiles": 34,
+    "activated": 10,
+    "invalidated": 2,
+    "steps": 44,
+    "bypass": 3,
+    "masked": 1,
+    "peak": 6,
+    "restored": 41,
+    "scans": 89,
+    "visits": 174,
+    "remaining": 1,
+    "unvisited": 4
+   }
+  },
+  {
+   "mode": "B",
+   "proof": [
+    {
+     "label": "initial",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "same+",
+      "same-",
+      "sameY",
+      "sameZ",
+      "velocity"
+     ],
+     "count": 10,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 1
+    },
+    {
+     "label": "positive same coarse span",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "same-",
+      "sameY",
+      "sameZ",
+      "velocity"
+     ],
+     "count": 9,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 2
+    },
+    {
+     "label": "negative same coarse span",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "sameY",
+      "sameZ",
+      "velocity"
+     ],
+     "count": 8,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 3
+    },
+    {
+     "label": "rising platform",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "sameZ",
+      "velocity"
+     ],
+     "count": 7,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 4
+    },
+    {
+     "label": "reverse Z",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody",
+      "velocity"
+     ],
+     "count": 6,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 5
+    },
+    {
+     "label": "three second prediction",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old",
+      "otherBody"
+     ],
+     "count": 5,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 6
+    },
+    {
+     "label": "second body",
+     "masked": [
+      "diagonal",
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 4,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 7
+    },
+    {
+     "label": "diagonal next pose",
+     "masked": [
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 3,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 8
+    },
+    {
+     "label": "return",
+     "masked": [
+      "far",
+      "late",
+      "old"
+     ],
+     "count": 3,
+     "invalidated": 0,
+     "bypass": 0,
+     "restored": 9
+    },
+    {
+     "label": "public editor",
+     "masked": [
+      "far",
+      "old"
+     ],
+     "count": 2,
+     "invalidated": 1,
+     "bypass": 0,
+     "restored": 10
+    },
+    {
+     "label": "replacement",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 0,
+     "restored": 11
+    },
+    {
+     "label": "missing bound",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 1,
+     "restored": 11
+    },
+    {
+     "label": "out of domain",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 2,
+     "restored": 11
+    },
+    {
+     "label": "unverified large sweep",
+     "masked": [],
+     "count": 0,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 11
+    },
+    {
+     "label": "verified large sweep",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 12
+    },
+    {
+     "label": "throw after mask",
+     "masked": [
+      "far"
+     ],
+     "count": 1,
+     "invalidated": 2,
+     "bypass": 3,
+     "restored": 41
+    }
+   ],
+   "direct": 0.949999988079071,
+   "late": 0.14999999105930328,
+   "actor": {
+    "x": 0,
+    "y": 0.24872399866580963,
+    "z": 0
+   },
+   "final": {
+    "indexed": 13,
+    "mesh": 1,
+    "shallow": 12,
+    "tiles": 34,
+    "activated": 10,
+    "invalidated": 2,
+    "steps": 44,
+    "bypass": 3,
+    "masked": 1,
+    "peak": 10,
+    "restored": 41,
+    "scans": 89,
+    "visits": 206,
+    "remaining": 1,
+    "unvisited": 4
+   }
+  }
+ ]
+}
