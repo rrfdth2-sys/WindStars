@@ -1,0 +1,168 @@
+{
+  "scope": "876 source check and prior redacted Web trace verification only. No ride or save creation here.",
+  "buildFlags": [
+    "M02_UNIFIED_YARD",
+    "M02_UNIFIED_YARD_BENCH",
+    "M02_UNIFIED_YARD_DOCK",
+    "M02_UNIFIED_YARD_SEAT",
+    "M02_YARD_SAFE_RELOAD",
+    "M02_YARD_SHAFT_CLOSED_RECEIVER",
+    "PRIVATE_M02_R8_COACH"
+  ],
+  "observed": "93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2",
+  "lineAnchors": {
+    "interlocks": {
+      "file": "cartography/m02-unified-yard.local",
+      "lines": [
+        76,
+        79,
+        83
+      ]
+    },
+    "dispatch": {
+      "file": "cartography/m02-unified-yard.local",
+      "lines": [
+        221,
+        222,
+        223,
+        224,
+        225,
+        229,
+        233,
+        237,
+        238,
+        325
+      ]
+    },
+    "arrival": {
+      "file": "cartography/m02-coach-service.local",
+      "lines": [
+        129,
+        131,
+        132,
+        134,
+        136,
+        142,
+        143,
+        145,
+        154,
+        157,
+        161,
+        163
+      ]
+    },
+    "plate": {
+      "file": "cartography/m02-transfer-native-fixture",
+      "lines": [
+        440,
+        456,
+        458,
+        459,
+        460,
+        464
+      ]
+    },
+    "separateDockRoll": {
+      "file": "cartography/m02-transfer-travel",
+      "lines": [
+        208,
+        212
+      ]
+    },
+    "seat": {
+      "file": "cartography/m02-docked-passenger.local",
+      "lines": [
+        22,
+        34,
+        36,
+        41,
+        44,
+        46,
+        51,
+        82
+      ]
+    },
+    "view": {
+      "file": "cartography/m02-cabin-camera.local",
+      "lines": [
+        76,
+        81,
+        90,
+        93,
+        142
+      ]
+    },
+    "dryFloor": {
+      "file": "cartography/m02-coach-service.local",
+      "lines": [
+        35,
+        36,
+        38,
+        39,
+        39,
+        40,
+        41
+      ]
+    },
+    "safeSave": {
+      "file": "cartography/m02-coach-service.local",
+      "lines": [
+        313,
+        315,
+        315,
+        316
+      ]
+    },
+    "save": {
+      "file": "main",
+      "lines": [
+        104,
+        285,
+        288,
+        304,
+        305,
+        306,
+        313,
+        315,
+        446,
+        452,
+        516,
+        521
+      ]
+    },
+    "persist": {
+      "file": "core/save",
+      "lines": [
+        257,
+        261,
+        263,
+        267,
+        268
+      ]
+    },
+    "restore": {
+      "file": "world/world",
+      "lines": [
+        320,
+        389,
+        390,
+        395,
+        397
+      ]
+    }
+  },
+  "previous": {
+    "commit": "e6532acb8d51e31734679932a408dfe74219b841",
+    "verified": "4d391e5324ea7025baac1cf04ea2c4ea874aa1f826392f9b0bb40d9d09422261",
+    "firstReceipt": "d2efe12d2e9276b94bb3f5d845b2d43d754c64b9e6700d107a1f5edcd32816b5",
+    "followReceipt": "ddf0a7a1fe09f269104feb09a8867628048ee68b914acda154e89a844ff6da8f",
+    "count": 1,
+    "afterReopen": [
+      "clock",
+      "position"
+    ],
+    "starHash": "7dd2dea52e09d3ce954876f2d7e933f9dab0469bd0d59d96e1b0cb3eb62d0058",
+    "priorProfileRead": false
+  },
+  "distinction": "Plate span is determined by edge and sill at the actual stop. The 0.42 m dock roll and 0.42 s pose blend do not measure the span."
+}
