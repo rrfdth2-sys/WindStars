@@ -209,4 +209,92 @@ if log('done','until:seated'):
   r['afterExit']['staleRiderTrueSolves']=sum(q.get('rider') is True for q in rest)
   r['afterExit']['guardClearSolves']=sum(q['barrierClear'] for q in rest)
   r['afterExit']['stickApplied']=sum(q['stick']!=[0,0]for q in rest)
+
+if log('done','until:seated'):
+ seated=single(clusters(records,lambda q:q['mounted']))
+ assert all(q['riding']=='ride' and q['live'] and q['telemetry'] and q['forward'] and q['reverse']
+    and not q['barrierClear'] and q['busy'] and not q['cap'] and q['stick']==[0,0] and not q['keys'] for q in seated)
+ offsets=[norm(q['p'],q['body']) for q in seated]
+ assert max(offsets)<1 and max(offsets)-min(offsets)<.05
+ assert all(q.get('rider')for q in seated if q['n']>=sat)
+ assert all(norm(a['p'],b['p'])<.18 for a,b in zip(seated,seated[1:]))
+ r['rider']={'seatOccupancySolves':len(seated),'footCapsuleDisabled':len(seated),'driverControlsPresent':len(seated),
+   'riderFlagLagAtBoardSolves':sum(not q.get('rider') for q in seated),
+   'avatarToBody3DM':metrics(offsets),'largestAdjacent3DM':max(norm(a['p'],b['p'])for a,b in zip(seated,seated[1:])),
+   'stationaryStick':True,'mode':'ride','movingExitVisibilityIsNotPermission':True}
+ def linear(prefix,direction):
+  span=[q for q in records if q['phase']==prefix]
+  if not span:return
+  first=span[0];prev=rec(first['n']-1)
+  assert all(q['mounted'] and q.get('rider') and q['v']*direction>=-1e-6 for q in span)
+  assert all((b['s']-a['s'])*direction>=-.001 for a,b in zip([prev]+span,span))
+  assert first['n']>sat
+  return traceTravel([prev]+span)
+ r['driverSections']={label:linear('reverse:'+label,-1)for label in ['deck','signal','low'] if log('done','reverse:'+label)}
+ if log('done','until:out'):
+  assert not any(q['busy'] or q['forward'] or q['reverse'] or q['mounted'] for q in rest)
+  assert all(q['cap'] and q['identity'] for q in rest)
+  assert r['afterExit']['sameCarDriftM']<.05
+  r['rider']['exitSwitch']={'lastMounted':seated[-1]['n'],'standing':out,'footMode':rest[0]['foot'],
+   'rawRiderWhenGrounded':rest[0].get('rider'),'settledRailClear':rest[-1]['barrierClear']}
+
+if log('done','journal:verify'):
+ assert len(log('journal','start'))==len(log('journal','verify'))==1
+ start=done('journal:start');finish=done('journal:verify')
+ before=event('journal','start');after=event('journal','verify')
+ assert start==before['n'] and finish==after['n'] and start<finish
+ for j in (before,after):assert j['note']['level']=='L-2' and not j['note']['active']
+ assert before['note']['title']=='悬瀑望台 · 菌檐垂露' and '沿北壁寻露' in before['note']['option'] and not before['note']['stamped']
+ assert after['note']['title']=='已收录 · 一滴过双檐' and '再访双檐' in after['note']['option'] and after['note']['stamped']
+ assert all(not q['stamped'] for q in records[:start])
+ steps=records[start:finish]
+ flow=[(q['nav'],q['i'])for q in steps if q['nav']=='cascade']
+ assert [k for k,_ in groupby(flow)]==[('cascade',i) for i in [1,2,3,4]]
+ assert not any(q['nav'] and q['nav']!='cascade' for q in steps)
+ stages=[]
+ for i,landmark in enumerate(['young','watch','fork','stamp'],1):
+  seg=single(clusters(steps,lambda q:q['nav']=='cascade' and q['i']==i))
+  assert all(q['guideActive'] and q['layer']=='L-2' and q['cap'] and not q['wet'] and not q['swim'] for q in seg)
+  stages.append({'goal':landmark,'from':seg[0]['n'],'to':seg[-1]['n'],'p':seg[-1]['p'],
+    'stoppedGrounded':sum(q['ground'] and q['vFoot']<.1 and q['foot']=='ready' for q in seg),
+    'messages':list(dict.fromkeys(q['cue']for q in seg if q['cue'] and not q['cue'].endswith(" m")))})
+ assert '站稳看北壁 · 找到小扇菌' in stages[0]['messages']
+ assert '看水珠落到下一层菌盖' in stages[1]['messages']
+ assert '已收录 · 一滴过双檐' in stages[3]['messages']
+ check=stages[-1]['from']
+ assert check==next(q['n']for q in records if q['stamped']) and check<=done('until:collected')<finish
+ assert stages[3]['to']<finish
+ assert all(q['stamped'] and q['cap'] and not q['busy']for q in records[check-1:])
+ assert all(not q['guideActive'] and q['nav']=='' and q['stamped']for q in records[stages[3]['to']:])
+ assert rec(finish)['ground'] and rec(finish)['foot']=='ready'
+ assert all(q['layer']=='L-2' and not q['wet'] and not q['swim']for q in rest)
+ assert all(norm(a['p'],b['p'])<.20 for a,b in zip(rest,rest[1:]))
+ assert abs(steps[0]['p'][1]+26)<.46 and xz(rec(check)['p'],[-106,-26,-160])<1.18
+ actual={p['label']:p for p in events if p['event']=='done' and p['label'].startswith('walk:')}
+ waypoints=[{'n':p['n'],'phase':k,'p':p['p'],'ground':rec(p['n'])['ground'],'layer':rec(p['n'])['layer']}for k,p in actual.items()]
+ r['journal']={'scope':'this session only','select':before['note'],'menuStep':start,'enteredAgain':finish,
+    'menuAfter':after['note'],'collectStep':check,'stages':stages,'menuWhileRiding':False,
+    'afterPrompt':rec(finish)['cue'],'walkToFork':walking(records[out-1:start]),'loop':walking(records[start-1:finish]),'waypoints':waypoints}
+if log('done','finish:end'):
+ assert log('done','journal:verify') and events[-1]['n']==len(records) and events[-1]['hash']==chain.hexdigest()
+ assert records[-1]['ground'] and not records[-1]['wall'] and records[-1]['hp']==100 and not records[-1]['keys']
+ assert records[-1]['stick']==[0,0] and records[-1]['layer']=='L-2'
+ assert not records[-1]['guideActive'] and records[-1]['stamped'] and records[-1]['barrierClear']
+ assert not records[-1]['busy'] and records[-1]['cap'] and records[-1]['vFoot']<.1
+ assert not any(q['wet'] or q['swim']for q in records[call-1:] if not q['busy'])
+ assert not any(q['hp']<100 for q in records)
+ assert records[-1]['solve']==records[-1]['restore']==len(records)
+ assert all(code=='KeyS'for _,code,down in keys)
+ assert [v[2] for v in keys]==[True,False]*3
+ assert all(q['mounted'] for q in records[keys[0][0]-1:keys[-1][0]])
+ assert all(not rec(when)['busy'] for when,*_ in sticks)
+ captured=False
+ for when,x,y,op,sx,sy in sticks:
+  if op=='pointerdown':assert not captured;captured=True
+  elif op=='pointerup':assert captured and not sx and not sy;captured=False
+  else:assert op=='pointermove' and captured
+ assert not captured
+ r['end']={'n':records[-1]['n'],'p':records[-1]['p'],'hint':records[-1]['cue'],'hullId':records[-1]['shell'],
+  'stamped':records[-1]['stamped'],'grounded':records[-1]['ground'],'buttonsReleased':True,
+  'rawKeyS':keys,'thumbGestures':sum(1 for e in sticks if e[3]=='pointerdown')}
 print(json.dumps(rounded(r),indent=2,ensure_ascii=False))

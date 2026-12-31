@@ -21,6 +21,7 @@ start=previous.get('last',0)+1
 events=stream('events')
 ev=[json.loads(b) for b in events]
 chosen=[q for q in ev if (q['event']=='done' and q['label']==where) or (q['event']=='prefix' and where=='prefix-'+str(q['n']))]
+chosen=[q for q in chosen if q['n']>=start][:1]
 assert chosen,where
 last=chosen[-1]['n']
 assert last>=start
