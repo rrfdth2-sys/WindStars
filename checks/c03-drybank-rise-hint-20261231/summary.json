@@ -1,0 +1,245 @@
+{
+ "status": "PASS_LOCAL_HUD_AND_ORIGINAL_CALLBACKS_ONLY",
+ "production": "HOLD / OFF",
+ "previousWeb": {
+  "commit": "d1c3662d4ce9423d95e098c406f0881d143a9af9",
+  "sha256": "b0426f9ca60acbfd6620e372824960d11d7c6b7f210f9fe2831a4b3ea0358403",
+  "readOnlyReplay": true,
+  "frames": 123,
+  "swim": 63,
+  "mismatchesA": 52,
+  "mismatchesB": 0,
+  "deepRetained": [
+   427,
+   433,
+   439,
+   445,
+   451,
+   457,
+   463,
+   469,
+   475,
+   481,
+   487
+  ],
+  "onlyGuidanceChanged": [
+   307,
+   313,
+   319,
+   325,
+   331,
+   337,
+   343,
+   349,
+   355,
+   361,
+   367,
+   373,
+   379,
+   385,
+   391,
+   397,
+   403,
+   409,
+   415,
+   421,
+   493,
+   499,
+   505,
+   511,
+   517,
+   523,
+   529,
+   535,
+   541,
+   547,
+   553,
+   559,
+   565,
+   571,
+   577,
+   583,
+   589,
+   595,
+   601,
+   607,
+   613,
+   619,
+   625,
+   631,
+   637,
+   643,
+   649,
+   655,
+   661,
+   667,
+   673,
+   679
+  ]
+ },
+ "valueProbes": 18,
+ "paired": {
+  "fixed": 314,
+  "ordinary": 313,
+  "landingStep": 13,
+  "dtSeconds": 0.016666666666666666,
+  "controls": 19,
+  "swim": [
+   79,
+   222
+  ],
+  "rise": [
+   [
+    114,
+    146
+   ],
+   [
+    186,
+    214
+   ]
+  ],
+  "shallowMismatches": [
+   82,
+   0
+  ],
+  "changedOnlyRoute": 82,
+  "sameFrameRows": 313,
+  "sameMediumRows": 313,
+  "sameSaveObservations": 6,
+  "sameRoundedQuaternionRows": 313,
+  "fullPoseExact": false,
+  "poseProbe": {
+   "probe": "Separate normal-boot prefix. No inference for later unrounded poses.",
+   "through": 147,
+   "receipts": {
+    "A": {
+     "prefixMatch": true,
+     "prefixSha": "55d65bd279ec1a9310be1a59a352897d6362e30cdfa00cc0c518b6600bcea30a",
+     "privateObservationSha": "aea619beafac6ea22a064d46549a7f7da01103d4d7ecc35f267b7e887d0fdfe5",
+     "samples": 146
+    },
+    "B": {
+     "prefixMatch": true,
+     "prefixSha": "51f3b4d750e5529eb27c4c8735a800bfea8ee8157f4a1d65db0198563fd8d45a",
+     "privateObservationSha": "e69fa33522dcf31cb6d3852e265ed74e3fc66d98b9dfda7ed9962ed116deb87b",
+     "samples": 146
+    }
+   },
+   "pairs": 9490,
+   "unequal": 3668,
+   "translation": {
+    "value": 9.644816117669725e-14,
+    "step": 87,
+    "bone": 25
+   },
+   "rotationRad": {
+    "value": 6.159037452637751e-13,
+    "step": 32,
+    "bone": 18
+   },
+   "scale": {
+    "value": 2.599213258449895e-13,
+    "step": 32,
+    "bone": 63
+   },
+   "maxRafIncrementDifferenceMs": 3.637978807091713e-12,
+   "maxResidualAccumulatorDifferenceSeconds": 4.908573547623973e-13
+  },
+  "sameAssetsLoaded": 63,
+  "lastQueries": 68174,
+  "lastRegistered": 19605,
+  "lastActive": 106,
+  "arrival": [
+   22.24943,
+   0.59132,
+   58.93763
+  ],
+  "idle": [
+   22.23581,
+   0.62155,
+   59.02468
+  ],
+  "edgeSteps": [
+   [
+    21,
+    "dry-left",
+    "奔跑",
+    "跃",
+    "✧ 流灯茶棚　31 m"
+   ],
+   [
+    79,
+    "shallows",
+    "潜水",
+    "跃",
+    "按住潜水下潜"
+   ],
+   [
+    102,
+    "dive",
+    "潜水",
+    "跃",
+    "按住潜水下潜"
+   ],
+   [
+    123,
+    "rise",
+    "潜水",
+    "升",
+    "按住潜水下潜 · 按住「升」上浮"
+   ],
+   [
+    147,
+    "returned-to-shallow",
+    "潜水",
+    "跃",
+    "按住潜水下潜"
+   ],
+   [
+    152,
+    "swim-back",
+    "潜水",
+    "跃",
+    "按住潜水下潜"
+   ],
+   [
+    222,
+    "surface-jump",
+    "潜水",
+    "跃",
+    "按住潜水下潜"
+   ],
+   [
+    224,
+    "jump-edge",
+    "奔跑",
+    "跃",
+    "✧ 流灯茶棚　35 m"
+   ],
+   [
+    286,
+    "shore",
+    "奔跑",
+    "跃",
+    "✧ 流灯茶棚　31 m"
+   ],
+   [
+    314,
+    "dry-right",
+    "奔跑",
+    "跃",
+    "✧ 流灯茶棚　31 m"
+   ]
+  ]
+ },
+ "unchanged": "Original assets, controller, water, solves and locks. Test-specific build pin only.",
+ "notRun": [
+  "new browser rendering",
+  "pixel comparison / wrapping",
+  "trusted touch",
+  "Android",
+  "Windows hardware",
+  "full journey",
+  "unrounded transforms after 147 at component precision"
+ ]
+}
