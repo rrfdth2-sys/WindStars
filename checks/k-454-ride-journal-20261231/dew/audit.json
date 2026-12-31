@@ -1,0 +1,708 @@
+{
+  "chain": "6a289f171f460cf9089b57add92534578aa9163e47d68482968e56aa636c41ea",
+  "parts": [
+    [
+      "dispatch",
+      1,
+      3600,
+      "2af8d8cf784dba9038c26c6f202391814c239767cdd14776e879199e4d16a780"
+    ],
+    [
+      "empty",
+      3601,
+      6000,
+      "65d5fdda32b551acb614335b2f7d08f9d559e5aa9c0cc45af4f5710508f7e280"
+    ],
+    [
+      "pickup",
+      6001,
+      10642,
+      "632406d9b5e1aa13ebaed1789565fb886f84660c02208fca944b8ae8c6d6de4e"
+    ],
+    [
+      "deck",
+      10643,
+      15742,
+      "14d8500b875fc1faae5a71585f8091348d9a305dc0433b63ea58b07ea4aaee33"
+    ],
+    [
+      "return",
+      15743,
+      22012,
+      "6acbf969ed4ccd25fb629227b11faddf6964538a2a67d7b83130ca7b2c162154"
+    ],
+    [
+      "platform",
+      22013,
+      27455,
+      "b7da4215090e8cd41e7c63acd4be88f09ca036b4045f16a824f598d192ac4796"
+    ],
+    [
+      "dew",
+      27456,
+      28942,
+      "6a289f171f460cf9089b57add92534578aa9163e47d68482968e56aa636c41ea"
+    ]
+  ],
+  "solves": 28942,
+  "simSeconds": 482.3666667,
+  "web": "029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917",
+  "source": "3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024",
+  "mode": "CPU host with production callbacks, one fresh game, never joined to any earlier Web run",
+  "map": {
+    "x": -84.525,
+    "z": -182.91,
+    "label": "传送至 L0 · X -84.5 / Z -182.9",
+    "accepted": true,
+    "before": 24,
+    "after": 25,
+    "notice": "地图选点 · L0"
+  },
+  "approach": {
+    "from": 57,
+    "to": 321,
+    "pos0": [
+      -84.5247955,
+      29.6208254,
+      -182.9100037
+    ],
+    "pos1": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "xzM": 13.8290257,
+    "dry": 265,
+    "solves": 265,
+    "ground": 264,
+    "air": [
+      [
+        81,
+        81
+      ]
+    ],
+    "contacts": [],
+    "max3DStepM": 0.0779283
+  },
+  "station": {
+    "n": 321,
+    "p": [
+      -93.7660217,
+      29.0688864,
+      -193.162796
+    ],
+    "gapFromWebXZ": 0.0434749
+  },
+  "events": 95,
+  "keys": 6,
+  "stickEvents": 1272,
+  "peer": "da02a6416f1fe279",
+  "body": 803158892473,
+  "parent": 337,
+  "sameObject": true,
+  "allSolves": true,
+  "bufferPairEnabled": 28942,
+  "fallbackOrBypass": 0,
+  "health": [
+    100,
+    100
+  ],
+  "colliders": {
+    "owned": 7784,
+    "activeRange": [
+      106,
+      326
+    ],
+    "peakWakes": 249,
+    "retire": 214
+  },
+  "cartMaxAdjacentStep3DM": 0.0200005,
+  "lifts": [
+    {
+      "loaded": false,
+      "from": 2436,
+      "to": 5454,
+      "movingSolves": 3019,
+      "dyM": 58.4351948,
+      "cartDyM": 58.4351959,
+      "riderDyM": 0.0,
+      "railS": 36.0833076,
+      "targetSide": "high",
+      "permitStep": 5516,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -93.7660217,
+        29.0688864,
+        -193.162796
+      ]
+    },
+    {
+      "loaded": true,
+      "from": 15791,
+      "to": 18809,
+      "movingSolves": 3019,
+      "dyM": -58.4351948,
+      "cartDyM": -58.4351959,
+      "riderDyM": -58.4351959,
+      "railS": 36.0833076,
+      "targetSide": "low",
+      "permitStep": 18871,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -95.9029531,
+        -24.9369999,
+        -169.1934679
+      ]
+    },
+    {
+      "loaded": true,
+      "from": 18932,
+      "to": 21950,
+      "movingSolves": 3019,
+      "dyM": 58.4351948,
+      "cartDyM": 58.4351959,
+      "riderDyM": 58.4351959,
+      "railS": 36.0833076,
+      "targetSide": "high",
+      "permitStep": 22012,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -95.9029531,
+        33.498196,
+        -169.1934679
+      ]
+    },
+    {
+      "loaded": true,
+      "from": 22073,
+      "to": 25091,
+      "movingSolves": 3019,
+      "dyM": -58.4351948,
+      "cartDyM": -58.4351959,
+      "riderDyM": -58.4351959,
+      "railS": 36.0833076,
+      "targetSide": "low",
+      "permitStep": 25153,
+      "pinConflict": 0,
+      "gateOpenWhileMoving": 0,
+      "tractionWhileMoving": 0,
+      "positionAtEnd": [
+        -95.9029531,
+        -24.9369999,
+        -169.1934679
+      ]
+    }
+  ],
+  "actions": [
+    [
+      321,
+      "call",
+      "召唤潮汐矿车"
+    ],
+    [
+      10604,
+      "board",
+      null
+    ],
+    [
+      15742,
+      "lift",
+      "启动升降机"
+    ],
+    [
+      18883,
+      "lift",
+      "启动升降机"
+    ],
+    [
+      22024,
+      "lift",
+      "启动升降机"
+    ],
+    [
+      27161,
+      "main",
+      "← 潮汐廊原线"
+    ],
+    [
+      27211,
+      "auto",
+      "手动停靠"
+    ],
+    [
+      27212,
+      "low",
+      "潮汐廊站"
+    ],
+    [
+      27375,
+      "exit",
+      null
+    ]
+  ],
+  "notReady": [],
+  "waiting": {
+    "first": 322,
+    "last": 10591,
+    "grounded": 10270,
+    "maxFootDriftM": 0.0
+  },
+  "pickup": {
+    "arrived": 10592,
+    "tapped": 10604,
+    "seated": 10637,
+    "boardingSolves": 33,
+    "v": 0,
+    "origin": "m02.tide-ledge.b",
+    "station": "m02.silver-ridge.a",
+    "p": [
+      -95.9780004,
+      29.5558,
+      -192.6775914
+    ],
+    "prompt": "",
+    "firstMounted": 10636,
+    "lastMounted": 27375,
+    "continuousMounted": 16740,
+    "exitVisibleWhileRolling": 7199,
+    "empty": {
+      "start": 321,
+      "end": 10592,
+      "s": [
+        1.8,
+        131.1003458
+      ],
+      "railM": 129.3003458,
+      "body3DM": 187.7363568,
+      "maxAbsSpeed": 1.15
+    }
+  },
+  "loadedRoundTrip": {
+    "firstLow": 18871,
+    "backHigh": 22012,
+    "verticalM": 116.8703896,
+    "atDeck": 36.0833076,
+    "highToDeckRailM": 95.0170382
+  },
+  "low": {
+    "lowAgain": 25153,
+    "arrival": 27363,
+    "exitTap": 27375,
+    "standing": 27407,
+    "p": [
+      -90.02,
+      -25.5280004,
+      -198.24
+    ],
+    "layer": "L-2",
+    "station": "m02.tide-ledge.b",
+    "speed": 0,
+    "arm": "brake",
+    "immediateRiderBit": true,
+    "cap": true,
+    "board": true,
+    "freeToTravelByRailGuard": true,
+    "mountedRail": {
+      "start": 10637,
+      "end": 27363,
+      "s": [
+        131.1003458,
+        1.8
+      ],
+      "railM": 129.3003458,
+      "body3DM": 304.6067535,
+      "maxAbsSpeed": 1.15
+    },
+    "loadedVerticalM": 175.3055845,
+    "railAndLiftsM": 304.6059303
+  },
+  "afterExit": {
+    "from": 27407,
+    "to": 28942,
+    "pos0": [
+      -90.02,
+      -25.5280004,
+      -198.24
+    ],
+    "pos1": [
+      -105.8340302,
+      -25.9879011,
+      -160.000061
+    ],
+    "xzM": 74.8648299,
+    "dry": 1536,
+    "solves": 1536,
+    "ground": 1535,
+    "air": [
+      [
+        27499,
+        27499
+      ]
+    ],
+    "contacts": [],
+    "max3DStepM": 0.0771278,
+    "sameCarDriftM": 0.0,
+    "staleRiderTrueSolves": 70,
+    "guardClearSolves": 1536,
+    "stickApplied": 1048
+  },
+  "rider": {
+    "seatOccupancySolves": 16740,
+    "footCapsuleDisabled": 16740,
+    "driverControlsPresent": 16740,
+    "riderFlagLagAtBoardSolves": 1,
+    "avatarToBody3DM": [
+      0.4105568,
+      0.4105676
+    ],
+    "largestAdjacent3DM": 0.0200005,
+    "stationaryStick": true,
+    "mode": "ride",
+    "movingExitVisibilityIsNotPermission": true,
+    "exitSwitch": {
+      "lastMounted": 27375,
+      "standing": 27407,
+      "footMode": "ready",
+      "rawRiderWhenGrounded": true,
+      "settledRailClear": true
+    }
+  },
+  "driverSections": {
+    "deck": {
+      "start": 10642,
+      "end": 15740,
+      "s": [
+        131.1003458,
+        36.0833076
+      ],
+      "railM": 95.0170382,
+      "body3DM": 95.0178557,
+      "maxAbsSpeed": 1.15
+    },
+    "signal": {
+      "start": 25165,
+      "end": 27149,
+      "s": [
+        36.0833076,
+        2.55
+      ],
+      "railM": 33.5333076,
+      "body3DM": 33.53331,
+      "maxAbsSpeed": 1.15
+    },
+    "low": {
+      "start": 27213,
+      "end": 27363,
+      "s": [
+        2.55,
+        1.8
+      ],
+      "railM": 0.75,
+      "body3DM": 0.75,
+      "maxAbsSpeed": 0.7028382
+    }
+  },
+  "journal": {
+    "scope": "this session only",
+    "select": {
+      "title": "悬瀑望台 · 菌檐垂露",
+      "option": "◇沿北壁寻露沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。",
+      "level": "L-2",
+      "stamped": false,
+      "active": false
+    },
+    "menuStep": 28348,
+    "enteredAgain": 28922,
+    "menuAfter": {
+      "title": "已收录 · 一滴过双檐",
+      "option": "◇再访双檐沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。",
+      "level": "L-2",
+      "stamped": true,
+      "active": false
+    },
+    "collectStep": 28734,
+    "stages": [
+      {
+        "goal": "young",
+        "from": 28349,
+        "to": 28469,
+        "p": [
+          -100.338707,
+          -25.9879488,
+          -160.006546
+        ],
+        "stoppedGrounded": 36,
+        "messages": [
+          "站稳看北壁 · 找到小扇菌"
+        ]
+      },
+      {
+        "goal": "watch",
+        "from": 28470,
+        "to": 28608,
+        "p": [
+          -96.9511032,
+          -25.9878992,
+          -160.0002747
+        ],
+        "stoppedGrounded": 84,
+        "messages": [
+          "站稳看北壁 · 等菌檐凝露",
+          "看水珠落到下一层菌盖"
+        ]
+      },
+      {
+        "goal": "fork",
+        "from": 28609,
+        "to": 28733,
+        "p": [
+          -105.8253708,
+          -25.9879011,
+          -160.000061
+        ],
+        "stoppedGrounded": 1,
+        "messages": [
+          "在岔口停步收录"
+        ]
+      },
+      {
+        "goal": "stamp",
+        "from": 28734,
+        "to": 28889,
+        "p": [
+          -105.8340302,
+          -25.9879011,
+          -160.000061
+        ],
+        "stoppedGrounded": 154,
+        "messages": [
+          "已收录 · 一滴过双檐"
+        ]
+      }
+    ],
+    "menuWhileRiding": false,
+    "afterPrompt": "",
+    "walkToFork": {
+      "from": 27407,
+      "to": 28348,
+      "pos0": [
+        -90.02,
+        -25.5280004,
+        -198.24
+      ],
+      "pos1": [
+        -105.9997864,
+        -25.9879049,
+        -160.2729492
+      ],
+      "xzM": 56.9269491,
+      "dry": 942,
+      "solves": 942,
+      "ground": 941,
+      "air": [
+        [
+          27499,
+          27499
+        ]
+      ],
+      "contacts": [],
+      "max3DStepM": 0.0771278
+    },
+    "loop": {
+      "from": 28348,
+      "to": 28922,
+      "pos0": [
+        -105.9997864,
+        -25.9879049,
+        -160.2729492
+      ],
+      "pos1": [
+        -105.8340302,
+        -25.9879011,
+        -160.000061
+      ],
+      "xzM": 17.9378809,
+      "dry": 575,
+      "solves": 575,
+      "ground": 575,
+      "air": [],
+      "contacts": [],
+      "max3DStepM": 0.0770122
+    },
+    "waypoints": [
+      {
+        "n": 27496,
+        "phase": "walk:low-door",
+        "p": [
+          -91.6862411,
+          -25.5738977,
+          -198.2400513
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27546,
+        "phase": "walk:edges",
+        "p": [
+          -93.8792572,
+          -25.8457616,
+          -198.2400513
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27579,
+        "phase": "walk:edge-end",
+        "p": [
+          -94.689621,
+          -25.9598707,
+          -198.240036
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27643,
+        "phase": "walk:turn",
+        "p": [
+          -96.9205246,
+          -25.9879831,
+          -200.905014
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27714,
+        "phase": "walk:west",
+        "p": [
+          -100.8672867,
+          -25.9879011,
+          -200.0294495
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27798,
+        "phase": "walk:main",
+        "p": [
+          -105.8778,
+          -25.9878782,
+          -200.0007324
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 27943,
+        "phase": "walk:to-fork",
+        "p": [
+          -105.9976425,
+          -25.9879011,
+          -190.1752014
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 28348,
+        "phase": "walk:north",
+        "p": [
+          -105.9997864,
+          -25.9879049,
+          -160.2729492
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 28440,
+        "phase": "walk:young",
+        "p": [
+          -100.338707,
+          -25.987882,
+          -160.006546
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 28532,
+        "phase": "walk:watch",
+        "p": [
+          -96.9511032,
+          -25.9878992,
+          -160.0002747
+        ],
+        "ground": true,
+        "layer": "L-2"
+      },
+      {
+        "n": 28742,
+        "phase": "walk:round",
+        "p": [
+          -105.8340302,
+          -25.9879011,
+          -160.000061
+        ],
+        "ground": true,
+        "layer": "L-2"
+      }
+    ]
+  },
+  "end": {
+    "n": 28942,
+    "p": [
+      -105.8340302,
+      -25.9879011,
+      -160.000061
+    ],
+    "hint": "",
+    "hullId": 803158892473,
+    "stamped": true,
+    "grounded": true,
+    "buttonsReleased": true,
+    "rawKeyS": [
+      [
+        10642,
+        "KeyS",
+        true
+      ],
+      [
+        15740,
+        "KeyS",
+        false
+      ],
+      [
+        25165,
+        "KeyS",
+        true
+      ],
+      [
+        27149,
+        "KeyS",
+        false
+      ],
+      [
+        27213,
+        "KeyS",
+        true
+      ],
+      [
+        27363,
+        "KeyS",
+        false
+      ]
+    ],
+    "thumbGestures": 14
+  }
+}
