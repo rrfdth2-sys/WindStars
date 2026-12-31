@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:31 DryBank界石C真实实绘正例及陡坡反例 / HOLD、OFF
+
+- [d68acd7](https://github.com/rrfdth2-sys/WindStars/commit/d68acd7b9765813b485b30948a6749c22c82d9a3)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/d68acd7b9765813b485b30948a6749c22c82d9a3/checks/c03-drybank-stone-20261231/README.zh-CN.md) blob 0aab993e5db2279d2cdf7cb59faf673f1ca2a3fc，33项回读。DryBank原A与C高档真实Chromium受信触屏，两局各29指针事件、首9相对输入一致；A左冲后误攀、120步空中按跳126滑翔；C起跳120、198落地222待机、转镜及384行走408挥剑432/438待机，多点释放、原画质/627刚体19636注册体、双挡架同。未验证早跳陡面实绘。
+- 原生同输入相对+18早跳路线A误攀后滑翔，C正常跳但在72.5°陡石面127–300步显示idle/grounded且速度0，2.883s横移11.16cm下滑54.10cm；132步双脚采样最小距石面24.44/8.96cm，后续个别点2.46cm低于局部顶面。不能称理想落脚。非实验级微差，而是可见站姿下滑反例。保留原DryBank，不合C，不叠B，不弱化验收。C原522面原资源/模型65骨28动画同，30探测与原实际镜头证据保留，实绘锁释放。私有161770B、47项回读及正反补丁核验。真实安卓/Windows及全角度实绘NOT RUN；正式图、冻结4f11028、主干、旧档、联锁双挡架保持，0新轨、无APK。72.5/100不增、实际17%。
+
 ## 2027-01-01 · 00:20 DryBank独立安卓逐帧诊断源合流完成 / DEVICE HOLD
 
 - [1774c9e](https://github.com/rrfdth2-sys/WindStars/commit/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3)，[交付](https://github.com/rrfdth2-sys/WindStars/blob/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3/checks/k-876-drybank-trace-20261231/DELIVERY.zh-CN.md) blob a2b9b981fdf3109d29f14594193d52210d128609、[实测](https://github.com/rrfdth2-sys/WindStars/blob/1774c9e5a58766dc1c99aac8d7ee3a5c51ff49a3/checks/k-876-drybank-trace-20261231/README.zh-CN.md) blob 23699435a07eee859c92cfff84e6945b1e53fc7d，4次隔离提交回读。只用最新DryBank基线34267cc…/574e2a40…与已验2b13ed3/daf8788诊断工具，独立应用 art.windstars.drybank876.trace1，默认记录/GPU OFF，独立玩家及诊断通道、无自动上传。107项工程摘要ef45d275c070f5664989a77ab46bea5090596f837c84bb0543fefb0e45cae064，101诊断Web清单cc236e9da085a8a5bcd39548bcda4fb121fad839e137cb1a6c6618355f1df717、70资源与原版同。Java16类编译、28DOM/19系统模拟通过。
