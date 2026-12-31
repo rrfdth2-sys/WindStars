@@ -1,0 +1,82 @@
+{
+  "scope": "Separate stopped-car rejection and permission check using the downloaded source and its offline dependencies. No rendering or named marker count.",
+  "status": "PASS",
+  "steps": 254,
+  "sha256": "f5d3b2655a95e987963ea4433f685937644eb393109b6ce8a204a888d5152010",
+  "source": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+  "web": "574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee",
+  "archive": "45ecc5a4fc16d823e3a4f71c67a9f10356fd06cd56e97d6656484553a489b7ef",
+  "inputs": 3234,
+  "station": "m02.tide-ledge.b",
+  "stationPos": [
+    -90.0199966430664,
+    -25.57390151977539,
+    -198.24000549316406
+  ],
+  "board": 61,
+  "seated": 93,
+  "refused": 119,
+  "message": "请先停靠，正常下车并走回站台",
+  "target": [
+    "L0",
+    0,
+    115
+  ],
+  "protected": true,
+  "saveUnchangedAtRefusal": true,
+  "legacyStable": true,
+  "phaseRanges": [
+    [
+      "",
+      1,
+      32
+    ],
+    [
+      "walk",
+      33,
+      61
+    ],
+    [
+      "board",
+      62,
+      92
+    ],
+    [
+      "ride",
+      93,
+      133
+    ],
+    [
+      "exit",
+      134,
+      164
+    ],
+    [
+      "walk",
+      165,
+      222
+    ],
+    [
+      "",
+      223,
+      254
+    ]
+  ],
+  "stationary": true,
+  "bodyStable": true,
+  "railMetres": 0,
+  "exit": 133,
+  "groundControl": 165,
+  "walkXZ": 0.6043014534072966,
+  "sameRequest": 221,
+  "finalGround": 254,
+  "finalXYZ": [
+    -0.00011910250032087788,
+    18.298231735229493,
+    114.99938201904297
+  ],
+  "originalProgress": true,
+  "staleLiftSnapshotAtSecondRequest": true,
+  "boardOfferedOnFoot": true,
+  "notes": "A stale lift rider diagnostic is visible after exit. The real ride state, capsule, reboard offer and travel permission have recovered. No long route, reload or physical device here."
+}
