@@ -13,9 +13,15 @@ def trace(path,item):
  b=(path/f).read_bytes()
  assert len(b)==item['bytes']<=72000 and sha(b)==item['sha256']
  return lzma.decompress(b)
-def streams(d):
- raw=read(d/'streams.json')
- assert raw['prePostVerified']
+def streams(d,prefix=False):
+ raw=read(d/('prefix.json' if prefix else 'streams.json'))
+ if prefix:
+  assert raw['preflightVerified'] and raw['postCheckPending'] and raw['through']==1968
+ else:
+  assert raw['prePostVerified'] and raw['prefixSha']==sha((d/'prefix.json').read_bytes())
+  base=read(d/'prefix.json')['streams']
+  for name,part in base.items():
+   assert raw['streams'][name]['parts'][:len(part['parts'])]==part['parts']
  records={}
  for name,k in raw['streams'].items():
   rows=[]
@@ -30,7 +36,7 @@ def eco(v):
  return bool(v['ground'] and v['cap'] and not (v['air'] or v['wet'] or v['swim'] or v['busy']) and v['hp']==100)
 def counts(a):return {k:len(v)for k,v in a.items()}
 def title(x):return re.sub(r'^(?:✧|◇|\d+|传送至)\s*|\s*L\+2$','',x).strip()
-def audit(d,raw):
+def audit(d,raw,prefix=False):
  frames,events,touch,changes=[[json.loads(x) for x in raw[k]] for k in ('frames','events','touch','changes')]
  identity,start,menu=[read(d/(k+'.json')) for k in ['identity','start','catalog']]
  prod=read(root/'inputs.json')
@@ -165,7 +171,7 @@ def audit(d,raw):
   result.append(unit);cursor=end
  assert cursor==len(frames) and progress==state
  assert sum(e['accepted'] for e in events)==sum(x['phase'].startswith('travel/')for x in frames)
- if (d/'end.json').exists():
+ if not prefix and (d/'end.json').exists():
   final=read(d/'end.json')
   assert final['source']==identity['source'] and final['count']==len(events) and final['through']==final['solves']==len(frames)
   assert final['hash']==chain.hexdigest() and final['live'] and not final['dialog'] and not final['buttons'] and valid(final['save'])==progress
@@ -188,5 +194,12 @@ def existing(name,x):
  else:raise RuntimeError('missing archived result '+name)
 if __name__=='__main__':
  d=root/'cpu'
- a=audit(d,streams(d))
- show(a);existing('cpu.json',a)
+ p=audit(d,streams(d,True),True)
+ assert p['through']==1968 and p['markers']==18
+ existing('prefix.json',p)
+ if '--prefix' in sys.argv:show(p)
+ else:
+  assert (d/'end.json').is_file()
+  a=audit(d,streams(d))
+  assert a['byPoint'][:len(p['byPoint'])]==p['byPoint']
+  show(a);existing('cpu.json',a)

@@ -20,12 +20,20 @@ def block(dst,key,blob):
  if p.exists():assert p.read_bytes()==body
  else:p.write_bytes(body)
  return dict(file=key,bytes=len(body),sha256=sha(body))
-def seal(dst,name,raw):
+def seal(dst,name,raw,prior=None):
  safe(raw)
  lines=raw.splitlines(keepends=True)
  assert all(x.endswith(b'\n') for x in lines)
  for x in lines:json.loads(x)
  i=0;parts=[]
+ if prior:
+  # Reuse the immutable archived prefix. Reject altered or non-contiguous data.
+  for part in prior['parts']:
+   count=part['rows']
+   b=(dst/part['file']).read_bytes()
+   assert sha(b)==part['sha256'] and lzma.decompress(b)==b''.join(lines[i:i+count])
+   i+=count;parts.append(part)
+  assert i==prior['rows'] and sha(b''.join(lines[:i]))==prior['sha256']
  while i<len(lines):
   n=min(2100,len(lines)-i)
   while True:
@@ -43,19 +51,31 @@ def setup(src):
  assert b'ReferenceError: copy is not defined' in log and b'Original source and Web rechecked 1' in log
  fields=load(src/'identity.json')
  dump(root/'setup.json',dict(status="Stopped at first save in CPU harness before input",reason="ReferenceError: copy is not defined",steps=0,attempts=0,gameEdit=False,logDigest=sha(log),origin=fields['source'],inputs=fields['inputs'],remedy="Pass prepareV2Copy's own object into the test binding. Use a separate blank profile."))
-def cpu(src):
+def cpu(src,prefix=False):
  dst=root/'cpu';dst.mkdir(exist_ok=True)
  log=src.with_suffix('.log').read_bytes()
- assert b'Original source and Web rechecked 0' in log
+ if not prefix:assert b'Original source and Web rechecked 0' in log
  info=load(src/'identity.json')
  for f,h in info['inputs'].items():assert sha((root/f).read_bytes())==h
  assert not (src/'actions.jsonl').read_bytes()
- for k in ['start','end','identity','catalog']:
+ for k in (['start','identity','catalog'] if prefix else ['start','end','identity','catalog']):
   x=(src/(k+'.json')).read_bytes()
   json.loads(x);put(dst/(k+'.json'),x)
- streams={k:seal(dst,k,(src/(s+'.jsonl')).read_bytes()) for k,s in [('frames','steps'),('touch','gestures'),('changes','changes'),('events','visits')]}
+ data={k:(src/(s+'.jsonl')).read_bytes()for k,s in [('frames','steps'),('touch','gestures'),('changes','changes'),('events','visits')]}
+ boundary=1968
+ if prefix:
+  data['frames']=b''.join(data['frames'].splitlines(keepends=True)[:boundary])
+  assert sha(data['frames'])=='b9a6f7919b34df2392adc8e57f784a0f2444f3db7668632e34cec4a382933779'
+  for k,test in [('touch',lambda g:g[0]<boundary),('changes',lambda g:g['n']<=boundary),('events',lambda g:g['through']<=boundary)]:
+   data[k]=b''.join(x for x in data[k].splitlines(keepends=True)if x.endswith(b'\n') and test(json.loads(x)))
+  assert json.loads(data['events'].splitlines()[-1])['through']==boundary
+  dump(dst/'prefix.json',dict(through=boundary,preflightVerified=True,postCheckPending=True,streams={k:seal(dst,k,b)for k,b in data.items()}))
+  return
+ if not (dst/'prefix.json').exists():cpu(src,True)
+ base=load(dst/'prefix.json')
+ streams={k:seal(dst,k,b,base['streams'][k])for k,b in data.items()}
  assert streams['frames']['sha256']==load(dst/'end.json')['hash']
- dump(dst/'streams.json',dict(streams=streams,prePostVerified=True,rawLogHash=sha(log)))
+ dump(dst/'streams.json',dict(streams=streams,prePostVerified=True,rawLogHash=sha(log),prefixSha=sha((dst/'prefix.json').read_bytes())))
 def web(src):
  dst=root/'web';dst.mkdir(exist_ok=True)
  lease=load(src/'lease.json')
@@ -74,4 +94,4 @@ def web(src):
  dump(dst/'streams.json',dict(part=digest,bytes=len(body),sha256=sha(body),counts={k:len(p[k]) for k in ['touch','frames','events','stores','changes']}))
 if __name__=='__main__':
  fn,path=sys.argv[1:]
- dict(cpu=cpu,web=web,setup=setup)[fn](Path(path).resolve())
+ dict(cpu=cpu,prefix=lambda p:cpu(p,True),web=web,setup=setup)[fn](Path(path).resolve())
