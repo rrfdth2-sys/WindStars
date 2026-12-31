@@ -18,11 +18,17 @@ def streams(d,prefix=False):
  raw=read(d/('deep.json' if deep else 'prefix.json' if prefix else 'streams.json'))
  if prefix:
   assert raw['preflightVerified'] and raw['postCheckPending'] and raw['through']==(2518 if deep else 1968)
+ elif d.name=='tail':
+  assert raw['counted'] is False
+ elif d.name=='surface':
+  assert raw['newProfile'] and raw['prePostVerified']
  elif d.name=='candidate':
   assert raw['prePostVerified'] and raw['separateCandidate']
  else:
-  assert raw['prePostVerified'] and raw['prefixSha']==sha((d/'prefix.json').read_bytes()) and raw['deepSha']==sha((d/'deep.json').read_bytes())
- if deep or (not prefix and d.name!='candidate'):
+  if not raw.get('prePostVerified'):
+   assert raw['scored']==2906 and raw['last']==2915 and raw['exit']==130 and raw['completed'] is False
+  assert raw['prefixSha']==sha((d/'prefix.json').read_bytes()) and raw['deepSha']==sha((d/'deep.json').read_bytes())
+ if deep or (not prefix and d.name=='cpu'):
   base=read(d/('prefix.json' if deep else 'deep.json'))['streams']
   for name,part in base.items():
    assert raw['streams'][name]['parts'][:len(part['parts'])]==part['parts']
@@ -223,7 +229,30 @@ if __name__=='__main__':
    assert (w/'end.json').is_file()
    a=audit(w,streams(w));show(a);existing('candidate.json',a)
   else:
-   assert (d/'end.json').is_file()
-   a=audit(d,streams(d))
+   raw=streams(d);a=audit(d,raw)
    assert a['byPoint'][:len(deep['byPoint'])]==deep['byPoint']
+   if not (d/'end.json').exists():
+    assert a['through']==2906 and a['markers']==28
+    tail=streams(root/'tail')
+    assert len(tail['frames'])==9 and len(tail['changes'])==1
+    for key,digest in read(root/'tail/streams.json')['hashFull'].items():
+     assert sha(b''.join(raw[key]+tail.get(key,[])))==digest
+    for n,x in enumerate(map(json.loads,tail['frames']),2907):
+     assert x['solve']==x['restore']==x['n']==n and x['bypass']==0
+     assert x['phase']==('travel/marker:L0:site-4' if n==2907 else 'settle/landing')
+    assert json.loads(tail['changes'][0])['id']=='marker:L0:site-4'
+    a.update(boundedStop=True,unscored=9,incomplete='site-4',lastScoredMarker='site-1',newProfileForRemaining=True)
    show(a);existing('cpu.json',a)
+   if '--first' not in sys.argv:
+    w=root/'surface'
+    assert (w/'end.json').is_file()
+    info=read(w/'identity.json')
+    assert info['newProfile'] and info['observerOnly'] and info['bindings']==read(d/'identity.json')['bindings']
+    s=audit(w,streams(w))
+    assert s['source']==a['source'] and s['web']==a['web'] and s['markers']==16
+    assert all(v['layer']=='L0' and v['kind']=='marker'for v in s['byPoint'])
+    assert set(info['omitted'])==set(v['id']for v in a['byPoint']if v['kind']=='marker' and v['layer']=='L0')
+    left={v['id']for v in a['byPoint']if v['kind']=='marker'}
+    right={v['id']for v in s['byPoint']}
+    assert not left&right and len(left|right)==44
+    show(s);existing('surface.json',s)

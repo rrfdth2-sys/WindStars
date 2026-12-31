@@ -79,6 +79,34 @@ def cpu(src,prefix=False):
  streams={k:seal(dst,k,b,base['streams'][k])for k,b in data.items()}
  assert streams['frames']['sha256']==load(dst/'end.json')['hash']
  dump(dst/'streams.json',dict(streams=streams,prePostVerified=True,rawLogHash=sha(log),prefixSha=sha((dst/'prefix.json').read_bytes()),deepSha=sha((dst/'deep.json').read_bytes())))
+def stopped(src):
+ # Bounded exit at the 32nd completed menu request. Keep and hash the 9 unscored solves.
+ dst=root/'cpu';tail=root/'tail';tail.mkdir(exist_ok=True)
+ assert not (src/'end.json').exists() and (src/'identity.json').read_bytes()==(dst/'identity.json').read_bytes()
+ pre=load(dst/'deep.json')['streams']
+ data={k:(src/(s+'.jsonl')).read_bytes()for k,s in [('frames','steps'),('touch','gestures'),('changes','changes'),('events','visits')]}
+ end=json.loads(data['events'].splitlines()[-1])
+ assert end['seq']==32 and end['through']==2906 and end['outcome']=='PASS' and end['stopped']['ground']
+ n=end['through']
+ assert sha(data['frames'])=='dbdf816d0a678e16f3da898e751a7e7c294f5d5f87e289a7fee5dcdbb594ceae'
+ rows=data['frames'].splitlines(keepends=True)
+ live={'frames':b''.join(rows[:n]),'changes':b''.join(x for x in data['changes'].splitlines(keepends=True) if json.loads(x)['n']<=n),'events':data['events'],'touch':data['touch']}
+ assert all(json.loads(x)[0]<n for x in live['touch'].splitlines())
+ assert sha(live['frames'])==end['chain']
+ streams={k:seal(dst,k,b,pre[k]) for k,b in live.items()}
+ rest={k:seal(tail,k,data[k][len(live[k]):]) for k in ['frames','changes']}
+ dump(tail/'streams.json',dict(streams=rest,counted=False,hashFull={k:sha(v)for k,v in data.items()},reason="Controlled stop, slow observer. Incomplete L0 site-4 has no walking pair here."))
+ dump(dst/'streams.json',dict(streams=streams,scored=n,last=len(rows),exit=130,completed=False,stop='Bounded CPU run. Next site unscored. See tail.',deepSha=sha((dst/'deep.json').read_bytes()),prefixSha=sha((dst/'prefix.json').read_bytes())))
+def surface(src):
+ dst=root/'surface';dst.mkdir(exist_ok=True)
+ log=src.with_suffix('.log').read_bytes()
+ assert b'Checked original 876 and Web after independent surface session' in log
+ for k in ['start','end','catalog','identity']:
+  x=(src/(k+'.json')).read_bytes();json.loads(x);put(dst/(k+'.json'),x)
+ assert (src/'catalog.json').read_bytes()==(root/'cpu/catalog.json').read_bytes()
+ streams={k:seal(dst,k,(src/(s+'.jsonl')).read_bytes())for k,s in [('frames','steps'),('touch','gestures'),('changes','changes'),('events','visits')]}
+ assert streams['frames']['sha256']==load(src/'end.json')['hash']
+ dump(dst/'streams.json',dict(streams=streams,prePostVerified=True,rawLogHash=sha(log),newProfile=True))
 def fix(job):
  dst=root/'candidate';dst.mkdir(exist_ok=True)
  log=job.with_suffix('.log').read_bytes()
@@ -108,4 +136,4 @@ def web(src):
  dump(dst/'streams.json',dict(part=digest,bytes=len(body),sha256=sha(body),counts={k:len(p[k]) for k in ['touch','frames','events','stores','changes']}))
 if __name__=='__main__':
  fn,path=sys.argv[1:]
- dict(cpu=cpu,prefix=lambda p:cpu(p,True),deep=lambda p:cpu(p,"deep"),web=web,setup=setup,fix=fix)[fn](Path(path).resolve())
+ dict(cpu=cpu,prefix=lambda p:cpu(p,True),deep=lambda p:cpu(p,"deep"),web=web,setup=setup,fix=fix,stopped=stopped,surface=surface)[fn](Path(path).resolve())
