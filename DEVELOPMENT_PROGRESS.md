@@ -544,3 +544,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ## 2026-12-31 · 地湖两处记录与导出短验
 
 [一局两处原生 CPU 落脚](checks/k-876-drybank-trace-20261231/route.json)共 218 物理步。在原地图选择蓝萤庭和回光密道，记录 23 和 7 个回调，30 × 15 个值与独立计量记录一致。13 个模拟旧键访问零次。两次手动截止，均不满足完整采样时间。[消息传输](checks/k-876-drybank-trace-20261231/wire.json)与 Java 实现逐字节一致，19 项模拟系统回调和 28 项模拟界面检查通过。Android WebView、系统文档、安装和性能未测，不生成 APK。
+
+## 2026-12-31 · 独立 Android 诊断源码交接
+
+[复建说明](checks/k-876-drybank-trace-20261231/REPLAY.zh-CN.md)与[原生短验](checks/k-876-drybank-trace-20261231/README.zh-CN.md)已整理。只用原 DryBank ZIP 和私有小增量，空目录输出 107 项源码工程。全部文件与参考副本逐字节一致，[9 项拒绝检查](checks/k-876-drybank-trace-20261231/guards.json)有效。只提交脚本、校验及脱敏证据。Android 打包、真机和性能保持待验。

@@ -1,4 +1,4 @@
-// Replay from this directory with node compiled.mjs "$H/diagnostic/build/web" "$H/trace/kit" | cmp - compiled.json
+// Replay from this directory with node compiled.mjs "$H/diagnostic/build/web" "$H/trace/kit" | python3 -m json.tool --sort-keys --no-ensure-ascii --indent 1 | cmp - compiled.json
 // Validate only the original compiled recorder and port declarations in the locked Web asset.
 // No page, Android runtime, raster, trusted tap or profile. Install test-only export aliases in memory.
 import assert from 'node:assert/strict'
