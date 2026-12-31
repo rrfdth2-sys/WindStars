@@ -14,12 +14,16 @@ def trace(path,item):
  assert len(b)==item['bytes']<=72000 and sha(b)==item['sha256']
  return lzma.decompress(b)
 def streams(d,prefix=False):
- raw=read(d/('prefix.json' if prefix else 'streams.json'))
+ deep=prefix=='deep'
+ raw=read(d/('deep.json' if deep else 'prefix.json' if prefix else 'streams.json'))
  if prefix:
-  assert raw['preflightVerified'] and raw['postCheckPending'] and raw['through']==1968
+  assert raw['preflightVerified'] and raw['postCheckPending'] and raw['through']==(2518 if deep else 1968)
+ elif d.name=='candidate':
+  assert raw['prePostVerified'] and raw['separateCandidate']
  else:
-  assert raw['prePostVerified'] and raw['prefixSha']==sha((d/'prefix.json').read_bytes())
-  base=read(d/'prefix.json')['streams']
+  assert raw['prePostVerified'] and raw['prefixSha']==sha((d/'prefix.json').read_bytes()) and raw['deepSha']==sha((d/'deep.json').read_bytes())
+ if deep or (not prefix and d.name!='candidate'):
+  base=read(d/('prefix.json' if deep else 'deep.json'))['streams']
   for name,part in base.items():
    assert raw['streams'][name]['parts'][:len(part['parts'])]==part['parts']
  records={}
@@ -42,7 +46,18 @@ def audit(d,raw,prefix=False):
  prod=read(root/'inputs.json')
  hist=read(root/'historical.json')
  assert sha((root/'historical.json').read_bytes())=='52396098d3f7847ab26cfea61863f187bf063c6099faeabb239ae1f2bb1b6d8a'
- assert identity['source']==prod['source']==start['source']=='9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3'
+ runID=identity['source']
+ variant=d.name=='candidate'
+ assert start['source']==runID
+ if variant:
+  actual=identity
+  identity=read(root/'cpu/identity.json')
+  assert actual['base']==identity['source'] and runID!=identity['source']
+  assert actual['input']==sha((root/'candidate.py').read_bytes()) and actual['patch']==sha((root/'dive.patch').read_bytes())
+  assert actual['sourceCount']==876 and actual['change']=='src/perf-travel.ts' and actual['preFile']==prod['files'][actual['change']]
+  assert actual['bindings']==identity['bindings'] and all(actual[k]for k in ('typecheck','reversedExactly','reappliedExactly'))
+  assert menu==read(root/'cpu/catalog.json')
+ assert identity['source']==prod['source']=='9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3'
  assert identity['web']==prod['web']=='df1be56ee50f45b8656c6f781482c472be0a85fb7af144b202ec68acb158e72e'
  assert identity['high'] and identity['sameInstrumentBeforeAdaptation'] and identity['launcher']==prod['launcher']
  assert [identity[k] for k in ('sourceCount','pins','flags','originalAssets','fileCount')]==[876,102,57,70,101]
@@ -173,7 +188,7 @@ def audit(d,raw,prefix=False):
  assert sum(e['accepted'] for e in events)==sum(x['phase'].startswith('travel/')for x in frames)
  if not prefix and (d/'end.json').exists():
   final=read(d/'end.json')
-  assert final['source']==identity['source'] and final['count']==len(events) and final['through']==final['solves']==len(frames)
+  assert final['source']==runID and final['count']==len(events) and final['through']==final['solves']==len(frames)
   assert final['hash']==chain.hexdigest() and final['live'] and not final['dialog'] and not final['buttons'] and valid(final['save'])==progress
   assert match(final['p']) and final['p']['l']=='L0' and xz(final['p']['p'],start['spawn']['p'])<.25
  byLayer={}
@@ -182,7 +197,7 @@ def audit(d,raw,prefix=False):
   catalog=len(menu[l]['buttons']);passed=sum(x['status']=='PASS' for x in part)
   byLayer[l]=dict(listed=catalog,PASS=passed,HOLD=len(part)-passed,NOT_RUN=catalog-len(part),landed=sum(x.get('landed',0)for x in part),walked=sum(x.get('walked',0)for x in part),returned=sum(x.get('returned',0)for x in part))
  assert state['items']==state['enabled']==state['quests']==[]
- return dict(scope='CPU, menu callbacks and stick handlers, no rendering, no trusted events',source=identity['source'],web=identity['web'],through=len(frames),solveAndRestore=len(frames),bypass=0,sha256=chain.hexdigest(),gestures=len(touch),fresh=True,byLayer=byLayer,markers=len(seen),refused=sum(x['status']=='REJECTED_SAFELY'for x in result),blankPass=sum(x['status']=='PASS'and x['kind']=='blank' for x in result),start=counts(initial),end=counts(state),accounts=deltas,airOnWalk=sum(len(x.get('airOnWalk',[]))for x in result),wetOrLayerOrHP=sum(len(x.get('waterLayerOrDamage',[]))for x in result),unknownChanges=[x for x in deltas if not x['localCheck']],pathXZ=sum(x.get('walkPathXZ',0)for x in result),byPoint=result)
+ return dict(scope='CPU, menu callbacks and stick handlers, no rendering, no trusted events',source=runID,web=None if variant else identity['web'],through=len(frames),solveAndRestore=len(frames),bypass=0,sha256=chain.hexdigest(),gestures=len(touch),fresh=True,byLayer=byLayer,markers=len(seen),refused=sum(x['status']=='REJECTED_SAFELY'for x in result),blankPass=sum(x['status']=='PASS'and x['kind']=='blank' for x in result),start=counts(initial),end=counts(state),accounts=deltas,airOnWalk=sum(len(x.get('airOnWalk',[]))for x in result),wetOrLayerOrHP=sum(len(x.get('waterLayerOrDamage',[]))for x in result),unknownChanges=[x for x in deltas if not x['localCheck']],pathXZ=sum(x.get('walkPathXZ',0)for x in result),byPoint=result)
 def show(a):
  for k in ['byLayer','through','sha256','start','end','airOnWalk','wetOrLayerOrHP','unknownChanges']:print(k,a[k])
  print('held',[(v['name'],v['status'])for v in a['byPoint'] if v['status'].startswith('HOLD')])
@@ -199,7 +214,16 @@ if __name__=='__main__':
  existing('prefix.json',p)
  if '--prefix' in sys.argv:show(p)
  else:
-  assert (d/'end.json').is_file()
-  a=audit(d,streams(d))
-  assert a['byPoint'][:len(p['byPoint'])]==p['byPoint']
-  show(a);existing('cpu.json',a)
+  deep=audit(d,streams(d,'deep'),True)
+  assert deep['through']==2518 and deep['markers']==24 and deep['byPoint'][:len(p['byPoint'])]==p['byPoint']
+  existing('deep.json',deep)
+  if '--deep' in sys.argv:show(deep)
+  elif '--candidate' in sys.argv:
+   w=root/'candidate'
+   assert (w/'end.json').is_file()
+   a=audit(w,streams(w));show(a);existing('candidate.json',a)
+  else:
+   assert (d/'end.json').is_file()
+   a=audit(d,streams(d))
+   assert a['byPoint'][:len(deep['byPoint'])]==deep['byPoint']
+   show(a);existing('cpu.json',a)

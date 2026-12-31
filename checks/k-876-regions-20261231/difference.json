@@ -1,0 +1,128 @@
+{
+  "base": "9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3",
+  "candidate": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+  "patch": "41b5ed3fdbdfb728cf74521b93c86d1e8396696051616298a7e10aef006de873",
+  "diff": [
+    {
+      "old": {
+        "id": "windstars.base.water.night-recess",
+        "status": "HOLD_LANDING",
+        "start": 2357,
+        "end": 2437,
+        "picked": [
+          -64,
+          -23.53476008605957,
+          -178
+        ],
+        "settled": [
+          -63.998023986816406,
+          -23.568433151245117,
+          -177.99887084960938
+        ],
+        "region": "windstars.base.network.echo-pool",
+        "airborne": 80,
+        "observedAfterConfirm": 80,
+        "label": "蓝萤庭 · L-2",
+        "progressUnchanged": true
+      },
+      "candidate": {
+        "id": "windstars.base.water.night-recess",
+        "status": "PASS",
+        "start": 29,
+        "end": 125,
+        "picked": [
+          -78.14213562373095,
+          -25.942,
+          -192.14213562373095
+        ],
+        "settled": [
+          -78.14213562011719,
+          -25.987822875976562,
+          -192.1421356201172
+        ],
+        "region": "windstars.base.network.tide-hall",
+        "airborne": 3,
+        "observedAfterConfirm": 96,
+        "label": "蓝萤庭 · L-2 · 附近干地 20.0 m",
+        "progressUnchanged": true
+      },
+      "measuredOffset": 20.0,
+      "moveXZ": 0.6044,
+      "returnGap": 0.1326,
+      "supportFirst": 33
+    },
+    {
+      "old": {
+        "id": "windstars.base.water.east-channel",
+        "status": "HOLD_LANDING",
+        "start": 2438,
+        "end": 2518,
+        "picked": [
+          -80.53553390593274,
+          -21.18137749862671,
+          -171.46446609406726
+        ],
+        "settled": [
+          -80.53496551513672,
+          -21.224818572998046,
+          -171.46539306640625
+        ],
+        "region": "windstars.base.network.drowned-river",
+        "airborne": 80,
+        "observedAfterConfirm": 80,
+        "label": "回光密道 · L-2 · 附近干地 5.0 m",
+        "progressUnchanged": true
+      },
+      "candidate": {
+        "id": "windstars.base.water.east-channel",
+        "status": "PASS",
+        "start": 126,
+        "end": 222,
+        "picked": [
+          -82.74025148547635,
+          -25.942,
+          -161.1418070123307
+        ],
+        "settled": [
+          -82.74024963378906,
+          -25.987901077270507,
+          -161.1417999267578
+        ],
+        "region": "windstars.base.network.drowned-river",
+        "airborne": 3,
+        "observedAfterConfirm": 96,
+        "label": "回光密道 · L-2 · 附近干地 15.0 m",
+        "progressUnchanged": true
+      },
+      "measuredOffset": 15.0,
+      "moveXZ": 0.6041,
+      "returnGap": 0.1325,
+      "supportFirst": 130
+    }
+  ],
+  "steps": 610,
+  "sha256": "d804f734984e15ca33c5531ec1ae85e007e9dd91902cdeece0036e03422d2c4c",
+  "originalPrefixSHA": "ffee64335d28b412e67e331b516fbdbf99d0e8675c85b443def9b0c33c4141ea",
+  "sameButtons": true,
+  "heldOnOriginal": 2,
+  "regressedOnCPU": 2,
+  "unchangedControls": [
+    "L-2 no floor refusal",
+    "L-2 blank vault",
+    "L-2 tide",
+    "L0 shallows",
+    "L0 meadow"
+  ],
+  "untouched": [
+    "original 876, browser package",
+    "physical world",
+    "save keys and format",
+    "rails and buffers"
+  ],
+  "notRun": [
+    "browser and Android for modified code",
+    "all 44 on candidate",
+    "dive completion",
+    "restart at corrected bank"
+  ]
+}

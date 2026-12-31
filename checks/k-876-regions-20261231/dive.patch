@@ -1,0 +1,22 @@
+diff --git a/src/perf-travel.ts b/src/perf-travel.ts
+--- a/src/perf-travel.ts
++++ b/src/perf-travel.ts
+@@ -25,4 +25,5 @@
+   const wet=(p:V)=>!!waters.sample(p,time,.04);
+   const dry=(p:V)=>!wet(p)&&!phys.carriers.some(c=>c.aboard(p)||c.supported(p));
++  const dive=y!==undefined&&diveSites.some(s=>s.layer===layer&&s.at[0]===x&&s.at[1]===y&&s.at[2]===z);
+   function tryFloor(cx:number,cz:number,cy:number){
+     const a=new V(cx,cy,cz);
+@@ -30,5 +31,5 @@
+     const raised=a.clone();raised.y+=standingSpawnClearanceM;
+     // A tunnel roof may still be inside the layer at foot height. Keep looking below it.
+-    if(y===undefined&&(layer==="L-1"||layer==="L-2")){
++    if((y===undefined||dive)&&(layer==="L-1"||layer==="L-2")){
+       const height=2*(phys.capsule.halfHeight()+phys.capsule.radius());
+       if(world.layer(new V(cx,raised.y+height,cz))!==layer)return null;
+@@ -73,5 +74,4 @@
+     result=probe(x,z);
+     // Water, trees or a moving cabin can occupy a marker. Search the same layer only.
+-    const dive=y!==undefined&&diveSites.some(s=>s.layer===layer&&s.at[0]===x&&s.at[1]===y&&s.at[2]===z);
+     // Submerged landmarks have no valid floor for a standing character.
+     // Search farther only for these authored water markers, never a free tap.
