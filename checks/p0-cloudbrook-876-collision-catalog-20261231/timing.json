@@ -1,0 +1,840 @@
+{
+ "decision": "HOLD / OFF",
+ "run": {
+  "A1": {
+   "total": 7784,
+   "boot": {
+    "cpuUs": 24952672,
+    "wallUs": 35509273
+   },
+   "load": [
+    [
+     6.94,
+     8.45,
+     7.58
+    ],
+    [
+     6.1,
+     8.22,
+     7.52
+    ]
+   ],
+   "peakKiB": 912100,
+   "meadow": {
+    "n": 15,
+    "cpu": {
+     "total": 2682.738,
+     "mean": 178.8492,
+     "p50": 142.471,
+     "p95": 457.276,
+     "peak": 457.276
+    },
+    "wall": {
+     "total": 3168.374,
+     "mean": 211.22493,
+     "p50": 172.066,
+     "p95": 526.352,
+     "peak": 526.352
+    }
+   },
+   "cave": {
+    "n": 20,
+    "cpu": {
+     "total": 2156.453,
+     "mean": 107.82265,
+     "p50": 84.783,
+     "p95": 148.289,
+     "peak": 304.406
+    },
+    "wall": {
+     "total": 2682.482,
+     "mean": 134.1241,
+     "p50": 106.765,
+     "p95": 296.637,
+     "peak": 400.962
+    }
+   },
+   "arrival": {
+    "n": 1,
+    "cpu": {
+     "total": 1188.874,
+     "mean": 1188.874,
+     "p50": 1188.874,
+     "p95": 1188.874,
+     "peak": 1188.874
+    },
+    "wall": {
+     "total": 1387.508,
+     "mean": 1387.508,
+     "p50": 1387.508,
+     "p95": 1387.508,
+     "peak": 1387.508
+    }
+   },
+   "jump": {
+    "cpuUs": 122419,
+    "wallUs": 234249,
+    "before": 126,
+    "after": 127
+   },
+   "measured": {
+    "n": 38,
+    "cpu": {
+     "total": 6028.065,
+     "mean": 158.63329,
+     "p50": 108.427,
+     "p95": 457.276,
+     "peak": 1188.874
+    },
+    "wall": {
+     "total": 7238.426,
+     "mean": 190.48489,
+     "p50": 120.74,
+     "p95": 526.352,
+     "peak": 1387.508
+    }
+   },
+   "movingOrIdle": {
+    "n": 36,
+    "cpu": {
+     "total": 6028.065,
+     "mean": 167.44625,
+     "p50": 112.923,
+     "p95": 457.276,
+     "peak": 1188.874
+    },
+    "wall": {
+     "total": 7238.364,
+     "mean": 201.06567,
+     "p50": 126.96,
+     "p95": 526.352,
+     "peak": 1387.508
+    }
+   },
+   "all": {
+    "n": 44,
+    "cpu": {
+     "total": 7821.674,
+     "mean": 177.76532,
+     "p50": 123.341,
+     "p95": 457.276,
+     "peak": 1188.874
+    },
+    "wall": {
+     "total": 9980.192,
+     "mean": 226.82255,
+     "p50": 139.067,
+     "p95": 526.352,
+     "peak": 1550.768
+    }
+   },
+   "withJumpCpuMs": 6150.484,
+   "withJumpWallMs": 7472.675,
+   "simulatedS": 3.6166666666666667,
+   "callbackPlusJumpAdvance": 0.48398554288346096,
+   "trace35": {
+    "sim": {
+     "total": 5387.02201,
+     "mean": 153.91491,
+     "p50": 115.07287,
+     "p95": 494.00986,
+     "peak": 515.53405
+    },
+    "solver": {
+     "total": 1717.70932,
+     "mean": 49.07741,
+     "p50": 47.14639,
+     "p95": 96.4158,
+     "peak": 123.20325
+    },
+    "rapier": {
+     "total": 2035.60363,
+     "mean": 58.1601,
+     "p50": 51.10309,
+     "p95": 119.96143,
+     "peak": 200.22086
+    },
+    "solverCalls": {
+     "total": 210,
+     "mean": 6.0,
+     "p50": 6,
+     "p95": 6,
+     "peak": 6
+    },
+    "reads": {
+     "total": 27895,
+     "mean": 797.0,
+     "p50": 797,
+     "p95": 797,
+     "peak": 797
+    },
+    "readMs": {
+     "total": 811.11297,
+     "mean": 23.17466,
+     "p50": 18.0154,
+     "p95": 51.98829,
+     "peak": 143.12747
+    },
+    "queryStep": {
+     "total": 10.75302,
+     "mean": 0.30723,
+     "p50": 0,
+     "p95": 0,
+     "peak": 10.75302
+    },
+    "queryOther": {
+     "total": 150.63494,
+     "mean": 4.30386,
+     "p50": 0,
+     "p95": 20.29125,
+     "peak": 26.24665
+    },
+    "queryStepCalls": {
+     "total": 1,
+     "mean": 0.02857,
+     "p50": 0,
+     "p95": 0,
+     "peak": 1
+    },
+    "queryOtherCalls": {
+     "total": 16,
+     "mean": 0.45714,
+     "p50": 0,
+     "p95": 2,
+     "peak": 2
+    }
+   }
+  },
+  "B": {
+   "total": 7029,
+   "boot": {
+    "cpuUs": 19791834,
+    "wallUs": 29864460
+   },
+   "load": [
+    [
+     4.36,
+     7.59,
+     7.33
+    ],
+    [
+     4,
+     7.41,
+     7.27
+    ]
+   ],
+   "peakKiB": 1004508,
+   "meadow": {
+    "n": 15,
+    "cpu": {
+     "total": 2381.565,
+     "mean": 158.771,
+     "p50": 167.943,
+     "p95": 239.001,
+     "peak": 239.001
+    },
+    "wall": {
+     "total": 2754.505,
+     "mean": 183.63367,
+     "p50": 182.076,
+     "p95": 280.582,
+     "peak": 280.582
+    }
+   },
+   "cave": {
+    "n": 20,
+    "cpu": {
+     "total": 2491.176,
+     "mean": 124.5588,
+     "p50": 126.386,
+     "p95": 204.59,
+     "peak": 216.347
+    },
+    "wall": {
+     "total": 2741.968,
+     "mean": 137.0984,
+     "p50": 134.339,
+     "p95": 210.073,
+     "peak": 239.832
+    }
+   },
+   "arrival": {
+    "n": 1,
+    "cpu": {
+     "total": 1384.053,
+     "mean": 1384.053,
+     "p50": 1384.053,
+     "p95": 1384.053,
+     "peak": 1384.053
+    },
+    "wall": {
+     "total": 1655.207,
+     "mean": 1655.207,
+     "p50": 1655.207,
+     "p95": 1655.207,
+     "peak": 1655.207
+    }
+   },
+   "jump": {
+    "cpuUs": 153961,
+    "wallUs": 298017,
+    "before": 126,
+    "after": 127
+   },
+   "measured": {
+    "n": 38,
+    "cpu": {
+     "total": 6256.794,
+     "mean": 164.65247,
+     "p50": 128.312,
+     "p95": 239.001,
+     "peak": 1384.053
+    },
+    "wall": {
+     "total": 7151.749,
+     "mean": 188.20392,
+     "p50": 145.593,
+     "p95": 280.582,
+     "peak": 1655.207
+    }
+   },
+   "movingOrIdle": {
+    "n": 36,
+    "cpu": {
+     "total": 6256.794,
+     "mean": 173.79983,
+     "p50": 130.3,
+     "p95": 239.001,
+     "peak": 1384.053
+    },
+    "wall": {
+     "total": 7151.68,
+     "mean": 198.65778,
+     "p50": 146.085,
+     "p95": 280.582,
+     "peak": 1655.207
+    }
+   },
+   "all": {
+    "n": 44,
+    "cpu": {
+     "total": 8275.755,
+     "mean": 188.08534,
+     "p50": 134.296,
+     "p95": 307.971,
+     "peak": 1384.053
+    },
+    "wall": {
+     "total": 10542.115,
+     "mean": 239.59352,
+     "p50": 153.685,
+     "p95": 596.895,
+     "peak": 1655.207
+    }
+   },
+   "withJumpCpuMs": 6410.755,
+   "withJumpWallMs": 7449.766,
+   "simulatedS": 3.6166666666666667,
+   "callbackPlusJumpAdvance": 0.4854738614161393,
+   "trace35": {
+    "sim": {
+     "total": 4945.4962,
+     "mean": 141.29989,
+     "p50": 135.17447,
+     "p95": 213.03063,
+     "peak": 257.13303
+    },
+    "solver": {
+     "total": 1707.40698,
+     "mean": 48.78306,
+     "p50": 46.28428,
+     "p95": 77.09172,
+     "peak": 77.19533
+    },
+    "rapier": {
+     "total": 1957.60561,
+     "mean": 55.93159,
+     "p50": 55.52906,
+     "p95": 90.80939,
+     "peak": 92.03958
+    },
+    "solverCalls": {
+     "total": 210,
+     "mean": 6.0,
+     "p50": 6,
+     "p95": 6,
+     "peak": 6
+    },
+    "reads": {
+     "total": 27895,
+     "mean": 797.0,
+     "p50": 797,
+     "p95": 797,
+     "peak": 797
+    },
+    "readMs": {
+     "total": 723.86018,
+     "mean": 20.68172,
+     "p50": 18.95426,
+     "p95": 32.20586,
+     "peak": 40.96761
+    },
+    "queryStep": {
+     "total": 8.02438,
+     "mean": 0.22927,
+     "p50": 0,
+     "p95": 0,
+     "peak": 8.02438
+    },
+    "queryOther": {
+     "total": 145.92378,
+     "mean": 4.16925,
+     "p50": 0,
+     "p95": 19.20027,
+     "peak": 28.7076
+    },
+    "queryStepCalls": {
+     "total": 1,
+     "mean": 0.02857,
+     "p50": 0,
+     "p95": 0,
+     "peak": 1
+    },
+    "queryOtherCalls": {
+     "total": 16,
+     "mean": 0.45714,
+     "p50": 0,
+     "p95": 2,
+     "peak": 2
+    }
+   }
+  },
+  "A2": {
+   "total": 7784,
+   "boot": {
+    "cpuUs": 22197435,
+    "wallUs": 33464686
+   },
+   "load": [
+    [
+     3.23,
+     6.84,
+     7.08
+    ],
+    [
+     3.04,
+     6.68,
+     7.03
+    ]
+   ],
+   "peakKiB": 1005652,
+   "meadow": {
+    "n": 15,
+    "cpu": {
+     "total": 2369.773,
+     "mean": 157.98487,
+     "p50": 152.895,
+     "p95": 224.267,
+     "peak": 224.267
+    },
+    "wall": {
+     "total": 2754.073,
+     "mean": 183.60487,
+     "p50": 166.656,
+     "p95": 277.323,
+     "peak": 277.323
+    }
+   },
+   "cave": {
+    "n": 20,
+    "cpu": {
+     "total": 2365.831,
+     "mean": 118.29155,
+     "p50": 103.755,
+     "p95": 177.353,
+     "peak": 208.654
+    },
+    "wall": {
+     "total": 2655.076,
+     "mean": 132.7538,
+     "p50": 118.592,
+     "p95": 215.965,
+     "peak": 264.485
+    }
+   },
+   "arrival": {
+    "n": 1,
+    "cpu": {
+     "total": 1165.029,
+     "mean": 1165.029,
+     "p50": 1165.029,
+     "p95": 1165.029,
+     "peak": 1165.029
+    },
+    "wall": {
+     "total": 1261.157,
+     "mean": 1261.157,
+     "p50": 1261.157,
+     "p95": 1261.157,
+     "peak": 1261.157
+    }
+   },
+   "jump": {
+    "cpuUs": 213349,
+    "wallUs": 408794,
+    "before": 126,
+    "after": 127
+   },
+   "measured": {
+    "n": 38,
+    "cpu": {
+     "total": 5900.633,
+     "mean": 155.27982,
+     "p50": 126.056,
+     "p95": 224.267,
+     "peak": 1165.029
+    },
+    "wall": {
+     "total": 6670.399,
+     "mean": 175.53682,
+     "p50": 136.734,
+     "p95": 277.323,
+     "peak": 1261.157
+    }
+   },
+   "movingOrIdle": {
+    "n": 36,
+    "cpu": {
+     "total": 5900.633,
+     "mean": 163.90647,
+     "p50": 128.059,
+     "p95": 224.267,
+     "peak": 1165.029
+    },
+    "wall": {
+     "total": 6670.306,
+     "mean": 185.28628,
+     "p50": 143.927,
+     "p95": 277.323,
+     "peak": 1261.157
+    }
+   },
+   "all": {
+    "n": 44,
+    "cpu": {
+     "total": 7370.172,
+     "mean": 167.50391,
+     "p50": 126.056,
+     "p95": 252.692,
+     "peak": 1165.029
+    },
+    "wall": {
+     "total": 9196.353,
+     "mean": 209.00802,
+     "p50": 145.774,
+     "p95": 482.203,
+     "peak": 1319.341
+    }
+   },
+   "withJumpCpuMs": 6113.982,
+   "withJumpWallMs": 7079.193,
+   "simulatedS": 3.6166666666666667,
+   "callbackPlusJumpAdvance": 0.5108868576780808,
+   "trace35": {
+    "sim": {
+     "total": 4835.8586,
+     "mean": 138.16739,
+     "p50": 134.54587,
+     "p95": 244.4883,
+     "peak": 247.8284
+    },
+    "solver": {
+     "total": 1692.53611,
+     "mean": 48.35817,
+     "p50": 47.15208,
+     "p95": 63.71106,
+     "peak": 89.82773
+    },
+    "rapier": {
+     "total": 1923.65259,
+     "mean": 54.9615,
+     "p50": 54.19285,
+     "p95": 79.52524,
+     "peak": 98.13316
+    },
+    "solverCalls": {
+     "total": 210,
+     "mean": 6.0,
+     "p50": 6,
+     "p95": 6,
+     "peak": 6
+    },
+    "reads": {
+     "total": 27895,
+     "mean": 797.0,
+     "p50": 797,
+     "p95": 797,
+     "peak": 797
+    },
+    "readMs": {
+     "total": 712.08353,
+     "mean": 20.34524,
+     "p50": 19.05728,
+     "p95": 33.15065,
+     "peak": 36.61132
+    },
+    "queryStep": {
+     "total": 7.743,
+     "mean": 0.22123,
+     "p50": 0,
+     "p95": 0,
+     "peak": 7.743
+    },
+    "queryOther": {
+     "total": 155.51284,
+     "mean": 4.44322,
+     "p50": 0,
+     "p95": 19.7955,
+     "peak": 29.78621
+    },
+    "queryStepCalls": {
+     "total": 1,
+     "mean": 0.02857,
+     "p50": 0,
+     "p95": 0,
+     "peak": 1
+    },
+    "queryOtherCalls": {
+     "total": 16,
+     "mean": 0.45714,
+     "p50": 0,
+     "p95": 2,
+     "peak": 2
+    }
+   }
+  }
+ },
+ "delta": {
+  "measured-cpu-total": {
+   "vsA1pct": 3.7944,
+   "vsA2pct": 6.036,
+   "vsMeanApct": 4.9032
+  },
+  "measured-cpu-p50": {
+   "vsA1pct": 18.3395,
+   "vsA2pct": 1.7897,
+   "vsMeanApct": 9.4425
+  },
+  "measured-cpu-p95": {
+   "vsA1pct": -47.7338,
+   "vsA2pct": 6.5698,
+   "vsMeanApct": -29.8647
+  },
+  "measured-wall-total": {
+   "vsA1pct": -1.1975,
+   "vsA2pct": 7.2162,
+   "vsMeanApct": 2.8376
+  },
+  "measured-wall-p50": {
+   "vsA1pct": 20.5839,
+   "vsA2pct": 6.479,
+   "vsMeanApct": 13.0934
+  },
+  "measured-wall-p95": {
+   "vsA1pct": -46.6931,
+   "vsA2pct": 1.1752,
+   "vsMeanApct": -30.1753
+  },
+  "meadow-cpu-total": {
+   "vsA1pct": -11.2263,
+   "vsA2pct": 0.4976,
+   "vsMeanApct": -5.7275
+  },
+  "meadow-cpu-p50": {
+   "vsA1pct": 17.8787,
+   "vsA2pct": 9.842,
+   "vsMeanApct": 13.7186
+  },
+  "meadow-cpu-p95": {
+   "vsA1pct": -47.7338,
+   "vsA2pct": 6.5698,
+   "vsMeanApct": -29.8647
+  },
+  "meadow-wall-total": {
+   "vsA1pct": -13.0625,
+   "vsA2pct": 0.0157,
+   "vsMeanApct": -6.9808
+  },
+  "meadow-wall-p50": {
+   "vsA1pct": 5.8175,
+   "vsA2pct": 9.2526,
+   "vsMeanApct": 7.5076
+  },
+  "meadow-wall-p95": {
+   "vsA1pct": -46.6931,
+   "vsA2pct": 1.1752,
+   "vsMeanApct": -30.1753
+  },
+  "cave-cpu-total": {
+   "vsA1pct": 15.5219,
+   "vsA2pct": 5.2981,
+   "vsMeanApct": 10.1734
+  },
+  "cave-cpu-p50": {
+   "vsA1pct": 49.07,
+   "vsA2pct": 21.812,
+   "vsMeanApct": 34.0695
+  },
+  "cave-cpu-p95": {
+   "vsA1pct": 37.9671,
+   "vsA2pct": 15.3575,
+   "vsMeanApct": 25.6533
+  },
+  "cave-wall-total": {
+   "vsA1pct": 2.2176,
+   "vsA2pct": 3.2727,
+   "vsMeanApct": 2.7424
+  },
+  "cave-wall-p50": {
+   "vsA1pct": 25.8268,
+   "vsA2pct": 13.2783,
+   "vsMeanApct": 19.2233
+  },
+  "cave-wall-p95": {
+   "vsA1pct": -29.1818,
+   "vsA2pct": -2.7282,
+   "vsMeanApct": -18.0366
+  },
+  "arrival-cpu-total": {
+   "vsA1pct": 16.4171,
+   "vsA2pct": 18.7999,
+   "vsMeanApct": 17.5964
+  },
+  "arrival-cpu-p50": {
+   "vsA1pct": 16.4171,
+   "vsA2pct": 18.7999,
+   "vsMeanApct": 17.5964
+  },
+  "arrival-cpu-p95": {
+   "vsA1pct": 16.4171,
+   "vsA2pct": 18.7999,
+   "vsMeanApct": 17.5964
+  },
+  "arrival-wall-total": {
+   "vsA1pct": 19.2935,
+   "vsA2pct": 31.2451,
+   "vsMeanApct": 24.9842
+  },
+  "arrival-wall-p50": {
+   "vsA1pct": 19.2935,
+   "vsA2pct": 31.2451,
+   "vsMeanApct": 24.9842
+  },
+  "arrival-wall-p95": {
+   "vsA1pct": 19.2935,
+   "vsA2pct": 31.2451,
+   "vsMeanApct": 24.9842
+  },
+  "movingOrIdle-cpu-total": {
+   "vsA1pct": 3.7944,
+   "vsA2pct": 6.036,
+   "vsMeanApct": 4.9032
+  },
+  "movingOrIdle-cpu-p50": {
+   "vsA1pct": 15.3884,
+   "vsA2pct": 1.75,
+   "vsMeanApct": 8.1409
+  },
+  "movingOrIdle-cpu-p95": {
+   "vsA1pct": -47.7338,
+   "vsA2pct": 6.5698,
+   "vsMeanApct": -29.8647
+  },
+  "movingOrIdle-wall-total": {
+   "vsA1pct": -1.1976,
+   "vsA2pct": 7.2167,
+   "vsMeanApct": 2.8377
+  },
+  "movingOrIdle-wall-p50": {
+   "vsA1pct": 15.0638,
+   "vsA2pct": 1.4994,
+   "vsMeanApct": 7.8568
+  },
+  "movingOrIdle-wall-p95": {
+   "vsA1pct": -46.6931,
+   "vsA2pct": 1.1752,
+   "vsMeanApct": -30.1753
+  },
+  "all-cpu-total": {
+   "vsA1pct": 5.8054,
+   "vsA2pct": 12.2871,
+   "vsMeanApct": 8.95
+  },
+  "all-cpu-p50": {
+   "vsA1pct": 8.8819,
+   "vsA2pct": 6.5368,
+   "vsMeanApct": 7.6966
+  },
+  "all-cpu-p95": {
+   "vsA1pct": -32.651,
+   "vsA2pct": 21.876,
+   "vsMeanApct": -13.2437
+  },
+  "all-wall-total": {
+   "vsA1pct": 5.6304,
+   "vsA2pct": 14.6336,
+   "vsMeanApct": 9.948
+  },
+  "all-wall-p50": {
+   "vsA1pct": 10.5115,
+   "vsA2pct": 5.4269,
+   "vsMeanApct": 7.9093
+  },
+  "all-wall-p95": {
+   "vsA1pct": 13.4022,
+   "vsA2pct": 23.785,
+   "vsMeanApct": 18.3664
+  },
+  "withJumpCpuMs": {
+   "vsA1pct": 4.2317,
+   "vsA2pct": 4.854,
+   "vsMeanApct": 4.5419
+  },
+  "withJumpWallMs": {
+   "vsA1pct": -0.3066,
+   "vsA2pct": 5.2347,
+   "vsMeanApct": 2.3891
+  },
+  "solver": {
+   "vsA1pct": -0.5998,
+   "vsA2pct": 0.8786,
+   "vsMeanApct": 0.134
+  },
+  "rapier": {
+   "vsA1pct": -3.8317,
+   "vsA2pct": 1.765,
+   "vsMeanApct": -1.1125
+  },
+  "sim": {
+   "vsA1pct": -8.1961,
+   "vsA2pct": 2.2672,
+   "vsMeanApct": -3.2465
+  },
+  "readMs": {
+   "vsA1pct": -10.7572,
+   "vsA2pct": 1.6538,
+   "vsMeanApct": -4.9551
+  },
+  "queryOther": {
+   "vsA1pct": -3.1275,
+   "vsA2pct": -6.1661,
+   "vsMeanApct": -4.671
+  },
+  "queryStep": {
+   "vsA1pct": -25.3756,
+   "vsA2pct": 3.634,
+   "vsMeanApct": -13.2313
+  }
+ },
+ "notes": "CPU: thread, callback and meter durations in ms unless labeled. Trace35 excludes warmup, atlas and first landing. Never FPS."
+}
