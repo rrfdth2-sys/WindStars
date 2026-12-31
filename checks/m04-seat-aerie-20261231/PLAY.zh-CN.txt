@@ -1,0 +1,23 @@
+风与群星之境 · 窗座版与云环逐隼
+2026 年 12 月 31 日独立私测
+
+只试玩
+解压到新目录，进入 CloudRing-Private。保留 web、runtime、play.mjs 和 Play-High.cmd。Windows 需要 Node.js 22 或 24 及 Edge 或 Chrome。双击 Play-High.cmd，保留命令窗口。也可以在该目录运行 node play.mjs --high。请勿直接打开 index.html。若只做文件校验，运行 node play.mjs --verify，预期为 OK 101 和 42ace156 开头的摘要。
+
+本包使用独立的 CloudRing 档案，首进选择高画质。无需也不建议复制旧档。保留原窗座版和其他版本，退出此候选并切回原目录即可。请勿覆盖原文件或上传本私有包和其中源码。
+
+看金隼
+在大世界用 M 打开地图，切到 L+2 星空，选择浮光港。落稳后关闭地图，在步行导航选择「看金隼穿环」。朝亭子沿白花中间直走约 5.65 米，松手停步，看亭子右侧的环。观察后回答金隼转弯的方向。答错可以重看。答对回到浮光港附近，导航中显示「已收录 · 云环逐隼」。当前印记只在本次会话确认。初始镜头下本次原生参考输入是 W 前进、S 原路退回。实际请看提示，勿按时长盲走。
+
+本次在完整网页入口的 Node 原生环境用模拟界面和键盘验证，未启动 Windows、真实浏览器或手机。桌面启动器仅校验过文件。没有改正式地图、轨道、物理、原存档键或签发设置。未生成 APK。
+
+仅供开发者离线恢复
+外层完整解压后保留原目录。Linux x86_64 glibc，Python 3.12、Node 24.24.0、Git 和支持硬链接的本地文件系统。准备至少 650 MiB 额外空间。在包根目录执行
+python3 -B rebuild-aerie.py --verify
+python3 -B rebuild-aerie.py ../new-cloud-ring
+
+输出必须是全新目录。第一个命令核对内外层摘要和 101 项入口。第二个命令先执行校验，再组装 5984 项原始输入和封存清单，重放可撤补丁，核对 873 项独立源码、编译和启动器。新输出中 candidate/coach 是独立候选源码，base 是未改的窗座版，build/CloudRing-Private 为离线复建的同一试玩入口。原依赖均在包内。Offline-Inputs.zip 与试玩目录共用 95 份相同文件，单独解压内层不足以恢复完整基准。恢复后请只在另外的副本编辑，build 中节省空间的硬链接会共享数据。
+
+可选原生复查在新输出目录执行
+python3 -B tools/cpu.py build/CloudRing-Private inputs/env.mjs inputs/Kestrel.zip build/sky-walk aerie
+请勿上传本地引擎缓冲、完整地图或个人档案。
