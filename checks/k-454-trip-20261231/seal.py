@@ -1,4 +1,4 @@
-"""Seal one growing, fresh-profile Web touch trace, preserving previous chunks verbatim.
+"""Seal one growing Web touch trace under an isolated profile, preserving previous chunks verbatim.
 Only the external action log, passive game diagnostics, resource hashes and sample times are retained.
 The user's profile, private game and raw save data are outside this tool's input list.
 """
@@ -44,7 +44,7 @@ def checkpoint(work,label,previous=None):
     raw=(source/'frames.jsonl').read_bytes().splitlines(True)
     orders=(work/'orders.jsonl').read_bytes().splitlines(True)
     assert once['exclusive'] and once['attempts']==1 and once['started']
-    if label=='closed':
+    if label in ('closed','second-end','map-hold'):
         assert once['exit'] is not None
     else:
         end=next(k for k,e in enumerate(events)if e['name']=='milestone'and e['k']==label)
@@ -52,13 +52,13 @@ def checkpoint(work,label,previous=None):
         orders=orders[:sum(e['name']=='batch'for e in events)]
         assert sha(b''.join(raw))==e['hash']
         # Prefix snapshots contain no outcome fields from a later phase.
-        p={k:v for k,v in p.items()if k not in ('restart','last','lastAt','hold','stopLine','complete')}
+        p={k:v for k,v in p.items()if k not in ('restart','last','lastAt','lastN','hold','stopLine','complete')}
     data={'frames':b''.join(raw),'orders':b''.join(orders),'events':lines(events),'touch':lines(touches)}
     d=here/label;d.mkdir(exist_ok=True)
     index={'phase':label,'previous':previous,'source':p['source'],'manifest':p['manifest'],'launcher':p['launcher']}
     old=read(here/previous/'record.json') if previous else None
     for key,stream in data.items():
-        assert stream.endswith(b'\n')
+        assert stream.endswith(b'\n') or (not stream and key=='touch')
         parts=old[key]['parts'].copy() if old else []
         prior=b''.join(unpack(m)for m in parts)
         assert stream.startswith(prior)
@@ -78,7 +78,7 @@ def restore(label):
     data={}
     for k in ('frames','events','orders','touch'):
         b=b''.join(unpack(v)for v in obj[k]['parts'])
-        assert b.endswith(b'\n') and sha(b)==obj[k]['hash']
+        assert (b.endswith(b'\n') or (not b and k=='touch')) and sha(b)==obj[k]['hash']
         data[k]=list(map(json.loads,b.splitlines()))
         assert len(data[k])==obj[k]['count']
         if k=='frames':data['rawFrames']=b.splitlines(True)
