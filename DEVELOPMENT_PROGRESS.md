@@ -548,3 +548,7 @@ Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希�
 ## 2026-12-31 · 独立 Android 诊断源码交接
 
 [复建说明](checks/k-876-drybank-trace-20261231/REPLAY.zh-CN.md)与[原生短验](checks/k-876-drybank-trace-20261231/README.zh-CN.md)已整理。只用原 DryBank ZIP 和私有小增量，空目录输出 107 项源码工程。全部文件与参考副本逐字节一致，[9 项拒绝检查](checks/k-876-drybank-trace-20261231/guards.json)有效。只提交脚本、校验及脱敏证据。Android 打包、真机和性能保持待验。
+
+## 2026-12-31 · DryBank 逐帧源码离线回读
+
+[交接回执](checks/k-876-drybank-trace-20261231/DELIVERY.zh-CN.md) · [33 条校验](checks/k-876-drybank-trace-20261231/SHA256SUMS)。私有增量独立下载后与送存件逐字节一致。只从下载件和原 DryBank ZIP 离线复建 107 个工程文件，与参考目录逐项一致。70 项原资源、完整高画质、两处同层落脚与独立存档标识保留。Android 构建、安装、真实系统写入和实机性能未测，没有签发或触及玩家档。
