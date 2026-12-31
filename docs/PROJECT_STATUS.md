@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 15:12 完整私有输入恢复 / D852 可复编 PASS，Mirror K 870 源码归档 PASS
+
+- [D852 复建回执 2be89f1](https://github.com/rrfdth2-sys/WindStars/commit/2be89f120c376eecb2398864f905ffc05ae714ba)（先行 c1a04a3）：从849项私有备份还原852项源码，TypeScript、离线 Vite 生产编译及启动器校验通过，31项入口及分块和70项原静态资源共101项与原D清单一致。私有归档85,587,547B，SHA256 dea7e3002921e0daef1b5ff27fda87357e4331bd5f3fba7882750fd87306c686，含3,234离线模块文件、锁定配方/依赖；独立下载、全新目录复建4,189项校验及5份输出逐字节一致；浏览器实玩/Android NOT RUN。
+- [Mirror K 870 回读 b47e93f](https://github.com/rrfdth2-sys/WindStars/commit/b47e93f1ca6fcff0cbde8daf6bf25f72a685dabc)（先行267fdca）：恢复 3771d1c 共870项源码，逐段27个历史摘要、末两段逆撤/重放、96项构建锁、40开关、70项原资源一致。私有归档85,725,271B SHA256 69fe680176b17da747951c5c1ed54273384cc5cddac0015df4f40c69a6ffaafe，独立回读4,210成员及清单通过，source digest b781b2a6ecd3a2f1db5b09544203d6b61aa6696642e02d270b4b4b7bb7c545d7；含铁路、安全传送修正、三处探索。870源码仅归档校验，需适配保存的历史Four构建器输入路径，870编译、站场上下车、探索与Android均 NOT RUN。未冒称精确 e9b6591/454818c 恢复，不发新试玩包/APK；两完整私有包留存在个人Library，未向GitHub提交完整私人源或签名/档案。主线/冻基正式地图/用户档/联锁双挡架保持不变，新轨0m。15:12共享额度55%，已按上一轮50%停止线收口，P0现有阶段待回执。
+
 ## 2026-12-30 · 22:56 C03 高空旋身坠剑实证 / 限定通过；本轮收口
 
 - [2951433](https://github.com/rrfdth2-sys/WindStars/commit/29514330716d5a4484dea5adaa4de4e999231a3e)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/29514330716d5a4484dea5adaa4de4e999231a3e/checks/c03-plunge-pose-20261230/README.zh-CN.md) blob da2a32ba9dd6591a0cf2b0f5f5c2015eb98d31b0，11文件回读。原交付437291b liora GLB65骨28动作169202面，25关键帧/121插值实测原片段头高脚1.177–1.186m，剑与下竖直45.23–47.31°；原裸片段不倒置，游戏运行条件净空≥12m、预计下落≥0.6s另翻转。真实软件Web正常出生龙翼直升最大水平偏移0.213m，180步高18.666m轻击触发旋身坠剑，186/192翻转、198至228六连续swordSpiral、234/240/246下刺，252首次接地288恢复idle，306后可信第二攻击但298s采样超时，第二剑未核。48画面12可信事件、0资源缺失/报错，非手机FPS/逐骨实景；离线三帧图非游戏。无明确待改动作缺陷，HOLD封存；未改原版/冻基/主干/画质/地图/物理/用户档/联锁、双挡架在位，0新轨无APK。
