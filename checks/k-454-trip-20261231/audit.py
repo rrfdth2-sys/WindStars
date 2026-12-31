@@ -122,6 +122,12 @@ def qa(label):
   last=by[stop]
   assert last['coach']['pass']['revision']==2 and last['ground'] and last['cap'] and last['stick'] and not last['busy']
   assert not last['coach']['door'] and last['coach']['deck'] and enabled(last,'deploy')
+  pauses=[e for e in ev if e['name']=='pause'and e['why']=='step limit west']
+  assert len(pauses)==1 and west['n']<pauses[0]['n']<steps['coach-roundtrip']
+  wait=seg(west['n'],buttons['stand'])
+  assert all(r['coach']['legs']==3 and r['coach']['same'] and r['coach']['door'] and r['coach']['fixed'] and not r['coach']['lock'] and enabled(r,'stand') and not r['coach']['v'] and r['coach']['brake']=='brake' and r['p']==west['p'] for r in wait)
+  assert orders[1][:11]==orders[0][13:]
+  out['coachWait']=dict(driverLimit=pauses[0]['n'],firstEnabled=west['n'],lastStill=buttons['stand'],stationarySamples=len(wait),resume='guarded three-leg check in same page, then original stand button')
   out['coach']=dict(buttons=buttons,id=first['id'],arrivalSteps=[parked['n'],east['n'],west['n']],legsIncludingEmpty=3,
       sameHandles=True,emptyM=empty,toEastM=dist,toStationM=inbound,loadedM=dist+inbound,stationaryAtStops=True,
       duringJourneyLocked=True,doorsOpenOnlyAtPlatform=True,disembarkedAt=ashore['n'],safeEnd=last['p'],stickRestored=True,
@@ -140,6 +146,29 @@ def qa(label):
   out['walk']=dict(start=start,end=stop,endPosition=seated['p'],**lengths(part),steps=stop-start,frames=len(part),offGroundSamples=transient,
     guideCallDisabled=[r['n']for r in part if any(a=='call'and not b for a,b,*_ in r['rail'])],
     touchStrokes=len(stick(start,stop)),highCallAvailable=True,firstHint=snap('guide-active')['guide'])
+ if 'empty-rise' in steps:
+  from shaft import check
+  out['tideCart']=check(rows,steps,touch,ev)
+ if label=='closed':
+  done=event('complete') if p.get('complete') else None
+  if done: assert done['n']==rows[-1]['n'] and done['documents']==1
+  out['runExit']=dict(exit=status['exit'],wallS=status.get('elapsedS'),hold=p.get('hold'),closedNormally=bool(done)and not p.get('hold') and status['exit']==0)
+  if p.get('restart'):
+   x=p['restart'];a=p['last'];b=x['stored'];first=event('progress')if len([e for e in ev if e['name']=='progress'])==1 else next(e for e in ev if e['name']=='progress')
+   initial=first['slot'];r=x['read']
+   assert a['slot'] and b['slot'] and a['hasLocation'] and b['hasLocation']
+   assert x['existing'] and x['highEntry'] and x['errors']==0 and r['ground'] and r['cap'] and r['stick'] and not r['busy'] and r['high']
+   assert r['guard']==[7784,5,2] and r['buffers']==[True,True] and r['solver']==[r['n'],r['n'],0]
+   assert p['lastAt']==rows[-1]['p'] and r['n']<rows[-1]['n']
+   delta=math.dist(p['lastAt'],r['position'])
+   keys=[k for k in ('stars','visits','quests','unlocked','enabled','prefs') if a['hashes'][k]!=b['hashes'][k]]
+   out['isolatedRestart']=dict(sameTestProfile=x['existing'],newProcessEntry=x['highEntry'],oldAndNewStep=[rows[-1]['n'],r['n']],
+      foot=bool(r['ground']and r['cap']),stationLabelDiagnostic=r['armed'],last=p['lastAt'],restored=r['position'],separationM=delta,
+      storedLocationByteEqual=a['hashes']['position']==b['hashes']['position'],otherHashedFieldsChanged=keys,
+      entryHigh=r['high'],counts=[s['counts'] for s in (initial,a,b)],otherSaveSlots=[s['otherSlotCount']for s in(initial,a,b)],
+      checkedKeys=['stars','visits','quests','unlocked','enabled','prefs'],sessionJournalPersistent='NOT CLAIMED',
+      stableFieldsAndPositionWithin0p5m=delta<.5 and not keys)
+  else:out['isolatedRestart']='NOT RUN'
  return out
 if __name__=='__main__':
  if len(sys.argv)<2:raise SystemExit('python3 -B audit.py <phase> [--write]')
