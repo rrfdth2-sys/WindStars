@@ -20,7 +20,7 @@ def liftTrip(rows,section,kind):
  assert all((r['lift']['dy']>0)==up for r in travel)
  def aligned(r,idx):
   l=r['lift']
-  return l['pins'][idx] and l['align'][idx] and l['gate'][idx] and l['permit'] and not l['dy']
+  return l is not None and l['pins'][idx] and l['align'][idx] and l['gate'][idx] and l['permit'] and not l['dy']
  start=next(r for r in reversed(rows)if r['n']<first['n'] and aligned(r,i))
  end=next(r for r in rows if r['n']>last['n'] and aligned(r,j))
  before=[r for r in rows if start['n']<=r['n']<=first['n']]
@@ -61,7 +61,7 @@ def check(rows,steps,touch,events):
   v=[e for e in touch if start<=e['n']<=end and e['kind']=='click' and e['key']==k]
   assert len(v)==1,(k,len(v))
   return v[0]['n']
- start=steps['walked-to-mine'];end=rows[-1]['n']
+ start=steps['station-start'] if 'station-start' in steps else steps['walked-to-mine'];end=rows[-1]['n']
  signal,deck,home,height,stops=by[start]['limit']
  assert abs(height-58.435)<.005 and abs(home-1.8)<.005 and abs(signal-2.55)<.01
  high=dict(stops)[hi]
