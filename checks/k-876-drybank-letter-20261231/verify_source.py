@@ -73,7 +73,18 @@ def inspect(archive):
  for file,needle in [('main','const use = world.interact(game.p);'),('game','if (this.localUse?.()) return;'),('world/world','gem.visible = !save.quests'),('world/world','private collect('),('world/world','prompt: place.gem.visible'),('core/save','if (array.includes(id))'),('core/save','this.store.setItem(SLOT, raw);'),('main','const pos = world.restore(book.data.position);')]:
   t=getS(file)
   lines.setdefault(file,[]).append(t[:t.index(needle)].count('\n')+1)
- return dict(archive=expected,source=source,web=web,publicManifest=fingerprint(public),entries=len(app),players=len(players),public=len(public),sourceFiles=len(src),
+ # This is a bounded static scan for direct property access and common Chinese UI labels.
+ runtime={k:v.decode() for k,v in src.items() if k.startswith('src/') and k.endswith('.ts')}
+ assert len(runtime)==290
+ def find(regex):
+  return {k:ls for k,code in sorted(runtime.items()) if (ls:=[i for i,line in enumerate(code.splitlines(),1)if re.search(regex,line)])}
+ occurrence=find(r'\.(?:items|quests)\b|\[[\x27\x22](?:items|quests)[\x27\x22]\]')
+ references=find(r'\b(?:save|book\.data|this\.save|this\.data|value)\.(?:items|quests)\b')
+ titles=find(r'背包|行囊|物品栏|任务栏|道具栏')
+ assert references=={'src/core/save.ts':[161,162,245],'src/world/world.ts':[186,401,402]} and not titles
+ visibleScope=dict(files=len(runtime),itemsAndQuestsMemberAccess=occurrence,directSaveFields=references,
+      commonInventoryLabels=titles,limits='Literal member access and label scan only. Does not rule out dynamic access, generated code or other content.')
+ return dict(scopeScan=visibleScope,archive=expected,source=source,web=web,publicManifest=fingerprint(public),entries=len(app),players=len(players),public=len(public),sourceFiles=len(src),
   template=sha(host.encode()),canonicalHost=canonicalHost,bindings=sha(controls.encode()),restore=sha(restore.encode()),confirm=sha(confirm.encode()),
   flags=len(flags),inventoryFlags=len(inventoryFlags),pins=production['pins'],launcher=sha(players['play.mjs']),jsChunk=chunks[0],gameplayChunkDigest=sha(app[chunks[0]]),
   marker='windstars.base.strata.hearth',building='windstars.base.hearth',quest='windstars.base.hearth.beacon',item='windstars.base.hearth.beacon.reward',

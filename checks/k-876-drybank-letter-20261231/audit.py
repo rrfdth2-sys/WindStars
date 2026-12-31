@@ -142,6 +142,7 @@ def check(f):
     grantSteps.append(n);got=True
    projection(state,got,state['counts']['visits'])
    assert state['counts']['visits']<=3
+   assert state['at'] is None or state['at']['layer']=='L0'
    chain.append(e)
    updates.append(dict(stage=stage,n=n,counts=state['counts'],before=e['prior'],after=e['after']))
   assert got and chain and chain[-1]['slot']==stores[-1]['slot']
@@ -149,6 +150,12 @@ def check(f):
   assert len(stores[-1]['keys'])==3 and current['compatibility']==old and current['navigation']==nav
   assert chain[-1]['file']==stores[-1]['file']
   assert all(e['slot']['fields']['prefs']==journal[0]['slot']['fields']['prefs'] for e in chain[int(fresh):])
+  if not fresh:
+   assert chain[0]['n']==0
+   first=stores[0]['slot']
+   diff=[k for k,v in first['fields'].items() if chain[0]['slot']['fields'][k]!=v]
+   assert diff==['position'] and distance(chain[0]['slot']['at']['offset'],first['at']['offset'])<.1
+   assert abs(chain[0]['slot']['at']['offset'][1]-first['at']['offset'][1])<.1
   beforeExit=stores[-1]
   for j in journal:
    assert any(e['n']<=j['n'] and e['after']['sha256']==j['save']['main'] and e['slot']==j['slot']for e in chain)
@@ -250,7 +257,7 @@ def check(f):
   toDeskXZ=sum(e['xz']for e in walks[:4]),totalWalkXZ=sum(e['xz']for e in walks),heightGain=stairs['dy'],
   restart=dict(before=beforePosition,again=homeAt,xz=distance(beforePosition,homeAt),dy=homeAt[1]-beforePosition[1],
      sameProfileOnColdOpenAndFinalClose=True,stepZeroPositionResaved=any(e['stage']=='restart'and not e['n']and e['before']!=e['after']for e in updates)),
-  protection=dict(compatibility=current['compatibility'],unchangedAfterCreation=True,scope='new data only',unscopedWrites=0),
+  protection=dict(compatibility=current['compatibility'],unchangedAfterCreation=True,scope='new data only',unscopedSaveWrites=0,separateNavigationWrites=1),
   guard=dict(vehicleCount=5,lifts=2,barriers=2,openAuthority=False,addedTrackMetres=0,groundedDuringAllWalking=True,extraTeleports=0),
   checkpoints=snapshots,slotChanges=updates,webRun={'status':'NOT RUN','cause':ticket['result'],'started':False,'attempts':ticket['attempts']},
   notRun=['rendered Web input, browser storage and cold restart on this quest','Windows','Android','hardware FPS','audio','inventory UI and use of the reward'])
