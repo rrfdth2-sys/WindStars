@@ -1,0 +1,148 @@
+{
+ "decision": "Diagnostic only. No gameplay change or hardware performance claim.",
+ "sameStateAndAssets": true,
+ "comparedRows": 38,
+ "comparedSteps": 216,
+ "atlasPauses": 2,
+ "additionalTravelWorldSteps": 1,
+ "arms": {
+  "A1": {
+   "threadMs": {
+    "sum": 10484.66,
+    "p50": 186.182,
+    "p95": 879.116,
+    "max": 1877.862
+   },
+   "callbackWallMs": {
+    "sum": 12110.898,
+    "p50": 209.661,
+    "p95": 1031.896,
+    "max": 2273.646
+   },
+   "stepMsSumIncludingMapUi": 12350.56,
+   "landingCallbackMs": 2273.646,
+   "peakRssMiB": 880.67,
+   "load1m": 10.58
+  },
+  "B": {
+   "threadMs": {
+    "sum": 7037.523,
+    "p50": 144.743,
+    "p95": 319.608,
+    "max": 1388.139
+   },
+   "callbackWallMs": {
+    "sum": 7936.881,
+    "p50": 163.659,
+    "p95": 352.229,
+    "max": 1525.991
+   },
+   "stepMsSumIncludingMapUi": 8316.067,
+   "landingCallbackMs": 1525.991,
+   "peakRssMiB": 890.03,
+   "load1m": 6.92
+  },
+  "A2": {
+   "threadMs": {
+    "sum": 7090.64,
+    "p50": 134.368,
+    "p95": 441.023,
+    "max": 1318.46
+   },
+   "callbackWallMs": {
+    "sum": 7903.862,
+    "p50": 153.875,
+    "p95": 465.147,
+    "max": 1410.889
+   },
+   "stepMsSumIncludingMapUi": 8256.328,
+   "landingCallbackMs": 1410.889,
+   "peakRssMiB": 972.18,
+   "load1m": 7.6
+  }
+ },
+ "BWallSumVsA2Percent": 0.418,
+ "BThreadSumVsA2Percent": -0.749,
+ "sampleElapsedMs": 10003.326,
+ "phaseCounts": {
+  "game": 46,
+  "atlas": 2
+ },
+ "sampleSimulatedSeconds": 4.6,
+ "simPerWall": 0.459847,
+ "frameInput": "Explicit callback timestamps. Browser isTrusted controls not exercised.",
+ "stagesCpuOnlyWallMs": {
+  "callbackMs": {
+   "sum": 9451.502,
+   "p50": 158.289,
+   "p95": 335.823,
+   "max": 1525.736
+  },
+  "simMs": {
+   "sum": 7282.186,
+   "p50": 145.939,
+   "p95": 237.783,
+   "max": 338.727
+  },
+  "railMs": {
+   "sum": 2128.798,
+   "p50": 38.447,
+   "p95": 97.952,
+   "max": 167.66
+  },
+  "worldStepMs": {
+   "sum": 2860.071,
+   "p50": 61.846,
+   "p95": 99.181,
+   "max": 128.063
+  },
+  "solverMs": {
+   "sum": 2526.29,
+   "p50": 50.009,
+   "p95": 89.906,
+   "max": 122.109
+  },
+  "sweepMs": {
+   "sum": 721.077,
+   "p50": 14.798,
+   "p95": 24.507,
+   "max": 36.524
+  },
+  "planMs": {
+   "sum": 921.345,
+   "p50": 17.97,
+   "p95": 44.239,
+   "max": 56.656
+  },
+  "queryMs": {
+   "sum": 1149.799,
+   "p50": 21.801,
+   "p95": 41.416,
+   "max": 65.306
+  },
+  "renderMs": {
+   "sum": 5.737,
+   "p50": 0.058,
+   "p95": 0.314,
+   "max": 1.25
+  }
+ },
+ "sampleOperations": {
+  "railCalls": 276,
+  "planCalls": 276,
+  "sweepCalls": 276,
+  "solverCalls": 276,
+  "queryCount": 36647,
+  "stepRefreshes": 2,
+  "otherRefreshes": 16
+ },
+ "nativeGCEvents": 29,
+ "inputReplayCostUsPerRow": {
+  "sum": 221.692,
+  "p50": 17.0,
+  "p95": 52.254,
+  "max": 52.254
+ },
+ "mockChecks": 25,
+ "filesystemChecks": 16
+}

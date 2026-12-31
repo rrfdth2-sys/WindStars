@@ -1,0 +1,404 @@
+{
+ "lease": {
+  "browser": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+  "driver": "b04e3c434ab82fe596ca7b638acab124fedf40cad11bb5b18912fa52329d7181",
+  "launcher": "1762617b440eb40d03496ac6ef69b79afbf7b8afc94da708846a2860bfd29dcd",
+  "attempts": 1,
+  "entered": false,
+  "held": false,
+  "freeMiB": 7605,
+  "diskMiB": 1156,
+  "result": "NOT RUN renderer busy",
+  "code": 0
+ },
+ "core": {
+  "scope": "Isolated injected data and permissions doubles only. Not browser or GPU results.",
+  "checked": [
+   "idle no sampled rows, observer or GL query",
+   "untrusted start",
+   "different target",
+   "different URL",
+   "subframe",
+   "insecure context",
+   "before world ready",
+   "complete and monotonic totals",
+   "bounded intervals on callback and pre-callback gap",
+   "input categories only",
+   "atlas zero render then first landing",
+   "no timer extension",
+   "no synthetic or inactive export",
+   "explicit JSON blob name and bytes",
+   "clipboard denied reveals manual copy",
+   "save failure visible",
+   "collapsed result retains data",
+   "armed before successful warp",
+   "travel auto-start choice and warp separated",
+   "GPU default off, GC and long tasks unavailable",
+   "async GPU belongs to starting frame",
+   "disjoint samples dropped",
+   "timer conflict, bounded queue and unfinished results",
+   "hidden stops and context loss never returns gpuMs",
+   "all timer queries ended and freed"
+  ],
+  "gl": {
+   "begins": 9,
+   "ends": 9,
+   "deletes": 9,
+   "results": 1
+  }
+ },
+ "io": {
+  "scope": "Node filesystem and actual native sample, mocked Playwright notification and download interface. No browser I/O.",
+  "bytes": 56283,
+  "sha256": "3d053788aed7202618cbca90f966f904197a5e94cb5669c8ac03ad579fd086e7",
+  "copies": 2,
+  "checks": {
+   "reject-traversal": true,
+   "reject-extension": true,
+   "reject-external": true,
+   "reject-origin": true,
+   "reject-non-blob": true,
+   "reject-download-error": true,
+   "reject-page-mismatch": true,
+   "reject-schema": true,
+   "reject-build": true,
+   "reject-empty": true,
+   "reject-wrongId": true,
+   "reject-bad": true,
+   "reject-size": true,
+   "reject-export-to-file": true,
+   "write-read-equal": true,
+   "avoid-overwrite": true
+  }
+ },
+ "validated": {
+  "status": "complete",
+  "elapsedMs": 10003.326,
+  "callbacks": 48,
+  "rendered": 46,
+  "fixed": 276,
+  "simulatedSeconds": 4.6,
+  "p95ms": {
+   "rafGap": 100,
+   "simulation": 237.783,
+   "submission": 0.314,
+   "callback": 335.823
+  },
+  "layers": [
+   "L0",
+   "L-1"
+  ],
+  "inputs": [],
+  "landing": [
+   {
+    "i": 17,
+    "layer": "L-1",
+    "warpMs": 242.494,
+    "firstCallbackMs": 1525.736,
+    "followingRafGapMs": 100
+   }
+  ],
+  "support": {
+   "cpuThreadMs": "unsupported",
+   "clock": "performance.now",
+   "gpu": "unsupported",
+   "gpuRequested": false,
+   "longtask": "unsupported",
+   "long-animation-frame": "unsupported",
+   "gc": "observed"
+  },
+  "validGpuFrames": 0,
+  "review": [],
+  "completeWindow": true
+ },
+ "replay": {
+  "summary": {
+   "scope": "JS bookkeeping replay, stub DOM and GL, actual native frame inputs, synthetic timer pairs per fixed step. No asset lookup, real browser APIs, observer scheduling, game or device timing.",
+   "repeats": 512,
+   "warmup": 3,
+   "framesInSource": 46,
+   "seen": 110592,
+   "addedUsP50": 17,
+   "addedUsP95": 52.25390625,
+   "postWindowSerialize512UsP50": 14036
+  },
+  "trials": [
+   [
+    {
+     "mode": "A",
+     "micro": 4326,
+     "wall": 4701,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 20292,
+     "wall": 42153,
+     "exportUs": 18654,
+     "bytes": 553934
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 260,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 218,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 20638,
+     "wall": 29424,
+     "exportUs": 29145,
+     "bytes": 554253
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 131,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 121,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 39349,
+     "wall": 46103,
+     "exportUs": 24490,
+     "bytes": 554462
+    },
+    {
+     "mode": "A",
+     "micro": 572,
+     "wall": 7812,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 94,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 25232,
+     "wall": 42987,
+     "exportUs": 8413,
+     "bytes": 554384
+    },
+    {
+     "mode": "A",
+     "micro": 548,
+     "wall": 7825,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 108,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 13782,
+     "wall": 25634,
+     "exportUs": 7812,
+     "bytes": 553783
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 90,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 54,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 12066,
+     "wall": 22226,
+     "exportUs": 19719,
+     "bytes": 554262
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 111,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 103,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 8704,
+     "wall": 9820,
+     "exportUs": 37387,
+     "bytes": 554708
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 127,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 103,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 26754,
+     "wall": 49041,
+     "exportUs": 20814,
+     "bytes": 555025
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 102,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 995,
+     "wall": 127,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 6377,
+     "wall": 7994,
+     "exportUs": 11902,
+     "bytes": 554861
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 2100,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 111,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 7708,
+     "wall": 8280,
+     "exportUs": 16003,
+     "bytes": 554343
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 105,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 332,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 8000,
+     "wall": 7504,
+     "exportUs": 6796,
+     "bytes": 552145
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 71,
+     "exportUs": null,
+     "bytes": null
+    }
+   ],
+   [
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 49,
+     "exportUs": null,
+     "bytes": null
+    },
+    {
+     "mode": "B",
+     "micro": 5655,
+     "wall": 6595,
+     "exportUs": 14036,
+     "bytes": 549039
+    },
+    {
+     "mode": "A",
+     "micro": 0,
+     "wall": 102,
+     "exportUs": null,
+     "bytes": null
+    }
+   ]
+  ]
+ }
+}
