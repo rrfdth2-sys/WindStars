@@ -1,0 +1,204 @@
+{
+  "through": 27086,
+  "simSeconds": 451.433333,
+  "chain": "07f438582e775bb24546e0475e362828f65245a42c6304829dae64eb63377e5e",
+  "stages": [
+    {
+      "stage": "ashore",
+      "through": 3294,
+      "hash": "ee4a16159b77ca619b43be33bb66ea3a957ce489e06b646fd19884d943fceec6"
+    },
+    {
+      "stage": "south",
+      "through": 4747,
+      "hash": "c250a42b4181ce867375e1a40205b5d02e1482c611b2ac65595d3c8ca18da558"
+    },
+    {
+      "stage": "raised",
+      "through": 10800,
+      "hash": "3d6bdf7aa81512a22d287212cb7aea6cb3db623695c653b0c2fbcf06a2bd662e"
+    },
+    {
+      "stage": "pickup",
+      "through": 15068,
+      "hash": "9f6d808e3f26afba10cbe9a392ce6dac22e77e9f44a7e6364d0363d35124398b"
+    },
+    {
+      "stage": "deck",
+      "through": 20168,
+      "hash": "94fa2eb43fb32d7ccc4d33b1779f1dd12f69efd440ba5b337d03ded873c8e421"
+    },
+    {
+      "stage": "down",
+      "through": 23297,
+      "hash": "2e1b2a717b952317eb58fc593a7443b6b72f1be2cff6b6487ead24a6f5f41c74"
+    },
+    {
+      "stage": "low",
+      "through": 25599,
+      "hash": "14074f05e79939e2e2c5d8f8a1202beffcd9e7414d6a7cef5af34bacfc83e727"
+    },
+    {
+      "stage": "dew",
+      "through": 27086,
+      "hash": "07f438582e775bb24546e0475e362828f65245a42c6304829dae64eb63377e5e"
+    }
+  ],
+  "verifiedCommands": 91,
+  "programLength": 91,
+  "actionCallbacks": [
+    [
+      "coach",
+      "passenger"
+    ],
+    [
+      "coach",
+      "deploy"
+    ],
+    [
+      "coach",
+      "sit"
+    ],
+    [
+      "coach",
+      "depart"
+    ],
+    [
+      "coach",
+      "return"
+    ],
+    [
+      "coach",
+      "stand"
+    ],
+    [
+      "coach",
+      "retract"
+    ],
+    [
+      "menu",
+      "east"
+    ],
+    [
+      "action",
+      "call"
+    ],
+    [
+      "action",
+      "board"
+    ],
+    [
+      "action",
+      "lift"
+    ],
+    [
+      "action",
+      "main"
+    ],
+    [
+      "action",
+      "auto"
+    ],
+    [
+      "action",
+      "low"
+    ],
+    [
+      "action",
+      "exit"
+    ],
+    [
+      "journal",
+      "start"
+    ],
+    [
+      "journal",
+      "verify"
+    ]
+  ],
+  "inputBatches": 1,
+  "failedActions": 0,
+  "menuLanding": [
+    {
+      "n": 25,
+      "from": [
+        -8.380952931474894e-05,
+        18.29824317932129,
+        114.99956512451172
+      ],
+      "to": [
+        -61.76424076676976,
+        31.289897661818472,
+        -202.82183217151558
+      ]
+    }
+  ],
+  "maximumOtherAvatarStepM": 0.1553013,
+  "where": [
+    4317,
+    "walk:slope"
+  ],
+  "otherStepsOver20cm": [],
+  "maximumMountedMineStepM": 0.0200005,
+  "footDryAfterLanding": 3958,
+  "footTransientOffGroundAfterLanding": [
+    4471,
+    25643
+  ],
+  "controllerIntervals": [
+    {
+      "mode": "foot",
+      "from": 1,
+      "to": 869
+    },
+    {
+      "mode": "coach",
+      "from": 870,
+      "to": 3151
+    },
+    {
+      "mode": "foot",
+      "from": 3152,
+      "to": 4747
+    },
+    {
+      "mode": "platform-wait",
+      "from": 4748,
+      "to": 15017
+    },
+    {
+      "mode": "foot",
+      "from": 15018,
+      "to": 15030
+    },
+    {
+      "mode": "change-mode",
+      "from": 15031,
+      "to": 15061
+    },
+    {
+      "mode": "mine",
+      "from": 15062,
+      "to": 25519
+    },
+    {
+      "mode": "change-mode",
+      "from": 25520,
+      "to": 25550
+    },
+    {
+      "mode": "foot",
+      "from": 25551,
+      "to": 27086
+    }
+  ],
+  "stepsByMode": {
+    "foot": 4014,
+    "coach": 2282,
+    "platform-wait": 10270,
+    "change-mode": 62,
+    "mine": 10458
+  },
+  "standingDuringEmptyCall": 10270,
+  "progress": "session journal only"
+}
