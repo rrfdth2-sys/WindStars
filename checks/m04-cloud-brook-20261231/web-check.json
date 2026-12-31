@@ -1,0 +1,191 @@
+{
+ "scope": "One Linux offline Chromium/SwiftShader high-quality 800 x 450 run. XZ sums use sampled telemetry only, excluding the chart hop. All renderer counts are whole-frame values, not incremental cost or device performance.",
+ "verdict": "PASS brook trusted input and stamp",
+ "driver": "e07d456cf10bd2ab24a28bdb51ac454845c06a1ecd31af3a13b65f967c3b6377",
+ "atlas": "传送至 L0 · X 341.4 / Z 84.8",
+ "stepSpan": [
+  57,
+  422
+ ],
+ "samples": 62,
+ "maxStepGap": 6,
+ "allGrounded": true,
+ "guards": true,
+ "high": true,
+ "events": 26,
+ "trusted": 26,
+ "keys": [
+  [
+   "keydown",
+   "KeyM",
+   42
+  ],
+  [
+   "keyup",
+   "KeyM",
+   42
+  ],
+  [
+   "keydown",
+   "KeyM",
+   56
+  ],
+  [
+   "keyup",
+   "KeyM",
+   56
+  ],
+  [
+   "keydown",
+   "KeyW",
+   62
+  ],
+  [
+   "keyup",
+   "KeyW",
+   164
+  ],
+  [
+   "keydown",
+   "KeyS",
+   308
+  ],
+  [
+   "keyup",
+   "KeyS",
+   416
+  ]
+ ],
+ "measuredXZ": 15.098408541787721,
+ "closestDryBankXZ": 0.14750510121940863,
+ "lastGapToMarkerXZ": 0.44684396466371124,
+ "lastGapToLandingXYZ": 0.4244523717471486,
+ "budget": {
+  "calls": [
+   329,
+   389
+  ],
+  "triangles": [
+   1197630,
+   1289436
+  ]
+ },
+ "bodies": [
+  627,
+  627
+ ],
+ "colliders": [
+  19597,
+  19597
+ ],
+ "stages": {
+  "spawn": {
+   "step": 36,
+   "p": [
+    -0.00013674615183845162,
+    18.298197402954102,
+    114.9992904663086
+   ],
+   "renderer": {
+    "calls": 4681,
+    "triangles": 6605297
+   },
+   "hud": "✧ 流灯茶棚 ↓ 52 m",
+   "toast": ""
+  },
+  "cw-east": {
+   "step": 50,
+   "p": [
+    341.4245910644531,
+    18.617495193481446,
+    84.7625732421875
+   ],
+   "renderer": {
+    "calls": 391,
+    "triangles": 1284763
+   },
+   "hud": "✧ 流灯茶棚 ↓ 302 m",
+   "toast": "地图选点 · L0"
+  },
+  "approach": {
+   "step": 57,
+   "p": [
+    341.4245910644531,
+    18.617472305297852,
+    84.7625732421875
+   ],
+   "renderer": {
+    "calls": 389,
+    "triangles": 1284739
+   },
+   "hud": "↑ 下坡到苇湾 · 勿入水 8 m",
+   "toast": "桥西向北 · 水鹿藏在芦苇间"
+  },
+  "bank": {
+   "step": 164,
+   "p": [
+    341.42913818359375,
+    16.70496238708496,
+    77.21727752685547
+   ],
+   "renderer": {
+    "calls": 332,
+    "triangles": 1199206
+   },
+   "hud": "留在干坡 · 松开脚步",
+   "toast": "桥西向北 · 水鹿藏在芦苇间"
+  },
+  "raised": {
+   "step": 308,
+   "p": [
+    341.4297790527344,
+    16.667917861938477,
+    77.10319519042969
+   ],
+   "renderer": {
+    "calls": 330,
+    "triangles": 1197702
+   },
+   "hud": "水鹿抬头 · 再静候片刻",
+   "toast": "鹿角映水 · 沿原路退回小道"
+  },
+  "returned": {
+   "step": 422,
+   "p": [
+    341.7803039550781,
+    18.59228958129883,
+    84.5323715209961
+   ],
+   "renderer": {
+    "calls": 364,
+    "triangles": 1275378
+   },
+   "hud": "✧ 流灯茶棚 ↓ 303 m",
+   "toast": "已收录 · 芦汀见鹿"
+  }
+ },
+ "stageMs": {
+  "open": 0,
+  "ready": 115766,
+  "open atlas": 116087,
+  "pan east": 116842,
+  "magnify": 117229,
+  "pick L0": 117380,
+  "click #ws-land": 117512,
+  "entrance": 117639,
+  "open walking guide": 119368,
+  "click #wayNavigate": 119875,
+  "click #wayList details[data-m04-brook=\"creekwind-brook\"] button": 120117,
+  "outbound": 120250,
+  "watch": 256884,
+  "inbound": 325113,
+  "return checkpoint": 402755,
+  "complete": 410507
+ },
+ "runSeconds": 453.933,
+ "returnedScreenshot": {},
+ "error": null,
+ "optionalCaptureError": "TimeoutError",
+ "otherTours": "NOT RUN on this browser build",
+ "android": "NOT RUN"
+}
