@@ -1,0 +1,141 @@
+{
+ "note": "First baseline adapter used exact dt and a six-step batch. A callback at step 199 did not advance. Final A/B use a 1 us driver margin and at most 5 steps per callback. No game edits.",
+ "final": false,
+ "phase": "seat",
+ "mode": {
+  "size": [
+   992,
+   600
+  ],
+  "dt": 0.016666666666666666,
+  "quality": 2,
+  "adaptive": false,
+  "loaded": 63,
+  "missing": [
+   "__windstars_installed_build.json"
+  ]
+ },
+ "driverHash": "a44a0da2357c26d0276cb7e22fb13c0991d9d0cbca78c3c657eac6b92491cccb",
+ "actions": [
+  {
+   "type": "mapTarget",
+   "step": 31,
+   "xyz": [
+    207,
+    122.13999908208847,
+    -170.55
+   ],
+   "owner": "",
+   "stage": 0,
+   "open": false,
+   "level": "L+2",
+   "id": "windstars.base.network.constellation-1",
+   "label": "8　浮光港观澜港 / 天衡港传送 · 122 m"
+  },
+  {
+   "type": "down",
+   "step": 67,
+   "xyz": [
+    207,
+    122.09394134521484,
+    -170.5500030517578
+   ],
+   "owner": "",
+   "stage": 0,
+   "open": false,
+   "code": "KeyW"
+  },
+  {
+   "type": "up",
+   "step": 143,
+   "xyz": [
+    206.9999542236328,
+    122.01007904052734,
+    -176.09368896484375
+   ],
+   "owner": "",
+   "stage": 0,
+   "open": false,
+   "code": "KeyW"
+  },
+  {
+   "type": "down",
+   "step": 162,
+   "xyz": [
+    206.9999542236328,
+    122.01196350097656,
+    -176.2014617919922
+   ],
+   "owner": "",
+   "stage": 0,
+   "open": false,
+   "code": "KeyS"
+  }
+ ],
+ "tail": [
+  [
+   196,
+   "return",
+   206.99966430664062,
+   122.01203216552734,
+   -173.8917236328125,
+   true,
+   "KeyS",
+   "L+2",
+   "",
+   0,
+   "11",
+   "",
+   [],
+   "✧ 流灯茶棚 ↓ 330 m"
+  ],
+  [
+   197,
+   "return",
+   206.99966430664062,
+   122.01190246582031,
+   -173.81478881835938,
+   true,
+   "KeyS",
+   "L+2",
+   "",
+   0,
+   "11",
+   "",
+   [],
+   "✧ 流灯茶棚 ↓ 330 m"
+  ],
+  [
+   198,
+   "return",
+   206.99966430664062,
+   122.01220764160156,
+   -173.7378387451172,
+   true,
+   "KeyS",
+   "L+2",
+   "",
+   0,
+   "11",
+   "",
+   [],
+   "✧ 流灯茶棚 ↓ 330 m"
+  ],
+  [
+   199,
+   "return",
+   206.99966430664062,
+   122.01199401855469,
+   -173.660888671875,
+   true,
+   "KeyS",
+   "L+2",
+   "",
+   0,
+   "11",
+   "",
+   [],
+   "✧ 流灯茶棚 ↓ 330 m"
+  ]
+ ]
+}
