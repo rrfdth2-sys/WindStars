@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:05 C03 最新876原角色实际触控与界石误攀 / 原版功能实证、候选HOLD
+
+- [99e1b9a](https://github.com/rrfdth2-sys/WindStars/commit/99e1b9acfade01f7d25c18e7eaf350fb7794eef1) [报告](https://github.com/rrfdth2-sys/WindStars/blob/99e1b9acfade01f7d25c18e7eaf350fb7794eef1/checks/c03-cloudbrook-876-controls-20261231/README.zh-CN.md) blob0b04940996cfc7f804b96baa1a7dc2a21468b33d、38项回读。原550da8e角色65骨28动画169202面，高档Chromium 38实绘观察12可信触摸事件，84跳、162下刺168落地、204待机216持杆228走、246第二指攻击252–270挥剑276/282恢复，持杆位移0.471m，无报错。原生跑跳/闪避/普攻/技能Q切换/蓄力取消/失焦和恢复输入通过。原空地678步控制记录同，44,070组骨变换最大旋转差1.19e-12rad。
+- 界石真实模型最东与世界盒偏差0.56052m，原版左冲第51/204步离模型侧碰，误攀后按跳变滑翔，后来仍落地恢复，非永久锁死。B收紧盒候选仍有空边/误攀，明确否决。C保留原522三角面封闭网格只替换该一件固定碰撞，两个正常输入路径共731步末无采样穿入，最近胶囊净距0.012m，跳起、落地、继续操作；其余19,635个碰撞描述一致、TS通过。C候选HOLD/OFF，贴脚、斜坡滑、镜头、真触控及全向翻越未验，不入产品。私有394477B、88项回读18证据重建，无生产/4f11028冻基/实际档/原画质/正式地图/铁路联锁/双挡架变化，新轨0m，无APK。72.5/100不变，实际19%。继续仅验证C候选相关真实体验，不叠B。
+
 ## 2026-12-31 · 23:56 DryBank 地湖修复完整候选 / 五层44地标原生PASS、独立私包交付
 
 - [692fa1d](https://github.com/rrfdth2-sys/WindStars/commit/692fa1d6ac7d09ae0341f8dae4adf3def902e9fe) [完整交付回执](https://github.com/rrfdth2-sys/WindStars/blob/692fa1d6ac7d09ae0341f8dae4adf3def902e9fe/checks/k-876-drybank-20261231/DELIVERY.zh-CN.md) blob4d9bf95763daceb9499bde671fe4752a8a870fa3、4次隔离提交回读。唯一修复1e9443c、无新增源变动。修复树34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145，101Web清单574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee。私有ZIP 104604866B、SHA256 45ecc5a4fc16d823e3a4f71c67a9f10356fd06cd56e97d6656484553a489b7ef，129外层文件，独立下载逐字一致且两版各120启动文件离线重建同，原70资源/17runtime、102锁57旗保持，原876私包完整留存，Play-High.cmd Node22/24 Chrome/Edge。Windows实际运行NOT RUN。
