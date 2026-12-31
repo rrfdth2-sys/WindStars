@@ -1,0 +1,59 @@
+{
+ "status": "HOLD / OFF",
+ "web": "NOT RUN / lock busy",
+ "native": "r180 CPU dispatch, no rasterization or timing",
+ "nine": {
+  "Acalls": 28500,
+  "Bcalls": 28416,
+  "Atri": 43789742,
+  "Btri": 41612562,
+  "candidates": 259,
+  "kept": 175,
+  "out": 84,
+  "triOut": 2177180
+ },
+ "includingBoot": {
+  "Acalls": 112085,
+  "Bcalls": 111740,
+  "Atri": 174069782,
+  "Btri": 164794887,
+  "candidates": 1049,
+  "kept": 704,
+  "out": 345,
+  "triOut": 9274895
+ },
+ "driven36": {
+  "Acalls": 107142,
+  "Bcalls": 106805,
+  "Atri": 167248113,
+  "Btri": 158083158,
+  "candidates": 1023,
+  "kept": 686,
+  "out": 337,
+  "triOut": 9164955
+ },
+ "perPass": {
+  "mirror": {
+   "count": 4,
+   "instances": 24,
+   "triangles": 104280
+  },
+  "shadow": {
+   "count": 51,
+   "instances": 309,
+   "triangles": 1037055
+  },
+  "main": {
+   "count": 29,
+   "instances": 321,
+   "triangles": 1035845
+  }
+ },
+ "partialKept": 128,
+ "mainDroppedShadowRetained": 19,
+ "changingVerdicts": 15,
+ "windVertexChecks": 4239160,
+ "guardCases": 48,
+ "unknownFallbacks": 30,
+ "zeroInstanceDispatches": 14
+}
