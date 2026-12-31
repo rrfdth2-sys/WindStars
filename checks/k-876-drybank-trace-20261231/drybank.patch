@@ -1,0 +1,162 @@
+--- a/candidate/android/Game.java
++++ b/candidate/android/Game.java
+@@ -240,5 +240,5 @@
+                 if(req.getUrl().toString().startsWith(ROOT) && path!=null && !path.contains("..") && path.length()>1){
+                     if(path.equals("/__windstars_installed_build.json")){
+-                        byte[] version="{\"versionName\":\"876.CloudBrook.Trace.1\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
++                        byte[] version="{\"versionName\":\"876.DryBank.Trace.1\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                         return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(version));
+                     }
+--- a/candidate/android/AndroidManifest.xml
++++ b/candidate/android/AndroidManifest.xml
+@@ -1,6 +1,6 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.cloudbrook876.trace1" android:versionCode="1" android:versionName="876.CloudBrook.Trace.1">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.drybank876.trace1" android:versionCode="1" android:versionName="876.DryBank.Trace.1">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+- <application android:label="风与群星 · 云溪逐帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
++ <application android:label="风与群星 · 地湖逐帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <activity android:name="art.windstars.realm.Game" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+--- a/candidate/android/FrameTransfer.java
++++ b/candidate/android/FrameTransfer.java
+@@ -67,6 +67,6 @@
+         System.arraycopy(chunk,0,bytes,pos,length);pos+=length;next++;
+         if(pos<bytes.length){out.reply("next:"+key+":"+next);return;}
+-        String head="{\"schema\":\"windstars.cloudbrook.frame.v1\",\"recorder\":\"C876-A01\",\"id\":\""+record+
+-            "\",\"build\":\"CloudBrook-876\",\"source\":\"9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3\",\"targetMs\":10000,";
++        String head="{\"schema\":\"windstars.cloudbrook.frame.v1\",\"recorder\":\"D876-A01\",\"id\":\""+record+
++            "\",\"build\":\"DryBank-876\",\"source\":\"34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145\",\"targetMs\":10000,";
+         if(!new String(bytes,0,Math.min(bytes.length,head.length()),StandardCharsets.US_ASCII).equals(head)||
+             bytes[pos-1]!='}'){abort(out);return;}
+--- a/candidate/overlay/build.py
++++ b/candidate/overlay/build.py
+@@ -5,6 +5,6 @@
+ os.umask(0o077)
+ here=Path(__file__).resolve().parent
+-ROOT='9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3'
+-WEB='df1be56ee50f45b8656c6f781482c472be0a85fb7af144b202ec68acb158e72e'
++ROOT='34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145'
++WEB='574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee'
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ load=lambda p:json.loads(p.read_bytes())
+@@ -42,5 +42,5 @@
+  assert b.digest(base)==ROOT and len(base)==876 and len(web)==101 and b.manifest(web)==WEB
+  assert len(pins)==5984 and sha((raw/'observed.json').read_bytes())=='93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2'
+- assert sha((app/'play.mjs').read_bytes())=='9b253ca6be0a06f9103151fb4a3fd347fc44bd819c2a81d2ce52f1fc73577974'
++ assert sha((app/'play.mjs').read_bytes())=='24ac29280b68077f01d4e621daecaa17e1d00527f40514b65349ecbab313cb50'
+  assert subprocess.check_output(['node','play.mjs','--verify'],cwd=app,text=True).strip()=='OK 101 '+WEB
+  flags=load(u/'brook/flags.json');actual=load(raw/'observed.json')
+--- a/candidate/overlay/frame-core.mjs
++++ b/candidate/overlay/frame-core.mjs
+@@ -154,5 +154,5 @@
+      validGpuFrames:rows.filter(x=>x.gpuStatus==='measured').length}
+     lastId=crypto.randomUUID()
+-    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'C876-A01',id:lastId,build:'CloudBrook-876',source:'9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3',targetMs:10000,reason:s.reason,status,
++    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'D876-A01',id:lastId,build:'DryBank-876',source:'34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145',targetMs:10000,reason:s.reason,status,
+      beginMs:rounded(s.start),endMs:rounded(s.stop),elapsedMs:elapsed,support:s.support,stats,
+      units:'Monotonic milliseconds. Host spans are elapsed, nested and non-additive. GPU covers reflection, world and grade. Null means unavailable.',
+--- a/candidate/overlay/overlay.mjs
++++ b/candidate/overlay/overlay.mjs
+@@ -27,16 +27,16 @@
+  if(stock&&file!=='main.ts')return null
+  if(file==='core/library.ts'){
+-  once('".mirror-perf-127k"','".cloudbrook876-trace1"');return s
++  once('".mirror-perf-127k"','".drybank876-trace1"');return s
+  }
+  if(file==='cartography/m02-unified-yard.local.ts'){
+-  once('windstars.mirror-perf.127k.m02-unified-yard.park.v1','windstars.cloudbrook876.trace1.m02-unified-yard.park.v1');return s
++  once('windstars.mirror-perf.127k.m02-unified-yard.park.v1','windstars.drybank876.trace1.m02-unified-yard.park.v1');return s
+  }
+  if(file==='exploration/wayfinding.ts'){
+-  once('const key = import.meta.env.VITE_WS_M02_RIDGE_LINK','const key = "windstars.cloudbrook876.trace1." + (import.meta.env.VITE_WS_M02_RIDGE_LINK')
++  once('const key = import.meta.env.VITE_WS_M02_RIDGE_LINK','const key = "windstars.drybank876.trace1." + (import.meta.env.VITE_WS_M02_RIDGE_LINK')
+   once('"windstars.wayfinding.1";','"windstars.wayfinding.1");');return s
+  }
+  if(file==='main.ts'){
+   if(!stock){
+-  once('"windstars.mirror-perf.127k."','"windstars.cloudbrook876.trace1."')
++  once('"windstars.mirror-perf.127k."','"windstars.drybank876.trace1."')
+   after('function render(now: number) {','\n   const diag876=(globalThis as any).__wsF, scale876=resolution;\n   diag876?.begin(now,last,acc,step,!starting&&!resizing&&dialog.open&&dialog.classList.contains("atlas-dialog")?"atlas":dialog.open?"menu":"game");')
+   before('      requestAnimationFrame(animate);\n      return;', '      diag876?.end(acc,0,scale876);\n')
+--- a/kit/compile-check.py
++++ b/kit/compile-check.py
+@@ -12,5 +12,5 @@
+ a='{http://schemas.android.com/apk/res/android}'
+ pkg=manifest.attrib['package']
+-assert pkg=='art.windstars.cloudbrook876.trace1' and manifest.get(a+'versionName')=='876.CloudBrook.Trace.1' and manifest.get(a+'versionCode')=='1'
++assert pkg=='art.windstars.drybank876.trace1' and manifest.get(a+'versionName')=='876.DryBank.Trace.1' and manifest.get(a+'versionCode')=='1'
+ assert not any(x.tag.startswith('uses-permission')for x in manifest)
+ assert manifest.find('uses-sdk').attrib=={a+'minSdkVersion':'26',a+'targetSdkVersion':'35'}
+@@ -19,5 +19,5 @@
+ assert app.find('activity').get(a+'name')=='art.windstars.realm.Game'
+ text=files['Game.java'].decode()
+-for x in ('setAllowFileAccess(false)','setAllowContentAccess(false)','"content".equals(uri.getScheme())','"windstars-export-v1"','"windstars-frame-v1"','876.CloudBrook.Trace.1','onPause()','onResume()','"paused"','"resumed"', 'Intent.ACTION_CREATE_DOCUMENT'):
++for x in ('setAllowFileAccess(false)','setAllowContentAccess(false)','"content".equals(uri.getScheme())','"windstars-export-v1"','"windstars-frame-v1"','876.DryBank.Trace.1','onPause()','onResume()','"paused"','"resumed"', 'Intent.ACTION_CREATE_DOCUMENT'):
+  assert x in text,x
+ assert 'addJavascriptInterface' not in text
+@@ -27,3 +27,3 @@
+ subprocess.run(['java','-Xmx160m','-jar',ecj,'-1.8','-proc:none','-encoding','UTF-8','-bootclasspath',platform,'-d',dest,host/'Game.java',host/'FrameTransfer.java'],check=True)
+ tree=snap(dest);assert len(tree)>=4 and all(k.endswith('.class')for k in tree)
+-print(json.dumps(dict(host=digest(files),package=pkg,min=26,target=35,version='876.CloudBrook.Trace.1',versionCode=1,source='1.8',permissions=[],compiler=sha(ecj.read_bytes()),platform=sha(platform.read_bytes()),classes=len(tree),bytecode=digest(tree),apk=False),indent=1))
++print(json.dumps(dict(host=digest(files),package=pkg,min=26,target=35,version='876.DryBank.Trace.1',versionCode=1,source='1.8',permissions=[],compiler=sha(ecj.read_bytes()),platform=sha(platform.read_bytes()),classes=len(tree),bytecode=digest(tree),apk=False),indent=1))
+--- a/kit/assets.py
++++ b/kit/assets.py
+@@ -25,7 +25,7 @@
+ assert info['mode']=='build'
+ src=job/'brook/coach/src'
+-assert sha((src/'perf-travel.ts').read_bytes())=='fd99de5f0670c0cf439074a00d2404fdbf644d1a1c59e66e95b17bca17a18d92'
++assert sha((src/'perf-travel.ts').read_bytes())=='b59f9e34d01a99b5dae8d2bf9181a7105fb18b01527f4177d7e2d4c7a28b1d1c'
+ js=b'\n'.join(v for k,v in compiled.items()if k.endswith('.js'))
+-for s in ('记录 10 秒','记录落地','看 JSON','导出 JSON','windstars-frame-v1','C876-A01','windstars.cloudbrook876.trace1.m02-unified-yard.park.v1'):
++for s in ('记录 10 秒','记录落地','看 JSON','导出 JSON','windstars-frame-v1','D876-A01','windstars.drybank876.trace1.m02-unified-yard.park.v1'):
+  assert s.encode()in js or s.encode('unicode-escape').lower() in js.lower(),s
+ for s in (b'CPUOnly',b'armLanding:',b'__snap=',b'__boot=',b'windstars.mirror-perf.127k.',b'ws-frame-receipt'):
+--- a/kit/check-report.mjs
++++ b/kit/check-report.mjs
+@@ -8,6 +8,7 @@
+ export function verify(j){
+  assert.equal(j.schema,'windstars.cloudbrook.frame.v1')
+- assert.equal(j.build,'CloudBrook-876')
+- assert.equal(j.source,'9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3')
++ assert.equal(j.build,'DryBank-876')
++ assert.equal(j.recorder,'D876-A01')
++ assert.equal(j.source,'34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145')
+  assert(small(j.endMs-j.beginMs,j.elapsedMs))
+  const rows=j.frames
+@@ -54,4 +55,4 @@
+   console.log(JSON.stringify(out,null,2))
+   if(out.review.length||!out.completeWindow){console.warn('Partial trace or mismatched samples. Review before comparing.');process.exitCode=2}
+- }catch{console.error('Check failed. Use one complete CloudBrook 876 Frame JSON.');process.exitCode=1}
++ }catch{console.error('Check failed. Use one complete DryBank 876 Frame JSON.');process.exitCode=1}
+ }
+--- a/kit/ui.mjs
++++ b/kit/ui.mjs
+@@ -41,5 +41,5 @@
+ click(run);tick();tick(10000);const sample=report()
+ mark('one button complete',sample.status==='complete'&&sample.frames.length===2&&!d.running&&!sample.support.gpuRequested)
+-click(show);mark('view JSON',!raw.hidden&&raw.value.includes('C876-A01'));click(show)
++click(show);mark('view JSON',!raw.hidden&&raw.value.includes('D876-A01'));click(show)
+ click(download);notices.noBridge=hint.textContent
+ mark('no native port reveals JSON without false receipt or browser download',hint.textContent.includes('没有安卓')&&!raw.hidden&&!pressed.length&&!download.disabled)
+--- a/kit/callbacks.py
++++ b/kit/callbacks.py
+@@ -6,5 +6,5 @@
+ game,classes,ecj,root=map(Path,sys.argv[1:])
+ source=game.read_bytes()
+-assert sha(source)=='b34a643b6a508f75bcd9afff5cb87207b69557e309e2bcc6a868fcae13d713e4'
++assert sha(source)=='fc8b40a921e5c7362b46cb29bc65af24d8da3b62b977bad48d39f9388aac3a16'
+ s=source.decode()
+ def cut(a,b):
+--- a/kit/wire.mjs
++++ b/kit/wire.mjs
+@@ -17,7 +17,7 @@
+ const {openAndroidFramePort}=await import('./android-port.mjs')
+ const results=[]
+-for(const name of ['manual','travel']){
++for(const name of ['night-recess','east-channel']){
+  const file=resolve(root,name+'.json'),txt=read(file,'utf8'),j=JSON.parse(txt),audit=verify(j)
+- assert(audit.completeWindow&&!audit.review.length&&j.recorder==='C876-A01')
++ assert(j.reason==='travel'&&j.status==='manual'&&!audit.review.length&&j.recorder==='D876-A01')
+  const api=openAndroidFramePort()
+  const channel=new MessageChannel()
