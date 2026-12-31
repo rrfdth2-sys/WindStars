@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2026-12-31 · 19:10 最新870铁路主模拟归因 / HOLD，迟到障碍反例
+
+- [a2c94c5](https://github.com/rrfdth2-sys/WindStars/commit/a2c94c5971fbd9ac44299f8b1573a7dd2116bfb1)，[报告](https://github.com/rrfdth2-sys/WindStars/blob/a2c94c5971fbd9ac44299f8b1573a7dd2116bfb1/checks/p0-rail-870-20261231/README.zh-CN.md) blob 0fe52348413682dc0f6827a3066e0388702e7a7d，35文件回读。同长222步旧R8-69形状查询70152→454818c 19314（-72.47%，已包含P0-127，非本轮新试件收益）；常规168步P铁路27.75%、求解36.73%。deckRead试件只在非近站验证条件下显式排除角色，去17次隐含索引刷新（常规18/2/18）；铁路CPU−9.61%，整步CPU+5.82%、地下+26.08%、整段回调墙P95+22.74%，无稳定收益。两版1,221步乘降一致；20对小世界绑定反例中一例raw-foreign底层旧位移引用绕过观察器，迟到障碍漏检，强制同步恢复，私有归档新目录重现。HOLD/OFF、不产品化、不调距离重跑。注册19,630/19,636/19,662、627刚体，保护双挡架在，5,984输入核对；真实浏览器实绘/真机/全联程NOT RUN，未改原图、冻基、主干、档、联锁/双挡架、新轨0m，无APK。验收条仍67.5/100。
+- 19:10额度49%，继续新阶段转向最新候选地表/地下渲染提交与静态重复物体空间分块/实例化，优先实际统计，原画质完全保留，不重复已败细格、deckRead、小地图/旧合批；共享渲染锁不争抢。
+
 ## 2026-12-31 · 18:51 精确联合候选454818c恢复、独立离线复建与触控实玩 / 进度67.5/100
 
 - [a8e33b5](https://github.com/rrfdth2-sys/WindStars/commit/a8e33b548c0e17fe4647e50547483bfcbf6177a9)，[完整报告](https://github.com/rrfdth2-sys/WindStars/blob/a8e33b548c0e17fe4647e50547483bfcbf6177a9/checks/k-870-seat-20261231/README.zh-CN.md) blob be6818b3fae966e7082fea23d3a4349b78f595ee，11阶段提交37证据/工具回读。3771d1c首次恢复已核，02-front→e9b6591 source dae9a1a4217d626758676f0fdbaa089a42fc6f24338bc62cd63bdfc9b588742e、Web534901f6…，03-seat→454818c source 3a2fafd34ad403a461a095772144d1142f2a98225306765c323f5598e2dbc024、Web029368e6c0c4ef63d3b366165e71f172850523d2460c030b5e493103d23f4917 精确匹配。D852原配方prism 857源、Four Web及固定输入核实，70静态/96锁/40输入开关57配置、30存档检查6拒绝；归档独立下载5,984文件及清单校验、两级生产离线复建一致。试玩归档122件一致，独立Profile，Windows Node22/24与Edge/Chrome、Play-High.cmd；实际Windows未运行，不承诺桌面文件导出桥。私有试玩ZIP17,925,050B SHA256 1d6fde17a1ba0fdc0a0bb7ec488e6a45bec30a99295a799feef1d3eef8443334，完整离线源码包94,851,558B SHA256 49791cb44e4caf10076cda719913d0028e0a5cfb2ac4c8882a568aec813f823f，均已私发用户。
