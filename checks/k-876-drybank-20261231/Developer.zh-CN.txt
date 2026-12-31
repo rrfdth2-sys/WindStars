@@ -1,0 +1,55 @@
+CloudBrook 地湖修复版   |   仅供私有离线恢复
+
+保留全包。完整离线源码、依赖与试玩资产属于私有项目。不要上传到公开仓库。恢复脚本不需要玩家档案、联网下载或浏览器账户。
+
+修复前源码    9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3
+修复后源码    34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145
+修复前 Web    df1be56ee50f45b8656c6f781482c472be0a85fb7af144b202ec68acb158e72e
+修复后 Web    574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee
+独立补丁      41b5ed3fdbdfb728cf74521b93c86d1e8396696051616298a7e10aef006de873
+证据提交      d66f5eefc016a39cbdbd38fe151f9912f62ea00a
+
+一、先核对输入
+
+在完整解压包的根目录执行下列命令。SHA256SUMS 为文件核对清单。rebuild.py 校验启动器、Web、源码、锁定依赖、测试绑定和两个版本的输入摘要。校验模式不打开玩家浏览器。
+
+sha256sum --check SHA256SUMS
+node play.mjs --verify
+python3 -B rebuild.py --verify
+
+二、在新目录从源码重建
+
+准备 Linux x86_64 glibc、Python 3.12、Node.js 24.24.0、Git、允许执行本地依赖和建立硬链接的文件系统。至少留出 1 GiB 额外空间。输出目录必须尚不存在，且在解压包之外。保留原始的换行和文件名。执行
+
+python3 -B rebuild.py ../DryBank-Rebuilt
+
+脚本先重建旧版，独立核对两棵 876 项源码树。随后在一份新副本中正向应用、反向还原并再次应用 Recovery/dive.patch，逐个比对 876 个文件。最后执行原 TypeScript 和 Vite 构建，核对 101 个 Web 文件、70 项原资源、17 项运行组件、两份启动文件、102 个源码锁以及 57 个有效开关。允许构建耗时不同。不会向网络安装依赖，不运行铁路长测。
+
+原始数据放在 Recovery/Offline-Inputs.zip 和 Recovery/DryBank-Inputs.zip。前者逐字节沿用已签收的原 876 内层材料，后者包含修复后完整源码、必要的旧版专有文件、受控测试宿主和脱敏证据。两者通过 Recovery/inventory.json 与试玩目录共享相同文件，单独展开某一内层 ZIP 不能替代完整复建。两版的游戏源码只差 src/perf-travel.ts 一项。双挡架、0–5.8 米封闭轨段、主地图、输入、档案和碰撞没有改动。
+
+重建后进入 ../DryBank-Rebuilt
+
+candidate/coach                     修复后完整源码快照
+baseline/candidate/coach            修复前完整源码快照
+baseline/base                       历史离线工程、依赖和构建工具
+original/CloudBrook-Private         恢复的原 876 启动目录
+patched/coach                       实际参与本次编译的修复树
+patched/CloudBrook-Private          本次从源码编译并逐字节核对的试玩目录
+rebuild-result.json                 结果摘要
+checks/k-876-regions-20261231       原缺陷、补丁、5 项 CPU 和 2 项触屏证据
+checks/k-876-drybank-20261231       新增 39 项 CPU 证据与 44 项覆盖表
+
+上游准备阶段会使用硬链接节约空间。如需编辑，请另拷贝源码副本，避免修改任一签收目录。撤回只需弃用新目录并回到原版。实际试玩不需要运行恢复脚本。仅向 GitHub 提交脱敏材料与小差异。
+
+三、离线核验原始证据
+
+在重建输出根目录执行
+
+python3 -B checks/k-876-drybank-20261231/verify39.py
+python3 -B checks/k-876-regions-20261231/dive_audit.py
+
+以上核验读取已签收记录。若需要另外重放新增 39 处，可在同一目录选择未使用的新目录 replay39，执行
+
+python3 -Bu checks/k-876-drybank-20261231/extra39.py patched/coach template baseline/base/inputs patched/CloudBrook-Private replay39
+
+此命令新建空白 CPU 会话。已通过的五个地标从清单自动排除。不可把两局相接当成单次 44 点旅程。浏览器测试二进制不在包内。玩家使用电脑上已安装的浏览器。云端软件渲染不能作为硬件性能结论。

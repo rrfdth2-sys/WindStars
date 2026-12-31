@@ -1,0 +1,25 @@
+{
+  "preliminary": {
+    "sha256": "84bc8505be7c0c8e99dd884ce13cfe1412b61b9583a47cd0b93984a136db152c",
+    "bytes": 104604861
+  },
+  "release": {
+    "sha256": "45ecc5a4fc16d823e3a4f71c67a9f10356fd06cd56e97d6656484553a489b7ef",
+    "bytes": 104604866
+  },
+  "changed": [
+    "Recovery/inventory.json",
+    "SHA256SUMS",
+    "rebuild.py"
+  ],
+  "total": 129,
+  "preliminaryPublished": false,
+  "preliminaryStopped": "Both build stages ran, then rebuild.py compared against a shadowed archive root. Renamed the local variable in the offline verifier and ran both reconstructions again in a clean directory. No change to 120 player files.",
+  "playerDelta": 0,
+  "gameplayDeltaFrom1e9443c": 0,
+  "localOnly": true,
+  "notes": [
+    "Test host initially had no adjacent evidence directory. Its expected local path was provided before normal input.",
+    "Offline summary variable shadow in the test auditor resolved against archived samples. No repeat of gameplay."
+  ]
+}
