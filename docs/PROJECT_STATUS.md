@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 · 00:54 DryBank界石D最后局部代理 / HOLD、OFF，停止此方向
+
+- [9b7de1b](https://github.com/rrfdth2-sys/WindStars/commit/9b7de1bb5b8dd1b10b5eb5859a48f716b4fff503)，[原始报告](https://github.com/rrfdth2-sys/WindStars/blob/9b7de1bb5b8dd1b10b5eb5859a48f716b4fff503/checks/c03-drybank-ledge-d-20261231/README.zh-CN.md) blob30f60922ad6f920751e1434698c458cc22024821，31项回读。D从原A独立构建，只匹配该石形状、位置、旋转生成132顶点260三角面单一固定代理，未叠B/C。+36原生跳/落/回走普攻正常，+18站姿无输入仍2.883s下移61.19cm、单步31.21cm；真实高档Chromium 14可信触摸、51实绘样本，198→354站姿下滑60cm，前后无输入仍下滑，镜头不是根因。鞋采样最深8.59cm入原石、陡面剑技承托一处误准。原原版误攀仍已知问题。
+- 根因报告控制器及游戏均触地、全速归零，而计算相对位移持续下移，31.21cm接近0.31吸地，未断言Rapier内部具体分支；D局部简化不解决根本问题，不改全局阶段/阈值、不伪造触地、不弱化验收。D/C/B均不合，保留已交DryBank，停止界石局部几何试验。私有571219B、47项异目录回读；实际Web反例已存、渲染锁释放，Windows、Android及完整剑技NOT RUN。模型、原画质、正式图、冻结、主干、旧档、联锁及双挡架原样、0新轨，无APK。72.5/100不增，实查15%。
+
 ## 2027-01-01 · 00:38 DryBank云环逐隼高画质触屏与重启 / 限定PASS
 
 - [b383125](https://github.com/rrfdth2-sys/WindStars/commit/b3831250d566e46ea0535f391ee1bcdf44bddbec) [报告](https://github.com/rrfdth2-sys/WindStars/blob/b3831250d566e46ea0535f391ee1bcdf44bddbec/checks/k-876-drybank-aerie-20261231/README.zh-CN.md) blob508f717d4147450bcc3659dedfe70110ee92dfc6，3次隔离提交回读。最新DryBank源34267cc…/Web574e2a40…，原包原高档，136世界采样、115可信触摸相关事件、21点击、2完整摇杆手势。首次新档地图合法浮光港，步行观察/答题/回港 11.504m，97/97步行样本接地，传送后第146一离地样本下一采样落稳。742收录、766导航确认重访，点击重访主动结束、795仍显示已收录，第二圈未完成。重开浏览器同临时档位置XZ差0，浮光港visits=1保留，游记恢复首次入口为既有会话内设计，非永久印记。星光道具任务扩展0，解锁始终1，无重复奖励，主档退出与重启后仅clock不同、兼容镜像同。
