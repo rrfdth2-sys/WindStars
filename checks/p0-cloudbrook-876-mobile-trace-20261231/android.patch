@@ -1,0 +1,264 @@
+--- a/android/AndroidManifest.xml
++++ b/android/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.mirror127k.perf1" android:versionCode="1" android:versionName="127K.Mirror.Perf.1">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="art.windstars.cloudbrook876.trace1" android:versionCode="1" android:versionName="876.CloudBrook.Trace.1">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+- <application android:label="风与群星 · 全图测帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
++ <application android:label="风与群星 · 云溪逐帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <activity android:name="art.windstars.realm.Game" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity></application>
+--- a/android/Game.java
++++ b/android/Game.java
+@@ -16,6 +16,113 @@
+     private WebMessagePort output;
+     private byte[] pending;
+     private static final int EXPORT = 43;
++    private static final int FRAME_EXPORT=876;
++    private FrameChannel trace;
++    private FrameTransfer.Payload document;
++    private FrameChannel documentOwner;
++    private boolean paused, awaitingPicker;
++    private boolean local(){return (ROOT+"index.html").equals(game.getUrl());}
++    private final class FrameChannel implements FrameTransfer.Owner {
++        final FrameTransfer incoming=new FrameTransfer();
++        final WebMessagePort port;
++        final android.os.Handler timer=new android.os.Handler(android.os.Looper.getMainLooper());
++        final Runnable timeout=new Runnable(){public void run(){incoming.abort(FrameChannel.this);}};
++        FrameChannel(WebMessagePort value){port=value;}
++        public boolean busy(){return paused||selection!=null||pending!=null||document!=null;}
++        public void reply(String status){
++            if(trace==this && local())try{port.postMessage(new WebMessage(status));}catch(RuntimeException ignored){}
++        }
++        void stop(){
++            timer.removeCallbacks(timeout);incoming.reset();
++            try{port.close();}catch(RuntimeException ignored){}
++        }
++        void send(String message){
++            if(this!=trace||!local())return;
++            timer.removeCallbacks(timeout);
++            incoming.onMessage(message,this);
++            if(incoming.ticket()!=null)timer.postDelayed(timeout,30000);
++        }
++        public void complete(final FrameTransfer.Payload payload){
++            document=payload;documentOwner=this;
++            // Do not parse a multi-megabyte report or perform storage I/O on the UI thread.
++            new Thread(new Runnable(){public void run(){
++                final boolean valid=validReport(payload);
++                runOnUiThread(new Runnable(){public void run(){
++                    if(document!=payload)return;
++                    if(!valid||paused||trace!=FrameChannel.this||!local()){endDocument(payload,"failed");return;}
++                    Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT)
++                        .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
++                        .putExtra(Intent.EXTRA_TITLE,payload.title());
++                    try{startActivityForResult(intent,FRAME_EXPORT);awaitingPicker=true;reply("picker:"+payload.ticket);}
++                    catch(RuntimeException error){endDocument(payload,"failed");}
++                }});
++            }},"WindStars-FrameCheck").start();
++        }
++    }
++    private static boolean validReport(FrameTransfer.Payload payload){
++        try(android.util.JsonReader j=new android.util.JsonReader(new InputStreamReader(
++                new ByteArrayInputStream(payload.bytes),java.nio.charset.StandardCharsets.UTF_8.newDecoder()))){
++            j.setLenient(false);j.beginObject();
++            java.util.Set<String> names=new java.util.HashSet<String>();
++            int count=0,declared=-1;
++            while(j.hasNext()){
++                String key=j.nextName();
++                if(!names.add(key)||names.size()>24)return false;
++                if("frames".equals(key)){
++                    j.beginArray();
++                    while(j.hasNext()){
++                        if(++count>3200||j.peek()!=android.util.JsonToken.BEGIN_OBJECT)return false;
++                        j.skipValue();
++                    }
++                    j.endArray();
++                }else if("stats".equals(key)){
++                    j.beginObject();
++                    while(j.hasNext()){
++                        if("frames".equals(j.nextName())){if(declared!=-1)return false;declared=j.nextInt();if(declared<1||declared>3200)return false;}
++                        else j.skipValue();
++                    }
++                    j.endObject();
++                }else j.skipValue();
++            }
++            j.endObject();
++            return count>0&&count==declared&&j.peek()==android.util.JsonToken.END_DOCUMENT;
++        }catch(IOException|RuntimeException e){return false;}
++    }
++    private void endDocument(FrameTransfer.Payload file,String result){
++        if(file!=document)return;
++        FrameChannel owner=documentOwner;document=null;documentOwner=null;
++        if(owner!=null)owner.reply(result+":"+file.ticket);
++    }
++    private void closeFrame(){
++        if(trace!=null){trace.stop();trace=null;}
++    }
++    private void connectFrame(WebView view){
++        closeFrame();
++        WebMessagePort[] ports=view.createWebMessageChannel();
++        final FrameChannel ch=new FrameChannel(ports[0]);trace=ch;
++        ch.port.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){
++            @Override public void onMessage(WebMessagePort port,WebMessage event){
++                if(port==ch.port)ch.send(event.getData());
++            }
++        });
++        view.postWebMessage(new WebMessage("windstars-frame-v1",new WebMessagePort[]{ports[1]}),Uri.parse(ROOT));
++    }
++    private void frameResult(int result,Intent data){
++        final FrameTransfer.Payload file=document;
++        if(file==null||!awaitingPicker)return;
++        awaitingPicker=false;
++        if(result==RESULT_CANCELED){endDocument(file,"cancelled");return;}
++        final Uri uri=(result==RESULT_OK&&data!=null)?data.getData():null;
++        if(uri==null||!"content".equals(uri.getScheme())||uri.getAuthority()==null||uri.getAuthority().isEmpty()||
++           trace!=documentOwner||!local()){endDocument(file,"failed");return;}
++        new Thread(new Runnable(){public void run(){
++            boolean ok=false;
++            try{file.write(getContentResolver().openOutputStream(uri,"wt"));ok=true;}
++            catch(IOException|RuntimeException error){/* No success receipt on error. */}
++            final String receipt=ok?"written":"failed";
++            runOnUiThread(new Runnable(){public void run(){endDocument(file,receipt);}});
++        }},"WindStars-FrameSave").start();
++    }
+     // One way to request a user-chosen save file. No filesystem paths, reads,
+     // arbitrary intents, permissions, or general JavaScript bridge are exposed.
+     private void connectExport(WebView view) {
+@@ -25,7 +132,7 @@
+         output.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){
+             @Override public void onMessage(WebMessagePort port, WebMessage event){
+                 String message = event.getData();
+-                if (pending != null || message == null || message.length() > 16*1024*1024 ||
++                if (port!=output || document!=null || (trace!=null&&trace.incoming.ticket()!=null) || pending != null || message == null || message.length() > 16*1024*1024 ||
+                     !(ROOT+"index.html").equals(game.getUrl())) return;
+                 boolean photo = message.startsWith("photo:");
+                 boolean perf = message.startsWith("perf:");
+@@ -60,6 +167,7 @@
+     }
+     @Override protected void onActivityResult(int code,int result,Intent data) {
+         super.onActivityResult(code,result,data);
++        if(code==FRAME_EXPORT){frameResult(result,data);return;}
+         if(code==EXPORT && pending!=null){
+             final byte[] buffer=pending;
+             pending=null;
+@@ -111,7 +219,7 @@
+         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+         game.setWebChromeClient(new WebChromeClient(){
+             @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> cb,FileChooserParams params){
+-                if(selection!=null || !(ROOT+"index.html").equals(view.getUrl()))return false;
++                if(selection!=null || document!=null || (trace!=null&&trace.incoming.ticket()!=null) || !(ROOT+"index.html").equals(view.getUrl()))return false;
+                 selection=cb;
+                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                 try {startActivityForResult(intent,42);}
+@@ -120,8 +228,9 @@
+             }
+         });
+         game.setWebViewClient(new WebViewClient(){
++            @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){closeFrame();}
+             @Override public void onPageFinished(WebView view,String url){
+-                if ((ROOT+"index.html").equals(url))connectExport(view);
++                if ((ROOT+"index.html").equals(url)&&local()){connectExport(view);connectFrame(view);}
+             }
+             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req){
+                 return !(ROOT+"index.html").equals(req.getUrl().toString());
+@@ -130,7 +239,7 @@
+                 String path=req.getUrl().getPath();
+                 if(req.getUrl().toString().startsWith(ROOT) && path!=null && !path.contains("..") && path.length()>1){
+                     if(path.equals("/__windstars_installed_build.json")){
+-                        byte[] version="{\"versionName\":\"127K.Mirror.Perf.1\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
++                        byte[] version="{\"versionName\":\"876.CloudBrook.Trace.1\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                         return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(version));
+                     }
+                     try {
+@@ -160,7 +269,7 @@
+             |View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+             |View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+     }
+-    @Override protected void onPause(){ game.onPause();game.pauseTimers();super.onPause(); }
+-    @Override protected void onResume(){super.onResume();game.resumeTimers();game.onResume();}
+-    @Override protected void onDestroy(){if(output!=null)output.close();if(selection!=null)selection.onReceiveValue(null);((ViewGroup)game.getParent()).removeView(game);game.destroy();super.onDestroy();}
++    @Override protected void onPause(){ paused=true;if(trace!=null){trace.incoming.abort(trace);trace.reply("paused");}game.onPause();game.pauseTimers();super.onPause(); }
++    @Override protected void onResume(){super.onResume();game.resumeTimers();game.onResume();paused=false;if(trace!=null)trace.reply("resumed");}
++    @Override protected void onDestroy(){closeFrame();document=null;documentOwner=null;if(output!=null)output.close();if(selection!=null)selection.onReceiveValue(null);((ViewGroup)game.getParent()).removeView(game);game.destroy();super.onDestroy();}
+ }
+--- /dev/null
++++ b/android/FrameTransfer.java
+@@ -0,0 +1,76 @@
++package art.windstars.realm;
++
++import java.io.IOException;
++import java.io.OutputStream;
++import java.nio.charset.StandardCharsets;
++import java.util.Base64;
++import java.util.regex.Pattern;
++
++/** One in-memory, acknowledged transfer owned by one WebMessagePort. No file names from JS. */
++final class FrameTransfer {
++    static final int LIMIT=8*1024*1024, BLOCK=24576;
++    private static final Pattern ID=Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}");
++    private String ticket, record;
++    private byte[] bytes;
++    private int pos, next;
++    String ticket(){ return ticket; }
++    void reset(){ ticket=null; record=null; bytes=null; pos=next=0; }
++    static final class Payload {
++        final String id, ticket;
++        final byte[] bytes;
++        Payload(String id,String ticket,byte[] b){this.id=id;this.ticket=ticket;bytes=b;}
++        String title(){return "WindStars-Frame-"+id+".json";}
++        // A receipt is only issued after this function returns, including successful close.
++        void write(OutputStream out) throws IOException {
++            if(out==null)throw new IOException("Document unavailable");
++            try(OutputStream stream=out){stream.write(bytes);stream.flush();}
++        }
++    }
++    interface Owner {
++        boolean busy();
++        void reply(String status);
++        void complete(Payload data);
++    }
++    void abort(Owner out){
++        String t=ticket;reset();
++        if(t!=null)out.reply("failed:"+t);
++    }
++    void onMessage(String message,Owner out){
++        if(message==null||message.length()>33000){abort(out);return;}
++        String[] fields=message.split(":",4);
++        if(fields.length<2||!ID.matcher(fields[1]).matches()){abort(out);return;}
++        String key=fields[1];
++        if(fields[0].equals("cancel")){
++            if(key.equals(ticket))reset();
++            return;
++        }
++        if(out.busy()){out.reply("busy:"+key);return;}
++        if(fields[0].equals("begin")){
++            if(ticket!=null){out.reply("busy:"+key);return;}
++            if(fields.length!=4||!fields[2].matches("[1-9][0-9]{0,6}")||
++                !ID.matcher(fields[3]).matches()||Integer.parseInt(fields[2])>LIMIT){
++                out.reply("failed:"+key);return;
++            }
++            ticket=key;record=fields[3];bytes=new byte[Integer.parseInt(fields[2])];
++            out.reply("next:"+key+":0");return;
++        }
++        if(!key.equals(ticket)){out.reply("failed:"+key);return;}
++        if(fields.length!=4||!fields[0].equals("chunk")||!fields[2].equals(Integer.toString(next))){
++            abort(out);return;
++        }
++        int length=Math.min(BLOCK,bytes.length-pos);
++        if(fields[3].length()!=4*((length+2)/3)){abort(out);return;}
++        byte[] chunk;
++        try {chunk=Base64.getDecoder().decode(fields[3]);}
++        catch(IllegalArgumentException e){abort(out);return;}
++        if(chunk.length!=length){abort(out);return;}
++        System.arraycopy(chunk,0,bytes,pos,length);pos+=length;next++;
++        if(pos<bytes.length){out.reply("next:"+key+":"+next);return;}
++        String head="{\"schema\":\"windstars.cloudbrook.frame.v1\",\"recorder\":\"C876-A01\",\"id\":\""+record+
++            "\",\"build\":\"CloudBrook-876\",\"source\":\"9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3\",\"targetMs\":10000,";
++        if(!new String(bytes,0,Math.min(bytes.length,head.length()),StandardCharsets.US_ASCII).equals(head)||
++            bytes[pos-1]!='}'){abort(out);return;}
++        Payload payload=new Payload(record,ticket,bytes);
++        reset();out.complete(payload);
++    }
++}

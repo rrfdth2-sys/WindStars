@@ -1,0 +1,150 @@
+--- a/frame-core.mjs
++++ b/frame-core.mjs
+@@ -10,7 +10,7 @@
+  document.head.append(style)
+  raw.setAttribute('aria-label','原始逐帧 JSON，只读')
+  let live=null,armed=false,busy=false,requestGPU=false,record='',lastId='',row=null,prevRAF=null
+- const allowed=e=>document.body.dataset.ready==='1'&&e?.isTrusted===true&&e.type==='click'&&e.target===e.currentTarget&&window.top===window&&isSecureContext&&location.href==='https://appassets.androidplatform.net/index.html'
++ const allowed=e=>!androidTrace876.suspended&&document.body.dataset.ready==='1'&&e?.isTrusted===true&&e.type==='click'&&e.target===e.currentTarget&&window.top===window&&isSecureContext&&location.href==='https://appassets.androidplatform.net/index.html'
+  const controls=open=>{copy.hidden=download.hidden=show.hidden=summary.hidden=!open;raw.hidden=true;raw.style.display='none';show.textContent='看 JSON';collapse.textContent=open?'收起':'查看'}
+  function resetUI(){
+   controls(false);collapse.hidden=true
+@@ -18,6 +18,7 @@
+   landing.disabled=gpu.disabled=run.disabled=false
+  }
+  resetUI()
++ if(!androidTrace876.local())hint.textContent='当前页面不支持安卓诊断，请在独立离线入口记录。'
+  function events(s){
+   const ob=globalThis.PerformanceObserver
+   for(const type of ['longtask','long-animation-frame','gc']){
+@@ -105,8 +106,8 @@
+   catch{p.r.gpuStatus='timer-error';live.support.gpu='timer-error';try{d.gl.deleteQuery(p.q)}catch{}}
+  }
+  function start(reason){
+-  if(live||busy)return
+-  resetUI();armed=false;record='';raw.value=''
++  if(live||busy||androidTrace876.suspended||androidTrace876.pending)return
++  resetUI();armed=false;record='';raw.value='';prevRAF=null
+   let s=live={start:clock(),reason,rows:[],events:[],off:[],obs:[],eventLimit:false,support:{cpuThreadMs:'unsupported',clock:'performance.now',gpu:'unsupported'},total:0,lastHint:0,jumps:[]}
+   setupGPU(s);events(s);input(s)
+   run.textContent='停止记录';landing.hidden=gpu.hidden=true;summary.hidden=false
+@@ -152,7 +153,7 @@
+      rafP50:pct(gaps,.5),rafP95:pct(gaps,.95),simP95:pct(rendered.map(x=>x.simMs),.95),renderP95:pct(rendered.map(x=>x.renderMs),.95),
+      validGpuFrames:rows.filter(x=>x.gpuStatus==='measured').length}
+     lastId=crypto.randomUUID()
+-    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'C876-01',id:lastId,build:'CloudBrook-876',source:'9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3',targetMs:10000,reason:s.reason,status,
++    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'C876-A01',id:lastId,build:'CloudBrook-876',source:'9040000a2119be6af4e44487781c897398890d60aab8d9d20800bdeac1a523b3',targetMs:10000,reason:s.reason,status,
+      beginMs:rounded(s.start),endMs:rounded(s.stop),elapsedMs:elapsed,support:s.support,stats,
+      units:'Monotonic milliseconds. Host spans are elapsed, nested and non-additive. GPU covers reflection, world and grade. Null means unavailable.',
+      indexing:'rafGapMs precedes this callback. The next gap includes the effects of this callback. Fixed totals exclude out-of-frame travel. Active refers to the sealed roster.',
+@@ -166,8 +167,8 @@
+   },260)
+  }
+  function begin(raf,last,acc,step,phase){
++  const s=live;if(!s)return
+   const prior=prevRAF;prevRAF=raf
+-  const s=live;if(!s)return
+   const begin=clock();poll(s)
+   row={i:s.rows.length,phase,rafMs:rounded(raf),rafGapMs:prior===null?null:rounded(raf-prior),beginMs:rounded(begin),
+     inputDeltaMs:rounded(raf-last),acceptedMs:0,accBeforeMs:rounded(acc*1000),fixedDtMs:step*1000,
+@@ -212,31 +213,34 @@
+   s.jumps.push(event);s.pending=event.id
+  }
+  const trusted=(node,fn)=>node.addEventListener('click',e=>{if(allowed(e))fn(e)})
+- trusted(run,()=>{if(busy)return;if(live)finish('manual');else start('manual')})
+- trusted(landing,()=>{
+-  if(live||busy)return
++ trusted(run,()=>{if(busy||androidTrace876.pending)return;if(live)finish('manual');else start('manual')})
++ function armLanding(){
++  if(live||busy||androidTrace876.suspended||androidTrace876.pending)return
+   armed=!armed;landing.textContent=armed?'取消等待':'记录落地'
+   hint.textContent=armed?'打开地图并传送，成功落地自动开始 10 秒记录。':''
+- })
++ }
++ trusted(landing,armLanding)
+  trusted(gpu,()=>{if(!live&&!busy){requestGPU=!requestGPU;gpu.textContent='GPU 计时'+(requestGPU?'开':'关');gpu.setAttribute('aria-pressed',String(requestGPU))}})
+  trusted(collapse,()=>{controls(summary.hidden);hint.textContent=''})
+  const reveal=()=>{raw.hidden=false;raw.style.display='block';show.textContent='隐藏 JSON'}
+  trusted(show,()=>{if(raw.hidden)reveal();else{raw.hidden=true;raw.style.display='none';show.textContent='看 JSON'}})
+- trusted(copy,async()=>{try{await navigator.clipboard.writeText(record);hint.textContent='已复制 JSON'}catch{reveal();raw.focus();raw.select();hint.textContent='已选中原文，按 Ctrl+C 复制。'}})
++ trusted(copy,async()=>{try{await navigator.clipboard.writeText(record);hint.textContent='已复制 JSON'}catch{reveal();raw.focus();raw.select();hint.textContent='已选中原文，请长按复制。'}})
+  trusted(download,()=>{
+-  if(!record||live||busy||download.disabled||download.hidden||navigator.userActivation?.isActive!==true)return
+-  try{
+-   const blob=new Blob([record],{type:'application/json'})
+-   if(blob.size>8388608)throw Error()
+-   const url=URL.createObjectURL(blob)
+-   try{const a=document.createElement('a');a.href=url;a.download='WindStars-Frame-'+lastId+'.json';a.click();hint.textContent='正在写入下载目录…'}
+-   finally{setTimeout(()=>URL.revokeObjectURL(url),30000)}
+-  }catch{reveal();hint.textContent='浏览器未能导出，请复制 JSON。'}
++  if(!record||live||busy||download.disabled||download.hidden||androidTrace876.pending)return
++  if(navigator.userActivation?.isActive!==true){reveal();hint.textContent='请直接点按导出，或长按复制 JSON。';return}
++  const exporting=lastId
++  download.disabled=run.disabled=landing.disabled=true
++  androidTrace876.save(record,lastId,text=>hint.textContent=text,(status,text)=>{
++   if(lastId!==exporting)return
++   download.disabled=run.disabled=landing.disabled=false
++   hint.textContent=text
++   if(status!=='written')reveal()
++  })
+  })
+- window.addEventListener('ws-frame-receipt',e=>{if(e.detail?.id===lastId){
+-  hint.textContent=e.detail.ok?'已写入 Downloads / WindStars / '+e.detail.name:'保存失败，请复制 JSON。'
+-  if(!e.detail.ok)reveal()
+- }})
+- document.addEventListener('visibilitychange',()=>{if(document.hidden){if(live)finish('hidden');prevRAF=null}})
++ androidTrace876.lifecycle(()=>{
++  if(armed){armed=false;landing.textContent='记录落地';hint.textContent='已取消等待，返回后请重新选择记录落地。'}
++  if(live)finish('hidden')
++  prevRAF=null
++ })
+  return {begin,end,stamp,owner,land,gpuBegin,gpuEnd,get row(){return row},get running(){return !!live}}
+ }
+--- a/overlay.mjs
++++ b/overlay.mjs
+@@ -4,14 +4,17 @@
+ import {resolve} from 'node:path'
+ import assert from 'node:assert/strict'
+ const original={
++ 'core/library.ts':'a20a19af848cb63fc4d279a6f0027622ffefbd2a2126ec3afcdb759a82d33916',
++ 'exploration/wayfinding.ts':'088da9a4a59c26266481dfc5fb964b8b04bbdcc75f0289471c6126074fd0216d',
++ 'cartography/m02-unified-yard.local.ts':'30408afb01a40b44629715ae99fceeb3eb805e52258f0df6c09ca2d5838a9779',
+  'main.ts':'e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289',
+  'world/p0-trace55.ts':'e3bda003b34bc2b8ded75e3198609bd3105a63b0c25d939a5a2ad96d29cd19c9',
+  'world/sealed-cells.ts':'95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5',
+  'cartography/m02-full-world-perf.local.ts':'2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e'
+ }
+ const seen=new Set(),stock=process.argv[5]==='stock',native=stock||process.argv[5]==='native'
+-let engine=read(new URL('./frame-core.mjs',import.meta.url),'utf8').replace('export function attachFrameRecorder','function attachFrameRecorder')
+-if(native)engine=engine.replace('return {begin,end,stamp,','return {start,finish,begin,end,stamp,')
++let engine=read(new URL('./android-port.mjs',import.meta.url),'utf8').replace('export function openAndroidFramePort','function openAndroidFramePort')+'\n'+read(new URL('./frame-core.mjs',import.meta.url),'utf8').replace('export function attachFrameRecorder','function attachFrameRecorder')
++if(native)engine=engine.replace('return {begin,end,stamp,','return {start,finish,armLanding,begin,end,stamp,')
+ export const probe={name:'cloudbrook-frame-876',enforce:'pre',transform(s,id){
+  const file=Object.keys(original).find(x=>id===resolve('src',x))
+  if(!file)return null
+@@ -22,8 +25,19 @@
+  function after(k,v){once(k,k+v)}
+  function span(a,b,v){const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>0&&j>i);once(s.slice(i,j),v)}
+  if(stock&&file!=='main.ts')return null
++ if(file==='core/library.ts'){
++  once('".mirror-perf-127k"','".cloudbrook876-trace1"');return s
++ }
++ if(file==='cartography/m02-unified-yard.local.ts'){
++  once('windstars.mirror-perf.127k.m02-unified-yard.park.v1','windstars.cloudbrook876.trace1.m02-unified-yard.park.v1');return s
++ }
++ if(file==='exploration/wayfinding.ts'){
++  once('const key = import.meta.env.VITE_WS_M02_RIDGE_LINK','const key = "windstars.cloudbrook876.trace1." + (import.meta.env.VITE_WS_M02_RIDGE_LINK')
++  once('"windstars.wayfinding.1";','"windstars.wayfinding.1");');return s
++ }
+  if(file==='main.ts'){
+   if(!stock){
++  once('"windstars.mirror-perf.127k."','"windstars.cloudbrook876.trace1."')
+   after('function render(now: number) {','\n   const diag876=(globalThis as any).__wsF, scale876=resolution;\n   diag876?.begin(now,last,acc,step,!starting&&!resizing&&dialog.open&&dialog.classList.contains("atlas-dialog")?"atlas":dialog.open?"menu":"game");')
+   before('      requestAnimationFrame(animate);\n      return;', '      diag876?.end(acc,0,scale876);\n')
+   before('    requestAnimationFrame(animate);\n  }\n  if(import.meta.env','    diag876?.end(acc,dt,scale876);\n')
+@@ -59,4 +73,4 @@
+  }
+  return s
+ }}
+-export function verify(){assert.equal(seen.size,4)}
++export function verify(){assert.equal(seen.size,7)}
