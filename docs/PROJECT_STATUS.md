@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-02 00:34（UTC+8）｜Android A06 精确对齐银岭返程；实机待测
+
+- [14619155 18件回读](https://github.com/rrfdth2-sys/WindStars/blob/14619155962698db8dd92c3d6e43ceadf59a2f61/checks/k-878-silver-return-android-20270102/README.zh-CN.md)，根核报告blob`aa0bd15ac1e06cc7733c5381984ebb905d70254c`。8261B align.py复用原A06 31887B私有输入和三份walk/dock/return差量，完整源878项5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219与已交候选同；三步重复拒绝、逆序回退字节同、再正向，两独立重建107工程项逐字节同，Android Web101项44ad28e8591236b51feea7f468daffc06e2367acaac33d43570771f21bd13b42，工程1e1ebe63ff38ddafc6ed7a24a3b097632b780ce239659777f68914e03852e8f4；桌面参照781bdc8e及OK101、70美术22,782,773B和驾驶CSS同、105锁3234依赖。8模板只改版本文案/摘要，9核心文件同、A06存档命名空间原样，旧诊断包名/versionCode1不支持并排安装，未验证覆盖。30存储范围含6读前拒绝、28模拟接口、Java16类API35桩离线，5691B模拟4帧Node→Java相同、5异常头拒；修复独立读器旧校验锁绑定新摘要，107工程不变，模拟读取返回2 HOLD而非真实FPS，旧版记录拒绝。诊断及GPU计时默认关、保持原分辨率规则，无新诊断功能、不混HUD HOLD，不替换已发玩家包。Gradle、APK/签名/安装、真机WebView/触控/存档/硬件FPS均NOT RUN；原图/画质/正式冻基/主干PR/C03/真档/联锁双挡架不动，0新轨。
+- 实查28%、固定20门72.5/100。两Windows离线，已知有效修复整合包及Android同源预备完成，设备相关验收仍未完成。避免云端重复软绘、盲删碰撞或者为耗额度新开专项。维持已设实际设备上线和额度检查，满足条件才做同画质真实硬件测试；用户要求至少20%保留。
+
 ## 2027-01-02 00:20（UTC+8）｜地下导览 HUD 方向提示真实分项 PASS，保留隔离候选
 
 - [ace32a82 20件回读](https://github.com/rrfdth2-sys/WindStars/blob/ace32a8220d285950441a214fff9e75380c07fcf/checks/p0-silver-hud-20270101/README.zh-CN.md)，根核报告blob`75d3514f3d65ad2b3261b086a1f470ab61767802`。当前银岭返程精确原源5cb5bdcd/Web781bdc8e仍有近牌10m直接清空方向。候选源1c21eda7e3e684b900371aca604955eddffa5f16f1a0e130572cddec2d01ddf8/Web bb1b59f6d61de7cea3560aaba5decac2399b3bd4bec40fd82b9183518570d2cf；仅main.ts和m04-69.mjs锁摘要，1288B可逆补丁SHA6a12aa85d92a5d8e8277ecba39a6a0c42a69e5ee2bd22969786fdc2530b3638a。保留mineHint原非空文字和后续优先级，不加射线/几何/碰撞；70美术/CSS/存档桥/17运行时原样，105锁3234依赖、30存档/6拒绝、19离线分支16不变3恢复、12连续替换通过。高档1280×720 SwiftShader实际自然ce648ad旧隔离档副本，可信D走4.419m、37/37样本HUD有可见文字/尺寸/屏内，背侧7、正侧30，近牌5.252–5.954m；小地图箭头读回正向与牌夹约.3°，转离161.8°，两段都有方向，11可信键鼠事件。第三次小地图读回475s超时124，浏览器退出锁释放；第三像素方向、牌开关、返地表清除、实际遮挡可读、触屏、硬件/Android均NOT RUN；不要拼接或以离线替代。分项PASS、综合HOLD/OFF不合入已发包。真实原149文件档清单同，原画质/地图/主干PR/C03/冻基/联锁双挡架保持，新轨0m，无APK。
