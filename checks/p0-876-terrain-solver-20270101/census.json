@@ -1,0 +1,804 @@
+{
+ "stamp": {
+  "mode": "census",
+  "source": "e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947",
+  "raw": "0422212c037701cba183826049e1f759498144af41b561bfd7d8882b89f4dd56",
+  "observed": "32355721238f6e170adfae1ef30650579a3e0214e86ffc4494991791d53ba1b9",
+  "files": 101,
+  "fixed": 70,
+  "flags": 57,
+  "proof": "93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2"
+ },
+ "rapier": "0.17.3",
+ "issued": 110,
+ "maskMembers": {
+  "6143": 48,
+  "6140": 62
+ },
+ "maskWrites": 1351088,
+ "queryIndexCalls": 24,
+ "indexSnapshots": [
+  {
+   "n": 0,
+   "registered": 19630,
+   "enabled": 19625,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 1,
+   "stage": "birth",
+   "registered": 19630,
+   "enabled": 19625,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 2,
+   "stage": "meadow-idle",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 4,
+   "stage": "meadow-walk-2",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 5,
+   "stage": "meadow-walk-3",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 6,
+   "stage": "meadow-walk-4",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 7,
+   "stage": "meadow-walk-5",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 9,
+   "stage": "cave-travel",
+   "registered": 19662,
+   "enabled": 19657,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 13,
+   "stage": "cave-walk-2",
+   "registered": 19662,
+   "enabled": 19657,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 14,
+   "stage": "cave-walk-3",
+   "registered": 19662,
+   "enabled": 19657,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 15,
+   "stage": "cave-walk-4",
+   "registered": 19662,
+   "enabled": 19657,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 16,
+   "stage": "cave-walk-5",
+   "registered": 19662,
+   "enabled": 19657,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 18,
+   "stage": "return-travel",
+   "registered": 19630,
+   "enabled": 19625,
+   "forgeEnabled": 7784
+  },
+  {
+   "n": 20,
+   "stage": "return-idle",
+   "registered": 19636,
+   "enabled": 19631,
+   "forgeEnabled": 7784
+  }
+ ],
+ "maskedDomains": {
+  "paths": 5,
+  "buildings": 22,
+  "caves": 4,
+  "water": 4,
+  "earthwork": 53,
+  "measured": 46,
+  "loaded-field": 589,
+  "lifts": 250,
+  "rail-cut": 4,
+  "return": 5114,
+  "west-bank": 4,
+  "intertie": 26,
+  "shaft": 2,
+  "spread": 1,
+  "exchange": 19
+ },
+ "rawHashes": {
+  "items.json": "2c280427ef57f3258ffc3b7f0305b4e8dceab35b5595e8f495ec4c6b5842a42d",
+  "hits.json": "b35271aad0d39570ba4e82062b5470518e5519997b04114a0da203d5a5270e08",
+  "route.json": "de7a2950f396569093c62eb3f027bfca8a7e6946214a768ebc36ddd831a32431"
+ },
+ "snapshots": [
+  {
+   "n": 2,
+   "stage": "meadow-idle",
+   "step": 12,
+   "registered": 19636,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 106,
+   "masked": 6143,
+   "solverEnabled": 5810,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26025,
+   "touch": 2,
+   "withSolverRows": 2,
+   "rows": 5,
+   "nonzeroImpulse": 2,
+   "between": 11953,
+   "activated": 2063,
+   "invalidated": 0,
+   "queries": 1579,
+   "fullIndexes": 5,
+   "restored": 12,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 261,
+    "Cuboid": 4099,
+    "TriMesh": 1434,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5168,
+    "dynamic": 18
+   },
+   "fixedFixed": 24029,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 820,
+    "other.kinematic": 14,
+    "rail.fixed": 4348,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 3,
+   "uniqueWithSolverRows": 3,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 1,
+    "props.prop-1.impulse-prop": 1,
+    "stream.terrain.land": 1
+   },
+   "pairsDigest": "419952e7edeb40dcae5fdc2f9f62e15ffa015b00ce470b416fbd0da0045b1b0f",
+   "onDigest": "822acdf85e9e09a7ef816f7d0eb8773d3603e990d9b8283513d1f01cfaf73aa1",
+   "maskDigest": "72635e1d3bc36b8267cbb016acbb42c14840244fed98fce71ac519c9cd0f22e1",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 3,
+   "stage": "meadow-walk-1",
+   "step": 18,
+   "registered": 19636,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 106,
+   "masked": 6143,
+   "solverEnabled": 5810,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26025,
+   "touch": 3,
+   "withSolverRows": 3,
+   "rows": 6,
+   "nonzeroImpulse": 3,
+   "between": 11953,
+   "activated": 2063,
+   "invalidated": 0,
+   "queries": 2376,
+   "fullIndexes": 5,
+   "restored": 18,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 261,
+    "Cuboid": 4099,
+    "TriMesh": 1434,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5168,
+    "dynamic": 18
+   },
+   "fixedFixed": 24029,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 820,
+    "other.kinematic": 14,
+    "rail.fixed": 4348,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 5,
+   "uniqueWithSolverRows": 5,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 2,
+    "props.prop-1.impulse-prop": 1,
+    "stream.terrain.land": 2
+   },
+   "pairsDigest": "cd9eac953e358315c5342b59c9a5515fdf60d9a8cd6e549bb5307e4438fb6c05",
+   "onDigest": "822acdf85e9e09a7ef816f7d0eb8773d3603e990d9b8283513d1f01cfaf73aa1",
+   "maskDigest": "72635e1d3bc36b8267cbb016acbb42c14840244fed98fce71ac519c9cd0f22e1",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 7,
+   "stage": "meadow-walk-5",
+   "step": 42,
+   "registered": 19636,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 106,
+   "masked": 6143,
+   "solverEnabled": 5810,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26025,
+   "touch": 6,
+   "withSolverRows": 6,
+   "rows": 17,
+   "nonzeroImpulse": 5,
+   "between": 11953,
+   "activated": 2063,
+   "invalidated": 0,
+   "queries": 5564,
+   "fullIndexes": 11,
+   "restored": 42,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 261,
+    "Cuboid": 4099,
+    "TriMesh": 1434,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5168,
+    "dynamic": 18
+   },
+   "fixedFixed": 24029,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 820,
+    "other.kinematic": 14,
+    "rail.fixed": 4348,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 8,
+   "uniqueWithSolverRows": 8,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 2,
+    "props.prop-1.impulse-prop": 2,
+    "props.prop-2.impulse-prop": 2,
+    "stream.terrain.land": 2
+   },
+   "pairsDigest": "8c78d4c1bb089ce06b3079d4e1ae7399ae53ea707120054ac3502ee64c7f1223",
+   "onDigest": "822acdf85e9e09a7ef816f7d0eb8773d3603e990d9b8283513d1f01cfaf73aa1",
+   "maskDigest": "72635e1d3bc36b8267cbb016acbb42c14840244fed98fce71ac519c9cd0f22e1",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 8,
+   "stage": "meadow-release",
+   "step": 48,
+   "registered": 19636,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 106,
+   "masked": 6143,
+   "solverEnabled": 5810,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26025,
+   "touch": 5,
+   "withSolverRows": 5,
+   "rows": 25,
+   "nonzeroImpulse": 5,
+   "between": 11953,
+   "activated": 2063,
+   "invalidated": 0,
+   "queries": 6361,
+   "fullIndexes": 11,
+   "restored": 48,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 261,
+    "Cuboid": 4099,
+    "TriMesh": 1434,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5168,
+    "dynamic": 18
+   },
+   "fixedFixed": 24029,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 820,
+    "other.kinematic": 14,
+    "rail.fixed": 4348,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 7,
+   "uniqueWithSolverRows": 7,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 1,
+    "props.prop-1.impulse-prop": 2,
+    "props.prop-2.impulse-prop": 2,
+    "stream.terrain.land": 2
+   },
+   "pairsDigest": "68ff449d5816d8760e202712da8c50924649b29d06e9694b6368997601fbfa84",
+   "onDigest": "822acdf85e9e09a7ef816f7d0eb8773d3603e990d9b8283513d1f01cfaf73aa1",
+   "maskDigest": "72635e1d3bc36b8267cbb016acbb42c14840244fed98fce71ac519c9cd0f22e1",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 10,
+   "stage": "cave-arrival",
+   "step": 55,
+   "registered": 19662,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 132,
+   "masked": 6140,
+   "solverEnabled": 5865,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26311,
+   "touch": 0,
+   "withSolverRows": 0,
+   "rows": 0,
+   "nonzeroImpulse": 0,
+   "between": 12005,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 7199,
+   "fullIndexes": 14,
+   "restored": 55,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 287,
+    "Cuboid": 4122,
+    "TriMesh": 1443,
+    "Ball": 6,
+    "HeightField": 6
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5223,
+    "dynamic": 18
+   },
+   "fixedFixed": 24322,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 849,
+    "other.kinematic": 14,
+    "rail.fixed": 4374,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 0,
+   "uniqueWithSolverRows": 0,
+   "roleWithRows": {},
+   "pairsDigest": "880a00c31a6e716523e69b2739a210ad0ee2e2fcfb53c55f44d02f802b603b2c",
+   "onDigest": "4b8e06ba87dab3013e96abf9b02deaf5422de775456d8aec0c50570452699269",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.sleep": 18,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 11,
+   "stage": "cave-idle",
+   "step": 61,
+   "registered": 19662,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 132,
+   "masked": 6140,
+   "solverEnabled": 5865,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26311,
+   "touch": 0,
+   "withSolverRows": 0,
+   "rows": 0,
+   "nonzeroImpulse": 0,
+   "between": 12005,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 7996,
+   "fullIndexes": 14,
+   "restored": 61,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 287,
+    "Cuboid": 4122,
+    "TriMesh": 1443,
+    "Ball": 6,
+    "HeightField": 6
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5223,
+    "dynamic": 18
+   },
+   "fixedFixed": 24322,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 849,
+    "other.kinematic": 14,
+    "rail.fixed": 4374,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 0,
+   "uniqueWithSolverRows": 0,
+   "roleWithRows": {},
+   "pairsDigest": "880a00c31a6e716523e69b2739a210ad0ee2e2fcfb53c55f44d02f802b603b2c",
+   "onDigest": "4b8e06ba87dab3013e96abf9b02deaf5422de775456d8aec0c50570452699269",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.sleep": 18,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 12,
+   "stage": "cave-walk-1",
+   "step": 67,
+   "registered": 19662,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 145,
+   "masked": 6140,
+   "solverEnabled": 5878,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26408,
+   "touch": 0,
+   "withSolverRows": 0,
+   "rows": 0,
+   "nonzeroImpulse": 0,
+   "between": 12018,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 8793,
+   "fullIndexes": 14,
+   "restored": 67,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 287,
+    "Cuboid": 4133,
+    "TriMesh": 1445,
+    "Ball": 6,
+    "HeightField": 6
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5236,
+    "dynamic": 18
+   },
+   "fixedFixed": 24419,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 849,
+    "other.kinematic": 14,
+    "rail.fixed": 4387,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 0,
+   "uniqueWithSolverRows": 0,
+   "roleWithRows": {},
+   "pairsDigest": "89d82beaad488ffd4cf0f234fbeb574d2de2df6f0665fc0ac851a392a88893e6",
+   "onDigest": "e07122d39eadd41b1b27703df90e8bcaefc000eddcdcc2a6269bea89e858beda",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.sleep": 18,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 16,
+   "stage": "cave-walk-5",
+   "step": 91,
+   "registered": 19662,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 201,
+   "masked": 6140,
+   "solverEnabled": 5934,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26891,
+   "touch": 0,
+   "withSolverRows": 0,
+   "rows": 0,
+   "nonzeroImpulse": 0,
+   "between": 12074,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 11981,
+   "fullIndexes": 20,
+   "restored": 91,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 287,
+    "Cuboid": 4185,
+    "TriMesh": 1449,
+    "Ball": 6,
+    "HeightField": 6
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5292,
+    "dynamic": 18
+   },
+   "fixedFixed": 24902,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 849,
+    "other.kinematic": 14,
+    "rail.fixed": 4443,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 0,
+   "uniqueWithSolverRows": 0,
+   "roleWithRows": {},
+   "pairsDigest": "10b33747d4ccab5afca7d24426c739e6bb23313e4e407c43597e2dc0fa24e762",
+   "onDigest": "11fbbe3243cb519610759ff6d401cddb6a964463f0614f16c8294ac5b77c23aa",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.sleep": 18,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 17,
+   "stage": "cave-release",
+   "step": 97,
+   "registered": 19662,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 201,
+   "masked": 6140,
+   "solverEnabled": 5934,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26891,
+   "touch": 0,
+   "withSolverRows": 0,
+   "rows": 0,
+   "nonzeroImpulse": 0,
+   "between": 12074,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 12778,
+   "fullIndexes": 20,
+   "restored": 97,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 287,
+    "Cuboid": 4185,
+    "TriMesh": 1449,
+    "Ball": 6,
+    "HeightField": 6
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5292,
+    "dynamic": 18
+   },
+   "fixedFixed": 24902,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 849,
+    "other.kinematic": 14,
+    "rail.fixed": 4443,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 0,
+   "uniqueWithSolverRows": 0,
+   "roleWithRows": {},
+   "pairsDigest": "10b33747d4ccab5afca7d24426c739e6bb23313e4e407c43597e2dc0fa24e762",
+   "onDigest": "11fbbe3243cb519610759ff6d401cddb6a964463f0614f16c8294ac5b77c23aa",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.sleep": 18,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 19,
+   "stage": "return-arrival",
+   "step": 104,
+   "registered": 19630,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 201,
+   "masked": 6140,
+   "solverEnabled": 5902,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 27002,
+   "touch": 6,
+   "withSolverRows": 6,
+   "rows": 30,
+   "nonzeroImpulse": 6,
+   "between": 12042,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 13616,
+   "fullIndexes": 23,
+   "restored": 104,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 255,
+    "Cuboid": 4185,
+    "TriMesh": 1446,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5260,
+    "dynamic": 18
+   },
+   "fixedFixed": 24993,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 817,
+    "other.kinematic": 14,
+    "rail.fixed": 4443,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 8,
+   "uniqueWithSolverRows": 8,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 2,
+    "props.prop-1.impulse-prop": 2,
+    "props.prop-2.impulse-prop": 2,
+    "stream.terrain.land": 2
+   },
+   "pairsDigest": "b224f3a9e7eab582cfd29dc8019c775483b9cb1995ff45c4f4a3fefc64b4404f",
+   "onDigest": "6274603951ee2cca365f0e27fdcc91c558d829646fe18152ec6f79c29658f715",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  },
+  {
+   "n": 20,
+   "stage": "return-idle",
+   "step": 110,
+   "registered": 19636,
+   "bodies": 627,
+   "registeredForge": 7784,
+   "active": 201,
+   "masked": 6140,
+   "solverEnabled": 5908,
+   "otherDisabled": 5,
+   "eligible": 8206,
+   "shared": 319,
+   "potential": 26857,
+   "touch": 6,
+   "withSolverRows": 6,
+   "rows": 27,
+   "nonzeroImpulse": 6,
+   "between": 12048,
+   "activated": 2066,
+   "invalidated": 0,
+   "queries": 14413,
+   "fullIndexes": 24,
+   "restored": 110,
+   "shapes": {
+    "Capsule": 1,
+    "Cylinder": 261,
+    "Cuboid": 4185,
+    "TriMesh": 1446,
+    "Ball": 6,
+    "HeightField": 9
+   },
+   "motion": {
+    "kinematic": 624,
+    "fixed": 5266,
+    "dynamic": 18
+   },
+   "fixedFixed": 24861,
+   "pinned": 2,
+   "byDomain": {
+    "other.dynamic": 18,
+    "other.fixed": 823,
+    "other.kinematic": 14,
+    "rail.fixed": 4443,
+    "rail.kinematic": 610
+   },
+   "uniqueInNarrow": 8,
+   "uniqueWithSolverRows": 8,
+   "roleWithRows": {
+    "props.prop-0.impulse-prop": 2,
+    "props.prop-1.impulse-prop": 2,
+    "props.prop-2.impulse-prop": 2,
+    "stream.terrain.land": 2
+   },
+   "pairsDigest": "0f994e376ea033393e4013456083c7505497c30928fa0411e8efc2a9632dc7a3",
+   "onDigest": "fda05ccd646d22d46f8ef82444d0f15ae8df50ae20c24280405e43247fb8215f",
+   "maskDigest": "62cc81945fdf4fd80e77f6844ae58d5584bc41a08b55e4e3398ec37c54ae4ecb",
+   "bodiesByClass": {
+    "dynamic.awake": 6,
+    "dynamic.sleep": 12,
+    "kinematic.awake": 609
+   }
+  }
+ ]
+}

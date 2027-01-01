@@ -1,0 +1,512 @@
+{
+ "waits": [
+  [
+   "station",
+   18,
+   18
+  ],
+  [
+   "arrival",
+   18,
+   714
+  ],
+  [
+   "sit",
+   945,
+   945
+  ],
+  [
+   "seated",
+   945,
+   975
+  ],
+  [
+   "stand",
+   987,
+   987
+  ],
+  [
+   "standing",
+   987,
+   1017
+  ]
+ ],
+ "recovery": [
+  [
+   0,
+   true,
+   "deck",
+   1,
+   0.2680015563964844
+  ],
+  [
+   0,
+   true,
+   "deck",
+   1,
+   0.270751953125
+  ],
+  [
+   0,
+   true,
+   "deck",
+   1,
+   0.22224044799804688
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.2219390869140625
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.22203826904296875
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.22180557250976562
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.22190475463867188
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.22200393676757812
+  ],
+  [
+   1,
+   true,
+   "deck",
+   1,
+   0.22180557250976562
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22190475463867188
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22200393676757812
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22180557250976562
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22190475463867188
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22200393676757812
+  ],
+  [
+   2,
+   true,
+   "deck",
+   1,
+   0.22180557250976562
+  ]
+ ],
+ "end": 1221,
+ "start": 0,
+ "inputs": 118,
+ "frameSha": "2e3bfe4cc4229cf614dfc723e0536dce6234527b30642417e31ae79603778040",
+ "inputSha": "abe66fb916a2561a1f01a54b4f412e68a7bbcebb0906d8e94407758024d812d8",
+ "slotHash": "de5d1c4cb67338359d5e5ccbf7f0a2d1f256838a881307db6978e16de33b2e02",
+ "guards": [
+  5,
+  2,
+  [
+   true,
+   true
+  ]
+ ],
+ "saveUnchanged": true,
+ "high": true,
+ "final": {
+  "indexed": 8207,
+  "mesh": 6669,
+  "shallow": 1538,
+  "tiles": 2587,
+  "activated": 2064,
+  "invalidated": 0,
+  "steps": 1221,
+  "bypass": 0,
+  "masked": 6143,
+  "peak": 6143,
+  "restored": 1221,
+  "scans": 768702,
+  "visits": 12222,
+  "remaining": 6143,
+  "unvisited": 2386
+ },
+ "vehicle": "m02.ridge-tide.exchange.car.passenger",
+ "probes": 1,
+ "missing": [],
+ "events": [
+  [
+   "passenger",
+   18,
+   true,
+   false,
+   true,
+   [
+    "call",
+    "stop",
+    "passenger"
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "deploy",
+   714,
+   true,
+   false,
+   true,
+   [
+    "deploy"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   false,
+   true,
+   false,
+   18.73928984933547
+  ],
+  [
+   "plate",
+   825,
+   true,
+   false,
+   true,
+   [
+    "retract"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   false,
+   false,
+   18.73928984933547
+  ],
+  [
+   "aisle",
+   903,
+   true,
+   false,
+   true,
+   [
+    "retract"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   false,
+   true,
+   18.73928984933547
+  ],
+  [
+   "bench",
+   945,
+   true,
+   false,
+   true,
+   [
+    "retract",
+    "sit"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   false,
+   true,
+   18.73928984933547
+  ],
+  [
+   "sit",
+   945,
+   true,
+   false,
+   true,
+   [
+    "retract",
+    "sit"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   false,
+   true,
+   18.73928984933547
+  ],
+  [
+   "seated",
+   987,
+   true,
+   true,
+   false,
+   [
+    "stand",
+    "depart",
+    "vista"
+   ],
+   "docked",
+   "seated",
+   0,
+   "brake",
+   true,
+   false,
+   false,
+   18.73928984933547
+  ],
+  [
+   "stand",
+   987,
+   true,
+   true,
+   false,
+   [
+    "stand",
+    "depart",
+    "vista"
+   ],
+   "docked",
+   "seated",
+   0,
+   "brake",
+   true,
+   false,
+   false,
+   18.73928984933547
+  ],
+  [
+   "exit",
+   1080,
+   true,
+   false,
+   true,
+   [
+    "retract"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   false,
+   true,
+   18.73928984933547
+  ],
+  [
+   "platform",
+   1209,
+   true,
+   false,
+   true,
+   [
+    "retract"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   true,
+   false,
+   18.73928984933547
+  ],
+  [
+   "retract",
+   1209,
+   true,
+   false,
+   true,
+   [
+    "retract"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   true,
+   true,
+   false,
+   18.73928984933547
+  ],
+  [
+   "off",
+   1221,
+   true,
+   false,
+   true,
+   [
+    "deploy"
+   ],
+   "docked",
+   "walk",
+   0,
+   "brake",
+   false,
+   true,
+   false,
+   18.73928984933547
+  ]
+ ],
+ "lastCounters": [
+  106,
+  163609,
+  91
+ ],
+ "order": [
+  "B",
+  "A1"
+ ],
+ "runs": [
+  {
+   "id": "A1",
+   "initial": {
+    "registered": 19631,
+    "bodies": 627
+   },
+   "frames": 260,
+   "wall": {
+    "n": 260,
+    "total": 33774.123,
+    "mean": 129.9005,
+    "p50": 122.654,
+    "p95": 237.33,
+    "peak": 798.032
+   },
+   "cpu": {
+    "n": 260,
+    "total": 33726.115,
+    "mean": 129.7158,
+    "p50": 123.91,
+    "p95": 238.015,
+    "peak": 795.593
+   },
+   "durationUs": [
+    34016649,
+    34090400
+   ],
+   "simulated": 20.35,
+   "advanceRatio": 0.5969,
+   "peakKiB": 1369924,
+   "bootUs": [
+    23286835,
+    23586488
+   ],
+   "loads": [
+    [
+     1.36,
+     1.26,
+     2.55
+    ],
+    [
+     1.93,
+     1.42,
+     2.55
+    ]
+   ],
+   "handleDigest": "a2b39b1f676415ee889a06367dee67452c2774c537f76e7db64424c037b49157",
+   "raw": "7b2354443ecccf9b94b4ff4dde32c41624c12b43c873f4f3bd49a2a835fc376a"
+  },
+  {
+   "id": "B",
+   "initial": {
+    "registered": 19369,
+    "bodies": 627
+   },
+   "frames": 260,
+   "wall": {
+    "n": 260,
+    "total": 33453.156,
+    "mean": 128.666,
+    "p50": 119.1,
+    "p95": 223.018,
+    "peak": 514.45
+   },
+   "cpu": {
+    "n": 260,
+    "total": 33373.941,
+    "mean": 128.3613,
+    "p50": 119.987,
+    "p95": 223.968,
+    "peak": 514.979
+   },
+   "durationUs": [
+    33630484,
+    33747683
+   ],
+   "simulated": 20.35,
+   "advanceRatio": 0.603,
+   "peakKiB": 1308136,
+   "bootUs": [
+    21907341,
+    22582952
+   ],
+   "loads": [
+    [
+     1.14,
+     1.2,
+     2.61
+    ],
+    [
+     1.26,
+     1.23,
+     2.58
+    ]
+   ],
+   "handleDigest": "733d9a08d6c90780da2ab1e89805af18f848d699509914a206ed72804280b5ca",
+   "raw": "f2ebd048b59cb8f2c3f88aa3730fd13e01c48038a0974741a00046e680ebc2e0"
+  }
+ ]
+}
