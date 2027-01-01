@@ -1,0 +1,49 @@
+--- a/native.mjs
++++ b/native.mjs
+@@ -53,18 +53,13 @@
+  const d=JSON.parse(raw)
+  const {stars,quests,items,unlocked,visits}=d
+  assert(d.worldId==='windstars'&&d.saveSchemaVersion===2)
+- return {keys,navigation:storage.getItem(navigation)&&sha(storage.getItem(navigation)),bytes:Buffer.byteLength(raw),sha:sha(raw),mirror:m&&sha(m),stars,quests,items,unlocked,visits,region:d.position?.region,xyz:d.position?.xyz,layer:d.position?.layer,quality:d.prefs.quality}
++ return {keys,navigation:storage.getItem(navigation)&&sha(storage.getItem(navigation)),bytes:Buffer.byteLength(raw),sha:sha(raw),mirror:m&&sha(m),stars,quests,items,unlocked,visits,xyz:d.position?.xyz,layer:d.position?.layer,quality:d.prefs.quality}
+ }
+ const tick=()=>new Promise(r=>setImmediate(r))
+ const dialog=()=>document.querySelector('dialog')
+ const xy=()=>el('world').c03ReadOnly.p
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2])
+ const home=[130,78.312,-142],yaw=Math.atan2(-130,-142)
+-// v2 stores offsets relative to each region. Convert only for XZ distance checks.
+-const savedXZ=v=>{
+- assert(v.region==='windstars.base.site.starfall'&&v.layer==='L+1')
+- return [home[0]+v.xyz[0],null,home[2]+v.xyz[2]]
+-}
+ const watch=[home[0]+Math.sin(yaw)*5.34,home[1],home[2]-Math.cos(yaw)*5.34]
+ const route=()=>el('route').textContent
+ async function frame(label){
+@@ -128,7 +123,7 @@
+ async function play(){
+  const start=view()
+  log('startup',{mode,pin,entryObserved:sha(observed),storage:start})
+- if(cold||upgrade)assert(start.sha&&start.xyz&&distance(savedXZ(start),home)<1.1)
++ if(cold||upgrade)assert(start.sha&&start.xyz&&distance(start.xyz,home)<1.1)
+  else assert.equal(storage.length,0)
+  await import(entry.href)
+  await globalThis.__ready
+@@ -137,7 +132,7 @@
+  await frame('birth')
+  await frame('ready')
+  if(cold||upgrade){
+-  assert(distance(xy(),savedXZ(start))<.25)
++  assert(distance(xy(),start.xyz)<.25)
+   assert.deepEqual(view().visits,start.visits)
+  }else{
+   assert(distance(xy(),[0,0,115])<.1)
+@@ -207,7 +202,7 @@
+  assert.deepEqual(saved.keys,[mirror,slot,navigation].sort())
+  assert.equal(JSON.parse(storage.getItem(navigation)).target,null)
+  assert.equal(saved.visits.filter(v=>v===id).length,Number(!old))
+- assert(saved.xyz&&distance(savedXZ(saved),home)<1.1)
++ assert(saved.xyz&&distance(saved.xyz,home)<1.1)
+  log('exit',{mode,frameCount,storage:saved})
+  console.log('DONE',mode,n,frameCount,saved.sha,saved.visits)
+  process.exit(0)
