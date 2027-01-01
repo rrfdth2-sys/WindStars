@@ -1,0 +1,71 @@
+{
+ "androidSaveRequests": 2,
+ "checks": [
+  "foreign URL rejected before reading",
+  "incomplete new slot does not consult old profile",
+  "no writes before world confirmation",
+  "failed confirmation stays empty",
+  "empty A02 namespace starts separately",
+  "no save port fails closed despite trace port",
+  "unrelated export error kept in preview",
+  "cancel is read only",
+  "successful preview clears cancellation",
+  "failed checksum removes preview",
+  "pending read disables pick and ignores second click",
+  "successful preview clears rejection and unlocks",
+  "oversize rejected before read",
+  "read failure unlocks and does not persist",
+  "new preview after read failure",
+  "Android export uses legacy port only",
+  "explicit confirmation persists, backs up, then restores",
+  "one reload and no pagehide overwrite",
+  "previous export uses Android port and exact backup",
+  "reopening the candidate reads its own slot",
+  "intervening update blocks restore",
+  "all simulated prior keys preserved"
+ ],
+ "cuts": {
+  "endpoint": [
+   1043308,
+   1043470,
+   "6740edcb51e538a0a1511875dffa2ed75670205837c9bc71bec41c150c32606d"
+  ],
+  "exportAndMenu": [
+   1046661,
+   1053375,
+   "cefbd01ce1ffd3e1ef68878edf07a0630a1bf81ed3dcee97440e9da7f044559f"
+  ],
+  "protocol": [
+   443271,
+   444229,
+   "b6633bc798deeb673db4b783972a372dd6ad134c1820e759558a1042cf5bb1ca"
+  ],
+  "save": [
+   855998,
+   860042,
+   "393279a0a26917bcf5147723af5661134d8f627cfcfb57ca4a85ab6f27a878bc"
+  ],
+  "scope": [
+   1154094,
+   1156094,
+   "f7b691c47109afac506ede73d66533e7ebbb3305d62a4cf8579fba1578751522"
+  ],
+  "selection": [
+   1156451,
+   1156516,
+   "b4a2369fe0acce86c978658b153023f61a6123bf420494251a47ff817a5d7cae"
+  ]
+ },
+ "desktopOffers": 0,
+ "diagnosticMessagesSeenBySave": 0,
+ "entry": "cb70365d12a2bb8c5e959596f1511f0a4d9a8f391d3660bcacded28e8cbdc2e5",
+ "note": "getItem and writes checked. Prefix discovery can enumerate key names. Separate installed storage and IndexedDB are not device-tested.",
+ "priorValueReads": 0,
+ "protectedKeys": 24,
+ "scope": "Exact compiled menu, SaveBook, scope and export code. Mock DOM, Storage, Android version response and ports. No device, real gestures, player files or WebView.",
+ "slots": [
+  "windstars.drybank876.trace2.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+  "windstars.drybank876.trace2.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+  "windstars.drybank876.trace2.windstars.u01-g-m02-unified-copy-v2.windstars.backup.import"
+ ]
+}

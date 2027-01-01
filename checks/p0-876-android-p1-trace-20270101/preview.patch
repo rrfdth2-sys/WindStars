@@ -1,0 +1,52 @@
+--- a/src/core/manage.ts
++++ b/src/core/manage.ts
+@@ -87,7 +87,10 @@
+   }
+   const store = manager.store;
+   id("choosePack").onclick = () => files.click();
+-  id("importSave").onclick = () => saves.click();
++  const importSave = id("importSave") as HTMLButtonElement;
++  importSave.onclick = () => {
++    if (!work) saves.click();
++  };
+   files.disabled = !manager.writable;
+   files.onchange = guard(async () => {
+     const f = files.files?.[0];
+@@ -236,13 +239,25 @@
+   // Isolated saves expose their backup only after the world has been validated.
+   id("content").ontoggle = refreshPrevious;
+   previous.onclick = exportSave(true);
++  let rejectedSave: string | null = null;
+   saves.onchange = guard(async () => {
+     const f = saves.files?.[0];
+     if (!f) return;
+     saves.value = "";
+     preview.replaceChildren();
+-    if (f.size > MAX_SAVE) throw Error("存档超过 1 MiB");
+-    const data = await decodeSave(await f.text());
++    // A second file selection would be dropped by guard while this read is pending.
++    importSave.disabled = true;
++    let data: Awaited<ReturnType<typeof decodeSave>>;
++    try {
++      if (f.size > MAX_SAVE) throw Error("存档超过 1 MiB");
++      data = await decodeSave(await f.text());
++    } catch (e) {
++      fail(e);
++      rejectedSave = status.textContent;
++      return;
++    } finally {
++      importSave.disabled = false;
++    }
+     const missing = data.enabled.filter(
+       (p) => !manager.slots.some((s) => s.packId === p.split("@")[0]),
+     );
+@@ -260,5 +275,9 @@
+         location.reload();
+       },
+     );
++    // Only retire the last rejected file or cancellation once the new preview exists.
++    if (status.textContent === rejectedSave || status.textContent === "未变更")
++      status.textContent = "";
++    rejectedSave = null;
+   });
+ }
