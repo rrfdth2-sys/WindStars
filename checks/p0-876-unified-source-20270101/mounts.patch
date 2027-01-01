@@ -1,0 +1,27 @@
+--- a/src/exploration/wayfinding.ts
++++ b/src/exploration/wayfinding.ts
+@@ -1,2 +1,3 @@
++import { verifiedMounts } from "./fixed-mounts.mjs";
+ import * as T from "three";
+ import { area, ground, riverPass } from "../land";
+@@ -140,8 +141,12 @@
+     const base = new T.BoxGeometry(width + .08, height + .08, .54);
+     const bronze = new T.MeshStandardMaterial({color:0x564633, roughness:.83});
++    const mounts = verifiedMounts({
++      rock, signs: waySigns, ray, Mesh: T.Mesh, Raycaster: T.Raycaster,
++      front, back: base, bronze, revision: T.REVISION
++    });
+     for (const data of waySigns) {
+       const { x, y, z } = data.at;
+       const anchor = v(x, y - .72, z);
+-      const choices = [v(0,0,1), v(-1,0,0), v(0,0,-1), v(1,0,0)]
++      const choices = mounts ? [] : [v(0,0,1), v(-1,0,0), v(0,0,-1), v(1,0,0)]
+         .flatMap((direction) => {
+           const side = v(direction.z,0,-direction.x);
+@@ -162,5 +167,5 @@
+           return [];
+         }).sort((a,b) => a.score-b.score);
+-      const mount = choices[0];
++      const mount = mounts ? mounts.get(data) : choices[0];
+       if (!mount) continue; // never substitute a floating placard
+       const mesh = new T.Mesh(
