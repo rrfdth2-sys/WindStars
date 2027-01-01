@@ -1,0 +1,67 @@
+{
+ "scope": "separate lifecycle challenge, explicit collection, no boot measurement",
+ "memoryColumns": [
+  "rss",
+  "heapUsed",
+  "arrayBuffers",
+  "external"
+ ],
+ "samples": {
+  "beforeControl": [
+   55242752,
+   10132288,
+   468631,
+   14410875
+  ],
+  "afterControl": [
+   56422400,
+   10146136,
+   468631,
+   9323629
+  ],
+  "beforeAssembly": [
+   56520704,
+   10126720,
+   468631,
+   9323629
+  ],
+  "afterAssembly": [
+   73887744,
+   27423464,
+   468631,
+   9323629
+  ],
+  "afterAssemblyGC": [
+   56655872,
+   10127448,
+   468631,
+   9323629
+  ],
+  "afterTerrainAudit": [
+   253497344,
+   74871392,
+   29451316,
+   42806053
+  ],
+  "afterTerrainGC": [
+   243826688,
+   30717768,
+   20694246,
+   38427518
+  ]
+ },
+ "control": {
+  "checksum": "0bfea5e22adc5f3ae0429e7d987c87ab01e35a744fb36b76ba938ec8852dc639",
+  "elapsed": 7.291639999999973
+ },
+ "candidate": {
+  "checksum": "22b367c08375d2a8bb64314a882f3deaa8c5e3ee909371c7a7b993a4c4463385",
+  "elapsed": 65.18364600000001
+ },
+ "count": 1,
+ "turns": 1,
+ "retired": true,
+ "keptSceneAndSelector": true,
+ "digest": "4861d14b2eb1a58ed20c56e21c93815f2a0fb65b24151d8239626a7fc726c925",
+ "endSeed": 3162407939
+}

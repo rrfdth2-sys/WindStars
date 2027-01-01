@@ -1,0 +1,58 @@
+--- a/src/land.ts
++++ b/src/land.ts
+@@ -275,3 +275,3 @@
+ };
+-function baked(x:number,z:number,y:number,noise?:number) {
++function baked(x:number,z:number,y:number,noise?:number, sample=height) {
+   let c = color(x, z, y, noise);
+@@ -279,3 +279,3 @@
+   if (tint !== undefined) c.lerp(new T.Color(tint), 0.86);
+-  if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
++  if (abs(sample(x + 1, z) - y) + abs(sample(x, z + 1) - y) > 1.4)
+     c.lerp(new T.Color(0x767f89), 0.7);
+@@ -287,6 +287,6 @@
+   let cavity =
+-    height(x + 2, z) +
+-    height(x - 2, z) +
+-    height(x, z + 2) +
+-    height(x, z - 2) -
++    sample(x + 2, z) +
++    sample(x - 2, z) +
++    sample(x, z + 2) +
++    sample(x, z - 2) -
+     4 * y;
+@@ -358,6 +358,26 @@
+ 
++// Only during one synchronous visual tile, on the verified DryBank 876 inputs.
++// Never read back Float32 mesh heights for slope or cavity shading.
++function tileHeight(bank: Float64Array, x0: number, z0: number) {
++  bank.fill(NaN);
++  const owner = scopedTerrain;
++  return (x: number, z: number) => {
++    if (owner !== scopedTerrain || !Number.isInteger(x) || !Number.isInteger(z) ||
++        Object.is(x, -0) || Object.is(z, -0)) return height(x, z);
++    const a = x - x0 + 2, b = z - z0 + 2;
++    if (a < 0 || a >= 57 || b < 0 || b >= 57) return height(x, z);
++    const key = b * 57 + a, cached = bank[key];
++    if (cached === cached) return cached;
++    const y = height(x, z);
++    if (Number.isFinite(y)) bank[key] = y;
++    return y;
++  };
++}
++
+ export function terrain(scene: T.Scene, withRock=true) {
+   const tiles: T.LOD[] = [];
++  const bank = new Float64Array(57 * 57);
+   for (let i = -5; i < 5; i++)
+     for (let j = -5; j < 5; j++) {
++      const sample = tileHeight(bank, i * 52, j * 52);
+       const g = new T.PlaneGeometry(52, 52, 52, 52)
+@@ -370,5 +390,5 @@
+           z = p.getZ(k),
+-          y = height(x, z);
++          y = sample(x, z);
+         p.setY(k, y);
+-        const c = baked(x,z,y);
++        const c = baked(x,z,y,undefined,sample);
+         cols.push(...c.toArray());

@@ -1,0 +1,125 @@
+{
+ "guard": {
+  "offValues": 5,
+  "mismatchOff": true,
+  "stock": "0bfea5e22adc5f3ae0429e7d987c87ab01e35a744fb36b76ba938ec8852dc639",
+  "candidate": "22b367c08375d2a8bb64314a882f3deaa8c5e3ee909371c7a7b993a4c4463385",
+  "undo": "0bfea5e22adc5f3ae0429e7d987c87ab01e35a744fb36b76ba938ec8852dc639",
+  "singleBankBytes": 25992,
+  "tests": [
+   [
+    "signed zero result",
+    1
+   ],
+   [
+    "minimum",
+    1
+   ],
+   [
+    "maximum",
+    1
+   ],
+   [
+    "fraction",
+    2
+   ],
+   [
+    "fraction south",
+    2
+   ],
+   [
+    "positive zero",
+    1
+   ],
+   [
+    "negative zero",
+    2
+   ],
+   [
+    "negative zero z",
+    2
+   ],
+   [
+    "outside left",
+    2
+   ],
+   [
+    "outside right",
+    2
+   ],
+   [
+    "outside south",
+    2
+   ],
+   [
+    "outside north",
+    2
+   ],
+   [
+    "NaN",
+    2
+   ],
+   [
+    "infinity",
+    2
+   ],
+   [
+    "Float64",
+    1
+   ]
+  ],
+  "providerSwitch": true,
+  "reset": true,
+  "retryNonFinite": true
+ },
+ "instrumented": {
+  "original": "0bfea5e22adc5f3ae0429e7d987c87ab01e35a744fb36b76ba938ec8852dc639",
+  "seedBefore": 287,
+  "openings": 529,
+  "districts": 1,
+  "base": {
+   "chunks": 100,
+   "vertices": 280900,
+   "seeded": 280900,
+   "externalJitter": 0,
+   "calls": 323300,
+   "rawCalls": 327127,
+   "stoneCalls": 32304,
+   "stoneRaw": 29133,
+   "localUnique": 323300,
+   "unique": 275609,
+   "duplicatesInside": 0,
+   "extraAcross": 47691,
+   "unequal": 0,
+   "signedZero": 0,
+   "nonInteger": 0,
+   "outside": 0
+  },
+  "outer": {
+   "chunks": 30,
+   "vertices": 17773,
+   "seeded": 0,
+   "externalJitter": 17773,
+   "calls": 124411,
+   "rawCalls": 386,
+   "stoneCalls": 4992,
+   "stoneRaw": 14,
+   "localUnique": 22710,
+   "unique": 17738,
+   "duplicatesInside": 101701,
+   "extraAcross": 4972,
+   "unequal": 0,
+   "signedZero": 0,
+   "nonInteger": 0,
+   "outside": 0
+  },
+  "seedAfter": 3162407939,
+  "sharedProvider": true,
+  "uniqueAll": 292537,
+  "lod": 100,
+  "exterior": 23,
+  "shared": 100,
+  "cuts": 10,
+  "rock": 7
+ }
+}
