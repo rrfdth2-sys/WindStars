@@ -1,0 +1,1321 @@
+{
+ "source": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+ "web": "4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f",
+ "player": "9f78efdfd1883367e07d41b8003871ede28438dc034e4817d6bee4854d60ec1f",
+ "frameSamples": 3178,
+ "steps": 19073,
+ "soleMapSolve": 37,
+ "landed": [
+  -86,
+  9.340000035762786,
+  -87.55
+ ],
+ "body": 803158892473,
+ "owned": [
+  7784,
+  5,
+  2
+ ],
+ "activeRange": [
+  106,
+  1164
+ ],
+ "colliders": [
+  19360,
+  19425
+ ],
+ "controls": [
+  [
+   6,
+   "walk"
+  ],
+  [
+   15643,
+   "board"
+  ],
+  [
+   15673,
+   "ride"
+  ]
+ ],
+ "strictGround": [
+  1,
+  2,
+  3,
+  38,
+  39,
+  40
+ ],
+ "peers": [
+  [
+   "m02.silver-foothills",
+   3.6,
+   0,
+   0
+  ],
+  [
+   "m02.jade-mirror.intertie.passage",
+   372.6372808898723,
+   0,
+   0
+  ]
+ ],
+ "storedVehicles": [
+  {
+   "id": "m02.ridge-tide.exchange.car.passenger",
+   "xyz": [
+    -58.277513937072946,
+    30.155896639217012,
+    -219.4259030822479
+   ]
+  },
+  {
+   "id": "m02.ridge-tide.exchange.car.mine",
+   "berth": "m02.ridge-tide.exchange.mine.mine-store",
+   "moving": false,
+   "xyz": [
+    -62.79714780594309,
+    30.46589663921701,
+    -218.09337695705437
+   ]
+  }
+ ],
+ "buffers": [
+  true,
+  "m02.ridge-link.run.end",
+  "m02.ridge-link.saddle.limit"
+ ],
+ "walk": {
+  "mapButton": {
+   "event": "press",
+   "n": 36,
+   "key": "windstars.base.network.ore-lift-1",
+   "text": "2　银松林站下行到矿脉传送 · 9 m",
+   "trusted": false
+  },
+  "approach": {
+   "first": 67,
+   "last": 2851,
+   "xz": 134.8029455411314,
+   "xyz": 139.61967459332624,
+   "worstStep": 0.14051050667835052,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "start": {
+   "n": 2851,
+   "p": [
+    -61.73090362548828,
+    31.243797912597657,
+    -202.88856506347656
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.jade-west-return.bank",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [],
+   "out": ""
+  },
+  "startHint": "✧ 流灯茶棚 ↓ 306 m",
+  "startOffers": [
+   "call",
+   "stop",
+   "passenger"
+  ],
+  "silverMenu": {
+   "event": "menu",
+   "n": 2851,
+   "panel": false,
+   "heading": "六境游记 · 已访 0/6",
+   "choices": [],
+   "disabled": true
+  },
+  "missingInitialDirections": {
+   "first": 2851,
+   "last": 3199,
+   "xz": 14.001591610857155,
+   "xyz": 14.607680555434552,
+   "worstStep": 0.14231439640924481,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "slopeMenu": {
+   "event": "menu",
+   "n": 3199,
+   "panel": true,
+   "heading": "六境游记 · 已访 0/6",
+   "choices": [
+    "◇换乘银岭客车从松岭南站约 120 米 · 绕车场北端，勿穿轨",
+    "◇松岭南站 · 东坡绕行银松林站起约 247 米 · 沿东坡绕过车场北端，切勿穿轨"
+   ],
+   "disabled": true
+  },
+  "menuOutcomes": [
+   {
+    "event": "guide",
+    "n": 2863,
+    "place": "platform",
+    "label": "close-menu",
+    "from": [
+     -61.73090362548828,
+     31.243797912597657,
+     -202.88856506347656
+    ],
+    "at": [
+     -61.73090362548828,
+     31.243992462158204,
+     -202.88856506347656
+    ],
+    "before": "✧ 流灯茶棚 ↓ 306 m",
+    "after": "✧ 流灯茶棚 ↓ 306 m",
+    "toast": "已点亮 · 银松林站  L0",
+    "enabled": false
+   },
+   {
+    "event": "guide",
+    "n": 3211,
+    "place": "slope",
+    "label": "home",
+    "from": [
+     -51.06428909301758,
+     28.556887283325196,
+     -206.7465057373047
+    ],
+    "at": [
+     -51.063968658447266,
+     28.55686248779297,
+     -206.74632263183594
+    ],
+    "before": "✧ 流灯茶棚 ↓ 307 m",
+    "after": "↑ 绕到车场北端外 · 24 m",
+    "toast": "步行指引 · 松岭南站 · 东坡绕行",
+    "enabled": true
+   }
+  ],
+  "guided": {
+   "first": 3199,
+   "last": 5335,
+   "xz": 105.61376454442859,
+   "xyz": 108.61110347965437,
+   "worstStep": 0.07734001831302512,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "segments": [
+   [
+    3205,
+    "绕到车场北端外"
+   ],
+   [
+    3541,
+    "在轨端外向西转"
+   ],
+   [
+    3721,
+    "朝北坡双石走"
+   ],
+   [
+    3817,
+    "沿双石东侧上坡"
+   ],
+   [
+    4033,
+    "向西南上坡脊"
+   ],
+   [
+    4387,
+    "过脊线放慢脚步"
+   ],
+   [
+    4495,
+    "缓行下坡到站坪东"
+   ],
+   [
+    4783,
+    "外沿小转弯，勿穿轨"
+   ],
+   [
+    4855,
+    "沿站坪入口缓行"
+   ],
+   [
+    4939,
+    "沿站坪中线缓行"
+   ],
+   [
+    5047,
+    "在站台中部站稳"
+   ]
+  ],
+  "arrivalFrame": 5257,
+  "arrivalToast": "已到松岭南站 · 请留在站台内",
+  "whole": {
+   "first": 2851,
+   "last": 5335,
+   "xz": 119.61535615528575,
+   "xyz": 123.21878403508892,
+   "worstStep": 0.14231439640924481,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "directXZ": 33.95212591792613
+ },
+ "manualCall": {
+  "firstDisabled": 5191,
+  "disabledSamples": 17,
+  "stationGuard": "松岭南站 · 按东坡指引走到站台中央",
+  "firstAvailable": 5293,
+  "command": {
+   "event": "press",
+   "n": 5335,
+   "key": "call",
+   "text": "召唤潮汐矿车",
+   "trusted": false
+  },
+  "stationSnapshot": {
+   "n": 5335,
+   "p": [
+    -94.51738739013672,
+    29.068871154785157,
+    -194.06851196289062
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "call"
+   ],
+   "out": "松岭南站 · 点按召车，请在站台等候"
+  },
+  "selectedByFoot": "松岭南站 · 点按召车，请在站台等候",
+  "carAtCall": {
+   "block": "signal",
+   "fault": "",
+   "age": 0,
+   "calling": false,
+   "direction": 1,
+   "arm": "brake",
+   "reason": "BRAKE",
+   "travel": 0,
+   "id": "m02.ridge-tide.loaded",
+   "body": 803158892473,
+   "position": {
+    "x": -90.0199966430664,
+    "y": -25.305999755859375,
+    "z": -196.22000122070312
+   },
+   "live": true
+  },
+  "role": "station field locates the car, not the waiting player"
+ },
+ "controlsAtFoot": [
+  [
+   5191,
+   [
+    [
+     [
+      "等候站稳",
+      true,
+      false
+     ]
+    ],
+    "松岭南站 · 按东坡指引走到站台中央"
+   ]
+  ],
+  [
+   5257,
+   [
+    [
+     [
+      "等候站稳",
+      true,
+      false
+     ]
+    ],
+    "松岭南站 · 松开移动，站稳后再操作"
+   ]
+  ],
+  [
+   5293,
+   [
+    [
+     [
+      "召唤潮汐矿车",
+      false,
+      true
+     ]
+    ],
+    "松岭南站 · 点按召车，请在站台等候"
+   ]
+  ]
+ ],
+ "emptyRise": {
+  "vehicle": "m02.ridge-tide.loaded",
+  "handle": 803158892473,
+  "phases": [
+   [
+    5341,
+    "signal"
+   ],
+   [
+    5491,
+    "points"
+   ],
+   [
+    5539,
+    "lower"
+   ],
+   [
+    7405,
+    "lift"
+   ],
+   [
+    10531,
+    "upper"
+   ]
+  ],
+  "turnNoAuthority": [
+   5491,
+   5497,
+   5503,
+   5509,
+   5515,
+   5521,
+   5527,
+   5533
+  ],
+  "first": 7450,
+  "last": 10468,
+  "moving": 3019,
+  "m": 58.43519482333088,
+  "permit": 10530,
+  "proxyM": 58.43519592285156,
+  "horizontalMps": 0,
+  "riders": 0,
+  "maxWaitingDrift": 0.0,
+  "openDoor": 0,
+  "pinWhileMoving": 0,
+  "permissionWhileMoving": 0,
+  "firstSample": {
+   "n": 7405,
+   "p": [
+    -94.51738739013672,
+    29.068871154785157,
+    -194.06851196289062
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    36.083307585810985,
+    0,
+    0
+   ],
+   "keys": [
+    "stop-tide"
+   ],
+   "out": "松岭南站 · 空车升井中"
+  },
+  "lastSample": {
+   "n": 10525,
+   "p": [
+    -94.51738739013672,
+    29.068871154785157,
+    -194.06851196289062
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    36.083307585810985,
+    0,
+    0
+   ],
+   "keys": [
+    "stop-tide"
+   ],
+   "out": "松岭南站 · 空车升井中"
+  },
+  "callEndObserved": 15605
+ },
+ "arrival": {
+  "releasedDispatch": 15606,
+  "firstBoardSample": 15607,
+  "emptyMetres": 129.3003458008442,
+  "lower": 34.28330758581099,
+  "upper": 95.01703821503324,
+  "maxMps": 1.15,
+  "at": {
+   "n": 15607,
+   "p": [
+    -94.51738739013672,
+    29.068871154785157,
+    -194.06851196289062
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "松岭南站 · 矿车已停稳"
+  },
+  "tide": {
+   "block": "upper",
+   "fault": "",
+   "age": 10271,
+   "calling": false,
+   "direction": 1,
+   "arm": "brake",
+   "reason": "BERTH",
+   "travel": 129.30034580084362,
+   "id": "m02.ridge-tide.loaded",
+   "body": 803158892473,
+   "position": {
+    "x": -96.0946273803711,
+    "y": 29.186800003051758,
+    "z": -192.814697265625
+   },
+   "live": true
+  },
+  "button": {
+   "event": "press",
+   "n": 15637,
+   "key": "board",
+   "text": "上车",
+   "trusted": false
+  }
+ },
+ "boardHigh": {
+  "at": 15637,
+  "seated": 15669,
+  "observed": 15685,
+  "atPoint": {
+   "n": 15637,
+   "p": [
+    -94.51738739013672,
+    29.068871154785157,
+    -194.06851196289062
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "松岭南站 · 矿车已停稳"
+  },
+  "atSeat": {
+   "n": 15685,
+   "p": [
+    -95.97800040025616,
+    29.555799999999998,
+    -192.67759143296684
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 前进"
+  }
+ },
+ "ownership": {
+  "order": [
+   "mounted",
+   "footCapsule",
+   "busy"
+  ],
+  "states": [
+   [
+    1,
+    [
+     false,
+     true,
+     false
+    ]
+   ],
+   [
+    15638,
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   [
+    15669,
+    [
+     true,
+     false,
+     true
+    ]
+   ]
+  ],
+  "call": [
+   [
+    1,
+    false
+   ],
+   [
+    5336,
+    true
+   ],
+   [
+    15606,
+    false
+   ]
+  ]
+ },
+ "input": {
+  "buttons": [
+   {
+    "event": "press",
+    "n": 36,
+    "key": "windstars.base.network.ore-lift-1",
+    "text": "2　银松林站下行到矿脉传送 · 9 m",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 2851,
+    "key": "map",
+    "text": "N地图",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 2851,
+    "key": "navigation",
+    "text": "步行导航",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 2851,
+    "key": "close-menu",
+    "text": "返回游戏",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 3199,
+    "key": "map",
+    "text": "N地图",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 3199,
+    "key": "navigation",
+    "text": "步行导航",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 3199,
+    "key": "home",
+    "text": "◇松岭南站 · 东坡绕行银松林站起约 247 米 · 沿东坡绕过车场北端，切勿穿轨",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 5335,
+    "key": "call",
+    "text": "召唤潮汐矿车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 15637,
+    "key": "board",
+    "text": "上车",
+    "trusted": false
+   }
+  ],
+  "keys": [
+   {
+    "event": "keydown",
+    "n": 36,
+    "code": "KeyM",
+    "trusted": false
+   },
+   {
+    "event": "keyup",
+    "n": 36,
+    "code": "KeyM",
+    "trusted": false
+   },
+   {
+    "event": "keydown",
+    "n": 15685,
+    "code": "KeyS",
+    "trusted": false
+   }
+  ],
+  "pointers": [
+   [
+    101,
+    67,
+    175
+   ],
+   [
+    102,
+    187,
+    331
+   ],
+   [
+    103,
+    343,
+    535
+   ],
+   [
+    104,
+    547,
+    781
+   ],
+   [
+    105,
+    793,
+    1105
+   ],
+   [
+    106,
+    1117,
+    1357
+   ],
+   [
+    107,
+    1369,
+    1525
+   ],
+   [
+    108,
+    1537,
+    1807
+   ],
+   [
+    109,
+    1819,
+    2083
+   ],
+   [
+    110,
+    2095,
+    2413
+   ],
+   [
+    111,
+    2425,
+    2593
+   ],
+   [
+    112,
+    2605,
+    2749
+   ],
+   [
+    113,
+    2761,
+    2821
+   ],
+   [
+    114,
+    2863,
+    2917
+   ],
+   [
+    115,
+    2929,
+    3049
+   ],
+   [
+    116,
+    3061,
+    3187
+   ],
+   [
+    117,
+    3211,
+    3559
+   ],
+   [
+    118,
+    3571,
+    3757
+   ],
+   [
+    119,
+    3769,
+    3847
+   ],
+   [
+    120,
+    3859,
+    4087
+   ],
+   [
+    121,
+    4099,
+    4417
+   ],
+   [
+    122,
+    4429,
+    4525
+   ],
+   [
+    123,
+    4537,
+    4795
+   ],
+   [
+    124,
+    4807,
+    4873
+   ],
+   [
+    125,
+    4885,
+    4957
+   ],
+   [
+    126,
+    4969,
+    5065
+   ],
+   [
+    127,
+    5077,
+    5209
+   ],
+   [
+    128,
+    5221,
+    5287
+   ]
+  ],
+  "pointerEvents": 837,
+  "walkTargets": 28,
+  "trusted": false
+ },
+ "occupiedUpper": {
+  "keyDown": 15685,
+  "lastCompleteFrame": 19069,
+  "sAtStation": 131.10034580084422,
+  "lastSampleS": 67.36354848657123,
+  "railMetresToLastSample": 63.73679731427299,
+  "remainingToDeck": 31.280240900760248,
+  "shaftS": 36.083307585810985,
+  "speedMps": -1.15,
+  "frame": {
+   "n": 19069,
+   "p": [
+    -77.25573964524546,
+    34.810848651790735,
+    -149.6961357076053
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    67.36354848657123,
+    -1.15,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "1.15 m/s · 后退"
+  },
+  "lastTide": {
+   "block": "upper",
+   "fault": "",
+   "age": 10271,
+   "calling": false,
+   "direction": -1,
+   "arm": "power",
+   "reason": "RUN",
+   "travel": 65.56354848657129,
+   "id": "m02.ridge-tide.loaded",
+   "body": 803158892473,
+   "position": {
+    "x": -77.11528778076172,
+    "y": 34.42643356323242,
+    "z": -149.7287139892578
+   },
+   "live": true
+  },
+  "lastShaft": {
+   "id": "m02.ridge-tide.loaded",
+   "phase": "dock",
+   "side": "high",
+   "owner": null,
+   "y": 58.43519482333088,
+   "v": 0,
+   "dy": 0,
+   "brake": "power",
+   "custody": "rail",
+   "ready": false,
+   "permit": true,
+   "align": [
+    false,
+    true
+   ],
+   "gate": [
+    false,
+    true
+   ],
+   "pins": [
+    false,
+    true
+   ],
+   "movingSteps": 3019,
+   "movingWithPin": 0,
+   "seam": 36.083307585810985,
+   "ports": [
+    true,
+    true
+   ],
+   "joint": [
+    33.30830758581099,
+    38.858307585810984
+   ],
+   "deckFit": false,
+   "rider": true,
+   "station": 67.3827151532379,
+   "delta": -1.2982598280494884
+  },
+  "tail": [
+   {
+    "call": null,
+    "coach": null,
+    "n": 19070,
+    "origin": "loop",
+    "label": "drive S deck",
+    "p": [
+     -77.27451261176695,
+     34.81262358774562,
+     -149.69190974792232
+    ],
+    "cap": false,
+    "busy": true,
+    "ground": true,
+    "riding": true,
+    "calling": false,
+    "wet": false,
+    "layer": "L+1",
+    "hp": 100,
+    "q": 2,
+    "res": 1,
+    "step": 0.016666666666666666,
+    "active": 106,
+    "guards": [
+     7784,
+     5,
+     2
+    ],
+    "solver": [
+     19070,
+     19070,
+     0
+    ],
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": [
+     "",
+     0
+    ],
+    "lift": [
+     "dock",
+     "high",
+     58.43519482333088,
+     0,
+     0,
+     true,
+     false,
+     true,
+     "power",
+     "rail",
+     null,
+     67.36354848657123,
+     false,
+     [
+      true,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     3019,
+     0,
+     [
+      false,
+      true
+     ],
+     -1.3000812696772144
+    ]
+   },
+   {
+    "call": null,
+    "coach": null,
+    "n": 19071,
+    "origin": "loop",
+    "label": "drive S deck",
+    "p": [
+     -77.293442718459,
+     34.81440657288018,
+     -149.68767526809478
+    ],
+    "cap": false,
+    "busy": true,
+    "ground": true,
+    "riding": true,
+    "calling": false,
+    "wet": false,
+    "layer": "L+1",
+    "hp": 100,
+    "q": 2,
+    "res": 1,
+    "step": 0.016666666666666666,
+    "active": 106,
+    "guards": [
+     7784,
+     5,
+     2
+    ],
+    "solver": [
+     19071,
+     19071,
+     0
+    ],
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": [
+     "",
+     0
+    ],
+    "lift": [
+     "dock",
+     "high",
+     58.43519482333088,
+     0,
+     0,
+     true,
+     false,
+     true,
+     "power",
+     "rail",
+     null,
+     67.34453402631812,
+     false,
+     [
+      true,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     3019,
+     0,
+     [
+      false,
+      true
+     ],
+     -1.3018823925142868
+    ]
+   },
+   {
+    "call": null,
+    "coach": null,
+    "n": 19072,
+    "origin": "loop",
+    "label": "drive S deck",
+    "p": [
+     -77.31223035607387,
+     34.81616937120025,
+     -149.6834992949217
+    ],
+    "cap": false,
+    "busy": true,
+    "ground": true,
+    "riding": true,
+    "calling": false,
+    "wet": false,
+    "layer": "L+1",
+    "hp": 100,
+    "q": 2,
+    "res": 1,
+    "step": 0.016666666666666666,
+    "active": 106,
+    "guards": [
+     7784,
+     5,
+     2
+    ],
+    "solver": [
+     19072,
+     19072,
+     0
+    ],
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": [
+     "",
+     0
+    ],
+    "lift": [
+     "dock",
+     "high",
+     58.43519482333088,
+     0,
+     0,
+     true,
+     false,
+     true,
+     "power",
+     "rail",
+     null,
+     67.32536735965145,
+     false,
+     [
+      true,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     3019,
+     0,
+     [
+      false,
+      true
+     ],
+     -1.3036919549146404
+    ]
+   },
+   {
+    "call": null,
+    "coach": null,
+    "n": 19073,
+    "origin": "loop",
+    "label": "drive S deck",
+    "p": [
+     -77.3311751658541,
+     34.81794008069086,
+     -149.6793152335995
+    ],
+    "cap": false,
+    "busy": true,
+    "ground": true,
+    "riding": true,
+    "calling": false,
+    "wet": false,
+    "layer": "L+1",
+    "hp": 100,
+    "q": 2,
+    "res": 1,
+    "step": 0.016666666666666666,
+    "active": 106,
+    "guards": [
+     7784,
+     5,
+     2
+    ],
+    "solver": [
+     19073,
+     19073,
+     0
+    ],
+    "buffers": [
+     true,
+     true
+    ],
+    "fallback": [
+     "",
+     0
+    ],
+    "lift": [
+     "dock",
+     "high",
+     58.43519482333088,
+     0,
+     0,
+     true,
+     false,
+     true,
+     "power",
+     "rail",
+     null,
+     67.30635239994739,
+     false,
+     [
+      true,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     [
+      false,
+      true
+     ],
+     3019,
+     0,
+     [
+      false,
+      true
+     ],
+     -1.3054813011608246
+    ]
+   }
+  ]
+ },
+ "history": {
+  "first": {
+   "keys": []
+  },
+  "sha256": {
+   "trip": "f16f511a7dca5176c7c934941da16d1cc485dea7a92bc4374798e417470171d1",
+   "physics": "460b9d215707e68a33a6da796ed78d6745c2de2725c477dfadc45a78b418a8e9",
+   "frames": "9199c1ad73ca7f496e32d2f6214d44679ba9c8f4437cafb0f845b4f93c7c97c8"
+  },
+  "rows": {
+   "trip": 935,
+   "physics": 19073,
+   "frames": 3178
+  },
+  "commands": 40,
+  "lastStarted": "drive S deck",
+  "notStarted": [
+   "observe high-deck",
+   "lift low",
+   "drive S signal",
+   "switch main",
+   "observe at-home-signal",
+   "drive S home",
+   "wait 4",
+   "observe low-park",
+   "exit m02.tide-ledge.b",
+   "wait 5",
+   "observe low-foot",
+   "walk -91.80 -198.24 0.16",
+   "walk -93.94 -198.24 0.14",
+   "walk -94.78 -198.24 0.16",
+   "walk -97 -201 0.17",
+   "wait 4",
+   "observe tide-free",
+   "finish"
+  ]
+ },
+ "strict": {
+  "everyStepFootGround": "FAIL",
+  "transfer": "PASS"
+ },
+ "coverage": {
+  "cpu": "interrupted",
+  "exitCode": 137,
+  "processCause": "NOT ESTABLISHED",
+  "originalWalk": "PASS",
+  "silverDirections": "FAIL missing on platform",
+  "callFromHigh": "PASS",
+  "emptyAscent": "PASS",
+  "boardAfterStop": "PASS",
+  "occupiedApproach": "PARTIAL",
+  "occupiedDescent": "NOT RUN",
+  "alightAtTide": "NOT RUN",
+  "trustedBrowser": "NOT RUN",
+  "windows": "NOT RUN",
+  "android": "NOT RUN",
+  "hardwareFPS": "NOT RUN",
+  "sweptClearances": "NOT RUN",
+  "reset": "NOT RUN",
+  "priorForwardFailuresRetained": [
+   "isolated loss of foot contact",
+   "210-solve coast deadline",
+   "held stick across boarding plate"
+  ]
+ },
+ "chain": "HOLD"
+}
