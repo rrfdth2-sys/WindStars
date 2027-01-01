@@ -1,0 +1,28 @@
+﻿山麓步行修正版  ·  878 私有离线恢复增量
+2027 年 1 月 1 日
+
+本增量仅供开发恢复。玩家只需 WindStars-South-Foothill-20270101.zip，解压至新目录后双击 Play-High.cmd。恢复脚本无需接触玩家目录或个人存档。
+
+需要保留以下三个私有输入的 ZIP 原件。
+
+WindStars-DryBank-Terrain-Offline-20270101.zip
+88,385,107 字节，SHA-256 2be7ef59d08e98e380ddba5b25ad4e45cd8571169f61c16c84e169d89b729a6d
+WindStars-Journal-Straight-Offline-Delta-20270101.zip
+60,537 字节，SHA-256 4c8eb276bed8660b116de1f675469bd8fa8964d5724cceed7f7027f6d4046435
+WindStars-South-Coach-Offline-Delta-20270101.zip
+44,855 字节，SHA-256 e02d2a99d85ec4f950f15b4930f59df95a05583c97ca0381148dc70a08fe869f
+
+使用 Linux x86-64、Node.js 24.24.0、Python 3.12、Git 和 sha256sum。用普通账户在允许执行程序、创建符号链接和硬链接的文件系统上操作。至少保留 2 GiB 可用空间。不要加 Python 优化参数，不要在已安装的游戏目录里操作。
+
+把本增量完整解压到空目录，进入包含 restore.py 的文件夹。三个输入 ZIP 放在上一级。目标 new-restore 必须尚不存在。执行
+
+sha256sum --strict -c SHA256SUMS
+python3 -B restore.py ../WindStars-DryBank-Terrain-Offline-20270101.zip ../WindStars-Journal-Straight-Offline-Delta-20270101.zip ../WindStars-South-Coach-Offline-Delta-20270101.zip ../new-restore
+
+脚本校验输入和工具，依次离线重建地形版、永久生态小记与七段直线路基、松岭南站换乘版。针对后者只应用 dock.patch，验证重复应用会被拒绝、反向撤回可回到 877，再重新编译并检查全部产物。不下载依赖。保留 node_modules 的符号链接及相邻资料。复建只还原玩家目录和源件，不打开游戏或输出另一份玩家 ZIP。
+
+新源码在 new-restore/candidate/source/coach，应为 878 项，摘要 60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041。
+新玩家目录为 new-restore/candidate/WindStars-South-Foothill-20270101，含全部 123 件。Web 清单摘要应为 4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f。
+复验回执见 new-restore/reproduction.json。与 inputs.json、source.json、build.json、launcher.json、files.json、manifest.json、player.json 及 PLAYER-SHA256SUMS 对照。PLAYER-SHA256SUMS 对应玩家说明及 121 个运行件。
+
+只撤回本次修正时可直接用 new-restore/previous/candidate/WindStars-South-Coach-20270101 和它自己的启动器。开发回退按 dock.patch、walk.patch、straight.patch、journal.patch 的次序在各自开发副本上执行。不同版的玩家目录和浏览器资料全程隔离，不要覆盖或自动搬移任何存档。
