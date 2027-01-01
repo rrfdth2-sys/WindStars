@@ -1,0 +1,218 @@
+{
+ "scope": "independent native CPU only",
+ "walk": "PASS",
+ "endToEndRail": "NOT RUN",
+ "trustedBrowser": "NOT RUN",
+ "phone": "NOT RUN",
+ "fps": "NOT RUN",
+ "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+ "web": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+ "pin": {
+  "web": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+  "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+  "launcher": "d80771d1c5162fb889d9e0a7697550d57b5469fa93fca1988b1d77b53a1bf6ce",
+  "index": "assets/index-CHFaaDOy.js",
+  "indexSHA": "c0f1a7c54941e50e114d43eb2f0f7a4a810fd8a4ac8e5cd7aac59f895236d1c7",
+  "env": "304ee553e39b6feb175edadd704b31c33a0444ad9e42dec308055158f496ee7e",
+  "lists": "29f5ab38ec311f4edf8fab5fa978fd708e449c86d91b62ab7d849224379722bb",
+  "dom": "2cf7c5e8ba393559fb0da7b0bd12cb649b189749da30db10a9b0fb7dc058d72e",
+  "three": "7058d79a1e5b06173401fbe79d331c4af4c73198c74add964771b5bd7f1afd1b",
+  "driver": "ca579c7490eddd7ab57257dee29c993560707eb01967aacab191789fe206c07b",
+  "commands": "77132bc2968486f309b45b4e97d684410d3f9136619db044b9987d334bb45f4c"
+ },
+ "initial": {
+  "keys": []
+ },
+ "commands": 38,
+ "buttons": [
+  {
+   "event": "press",
+   "n": 36,
+   "key": "windstars.base.network.ore-lift-1",
+   "text": "2　银松林站下行到矿脉传送 · 9 m",
+   "trusted": false
+  },
+  {
+   "event": "press",
+   "n": 2851,
+   "key": "map",
+   "text": "N地图",
+   "trusted": false
+  },
+  {
+   "event": "press",
+   "n": 2851,
+   "key": "navigation",
+   "text": "步行导航",
+   "trusted": false
+  },
+  {
+   "event": "press",
+   "n": 2851,
+   "key": "home",
+   "text": "◇返回松岭南站从银岭站台约 120 米 · 绕车场北端，勿穿轨",
+   "trusted": false
+  }
+ ],
+ "pointers": 28,
+ "stickEvents": 837,
+ "steps": 5323,
+ "frames": 887,
+ "last": {
+  "n": 5323,
+  "p": [
+   -94.51736450195312,
+   29.068871154785157,
+   -194.0685272216797
+  ],
+  "phase": "walk",
+  "ground": true,
+  "cap": true,
+  "busy": false,
+  "station": "m02.tide-ledge.b",
+  "car": [
+   "m02.ridge-tide",
+   1.8000000000000007,
+   0,
+   0
+  ],
+  "keys": [
+   "call"
+  ],
+  "out": "松岭南站 · 点按召车，请在站台等候"
+ },
+ "mapSolves": [
+  37
+ ],
+ "menu": {
+  "event": "menu",
+  "n": 2851,
+  "panel": true,
+  "heading": "六境游记 · 已访 0/6",
+  "choices": [
+   "◇返回松岭南站从银岭站台约 120 米 · 绕车场北端，勿穿轨"
+  ],
+  "disabled": true
+ },
+ "guide": {
+  "event": "guide",
+  "n": 2863,
+  "place": "platform",
+  "label": "home",
+  "from": [
+   -61.73090362548828,
+   31.243797912597657,
+   -202.88856506347656
+  ],
+  "at": [
+   -61.73090362548828,
+   31.243992462158204,
+   -202.88856506347656
+  ],
+  "before": "返回松岭南站 · 地图 → 步行导航",
+  "after": "↑ 沿站台走向外坡 · 1 m",
+  "toast": "步行指引 · 返回松岭南站",
+  "enabled": true
+ },
+ "segmentStarts": [
+  [
+   2857,
+   "沿站台走向外坡"
+  ],
+  [
+   2893,
+   "向东下坡，勿穿轨"
+  ],
+  [
+   3031,
+   "向东北接上东坡"
+  ],
+  [
+   3175,
+   "绕到车场北端外"
+  ],
+  [
+   3529,
+   "在轨端外向西转"
+  ],
+  [
+   3709,
+   "朝北坡双石走"
+  ],
+  [
+   3805,
+   "沿双石东侧上坡"
+  ],
+  [
+   4021,
+   "向西南上坡脊"
+  ],
+  [
+   4375,
+   "过脊线放慢脚步"
+  ],
+  [
+   4483,
+   "缓行下坡到站坪东"
+  ],
+  [
+   4771,
+   "外沿小转弯，勿穿轨"
+  ],
+  [
+   4843,
+   "沿站坪入口缓行"
+  ],
+  [
+   4927,
+   "沿站坪中线缓行"
+  ],
+  [
+   5035,
+   "在站台中部站稳"
+  ]
+ ],
+ "fullGuidedFrames": 398,
+ "arrival": 5245,
+ "toast": "已到松岭南站 · 请留在站台内",
+ "firstDisabled": 5179,
+ "firstAvailable": 5281,
+ "distanceXZ": 119.61362508178837,
+ "comparison": {
+  "sameStepPositionsAndContact": 3199,
+  "old": "✧ 流灯茶棚 ↓ 306 m",
+  "candidate": "返回松岭南站 · 地图 → 步行导航"
+ },
+ "awards": {
+  "stars": [],
+  "quests": [],
+  "items": [],
+  "visits": [
+   "windstars.base.network.ore-lift-1"
+  ],
+  "unlocked": [
+   "windstars.base.site.meadow"
+  ]
+ },
+ "contactLoss": [
+  1,
+  2,
+  3,
+  38,
+  39,
+  40
+ ],
+ "strictAllSteps": "FAIL",
+ "strictGuided": "PASS",
+ "oldGuard": [
+  true,
+  "m02.ridge-link.run.end",
+  "m02.ridge-link.saddle.limit"
+ ],
+ "ended": true,
+ "sha256": {
+  "trip": "7ff487d4c86ddeee986ceacfee030f4087a930943412c2fa0f4b2ca9e5d0d51d",
+  "frames": "940371ba242824267df18590a33cda75c914e061711e4bf6446075a977a00c9c",
+  "physics": "4536d9cba355b5035432f6b75294ba81dacaf93d9fa6dcff49042f837753ff8e"
+ }
+}
