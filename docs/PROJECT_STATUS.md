@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 11:55（UTC+8）｜原生地表构造高度复用 PASS，独立候选待设备验证
+
+- [74b4b8ce](https://github.com/rrfdth2-sys/WindStars/commit/74b4b8ce44bf0ab7e52bffed52ca677fe6087325) [报告](https://github.com/rrfdth2-sys/WindStars/blob/74b4b8ce44bf0ab7e52bffed52ca677fe6087325/checks/p0-876-drybank-land-20270101/README.zh-CN.md) 31项回读，报告blob `1b02e1ce786058d7665badfa0747809262396c1b`。原876独立land.ts 2,064B可逆候选，仅同步视觉地块一张57×57 Float64表，主块高度读取1,966,300→323,300（-83.56%，少1,643,000），底层公式1,864,787→327,127（-82.46%），同坐标Object.is零异，随机、非整数岩性、外延与物理流送保持。A/B/A地形4.134→1.505s（−63.60%），B/A/B 3.848→2.009s（−47.79%），平均总就绪分别快5.112/0.939s且单次慢0.240s，不能全归因；RSS均值+13.109/+6.332MiB，临时表独立可回收。六次CPU场景100近/100远/23外延属性、索引、材质变换摘要相同，529开口零封堵，首帧4755绘制/6,625,766面一致；三次64步10观测、四次合法传送含返草原，五稳定点接地、碰撞和流送摘要相同。非真实WebGL像素/GPU，Windows/Android/帧率未测；旧30.775s长任务未归因。默认OFF/HOLD，不叠加P1、导览或其他试件。原画质、地图、冻基、主干PR、用户档、联锁与双挡架不动，0新轨、无APK。72.5/100，实查88%。
+
 ## 2027-01-01 11:50（UTC+8）｜P1 真实 Web 载人升井单程 PASS，转辙触控错位待修
 
 - [2a0fa51](https://github.com/rrfdth2-sys/WindStars/commit/2a0fa51c4e8dd87d78e106c0d3fa53e42b4aa6ee) [报告](https://github.com/rrfdth2-sys/WindStars/blob/2a0fa51c4e8dd87d78e106c0d3fa53e42b4aa6ee/checks/k-876-drybank-p1-lift-20270101/README.zh-CN.md)，28文件回读，报告blob `bec8c1ec13acf1cf4d684bf71bd610f272aee064`。原P1高档真实WebGL2 800×400、自适应关，独立自然档仅一次合法地图入低站，原矿车坐稳、行驶34.283m、转辙锁闭后授权、原车载人升58.435m（井台/碰撞体/乘员）；3019非零移动步，轨向0，带销移动/运动开门/运动行车许可计数0，上侧5479销定/5509开门/5527许可，5539仍同车原座停稳。914观测最大间隔6步，55可信触控事件。未独立采集门闭合传感器/夹紧/全程动态净空。
