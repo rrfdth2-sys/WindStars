@@ -1,0 +1,23 @@
+风与群星之境 · 877 生态游记与银岭路基版
+开发恢复增量 2027-01-01，仅供已有地形恢复包的授权开发者离线复建
+
+玩家只需完整解压 WindStars-Journal-Straight-20270101.zip，双击 Play-High.cmd。本增量不需要放进玩家目录。
+
+两个输入
+1. 已保存的私有地形开发恢复包 WindStars-DryBank-Terrain-Offline-20270101.zip
+   88,385,107 字节，SHA-256 2be7ef59d08e98e380ddba5b25ad4e45cd8571169f61c16c84e169d89b729a6d
+   保持 ZIP 不解压。它已含原 P1、驾驶与客车控制、全部锁定依赖、原美术和地形构造改动。
+2. 本增量。先对照交接摘要，解压至新的私有目录。不得覆盖旧目录，也不要与其他试件混用。
+
+离线复建
+使用 Linux x86-64、Node.js 24.24.0、Python 3.12 以及 Git，在同一个可执行并允许硬链接、符号链接的文件系统上预留至少 1.5 GiB。用普通账户及空的专用工作区，不要加 Python 优化参数。
+在解压出的增量目录下运行，最后一个目录必须尚不存在。
+  sha256sum --check --strict SHA256SUMS
+  python3 -B rebuild.py ../WindStars-DryBank-Terrain-Offline-20270101.zip ../new-rebuild
+
+脚本只使用这两个输入，不下载依赖，不需要播放器或浏览器。它在新目录还原地形基线，独立编译原游记候选，再编译合流版。核对正反补丁与重复应用拒绝、锁定依赖和五处入口，对比 877 份源码、原始产物清单、121 个运行件、70 个原资源和 123 个玩家文件。输出的 merged/WindStars-Journal-Straight-20270101 可独立运行。reproduction.json 给出本次核对结果。
+打包使用固定时间、文件顺序和压缩参数。还原同样的 Python 与 zlib 可核对玩家 ZIP 字节。即使换了压缩库，仍须核对所有解压文件及内置清单。
+
+依赖与回退
+先应用 journal.patch，再应用 straight.patch。只允许在副本上逆序撤回。脚本已经分别验证逆向与重复应用拒绝。已保留独立 terrain、journal 和 merged 三棵树。如需撤回一个阶段，使用新建目录里前一阶段自己的源码和运行入口，保留它所依赖的同级目录及符号链接。不要直接修改玩家文件、旧版或任何资料目录。
+源码与 Web 身份、启动器、七段路基、五处游记、原始版本和依赖锁见 inputs.json、source.json、build.json、files.json、manifest.json、launcher.json 和 wiring.json。PLAYER-SHA256SUMS 与玩家 ZIP 内清单一致。
