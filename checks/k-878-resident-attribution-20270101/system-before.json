@@ -1,0 +1,20 @@
+{
+ "previous": "e7eea4da87d39718178f797176cf0a3a9c459ce2",
+ "priorExitCode": 137,
+ "systemCheckAtUTC": "2027-01-01 14:11:49",
+ "scope": "host totals only; not a process attribution",
+ "kernelFiles": "No journal files found; cgroup path not present",
+ "vmstatOomKill": 2,
+ "comparisonToLastHalt": "unchanged from the count available after that exit. Neither old event is uniquely attributable.",
+ "cause": "UNKNOWN",
+ "initialAttempt": {
+  "probeSHA": "087f498653a6697e94736ba6228f886d50cdf293943b5583c3d7d90916366bb8",
+  "exit": 1,
+  "last": {
+   "event": "failure",
+   "n": 6,
+   "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n"
+  },
+  "correction": "Classify WebAssembly.Memory by exported functions, keeping weak references only. Meshopt and Rapier both export memory. Separate process for every actual measurement. The preliminary six steps were excluded."
+ }
+}
