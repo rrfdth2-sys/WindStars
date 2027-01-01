@@ -1,0 +1,334 @@
+{
+ "callbacks": {
+  "checks": [
+   "CREATE_DOCUMENT/openable/JSON/title",
+   "suspend and resume",
+   "no premature success",
+   "closed bytes",
+   "duplicate result",
+   "cancel",
+   "null result",
+   "file URI",
+   "missing authority",
+   "empty authority",
+   "result before picker ignored",
+   "second result while writing ignored",
+   "I/O error",
+   "picker error",
+   "negative parser verdict",
+   "pause during validation",
+   "replaced channel",
+   "other URL",
+   "other document busy"
+  ],
+  "scope": "JVM with fake services. Android JsonReader, WebView and SAF NOT RUN.",
+  "slices": [
+   "cdcbbef9b789fd9e13840b4c1f933bf76307a593b9738ea08b8e57cac86efeda",
+   "da506154ccad22a14800792b78b9a48b129c176137d9968ac18110b797c55f30",
+   "62c21564a64ca34f1a289f66c0967653ba24ab1ea2004113eb146393ba5a5371",
+   "de24bc8fab17a0f4c806b6eb8a4b79fa102465ac3f9e6d20e046320241adc9e7"
+  ]
+ },
+ "compiled": {
+  "input": "d5b2010b01d80956c8c058b846cd7b02c7ef38787de7baf19fc458e84824651a",
+  "localUnconnected": "当前没有安卓诊断导出通道，请查看或复制 JSON。",
+  "matchingCases": 28,
+  "noticesEqual": true,
+  "ordinaryWeb": "当前页面不支持安卓诊断，请在独立离线入口记录。",
+  "range": [
+   724016,
+   738323
+  ],
+  "samples": [
+   {
+    "afterTravel": null,
+    "bytes": 104969,
+    "frames": 100,
+    "kind": "synthetic-manual",
+    "sha256": "9ed2594ba0bba0584c6cd6ee60717fc103e635a09f3303271590bc7a7eb649db",
+    "status": "complete"
+   },
+   {
+    "afterTravel": 0,
+    "bytes": 5356,
+    "frames": 4,
+    "kind": "synthetic-landing",
+    "sha256": "e3c83c569b5e66189c505c7eace1dc1d8219f803cd1f2317300a8431b8e455d1",
+    "status": "manual"
+   }
+  ],
+  "scope": "Exact compiled A05 recorder, simulated clock and interface. Fixture data only. No device metrics.",
+  "slice": "550a068a3a328d4357bee62d11d1dfee3c0e4012c398fb6c0737dea883853fcb"
+ },
+ "identity-test": {
+  "portContract": true,
+  "prior": [
+   {
+    "accepted": false,
+    "prior": "east-channel",
+    "sha256": "6b31404413dd71888fa13e19a113bdc1a1273d057b959e040414e155e753a355"
+   },
+   {
+    "accepted": false,
+    "prior": "night-recess",
+    "sha256": "c2fe167c9370c5a20c1d248a48bf2a9a5f8436ec89f9f9be4cc5ebe5bdde22b8"
+   }
+  ],
+  "synthetic": [
+   {
+    "kind": "synthetic-manual",
+    "result": "accepted current, rejected previous source, build, recorder, and wrong record id"
+   },
+   {
+    "kind": "synthetic-landing",
+    "result": "accepted current, rejected previous source, build, recorder, and wrong record id"
+   }
+  ]
+ },
+ "java": {
+  "apk": false,
+  "bytecode": "50d1c4cf7f6af259263c10ec658f62dce9c2dd4b6a2994f27438c9167ede589e",
+  "classes": 16,
+  "compiler": "01f5a92ac19bb2b3bf85e295a68f2c73c264369109158b566ce9b490af982948",
+  "host": "1d24f2d040f5a305b1eb59935ce87d561048c16c0fc39af7f015064e5d0bc0e0",
+  "min": 26,
+  "package": "art.windstars.drybank876.trace5",
+  "permissions": [],
+  "platform": "4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b",
+  "source": "1.8",
+  "target": 35,
+  "version": "876.DryBank.P1.Trace.5",
+  "versionCode": 1
+ },
+ "metrics": {
+  "arithmetic": true,
+  "excludedSynthetic": true,
+  "held": [
+   "quality-or-scale",
+   "quality-or-scale",
+   "quality-or-scale",
+   "target-changed",
+   "layer",
+   "gpu-optional-timing-enabled",
+   "menu-or-unrendered",
+   "meter-or-guard",
+   "partial-window",
+   "step-count",
+   "gap-summary"
+  ],
+  "invalid": [
+   "recorder",
+   "source",
+   "id",
+   "target",
+   "gap",
+   "steps",
+   "sequence",
+   "missing",
+   "gpu"
+  ],
+  "missingOrReversedIntervalRejected": true,
+  "partialTravelHeld": true,
+  "priorDocumentsRejected": 2,
+  "scope": "Clock arithmetic and fixture rejection only. No device FPS."
+ },
+ "save-menu": {
+  "androidSaveRequests": 2,
+  "checks": [
+   "foreign URL rejected before reading",
+   "incomplete new slot does not consult old profile",
+   "no writes before world confirmation",
+   "failed confirmation stays empty",
+   "empty A05 namespace starts separately",
+   "no save port fails closed despite trace port",
+   "unrelated export error kept in preview",
+   "cancel is read only",
+   "successful preview clears cancellation",
+   "failed checksum removes preview",
+   "pending read disables pick and ignores second click",
+   "successful preview clears rejection and unlocks",
+   "oversize rejected before read",
+   "read failure unlocks and does not persist",
+   "new preview after read failure",
+   "Android export uses legacy port only",
+   "explicit confirmation persists, backs up, then restores",
+   "one reload and no pagehide overwrite",
+   "previous export uses Android port and exact backup",
+   "reopening the candidate reads its own slot",
+   "intervening update blocks restore",
+   "all simulated prior keys preserved"
+  ],
+  "cuts": {
+   "endpoint": [
+    1050600,
+    1050762,
+    "afd17ef79c45509ab9e35d9754910f5211c494caab5e863f72ebc73422a7892b"
+   ],
+   "exportAndMenu": [
+    1053953,
+    1060667,
+    "bf867f612a9e55438bcd9c163d3e193a6de81173693cfce8b7fb64c5f1f52e7b"
+   ],
+   "protocol": [
+    443280,
+    444238,
+    "6f2173fd3195c80fc1324de8b323cc741b25f73beeff79b3840a18e0d0d19e6d"
+   ],
+   "save": [
+    863290,
+    867334,
+    "473e38f09bb068cb38c6acd8d2a1cdc18fe0591051269497662794a759491768"
+   ],
+   "scope": [
+    1161386,
+    1163386,
+    "d4abe05981d4bd1832cd683a7c57ad1cb07136665301b10a22c54558029289d2"
+   ],
+   "selection": [
+    1163743,
+    1163808,
+    "811550388dcdfe5eec96de20fb9f1916da23ac2045bc4c869fca366bec3f11a2"
+   ]
+  },
+  "desktopOffers": 0,
+  "diagnosticMessagesSeenBySave": 0,
+  "entry": "d5b2010b01d80956c8c058b846cd7b02c7ef38787de7baf19fc458e84824651a",
+  "note": "getItem and writes checked. Prefix discovery can enumerate key names. Separate installed storage and IndexedDB are not device-tested.",
+  "priorValueReads": 0,
+  "protectedKeys": 42,
+  "scope": "Exact compiled menu, SaveBook, scope and export code. Mock DOM, Storage, Android version response and ports. No device, real gestures, player files or WebView.",
+  "slots": [
+   "windstars.drybank876.trace5.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+   "windstars.drybank876.trace5.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+   "windstars.drybank876.trace5.windstars.u01-g-m02-unified-copy-v2.windstars.backup.import"
+  ]
+ },
+ "ui": {
+  "notices": {
+   "cancelled": "已取消保存，记录仍可查看或复制。",
+   "noBridge": "当前没有安卓诊断导出通道，请查看或复制 JSON。",
+   "timeout": "没有收到保存回执，请先检查目标文件或复制 JSON。",
+   "written": "已写入所选 JSON 文档。"
+  },
+  "scope": "simulated DOM, port notices and flags, no device or trusted touch",
+  "tests": [
+   "idle default off",
+   "reject synthetic or child",
+   "reject subframe or unexpected entry",
+   "one button complete",
+   "view JSON",
+   "no native port reveals JSON without false receipt or browser download",
+   "clipboard failure selects text",
+   "wrong source, origin, trust, legacy port and missing port rejected",
+   "export activation required",
+   "duplicate click and stale acknowledgement ignored",
+   "no success before picker",
+   "out of order rejected",
+   "open picker preserves transfer",
+   "cancel preserves record",
+   "busy restores controls",
+   "failed restores controls",
+   "timeout distinct from success",
+   "late picker signal then written",
+   "8 MiB limit",
+   "landing armed only",
+   "background clears armed landing",
+   "no warp no recording",
+   "actual land hook starts first row in test double",
+   "native pause stops and resume stays idle",
+   "visibility stops and resume stays idle",
+   "freeze stops and resume stays idle",
+   "pagehide stops and resume stays idle",
+   "empty manual not exportable"
+  ]
+ },
+ "wire": {
+  "results": [
+   {
+    "bytes": 104969,
+    "commands": [
+     [
+      "begin",
+      86
+     ],
+     [
+      "chunk",
+      32813
+     ],
+     [
+      "chunk",
+      32813
+     ],
+     [
+      "chunk",
+      32813
+     ],
+     [
+      "chunk",
+      32813
+     ],
+     [
+      "chunk",
+      8933
+     ]
+    ],
+    "javaByteEqual": true,
+    "name": "synthetic-manual",
+    "replies": [
+     "next",
+     "next",
+     "next",
+     "next",
+     "next",
+     "picker",
+     "written"
+    ],
+    "sha": "9ed2594ba0bba0584c6cd6ee60717fc103e635a09f3303271590bc7a7eb649db",
+    "statuses": [
+     "正在传送本机记录，请稍候…",
+     "请选择保存位置，等待系统写入回执…",
+     "已写入所选 JSON 文档。"
+    ],
+    "streamFailuresChecked": [
+     "null",
+     "write",
+     "flush",
+     "close"
+    ]
+   },
+   {
+    "bytes": 5356,
+    "commands": [
+     [
+      "begin",
+      84
+     ],
+     [
+      "chunk",
+      7189
+     ]
+    ],
+    "javaByteEqual": true,
+    "name": "synthetic-landing",
+    "replies": [
+     "next",
+     "picker",
+     "written"
+    ],
+    "sha": "e3c83c569b5e66189c505c7eace1dc1d8219f803cd1f2317300a8431b8e455d1",
+    "statuses": [
+     "正在传送本机记录，请稍候…",
+     "请选择保存位置，等待系统写入回执…",
+     "已写入所选 JSON 文档。"
+    ],
+    "streamFailuresChecked": [
+     "null",
+     "write",
+     "flush",
+     "close"
+    ]
+   }
+  ],
+  "scope": "Node port and JVM only. Picker messages simulated; document provider NOT RUN."
+ }
+}
