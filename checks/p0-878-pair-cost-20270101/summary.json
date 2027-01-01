@@ -1,0 +1,126 @@
+{
+  "host": "v24.24.0",
+  "scope": "Original masked native pipeline call, all scene members. Post-call pair inspection excluded.",
+  "source": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+  "web": "4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f",
+  "framesCompared": 16,
+  "restored": 97,
+  "adjacentChecks": 96,
+  "unchanged": 94,
+  "membership": [
+    {
+      "step": 1,
+      "label": "birth",
+      "before": null,
+      "after": 8209,
+      "plus": null,
+      "minus": null,
+      "threadMs": 56.001,
+      "wallMs": 56.115
+    },
+    {
+      "step": 7,
+      "label": "meadow-idle",
+      "before": 8209,
+      "after": 8144,
+      "plus": 12,
+      "minus": 77,
+      "threadMs": 7.998,
+      "wallMs": 5.582
+    },
+    {
+      "step": 49,
+      "label": "travel",
+      "before": 8144,
+      "after": 8132,
+      "plus": 18,
+      "minus": 30,
+      "threadMs": 7.996,
+      "wallMs": 8.448
+    }
+  ],
+  "distinctTypeEligible": 9,
+  "eligibleSamples": 873,
+  "eligibleManifolds": 0,
+  "eligibleSolverRows": 0,
+  "nearestRank": true,
+  "allSteps": {
+    "n": 97,
+    "threadMs": {
+      "sum": 635.473,
+      "p50": 4.004,
+      "p95": 11.816,
+      "max": 56.001,
+      "maxStep": 1
+    },
+    "wallMs": {
+      "sum": 633.816,
+      "p50": 4.888,
+      "p95": 9.609,
+      "max": 56.115,
+      "maxStep": 1
+    }
+  },
+  "unchangedSteps": {
+    "n": 94,
+    "threadMs": {
+      "sum": 563.478,
+      "p50": 4.003,
+      "p95": 8.625,
+      "max": 15.982,
+      "maxStep": 34
+    },
+    "wallMs": {
+      "sum": 563.671,
+      "p50": 4.828,
+      "p95": 9.135,
+      "max": 18.089,
+      "maxStep": 92
+    }
+  },
+  "walkMeadow13to42": {
+    "n": 30,
+    "threadMs": {
+      "sum": 248.414,
+      "p50": 8.001,
+      "p95": 11.988,
+      "max": 15.982,
+      "maxStep": 34
+    },
+    "wallMs": {
+      "sum": 243.175,
+      "p50": 7.616,
+      "p95": 11.265,
+      "max": 13.486,
+      "maxStep": 34
+    }
+  },
+  "walkCave62to91": {
+    "n": 30,
+    "threadMs": {
+      "sum": 134.827,
+      "p50": 4.0,
+      "p95": 7.994,
+      "max": 8.001,
+      "maxStep": 73
+    },
+    "wallMs": {
+      "sum": 135.536,
+      "p50": 4.27,
+      "p95": 5.671,
+      "max": 6.993,
+      "maxStep": 83
+    }
+  },
+  "observerWallMs": {
+    "sum": 1163.385,
+    "p50": 9.081,
+    "p95": 34.135,
+    "max": 86.269,
+    "maxStep": 4
+  },
+  "cohortMaintenanceCpuMs": null,
+  "cohortMaintenanceWallMs": null,
+  "decision": "HOLD/OFF",
+  "segmentedMirror": "NOT RUN"
+}
