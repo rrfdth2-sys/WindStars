@@ -1,0 +1,449 @@
+{
+ "disposition": "HOLD / QA only",
+ "poseCount": 7,
+ "calls": 23417,
+ "objects": 2704,
+ "stableBrowserAnchors": [
+  48,
+  54
+ ],
+ "referenceOnlySiblingDifferences": [
+  [
+   103,
+   1309,
+   2833162,
+   1307,
+   2833138
+  ]
+ ],
+ "targets": 84,
+ "slices": {
+  "surface": {
+   "draw": 4884,
+   "triangles": 6818314,
+   "objects": 2526,
+   "sameCommand": 0,
+   "mainAlsoMirror": 2224,
+   "mainAlsoShadow": 134,
+   "instanceCalls": 901,
+   "instanceTriangles": 4475456,
+   "nonTriangleCalls": 10,
+   "old": 168,
+   "new": 24,
+   "affectedTriangles": 11520,
+   "drawB": 4740,
+   "apparentCallReductionPct": 2.948
+  },
+  "pre-W": {
+   "draw": 4884,
+   "triangles": 6818242,
+   "objects": 2526,
+   "sameCommand": 0,
+   "mainAlsoMirror": 2224,
+   "mainAlsoShadow": 134,
+   "instanceCalls": 901,
+   "instanceTriangles": 4475384,
+   "nonTriangleCalls": 10,
+   "old": 168,
+   "new": 24,
+   "affectedTriangles": 11520,
+   "drawB": 4740,
+   "apparentCallReductionPct": 2.948
+  },
+  "surface-run": {
+   "draw": 4870,
+   "triangles": 6809697,
+   "objects": 2524,
+   "sameCommand": 0,
+   "mainAlsoMirror": 2218,
+   "mainAlsoShadow": 128,
+   "instanceCalls": 900,
+   "instanceTriangles": 4468071,
+   "nonTriangleCalls": 10,
+   "old": 168,
+   "new": 24,
+   "affectedTriangles": 11520,
+   "drawB": 4726,
+   "apparentCallReductionPct": 2.957
+  },
+  "map-edge": {
+   "draw": 4870,
+   "triangles": 6810021,
+   "objects": 2523,
+   "sameCommand": 0,
+   "mainAlsoMirror": 2218,
+   "mainAlsoShadow": 129,
+   "instanceCalls": 900,
+   "instanceTriangles": 4468215,
+   "nonTriangleCalls": 10,
+   "old": 168,
+   "new": 24,
+   "affectedTriangles": 11520,
+   "drawB": 4726,
+   "apparentCallReductionPct": 2.957
+  },
+  "cave-land": {
+   "draw": 1312,
+   "triangles": 2833218,
+   "objects": 1251,
+   "sameCommand": 0,
+   "mainAlsoMirror": 0,
+   "mainAlsoShadow": 61,
+   "instanceCalls": 300,
+   "instanceTriangles": 1929767,
+   "nonTriangleCalls": 3,
+   "old": 100,
+   "new": 15,
+   "affectedTriangles": 5792,
+   "drawB": 1227,
+   "apparentCallReductionPct": 6.479
+  },
+  "cave-run": {
+   "draw": 1299,
+   "triangles": 2826012,
+   "objects": 1240,
+   "sameCommand": 0,
+   "mainAlsoMirror": 0,
+   "mainAlsoShadow": 59,
+   "instanceCalls": 299,
+   "instanceTriangles": 1929307,
+   "nonTriangleCalls": 3,
+   "old": 99,
+   "new": 14,
+   "affectedTriangles": 5760,
+   "drawB": 1214,
+   "apparentCallReductionPct": 6.543
+  },
+  "cave-stop": {
+   "draw": 1298,
+   "triangles": 2828032,
+   "objects": 1239,
+   "sameCommand": 0,
+   "mainAlsoMirror": 0,
+   "mainAlsoShadow": 59,
+   "instanceCalls": 300,
+   "instanceTriangles": 1931323,
+   "nonTriangleCalls": 3,
+   "old": 98,
+   "new": 14,
+   "affectedTriangles": 5776,
+   "drawB": 1214,
+   "apparentCallReductionPct": 6.471
+  }
+ },
+ "build": {
+  "wallMs": 7.431,
+  "threadMs": 4.837,
+  "beforeAfterDeltaBytes": {
+   "rss": 131072,
+   "heapTotal": 0,
+   "heapUsed": 1922112,
+   "external": 34360,
+   "arrayBuffers": 34320
+  },
+  "arrays": {
+   "counts": {
+    "lamp": 30,
+    "ring": 14,
+    "crest": 40
+   },
+   "bins": [
+    4,
+    6,
+    4,
+    2,
+    4,
+    4,
+    2,
+    2,
+    2,
+    14,
+    32,
+    8
+   ],
+   "bytes": 26496,
+   "matrixBytes": 7424,
+   "remapBytes": 408,
+   "commands": 672,
+   "maxDrift": 5.493164053405053e-06
+  },
+  "guarded": [
+   "extension-absent",
+   "incomplete",
+   "duplicate",
+   "unknown-emitter",
+   "hidden",
+   "changed-cast",
+   "moving",
+   "different-layer",
+   "transparent",
+   "lost-parent"
+  ],
+  "uniqueSourceGeometryBytes": 172032,
+  "sourceGeometries": 45
+ },
+ "schedule": "ABBABAAB x3 per screen, after list verification and one warm pair",
+ "timings": {
+  "surface/mirror": {
+   "A": {
+    "threadMs": {
+     "sum": 236.323,
+     "mean": 19.6936,
+     "median": 19.999,
+     "p95": 21.549,
+     "max": 21.549
+    },
+    "wallMs": {
+     "sum": 261.916,
+     "mean": 21.8263,
+     "median": 21.497,
+     "p95": 24.053,
+     "max": 24.053
+    }
+   },
+   "B": {
+    "threadMs": {
+     "sum": 234.527,
+     "mean": 19.5439,
+     "median": 18.9315,
+     "p95": 22.53,
+     "max": 22.53
+    },
+    "wallMs": {
+     "sum": 266.473,
+     "mean": 22.2061,
+     "median": 21.9145,
+     "p95": 24.361,
+     "max": 24.361
+    }
+   },
+   "threadMsDiff": {
+    "percent": -0.76,
+    "BminusA": [
+     0.777,
+     -0.582,
+     0.624,
+     -3.777,
+     1.87,
+     -0.708
+    ],
+    "fasterBlocks": 3
+   },
+   "wallMsDiff": {
+    "percent": 1.7399,
+    "BminusA": [
+     1.955,
+     -1.193,
+     2.458,
+     -0.244,
+     2.507,
+     -0.926
+    ],
+    "fasterBlocks": 3
+   }
+  },
+  "surface/main": {
+   "A": {
+    "threadMs": {
+     "sum": 310.218,
+     "mean": 25.8515,
+     "median": 25.506,
+     "p95": 30.395,
+     "max": 30.395
+    },
+    "wallMs": {
+     "sum": 327.267,
+     "mean": 27.2722,
+     "median": 26.275,
+     "p95": 31.398,
+     "max": 31.398
+    }
+   },
+   "B": {
+    "threadMs": {
+     "sum": 290.798,
+     "mean": 24.2332,
+     "median": 24.078,
+     "p95": 26.976,
+     "max": 26.976
+    },
+    "wallMs": {
+     "sum": 315.648,
+     "mean": 26.304,
+     "median": 25.9585,
+     "p95": 29.837,
+     "max": 29.837
+    }
+   },
+   "threadMsDiff": {
+    "percent": -6.2601,
+    "BminusA": [
+     -3.334,
+     -5.8,
+     0.509,
+     -0.096,
+     -7.129,
+     -3.57
+    ],
+    "fasterBlocks": 5
+   },
+   "wallMsDiff": {
+    "percent": -3.5503,
+    "BminusA": [
+     -0.96,
+     -6.045,
+     2.411,
+     -0.092,
+     -5.148,
+     -1.785
+    ],
+    "fasterBlocks": 5
+   }
+  },
+  "cave-land/main": {
+   "A": {
+    "threadMs": {
+     "sum": 284.98,
+     "mean": 23.7483,
+     "median": 23.123,
+     "p95": 28.053,
+     "max": 28.053
+    },
+    "wallMs": {
+     "sum": 296.041,
+     "mean": 24.6701,
+     "median": 25.188,
+     "p95": 25.915,
+     "max": 25.915
+    }
+   },
+   "B": {
+    "threadMs": {
+     "sum": 284.774,
+     "mean": 23.7312,
+     "median": 22.552,
+     "p95": 36.686,
+     "max": 36.686
+    },
+    "wallMs": {
+     "sum": 308.718,
+     "mean": 25.7265,
+     "median": 24.56,
+     "p95": 38.217,
+     "max": 38.217
+    }
+   },
+   "threadMsDiff": {
+    "percent": -0.0723,
+    "BminusA": [
+     -2.785,
+     -4.221,
+     1.902,
+     -2.76,
+     11.283,
+     -3.625
+    ],
+    "fasterBlocks": 4
+   },
+   "wallMsDiff": {
+    "percent": 4.2822,
+    "BminusA": [
+     -0.148,
+     -1.579,
+     -0.224,
+     0.372,
+     14.504,
+     -0.248
+    ],
+    "fasterBlocks": 4
+   }
+  }
+ },
+ "nonContiguousSurfaceTotals": {
+  "threadMs": {
+   "A": 546.541,
+   "B": 525.325,
+   "percent": -3.8819
+  },
+  "wallMs": {
+   "A": 589.183,
+   "B": 582.121,
+   "percent": -1.1986
+  }
+ },
+ "changes": [
+  [
+   "surface",
+   "mirror",
+   12,
+   408
+  ],
+  [
+   "surface",
+   "main",
+   0,
+   0
+  ],
+  [
+   "pre-W",
+   "mirror",
+   0,
+   0
+  ],
+  [
+   "pre-W",
+   "main",
+   0,
+   0
+  ],
+  [
+   "surface-run",
+   "mirror",
+   0,
+   0
+  ],
+  [
+   "surface-run",
+   "main",
+   0,
+   0
+  ],
+  [
+   "map-edge",
+   "mirror",
+   0,
+   0
+  ],
+  [
+   "map-edge",
+   "main",
+   0,
+   0
+  ],
+  [
+   "cave-land",
+   "main",
+   4,
+   212
+  ],
+  [
+   "cave-run",
+   "main",
+   5,
+   356
+  ],
+  [
+   "cave-stop",
+   "main",
+   4,
+   320
+  ]
+ ],
+ "NOT_RUN": [
+  "candidate WebGL and extension availability",
+  "GPU",
+  "pixels and depth edges",
+  "device FPS",
+  "steady resident memory"
+ ]
+}
