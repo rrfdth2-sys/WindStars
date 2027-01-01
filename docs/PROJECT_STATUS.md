@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 12:19（UTC+8）｜地形候选真实浏览器启动及落脚通过，截图超时保留 HOLD
+
+- [8ecff64f](https://github.com/rrfdth2-sys/WindStars/commit/8ecff64f44ab9ee56d483766386cbb890e1199a0) [报告](https://github.com/rrfdth2-sys/WindStars/blob/8ecff64f44ab9ee56d483766386cbb890e1199a0/checks/p0-876-drybank-land-live-20270101/README.zh-CN.md)，9项逐项回读，报告blob `15fe75eb01cec0e2bc5f622f6d10b07fb31c1041`。原3ed22fc独立QA一次真实Chromium158 SwiftShader WebGL2高档844×390，原101校验、89请求、候选主模块内存命中一次，首末表3233格，100双LOD/23外延、529开口、开端碰撞与随机同原；共同出生三个步号21字段与原d1c3662一致，不冒充同批速度或像素对照。导航至ready74.281s，高档接地提交首次74.719s、构造2.406s、M至DOM512.3ms、点碧峡至接地2.352s，约7.3cm短暂下落后7接地待机观测，17变化步样本安全/联锁双挡架同。最长39.823s任务在地形完成15.208s后启动，不能归因栈/上传/绘制，截图105s超时、接缝与HUD实际像素未证明、短走按保护条件NOT RUN，无重试。真实硬件性能/同批A/B仍NOT RUN，生产HOLD OFF，继续以实际运行CPU热点为优先，停止软绘启动循环。原包、主干PR、冻基、正式图、用户档、双挡架不动，0新轨无APK。72.5/100，实查86%。
+
 ## 2027-01-01 12:10（UTC+8）｜岔道误触修复实景短程 PASS；地形加载独立设备入口就绪
 
 - [7617ec1](https://github.com/rrfdth2-sys/WindStars/commit/7617ec1cc7b7bfa5aba92cd1d71b3831703d5901) [报告](https://github.com/rrfdth2-sys/WindStars/blob/7617ec1cc7b7bfa5aba92cd1d71b3831703d5901/checks/k-876-drybank-p1-shaft-row-20270101/README.zh-CN.md) 29项回读，报告blob `8b96db500a5d6d302a802a43b964af3364ba1409`。独立原P1仅style.css 13行可逆：岔道独立上排，原120px移位消除。三尺寸640×360、800×400、844×390 DOM夹具72组/576可信事件（非游戏），原偏移均复现；候选显隐主键不动、双指取消/设置/停靠等通过。实际WebGL2高档完整游戏800×400，s=2.218991m出现后四主键原位松手不误停，手动停靠主动点开/取消、两次转辙期间许可关且零速、倒车隐藏不移位、设置及下车恢复，1.500m往返，18触摸90事件140显示样本。到站短标签仍移15px，原位松手正常、边缘NOT RUN。初始地图落地0.07317m一次短暂离地与原P1相同，严格全采样接地原断言FAIL，之后132采样接地。70美术、全部游戏JS与原124项保持；候选仅独立CSS、默认OFF，升井复跑、完整联运、Android/Windows硬件FPS NOT RUN。
