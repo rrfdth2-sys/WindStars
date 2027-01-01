@@ -1,0 +1,67 @@
+start
+walk -94.78 -198.24 0.16
+walk -93.94 -198.24 0.15
+walk -91.8 -198.24 0.18
+walk -90.06 -198.24 0.17
+wait 4
+observe berth
+board m02.tide-ledge.b
+drive W signal
+switch west
+drive W deck
+observe at-deck
+lift high
+leave-deck
+wait 48
+observe upper-rest
+drive S deck
+lift low
+drive S signal
+switch main
+observe at-home-signal
+drive S home
+wait 4
+observe low-park
+exit m02.tide-ledge.b
+wait 5
+observe low-foot
+walk -91.80 -198.24 0.16
+walk -93.94 -198.24 0.14
+walk -94.78 -198.24 0.16
+walk -97 -201 0.17
+walk -101 -200 0.19
+walk -106 -200 0.17
+walk -106 -190 0.23
+walk -106 -160 0.3
+observe fork
+journal start
+wait 3
+walk -100.2 -160 0.20
+until 顺着菌群 23
+until 顺着菌群 138
+observe young
+walk -96.8 -160 0.21
+until 沿干路回岔口 216
+observe watch
+walk -106 -160 0.23
+until 一滴过双檐 60
+observe badge
+wait 32
+journal read
+observe recorded
+walk -106 -190 0.22
+walk -106 -200 0.18
+walk -101 -200 0.18
+walk -97 -201 0.17
+walk -94.78 -198.24 0.16
+walk -93.94 -198.24 0.15
+walk -91.8 -198.24 0.18
+walk -90.06 -198.24 0.17
+wait 4
+observe found-again
+board m02.tide-ledge.b
+wait 3
+exit m02.tide-ledge.b
+wait 5
+observe home-free
+finish
