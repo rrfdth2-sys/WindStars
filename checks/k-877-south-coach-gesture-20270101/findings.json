@@ -1,0 +1,373 @@
+{
+ "webVerdict": "HOLD",
+ "assertion": "FAIL uphill reverse XZ heading",
+ "firstFailure": "smoke.mjs:264",
+ "originalAudit": "FAIL audit.py:105",
+ "identity": "aa1a9a9b84ff0e7544be667bb69db53a90ce922565bc8abbad2a937077ad07da",
+ "scope": "fresh high Chromium, touch, software renderer",
+ "browser": "158.0.8127.0",
+ "device": [
+  844,
+  390,
+  1
+ ],
+ "chromiumProcessClosed": {
+  "ms": 793137,
+  "tag": "closed",
+  "opening": 1,
+  "closed": true,
+  "disconnected": true,
+  "loadedErrors": 0,
+  "nav": 0,
+  "download": 0,
+  "filePicker": 0,
+  "observerFailure": false,
+  "freshPath": true,
+  "onlyExpected": true,
+  "exportsMade": false
+ },
+ "webEvents": 23,
+ "webContacts": 9,
+ "webSamples": 94,
+ "webSteps": [
+  48,
+  600
+ ],
+ "webAnimations": [
+  "idle",
+  "start",
+  "run",
+  "jump",
+  "air",
+  "fall",
+  "land",
+  "dodge",
+  "brake"
+ ],
+ "touchDelayToListenerMs": [
+  1083.4000000022352,
+  32489.800000000745
+ ],
+ "idleWindows": [
+  {
+   "steps": [
+    300,
+    324
+   ],
+   "maxXZmetres": 0.001308270249181487
+  },
+  {
+   "steps": [
+    462,
+    486
+   ],
+   "maxXZmetres": 0.0013708744097068928
+  },
+  {
+   "steps": [
+    576,
+    600
+   ],
+   "maxXZmetres": 0.0013761544811155602
+  }
+ ],
+ "positionChecks": [
+  {
+   "steps": [
+    126,
+    168
+   ],
+   "fromPosition": [
+    -0.0005337076727300882,
+    18.297777786254883,
+    114.99723052978516
+   ],
+   "toPosition": [
+    0.511884868144989,
+    17.91547836303711,
+    113.63524627685547
+   ],
+   "horizontalM": 1.4551886139162507,
+   "degrees": 20.617777483109297,
+   "expectedDeg": 20.626480624709636,
+   "errorDeg": 0.008703141600337605,
+   "errorRad": 0.00015189847619317964,
+   "limitRad": 0.12,
+   "strict": "PASS"
+  },
+  {
+   "steps": [
+    384,
+    420
+   ],
+   "fromPosition": [
+    1.6764055490493774,
+    16.290506973266602,
+    110.53887939453125
+   ],
+   "toPosition": [
+    1.164038896560669,
+    15.461754455566407,
+    109.17666625976562
+   ],
+   "horizontalM": 1.455384557809542,
+   "degrees": -20.612691344489217,
+   "expectedDeg": -20.626480624709636,
+   "errorDeg": 0.013789280220417284,
+   "errorRad": 0.00024066834132641102,
+   "limitRad": 0.12,
+   "strict": "PASS"
+  },
+  {
+   "steps": [
+    420,
+    462
+   ],
+   "fromPosition": [
+    1.164038896560669,
+    15.461754455566407,
+    109.17666625976562
+   ],
+   "toPosition": [
+    -0.6991838216781616,
+    12.57680477142334,
+    104.22127532958984
+   ],
+   "horizontalM": 5.294100317204963,
+   "degrees": -20.606217342805436,
+   "expectedDeg": -20.626480624709636,
+   "errorDeg": 0.020263281904197687,
+   "errorRad": 0.0003536609864880358,
+   "limitRad": 0.12,
+   "strict": "PASS"
+  },
+  {
+   "steps": [
+    510,
+    546
+   ],
+   "fromPosition": [
+    -0.6982112526893616,
+    12.575097694396973,
+    104.21871185302734
+   ],
+   "toPosition": [
+    -0.05797650292515755,
+    13.051378860473633,
+    105.2502670288086
+   ],
+   "horizontalM": 1.214086741335527,
+   "degrees": 148.1741924368378,
+   "expectedDeg": 159.37351937529036,
+   "errorDeg": 11.199326938452552,
+   "errorRad": 0.1954651290832934,
+   "limitRad": 0.12,
+   "strict": "FAIL"
+  }
+ ],
+ "firstRun": {
+  "steps": [
+   144,
+   186
+  ],
+  "fromPosition": [
+   -0.0006130968104116619,
+   18.29766716003418,
+   114.99681854248047
+  ],
+  "toPosition": [
+   0.9716261625289917,
+   17.41581787109375,
+   112.41383361816406
+  ],
+  "horizontalM": 2.759902225921538,
+  "degrees": 20.626410059054006
+ },
+ "jump": {
+  "steps": [
+   186,
+   282
+  ],
+  "fromPosition": [
+   0.9716261625289917,
+   17.41581787109375,
+   112.41383361816406
+  ],
+  "toPosition": [
+   1.6752901077270508,
+   16.294428482055665,
+   110.54432678222656
+  ],
+  "horizontalM": 1.997548186499825,
+  "degrees": 20.625842828787988
+ },
+ "jumpPeakGain": 2.313323974609375,
+ "jumpPeakStep": 228,
+ "secondRun": {
+  "steps": [
+   396,
+   432
+  ],
+  "fromPosition": [
+   1.6765367984771729,
+   16.290079727172852,
+   110.53823852539062
+  ],
+  "toPosition": [
+   0.8577616214752197,
+   14.94879306793213,
+   108.36296844482422
+  ],
+  "horizontalM": 2.324261756748142,
+  "degrees": -20.62641869269643
+ },
+ "dodge": {
+  "steps": [
+   432,
+   462
+  ],
+  "fromPosition": [
+   0.8577616214752197,
+   14.94879306793213,
+   108.36296844482422
+  ],
+  "toPosition": [
+   -0.6991838216781616,
+   12.57680477142334,
+   104.22127532958984
+  ],
+  "horizontalM": 4.42466958921634,
+  "degrees": -20.602246626356344
+ },
+ "dodgeEnergyAt438": "85.4%",
+ "settingsAt": 498,
+ "modalCenterOwners": {
+  "settings": "DIALOG",
+  "map": "DIALOG",
+  "close": "close",
+  "stick": "DIALOG",
+  "jump": "DIALOG",
+  "run": "DIALOG",
+  "dodge": "DIALOG",
+  "attack": "DIALOG"
+ },
+ "uphillPress": {
+  "steps": [
+   522,
+   558
+  ],
+  "fromPosition": [
+   -0.697968065738678,
+   12.574497833251954,
+   104.21807098388672
+  ],
+  "toPosition": [
+   0.3300102949142456,
+   13.342165603637696,
+   105.8575668334961
+  ],
+  "horizontalM": 1.9351191567593553,
+  "degrees": 147.91192512589978
+ },
+ "uphillThroughIdle": {
+  "steps": [
+   522,
+   576
+  ],
+  "fromPosition": [
+   -0.697968065738678,
+   12.574497833251954,
+   104.21807098388672
+  ],
+  "toPosition": [
+   0.37847647070884705,
+   13.371059074401856,
+   105.91962432861328
+  ],
+  "horizontalM": 2.013458870947673,
+  "degrees": 147.6815473121507
+ },
+ "cpu": {
+  "scope": "empty newly started replay / callbacks untrusted / no graphics",
+  "earlyStop": {
+   "event": "failure",
+   "n": 444,
+   "message": "AssertionError [ERR_ASSERTION]: absent callback",
+   "at": 444
+  },
+  "steps": 600,
+  "exactWebMovementAndAnimationMatches": 94,
+  "nonJumpGroundMissing": [
+   1,
+   2,
+   3
+  ],
+  "jumpMissing": [
+   187,
+   276
+  ],
+  "firstContactAfterJump": 277,
+  "strictAllSteps": "FAIL",
+  "buffers": [
+   true,
+   true
+  ],
+  "cameraYawAfterDrag": [
+   [
+    103,
+    0.36
+   ],
+   [
+    367,
+    -0.36
+   ]
+  ],
+  "uphill": {
+   "steps": [
+    523,
+    546
+   ],
+   "contactSteps": 24,
+   "contacts": 27,
+   "type": "Rapier HeightField 7",
+   "normalsY": [
+    0.8187618255615234,
+    0.8432037234306335
+   ],
+   "cameraYawRad": -0.36,
+   "modelDirectionDegAtRelease": 159.33637897518562,
+   "requested": [
+    0.5124979734616404,
+    -0.0654,
+    1.3615677225236462
+   ],
+   "computed": [
+    0.6399917220696807,
+    0.4768800102174282,
+    1.0321983667090535
+   ],
+   "applied": [
+    0.6399917220696807,
+    0.4768800102174282,
+    1.0321983667090535
+   ],
+   "webMeasured": [
+    0.6399915628135204,
+    0.4768810272216797,
+    1.032196044921875
+   ],
+   "requestedDeg": 159.37351937529036,
+   "computedDeg": 148.19993505155793,
+   "measuredDeg": 148.1998837175549,
+   "computedVsMeasuredMetres": 2.539755081584091e-06,
+   "initialAndFinalHorizontalRequestsZero": true
+  }
+ },
+ "limits": [
+  "No pixel judgement or phone input latency",
+  "No Windows or Android hardware",
+  "No vehicle menu or atlas exercise",
+  "No zero-slope A/B",
+  "Earlier strict ground failure stands"
+ ]
+}
