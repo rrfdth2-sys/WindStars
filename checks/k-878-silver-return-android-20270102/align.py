@@ -81,6 +81,7 @@ updates={
  'project/'+m.JAVA+'Game.java':[(m.VER,ver)],
  'project/app/build.gradle':[(m.VER,ver)],
  'project/app/src/main/AndroidManifest.xml':[(m.VER,ver),('游记路基逐帧','银岭返程逐帧')],
+ 'reader/read-trace.mjs':[('5c6965cca85cfa34dca9f3bbaf2307cfe5951c6c988ddf23b33a0d00c19c599e','918e4ac67a78fd6fdc52df8f4df4c41f35127914665b5d6a7d5af6ab8fda96c5')],
  'reader/check-report.mjs':ident+[('DryBank 877 A06','DryBank 878 A06')]}
 def adapt(data,pairs,back=False):
  for x,y in pairs:
@@ -97,6 +98,7 @@ new=tree(a)
 assert {k for k in new if kit[k]!=new[k]}==updates.keys()
 assert h(a/'observer/android-port.mjs')=='42c3317d5e4aeb16ede50252d398f85c1c4bfbc8e2f6522810e03f0fc77feb21'
 assert h(a/'observer/overlay.mjs')=='8e43b98eed1eb13c24030bf716ae5818fa863114e6e6f3f88d96b8585696f4c4'
+assert new['reader/read-trace.mjs'].count(sha(new['reader/check-report.mjs']).encode())==1
 save(out/'lineage.json',dict(originalKit=digest(kit),kit=digest(new),sourceSteps=states,steps=[v[:3]for v in STAGES],
   sourceChanges=changed,identityChanges=sorted(updates),unchanged=sorted(kit.keys()-updates.keys()),
   applicationId=m.APP,namespaceChanged=False,reverseSource=True,reverseHost=True,duplicateRejected=True,
