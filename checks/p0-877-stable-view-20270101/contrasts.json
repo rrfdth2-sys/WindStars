@@ -1,0 +1,483 @@
+{
+ "prior71": {
+  "stepCPU": 206.489,
+  "nativeCPU": 16.027
+ },
+ "sameSlotNow": {
+  "solveNo": 71,
+  "stage": "cave-walk-2",
+  "wallMs": 21.404,
+  "cpuMs": 24.003,
+  "rail": 3.999,
+  "hero": 8.012,
+  "sweep": 7.994,
+  "mask": 0.0,
+  "solve": 3.998,
+  "restore": 0.0,
+  "sealOn": 0.0,
+  "qbvh": 0.0,
+  "sealOff": 0.0,
+  "other": 0.0,
+  "gcOverlapWallMs": 0,
+  "full": 15,
+  "age": 3,
+  "held": 6140
+ },
+ "sameFrames": 18,
+ "profileMs": 3270.093,
+ "gcOverlapWall": 44.805,
+ "profileMax": {
+  "solveNo": 50,
+  "stage": "cave-arrival",
+  "wallMs": 249.657,
+  "cpuMs": 251.558,
+  "rail": 3.589,
+  "hero": 0.0,
+  "sweep": 240.161,
+  "mask": 0.0,
+  "solve": 7.808,
+  "restore": 0.0,
+  "sealOn": 0.0,
+  "qbvh": 0.0,
+  "sealOff": 0.0,
+  "other": 0.0,
+  "gcOverlapWallMs": 0,
+  "full": 14,
+  "age": 1,
+  "held": 6140
+ },
+ "walk": [
+  {
+   "tag": "surface-walk-2",
+   "mode": "A",
+   "order": "B",
+   "solves": 6,
+   "queries": 797,
+   "indexes": 2,
+   "reusedB": 0,
+   "writes": 73716,
+   "callback": 256.033,
+   "sim": 174.571,
+   "native": 58.729,
+   "loops": 3.991,
+   "restOfStep": 111.851,
+   "outsideSim": 81.462,
+   "callbackWall": 255.261,
+   "nativeWall": 60.131,
+   "loopWall": 2.068,
+   "reportedGcOverlapWall": 0
+  },
+  {
+   "tag": "surface-walk-2",
+   "mode": "B",
+   "order": "B",
+   "solves": 6,
+   "queries": 797,
+   "indexes": 2,
+   "reusedB": 0,
+   "writes": 73716,
+   "callback": 552.732,
+   "sim": 472.744,
+   "native": 168.784,
+   "loops": 23.661,
+   "restOfStep": 280.299,
+   "outsideSim": 79.988,
+   "callbackWall": 553.549,
+   "nativeWall": 185.528,
+   "loopWall": 14.22,
+   "reportedGcOverlapWall": 0
+  }
+ ],
+ "interrupt": [
+  {
+   "tag": "surface-turn3-10",
+   "mode": "A",
+   "order": "B",
+   "solves": 3,
+   "queries": 431,
+   "indexes": 1,
+   "reusedB": 1,
+   "writes": 36858,
+   "callback": 420.211,
+   "sim": 124.395,
+   "native": 56.107,
+   "loops": 0,
+   "restOfStep": 68.288,
+   "outsideSim": 295.816,
+   "callbackWall": 422.826,
+   "nativeWall": 52.394,
+   "loopWall": 2.014,
+   "reportedGcOverlapWall": 15.237
+  },
+  {
+   "tag": "surface-turn3-10",
+   "mode": "B",
+   "order": "B",
+   "solves": 3,
+   "queries": 431,
+   "indexes": 1,
+   "reusedB": 1,
+   "writes": 24614,
+   "callback": 327.618,
+   "sim": 67.365,
+   "native": 35.927,
+   "loops": 0,
+   "restOfStep": 31.438,
+   "outsideSim": 260.253,
+   "callbackWall": 327.642,
+   "nativeWall": 31.024,
+   "loopWall": 0.483,
+   "reportedGcOverlapWall": 7.295
+  }
+ ],
+ "pairedTurns": {
+  "ever": {
+   "callback": {
+    "n": 22,
+    "meanA": 185.07,
+    "meanB": 153.524,
+    "meanPct": -17.05,
+    "sumDelta": -694.01,
+    "wins": 16
+   },
+   "sim": {
+    "n": 22,
+    "meanA": 69.267,
+    "meanB": 61.644,
+    "meanPct": -11.01,
+    "sumDelta": -167.707,
+    "wins": 15
+   },
+   "native": {
+    "n": 22,
+    "meanA": 24.9,
+    "meanB": 25.855,
+    "meanPct": 3.84,
+    "sumDelta": 21.01,
+    "wins": 5
+   },
+   "loops": {
+    "n": 22,
+    "meanA": 0.727,
+    "meanB": 0.544,
+    "meanPct": -25.16,
+    "sumDelta": -4.026,
+    "wins": 3
+   },
+   "restOfStep": {
+    "n": 22,
+    "meanA": 43.64,
+    "meanB": 35.245,
+    "meanPct": -19.24,
+    "sumDelta": -184.691,
+    "wins": 15
+   },
+   "outsideSim": {
+    "n": 22,
+    "meanA": 115.803,
+    "meanB": 91.88,
+    "meanPct": -20.66,
+    "sumDelta": -526.303,
+    "wins": 18
+   },
+   "loopWall": {
+    "n": 22,
+    "meanA": 1.13,
+    "meanB": 0.502,
+    "meanPct": -55.56,
+    "sumDelta": -13.814,
+    "wins": 21
+   }
+  },
+  "none": {
+   "callback": {
+    "n": 18,
+    "meanA": 133.114,
+    "meanB": 117.083,
+    "meanPct": -12.04,
+    "sumDelta": -288.55,
+    "wins": 14
+   },
+   "sim": {
+    "n": 18,
+    "meanA": 38.626,
+    "meanB": 32.378,
+    "meanPct": -16.18,
+    "sumDelta": -112.467,
+    "wins": 10
+   },
+   "native": {
+    "n": 18,
+    "meanA": 14.327,
+    "meanB": 13.971,
+    "meanPct": -2.48,
+    "sumDelta": -6.4,
+    "wins": 10
+   },
+   "loops": {
+    "n": 18,
+    "meanA": 0.865,
+    "meanB": 0.226,
+    "meanPct": -73.9,
+    "sumDelta": -11.507,
+    "wins": 3
+   },
+   "restOfStep": {
+    "n": 18,
+    "meanA": 23.435,
+    "meanB": 18.181,
+    "meanPct": -22.42,
+    "sumDelta": -94.56,
+    "wins": 11
+   },
+   "outsideSim": {
+    "n": 18,
+    "meanA": 94.488,
+    "meanB": 84.705,
+    "meanPct": -10.35,
+    "sumDelta": -176.083,
+    "wins": 14
+   },
+   "loopWall": {
+    "n": 18,
+    "meanA": 0.786,
+    "meanB": 0.766,
+    "meanPct": -2.52,
+    "sumDelta": -0.356,
+    "wins": 5
+   }
+  },
+  "single": {
+   "callback": {
+    "n": 8,
+    "meanA": 119.363,
+    "meanB": 108.276,
+    "meanPct": -9.29,
+    "sumDelta": -88.7,
+    "wins": 6
+   },
+   "sim": {
+    "n": 8,
+    "meanA": 19.381,
+    "meanB": 20.301,
+    "meanPct": 4.75,
+    "sumDelta": 7.363,
+    "wins": 4
+   },
+   "native": {
+    "n": 8,
+    "meanA": 8.471,
+    "meanB": 7.005,
+    "meanPct": -17.3,
+    "sumDelta": -11.723,
+    "wins": 5
+   },
+   "loops": {
+    "n": 8,
+    "meanA": 0,
+    "meanB": 0,
+    "meanPct": null,
+    "sumDelta": 0,
+    "wins": 0
+   },
+   "restOfStep": {
+    "n": 8,
+    "meanA": 10.91,
+    "meanB": 13.296,
+    "meanPct": 21.87,
+    "sumDelta": 19.086,
+    "wins": 3
+   },
+   "outsideSim": {
+    "n": 8,
+    "meanA": 99.982,
+    "meanB": 87.975,
+    "meanPct": -12.01,
+    "sumDelta": -96.063,
+    "wins": 7
+   },
+   "loopWall": {
+    "n": 8,
+    "meanA": 0.337,
+    "meanB": 0.505,
+    "meanPct": 49.98,
+    "sumDelta": 1.347,
+    "wins": 2
+   }
+  },
+  "multipleNoReuse": {
+   "callback": {
+    "n": 10,
+    "meanA": 144.114,
+    "meanB": 124.129,
+    "meanPct": -13.87,
+    "sumDelta": -199.85,
+    "wins": 8
+   },
+   "sim": {
+    "n": 10,
+    "meanA": 54.023,
+    "meanB": 42.04,
+    "meanPct": -22.18,
+    "sumDelta": -119.83,
+    "wins": 6
+   },
+   "native": {
+    "n": 10,
+    "meanA": 19.011,
+    "meanB": 19.544,
+    "meanPct": 2.8,
+    "sumDelta": 5.323,
+    "wins": 5
+   },
+   "loops": {
+    "n": 10,
+    "meanA": 1.557,
+    "meanB": 0.407,
+    "meanPct": -73.9,
+    "sumDelta": -11.507,
+    "wins": 3
+   },
+   "restOfStep": {
+    "n": 10,
+    "meanA": 33.454,
+    "meanB": 22.09,
+    "meanPct": -33.97,
+    "sumDelta": -113.646,
+    "wins": 8
+   },
+   "outsideSim": {
+    "n": 10,
+    "meanA": 90.092,
+    "meanB": 82.09,
+    "meanPct": -8.88,
+    "sumDelta": -80.02,
+    "wins": 7
+   },
+   "loopWall": {
+    "n": 10,
+    "meanA": 1.145,
+    "meanB": 0.975,
+    "meanPct": -14.87,
+    "sumDelta": -1.703,
+    "wins": 3
+   }
+  },
+  "Afirst": {
+   "callback": {
+    "n": 20,
+    "meanA": 157.669,
+    "meanB": 131.359,
+    "meanPct": -16.69,
+    "sumDelta": -526.198,
+    "wins": 15
+   },
+   "sim": {
+    "n": 20,
+    "meanA": 52.992,
+    "meanB": 48.892,
+    "meanPct": -7.74,
+    "sumDelta": -82.005,
+    "wins": 12
+   },
+   "native": {
+    "n": 20,
+    "meanA": 18.2,
+    "meanB": 20.607,
+    "meanPct": 13.22,
+    "sumDelta": 48.128,
+    "wins": 6
+   },
+   "loops": {
+    "n": 20,
+    "meanA": 1.579,
+    "meanB": 0.602,
+    "meanPct": -61.85,
+    "sumDelta": -19.529,
+    "wins": 6
+   },
+   "restOfStep": {
+    "n": 20,
+    "meanA": 33.213,
+    "meanB": 27.683,
+    "meanPct": -16.65,
+    "sumDelta": -110.604,
+    "wins": 14
+   },
+   "outsideSim": {
+    "n": 20,
+    "meanA": 104.677,
+    "meanB": 82.467,
+    "meanPct": -21.22,
+    "sumDelta": -444.193,
+    "wins": 14
+   },
+   "loopWall": {
+    "n": 20,
+    "meanA": 1.034,
+    "meanB": 0.685,
+    "meanPct": -33.81,
+    "sumDelta": -6.994,
+    "wins": 13
+   }
+  },
+  "Bfirst": {
+   "callback": {
+    "n": 20,
+    "meanA": 165.711,
+    "meanB": 142.893,
+    "meanPct": -13.77,
+    "sumDelta": -456.362,
+    "wins": 15
+   },
+   "sim": {
+    "n": 20,
+    "meanA": 57.965,
+    "meanB": 48.056,
+    "meanPct": -17.09,
+    "sumDelta": -198.169,
+    "wins": 13
+   },
+   "native": {
+    "n": 20,
+    "meanA": 22.083,
+    "meanB": 20.408,
+    "meanPct": -7.59,
+    "sumDelta": -33.518,
+    "wins": 9
+   },
+   "loops": {
+    "n": 20,
+    "meanA": 0,
+    "meanB": 0.2,
+    "meanPct": null,
+    "sumDelta": 3.996,
+    "wins": 0
+   },
+   "restOfStep": {
+    "n": 20,
+    "meanA": 35.881,
+    "meanB": 27.449,
+    "meanPct": -23.5,
+    "sumDelta": -168.647,
+    "wins": 12
+   },
+   "outsideSim": {
+    "n": 20,
+    "meanA": 107.746,
+    "meanB": 94.836,
+    "meanPct": -11.98,
+    "sumDelta": -258.193,
+    "wins": 18
+   },
+   "loopWall": {
+    "n": 20,
+    "meanA": 0.916,
+    "meanB": 0.558,
+    "meanPct": -39.15,
+    "sumDelta": -7.176,
+    "wins": 13
+   }
+  }
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "base": {
+  "indexed": 8206,
+  "mesh": 6668,
+  "shallow": 1538,
+  "tiles": 2577,
+  "activated": 2066,
+  "invalidated": 0,
+  "steps": 520,
+  "bypass": 0,
+  "masked": 6140,
+  "peak": 6143,
+  "restored": 357,
+  "scans": 326667,
+  "visits": 17688,
+  "off": 2195952,
+  "on": 2195952,
+  "entries": 44,
+  "retained": 163,
+  "ends": 44,
+  "range": 3423,
+  "borrow": 0,
+  "unexpected": 0,
+  "interrupts": 1,
+  "failed": 0,
+  "fullBuild": 28,
+  "closed": 520,
+  "direct": 0,
+  "queries": 20049,
+  "eligible": 164,
+  "remaining": 6140,
+  "unvisited": 2228,
+  "armed": true,
+  "quiet": 5,
+  "sinceBuild": 6,
+  "held": 0
+ },
+ "visible": 11738,
+ "cases": [
+  {
+   "name": "borrowed-predicate",
+   "at": 545,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "calls": 1,
+    "during": {
+     "held": 0,
+     "rawOther": true,
+     "publicOther": true,
+     "self": true,
+     "rawAgain": true
+    },
+    "toi": 1.5475003719329834
+   },
+   "after": 0,
+   "foreign": 1,
+   "direct": 0,
+   "interrupts": 1,
+   "index": 0,
+   "borrowed": 0,
+   "range": 3,
+   "writes": 6140,
+   "untilFrameEnd": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "cached",
+   "at": 587,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "result": true
+   },
+   "after": 0,
+   "foreign": 0,
+   "direct": 1,
+   "interrupts": 1,
+   "index": 0,
+   "borrowed": 0,
+   "range": 0,
+   "writes": 6140,
+   "untilFrameEnd": [
+    42,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "handle",
+   "at": 617,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "result": true
+   },
+   "after": 0,
+   "foreign": 0,
+   "direct": 1,
+   "interrupts": 1,
+   "index": 0,
+   "borrowed": 0,
+   "range": 0,
+   "writes": 6140,
+   "untilFrameEnd": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "index-before-rebuild",
+   "at": 647,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "restoredBoth": true
+   },
+   "after": 0,
+   "foreign": 0,
+   "direct": 0,
+   "interrupts": 1,
+   "index": 1,
+   "borrowed": 0,
+   "range": 0,
+   "writes": 6140,
+   "untilFrameEnd": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "point-multi",
+   "at": 660,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "count": 1,
+    "inside": true
+   },
+   "after": 0,
+   "foreign": 1,
+   "direct": 0,
+   "interrupts": 1,
+   "index": 1,
+   "borrowed": 0,
+   "range": 3,
+   "writes": 6140,
+   "untilFrameEnd": [
+    12,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "late-physical-obstacle",
+   "at": 690,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "creation": {
+     "other": true,
+     "self": true,
+     "held": 0
+    },
+    "hits": [
+     [
+      "late",
+      0.7400001883506775
+     ],
+     [
+      "support",
+      1.5475003719329834
+     ],
+     [
+      "late",
+      0.7400001883506775
+     ],
+     [
+      "support",
+      1.5475003719329834
+     ],
+     [
+      "late",
+      0.7400001883506775
+     ],
+     [
+      "support",
+      1.5475003719329834
+     ],
+     [
+      "late",
+      0.7400001883506775
+     ],
+     [
+      "support",
+      1.5475003719329834
+     ]
+    ],
+    "sensorSeen": true
+   },
+   "after": 0,
+   "foreign": 0,
+   "direct": 0,
+   "interrupts": 1,
+   "index": 8,
+   "borrowed": 0,
+   "range": 0,
+   "writes": 6140,
+   "untilFrameEnd": [
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oversize-query",
+   "at": 720,
+   "before": 6140,
+   "target": 207,
+   "outside": 699,
+   "evidence": {
+    "called": true,
+    "restored": true
+   },
+   "after": 0,
+   "foreign": 0,
+   "direct": 0,
+   "interrupts": 1,
+   "index": 1,
+   "borrowed": 0,
+   "range": 0,
+   "writes": 6140,
+   "untilFrameEnd": [
+    30,
+    0,
+    0
+   ]
+  }
+ ],
+ "jump": {
+  "bottom": 18.297190322875977,
+  "jump": [
+   [
+    760,
+    "jump",
+    false,
+    18.921965255737305,
+    0
+   ],
+   [
+    766,
+    "jump",
+    false,
+    19.44864143371582,
+    0
+   ],
+   [
+    772,
+    "jump",
+    false,
+    19.87721504211426,
+    0
+   ],
+   [
+    778,
+    "air",
+    false,
+    20.207689895629883,
+    0
+   ],
+   [
+    784,
+    "air",
+    false,
+    20.440065994262696,
+    0
+   ],
+   [
+    790,
+    "air",
+    false,
+    20.57433952331543,
+    0
+   ],
+   [
+    796,
+    "air",
+    false,
+    20.610514297485352,
+    0
+   ],
+   [
+    802,
+    "air",
+    false,
+    20.54859031677246,
+    0
+   ],
+   [
+    808,
+    "fall",
+    false,
+    20.388565673828126,
+    0
+   ],
+   [
+    814,
+    "fall",
+    false,
+    20.130440368652344,
+    0
+   ],
+   [
+    820,
+    "fall",
+    false,
+    19.77421630859375,
+    0
+   ],
+   [
+    826,
+    "fall",
+    false,
+    19.31989158630371,
+    0
+   ],
+   [
+    832,
+    "fall",
+    false,
+    18.767466201782227,
+    0
+   ],
+   [
+    838,
+    "land",
+    true,
+    18.29717124938965,
+    0
+   ]
+  ]
+ },
+ "end": {
+  "indexed": 8206,
+  "mesh": 6668,
+  "shallow": 1538,
+  "tiles": 2577,
+  "activated": 2066,
+  "invalidated": 0,
+  "steps": 838,
+  "bypass": 0,
+  "masked": 6140,
+  "peak": 6143,
+  "restored": 671,
+  "scans": 526053,
+  "visits": 19168,
+  "off": 4123996,
+  "on": 4123996,
+  "entries": 52,
+  "retained": 167,
+  "ends": 52,
+  "range": 3513,
+  "borrow": 0,
+  "unexpected": 2,
+  "interrupts": 8,
+  "failed": 0,
+  "fullBuild": 43,
+  "closed": 838,
+  "direct": 2,
+  "queries": 20541,
+  "eligible": 175,
+  "remaining": 6140,
+  "unvisited": 2214,
+  "armed": true,
+  "quiet": 0,
+  "sinceBuild": 2,
+  "held": 0
+ },
+ "locks": true,
+ "complete": true
+}

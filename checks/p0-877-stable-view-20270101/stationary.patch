@@ -1,0 +1,495 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1124,6 +1124,8 @@
+   const key = (s: string) => Number(keys.has(s)),
+     dir = new V();
+   let shoulder = 0, swimDrop = 0;
++  let still:ReturnType<typeof import("./world/sealed-cells").armSealedCells>;
++  let another=false;
+   function simulate(dt: number) {
+     const tap=actionTap;
+     actionTap=undefined;
+@@ -1143,6 +1145,15 @@
+     dir.set(x*cos(heading)+z*sin(heading),0,x*sin(heading)-z*cos(heading)).clampLength(0,1);
+     const run=!!(down||pad.run||key("ShiftLeft")||key("ShiftRight"));
+     if (key("ControlLeft")) dir.multiplyScalar(0.56);
++    // Sample after real keyboard, pointer and pad input. Looking around
++    // alone is harmless. No retained state can reach presentation or the
++    // next event, including a map click, recall, seat or edit.
++    still?.sample(!starting&&!lens&&!dialog.open&&!document.hidden&&!tap&&!nudge&&
++      !x&&!z&&!stickX&&!stickY&&stickId<0&&!run&&!up&&!pad.up&&!keys.size&&
++      !game.queue.length&&game.hold<0&&game.burst<=0&&atRest()&&!game.v.y&&
++      phys.grounded&&!phys.wall&&!phys.support&&!game.air&&!game.fly&&!game.glide&&
++      !game.climb&&!game.swim&&!game.lift&&phys.capsule.isEnabled()&&
++      !rail?.busy()&&!rail?.mounted()&&rail?.perfTravelClear?.()===true,another);
+     if (lens) {
+       if(exteriors.length){
+         const [dx,dz]=allowedStep(free.x,free.z,dir.x*dt*16,dir.z*dt*16,exteriors);
+@@ -1324,7 +1335,7 @@
+     canWrite = packs.writable;
+     save();
+     el("loading")?.remove();
+-    if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
++    if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") still=(await import("./world/sealed-cells")).armSealedCells(phys,canvas)??still; else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+     document.body.dataset.ready = "1";
+     if(import.meta.env.VITE_WS_PRIVATE_P0_WARM59==="1")
+       void prep59?.then(m=>m&&m.queueSurface59(renderer,scene,camera,p))
+@@ -1367,12 +1378,15 @@
+     if (!paused) {
+       if (input("flow").checked) hour = (hour + dt / 60) % 24;
+       acc += dt;
+-      while (acc >= step) {
+-        if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.fixed();
+-        simulate(step);
+-        acc -= step;
+-      }
+-    }
++      try{
++        while (acc >= step) {
++          another=acc-step>=step;
++          if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.fixed();
++          simulate(step);
++          acc -= step;
++        }
++      }finally{another=false;still?.finish();}
++    }else still?.cancel();
+     if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.simEnd();
+     let region = area(p.x, p.z, p.y),
+       weather = select("weather").selectedIndex;
+@@ -1645,7 +1659,7 @@
+     }
+     requestAnimationFrame(animate);
+   }
+-  if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") (await import("./world/sealed-cells")).armSealedCells(phys,canvas); else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
++  if(import.meta.env.VITE_WS_PRIVATE_P0_SEALED_CELLS==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_51==="1"&&import.meta.env.VITE_WS_PRIVATE_P0_FORGE_52==="1") still=(await import("./world/sealed-cells")).armSealedCells(phys,canvas)??still; else if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+   if(import.meta.env.VITE_WS_PRIVATE_P0_TERRAIN59==="1") (await import("./world/p0-terrain59")).installTerrain59(renderer,scene,camera);
+   requestAnimationFrame(animate);
+   if (import.meta.env.DEV)
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -1,6 +1,6 @@
+-// Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
+-// Outside that call the original colliders remain enabled for every query,
+-// controller, ownership read, interlock and save. Never use the camera.
++// Private Rapier 0.17.3. Reuse the cold membership only between consecutive
++// stationary fixed steps of ONE synchronous callback. A detached frame,
++// unsafe read, change or native index update must always see the original set.
+ import R from "@dimforge/rapier3d-compat";
+ 
+ type Span = [number,number,number,number,number,number];
+@@ -68,7 +68,9 @@
+   const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
+   const last=new WeakMap<Band,Span>();
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+-    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0};
++    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0,
++    off:0,on:0,entries:0,retained:0,ends:0,range:0,borrow:0,unexpected:0,
++    interrupts:0,failed:0,fullBuild:0,closed:0,direct:0,queries:0,eligible:0};
+   w.forEachCollider(c=>{
+     if(sealed.has(c.handle))return;
+     const b=bounds(c);
+@@ -85,17 +87,119 @@
+   stats.indexed=cold.size;
+   const handles:number[]=[];
+   let prepared=false,safe=false;
++  let armed=false,masked=false,depth=0,abortRead=false;
++  let quiet=0,sinceBuild=0,permit=false,more=false;
++  let certified:((filter:unknown)=>boolean)|undefined;
++  const shown=new Set<number>(),seen=new Set<number>();
++  // No mutation of cold or handles is allowed until this mask is drained.
++  // Every enabled bit belongs to a real collider. Never synthesize a result.
++  function restore(){
++    if(!masked)return;
++    let n=handles.length,error:unknown;
++    try{
++      if(!shown.size){while(n>0){set(handles[n-1],true);n--;}}
++      else while(n>0){
++        const h=handles[n-1];
++        if(!shown.has(h))set(h,true);
++        n--;
++      }
++    }catch(e){
++      // A transient failed restore must not strand the rest of the batch.
++      armed=false;error=e;stats.failed++;
++      while(n>0){const h=handles[--n];if(!shown.has(h))set(h,true);}
++    }
++    stats.on+=handles.length-shown.size;
++    stats.restored++;stats.ends++;
++    shown.clear();seen.clear();masked=false;
++    if(error)throw error;
++  }
++  function cancel(){
++    quiet=0;permit=false;more=false;
++    if(masked){stats.interrupts++;restore();}
++  }
++  function drop(h:number){
++    if(!cold.has(h))return false;
++    cancel();
++    return cold.delete(h);
++  }
++  function direct(h:number){
++    if(!masked||!cold.has(h)||shown.has(h))return;
++    // A native immutable borrow cannot be upgraded. Foreign predicates
++    // already force a drain BEFORE entry. An unexpected internal read
++    // retires this optimization after the borrow, even if it throws.
++    if(depth){stats.borrow++;abortRead=true;armed=false;return;}
++    stats.direct++;cancel();
++  }
++  const before=raw.coIsEnabled;
++  function checkBit(this:typeof raw,h:number){
++    if(this===raw&&masked)direct(h);
++    return before.call(this,h);
++  }
++  function openTile(k:number){
++    if(seen.has(k))return;
++    const group=tiles.get(k);
++    if(!group)return;
++    seen.add(k);
++    for(const h of group)if(cold.has(h)&&!shown.has(h)){
++      set(h,true);shown.add(h);stats.on++;stats.range++;
++    }
++  }
++  function range(min:readonly number[],max:readonly number[]){
++    if(!masked)return;
++    const b:Span=[cell(min[0]-.1),cell(min[1]-.1),cell(min[2]-.1),
++      cell(max[0]+.1),cell(max[1]+.1),cell(max[2]+.1)];
++    if(!valid(b)){cancel();return;}
++    visit(b,openTile);
++  }
++  const batch={
++    sample(idle:boolean,another:boolean){
++      if(!idle||!armed){cancel();return;}
++      // Half a second stopped, one second since boot, 200 ms since
++      // a full rebuild. A single-step callback always takes the old path.
++      quiet=Math.min(30,quiet+1);
++      permit=quiet>=30&&stats.steps>=60&&sinceBuild>=12;
++      more=another;
++      if(!permit)restore();
++    },
++    finish(){permit=more=false;restore();},
++    cancel
++  };
+   const wake=(k:number)=>{
+     stats.visits++;
+     const group=tiles.get(k);
+     if(!group)return;
+-    for(const h of group)if(cold.delete(h))stats.activated++;
++    for(const h of group)if(drop(h))stats.activated++;
+     // Permanent activation for the session. Reversals cannot re-suspend.
+     tiles.delete(k);
+   };
+-  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size,armed,quiet,sinceBuild,held:masked?cold.size-shown.size:0});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+   return {
++    trust(test:((filter:unknown)=>boolean)|undefined){certified=test;},
++    arm(){
++      if(!certified||!Object.isExtensible(raw)||Object.hasOwn(raw,"coIsEnabled")||raw.coIsEnabled!==before)return;
++      raw.coIsEnabled=checkBit;armed=true;
++      return batch;
++    },
++    release(){cancel();armed=false;},
++    index(){sinceBuild=0;permit=false;if(masked){stats.interrupts++;restore();}stats.fullBuild++;},
++    active(){return masked;},
++    cancel,range,direct,
++    enter(name:string,a:any[]){
++      if(!masked)return false;
++      // Only pinned adapter closures that inspect their current leaf or
++      // registration are allowed. Unknown, multi-hit and controller filters
++      // drain outside the native borrow, without invoking any predicate.
++      const single=name==="castRay"||name==="castRayAndGetNormal"||name==="intersectionWithShape"||name==="castShape";
++      const ok=name==="computeColliderMovement" ? a[4]==null :
++        single && a[0]===w.bodies && a[1]===w.colliders && certified?.(a[name==="castShape"?13:9]);
++      if(!ok){stats.unexpected++;cancel();return false;}
++      stats.queries++;depth++;return true;
++    },
++    leave(ok:boolean){
++      if(!ok)abortRead=true;
++      if(!--depth&&abortRead){abortRead=false;cancel();}
++    },
+     begin(){prepared=false;safe=true;},
+     sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+@@ -117,28 +221,49 @@
+       }
+     },
+     end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    edit(h:number){if(drop(h))stats.invalidated++;},
+     run(allowed:boolean,solve:()=>void){
+       const apply=prepared && allowed && raw===w.colliders.raw;
+       prepared=false;
+       stats.steps++;
+-      if(!apply){stats.bypass++;stats.masked=0;return solve();}
++      if(!apply){cancel();stats.bypass++;stats.masked=0;return solve();}
+       if(handles.length!==cold.size){
+         handles.length=0;
+         for(const h of cold.keys())handles.push(h);
+       }
+       stats.masked=handles.length;
+       stats.peak=Math.max(stats.peak,handles.length);
+-      // The full-index witness only sees public mutations. This pair of
+-      // writes is balanced before Rapier updates its query pipeline. There
+-      // are no callbacks, event consumers or gameplay queries in the pair.
+-      let i=0;
++      const keep=armed&&permit&&more&&raw.coIsEnabled===checkBit&&!depth;
++      permit=false;
++      let i=0,charged=false,draining=false;
+       try{
+-        for(;i<handles.length;i++)set(handles[i],false);
++        if(masked){
++          for(const h of shown){set(h,false);stats.off++;shown.delete(h);}
++          seen.clear();stats.retained++;
++        }else{
++          for(;i<handles.length;i++)set(handles[i],false);
++          stats.off+=i;charged=true;
++          if(keep){masked=true;stats.entries++;}
++        }
+         solve();
+-      }finally{
+-        while(i>0)set(handles[--i],true);
+-        stats.restored++;
++        stats.closed++;sinceBuild=Math.min(60,sinceBuild+1);
++        if(keep)stats.eligible++;
++        else if(masked){draining=true;restore();}
++        else{
++          while(i>0){set(handles[i-1],true);i--;}
++          stats.on+=handles.length;
++          stats.restored++;
++        }
++      }catch(error){
++        if(draining)throw error;
++        stats.failed++;armed=false;
++        if(masked)cancel();
++        else{
++          if(!charged)stats.off+=i;
++          stats.on+=charged?handles.length:i;
++          while(i>0)set(handles[--i],true);
++        }
++        throw error;
+       }
+     }
+   };
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -141,6 +141,7 @@
+     retirement, retiredCells:0, retiredHandles:0, retireBatches:0, wokenHandles:0
+   };
+   let armed = false, dirty = false;
++  let regions:ReturnType<typeof createSolverRegions>;
+   let dock:ReturnType<typeof armMine55>, fullTree=false,localReady=false;
+   const union: Bounds = {min:[Infinity,Infinity,Infinity], max:[-Infinity,-Infinity,-Infinity]};
+   for (const cell of cells) {
+@@ -180,6 +181,7 @@
+     state.last = reason;
+   }
+   function all(reason: string) {
++    regions?.release();
+     if (!state.fallback) state.fallback = reason;
+     if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+@@ -190,6 +192,7 @@
+   let queryWindow:Bounds|undefined,candidates=cells;
+   function reach(box: Bounds | null, why: string) {
+     if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
++    regions?.range(box.min,box.max);
+     if (!overlaps(union,box)){flush();return}
+     // Queries renew live cells too. Cache only the immutable broad phase,
+     // never the hit, filter, enabled bit or lifetime. Use the original box
+@@ -228,7 +231,7 @@
+     radii.set(b.handle,bound);
+   });
+   if (!usable || !radii.has(phys.body.handle)) return;
+-  const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
++  regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+     ?createSolverRegions(w,canvas,byHandle):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+@@ -286,6 +289,7 @@
+   let reuse:ReturnType<typeof dockSweep>;
+   function beforeStep(edit=false) {
+     if (armed && (state.fallback || (!retirement && state.active===total))) return;
++    if(edit)regions?.cancel();
+     if(dock&&!dock.validate())return;
+     regions?.begin();guard?.begin();
+     const dt = w.timestep;
+@@ -371,9 +375,14 @@
+   function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];
+     if (typeof prior !== "function") return;
++    const queryRead=obj===w.queryPipeline||obj===phys.controller;
+     obj[name]=function(...args:any[]) {
+       if (armed && (observeFull || (!state.fallback && (retirement || state.active<total)))) check(args);
+-      return prior.apply(this,args);
++      if(!queryRead||!regions?.active()||!regions.enter(name,args))return prior.apply(this,args);
++      const owner=regions;
++      let ok=false;
++      try{const result=prior.apply(this,args);ok=true;return result;}
++      finally{owner.leave(ok);}
+     };
+   }
+   function wrapQueries(){
+@@ -398,6 +407,7 @@
+       "createCharacterController","createVehicleController","createPidController","createRigidBody",
+       "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name),true);
+   wrap(w,"getCollider",a=>{
++    regions?.direct(a[0]);
+     const cell=byHandle.get(a[0]);
+     if (cell && (retirement || !cell.live)) { activate(cell,"direct-handle"); flush(); }
+   });
+@@ -477,6 +487,7 @@
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+     if (!armed) return originalUpdate.apply(this,args);
+     fullTree=false;
++    regions?.index();
+     if (retirement && (this!==query || args[0]!==w.colliders))all("unknown-index");
+     if (state.active===total) {
+       const result=originalUpdate.apply(this,args);
+@@ -523,9 +534,12 @@
+         prewarm:(point,r)=>reach(swept(vec(point),vec(point),r),"dock-prewarm")
+       });
+     }
++    // Only the complete owner, query and edit adapters can retain masks.
++    const batch=guard&&dock&&retirement&&localReady&&fullTree&&!state.fallback?regions?.arm():undefined;
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
++    return batch;
+   } catch (error) {
+     armed=false;
+     for (const h of byHandle.keys()) write(get(h),true);
+--- a/src/world/local-index.ts
++++ b/src/world/local-index.ts
+@@ -34,6 +34,7 @@
+   let age = 0, due = false, invalid = false, rebuilding = false;
+   let old = new Float64Array(moving.length * 7);
+   const original83=moving,personal83=new Set<R.Collider|null>(),filters=motion83?filters83(w):null;
++  regions?.trust(filters?.current);
+   let run83=false,revoked83=false,seat83=false;
+   const counters83={starts:0,ends:0,revokes:0,refused:0,direct:0,demand:0,rayPairs:0,walkerClear:0,reason:""};
+   const additions83=new WeakMap<any[],R.RayColliderHit>();
+@@ -149,6 +150,7 @@
+             if(p.x!==Math.fround(args[1]) || p.y!==Math.fround(args[2]) || p.z!==Math.fround(args[3])) invalid=true;
+           }finally{p.free();}
+         }else invalid=true;
++        if(invalid)regions?.cancel();
+         if(invalid&&run83&&!revoked83){
+           counters83.revokes++;counters83.reason=name;revoked83=true;
+         }
+--- a/src/world/p0-motion83.ts
++++ b/src/world/p0-motion83.ts
+@@ -22,19 +22,25 @@
+ // Only predicates declared here by their call sites are pure. Do not call
+ // arbitrary world filters twice or infer a decision from their text.
+ const pure=new WeakSet<Test>();
++// Audited read-only tests of the current candidate. These extra labels
++// never authorize the early moving-train proof or evaluate a filter twice.
++const localView=new WeakSet<Test>();
++export function markView83<T extends Test>(f:T):T{localView.add(f);return f}
+ export function pure83<T extends Test>(f:T):T{if(motion83)pure.add(f);return f}
+ export const plain83:Test=()=>true;
+ export function filters83(w:R.World){
+  const set=w.colliders,prev=set.castClosure,map=new WeakMap<Function,Test>();
++ let current:Function|undefined;
+  set.castClosure=function<T>(this:R.ColliderSet,f?:(c:R.Collider)=>T){
+    const out=prev.call(this,f) as (h:number)=>T|undefined;
+    if(this===set){
+-     if(!f)map.set(out,plain83);
+-     else if(pure.has(f as Test))map.set(out,f as Test);
++     if(!f){map.set(out,plain83);current=out;}
++     else if(pure.has(f as Test)){map.set(out,f as Test);current=out;}
++     else current=localView.has(f as Test)?out:undefined;
+    }
+    return out;
+  };
+- return map;
++ return Object.assign(map,{current:(f:unknown)=>!!current&&f===current});
+ }
+ // A stale broad-phase has no authority over moving stock. For nearby queries,
+ // exclude only live predicate rejections and exact native narrow-phase misses.
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -1,5 +1,5 @@
+ /** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
+-import {motion83,moving83,pure83,rail127} from "../world/p0-motion83";
++import {motion83,moving83,pure83,rail127,markView83} from "../world/p0-motion83";
+ import {railPredicate56} from "../world/p0-query56";
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+@@ -251,7 +251,7 @@
+  const occupMode=import.meta.env.VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD;
+  const occupScoped=closedOriginalShaftReceiverTrial&&externalTerrain&&r.id==="m02.ridge-tide.exchange"&&(occupMode==="1"||occupMode==="audit");
+  const occupStats={calls:0,broadTests:0,broadRejects:0,fineTests:0,shadowRejects:0,shadowPositive:0};
+- const occupFilter=(c:R.Collider)=>physical.get(c.handle)?.group==="vehicle";
++ const occupFilter=markView83((c:R.Collider)=>physical.get(c.handle)?.group==="vehicle");
+  type ArmBound={p:T.Vector3;shape:R.Cuboid;rot:T.Quaternion};
+  const armBounds=new Map<Key,(ArmBound|null)[]>();
+  if(occupScoped)for(const id of keys){
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -1,3 +1,4 @@
++import {markView83} from "../world/p0-motion83";
+ import {registerMine55} from "../world/p0-dock55";
+ import {expectVehicles53,railActor53,useForge52,useForge55} from "../world/p0-owner53";
+ import R from "@dimforge/rapier3d-compat";
+@@ -131,11 +132,13 @@
+   }
+   host.phys.world.updateSceneQueries();mounted=true;
+   const guardedCall=import.meta.env.VITE_WS_PRIVATE_M02_R8_COACH==="1"&&closedReceiver;
++  const solidFloor=markView83((c:R.Collider)=>c.isEnabled()&&!c.isSensor());
++  const deckFloor=markView83((c:R.Collider)=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+   const safeFloor=guardedCall?()=>{
+    if(host.busy()||!host.phys.grounded||!host.phys.capsule.isEnabled())return false;
+    const p=host.game.p,hit=host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.18,0)),{x:0,y:-1,z:0}),.26,true,
+-    undefined,undefined,host.phys.capsule,undefined,c=>c.isEnabled()&&!c.isSensor());
++    undefined,undefined,host.phys.capsule,undefined,solidFloor);
+    return !!hit&&rig.physical.get(hit.collider.handle)?.group==="deck"&&hit.normal.y>=.96&&
+      hit.timeOfImpact>=.165&&!waters.sample(p,host.game.time??0);
+   }:()=>!host.busy()&&host.phys.grounded&&host.phys.capsule.isEnabled()&&
+@@ -172,7 +175,7 @@
+    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+   const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+     new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+-    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
++    undefined,undefined,undefined,undefined,deckFloor);
+   const floorWitness=(p:T.Vector3)=>{
+     const h=deckRead(p);
+     return h&&h.normal.y>=.96?{feet:p.toArray(),support:rig.physical.get(h.collider.handle)!.id,
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -90,11 +90,14 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
++    "src/cartography/m02-unified-yard.local.ts": "166b6515e0184b583973525f3313eb47b0e1e2668e3d95bb9ccaea0d71f73235",
++    "src/world/local-index.ts": "0f9cafa67e12f6525c4e73c7c723e390ec8d7ab447cef0687cb22932463d310f",
++    "src/world/solver-regions.ts": "04a44f91bc857b7240056fac05629030d73534917309057dfc1d88986b973e73",
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+-    "src/cartography/m02-transfer-native-fixture.ts": "21853668f297232871b86e99320fbbcba962d2677b62dacd195295b5d607d2ac",
++    "src/cartography/m02-transfer-native-fixture.ts": "5e5c614cbf76f8fa43d5d5fcf8628376183854d711a20a929a843a0378916e9f",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+-    "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
++    "src/world/p0-motion83.ts": "8e0a743cdd67628a6cea07cf26c245a2df17a9a0159a1e89fbbd37f344d65928",
+     "src/world/scenery.ts": "2561ec312e26c50500a7e597e51a3330d3b98bc771a3937c1c0b5cd6eaa3d3ac",
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+@@ -107,7 +110,7 @@
+     "src/resources/e09-data.json": "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
++    "src/main.ts": "eb636f57ec3a4cd1a98d245e50ef4b79186d7aa75d81c5de08cd9013ba4d2511",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+     "src/cartography/active.ts": "20bdb209ae7cec07e5e715d9917016626267d77e30ceafd2ff263a0684566b1b",
+@@ -185,7 +188,7 @@
+     "src/preview/m04-tour/windward.ts": "47c7d8fccd7e89c46c4648a6f46deb7c839ece9aa68392b868332e39c51b3424",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "ddc3a067b827c969a67fe06442a44e7ae4f4aacb05c4030eaa2885b5f4de5d9a",
+     "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+     "src/cartography/m02-coach-service.local.ts": "d8dc375845a1af6403bc10be667bda3494c7978d65a51b799ee7874763effb4b",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",
