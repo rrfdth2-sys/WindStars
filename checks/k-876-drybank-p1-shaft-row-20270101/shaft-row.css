@@ -1,0 +1,12 @@
+/* Keep the driving row under the same finger when shaft choices appear. */
+#m02-rail-controls.m02-transport-panel > [data-m02-actions]:has(> [data-m02-shaft]:not([hidden])) {
+  flex-wrap: wrap-reverse;
+}
+#m02-rail-controls.m02-transport-panel > [data-m02-actions]:has(> [data-m02-shaft]:not([hidden]))::after {
+  content: "";
+  flex: 0 0 100%;
+  order: 1;
+}
+#m02-rail-controls.m02-transport-panel > [data-m02-actions] > [data-m02-shaft] {
+  order: 2;
+}
