@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 10:05（UTC+8）｜启动长任务归因，单次让步 HOLD；地下导览贴墙可预计算
+
+- [ca140695](https://github.com/rrfdth2-sys/WindStars/commit/ca140695157f92bd54110a98f32384c4cf85a967) [报告](https://github.com/rrfdth2-sys/WindStars/blob/ca140695157f92bd54110a98f32384c4cf85a967/checks/p0-876-drybank-startup-20270101/README.zh-CN.md) blob `f6b4afdef7fdbc7c01d8abcb6661dc0d3cf4c1d5`，18 项回读。原高档 876 同源 CPUOnly 1280×720；原 A 最长回调间隔 8.664/10.337s，候选 B 4.240s，另一实际钟 A 8.639s→B 4.734s，但就绪 20.132s→22.335s，故 **HOLD OFF**，非设备 FPS。保留原世界构造顺序、首步和按钮就绪守卫；功能匹配通过，早期强制 DOM 事件原/未护试件 ReferenceError 并非已证真实触控故障。原首帧实际钟 6 固定步不改；旧冻结/轨道/碰撞/角色不动。
+- 新热点：单次地下导览构造 1666.895ms，268 次 Three 岩壁贴墙射线 1635.821ms（98.136%），6 定义中 5 牌、1 无合法位置；5 牌离地表出生 244.306–339.358m，均初始不可见。刚体 25、碰撞 479 构造前后相同。不是 Rapier，未删除路牌；下一步在几何、变换、定义、算法版本相符时预计算，未知/不匹配原算法回退，保留负结果与同层导航/HUD。实际 Chromium/Windows/Android/旧档均 NOT RUN。进度 **72.5/100**，实查额度 97%，未占实绘锁，余盘约 222MiB，无 APK、0 新轨，主干、冻结、用户档、正式地图、联锁及双挡架不变。
+
 ## 2027-01-01 09:57（UTC+8）｜独立 SaveQA 完整跨版本真实 Web 恢复、重启、奖励去重 PASS
 
 - [3aa6cc8](https://github.com/rrfdth2-sys/WindStars/commit/3aa6cc84f9978fbb0b9f1d809df802aa4119b8b8) [报告](https://github.com/rrfdth2-sys/WindStars/blob/3aa6cc84f9978fbb0b9f1d809df802aa4119b8b8/checks/k-876-drybank-confirm-20270101/README.zh-CN.md)：19 项逐项回读，报告 blob `e1b2bd65e7e10698908ec4f46c883b83f33bb89c`。454818c→DryBank 876 原高画质 WebGL2 独立 SaveQA，4 次浏览器启动关闭、79 可信触控、每次 89 实际加载文件；旧版原摇杆步行 11.454m 拾星 1，原菜单导出 690B，正文 508B，与原档摘要相等。新版原文件选择、无效导入/预览取消不改 491B 主档及 23B 兼容；确认先更新当前存档、备份 488B，再导入原 508B 正文，页面自动重载接地误差 0.00220m；完整关闭重开误差 0.00280m，星光及观景点各 1、24B 兼容原同，走出 2.194m、返回 2.308m、进拾取范围 11 样本无重复奖励，导入前备份原菜单导出 668B 验正文一致。
