@@ -1,0 +1,62 @@
+{
+ "commit": "50eec4443fdb20dc5e750f44ab891354a488a820",
+ "patch": "checks/p0-local-20261224/58-r8/player58.1.patch",
+ "patchBlob": "efa1a55f45b7805e6613322ebcb6524c20c18225",
+ "patchSHA256": "0d94e9dee6f09b383b88cec31c847a8987c669ac977469241797a9bcfc30a7ff",
+ "uniquePostimages": {
+  "src/world/p0-owner53.ts": {
+   "sha256": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+   "hunks": 6,
+   "lineStarts": [
+    85,
+    120,
+    127,
+    144,
+    175,
+    187
+   ]
+  },
+  "studio/forge/p0-playable-guarded.ts": {
+   "sha256": "e1ec48e3ac1f2f34811368d5a5fc350fedc4fb02d0e678f1328e93a57ddf1a1e",
+   "hunks": 5,
+   "lineStarts": [
+    44,
+    54,
+    86,
+    100,
+    117
+   ]
+  },
+  "src/world/sealed-cells.ts": {
+   "sha256": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+   "hunks": 1,
+   "lineStarts": [
+    303
+   ]
+  },
+  "src/world/solver-regions.ts": {
+   "sha256": "9ce5fc0ae30b6f565b2e2e32fcc190301419c47f73e2b0d8b185627d0653b376",
+   "hunks": 3,
+   "lineStarts": [
+    17,
+    99,
+    110
+   ]
+  }
+ },
+ "matchingHunks": 15,
+ "drySource": "34267cc88a3c14bd32276e876be7d350b503556814c215638df50d0540e6d145",
+ "web": "61871e5a08240f0b2014306e0e886a54e9c8dc8874f5b91cf5b6464734653d3e",
+ "flagsSHA": "c91cf318d2ae614a6bf620bfca201057ee93250dcb0185fa5fefad8587f31be1",
+ "enabled": [
+  "VITE_WS_PRIVATE_P0_FORGE_55",
+  "VITE_WS_PRIVATE_P0_FORGE_56",
+  "VITE_WS_PRIVATE_P0_FORGE_58",
+  "VITE_WS_PRIVATE_P0_SOLVER_REGIONS",
+  "VITE_WS_PRIVATE_P0_LOCAL_INDEX",
+  "VITE_WS_PRIVATE_P0_SEALED_CELLS"
+ ],
+ "chunk": "assets/p0-owner53-DwjTtmW_.js",
+ "chunkSHA": "1c1043e4c4b1c4dc6d4754e49eaf0a702cf8cee82301abaeaf585499fd2595d3",
+ "limitation": "Exact context and additions in four source files, switches and emitted guard. No path-selection telemetry or equivalence to long forward flight implied."
+}
