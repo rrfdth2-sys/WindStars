@@ -1,0 +1,115 @@
+--- a/src/preview/m04-tour/guide.ts
++++ b/src/preview/m04-tour/guide.ts
+@@ -54,11 +54,20 @@
+ 
+ // Walk the surveyed apron and ridge in reverse. Only the last two legs leave the east slope.
++const fork=11 // east slope, where the station ramp meets the original home walk
+ const coachNotes=["松岭南站","沿站坪走向东口","靠站坪中线慢行","绕过轨端，勿穿轨","向北转上东坡",
+   "沿坡脊向北","顺脊线缓行","往双石方向下坡","走双石东侧","轨端外向东转","绕过车场北端","沿车场外坡向南"]
+ const coach:typeof home=[
+-  ...home.slice(11).reverse().map(([pt,h],i):[XZ,number,string]=>[pt,h,coachNotes[i]]),
++  ...home.slice(fork).reverse().map(([pt,h],i):[XZ,number,string]=>[pt,h,coachNotes[i]]),
+   [[-55.50,-201.29],29,"沿站外坡道右转"],[[-61.47,-203.59],31.24,"走上银岭站台"]
+ ]
+ const deck=coach.length-1
++// Walk back from the dry doorway landing. Reuse the outbound ramp, then return
++// to the existing east-slope guide without changing any station permission.
++const rampBack:typeof home=[
++  [[-61.76,-202.82],31.24,"银岭站台"],
++  [coach[deck][0],coach[deck][1],"沿站台走向外坡"],
++  [coach[deck-1][0],coach[deck-1][1],"向东下坡，勿穿轨"],
++  [home[fork][0],home[fork][1],"向东北接上东坡"]
++]
+ function projectHome(p:P,n:number,path=home){
+   const [a,ay]=path[n-1],[b,by]=path[n]
+@@ -67,7 +76,11 @@
+   const d2=(p.x-a[0]-t*dx)**2+(p.z-a[1]-t*dz)**2
+   // Do not lead someone from the far side of a rail, another floor or the shaft.
+-  const tight=path===home?n>=apron:n<=4,ramp=path===coach&&n>=deck-1
++  const tight=path===home?n>=apron:path===rampBack?n===1:n<=4
++  const ramp=path===rampBack||path===coach&&n>=deck-1
+   if(d2>(tight ? .50 : ramp ? .72 : 1.65)**2||Math.abs(p.y-ay-t*(by-ay))>(tight ? .25 : ramp ? .85 : 1.65))return
+   return {t,d2,dx,dz,l2}
++}
++export function silverExit(p:P){
++  return !!projectHome(p,1,rampBack)
+ }
+ export function coachStart(p:P){
+@@ -155,5 +168,5 @@
+ 
+ export function makeTour(layer:Layer,view:Readonly<DOMStringMap>,d:D,toast:(m:string)=>void){
+-  let leg:Leg|undefined,i=0,held=0,standing=false
++  let leg:Leg|undefined,i=0,held=0,standing=false,viaRamp=false
+   let x=NaN,y=NaN,z=NaN
+   const seen=new Set<string>()
+@@ -166,5 +179,5 @@
+   }
+   const begin=(next?:Leg,index=0)=>{
+-    leg=next;i=index;pause();standing=false;x=NaN
++    leg=next;i=index;pause();standing=false;x=NaN;viaRamp=false
+   }
+   const add=(name:string,note?:string)=>{
+@@ -219,4 +232,10 @@
+     if(leg==="home"){
+       if(busy){begin();return}
++      if(viaRamp){
++        if(!onFoot||!projectHome(p,i,rampBack)||gap(p,rampBack[i][0])>.32)return
++        if(i+1<rampBack.length)i++
++        else if(projectHome(p,fork+1)){viaRamp=false;i=fork+1}
++        return
++      }
+       if(!onFoot||gap(p,home[i][0])>(i>=apron-1 ? .32 : .74)||!projectHome(p,i))return
+       if(i+1<home.length)i++
+@@ -273,5 +292,5 @@
+     if(!leg)return ""
+     if(leg==="coach")return homeHint(p,i,yaw,coach)
+-    if(leg==="home")return homeHint(p,i,yaw)
++    if(leg==="home")return homeHint(p,i,yaw,viaRamp?rampBack:home)
+     if(!road(leg))return railTip(view,leg==="up")
+     const path=walks[leg],target=path[i],r=gap(p,target),v=watch[leg]?.[i]
+@@ -340,5 +359,5 @@
+     note("只列附近入口。按箭头步行，转身观察。游记不写入存档。")
+     if(leg){
+-      if(leg==="coach")panel.open=true
++      if(leg==="coach"||viaRamp)panel.open=true
+       choice("×","结束指引","保留本次试游见闻",()=>begin())
+       if(road(leg)&&leg==="pass"&&i===south+18)
+@@ -359,4 +378,14 @@
+     for(const [k,badge,help] of entries){
+       const from=join(k,p)
++      if(k==="home"&&leg!==k&&from===undefined){
++        const ramp=homeJoin(p,layer(p),rampBack)
++        if(ramp!==undefined&&(!silverExit(p)||layer(p)==="L+1")){
++          panel.open=true
++          choice(badge,"返回松岭南站","从银岭站台约 120 米 · 绕车场北端，勿穿轨",()=>{
++            begin("home",ramp);viaRamp=true;toast("步行指引 · 返回松岭南站")
++          })
++          count++
++        }
++      }
+       if(from===undefined||k===leg)continue
+       if(k==="home"||k==="coach")panel.open=true
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -163,5 +163,5 @@
+     "src/preview/m04-d/swallow-pass.generated.json": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
+     "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
+-    "src/preview/m04-tour/guide.ts": "e1c219cc4a6a180c7b00ec0d2046325b088803dabc1b6ed50c9014ffc34aa495",
++    "src/preview/m04-tour/guide.ts": "9c09f920b6270956ea8ffcdbb8fb4eeaef561c6ef03347df578572926c4fcd06",
+     "src/preview/m04-tour/prism.ts": "a11e930fcc5bd087999a4acf4f02bf0e78a9b445f2c0cbe333cfc1c6ea4b052a",
+     "src/preview/m04-tour/lake.ts": "6f1ab037c481e314f56507a862fcde724eba11a7d2a4b1376a828ab37afd06bf",
+@@ -215,5 +215,5 @@
+     "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
+   if(tour){
+-    source='import {coachStart} from "./preview/m04-tour/guide";\nimport {makeTour as makeM04Tour} from "./preview/m04-tour/tea";\n'+source;
++    source='import {coachStart,silverExit} from "./preview/m04-tour/guide";\nimport {makeTour as makeM04Tour} from "./preview/m04-tour/tea";\n'+source;
+     after('{"visual":true,"discovery":true},canvas.dataset);',
+       '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
+@@ -248,5 +248,6 @@
+       '      if(!target&&!wet&&!lens&&!wayfinding.target){\n'+
+       '        if(m04tour.active()){const hint=m04tour.hint(p,yaw);if(hint)routeHud.textContent=hint}\n'+
+-      '        else if(layer==="L0"&&phys.grounded&&!rail?.busy()&&coachStart(p))routeHud.textContent="换乘客车 · 地图 → 步行导航";\n      }');
++      '        else if(layer==="L0"&&phys.grounded&&!rail?.busy()&&coachStart(p))routeHud.textContent="换乘客车 · 地图 → 步行导航";\n'+
++      '        else if(layer==="L+1"&&phys.grounded&&!rail?.busy()&&silverExit(p))routeHud.textContent="返回松岭南站 · 地图 → 步行导航";\n      }');
+   }
+   return source;
