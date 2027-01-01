@@ -1,0 +1,260 @@
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -141,6 +141,7 @@
+     retirement, retiredCells:0, retiredHandles:0, retireBatches:0, wokenHandles:0
+   };
+   let armed = false, dirty = false;
++  let regions:ReturnType<typeof createSolverRegions>;
+   let dock:ReturnType<typeof armMine55>, fullTree=false,localReady=false;
+   const union: Bounds = {min:[Infinity,Infinity,Infinity], max:[-Infinity,-Infinity,-Infinity]};
+   for (const cell of cells) {
+@@ -180,6 +181,7 @@
+     state.last = reason;
+   }
+   function all(reason: string) {
++    regions?.release();
+     if (!state.fallback) state.fallback = reason;
+     if (state.active===total && !dirty) return;
+     for (const cell of cells) activate(cell, reason);
+@@ -190,6 +192,7 @@
+   let queryWindow:Bounds|undefined,candidates=cells;
+   function reach(box: Bounds | null, why: string) {
+     if (!box || !finite(box.min) || !finite(box.max)) { all(why); return; }
++    regions?.range(box.min,box.max);
+     if (!overlaps(union,box)){flush();return}
+     // Queries renew live cells too. Cache only the immutable broad phase,
+     // never the hit, filter, enabled bit or lifetime. Use the original box
+@@ -228,7 +231,7 @@
+     radii.set(b.handle,bound);
+   });
+   if (!usable || !radii.has(phys.body.handle)) return;
+-  const regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
++  regions=import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS==="1" &&
+     import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_INDEX==="1"
+     ?createSolverRegions(w,canvas,byHandle):undefined;
+   // Includes current/next kinematic paths, the full velocity sweep, an
+@@ -371,9 +374,15 @@
+   function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];
+     if (typeof prior !== "function") return;
++    const queryRead=obj===w.queryPipeline||obj===phys.controller;
+     obj[name]=function(...args:any[]) {
+       if (armed && (observeFull || (!state.fallback && (retirement || state.active<total)))) check(args);
+-      return prior.apply(this,args);
++      if(!queryRead||!regions)return prior.apply(this,args);
++      const owner=regions;
++      owner.enter();
++      let ok=false;
++      try{const result=prior.apply(this,args);ok=true;return result;}
++      finally{owner.leave(ok);}
+     };
+   }
+   function wrapQueries(){
+@@ -398,6 +407,7 @@
+       "createCharacterController","createVehicleController","createPidController","createRigidBody",
+       "createImpulseJoint","createMultibodyJoint","removeRigidBody"]) wrap(w,name,()=>all(name),true);
+   wrap(w,"getCollider",a=>{
++    regions?.direct(a[0]);
+     const cell=byHandle.get(a[0]);
+     if (cell && (retirement || !cell.live)) { activate(cell,"direct-handle"); flush(); }
+   });
+@@ -477,6 +487,7 @@
+   query.update=function(this:typeof query,...args:Parameters<typeof originalUpdate>){
+     if (!armed) return originalUpdate.apply(this,args);
+     fullTree=false;
++    regions?.index();
+     if (retirement && (this!==query || args[0]!==w.colliders))all("unknown-index");
+     if (state.active===total) {
+       const result=originalUpdate.apply(this,args);
+@@ -523,6 +534,8 @@
+         prewarm:(point,r)=>reach(swept(vec(point),vec(point),r),"dock-prewarm")
+       });
+     }
++    // Only the complete owner, query and edit adapters can retain masks.
++    if(guard&&dock&&retirement&&localReady&&fullTree&&!state.fallback)regions?.arm();
+     Object.defineProperty(canvas,"__p0SealedRead",{value:()=>({...state,
+       buffers:pins.map(h=>get(h).isEnabled()&&!get(h).isSensor())
+     })});
+--- a/src/world/solver-regions.ts
++++ b/src/world/solver-regions.ts
+@@ -1,6 +1,7 @@
+-// Private Rapier 0.17.3. Only the synchronous solver gets a smaller set.
+-// Outside that call the original colliders remain enabled for every query,
+-// controller, ownership read, interlock and save. Never use the camera.
++// Private Rapier 0.17.3. An immutable cold leaf may stay out of the solver
++// between full native index builds. The native tree is always built with the
++// complete set. Query envelopes, direct reads and body sweeps reacquire real
++// colliders before use. No replacement shape tests or cached hits.
+ import R from "@dimforge/rapier3d-compat";
+ 
+ type Span = [number,number,number,number,number,number];
+@@ -64,18 +65,20 @@
+ export function createSolverRegions(w:R.World,canvas:HTMLCanvasElement,sealed:ReadonlyMap<number,unknown>){
+   const raw=w.colliders.raw;
+   if(R.version()!=="0.17.3" || Object.hasOwn(raw,"coSetEnabled"))return;
+-  const set=raw.coSetEnabled.bind(raw);
++  const set=raw.coSetEnabled.bind(raw),enabled=raw.coIsEnabled.bind(raw);
+   const tiles=new Map<number,number[]>(),cold=new Map<number,boolean>();
+   const last=new WeakMap<Band,Span>();
+   const stats={indexed:0,mesh:0,shallow:0,tiles:0,activated:0,invalidated:0,
+-    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0};
++    steps:0,bypass:0,masked:0,peak:0,restored:0,scans:0,visits:0,
++    closed:0,off:0,on:0,range:0,direct:0,borrow:0,returns:0,fullBuild:0,retained:0,failed:0};
+   w.forEachCollider(c=>{
+     if(sealed.has(c.handle))return;
+     const b=bounds(c);
+     if(!b || !valid(b))return;
+     const mesh=c.shapeType()===R.ShapeType.TriMesh;
+     if(mesh)stats.mesh++;else stats.shallow++;
+-    cold.set(c.handle,mesh);
++    // Keep the actual pre-mask value for immutable reads under a native borrow.
++    cold.set(c.handle,enabled(c.handle));
+     visit(b,k=>{
+       const list=tiles.get(k);
+       if(list)list.push(c.handle);else tiles.set(k,[c.handle]);
+@@ -84,18 +87,83 @@
+   stats.tiles=tiles.size;
+   stats.indexed=cold.size;
+   const handles:number[]=[];
+-  let prepared=false,safe=false;
++  let prepared=false,safe=false,armed=false,masked=false,depth=0,afterRead=false;
++  const shown=new Set<number>(),seen=new Set<number>();
++  const on=(h:number)=>{set(h,true);stats.on++;};
++  const off=(h:number)=>{set(h,false);stats.off++;};
++  // Handles only leave cold. An externally disabled or removed object must
++  // never be switched back on by a later full rebuild.
++  function drop(h:number){
++    if(!cold.has(h))return false;
++    if(masked&&!shown.delete(h))on(h);
++    return cold.delete(h);
++  }
++  function restore(){
++    if(!masked)return;
++    for(let i=handles.length;i>0;){
++      const h=handles[--i];
++      if(cold.has(h)&&!shown.has(h))on(h);
++    }
++    masked=false;shown.clear();seen.clear();stats.restored++;
++  }
++  function expose(h:number){
++    if(masked&&cold.has(h)&&!shown.has(h)){
++      on(h);shown.add(h);return true;
++    }
++    return false;
++  }
++  // A native query owns an immutable borrow. A user predicate can inspect
++  // an unrelated cached Collider outside the query envelope. Serving the
++  // owner's pre-mask bit is valid only for these immutable, unedited leaves.
++  // Drain the *whole* mask on leaving that read, even if the callback failed.
++  function direct(h:number){
++    if(!masked||!cold.has(h)||shown.has(h))return;
++    if(depth){afterRead=true;stats.borrow++;return cold.get(h);}
++    if(expose(h))stats.direct++;
++  }
++  const before=raw.coIsEnabled;
++  function readEnabled(this:typeof raw,h:number):boolean{
++    return this===raw?(direct(h)??enabled(h)):before.call(this,h);
++  }
++  function showTile(k:number){
++    if(seen.has(k))return;
++    const list=tiles.get(k);
++    if(!list)return;
++    seen.add(k);
++    for(const h of list)if(expose(h))stats.range++;
++  }
++  function range(min:readonly number[],max:readonly number[]){
++    if(!masked)return;
++    if(depth){afterRead=true;return;}
++    const b:Span=[cell(min[0]-.1),cell(min[1]-.1),cell(min[2]-.1),
++      cell(max[0]+.1),cell(max[1]+.1),cell(max[2]+.1)];
++    if(!valid(b)){restore();return;}
++    visit(b,showTile);
++  }
+   const wake=(k:number)=>{
+     stats.visits++;
+     const group=tiles.get(k);
+     if(!group)return;
+-    for(const h of group)if(cold.delete(h))stats.activated++;
++    for(const h of group)if(drop(h))stats.activated++;
+     // Permanent activation for the session. Reversals cannot re-suspend.
+     tiles.delete(k);
+   };
+-  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size});
++  const read=()=>({...stats,remaining:cold.size,unvisited:tiles.size,armed,held:masked?cold.size-shown.size:0});
+   Object.defineProperty(canvas,"__p0SolverRead",{value:read});
+   return {
++    arm(){
++      if(!Object.isExtensible(raw)||Object.hasOwn(raw,"coIsEnabled")||raw.coIsEnabled!==before)return;
++      raw.coIsEnabled=readEnabled;
++      armed=true;
++    },
++    release(){restore();armed=false;},
++    index(){restore();stats.fullBuild++;},
++    range,direct,
++    enter(){depth++;},
++    leave(ok:boolean){
++      if(!ok)afterRead=true;
++      if(!--depth&&afterRead){afterRead=false;restore();stats.returns++;}
++    },
+     begin(){prepared=false;safe=true;},
+     sweep(band:Band,x:number,y:number,z:number,X:number,Y:number,Z:number,speed:number,dt:number,player58=false){
+       if(!safe || !cold.size)return;
+@@ -117,28 +185,37 @@
+       }
+     },
+     end(){prepared=safe;},
+-    edit(h:number){if(cold.delete(h))stats.invalidated++;},
++    edit(h:number){if(drop(h))stats.invalidated++;},
+     run(allowed:boolean,solve:()=>void){
+       const apply=prepared && allowed && raw===w.colliders.raw;
+       prepared=false;
+       stats.steps++;
+-      if(!apply){stats.bypass++;stats.masked=0;return solve();}
++      if(!apply){restore();stats.bypass++;stats.masked=0;return solve();}
+       if(handles.length!==cold.size){
+         handles.length=0;
+         for(const h of cold.keys())handles.push(h);
+       }
+       stats.masked=handles.length;
+       stats.peak=Math.max(stats.peak,handles.length);
+-      // The full-index witness only sees public mutations. This pair of
+-      // writes is balanced before Rapier updates its query pipeline. There
+-      // are no callbacks, event consumers or gameplay queries in the pair.
++      const retain=armed&&raw.coIsEnabled===readEnabled&&!depth;
+       let i=0;
+       try{
+-        for(;i<handles.length;i++)set(handles[i],false);
++        if(masked){
++          // Only handles read since the previous solve need another write.
++          for(const h of shown){off(h);shown.delete(h);}
++          seen.clear();stats.retained++;
++        }else{
++          for(;i<handles.length;i++)off(handles[i]);
++          masked=true;
++        }
+         solve();
+-      }finally{
+-        while(i>0)set(handles[--i],true);
+-        stats.restored++;
++        stats.closed++;
++        if(!retain)restore();
++      }catch(error){
++        stats.failed++;
++        if(masked)restore();
++        else while(i>0)on(handles[--i]);
++        throw error;
+       }
+     }
+   };
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -185,7 +185,8 @@
+     "src/preview/m04-tour/windward.ts": "47c7d8fccd7e89c46c4648a6f46deb7c839ece9aa68392b868332e39c51b3424",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+-    "src/world/sealed-cells.ts": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
++    "src/world/sealed-cells.ts": "c24f0ab0b948863f7ecbf59c694985f6bd940fd7b6b38566ba64163183ffce2c",
++    "src/world/solver-regions.ts": "5bf35350e825c00efc90ed2c9ff622277be59c78624fb2a06a6422afea494ff0",
+     "src/world/p0-owner53.ts": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+     "src/cartography/m02-coach-service.local.ts": "d8dc375845a1af6403bc10be667bda3494c7978d65a51b799ee7874763effb4b",
+     "src/core/u01-v2-copy.ts": "163b7b22fdeb726d1fd1db0d82c355f2a896a1f6d311ec4f10c0aa0fa477977b",

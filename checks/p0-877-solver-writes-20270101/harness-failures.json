@@ -1,0 +1,19 @@
+{
+ "firstWalkBAfterRoute": {
+  "phase": "post-route multi-read then cached handle",
+  "outcome": "AssertionError [ERR_ASSERTION]",
+  "assertion": "assert(!active(b)&&!active(c))",
+  "driver": "guards.mjs:53",
+  "resolution": "probe.mjs records held=0 after multi-read, then checks two direct reads in a new verified held window. B2 uses the same Web and source hashes."
+ },
+ "firstSmallWorld": {
+  "assertion": "assert(audit.swept[0]&&!audit.swept[1])",
+  "input": "69 m plus 14 m enters tile 5, already covered by the second member",
+  "resolution": "the 64 m target plus 14 m stops in tile 4, then the velocity case must wake the neighbor"
+ },
+ "warmSetup": {
+  "phase": "before import",
+  "outcome": "SyntaxError: Unexpected token in static import inside function body",
+  "resolution": "dynamic import and node --check before starting either process"
+ }
+}

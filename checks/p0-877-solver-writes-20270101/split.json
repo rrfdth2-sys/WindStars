@@ -1,0 +1,303 @@
+{
+ "byRefresh": {
+  "surface": {
+   "refresh": {
+    "n": 5,
+    "stepsPct": -0.69,
+    "solvesPct": -4.88,
+    "cbPct": -2.88,
+    "writes": [
+     368580,
+     80867
+    ]
+   },
+   "noRefresh": {
+    "n": 11,
+    "stepsPct": -12.16,
+    "solvesPct": -6.21,
+    "cbPct": -19.07,
+    "writes": [
+     810876,
+     8873
+    ]
+   },
+   "moving": {
+    "n": 5,
+    "stepsPct": 3.73,
+    "solvesPct": -2.28,
+    "cbPct": -1.23,
+    "writes": [
+     368580,
+     74724
+    ]
+   },
+   "idle": {
+    "n": 5,
+    "stepsPct": -10.1,
+    "solvesPct": -6.97,
+    "cbPct": -7.63,
+    "writes": [
+     368580,
+     13504
+    ]
+   }
+  },
+  "underground": {
+   "refresh": {
+    "n": 4,
+    "stepsPct": -13.18,
+    "solvesPct": -11.05,
+    "cbPct": -13.4,
+    "writes": [
+     294720,
+     74436
+    ]
+   },
+   "noRefresh": {
+    "n": 12,
+    "stepsPct": -26.58,
+    "solvesPct": -16.93,
+    "cbPct": -25.52,
+    "writes": [
+     884160,
+     9122
+    ]
+   },
+   "moving": {
+    "n": 5,
+    "stepsPct": -33.75,
+    "solvesPct": -28.16,
+    "cbPct": -31.51,
+    "writes": [
+     368400,
+     74688
+    ]
+   },
+   "idle": {
+    "n": 5,
+    "stepsPct": -16.63,
+    "solvesPct": -20.39,
+    "cbPct": -19.66,
+    "writes": [
+     368400,
+     7358
+    ]
+   }
+  },
+  "common": {
+   "refresh": {
+    "n": 9,
+    "stepsPct": -5.55,
+    "solvesPct": -7.02,
+    "cbPct": -6.57,
+    "writes": [
+     663300,
+     155303
+    ]
+   },
+   "noRefresh": {
+    "n": 23,
+    "stepsPct": -18.79,
+    "solvesPct": -10.75,
+    "cbPct": -21.8,
+    "writes": [
+     1695036,
+     17995
+    ]
+   },
+   "moving": {
+    "n": 10,
+    "stepsPct": -14.87,
+    "solvesPct": -13.87,
+    "cbPct": -14.76,
+    "writes": [
+     736980,
+     149412
+    ]
+   },
+   "idle": {
+    "n": 10,
+    "stepsPct": -12.79,
+    "solvesPct": -12.5,
+    "cbPct": -12.41,
+    "writes": [
+     736980,
+     20862
+    ]
+   }
+  }
+ },
+ "cold": {
+  "A1": [
+   {
+    "phase": "meadow-idle",
+    "builds": 1,
+    "queries": 797,
+    "cb": 467.946,
+    "steps": 376.006,
+    "inner": 48.708,
+    "outsideSimulation": 91.94,
+    "peakStep": 7,
+    "peakStepCPU": 91.972,
+    "nestedCPU": 11.986,
+    "outsideSolve": 79.986
+   },
+   {
+    "phase": "cave-walk-2",
+    "builds": 1,
+    "queries": 797,
+    "cb": 175.98,
+    "steps": 135.988,
+    "inner": 44.715,
+    "outsideSimulation": 39.992,
+    "peakStep": 69,
+    "peakStepCPU": 40.007,
+    "nestedCPU": 12.668,
+    "outsideSolve": 27.339
+   }
+  ],
+  "B": [
+   {
+    "phase": "meadow-idle",
+    "builds": 1,
+    "queries": 797,
+    "cb": 550.578,
+    "steps": 434.571,
+    "inner": 56.514,
+    "outsideSimulation": 116.007,
+    "peakStep": 11,
+    "peakStepCPU": 113.269,
+    "nestedCPU": 16.875,
+    "outsideSolve": 96.394
+   },
+   {
+    "phase": "cave-walk-2",
+    "builds": 1,
+    "queries": 797,
+    "cb": 155.503,
+    "steps": 111.503,
+    "inner": 32.158,
+    "outsideSimulation": 44.0,
+    "peakStep": 69,
+    "peakStepCPU": 36.108,
+    "nestedCPU": 7.996,
+    "outsideSolve": 28.112
+   }
+  ],
+  "A2": [
+   {
+    "phase": "meadow-idle",
+    "builds": 1,
+    "queries": 797,
+    "cb": 315.933,
+    "steps": 223.899,
+    "inner": 35.999,
+    "outsideSimulation": 92.034,
+    "peakStep": 7,
+    "peakStepCPU": 55.937,
+    "nestedCPU": 8.005,
+    "outsideSolve": 47.932
+   },
+   {
+    "phase": "cave-walk-2",
+    "builds": 1,
+    "queries": 797,
+    "cb": 111.995,
+    "steps": 87.996,
+    "inner": 23.972,
+    "outsideSimulation": 23.999,
+    "peakStep": 69,
+    "peakStepCPU": 27.995,
+    "nestedCPU": 3.979,
+    "outsideSolve": 24.016
+   }
+  ],
+  "B2": [
+   {
+    "phase": "meadow-idle",
+    "builds": 1,
+    "queries": 797,
+    "cb": 479.253,
+    "steps": 347.268,
+    "inner": 47.6,
+    "outsideSimulation": 131.985,
+    "peakStep": 7,
+    "peakStepCPU": 87.951,
+    "nestedCPU": 12.003,
+    "outsideSolve": 75.948
+   },
+   {
+    "phase": "cave-walk-2",
+    "builds": 1,
+    "queries": 797,
+    "cb": 391.873,
+    "steps": 314.663,
+    "inner": 50.92,
+    "outsideSimulation": 77.21,
+    "peakStep": 71,
+    "peakStepCPU": 206.489,
+    "nestedCPU": 16.027,
+    "outsideSolve": 190.462
+   }
+  ]
+ },
+ "paired": {
+  "A1": [
+   {
+    "phase": "surface-walk-16",
+    "builds": 1,
+    "queries": 797,
+    "cb": 377.782,
+    "steps": 158.23,
+    "inner": 47.645,
+    "outsideSimulation": 219.552,
+    "peakStep": 108,
+    "peakStepCPU": 39.923,
+    "nestedCPU": 7.337,
+    "outsideSolve": 32.586
+   },
+   {
+    "phase": "underground-walk-13",
+    "builds": 0,
+    "queries": 797,
+    "cb": 444.703,
+    "steps": 376.703,
+    "inner": 79.569,
+    "outsideSimulation": 68.0,
+    "peakStep": 246,
+    "peakStepCPU": 185.302,
+    "nestedCPU": 52.054,
+    "outsideSolve": 133.248
+   }
+  ],
+  "B": [
+   {
+    "phase": "surface-walk-16",
+    "builds": 1,
+    "queries": 797,
+    "cb": 431.962,
+    "steps": 203.967,
+    "inner": 66.099,
+    "outsideSimulation": 227.995,
+    "peakStep": 104,
+    "peakStepCPU": 55.894,
+    "nestedCPU": 11.792,
+    "outsideSolve": 44.102
+   },
+   {
+    "phase": "underground-walk-17",
+    "builds": 2,
+    "queries": 797,
+    "cb": 178.284,
+    "steps": 138.29,
+    "inner": 36.24,
+    "outsideSimulation": 39.994,
+    "peakStep": 268,
+    "peakStepCPU": 31.952,
+    "nestedCPU": 3.851,
+    "outsideSolve": 28.101
+   }
+  ]
+ },
+ "limits": "CPU ms. Step includes the native solve. The callback includes all six steps. Residuals overlap no timed solve but contain several different systems. No causal assignment."
+}
