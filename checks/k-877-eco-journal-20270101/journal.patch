@@ -1,0 +1,385 @@
+--- a/src/preview/m04-tour/aerie.ts
++++ b/src/preview/m04-tour/aerie.ts
+@@ -1,3 +1,4 @@
+ // A local entry on the established island. No player, camera, input or save setters.
++import type {FieldNote} from "./notes"
+ import {Vector3,type Camera} from "three"
+ import {dressAerie} from "./aerie-art"
+@@ -16,8 +17,8 @@
+ 
+ export function makeAerie(prior:ReturnType<typeof import("./cascade").makeCascade>,layer:Layer,toast:Parameters<Base>[2],
+-                          visual:Parameters<Base>[3]){
++                          visual:Parameters<Base>[3],entry:FieldNote){
+   const scene=visual&&dressAerie(visual),last=new Vector3(),v=new Vector3()
+   // 1 approach and watch, 2 identify the turn, 3 walk back across the sill.
+-  let stage=0,footing=false,still=false,stamped=false,time=0
++  let stage=0,footing=false,still=false,time=0
+   function rest(){
+     if(time)scene?.fly(-1)
+@@ -42,5 +43,5 @@
+     }
+     if(stage===3&&steady&&pier(p)&&gap(p,home)<.88){
+-      stamped=true;stop();toast("已收录 · 云环逐隼")
++      stop();toast(entry.finish())
+     }
+   }
+@@ -82,5 +83,5 @@
+     const quiz=stage===2&&overlook(p)
+     head.textContent=quiz?"穿过石环后，金隼飞向哪边？":stage?site.title+(stage===3?" · 归港":" · 望云"):
+-      stamped?"已收录 · 云环逐隼":site.title
++      entry.collected?entry.badge:site.title
+     panel.append(head)
+     function choice(glyph:string,label:string,help:string,action:()=>void){
+@@ -92,5 +93,5 @@
+     }
+     if(!stage){
+-      choice("◇",stamped?"重访云环":"看金隼穿环","向北走到白色花穗之间，看亭子右边的风蚀石环。",()=>{
++      choice("◇",entry.collected?"重访云环":"看金隼穿环","向北走到白色花穗之间，看亭子右边的风蚀石环。",()=>{
+         clear()
+         if(layer(p)!=="L+2"||!pier(p))return
+@@ -113,4 +114,4 @@
+   return {step,observe,pause,hint,menu,clear,active:()=>!!stage||prior.active(),
+     snapshot:()=>stage?{...prior.snapshot(),leg:"aerie" as const,index:stage}:
+-      stamped?{...prior.snapshot(),aerie:true}:prior.snapshot()}
++      entry.collected?{...prior.snapshot(),aerie:true}:prior.snapshot()}
+ }
+--- a/src/preview/m04-tour/brook.ts
++++ b/src/preview/m04-tour/brook.ts
+@@ -1,4 +1,5 @@
+ // The existing atlas owns navigation, input, pause and dismissal.
+ // A sighting is earned only after watching from dry ground and walking back.
++import type {FieldNote} from "./notes"
+ import {Vector3,type Camera} from "three"
+ import {terrainSurface} from "../../cartography/ravine-habitat"
+@@ -19,8 +20,8 @@
+ 
+ export function makeBrook(prior:ReturnType<typeof import("./aerie").makeAerie>,layer:Layer,toast:Parameters<Former>[2],
+-                          visual:Parameters<Former>[3]){
++                          visual:Parameters<Former>[3],entry:FieldNote){
+   const deer=visual&&dressBrook(visual,roof)
+   const last=new Vector3(),clip=new Vector3()
+-  let phase=0,footing=false,quiet=false,elapsed=0,recorded=false
++  let phase=0,footing=false,quiet=false,elapsed=0
+   function reset(){
+     if(elapsed)deer?.pose(0)
+@@ -46,6 +47,5 @@
+       if(!quiet&&elapsed)reset()
+     }else if(still&&atHome(p)&&gap(p,home)<1.32){
+-      recorded=true;stop()
+-      toast("已收录 · 芦汀见鹿")
++      stop();toast(entry.finish())
+     }
+   }
+@@ -89,5 +89,5 @@
+     const panel=document.createElement("details"),head=document.createElement("summary")
+     panel.dataset.m04Brook="creekwind-brook";panel.open=true
+-    head.textContent=phase?site.title+(phase===1?" · 望溪":" · 归途"):recorded?"已收录 · 芦汀见鹿":site.title
++    head.textContent=phase?site.title+(phase===1?" · 望溪":" · 归途"):entry.collected?entry.badge:site.title
+     panel.append(head)
+     const b=document.createElement("button"),mark=document.createElement("span")
+@@ -95,5 +95,5 @@
+     b.type="button";mark.className="way-code";mark.textContent=phase?"×":"↟"
+     note.textContent=phase===2?"循原路返回小道，停步收录。":"从桥西沿干坡向北，站定看鹿饮水，等它抬头再退回。"
+-    group.append(phase?"结束观鹿指引":recorded?"重访芦汀":"去溪边观鹿",note)
++    group.append(phase?"结束观鹿指引":entry.collected?"重访芦汀":"去溪边观鹿",note)
+     b.append(mark,group)
+     b.onclick=()=>{
+@@ -108,4 +108,4 @@
+   }
+   return {step,observe,pause,hint,menu,clear,active:()=>!!phase||prior.active(),
+-    snapshot:()=>phase?{...prior.snapshot(),leg:"brook" as const,index:phase,recorded}:recorded?{...prior.snapshot(),brook:true}:prior.snapshot()}
++    snapshot:()=>phase?{...prior.snapshot(),leg:"brook" as const,index:phase,recorded:entry.collected}:entry.collected?{...prior.snapshot(),brook:true}:prior.snapshot()}
+ }
+--- a/src/preview/m04-tour/cascade.ts
++++ b/src/preview/m04-tour/cascade.ts
+@@ -1,5 +1,6 @@
+ // Optional two-stop walk on the existing dry ledge. No transfer, hero,
+ // camera or storage control. The map, foot simulation and focus hooks belong
+-// to the original tour. One journal entry lives for this world session.
++// to the original tour. Only a completed return is recorded.
++import type {FieldNote} from "./notes"
+ import {Vector3,type Camera,type Object3D} from "three"
+ import type {mountCascade} from "./cascade-art"
+@@ -9,14 +10,13 @@
+ type Display={root:Object3D;cascade?:ReturnType<typeof mountCascade>}
+ const {fork,young,watch,points,focusSeconds}=plan
+-const badge="已收录 · 一滴过双檐"
+ const gap=(p:Foot,q:number[])=>Math.hypot(p.x-q[0],p.z-q[2])
+ const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(a*4/Math.PI)&7]
+ const azimuth=(p:Foot,q:number[],yaw:number)=>Math.atan2(q[0]-p.x,p.z-q[2])-yaw
+-export function makeCascade(prior:Prior,layer:(p:Foot)=>string,visual:Display|undefined){
++export function makeCascade(prior:Prior,layer:(p:Foot)=>string,visual:Display|undefined,entry:FieldNote){
+   const art=visual?.cascade
+   if(!art)return prior
+   const showing=art
+   const last=new Vector3(),clip=new Vector3()
+-  let k=0,still=false,aim=false,held=0,stamped=false
++  let k=0,still=false,aim=false,held=0
+   const here=(p:Foot)=>p.x>=-108.1&&p.x<=-92.5&&Math.abs(p.z+160)<2.35&&Math.abs(p.y+26)<.46&&layer(p)==="L-2"
+   const resetTime=()=>{if(held&&k===2)showing.pose(0);held=0}
+@@ -30,5 +30,5 @@
+     const rest=still&&foot&&stride<.006
+     last.set(p.x,p.y,p.z);still=foot
+-    if(k===3&&rest&&gap(p,fork)<1.18){stamped=true;k=4;held=0;return}
++    if(k===3&&rest&&gap(p,fork)<1.18){entry.finish();k=4;held=0;return}
+     if(k>2)return
+     const at=k===1?young:watch
+@@ -57,5 +57,5 @@
+   function hint(p:Foot,yaw:number){
+     if(!k)return prior.hint(p,yaw)
+-    if(k===4)return badge
++    if(k===4)return entry.message
+     const q=k===1?young:k===2?watch:fork,d=gap(p,q)
+     if(k===3&&d<1.18)return "在岔口停步收录"
+@@ -71,5 +71,5 @@
+     const panel=document.createElement("details"),title=document.createElement("summary")
+     panel.dataset.m04Cascade="dew";panel.open=true
+-    title.textContent=k?"悬瀑望台 · 沿北壁寻露":stamped?badge:"悬瀑望台 · 菌檐垂露"
++    title.textContent=k?"悬瀑望台 · 沿北壁寻露":entry.collected?entry.badge:"悬瀑望台 · 菌檐垂露"
+     panel.append(title)
+     const button=document.createElement("button"),mark=document.createElement("span")
+@@ -77,5 +77,5 @@
+     button.type="button";mark.className="way-code";mark.textContent=k?"×":"◇"
+     note.textContent=k?"只停下本次指引，保留已收录的小记":"沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。"
+-    text.append(k?"结束寻露指引":stamped?"再访双檐":"沿北壁寻露",note)
++    text.append(k?"结束寻露指引":entry.collected?"再访双檐":"沿北壁寻露",note)
+     button.append(mark,text)
+     button.onclick=()=>{
+@@ -88,4 +88,4 @@
+   }
+   return {step,observe,hint,pause,menu,clear,active:()=>!!k||prior.active(),
+-    snapshot:()=>k?{...prior.snapshot(),leg:"cascade" as const,index:k,dew:stamped}:stamped?{...prior.snapshot(),dew:true}:prior.snapshot()}
++    snapshot:()=>k?{...prior.snapshot(),leg:"cascade" as const,index:k,dew:entry.collected}:entry.collected?{...prior.snapshot(),dew:true}:prior.snapshot()}
+ }
+--- /dev/null
++++ b/src/preview/m04-tour/notes.ts
+@@ -0,0 +1,37 @@
++// Five completed observations use the same stable visit list as pilgrimage.
++// Active directions, camera dwell, quizzes and poses stay local to each tour.
++import {record} from "../../core/save"
++
++const titles={
++  windward:"风写在松梢",
++  cascade:"一滴过双檐",
++  roost:"月耳菌上的夜哨",
++  aerie:"云环逐隼",
++  brook:"芦汀见鹿"
++}
++
++export function fieldNotes(visits:string[],save:()=>boolean){
++  return (key:keyof typeof titles)=>{
++    const id="windstars.base.journal."+key
++    const badge="已收录 · "+titles[key]
++    let collected=visits.includes(id),message=""
++    function finish(){
++      if(collected)return message="再访 · "+titles[key]
++      // Save v2 rejects lists longer than 8192. Never make an unreadable slot.
++      const index=visits.length
++      if(index>=8192)return message="到访记录已满 · 小记未保存"
++      if(!record(visits,id)){
++        collected=true
++        return message="再访 · "+titles[key]
++      }
++      try{
++        collected=save()
++      }finally{
++        if(!collected)visits.splice(index,1)
++      }
++      return message=collected?badge:"小记未确认保存 · 请检查存档"
++    }
++    return {badge,finish,get collected(){return collected},get message(){return message}}
++  }
++}
++export type FieldNote=ReturnType<ReturnType<typeof fieldNotes>>
+--- a/src/preview/m04-tour/roost.ts
++++ b/src/preview/m04-tour/roost.ts
+@@ -1,4 +1,5 @@
+-// A session-only observation on the existing forest approach. The default
++// An optional observation on the existing forest approach. The default
+ // tour retains every active route, and entering this one is always opt-in.
++import type {FieldNote} from "./notes"
+ import {Vector3,type Camera,type Object3D} from "three"
+ import {terrainSurface} from "../../cartography/ravine-habitat"
+@@ -16,10 +17,10 @@
+ 
+ export function makeRoost(prior:Prior,layer:(p:Foot)=>string,
+-    visual:Parameters<typeof mountRoost>[0]|undefined,collection:Object3D){
++    visual:Parameters<typeof mountRoost>[0]|undefined,collection:Object3D,entry:FieldNote){
+   const grove=visual&&mountRoost(visual,collection,floor)
+   const last=new Vector3(),clip=new Vector3()
+-  let stage=0,standing=false,focus=false,held=0,seen=false
++  let stage=0,standing=false,focus=false,held=0
+   const pause=()=>{focus=false;standing=false;if(stage===1&&held){grove?.pose(0);held=0}prior.pause()}
+-  const reset=()=>{if(stage)grove?.pose(seen?1:0);stage=0;held=0;pause()}
++  const reset=()=>{if(stage)grove?.pose(entry.collected?1:0);stage=0;held=0;pause()}
+   const clear=()=>{reset();prior.clear()}
+   function step(p:Foot,foot:boolean,yaw:number,busy:boolean){
+@@ -32,5 +33,5 @@
+       focus=still&&near(p,watch)&&Math.cos(yaw+.26)>.78
+       if(!focus&&held){held=0;grove?.pose(0)}
+-    }else if(stage===2&&still&&near(p,start)){seen=true;stage=3;held=0}
++    }else if(stage===2&&still&&near(p,start)){entry.finish();stage=3;held=0}
+   }
+   function observe(camera:Camera,dt:number,playing:boolean){
+@@ -50,5 +51,5 @@
+   function hint(p:Foot,yaw:number){
+     if(!stage)return prior.hint(p,yaw)
+-    if(stage===3)return "已收录 · 月耳菌上的夜哨"
++    if(stage===3)return entry.message
+     const q=stage===1?watch:start
+     if(near(p,q))return stage===1?"站稳看北偏西的断木 · 等大鸮回头":"在南侧林口停步收录"
+@@ -61,10 +62,10 @@
+     const panel=document.createElement("details"),head=document.createElement("summary")
+     panel.dataset.m04Roost="silver";panel.open=true
+-    head.textContent=seen&&!stage?"已收录 · 月耳菌上的夜哨":"银月森林 · 月耳鸮巢"
++    head.textContent=entry.collected&&!stage?entry.badge:"银月森林 · 月耳鸮巢"
+     const b=document.createElement("button"),badge=document.createElement("span")
+     const words=document.createElement("span"),note=document.createElement("small")
+     badge.className="way-code";badge.textContent=stage?"×":wayMarks.side.glyph
+-    b.type="button";note.textContent=stage?"保留本局已收录的小记":"在两丛金铃草之间朝北看断木。等大鸮回头，再回到南侧林口。"
+-    words.append(stage?"结束观鸮指引":seen?"再看林鸮":"沿林径看双鸮",note)
++    b.type="button";note.textContent=stage?"保留已收录的小记":"在两丛金铃草之间朝北看断木。等大鸮回头，再回到南侧林口。"
++    words.append(stage?"结束观鸮指引":entry.collected?"再看林鸮":"沿林径看双鸮",note)
+     b.append(badge,words)
+     b.onclick=()=>{
+@@ -76,4 +77,4 @@
+   }
+   return {step,observe,hint,pause,clear,menu,active:()=>!!stage||prior.active(),
+-    snapshot:()=>stage?{...prior.snapshot(),leg:"roost" as const,index:stage,seen}:seen?{...prior.snapshot(),owls:true}:prior.snapshot()}
++    snapshot:()=>stage?{...prior.snapshot(),leg:"roost" as const,index:stage,seen:entry.collected}:entry.collected?{...prior.snapshot(),owls:true}:prior.snapshot()}
+ }
+--- a/src/preview/m04-tour/tea.ts
++++ b/src/preview/m04-tour/tea.ts
+@@ -1,4 +1,5 @@
+ // A local detour, sharing the original tour's input, map, draw and clear hooks.
+-// The standard tour remains the sole owner everywhere else. No game state setters.
++// Only completed wildlife observations can add a stable visit through the original save callback.
++import {fieldNotes} from "./notes"
+ import {Vector3,type Object3D,type Camera} from "three"
+ import {makeTour as six} from "./prism"
+@@ -51,8 +52,13 @@
+ }
+ export function makeTour(layer:Args[0],view:Args[1],d:Args[2],toast:Args[3],
+-  collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D){
++  collected:()=>boolean,visual:Parameters<typeof dressQuay>[0]|undefined,collection:Object3D,
++  visits:string[],save:()=>boolean){
++  const note=fieldNotes(visits,save)
+   const lake=makeLake(six(layer,view,d,toast),layer,toast,visual)
+-  const forest=makeRoost(lake,layer,visual,collection)
+-  const original=makeBrook(makeAerie(makeCascade(makeWindward(forest,layer,visual,collection),layer,visual),layer,toast,visual),layer,toast,visual)
++  const forest=makeRoost(lake,layer,visual,collection,note("roost"))
++  const pine=makeWindward(forest,layer,visual,collection,note("windward"))
++  const ledge=makeCascade(pine,layer,visual,note("cascade"))
++  const island=makeAerie(ledge,layer,toast,visual,note("aerie"))
++  const original=makeBrook(island,layer,toast,visual,note("brook"))
+   if(visual)dressQuay(visual,collection)
+   let k=0,observed=false,focused=false,held=0,stamped=false,attempted=false
+--- a/src/preview/m04-tour/windward.ts
++++ b/src/preview/m04-tour/windward.ts
+@@ -1,3 +1,4 @@
+ // Optional summit observation. All motion, camera and travel remain game-owned.
++import type {FieldNote} from "./notes"
+ import {Vector3,type Camera,type Object3D} from "three"
+ import {wayMarks} from "../../cartography/wayfinding"
+@@ -9,13 +10,12 @@
+ const terrace=(p:Foot)=>Math.abs(p.y-home.y)<.45&&dist(p,home)<7.35
+ const arrow=(a:number)=>"↑↗→↘↓↙←↖"[Math.round(a*4/Math.PI)&7]
+-const stamp="已收录 · 风写在松梢"
+ 
+ export function makeWindward(prior:Prior,layer:(p:Foot)=>string,
+-    visual:Parameters<typeof mountWindward>[0]|undefined,assets:Object3D){
++    visual:Parameters<typeof mountWindward>[0]|undefined,assets:Object3D,entry:FieldNote){
+   const built=visual&&mountWindward(visual,assets)
+   if(!built)return prior
+   const grove=built
+   const last=new Vector3(),clip=new Vector3()
+-  let stage=0,held=0,ground=false,focus=false,recorded=false,retry=false
++  let stage=0,held=0,ground=false,focus=false,retry=false
+   const pause=()=>{
+     focus=ground=false
+@@ -36,5 +36,5 @@
+       focus=ready
+     }else if(stage===3&&still&&dist(p,home)<1.08){
+-      recorded=true;stage=4;held=0
++      entry.finish();stage=4;held=0
+     }
+   }
+@@ -56,5 +56,5 @@
+   function hint(p:Foot,yaw:number){
+     if(!stage)return prior.hint(p,yaw)
+-    if(stage===4)return stamp
++    if(stage===4)return entry.message
+     if(stage===2)return "打开地图 · 步行导航里答题"
+     const out=stage===1,q=out?watch:home
+@@ -72,5 +72,5 @@
+     const panel=document.createElement("details"),head=document.createElement("summary")
+     panel.dataset.m04Windward="pine";panel.open=true
+-    head.textContent=stage===2?"松梢向哪一簇花偏？":recorded&&!stage?stamp:"星落山峰 · 风栖坡"
++    head.textContent=stage===2?"松梢向哪一簇花偏？":entry.collected&&!stage?entry.badge:"星落山峰 · 风栖坡"
+     panel.append(head)
+     const choice=(word:string,note:string,act:()=>void,icon:string=wayMarks.side.glyph)=>{
+@@ -81,6 +81,6 @@
+       b.onclick=()=>{act();close()};panel.append(b)
+     }
+-    if(!stage)choice(recorded?"重访风栖坡":"沿金环看偃松",
+-      recorded?"风从金穗一侧掠过，松梢朝着蓝花低下了头。":"向西南走五米，留在石台上看松梢。再开步行导航答题，走回圆心。",
++    if(!stage)choice(entry.collected?"重访风栖坡":"沿金环看偃松",
++      entry.collected?"风从金穗一侧掠过，松梢朝着蓝花低下了头。":"向西南走五米，留在石台上看松梢。再开步行导航答题，走回圆心。",
+       ()=>{clear();stage=1;last.set(p.x,p.y,p.z)})
+     else if(stage===2){
+@@ -88,13 +88,13 @@
+       choice("冰蓝星花","",()=>{stage=3;held=0;pause()},"?")
+     }else{
+-      const note=document.createElement("small")
+-      note.textContent=stage===1?"在石台上看清树梢，再开步行导航答题。":stage===3?"松梢指向蓝花。回到金环圆心收录。":stamp
+-      panel.append(note)
++      const help=document.createElement("small")
++      help.textContent=stage===1?"在石台上看清树梢，再开步行导航答题。":stage===3?"松梢指向蓝花。回到金环圆心收录。":entry.message
++      panel.append(help)
+     }
+-    if(stage)choice("结束风栖坡指引","保留本局已收录的小记",clear,"×")
++    if(stage)choice("结束风栖坡指引","保留已收录的小记",clear,"×")
+     list.prepend(panel)
+   }
+   return {step,observe,hint,pause,clear,menu,active:()=>!!stage||prior.active(),
+-    snapshot:()=>stage?{...prior.snapshot(),leg:"windward" as const,index:stage,recorded}:
+-      recorded?{...prior.snapshot(),windward:true}:prior.snapshot()}
++    snapshot:()=>stage?{...prior.snapshot(),leg:"windward" as const,index:stage,recorded:entry.collected}:
++      entry.collected?{...prior.snapshot(),windward:true}:prior.snapshot()}
+ }
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -169,18 +169,19 @@
+     "src/preview/m04-tour/cascade-art.ts": "b1b252f14a6a04d1c56e74d202f7203db49fcabd121ae6f25c55039c48742d49",
+     "src/preview/m04-tour/cascade-forge.json": "91b816ce6cde2162ac7f21b83c9fe73ec247d5b497285408dc614543227c02ed",
+-    "src/preview/m04-tour/cascade.ts": "2de1dac0977d401ad79ce0908a808ee41b11c9fe3930e6f60c43714a69ecce63",
++    "src/preview/m04-tour/cascade.ts": "346d79a2356c17b1b452fe019418ae2199dbdc4c6fb61e39740fb9f80dba9b6e",
+     "src/preview/m04-tour/roost-art.ts": "35bce5054a82eb2ebb1d7d8808cc10824be98cb1e3da62615c14d29d69f10e70",
+     "src/preview/m04-tour/roost-forge.json": "125844e8ea44a76a96d37168b4cdae041fc6f8bed373639722986779f625049f",
+-    "src/preview/m04-tour/roost.ts": "e418bc02179268cc866af49c2eaabfc450aaf9c00044ce97dcb923f1ac86754c",
++    "src/preview/m04-tour/roost.ts": "df4180d6e8a9d63f4d21c866da8ba15a3c1aaf47b7dc6f200564ad0ccfa0c138",
+     "src/preview/m04-tour/aerie-art.ts": "2dd31cb628ee8c423e4be0edcb22a8ca059f04e8a0da8be22b04645062551b28",
+     "src/preview/m04-tour/aerie-forge.json": "b01be2b1eabfd2a2a86724d2f2f627f185c0f3361daaac5f58396e223083146b",
+-    "src/preview/m04-tour/aerie.ts": "05de90b79add6f7484ca13cb9b813765febd3f8b3938e4a84976307efc79b8df",
++    "src/preview/m04-tour/aerie.ts": "795883a98139a7684294994c53a4c4029b9aa2f839e2b4ab3ea7b4911c2406c8",
+     "src/preview/m04-tour/brook-art.ts": "cc7ce328e25c6532a28959fa81e90c7093c0d49db7f796806cf2d3609b97c994",
+     "src/preview/m04-tour/brook-forge.json": "8f369cc8f386590d226f0ecd2ff6a98c50017993a76bfb300eb0b811a6bcbc4e",
+-    "src/preview/m04-tour/brook.ts": "6cf32a61d14caf06404af7e66d889bd54830dc43e615c15689a0bca5c67a3adf",
+-    "src/preview/m04-tour/tea.ts": "c860b3ea4c02fa3b80020236dd9cf56ef3c95e381c04da60d35d71e5ea4d48cd",
++    "src/preview/m04-tour/brook.ts": "3340e016b81ff4cbe2290c13c8bafb930a8e4484887127292ec5b9c86b88404d",
++    "src/preview/m04-tour/notes.ts": "6ed2b5e98912c68ccc8fe8d2ff6a1972739614b603fd2bbdd7b20056cabacd31",
++    "src/preview/m04-tour/tea.ts": "648e0930b8863991176d623fea53523dc488afc28930bac1751fcb9062f0ac75",
+     "src/preview/m04-tour/windward-art.ts": "43aec1af1764e47f3a69b26858a8e9fe0b735bdba140cef8ea103b65d46d3a17",
+     "src/preview/m04-tour/windward-forge.json": "d309ee242b3fbc5856b6177882deace17f86f6875f209a6e0a6f32901664f10d",
+-    "src/preview/m04-tour/windward.ts": "e7c21a890e90a2aac05d58ea71b5e2fcfdc70b38b6506ac9eacb8f438115bba4",
++    "src/preview/m04-tour/windward.ts": "47c7d8fccd7e89c46c4648a6f46deb7c839ece9aa68392b868332e39c51b3424",
+     "src/preview/m04-tour/tea-art.ts": "9ae0585c31ab0caa07750d4b6b0c826fcf459de4d4d481e214ec1c152b97c750",
+     "src/preview/m04-tour/paths.ts": "b57e86495f936d1333539bc5bfd6cbc3701e20e0212e773242ef406f97d63f89",
+@@ -215,5 +216,6 @@
+     after('{"visual":true,"discovery":true},canvas.dataset);',
+       '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
+-      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast,()=>found.includes(3),m04d.visual,assets.scenery.scene);');
++      '    ridge:()=>m04d.visit?.snapshot().phase??"idle",star:()=>!!m04d.base.session?.snapshot().collected.length},toast,()=>found.includes(3),m04d.visual,assets.scenery.scene,\n'+
++      '    book.data.visits,()=>{if(!canWrite||lens||!book.writable)return false;save();return book.writable});');
+     after('    m04d.step(p, !transported && !rail?.busy() && phys.grounded && !game.air && !game.climb && !game.glide && !game.fly && !game.swim);',
+       '    if(m04tour.active())m04tour.step(p,!transported&&!rail?.busy()&&phys.grounded&&!game.air&&!game.climb&&!game.glide&&!game.fly&&!game.swim,yaw,!!rail?.busy());');
