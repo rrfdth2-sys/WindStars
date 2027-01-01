@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 09:40（UTC+8）｜铁路固定件结构复核 HOLD，W01 离线读取器通过
+
+- [e26ebab](https://github.com/rrfdth2-sys/WindStars/commit/e26ebab85652725082458629293fd39674fec831) [报告](https://github.com/rrfdth2-sys/WindStars/blob/e26ebab85652725082458629293fd39674fec831/checks/p0-876-drybank-rail-structure-20270101/README.zh-CN.md)：14 项回读，报告 blob `915286590abb2a92b20bc1cb130cd111ead41a38`。原版 DryBank 876 两铁路根每相机 800 次提交：498 件已试 P0-132 区域实例，88 批原生实例轨道，175 活动/安全，29 分区散件，10 其他固定件。9 根独立重复轨枕两相机最多省 16/3932（0.407%，面数不变），不重复实施；P0-132 曾验证无重复矩阵上传但转镜仅 3/6 更快，且有 1/255 像素差，HOLD 原版。镜面与铁路交集 800 笔，不相加；非 GPU 耗时。
+- W01 原 155 项核对，新离线读取器 20 项时序/负例通过；可取得整帧 GPU 计时（若支持且有效），当前缺分通道 GPU/线程 CPU。设备 P50/P95、像素、新旧 A/B、Windows、Android 均 NOT RUN。未改交付包或原游戏。停同类实例化，等待真实 W01 记录，再决定何处攻关。预览仍 **72.5/100**，09:40 实查 Work/Codex 99%。主干、冻结基线、用户档、C03、联锁、双挡架原样；新轨 0 m，未生成 APK。
+
 ## 2027-01-01 03:03（UTC+8）｜独立桌面存档导出→新版原菜单预览 PASS，夜间检查点
 
 - [183cd3c](https://github.com/rrfdth2-sys/WindStars/commit/183cd3cf487f1e68be0a8d4cdc9b72bb32d75670) [报告](https://github.com/rrfdth2-sys/WindStars/blob/183cd3cf487f1e68be0a8d4cdc9b72bb32d75670/checks/k-876-drybank-desktop-qa-20270101/README.zh-CN.md)：原454818c和DryBank 876启动器独立QA只新增3个文件，原各120运行/101Web/70资源保留。受信主页面原可见按钮主动点击门控、一次性随机凭据、同源原封装校验、固定本地新文件/防覆盖/回读成功才确认，无网络上传、与W01诊断独立。禁WebGL隔离Chromium合成夹具旧版原菜单真点击导出542B，关闭后文件完整；新版原文件选择→预览1观景点1星光→取消，347B主档与23B兼容档不变，未授权/复用/重名拒绝。15,282B私有八项增量独立回读，未重打大包。
