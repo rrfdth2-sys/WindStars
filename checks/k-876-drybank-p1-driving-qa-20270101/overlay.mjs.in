@@ -1,0 +1,57 @@
+// Optional QA folder. Node built-ins only until the P1 files and the local overlay are checked.
+import assert from 'node:assert/strict';
+import {readFileSync as read,readdirSync,lstatSync,existsSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
+import {basename,dirname,extname,join,resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const self=fileURLToPath(import.meta.url),extra=dirname(self);
+export const root=dirname(extra);
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const fingerprint='@SELF@';
+const profileName='@PROFILE@';
+const pins=@PINS@;
+export const expected='@WEB@';
+const original='@P1@';
+const cssFile='@FILE@';
+const addon='p1-driving.css';
+function regular(p){
+  const st=lstatSync(p);
+  assert(st.isFile()&&!st.isSymbolicLink(),'需要原始普通文件 '+basename(p));
+  return read(p);
+}
+function preflight(){
+  assert.equal(basename(extra),'P1-Driving-QA','请只放置一个原名 P1-Driving-QA 文件夹，勿套叠或改名');
+  assert(lstatSync(extra).isDirectory()&&lstatSync(root).isDirectory(),'增量目录不匹配');
+  assert.deepEqual(readdirSync(extra).sort(),['Play-Driving-QA.cmd','driving.mjs',addon],'增量文件缺失、重复或多余');
+  const code=regular(self).toString('utf8');
+  assert.equal(hash(code.replace(fingerprint,'0'.repeat(64))),fingerprint,'驾驶 QA 启动器校验失败');
+  assert.equal(hash(regular(join(extra,'Play-Driving-QA.cmd'))),'@CMD@','驾驶 QA 入口不匹配');
+  const delta=regular(join(extra,addon));
+  assert.equal(hash(delta),'@ADD@','驾驶样式缺失、损坏或重复');
+  for(const [name,digest]of Object.entries(pins)){
+    assert.equal(hash(regular(join(root,name))),digest,'需要原 DryBank 876 与 P1 四文件 · '+name);
+  }
+  return delta;
+}
+const delta=preflight();
+const p1=await import(pathToFileURL(join(root,'desktop.mjs')));
+assert.equal(p1.expected,original);
+export const entry=p1.entry;
+export function desktopAssets(){
+  const {files,patched}=p1.desktopAssets();
+  assert.equal(hash(JSON.stringify(files)),original,'Desktop P1 清单不符');
+  const f=files.find(x=>x.name===cssFile);
+  assert(f&&!patched.has(cssFile)&&f.sha256==='@BASECSS@','请不要叠加其他补丁');
+  const src=regular(join(root,'web',cssFile));
+  assert(hash(src)===f.sha256&&!src.includes(delta),'请恢复原样式');
+  const body=Buffer.concat([src,Buffer.from('\n'),delta]);
+  const digest=hash(body);
+  assert.equal(digest,'@NEWCSS@','驾驶样式合成失败');
+  const next=files.map(v=>v===f?{name:cssFile,bytes:body.length,sha256:digest}:v);
+  assert.equal(hash(JSON.stringify(next)),expected,'驾驶 QA 清单不符');
+  patched.set(cssFile,body);
+  return {files:next,patched};
+}
+export function validate(){return desktopAssets().files}
