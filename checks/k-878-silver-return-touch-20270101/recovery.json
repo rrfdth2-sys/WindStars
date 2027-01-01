@@ -1,0 +1,130 @@
+{
+ "fromCommit": "cb32616128d7f04a5487b9e6bba22a204f0bdd73",
+ "fromPath": "checks/k-878-silver-to-tide-20270101",
+ "existingDelta": {
+  "back-build.py": {
+   "sha256": "78bae1e05d4c4900e37a95e0d6b11576b6895570dc9db82f9c111e82907b1425",
+   "bytes": 9327
+  },
+  "return.patch": {
+   "sha256": "f9a8d1f8ea089c2dcdf8add7ba11c618519494d81bc1dcbe00c7ca68312c6f04",
+   "bytes": 6185
+  },
+  "back-source.json": {
+   "sha256": "8858d87c43a5809940ddcf784d34d9f17ed612441308af9e91f05a885bf2f164",
+   "bytes": 1114
+  },
+  "back-build.json": {
+   "sha256": "ecc03de16b9224f793e69c9482395f5d501f286897fa79625af27aa181268ac2",
+   "bytes": 800
+  }
+ },
+ "reusedBytes": 17426,
+ "privateInputs": "prior 878 direct build + locked kit, SHA256SUMS 32da9a8a3c165830942ed0890b7beaca89894ec4060f6914d32a7b5ef55176f1",
+ "priorOutput": {
+  "source.json": "7343fcad6bab1d1ec5d9d39e9392418b0370f793139eee2c01fb4979bc2d8434",
+  "build.json": "ba76adfbfa6d4add171fc134662658307becb5b82a90959c4211510af890da68",
+  "launcher.json": "7aa10b78bbe86cea7dabcc2d00a33fa4f73f7304f9cb89deca65d4ee5e9abe82",
+  "files.json": "4c3756b622a2c3a715d0c28ed6535523bceaf1dd36445d44b5f61fcf39e28112"
+ },
+ "originalPlayerFiles": 123,
+ "originalDirectFiles": 121,
+ "unchangedAssetBytes": 22782773,
+ "sourceProof": {
+  "oldSource": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+  "oldWeb": "4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f",
+  "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+  "sourceFiles": 878,
+  "changed": {
+   "src/preview/m04-tour/guide.ts": [
+    "e1c219cc4a6a180c7b00ec0d2046325b088803dabc1b6ed50c9014ffc34aa495",
+    "9c09f920b6270956ea8ffcdbb8fb4eeaef561c6ef03347df578572926c4fcd06"
+   ],
+   "tools/m04-69.mjs": [
+    "b0046636f6e81806821a8e1ebbb43d18045dc6cd2e213bab2f4ce3f385728a08",
+    "beaace45948013d4cc2462e18b792781bfb4b48ea33763567f215d4b4ad758a0"
+   ]
+  },
+  "otherIdentical": 876,
+  "guide": "9c09f920b6270956ea8ffcdbb8fb4eeaef561c6ef03347df578572926c4fcd06",
+  "pins": 105,
+  "duplicateRefused": true,
+  "reverted": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+  "patch": "f9a8d1f8ea089c2dcdf8add7ba11c618519494d81bc1dcbe00c7ca68312c6f04",
+  "flags": "c91cf318d2ae614a6bf620bfca201057ee93250dcb0185fa5fefad8587f31be1",
+  "dependencies": 3234,
+  "lock": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+ },
+ "verifiedBuild": {
+  "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+  "sourceFiles": 878,
+  "pins": 105,
+  "effective": 57,
+  "storage": 30,
+  "rejected": 6,
+  "entries": 101,
+  "identicalAssets": 70,
+  "typecheck": true,
+  "runtime": "a340a2adca614f8eaf04309fa599d2cf146e21f8521491d1a6d3117af4153a99",
+  "flagsAdded": [],
+  "manifest": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+  "index": "assets/index-CHFaaDOy.js",
+  "indexSHA": "c0f1a7c54941e50e114d43eb2f0f7a4a810fd8a4ac8e5cd7aac59f895236d1c7",
+  "css": "assets/index-DEWQLl1Z.css",
+  "cssSHA": "0782fd90af0540c52cea0f08b3309765547532dba2b5c204b80bdf10b810f514",
+  "observer": "e6670753621aba3c51896612de887f844f379f9290a32f6d16ec89e2b78a8560",
+  "chunks": 29,
+  "reachable": 29,
+  "direct": true,
+  "unchangedWebFiles": 86
+ },
+ "candidate": {
+  "web": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+  "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+  "profile": "R8-63-127K-878-Silver-Return-Candidate-20270101",
+  "launcher": "d80771d1c5162fb889d9e0a7697550d57b5469fa93fca1988b1d77b53a1bf6ce",
+  "cmd": "3a141ff5f73cb10deefb406c45ab6a8e6290ff710a51754dd0ec0d5e685d8303",
+  "port": "c2e2060d3b51c515646df989dd33cdfabebb79e1b985f8553903de08ce81305e",
+  "directFiles": 121,
+  "webFiles": 101,
+  "art": 70,
+  "runtime": 17,
+  "css": "assets/index-DEWQLl1Z.css",
+  "index": "assets/index-CHFaaDOy.js",
+  "memoryOverlay": false,
+  "chromium": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121"
+ },
+ "sharedUnchangedBaseLinks": 94,
+ "changedOrNewIndependent": 16,
+ "independentMatch": {
+  "source.json": "8858d87c43a5809940ddcf784d34d9f17ed612441308af9e91f05a885bf2f164",
+  "build.json": "ecc03de16b9224f793e69c9482395f5d501f286897fa79625af27aa181268ac2",
+  "launcher.json": "8edd1add7dcbe9adb7d87946b31bdc5ad394c21bbb024ab50ae3ea2b3bfef58f",
+  "files.json": "78086dd9d88a842eef246a715835821ae2eaf5af1429c847b31d16a8941e67fe"
+ },
+ "matchedFiles": 121,
+ "matchedBytes": 36173965,
+ "moduleOnly": {
+  "evidence": {
+   "sha256": "c019031a6574bb59c069a26ccbb6886191c168154fa0a7153c1df3505986117e",
+   "bytes": 2236
+  },
+  "labels": [
+   "沿站台走向外坡",
+   "向东下坡，勿穿轨",
+   "向东北接上东坡",
+   "绕到车场北端外",
+   "在轨端外向西转",
+   "朝北坡双石走",
+   "沿双石东侧上坡",
+   "向西南上坡脊",
+   "过脊线放慢脚步",
+   "缓行下坡到站坪东",
+   "外沿小转弯，勿穿轨",
+   "沿站坪入口缓行",
+   "沿站坪中线缓行",
+   "在站台中部站稳"
+  ]
+ },
+ "newZip": false
+}
