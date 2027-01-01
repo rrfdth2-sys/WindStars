@@ -1,0 +1,22 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1523,7 +1523,8 @@
+         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
+       const next = route.next, layer=ridingLayer??world.layer(p);
+-      const signed=underground && wayfinding.hasLocalMarker(p,layer);
++      // Proximity does not prove readable text. Keep real directions even by a plaque.
++      const forkHint = underground ? mineHint(p) : "";
+       el("route").textContent = underground
+-        ? (signed ? "" : "✧ " + mineHint(p))
++        ? (!forkHint && wayfinding.hasLocalMarker(p,layer) ? "" : "✧ " + forkHint)
+         : next
+           ? "✧ " +
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -110,5 +110,5 @@
+     "src/resources/e10b-approved.json": "219003ba9ec4d49606f26a3a1e9bf36588218e0c58c8901b1e2dd3a24a8f5e59",
+     "studio/forge/scatter.ts": "a5a19072ad7f5794b5a8864770042a2ab2b47b1df7ea57a2b46b4804cecab6ad",
+-    "src/main.ts": "e703aadceaf4cae5f5b46180b0dfe7c5c79038eeea714f23bbcb111ded304289",
++    "src/main.ts": "45dccd906d9c94b8f70b573aedfe961cfec3d37ad911243b14ce8b45767d7fdd",
+     "src/world/world.ts": "c4f0d5fed89c77c4a7cfd9c9fad4478481c3c0fd5b40fa3c95606f9b3e07351f",
+     "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
