@@ -1,0 +1,107 @@
+{
+ "scope": "Pinned A06 minified handlers in VM. Simulated DOM, storage, world confirmation and WebMessage ports. Actual prior test file, no player data. No Android runtime, gameplay or browser cold start.",
+ "entry": "221648900c099d87f2d744e1ef2709c19f53f819657a0df1edf014e115e31e7a",
+ "cuts": {
+  "protocol": [
+   3114,
+   4072,
+   "5602bbc4a54c865bb01d7dda3d977c5f9ac93ed4c435a95e2eff50af4d92562a"
+  ],
+  "save": [
+   8337,
+   12850,
+   "1104be582f54ee2e48252a6f21ee7b3d51a20281dc18c3384d11b23c8b25eb0d"
+  ],
+  "scope": [
+   1155802,
+   1157802,
+   "9838f2c5ccd723563c50c953b2479d5216066bfb64b2a4501a12e4e5e6f38b5a"
+  ],
+  "endpoint": [
+   1045015,
+   1045796,
+   "2173b952f5897fa2ee003cd1b49c6a026913ab0d546cd65bdaaa53f82ea23d88"
+  ],
+  "exportAndMenu": [
+   1048368,
+   1055082,
+   "554102e75da1d650e8b49c6150872350864c40feffa1321cf295b9b3a6d3164c"
+  ],
+  "selection": [
+   1158159,
+   1158224,
+   "36ff7e52699246bf7bccf696a46dcb3ef900a6ded83a4d5d948f6b8ee5cc5730"
+  ]
+ },
+ "checks": [
+  "damaged A06 scope stops before any prior slot reads",
+  "unexpected entry fails before storage",
+  "failed world confirmation does not seed a slot",
+  "new v2 slot separated from A01-A05, desktop, earlier preview and original",
+  "frame port cannot export a save and HTTP 200 cannot activate desktop bridge",
+  "previous journal save previews without write",
+  "cancel leaves backup and both slots alone",
+  "mismatched envelope refuses changed journal and leaves slots alone",
+  "valid selection clears previous failure, preserves pre-confirmation bytes",
+  "explicit restore receives original v2 bytes and stores pre-import backup",
+  "stale page cannot overwrite imported save",
+  "missing or wrong-layer position rejected without writing",
+  "reopen exact natural journal payload",
+  "existing note returns repeat message without writing",
+  "unsaved visit rolls back without reward or added ID",
+  "Android save re-export matches all 782 original bytes",
+  "previous backup exported by save port, not frame port",
+  "export refreshed only the legacy mirror after restore and further saves leave all bytes alone",
+  "compatibility mirror still only carries open and found",
+  "concurrent update blocks restore and backup",
+  "earlier A04 menu export without notes previews",
+  "pre-journal format loads, zero invented notes",
+  "no prior key values read, written or removed"
+ ],
+ "protectedKeys": 48,
+ "priorValueReads": 0,
+ "importToExportOrder": [
+  "backup",
+  "main",
+  "mirror"
+ ],
+ "oldKeyWrites": 0,
+ "slots": [
+  "windstars.drybank877.trace6.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+  "windstars.drybank877.trace6.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+  "windstars.drybank877.trace6.windstars.u01-g-m02-unified-copy-v2.windstars.backup.import"
+ ],
+ "sourceReadOnly": true,
+ "sourceFileSHA": "c8babfa6363f5ac2ac3183551a1942b28aa9512bf9e63fe372a0412d3c1c47af",
+ "preJournalA04": {
+  "fixture": true,
+  "bytes": 515,
+  "exportSHA": "92d875e3877402640d054890eb715dedb3db0a1944b86ae5ecfdd0d33b546ec6",
+  "notes": 0
+ },
+ "sourceBytes": 782,
+ "payloadSHA": "0f369dd77669450517b1a15ad35c6fdf52c0ab369ab9c79ed4996fa680306d92",
+ "restoredPayloadSHA": "0f369dd77669450517b1a15ad35c6fdf52c0ab369ab9c79ed4996fa680306d92",
+ "newBackupSHA": "e014132234fc5dcb335d70b9799911fbdeb42ed37248ab2dacb0410dd9f2b10c",
+ "visitIDs": [
+  "windstars.base.trail.summit",
+  "windstars.base.journal.windward"
+ ],
+ "allRestoredFields": [
+  "worldId",
+  "saveSchemaVersion",
+  "unlocked",
+  "stars",
+  "quests",
+  "items",
+  "visits",
+  "enabled",
+  "position",
+  "clock",
+  "prefs"
+ ],
+ "reexportSHA": "c8babfa6363f5ac2ac3183551a1942b28aa9512bf9e63fe372a0412d3c1c47af",
+ "androidSaveRequests": 2,
+ "desktopOffers": 0,
+ "boundary": "Prefix discovery may enumerate key names. Visit callbacks checked directly. No new gameplay claim."
+}

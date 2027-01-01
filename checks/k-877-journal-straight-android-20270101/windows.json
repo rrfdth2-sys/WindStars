@@ -1,0 +1,96 @@
+{
+ "base": [
+  "test-fixture"
+ ],
+ "errors": [
+  "A04",
+  "wrong build",
+  "wrong source",
+  "window",
+  "missing frame",
+  "corrupt clock",
+  "fixed count"
+ ],
+ "fixtureExcluded": true,
+ "holds": [
+  [
+   "missing GL target",
+   "draw-buffer-unverified"
+  ],
+  [
+   "wrong physical width",
+   "draw-buffer-unverified"
+  ],
+  [
+   "missing first render area",
+   "draw-buffer-unverified"
+  ],
+  [
+   "viewport changed",
+   "viewport-changed"
+  ],
+  [
+   "wrong start canvas",
+   "draw-buffer-unverified"
+  ],
+  [
+   "mismatched DPR",
+   "draw-buffer-unverified"
+  ],
+  [
+   "mismatched render ratio",
+   "draw-buffer-unverified"
+  ],
+  [
+   "wrong quality",
+   "quality-or-scale"
+  ],
+  [
+   "adaptive on",
+   "quality-or-scale"
+  ],
+  [
+   "scaled",
+   "quality-or-scale"
+  ],
+  [
+   "resized mid-run",
+   "target-changed"
+  ],
+  [
+   "GPU timing",
+   "gpu-optional-timing-enabled"
+  ],
+  [
+   "menu",
+   "menu-or-unrendered"
+  ],
+  [
+   "layer switch",
+   "layer"
+  ],
+  [
+   "lost buffer",
+   "meter-or-guard"
+  ],
+  [
+   "fall back",
+   "meter-or-guard"
+  ],
+  [
+   "interrupted",
+   "partial-window"
+  ],
+  [
+   "bad P50",
+   "gap-summary"
+  ]
+ ],
+ "landing": [
+  "test-fixture",
+  "partial-window",
+  "travel"
+ ],
+ "noDeviceFPS": true,
+ "scope": "Only the offline reader and synthetic fixtures."
+}

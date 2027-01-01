@@ -1,0 +1,89 @@
+{
+ "scope": "Node port and JVM only. Picker messages simulated; document provider NOT RUN.",
+ "results": [
+  {
+   "name": "synthetic-manual",
+   "bytes": 105307,
+   "sha": "0c9ebaf533f8c3b606e06b72c1ea10b99153e0958378db0ce47630f5b5be02e9",
+   "commands": [
+    [
+     "begin",
+     86
+    ],
+    [
+     "chunk",
+     32813
+    ],
+    [
+     "chunk",
+     32813
+    ],
+    [
+     "chunk",
+     32813
+    ],
+    [
+     "chunk",
+     32813
+    ],
+    [
+     "chunk",
+     9385
+    ]
+   ],
+   "replies": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "picker",
+    "written"
+   ],
+   "statuses": [
+    "正在传送本机记录，请稍候…",
+    "请选择保存位置，等待系统写入回执…",
+    "已写入所选 JSON 文档。"
+   ],
+   "javaByteEqual": true,
+   "streamFailuresChecked": [
+    "null",
+    "write",
+    "flush",
+    "close"
+   ]
+  },
+  {
+   "name": "synthetic-landing",
+   "bytes": 5694,
+   "sha": "47c5186506527ac561a59dc1d289bcf4beba973911b521a947ee271974aab162",
+   "commands": [
+    [
+     "begin",
+     84
+    ],
+    [
+     "chunk",
+     7637
+    ]
+   ],
+   "replies": [
+    "next",
+    "picker",
+    "written"
+   ],
+   "statuses": [
+    "正在传送本机记录，请稍候…",
+    "请选择保存位置，等待系统写入回执…",
+    "已写入所选 JSON 文档。"
+   ],
+   "javaByteEqual": true,
+   "streamFailuresChecked": [
+    "null",
+    "write",
+    "flush",
+    "close"
+   ]
+  }
+ ]
+}
