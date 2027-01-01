@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 13:00（UTC+8）｜P1驾驶QA真实渡风台到访、拾星及离开复访闭环 PASS
+
+- [cef8e16](https://github.com/rrfdth2-sys/WindStars/commit/cef8e16630c57ab81fd26d35ee2c19ce06b09f66) [报告](https://github.com/rrfdth2-sys/WindStars/blob/cef8e16630c57ab81fd26d35ee2c19ce06b09f66/checks/k-876-p1-wind-island-20270101/README.zh-CN.md) 14文件回读，blob `6304d52fcb25674089359b52f397f96380b1b2ec`，已交付同QA高档800×400 Chromium SwiftShader新隔离进度、仅初始合法地图L+1 X−71.6/Z−79.2。落地距离中心6.811m，初始到访与星光0；第140步实走触发渡风台到访、194步拾030星光，地图循星0/7→1/7，星光1/30。步行离开两触发圈(7.196m)后回中心，三段6.728+7.116+7.653=21.497m，506重开地图仍1/7、1/30，无重复提示/奖励写入。主档510/536B、兼容23→25B，真实持久存储主档/兼容字段已写读回，未浏览器冷启验证。77去重显示观测、36可信触摸，最大邻间6步；92步离地、98接地相差0.073311m，严格全程接地FAIL不放宽，后69观察接地。龙翼原满值只提示未证明实际补满。未全7站/30星、原用户档迁移/联运/Windows/Android硬件FPS未测；原101项、70美术、原图画质、冻结、主干PR、档、联锁双挡架同，0新轨无APK。预览72.5/100，实查83%。
+
 ## 2027-01-01 12:44（UTC+8）｜P1 驾驶触控独立QA增量已交付
 
 - [a9e4a21](https://github.com/rrfdth2-sys/WindStars/commit/a9e4a211a48fcca73199523e6539434be4a6cc77) [报告](https://github.com/rrfdth2-sys/WindStars/blob/a9e4a211a48fcca73199523e6539434be4a6cc77/checks/k-876-drybank-p1-driving-qa-20270101/README.zh-CN.md)，两次提交21文件回读，报告blob `a8325c5ab7689927063a72aa76c82afa3256b56c`。原DryBank876+P1四文件输入，QA独立新Profile和内存CSS 674B，供用户的私有ZIP 9,148B SHA256 `6bdf95e59194e58b904df7e1d4355356fa6d8f6b3cadf911c34e581199a955af` 已新目录独立回读，17离线负例全拒，原124项撤回同；101有效Web与f65e95d逐字同，100项和70美术、所有JS未变。真实高档800×400 Chromium一次新档，11个触摸33可信事件目标同，草原出生/设置导出导入可命中(未实际点)/合法潮汐地图/原矿车1.800m零速登坐下车恢复，驾驶中心288/342/427/512、停靠112×44，5关键相位联锁双挡架同、89请求。旧P1迁移和驾驶1.5m分别有据但未拼接；本轮不发车、不复测迁移与升井，旧7.3cm严格FAIL/7步采样FAIL仍保留。Windows批处理、Android、真机FPS未测。12:44私发增量说明，原P1/原图/冻结/存档/主干PR/双挡架保持，新轨0m、无APK。72.5/100，实查84%。
