@@ -1,5 +1,9 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 12:25（UTC+8）｜P1 停靠文案按键剩余横移修复实景 PASS
+
+- [f65e95d](https://github.com/rrfdth2-sys/WindStars/commit/f65e95d091451416b9b9bdbb9967b773e93957aa) [报告](https://github.com/rrfdth2-sys/WindStars/blob/f65e95d091451416b9b9bdbb9967b773e93957aa/checks/k-876-drybank-p1-berth-label-20270101/README.zh-CN.md)，32项回读，blob `64a7b6fbdd8d755e4ab49a0f134a556b785a23a3`。7617ec1追加385B、原P1组合816B，可逆CSS仅保留六字宽度；四横屏含432×280，120组1000可信DOM事件，旧后退边缘误点前进/前进边缘画布复现，候选32次边缘持按原键、文案变化零位移，设置取消等过。实际独立800×400高档WebGL原矿车往返1.500m，21触点105事件150显示采样，124在座四键中心288/342/427/512固定，停靠112×44px，文案四次变化不裁剪，后退左界2.01px原位松手正确；两次转辙零速无许可、主动停靠取消再选、齿轮及下车恢复。旧开局7.3cm离地FAIL原样，本局102→109步间隔>6严格FAIL，随后143采样接地；未重跑升井/全联运/迁移，双指与取消仅DOM，Android/Windows/FPS未测。原124项、70美术及游戏JS同，一项CSS资源变化。生产默认OFF，原图画质、主干PR、冻基、用户档、联锁双挡架不变，0新轨无APK。预览72.5/100，实查85%。
+
 ## 2027-01-01 12:19（UTC+8）｜地形候选真实浏览器启动及落脚通过，截图超时保留 HOLD
 
 - [8ecff64f](https://github.com/rrfdth2-sys/WindStars/commit/8ecff64f44ab9ee56d483766386cbb890e1199a0) [报告](https://github.com/rrfdth2-sys/WindStars/blob/8ecff64f44ab9ee56d483766386cbb890e1199a0/checks/p0-876-drybank-land-live-20270101/README.zh-CN.md)，9项逐项回读，报告blob `15fe75eb01cec0e2bc5f622f6d10b07fb31c1041`。原3ed22fc独立QA一次真实Chromium158 SwiftShader WebGL2高档844×390，原101校验、89请求、候选主模块内存命中一次，首末表3233格，100双LOD/23外延、529开口、开端碰撞与随机同原；共同出生三个步号21字段与原d1c3662一致，不冒充同批速度或像素对照。导航至ready74.281s，高档接地提交首次74.719s、构造2.406s、M至DOM512.3ms、点碧峡至接地2.352s，约7.3cm短暂下落后7接地待机观测，17变化步样本安全/联锁双挡架同。最长39.823s任务在地形完成15.208s后启动，不能归因栈/上传/绘制，截图105s超时、接缝与HUD实际像素未证明、短走按保护条件NOT RUN，无重试。真实硬件性能/同批A/B仍NOT RUN，生产HOLD OFF，继续以实际运行CPU热点为优先，停止软绘启动循环。原包、主干PR、冻基、正式图、用户档、双挡架不动，0新轨无APK。72.5/100，实查86%。
