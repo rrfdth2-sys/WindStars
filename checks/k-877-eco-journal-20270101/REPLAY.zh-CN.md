@@ -14,7 +14,9 @@ python3 -B web-check.py | cmp - web-checked.json
 
 ## 离线复建
 
-使用 Linux x86-64、Python 3.12、Node.js 24.24.0、Git，保留符号链接和可执行文件能力，至少预留 1 GiB 可用空间。输入为已经授权的私有地形版开发恢复归档 `WindStars-DryBank-Terrain-Offline-20270101.zip`。外层 SHA-256 为 `2be7ef59d08e98e380ddba5b25ad4e45cd8571169f61c16c84e169d89b729a6d`。使用新目录解压外层，内层 ZIP 不动。无须提交私有归档、下载依赖、替换原目录或访问真实玩家档。
+使用 Linux x86-64、Python 3.12、Node.js 24.24.0、Git，保留符号链接、硬链接和可执行文件能力，至少预留 1 GiB 可用空间。输入为已经授权的私有地形版开发恢复归档 `WindStars-DryBank-Terrain-Offline-20270101.zip`。外层 SHA-256 为 `2be7ef59d08e98e380ddba5b25ad4e45cd8571169f61c16c84e169d89b729a6d`。使用新目录解压外层，内层 ZIP 不动。无须提交私有归档、下载依赖、替换原目录或访问真实玩家档。
+
+**复建输出和内层开发输入需要位于同一文件系统。** 原构建器直接硬链接复用运行件。一次跨盘复建在写入运行目录时返回 EXDEV，未生成可用入口。保留该失败，换回同一文件系统的另一新目录后复建成功。两份正式参与比对的构建均已独立通过启动器核对，逐字节对照 [121 个运行文件](rebuild.json)，未复用同一文件实体。
 
 从本检查目录开始，TERRAIN 指向已解压外层中含 build-land.py 的目录，WORK 指向一个独立空目录，二者用绝对路径。直接调用原归档中的 build-land.py 得到干净 121 项运行文件。外层的 rebuild.py 最后还会追加说明与交付校验表，追加后的 123 项玩家目录不作为这里的输入。
 
@@ -41,6 +43,12 @@ node "$APP/play.mjs" --verify
 ```
 
 校验应返回 `OK 101 94f373cf6d12dc75ce3d63a56b2d94620ac70d517abde264e088aee502eb632b`。玩家运行文件在 APP，独立源码在 OUT/source/coach，编译用的 node_modules 链接至 BASE 中的固定依赖。不要移走开发基线再调用源码工具。保留的启动命令为 Play-High.cmd。新资料目录为 `R8-63-127K-Eco-Journal-20270101`。原入口和旧资料目录不变。此提交未附玩家包，也没有修改外层恢复归档。
+
+**两份已完成输出的比对**　若有两套按上方步骤从不同基线目录生成的结果，BASE2 和 OUT2 分别指向第二套，使用下面的命令。无需故意制造跨盘失败。
+
+```bash
+python3 -B "$HERE/rebuild.py" "$BASE" "$OUT" "$BASE2" "$OUT2" | cmp - "$HERE/rebuild.json"
+```
 
 ## 按需重放
 
