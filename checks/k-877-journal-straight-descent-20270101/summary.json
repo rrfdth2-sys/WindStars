@@ -1,0 +1,1433 @@
+{
+ "source": "c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d",
+ "web": "b571493a29fe120239530cf64058295e7b2cf7554e58e7fbf815bd73e974c9e1",
+ "player": "2eb6289d00bb1febc16d104f11694591131e7daf482e3593213ccee9bff23c28",
+ "frameSamples": 2607,
+ "steps": 15643,
+ "otherRuns": {
+  "a1": 6,
+  "a2": 24,
+  "a3": 36,
+  "a4": 799
+ },
+ "soleMapSolve": 37,
+ "landed": [
+  -97,
+  -25.942000381469725,
+  -201
+ ],
+ "body": 803158892473,
+ "owned": [
+  7784,
+  5,
+  2
+ ],
+ "activeRange": [
+  106,
+  307
+ ],
+ "colliders": [
+  19368,
+  19384
+ ],
+ "controls": [
+  [
+   6,
+   "walk"
+  ],
+  [
+   397,
+   "board"
+  ],
+  [
+   427,
+   "ride"
+  ],
+  [
+   12391,
+   "exit"
+  ],
+  [
+   12421,
+   "walk"
+  ],
+  [
+   15493,
+   "board"
+  ],
+  [
+   15523,
+   "ride"
+  ],
+  [
+   15559,
+   "exit"
+  ],
+  [
+   15589,
+   "walk"
+  ]
+ ],
+ "strictGround": [
+  1,
+  2,
+  3,
+  38,
+  39,
+  40,
+  12544
+ ],
+ "approach": {
+  "first": 67,
+  "last": 391,
+  "xz": 8.075447651280573,
+  "xyz": 8.105753248241088,
+  "worstStep": 0.07152613019090995,
+  "air": []
+ },
+ "heldRailM": 83.04556089607195,
+ "peakRailMps": 1.15,
+ "peers": [
+  [
+   "m02.silver-foothills",
+   3.6,
+   0,
+   0
+  ],
+  [
+   "m02.jade-mirror.intertie.passage",
+   372.6372808898723,
+   0,
+   0
+  ]
+ ],
+ "boardLow": {
+  "at": 391,
+  "seated": 423,
+  "observed": 439,
+  "atPoint": {
+   "n": 391,
+   "p": [
+    -90.20933532714844,
+    -25.573899612426757,
+    -198.24009704589844
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "潮汐廊站 · 矿车已停稳"
+  },
+  "atSeat": {
+   "n": 439,
+   "p": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 前进"
+  }
+ },
+ "westTurn": {
+  "request": 601,
+  "button": "↱ 载车井·银岭",
+  "observedMoving": [
+   607,
+   613,
+   619,
+   625,
+   631,
+   637,
+   643,
+   649
+  ],
+  "observedPermitted": 655,
+  "settled": 667
+ },
+ "up": {
+  "direction": "high",
+  "request": 2551,
+  "actuator": [
+   [
+    2551,
+    "dock"
+   ],
+   [
+    2553,
+    "securing"
+   ],
+   [
+    2599,
+    "transfer"
+   ],
+   [
+    5618,
+    "landing"
+   ],
+   [
+    5680,
+    "dock"
+   ]
+  ],
+  "movingRange": [
+   2600,
+   5618
+  ],
+  "moving": 3019,
+  "permit": 5680,
+  "settled": 5695,
+  "shaftM": 58.43519482333088,
+  "riderM": 58.43519592285156,
+  "proxyM": 58.43519592285156,
+  "proxySamples": 525,
+  "maxTrackingErrorM": [
+   1.9831964976901872e-06,
+   2.211212255076589e-06
+  ],
+  "maxDriftM": [
+   0.0,
+   0.0
+  ],
+  "violations": {
+   "movingWithGateOpen": 0,
+   "movingWithPin": 0,
+   "movingAndAuthorized": 0
+  },
+  "maxVerticalMps": 1.2,
+  "railMps": 0,
+  "s": 36.083307585810985,
+  "endPose": {
+   "n": 5695,
+   "p": [
+    -95.90295314388173,
+    33.4981960144043,
+    -169.19346786810257
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    36.083307585810985,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "lift",
+    "exit"
+   ],
+   "out": "0.00 m/s · 矿车已停稳 · 可启动升降机"
+  }
+ },
+ "down": {
+  "direction": "low",
+  "request": 6991,
+  "actuator": [
+   [
+    6991,
+    "dock"
+   ],
+   [
+    6993,
+    "securing"
+   ],
+   [
+    7039,
+    "transfer"
+   ],
+   [
+    10058,
+    "landing"
+   ],
+   [
+    10120,
+    "dock"
+   ]
+  ],
+  "movingRange": [
+   7040,
+   10058
+  ],
+  "moving": 3019,
+  "permit": 10120,
+  "settled": 10135,
+  "shaftM": -58.43519482333088,
+  "riderM": -58.43519592285156,
+  "proxyM": -58.43519592285156,
+  "proxySamples": 525,
+  "maxTrackingErrorM": [
+   3.065321159567702e-06,
+   3.0517578011313162e-06
+  ],
+  "maxDriftM": [
+   0.0,
+   0.0
+  ],
+  "violations": {
+   "movingWithGateOpen": 0,
+   "movingWithPin": 0,
+   "movingAndAuthorized": 0
+  },
+  "maxVerticalMps": 1.2,
+  "railMps": 0,
+  "s": 36.083307585810985,
+  "endPose": {
+   "n": 10135,
+   "p": [
+    -95.90295314388173,
+    -24.936999908447266,
+    -169.19346786810257
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    36.083307585810985,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "lift",
+    "exit"
+   ],
+   "out": "0.00 m/s · 矿车已停稳 · 可启动升降机"
+  }
+ },
+ "upperBrake": {
+  "watch": "FAIL at 210 steps",
+  "failedObservation": {
+   "n": 6181,
+   "p": [
+    -94.68500081750189,
+    33.498194823330884,
+    -162.2861169823434
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    43.097215492843375,
+    0.3055594723415644,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.31 m/s · 前进"
+  },
+  "continuedSameProcess": true,
+  "release": {
+   "n": 5971,
+   "p": [
+    -95.11532801134838,
+    33.498194823330884,
+    -164.72662377329218
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    40.619059950826106,
+    1.15,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "1.15 m/s · 前进"
+  },
+  "firstObservedStop": {
+   "n": 6277,
+   "p": [
+    -94.64583187408718,
+    33.498194823330884,
+    -162.06397886566182
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    43.32278044803598,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 前进"
+  },
+  "heldTo": 6469,
+  "stepsToObservedStop": 306,
+  "simSecondsToObservedStop": 5.1,
+  "coastM": 2.703720497209872,
+  "beyondHighPortM": 4.464472862224994,
+  "toStationM": 87.77756535280824
+ },
+ "rail": [
+  {
+   "leg": "station to signal",
+   "down": 439,
+   "up": 589,
+   "stop": 601,
+   "metres": 0.7499999999999991,
+   "startS": 1.8000000000000007,
+   "endS": 2.55,
+   "lock": "main",
+   "peakMps": 0.6948228977261262,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  },
+  {
+   "leg": "signal to low deck",
+   "down": 667,
+   "up": 2539,
+   "stop": 2551,
+   "metres": 33.53330758581099,
+   "startS": 2.55,
+   "endS": 36.083307585810985,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 67
+  },
+  {
+   "leg": "leave high deck",
+   "down": 5695,
+   "up": 5971,
+   "stop": 6469,
+   "metres": 7.239472862224993,
+   "startS": 36.083307585810985,
+   "endS": 43.32278044803598,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  },
+  {
+   "leg": "return onto high deck",
+   "down": 6469,
+   "up": 6979,
+   "stop": 6991,
+   "metres": 7.239472862224993,
+   "startS": 43.32278044803598,
+   "endS": 36.083307585810985,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  },
+  {
+   "leg": "low deck to signal",
+   "down": 10135,
+   "up": 12121,
+   "stop": 12133,
+   "metres": 33.53330758581099,
+   "startS": 36.083307585810985,
+   "endS": 2.55,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 67
+  },
+  {
+   "leg": "signal to berth",
+   "down": 12199,
+   "up": 12349,
+   "stop": 12385,
+   "metres": 0.7499999999999991,
+   "startS": 2.55,
+   "endS": 1.8000000000000007,
+   "lock": "main",
+   "peakMps": 0.6948228977261262,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  }
+ ],
+ "verticalTotalM": 116.87038964666176,
+ "verticalSolves": 6038,
+ "mainTurn": {
+  "request": 12133,
+  "button": "← 潮汐廊原线",
+  "observedMoving": [
+   12139,
+   12145,
+   12151,
+   12157,
+   12163,
+   12169,
+   12175,
+   12181
+  ],
+  "observedPermitted": 12187,
+  "settled": 12199
+ },
+ "reverseGuard": {
+  "s": 14.25,
+  "brake": "brake",
+  "v": 0,
+  "observations": 1,
+  "firstObserved": 11401
+ },
+ "combinedM": 199.9159505427337,
+ "alightLow": {
+  "request": 12385,
+  "restoredAt": 12417,
+  "footFirst": [
+   -90.02000000001307,
+   -25.5280003516674,
+   -198.24
+  ],
+  "released": [
+   "m02.tide-ledge.b",
+   true
+  ],
+  "atSeat": {
+   "n": 12385,
+   "p": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 后退"
+  },
+  "stable": {
+   "n": 12445,
+   "p": [
+    -90.0199966430664,
+    -25.57390151977539,
+    -198.24000549316406
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "潮汐廊站 · 矿车已停稳"
+  },
+  "lastLiftFlag": true,
+  "groundMissing": []
+ },
+ "toFork": {
+  "first": 12475,
+  "last": 13609,
+  "xz": 56.94162159663615,
+  "xyz": 56.972250270523496,
+  "worstStep": 0.07157904721604305,
+  "air": [
+   12544
+  ],
+  "strictAllGround": "FAIL",
+  "contactsLost": [
+   {
+    "first": 12544,
+    "last": 12544,
+    "missing": 1,
+    "before": [
+     -91.70858001708984,
+     -25.57390151977539,
+     -198.23989868164062
+    ],
+    "air": [
+     [
+      -91.74576568603516,
+      -25.573872909545898,
+      -198.23989868164062
+     ]
+    ],
+    "recoveredAt": 12545,
+    "after": [
+     -91.78629302978516,
+     -25.57455955505371,
+     -198.23989868164062
+    ],
+    "dy": -0.0006580352783203125
+   }
+  ]
+ },
+ "journal": {
+  "walk": {
+   "first": 13609,
+   "last": 14317,
+   "xz": 17.880598472823998,
+   "xyz": 17.8840233518892,
+   "worstStep": 0.07157140623947851,
+   "air": []
+  },
+  "hints": [
+   [
+    13615,
+    "→ 沿干路找幼菌 · 6 m"
+   ],
+   [
+    13711,
+    "站稳看北壁 · 找到小扇菌"
+   ],
+   [
+    13789,
+    "→ 顺着菌群找双檐 · 4 m"
+   ],
+   [
+    13897,
+    "看水珠落到下一层菌盖"
+   ],
+   [
+    13957,
+    "← 沿干路回岔口 · 10 m"
+   ],
+   [
+    14119,
+    "已收录 · 一滴过双檐"
+   ]
+  ],
+  "watchTimeout": {
+   "event": "interruption",
+   "n": 13777,
+   "line": "until 顺着菌群 23",
+   "err": "Error: timeout 顺着菌群",
+   "where": "trip.mjs:217:25"
+  },
+  "before": {
+   "event": "guide",
+   "n": 13609,
+   "title": "悬瀑望台 · 菌檐垂露",
+   "offered": [
+    "◇沿北壁寻露沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。"
+   ],
+   "before": {
+    "keys": [
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+     "windstars.u01-g-copy-v2.wayfinding.1"
+    ],
+    "navigation": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185",
+    "bytes": 523,
+    "sha": "6c7347e9604a4d91e3e6ab9db8fdcb17f00236102b2ed4e991704027dd706246",
+    "mirror": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+    "stars": [],
+    "quests": [],
+    "items": [],
+    "unlocked": [
+     "windstars.base.site.meadow"
+    ],
+    "visits": [
+     "windstars.base.network.tide"
+    ],
+    "region": "windstars.base.network.dry-descent",
+    "xyz": [
+     0.0014190673828125,
+     -16.287851486206055,
+     -61.581268310546875
+    ],
+    "layer": "L-2",
+    "quality": 2
+   }
+  },
+  "after": {
+   "event": "guide",
+   "n": 14311,
+   "title": "已收录 · 一滴过双檐",
+   "offered": [
+    "◇再访双檐沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。"
+   ],
+   "before": {
+    "keys": [
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+     "windstars.u01-g-copy-v2.wayfinding.1"
+    ],
+    "navigation": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185",
+    "bytes": 585,
+    "sha": "eee5fbb6c3d19690fb91c3dbedc9a95bdf9d9b66af57c42b3669c4d31af6bee5",
+    "mirror": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+    "stars": [],
+    "quests": [],
+    "items": [],
+    "unlocked": [
+     "windstars.base.site.meadow"
+    ],
+    "visits": [
+     "windstars.base.network.tide",
+     "windstars.base.network.cascade",
+     "windstars.base.journal.cascade"
+    ],
+    "region": "windstars.base.network.dry-descent",
+    "xyz": [
+     0.17510986328125,
+     -16.288000259399414,
+     -47.0001220703125
+    ],
+    "layer": "L-2",
+    "quality": 2
+   }
+  },
+  "positions": [
+   {
+    "n": 13789,
+    "p": [
+     -100.3498764038086,
+     -25.987983093261718,
+     -160.00608825683594
+    ],
+    "phase": "walk",
+    "ground": true,
+    "cap": true,
+    "busy": false,
+    "station": "m02.jade-west-return.bank",
+    "car": [
+     "m02.ridge-tide",
+     1.8000000000000007,
+     0,
+     0
+    ],
+    "keys": [],
+    "out": ""
+   },
+   {
+    "n": 13957,
+    "p": [
+     -96.97699737548828,
+     -25.987899169921874,
+     -160.00039672851562
+    ],
+    "phase": "walk",
+    "ground": true,
+    "cap": true,
+    "busy": false,
+    "station": "m02.jade-west-return.bank",
+    "car": [
+     "m02.ridge-tide",
+     1.8000000000000007,
+     0,
+     0
+    ],
+    "keys": [],
+    "out": ""
+   },
+   {
+    "n": 14119,
+    "p": [
+     -105.83045959472656,
+     -25.987843856811523,
+     -160.0001220703125
+    ],
+    "phase": "walk",
+    "ground": true,
+    "cap": true,
+    "busy": false,
+    "station": "m02.jade-west-return.bank",
+    "car": [
+     "m02.ridge-tide",
+     1.8000000000000007,
+     0,
+     0
+    ],
+    "keys": [],
+    "out": ""
+   }
+  ],
+  "readBack": 14317
+ },
+ "outboundAndNote": {
+  "first": 12475,
+  "last": 14317,
+  "xz": 74.82222006946014,
+  "xyz": 74.8562736224127,
+  "worstStep": 0.07157904721604305,
+  "air": [
+   12544
+  ],
+  "strictAllGround": "FAIL",
+  "contactsLost": [
+   {
+    "first": 12544,
+    "last": 12544,
+    "missing": 1,
+    "before": [
+     -91.70858001708984,
+     -25.57390151977539,
+     -198.23989868164062
+    ],
+    "air": [
+     [
+      -91.74576568603516,
+      -25.573872909545898,
+      -198.23989868164062
+     ]
+    ],
+    "recoveredAt": 12545,
+    "after": [
+     -91.78629302978516,
+     -25.57455955505371,
+     -198.23989868164062
+    ],
+    "dy": -0.0006580352783203125
+   }
+  ]
+ },
+ "walkBack": {
+  "first": 14317,
+  "last": 15487,
+  "xz": 56.969002109991436,
+  "xyz": 57.00062743875155,
+  "worstStep": 0.07159709602048538,
+  "air": [],
+  "strictAllGround": "PASS",
+  "contactsLost": []
+ },
+ "onFootBetweenRides": {
+  "first": 12475,
+  "last": 15487,
+  "xz": 131.79122217945158,
+  "xyz": 131.85690106116425,
+  "worstStep": 0.07159709602048538,
+  "air": [
+   12544
+  ],
+  "strictAllGround": "FAIL",
+  "contactsLost": [
+   {
+    "first": 12544,
+    "last": 12544,
+    "missing": 1,
+    "before": [
+     -91.70858001708984,
+     -25.57390151977539,
+     -198.23989868164062
+    ],
+    "air": [
+     [
+      -91.74576568603516,
+      -25.573872909545898,
+      -198.23989868164062
+     ]
+    ],
+    "recoveredAt": 12545,
+    "after": [
+     -91.78629302978516,
+     -25.57455955505371,
+     -198.23989868164062
+    ],
+    "dy": -0.0006580352783203125
+   }
+  ]
+ },
+ "secondBoard": {
+  "at": 15487,
+  "seated": 15519,
+  "observed": 15535,
+  "atPoint": {
+   "n": 15487,
+   "p": [
+    -90.20932006835938,
+    -25.57390151977539,
+    -198.2401580810547
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "潮汐廊站 · 矿车已停稳"
+  },
+  "atSeat": {
+   "n": 15535,
+   "p": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 后退"
+  }
+ },
+ "secondExit": {
+  "request": 15553,
+  "restoredAt": 15585,
+  "footFirst": [
+   -90.02000000001307,
+   -25.5280003516674,
+   -198.24
+  ],
+  "released": [
+   "m02.tide-ledge.b",
+   true
+  ],
+  "atSeat": {
+   "n": 15553,
+   "p": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 后退"
+  },
+  "stable": {
+   "n": 15613,
+   "p": [
+    -90.0199966430664,
+    -25.57390151977539,
+    -198.24000549316406
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "潮汐廊站 · 矿车已停稳"
+  },
+  "lastLiftFlag": true,
+  "groundMissing": []
+ },
+ "final": {
+  "n": 15643,
+  "p": [
+   -90.0199966430664,
+   -25.57390151977539,
+   -198.24000549316406
+  ],
+  "phase": "walk",
+  "ground": true,
+  "cap": true,
+  "busy": false,
+  "station": "m02.tide-ledge.b",
+  "car": [
+   "m02.ridge-tide",
+   1.8000000000000007,
+   0,
+   0
+  ],
+  "keys": [
+   "board"
+  ],
+  "out": "潮汐廊站 · 矿车已停稳"
+ },
+ "seat": {
+  "samples": 2000,
+  "horizontalOffsetM": [
+   0.1799920169970363,
+   0.18000816637183326
+  ],
+  "verticalOffsetM": [
+   0.36899865633869666,
+   0.36900175476074537
+  ]
+ },
+ "startHeight": {
+  "spawn": 0.06675910949707031,
+  "initialLanding": 0.07317352294921875,
+  "firstGroundAfterSpawn": 4,
+  "firstGroundAfterLanding": 41
+ },
+ "bounds": {
+  "continuousGround": "FAIL",
+  "upper210": "FAIL",
+  "look23": "FAIL",
+  "highStationPickup": "NOT RUN",
+  "otherTrainTransfer": "NOT RUN",
+  "chromium": "NOT RUN",
+  "android": "NOT RUN",
+  "hardwareFPS": "NOT RUN",
+  "profileRestart": "NOT RUN",
+  "fullDynamicClearance": "NOT RUN"
+ },
+ "input": {
+  "trusted": false,
+  "commands": 67,
+  "keyPairs": 9,
+  "buttons": [
+   {
+    "event": "press",
+    "n": 36,
+    "key": "L-2",
+    "text": "L-2 地湖",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 36,
+    "key": "windstars.base.network.tide",
+    "text": "◇　潮汐祭场传送 · -26 m",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 391,
+    "key": "board",
+    "text": "上车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 601,
+    "key": "west",
+    "text": "↱ 载车井·银岭",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 2551,
+    "key": "lift",
+    "text": "启动升降机",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 6991,
+    "key": "lift",
+    "text": "启动升降机",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 12133,
+    "key": "main",
+    "text": "← 潮汐廊原线",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 12385,
+    "key": "exit",
+    "text": "下车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 13609,
+    "key": "wayNavigate",
+    "text": "步行导航",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 13609,
+    "key": "cascade",
+    "text": "◇沿北壁寻露沿干路向东，在两簇扇菌前分别望北停步，再原路返回。无需下水。",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 14311,
+    "key": "wayNavigate",
+    "text": "步行导航",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 14311,
+    "key": "close",
+    "text": "×",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 15487,
+    "key": "board",
+    "text": "上车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 15553,
+    "key": "exit",
+    "text": "下车",
+    "trusted": false
+   }
+  ],
+  "pointerEvents": 468,
+  "legs": [
+   [
+    101,
+    67,
+    157,
+    -94.78,
+    -198.24,
+    0.14104001319095844
+   ],
+   [
+    102,
+    157,
+    229,
+    -93.94,
+    -198.24,
+    0.11274457297360091
+   ],
+   [
+    103,
+    229,
+    301,
+    -91.8,
+    -198.24,
+    0.15668926041342773
+   ],
+   [
+    104,
+    301,
+    367,
+    -90.06,
+    -198.24,
+    0.14933535868117964
+   ],
+   [
+    105,
+    12475,
+    12541,
+    -91.8,
+    -198.24,
+    0.13774570376608675
+   ],
+   [
+    106,
+    12541,
+    12619,
+    -93.94,
+    -198.24,
+    0.09587617575597339
+   ],
+   [
+    107,
+    12619,
+    12685,
+    -94.78,
+    -198.24,
+    0.12146881361286144
+   ],
+   [
+    108,
+    12685,
+    12775,
+    -97,
+    -201,
+    0.14458208945877676
+   ],
+   [
+    109,
+    12775,
+    12871,
+    -101,
+    -200,
+    0.16268390957443332
+   ],
+   [
+    110,
+    12871,
+    12985,
+    -106,
+    -200,
+    0.12729222145186642
+   ],
+   [
+    111,
+    12985,
+    13159,
+    -106,
+    -190,
+    0.17880328064779785
+   ],
+   [
+    112,
+    13159,
+    13609,
+    -106,
+    -160,
+    0.2316744959588767
+   ],
+   [
+    113,
+    13633,
+    13753,
+    -100.2,
+    -160,
+    0.15000001096632007
+   ],
+   [
+    114,
+    13789,
+    13873,
+    -96.8,
+    -160,
+    0.17699782010876783
+   ],
+   [
+    115,
+    13957,
+    14119,
+    -106,
+    -160,
+    0.16954044921918376
+   ],
+   [
+    116,
+    14317,
+    14773,
+    -106,
+    -190,
+    0.16739217934083314
+   ],
+   [
+    117,
+    14773,
+    14953,
+    -106,
+    -200,
+    0.1577302798594655
+   ],
+   [
+    118,
+    14953,
+    15061,
+    -101,
+    -200,
+    0.15620001444129894
+   ],
+   [
+    119,
+    15061,
+    15163,
+    -97,
+    -201,
+    0.12612711819189096
+   ],
+   [
+    120,
+    15163,
+    15253,
+    -94.78,
+    -198.24,
+    0.14724136705473356
+   ],
+   [
+    121,
+    15253,
+    15325,
+    -93.94,
+    -198.24,
+    0.11369329165062152
+   ],
+   [
+    122,
+    15325,
+    15397,
+    -91.8,
+    -198.24,
+    0.1568268517814367
+   ],
+   [
+    123,
+    15397,
+    15463,
+    -90.06,
+    -198.24,
+    0.1493201520373844
+   ]
+  ]
+ },
+ "history": {
+  "interruptions": [
+   {
+    "event": "interruption",
+    "n": 6181,
+    "line": "leave-deck",
+    "err": "Error: timeout upper brake",
+    "where": "trip.mjs:217:25"
+   },
+   {
+    "event": "interruption",
+    "n": 13777,
+    "line": "until 顺着菌群 23",
+    "err": "Error: timeout 顺着菌群",
+    "where": "trip.mjs:217:25"
+   }
+  ],
+  "first": {
+   "keys": []
+  },
+  "closed": {
+   "event": "closed",
+   "n": 15643,
+   "storage": {
+    "keys": [
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+     "windstars.u01-g-copy-v2.wayfinding.1"
+    ],
+    "navigation": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185",
+    "bytes": 586,
+    "sha": "e72c266dd160dadc3073f95cb73955062980be03cd1981bbd3593c60f27f4534",
+    "mirror": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+    "stars": [],
+    "quests": [],
+    "items": [],
+    "unlocked": [
+     "windstars.base.site.meadow"
+    ],
+    "visits": [
+     "windstars.base.network.tide",
+     "windstars.base.network.cascade",
+     "windstars.base.journal.cascade"
+    ],
+    "region": "windstars.base.network.tide-hall",
+    "xyz": [
+     15.980003356933594,
+     0.42609848022460994,
+     0.7599945068359375
+    ],
+    "layer": "L-2",
+    "quality": 2
+   },
+   "checks": 1,
+   "loaded": 63,
+   "frames": 2607,
+   "stepCount": 15643,
+   "steps": "70332836e5ec49a3a1970f9473cd736c25d9fb80ae7bf765509cd268e25590d9",
+   "samples": "e4d5b818a5c3f99a2bd5c794e76cf7aee24936dd5b5d64e1b4021bb37cb9ce30"
+  },
+  "sha256": {
+   "trip": "fd9642a675b0c5cb985fe6589ed6eb5f5143424d98e4cd262c3d3ecae03716b8",
+   "physics": "70332836e5ec49a3a1970f9473cd736c25d9fb80ae7bf765509cd268e25590d9",
+   "frames": "e4d5b818a5c3f99a2bd5c794e76cf7aee24936dd5b5d64e1b4021bb37cb9ce30"
+  },
+  "rows": {
+   "trip": 626,
+   "physics": 15643,
+   "frames": 2607
+  }
+ }
+}
