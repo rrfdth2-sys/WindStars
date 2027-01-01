@@ -1,0 +1,498 @@
+{
+ "scope": "Node host-only. Same stub step calls across W01 and W02 in separate VM contexts. Simulated clocks and drawing buffers. No rendering, real game, graphics driver or exports. No estimate of hardware FPS.",
+ "node": "v24.24.0",
+ "recorderSegments": {
+  "W01": "0e4a082a789143f160b279d2e12d91423cd07ac016e2c076bd7dfb09591bcde1",
+  "W02": "e3628e58041c794fd834b8f0f7fe41d72db352bd76a6352f0c14492d2ed6b5f1"
+ },
+ "units": "microseconds per synthetic callback for idle and active, per 400-row report for start/finish. finish includes JSON parse in harness.",
+ "order": "Three warmup pairs, eight alternating pairs. 2000 idle and 400 active calls per block. Added counts = buffer-width reads, getContext calls, UA reads.",
+ "blocks": [
+  {
+   "trial": 0,
+   "kind": "W01",
+   "idle": {
+    "us": 359.975,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 126.301,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 13316.884,
+    "threadUs": 11047
+   },
+   "finish": {
+    "us": 7657.504,
+    "threadUs": 8008
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 0,
+   "kind": "W02",
+   "idle": {
+    "us": 1142.679,
+    "threadUs": 2000
+   },
+   "start": {
+    "us": 175.705,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 15869.154,
+    "threadUs": 14558
+   },
+   "finish": {
+    "us": 8833.703,
+    "threadUs": 5831
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 1,
+   "kind": "W02",
+   "idle": {
+    "us": 227.655,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 168.234,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 7210.537,
+    "threadUs": 4006
+   },
+   "finish": {
+    "us": 58190.614,
+    "threadUs": 46378
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 1,
+   "kind": "W01",
+   "idle": {
+    "us": 6545.031,
+    "threadUs": 7951
+   },
+   "start": {
+    "us": 3143.685,
+    "threadUs": 4059
+   },
+   "active": {
+    "us": 30047.362,
+    "threadUs": 27871
+   },
+   "finish": {
+    "us": 25788.58,
+    "threadUs": 27406
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 2,
+   "kind": "W01",
+   "idle": {
+    "us": 7200.012,
+    "threadUs": 8055
+   },
+   "start": {
+    "us": 126.071,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 60966.493,
+    "threadUs": 52886
+   },
+   "finish": {
+    "us": 8906.103,
+    "threadUs": 6601
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 2,
+   "kind": "W02",
+   "idle": {
+    "us": 2108.359,
+    "threadUs": 3998
+   },
+   "start": {
+    "us": 224.73,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 17208.31,
+    "threadUs": 16131
+   },
+   "finish": {
+    "us": 21303.976,
+    "threadUs": 23868
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 3,
+   "kind": "W02",
+   "idle": {
+    "us": 2858.073,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 141.494,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 19269.169,
+    "threadUs": 20000
+   },
+   "finish": {
+    "us": 16959.275,
+    "threadUs": 16143
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 3,
+   "kind": "W01",
+   "idle": {
+    "us": 4143.528,
+    "threadUs": 7893
+   },
+   "start": {
+    "us": 163.698,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 25750.793,
+    "threadUs": 22442
+   },
+   "finish": {
+    "us": 8213.355,
+    "threadUs": 8184
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 4,
+   "kind": "W01",
+   "idle": {
+    "us": 620.038,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 79.55,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 10433.082,
+    "threadUs": 11780
+   },
+   "finish": {
+    "us": 10675.588,
+    "threadUs": 12003
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 4,
+   "kind": "W02",
+   "idle": {
+    "us": 225.211,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 97.537,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 7159.881,
+    "threadUs": 4000
+   },
+   "finish": {
+    "us": 8249.129,
+    "threadUs": 7993
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 5,
+   "kind": "W02",
+   "idle": {
+    "us": 229.477,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 153.342,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 10890.824,
+    "threadUs": 9753
+   },
+   "finish": {
+    "us": 7738.026,
+    "threadUs": 8852
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 5,
+   "kind": "W01",
+   "idle": {
+    "us": 209.647,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 106.021,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 9914.929,
+    "threadUs": 11558
+   },
+   "finish": {
+    "us": 10255.052,
+    "threadUs": 9272
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 6,
+   "kind": "W01",
+   "idle": {
+    "us": 229.186,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 130.257,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 8337.833,
+    "threadUs": 6321
+   },
+   "finish": {
+    "us": 9804.852,
+    "threadUs": 11997
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "trial": 6,
+   "kind": "W02",
+   "idle": {
+    "us": 211.52,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 739.95,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 11758.557,
+    "threadUs": 12003
+   },
+   "finish": {
+    "us": 10934.72,
+    "threadUs": 11173
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 7,
+   "kind": "W02",
+   "idle": {
+    "us": 208.085,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 78.919,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 17265.939,
+    "threadUs": 15941
+   },
+   "finish": {
+    "us": 13501.203,
+    "threadUs": 15997
+   },
+   "added": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "trial": 7,
+   "kind": "W01",
+   "idle": {
+    "us": 258.971,
+    "threadUs": 0
+   },
+   "start": {
+    "us": 92.54,
+    "threadUs": 0
+   },
+   "active": {
+    "us": 9440.711,
+    "threadUs": 8010
+   },
+   "finish": {
+    "us": 7960.903,
+    "threadUs": 7999
+   },
+   "added": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "summary": {
+  "W01": {
+   "idle": {
+    "us": {
+     "median": 0.245,
+     "maxBlockAverage": 3.6
+    },
+    "threadUs": {
+     "median": 0,
+     "maxBlockAverage": 4.0275
+    }
+   },
+   "active": {
+    "us": {
+     "median": 29.6875,
+     "maxBlockAverage": 152.4162
+    },
+    "threadUs": {
+     "median": 29.1725,
+     "maxBlockAverage": 132.215
+    }
+   },
+   "start": {
+    "us": {
+     "median": 126.186,
+     "maxBlockAverage": 3143.685
+    },
+    "threadUs": {
+     "median": 0,
+     "maxBlockAverage": 4059
+    }
+   },
+   "finish": {
+    "us": {
+     "median": 9355.4775,
+     "maxBlockAverage": 25788.58
+    },
+    "threadUs": {
+     "median": 8728,
+     "maxBlockAverage": 27406
+    }
+   }
+  },
+  "W02": {
+   "idle": {
+    "us": {
+     "median": 0.1143,
+     "maxBlockAverage": 1.429
+    },
+    "threadUs": {
+     "median": 0,
+     "maxBlockAverage": 1.999
+    }
+   },
+   "active": {
+    "us": {
+     "median": 34.5346,
+     "maxBlockAverage": 48.1729
+    },
+    "threadUs": {
+     "median": 33.2013,
+     "maxBlockAverage": 50
+    }
+   },
+   "start": {
+    "us": {
+     "median": 160.788,
+     "maxBlockAverage": 739.95
+    },
+    "threadUs": {
+     "median": 0,
+     "maxBlockAverage": 0
+    }
+   },
+   "finish": {
+    "us": {
+     "median": 12217.9615,
+     "maxBlockAverage": 58190.614
+    },
+    "threadUs": {
+     "median": 13585,
+     "maxBlockAverage": 46378
+    }
+   }
+  }
+ }
+}

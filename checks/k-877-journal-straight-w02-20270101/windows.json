@@ -1,0 +1,104 @@
+{
+ "scope": "Synthetic clock, event targets, GL measurements and frame counters. No game, WebGL or display. Arithmetic unit checks only.",
+ "source": "c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d",
+ "recorder": "D877-W02",
+ "web": "df0ae8ce603bb15ffccc67c020e5bd297dabf13fe4c8e64f4c6ae43341c0bd66",
+ "slice": "e3628e58041c794fd834b8f0f7fe41d72db352bd76a6352f0c14492d2ed6b5f1",
+ "window": {
+  "synthetic": true,
+  "sha256": "bafb68c3a32590e2c0a0f6a6449a52ccf4ad4d1ad6472242a094c2af4fab0939",
+  "callbacks": 125,
+  "fixedSteps": 450,
+  "acceptedSeconds": 7.5,
+  "intervals": 124,
+  "expectedFirstToLastMs": 9975,
+  "meanFormulaMatched": true,
+  "p50Ms": 50,
+  "p95Ms": 200,
+  "longestMs": 200,
+  "previousIndex": 3,
+  "syntheticSimulationPerElapsedSecond": 0.75,
+  "sim": {
+   "n": 125,
+   "p50": 1.5,
+   "p95": 1.5
+  },
+  "submission": {
+   "n": 125,
+   "p50": 2,
+   "p95": 2
+  },
+  "gpu": {
+   "n": 0,
+   "p50": null,
+   "p95": null
+  }
+ },
+ "exportedDeviceFPS": null,
+ "heldCLI": 2,
+ "wrongVersionCLI": 1,
+ "issues": [
+  "test-fixture"
+ ],
+ "heldTests": [
+  [
+   "no GL",
+   "draw-buffer-unverified"
+  ],
+  [
+   "resize",
+   "viewport-changed"
+  ],
+  [
+   "changed canvas",
+   "target-changed"
+  ],
+  [
+   "adaptive",
+   "quality-or-scale"
+  ],
+  [
+   "not high",
+   "quality-or-scale"
+  ],
+  [
+   "GPU request",
+   "gpu-optional-timing-enabled"
+  ],
+  [
+   "guard",
+   "meter-or-guard"
+  ],
+  [
+   "pause",
+   "partial-window"
+  ],
+  [
+   "lost layer",
+   "layer"
+  ],
+  [
+   "cut owner",
+   "owner-step-gap"
+  ]
+ ],
+ "rejectTests": [
+  "A06",
+  "W01",
+  "foreign source",
+  "wrong app",
+  "S1",
+  "stray S1",
+  "bad duration",
+  "fake submission",
+  "missing sim",
+  "missing submission",
+  "fake GPU",
+  "wrong gap",
+  "bad P50",
+  "bad P95",
+  "fixed mismatch"
+ ],
+ "hiddenStop": "hidden",
+ "noResume": true
+}
