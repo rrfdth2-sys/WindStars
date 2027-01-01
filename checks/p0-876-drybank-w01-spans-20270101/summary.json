@@ -1,0 +1,78 @@
+{
+ "scope": "Offline only. Prior CPU fixture, synthetic clock contract and per-call block means only.",
+ "changedResponseBytes": 1707,
+ "syntheticExtraBytesPerFrame": 365.91,
+ "benchMedians": [
+  {
+   "fixture": "standby",
+   "extraReads": 0,
+   "stockUs": 0.895,
+   "probeUs": 4.336,
+   "deltaUs": 3.441,
+   "maxStockBlockUs": 5.735,
+   "maxProbeBlockUs": 9.448
+  },
+  {
+   "fixture": "mirror3",
+   "extraReads": 36,
+   "stockUs": 3.825,
+   "probeUs": 11.394,
+   "deltaUs": 7.568,
+   "maxStockBlockUs": 12.287,
+   "maxProbeBlockUs": 43.267
+  },
+  {
+   "fixture": "noMirror3",
+   "extraReads": 29,
+   "stockUs": 3.375,
+   "probeUs": 14.798,
+   "deltaUs": 11.423,
+   "maxStockBlockUs": 4.801,
+   "maxProbeBlockUs": 29.938
+  },
+  {
+   "fixture": "mirror6",
+   "extraReads": 42,
+   "stockUs": 0.778,
+   "probeUs": 8.437,
+   "deltaUs": 7.659,
+   "maxStockBlockUs": 1.453,
+   "maxProbeBlockUs": 72.516
+  }
+ ],
+ "historicalFirstTravel": [
+  {
+   "archive": "initial",
+   "index": 27,
+   "cumulativeSteps": 88,
+   "layer": "L-1",
+   "groundThreadMs": 1233.894,
+   "groundWallMs": 1262.207,
+   "callbackWallMs": 1770.883,
+   "sharePercent": 71.28
+  },
+  {
+   "archive": "A1",
+   "index": 27,
+   "cumulativeSteps": 88,
+   "layer": "L-1",
+   "groundThreadMs": 892.665,
+   "groundWallMs": 915.912,
+   "callbackWallMs": 1355.576,
+   "sharePercent": 67.57
+  },
+  {
+   "archive": "A3",
+   "index": 27,
+   "cumulativeSteps": 88,
+   "layer": "L-1",
+   "groundThreadMs": 872.653,
+   "groundWallMs": 929.28,
+   "callbackWallMs": 1342.891,
+   "sharePercent": 69.2
+  }
+ ],
+ "checkedActive": 53,
+ "checkedViews": 132,
+ "maxPriorWallClosureUs": 4
+}

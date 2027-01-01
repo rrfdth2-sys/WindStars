@@ -1,0 +1,714 @@
+{
+ "stock": {
+  "variant": "D876-W01-S1",
+  "members": 155,
+  "pin": {
+   "manifest": "73f1416d8a494e424c6c77334317aeb82c5f36ea13ebd5ee9ba7097f78df5772",
+   "web": "b4f00f4bd4f8b54152a1bdca2e53e9aaa67154f5c6060463e9a2d35a2542ccc9",
+   "launch": "0ba2b3805de3afbd2d9f604c45c28124927695ef6b2c7383ec0650ef52a8c583",
+   "entry": "171cefbc3d2c3f3ec15c9e97561e42f452336b2e61e15e5d3c41471933cdb078",
+   "three": "95998ba931b5eeeb8eb393d47f3ed414cd408f21d78d30cf77d6551aaeeb94aa"
+  },
+  "derived": {
+   "entry": "c6d2268a84dfb6b01be0641bcd18994f58aade25115a2a1519f7d79b51a0edbd",
+   "three": "57d8d5b08c8c68e73d6aeaede4b6830a28b7d0201d2949da22942621337f1681",
+   "launch": "4bd33f9d434b592f77b6b3102344146beb194ca8719e5566e5ab7d691d9b42de"
+  },
+  "stockWeb": 101
+ },
+ "unchanged": 156,
+ "contract": {
+  "scope": "Controlled compiled W01 excerpts and timer doubles. Archived 0036ea5 only for numerical alignment. No WebGL, game launch, GPU or hardware result.",
+  "anchors": {
+   "entry": {
+    "callback": [
+     1176,
+     87258
+    ],
+    "loop": [
+     1176,
+     87301
+    ],
+    "step": [
+     1176,
+     82447
+    ],
+    "stepCall": [
+     1176,
+     87762
+    ],
+    "groundFactory": [
+     328,
+     2729
+    ],
+    "groundUpdate": [
+     338,
+     1360
+    ],
+    "groundCall": [
+     1176,
+     89759
+    ],
+    "mirrorDef": [
+     328,
+     611
+    ],
+    "mirror": [
+     1176,
+     92898
+    ],
+    "main": [
+     1176,
+     92968
+    ],
+    "grade": [
+     1176,
+     93051
+    ]
+   },
+   "three": {
+    "objectMatrix": [
+     5,
+     70905
+    ],
+    "renderer": [
+     3840,
+     28530
+    ],
+    "matrix": [
+     3840,
+     28703
+    ],
+    "projectionFunction": [
+     3840,
+     30287
+    ],
+    "projection": [
+     3840,
+     29332
+    ],
+    "finishAndSort": [
+     3840,
+     29356
+    ],
+    "shadow": [
+     3840,
+     29578
+    ]
+   }
+  },
+  "checks": [
+   "entry parser and exact output",
+   "three parser and exact output",
+   "launch parser and exact output",
+   "altered original entry rejected",
+   "altered Three rejected",
+   "altered launcher rejected",
+   "late response byte drift rejected",
+   "only two offline JS responses differ",
+   "no source maps or existing User Timing boundaries",
+   "recorder fragment exact",
+   "unextended record fields unchanged with controlled clock",
+   "both layers and complete window",
+   "original accepted delta and six fixed intervals",
+   "mirror, ground and nested host accounting",
+   "underground mirror unavailable, no invented zero",
+   "atlas and menu stay separate",
+   "landing and boundary gaps separate",
+   "input and following-gap indexing",
+   "unsupported observers stay null",
+   "observed overlapping task kept without adding CPU",
+   "unavailable GPU explicit",
+   "asynchronous GPU stays with issuing frame",
+   "disjoint, query conflict, pending excluded",
+   "hidden interruption flagged",
+   "plain W01 is not S1",
+   "mismatched frame",
+   "missing view",
+   "duplicate render",
+   "unbalanced fixed",
+   "extra mirror",
+   "render outside callback",
+   "backward clock",
+   "nested view outside pass",
+   "negative shadow delta",
+   "draw counter mismatch",
+   "missing span rejected without imputing",
+   "archived native wall components and closure",
+   "size-only 3200 rows and 4096 events fit this example",
+   "original exporter identical, duplicate safe, wrong display and oversize refused",
+   "standby zero added clock calls, active exact counts"
+  ],
+  "historical": {
+   "sha": "230ebc646e034e074da2e4c4b012e631c53ecb50353dec4ed79e6300c3cc8baa",
+   "frames": 53,
+   "views": 132,
+   "perLayer": {
+    "L0": {
+     "frames": 26,
+     "views": 78,
+     "fixedWindowUs": 2941322,
+     "groundUs": 223071,
+     "matrixUs": 704110,
+     "projectUs": 579128,
+     "finishSortUs": 53718,
+     "shadowUs": 170320
+    },
+    "L-1": {
+     "frames": 27,
+     "views": 54,
+     "fixedWindowUs": 1838369,
+     "groundUs": 920429,
+     "matrixUs": 395330,
+     "projectUs": 398335,
+     "finishSortUs": 12463,
+     "shadowUs": 159698
+    }
+   },
+   "errors": 0,
+   "maxWallClosureUs": 4,
+   "maxComponentErrorUs": 0,
+   "perStepEdges": null
+  },
+  "sizes": {
+   "normalBytes": 286405,
+   "baseBytes": 213955,
+   "addBytes": 72450,
+   "stressBytes": 5094178,
+   "maxBytes": 8388608
+  },
+  "receipts": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "synthetic": {
+   "frames": 198,
+   "first": "a1206d278f887001461fe09c7f5b5dee5cdd15a460fa723a74c899c3b359b9f8",
+   "extended": "8460e8ec0403dee54b518a95e6f7ad6b8f09756283e859ecce6688cf0a19e83f",
+   "baseFieldsAfterRemovingExtension": "a1206d278f887001461fe09c7f5b5dee5cdd15a460fa723a74c899c3b359b9f8",
+   "firstSixSteps": {
+    "i": 5,
+    "phase": "game",
+    "layer": "L0",
+    "afterTravel": null,
+    "ordinary": true,
+    "rafMs": 400,
+    "rafGapMs": 150,
+    "followingGapMs": 50,
+    "input": [
+     "keyboard"
+    ],
+    "cameraHeld": false,
+    "cameraMoves": 0,
+    "callbackMs": 5.51,
+    "fixed": 6,
+    "simMs": 3,
+    "renderMs": 2.25,
+    "gpuMs": null,
+    "gpuStatus": "available-disabled",
+    "longtaskOverlapMs": null,
+    "gcOverlapMs": null,
+    "status": "ok",
+    "groundMs": 0.21,
+    "fixedStepMs": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "fixedSumMs": 3,
+    "fixedWindowMs": 3,
+    "loopOtherMs": 0,
+    "renderWindowMs": 2.25,
+    "mirrorHookMs": 0.75,
+    "betweenMs": 0,
+    "betweenDraws": 0,
+    "betweenTriangles": 0,
+    "gradeHookMs": 0.75,
+    "views": {
+     "mirror": {
+      "matrixMs": 0.12,
+      "projectMs": 0.25,
+      "finishSortMs": 0.07,
+      "shadowCallMs": 0.11,
+      "otherMs": 0.2,
+      "hostMs": 0.75,
+      "draws": 5,
+      "triangles": 21,
+      "shadowDraws": 0,
+      "shadowTriangles": 0
+     },
+     "world": {
+      "matrixMs": 0.12,
+      "projectMs": 0.25,
+      "finishSortMs": 0.07,
+      "shadowCallMs": 0.11,
+      "otherMs": 0.2,
+      "hostMs": 0.75,
+      "draws": 7,
+      "triangles": 29,
+      "shadowDraws": 2,
+      "shadowTriangles": 8
+     },
+     "grade": {
+      "matrixMs": 0.12,
+      "projectMs": 0.25,
+      "finishSortMs": 0.07,
+      "shadowCallMs": 0.11,
+      "otherMs": 0.2,
+      "hostMs": 0.75,
+      "draws": 5,
+      "triangles": 21,
+      "shadowDraws": 0,
+      "shadowTriangles": 0
+     }
+    }
+   },
+   "subsurface": {
+    "i": 82,
+    "phase": "game",
+    "layer": "L-1",
+    "afterTravel": null,
+    "ordinary": true,
+    "rafMs": 4250,
+    "rafGapMs": 50,
+    "followingGapMs": 50,
+    "input": [],
+    "cameraHeld": false,
+    "cameraMoves": 0,
+    "callbackMs": 3.26,
+    "fixed": 3,
+    "simMs": 1.5,
+    "renderMs": 1.5,
+    "gpuMs": null,
+    "gpuStatus": "available-disabled",
+    "longtaskOverlapMs": null,
+    "gcOverlapMs": null,
+    "status": "ok",
+    "groundMs": 0.21,
+    "fixedStepMs": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "fixedSumMs": 1.5,
+    "fixedWindowMs": 1.5,
+    "loopOtherMs": 0,
+    "renderWindowMs": 1.5,
+    "mirrorHookMs": 0,
+    "betweenMs": 0,
+    "betweenDraws": 0,
+    "betweenTriangles": 0,
+    "gradeHookMs": 0.75,
+    "views": {
+     "mirror": null,
+     "world": {
+      "matrixMs": 0.12,
+      "projectMs": 0.25,
+      "finishSortMs": 0.07,
+      "shadowCallMs": 0.11,
+      "otherMs": 0.2,
+      "hostMs": 0.75,
+      "draws": 7,
+      "triangles": 29,
+      "shadowDraws": 2,
+      "shadowTriangles": 8
+     },
+     "grade": {
+      "matrixMs": 0.12,
+      "projectMs": 0.25,
+      "finishSortMs": 0.07,
+      "shadowCallMs": 0.11,
+      "otherMs": 0.2,
+      "hostMs": 0.75,
+      "draws": 5,
+      "triangles": 21,
+      "shadowDraws": 0,
+      "shadowTriangles": 0
+     }
+    }
+   },
+   "longtaskMs": 4.01,
+   "gpu": {
+    "support": "enabled",
+    "requested": true,
+    "states": {
+     "busy-or-lost": 1,
+     "disjoint": 1,
+     "measured": 194,
+     "not-rendered": 1,
+     "pending-at-stop": 1
+    },
+    "validAll": 194,
+    "validOrdinary": 192
+   },
+   "interrupted": [
+    "partial-window"
+   ],
+   "absent": [
+    [
+     5,
+     "frame-index"
+    ]
+   ]
+  },
+  "bench": [
+   {
+    "above": true,
+    "active": false,
+    "delta": 50,
+    "n": 2048,
+    "blocks": [
+     {
+      "arm": "A",
+      "ns": 744226,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 2340671,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 8799500,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 770546,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 10190835,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 11744716,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 626608,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 8959893,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 1907485,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 1906013,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 1760593,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 19349189,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 8431995,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 9893265,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 5451576,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 5885643,
+      "clocksPerCall": 0
+     }
+    ]
+   },
+   {
+    "above": true,
+    "active": true,
+    "delta": 50,
+    "n": 2048,
+    "blocks": [
+     {
+      "arm": "A",
+      "ns": 14329090,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 21479892,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "B",
+      "ns": 32418309,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "A",
+      "ns": 7042292,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 25187930,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "A",
+      "ns": 18094942,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 25162828,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 88611469,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "B",
+      "ns": 12335359,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "A",
+      "ns": 1450724,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 1117591,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 15167143,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "A",
+      "ns": 1549624,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 16135297,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "B",
+      "ns": 37802031,
+      "clocksPerCall": 36
+     },
+     {
+      "arm": "A",
+      "ns": 8625508,
+      "clocksPerCall": 0
+     }
+    ]
+   },
+   {
+    "above": false,
+    "active": true,
+    "delta": 50,
+    "n": 2048,
+    "blocks": [
+     {
+      "arm": "A",
+      "ns": 8904400,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 30130017,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "B",
+      "ns": 61313395,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "A",
+      "ns": 596161,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 8493077,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "A",
+      "ns": 744356,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 511834,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 11820790,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "B",
+      "ns": 28286148,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "A",
+      "ns": 6682257,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 7143655,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 30482790,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "A",
+      "ns": 9498708,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 34727060,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "B",
+      "ns": 36937569,
+      "clocksPerCall": 29
+     },
+     {
+      "arm": "A",
+      "ns": 9831492,
+      "clocksPerCall": 0
+     }
+    ]
+   },
+   {
+    "above": true,
+    "active": true,
+    "delta": 100,
+    "n": 2048,
+    "blocks": [
+     {
+      "arm": "A",
+      "ns": 806680,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 14045426,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "B",
+      "ns": 13883841,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "A",
+      "ns": 1533209,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 15122165,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "A",
+      "ns": 1200667,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 952761,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 10956083,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "B",
+      "ns": 148513721,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "A",
+      "ns": 1956881,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "A",
+      "ns": 2975541,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 42387123,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "A",
+      "ns": 2447593,
+      "clocksPerCall": 0
+     },
+     {
+      "arm": "B",
+      "ns": 28657148,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "B",
+      "ns": 19436470,
+      "clocksPerCall": 42
+     },
+     {
+      "arm": "A",
+      "ns": 1653000,
+      "clocksPerCall": 0
+     }
+    ]
+   }
+  ]
+ }
+}
