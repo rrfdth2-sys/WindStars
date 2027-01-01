@@ -1,0 +1,768 @@
+{
+ "scope": "scoped test only, production HOLD",
+ "evidence": {
+  "A": {
+   "inspection": {
+    "player": 1,
+    "dynamic": 18,
+    "kinematic": 608,
+    "fixed": 0
+   },
+   "enabledAtSolve": 586,
+   "scopedBodies": 192,
+   "stationarySamples": 9216,
+   "positive": 7849,
+   "peakLinearMps": 0.00207577010919523,
+   "peakAngular": 1.2644052945493532e-06,
+   "peakNextM": 0,
+   "geometry49": [
+    0.00033916655640347555,
+    0.0006455925595908939,
+    6.819340484570668e-05,
+    1.0077896512555469
+   ]
+  },
+  "B": {
+   "inspection": {
+    "player": 1,
+    "dynamic": 18,
+    "kinematic": 480,
+    "fixed": 0
+   },
+   "enabledAtSolve": 586,
+   "scopedBodies": 64,
+   "stationarySamples": 3072,
+   "positive": 2538,
+   "peakLinearMps": 0.002050377471321516,
+   "peakAngular": 1.2644052945493532e-06,
+   "peakNextM": 0,
+   "geometry49": [
+    0.00033916655640347555,
+    0.0006455925595908939,
+    6.819340484570668e-05,
+    1.0077896512555469
+   ]
+  }
+ },
+ "timing": {
+  "A1": {
+   "pre": {
+    "wall": {
+     "n": 127,
+     "sum": 1488.903,
+     "p50": 7.886,
+     "p95": 35.443,
+     "peak": 80.308
+    },
+    "thread": {
+     "n": 127,
+     "sum": 1511.276,
+     "p50": 7.996,
+     "p95": 35.994,
+     "peak": 79.827
+    }
+   },
+   "solves": {
+    "wall": {
+     "n": 127,
+     "sum": 1368.649,
+     "p50": 8.941,
+     "p95": 23.047,
+     "peak": 56.08
+    },
+    "thread": {
+     "n": 127,
+     "sum": 1418.168,
+     "p50": 8.026,
+     "p95": 24.131,
+     "peak": 55.996
+    }
+   },
+   "steps": {
+    "wall": {
+     "n": 126,
+     "sum": 4026.099,
+     "p50": 25.751,
+     "p95": 70.219,
+     "peak": 100.856
+    },
+    "thread": {
+     "n": 126,
+     "sum": 3984.522,
+     "p50": 24.48,
+     "p95": 67.175,
+     "peak": 100.576
+    }
+   },
+   "timetable": {
+    "wall": {
+     "n": 21,
+     "sum": 9398.446,
+     "p50": 259.912,
+     "p95": 1896.747,
+     "peak": 2462.333
+    },
+    "thread": {
+     "n": 21,
+     "sum": 9356.614,
+     "p50": 257.986,
+     "p95": 1898.387,
+     "peak": 2443.555
+    }
+   },
+   "warm": {
+    "wall": {
+     "n": 19,
+     "sum": 5039.366,
+     "p50": 255.263,
+     "p95": 477.131,
+     "peak": 477.131
+    },
+    "thread": {
+     "n": 19,
+     "sum": 5014.672,
+     "p50": 253.642,
+     "p95": 475.579,
+     "peak": 475.579
+    }
+   },
+   "surfaceMove": {
+    "wall": {
+     "n": 30,
+     "sum": 1181.368,
+     "p50": 36.158,
+     "p95": 75.06,
+     "peak": 79.052
+    },
+    "thread": {
+     "n": 30,
+     "sum": 1169.78,
+     "p50": 35.613,
+     "p95": 71.988,
+     "peak": 80.003
+    }
+   },
+   "caveMove": {
+    "wall": {
+     "n": 30,
+     "sum": 746.06,
+     "p50": 21.628,
+     "p95": 52.146,
+     "peak": 65.63
+    },
+    "thread": {
+     "n": 30,
+     "sum": 734.672,
+     "p50": 20.068,
+     "p95": 52.189,
+     "peak": 64.266
+    }
+   },
+   "peakKiB": 996288,
+   "endHeapBytes": 305213696,
+   "boot": [
+    21312.958,
+    20903.608
+   ],
+   "gateScans": 30489,
+   "actorScans": 80256,
+   "visits": 14090
+  },
+  "B": {
+   "pre": {
+    "wall": {
+     "n": 127,
+     "sum": 1047.64,
+     "p50": 5.647,
+     "p95": 27.36,
+     "peak": 40.569
+    },
+    "thread": {
+     "n": 127,
+     "sum": 1046.766,
+     "p50": 4.097,
+     "p95": 27.188,
+     "peak": 39.994
+    }
+   },
+   "solves": {
+    "wall": {
+     "n": 127,
+     "sum": 1009.364,
+     "p50": 7.368,
+     "p95": 13.34,
+     "peak": 52.781
+    },
+    "thread": {
+     "n": 127,
+     "sum": 1014.772,
+     "p50": 7.991,
+     "p95": 13.065,
+     "peak": 51.992
+    }
+   },
+   "steps": {
+    "wall": {
+     "n": 126,
+     "sum": 3150.239,
+     "p50": 21.476,
+     "p95": 55.623,
+     "peak": 97.808
+    },
+    "thread": {
+     "n": 126,
+     "sum": 3130.714,
+     "p50": 21.144,
+     "p95": 55.368,
+     "peak": 95.977
+    }
+   },
+   "timetable": {
+    "wall": {
+     "n": 21,
+     "sum": 7441.529,
+     "p50": 208.202,
+     "p95": 1542.477,
+     "peak": 1999.979
+    },
+    "thread": {
+     "n": 21,
+     "sum": 7409.617,
+     "p50": 205.272,
+     "p95": 1539.575,
+     "peak": 1999.203
+    }
+   },
+   "warm": {
+    "wall": {
+     "n": 19,
+     "sum": 3899.073,
+     "p50": 204.739,
+     "p95": 372.286,
+     "peak": 372.286
+    },
+    "thread": {
+     "n": 19,
+     "sum": 3870.839,
+     "p50": 199.468,
+     "p95": 371.69,
+     "peak": 371.69
+    }
+   },
+   "surfaceMove": {
+    "wall": {
+     "n": 30,
+     "sum": 667.579,
+     "p50": 20.986,
+     "p95": 31.81,
+     "peak": 37.181
+    },
+    "thread": {
+     "n": 30,
+     "sum": 658.841,
+     "p50": 20.34,
+     "p95": 31.984,
+     "peak": 35.993
+    }
+   },
+   "caveMove": {
+    "wall": {
+     "n": 30,
+     "sum": 531.773,
+     "p50": 17.131,
+     "p95": 28.962,
+     "peak": 31.021
+    },
+    "thread": {
+     "n": 30,
+     "sum": 524.35,
+     "p50": 16.01,
+     "p95": 30.681,
+     "peak": 31.998
+    }
+   },
+   "peakKiB": 995932,
+   "endHeapBytes": 294592792,
+   "boot": [
+    20800.002,
+    20399.848
+   ],
+   "gateScans": 14105,
+   "actorScans": 63872,
+   "visits": 10652
+  },
+  "A2": {
+   "pre": {
+    "wall": {
+     "n": 127,
+     "sum": 932.867,
+     "p50": 3.286,
+     "p95": 19.649,
+     "peak": 125.284
+    },
+    "thread": {
+     "n": 127,
+     "sum": 926.823,
+     "p50": 4.004,
+     "p95": 19.988,
+     "peak": 123.774
+    }
+   },
+   "solves": {
+    "wall": {
+     "n": 127,
+     "sum": 752.306,
+     "p50": 5.467,
+     "p95": 8.878,
+     "peak": 52.156
+    },
+    "thread": {
+     "n": 127,
+     "sum": 760.457,
+     "p50": 4.002,
+     "p95": 8.667,
+     "peak": 51.994
+    }
+   },
+   "steps": {
+    "wall": {
+     "n": 126,
+     "sum": 2494.142,
+     "p50": 15.137,
+     "p95": 45.733,
+     "peak": 185.117
+    },
+    "thread": {
+     "n": 126,
+     "sum": 2462.71,
+     "p50": 15.986,
+     "p95": 43.99,
+     "peak": 183.955
+    }
+   },
+   "timetable": {
+    "wall": {
+     "n": 21,
+     "sum": 5636.477,
+     "p50": 137.615,
+     "p95": 943.697,
+     "peak": 1762.665
+    },
+    "thread": {
+     "n": 21,
+     "sum": 5604.32,
+     "p50": 138.041,
+     "p95": 938.999,
+     "peak": 1750.175
+    }
+   },
+   "warm": {
+    "wall": {
+     "n": 19,
+     "sum": 2930.115,
+     "p50": 133.719,
+     "p95": 398.621,
+     "peak": 398.621
+    },
+    "thread": {
+     "n": 19,
+     "sum": 2915.146,
+     "p50": 133.316,
+     "p95": 394.297,
+     "peak": 394.297
+    }
+   },
+   "surfaceMove": {
+    "wall": {
+     "n": 30,
+     "sum": 477.584,
+     "p50": 15.29,
+     "p95": 26.157,
+     "peak": 29.688
+    },
+    "thread": {
+     "n": 30,
+     "sum": 476.696,
+     "p50": 15.993,
+     "p95": 24.004,
+     "peak": 32.407
+    }
+   },
+   "caveMove": {
+    "wall": {
+     "n": 30,
+     "sum": 470.489,
+     "p50": 12.647,
+     "p95": 28.479,
+     "peak": 45.971
+    },
+    "thread": {
+     "n": 30,
+     "sum": 460.542,
+     "p50": 12.011,
+     "p95": 29.232,
+     "peak": 46.766
+    }
+   },
+   "peakKiB": 921272,
+   "endHeapBytes": 157217728,
+   "boot": [
+    21312.168,
+    20907.744
+   ],
+   "gateScans": 30489,
+   "actorScans": 80256,
+   "visits": 14090
+  }
+ },
+ "local": {
+  "A": {
+   "bare-step": {
+    "thread": {
+     "n": 4,
+     "sum": 59.911,
+     "p50": 13.963,
+     "p95": 19.999,
+     "peak": 19.999
+    },
+    "wall": {
+     "n": 4,
+     "sum": 54.509,
+     "p50": 12.6,
+     "p95": 19.45,
+     "peak": 19.45
+    },
+    "totalPerTickWall": {
+     "n": 224,
+     "sum": 54.077,
+     "p50": 0.156,
+     "p95": 0.522,
+     "peak": 3.717
+    },
+    "nativeStepWall": {
+     "n": 224,
+     "sum": 54.034,
+     "p50": 0.156,
+     "p95": 0.522,
+     "peak": 3.717
+    }
+   },
+   "motion": {
+    "thread": {
+     "n": 4,
+     "sum": 572.112,
+     "p50": 147.744,
+     "p95": 172.955,
+     "peak": 172.955
+    },
+    "wall": {
+     "n": 4,
+     "sum": 575.981,
+     "p50": 148.595,
+     "p95": 174.487,
+     "peak": 174.487
+    },
+    "totalPerTickWall": {
+     "n": 224,
+     "sum": 574.819,
+     "p50": 2.263,
+     "p95": 4.985,
+     "peak": 9.736
+    },
+    "nativeStepWall": {
+     "n": 224,
+     "sum": 59.252,
+     "p50": 0.227,
+     "p95": 0.476,
+     "peak": 2.432
+    }
+   }
+  },
+  "B": {
+   "bare-step": {
+    "thread": {
+     "n": 4,
+     "sum": 41.529,
+     "p50": 9.435,
+     "p95": 14.659,
+     "peak": 14.659
+    },
+    "wall": {
+     "n": 4,
+     "sum": 43.296,
+     "p50": 10.152,
+     "p95": 15.11,
+     "peak": 15.11
+    },
+    "totalPerTickWall": {
+     "n": 224,
+     "sum": 42.643,
+     "p50": 0.162,
+     "p95": 0.239,
+     "peak": 3.049
+    },
+    "nativeStepWall": {
+     "n": 224,
+     "sum": 42.599,
+     "p50": 0.162,
+     "p95": 0.239,
+     "peak": 3.049
+    }
+   },
+   "motion": {
+    "thread": {
+     "n": 4,
+     "sum": 493.943,
+     "p50": 131.827,
+     "p95": 143.927,
+     "peak": 143.927
+    },
+    "wall": {
+     "n": 4,
+     "sum": 495.813,
+     "p50": 130.482,
+     "p95": 145.786,
+     "peak": 145.786
+    },
+    "totalPerTickWall": {
+     "n": 224,
+     "sum": 494.673,
+     "p50": 2.008,
+     "p95": 3.75,
+     "peak": 6.948
+    },
+    "nativeStepWall": {
+     "n": 224,
+     "sum": 51.667,
+     "p50": 0.218,
+     "p95": 0.312,
+     "peak": 2.54
+    }
+   }
+  },
+  "bare-stepPct": 30.68,
+  "motionPct": 13.66
+ },
+ "previous108": {
+  "kind": "s43/m02.return.foothill.s43.turnout",
+  "visits": "20736",
+  "dockReuse": "0",
+  "speedPositive": "17869",
+  "nextDiff": "0",
+  "knownSame": "20377",
+  "intersectUnion": "0",
+  "coldCellTests": "0",
+  "setup_wall_ms": "16.602",
+  "readPose_wall_ms": "49.184",
+  "observe_wall_ms": "13.776",
+  "sweep_wall_ms": "12.553",
+  "reach_wall_ms": "5.712",
+  "reuse_wall_ms": "0.0",
+  "rest_wall_ms": "13.33"
+ },
+ "trajectory": {
+  "gps": "8baf0c2892e6ad043d65412f7be91f89a4e1f1f8f6c4ebcb99ae411ef4de86a9",
+  "states": "44e8136997720dc55d9cdbca78c4c564490e46b64fe7a9e3410a7517c74961c2",
+  "queries": 16763,
+  "fullIndexes": 12
+ },
+ "station": {
+  "frames": 260,
+  "inputs": 118,
+  "inputSha": "abe66fb916a2561a1f01a54b4f412e68a7bbcebb0906d8e94407758024d812d8",
+  "frameSha": "2e3bfe4cc4229cf614dfc723e0536dce6234527b30642417e31ae79603778040",
+  "vehicle": "m02.ridge-tide.exchange.car.passenger",
+  "guards": [
+   5,
+   2,
+   [
+    true,
+    true
+   ]
+  ],
+  "end": 1221,
+  "saveUnchanged": true,
+  "events": [
+   [
+    "passenger",
+    18
+   ],
+   [
+    "deploy",
+    714
+   ],
+   [
+    "plate",
+    825
+   ],
+   [
+    "aisle",
+    903
+   ],
+   [
+    "bench",
+    945
+   ],
+   [
+    "sit",
+    945
+   ],
+   [
+    "seated",
+    987
+   ],
+   [
+    "stand",
+    987
+   ],
+   [
+    "exit",
+    1080
+   ],
+   [
+    "platform",
+    1209
+   ],
+   [
+    "retract",
+    1209
+   ],
+   [
+    "off",
+    1221
+   ]
+  ],
+  "counts": [
+   768702,
+   611774
+  ],
+  "sameAcrossBuilds": false
+ },
+ "fixture": {
+  "supportEach": [
+   536,
+   536,
+   536,
+   768
+  ],
+  "pair": {
+   "faces": 31104,
+   "headSamples": 10368,
+   "maxHeadShiftM": 0,
+   "maxCastingShiftM": 0.0003552382423957158,
+   "maxCastingRadians": 0.0006455816813892328,
+   "maxMeshShiftM": 0,
+   "maxMeshQ": 5.960464477539063e-08
+  },
+  "trajectory": {
+   "track": "6f1a1f8c5ac0dfaf441cd8b7b6d9f000d521a653f43931b9b0f2075dfbb9d3c3",
+   "steps": 550,
+   "admitted": 470,
+   "minMargin": 0.25772196192864133,
+   "deniedOccupiedThrow": true,
+   "final": {
+    "s": 48.55610272374758,
+    "prev": 48.55610272374758,
+    "v": 0,
+    "travelM": 7.956102723748601,
+    "tick": 550,
+    "branch": "main",
+    "direction": 1,
+    "arm": "brake",
+    "reason": "BRAKE",
+    "blockedBy": null,
+    "denied": "",
+    "occupied": false,
+    "parked": false,
+    "station": null,
+    "safetyInterventions": 0,
+    "edge": "m02.return.foothill.s43.turnout.closed-test",
+    "limitM": 51.18,
+    "choice": true,
+    "choiceStopM": 68.78603589196896,
+    "switchContext": false
+   }
+  },
+  "faults": {
+   "foot": "s43.native-pin-or-support",
+   "web": "s43.native-pin-or-support",
+   "pin": "s43.native-pin-or-support",
+   "head": "s43.native-observation-invalid",
+   "occupied": "s43.unowned-occupancy",
+   "late": "late"
+  },
+  "ordinaryWalkIdentical": true,
+  "ordinaryEndM": [
+   5.1899999999999995,
+   4.9799999999999995,
+   5.2,
+   5.18
+  ],
+  "offArmMain": [
+   [
+    4.9959999999999996,
+    1,
+    "m02.s43.west.-1.0.19.0",
+    0.03185391426086426
+   ],
+   [
+    5,
+    1,
+    "m02.s43.west.-1.0.19.0",
+    0.03033987432718277
+   ]
+  ],
+  "forcedDownwardEndM": [
+   0.10999999999999999,
+   0.15000000000000002
+  ],
+  "strictWalkGate": "FAIL"
+ },
+ "contact": {
+  "rightFirstMotionDiffIndex": 70,
+  "forcedFirstMotionDiffIndex": 0,
+  "rightIds": {
+   "m02.s43.west.-1.0.19.0": 1860
+  },
+  "forcedLast10": {
+   "m02.s43.carrier.-1.0.19.0": 200
+  }
+ },
+ "threadMsPct": {
+  "steps": {
+   "vsA1": 21.43,
+   "vsA2": -27.12,
+   "vsMean": 2.88
+  },
+  "pre": {
+   "vsA1": 30.74,
+   "vsA2": -12.94,
+   "vsMean": 14.13
+  },
+  "solves": {
+   "vsA1": 28.44,
+   "vsA2": -33.44,
+   "vsMean": 6.84
+  },
+  "timetable": {
+   "vsA1": 20.81,
+   "vsA2": -32.21,
+   "vsMean": 0.95
+  },
+  "warm": {
+   "vsA1": 22.81,
+   "vsA2": -32.78,
+   "vsMean": 2.37
+  },
+  "surfaceMove": {
+   "vsA1": 43.68,
+   "vsA2": -38.21,
+   "vsMean": 19.97
+  },
+  "caveMove": {
+   "vsA1": 28.63,
+   "vsA2": -13.85,
+   "vsMean": 12.26
+  }
+ }
+}

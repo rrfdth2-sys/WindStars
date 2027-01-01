@@ -1,0 +1,97 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -36,10 +36,11 @@
+    const mesh=new T.Mesh(box,mat(color));mesh.position.copy(z.p);mesh.quaternion.copy(z.q);mesh.scale.set(span,h,w);sleeve.add(mesh);
+    return mesh;
+  }
+- function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool"){
++ function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool",localY=0){
+    const mesh=drawBeam(z,h,w,color,span);
+    const d=R.ColliderDesc.cuboid(span/2,h/2,w/2);
+    if(!body)d.setTranslation(z.p.x,z.p.y,z.p.z).setRotation(z.q);
++   else if(localY!==0)d.setTranslation(0,localY,0);
+    const c=world.createCollider(d,body);
+    names.set(c.handle,o.prefix+label);return {mesh,c};
+  }
+@@ -60,6 +61,35 @@
+  // sample spacing. The foot and web below it cannot dispatch or support wheels.
+  type Visual={mesh:T.Mesh;active:(fraction:number)=>Steel};
+  const visuals:Visual[]=[],trim:Visual[]=[];
++ // The old single-approach throat retains all three steel faces. Its short
++ // sections move as units. The running head sets the rigid frame, the foot
++ // and web keep their own native box, identity, span and endpoint checks.
++ // Never group different chainages, hands, locking pins or other switches.
++ const head=railSteels[2];
++ function profiledCarrier(){
++   if(!rail127||o.id!=="m02.return.foothill.s43.turnout"||o.prefix!=="m02.s43."||
++      o.vehicleId!=="m02.meadow-jade.loaded.cart"||o.bothArms!==undefined||o.segments!==undefined||
++      o.startM!==43||n!==32||railSteels.length!==3||head.y!==.19||
++      !o.old.edges.some(e=>e.id==="m02.east-meadow.creekwind-sw.4"&&e.s0<=o.startM-1.4&&e.s1>=o.startM+windowM+1.4))
++     return false;
++   // Screen the source lanes before registration. If the measured frame
++   // no longer fits, retain independent motion for the entire installation.
++   for(const hand of [-1,1])for(let j=0;j<n;j++){
++     const a=.004+j*(windowM-.008)/n,b=.004+(j+1)*(windowM-.008)/n;
++     for(const t of [0,.5,1]){
++       const shape=(h:number)=>beam(at(0,a,h,hand).lerp(at(1,a,h,hand),t),at(0,b,h,hand).lerp(at(1,b,h,hand),t));
++       const base=shape(head.y);
++       for(const p of [railSteels[0],railSteels[1]]){
++         const part=shape(p.y),center=new V(0,p.y-head.y,0).applyQuaternion(base.q).add(base.p);
++         if(!(part.p.distanceTo(center)<.0005&&part.q.angleTo(base.q)<.001))return false;
++       }
++     }
++   }
++   return true;
++ }
++ const profile=profiledCarrier();
++ const sections=new Map<number,R.RigidBody>();
++ const driven:typeof rows=[];
+  for(const hand of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
+    const a=.004+j*(windowM-.008)/n,b=.004+(j+1)*(windowM-.008)/n;
+    const active=(t:number)=>beam(at(0,a,p.y,hand).lerp(at(1,a,p.y,hand),t),at(0,b,p.y,hand).lerp(at(1,b,p.y,hand),t));
+@@ -68,10 +98,21 @@
+      const item={mesh:drawBeam(z,p.height,p.width,p.color,span),active};
+      visuals.push(item);trim.push(item);continue;
+    }
+-   const body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
+-   const assembly=put(z,p.height,p.width,p.color,body,span,"carrier."+hand+"."+p.y+"."+j);
+-   rows.push({body,active,...assembly});visuals.push(rows[rows.length-1]);
+- }
++   const key=(hand<0?0:n)+j;
++   let body=profile?sections.get(key):undefined;
++   if(!body){
++     const frame=profile?beam(at(0,a,head.y,hand),at(0,b,head.y,hand)):z;
++     body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...frame.p.toArray()).setRotation(frame.q));
++     if(profile)sections.set(key,body);
++   }
++   const assembly=put(z,p.height,p.width,p.color,body,span,"carrier."+hand+"."+p.y+"."+j,profile?p.y-head.y:0);
++   const row={body,active,...assembly};
++   rows.push(row);visuals.push(row);
++   if(profile&&p!==head)trim.push(row);
++   else driven.push(row);
++ }
++ if(profile&&(rows.length!==6*n||driven.length!==2*n||sections.size!==2*n||
++    driven.some(row=>row.body.numColliders()!==3)))throw Error("Incomplete S43 section");
+  if(runningOnly&&(rows.length!==2*n||trim.length!==4*n))throw Error("Unexpected S43 rail section");
+  // Batch the original meshes in draw order, including the animated trim.
+  const visualBatches:{batch:T.InstancedMesh;members:Visual[]}[]=[];
+@@ -223,7 +264,7 @@
+    if(stage==="move"&&!occup(q.body)){
+      t+=Math.sign(goal-t)*Math.min(Math.abs(goal-t),dt/0.8);if(t===goal)stage="lock";
+    }
+-   for(const row of rows){
++   for(const row of driven){
+      const z=row.active(t);
+      row.body.setNextKinematicTranslation(z.p);row.body.setNextKinematicRotation(z.q);
+      row.mesh.position.copy(row.c.translation());row.mesh.quaternion.copy(row.c.rotation());
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -90,7 +90,7 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
+-    "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
++    "src/cartography/m02-s43-carrier.ts": "f32cdf3fa46b6c534d16dc877ce4402ef1c0fc5ca6ddd5caab23e94702a8d23c",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "21853668f297232871b86e99320fbbcba962d2677b62dacd195295b5d607d2ac",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
