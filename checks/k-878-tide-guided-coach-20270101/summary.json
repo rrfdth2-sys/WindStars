@@ -1,0 +1,2171 @@
+{
+ "source": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+ "web": "4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f",
+ "player": "9f78efdfd1883367e07d41b8003871ede28438dc034e4817d6bee4854d60ec1f",
+ "frameSamples": 2884,
+ "steps": 17305,
+ "soleMapSolve": 37,
+ "landed": [
+  -97,
+  -25.942000381469725,
+  -201
+ ],
+ "body": 803158892473,
+ "owned": [
+  7784,
+  5,
+  2
+ ],
+ "activeRange": [
+  106,
+  106
+ ],
+ "colliders": [
+  19360,
+  19393
+ ],
+ "controls": [
+  [
+   6,
+   "walk"
+  ],
+  [
+   397,
+   "board"
+  ],
+  [
+   427,
+   "ride"
+  ],
+  [
+   11053,
+   "exit"
+  ],
+  [
+   11083,
+   "walk"
+  ]
+ ],
+ "strictGround": [
+  1,
+  2,
+  3,
+  38,
+  39,
+  40,
+  11508
+ ],
+ "approach": {
+  "first": 67,
+  "last": 391,
+  "xz": 8.075447651280573,
+  "xyz": 8.105753248241088,
+  "worstStep": 0.07152613019090995,
+  "air": []
+ },
+ "heldRailM": 129.3003458008442,
+ "peakRailMps": 1.15,
+ "peers": [
+  [
+   "m02.silver-foothills",
+   3.6,
+   0,
+   0
+  ],
+  [
+   "m02.jade-mirror.intertie.passage",
+   372.6372808898723,
+   0,
+   0
+  ]
+ ],
+ "boardLow": {
+  "at": 391,
+  "seated": 423,
+  "observed": 439,
+  "atPoint": {
+   "n": 391,
+   "p": [
+    -90.20933532714844,
+    -25.573899612426757,
+    -198.24009704589844
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "潮汐廊站 · 矿车已停稳"
+  },
+  "atSeat": {
+   "n": 439,
+   "p": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.tide-ledge.b",
+   "car": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 前进"
+  }
+ },
+ "westTurn": {
+  "request": 601,
+  "button": "↱ 载车井·银岭",
+  "observedMoving": [
+   607,
+   613,
+   619,
+   625,
+   631,
+   637,
+   643,
+   649
+  ],
+  "observedPermitted": 655,
+  "settled": 667
+ },
+ "up": {
+  "direction": "high",
+  "request": 2551,
+  "actuator": [
+   [
+    2551,
+    "dock"
+   ],
+   [
+    2553,
+    "securing"
+   ],
+   [
+    2599,
+    "transfer"
+   ],
+   [
+    5618,
+    "landing"
+   ],
+   [
+    5680,
+    "dock"
+   ]
+  ],
+  "movingRange": [
+   2600,
+   5618
+  ],
+  "moving": 3019,
+  "permit": 5680,
+  "settled": 5695,
+  "shaftM": 58.43519482333088,
+  "riderM": 58.43519592285156,
+  "proxyM": 58.43519592285156,
+  "proxySamples": 525,
+  "maxTrackingErrorM": [
+   1.9831964976901872e-06,
+   2.211212255076589e-06
+  ],
+  "maxDriftM": [
+   0.0,
+   0.0
+  ],
+  "violations": {
+   "movingWithGateOpen": 0,
+   "movingWithPin": 0,
+   "movingAndAuthorized": 0
+  },
+  "maxVerticalMps": 1.2,
+  "railMps": 0,
+  "s": 36.083307585810985,
+  "endPose": {
+   "n": 5695,
+   "p": [
+    -95.90295314388173,
+    33.4981960144043,
+    -169.19346786810257
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    36.083307585810985,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "lift",
+    "exit"
+   ],
+   "out": "0.00 m/s · 矿车已停稳 · 可启动升降机"
+  }
+ },
+ "coast": {
+  "release": {
+   "n": 5971,
+   "p": [
+    -95.11532801134838,
+    33.498194823330884,
+    -164.72662377329218
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    40.619059950826106,
+    1.15,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "1.15 m/s · 前进"
+  },
+  "firstZero": {
+   "n": 6277,
+   "p": [
+    -94.64583187408718,
+    33.498194823330884,
+    -162.06397886566182
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    43.32278044803598,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 前进"
+  },
+  "coastSteps": 306,
+  "coastM": 2.703720497209872,
+  "remainingM": 87.77756535280824,
+  "old210": "FAIL"
+ },
+ "mineLegs": [
+  {
+   "leg": "station to signal",
+   "down": 439,
+   "up": 589,
+   "stop": 601,
+   "metres": 0.7499999999999991,
+   "startS": 1.8000000000000007,
+   "endS": 2.55,
+   "lock": "main",
+   "peakMps": 0.6948228977261262,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  },
+  {
+   "leg": "signal to low deck",
+   "down": 667,
+   "up": 2539,
+   "stop": 2551,
+   "metres": 33.53330758581099,
+   "startS": 2.55,
+   "endS": 36.083307585810985,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 67
+  },
+  {
+   "leg": "leave high deck",
+   "down": 5695,
+   "up": 5971,
+   "stop": 6289,
+   "metres": 7.239472862224993,
+   "startS": 36.083307585810985,
+   "endS": 43.32278044803598,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  },
+  {
+   "leg": "selected high stop",
+   "down": 6301,
+   "up": 11011,
+   "stop": 11047,
+   "metres": 87.77756535280824,
+   "startS": 43.32278044803598,
+   "endS": 131.10034580084422,
+   "lock": "west",
+   "peakMps": 1.15,
+   "finalMps": 0,
+   "brake": "brake",
+   "occupiedFrames": 0
+  }
+ ],
+ "highSelected": {
+  "menu": 6289,
+  "pressed": 6295,
+  "selected": 6301,
+  "hint": "0.00 m/s · 手动停靠已设定 · 松岭南站"
+ },
+ "highPark": {
+  "n": 11047,
+  "p": [
+   -95.97800040025616,
+   29.555799999999998,
+   -192.67759143296684
+  ],
+  "phase": "ride",
+  "ground": true,
+  "cap": false,
+  "busy": true,
+  "station": "m02.silver-ridge.a",
+  "car": [
+   "m02.ridge-tide",
+   131.10034580084422,
+   0,
+   0
+  ],
+  "keys": [
+   "forward",
+   "back",
+   "auto",
+   "exit"
+  ],
+  "out": "0.00 m/s · 松岭南站 · 已到站"
+ },
+ "aboveRailM": 95.01703821503324,
+ "belowRailM": 34.28330758581099,
+ "parkedFrames": 1044,
+ "alightHigh": {
+  "request": 11047,
+  "restoredAt": 11079,
+  "footFirst": [
+   -94.55598900613522,
+   29.11480155568123,
+   -194.12351106938866
+  ],
+  "released": [
+   "m02.silver-ridge.a",
+   true
+  ],
+  "atSeat": {
+   "n": 11047,
+   "p": [
+    -95.97800040025616,
+    29.555799999999998,
+    -192.67759143296684
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.00 m/s · 松岭南站 · 已到站"
+  },
+  "stable": {
+   "n": 11107,
+   "p": [
+    -94.55596160888672,
+    29.06889976501465,
+    -194.12353515625
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "松岭南站 · 矿车已停稳"
+  },
+  "lastLiftFlag": true,
+  "groundMissing": []
+ },
+ "seat": {
+  "samples": 1771,
+  "levelSamples": 978,
+  "levelAxes": "PASS",
+  "expectedNormM": 0.41056181020645355,
+  "actualNormM": [
+   0.41055710268174017,
+   0.41056625873805913
+  ],
+  "maxErrorM": 4.707524713376543e-06,
+  "horizontalOffsetM": [
+   0.12186508488665283,
+   0.2241271826032305
+  ],
+  "verticalOffsetM": [
+   0.3439931474656106,
+   0.3920574476313341
+  ]
+ },
+ "outOfStop": {
+  "first": 11143,
+  "last": 11641,
+  "xz": 16.88805273572107,
+  "xyz": 16.94284093667732,
+  "worstStep": 0.08229306232236534,
+  "air": [
+   11508
+  ],
+  "strictAllGround": "FAIL",
+  "contactsLost": [
+   {
+    "first": 11508,
+    "last": 11508,
+    "missing": 1,
+    "before": [
+     -85.75121307373047,
+     29.56667579650879,
+     -184.0353546142578
+    ],
+    "air": [
+     [
+      -85.70040130615234,
+      29.578743591308594,
+      -183.98931884765625
+     ]
+    ],
+    "recoveredAt": 11509,
+    "after": [
+     -85.6493148803711,
+     29.57329429626465,
+     -183.94003295898438
+    ],
+    "dy": 0.006618499755859375
+   }
+  ]
+ },
+ "yardNorth": {
+  "first": 11641,
+  "last": 12805,
+  "xz": 64.9616384709839,
+  "xyz": 67.27076097967871,
+  "worstStep": 0.07883764329317092,
+  "air": [],
+  "strictAllGround": "PASS",
+  "contactsLost": []
+ },
+ "toDeck": {
+  "first": 12805,
+  "last": 13597,
+  "xz": 37.90614726026068,
+  "xyz": 39.23444387544046,
+  "worstStep": 0.13526573897582703,
+  "air": [],
+  "strictAllGround": "PASS",
+  "contactsLost": []
+ },
+ "transfer": {
+  "whole": {
+   "first": 11143,
+   "last": 13597,
+   "xz": 119.75583846696564,
+   "xyz": 123.4480457917965,
+   "worstStep": 0.13526573897582703,
+   "air": [
+    11508
+   ],
+   "strictAllGround": "FAIL",
+   "contactsLost": [
+    {
+     "first": 11508,
+     "last": 11508,
+     "missing": 1,
+     "before": [
+      -85.75121307373047,
+      29.56667579650879,
+      -184.0353546142578
+     ],
+     "air": [
+      [
+       -85.70040130615234,
+       29.578743591308594,
+       -183.98931884765625
+      ]
+     ],
+     "recoveredAt": 11509,
+     "after": [
+      -85.6493148803711,
+      29.57329429626465,
+      -183.94003295898438
+     ],
+     "dy": 0.006618499755859375
+    }
+   ]
+  },
+  "xzDirectM": 33.97485013537039,
+  "heightsM": [
+   23.266541137695313,
+   33.98859085083008
+  ],
+  "layers": [
+   [
+    11143,
+    "L0"
+   ],
+   [
+    11707,
+    "L+1"
+   ],
+   [
+    12366,
+    "L0"
+   ],
+   [
+    13386,
+    "L+1"
+   ]
+  ],
+  "atStart": {
+   "n": 11143,
+   "p": [
+    -94.55596160888672,
+    29.06889976501465,
+    -194.12353515625
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.silver-ridge.a",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [
+    "board"
+   ],
+   "out": "松岭南站 · 矿车已停稳"
+  },
+  "atEnd": {
+   "n": 13597,
+   "p": [
+    -61.7313346862793,
+    31.243897094726563,
+    -202.88905334472656
+   ],
+   "phase": "walk",
+   "ground": true,
+   "cap": true,
+   "busy": false,
+   "station": "m02.jade-west-return.bank",
+   "car": [
+    "m02.ridge-tide",
+    131.10034580084422,
+    0,
+    0
+   ],
+   "keys": [],
+   "out": ""
+  },
+  "offers": [
+   "call",
+   "stop",
+   "passenger"
+  ],
+  "platform": [
+   -62.4743463247186,
+   31.23189663921701,
+   -200.97354556593015
+  ],
+  "stationCandidate": 13435,
+  "goals": [
+   {
+    "event": "walk",
+    "n": 11233,
+    "start": 11155,
+    "x": -93.87,
+    "z": -193.285,
+    "tol": 0.1,
+    "remain": 0.06921611674587164,
+    "p": [
+     -93.91380310058594,
+     29.06889976501465,
+     -193.33859252929688
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 11377,
+    "start": 11233,
+    "x": -89.49,
+    "z": -188.15,
+    "tol": 0.125,
+    "remain": 0.0962238221924634,
+    "p": [
+     -89.55241394042969,
+     29.30415786743164,
+     -188.22323608398438
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 11485,
+    "start": 11377,
+    "x": -86.6,
+    "z": -184.83,
+    "tol": 0.135,
+    "remain": 0.11677659220468242,
+    "p": [
+     -86.67658996582031,
+     29.519308700561524,
+     -184.91815185546875
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 11575,
+    "start": 11485,
+    "x": -84.53,
+    "z": -182.85,
+    "tol": 0.135,
+    "remain": 0.09818785571898753,
+    "p": [
+     -84.5955581665039,
+     29.623688354492188,
+     -182.923095703125
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 11641,
+    "start": 11575,
+    "x": -84.5,
+    "z": -184.97,
+    "tol": 0.2,
+    "remain": 0.16165987659890693,
+    "p": [
+     -84.50983428955078,
+     29.46724380493164,
+     -184.8086395263672
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 11941,
+    "start": 11641,
+    "x": -83.28,
+    "z": -201.54,
+    "tol": 0.19,
+    "remain": 0.18200638549692003,
+    "p": [
+     -83.40422821044922,
+     33.92913116455078,
+     -201.406982421875
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 12043,
+    "start": 11941,
+    "x": -82.69,
+    "z": -206.11,
+    "tol": 0.19,
+    "remain": 0.16855367671630606,
+    "p": [
+     -82.72525787353516,
+     33.64275802612305,
+     -205.94517517089844
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 12355,
+    "start": 12043,
+    "x": -69.01,
+    "z": -220.15,
+    "tol": 0.19,
+    "remain": 0.16683994810892425,
+    "p": [
+     -69.1280517578125,
+     30.23834671020508,
+     -220.0321044921875
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 12547,
+    "start": 12355,
+    "x": -63.9,
+    "z": -229.96,
+    "tol": 0.18,
+    "remain": 0.16735367905594578,
+    "p": [
+     -63.980079650878906,
+     26.462057723999024,
+     -229.81304931640625
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 12631,
+    "start": 12547,
+    "x": -60.9,
+    "z": -231.04,
+    "tol": 0.19,
+    "remain": 0.15636201934435665,
+    "p": [
+     -61.04652404785156,
+     26.13674415588379,
+     -230.98541259765625
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 12805,
+    "start": 12631,
+    "x": -51,
+    "z": -230.4,
+    "tol": 0.24,
+    "remain": 0.1891310877022302,
+    "p": [
+     -51.18865966796875,
+     23.266541137695313,
+     -230.41334533691406
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 13195,
+    "start": 12805,
+    "x": -50.97,
+    "z": -206.88,
+    "tol": 0.19,
+    "remain": 0.1725586671435117,
+    "p": [
+     -50.92167663574219,
+     28.554501190185547,
+     -207.045654296875
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 13339,
+    "start": 13195,
+    "x": -55.49591,
+    "z": -201.292,
+    "tol": 0.175,
+    "remain": 0.16587350855375282,
+    "p": [
+     -55.343482971191406,
+     28.99717010498047,
+     -201.357421875
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 13495,
+    "start": 13339,
+    "x": -61.47016987,
+    "z": -203.5872842,
+    "tol": 0.1,
+    "remain": 0.07287835518815292,
+    "p": [
+     -61.401729583740234,
+     31.243652954101563,
+     -203.56224060058594
+    ]
+   },
+   {
+    "event": "walk",
+    "n": 13567,
+    "start": 13495,
+    "x": -61.76424,
+    "z": -202.82183,
+    "tol": 0.09,
+    "remain": 0.07484475764730258,
+    "p": [
+     -61.7313346862793,
+     31.243897094726563,
+     -202.88905334472656
+    ]
+   }
+  ]
+ },
+ "coach": {
+  "id": "m02.ridge-tide.exchange.car.passenger",
+  "handles": [
+   3.083e-321,
+   3.09e-321,
+   3.968132224193e-312,
+   3.9681322242e-312,
+   0
+  ],
+  "storedMine": {
+   "id": "m02.ridge-tide.exchange.car.mine",
+   "berth": "m02.ridge-tide.exchange.mine.mine-store",
+   "moving": false,
+   "xyz": [
+    -62.79714780594309,
+    30.46589663921701,
+    -218.09337695705437
+   ]
+  },
+  "tideCart": "m02.ridge-tide",
+  "requested": 13597,
+  "phases": [
+   [
+    13603,
+    "calling"
+   ],
+   [
+    14293,
+    "docked"
+   ],
+   [
+    14641,
+    "outbound"
+   ],
+   [
+    15733,
+    "east"
+   ],
+   [
+    15799,
+    "inbound"
+   ],
+   [
+    16891,
+    "docked"
+   ]
+  ],
+  "seats": [
+   [
+    13603,
+    "walk"
+   ],
+   [
+    14581,
+    "sit"
+   ],
+   [
+    14605,
+    "seated"
+   ],
+   [
+    16933,
+    "stand"
+   ],
+   [
+    16957,
+    "walk"
+   ]
+  ],
+  "frameSamples": 618,
+  "maxGap": 0,
+  "permitted": 2886,
+  "call": 13597,
+  "atBerth": 14329,
+  "wait": {
+   "first": 13597,
+   "last": 14329,
+   "xz": 0.0,
+   "xyz": 0.0958709716796875,
+   "worstStep": 0.000255584716796875,
+   "air": []
+  },
+  "firstCoachFrame": 13603,
+  "firstSampleM": 0,
+  "approachFromFirstSample": {
+   "first": 13603,
+   "last": 14329,
+   "origin": "surface",
+   "destination": "platform",
+   "railM": 18.73928984933547,
+   "bodyPathM": 18.73927255764003,
+   "peakMps": 2.4,
+   "movingFrames": 114,
+   "finalMps": 0,
+   "brake": "brake",
+   "permittedAdvances": 685
+  },
+  "emptyM": 18.73928984933547,
+  "open": {
+   "n": 14359,
+   "foot": [
+    -61.764250117424474,
+    31.24689663921701,
+    -202.82183217151558
+   ],
+   "edge": [
+    -62.977770945145366,
+    31.23189663921701,
+    -203.28805872662716
+   ],
+   "sill": [
+    -63.46317954863245,
+    31.231896639217013,
+    -203.4745486396539
+   ],
+   "stand": [
+    -64.09456112366604,
+    31.24689663921701,
+    -204.28488932807807
+   ]
+  },
+  "boardCrossing": {
+   "first": 14359,
+   "last": 14515,
+   "xz": 2.643048425966097,
+   "xyz": 2.643165776142898,
+   "worstStep": 0.062430605533887004,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": [],
+   "edge": [
+    -62.977770945145366,
+    31.23189663921701,
+    -203.28805872662716
+   ],
+   "sill": [
+    -63.46317954863245,
+    31.231896639217013,
+    -203.4745486396539
+   ],
+   "deckWidthM": 0.520000000000008,
+   "centerM": 0.42000000000000803,
+   "strictContinuousStick": "FAIL",
+   "heldSteps": [
+    14404,
+    14405,
+    14406,
+    14407,
+    14408,
+    14409,
+    14410,
+    14411,
+    14412,
+    14413,
+    14414,
+    14415,
+    14416,
+    14417,
+    14418,
+    14419,
+    14420,
+    14421,
+    14422,
+    14423,
+    14424,
+    14425,
+    14438,
+    14439,
+    14440,
+    14441,
+    14442,
+    14443,
+    14444,
+    14445
+   ],
+   "releasedAtDeliberateStop": [
+    14426,
+    14427,
+    14428,
+    14429,
+    14430,
+    14431,
+    14432,
+    14433,
+    14434,
+    14435,
+    14436,
+    14437
+   ],
+   "centerSteps": [
+    14404,
+    14405,
+    14406,
+    14407,
+    14408,
+    14409,
+    14410,
+    14411,
+    14412,
+    14413,
+    14414,
+    14415,
+    14416,
+    14417,
+    14418,
+    14419,
+    14420,
+    14421,
+    14422,
+    14423,
+    14424,
+    14425,
+    14426,
+    14427,
+    14428,
+    14429,
+    14430,
+    14431,
+    14432,
+    14433,
+    14434,
+    14435,
+    14436,
+    14437,
+    14438,
+    14439,
+    14440,
+    14441,
+    14442,
+    14443,
+    14444,
+    14445
+   ],
+   "lateralM": 0.00955380278326825,
+   "projections": [
+    -1.306618005230161,
+    1.3347177903467689
+   ]
+  },
+  "walkToSeat": {
+   "first": 14515,
+   "last": 14575,
+   "xz": 0.4583719919543535,
+   "xyz": 0.4585061455222449,
+   "worstStep": 0.013806198383122994,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "seatAtHome": {
+   "sit": 14575,
+   "seated": 14617,
+   "confirmed": 14635,
+   "pose": [
+    -63.49554755437433,
+    31.28389663921701,
+    -204.61716617576886
+   ]
+  },
+  "outbound": {
+   "first": 14635,
+   "last": 15769,
+   "origin": "platform",
+   "destination": "surface",
+   "railM": 18.73928984933547,
+   "bodyPathM": 18.739281459151734,
+   "peakMps": 1.1653188662173974,
+   "movingFrames": 182,
+   "finalMps": 0,
+   "brake": "brake",
+   "permittedAdvances": 1097
+  },
+  "inbound": {
+   "first": 15793,
+   "last": 16927,
+   "origin": "surface",
+   "destination": "platform",
+   "railM": 18.739289849335464,
+   "bodyPathM": 18.739281541026127,
+   "peakMps": 1.1626654284573268,
+   "movingFrames": 182,
+   "finalMps": 0,
+   "brake": "brake",
+   "permittedAdvances": 1098
+  },
+  "passengerM": 37.478579698670934,
+  "lockedMovingFrames": 364,
+  "odometer": {
+   "continuousSteps": 2875,
+   "headChecks": 79224,
+   "shapeChecks": 13204,
+   "maxStepM": 0.042941110704429346,
+   "maxRemapM": 4.627024390380107e-06,
+   "lastFault": null,
+   "totalM": 56.217869548006405,
+   "motion83": {
+    "surveys": 3,
+    "samples": 3126,
+    "surveyMiss": 0,
+    "groups": 2383,
+    "refined": 187,
+    "saved": 30719,
+    "liveSteps": 2886,
+    "unavailable": 0
+   }
+  },
+  "stand": {
+   "button": 16927,
+   "stable": 16999,
+   "pose": [
+    -64.09455871582031,
+    31.24399627685547,
+    -204.28489685058594
+   ]
+  },
+  "walkToDoor": {
+   "first": 16999,
+   "last": 17059,
+   "xz": 0.45559061428297315,
+   "xyz": 0.45713454520706837,
+   "worstStep": 0.013715327981605137,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": []
+  },
+  "leaveCrossing": {
+   "first": 17059,
+   "last": 17179,
+   "xz": 2.632675621198728,
+   "xyz": 2.6377380014369263,
+   "worstStep": 0.07092064964451371,
+   "air": [],
+   "strictAllGround": "PASS",
+   "contactsLost": [],
+   "edge": [
+    -62.977770945145366,
+    31.23189663921701,
+    -203.28805872662716
+   ],
+   "sill": [
+    -63.46317954863245,
+    31.231896639217013,
+    -203.4745486396539
+   ],
+   "deckWidthM": 0.520000000000008,
+   "centerM": 0.42000000000000803,
+   "strictContinuousStick": "PASS",
+   "heldSteps": [
+    17076,
+    17077,
+    17078,
+    17079,
+    17080,
+    17081
+   ],
+   "releasedAtDeliberateStop": [],
+   "centerSteps": [
+    17076,
+    17077,
+    17078,
+    17079,
+    17080,
+    17081
+   ],
+   "lateralM": 0.04870042720205826,
+   "projections": [
+    1.4000144286890457,
+    -1.2316635857210438
+   ]
+  },
+  "leftAtDeck": {
+   "n": 17215,
+   "position": [
+    -61.82732391357422,
+    31.243889465332032,
+    -202.84820556640625
+   ],
+   "owner": {
+    "busy": false,
+    "riding": false,
+    "cap": true,
+    "calling": false
+   }
+  },
+  "afterRetract": {
+   "first": 17215,
+   "last": 17305,
+   "xz": 0.746570914024562,
+   "xyz": 0.7469607089207576,
+   "worstStep": 0.02075877147745957,
+   "air": []
+  }
+ },
+ "input": {
+  "buttons": [
+   {
+    "event": "press",
+    "n": 36,
+    "key": "L-2",
+    "text": "L-2 地湖",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 36,
+    "key": "windstars.base.network.tide",
+    "text": "◇　潮汐祭场传送 · -26 m",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 391,
+    "key": "board",
+    "text": "上车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 601,
+    "key": "west",
+    "text": "↱ 载车井·银岭",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 2551,
+    "key": "lift",
+    "text": "启动升降机",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 6289,
+    "key": "auto",
+    "text": "手动停靠",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 6295,
+    "key": "m02.silver-ridge.a",
+    "text": "松岭南站",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 11047,
+    "key": "exit",
+    "text": "下车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 11143,
+    "key": "map",
+    "text": "N地图",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 11143,
+    "key": "navigation",
+    "text": "步行导航",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 11143,
+    "key": "start-guide",
+    "text": "◇换乘银岭客车从松岭南站约 120 米 · 绕车场北端，勿穿轨",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 13597,
+    "key": "yard.passenger",
+    "text": "召唤客车",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 14329,
+    "key": "yard.deploy",
+    "text": "开门放踏板",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 14575,
+    "key": "yard.sit",
+    "text": "靠窗落座",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 14635,
+    "key": "yard.depart",
+    "text": "驶往东端",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 15793,
+    "key": "yard.return",
+    "text": "返回银岭",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 16927,
+    "key": "yard.stand",
+    "text": "起身",
+    "trusted": false
+   },
+   {
+    "event": "press",
+    "n": 17179,
+    "key": "yard.retract",
+    "text": "收起踏板",
+    "trusted": false
+   }
+  ],
+  "keys": [
+   "KeyM",
+   "KeyW",
+   "KeyW",
+   "KeyW",
+   "KeyW"
+  ],
+  "pointerEvents": 500,
+  "pointerPairs": 25,
+  "walkGoals": 25,
+  "trusted": false
+ },
+ "history": {
+  "interruptions": [],
+  "first": {
+   "keys": []
+  },
+  "closed": {
+   "event": "closed",
+   "n": 17305,
+   "storage": {
+    "keys": [
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.wind-stars-v1",
+     "windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+     "windstars.u01-g-copy-v2.wayfinding.1"
+    ],
+    "navigation": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185",
+    "bytes": 514,
+    "sha": "4b5b3e32a729f6bd8c3f40131c0d08c66bdac913f774d2b4710a884b9803c764",
+    "mirror": "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6",
+    "stars": [],
+    "quests": [],
+    "items": [],
+    "unlocked": [
+     "windstars.base.site.meadow"
+    ],
+    "visits": [
+     "windstars.base.network.tide"
+    ],
+    "region": "windstars.base.site.meadow",
+    "xyz": [
+     -61.50248336791992,
+     12.964313701793323,
+     -318.52040100097656
+    ],
+    "layer": "L+1",
+    "quality": 2
+   },
+   "checks": 1,
+   "retries": 0,
+   "errors": 0,
+   "loaded": 63,
+   "frames": 2884,
+   "stepCount": 17305,
+   "steps": "0da648a594aa1bff8b27d34d66220f4062795ed10bbfa3557dfb745defc06a4b",
+   "samples": "67aec2ba02b68723a183d62be2f3ae54770b9392c74914523dd17be0b7b823c8"
+  },
+  "sha256": {
+   "trip": "75598a533faff03f0a78b174fcc1c6ec1541de78a472f96f36ab1df76aaab70d",
+   "physics": "0da648a594aa1bff8b27d34d66220f4062795ed10bbfa3557dfb745defc06a4b",
+   "frames": "67aec2ba02b68723a183d62be2f3ae54770b9392c74914523dd17be0b7b823c8"
+  },
+  "rows": {
+   "trip": 698,
+   "physics": 17305,
+   "frames": 2884
+  },
+  "commands": 85
+ },
+ "startHeight": {
+  "spawn": 0.06675910949707031,
+  "initialLanding": 0.07317352294921875,
+  "firstGroundAfterSpawn": 4,
+  "firstGroundAfterLanding": 41
+ },
+ "endPosition": {
+  "n": 17305,
+  "p": [
+   -61.50248336791992,
+   31.24399627685547,
+   -203.52040100097656
+  ],
+  "layer": "L+1",
+  "owner": {
+   "busy": false,
+   "riding": false,
+   "cap": true,
+   "calling": false
+  },
+  "ground": true
+ },
+ "boundaries": {
+  "continuousGround": "FAIL",
+  "coastWithin210": "FAIL",
+  "highEmptyRecall": "NOT RUN",
+  "liftDown": "NOT RUN",
+  "trustedBrowser": "NOT RUN",
+  "hardwareFPS": "NOT RUN",
+  "windows": "NOT RUN",
+  "android": "NOT RUN",
+  "allSweptClearances": "NOT RUN",
+  "reload": "NOT RUN"
+ },
+ "ownership": {
+  "columns": [
+   "mounted",
+   "walkingCapsule",
+   "busy"
+  ],
+  "changes": [
+   [
+    1,
+    [
+     false,
+     true,
+     false
+    ]
+   ],
+   [
+    392,
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   [
+    423,
+    [
+     true,
+     false,
+     true
+    ]
+   ],
+   [
+    11048,
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   [
+    11079,
+    [
+     false,
+     true,
+     false
+    ]
+   ],
+   [
+    14576,
+    [
+     true,
+     false,
+     true
+    ]
+   ],
+   [
+    16953,
+    [
+     false,
+     true,
+     false
+    ]
+   ]
+  ],
+  "tidePanel": [
+   [
+    6,
+    ""
+   ],
+   [
+    313,
+    "m02.ridge-tide"
+   ],
+   [
+    11245,
+    ""
+   ]
+  ],
+  "tideHandle": 803158892473,
+  "tideService": "m02.ridge-tide",
+  "tideCart": "m02.ridge-tide.loaded",
+  "coachId": "m02.ridge-tide.exchange.car.passenger",
+  "yardStore": "m02.ridge-tide.exchange.car.mine",
+  "footReleased": 11079,
+  "coachTakesControl": 14576,
+  "coachReleases": 16953
+ },
+ "milestones": [
+  [
+   67,
+   "at-tide"
+  ],
+  [
+   391,
+   "berth"
+  ],
+  [
+   439,
+   "sat-m02.tide-ledge.b"
+  ],
+  [
+   601,
+   "park-2.55"
+  ],
+  [
+   667,
+   "locked-west"
+  ],
+  [
+   2551,
+   "park-36.083307585810985"
+  ],
+  [
+   2551,
+   "at-deck"
+  ],
+  [
+   5695,
+   "lift-high"
+  ],
+  [
+   6289,
+   "upper-selection"
+  ],
+  [
+   6301,
+   "manual-high"
+  ],
+  [
+   11023,
+   "park-131.10034580084422"
+  ],
+  [
+   11047,
+   "high-park"
+  ],
+  [
+   11107,
+   "walk-m02.silver-ridge.a"
+  ],
+  [
+   11143,
+   "high-foot"
+  ],
+  [
+   11155,
+   "guide-on"
+  ],
+  [
+   11641,
+   "slope-lip"
+  ],
+  [
+   12805,
+   "yard-north"
+  ],
+  [
+   13597,
+   "exchange"
+  ],
+  [
+   14305,
+   "coach-arrive"
+  ],
+  [
+   14329,
+   "coach-park"
+  ],
+  [
+   14359,
+   "open"
+  ],
+  [
+   14437,
+   "plate-mid"
+  ],
+  [
+   14515,
+   "cabin-aisle"
+  ],
+  [
+   14575,
+   "cabin-stand"
+  ],
+  [
+   14575,
+   "inside"
+  ],
+  [
+   14617,
+   "coach-seat"
+  ],
+  [
+   14635,
+   "aboard"
+  ],
+  [
+   15745,
+   "coach-east"
+  ],
+  [
+   15769,
+   "east-end"
+  ],
+  [
+   16903,
+   "coach-home"
+  ],
+  [
+   16927,
+   "home-end"
+  ],
+  [
+   16969,
+   "coach-walk"
+  ],
+  [
+   16999,
+   "aisle-free"
+  ],
+  [
+   17059,
+   "cabin-aisle"
+  ],
+  [
+   17149,
+   "cabin-foot"
+  ],
+  [
+   17179,
+   "back-deck"
+  ],
+  [
+   17215,
+   "ashore"
+  ],
+  [
+   17305,
+   "final-free"
+  ]
+ ],
+ "meters": {
+  "mineTrack": 129.3003458008442,
+  "lift": 58.43519482333088,
+  "walkXZ": 119.75583846696564,
+  "walkXYZ": 123.4480457917965,
+  "coachEmpty": 18.73928984933547,
+  "coachPassenger": 37.478579698670934,
+  "occupiedTrackOnly": 166.77892549951514
+ },
+ "retainedExceptions": {
+  "strictGroundFailSteps": [
+   1,
+   2,
+   3,
+   38,
+   39,
+   40,
+   11508
+  ],
+  "coastAt210": {
+   "n": 6181,
+   "p": [
+    -94.68500081750189,
+    33.498194823330884,
+    -162.2861169823434
+   ],
+   "phase": "ride",
+   "ground": true,
+   "cap": false,
+   "busy": true,
+   "station": "",
+   "car": [
+    "m02.ridge-tide",
+    43.097215492843375,
+    0.3055594723415644,
+    0
+   ],
+   "keys": [
+    "forward",
+    "back",
+    "auto",
+    "exit"
+   ],
+   "out": "0.31 m/s · 前进"
+  },
+  "firstCrossingHeldEveryCenterStep": "FAIL",
+  "firstCrossingPause": [
+   14426,
+   14427,
+   14428,
+   14429,
+   14430,
+   14431,
+   14432,
+   14433,
+   14434,
+   14435,
+   14436,
+   14437
+  ]
+ },
+ "navigation": {
+  "highStop": 11143,
+  "stationOffer": "换乘客车 · 地图 → 步行导航",
+  "navigationMenu": {
+   "event": "menu",
+   "n": 11143,
+   "panel": true,
+   "heading": "六境游记 · 已访 0/6",
+   "choices": [
+    "◇换乘银岭客车从松岭南站约 120 米 · 绕车场北端，勿穿轨"
+   ],
+   "disabled": true
+  },
+  "first": {
+   "event": "guide",
+   "n": 11155,
+   "from": [
+    -94.55596160888672,
+    29.06889976501465,
+    -194.12353515625
+   ],
+   "at": [
+    -94.55596160888672,
+    29.06889976501465,
+    -194.12353515625
+   ],
+   "before": "换乘客车 · 地图 → 步行导航",
+   "after": "↘ 沿站坪走向东口 · 8 m",
+   "toast": "步行指引 · 换乘银岭客车",
+   "enabled": true
+  },
+  "segments": [
+   {
+    "label": "沿站坪走向东口",
+    "first": 11155,
+    "last": 11335,
+    "firstHint": "↘ 沿站坪走向东口 · 8 m",
+    "lastHint": "↘ 沿站坪走向东口 · 1 m",
+    "samples": 31,
+    "p": [
+     -94.55596160888672,
+     29.06889976501465,
+     -194.12353515625
+    ]
+   },
+   {
+    "label": "靠站坪中线慢行",
+    "first": 11341,
+    "last": 11449,
+    "firstHint": "↘ 靠站坪中线慢行 · 5 m",
+    "lastHint": "↘ 靠站坪中线慢行 · 1 m",
+    "samples": 19,
+    "p": [
+     -89.68669891357422,
+     29.29411949157715,
+     -188.3808135986328
+    ]
+   },
+   {
+    "label": "绕过轨端，勿穿轨",
+    "first": 11455,
+    "last": 11539,
+    "firstHint": "↘ 绕过轨端，勿穿轨 · 4 m",
+    "lastHint": "↘ 绕过轨端，勿穿轨 · 1 m",
+    "samples": 15,
+    "p": [
+     -86.77976989746094,
+     29.511564865112305,
+     -185.03675842285156
+    ]
+   },
+   {
+    "label": "向北转上东坡",
+    "first": 11545,
+    "last": 11611,
+    "firstHint": "↑ 向北转上东坡 · 2 m",
+    "lastHint": "↑ 向北转上东坡 · 1 m",
+    "samples": 12,
+    "p": [
+     -84.70113372802734,
+     29.622063293457032,
+     -183.023193359375
+    ]
+   },
+   {
+    "label": "沿坡脊向北",
+    "first": 11617,
+    "last": 11899,
+    "firstHint": "↑ 沿坡脊向北 · 17 m",
+    "lastHint": "↗ 沿坡脊向北 · 1 m",
+    "samples": 48,
+    "p": [
+     -84.51412963867188,
+     29.483957901000977,
+     -184.6768798828125
+    ]
+   },
+   {
+    "label": "顺脊线缓行",
+    "first": 11905,
+    "last": 12007,
+    "firstHint": "↑ 顺脊线缓行 · 6 m",
+    "lastHint": "↑ 顺脊线缓行 · 1 m",
+    "samples": 18,
+    "p": [
+     -83.51272583007812,
+     33.87454284667969,
+     -201.149169921875
+    ]
+   },
+   {
+    "label": "往双石方向下坡",
+    "first": 12013,
+    "last": 12319,
+    "firstHint": "↗ 往双石方向下坡 · 20 m",
+    "lastHint": "↗ 往双石方向下坡 · 1 m",
+    "samples": 52,
+    "p": [
+     -82.75743103027344,
+     33.68931640625,
+     -205.70986938476562
+    ]
+   },
+   {
+    "label": "走双石东侧",
+    "first": 12325,
+    "last": 12511,
+    "firstHint": "↗ 走双石东侧 · 12 m",
+    "lastHint": "↗ 走双石东侧 · 1 m",
+    "samples": 32,
+    "p": [
+     -69.28812408447266,
+     30.330990447998047,
+     -219.86407470703125
+    ]
+   },
+   {
+    "label": "轨端外向东转",
+    "first": 12517,
+    "last": 12595,
+    "firstHint": "↗ 轨端外向东转 · 4 m",
+    "lastHint": "→ 轨端外向东转 · 1 m",
+    "samples": 14,
+    "p": [
+     -64.09028625488281,
+     26.50378860473633,
+     -229.59860229492188
+    ]
+   },
+   {
+    "label": "绕过车场北端",
+    "first": 12601,
+    "last": 12769,
+    "firstHint": "→ 绕过车场北端 · 11 m",
+    "lastHint": "→ 绕过车场北端 · 1 m",
+    "samples": 29,
+    "p": [
+     -61.24626922607422,
+     26.16937698364258,
+     -230.9021453857422
+    ]
+   },
+   {
+    "label": "沿车场外坡向南",
+    "first": 12775,
+    "last": 13159,
+    "firstHint": "↓ 沿车场外坡向南 · 24 m",
+    "lastHint": "↓ 沿车场外坡向南 · 1 m",
+    "samples": 65,
+    "p": [
+     -51.45331954956055,
+     23.36579574584961,
+     -230.42636108398438
+    ]
+   },
+   {
+    "label": "沿站外坡道右转",
+    "first": 13165,
+    "last": 13297,
+    "firstHint": "↙ 沿站外坡道右转 · 8 m",
+    "lastHint": "↙ 沿站外坡道右转 · 1 m",
+    "samples": 23,
+    "p": [
+     -50.88443374633789,
+     28.560528411865235,
+     -207.28384399414062
+    ]
+   },
+   {
+    "label": "走上银岭站台",
+    "first": 13303,
+    "last": 13429,
+    "firstHint": "← 走上银岭站台 · 7 m",
+    "lastHint": "← 走上银岭站台 · 2 m",
+    "samples": 22,
+    "p": [
+     -55.15909957885742,
+     28.96260513305664,
+     -201.56642150878906
+    ]
+   }
+  ],
+  "arrowSamples": 380,
+  "observedLegs": 13,
+  "goalCount": 15,
+  "arrivalN": 13435,
+  "arrivalText": "银岭站台 · 可点「召唤客车」",
+  "announcementPosition": [
+   -60.621360778808594,
+   31.243771209716797,
+   -203.2769775390625
+  ],
+  "yardControls": [
+   "call",
+   "stop",
+   "passenger"
+  ],
+  "passengerButton": 13597,
+  "legacyNearbyStation": "m02.jade-west-return.bank",
+  "stationFieldNotUsedForGrant": true,
+  "departureCallWasManual": true,
+  "arrivalLayer": "L+1",
+  "actualControlOwner": {
+   "busy": false,
+   "riding": false,
+   "cap": true,
+   "calling": false
+  }
+ },
+ "perStepCoach": {
+  "windows": [
+   {
+    "stage": "calling",
+    "first": 13598,
+    "last": 14288,
+    "count": 691
+   },
+   {
+    "stage": "docked",
+    "first": 14289,
+    "last": 14635,
+    "count": 347
+   },
+   {
+    "stage": "outbound",
+    "first": 14636,
+    "last": 15731,
+    "count": 1096
+   },
+   {
+    "stage": "east",
+    "first": 15732,
+    "last": 15793,
+    "count": 62
+   },
+   {
+    "stage": "inbound",
+    "first": 15794,
+    "last": 16890,
+    "count": 1097
+   },
+   {
+    "stage": "docked",
+    "first": 16891,
+    "last": 17305,
+    "count": 415
+   }
+  ],
+  "legs": [
+   {
+    "first": 13598,
+    "stop": 14289,
+    "origin": "calling",
+    "arrived": "docked",
+    "railM": 18.73928984933547,
+    "bodyM": 18.739285017691312,
+    "moving": 679,
+    "peakMps": 2.4,
+    "finalSpeed": 0,
+    "finalArm": "brake"
+   },
+   {
+    "first": 14635,
+    "stop": 15732,
+    "origin": "docked",
+    "arrived": "east",
+    "railM": 18.73928984933547,
+    "bodyM": 18.739284585967365,
+    "moving": 1096,
+    "peakMps": 1.1659322791765856,
+    "finalSpeed": 0,
+    "finalArm": "brake"
+   },
+   {
+    "first": 15793,
+    "stop": 16891,
+    "origin": "east",
+    "arrived": "docked",
+    "railM": 18.739289849335464,
+    "bodyM": 18.73928454864795,
+    "moving": 1097,
+    "peakMps": 1.1626731972865534,
+    "finalSpeed": 0,
+    "finalArm": "brake"
+   }
+  ],
+  "first": 13598,
+  "steps": 3708,
+  "sameHandles": [
+   3.083e-321,
+   3.09e-321,
+   3.968132224193e-312,
+   3.9681322242e-312,
+   0
+  ],
+  "arrival": 14289,
+  "passengerLockedSteps": 2255,
+  "east": 15732,
+  "eastFirstSeen": 15745,
+  "eastHint": "东端停稳 · 仅可原车返回",
+  "back": 16891,
+  "sameSeatGap": 0.0,
+  "lastTravel": 56.217869548006405,
+  "stillMineXYZ": {
+   "x": -62.797149658203125,
+   "y": 31.92189598083496,
+   "z": -218.0933837890625
+  },
+  "standButton": 16927,
+  "walkingRestored": 16953,
+  "retracted": 17179,
+  "finalOffer": [
+   "deploy"
+  ]
+ },
+ "passengerInputGuard": [
+  {
+   "phase": "outbound",
+   "key": "KeyF",
+   "down": 14659,
+   "up": 14671,
+   "observed": 14683,
+   "consumed": true,
+   "deltaM": 0.19829469732034255,
+   "options": [
+    "stop",
+    "vista"
+   ],
+   "locked": true,
+   "endSpeed": 0.6486325931614624
+  },
+  {
+   "phase": "east",
+   "key": "KeyW",
+   "down": 15769,
+   "up": 15781,
+   "observed": 15793,
+   "consumed": true,
+   "deltaM": 0.0,
+   "options": [
+    "return",
+    "vista"
+   ],
+   "locked": true,
+   "endSpeed": 0
+  },
+  {
+   "phase": "inbound",
+   "key": "KeyF",
+   "down": 15817,
+   "up": 15829,
+   "observed": 15841,
+   "consumed": true,
+   "deltaM": 0.19829469732033544,
+   "options": [
+    "stop",
+    "vista"
+   ],
+   "locked": true,
+   "endSpeed": 0.6486325931614624
+  }
+ ],
+ "strictMissingGroundAllSolves": [
+  1,
+  2,
+  3,
+  38,
+  39,
+  40,
+  11508
+ ],
+ "controlsPath": "single 878 CPU process, real entry module with non-rendering DOM callbacks, not browser or hardware",
+ "completeChain": "PASS"
+}
