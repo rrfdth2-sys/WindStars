@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 11:50（UTC+8）｜P1 真实 Web 载人升井单程 PASS，转辙触控错位待修
+
+- [2a0fa51](https://github.com/rrfdth2-sys/WindStars/commit/2a0fa51c4e8dd87d78e106c0d3fa53e42b4aa6ee) [报告](https://github.com/rrfdth2-sys/WindStars/blob/2a0fa51c4e8dd87d78e106c0d3fa53e42b4aa6ee/checks/k-876-drybank-p1-lift-20270101/README.zh-CN.md)，28文件回读，报告blob `bec8c1ec13acf1cf4d684bf71bd610f272aee064`。原P1高档真实WebGL2 800×400、自适应关，独立自然档仅一次合法地图入低站，原矿车坐稳、行驶34.283m、转辙锁闭后授权、原车载人升58.435m（井台/碰撞体/乘员）；3019非零移动步，轨向0，带销移动/运动开门/运动行车许可计数0，上侧5479销定/5509开门/5527许可，5539仍同车原座停稳。914观测最大间隔6步，55可信触控事件。未独立采集门闭合传感器/夹紧/全程动态净空。
+- 上升耗时570.580s，剩486.752s低于自设下降时间预算，停止在上侧，下降、返站、下车、步行均NOT RUN，往返HOLD，高站乘降点另约95.017m。首局额外点击保留，不拼接。两局在s=2.219m出现岔道面板时前进键中心x304→184（120px），原位松手会触发额外点击落在手动停靠；第二局随按钮移位再松手，无额外点击。原产品未改，先最小触控布局/按压归属修复与真实负例，独立候选；其他尺寸、Android/Windows硬件FPS均NOT RUN。原120+4文件不变，0新轨、双挡架、冻结、主干/PR、正式图和用户档原样，无APK。预览 **72.5/100**，实查88%。
+
 ## 2027-01-01 11:31（UTC+8）｜地下路口方向候选原生通过，首帧长任务仍待设备归因
 
 - [7531afe](https://github.com/rrfdth2-sys/WindStars/commit/7531afe1477bfcf1d1aaa0a0997202f7be0f0b69) [报告](https://github.com/rrfdth2-sys/WindStars/blob/7531afe1477bfcf1d1aaa0a0997202f7be0f0b69/checks/p0-876-drybank-board-hud-20270101/README.zh-CN.md) blob `f517c7e2bcbae28568cce6c58c8aaf24a6b78a08`，17项及三份上游证据回读。独立原876 `src/main.ts` 536B可逆差量保留原 `mineHint(p)` 非空提示，原49真实浏览器记录回放20背侧空白恢复、29不变、21分支/12视角及TS通过，无新增逐帧射线/物理调用。受控遮挡反例证明四角入镜仍可能不可读，因此保守保留原方向，正面可能HUD和牌同显，动态遮挡、正面可读、候选真实WebGL均NOT RUN、发布HOLD OFF；未叠加预计算/P1，不改原画质与游戏。
