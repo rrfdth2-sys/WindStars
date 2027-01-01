@@ -1,0 +1,11 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1524,5 +1524,6 @@
+       const next = route.next, layer=ridingLayer??world.layer(p);
+-      const signed=underground && wayfinding.hasLocalMarker(p,layer);
++      // Proximity does not prove readable text. Keep real directions even by a plaque.
++      const forkHint = underground ? mineHint(p) : "";
+       el("route").textContent = underground
+-        ? (signed ? "" : "✧ " + mineHint(p))
++        ? (!forkHint && wayfinding.hasLocalMarker(p,layer) ? "" : "✧ " + forkHint)
+         : next
