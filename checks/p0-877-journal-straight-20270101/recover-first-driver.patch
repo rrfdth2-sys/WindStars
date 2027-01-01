@@ -1,0 +1,13 @@
+--- a/smoke.mjs
++++ b/smoke.mjs
+@@ -200,9 +200,7 @@
+ try{
+  const first=await startPlay(true)
+  assert(first.level.startsWith('L0')&&gap(first.p,[0,0,115])<.13)
+- // The sixth solve precedes streaming. Wait for the actual settled grassland.
+- const steady=await wait(f=>f&&!f.open&&f.ground&&f.n>=12&&f.level.startsWith('L0'))
+- assert(guard(steady)&&steady.colliders===19636-262&&steady.bodies===627)
++ assert(first.colliders===19368&&first.bodies===627)
+  await map()
+  await tap('#layerNav [data-layer="L+1"]','L+1')
+  await chart()

@@ -1,0 +1,79 @@
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -21,4 +21,34 @@
+ const V=T.Vector3,Q=T.Quaternion;
+ const up=new V(0,1,0), down=new V(0,-1,0);
++// Only same-edge overlapping straight beds. Keep the upper slab and the
++// wider lower shoulder separate. Never proxy curved, sloped or gapped rows.
++function straightBedPlan(parts:RailPart[]){
++ const plan=new Map<RailPart,RailPart|null>(),rows=new Map<string,RailPart[]>();
++ for(const p of parts){
++   if(p.kind!=="bed")continue;
++   const key=p.id+"/"+p.color,line=rows.get(key)??[];
++   line.push(p);rows.set(key,line);
++ }
++ for(const row of rows.values()){
++   if(row.length<2)continue;
++   const a=row[0],q=a.rotation,[L,H,W]=a.size;
++   if(!(a.color===0x556470&&H===.31&&W===1.83||a.color===0x4c5552&&H===.18&&W===2.1))continue;
++   if(!(Math.abs(q.x)+Math.abs(q.z)<1e-9&&Math.abs(q.lengthSq()-1)<1e-10))continue;
++   const axis=new V(1,0,0).applyQuaternion(q),orientation=q.toArray();
++   let end=-L/2;
++   const ok=row.every((p,i)=>{
++     const d=p.position.clone().sub(a.position),x=d.dot(axis),[l,h,w]=p.size;
++     if(!(l>0&&h===H&&w===W&&p.id===a.id&&p.color===a.color&&
++          p.rotation.toArray().every((v,k)=>Math.abs(v-orientation[k])<1e-9)&&
++          d.addScaledVector(axis,-x).lengthSq()<1e-14&&
++          (!i||Math.abs(x-l/2-end+.006)<1e-7)&&x+l/2>end))return false;
++     end=x+l/2;return true;
++   });
++   if(!ok||!(end+L/2<=10))continue;
++   plan.set(a,{...a,position:a.position.clone().addScaledVector(axis,(end-L/2)/2),size:[end+L/2,H,W]});
++   for(let k=1;k<row.length;k++)plan.set(row[k],null);
++ }
++ return plan;
++}
+ function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
+ function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
+@@ -38,6 +68,7 @@
+    return mesh;
+  }
+- function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
++ function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group,bed?:RailPart){
+    const mesh=model(id,color,p,q,size,localVisual);
++   if(bed){p=bed.position;q=bed.rotation;size=bed.size;}
+    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+    if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
+@@ -131,14 +162,19 @@
+  // draw batches. The complete running head remains live for all wheel tests.
+  const staticTrack=import.meta.env.VITE_WS_PRIVATE_YARD_TRACK_REGIONS==="1"&&externalTerrain&&closedOriginalShaftReceiverTrial?[] as T.Mesh[]:null;
+- mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
++ const parts:RailPart[]=[];
++ mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,p=>parts.push(p),group);
++ const beds=rail127&&staticTrack&&r.id==="m02.ridge-tide.exchange"?straightBedPlan(parts):undefined;
++ for(const p of parts){
++    const bed=beds?.get(p);
++    if(bed===null&&staticTrack){staticTrack.push(model(p.id,p.color,p.position,p.rotation,p.size));continue;}
+     if(rail127&&staticTrack&&r.id==="m02.ridge-tide.exchange"&&(
+        p.kind==="steel"&&(p.size[1]===.024&&p.size[2]===.105||p.size[1]===.062&&p.size[2]===.038)||
+        p.kind==="tie"&&(p.size[0]===.17&&p.size[1]===.028&&p.size[2]===.22||
+                          p.size[0]===.036&&p.size[1]===.026&&p.size[2]===.036))){
+-      staticTrack.push(model(p.id,p.color,p.position,p.rotation,p.size));return;
++      staticTrack.push(model(p.id,p.color,p.position,p.rotation,p.size));continue;
+     }
+-    const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
++    const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size,undefined,undefined,bed??undefined);
+     staticTrack?.push(placed.mesh);
+- },group);
++ }
+  if(staticTrack){
+    const bins=new Map<string,T.Mesh[]>();
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -93,5 +93,5 @@
+     "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+-    "src/cartography/m02-transfer-native-fixture.ts": "fa9186f745bdc121ac7e6f6687ed24ed09834488048a002944e47c8906d89a90",
++    "src/cartography/m02-transfer-native-fixture.ts": "21853668f297232871b86e99320fbbcba962d2677b62dacd195295b5d607d2ac",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+     "src/world/p0-motion83.ts": "8692e006b0908866a12e955bafb920d31575d5a1179c164f32c03c28ac1ebe7b",
