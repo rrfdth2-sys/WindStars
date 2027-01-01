@@ -1,0 +1,505 @@
+{
+ "runs": [
+  "requests",
+  "planner",
+  "cold",
+  "late",
+  "leave",
+  "epoch"
+ ],
+ "fail": [
+  [
+   "geometry",
+   "The expression evaluated to a falsy value:\n\n  assert(tree.gather(...p,...p,1).includes(c))\n"
+  ]
+ ],
+ "total": 7784,
+ "cells": 527,
+ "history": {
+  "total": 7784,
+  "cells": 527,
+  "active": 201,
+  "pinned": 2,
+  "live": 27,
+  "steps": 110,
+  "queries": 14413,
+  "controllers": 108,
+  "changes": 13,
+  "updates": 0,
+  "fallback": "",
+  "last": "guarded-approach",
+  "scans": 26528,
+  "nearby": 8,
+  "predicted": 0,
+  "fullIndexes": 24,
+  "dockMode": true,
+  "reusedWakeIndexes": 6,
+  "retirement": true,
+  "retiredCells": 0,
+  "retiredHandles": 0,
+  "retireBatches": 0,
+  "wokenHandles": 95,
+  "buffers": [
+   true,
+   true
+  ]
+ },
+ "requests": {
+  "counts": {
+   "scan": [
+    1913,
+    1008151,
+    1650,
+    1650
+   ],
+   "lookup": [
+    2026,
+    1067702,
+    782,
+    782
+   ],
+   "protect": [
+    1252,
+    659804,
+    2455,
+    2455
+   ]
+  },
+  "requests": 5191,
+  "rechecked": "30bf75bb1757e13ab3a6fa6969bacc3542d0e68c5f887f7c19ae0708f10ec7ff"
+ },
+ "planner": {
+  "recorded": 46,
+  "sha": "70a5fbbbb37d47608fe610d947360fbefb6e9a40848ed1ad6ec6526b8f186c37",
+  "replay": [
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    false,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    50
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    48
+   ],
+   [
+    true,
+    45,
+    49
+   ],
+   [
+    true,
+    45,
+    52
+   ],
+   [
+    true,
+    45,
+    69
+   ],
+   [
+    true,
+    45,
+    80
+   ],
+   [
+    true,
+    45,
+    91
+   ],
+   [
+    true,
+    45,
+    100
+   ],
+   [
+    true,
+    45,
+    109
+   ],
+   [
+    true,
+    45,
+    51
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    false,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ],
+   [
+    true,
+    45,
+    47
+   ]
+  ],
+  "crossings": 527,
+  "halo": [
+   22,
+   20
+  ],
+  "seen": 7784,
+  "faults": [
+   "incomplete-roster",
+   "geometry-epoch",
+   "incomplete-roster",
+   "invalid-actor",
+   "out-of-domain-or-motion",
+   "out-of-domain-or-motion"
+  ],
+  "itinerary": "cb5bc8bf2cf796e234cc9a590bf69ea29248301068c30f7c72e9c51fa5655c57"
+ },
+ "cold": {
+  "cell": 0,
+  "p": {
+   "x": -31.163135528564453,
+   "y": -25.527372360229492,
+   "z": -175.40538024902344
+  },
+  "toi": 1.5840003490447998,
+  "active": [
+   201,
+   659
+  ],
+  "pointHits": 1,
+  "step": [
+   110,
+   110
+  ]
+ },
+ "late": {
+  "step": 110,
+  "hits": [
+   [
+    "late",
+    0.7400011420249939
+   ],
+   [
+    "support",
+    1.5840003490447998
+   ],
+   [
+    "late",
+    0.7400011420249939
+   ],
+   [
+    "support",
+    1.5840003490447998
+   ],
+   [
+    "late",
+    0.7400011420249939
+   ],
+   [
+    "support",
+    1.5840003490447998
+   ],
+   [
+    "late",
+    0.7400011420249939
+   ],
+   [
+    "support",
+    1.5840003490447998
+   ]
+  ],
+  "sensor": true,
+  "index": 33
+ },
+ "leave": {
+  "before": 110,
+  "live": [
+   [
+    116,
+    659,
+    0,
+    true
+   ],
+   [
+    122,
+    659,
+    0,
+    true
+   ],
+   [
+    128,
+    659,
+    0,
+    true
+   ],
+   [
+    134,
+    659,
+    0,
+    true
+   ],
+   [
+    140,
+    659,
+    0,
+    true
+   ],
+   [
+    146,
+    659,
+    0,
+    true
+   ],
+   [
+    152,
+    659,
+    0,
+    true
+   ],
+   [
+    158,
+    659,
+    0,
+    true
+   ],
+   [
+    164,
+    659,
+    0,
+    true
+   ],
+   [
+    170,
+    659,
+    0,
+    true
+   ],
+   [
+    176,
+    659,
+    0,
+    true
+   ],
+   [
+    182,
+    659,
+    0,
+    true
+   ],
+   [
+    188,
+    659,
+    0,
+    true
+   ],
+   [
+    194,
+    659,
+    0,
+    true
+   ],
+   [
+    200,
+    564,
+    95,
+    true
+   ],
+   [
+    206,
+    564,
+    95,
+    true
+   ],
+   [
+    212,
+    106,
+    553,
+    false
+   ]
+  ],
+  "after": 564,
+  "returned": true
+ },
+ "epoch": {
+  "before": 564,
+  "after": 7784,
+  "enabled": 7784,
+  "step": [
+   212,
+   212
+  ],
+  "reason": "geometry-epoch",
+  "epoch": [
+   1,
+   2
+  ]
+ },
+ "interlock": true,
+ "errors": 0,
+ "complete": false
+}
