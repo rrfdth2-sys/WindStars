@@ -1,0 +1,80 @@
+{
+ "commit": "0382fda55d12c7e6553f3df0f9ffe63b71154849",
+ "proof": "9e14171e81850a148dc4953004fc220c00de4d54aef7b627d5656101f02e89b7",
+ "delta": {
+  "ranges.patch": {
+   "sha256": "3b915a209e98c5bc1490ec3d2e900cd811226afcd3e5865b5eabca60a054090c",
+   "bytes": 10515
+  },
+  "source.py": {
+   "sha256": "5efbfc3695ee1975b51b28b8e50dd9042b0c291c3c29b561903b64f4d1081d63",
+   "bytes": 2861
+  },
+  "build.py": {
+   "sha256": "a62deeceb20e1ea2eee29f413f336cff4a32b3d2d75650e3d020f34f3be945a9",
+   "bytes": 8766
+  }
+ },
+ "changed": {
+  "src/world/p0-owner53.ts": {
+   "old": "614fa9200eac1ff20fc188c63bd803672563548c047377bc88e773bec3e95f81",
+   "new": "a8490a5143b6c1602fd3ed19c2a0ca8c7b344f00efcd72fddbbb542b0a238006"
+  },
+  "src/world/sealed-cells.ts": {
+   "old": "95dcb6f92f88a86e00f3708e7f5439bb0253c1d11c46de6f819c2f8cb73987c5",
+   "new": "c2dce6242127a99701802761112dacf17974177625d8c177820ea02ed0fff899"
+  },
+  "studio/forge/p0-playable-guarded.ts": {
+   "old": "e1ec48e3ac1f2f34811368d5a5fc350fedc4fb02d0e678f1328e93a57ddf1a1e",
+   "new": "fd3bdc4e1eef70c4796c91ecd545b5c61f682d43514733d099d68a84a2cea3af"
+  },
+  "tools/m04-69.mjs": {
+   "old": "157600dd8d6e9892b7a33c782c18c99e503ce954a05418789debbf10b76c7231",
+   "new": "2fe6c7ea6bbc8ce6a4a50a92571468eac9c787db00f94ab65af335efc17222ae"
+  }
+ },
+ "identical": 873,
+ "A": {
+  "source": "c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d",
+  "sourceFiles": 877,
+  "web": "b571493a29fe120239530cf64058295e7b2cf7554e58e7fbf815bd73e974c9e1",
+  "webFiles": 101,
+  "runtimeFiles": 121,
+  "fileList": "c44f41c1b98a1c3ae019919be8336abe636a9e44d018be94526f7360d043c3be",
+  "identicalArt": 70,
+  "launcher": "0ce94d9a3292a4461c4d0aa87f6fe78048ee1d908eccd902c5ad526481645a5c",
+  "profile": "R8-63-127K-Journal-Straight-20270101",
+  "index": "201178811fd5b4b79c0adefdb4a59d0d1a6900693efd51867e9442381c4f7a5c",
+  "css": "0782fd90af0540c52cea0f08b3309765547532dba2b5c204b80bdf10b810f514",
+  "saveBridge": "c2e2060d3b51c515646df989dd33cdfabebb79e1b985f8553903de08ce81305e",
+  "manifestFile": "9d662263a37697053ea0af77ef8d84037f08fac22b6d0d74b96f7282ffd267c5",
+  "lock": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f",
+  "verify": "OK 101 b571493a29fe120239530cf64058295e7b2cf7554e58e7fbf815bd73e974c9e1",
+  "patchCheck": "forward",
+  "wrongDirectionRejected": true
+ },
+ "B": {
+  "source": "ed429ed1d4d3ec12eb9896d5f56f14bcc5b60346271aa9c1ad0ec1796dc0ed17",
+  "sourceFiles": 877,
+  "web": "880088d872e0b84eaca61d9682032104ba754f6eb8a38f79bc5bb093108b0651",
+  "webFiles": 101,
+  "runtimeFiles": 121,
+  "fileList": "e822e7b52e0612252adfda2da454606f9318378017b06f18fe8b3ae159bb88f1",
+  "identicalArt": 70,
+  "launcher": "b9c2595cb9cfef15968436ff17c57fab0131f21364e5d4d667155deceea40e2f",
+  "profile": "R8-63-127K-Before-Step-20270101",
+  "index": "84e27adf1dbc33325b18f0eb3f16e60a938eebee63d655b1bd714b124e54dec0",
+  "css": "0782fd90af0540c52cea0f08b3309765547532dba2b5c204b80bdf10b810f514",
+  "saveBridge": "c2e2060d3b51c515646df989dd33cdfabebb79e1b985f8553903de08ce81305e",
+  "manifestFile": "10118577830273cdb94747920ea236781dd0274613f38c1d595a7f4b71997086",
+  "lock": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f",
+  "verify": "OK 101 880088d872e0b84eaca61d9682032104ba754f6eb8a38f79bc5bb093108b0651",
+  "patchCheck": "reverse",
+  "wrongDirectionRejected": true
+ },
+ "applied": "ed429ed1d4d3ec12eb9896d5f56f14bcc5b60346271aa9c1ad0ec1796dc0ed17",
+ "rolled": "c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d",
+ "dom": "8b115854ee34282e9bc612eabb367330a741387d04e547d08ad6fa30e416046f",
+ "nativeDriver": "7236e21b99aa704e1df293c5048179fae8589643e3ed5941a82f72cf4f103ec5",
+ "browserDriver": "9da8658a12d6b7bb50f0e1828657358c8b6db61a435a6ca42c3b19527450f8e4"
+}
