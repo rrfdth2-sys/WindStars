@@ -1,0 +1,4 @@
+/* Reserve the six-character manual stop label even with the turnout hidden. */
+#m02-rail-controls.m02-transport-panel > [data-m02-actions]:has(> [data-m02-shaft]) > [data-m02="auto"] {
+  min-width: calc(6em + 22px);
+}
