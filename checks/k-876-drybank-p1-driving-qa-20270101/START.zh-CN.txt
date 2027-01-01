@@ -1,0 +1,56 @@
+风与群星之境 · DryBank 876 / Desktop P1 驾驶触控 QA
+
+这是可随时撤回的桌面测试增量，单独解压不能运行游戏。沿用 P1 的导入、导出入口。
+岔道选项移到矿车驾驶键上方。手动停靠键预留六个汉字的宽度，减少按住时按键横移造成的误触。
+
+一、准备
+需要 2026-12-31 的 DryBank 876 完整世界和 2027-01-01 的 Desktop P1 四文件。
+沿用 P1 的运行环境，需要 Node.js 22 或 24 和较新的 Microsoft Edge 或 Google Chrome。
+请勿套用到 CloudBrook、454818c、W01、仅 DryBank 或 Android 版。
+关闭游戏窗口。保留旧游戏目录和原压缩包，不复制浏览器资料或个人存档。
+已按 P1 说明准备好游戏目录的玩家可以直接使用该目录。否则先从原 ZIP 解压一份干净副本，
+把 Desktop P1 的 Add 中四文件放在 play.mjs 旁边。请勿使用其他版本或改动后的游戏资源。
+   Play-Desktop.cmd  desktop.mjs  desktop-save.mjs  desktop-update.json
+可选的原 ZIP SHA256 核对值如下。
+   DryBank 876  45ecc5a4fc16d823e3a4f71c67a9f10356fd06cd56e97d6656484553a489b7ef
+   Desktop P1   64a998b097fcea18b7340221f4352bee14a9c948b0d2e07b6f16200e2754b475
+
+二、启动
+1. 将本 ZIP 解压到新位置。只把里面的 P1-Driving-QA 文件夹整体放在 Play-Desktop.cmd 旁边。
+   出现同名文件夹或要求替换时，请停止。不要改名、套叠、覆盖或往 web、runtime 中拷贝文件。
+   说明和校验清单放在该文件夹外。新文件夹内只应有以下三个文件。
+     P1-Driving-QA\Play-Driving-QA.cmd
+     P1-Driving-QA\driving.mjs
+     P1-Driving-QA\p1-driving.css
+2. 打开 P1-Driving-QA 文件夹，双击 Play-Driving-QA.cmd。保持命令窗口打开，退出时先关游戏窗口。
+   首次启动使用原高画质选项。游戏从独立新档开始，设置里能看到“世界扩展与存档”。
+3. 如需只校验文件，在 P1-Driving-QA 目录打开终端，运行 node driving.mjs --verify。
+   应显示 OK 101 61871e5a08240f0b2014306e0e886a54e9c8dc8874f5b91cf5b6464734653d3e。
+   验证失败时核对原游戏与 P1 四文件，重新从可信包解压。请勿关闭校验或编辑摘要。
+
+三、按需手动迁移
+新入口不会接管旧进度，也不会扫描或自动导入旧浏览器档案。
+想继续原 P1 的进度，可在原 Play-Desktop.cmd 中点设置，展开“世界扩展与存档”，
+点“导出存档”并等到保存成功。两入口都沿用 P1 的本地下载位置，每次主动导出创建独立新文件。
+  %USERPROFILE%\Downloads\WindStars\Desktop-DryBank-P1
+WindStars-save- 开头的 JSON 为当前进度，WindStars-previous- 开头的是手动导出的上次备份。
+确认文件名和时间后关闭原游戏。在新 QA 入口中如有需要保留的进度，请先单独导出。
+点“导入存档”，主动选择可信导出文件。核对星光、观景点等预览，确认无误后再点“恢复并重启”。
+这会替换当前 QA 进度。点“取消”可以放弃。需要撤回导入时，优先使用先前导出的独立备份。
+存档含个人游戏进度，请保存在本机。不需要把存档或 Profile 上传。
+只有旧 Play-High.cmd 内进度且没有可用导出文件时，请保留旧入口。不要手改 JSON、复制 Profile
+或拿诊断记录、扩展包、desktop-update.json 当存档。
+
+四、回退
+关闭 QA 后，原 Play-Desktop.cmd 仍启动 P1，原 Play-High.cmd 仍启动 DryBank。
+可将 P1-Driving-QA 文件夹整体移出游戏目录。QA 进度不会自动写回 P1，也不会随文件夹移出而清除。
+本增量在同一 Windows 账号下再次启动会继续使用这个固定的独立目录。
+  %LOCALAPPDATA%\WindStars\R8-63-127K-DryBank-P1-Driving-QA-20270101\Profile
+不要将该目录重定向到旧 Profile。若只需回到原版，无需删除任何浏览器数据。
+
+五、范围
+只改变矿车动作栏样式。原 70 项美术、完整地图、角色、画质、铁路与联锁均保留。双挡架未撤，新轨 0 米。
+先前的 P1 跨版本恢复与冷启动、同一 Web 清单的驾驶短程各有独立测试记录。
+本入口在隔离云端 Chromium 高画质新档中实点设置和“世界扩展与存档”，确认导出与导入按钮可见。
+本次未操作导入导出，未重跑跨版迁移、整段升井或全程联运。此前地图落点约 7.3 厘米的短暂离地问题保留。
+云端 Chromium 软件渲染不代表硬件表现，Windows 实机和 Android 未测。这是桌面 QA 增量，不含 APK。

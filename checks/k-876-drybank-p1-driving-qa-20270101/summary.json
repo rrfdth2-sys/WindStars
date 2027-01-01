@@ -1,0 +1,223 @@
+{
+ "rawSha256": "e733c4f87eece9c49b7c3ab62d97a55849d53a32878734c27c675439b1a50b46",
+ "rows": 53,
+ "scope": "isolated Linux Chromium, shipped openWorld test option with actual QA profile path",
+ "durationS": 586.375,
+ "entry": {
+  "ms": 88932,
+  "tag": "opened",
+  "entry": true,
+  "browser": "158.0.8127.0",
+  "fresh": true,
+  "css": true,
+  "freshPath": true,
+  "onlyExpected": true,
+  "exportsMade": false
+ },
+ "boot": {
+  "ms": 359,
+  "tag": "boot",
+  "launcher": "29bdbec79f71ab60aca610fd65a9e0e2cd6fec1cee60b48ea852510b86ff13d9",
+  "web": "61871e5a08240f0b2014306e0e886a54e9c8dc8874f5b91cf5b6464734653d3e",
+  "profile": "R8-63-127K-DryBank-P1-Driving-QA-20270101",
+  "fresh": true,
+  "high": true,
+  "invocation": "shipped openWorld, original P1 headless option, isolated HOME"
+ },
+ "fresh": true,
+ "tapKeys": [
+  "settings",
+  "SUMMARY",
+  "close",
+  "map",
+  "L-2",
+  "chartIn",
+  "chartIn",
+  "atlas",
+  "ws-land",
+  "board",
+  "exit"
+ ],
+ "trustedEvents": 33,
+ "noSaveActionInLog": true,
+ "closed": {
+  "ms": 586300,
+  "tag": "closed",
+  "closed": true,
+  "disconnected": true,
+  "freshPath": true,
+  "onlyExpected": true,
+  "exportsMade": false
+ },
+ "partialEvents": 0,
+ "menu": {
+  "exportButton": {
+   "x": 278,
+   "y": 358,
+   "w": 74,
+   "h": 34,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "导出存档"
+  },
+  "importButton": {
+   "x": 357,
+   "y": 358,
+   "w": 74,
+   "h": 34,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "导入存档"
+  },
+  "backupVisible": false
+ },
+ "entryAndSaveControls": "PASS",
+ "preview": {
+  "ms": 482547,
+  "tag": "preview",
+  "preview": "传送至 L-2 · X -90.2 / Z -198.3",
+  "x": 398,
+  "y": 85
+ },
+ "status": "PASS for entry, save buttons and parked control handoff only",
+ "sequence": [
+  {
+   "n": 72,
+   "phase": "walk",
+   "cart": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "ground": true,
+   "position": [
+    -0.000295545207336545,
+    18.29791130065918,
+    114.99846649169922
+   ]
+  },
+  {
+   "n": 362,
+   "phase": "walk",
+   "cart": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "ground": true,
+   "position": [
+    -90.17576599121094,
+    -25.573899612426757,
+    -198.3282928466797
+   ]
+  },
+  {
+   "n": 422,
+   "phase": "ride",
+   "cart": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "ground": true,
+   "position": [
+    -89.84000000001306,
+    -24.937,
+    -196.22
+   ]
+  },
+  {
+   "n": 488,
+   "phase": "walk",
+   "cart": [
+    "m02.ridge-tide",
+    1.8000000000000007,
+    0,
+    0
+   ],
+   "ground": true,
+   "position": [
+    -90.0199966430664,
+    -25.57390151977539,
+    -198.24000549316406
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "x": 288,
+   "y": 359,
+   "w": 50.015625,
+   "h": 44,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "前进"
+  },
+  {
+   "x": 342,
+   "y": 359,
+   "w": 50.015625,
+   "h": 44,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "后退"
+  },
+  {
+   "x": 427,
+   "y": 359,
+   "w": 112,
+   "h": 44,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "手动停靠"
+  },
+  {
+   "x": 512,
+   "y": 359,
+   "w": 50.015625,
+   "h": 44,
+   "hit": true,
+   "disabled": false,
+   "inView": true,
+   "label": "下车"
+  }
+ ],
+ "gear": {
+  "x": 768,
+  "y": 32,
+  "w": 35.8800048828125,
+  "h": 35.87999725341797,
+  "hit": true,
+  "disabled": false,
+  "inView": true,
+  "label": ""
+ },
+ "walkRestored": true,
+ "canReboard": true,
+ "end": {
+  "ms": 573886,
+  "tag": "complete",
+  "filePicker": 0,
+  "download": 0,
+  "nav": 0,
+  "files": 89,
+  "errors": 0
+ },
+ "notRun": [
+  "Windows .cmd and headed browser",
+  "Android",
+  "storage transfer or restart in QA",
+  "motion, lift and combined route in QA",
+  "hardware FPS",
+  "map landing between displayed samples"
+ ],
+ "historicalLanding": "7617ec1 strict grounding FAIL (0.07317 m), f65e95d seven-step sample gap FAIL. Not retested."
+}
