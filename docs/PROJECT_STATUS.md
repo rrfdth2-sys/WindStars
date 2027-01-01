@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 10:35（UTC+8）｜地下导览挂点预计算原生 PASS，发布 HOLD
+
+- [9b693874](https://github.com/rrfdth2-sys/WindStars/commit/9b69387468623d40dca0309fcd86be6299e8d4db) [报告](https://github.com/rrfdth2-sys/WindStars/blob/9b69387468623d40dca0309fcd86be6299e8d4db/checks/p0-876-drybank-board-mounts-20270101/README.zh-CN.md) blob `4ec268baf42d2fba08e92a897184ae6fac32075e`，25 项回读。原876贴墙268次→0，A/B/A构造平均2539.580→259.336ms（-89.79%），B/A/B 2056.048→108.781ms（-94.71%），含输入校验；总就绪25.397→19.627s及22.807→20.065s，其他阶段波动不可全归因，最长间隔仍6.76–9.15s。原6定义离线原算法5牌1合法null；4,316,556B几何等完整指纹，27项异常回退，岩壁平移新算法原路268次重算6牌，无交集0牌，正常五牌位置、法向、几何/材质/Canvas摘要同。原CPU高档A/B/A各235步40观察、合法传送辉晶洞窟步行至6.677m，19m可见、10m HUD、开关及主画面2绘制与原一致，碰撞/角色/求解/双挡架原同。原HUD在部分采样隐藏时牌未产生主画面提交，是原有语义，未修。
+- 私有可逆差量9,553B SHA-256 `a520f31194cf2bab3d704835b53ab80ef7c6fda4fdfc04d66c1278da02dd1a7e` 独立复建及Library回读一致；严格对应原Web入口，默认OFF，原启动器原清单不允许覆盖。真实浏览器/GPU/屏幕像素/硬件启动/FPS/地下旧档与 L-2 路线 NOT RUN，不将 CPU 启动耗时当真机。原交付包、地图、画质、冻基、主干/PR、档、联锁与双挡架不变；0新轨、无APK。预览 **72.5/100**，实查 Work/Codex 94%。
+
 ## 2027-01-01 10:22（UTC+8）｜独立桌面存档 P1 候选真实高档 Web PASS，待完整冷启动
 
 - [1562f6b](https://github.com/rrfdth2-sys/WindStars/commit/1562f6b25bb3306324770446625490b6fcf17795) [报告](https://github.com/rrfdth2-sys/WindStars/blob/1562f6b25bb3306324770446625490b6fcf17795/checks/k-876-drybank-desktop-preview-20270101/README.zh-CN.md) blob `6e55537981c522aa413ec3a92f3386a37c6b4f64`，24 项逐一回读。只改 `src/core/manage.ts`：读取期间禁用二次选档，异常恢复按钮，有效新预览清旧失败/取消提示，保留导出错误及真正冲突。原菜单禁WebGL对照 10 次确认前 347B/23B 同、不生成备份，确认/并发拒绝、一次主动下载、防覆盖/复用拒绝。原高画质完整 WebGL2 新 P1 入口真实 36 可信触控、3 可信文件变更、89 实际加载；导出 670B 正文490B，真实镜头震动开→关，无效/取消后主/兼容 490B/23B 同；确认先保存491B→备份491B→导入490B，自动重载接地误差约1mm、偏好开，原备份导出671B正文关。退出两文件仍同。未测 P1 完整冷启动、自然跨版拾星、实际玩家档、Windows/Android，不能与旧入口 3aa6cc8 拼接宣称全通过。
