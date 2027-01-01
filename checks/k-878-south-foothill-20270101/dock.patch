@@ -1,0 +1,286 @@
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -28,7 +28,7 @@
+ export type WestPin={resident:Resident;closed:Awaited<ReturnType<typeof prepareUnifiedReturn>>;
+  west:Awaited<ReturnType<typeof mountJadeReturnInfrastructure>>;oldJadeHeads:readonly R.Collider[];
+  jadeHold:R.Collider;westHold:T.Object3D;checkJade:(held:boolean)=>ReturnType<Resident["inspectOldMouth"]>;
+- s43Held:()=>boolean};
++ pinnedWalking:NonNullable<Parameters<typeof mountWorldRail>[0]["pinnedWalking"]>;s43Held:()=>boolean};
+ type LakePin={i:WorldRailInfrastructure;body:R.Collider;heads:Set<R.Collider>;stockOffsetM:number};
+ const plan=planRaw as unknown as IntertiePlan;
+ const shore=lakeRaw.map as unknown as RailRegionSpec;
+@@ -177,7 +177,7 @@
+     const m=c.translation();d.m02IntertieObstruction=JSON.stringify({name:resident.name(c),kind:c.shapeType(),position:[m.x,m.y,m.z],at:trace.s});
+    }
+  };
+- const runtime=await mountWorldRail({...host,spec,pointDrive:drive,combined:true,
++ const runtime=await mountWorldRail({...host,spec,pointDrive:drive,combined:true,pinnedWalking:p.pinnedWalking,
+    infrastructure:{platforms:platforms.map((p,i)=>{
+      if(!p||!floors.has(p.id))throw Error("Missing physical berth");
+      return {...p,sM:spec.stops[i].sM};
+--- a/src/cartography/m02-loaded-field-preview.ts
++++ b/src/cartography/m02-loaded-field-preview.ts
+@@ -259,7 +259,7 @@
+        if((!import.meta.env.VITE_WS_M02_UNIFIED&&import.meta.env.VITE_WS_M02_JADE_MIRROR!=="1")||!lapMode||!westHold.parent||
+           host.dryRail===undefined||import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==="1")throw Error("Exclusive Intertie candidate required");
+        await west.attest();
+-       const runtime=await intertie({closed:closedAsset,resident,west,oldJadeHeads,checkJade,westHold,jadeHold,
++       const runtime=await intertie({pinnedWalking:{bindWalking:turnout.bindWalking},closed:closedAsset,resident,west,oldJadeHeads,checkJade,westHold,jadeHold,
+          s43Held:()=>world.getCollider(turnout.endBuffer)?.isValid()===true&&turnout.observeClosedWestMouth().reading.locked==="main"});
+        return {...runtime,maps:[{map:()=>runtime.map()}]};
+      }
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -234,7 +234,7 @@
+    if(stage==="lock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t))<.002)stage="dock";
+  }
+  const nativeThrow=(side:S43Side)=>{if(stage!=="dock"||!q||occup(q.body))return false;goal=side==="west"?1:0;stage="unlock";return true;};
+- return {observe,nativeThrow,update,rows,pin:pinMesh.c,get stage(){return stage},get goal(){return goal}};
++ return {observe,nativeThrow,update,rows,carInSwitch:occup,pin:pinMesh.c,get stage(){return stage},get goal(){return goal}};
+   }
+   return {engage};
+  }
+--- a/src/cartography/m02-s43-install.ts
++++ b/src/cartography/m02-s43-install.ts
+@@ -1,3 +1,4 @@
++import { bindRunningFaces } from "../world/rail-footing";
+ /** Isolated production mounting only. The only world step remains the native
+  * host's seated physics step. No rail registry node or new player spawn. */
+ import * as T from "three";
+@@ -28,7 +29,7 @@
+  const stockEdge=o.old.edges.find(e=>e.id===raw.candidate.oldEdge);
+  if(!stockEdge||stockEdge.s0>raw.candidate.start-1.4||stockEdge.s1<raw.candidate.start+windowM+1.4)throw Error("s43 crop not entirely inside one rail edge");
+  const west=compileFixedRailLane("main",[{id:raw.stableDeviceCandidateId+".closed-test",points:raw.candidate.controls} as unknown as RailEdge],.16,6,0);
+- const stockHeads:R.Collider[]=[];
++ const stockHeads:R.Collider[]=[], walkingFaces:R.Collider[]=[];
+  const {at,put,beam,names,carriers}=createS43Carrier({...o,branch:west,startM:raw.candidate.start,id:raw.stableDeviceCandidateId,prefix:"m02.s43."});
+  for(const [name,r,a,b] of [["stock",0,stockEdge.s0-raw.candidate.start,-.004],
+    ["main",0,windowM+.004,stockEdge.s1-raw.candidate.start],["west",1,windowM+.004,9.0]] as const){
+@@ -36,6 +37,8 @@
+    for(const side of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
+      const q=beam(at(r,a+(b-a)*j/n,p.y,side),at(r,a+(b-a)*(j+1)/n,p.y,side));
+      const own=put(q,p.height,p.width,p.color,undefined,q.span,name+"."+side+"."+p.y+"."+j).c;
++     if (p===railSteels[2] && ((name==="main" && side===1) || (name==="west" && side===-1)))
++       walkingFaces.push(own);
+      if(name==="west"&&p.y>.16&&a+(b-a)*(j+1)/n>=8.5)stockHeads.push(own);
+    }
+  }
+@@ -147,6 +150,16 @@
+      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
+    select(side:S43Side){if(pilot&&side==="west"&&(!pilot.isDry()||pilotRevoked))return false;const ok=choice.command(side);if(ok)armed=true;return ok;},
+    bind(p:RailProbe){probe=p;},
++   bindWalking(read:()=>Driver|undefined){
++     bindRunningFaces(walkingFaces,()=>{
++       if(activePilot || pilotRevoked || native.stage!=="dock" || !storedStop.c.isValid() ||
++          !storedStop.c.isEnabled() || storedStop.c.isSensor() || world.getCollider(endBuffer)!==storedStop.c)return;
++       const v=read();
++       if(!v || !v.body.isValid() || world.colliders.get(v.body.handle)!==v.body ||
++          !v.body.isEnabled() || v.body.isSensor() || v.body.parent())return;
++       return {turnout:observe(),cartM:v.s,v:v.v,arm:v.arm,occupied:native.carInSwitch(v.body)};
++     });
++   },
+    lap:!!pilot?.lap,
+    automaticState:()=>({read:observe(),route:choice.view(),active:activePilot,revoked:pilotRevoked,stage:native.stage,goal:native.goal===1?"west" as const:"main" as const}),
+    ask(a:number,b:number,k:"main"|"siding"){
+--- a/src/cartography/m02-world-ride.ts
++++ b/src/cartography/m02-world-ride.ts
+@@ -88,7 +88,7 @@
+   installMirrorTrunk?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedMirrorTrunkPocket;
+   installSilverWest?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedSilverWestPocket;
+   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
+-  shaft?:ShaftAdapter;dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number;automatic?:{route:string;vehicle:string;originM:number}};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
++  shaft?:ShaftAdapter;dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number;automatic?:{route:string;vehicle:string;originM:number}};turnout?:InstalledS43;pinnedWalking?:Pick<InstalledS43,"bindWalking">;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
+ type PartCal=ReturnType<typeof railFrame>;
+ 
+@@ -1166,6 +1166,17 @@
+     {...lap.automatic,finishM:lap.endM},{strictNativeWest:true,requestLift:()=>lift.request(),requestWest:()=>turnout.select("west"),
+     recheckWestStop:q=>turnout.ask(q.s,q.s+.4,"main").blockerId===null}):null;
+   let hostTick=0;
++  // Read-only. An off-board turnout has no driver tick to consult yet.
++  o.pinnedWalking?.bindWalking(()=>{
++    if (busy() || turning || recall || scanning || stopping || fault || trial ||
++        trip!=="off" || intent.sign() || intent.conflict() || !obstacle.isValid()) return;
++    const v=vehicle.view();
++    if (v.s!==v.prev || v.v!==0 || v.arm!=="brake" || v.blockedBy || v.reason==="QUERY_FAULT") return;
++    const f=railFrame(vehicle.at(1)),rot=obstacle.rotation();
++    if (!(f.p.clone().addScaledVector(f.u,.63).distanceTo(new V().copy(obstacle.translation()))<=.004 &&
++          Math.abs(f.q.dot(new Q(rot.x,rot.y,rot.z,rot.w)))>.99999))return;
++    return {s:v.s,v:v.v,arm:v.arm,body:obstacle};
++  });
+   function cancelAutomatic(){if(trial?.phase==="approach")stopTrial("试停中止 · 制动停车");if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
+   function physicalAutomaticMarker(v:ReturnType<typeof vehicle.view>){
+     const native=turnout?.automaticState(),pin=lap?.automatic;
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -999,7 +999,9 @@
+     let fall = v.y,
+       was = this.air;
+     const previousStroke=this.traversalAnim?.strokePhase??0;
+-    const moved = this.phys.move(p, v, this.time, command?.displacement);
++    const walking = foot && !sprint && !special && !drive && !aerial && !water && !command &&
++      !this.queue.length && this.hold < 0 && this.left <= 0 && stride > 0;
++    const moved = this.phys.move(p, v, this.time, command?.displacement, walking);
+     // A planted foot can touch the convex crest while the capsule's
+     // straight-down test misses. Use only this solve's static, upward
+     // contact under the lower cap. No movement, save or rail permission.
+--- a/src/physics.ts
++++ b/src/physics.ts
+@@ -1,3 +1,4 @@
++import { railWalkRequest } from "./world/rail-footing";
+ import {previewFootDelta} from "./cartography/m02-android-preview-scope";
+ import { exteriors, renderedCell } from "./cartography/active";
+ import { allowedStep, RENDER_EDGE } from "./cartography/exterior";
+@@ -291,6 +292,7 @@
+     vel: T.Vector3,
+     time: number,
+     traversalDelta?: { x: number; y: number; z: number },
++    walking = false,
+   ) {
+     this.beforeStepping(p,time);
+     const k = this.controller;
+@@ -319,6 +321,14 @@
+       riding || held ? (c) => c.handle !== ferry!.collider.handle : undefined,
+     );
+     let d = k.computedMovement();
++    if (walking && !traversalDelta && !ferry && this.grounded && !this.support &&
++        Math.hypot(d.x,d.y,d.z)<k.offset()) {
++      const request=railWalkRequest(this.world,this.capsule,k,vel,step,d);
++      if (request) {
++        k.computeColliderMovement(this.capsule,request);
++        d=k.computedMovement();
++      }
++    }
+     this.wall = false;
+     for (let i = 0; i < k.numComputedCollisions(); i++) {
+       let hit = k.computedCollision(i);
+--- /dev/null
++++ b/src/world/rail-footing.ts
+@@ -0,0 +1,91 @@
++// Only the stock and branch running faces at the fixed side of S43.
++// The registration is by object, never by handle, name or player coordinate.
++import type R from "@dimforge/rapier3d-compat";
++import type { S43Observation } from "../cartography/m02-s43-scoped-route";
++
++type Read = () => { turnout: S43Observation; cartM: number; v:number; arm:string; occupied:boolean } | undefined;
++type Entry = { read: Read; center: R.Vector; rotation: R.Rotation; half: R.Vector };
++const fixed = new WeakMap<R.Collider,Entry>();
++export function bindRunningFaces(faces: R.Collider[], read: Read) {
++  for (const c of faces) {
++    if (c.isValid() && !c.parent() && !c.isSensor() && c.isEnabled())
++      fixed.set(c,{ read, center:c.translation(), rotation:c.rotation(), half:c.halfExtents() });
++  }
++}
++function same(a:R.Vector,b:R.Vector) {
++  return a.x===b.x && a.y===b.y && a.z===b.z;
++}
++function valid(w:R.World,c:R.Collider,e:Entry) {
++  if (!c.isValid() || w.colliders.get(c.handle)!==c || c.parent() || !c.isEnabled() ||
++      c.isSensor() || c.contactSkin()!==0 || c.collisionGroups()!==0xffffffff ||
++      c.solverGroups()!==0xffffffff || c.shapeType()!==1 /* Rapier Cuboid */) return false;
++  const q=c.rotation();
++  return same(c.translation(),e.center) && same(q,e.rotation) && q.w===e.rotation.w &&
++    same(c.halfExtents(),e.half);
++}
++
++// A controller can exhaust its contact iterations against the low front corner
++// of a sloping rail without progressing by even its own clearance. Take the
++// supporting planes at the actual starting capsule, not subsequent projected
++// velocities. Keep horizontal heading, bound the complete step by the original
++// walking distance, then let the same unfiltered controller solve it.
++export function railWalkRequest(w:R.World, c:R.Collider, k:R.KinematicCharacterController,
++                                velocity:R.Vector, dt:number, prior:R.Vector) {
++  const count=k.numComputedCollisions();
++  if (!(count>=2 && Number.isSafeInteger(count)) || !(dt>0) || !Number.isFinite(dt) || !k.computedGrounded()) return;
++  const first=k.computedCollision(0)?.collider;
++  const origin=first && fixed.get(first);
++  if (!origin || !c.isValid() || !c.isEnabled() || c.isSensor() || w.colliders.get(c.handle)!==c) return;
++  if (![velocity.x,velocity.y,velocity.z,prior.x,prior.y,prior.z].every(Number.isFinite)) return;
++  const x=velocity.x*dt, z=velocity.z*dt, travel=Math.hypot(x,z);
++  const gap=k.offset(), maxStep=k.autostepMaxHeight(), nudge=k.normalNudgeFactor();
++  const angle=k.maxSlopeClimbAngle(), floor=Math.cos(angle), width=k.autostepMinWidth();
++  if (!(velocity.y<=0 && velocity.y*dt>=-gap && gap>0 && maxStep && maxStep>0 &&
++        nudge>0 && nudge<gap && angle>0 && angle<Math.PI/2 && travel>gap &&
++        width && travel<=width && Math.hypot(prior.x,prior.y,prior.z)<gap)) return;
++  const up=k.up();
++  if (up.x!==0 || up.y!==1 || up.z!==0) return;
++  const seen=new Set<R.Collider>();
++  const from=c.translation(), rot=c.rotation(), shape=c.shape;
++  const sole=from.y-c.halfHeight()-c.radius();
++  if (![from.x,from.y,from.z,rot.x,rot.y,rot.z,rot.w,sole].every(Number.isFinite)) return;
++  let rise=0;
++  for(let i=0;i<count;i++){
++    const hit=k.computedCollision(i), rail=hit?.collider;
++    if (!hit || !rail || !(hit.normal1.y>=floor && Math.abs(hit.witness1.y-sole)<maxStep)) return;
++    if (seen.has(rail)) continue;
++    const entry=fixed.get(rail);
++    if (!entry || entry.read!==origin.read || !valid(w,rail,entry)) return;
++    seen.add(rail);
++    const start=rail.contactShape(shape,from,rot,2*gap);
++    if (!start || !(start.distance>=0 && start.normal1.y>=floor)) return;
++    const n=start.normal1;
++    rise=Math.max(rise,(nudge-x*n.x-z*n.z)/n.y);
++  }
++  if (!(rise>0 && rise<=maxStep && rise<=travel*Math.tan(angle))) return;
++  // The turnout's update counter stays at zero before the first ride.
++  // Use the live service and physical occupancy even before a driver update.
++  let live:ReturnType<Read>;
++  try { live=origin.read(); } catch { return; }
++  if (!live || !Number.isFinite(live.cartM) || live.v!==0 ||
++      live.arm!=="brake" || live.occupied!==false) return;
++  const state=live.turnout;
++  if (!state || !Number.isFinite(state.cartM) || !Number.isSafeInteger(state.tick) || state.tick<0 ||
++      state.locked!=="main" || state.seated!=="main" || state.moving!==false ||
++      state.railProved!==true || state.occupied!==false || state.speedMps!==0 ||
++      (state.tick>0 && state.brakeHeld!==true)) return;
++  const scale=travel/Math.hypot(travel,rise);
++  const request={x:x*scale,y:rise*scale,z:z*scale};
++  const end={x:from.x+request.x,y:from.y+request.y,z:from.z+request.z};
++  // Require support at the destination as well. A nearby ledge, a wall,
++  // an overhang or a newly arrived body must not turn into a free step.
++  let supported=false;
++  for (const rail of seen) {
++    const contact=rail.contactShape(shape,end,rot,2*gap);
++    if (!contact) continue;
++    if (!(contact.distance>=0 && contact.normal1.y>=floor)) return;
++    supported=true;
++  }
++  if (!supported || w.castShape(from,rot,request,shape,0,1,true,undefined,undefined,c)) return;
++  return request;
++}
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -90,7 +90,7 @@
+     "WS_M02_PRIVATE_DRY_GROUND": "1"
+   },
+   "files": {
+-    "src/cartography/m02-s43-carrier.ts": "23d912c4cd3abc6b563585d5fc4e4203567601c39c3bab3940a6d161693ac656",
++    "src/cartography/m02-s43-carrier.ts": "bb5368182e13c3f9cd6fb3d58a828296647643095d787d401b722fc8819bcbd9",
+     "src/cartography/m02-transfer-desk.ts": "5a6d222c1948ef0d22db60812e9ec6e348a8966ec00b3647e87116c7798bc99d",
+     "src/cartography/m02-transfer-native-fixture.ts": "21853668f297232871b86e99320fbbcba962d2677b62dacd195295b5d607d2ac",
+     "src/cartography/rail-cart.ts": "ff5e4d2f1d01ed98fc21c3ff71e185096b91d9488d05c81515e0a6668f1b432d",
+@@ -99,7 +99,9 @@
+     "src/world/bloom.ts": "3a585352109daeee78b944feeaec014988978235760b78f02949fa250c12e1cd",
+     "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+     "src/render.ts": "1c02ef6655a6b8f0f10ea23af5e414e372900ce845ba16998f6449a143afe523",
+-    "src/physics.ts": "7beee52c5558f34252a57da25db0ddc16fcb5590850c75c1696ec313ec8fb89c",
++    "src/world/rail-footing.ts": "7338b3cd0ae2a290540ddc631dbeac64024064d1fe2e1578fb0b17f4fded0edf",
++    "src/cartography/m02-s43-install.ts": "ba6282b455eed41bf7812c97e98c52d3fd215f7ff7b058dae2bc910b0ed0464a",
++    "src/physics.ts": "357d030288b8bd534c88726ded98878828ada8afdc6521d8947678a8fde139b7",
+     "src/valley.ts": "af27cc2110e8af5410ba4e7c8c14ec2c0fd39cbac36e97d081b45076f0ceed3c",
+     "src/land.ts": "8abb8cccb91074c66bf09399cc38e700b1670b127d7ec99fde084da9c8a90480",
+     "src/resources/registry.ts": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+@@ -125,11 +127,11 @@
+     "tools/m02-shaft-pin.mjs": "0eaafcd3def64cdcf9f2ae013e827c9d9a5710b330f678a58b3281576bed82ad",
+     "vite.config.ts": "53796671fa79f0a621ff1e042763583a2082415bc75900dc112d1ac16a61829e",
+     "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d",
+-    "src/game.ts": "1bc82bdbfecb980a264752cdf61193c5dca498317cc1cb0eb8e06956933f8fe5",
++    "src/game.ts": "b99ea8f21aa912c8abda1f8fd6c7e3fc9dfe56281d0983490d960bb36c8a0a6d",
+     "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+     "src/exploration/exploration.ts": "fa47eeec61c0d525e3a5aa5fc36c6674def6d51d8892159c835859a6fe62d9ba",
+     "src/cartography/m02-dual-entry.ts": "3e648f231be4990e073760334a2f01b618963c5ec1fdc880d060d464e70ceb16",
+-    "src/cartography/m02-world-ride.ts": "cd88bfde96f255744019171462991b3a99f5e406fbd6786595fac4e801f709f3",
++    "src/cartography/m02-world-ride.ts": "a6e5b0e02005a2715e3810396b64e3aa266cf3d1d9934ddf3d1e6ce1cf4519d7",
+     "src/cartography/rail-hold.ts": "1676662e57d6021e03a6c23decf8381a5f434eecc2dd6e0526936fd2462fe65c",
+     "src/cartography/m02-shaft-entry.ts": "b04b6398fe45f01602097c4eee97a86d8380d2ee5a07e870f05c7c85f308f0a0",
+     "studio/forge/terrain.ts": "425aac7fc3356cee9612065adcf709dadb19e9e6279447e53c33b2496c4a709b",
