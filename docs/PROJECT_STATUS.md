@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 11:31（UTC+8）｜地下路口方向候选原生通过，首帧长任务仍待设备归因
+
+- [7531afe](https://github.com/rrfdth2-sys/WindStars/commit/7531afe1477bfcf1d1aaa0a0997202f7be0f0b69) [报告](https://github.com/rrfdth2-sys/WindStars/blob/7531afe1477bfcf1d1aaa0a0997202f7be0f0b69/checks/p0-876-drybank-board-hud-20270101/README.zh-CN.md) blob `f517c7e2bcbae28568cce6c58c8aaf24a6b78a08`，17项及三份上游证据回读。独立原876 `src/main.ts` 536B可逆差量保留原 `mineHint(p)` 非空提示，原49真实浏览器记录回放20背侧空白恢复、29不变、21分支/12视角及TS通过，无新增逐帧射线/物理调用。受控遮挡反例证明四角入镜仍可能不可读，因此保守保留原方向，正面可能HUD和牌同显，动态遮挡、正面可读、候选真实WebGL均NOT RUN、发布HOLD OFF；未叠加预计算/P1，不改原画质与游戏。
+- 首帧现有Long Task 30,775ms起25,978.2ms，动画帧renderStart相差0.3ms，路牌完成后7,273.7ms发生，就绪在峰值结束318.5ms后。窗口重合不能相加，未记录函数栈/上传/GPU，不能判着色器、Rapier或GPU瓶颈，queueSurface59明确在ready后。停止重复启动软绘，待实际设备trace；不动主干/冻基/地图/用户档/联锁双挡架，0新轨、无APK。预览 **72.5/100**，实查90%。
+
 ## 2027-01-01 11:20（UTC+8）｜P1 高画质真实 Web 矿车停靠→离车→菌檐游记短程 PASS
 
 - [a683da6](https://github.com/rrfdth2-sys/WindStars/commit/a683da66e9a68ae108a9fb07827dcabfd0017b93) [报告](https://github.com/rrfdth2-sys/WindStars/blob/a683da66e9a68ae108a9fb07827dcabfd0017b93/checks/k-876-drybank-p1-rail-20270101/README.zh-CN.md)，25项回读，blob `86567a04f71c9260c60cfe974f1d27c1f85b1cad`。同一新P1高档WebGL2软件绘制全图，仅一次合法地图入潮汐廊站（97步接地）；157在座、211真点下车时0.627m/s被拒绝仍在座，滑行0.126m刹停，倒回1.800m原站433步零速制动，481步原下车站稳，距车参考2.020m，碰撞/摇杆/攻击恢复，547步走出1.36m登乘范围上车撤销，无另一服务抢占。原车往返0.602m。离车步行67.185m岔口+22.764m菌檐两处观察及返回，总89.949m，2834已收录「一滴过双檐」，3002重开导航见「再访双檐」，会话游记非永久奖励、未点击再访。787事件、494观测接地、175可信触摸、18点击/17摇杆完整，最大观测跨6步，不称严格逐步接地；生命100，求解恢复同、无旁路，双挡架/接收闭锁/5车2井/0-5.8m禁接区保持。首局环境断连HOLD，第二局独立空档从归档恢复，数据不拼接。原120+4文件及70美术同，退出锁释放。未测P1完整双车联程、载人升降、Windows/Android实机、用户档和硬件FPS，无APK、0新轨，原包/地图/冻结/主干/PR/联锁双挡架保留。预览 **72.5/100**，实查Work/Codex 91%。
