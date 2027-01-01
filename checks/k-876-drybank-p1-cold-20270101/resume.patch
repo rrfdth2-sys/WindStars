@@ -1,0 +1,108 @@
+--- cold.mjs
++++ carry.mjs
+@@ -13,7 +13,7 @@
+ assert.equal(fileHash(browser),ident.binary)
+ assert.equal(fileHash(path.join(work,'identity.json')),fileHash(new URL('identity.json',import.meta.url)))
+ const base=Date.now(),ms=()=>Date.now()-base
+-const trace=path.join(work,'journal.jsonl')
++const trace=path.join(work,'continue.jsonl')
+ const fd=fs.openSync(trace,'wx',0o600)
+ let app,ctx,page,cdp,side,doc=0,boot=0,navs=0,last,ready=false,respond=()=>{},lastLabel=''
+ const safe=e=>String(e?.message||e).split('\n')[0].replace(/(?:file:|https?:|[/]workspace[/]|[/]home[/]|[/]tmp[/])\S+/g,'[local]').slice(0,150)
+@@ -27,7 +27,8 @@
+ const star=[.55*(-9)+3*Math.sin(-9*.15),0,106]
+ const root='windstars.mirror-perf.127k.',prefix=root+'windstars.u01-g-m02-unified-copy-v2.'
+ const roles={main:prefix+'windstars.save.2',mirror:prefix+'wind-stars-v1',backup:prefix+'windstars.backup.import',pre2:prefix+'windstars.backup.pre2'}
+-const byKey=key=>Object.keys(roles).find(w=>roles[w]===key)??(key.startsWith(root)?'otherQA':'outside')
++const guide='windstars.u01-g-copy-v2.wayfinding.1'
++const byKey=key=>key===guide?'guide':Object.keys(roles).find(w=>roles[w]===key)??(key.startsWith(root)?'otherQA':'outside')
+ const summarize=raw=>{
+  if(!raw)return null
+  const d=JSON.parse(raw),fields=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,h(JSON.stringify(v))]))
+@@ -41,18 +42,18 @@
+  assert.equal(s.main.fields.stars,h(JSON.stringify(n?['windstars.base.star.001']:[])))
+  assert.equal(s.main.fields.unlocked,h(JSON.stringify(unlocked===1?['windstars.base.site.meadow']:['windstars.base.site.meadow','windstars.base.site.quay'])))
+  assert.deepEqual(s.mirror,sum(JSON.stringify({open:unlocked===1?[0]:[0,5],found:n?[0]:[]})))
+- assert(!s.pre2&&s.outside===0)
++ assert(!s.pre2&&s.outside===s.guide&&s.more===s.guide&&s.guide===Number(side==='Seat'))
+ }
+ const state=async(label,stars,unlocked=1)=>{
+- const {pairs,n,p,hud,outside,more}=await page.evaluate(roles=>{
++ const {pairs,n,p,hud,outside,more,guideCount}=await page.evaluate(roles=>{
+   const w=document.querySelector('#world')
+   const keys=Object.keys(localStorage)
+-  return {pairs:Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,localStorage.getItem(v)])),
++  return {guideCount:Number(keys.includes("windstars.u01-g-copy-v2.wayfinding.1")),pairs:Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,localStorage.getItem(v)])),
+    outside:keys.filter(k=>!k.startsWith('windstars.mirror-perf.127k.')).length,
+    more:keys.filter(k=>!Object.values(roles).includes(k)).length,
+    n:w.__p0SealedRead().steps,p:w.c03ReadOnly.p,hud:Number(document.querySelector('#count').textContent)}
+  },roles)
+- const s={label,n,p,stars:hud,main:summarize(pairs.main),backup:summarize(pairs.backup),mirror:sum(pairs.mirror),pre2:sum(pairs.pre2),outside,more}
++ const s={label,n,p,stars:hud,main:summarize(pairs.main),backup:summarize(pairs.backup),mirror:sum(pairs.mirror),pre2:sum(pairs.pre2),outside,more,guide:guideCount}
+  log('store',s)
+  expected(s,stars,unlocked)
+  return s
+@@ -173,16 +174,17 @@
+ }
+ const tap=async selector=>{
+  const el=page.locator(selector)
+- await el.waitFor({state:'visible'})
+- const hit=()=>el.evaluate(n=>{
++ const hit=()=>page.evaluate(sel=>{
++  const n=document.querySelector(sel)
++  if(!n||!n.checkVisibility({opacityProperty:true,visibilityProperty:true}))return
+   const r=n.getBoundingClientRect()
+   for(const fy of [.5,.3,.75,.15,.9])for(const fx of [.5,.32,.7]){
+    const x=Math.round(r.x+fx*r.width),y=Math.round(r.y+fy*r.height)
+    if(n.contains(document.elementFromPoint(x,y)))return {x,y,enabled:!n.disabled,text:n.innerText.trim().slice(0,65)}
+   }
+- })
++ },selector)
+  let target=await hit()
+- if(!target){await el.scrollIntoViewIfNeeded();target=await hit()}
++ if(!target){await el.waitFor({state:'visible'});await el.scrollIntoViewIfNeeded();target=await hit()}
+  assert(target?.enabled,'unavailable '+selector)
+  log('tap',{selector,...target})
+  await page.touchscreen.tap(target.x,target.y)
+@@ -241,9 +243,21 @@
+  assert(shift<.28&&slotShift<.28)
+ }
+ async function execute(){
+- const a=await start('Seat',true)
+- assert(xz(a.p,[0,0,115])<.18&&a.stars===0)
+- const old=await state('old-empty',0);assert(!old.backup)
++ const prior=fs.readFileSync(path.join(work,'journal.jsonl'))
++ const trail=prior.toString('utf8').trimEnd().split('\n').map(s=>JSON.parse(s))
++ const final=trail.at(-1)
++ assert(final.tag==='closed'&&final.disconnected&&final.closed&&!final.errors.length)
++ assert.equal(trail.at(-2).location,'cold.mjs:44:2')
++ assert(!fs.existsSync(path.join(work,'empty-DryBank')))
++ const old=trail.find(x=>x.tag==='store'&&x.label==='old-empty')
++ const priorVisit=trail.find(x=>x.tag==='store'&&x.label==='old-quay')
++ assert(priorVisit.outside===1&&priorVisit.more===1&&priorVisit.main.visits===1&&priorVisit.main.unlocked===2&&priorVisit.stars===0)
++ log('carry',{prior:h(prior),guideName:h(guide),nameOnly:true})
++ const a=await start('Seat',false)
++ const quay=await state('old-quay-cold',0,2)
++ assert.equal(quay.main.region,priorVisit.main.region)
++ assert(dist(a.p,priorVisit.p)<.28&&stableFields(quay.main,priorVisit.main).every(k=>['position','clock'].includes(k)))
++ assert.deepEqual(quay.mirror,priorVisit.mirror)
+  const visit=async(i,target,label)=>{
+   await tap('#map')
+   await page.locator('#wayFast[aria-pressed="true"]').waitFor({state:'visible'})
+@@ -254,7 +268,6 @@
+   await waitFor(label+'-rest',v=>v.n>=landed.n+12&&atRest(v))
+   return state(label,0,2)
+  }
+- await visit(5,[38,0,86],'old-quay')
+  await visit(0,[0,0,115],'old-return')
+  log('trail',{start:last.p,target:[star[0],star[2]]})
+  for(let n=1;n<=2&&last.stars===0;n++){
+@@ -343,7 +356,7 @@
+  log('driver',{sha:fileHash(new URL(import.meta.url)),input:fileHash(path.join(work,'identity.json'))})
+  await execute()
+ }catch(e){
+- log('hold',{at:lastLabel,reason:safe(e),location:String(e.stack||'').match(/cold\.mjs:\d+:\d+/)?.[0]})
++ log('hold',{at:lastLabel,reason:safe(e),location:String(e.stack||'').match(/carry\.mjs:\d+:\d+/)?.[0]})
+  process.exitCode=1
+ }finally{
+  try{await close()}catch(e){log('close-error',{reason:safe(e)});process.exitCode=1}
