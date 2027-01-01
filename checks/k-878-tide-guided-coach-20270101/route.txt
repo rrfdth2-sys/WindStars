@@ -1,0 +1,85 @@
+start
+walk -94.78 -198.24 0.16
+walk -93.94 -198.24 0.15
+walk -91.8 -198.24 0.18
+walk -90.06 -198.24 0.17
+wait 4
+observe berth
+board m02.tide-ledge.b
+drive W signal
+switch west
+drive W deck
+observe at-deck
+lift high
+coast
+pick auto
+pick m02.silver-ridge.a
+observe manual-high
+drive W high
+wait 4
+observe high-park
+exit m02.silver-ridge.a
+wait 6
+observe high-foot
+guide
+walk -93.87 -193.285 0.1
+walk -89.49 -188.15 0.125
+walk -86.6 -184.83 0.135
+walk -84.53 -182.85 0.135
+walk -84.5 -184.97 0.2
+observe slope-lip
+walk -83.28 -201.54 0.19
+walk -82.69 -206.11 0.19
+walk -69.01 -220.15 0.19
+walk -63.9 -229.96 0.18
+walk -60.9 -231.04 0.19
+walk -51 -230.4 0.24
+observe yard-north
+walk -50.97 -206.88 0.19
+walk -55.49591 -201.292 0.175
+walk -61.47016987 -203.5872842 0.1
+walk -61.76424 -202.82183 0.09
+wait 5
+observe exchange
+yard passenger
+goal arrive 1160
+wait 4
+observe coach-park
+yard deploy
+wait 4
+observe open
+walk -63.2204752 -203.3813037 0.09
+observe plate-mid
+cabin aisle
+cabin stand
+observe inside
+yard sit
+goal seat 150
+wait 3
+observe aboard
+yard depart
+challenge KeyF
+goal east 1800
+wait 4
+observe east-end
+challenge KeyW
+yard return
+challenge KeyF
+goal home 1800
+wait 4
+observe home-end
+yard stand
+goal walk 160
+wait 5
+observe aisle-free
+cabin aisle
+cabin foot
+wait 5
+observe back-deck
+yard retract
+wait 5
+observe ashore
+walk -61.47016987 -203.5872842 0.1
+wait 3
+observe final-free
+finish
