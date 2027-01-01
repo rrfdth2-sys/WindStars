@@ -1,5 +1,10 @@
 # WindStars · 项目进度总账
 
+## 2027-01-01 10:22（UTC+8）｜独立桌面存档 P1 候选真实高档 Web PASS，待完整冷启动
+
+- [1562f6b](https://github.com/rrfdth2-sys/WindStars/commit/1562f6b25bb3306324770446625490b6fcf17795) [报告](https://github.com/rrfdth2-sys/WindStars/blob/1562f6b25bb3306324770446625490b6fcf17795/checks/k-876-drybank-desktop-preview-20270101/README.zh-CN.md) blob `6e55537981c522aa413ec3a92f3386a37c6b4f64`，24 项逐一回读。只改 `src/core/manage.ts`：读取期间禁用二次选档，异常恢复按钮，有效新预览清旧失败/取消提示，保留导出错误及真正冲突。原菜单禁WebGL对照 10 次确认前 347B/23B 同、不生成备份，确认/并发拒绝、一次主动下载、防覆盖/复用拒绝。原高画质完整 WebGL2 新 P1 入口真实 36 可信触控、3 可信文件变更、89 实际加载；导出 670B 正文490B，真实镜头震动开→关，无效/取消后主/兼容 490B/23B 同；确认先保存491B→备份491B→导入490B，自动重载接地误差约1mm、偏好开，原备份导出671B正文关。退出两文件仍同。未测 P1 完整冷启动、自然跨版拾星、实际玩家档、Windows/Android，不能与旧入口 3aa6cc8 拼接宣称全通过。
+- P1 私有小差量 ZIP 29,287B SHA-256 `64a998b097fcea18b7340221f4352bee14a9c948b0d2e07b6f16200e2754b475`，Library 内独立回读通过；基于对应原 DryBank 876 包 4 个新增文件，`Play-Desktop.cmd` 单独 Profile、原 `Play-High.cmd` 及原档保留，不扫描旧 Profile、不自动导入。候选源摘要 `c8a619c21827407fa3c4d51792795da5fc941d608651bffab60b87bb9d20f83b`，Web `bc7f199266391203cc86571ac11913f7cdd2c73a2b9fce0e4076f295886365a9`，101 Web 中 86 原同、14 引用更新，主重新编译，70 固定美术及17运行库原同，102源码锁57开关、TS与30存档检查通过。独立新目录重建，移除4项原120文件同。保留候选待冷启动补验，无 APK或重打大包；新轨0m，冻基/主干/原玩家档/地图/联锁双挡架不变。预览 **72.5/100**，实查 Work/Codex 95%。
+
 ## 2027-01-01 10:05（UTC+8）｜启动长任务归因，单次让步 HOLD；地下导览贴墙可预计算
 
 - [ca140695](https://github.com/rrfdth2-sys/WindStars/commit/ca140695157f92bd54110a98f32384c4cf85a967) [报告](https://github.com/rrfdth2-sys/WindStars/blob/ca140695157f92bd54110a98f32384c4cf85a967/checks/p0-876-drybank-startup-20270101/README.zh-CN.md) blob `f6b4afdef7fdbc7c01d8abcb6661dc0d3cf4c1d5`，18 项回读。原高档 876 同源 CPUOnly 1280×720；原 A 最长回调间隔 8.664/10.337s，候选 B 4.240s，另一实际钟 A 8.639s→B 4.734s，但就绪 20.132s→22.335s，故 **HOLD OFF**，非设备 FPS。保留原世界构造顺序、首步和按钮就绪守卫；功能匹配通过，早期强制 DOM 事件原/未护试件 ReferenceError 并非已证真实触控故障。原首帧实际钟 6 固定步不改；旧冻结/轨道/碰撞/角色不动。
