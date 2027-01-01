@@ -1,0 +1,63 @@
+{
+ "status": "HOLD. Independent early close before post-release brake verification",
+ "sha256": "98bbaf006824600baa09cf19f5547a25597078b5c2dc061dba7cbcf560fde3e7",
+ "frames": 83,
+ "first": 66,
+ "last": 554,
+ "wallS": 258.65,
+ "firstAtSignal": 344,
+ "limitMarker": 536,
+ "atRestBeforeUp": [
+  "m02.ridge-tide",
+  2.55,
+  0,
+  0
+ ],
+ "armBeforeUp": "power",
+ "forwardCenterBeforeAfter": [
+  304,
+  184
+ ],
+ "manualStopCenterAfter": 307,
+ "evidence": [
+  {
+   "n": 194,
+   "id": 9,
+   "key": "forward",
+   "under": "forward",
+   "label": "前进",
+   "kind": "pointerdown",
+   "x": 304,
+   "y": 359,
+   "trusted": true,
+   "captured": true
+  },
+  {
+   "n": 554,
+   "id": 9,
+   "key": "forward",
+   "under": "auto",
+   "label": "前进",
+   "kind": "pointerup",
+   "x": 304,
+   "y": 359,
+   "trusted": true,
+   "captured": true
+  },
+  {
+   "n": 554,
+   "id": 9,
+   "key": "auto",
+   "under": "auto",
+   "label": "手动停靠",
+   "kind": "click",
+   "x": 304,
+   "y": 359,
+   "trusted": true,
+   "captured": false
+  }
+ ],
+ "postClickUI": "NOT RUN. No later display observation",
+ "unexpectedClick": true,
+ "routeOrLiftGrantedByThatClick": "not observed"
+}
