@@ -1,0 +1,140 @@
+{
+ "test": "DOM and solver doubles using the emitted 878 inserts. No game, no actual display or FPS.",
+ "version": "D878-W02S",
+ "source": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+ "web": "74ffc887a926cf1ab5320202a5fc32416971d30182f16553ca7fb1d71848393d",
+ "sha256": "4df3e0d97e3a8b605608a6aa5807adae2ca69951b7349e771b0c33d20062ba78",
+ "realHost": {
+  "clock": "performance.now",
+  "oneActualClockStepInsideMock": true,
+  "order": [
+   "clock",
+   "mask",
+   "mask",
+   "clock",
+   "solve",
+   "clock",
+   "restore",
+   "restore"
+  ],
+  "disabledReads": 0,
+  "afterStopReads": 0
+ },
+ "syntheticOnly": {
+  "fixed": 594,
+  "frames": 100,
+  "gaps": 99,
+  "clockReads": 1290,
+  "syntheticP95Ms": 2,
+  "expectedP95Ms": 2,
+  "restoredIncludingTwelveOutsideWindow": 606,
+  "containsZeroStepFrame": true,
+  "includesSixStepFrame": true,
+  "positionChanged": false,
+  "newEnumerationTokens": 0
+ },
+ "events": {
+  "hidden": [
+   "hidden",
+   "insufficient",
+   "limited-turn"
+  ],
+  "timeout": [
+   "timeout",
+   "insufficient",
+   "limited-turn"
+  ],
+  "blur": [
+   "hidden",
+   "insufficient",
+   "limited-turn"
+  ],
+  "jump": [
+   "position",
+   "insufficient",
+   "limited-turn"
+  ],
+  "motion": [
+   "position",
+   "insufficient",
+   "limited-turn"
+  ],
+  "layer": [
+   "position",
+   "insufficient",
+   "limited-turn"
+  ],
+  "menu": [
+   "interrupted",
+   "insufficient",
+   "limited-turn"
+  ],
+  "adaptive": [
+   "settings",
+   "insufficient",
+   "limited-turn"
+  ],
+  "quality": [
+   "settings",
+   "insufficient",
+   "limited-turn"
+  ],
+  "resize": [
+   "settings",
+   "insufficient",
+   "limited-turn"
+  ],
+  "buffer": [
+   "settings",
+   "insufficient",
+   "limited-turn"
+  ],
+  "dpr": [
+   "settings",
+   "insufficient",
+   "limited-turn"
+  ],
+  "bypass": [
+   "unmatched",
+   "insufficient",
+   "limited-turn"
+  ],
+  "double": [
+   "unmatched",
+   "insufficient",
+   "limited-turn"
+  ],
+  "few": [
+   "insufficient",
+   "limited-turn"
+  ],
+  "still": [
+   "limited-turn"
+  ],
+  "error": [
+   "interrupted",
+   "insufficient",
+   "limited-turn"
+  ]
+ },
+ "malformed": {
+  "source": "refused",
+  "web": "refused",
+  "recorder": "refused",
+  "stats": "refused",
+  "delta": "refused",
+  "identity": "refused",
+  "raf": "refused",
+  "resolution": "refused",
+  "gpu": "refused",
+  "adaptive": "refused",
+  "fixed": "refused",
+  "missing": "refused",
+  "badClock": "refused",
+  "visible-json-mismatch": "refused"
+ },
+ "rejectedOriginAndName": true,
+ "roundTrip": true,
+ "overwrite": false,
+ "hardware": "NOT RUN"
+}
