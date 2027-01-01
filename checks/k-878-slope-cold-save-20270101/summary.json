@@ -1,0 +1,323 @@
+{
+ "scope": "High production Linux Chromium, two independent launches of the same isolated 878 QA profile; no other game sessions included",
+ "result": "PASS same-origin periodic save and page-first resume. Direct context shutdown did not persist the final pose. Callbacks not observed, not proof of their absence.",
+ "previousEvidence": "46be3dd51df9f1f2323438cfa5b3de8607cb527f",
+ "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+ "web": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+ "files": "78086dd9d88a842eef246a715835821ae2eaf5af1429c847b31d16a8941e67fe",
+ "launcher": "d80771d1c5162fb889d9e0a7697550d57b5469fa93fca1988b1d77b53a1bf6ce",
+ "runSeconds": 334.833,
+ "initialStop": [
+  -55.534202575683594,
+  29.072144165039063,
+  -201.3044891357422
+ ],
+ "firstResume": {
+  "process": 1,
+  "browser": "158.0.8127.0",
+  "entryMs": 73983,
+  "closureMode": "page-first",
+  "elapsedMs": 232490,
+  "filesSeen": 89,
+  "steps": [
+   36,
+   515
+  ],
+  "frames": 81,
+  "maxStepGap": 6,
+  "lostGroundSamples": [],
+  "contactCount": 5,
+  "inputKeys": [
+   "stick"
+  ],
+  "diskEntry": [
+   -57.56973648071289,
+   -202.06776428222656
+  ],
+  "settled": [
+   -57.568729400634766,
+   29.932034149169922,
+   -202.06776428222656
+  ],
+  "fromDiskXZ": 0.001007080078125,
+  "fromStopXZ": 2.1729906467094238,
+  "fromStopY": 0.8598899841308594,
+  "closing": [
+   -55.55984878540039,
+   29.084087982177735,
+   -201.31346130371094
+  ],
+  "terminalDisk": [
+   -55.55984878540039,
+   -201.31346130371094
+  ],
+  "terminalDistanceXZ": 0.0,
+  "readyToCloseN": 515,
+  "closedStorageChanges": [
+   4,
+   0,
+   0
+  ],
+  "closeUpdated": true,
+  "liveWriteReceipts": [
+   {
+    "name": "native-storage-change",
+    "ms": 128198,
+    "doc": 1,
+    "event": "domStorageItemUpdated",
+    "key": 0,
+    "lastObserved": 251,
+    "previous": [
+     485,
+     "6dc2f4cf25ec7217da44aa801b12d611ce1fe56aecfe7a72e68eb23883ab9c79"
+    ],
+    "current": [
+     483,
+     "639abf1b4e65ecfb9d684c1538c3820477e743bd841a90f8903b6169118e1e9c"
+    ],
+    "xz": [
+     -55.57756805419922,
+     -201.3205108642578
+    ],
+    "layer": "L0"
+   },
+   {
+    "name": "native-storage-change",
+    "ms": 190069,
+    "doc": 1,
+    "event": "domStorageItemUpdated",
+    "key": 0,
+    "lastObserved": 491,
+    "previous": [
+     483,
+     "639abf1b4e65ecfb9d684c1538c3820477e743bd841a90f8903b6169118e1e9c"
+    ],
+    "current": [
+     483,
+     "e92f204631d1714812166a49766652b83a5729d532862c86031542a2e41da8c2"
+    ],
+    "xz": [
+     -55.56087875366211,
+     -201.31387329101562
+    ],
+    "layer": "L0"
+   }
+  ],
+  "lifecycleObserved": [
+   {
+    "name": "lifecycle",
+    "ms": 201727,
+    "doc": 1,
+    "kind": "pagehide",
+    "capture": true,
+    "trusted": true,
+    "hidden": false,
+    "state": "visible",
+    "at": 200840,
+    "n": 515,
+    "flow": true,
+    "xz": [
+     -55.55984878540039,
+     -201.31346130371094
+    ],
+    "bytes": 484
+   },
+   {
+    "name": "lifecycle",
+    "ms": 201731,
+    "doc": 1,
+    "kind": "pagehide",
+    "capture": false,
+    "trusted": true,
+    "hidden": false,
+    "state": "visible",
+    "at": 200840.30000000447,
+    "n": 515,
+    "flow": true,
+    "xz": [
+     -55.55984878540039,
+     -201.31346130371094
+    ],
+    "bytes": 484
+   },
+   {
+    "name": "lifecycle",
+    "ms": 201740,
+    "doc": 1,
+    "kind": "visibilitychange",
+    "capture": true,
+    "trusted": true,
+    "hidden": true,
+    "state": "hidden",
+    "at": 200840.30000000447,
+    "n": 515,
+    "flow": true,
+    "xz": [
+     -55.55984878540039,
+     -201.31346130371094
+    ],
+    "bytes": 484
+   },
+   {
+    "name": "lifecycle",
+    "ms": 201750,
+    "doc": 1,
+    "kind": "visibilitychange",
+    "capture": false,
+    "trusted": true,
+    "hidden": true,
+    "state": "hidden",
+    "at": 200841.1000000015,
+    "n": 515,
+    "flow": true,
+    "xz": [
+     -55.55984878540039,
+     -201.31346130371094
+    ],
+    "bytes": 484
+   }
+  ]
+ },
+ "secondResume": {
+  "process": 2,
+  "browser": "158.0.8127.0",
+  "entryMs": 69879,
+  "closureMode": "context-direct",
+  "elapsedMs": 101015,
+  "filesSeen": 89,
+  "steps": [
+   36,
+   66
+  ],
+  "frames": 6,
+  "maxStepGap": 6,
+  "lostGroundSamples": [],
+  "contactCount": 0,
+  "inputKeys": [],
+  "diskEntry": [
+   -55.55984878540039,
+   -201.31346130371094
+  ],
+  "settled": [
+   -55.55851364135742,
+   29.083479537963868,
+   -201.31292724609375
+  ],
+  "fromDiskXZ": 0.0014379941425301183,
+  "fromStopXZ": 0.0014379941425301183,
+  "fromStopY": -0.0006084442138671875,
+  "closing": [
+   -55.557369232177734,
+   29.082939758300782,
+   -201.31246948242188
+  ],
+  "terminalDisk": [
+   -55.55965805053711,
+   -201.31338500976562
+  ],
+  "terminalDistanceXZ": 0.0024651328157659167,
+  "readyToCloseN": 66,
+  "closedStorageChanges": [
+   1,
+   0,
+   0
+  ],
+  "closeUpdated": false,
+  "liveWriteReceipts": [],
+  "lifecycleObserved": []
+ },
+ "walk": {
+  "aimStart": 83,
+  "aimStartToIdleNetXZ": 2.134133209915677,
+  "down": 107,
+  "up": 245,
+  "steady": 263,
+  "pressedXZ": [
+   -57.56656265258789,
+   -202.06776428222656
+  ],
+  "releasedAtIdle": [
+   -55.569461822509766,
+   29.088593139648438,
+   -201.3173065185547
+  ],
+  "sampledXZ": 2.1334483722559794,
+  "pressToIdleNetXZ": 2.133447580924858,
+  "fromPriorStopXZ": 0.037516660151339185,
+  "trustedEvents": 5,
+  "actions": [
+   "idle",
+   "start",
+   "walk",
+   "idle"
+  ]
+ },
+ "save": {
+  "idleSteps": 252,
+  "simulationSeconds": 4.2,
+  "wallSeconds": 69.864,
+  "driftXZ": 0.010353557826216851,
+  "observedPrimaryIntervalGameSeconds": 4.000000000000625,
+  "elapsedBetweenWriteReceiptsSeconds": 61.871,
+  "periodicToPageCloseSeconds": 0.40000000000006253,
+  "periodicToClosedDeltaXZ": 0.0011093097670946625,
+  "periodicSHA": "e92f204631d1714812166a49766652b83a5729d532862c86031542a2e41da8c2",
+  "whenReadXZ": [
+   -55.56087875366211,
+   -201.31387329101562
+  ],
+  "gapXZ": 0.0011093097670946627,
+  "toSecondResumeXZ": 0.0025473039096247808,
+  "priorMain": "c5a1aa0af0b88b0a04eb64dd6b9c6ff440d244ca31ddd6b80f152d60d8afe8a9",
+  "lastBeforeCold2": "47fa3dc3e2c1a1b20e852067252a8a462a806218877c432eccac0996c73d369b",
+  "compatUnchanged": [
+   [
+    23,
+    "8ff43eb2dbd69878dcd55906ceb8b0809f8149da4194022a02ba94b889ccb5e6"
+   ],
+   [
+    28,
+    "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+   ]
+  ],
+  "progress": "empty throughout"
+ },
+ "controls": {
+  "groundedAllSamples": true,
+  "sampledOnly": true,
+  "carrierNeverTaken": true,
+  "guard": [
+   7784,
+   5,
+   2
+  ],
+  "mine": [
+   "m02.ridge-tide",
+   1.8000000000000007,
+   0,
+   0
+  ],
+  "buffers": [
+   true,
+   true
+  ],
+  "closed": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "colliders": 19369,
+  "bodies": 627
+ },
+ "notRun": [
+  "strict continuous ground and other prior failure cases",
+  "device and GPU measurements",
+  "nonempty progression and user profiles",
+  "unsafe phase save rejection",
+  "OS kill or power loss",
+  "third cold boot"
+ ]
+}
