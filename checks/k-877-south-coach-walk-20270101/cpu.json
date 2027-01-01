@@ -1,0 +1,124 @@
+{
+ "scope": "CPU-only DOM host, production module, synthetic v2 start, 60 Hz, no trusted browser input",
+ "before": {
+  "solves": 54,
+  "p": [
+   -94.55596160888672,
+   29.06889976501465,
+   -194.12353515625
+  ],
+  "control": "松岭南站 · 点按召车，请在站台等候",
+  "station": "m02.tide-ledge.b",
+  "hint": "✧ 流灯茶棚 ↓ 311 m",
+  "choices": []
+ },
+ "candidate": {
+  "solves": 2586,
+  "frames": 431,
+  "start": "换乘客车 · 地图 → 步行导航",
+  "initialStation": "m02.tide-ledge.b",
+  "control": "松岭南站 · 点按召车，请在站台等候",
+  "initialMenu": [
+   "◇换乘银岭客车从松岭南站约 120 米 · 绕车场北端，勿穿轨"
+  ],
+  "rejoinMenu": [
+   "◇换乘银岭客车从松岭南站约 120 米 · 绕车场北端，勿穿轨",
+   "◇松岭南站 · 东坡绕行银松林站起约 247 米 · 沿东坡绕过车场北端，切勿穿轨"
+  ],
+  "poses": [
+   78,
+   564,
+   1752,
+   2538
+  ],
+  "segmentsXZ": [
+   16.88805273572107,
+   64.96293995994549,
+   37.908233353884825
+  ],
+  "metresXZ": 119.75922604955146,
+  "metres3D": 123.45031103692574,
+  "chordXZ": 33.974595329987494,
+  "hints": [
+   "沿站坪走向东口",
+   "靠站坪中线慢行",
+   "绕过轨端，勿穿轨",
+   "向北转上东坡",
+   "沿坡脊向北",
+   "顺脊线缓行",
+   "往双石方向下坡",
+   "走双石东侧",
+   "轨端外向东转",
+   "绕过车场北端",
+   "沿车场外坡向南",
+   "沿站外坡道右转",
+   "走上银岭站台"
+  ],
+  "actions": 20,
+  "stickEvents": 387,
+  "arrivalAt": 2382,
+  "arrived": "银岭站台 · 可点「召唤客车」",
+  "platform": [
+   -61.731590270996094,
+   31.24369873046875,
+   -202.88902282714844
+  ],
+  "availableAtPrompt": [
+   "call",
+   "stop",
+   "passenger"
+  ],
+  "marker": "m02.jade-west-return.bank",
+  "pressed": 2550,
+  "summoned": {
+   "event": "summoned",
+   "n": 2586,
+   "coach": {
+    "phase": "calling",
+    "deck": true,
+    "locked": false,
+    "travel": 0.05540527303996761
+   },
+   "offer": [
+    "stop"
+   ],
+   "marker": "m02.jade-west-return.bank"
+  },
+  "strictGround": "FAIL",
+  "missing": [
+   1,
+   2,
+   3,
+   431
+  ],
+  "startupDeltaM": 0.07317543029785156,
+  "edgePosition": [
+   -85.70040130615234,
+   29.578743591308594,
+   -183.98931884765625
+  ],
+  "edgeRecovered": 432,
+  "nextMinusPreY": 0.006618499755859375,
+  "health": 100,
+  "bothBuffersHeld": true,
+  "visits": [],
+  "stars": [],
+  "rewardDelta": 0,
+  "oldKeyUnchanged": true,
+  "wayfindingWritten": true
+ },
+ "excluded": [
+  {
+   "event": "failure",
+   "n": 0,
+   "message": "Error: 存档保护 · 无法还原原位置，未改写进度",
+   "at": 0
+  },
+  {
+   "event": "failure",
+   "n": 966,
+   "message": "TypeError: h.closest is not a function",
+   "at": 966
+  }
+ ]
+}
