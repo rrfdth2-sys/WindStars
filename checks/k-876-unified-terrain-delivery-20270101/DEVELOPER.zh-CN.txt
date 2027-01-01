@@ -1,0 +1,20 @@
+风与群星之境  ·  DryBank 地形优化统一版　｜　私有离线开发恢复包
+这是仅供开发者使用的恢复输入，请勿公开上传。玩游戏只需独立的 Windows 桌面 Web 玩家 ZIP。
+
+复建
+在 Linux x86-64 上准备 Node.js 24.24.0、Python 3.12、Git、sha256sum，以及可执行文件与符号链接可用的本地文件系统。建议预留至少 1 GiB 空间。将外层 ZIP 完整解压到新目录，保留 base 里的内层 ZIP 原样。从包含本说明的目录依次运行以下两行。
+sha256sum --check SHA256SUMS
+python3 -B rebuild.py ../new-build
+
+输出目录必须尚不存在。不要关闭 Python 断言。无需联网、安装依赖、启动浏览器或访问任何用户档。程序会校验封存的 P1 原件，在独立副本上重放 terrain.patch 和 land-pin.patch，检查逆向回退与重复应用拒绝，再离线执行原生产构建。只替换地形构造代码及该文件的构建锁。
+输出源码在 ../new-build/source/coach。成品在 ../new-build/WindStars-DryBank-Complete-Terrain-20270101，含 121 个运行文件、中文玩家说明与 SHA256SUMS。以文件内容为复建目标，程序不额外创建第二份玩家压缩包。
+源码树 e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947
+Web 清单 0422212c037701cba183826049e1f759498144af41b561bfd7d8882b89f4dd56
+可用 files.json、manifest.json、PLAYER-SHA256SUMS 与 player.json 核对运行文件、Web 内容、玩家目录及原始 ZIP。Web 指纹为启动器读取内容清单后计算的值，和带缩进的 manifest.json 文件哈希不同。
+
+输入与回退
+base 中为封存的统一 P1 开发包，含 876 项原源码、完整离线依赖、原始素材、开关、参考输入、构建工具及桌面启动器模板。内包的 README 或说明只适用于上一版。外层含本次准确改动、构建器、回退补丁、清单及新版说明。
+需要原 P1 时，将 base 里的原 ZIP 单独解到新目录，按其 DEVELOPER.zh-CN.txt 重建。若仅需逆向撤回本次源码改动，在无其他修改的新源码工作副本的 coach 目录执行以下两行，将 PATCH 换为本恢复包内 rollback.patch 的绝对路径。
+git apply --no-index --whitespace=error --check PATCH
+git apply --no-index --whitespace=error PATCH
+预期回到 0d63fb280655f4cac9121263348ceba125bb8c8e6b4596a9f05242f5ed1a525a。撤回源码不会更改已生成的运行文件。玩家回退只需关闭该版，使用原版独立入口。
