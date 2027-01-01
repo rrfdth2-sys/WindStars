@@ -1,0 +1,77 @@
+{
+ "driver": "9e67d9a3afccdef6cf3c8ebeed0e9874c3ebc3f653845b35f04faa0a2cc46ec3",
+ "mount": "48c89631392993fdcac55670cc75b3c98034945490dc837217a469de663c89e0",
+ "precheck": "d7f1cef1fb9858169bdfce388b0cdf125dd7b6d5bde3c9de3d7039af7dcce718",
+ "inputManifest": "a06d68e19b60a74b1ed06439c0702a7f6bc8383dcb9380dcd13d7296278bcc02",
+ "source": "2c70af1782e3f8b29d75767b9ff8cb3a83ae0d2c189b2fd5dc6d90936ab0e38e",
+ "web": "94f373cf6d12dc75ce3d63a56b2d94620ac70d517abde264e088aee502eb632b",
+ "port": "c2e2060d3b51c515646df989dd33cdfabebb79e1b985f8553903de08ce81305e",
+ "testOnly": true,
+ "distinctProfiles": true,
+ "physicalOSPicker": false,
+ "webgl": false,
+ "gameBoot": false,
+ "rendererLeaseAttempts": 0,
+ "filesSuppliedToChooser": "original disk export only",
+ "stages": [
+  {
+   "stage": "compile",
+   "deadlineS": 75,
+   "exit": 0,
+   "durationS": 2.112,
+   "isolatedProcessExited": true
+  },
+  {
+   "stage": "export",
+   "deadlineS": 75,
+   "exit": 0,
+   "durationS": 2.837,
+   "isolatedProcessExited": true,
+   "sha": "20cc5f9679f67872272cb94d962e681475d49d42f4759f13776f3e540b43b486",
+   "events": 25,
+   "closed": true
+  },
+  {
+   "stage": "restore",
+   "deadlineS": 75,
+   "exit": 0,
+   "durationS": 3.609,
+   "isolatedProcessExited": true,
+   "sha": "9d6e96665521cfefbd0a7602bfd399d17fdf7bc85a43a13b0eef4e296054d83d",
+   "events": 51,
+   "closed": true,
+   "sourceDBUnchanged": true,
+   "originalFileUnchanged": true
+  },
+  {
+   "stage": "cold",
+   "deadlineS": 75,
+   "exit": 0,
+   "durationS": 2.174,
+   "isolatedProcessExited": true,
+   "sha": "6a2756b5e3ad04db3a9796144b97ec7ec8e4d9ff8a246b4e979e1bb6274917f9",
+   "events": 34,
+   "closed": true,
+   "sourceDBUnchanged": true,
+   "originalFileUnchanged": true
+  }
+ ],
+ "afterSourceClose": {
+  "sourceBucket": "df5309b82008adcc409a30c286b4eaa8d76a20d20a0ab9cb6bddf56420d40b3e",
+  "output": "374984893631c6fc0a6cd076b6e3e4b7a0ccb2b4c544924fbfa0802aebdfcea8",
+  "file": "c8babfa6363f5ac2ac3183551a1942b28aa9512bf9e63fe372a0412d3c1c47af",
+  "size": 782
+ },
+ "afterReceiverClose": "e66617fc1ac0e609550b29927f862387c3088b221a4490338daccf4da70ff1df",
+ "afterColdClose": {
+  "sourceBucket": "df5309b82008adcc409a30c286b4eaa8d76a20d20a0ab9cb6bddf56420d40b3e",
+  "output": "374984893631c6fc0a6cd076b6e3e4b7a0ccb2b4c544924fbfa0802aebdfcea8",
+  "file": "c8babfa6363f5ac2ac3183551a1942b28aa9512bf9e63fe372a0412d3c1c47af",
+  "size": 782
+ },
+ "savedAgain": [
+  "92d875e3877402640d054890eb715dedb3db0a1944b86ae5ecfdd0d33b546ec6",
+  "c8babfa6363f5ac2ac3183551a1942b28aa9512bf9e63fe372a0412d3c1c47af"
+ ],
+ "closedAll": true
+}
