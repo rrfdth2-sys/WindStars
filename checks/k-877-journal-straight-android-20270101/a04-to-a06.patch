@@ -1,0 +1,288 @@
+--- a/observer/build.py
++++ b/observer/build.py
+@@ -1,3 +1,3 @@
+-"""Offline measurement overlay for the verified CloudBrook 876 sources and locked dependencies."""
++"""Offline measurement overlay for the verified Journal Straight 877 sources and locked dependencies."""
+ import hashlib,json,os,subprocess,sys,importlib.util,html.parser
+ from pathlib import Path
+@@ -5,6 +5,6 @@
+ os.umask(0o077)
+ here=Path(__file__).resolve().parent
+-ROOT='e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947'
+-WEB='574e2a40605c3647f4a923c9104b78c85f83a2d3c0a764126ae6c4fca6fe28ee'
++ROOT='c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d'
++WEB='b571493a29fe120239530cf64058295e7b2cf7554e58e7fbf815bd73e974c9e1'
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ load=lambda p:json.loads(p.read_bytes())
+@@ -27,7 +27,9 @@
+ 
+ def prepare(kit,u,d,mode):
+- assert mode in ('build','native','stock')
+- assert sha((kit/'bundle.json').read_bytes())=='9f52f0d2337e5ae5964b4e8d75533c1f8a7f1e8c351f82379d77c3d1c1132d9a'
+- pins=load(kit/'bundle.json')['files']
++ assert mode=='build'
++ ledger=kit.parent/'SHA256SUMS'
++ assert sha(ledger.read_bytes())=='32da9a8a3c165830942ed0890b7beaca89894ec4060f6914d32a7b5ef55176f1'
++ pins={k[4:]:v for v,k in (s.split('  ',1)for s in ledger.read_text().splitlines()) if k.startswith('kit/')}
++ assert len(pins)==4217 and sum(k.startswith('node_modules/')for k in pins)==3234
+  builder=kit/'tools/build128.py'
+  assert sha(builder.read_bytes())==pins['tools/build128.py']=='6e7d609d5973b0c2f2be51ea4a70f2582a4aaf4d53795c57ae3696d3276de224'
+@@ -38,13 +40,17 @@
+   if k.startswith(('ref/','inputs/')):assert sha((kit/k).read_bytes())==v,k
+  assert subprocess.check_output(['node','-v']).strip()==b'v24.24.0'
+- orig=u/'brook/coach';raw=u/'brook/web1';app=u/'CloudBrook-Private'
+- base=b.inventory(orig);web=b.inventory(app/'web')
+- assert b.digest(base)==ROOT and len(base)==876 and len(web)==101 and b.manifest(web)==WEB
+- assert len(pins)==5984 and sha((raw/'observed.json').read_bytes())=='93ffd64a18bb4acece1d0fad05c87780ea06636131bd0db242c9667d2330bcb2'
+- assert sha((app/'play.mjs').read_bytes())=='24ac29280b68077f01d4e621daecaa17e1d00527f40514b65349ecbab313cb50'
+- assert subprocess.check_output(['node','play.mjs','--verify'],cwd=app,text=True).strip()=='OK 101 '+WEB
+- flags=load(u/'brook/flags.json');actual=load(raw/'observed.json')
+- assert len(flags)==40 and len(actual['effective'])==57
+- assert all(actual['effective']['VITE_WS_PRIVATE_P0_'+k]=='1'for k in ('RAIL_127','TIDE_127K','MOTION_83'))
++ orig=u/'coach'
++ base=b.inventory(orig)
++ assert b.digest(base)==ROOT and len(base)==877
++ flags=load(u/'flags.json')
++ assert sha((u/'flags.json').read_bytes())=='c91cf318d2ae614a6bf620bfca201057ee93250dcb0185fa5fefad8587f31be1'
++ locked=json.loads(base['tools/m04-69.mjs'].split(b'const proof=')[1].split(b'\nfunction attachRidge')[0])['files']
++ assert len(locked)==103 and all(sha(base[k])==v for k,v in locked.items())
++ manifest=load(u/'manifest.json')
++ assert len(manifest)==101 and sha(json.dumps(manifest,ensure_ascii=False,separators=(',',':')).encode())==WEB
++ pinned={v['name']:v['sha256'] for v in manifest}
++ assert len(pinned)==101 and len(flags)==40
++ assert all(flags['VITE_WS_PRIVATE_P0_'+k]=='1'for k in ('RAIL_127','TIDE_127K','MOTION_83'))
++
+  source=d/'source';deps=source/'node_modules'
+  if not source.exists():
+@@ -55,5 +61,5 @@
+  assert b.inventory(source)==base and not list(source.glob('.env*'))
+  pub=u/'public';assets=b.inventory(pub)
+- assert len(assets)==70 and assets.items()<=web.items()
++ assert len(assets)==70 and all(sha(v)==pinned[k] for k,v in assets.items())
+  obs=kit/'ref/observe.mjs'
+  hook=obs.read_text()
+@@ -68,10 +74,12 @@
+  env.update(WS_M04_69='1',NODE_ENV='production',WS_M02_DISTRICTS=str(disk),WS_M02_DISTRICT_SHA256=sha(disk.read_bytes()),
+   WS_M02_PUBLIC=str(pub),WS_PRIVATE_C03_MODEL=str(pub/'liora.glb'),WS_U01_FLORA_INSTANCES=str(flora),
+-  WS_U01_FLORA_SHA256=sha(flora.read_bytes()),WS_U01_RETURN_COLD=sha(web['v01f/return-closed.json']),
+-  WS_M02_SHAFT_PIN=sha(web['v01f/ridge-tide-site.json']),WS_U01_RETURN_MOUTH_PILOT='lap')
++  WS_U01_FLORA_SHA256=sha(flora.read_bytes()),WS_U01_RETURN_COLD=pinned['v01f/return-closed.json'],
++  WS_M02_SHAFT_PIN=pinned['v01f/ridge-tide-site.json'],WS_U01_RETURN_MOUTH_PILOT='lap')
+  for n in 'M02_UNIFIED M02_DUAL M02_THROUGH U01_JOINT U01_G U01_REGIONAL U01_NORTH U01_SIGHT U01_V2_COPY U01_G_MANUAL_LIFT U01_G_S43'.split():env['WS_'+n]='1'
+  with (out/'compile.log').open('x')as log:
+-  subprocess.run(['node','--v8-pool-size=1',obsFile,out,u/'brook/flags.json','B',mode],cwd=source,env=env,check=True,stdout=log,stderr=subprocess.STDOUT)
+- assert load(out/'observed.json')==actual and b.inventory(source)==base and b.inventory(orig)==base
++  subprocess.run(['node','--v8-pool-size=1',obsFile,out,u/'flags.json','B',mode],cwd=source,env=env,check=True,stdout=log,stderr=subprocess.STDOUT)
++ assert sha((out/'observed.json').read_bytes())=='0aaa0f748ad326faf82644ce2ef3f0074cd78020d8245466a09812ab3d692827' and b.inventory(source)==base and b.inventory(orig)==base
++ actual=load(out/'observed.json')
++ assert len(actual['effective'])==57 and actual['storageTests']==30 and actual['rejectedBeforeRead']==6 and actual['chunks']==actual['reachable']==29
+  page=out/'web/index.html'
+  marker=b'  </head>'
+@@ -80,11 +88,9 @@
+  files=b.inventory(out/'web')
+  assert len(files)==31 and set(files).isdisjoint(assets)
+- if mode!='build':
+-  for k,v in assets.items():b.link(pub/k,out/'web'/k)
+  files=files|assets
+  assert len(files)==101 and assets.items()<=files.items()
+  parser=HTML();parser.feed(files['index.html'].decode())
+  write(out/'dom.json',parser.rows);write(out/'package.json',dict(type='module'))
+- stamp=dict(mode=mode,source=ROOT,raw=WEB,observed=b.manifest(files),files=len(files),fixed=70,flags=57,proof=sha((raw/'observed.json').read_bytes()))
++ stamp=dict(mode=mode,source=ROOT,raw=WEB,observed=b.manifest(files),files=len(files),fixed=70,flags=57,proof=sha((out/'observed.json').read_bytes()))
+  write(out/'trace-build.json',stamp);print(stamp)
+ if __name__=='__main__':prepare(*(Path(x).resolve()for x in sys.argv[1:4]),sys.argv[4])
+--- a/observer/frame-core.mjs
++++ b/observer/frame-core.mjs
+@@ -106,8 +106,22 @@
+   catch{p.r.gpuStatus='timer-error';live.support.gpu='timer-error';try{d.gl.deleteQuery(p.q)}catch{}}
+  }
++ function captureTarget(){
++  const positive=x=>Number.isFinite(x)&&x>0?x:null
++  let drawWidth=null,drawHeight=null
++  try{
++   const gl=renderer.getContext()
++   drawWidth=positive(gl?.drawingBufferWidth);drawHeight=positive(gl?.drawingBufferHeight)
++  }catch{}
++  return {drawWidth,drawHeight,canvasWidth:positive(canvas.width),canvasHeight:positive(canvas.height),
++    viewportCssWidth:positive(globalThis.innerWidth),viewportCssHeight:positive(globalThis.innerHeight),
++    pixelRatio:positive(renderer.getPixelRatio()),dpr:positive(globalThis.devicePixelRatio)}
++ }
+  function start(reason){
+   if(live||busy||androidTrace876.suspended||androidTrace876.pending)return
+   resetUI();armed=false;record='';raw.value='';prevRAF=null
+   let s=live={start:clock(),reason,rows:[],events:[],off:[],obs:[],eventLimit:false,support:{cpuThreadMs:'unsupported',clock:'performance.now',gpu:'unsupported'},total:0,lastHint:0,jumps:[]}
++  const major=/\bChrome\/(\d{1,4})\./.exec(navigator.userAgent||'')
++  s.support.chromiumMajor=major?Number(major[1]):null
++  s.support.targetStart=captureTarget()
+   setupGPU(s);events(s);input(s)
+   run.textContent='停止记录';landing.hidden=gpu.hidden=true;summary.hidden=false
+@@ -141,4 +155,5 @@
+   gpuEnd()
+   const s=live;live=null;row=null;s.stop=clock();busy=true
++  s.support.targetEnd=captureTarget()
+   for(const off of s.off)off()
+   run.disabled=true;run.textContent='整理中'
+@@ -154,5 +169,5 @@
+      validGpuFrames:rows.filter(x=>x.gpuStatus==='measured').length}
+     lastId=crypto.randomUUID()
+-    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'D876-A04',id:lastId,build:'DryBank-876-P1-Terrain',source:'e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947',targetMs:10000,reason:s.reason,status,
++    const result={schema:'windstars.cloudbrook.frame.v1',recorder:'D877-A06',id:lastId,build:'DryBank-877-Journal-Straight',source:'c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d',targetMs:10000,reason:s.reason,status,
+      beginMs:rounded(s.start),endMs:rounded(s.stop),elapsedMs:elapsed,support:s.support,stats,
+      units:'Monotonic milliseconds. Host spans are elapsed, nested and non-additive. GPU covers reflection, world and grade. Null means unavailable.',
+--- a/observer/overlay.mjs
++++ b/observer/overlay.mjs
+@@ -1,3 +1,3 @@
+-// Local observer for the pinned 876-source tree. Never mounted in Play-High.
++// Local observer for the pinned 877-source tree. Never mounted in Play-High.
+ import {readFileSync as read} from 'node:fs'
+ import {createHash} from 'node:crypto'
+@@ -13,8 +13,7 @@
+  'cartography/m02-full-world-perf.local.ts':'2dac4a856a44f67cb4cdaa7e7e5064cc85ff709351bd11e50a961fb112f0122e'
+ }
+-const seen=new Set(),stock=process.argv[5]==='stock',native=stock||process.argv[5]==='native'
++const seen=new Set()
+ let engine=read(new URL('./android-port.mjs',import.meta.url),'utf8').replace('export function openAndroidFramePort','function openAndroidFramePort')+'\n'+read(new URL('./frame-core.mjs',import.meta.url),'utf8').replace('export function attachFrameRecorder','function attachFrameRecorder')
+-if(native)engine=engine.replace('return {begin,end,stamp,','return {start,finish,armLanding,begin,end,stamp,')
+-export const probe={name:'cloudbrook-frame-876',enforce:'pre',transform(s,id){
++export const probe={name:'cloudbrook-frame-877',enforce:'pre',transform(s,id){
+  const file=Object.keys(original).find(x=>id===resolve('src',x))
+  if(!file)return null
+@@ -25,18 +24,16 @@
+  function after(k,v){once(k,k+v)}
+  function span(a,b,v){const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>0&&j>i);once(s.slice(i,j),v)}
+- if(stock&&file!=='main.ts')return null
+  if(file==='core/library.ts'){
+-  once('".mirror-perf-127k"','".drybank876-trace4"');return s
++  once('".mirror-perf-127k"','".drybank877-trace6"');return s
+  }
+  if(file==='cartography/m02-unified-yard.local.ts'){
+-  once('windstars.mirror-perf.127k.m02-unified-yard.park.v1','windstars.drybank876.trace4.m02-unified-yard.park.v1');return s
++  once('windstars.mirror-perf.127k.m02-unified-yard.park.v1','windstars.drybank877.trace6.m02-unified-yard.park.v1');return s
+  }
+  if(file==='exploration/wayfinding.ts'){
+-  once('const key = import.meta.env.VITE_WS_M02_RIDGE_LINK','const key = "windstars.drybank876.trace4." + (import.meta.env.VITE_WS_M02_RIDGE_LINK')
++  once('const key = import.meta.env.VITE_WS_M02_RIDGE_LINK','const key = "windstars.drybank877.trace6." + (import.meta.env.VITE_WS_M02_RIDGE_LINK')
+   once('"windstars.wayfinding.1";','"windstars.wayfinding.1");');return s
+  }
+  if(file==='main.ts'){
+-  if(!stock){
+-  once('"windstars.mirror-perf.127k."','"windstars.drybank876.trace4."')
++  once('"windstars.mirror-perf.127k."','"windstars.drybank877.trace6."')
+   after('function render(now: number) {','\n   const diag876=(globalThis as any).__wsF, scale876=resolution;\n   diag876?.begin(now,last,acc,step,!starting&&!resizing&&dialog.open&&dialog.classList.contains("atlas-dialog")?"atlas":dialog.open?"menu":"game");')
+   before('      requestAnimationFrame(animate);\n      return;', '      diag876?.end(acc,0,scale876);\n')
+@@ -48,11 +45,4 @@
+   const warp='game.warp(dest.x,dest.y,dest.z,-yaw);'
+   once(warp,'const chosen876=performance.now();'+warp+'(globalThis as any).__wsF?.land(jumpStart876,chosen876,performance.now());')
+-  }
+-  if(native){
+-   once('new T.WebGLRenderer({','new (globalThis as any).CPUOnly({')
+-   once('boot().catch(fail);','(globalThis as any).__boot=boot();')
+-   after('async function fail(err: unknown) {','(globalThis as any).failBoot=err;')
+-   before('  function animate(now: number) {','(globalThis as any).__snap=()=>({canvas,camera,game,phys,scene,rail,quality,last,step,resolution,hero,t,acc});\n')
+-  }
+  }else if(file==='world/p0-trace55.ts'){
+   before('rows.push({...sample,serial:', 'if((globalThis as any).__wsF?.row)(globalThis as any).__wsF.owner(s,reads,readMs);\n      ')
+--- a/project/app/build.gradle
++++ b/project/app/build.gradle
+@@ -6,9 +6,9 @@
+     compileSdk 35
+     defaultConfig {
+-        applicationId 'art.windstars.drybank876.trace4'
++        applicationId 'art.windstars.drybank877.trace6'
+         minSdk 26
+         targetSdk 35
+         versionCode 1
+-        versionName '876.DryBank.P1.Trace.4'
++        versionName '877.DryBank.Journal.Straight.Trace.6'
+     }
+     compileOptions {
+--- a/project/app/src/main/AndroidManifest.xml
++++ b/project/app/src/main/AndroidManifest.xml
+@@ -1,6 +1,6 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="1" android:versionName="876.DryBank.P1.Trace.4">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="1" android:versionName="877.DryBank.Journal.Straight.Trace.6">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+- <application android:label="风与群星 · 地湖地形逐帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
++ <application android:label="风与群星 · 游记路基逐帧" android:icon="@drawable/star" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <activity android:name="art.windstars.realm.Game" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+--- a/project/app/src/main/java/art/windstars/realm/FrameTransfer.java
++++ b/project/app/src/main/java/art/windstars/realm/FrameTransfer.java
+@@ -67,6 +67,6 @@
+         System.arraycopy(chunk,0,bytes,pos,length);pos+=length;next++;
+         if(pos<bytes.length){out.reply("next:"+key+":"+next);return;}
+-        String head="{\"schema\":\"windstars.cloudbrook.frame.v1\",\"recorder\":\"D876-A04\",\"id\":\""+record+
+-            "\",\"build\":\"DryBank-876-P1-Terrain\",\"source\":\"e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947\",\"targetMs\":10000,";
++        String head="{\"schema\":\"windstars.cloudbrook.frame.v1\",\"recorder\":\"D877-A06\",\"id\":\""+record+
++            "\",\"build\":\"DryBank-877-Journal-Straight\",\"source\":\"c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d\",\"targetMs\":10000,";
+         if(!new String(bytes,0,Math.min(bytes.length,head.length()),StandardCharsets.US_ASCII).equals(head)||
+             bytes[pos-1]!='}'){abort(out);return;}
+--- a/project/app/src/main/java/art/windstars/realm/Game.java
++++ b/project/app/src/main/java/art/windstars/realm/Game.java
+@@ -240,5 +240,5 @@
+                 if(req.getUrl().toString().startsWith(ROOT) && path!=null && !path.contains("..") && path.length()>1){
+                     if(path.equals("/__windstars_installed_build.json")){
+-                        byte[] version="{\"versionName\":\"876.DryBank.P1.Trace.4\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
++                        byte[] version="{\"versionName\":\"877.DryBank.Journal.Straight.Trace.6\",\"versionCode\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                         return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(version));
+                     }
+--- a/project/settings.gradle
++++ b/project/settings.gradle
+@@ -6,4 +6,4 @@
+     repositories { google(); mavenCentral() }
+ }
+-rootProject.name = 'WindStarsDryBankTerrainTrace'
++rootProject.name = 'WindStarsJournalStraightTrace'
+ include ':app'
+--- a/reader/check-report.mjs
++++ b/reader/check-report.mjs
+@@ -8,7 +8,7 @@
+ export function verify(j){
+  assert.equal(j.schema,'windstars.cloudbrook.frame.v1')
+- assert.equal(j.build,'DryBank-876-P1-Terrain')
+- assert.equal(j.recorder,'D876-A04')
+- assert.equal(j.source,'e1974c08bdba785d4a2599d4f8e4ab5016b7f95a7024aced96cec6887e9bc947')
++ assert.equal(j.build,'DryBank-877-Journal-Straight')
++ assert.equal(j.recorder,'D877-A06')
++ assert.equal(j.source,'c0fb5bfd4628709bbc3461ce0abe12157bc0927561c21bfab7c96801d4a0831d')
+  assert(small(j.endMs-j.beginMs,j.elapsedMs))
+  const rows=j.frames
+@@ -55,4 +55,4 @@
+   console.log(JSON.stringify(out,null,2))
+   if(out.review.length||!out.completeWindow){console.warn('Partial trace or mismatched samples. Review before comparing.');process.exitCode=2}
+- }catch{console.error('Check failed. Use one complete DryBank 876 Frame JSON.');process.exitCode=1}
++ }catch{console.error('Check failed. Use one complete DryBank 877 A06 Frame JSON.');process.exitCode=1}
+ }
+--- a/reader/read-trace.mjs
++++ b/reader/read-trace.mjs
+@@ -1,3 +1,3 @@
+-// Offline A04 reader. No directory scans or uploads. No conversion of partial or fixture data into FPS.
++// Offline A06 reader. No directory scans or uploads. No conversion of partial or fixture data into FPS.
+ import {lstatSync,readFileSync} from 'node:fs'
+ import {resolve} from 'node:path'
+@@ -24,5 +24,5 @@
+ export async function readTrace(bytes,checker){
+  const trusted=readFileSync(checker)
+- assert.equal(sha(trusted),'faa6341f86870890006c4d09c579216dc224a3c030de929bcebb65bb63e78163')
++ assert.equal(sha(trusted),'5c6965cca85cfa34dca9f3bbaf2307cfe5951c6c988ddf23b33a0d00c19c599e')
+  const {verify}=await import('data:text/javascript;base64,'+trusted.toString('base64'))
+  const j=JSON.parse(bytes),x=verify(j),f=j.frames
+@@ -46,4 +46,11 @@
+  const dimensions=unique(f.map(r=>[r.width,r.height,r.pixelRatio,r.dpr,r.resolutionScale].join('/')))
+  guard(dimensions.length===1,'target-changed')
++ const matchesTarget=t=>t&&Number.isSafeInteger(t.drawWidth)&&Number.isSafeInteger(t.drawHeight)&&
++  t.drawWidth===f[0].width&&t.drawHeight===f[0].height&&t.canvasWidth===t.drawWidth&&t.canvasHeight===t.drawHeight&&
++  t.dpr===f[0].dpr&&t.pixelRatio===f[0].pixelRatio&&Number.isFinite(t.viewportCssWidth)&&t.viewportCssWidth>0&&
++  Number.isFinite(t.viewportCssHeight)&&t.viewportCssHeight>0
++ const first=j.support.targetStart,last=j.support.targetEnd
++ guard(matchesTarget(first)&&matchesTarget(last),'draw-buffer-unverified')
++ guard(first&&last&&first.viewportCssWidth===last.viewportCssWidth&&first.viewportCssHeight===last.viewportCssHeight,'viewport-changed')
+  const rates=f.length>1?intervals(f):null
+  if(rates)guard(rates.p50Ms===j.stats.rafP50&&rates.p95Ms===j.stats.rafP95,'gap-summary')
+@@ -73,4 +80,4 @@
+   console.log(JSON.stringify(data,null,2))
+   if(data.issues.length)process.exitCode=2
+- }catch{console.error('A04 记录或读取器校验未通过。仅接受指定的原始 JSON。');process.exitCode=1}
++ }catch{console.error('A06 记录或读取器校验未通过。仅接受指定的原始 JSON。');process.exitCode=1}
+ }
