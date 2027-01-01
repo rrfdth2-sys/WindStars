@@ -1,0 +1,9 @@
+风与群星之境  ·  私有开发恢复输入
+这份开发归档独立包含本次 876 项完整源树、开关、原始输入、离线依赖、原 Four 参考构建、直接启动模板、三个小差分和校验表。请勿将其作为公开源码上传。玩游戏只需独立的 Complete-P1 试玩 ZIP。
+
+在 Linux x86-64 用 Node.js 24.24.0、Python 3.11 以上及 Git，完整解压到新目录。从本目录执行 sha256sum -c SHA256SUMS，接着执行 python3 -B rebuild.py ../build-new。输出目录必须尚不存在。程序只在新目录内编译，无需安装依赖或联网。完成后输出中 WindStars-DryBank-Complete-P1-20270101 是直接启动目录。Windows 桌面用 Play-High.cmd，首次高画质。不要从源码目录运行玩家档案。
+
+candidate/coach 源码摘要为 0d63fb280655f4cac9121263348ceba125bb8c8e6b4596a9f05242f5ed1a525a。
+Web 摘要为 56ad4787075031ca8a31047f2cab6220ed1aef0fef4189e48b5647e9421d96b0。
+基线为 DryBank 34267cc8。按 preview.patch、p1-driving.patch、drive-pin.patch 顺序更新，逆序撤回。末项只更新 styles 校验值，保留构建器 102 项锁定。原客车占座切换已在基线内。保留 C03、画质和原资源。另一线程准备中的性能候选没有叠入。
+实际桌面导出依赖同目录原 desktop-save.mjs，读取游戏用户手动触发的导出结果，不能静默扫描或复制旧资料。当前恢复测试不读玩家档，不共用之前版本的浏览器 Profile。
