@@ -1,0 +1,140 @@
+{
+ "candidate": "bc7f199266391203cc86571ac11913f7cdd2c73a2b9fce0e4076f295886365a9",
+ "source": "c8a619c21827407fa3c4d51792795da5fc941d608651bffab60b87bb9d20f83b",
+ "stock": 120,
+ "identical": 101,
+ "pairedMenus": {
+  "baseline": {
+   "status": {
+    "valid-after-invalid": "操作未完成 · Error: 存档校验失败",
+    "valid-after-cancel": "未变更",
+    "valid-after-size": "操作未完成 · Error: 存档超过 1 MiB"
+   },
+   "readDelay": {
+    "controlled": true,
+    "secondPickers": 1,
+    "selectedAtEnd": 1
+   },
+   "checkedBeforeConfirm": 10
+  },
+  "updated": {
+   "status": {
+    "valid-after-invalid": "",
+    "valid-after-cancel": "",
+    "valid-after-size": ""
+   },
+   "readDelay": {
+    "controlled": true,
+    "secondPickers": 0,
+    "selectedAtEnd": 0
+   },
+   "checkedBeforeConfirm": 10
+  }
+ },
+ "dom": {
+  "first": {
+   "size": 542,
+   "sha256": "7c985a5aa382b7afb32bba446821dae95f98f8881ec2ff8323bc0c689770ec97"
+  },
+  "prior": {
+   "size": 515,
+   "sha256": "92d875e3877402640d054890eb715dedb3db0a1944b86ae5ecfdd0d33b546ec6"
+  },
+  "restoredBody": {
+   "size": 372,
+   "sha256": "014f28cf897b2ed4045a16d2b2bcf41049bac8ade4ee13292ade12743f4378df"
+  },
+  "conflictingWriterPreserved": true,
+  "noClobber": true,
+  "confirmedReloads": 1
+ },
+ "production": {
+  "engine": "158.0.8127.0",
+  "loadedFiles": 89,
+  "starts": 1,
+  "reloads": 1,
+  "coldReopen": "NOT RUN",
+  "trustedTouches": 36,
+  "taps": 12,
+  "fileChanges": 3,
+  "arrival": "风语草原",
+  "beforeConfirmSame": true,
+  "states": [
+   {
+    "label": "natural",
+    "step": 72,
+    "ms": 50189,
+    "status": "选择 .wind.json 文件。安装或回滚后会重启地图。"
+   },
+   {
+    "label": "saved",
+    "step": 150,
+    "ms": 137316,
+    "status": "存档已保存到用户主目录的 Downloads/WindStars 文件夹"
+   },
+   {
+    "label": "toggled",
+    "step": 150,
+    "ms": 181941,
+    "status": "存档已保存到用户主目录的 Downloads/WindStars 文件夹"
+   },
+   {
+    "label": "invalid",
+    "step": 150,
+    "ms": 212457,
+    "status": "操作未完成 · Error: 存档校验失败"
+   },
+   {
+    "label": "valid-after-error",
+    "step": 150,
+    "ms": 218615,
+    "status": ""
+   },
+   {
+    "label": "cancelled",
+    "step": 150,
+    "ms": 232694,
+    "status": "未变更"
+   },
+   {
+    "label": "valid-after-cancel",
+    "step": 150,
+    "ms": 250477,
+    "status": ""
+   },
+   {
+    "label": "restored",
+    "step": 48,
+    "ms": 464813,
+    "status": "选择 .wind.json 文件。安装或回滚后会重启地图。"
+   }
+  ],
+  "exported": {
+   "bytes": 670,
+   "sha256": "59da5d211adb6aa97dcb07377ba9749fa24a9ffec9e4931ca71fda484e22dcd0"
+  },
+  "backup": {
+   "bytes": 671,
+   "sha256": "076a889af87f6351d096da9a73d019e33fd4464eea575276219ac413f0213fdf"
+  },
+  "persistedShakeAtExport": true,
+  "backupShake": false,
+  "restoredShake": true,
+  "drift": 0.0010281062328450683,
+  "transaction": [
+   "main",
+   "backup",
+   "main",
+   "main"
+  ],
+  "validAfterCancel": true,
+  "retainedBothFilesAfterClose": true,
+  "elapsed": 595.869
+ },
+ "delta": {
+  "bytes": 29287,
+  "sha256": "64a998b097fcea18b7340221f4352bee14a9c948b0d2e07b6f16200e2754b475",
+  "readback": true,
+  "rolledBack": 120
+ }
+}
