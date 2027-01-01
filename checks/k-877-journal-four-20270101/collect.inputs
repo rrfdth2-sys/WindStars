@@ -1,0 +1,105 @@
+card
+guide hill read
+map aerie
+guide aerie read
+guide aerie start
+wait 3
+guide aerie cancel
+mark aerie-cancel
+guide aerie start
+walk W z -175.98 19
+until 金隼飞向 55
+mark aerie-quiz
+guide aerie wrong
+mark aerie-error
+until 金隼飞向 58
+guide aerie correct
+mark aerie-pending
+walk S z -170.96 20
+until 已收录 7
+mark aerie-done
+guide aerie read
+map cascade
+walk A x -105.74 34
+mark cascade-arrive
+guide cascade read
+guide cascade start
+wait 3
+guide cascade cancel
+mark cascade-cancel
+guide cascade start
+walk D x -100.53 18
+until 顺着菌群 23
+mark cascade-first
+walk D x -97.14 12
+until 沿干路回岔口 36
+mark cascade-pending
+walk A x -105.65 26
+until 一滴过双檐 8
+mark cascade-done
+wait 31
+guide cascade read
+map roost
+mark fern-start
+walk S z -16.25 83
+mark forest-approach
+guide roost read
+key slow on
+walk A x -112.42 5
+release
+guide roost start
+wait 2
+guide roost cancel
+mark roost-cancel
+guide roost start
+walk W z -20.21 15
+until 两只林鸮 31
+mark roost-pending
+walk S z -16.34 16
+until 月耳菌上的夜哨 9
+mark roost-done
+wait 30
+guide roost read
+map brook
+mark brook-depart
+wing
+key rise on
+wait 13
+drag 151 0
+key W on
+wait 19
+key rise off
+wait 4
+wait 32
+drag 84 0
+wait 35
+drag -9 0
+wait 9
+key down on
+wait 13
+release
+wait 12
+drag -226 0
+wing
+wait 12
+mark brook-land
+guide brook read
+key slow on
+walk D x 341.36 10
+release
+mark brook-entry
+guide brook start
+wait 2
+guide brook cancel
+mark brook-cancel
+guide brook start
+walk W z 77.28 25
+until 回上溪渡口 41
+mark brook-pending
+walk S z 84.51 25
+until 芦汀见鹿 12
+mark brook-done
+guide brook read
+card
+mark final
+finish

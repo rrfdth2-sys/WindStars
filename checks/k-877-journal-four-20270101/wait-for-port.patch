@@ -1,0 +1,24 @@
+--- a/smoke.mjs
++++ b/smoke.mjs
+@@ -89,6 +89,10 @@
+ }
+ const home=[207,122.094,-170.55],watch=[207,122.012,-176.2]
+ const gap=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2])
++function litPort(f,originStep){
++ return f&&!f.open&&f.level.startsWith('L+2')&&f.ground&&gap(f.p,home)<.4&&f.anim==='idle'&&
++  f.n>originStep+1&&f.toast.includes('已点亮 · 浮光港')
++}
+ const uid='windstars.base.journal.aerie',badge='已收录 · 云环逐隼'
+ const panel='#wayList [data-m04-aerie="spire"]'
+ const prefix='windstars.mirror-perf.127k.windstars.u01-g-m02-unified-copy-v2.'
+@@ -202,8 +206,9 @@
+  assert(startWorld.level.startsWith('L0')&&gap(startWorld.p,[0,0,115])<.13)
+  await map()
+  await tap('#layerNav [data-layer="L+2"]','L+2')
++ const warpFrom=frames.at(-1).n
+  await tap('#destinations [id="windstars.base.network.constellation-1"]','浮光港')
+- const landed=await wait(f=>f&&!f.open&&f.level.startsWith('L+2')&&f.ground&&gap(f.p,home)<.4&&f.anim==='idle')
++ const landed=await wait(f=>litPort(f,warpFrom))
+  assert(guard(landed))
+  const first=await menu()
+  assert.equal(first.heading,'浮光观星岛 · 云环逐隼')
