@@ -1,0 +1,80 @@
+--- run1/cpu.mjs
++++ run2/cpu.mjs
+@@ -71,13 +71,13 @@
+ const dialog=()=>document.querySelector('dialog')
+ const cur=()=>globalThis.__observe()
+ const can=b=>b?.isConnected&&!b.disabled&&!b.hidden
+-globalThis.__receipt=()=>{
++globalThis.__receipt=(origin='frame')=>{
+  const v=cur(),c=el('world'),a=c.__p0SealedRead(),s=c.__p0SolverRead(),g=c.__p0Guard53()
+- assert.equal(a.steps,++n)
++ assert.equal(a.steps,n+1);n=a.steps
+  assert(v.step===1/60&&v.health===100&&v.h===2&&v.resolution===1&&!v.swim)
+  assert(s.steps===n&&s.restored===n&&!s.bypass&&!a.fallback&&!g.fallbacks,'solver')
+  assert(g.vehicles===5&&g.lifts===2&&g.owned===7784&&a.buffers.length===2&&a.buffers.every(Boolean),'guards')
+- log('solve',{p:v.p,ground:v.ground,anim:v.anim,cap:v.cap,busy:v.busy,mounted:v.mounted,calling:v.calling,
++ log('solve',{origin,p:v.p,ground:v.ground,anim:v.anim,cap:v.cap,busy:v.busy,mounted:v.mounted,calling:v.calling,
+   solver:[s.steps,s.restored,s.bypass],guards:[g.owned,g.vehicles,g.lifts],buffers:a.buffers,hp:v.health,preset:v.h,res:v.resolution})
+ }
+ const yardList=()=>Object.fromEntries((el('m02-unified-yard-controls')?.querySelectorAll('button')||[]).filter(b=>can(b)&&b.dataset.yard).map(b=>[b.dataset.yard,b]))
+@@ -176,6 +176,8 @@
+  const id='windstars.base.network.ore-lift-1',b=el(id)
+  assert(can(b)&&b.textContent.includes('银松林站')&&el('destinations').contains(b))
+  press(b,id);assert(!dialog().open)
++ // Physics.warp steps Rapier synchronously in the button callback, outside RAF.
++ globalThis.__receipt('map')
+ }
+ function menu(){
+  assert(!dialog().open&&stationary(last))
+--- run2/cpu.mjs
++++ run3/cpu.mjs
+@@ -31,6 +31,14 @@
+  for(let p=this;p;p=p.parentNode)if(p.tagName==='DIALOG')return p
+  return null
+ }
++// DOM removeAttribute("style") also clears the reflected CSSStyleDeclaration.
++// The test DOM originally deleted attrs only. Do not infer stick state from styles alone.
++const remove=ui.removeAttribute
++ui.removeAttribute=function(k){
++ const r=remove.call(this,k)
++ if(k==='style')for(const key of Object.keys(this.style))if(typeof this.style[key]!=='function')this.style.removeProperty(key)
++ return r
++}
+ const stockFetch=globalThis.fetch
+ let checks=0
+ globalThis.fetch=async(r,o)=>{
+@@ -53,7 +61,7 @@
+ observed=once(observed,drive,drive.replace(',',',globalThis.__receipt(),'))
+ const head='function C5(O){try{Ea(O)}'
+ const rail='j',clk='Qt',dt='i1'
+-observed=once(observed,head,'globalThis.__observe=()=>({p:P.p.toArray(),ground:x.grounded,cap:x.capsule.isEnabled(),busy:'+rail+'?.busy(),mounted:'+rail+'?.mounted(),calling:'+rail+'?.calling(),layer:A.layer(P.p),time:'+clk+',h:d,step:'+dt+',health:P.health,swim:P.swim,resolution:c,yaw:Nl,model:P.yaw,anim:P.anim,delta:x.relative.toArray()});'+head)
++observed=once(observed,head,'globalThis.__observe=()=>({p:P.p.toArray(),stick:[d2,y1,A1],ground:x.grounded,cap:x.capsule.isEnabled(),busy:'+rail+'?.busy(),mounted:'+rail+'?.mounted(),calling:'+rail+'?.calling(),layer:A.layer(P.p),time:'+clk+',h:d,step:'+dt+',health:P.health,swim:P.swim,resolution:c,yaw:Nl,model:P.yaw,anim:P.anim,delta:x.relative.toArray()});'+head)
+ const retry='d&&(s.computeColliderMovement(this.capsule,d),r=s.computedMovement())'
+ observed=once(observed,retry,retry.replace('r=s.computedMovement()', 'r=s.computedMovement(),globalThis.__s43retry()'))
+ const hook=registerHooks({load(url,ctx,next){
+@@ -88,7 +96,7 @@
+  assert(shaft.noPublicRouting&&shaft.closedPort==='m02.ridge-link.run.end'&&shaft.externalCap.id==='m02.ridge-link.saddle.limit')
+  const closed=b?[b.closed,b.bufferEnabled,b.bufferSolid,!b.authority,!y.routeGrant,!b.donorMounted]:coach?[coach.receiver,!coach.donor,!coach.shaft]:[]
+  assert(closed.length&&closed.every(Boolean))
+- last={n,p:h.p,ground:h.grounded,busy:h.busy,cap:d.m02AvatarCollider==='true',axis:el('stick').firstElementChild.style.transform||'',anim:h.anim,phase:d.m02RidePhase,
++ last={n,p:h.p,ground:h.grounded,busy:h.busy,cap:d.m02AvatarCollider==='true',stick:cur().stick,axis:el('stick').firstElementChild.style.transform||'',anim:h.anim,phase:d.m02RidePhase,
+   driving:document.body.classList.contains('m02-riding'),car:field('m02DualTrains')[2],layer:cur().layer,board:d.m02CanBoard,offer:Object.keys(yardList()),closed,guide:el('route').textContent,toast:el('toast').textContent,high:el('quality').selectedIndex===2,adaptive:el('adaptive').checked,actor:[h.bones,h.clips.length],
+   
+   stage:coach?.phase,seat:coach?.seat.phase,coach:coach&&{id:coach.id,same:coach.same,pass:coach.seat,flags:[coach.receiver,!coach.donor,!coach.shaft],handles:coach.handles,
+@@ -207,6 +215,8 @@
+  log('menu',{label,seat:last.seat,p:last.p,cap:last.cap,busy:last.busy,title:el('title').textContent})
+  press('close','close');assert(!dialog().open);ts=cur().time
+  await run(3)
++ assert.deepEqual(last.stick,[-1,0,0])
++ log('resume',{label,from:before.p,p:last.p,seat:last.seat,axis:last.axis,stick:last.stick,cap:last.cap,busy:last.busy})
+  assert(last.seat===before.seat&&last.cap===before.cap&&last.busy===before.busy&&!last.axis&&Math.hypot(...last.p.map((x,i)=>x-before.p[i]))<.05)
+ }
+ async function yard(key){
+@@ -269,6 +279,7 @@
+  await cabin('aisle');await cabin('foot');await run(3)
+  await yard('retract');await run(3)
+  assert(!last.coach.door&&last.coach.deck&&stationary(last)&&yardList().deploy&&!last.axis)
++ assert.deepEqual(last.stick,[-1,0,0])
+  assert(held===-1&&env.errors.length===0&&retries===0)
+  dispatchEvent(new Event('pagehide'));await tick()
+  log('end',{errors:env.errors.length,held,retries,assets:env.loaded.size})
