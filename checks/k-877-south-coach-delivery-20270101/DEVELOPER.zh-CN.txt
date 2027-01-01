@@ -1,0 +1,21 @@
+松岭南站换乘版  ·  877 私有离线恢复增量
+2027 年 1 月 1 日
+
+这是开发恢复材料。玩家只需 WindStars-South-Coach-20270101.zip，运行 Play-High.cmd 即可。本增量不接触玩家目录或个人存档。
+
+需要已有的两个私有输入，均保持原 ZIP 格式。
+WindStars-DryBank-Terrain-Offline-20270101.zip
+88,385,107 字节，SHA-256 2be7ef59d08e98e380ddba5b25ad4e45cd8571169f61c16c84e169d89b729a6d
+WindStars-Journal-Straight-Offline-Delta-20270101.zip
+60,537 字节，SHA-256 4c8eb276bed8660b116de1f675469bd8fa8964d5724cceed7f7027f6d4046435
+
+将本增量完整解压到空目录。进入包含 restore.py 的文件夹，两个输入 ZIP 放在上一级。使用 Linux x86-64、Node.js 24.24.0、Python 3.12、Git 及 sha256sum。使用允许执行程序、符号链接和硬链接的文件系统，输出目录需尚不存在，至少留出 1.8 GiB 可用空间。使用普通账户，不加 Python 优化参数。
+
+sha256sum -c SHA256SUMS
+python3 -B restore.py ../WindStars-DryBank-Terrain-Offline-20270101.zip ../WindStars-Journal-Straight-Offline-Delta-20270101.zip ../new-restore
+
+脚本先在新目录中验证和恢复地形版、永久生态小记、七段直线路基及其启动器。保留 previous/merged 下的稳定目录，使用单独的构建副本检查 walk.patch，验证反向撤回、重复应用拒绝，然后重新编译。不会联网下载依赖。保留 node_modules 的符号链接和相邻构建资料。此脚本仅在新目录中恢复文件，校验后不启动游戏。
+
+最终可运行目录为 new-restore/candidate/WindStars-South-Coach-20270101，含全部 123 个文件。源码目录为 new-restore/candidate/source/coach。复验结果见 new-restore/reproduction.json。将本次序列中的各阶段摘要与 inputs.json、source.json、build.json、launcher.json、files.json、manifest.json 和 PLAYER-SHA256SUMS 对照。用相同 Python 与 zlib 还可在内存中核对旧版压缩字节。新玩家包以 123 个成员逐项校验，复建不输出第二个 ZIP。
+
+反向顺序为 walk.patch、straight.patch、journal.patch。每次只对对应的开发副本应用。若只撤回换乘指引，直接回到保留的 previous/merged 目录，使用它自己的原版启动器和 Profile。不要覆盖原有游戏、资料或存档。
