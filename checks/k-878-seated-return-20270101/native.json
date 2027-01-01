@@ -1,0 +1,310 @@
+{
+ "source": "60324d9f6141d3f3eec49150504e12092735899e57c7536342d22e2b51e68041",
+ "web": "4599d12e3a3eeb3afeca38e49fab5e29e6da3d33bab5d6d58dc8f2110919608f",
+ "player": "9f78efdfd1883367e07d41b8003871ede28438dc034e4817d6bee4854d60ec1f",
+ "driver": "10fc9154ef63f2ac5d16dd6f6c12718e393a3fba0f3ca57ea4edb6a408580c43",
+ "raw": "b96302e6f31287e81af53a8e3c12999e4fe31ae6bb39d26745f15ce4646f7c46",
+ "singleCPUProcess": true,
+ "callbackTrust": false,
+ "gpu": false,
+ "fresh": true,
+ "high": true,
+ "adaptive": false,
+ "actor": [
+  65,
+  28
+ ],
+ "solves": 6343,
+ "frames": 1057,
+ "controls": {
+  "menuAndYard": 16,
+  "stickGestures": 17,
+  "stickEvents": 494,
+  "keys": 6
+ },
+ "mapSolve": 49,
+ "landing": [
+  -86,
+  9.293944969177247,
+  -87.55000305175781
+ ],
+ "stationApproachXZ": 127.57796754309368,
+ "guideEndXZ": 7.223651192812592,
+ "guide": "↖ 走上银岭站台 · 7 m",
+ "platform": "银岭站台 · 可点「召唤客车」",
+ "stepsNotGrounded": [
+  1,
+  2,
+  3,
+  50,
+  51,
+  52
+ ],
+ "strictAllGround": "FAIL",
+ "settledThroughEnd": true,
+ "guard": [
+  7784,
+  5,
+  2
+ ],
+ "solverBypass": 0,
+ "buffers": 2,
+ "foothillRetries": 0,
+ "call": 2875,
+ "empty": {
+  "first": 2876,
+  "last": 3567,
+  "origin": "surface",
+  "destination": "platform",
+  "railM": 18.73928984933547,
+  "bodyM": 18.739285017691312,
+  "peakMps": 2.4,
+  "nonzeroSteps": 679,
+  "permittedDelta": 690,
+  "finalSpeed": 0,
+  "brake": "brake",
+  "atEnd": [
+   -64.28463745117188,
+   32.00689697265625,
+   -203.79014587402344
+  ]
+ },
+ "coach": "m02.ridge-tide.exchange.car.passenger",
+ "sameCoachFrames": 578,
+ "perStepCoach": 3468,
+ "tide": [
+  "m02.ridge-tide",
+  1.8000000000000007,
+  0,
+  0
+ ],
+ "yardMine": {
+  "x": -62.797149658203125,
+  "y": 31.92189598083496,
+  "z": -218.0933837890625
+ },
+ "boardWalkXZ": 3.096813342848783,
+ "plateIn": {
+  "start": 3635,
+  "end": 3644,
+  "projectedLength": 0.520000000000008,
+  "along": -0.016644518062861623,
+  "through": 0.5849276771209503,
+  "maxCrossTrack": 0.039034438238455677,
+  "centerSamples": 7
+ },
+ "aisleAndSeatSettings": [
+  "aisle",
+  "seated"
+ ],
+ "drifts": [
+  0.0,
+  0.0
+ ],
+ "phaseWindows": [
+  [
+   "calling",
+   2876,
+   3566
+  ],
+  [
+   "docked",
+   3567,
+   3847
+  ],
+  [
+   "outbound",
+   3848,
+   4943
+  ],
+  [
+   "east",
+   4944,
+   4987
+  ],
+  [
+   "inbound",
+   4988,
+   6084
+  ],
+  [
+   "docked",
+   6085,
+   6343
+  ]
+ ],
+ "seats": [
+  [
+   "walk",
+   2881,
+   3781
+  ],
+  [
+   "sit",
+   3787,
+   3805
+  ],
+  [
+   "seated",
+   3811,
+   6103
+  ],
+  [
+   "stand",
+   6109,
+   6127
+  ],
+  [
+   "walk",
+   6133,
+   6343
+  ]
+ ],
+ "depart": 3847,
+ "outbound": {
+  "first": 3847,
+  "last": 4944,
+  "origin": "platform",
+  "destination": "surface",
+  "railM": 18.73928984933547,
+  "bodyM": 18.739284585967365,
+  "peakMps": 1.1659322791765856,
+  "nonzeroSteps": 1096,
+  "permittedDelta": 1097,
+  "finalSpeed": 0,
+  "brake": "brake",
+  "atEnd": [
+   -57.56741714477539,
+   31.696897506713867,
+   -221.27418518066406
+  ]
+ },
+ "eastSealedSteps": 44,
+ "eastOptions": [
+  "return",
+  "vista"
+ ],
+ "inbound": {
+  "first": 4987,
+  "last": 6085,
+  "origin": "surface",
+  "destination": "platform",
+  "railM": 18.739289849335464,
+  "bodyM": 18.73928454864795,
+  "peakMps": 1.1626731972865534,
+  "nonzeroSteps": 1097,
+  "permittedDelta": 1098,
+  "finalSpeed": 0,
+  "brake": "brake",
+  "atEnd": [
+   -64.28463745117188,
+   32.00689697265625,
+   -203.79014587402344
+  ]
+ },
+ "loadedRailM": 37.478579698670934,
+ "loadedMovingSteps": 2193,
+ "sealedFrames": 372,
+ "peakSeatGap": 0,
+ "refused": [
+  {
+   "phase": "outbound",
+   "key": "KeyF",
+   "pressed": 3871,
+   "released": 3883,
+   "checkedAt": 3895,
+   "consumed": true,
+   "odometerChange": 0.19829469732034255,
+   "speed": [
+    0.3282098522597814,
+    0.6486325931614624
+   ],
+   "offered": [
+    "stop",
+    "vista"
+   ]
+  },
+  {
+   "phase": "east",
+   "key": "KeyW",
+   "pressed": 4963,
+   "released": 4975,
+   "checkedAt": 4987,
+   "consumed": true,
+   "odometerChange": 0.0,
+   "speed": [
+    0,
+    0
+   ],
+   "offered": [
+    "return",
+    "vista"
+   ]
+  },
+  {
+   "phase": "inbound",
+   "key": "KeyF",
+   "pressed": 5011,
+   "released": 5023,
+   "checkedAt": 5035,
+   "consumed": true,
+   "odometerChange": 0.19829469732033544,
+   "speed": [
+    0.3282098522597814,
+    0.6486325931614624
+   ],
+   "offered": [
+    "stop",
+    "vista"
+   ]
+  }
+ ],
+ "odometer": {
+  "continuousSteps": 2875,
+  "headChecks": 79224,
+  "shapeChecks": 13204,
+  "maxStepM": 0.042941110704429346,
+  "maxRemapM": 4.627024390380107e-06,
+  "lastFault": null,
+  "totalM": 56.217869548006405,
+  "motion83": {
+   "surveys": 3,
+   "samples": 3126,
+   "surveyMiss": 0,
+   "groups": 2383,
+   "refined": 187,
+   "saved": 30719,
+   "liveSteps": 2886,
+   "unavailable": 0
+  }
+ },
+ "home": 6085,
+ "stand": 6103,
+ "restoredFootCapsule": 6129,
+ "offWalkXZ": 3.0882662354817008,
+ "plateOut": {
+  "start": 6226,
+  "end": 6235,
+  "projectedLength": 0.520000000000008,
+  "along": 0.5993834423721589,
+  "through": -0.03241439006470147,
+  "maxCrossTrack": 0.05247437222628895,
+  "centerSamples": 6
+ },
+ "ashore": 6301,
+ "retract": 6319,
+ "final": 6343,
+ "finalPosition": [
+  -61.82732391357422,
+  31.243988647460938,
+  -202.84820556640625
+ ],
+ "door": false,
+ "nextAction": [
+  "deploy"
+ ],
+ "recovered": true,
+ "status": "PASS / occupied CPU return",
+ "fullTwoVehicleRoute": "NOT RUN",
+ "hardware": "NOT RUN"
+}
