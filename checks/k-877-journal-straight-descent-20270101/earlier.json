@@ -1,0 +1,85 @@
+{
+ "rawSHA": "c138ecc237f0613a5c991ace0e9a7e9edddefc8380e862278e9694fff3f9bec7",
+ "logs": [
+  {
+   "id": "a1",
+   "driver": "45d1ca4b4a33b883757ee13a23cdb267c849bba46fb4e80c57fd5a1a7b74b505",
+   "files": {
+    "trip": {
+     "sha": "5601557082805299e0f902f1b37aceb7909ddec5728152c16f259206cfd89b9d",
+     "rows": 2
+    },
+    "frames": {
+     "sha": "3bd68f46137c2092ab1999528974cef3956239855f362eca0d3e5162897ae423",
+     "rows": 1
+    },
+    "physics": {
+     "sha": "470134e6bc434a62616a7396568a78a0eca07b5edb6c11d2c5ac09e02034bbfe",
+     "rows": 6
+    }
+   },
+   "summary": "No active train panel on meadow spawn. The first host required a call-panel identity even outside the station. No gameplay action.",
+   "includeInMainRun": false
+  },
+  {
+   "id": "a2",
+   "driver": "0b8738ec9c339aaa5baabaf284cb5aa8f38c3bff8a226f745690734b912ed448",
+   "files": {
+    "trip": {
+     "sha": "27e358f5d4fcbc92947a4688cf680cb32e56cdc0dde118c3174d81b2320e0a61",
+     "rows": 2
+    },
+    "frames": {
+     "sha": "9e1088a9c5befd0f8e36ef02ea120180886e594ece3b818099d40df9e80c666c",
+     "rows": 4
+    },
+    "physics": {
+     "sha": "5442fee6cba55c656e9e38973d26c8cf5b2928f4c05dbc5325a6edf7c3050a56",
+     "rows": 24
+    }
+   },
+   "summary": "Installed-build count checked before entering Settings. It is requested on opening Settings. No gameplay action.",
+   "includeInMainRun": false
+  },
+  {
+   "id": "a3",
+   "driver": "f5a8dc55da6423d8fbbf6c110739702f0bda97bf4e4e4b53d87d3466a087a9cd",
+   "files": {
+    "trip": {
+     "sha": "a6de6d262464eb7ba284a51c37eb609879412b4aeed7ddc75f4c9436dba53d63",
+     "rows": 9
+    },
+    "frames": {
+     "sha": "06555cbace9d424068db6206c09f9a9f78885a5e18bfc9d493aea7d6157770b6",
+     "rows": 6
+    },
+    "physics": {
+     "sha": "ae5c096f646b07ea8a346a1839d04924ddf3f8d66898479da31f33f2526ffb3f",
+     "rows": 36
+    }
+   },
+   "summary": "A synthetic radar click was cancelled by the chart input guard. No destination, no travel. Use the ordinary M key.",
+   "includeInMainRun": false
+  },
+  {
+   "id": "a4",
+   "driver": "7f3a2985f76d49c146fd54b2c45574ee33bb2f5f84f84a13cc3798a95a08ed9f",
+   "files": {
+    "trip": {
+     "sha": "4f463f1485c57dc25754c56a9d3d2d3b94c29164301cadd26b4f9c04365c60aa",
+     "rows": 82
+    },
+    "frames": {
+     "sha": "1eb203dd84f8ae993ba444576c20b81260c18ff1436b7a47e717082e5024c5c9",
+     "rows": 132
+    },
+    "physics": {
+     "sha": "0c57a8a4664e6774302c9ee17c43185e9f2343f9e48b9b99918b1c23128dd27c",
+     "rows": 799
+    }
+   },
+   "summary": "The native host supplied fractional timestamps. One five-step frame followed by one seven-step frame broke its six-step cap. No shaft entry. Use the prior station host integer-ms cadence and assert exactly six fixed steps each callback.",
+   "includeInMainRun": false
+  }
+ ]
+}
