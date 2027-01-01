@@ -1,0 +1,154 @@
+--- a/src/preview/m04-tour/guide.ts
++++ b/src/preview/m04-tour/guide.ts
+@@ -6,9 +6,9 @@
+ type P=Readonly<{x:number;y:number;z:number}>
+ type Layer=(p:P)=>string
+-type Leg=Walk|"up"|"down"|"home"
++type Leg=Walk|"up"|"down"|"home"|"coach"
+ type D=Readonly<{ridge:()=>string;star:()=>boolean}>
+ const tide="m02.tide-ledge.b",ridge="m02.silver-ridge.b",train="m02.ridge-tide"
+ const lane:Record<Leg,string>={
+-  home:"松岭南站 · 东坡绕行",
++  home:"松岭南站 · 东坡绕行",coach:"换乘银岭客车",
+   meadow:"风梳双岩 · 霞荫花湾",mines:"折光大矿厅 · 巡矿环线",pass:"归燕隘 · 寻羽",
+   up:"载车井 · 去晒染坡",dye:"岩台晒染坡",down:"载车井 · 回潮汐廊",return:"矿道 · 返回风语草原"
+@@ -21,5 +21,5 @@
+ const ground=walks.mines[0],dock=walks.mines[walks.mines.length-1]
+ const positive=(k:string|undefined)=>k!==undefined&&Number.isFinite(+k)
+-const road=(k:Leg):k is Walk=>k!=="up"&&k!=="down"&&k!=="home"
++const road=(k:Leg):k is Walk=>k!=="up"&&k!=="down"&&k!=="home"&&k!=="coach"
+ 
+ // E ends at the lift. These are surveyed foot positions on the existing east slope,
+@@ -52,28 +52,43 @@
+ ]
+ const apron=home.length-4
+-function projectHome(p:P,n:number){
+-  const [a,ay]=home[n-1],[b,by]=home[n]
++
++// Walk the surveyed apron and ridge in reverse. Only the last two legs leave the east slope.
++const coachNotes=["松岭南站","沿站坪走向东口","靠站坪中线慢行","绕过轨端，勿穿轨","向北转上东坡",
++  "沿坡脊向北","顺脊线缓行","往双石方向下坡","走双石东侧","轨端外向东转","绕过车场北端","沿车场外坡向南"]
++const coach:typeof home=[
++  ...home.slice(11).reverse().map(([pt,h],i):[XZ,number,string]=>[pt,h,coachNotes[i]]),
++  [[-55.50,-201.29],29,"沿站外坡道右转"],[[-61.47,-203.59],31.24,"走上银岭站台"]
++]
++const deck=coach.length-1
++function projectHome(p:P,n:number,path=home){
++  const [a,ay]=path[n-1],[b,by]=path[n]
+   const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz
+   const t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.z-a[1])*dz)/l2))
+   const d2=(p.x-a[0]-t*dx)**2+(p.z-a[1]-t*dz)**2
+   // Do not lead someone from the far side of a rail, another floor or the shaft.
+-  if(d2>(n>=apron ? .50**2 : 1.65**2)||Math.abs(p.y-ay-t*(by-ay))>(n>=apron ? .25 : 1.65))return
++  const tight=path===home?n>=apron:n<=4,ramp=path===coach&&n>=deck-1
++  if(d2>(tight ? .50 : ramp ? .72 : 1.65)**2||Math.abs(p.y-ay-t*(by-ay))>(tight ? .25 : ramp ? .85 : 1.65))return
+   return {t,d2,dx,dz,l2}
+ }
+-function homeJoin(p:P,live:string){
+-  if(live!=="L0"&&live!=="L+1"||gap(p,home[home.length-1][0])<.55)return
++export function coachStart(p:P){
++  return gap(p,coach[0][0])<2&&!!projectHome(p,1,coach)
++}
++function homeJoin(p:P,live:string,path=home){
++  if(live!=="L0"&&live!=="L+1"||gap(p,path[path.length-1][0])<.55)return
+   let best=Infinity,found:number|undefined
+-  for(let n=1;n<home.length;n++){
+-    const q=projectHome(p,n)
++  for(let n=1;n<path.length;n++){
++    const q=projectHome(p,n,path)
+     if(q&&q.d2<=best){best=q.d2;found=n}
+   }
+   return found
+ }
+-function homeHint(p:P,n:number,yaw:number){
+-  const q=projectHome(p,n)
++function homeHint(p:P,n:number,yaw:number,path=home){
++  const q=projectHome(p,n,path)
+   if(!q)return "偏离步道 · 回原路，勿穿轨"
+-  const [a]=home[n-1],[b,,note]=home[n]
++  const [a]=path[n-1],[b,,note]=path[n]
++  if(path===coach&&n===deck&&gap(p,b)<.55)return "留在站台 · 查看候车面板"
+   // Follow the local centre of each leg so an eight-way arrow corrects drift early.
+-  const t=Math.min(1,q.t+(n>=apron ? .85 : 2.4)/Math.sqrt(q.l2))
++  const slow=path===home?n>=apron:n<=4||n>=deck-1
++  const t=Math.min(1,q.t+(slow ? .85 : 2.4)/Math.sqrt(q.l2))
+   const turn=Math.atan2(a[0]+q.dx*t-p.x,p.z-a[1]-q.dz*t)-yaw
+   return arrow(turn)+" "+note+" · "+Math.ceil(gap(p,b))+" m"
+@@ -186,4 +201,20 @@
+       return
+     }
++    if(leg==="coach"){
++      if(busy){begin();return}
++      if(!onFoot||!projectHome(p,i,coach))return
++      if(i<deck){if(gap(p,coach[i][0])<=(i<=4 ? .31 : .47))i++;return}
++      if(gap(p,coach[i][0])>1.2)return
++      // Arrival never enables a button. The yard owns level, floor, stock and interlock checks.
++      const panel=document.getElementById("m02-unified-yard-controls")
++      if(!panel||panel.hidden||panel.inert)return
++      const key=panel.classList.contains("m02-coach-panel")?"call":"passenger"
++      const call=Array.from(panel.querySelectorAll("button")).find(b=>b.dataset.yard===key)
++      if(call&&!call.hidden&&!call.disabled){
++        begin()
++        toast("银岭站台 · 可点「召唤客车」")
++      }
++      return
++    }
+     if(leg==="home"){
+       if(busy){begin();return}
+@@ -241,4 +272,5 @@
+   function hint(p:P,yaw:number){
+     if(!leg)return ""
++    if(leg==="coach")return homeHint(p,i,yaw,coach)
+     if(leg==="home")return homeHint(p,i,yaw)
+     if(!road(leg))return railTip(view,leg==="up")
+@@ -261,4 +293,5 @@
+   function join(k:Leg,p:P):number|undefined{
+     const live=layer(p)
++    if(k==="coach")return homeJoin(p,live,coach)
+     if(k==="home")return homeJoin(p,live)
+     if(k==="up"||k==="down"){
+@@ -307,4 +340,5 @@
+     note("只列附近入口。按箭头步行，转身观察。游记不写入存档。")
+     if(leg){
++      if(leg==="coach")panel.open=true
+       choice("×","结束指引","保留本次试游见闻",()=>begin())
+       if(road(leg)&&leg==="pass"&&i===south+18)
+@@ -312,4 +346,5 @@
+     }
+     const entries:[Leg,string,string][]=[
++      ["coach",wayMarks.side.glyph,"从松岭南站约 120 米 · 绕车场北端，勿穿轨"],
+       ["home",wayMarks.side.glyph,"银松林站起约 247 米 · 沿东坡绕过车场北端，切勿穿轨"],
+       ["meadow","01","沿西侧林缘绕回草原"],
+@@ -325,5 +360,5 @@
+       const from=join(k,p)
+       if(from===undefined||k===leg)continue
+-      if(k==="home")panel.open=true
++      if(k==="home"||k==="coach")panel.open=true
+       choice(badge,lane[k],help,()=>{begin(k,from);toast("步行指引 · "+lane[k])})
+       count++
+--- a/tools/m04-69.mjs
++++ b/tools/m04-69.mjs
+@@ -161,5 +161,5 @@
+     "src/preview/m04-d/swallow-pass.generated.json": "b5d780c28699e8365f4708cc7ddd8c8ffe4f665bb0d12415b713cd11c6f7a23a",
+     "src/preview/m04-d/visual.ts": "211b6bb4b8eda19cf84452f7cf49c6304746d04ce08fe281423b5b45abdbb518",
+-    "src/preview/m04-tour/guide.ts": "c7446cde9f3f44531ebb630b5ea9ebf4b89e248ca96945379719179f5f88f82d",
++    "src/preview/m04-tour/guide.ts": "e1c219cc4a6a180c7b00ec0d2046325b088803dabc1b6ed50c9014ffc34aa495",
+     "src/preview/m04-tour/prism.ts": "a11e930fcc5bd087999a4acf4f02bf0e78a9b445f2c0cbe333cfc1c6ea4b052a",
+     "src/preview/m04-tour/lake.ts": "6f1ab037c481e314f56507a862fcde724eba11a7d2a4b1376a828ab37afd06bf",
+@@ -213,5 +213,5 @@
+     "    m04d.draw(camera,quality,underground,!paused&&!lens&&!rail?.busy(),dt);");
+   if(tour){
+-    source='import {makeTour as makeM04Tour} from "./preview/m04-tour/tea";\n'+source;
++    source='import {coachStart} from "./preview/m04-tour/guide";\nimport {makeTour as makeM04Tour} from "./preview/m04-tour/tea";\n'+source;
+     after('{"visual":true,"discovery":true},canvas.dataset);',
+       '  const m04tour=makeM04Tour(()=>world.layer(p),canvas.dataset,{\n'+
+@@ -244,6 +244,7 @@
+       '        if(layer===current&&!rail?.busy())m04tour.menu(el("wayList"),p,()=>{stopTracking();wayfinding.select();dialog.close()});');
+     after('      if(target&&!wet)routeHud.textContent=target;',
+-      '      if(!target&&!wet&&!lens&&!wayfinding.target&&m04tour.active()){\n'+
+-      '        const hint=m04tour.hint(p,yaw);if(hint)routeHud.textContent=hint;\n      }');
++      '      if(!target&&!wet&&!lens&&!wayfinding.target){\n'+
++      '        if(m04tour.active()){const hint=m04tour.hint(p,yaw);if(hint)routeHud.textContent=hint}\n'+
++      '        else if(layer==="L0"&&phys.grounded&&!rail?.busy()&&coachStart(p))routeHud.textContent="换乘客车 · 地图 → 步行导航";\n      }');
+   }
+   return source;
