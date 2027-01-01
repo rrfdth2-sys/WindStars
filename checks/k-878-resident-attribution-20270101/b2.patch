@@ -1,0 +1,36 @@
+diff --git a/trip.mjs b/trip.mjs
+--- a/trip.mjs
++++ b/trip.mjs
+@@ -21,6 +21,8 @@
+ const storage=globalThis.localStorage
+ const {host}=await import(pathToFileURL(join(helper,'env.mjs')))
+ const env=host(root),el=env.id
++import {drainRadar} from './radar-drain.mjs'
++drainRadar(env)
+ assert(storage===globalThis.localStorage)
+ Object.assign(globalThis,{innerWidth:844,innerHeight:390,devicePixelRatio:1,matchMedia:q=>({media:q,matches:q.includes("pointer:coarse"),addEventListener(){}})})
+ const ui=globalThis.HTMLElement.prototype
+diff --git a/radar-drain.mjs b/radar-drain.mjs
+new file mode 100644
+--- /dev/null
++++ b/radar-drain.mjs
+@@ -0,0 +1,19 @@
++// ONLY for the matrix-only B2 test host with @napi-rs/canvas 0.1.100.
++// Flush the complete opaque radar surface periodically. Leave the backing
++// canvas, context, dimensions, draw calls and every game callback untouched.
++export function drainRadar(env){
++ const raf=env.raf
++ let frames=0,drained=0
++ env.raf=function(...args){
++  const result=raf.apply(this,args)
++  if(++frames%12===0){
++   const native=env.id('radar')?.paint
++   if(native){
++    if(native.width!==280||native.height!==280||native.data().byteLength!==313600)throw Error('B2 radar surface mismatch')
++    drained++
++   }
++  }
++  return result
++ }
++ return ()=>drained
++}

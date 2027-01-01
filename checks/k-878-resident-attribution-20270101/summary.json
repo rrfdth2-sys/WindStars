@@ -1,0 +1,602 @@
+{
+ "units": "bytes unless explicitly marked otherwise; delta = final - initial",
+ "source": "5cb5bdcd19431db0ccfe3d9c0e7ce5f7bf16382f828192f9c4afca26a22bb219",
+ "web": "781bdc8e9b83e1d8d3b1b0cc7d8eeadac86451729c1a91cbcfea27db0089ac62",
+ "index": "c0f1a7c54941e50e114d43eb2f0f7a4a810fd8a4ac8e5cd7aac59f895236d1c7",
+ "executionOrder": [
+  "baseline",
+  "quiet",
+  "drain",
+  "baseline2"
+ ],
+ "controllers": "CPU B2 normal callbacks, isTrusted=false; high quality, no GPU rendering",
+ "windows": {
+  "baseline": {
+   "windows": [
+    {
+     "start": 391,
+     "end": 895,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 88432640,
+      "heapTotal": 1310720,
+      "heapUsed": 864864,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 88424448,
+      "anonMappings": 87945216,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 1310720,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1052672.0,
+     "rssPerBlit": 1052769.5238095238
+    },
+    {
+     "start": 895,
+     "end": 1399,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 88031232,
+      "heapTotal": 524288,
+      "heapUsed": 351416,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 88092672,
+      "anonMappings": 87896064,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 524288,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1048722.2857142857,
+     "rssPerBlit": 1047990.8571428572
+    }
+   ],
+   "whole": {
+    "start": 391,
+    "end": 1399,
+    "solves": 1008,
+    "frames": 168,
+    "delta": {
+     "rss": 176463872,
+     "heapTotal": 1835008,
+     "heapUsed": 1216280,
+     "external": 0,
+     "arrayBuffers": 0,
+     "anonymous": 176517120,
+     "anonMappings": 175841280,
+     "fileBackedPrivate": 0,
+     "brkHeap": 0,
+     "physicalV8": 1835008,
+     "rapier": 0,
+     "meshopt": 0,
+     "domCount": 0
+    },
+    "nominalSourceBytes": 174787200,
+    "anonymousPerBlit": 1050697.142857143,
+    "rssPerBlit": 1050380.1904761905
+   },
+   "settledAt": [
+    {
+     "rss": 972218368,
+     "heapTotal": 270798848,
+     "heapUsed": 124233480,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 893095936,
+     "anonMappings": 721608704,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 157065216,
+     "physicalV8": 271003648,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1060651008,
+     "heapTotal": 272109568,
+     "heapUsed": 125098344,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 981520384,
+     "anonMappings": 809553920,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 157065216,
+     "physicalV8": 272314368,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1148682240,
+     "heapTotal": 272633856,
+     "heapUsed": 125449760,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 1069613056,
+     "anonMappings": 897449984,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 157065216,
+     "physicalV8": 272838656,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    }
+   ],
+   "cleanup": 0,
+   "walkingXZFromMarker": 12.193931971553376,
+   "walkXZ": 13.45347928439353
+  },
+  "quiet": {
+   "windows": [
+    {
+     "start": 391,
+     "end": 895,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 106135552,
+      "heapTotal": 1835008,
+      "heapUsed": 550080,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 106102784,
+      "anonMappings": 105414656,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 2609152,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1263128.380952381,
+     "rssPerBlit": 1263518.4761904762
+    },
+    {
+     "start": 895,
+     "end": 1399,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 87674880,
+      "heapTotal": 524288,
+      "heapUsed": 366720,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 87818240,
+      "anonMappings": 87629824,
+      "fileBackedPrivate": 0,
+      "brkHeap": 28672,
+      "physicalV8": 524288,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1045455.2380952381,
+     "rssPerBlit": 1043748.5714285715
+    }
+   ],
+   "whole": {
+    "start": 391,
+    "end": 1399,
+    "solves": 1008,
+    "frames": 168,
+    "delta": {
+     "rss": 193810432,
+     "heapTotal": 2359296,
+     "heapUsed": 916800,
+     "external": 0,
+     "arrayBuffers": 0,
+     "anonymous": 193921024,
+     "anonMappings": 193044480,
+     "fileBackedPrivate": 0,
+     "brkHeap": 28672,
+     "physicalV8": 3133440,
+     "rapier": 0,
+     "meshopt": 0,
+     "domCount": 0
+    },
+    "nominalSourceBytes": 174787200,
+    "anonymousPerBlit": 1154291.8095238095,
+    "rssPerBlit": 1153633.5238095238
+   },
+   "settledAt": [
+    {
+     "rss": 952881152,
+     "heapTotal": 270274560,
+     "heapUsed": 124222952,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 873852928,
+     "anonMappings": 705179648,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 154763264,
+     "physicalV8": 269705216,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1059016704,
+     "heapTotal": 272109568,
+     "heapUsed": 124773032,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 979955712,
+     "anonMappings": 810594304,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 154763264,
+     "physicalV8": 272314368,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1146691584,
+     "heapTotal": 272633856,
+     "heapUsed": 125139752,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 1067773952,
+     "anonMappings": 898224128,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 154791936,
+     "physicalV8": 272838656,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    }
+   ],
+   "cleanup": 0,
+   "walkingXZFromMarker": 12.193931971553376
+  },
+  "drain": {
+   "windows": [
+    {
+     "start": 391,
+     "end": 895,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 12115968,
+      "heapTotal": 1310720,
+      "heapUsed": 1058408,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 12013568,
+      "anonMappings": 11337728,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 1310720,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 143018.66666666666,
+     "rssPerBlit": 144237.7142857143
+    },
+    {
+     "start": 895,
+     "end": 1399,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 2777088,
+      "heapTotal": 524288,
+      "heapUsed": 296368,
+      "external": -147,
+      "arrayBuffers": 0,
+      "anonymous": 2658304,
+      "anonMappings": 2502656,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 524288,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 31646.47619047619,
+     "rssPerBlit": 33060.57142857143
+    }
+   ],
+   "whole": {
+    "start": 391,
+    "end": 1399,
+    "solves": 1008,
+    "frames": 168,
+    "delta": {
+     "rss": 14893056,
+     "heapTotal": 1835008,
+     "heapUsed": 1354776,
+     "external": -147,
+     "arrayBuffers": 0,
+     "anonymous": 14671872,
+     "anonMappings": 13840384,
+     "fileBackedPrivate": 0,
+     "brkHeap": 0,
+     "physicalV8": 1835008,
+     "rapier": 0,
+     "meshopt": 0,
+     "domCount": 0
+    },
+    "nominalSourceBytes": 174787200,
+    "anonymousPerBlit": 87332.57142857143,
+    "rssPerBlit": 88649.14285714286
+   },
+   "settledAt": [
+    {
+     "rss": 845963264,
+     "heapTotal": 270798848,
+     "heapUsed": 124034544,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 767348736,
+     "anonMappings": 618508288,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 134729728,
+     "physicalV8": 271003648,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 858079232,
+     "heapTotal": 272109568,
+     "heapUsed": 125092952,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 779362304,
+     "anonMappings": 629846016,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 134729728,
+     "physicalV8": 272314368,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 860856320,
+     "heapTotal": 272633856,
+     "heapUsed": 125389320,
+     "external": 273291892,
+     "arrayBuffers": 164613192,
+     "anonymous": 782020608,
+     "anonMappings": 632348672,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 134729728,
+     "physicalV8": 272838656,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    }
+   ],
+   "cleanup": 19,
+   "walkingXZFromMarker": 12.193931971553376,
+   "walkXZ": 13.45347928439353
+  },
+  "baseline2": {
+   "windows": [
+    {
+     "start": 391,
+     "end": 895,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 88776704,
+      "heapTotal": 1310720,
+      "heapUsed": 982880,
+      "external": 0,
+      "arrayBuffers": 0,
+      "anonymous": 88670208,
+      "anonMappings": 88137728,
+      "fileBackedPrivate": 0,
+      "brkHeap": 45056,
+      "physicalV8": 1310720,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1055597.7142857143,
+     "rssPerBlit": 1056865.5238095238
+    },
+    {
+     "start": 895,
+     "end": 1399,
+     "solves": 504,
+     "frames": 84,
+     "delta": {
+      "rss": 93556736,
+      "heapTotal": 524288,
+      "heapUsed": 188696,
+      "external": -147,
+      "arrayBuffers": 0,
+      "anonymous": 93585408,
+      "anonMappings": 93413376,
+      "fileBackedPrivate": 0,
+      "brkHeap": 0,
+      "physicalV8": 524288,
+      "rapier": 0,
+      "meshopt": 0,
+      "domCount": 0
+     },
+     "nominalSourceBytes": 87393600,
+     "anonymousPerBlit": 1114112.0,
+     "rssPerBlit": 1113770.6666666667
+    }
+   ],
+   "whole": {
+    "start": 391,
+    "end": 1399,
+    "solves": 1008,
+    "frames": 168,
+    "delta": {
+     "rss": 182333440,
+     "heapTotal": 1835008,
+     "heapUsed": 1171576,
+     "external": -147,
+     "arrayBuffers": 0,
+     "anonymous": 182255616,
+     "anonMappings": 181551104,
+     "fileBackedPrivate": 0,
+     "brkHeap": 45056,
+     "physicalV8": 1835008,
+     "rapier": 0,
+     "meshopt": 0,
+     "domCount": 0
+    },
+    "nominalSourceBytes": 174787200,
+    "anonymousPerBlit": 1084854.857142857,
+    "rssPerBlit": 1085318.0952380951
+   },
+   "settledAt": [
+    {
+     "rss": 932028416,
+     "heapTotal": 270012416,
+     "heapUsed": 124102168,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 853118976,
+     "anonMappings": 682336256,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 156418048,
+     "physicalV8": 270217216,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1020805120,
+     "heapTotal": 271323136,
+     "heapUsed": 125085048,
+     "external": 273292039,
+     "arrayBuffers": 164613192,
+     "anonymous": 941789184,
+     "anonMappings": 770473984,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 156463104,
+     "physicalV8": 271527936,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    },
+    {
+     "rss": 1114361856,
+     "heapTotal": 271847424,
+     "heapUsed": 125273744,
+     "external": 273291892,
+     "arrayBuffers": 164613192,
+     "anonymous": 1035374592,
+     "anonMappings": 863887360,
+     "fileBackedPrivate": 294912,
+     "brkHeap": 156463104,
+     "physicalV8": 272052224,
+     "rapier": 93782016,
+     "meshopt": 2490368,
+     "domCount": 631
+    }
+   ],
+   "cleanup": 0,
+   "walkingXZFromMarker": 12.193931971553376,
+   "walkXZ": 13.45347928439353
+  }
+ },
+ "evidence": {
+  "gameStepsPerRun": 1399,
+  "framesPerRun": 233,
+  "matchingRadarSamplesPerRun": 19,
+  "radarPixelDigest": "f8a4aee802142dc563be23682cf49dd08ae76b0174845fddd17a14f4e564fddc",
+  "motionDigest": "4dc0171f83f3d6b0699a1dc8b53a3eef345e0484eeb05413dc72993408a88735",
+  "stepDigest": "3c37c225c78953c1d334f833906151712d2ea78827fbf7d1f61193e3c967ea34",
+  "frameDigest": "859ead64f63ae46694f0cdacdc7853e4d152a9636372f47b8fb71816f134275d",
+  "sameSaveFields": true,
+  "completeLogs": [
+   "baseline",
+   "drain",
+   "baseline2"
+  ],
+  "quiet": "rolling game-state digest and memory observations only; no original trip/frame/solver stream",
+  "strictGround": "FAIL",
+  "air": [
+   1,
+   2,
+   3,
+   38,
+   39,
+   40
+  ],
+  "active": [
+   106,
+   196
+  ],
+  "collidersAtEnd": 19401,
+  "buffers": 2,
+  "newRailM": 0
+ },
+ "nativeCanvas": {
+  "retained": {
+   "delta": {
+    "n": 108,
+    "rss": 113639424,
+    "heapUsed": 25928,
+    "heapTotal": -2883584,
+    "external": 40,
+    "arrayBuffers": 0,
+    "anonymous": 113889280
+   },
+   "sha": "6a2c848cbc0db40e86f3b667f1603ca38cef71565910e644153505a9012c77a7",
+   "observedDrains": 0
+  },
+  "drained": {
+   "delta": {
+    "n": 108,
+    "rss": 1429504,
+    "heapUsed": 28776,
+    "heapTotal": -2883584,
+    "external": 40,
+    "arrayBuffers": 0,
+    "anonymous": 1384448
+   },
+   "sha": "6a2c848cbc0db40e86f3b667f1603ca38cef71565910e644153505a9012c77a7",
+   "observedDrains": 9
+  },
+  "matchingFrames": 36,
+  "distinctImages": 36
+ },
+ "findings": {
+  "rssGrowthReductionComparedWithEachLoggedA": {
+   "baseline": 0.9156028039552482,
+   "baseline2": 0.9183196675277996
+  },
+  "rssGrowthAvoidedComparedWithEachLoggedA": {
+   "baseline": 161570816,
+   "baseline2": 167440384
+  },
+  "anonymousGrowthAvoidedComparedWithEachLoggedA": {
+   "baseline": 161845248,
+   "baseline2": 167583744
+  },
+  "localized": "Retained memory specific to the native B2 2D radar canvas in these short windows; consumer-side periodic data() confines growth.",
+  "causeOfEitherEarlier137": "UNKNOWN",
+  "realDeviceFPS": "NOT RUN",
+  "webGL": "NOT RUN",
+  "android": "NOT RUN",
+  "longRailRun": "NOT RUN",
+  "limits": "No inference about genuine browser or phone allocator behaviour, no attribution to a specific allocator inside the native binary."
+ },
+ "productionChanged": false
+}
