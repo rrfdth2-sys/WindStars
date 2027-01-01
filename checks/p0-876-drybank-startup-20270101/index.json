@@ -1,0 +1,80 @@
+{
+  "format": "one UTF-8 JSON record per line including LF in digest",
+  "order": [
+    "initial",
+    "A1",
+    "B1",
+    "A2",
+    "controlBefore",
+    "yieldOnce",
+    "controlAfter",
+    "edgeA",
+    "edgeB",
+    "gatedEvents",
+    "pre",
+    "guarded",
+    "post",
+    "elapsedA",
+    "elapsedB"
+  ],
+  "groups": {
+    "excludedZeroStep": [
+      "initial"
+    ],
+    "excludedArmShadow": [
+      "A1",
+      "B1",
+      "A2"
+    ],
+    "ungatedPilot": [
+      "controlBefore",
+      "yieldOnce",
+      "controlAfter"
+    ],
+    "interruptNegative": [
+      "edgeA",
+      "edgeB"
+    ],
+    "guardExercise": [
+      "gatedEvents"
+    ],
+    "finalMatched": [
+      "pre",
+      "guarded",
+      "post"
+    ],
+    "elapsedFirstTurn": [
+      "elapsedA",
+      "elapsedB"
+    ]
+  },
+  "sha256": "879c0860627fe49e666c3c000530d451aaebf6b2f221a60d2d9eb1a9a7804f39",
+  "bytes": 109265,
+  "files": {
+    "initial": "07c341a048518cbfdf610b85c00e571502583b6ee1405146a01a7b7d0c65c6d3",
+    "A1": "4f60e8bf9c3e95f4d4a9ea2ae9ad0e23bbe2152588397234adc9d22ca4144867",
+    "B1": "b8fa8f858f7212f338b1b00bd416b90994ba92a6a204d0116c21702a15978da2",
+    "A2": "17c3271914f5a04780510e839b5f0473c7a156013df21b237d06f738bf48324b",
+    "controlBefore": "bf1e5a449a52dcf4dea39a1277a7e0bd21c9adb798339a2b97d4042e6a56ae96",
+    "yieldOnce": "55ff52a54ad0e22ba013daab9fe1b82af7a566e80b1d4a0aeb65f8674c4ad4e7",
+    "controlAfter": "bbd54248ddee99d9bacadc952b1136b311304348ce29bb32ebc8f4fe4c4afa75",
+    "edgeA": "66cc802037cf76d4a3f7898d17c20c28c8be74ecd21869b0c861490b2481be46",
+    "edgeB": "12910fadd39db6eb0fb4f6e3ff7bb6acd349c3cddb5c7aadcd6a513b4bfff5fe",
+    "gatedEvents": "60ff7f63e380af0a383c70ee4e15e168797249f535f2333fef2d1fc23f839356",
+    "pre": "5026ffdfa05ff7aec8e93820644de5724396508576bfdd7d5a44a8f8da9d6210",
+    "guarded": "15b7a5ca0c99e0b14c21f939bb6417c79a9bb4770117ff5015ff9fe731baf398",
+    "post": "4f6a8a659a6b38f2f61d45cda1444c0917fcc572dc7d0aeb0edefcd3366c93ba",
+    "elapsedA": "31fe6054afb374a91c1203703888e34536aff0de719310ec2acf4199641dfd78",
+    "elapsedB": "9f28d82011a629f162605919adada971e1789a6c378513c5819ba94b91b77047"
+  },
+  "pastObserverSHA": {
+    "first-probe.mjs": "9e8a04f597deabf30416fb9df995677a0247c78c90072fa08260ac098c66ea9b",
+    "shadowed-probe.mjs": "5bd3ade19fba353304c59141300d2a86ed174fc36894b1f00713fefcfb4c1aba",
+    "pilot.mjs": "3b46ce4488415eedae718d2111eba542e6f86e5158e08627bfabf24e0ce5889f"
+  },
+  "excluded": {
+    "initial": "first callback used dt=0. Recorder tried JSON.parse(undefined) before yard tick published status. No post-ready comparison.",
+    "A1,B1,A2": "Host variable collision. B1 requested B but inserted no yield. Entire group excluded.",
+    "controlBefore,yieldOnce,controlAfter": "Timing pilot before early-click protection. Not final. Both forced callback counterexamples retained."
+  }
+}
