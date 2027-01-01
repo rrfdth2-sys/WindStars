@@ -1,0 +1,57 @@
+{
+  "scope": "Synthetic W01 inputs and timer doubles on pinned compiled recorder. Optional A01 historical CPU-only negative cases. No WebGL, OS thread time, device or performance result.",
+  "entry": "171cefbc3d2c3f3ec15c9e97561e42f452336b2e61e15e5d3c41471933cdb078",
+  "fragment": "0e4a082a789143f160b279d2e12d91423cd07ac016e2c076bd7dfb09591bcde1",
+  "checks": [
+    "W01 compiled recorder default off",
+    "requested unsupported keeps null",
+    "GPU belongs to producing frame",
+    "conflict, disjoint and final pending excluded",
+    "next gap paired to prior callback only",
+    "clipped delta counted and advancement based on actual steps",
+    "no thread time or per-pass inference",
+    "wrong build rejected",
+    "unresolved GPU cannot become zero",
+    "nonmeasured GPU cannot become estimated",
+    "inconsistent fixed progress rejected",
+    "stale frame interval rejected",
+    "quality flag",
+    "size drift flagged",
+    "incomplete guard flagged",
+    "hidden interruption flagged",
+    "no pairing across layer",
+    "zero draws produce no ordinary timing",
+    "A01 prior no-raster partial 1",
+    "A01 prior no-raster partial 2"
+  ],
+  "prior": [
+    {
+      "sha256": "c2fe167c9370c5a20c1d248a48bf2a9a5f8436ec89f9f9be4cc5ebe5bdde22b8",
+      "callbacks": 23,
+      "steps": 138,
+      "issues": [
+        "partial-window",
+        "no-world-draw",
+        "no-rendered-game",
+        "no-ordinary-world-frame",
+        "no-following-gap"
+      ],
+      "ordinary": null,
+      "validGPU": 0
+    },
+    {
+      "sha256": "6b31404413dd71888fa13e19a113bdc1a1273d057b959e040414e155e753a355",
+      "callbacks": 7,
+      "steps": 42,
+      "issues": [
+        "partial-window",
+        "no-world-draw",
+        "no-rendered-game",
+        "no-ordinary-world-frame",
+        "no-following-gap"
+      ],
+      "ordinary": null,
+      "validGPU": 0
+    }
+  ]
+}
